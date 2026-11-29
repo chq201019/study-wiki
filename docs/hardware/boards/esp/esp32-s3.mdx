@@ -1,0 +1,1401 @@
+---
+title: ESP32-S3（ESP32-S3-DevKitC-1）
+description: 双核 240MHz、512KB SRAM、45 个 GPIO、原生 USB 的主力型号：45 个脚里只有 36 个引到排针、35/36/37 碰了会崩、PSRAM 必须开 Octal 才有 8MB、LEDC 只有 14 位、老教程的 DAC 在 S3 上根本不存在
+sidebar_position: 2
+---
+
+# ESP32-S3
+
+**如果你现在只想知道该不该买：买。** ESP32-S3 是乐鑫 ESP32 家族里外设最全、生态最齐的一代，一块 N16R8 的开发板（16 MB Flash 加 8 MB PSRAM）二三十块钱，双核 240 MHz，自带 WiFi 和蓝牙，一根 USB 线就能烧录。
+
+**如果你已经在用：这一页要帮你省掉三天。** 这个型号有四个反直觉的地方，网上的老教程全都不会告诉你：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| 原生 USB 和 USB 转串口是两个口，插错了看不到任何日志 | 以为板子坏了 |
+| 8 MB PSRAM 是 **Octal**（八线）模式，默认配置下认不出来 | 内存少了 8 MB 却以为正常 |
+| PWM 外设 LEDC 的分辨率上限是 **14 位**，比老款 ESP32 的 20 位低 | 照抄老代码配 16 位直接报错 |
+| 老教程里的 `dacWrite`、`GPIO25/26`、只读 34～39 脚这些写法，在 S3 上全部无效 | 排查半天发现外设根本不存在 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+## 一、它是什么
+
+### 一句话定位
+
+ESP32-S3 是乐鑫（Espressif，一家上海的无晶圆厂芯片公司）在 2020 年之后推出的 **WiFi + 蓝牙双模 SoC**。SoC 是 System on Chip（片上系统）的缩写——把 CPU、内存、无线射频、各种外设做在同一块硅片上。它是 ESP32 家族的**第三代主力**，定位是"把上一代所有的短板一次性补上"。
+
+### 内核架构：Xtensa LX7 双核
+
+"内核"指的是 CPU 的那颗"算数大脑"。ESP32-S3 里有两颗 **Xtensa LX7** 内核。Xtensa 是 Tensilica 公司设计的一种可裁剪指令集架构（该公司已被 Cadence 收购），它不是 ARM，也不是 RISC-V，看汇编的时候和网上大量 ARM 教程对不上，这是新手容易懵的第一个点。
+
+两颗核的分工是约定俗成的：
+
+| 核 | 惯常叫法 | 跑什么 |
+| --- | --- | --- |
+| Core 0（PRO CPU） | 协议核 | WiFi、蓝牙协议栈、大部分系统任务 |
+| Core 1（APP CPU） | 应用核 | 你的 `app_main` 里的逻辑、刷屏、算数据 |
+
+"双核"不等于"性能翻倍"。它真正的好处是**实时性**：WiFi 协议栈偶尔会霸占一颗核几十毫秒，如果你的控制环跑在另一颗核上，就不会被拖慢。这一点在写电机控制、音频采集时非常关键。
+
+LX7 相比上一代 LX6 多了**向量指令**（一条指令同时处理一组数据，做图像、音频、神经网络的乘加运算时能快好几倍）。这就是为什么官方把 S3 定位成"AIoT"型号。
+
+### 家族里的第几代
+
+```text
+2016  ESP32（经典）     双核 LX6 + WiFi + 经典蓝牙 + BLE，带 2 路 DAC
+2020  ESP32-S2          单核 LX7 + WiFi（没有蓝牙），首次加原生 USB
+2020  ESP32-S3          双核 LX7 + WiFi + BLE 5，原生 USB + 向量指令  ← 本页
+2021  ESP32-C3          单核 RISC-V + WiFi + BLE，便宜的「小杯」
+2022  ESP32-C6          单核 RISC-V + WiFi 6 + 802.15.4
+2023  ESP32-P4          双核 RISC-V 400MHz，没有无线，主打多媒体
+```
+
+（年份是产品大类推出的先后，具体批次见乐鑫官网，这里只用来建立"谁是谁的后代"的印象。）
+
+命名里的 **S / C / H / P** 是产品线：S 是高性能 Xtensa，C 是低成本 RISC-V，H 是只做 802.15.4 和 BLE 的无 WiFi 型号，P 是高性能多媒体。**后面跟的数字是"第几代改进"，不是性能等级**——S3 比 S2 强，但 C6 不一定比 C3 强，得看具体参数。
+
+### 它到底解决了什么问题
+
+| 上一代的痛点 | S3 的解法 | 你能感知到的差别 |
+| --- | --- | --- |
+| ESP32 只有 34 个可用 GPIO，接个摄像头就没脚了 | **45 个** GPIO（0～21、26～48） | 摄像头 + 屏幕 + SD 卡可以同时接 |
+| ESP32 没有原生 USB，烧录必须靠 CH340 之类的转接芯片 | **原生 USB OTG + USB Serial/JTAG** | 一根线烧录 + 串口 + 调试，还能模拟键盘鼠标 |
+| ESP32 内存只有 520 KB，做大缓冲就爆 | **外挂 8 MB PSRAM**（N16R8 模组） | 能存整帧图像、几秒音频 |
+| ESP32 算图像、音频太慢 | **LX7 向量指令** | 跑得动轻量神经网络和实时降噪 |
+
+### 一个必须先讲清的概念：PSRAM 是什么
+
+**PSRAM**（Pseudo Static RAM，伪静态随机存储器）是"长得像 SRAM、用起来像 SRAM、但内部其实是 DRAM"的芯片。它通过 SPI 总线和主控相连，速度比片内 SRAM 慢（访问要过 cache），但**容量大、便宜**。ESP32-S3 片内有 512 KB SRAM，模组外面再挂一颗 8 MB 的 PSRAM，合起来才够跑摄像头和音频。
+
+"挂在外面"这个词很关键：PSRAM 的地址是**映射**进 CPU 地址空间的，不是"硬盘"。你可以像访问普通数组一样访问它，只是慢一点。也正因为它是外部芯片，**它占用了宝贵的 GPIO**——这就是第五节里那几个"绝对不能碰"的脚的由来。
+
+:::tip[本页数字的可信度说明]
+表格里的外设数量不是从网上抄的，而是逐个核对了本机 ESP-IDF 源码里的 `components/soc/esp32s3/include/soc/soc_caps.h`（以及 `gpio_num.h`、`adc_channel.h`、`spi_pins.h` 等配套头文件）。你打开同样的文件搜 `SOC_LEDC_TIMER_BIT_WIDTH`、`SOC_GPIO_PIN_COUNT` 就能自己复核。
+
+凡是我没能核实到确定值的，这一页会明确写 **"以数据手册为准"**，并给出数据手册的章节号（比如"5.6 电流消耗"）让你自己去查。**宁可少写一个数，也不给你一个编出来的数。**
+:::
+
+## 二、规格与资源
+
+### 核心规格
+
+| 项目 | 参数 | 备注 |
+| --- | --- | --- |
+| 内核 | 双核 **Xtensa LX7**，32 位 | 带向量指令，带单精度 FPU |
+| 最高主频 | **240 MHz** | 可降频省电（80 / 160 MHz） |
+| 片上 SRAM | **512 KB** | 实际可用远小于此，见下方说明 |
+| 片上 ROM | 以数据手册 5.7 存储器规格为准 | 装启动代码和部分系统函数 |
+| Flash | 模组外挂，**N16R8 = 16 MB** | SPI 接口，模组内已集成 |
+| PSRAM | 模组外挂，**N16R8 = 8 MB** | **Octal（八线）模式**，见第八节的坑 |
+| 无线 | 2.4 GHz **WiFi 4**（802.11 b/g/n）+ **BLE 5.0** | **没有经典蓝牙**，不能连蓝牙耳机 |
+| 原生 USB | **USB 2.0 OTG Full-Speed** + **USB Serial/JTAG** | 两个独立控制器，可同时用 |
+| GPIO | **45 个**可用（0～21、26～48） | GPIO22～25 芯片里根本不存在 |
+| ADC | 2 个 **12 位** SAR ADC，共 20 通道 | ADC1: GPIO1～10；ADC2: GPIO11～20 |
+| DAC | **没有** | 经典 ESP32 才有，别照抄 `dacWrite` |
+| 触摸 | 14 个外部通道（GPIO1～14） | 另有 1 个内部通道 T0 不引出 |
+| 通用定时器 | 2 组 × 2 个 = **4 个**，54 位计数 | 54 位意味着不用软件补溢出 |
+| LEDC（PWM） | **8 通道** / 4 定时器，最高 **14 位**分辨率 | 老款 ESP32 是 20 位，这是个坑 |
+| RMT | **8 通道**（4 发 4 收） | 每通道 48 个字的内存，WS2812 靠它 |
+| MCPWM | **2 组**，每组 3 定时器 / 3 比较器 | 专为电机控制设计，能硬件死区 |
+| PCNT | **4 单元 × 2 通道** | 编码器计数，硬件完成不占 CPU |
+| I2S | **2 个** | 音频输入输出、PDM 麦克风 |
+| I2C | **2 个** | 任意引脚可映射 |
+| SPI | **3 个**（SPI0/1 给 Flash，SPI2 给你用） | SPI3 没有固定 IOMUX 脚 |
+| UART | **3 个** | UART0 = GPIO43/44，是日志口 |
+| TWAI（CAN） | **1 个**控制器 | 能接 CAN 收发器做车载 |
+| LCD 接口 | 1 路 I80（16 位）+ 1 路 RGB（16 位） | 刷屏不占 CPU，能到很高帧率 |
+| 摄像头接口 | 有（8 位并行 + 时钟/同步信号） | 官方 LCD_CAM 外设 |
+| 以太网 MAC | **没有** | 这是和经典 ESP32 的一个真实差异 |
+| 封装 | QFN56，7 × 7 mm（以数据手册为准） | 手工焊不了，用模组 |
+| 参考价 | 开发板 **25～40 元**（N16R8 兼容板） | 站内统一口径，见 [02 型号怎么选](../../esp-basics/02-choose-board) |
+
+### 关于 512 KB SRAM 的一句实话
+
+**512 KB 不是"你能用的内存"。** 里面已经有：
+
+| 占用方 | 说明 |
+| --- | --- |
+| ROM 与启动代码的影子区 | 上电时占用一部分 |
+| 两路 cache（指令 + 数据） | 关掉会慢一个数量级，不能关 |
+| WiFi / 蓝牙协议栈的静态缓冲 | 开了射频就吃掉几十到上百 KB |
+| 静态变量、任务栈 | 你的 `static` 数组全在这里 |
+
+所以一块板子空跑时，`heap_caps_get_free_size(MALLOC_CAP_INTERNAL)` 打印出来的通常只有**三百多 KB**（具体数字每块板、每个配置都不同）。**别拿 512 KB 去做分配预算**，本页第八节的自检代码会把它打印出来给你看。
+
+:::warning[为什么这一点重要]
+新手常犯的错是"我申请两个 200 KB 的缓冲区应该没问题吧，一共才 400 KB"。实际一跑就 `malloc failed`。
+
+正确做法只有两条：要么**大缓冲全部推 PSRAM**（`heap_caps_malloc(n, MALLOC_CAP_SPIRAM)`），要么把缓冲改小、改成流式处理。内存的细节见 [29 内存模型](../../esp-basics/29-memory)。
+:::
+
+## 三、和兄弟型号怎么选
+
+### 逐项对比
+
+| 项目 | 经典 ESP32 | ESP32-S2 | **ESP32-S3** | ESP32-C3 | ESP32-C6 |
+| --- | --- | --- | --- | --- | --- |
+| 内核 | 双核 Xtensa LX6 | 单核 LX7 | **双核 Xtensa LX7** | 单核 RISC-V | 单核 RISC-V |
+| 主频 | 240 MHz | 240 MHz | **240 MHz** | 160 MHz | 160 MHz |
+| 可用 GPIO | 34 | 43 | **45** | 22 | 约 30 |
+| 片上 SRAM | 520 KB | 320 KB | **512 KB** | 400 KB | 512 KB |
+| PSRAM 支持 | 有（WROVER 模组） | 有 | **有，可到 8 MB** | 无 | 无 |
+| WiFi | WiFi 4 | WiFi 4 | **WiFi 4** | WiFi 4 | **WiFi 6** |
+| 蓝牙 | 经典 + BLE | **没有** | **BLE 5.0** | BLE 5.0 | BLE 5.0 + 802.15.4 |
+| 原生 USB | 没有 | 有（无 OTG） | **OTG + Serial/JTAG** | 无 | 无 |
+| DAC | **2 路 8 位** | 2 路 8 位 | **没有** | 没有 | 没有 |
+| 触摸 | 10 路 | 14 路 | **14 路** | 没有 | 没有 |
+| LEDC 最高分辨率 | 20 位 | 14 位 | **14 位** | 14 位 | 14 位 |
+| LCD / 摄像头 | 没有专用外设 | LCD | **I80 + RGB + 摄像头** | 没有 | 没有 |
+| 以太网 MAC | **有** | 没有 | **没有** | 没有 | 没有 |
+| 价格（开发板） | 20～30 元 | — | **25～40 元** | 12～20 元 | — |
+
+价格和"资料丰富度"的口径与站内 [02 型号怎么选](../../esp-basics/02-choose-board) 保持一致，那里还有一张更偏"买哪块"的表。
+
+### 决策建议
+
+:::tip[这些场景选 S3]
+- **要做摄像头、屏幕、音频**——S3 是家族里唯一同时有 LCD 接口和摄像头接口的
+- **需要一个「什么都能干」的通用板**——45 个 GPIO 加 8 MB PSRAM，接什么都不至于没脚
+- **要用原生 USB**（模拟键盘鼠标、USB 声卡、免驱串口）
+- **跟着站内教程学**——整套 L0～L7 都是按 S3 写的
+- **要跑轻量 AI**（关键词唤醒、简单图像分类）——向量指令不是摆设
+:::
+
+:::danger[这些场景别选 S3]
+- **要连经典蓝牙音箱 / 做 A2DP 音频**——S3 只有 BLE，没有 BR/EDR，代码里设 BTDM 模式会直接编译不过
+- **要输出真正的模拟电压**——S3 没有 DAC，只能用 PWM 加滤波凑，或者外挂 DAC 芯片
+- **要接网线做有线网络**——S3 没有以太网 MAC，只能加 W5500 之类的 SPI 网卡
+- **只要最便宜的联网**——C3 便宜一半，做个小传感器节点完全够
+- **要做硬实时、精密控制、工业产品**——该转去 [STM 系列](../../stm/)
+:::
+
+:::info[一个常见误解]
+"型号数字越大越好"在这条产品线上不成立。**C6 的编号比 C3 大，但它主打的是 WiFi 6 和 Zigbee/Thread，GPIO 和 PSRAM 反而不如 S3。** 选型只看需求，不看数字。跨型号差异的完整地图见 [跨型号移植指南](../../../reference/porting)。
+:::
+
+## 四、典型开发板与购买
+
+### 市面上常见的几种板
+
+| 板卡 | 特点 | 适合谁 | 注意 |
+| --- | --- | --- | --- |
+| **ESP32-S3-DevKitC-1**（官方） | 双排针全引出，两个 USB 口，RGB 灯，BOOT + RST 按键 | **新手首选** | 官方原厂板较贵，兼容板 25～40 元 |
+| DevKitC-1 兼容板（国产） | 引脚兼容，N16R8 常见 | 绝大多数人 | 质量参差，看焊接和丝印 |
+| 最小系统板（Nano 尺寸） | 面包板友好，只有一排脚 | 做小项目 | 通常只有 4 MB Flash、无 PSRAM |
+| 带屏一体板（如 S3-BOX 系列） | 屏 + 麦克风 + 外壳 | 做语音交互 | 贵，且引脚基本不可扩展 |
+| 摄像头一体板 | 摄像头 + PSRAM | 做视觉 | 必须 8 MB PSRAM 才有意义 |
+| 邮票孔模组（ESP32-S3-WROOM-1） | 裸模组，要自己画板 | 做产品 | 不是开发板，别买错 |
+
+**"以什么价格能买到"这件事不给死数字。** 芯片和板子价格随批次、渠道、汇率变，写死一个数只会误导你。站内统一口径是兼容板 25～40 元，自己去搜"ESP32-S3 N16R8"比对即可。
+
+### 买之前必须确认的五件事
+
+| 要确认 | 为什么 | 怎么确认 |
+| --- | --- | --- |
+| **模组型号带 N16R8** | 4 MB Flash 装不下带 WiFi 的完整程序，无 PSRAM 做不了视觉 | 看屏蔽罩丝印：`ESP32-S3-WROOM-1-N16R8` |
+| **有两个 USB 口** | 一个转串口、一个原生 USB，缺一个就少一半玩法 | 数板子上的口 |
+| **有 BOOT 和 RST 两个按键** | 烧不进去时靠它手动进下载模式 | 看丝印 |
+| **排针已焊好** | 自己焊 40 个脚对新手是灾难 | 问卖家，或看图 |
+| **USB 口是 Type-C** | Micro-USB 座子老化后接触不良，是最常见的"玄学故障" | 看口 |
+
+:::warning[模组后缀的含义]
+`ESP32-S3-WROOM-1-N16R8` 这种写法里，**N16 = 16 MB Flash，R8 = 8 MB PSRAM**。
+
+还有 `N4`（4 MB，无 PSRAM）、`N8R2`（8 MB + 2 MB PSRAM）等版本。**同一个链接里不同选项价格差不多，但能力差一倍**，下单前一定点到具体型号那一行。
+
+模组还有 `-H4` 之类的后缀表示高温版本，一般用不到。
+:::
+
+## 五、引脚与电源
+
+### 先记住三个数字：45 / 0～21 / 26～48
+
+ESP32-S3 的 GPIO 编号**不连续**：0～21 有 22 个，26～48 有 23 个，一共 **45 个**。**GPIO22、23、24、25 这四个编号在芯片里根本不存在**，写 `gpio_set_level(GPIO_NUM_23, 1)` 只会返回一个错误。这是我见过的第一个"照抄老代码就翻车"的地方——经典 ESP32 的 GPIO22/23 是正常的 I2C 脚。
+
+```text
+可用： 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+       26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
+不存在：22 23 24 25
+```
+
+我核对了本机 ESP-IDF 的 `components/soc/esp32s3/include/soc/gpio_num.h`，里面从 `GPIO_NUM_21` 直接跳到 `GPIO_NUM_26`，中间四个编号根本没有定义。
+
+### 电源引脚（DevKitC-1）
+
+| 丝印 | 是什么 | 能做什么 | 不能做什么 |
+| --- | --- | --- | --- |
+| **5V** | USB 进来的 5 V | 给外设供电（电流受 USB 口限制） | 不要一边从这里供电一边插 USB，两个 5 V 会打架 |
+| **3V3** | 板载 LDO 输出的 3.3 V | 给传感器、OLED、逻辑芯片供电 | **舵机、电机、继电器绝不能接** |
+| **G** | 地 | 所有外设必须共地 | — |
+
+:::danger[3V3 到底能给多少电流]
+开发板上的 LDO（常见是 AMS1117-3.3 一类 SOT-223 封装器件）额定约 **800 mA**，**这 800 mA 要分给 ESP32 自己、WiFi 发射峰值、你的 OLED、你的传感器**。
+
+真实后果：接一个 SG90 舵机，静态测试一切正常，一让它动，板子就重启——串口刷 `Brownout detector was triggered`。这不是代码问题，是供电塌了。舵机供电的完整分析见 [舵机控制](../../servo)。
+
+**判断标准：任何"会动"的东西（舵机、电机、继电器、蜂鸣器）都从独立电源取电，只共地，不共 3V3。**
+:::
+
+### 绝对不能碰的脚
+
+| 引脚 | 被谁占用 | 碰了会怎样 |
+| --- | --- | --- |
+| **GPIO35 / 36 / 37** | Octal Flash / PSRAM 的 SPI 信号线 | **最严重**：一驱动就把 Flash 总线的数据打乱，程序立刻崩，反复几次可能写坏 Flash 内容，板子起不来（俗称变砖），只能用 `esptool.py erase_flash` 救 |
+| **GPIO33 / 34** | Octal Flash 的 D4 / D5 数据线 | 原理上同样是禁区，但 **DevKitC-1 根本没把它们引到排针上**，所以你碰不到 |
+| **GPIO19 / 20** | 原生 USB 的 D- / D+ | 用原生 USB 时不能接别的东西；不用原生 USB 时可以当普通脚 |
+| **GPIO43 / 44** | UART0 的 TX / RX，也就是你的日志口 | 占了就看不到 `ESP_LOG` 输出，等于瞎了 |
+| **GPIO0** | BOOT 按键 + strapping（复位瞬间被采样） | 复位时被拉低会进下载模式，程序不跑 |
+| **GPIO45 / 46** | strapping | 复位瞬间电平不对会开不了机；外设慎接，别加上拉下拉 |
+
+:::warning[为什么偏偏是 35 / 36 / 37]
+模组里的 Flash 和 PSRAM 走的是芯片专用的 MSPI 总线，不占用你能用的那些 GPIO。但在 **Octal（八线）模式**下，这条总线要多出 4 根数据线，落点如下：
+
+我核对了本机 ESP-IDF 的 `components/soc/esp32s3/include/soc/spi_pins.h`：
+
+```c
+/* MSPI：模组内部 Flash / PSRAM 走的引脚 */
+#define MSPI_IOMUX_PIN_NUM_D4   33
+#define MSPI_IOMUX_PIN_NUM_D5   34
+#define MSPI_IOMUX_PIN_NUM_D6   35
+#define MSPI_IOMUX_PIN_NUM_D7   36
+#define MSPI_IOMUX_PIN_NUM_DQS  37
+```
+
+- **GPIO33 / 34（D4 / D5）**：DevKitC-1 **没有把它们引到排针上**，你在板子上根本找不到，所以碰不到
+- **GPIO35 / 36 / 37（D6 / D7 / DQS）**：**引出来了**，而且丝印就标着 35/36/37 —— 这才是真正要防的三个脚
+
+**结论：排针上不能碰的就是 35/36/37 这三个。** 站内 [引脚速查](../../../reference/pinout) 的口径与此完全一致。买的是不带 PSRAM 的 N4 版本时这几个脚理论可用，**但同一块板子的不同批次可能不一样，别赌**。
+:::
+
+### 关于"仅输入脚"
+
+| 型号 | 有没有仅输入脚 |
+| --- | --- |
+| 经典 ESP32 | **有，GPIO34～39，连输出都做不到** |
+| ESP32-S3 | **没有，45 个脚全是双向的** |
+
+这一点很重要：老教程里"GPIO34 只能输入，不能接 LED"的说法在 S3 上完全不适用。我核对了 `soc_caps.h` 里的这两行：
+
+```c
+#define SOC_GPIO_VALID_GPIO_MASK         (0x1FFFFFFFFFFFFULL & ~(0ULL | BIT22 | BIT23 | BIT24 | BIT25))
+#define SOC_GPIO_VALID_OUTPUT_GPIO_MASK  (SOC_GPIO_VALID_GPIO_MASK)   /* 两者完全相同 */
+```
+
+**S3 没有任何仅输入脚。** 但"能输出"不等于"该输出"——上面那张禁区表优先级更高。
+
+### Strapping 脚（复位瞬间被采样）
+
+strapping 是"上电或复位那一刻，芯片读几个脚的电平来决定怎么启动"的机制。这几个脚只在复位释放的瞬间被采样，之后就是普通 GPIO。
+
+| 引脚 | 决定什么 | 正常电平 | 你能怎么用 |
+| --- | --- | --- | --- |
+| **GPIO0** | 从 Flash 启动 还是 进串口下载模式 | 高（内部上拉） | 已接 BOOT 按键；**别外接下拉** |
+| **GPIO3** | JTAG 信号来源（内置 USB-JTAG 还是外部脚） | 高 | 一般悬空，别加下拉 |
+| **GPIO45** | VDD_SPI 电压（3.3 V 还是 1.8 V） | 低 | **最危险的一个**，选错直接开不了机 |
+| **GPIO46** | 启动模式相关的采样位 | 低 | 可以接输入设备，别加**上拉** |
+
+:::danger[GPIO45 是最容易被外设搞坏的一个]
+GPIO45 决定 Flash 的供电电压。模组内部 Flash 大多是 3.3 V 的，此时 GPIO45 必须保持低。
+
+如果你在 GPIO45 上接了一个自带上拉电阻的模块（很多 I2C 模块板载 4.7 kΩ 上拉到 3.3 V），复位瞬间它被拉高，芯片以为 Flash 是 1.8 V 的，于是**根本不启动，串口一片死寂**。
+
+现象是"板子完全不工作，连 ROM 日志都没有"。**第一件事就是拔掉 GPIO45 上的所有东西。**
+:::
+
+### ADC 通道分布
+
+| ADC 单元 | 通道 | 对应 GPIO | 注意事项 |
+| --- | --- | --- | --- |
+| **ADC1** | 0～9 | **GPIO1～GPIO10** | **首选**，WiFi 开着也能用 |
+| ADC2 | 0～9 | **GPIO11～GPIO20** | **WiFi 开启时不可用**（射频抢硬件） |
+| 分辨率 | 12 位（0～4095） | 全部通道 | S3 最高就是 12 位 |
+
+这条映射我对着 `components/soc/esp32s3/include/soc/adc_channel.h` 逐个抄的：`ADC1_CHANNEL_0_GPIO_NUM` 是 1，`ADC1_CHANNEL_9_GPIO_NUM` 是 10，`ADC2_CHANNEL_0_GPIO_NUM` 是 11。
+
+这是新手最容易踩的一条："为什么我的 ADC 读数一直是 0 或者乱跳？"——因为接了 GPIO11～20，同时又开了 WiFi。
+
+:::tip[ADC 的选脚原则]
+**只规划 ADC1（GPIO1～10）。** 站内 [10 ADC](../../esp-basics/10-adc) 和 [35 ADC 深度](../../esp-basics/35-adc-esp) 里有完整的衰减档位、校准和真实精度讨论。
+
+S3 的 ADC 在 11 dB 衰减下的**推荐测量区间只有 150～2450 mV**，超出这个范围线性度明显变差。这不是编的，是 ESP-IDF 头文件 `components/hal/esp32s3/include/hal/adc_ll.h` 里的原话。
+:::
+
+### 常用功能推荐引脚
+
+| 功能 | 推荐脚 | 理由 |
+| --- | --- | --- |
+| I2C（软件或硬件都行） | **GPIO8 (SDA) / GPIO9 (SCL)** | Arduino 默认值，站内教程一致 |
+| SPI（用户 SPI2） | **12 SCK / 11 MOSI / 13 MISO / 10 CS** | SPI2 的固定 IOMUX 脚，走硬件路径最快 |
+| 备用 UART | **GPIO17 (TX) / GPIO18 (RX)** | UART1 默认脚 |
+| ADC | **GPIO1～10** | 只有 ADC1 稳定 |
+| 触摸 | **GPIO1～14** | 触摸通道只到 14 |
+| LED / 继电器 | **GPIO4 / GPIO5 / GPIO6 / GPIO7** | 无特殊功能，随便用 |
+| 板载 RGB 灯 | **GPIO48（v1.0）或 GPIO38（v1.1）** | 两个批次不同 |
+| 深睡眠唤醒 | **GPIO0～21 之内** | RTC 域只覆盖到 21 |
+
+上面 SPI 那组也是对着 `spi_pins.h` 抄的：`SPI2_IOMUX_PIN_NUM_CLK 12 / MOSI 11 / MISO 13 / CS 10`。
+
+:::warning[板载 RGB 灯的两个版本]
+**ESP32-S3-DevKitC-1 v1.0 的 RGB 灯在 GPIO48，v1.1 改到了 GPIO38。** 两块板外观几乎一样。
+
+代码里最省事的写法是两个脚都点一遍（点错的那个不会亮，也不会坏）。判断依据：板子背面的版本丝印，或者"哪个脚点亮哪个"。这个坑在 [ESP 系列总览](../../esp/) 里也标了出来。
+:::
+
+### 深睡眠唤醒的引脚限制
+
+**只有 GPIO0～21 落在 RTC 域里，能做深睡眠唤醒源。** 我核对过 `soc_caps.h` 里的 `SOC_RTCIO_PIN_COUNT` 是 22。
+
+把唤醒按键接到 GPIO35（很常见的省脚思路）→ 深睡眠后再也醒不过来，只能断电重来。这是站内 [31 低功耗](../../esp-basics/31-lowpower) 里反复强调的一条。
+
+## 六、最小系统与首次上电
+
+### 好消息：模组把最难的部分做完了
+
+"最小系统"指的是让芯片能跑起来所需的最少外围电路。对裸芯片来说，这包括晶振、复位电路、Flash、去耦电容、天线匹配——非常难。**但对 ESP32-S3 模组来说，这些都在金属屏蔽罩里面了。**
+
+| 部件 | 在模组内还是板子上 | 说明 |
+| --- | --- | --- |
+| 主晶振（模组标称 40 MHz） | **模组内** | 不能也不需要外接 |
+| RTC 晶振（32.768 kHz） | 模组内可选 | 有的模组不焊，影响低功耗定时精度 |
+| Flash（16 MB） | **模组内** | 已在屏蔽罩下 |
+| PSRAM（8 MB） | **模组内** | 同上 |
+| PCB 天线 / 天线座 | **模组内** | 别在模组天线附近铺铜、放电池 |
+| 去耦电容 | 模组内加板上 | 板上还会补几颗 |
+| 3.3 V LDO | **板子上** | 开发板提供，自己画板必须加 |
+| USB 转串口芯片（CH340 或 CP2102） | **板子上** | 只有部分板子有 |
+| 复位按键 / BOOT 按键 | **板子上** | 建议一定要有 |
+| RGB 指示灯 | **板子上** | 调试神器 |
+
+**所以"最小系统"实际上就是：模组 + 3.3 V 电源（能提供足够电流）+ USB 转串口 + 两个按键。** 开发板已经全给你了。
+
+### 上电后的成功标志（按顺序看）
+
+| 阶段 | 现象 | 说明 |
+| --- | --- | --- |
+| 1. 插上 USB | 板上电源灯亮 | 至少 LDO 工作了 |
+| 2. 打开串口工具 | 看到 `ESP-ROM:esp32s3-...` 之类的行 | **芯片活着**，ROM 在跑 |
+| 3. 再往下 | `rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)` | 启动模式正常 |
+| 4. 烧过程序后 | 你自己的 `ESP_LOGI` 输出 | 程序在跑 |
+| 5. 出厂固件 | 板载 RGB 灯慢速呼吸或变色 | 出厂 demo 在跑 |
+| 6. 芯片信息 | `esptool.py flash_id` 打印 `Chip is ESP32-S3` | 硬件链路全通 |
+
+:::danger[看不到任何输出的第一嫌疑：插错口]
+DevKitC-1 有**两个 USB 口**：
+
+| 口 | 丝印常见写法 | 连到哪 | 用来干什么 |
+| --- | --- | --- | --- |
+| **UART 口** | UART 或 COM | CH340 / CP2102 转串口芯片 | **看日志、烧录最稳** |
+| **USB 口** | USB 或 OTG | 芯片的 GPIO19/20（原生 USB） | USB-JTAG 调试、USB 设备开发 |
+
+**新手插 UART 口。** 插 USB 口时，电脑上出现的是一个 USB JTAG 设备，Windows 有时还要额外装驱动，看不到串口是常事。
+
+判断方法：设备管理器里出现 `USB-SERIAL CH340 (COM5)` 就是 UART 口；出现 `USB JTAG/serial debug unit` 就是原生 USB 口。
+:::
+
+### 手动进下载模式的完整步骤
+
+自动下载电路（靠 DTR/RTS 控制 EN 和 GPIO0）九成情况都能工作，剩下一成需要手动：
+
+1. 按住 **BOOT**（对应 GPIO0）不放
+2. 按一下 **RST**（对应 EN），松开 RST
+3. **再松开 BOOT**
+4. 此时芯片停在下载模式，执行烧录命令
+5. 烧完按一下 RST 正常启动
+
+:::tip[一次就能验证"芯片活着"的最小实验]
+不用写代码，直接用 esptool 读芯片信息：
+
+```bash
+esptool.py --chip esp32s3 --port COM5 flash_id
+```
+
+成功输出里会有 `Chip is ESP32-S3`、晶体频率、Flash 容量、MAC 地址。**看到这行就说明硬件、USB、驱动、接线全部正常**，后面再有问题就一定是代码或配置。
+:::
+
+## 七、开发环境搭建
+
+### 两条路，先选一条
+
+| 路线 | 适合 | 上手时间 | 天花板 |
+| --- | --- | --- | --- |
+| **Arduino IDE / arduino-cli** | 零基础、想快速出效果 | 半小时 | 中等，复杂项目会别扭 |
+| **ESP-IDF（官方 SDK）** | 想真正掌握、要做产品 | 半天 | 高，所有功能都能用 |
+
+站内两条线都有：[快速上手](../../../quickstart/) 走米思齐和 Arduino，[完整教程 L0～L7](../../../course/) 走 ESP-IDF。
+
+**建议的顺序：先用 Arduino 点一个灯确认硬件没坏，再转 ESP-IDF。** 反过来做，第一次就卡在环境变量上会很挫败。
+
+### 路线 A：ESP-IDF v5.x
+
+| 项 | 值 |
+| --- | --- |
+| 工具链 | 随 IDF 一起装（xtensa-esp-elf），不需要单独装 |
+| SDK 版本 | **v5.x**（站内多处按 v5.3.5 / v5.5.6 记录，以你本机 `idf.py --version` 输出为准） |
+| 构建系统 | CMake + Ninja |
+| 烧录 | USB 转串口（最稳）、原生 USB-JTAG、外部 JTAG 调试器 |
+
+**装好后的标准流程：**
+
+```bash
+# 1. 确认环境（必须在 ESP-IDF 专用命令行里跑，不要在普通 cmd/PowerShell 里）
+idf.py --version
+
+# 2. 从模板创建工程
+idf.py create-project hello_s3
+cd hello_s3
+
+# 3. 指定目标芯片（重要：不指定会按 esp32 建）
+idf.py set-target esp32s3
+
+# 4. 配置 PSRAM（N16R8 必须做，见下面的警告）
+idf.py menuconfig
+
+# 5. 编译、烧录、看日志（一条命令全干）
+idf.py -p COM5 flash monitor
+
+# 退出 monitor：Ctrl + ]
+```
+
+:::danger[N16R8 第一次上电必须改的 menuconfig 项]
+默认配置下 **8 MB PSRAM 是认不出来的**，你会以为买到了假货。在 `idf.py menuconfig` 里改：
+
+| 路径 | 设成 | 为什么 |
+| --- | --- | --- |
+| `Component config → ESP PSRAM` | **打开**（Support for external, SPI-connected RAM） | 不开就完全没有 PSRAM |
+| `ESP PSRAM → SPI RAM config → Mode` | **Octal Mode PSRAM** | N16R8 是八线，选 Quad 会认不到或只认一半 |
+| `ESP PSRAM → SPI RAM config → SPIRAM speed` | 保持默认 | 手调容易不稳，具体频率以模组数据手册为准 |
+
+改完保存退出，重新 `idf.py build`。
+
+**验证方法**：程序里打印 `esp_psram_get_size()`，正常应该是 8 MB 量级的数字（会略小于 8388608，因为系统要保留一部分）。打印 0 就是没配对。
+:::
+
+:::warning[不要在普通 PowerShell 里敲 idf.py]
+会报 `command not found`。ESP-IDF 装上后会提供一个专用快捷方式（Windows 开始菜单里叫 "ESP-IDF 5.x CMD" 或 "ESP-IDF 5.x PowerShell"），**所有 idf.py 命令都要在里面跑**，因为它负责注入 PATH 和 IDF_PATH。
+
+这一点站内 [05 开发方式选择](../../esp-basics/05-dev-options) 里已经踩过并写下来了。
+:::
+
+### 路线 B：Arduino
+
+| 项 | 值 |
+| --- | --- |
+| 开发板包 | **arduino-esp32 3.x**（本站本机实测 3.3.8，底层是 ESP-IDF 5.5.x） |
+| 安装方式 | Arduino IDE → 首选项 → 附加开发板管理器网址 → 装 "esp32 by Espressif Systems" |
+| 选板 | **ESP32S3 Dev Module** |
+| 关键设置 | **PSRAM: OPI PSRAM**（N16R8 必须）；Flash Size: 16MB |
+| 烧录 | 选对 COM 口直接上传 |
+
+:::danger[Arduino 里最容易漏的一个下拉框]
+**Tools → PSRAM → OPI PSRAM**。
+
+默认是 Disabled。不选它，`ESP.getPsramSize()` 返回 0，所有需要 PSRAM 的库（摄像头、LVGL 大缓冲、音频）全部失败。**这是 Arduino 环境下最高频的"我的板子和教程不一样"来源。**
+:::
+
+:::info[为什么 core 必须是 3.x]
+arduino-esp32 2.x 对 S3 的支持很不完整，而且 API 都不一样：
+
+| 操作 | core 2.x | **core 3.x** |
+| --- | --- | --- |
+| PWM | `ledcSetup()` + `ledcAttachPin()` 两步 | **`ledcAttach(pin, freq, res)` 一步** |
+| PWM 输出 | `ledcWrite(channel, duty)` 按通道号 | **`ledcWrite(pin, duty)` 按引脚号** |
+| ADC | 量程随衰减档变 | `analogRead(pin)`，`analogReadResolution(12)` |
+| 大块 malloc | 默认落在片内 RAM | 默认开了 SPIRAM 支持，大块自动进 PSRAM |
+
+**看到教程里写 `ledcSetup`，那篇就是 2.x 的老文章**，照抄会编译报错。站内的 Arduino 内容统一按 core 3.x 写。
+:::
+
+### 三种烧录方式对比
+
+| 方式 | 接线 | 速度 | 能调试吗 | 什么时候用 |
+| --- | --- | --- | --- | --- |
+| **USB 转串口**（CH340 / CP2102） | 一根 USB 线插 UART 口 | 中 | 不能 | **日常首选，最稳** |
+| **原生 USB-JTAG** | 一根 USB 线插 USB 口 | 快 | **能**（gdb、断点） | 程序跑飞、要单步调试 |
+| **外部 JTAG 调试器** | 接 GPIO39～42（MTCK/MTMS/MTDO/MTDI） | 快 | 能 | 板子已经焊死在设备里时 |
+
+## 八、完整可跑代码
+
+三段代码，全部完整可直接编译，不用补任何省略号。
+
+### 代码一：ESP-IDF 硬件自检（第一次上电就跑这个）
+
+**这个程序回答四个问题**：我这块芯片是不是真的 S3？Flash 和 PSRAM 各多大？现在还剩多少内存？双核能不能同时跑起来？
+
+SDK：**ESP-IDF v5.x**（v5.3 及以上都可以）。工程结构用 `idf.py create-project` 生成的默认结构，把下面的内容整个替换进 `main/main.c`。
+
+```c
+/*
+ * ESP32-S3 硬件自检
+ * 适用：ESP-IDF v5.x，目标 esp32s3
+ * 用法：idf.py set-target esp32s3 && idf.py -p COM5 flash monitor
+ */
+
+#include <stdio.h>
+#include <string.h>
+#include <inttypes.h>
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+#include "esp_chip_info.h"       /* esp_chip_info_t, CHIP_FEATURE_* */
+#include "esp_flash.h"           /* esp_flash_get_size */
+#include "esp_psram.h"           /* esp_psram_is_initialized, esp_psram_get_size */
+#include "esp_heap_caps.h"       /* heap_caps_get_free_size */
+#include "esp_timer.h"           /* esp_timer_get_time */
+#include "esp_log.h"
+
+#include "driver/gpio.h"
+
+static const char *TAG = "S3-CHECK";
+
+/* 板载 RGB 灯：v1.0 在 48，v1.1 在 38。按你的板子改一个。 */
+#define PIN_RGB_LED   48
+
+/* ---------- 1. 芯片身份 ---------- */
+static void print_chip_info(void)
+{
+    esp_chip_info_t info;
+    esp_chip_info(&info);       /* 填充芯片信息结构体 */
+
+    ESP_LOGI(TAG, "chip model      : %s",
+             info.model == CHIP_ESP32S3 ? "ESP32-S3" : "NOT S3 (!)");
+    ESP_LOGI(TAG, "chip revision   : v%u.%u",
+             (unsigned)(info.revision / 100), (unsigned)(info.revision % 100));
+    ESP_LOGI(TAG, "cpu cores       : %u", (unsigned)info.cores);
+    ESP_LOGI(TAG, "features        : WiFi=%s BLE=%s",
+             (info.features & CHIP_FEATURE_WIFI_BGN) ? "yes" : "no",
+             (info.features & CHIP_FEATURE_BLE) ? "yes" : "no");
+}
+
+/* ---------- 2. Flash 与 PSRAM ---------- */
+static void print_storage(void)
+{
+    uint32_t flash_size = 0;
+    /* 传 NULL 表示用默认 Flash 芯片，ESP-IDF 文档明确支持这种用法 */
+    esp_err_t err = esp_flash_get_size(NULL, &flash_size);
+    if (err == ESP_OK) {
+        ESP_LOGI(TAG, "flash size      : %" PRIu32 " MB",
+                 flash_size / (1024U * 1024U));
+    } else {
+        ESP_LOGE(TAG, "flash size read failed: %s", esp_err_to_name(err));
+    }
+
+#if CONFIG_SPIRAM
+    if (esp_psram_is_initialized()) {
+        ESP_LOGI(TAG, "psram           : %u MB (initialized)",
+                 (unsigned)(esp_psram_get_size() / (1024U * 1024U)));
+    } else {
+        ESP_LOGE(TAG, "psram           : NOT initialized");
+        ESP_LOGE(TAG, "  -> menuconfig 里打开 ESP PSRAM，并把 Mode 设成 Octal");
+    }
+#else
+    ESP_LOGW(TAG, "psram           : compiled out (CONFIG_SPIRAM 未开启)");
+#endif
+}
+
+/* ---------- 3. 内存现状 ---------- */
+static void print_memory(void)
+{
+    size_t internal_free  = heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+    size_t internal_total = heap_caps_get_total_size(MALLOC_CAP_INTERNAL);
+
+    ESP_LOGI(TAG, "internal heap   : %u / %u KB free",
+             (unsigned)(internal_free / 1024U),
+             (unsigned)(internal_total / 1024U));
+
+#if CONFIG_SPIRAM
+    size_t spiram_free = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    ESP_LOGI(TAG, "psram heap      : %u KB free",
+             (unsigned)(spiram_free / 1024U));
+#endif
+
+    /* 实测经验：512KB 片内 SRAM 上，空跑时内部堆通常只剩三百多 KB */
+    if (internal_free < 100U * 1024U) {
+        ESP_LOGW(TAG, "内部堆偏少，检查是否把大数组放进了片内");
+    }
+}
+
+/* ---------- 4. 双核是否真的在工作 ---------- */
+static void counter_task(void *arg)
+{
+    const char *name = (const char *)arg;
+    uint32_t n = 0;
+    while (1) {
+        n++;
+        if ((n % 2000000U) == 0U) {
+            ESP_LOGI(TAG, "task %s alive, count=%" PRIu32, name, n);
+        }
+        /* 必须让出 CPU，否则同优先级的空闲任务会被饿死并触发看门狗 */
+        vTaskDelay(pdMS_TO_TICKS(1));
+    }
+}
+
+/* ---------- 5. PSRAM 实际可用性测试 ---------- */
+static void test_psram_buffer(void)
+{
+#if CONFIG_SPIRAM
+    const size_t len = 1024U * 1024U;      /* 1 MB，片内绝对放不下 */
+    uint8_t *buf = heap_caps_malloc(len, MALLOC_CAP_SPIRAM);
+    if (buf == NULL) {
+        ESP_LOGE(TAG, "PSRAM 分配 1MB 失败");
+        return;
+    }
+
+    int64_t t0 = esp_timer_get_time();
+    memset(buf, 0xA5, len);
+    int64_t t1 = esp_timer_get_time();
+
+    /* 逐字节校验：PSRAM 里的数据必须完整 */
+    size_t bad = 0;
+    for (size_t i = 0; i < len; i++) {
+        if (buf[i] != 0xA5) {
+            bad++;
+        }
+    }
+    int64_t t2 = esp_timer_get_time();
+
+    ESP_LOGI(TAG, "psram 1MB memset : %" PRId64 " us", t1 - t0);
+    ESP_LOGI(TAG, "psram 1MB verify : %" PRId64 " us, bad bytes=%u",
+             t2 - t1, (unsigned)bad);
+
+    heap_caps_free(buf);
+#else
+    ESP_LOGW(TAG, "PSRAM 未编译进来，跳过 1MB 测试");
+#endif
+}
+
+void app_main(void)
+{
+    ESP_LOGI(TAG, "===== ESP32-S3 self check start =====");
+
+    print_chip_info();
+    print_storage();
+    print_memory();
+    test_psram_buffer();
+
+    /* 板载 RGB 灯闪三下，肉眼确认程序在跑 */
+    gpio_config_t io = {
+        .pin_bit_mask = 1ULL << PIN_RGB_LED,
+        .mode         = GPIO_MODE_OUTPUT,
+        .pull_up_en   = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type    = GPIO_INTR_DISABLE,
+    };
+    ESP_ERROR_CHECK(gpio_config(&io));
+
+    for (int i = 0; i < 6; i++) {
+        gpio_set_level(PIN_RGB_LED, i % 2);
+        vTaskDelay(pdMS_TO_TICKS(150));
+    }
+    ESP_LOGI(TAG, "灯没闪？你的 RGB 灯可能在 GPIO38，改 PIN_RGB_LED 再试");
+
+    /* 起两个任务，让两颗核都忙起来 */
+    xTaskCreatePinnedToCore(counter_task, "cnt0", 3072, (void *)"core0", 5, NULL, 0);
+    xTaskCreatePinnedToCore(counter_task, "cnt1", 3072, (void *)"core1", 5, NULL, 1);
+
+    ESP_LOGI(TAG, "===== self check done, entering loop =====");
+
+    /* app_main 返回后它的任务会被删除，所以主循环必须自己撑着 */
+    while (1) {
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+}
+```
+
+**预期串口输出**（数字每块板不同，格式如下）：
+
+```text
+I (312) S3-CHECK: ===== ESP32-S3 self check start =====
+I (312) S3-CHECK: chip model      : ESP32-S3
+I (312) S3-CHECK: chip revision   : v0.2
+I (322) S3-CHECK: cpu cores       : 2
+I (322) S3-CHECK: features        : WiFi=yes BLE=yes
+I (332) S3-CHECK: flash size      : 16 MB
+I (342) S3-CHECK: psram           : 8 MB (initialized)
+I (342) S3-CHECK: internal heap   : xxx / xxx KB free
+I (352) S3-CHECK: psram heap      : xxxx KB free
+I (382) S3-CHECK: psram 1MB memset : xxxxx us
+I (462) S3-CHECK: psram 1MB verify : xxxxx us, bad bytes=0
+I (1512) S3-CHECK: ===== self check done, entering loop =====
+I (3512) S3-CHECK: task core0 alive, count=2000000
+I (3512) S3-CHECK: task core1 alive, count=2000000
+```
+
+| 输出项 | 必须对上吗 | 说明 |
+| --- | --- | --- |
+| `chip model : ESP32-S3` | **必须** | 不是 S3 说明芯片不对 |
+| `cpu cores : 2` | **必须** | 只有 1 就是芯片不对 |
+| `flash size : 16 MB` | **必须**（N16） | 4 MB 说明买成了 N4 |
+| `psram : 8 MB` | **必须**（R8） | 打印 0 或 NOT initialized 就是没配 |
+| `bad bytes=0` | **必须** | 不是 0 说明 PSRAM 读取有错 |
+| `task core0 / core1 alive` | **必须** | 两个核都在跑 |
+| `internal heap` 的具体数字 | 不用 | 每块板、每个配置都不同 |
+
+:::warning[如果 bad bytes 不是 0]
+PSRAM 数据错，几乎一定是**模式配错**：Octal 模组选了 Quad 模式，或者手改了 SPIRAM speed 设得太高。改回默认再试。
+
+还有一种可能：板子的 PSRAM 实际是 4 MB 却被标成 8 MB（劣质兼容板偶有发生），这时 `esp_psram_get_size()` 会返回 4 MB 量级的数字。买到这种板子建议退。
+:::
+
+### 代码二：ESP-IDF ADC 采集 + LEDC 呼吸灯
+
+**这段代码专门演示 S3 的两个"和老教程不一样"**：ADC 必须走 `adc_oneshot` 新 API，LEDC 的分辨率上限只有 14 位。
+
+SDK：**ESP-IDF v5.x**，同样是替换 `main/main.c`。
+
+接线：
+
+| 器件 | 接哪 |
+| --- | --- |
+| 电位器（10 kΩ）中间脚 | **GPIO1**（ADC1 通道 0） |
+| 电位器两端 | 一端 3V3，一端 GND |
+| LED 长脚（串 220 Ω） | **GPIO4** |
+| LED 短脚 | GND |
+
+```c
+/*
+ * ESP32-S3：ADC1 单次采集 + LEDC 输出 PWM
+ * 适用：ESP-IDF v5.x，目标 esp32s3
+ */
+
+#include <stdio.h>
+#include <inttypes.h>
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+#include "esp_adc/adc_oneshot.h"
+#include "esp_adc/adc_cali.h"
+#include "esp_adc/adc_cali_scheme.h"
+#include "driver/ledc.h"
+#include "esp_log.h"
+
+static const char *TAG = "S3-ADC";
+
+#define ADC_CH        ADC_CHANNEL_0     /* GPIO1 就是 ADC1 通道 0 */
+#define ADC_UNIT_USED ADC_UNIT_1        /* 只用 ADC1：WiFi 开着也安全 */
+#define ADC_ATTEN_USED ADC_ATTEN_DB_12  /* 11dB，最佳区间 150~2450 mV */
+#define ADC_BITS      ADC_BITWIDTH_12   /* S3 最高 12 位 */
+
+#define PIN_LED       4
+#define LEDC_RES      LEDC_TIMER_14_BIT /* S3 上限就是 14 位，不是老 ESP32 的 20 位 */
+
+static adc_oneshot_unit_handle_t s_adc;
+static adc_cali_handle_t         s_cali;
+
+static void adc_init(void)
+{
+    adc_oneshot_unit_init_cfg_t unit_cfg = {
+        .unit_id  = ADC_UNIT_USED,
+        .clk_src  = ADC_RTC_CLK_SRC_DEFAULT,
+        .ulp_mode = ADC_ULP_MODE_DISABLE,
+    };
+    ESP_ERROR_CHECK(adc_oneshot_new_unit(&unit_cfg, &s_adc));
+
+    adc_oneshot_chan_cfg_t chan_cfg = {
+        .atten    = ADC_ATTEN_USED,
+        .bitwidth = ADC_BITS,
+    };
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc, ADC_CH, &chan_cfg));
+
+#if ADC_CALI_SCHEME_CURVE_FITTING_SUPPORTED
+    adc_cali_curve_fitting_config_t cali_cfg = {
+        .unit_id  = ADC_UNIT_USED,
+        .chan     = ADC_CH,
+        .atten    = ADC_ATTEN_USED,
+        .bitwidth = ADC_BITS,
+    };
+    esp_err_t err = adc_cali_create_scheme_curve_fitting(&cali_cfg, &s_cali);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "校准不可用(%s)，只能打印原始值", esp_err_to_name(err));
+        s_cali = NULL;
+    }
+#else
+    s_cali = NULL;
+#endif
+}
+
+static void ledc_init(void)
+{
+    ledc_timer_config_t timer = {
+        .speed_mode      = LEDC_LOW_SPEED_MODE,   /* S3 只有低速模式 */
+        .duty_resolution = LEDC_RES,
+        .timer_num       = LEDC_TIMER_0,
+        .freq_hz         = 5000,                  /* 5 kHz，肉眼看不到闪烁 */
+        .clk_cfg         = LEDC_AUTO_CLK,
+    };
+    ESP_ERROR_CHECK(ledc_timer_config(&timer));
+
+    ledc_channel_config_t ch = {
+        .gpio_num   = PIN_LED,
+        .speed_mode = LEDC_LOW_SPEED_MODE,
+        .channel    = LEDC_CHANNEL_0,
+        .timer_sel  = LEDC_TIMER_0,
+        .duty       = 0,
+        .hpoint     = 0,
+    };
+    ESP_ERROR_CHECK(ledc_channel_config(&ch));
+}
+
+void app_main(void)
+{
+    adc_init();
+    ledc_init();
+
+    ESP_LOGI(TAG, "ADC1_CH0 = GPIO1, LEDC 分辨率 = 14 位（S3 硬件上限）");
+
+    while (1) {
+        int raw = 0;
+        ESP_ERROR_CHECK(adc_oneshot_read(s_adc, ADC_CH, &raw));
+
+        int mv = 0;
+        if (s_cali != NULL) {
+            ESP_ERROR_CHECK(adc_cali_raw_to_voltage(s_cali, raw, &mv));
+        } else {
+            mv = raw * 3100 / 4095;      /* 无校准时的粗略换算 */
+        }
+
+        /* 把 0~4095 映射到 14 位占空比 0~16383 */
+        uint32_t duty = (uint32_t)raw * ((1U << 14) - 1U) / 4095U;
+        ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, duty);
+        ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0);
+
+        ESP_LOGI(TAG, "raw=%4d  voltage=%4d mV  duty=%5" PRIu32, raw, mv, duty);
+
+        vTaskDelay(pdMS_TO_TICKS(200));
+    }
+}
+```
+
+**预期输出**（转动电位器时数字跟着变）：
+
+```text
+I (286) S3-ADC: ADC1_CH0 = GPIO1, LEDC 分辨率 = 14 位（S3 硬件上限）
+I (486) S3-ADC: raw=2048  voltage=1650 mV  duty= 8191
+I (686) S3-ADC: raw=4095  voltage=3100 mV  duty=16383
+I (886) S3-ADC: raw=   8  voltage=   6 mV  duty=   32
+```
+
+| 现象 | 原因与处理 |
+| --- | --- |
+| 编译或运行时报 LEDC 相关错误 | 用了 `LEDC_TIMER_16_BIT`。**S3 硬件上限 14 位**，枚举里有 16 但配不上，`ESP_ERROR_CHECK` 会直接 abort |
+| ADC 读数一直是 0 | 电位器没接好，或者接到了 GPIO11～20（ADC2）同时开了 WiFi |
+| 读数跳得厉害 | ADC 噪声，正常。加 0.1 µF 电容到地，或做多次平均 |
+| `voltage` 比万用表低一截 | 满量程附近线性度差，S3 的推荐区间是 150～2450 mV |
+| LED 亮但没有渐变 | 忘了 `ledc_update_duty`，duty 改了也没生效 |
+
+:::warning[14 位这个限制值得单独强调]
+老款 ESP32 的 LEDC 支持到 **20 位**，所以网上大量"ESP32 PWM 20 位"的教程是给老芯片写的。**S3 降到 14 位**，我核对过两个芯片的 `soc_caps.h`：
+
+```c
+/* esp32 */    #define SOC_LEDC_TIMER_BIT_WIDTH  (20)
+/* esp32s3 */  #define SOC_LEDC_TIMER_BIT_WIDTH  (14)
+```
+
+14 位够不够用？**对 LED 调光、舵机、电机调速都远远够用**。14 位 = 16384 级，比人眼能分辨的亮度台阶多得多。真正受影响的是需要极高占空比精度的场合（比如某些精密电源），那时该换芯片而不是硬刚。
+:::
+
+### 代码三：Arduino 完整示例（WiFi 开启下读 ADC1）
+
+这段把三件事合起来：**打印芯片与内存信息 → 用板载 RGB 灯做状态指示 → 在 WiFi 开启的同时读 ADC1**。正好覆盖新手最常问的三个问题。
+
+框架：**arduino-esp32 3.x**（本机实测 3.3.8）。开发板选 **ESP32S3 Dev Module**，PSRAM 选 **OPI PSRAM**。
+
+接线：电位器中间脚 → **GPIO1**，两端接 3V3 和 GND。板载 RGB 灯不用接线。
+
+```cpp
+/*
+ * ESP32-S3 Arduino 综合示例
+ * 框架：arduino-esp32 3.x
+ * 开发板：ESP32S3 Dev Module / PSRAM: OPI PSRAM
+ * 接线：电位器 -> GPIO1；板载 RGB 灯用 neopixelWrite（48 或 38，看版本）
+ */
+
+#include <WiFi.h>
+
+// 板载 RGB 灯：v1.0 = 48，v1.1 = 38。点不亮就换另一个。
+#define PIN_RGB        48
+
+// ADC 只用 ADC1（GPIO1~10），WiFi 开着也安全
+#define PIN_POT        1
+
+// 普通 LED 做 PWM
+#define PIN_LED        4
+
+const char *WIFI_SSID = "你的WiFi名";
+const char *WIFI_PASS = "你的WiFi密码";
+
+static void rgbProbe(uint8_t pin)
+{
+    // 依次试红、绿、蓝，确认这个脚对不对
+    neopixelWrite(pin, 32, 0, 0);
+    delay(200);
+    neopixelWrite(pin, 0, 32, 0);
+    delay(200);
+    neopixelWrite(pin, 0, 0, 32);
+    delay(200);
+    neopixelWrite(pin, 0, 0, 0);
+}
+
+void setup()
+{
+    Serial.begin(115200);
+    delay(300);           // 等 USB 串口枚举完成，否则前几行日志会丢
+
+    Serial.println();
+    Serial.println("===== ESP32-S3 Arduino check =====");
+
+    // ---- 1. 芯片与内存 ----
+    Serial.printf("Chip model   : %s\n", ESP.getChipModel());
+    Serial.printf("Chip cores   : %u\n", ESP.getChipCores());
+    Serial.printf("Chip rev     : %u\n", ESP.getChipRevision());
+    Serial.printf("CPU freq     : %u MHz\n", ESP.getCpuFreqMHz());
+    Serial.printf("Flash size   : %u bytes\n", ESP.getFlashChipSize());
+    Serial.printf("Heap total   : %u bytes\n", ESP.getHeapSize());
+    Serial.printf("Heap free    : %u bytes\n", ESP.getFreeHeap());
+    Serial.printf("PSRAM size   : %u bytes\n", ESP.getPsramSize());
+    Serial.printf("PSRAM free   : %u bytes\n", ESP.getFreePsram());
+    Serial.printf("IDF version  : %s\n", ESP.getSdkVersion());
+
+    if (ESP.getPsramSize() == 0) {
+        Serial.println("!! PSRAM = 0：Tools -> PSRAM 必须选 OPI PSRAM");
+    }
+
+    // ---- 2. ADC 与 PWM ----
+    analogReadResolution(12);        // S3 固定 12 位
+    ledcAttach(PIN_LED, 5000, 14);   // core 3.x 新 API：引脚 / 频率 / 分辨率
+    pinMode(PIN_LED, OUTPUT);
+    Serial.println("ADC1 GPIO1 ready, LEDC 14-bit ready");
+
+    // ---- 3. 板载灯自检 ----
+    Serial.println("RGB probe start (watch the board)");
+    rgbProbe(PIN_RGB);
+
+    // ---- 4. WiFi（用 ADC1 所以这个组合是安全的）----
+    WiFi.mode(WIFI_STA);
+    WiFi.begin(WIFI_SSID, WIFI_PASS);
+    Serial.printf("WiFi connecting to %s", WIFI_SSID);
+
+    uint32_t t0 = millis();
+    while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) {
+        Serial.print(".");
+        delay(500);
+    }
+    Serial.println();
+
+    if (WiFi.status() == WL_CONNECTED) {
+        Serial.printf("WiFi OK, IP = %s, RSSI = %d dBm\n",
+                      WiFi.localIP().toString().c_str(), WiFi.RSSI());
+        neopixelWrite(PIN_RGB, 0, 24, 0);        // 绿灯：连上了
+    } else {
+        Serial.println("WiFi FAILED (ssid/password? 只支持 2.4GHz)");
+        neopixelWrite(PIN_RGB, 24, 0, 0);        // 红灯：没连上
+    }
+
+    Serial.println("===== setup done =====");
+}
+
+void loop()
+{
+    static uint32_t last = 0;
+    if (millis() - last < 1000) {
+        delay(10);
+        return;
+    }
+    last = millis();
+
+    int raw = analogRead(PIN_POT);
+    float volt = raw * 3.3f / 4095.0f;
+
+    // 用读数控制亮度（14 位的范围是 0~16383）
+    uint32_t duty = (uint32_t)raw * 16383UL / 4095UL;
+    ledcWrite(PIN_LED, duty);
+
+    Serial.printf("raw=%4d  volt=%.3f V  duty=%5u  heap=%6u  wifi=%d\n",
+                  raw, volt, (unsigned)duty,
+                  (unsigned)ESP.getFreeHeap(), (int)WiFi.status());
+}
+```
+
+**预期串口输出**：
+
+```text
+===== ESP32-S3 Arduino check =====
+Chip model   : ESP32-S3
+Chip cores   : 2
+Chip rev     : 2
+CPU freq     : 240 MHz
+Flash size   : 16777216 bytes
+Heap total   : 3xxxxx bytes
+Heap free    : 3xxxxx bytes
+PSRAM size   : 8388608 bytes
+PSRAM free   : 838xxxx bytes
+IDF version  : v5.5.x
+ADC1 GPIO1 ready, LEDC 14-bit ready
+RGB probe start (watch the board)
+WiFi connecting to 你的WiFi名....
+WiFi OK, IP = 192.168.1.123, RSSI = -52 dBm
+===== setup done =====
+raw=2048  volt=1.650 V  duty= 8191  heap=28xxxx  wifi=3
+raw=2051  volt=1.653 V  duty= 8203  heap=28xxxx  wifi=3
+```
+
+:::warning[这些数字里哪些必须对上，哪些不用]
+| 项 | 必须对上吗 | 说明 |
+| --- | --- | --- |
+| `Chip model : ESP32-S3` | **必须** | 不是 S3 就说明板子买错了 |
+| `Chip cores : 2` | **必须** | 只有 1 就是芯片不对 |
+| `CPU freq : 240 MHz` | **必须** | 低于 240 说明被降频了 |
+| `PSRAM size : 8388608` | **必须**（N16R8） | 0 就是没选 OPI PSRAM |
+| `Heap free` 的具体数值 | 不用 | 每块板、每个库都不同 |
+| `RSSI` | 不用 | 取决于你离路由器多远 |
+| `wifi=3` | 不用记 | 3 是 `WL_CONNECTED` 的枚举值 |
+:::
+
+## 九、外设能力与常用模块搭配
+
+### 它的强项（别人没有或者不如它）
+
+| 外设 | 具体能力 | 典型用途 |
+| --- | --- | --- |
+| **LCD 接口** | I80（16 位并口）+ RGB（16 位） | 刷 ST7789 / ILI9341 屏，硬件搬运不占 CPU |
+| **摄像头接口** | 8 位并行 + 时钟同步，走 DMA | OV2640 / OV3660，做图传、AI 识别 |
+| **向量指令** | LX7 的 SIMD 指令 | 音频降噪、关键词唤醒、轻量神经网络 |
+| **PSRAM 8 MB** | 通过 SPI 扩展，能映射进地址空间 | 存整帧图像、音频环形缓冲、LVGL 缓冲池 |
+| **原生 USB OTG** | USB 2.0 Full-Speed，可做设备也可做主机 | USB 键盘鼠标、USB 声卡、U 盘 |
+| **MCPWM** | 2 组，硬件死区、硬件捕获 | 直流电机、无刷电机、舵机阵列 |
+| **PCNT** | 4 单元 × 2 通道，硬件计数 | 编码器，高速转动不丢脉冲 |
+| **RMT** | 8 通道，每通道 48 字内存 | WS2812 灯带、红外收发、DHT 单总线 |
+| **触摸** | 14 路电容触摸 | 无机械按键面板、防水按钮 |
+
+### 它的短板（必须有心理准备）
+
+| 短板 | 具体表现 | 怎么办 |
+| --- | --- | --- |
+| **没有 DAC** | `dacWrite()` 不存在，GPIO25/26 也不存在 | PWM + RC 低通滤波凑、或外挂 MCP4725 / PCM5102 |
+| **没有经典蓝牙** | 连不了蓝牙音箱，A2DP 用不了 | 要音频就用 BLE 或换经典 ESP32 |
+| **没有以太网 MAC** | 插不了网线 | 加 W5500 / LAN8720（后者 S3 也难搞，建议 W5500） |
+| **ADC2 与 WiFi 冲突** | 开 WiFi 时 GPIO11～20 读不了模拟量 | 只用 ADC1 |
+| **ADC 精度一般** | 12 位但有效位数低，噪声大 | 用校准 API，或外挂 ADS1115 |
+| **LEDC 只有 14 位** | 比老 ESP32 的 20 位低 | 一般够用，极端场合换方案 |
+| **GPIO26～37 被 Flash/PSRAM 占用** | 45 个里有一截是内部专用，排针上只能用到 30 个左右 | 规划时先扣掉 |
+
+### 常用模块搭配表
+
+| 模块 | 接口 | 接 S3 的哪几个脚 | 要注意什么 |
+| --- | --- | --- | --- |
+| **SSD1306 OLED** | I2C | SDA→8, SCL→9 | 地址常见 0x3C 或 0x3D |
+| **ST7789 彩屏** | SPI | SCK→12, MOSI→11, DC→13, CS→10, RST→14, BL→21 | 大缓冲要放 PSRAM |
+| **OV2640 摄像头** | 并口 | 占用十几个脚 | 必须 8 MB PSRAM 才有意义 |
+| **DHT11 / DHT22** | 单总线 | 任意脚，例如 4 | 需要 4.7 kΩ 上拉到 3V3 |
+| **SD 卡** | SPI | SCK→12, MISO→13, MOSI→11, CS→5 | 和屏幕共用 SPI 要分开 CS |
+| **WS2812 灯带** | 单线 | 任意脚，例如 4 | 5 V 供电，**必须共地** |
+| **I2S 麦克风（INMP441）** | I2S | BCK/WS/DATA 任选 | 走 I2S0 |
+| **I2S 功放（MAX98357A）** | I2S | BCK/WS/DIN 任选 | 走 I2S1 |
+| **舵机** | PWM | 信号任意脚 | **独立 5 V 供电**，见 [舵机控制](../../servo) |
+| **直流电机** | PWM + 方向 | 见 [电机驱动](../../motor-driver) | 必须用驱动板，不能直连 |
+
+:::tip[接线前先做引脚预算：45 是芯片的，不是板子的]
+**芯片有 45 个 GPIO，但 DevKitC-1 的排针只引出了 36 个。** 差的那 9 个是 GPIO26～34，被模组内部的总线占用了，板子上根本找不到。
+
+排针上的 36 个再往下扣：
+
+| 扣除项 | 个数 | 原因 |
+| --- | --- | --- |
+| **GPIO35 / 36 / 37** | 3 | Octal Flash 的 D6/D7/DQS，**接了会崩** |
+| **GPIO19 / 20** | 2 | 原生 USB 的 D-/D+，用了 USB 就不能用 |
+| **GPIO43 / 44** | 2 | UART0 日志口，占了就没法调试 |
+| **GPIO0 / 45 / 46** | 3 | strapping，复位瞬间被采样，尽量别接 |
+
+**真正能放心用的只有 26 个左右。** 一个摄像头就用掉十几个，再接屏幕和 SD 卡就紧张了。**动手前先在纸上画一遍引脚分配**，别接一半发现没脚了。站内 [引脚速查](../../../reference/pinout) 有完整的排针对照表。
+:::
+
+## 十、电气特性与功耗
+
+### 电压域与逻辑电平
+
+| 项目 | 值 | 说明 |
+| --- | --- | --- |
+| 主供电（VDD3P3） | **3.3 V** | 具体允许范围以数据手册第 5.2 节"推荐工作条件"为准 |
+| 绝对最大额定值 | **以数据手册第 5.1 节为准** | 超了会永久损坏，不要试 |
+| GPIO 逻辑高电平 | 约 3.3 V | 输出高电平接近 VDD |
+| GPIO 逻辑低电平 | 约 0 V | |
+| GPIO 输入高门限 | 约 0.75 × VDD | 所以 5 V 器件输出能可靠驱动 3.3 V 输入 |
+| **GPIO 是否耐 5 V** | **不耐！** | 直接接 5 V 会损坏，必须电平转换或分压 |
+| 单脚最大输出电流 | **以数据手册第 5.4 节"DC 特性"为准** | 别用它直接驱动继电器、电机 |
+| 所有脚输出电流总和 | **以数据手册第 5.4 节为准** | 这是新手最容易忽略的一条 |
+
+:::danger[5 V 传感器直接接 ESP32-S3 = 烧板子]
+很多 Arduino 时代的模块（特别是老款超声波 HC-SR04、老款继电器模块）输出 **5 V 电平**。ESP32-S3 的 GPIO **不耐 5 V**。
+
+三种正确接法：
+
+| 方法 | 成本 | 适用 |
+| --- | --- | --- |
+| **电阻分压**（1 kΩ + 2 kΩ） | 几分钱 | 低速信号，最简单 |
+| **电平转换芯片**（TXS0108E、74LVC245） | 几块钱 | 多路、高速 |
+| **选 3.3 V 版本的模块** | 稍贵 | 最省心 |
+
+**HC-SR04 的 ECHO 脚输出 5 V。** 直接接会慢慢把 GPIO 的输入保护二极管打坏，症状是"用了两周突然这个脚就不灵了"。**接线时一定要看模块的 VCC 是 3.3 V 还是 5 V。**
+:::
+
+### 电流消耗
+
+**这一节我必须诚实：具体的电流数值我没有条件实测，也不打算从网上抄二手数字。**
+
+| 状态 | 量级 | 说明 |
+| --- | --- | --- |
+| 正常运行（WiFi 关） | 几十 mA 量级 | 具体值随主频、外设开关变化 |
+| WiFi 发射瞬间 | **数百 mA 峰值** | 这是电源设计的**关键约束** |
+| Light Sleep | 百 µA 量级 | 内存全保留，能被 GPIO / 定时器唤醒 |
+| Deep Sleep | **个位数到十几 µA 量级** | 只剩 RTC 域，唤醒后要从头初始化 |
+
+:::warning[准确的电流数字请查数据手册第 5.6 节]
+乐鑫的 ESP32-S3 数据手册有一整节 **"5.6 Current Consumption"**（当前版本约在 5.6.1 "Current Consumption in Active Mode" 和 5.6.2 "Current Consumption in Other Modes"），里面有分模块、分频点的详细表格，还标了测试条件（电压、温度、时钟配置）。
+
+**本站不给具体 µA 数字，是因为这些数字强依赖于**：主频多少、开了哪些外设、PSRAM 开没开、Flash 型号、温度。抄一个数字过来只会让你测出来对不上然后怀疑自己。
+
+站内 [功耗管理](../../../course/l6-system/power) 里有量级参考和完整的测量方法，那里的 Deep Sleep 量级是给 ESP32 系列的通用值。
+:::
+
+### 电源设计的三条硬规矩
+
+| 规矩 | 原因 | 违反的后果 |
+| --- | --- | --- |
+| **LDO 至少给 500 mA，最好 1 A** | WiFi 发射瞬间的峰值电流远高于平均值 | 电压塌陷 → brownout 复位 |
+| **3.3 V 输入端必须有 10 µF 以上电容** | 峰值电流靠电容就近供给 | 同上 |
+| **模组电源脚旁边放 0.1 µF** | 高频去耦 | 偶发死机、WiFi 掉线 |
+
+:::danger[Brownout 是 S3 最常见的"玄学故障"]
+串口出现 `Brownout detector was triggered` 然后重启，只有一个意思：**供电电压瞬间跌到了阈值以下**。
+
+排查顺序（从最常见到最罕见）：
+
+| 顺序 | 检查什么 | 怎么改 |
+| --- | --- | --- |
+| 1 | 是不是接了舵机 / 电机 / 继电器到 3V3 或 5V | 拆掉，换独立电源 |
+| 2 | USB 线是不是又细又长 | 换一根短的、粗的 |
+| 3 | USB 口是不是插在键盘的扩展坞上 | 直插电脑主板口 |
+| 4 | 板载 LDO 是不是山寨的 | 换一块板子对比 |
+| 5 | 是不是自己画的板，LDO 选小了 | 换 ≥ 1 A 的 LDO |
+
+**九成的 brownout 是前两条。** 别去改代码里的 brownout 阈值——那只是把报警关掉，问题还在。
+:::
+
+### 热设计
+
+S3 满载（双核跑满 + WiFi 发射 + PSRAM 高速访问）时芯片会明显发热，**这是正常的**。手摸屏蔽罩觉得烫不代表坏了。
+
+| 情况 | 要不要处理 |
+| --- | --- |
+| 屏蔽罩温热（40～50 °C 手感） | 不用管 |
+| 烫手但仍能摸（60～70 °C） | 正常，注意别放在密闭盒子里 |
+| 烫到不能碰（80 °C 以上） | 检查是不是短路、或者 GPIO 驱动了过载 |
+| 密闭外壳内长期高温 | 加散热片，或降低主频 |
+
+:::info[降频省电的写法]
+不需要 240 MHz 时可以降频，功耗和发热都会降：
+
+```c
+#include "esp_pm_config.h"
+#include "esp_pm.h"
+
+esp_pm_config_t pm = {
+    .max_freq_mhz = 160,
+    .min_freq_mhz = 80,
+    .light_sleep_enable = false,
+};
+ESP_ERROR_CHECK(esp_pm_configure(&pm));
+```
+
+注意：用了 esp_pm 之后，很多驱动的行为会变（比如 LEDC 时钟源被切换）。**不是必须省电就别开。**
+:::
+
+## 十一、常见坑
+
+这张表里的每一条都是"真机上会遇到、而且会浪费你半天"的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 插上 USB 后串口**完全没输出**，连 ROM 日志都没有 | 插的是原生 USB 口而不是 UART 口；或 GPIO45 被外设拉高 | 换另一个口；拔掉 GPIO45 上的所有东西 |
+| 2 | 编译报错说 `dacWrite` 未定义 | S3 **没有 DAC**，那是经典 ESP32 的 API | 删掉，改用 PWM + 滤波或外挂 DAC |
+| 3 | `ledc_timer_config` 返回 `ESP_ERR_INVALID_ARG`，程序 abort | 分辨率设了 16 位或更高，**S3 上限 14 位** | 改成 `LEDC_TIMER_14_BIT` 或更低 |
+| 4 | `ESP.getPsramSize()` 返回 0 | Arduino 的 PSRAM 下拉框没选 OPI PSRAM；IDF 的 menuconfig 没开 | 见第七节的两处配置 |
+| 5 | 摄像头 / LVGL 初始化失败，提示分配内存失败 | 大缓冲落在片内 512 KB 里了 | Arduino 用 `ps_malloc()`；IDF 用 `heap_caps_malloc(n, MALLOC_CAP_SPIRAM)` |
+| 6 | WiFi 连上后 ADC 读数变成 0 或乱跳 | 用了 **ADC2（GPIO11～20）**，射频抢占 | 改用 ADC1（GPIO1～10） |
+| 7 | 板子反复重启，串口刷 `Brownout detector was triggered` | 供电不足（舵机、电机、劣质 USB 线） | 独立电源，换线，见第十节 |
+| 8 | 接了外设后板子**根本不启动**，无任何日志 | 外设在 GPIO45 / GPIO46 / GPIO0 上，复位瞬间电平被拉错 | 挪到别的脚 |
+| 9 | 程序跑起来后偶发崩溃，日志指向奇怪地址 | 驱动了 **GPIO35/36/37**（Octal Flash 的 D6/D7/DQS），打乱 Flash 总线 | 立刻换脚，必要时 `esptool.py erase_flash` |
+| 10 | 深睡眠后再也唤不醒 | 唤醒源接在 GPIO22 以上，不在 RTC 域 | 换到 GPIO0～21，或改 Light Sleep |
+| 11 | Arduino 编译报 `ledcSetup` 未定义 | 用了 core 2.x 的老 API | 换 `ledcAttach(pin, freq, res)` + `ledcWrite(pin, duty)` |
+| 12 | 板载 RGB 灯怎么都不亮 | 板子版本不同，灯在 GPIO48 还是 GPIO38 | 两个脚都试，或看背面丝印 |
+| 13 | 烧录时报 `Failed to connect to ESP32-S3: No serial data received` | 没进下载模式 | 按住 BOOT 再按 RST，见第六节 |
+| 14 | 5 V 传感器接上后一段时间某个脚失灵 | GPIO **不耐 5 V**，输入保护二极管被打坏 | 加电阻分压或电平转换芯片 |
+| 15 | WiFi 能连但很慢、经常断 | 天线被金属外壳挡住 / 电池贴在模组天线上 | 天线区域清空，别铺铜 |
+| 16 | 双核程序只有一颗核在跑 | `xTaskCreate` 不指定核，FreeRTOS 自己决定 | 用 `xTaskCreatePinnedToCore(..., core_id)` 显式指定 |
+| 17 | `analogRead()` 在 GPIO 上一直返回 4095 | 引脚悬空（浮空输入读到最大值附近） | 接一个确定的电平或加下拉电阻 |
+
+### 三个值得单独展开的坑
+
+:::danger[坑 1：PSRAM 模式选错，看起来像"内存不够"]
+现象：明明买的是 N16R8，`ESP.getPsramSize()` 返回 0，摄像头一初始化就失败。
+
+原因只有两个：
+1. **Arduino**：Tools 菜单里 PSRAM 是 Disabled（默认就是）
+2. **ESP-IDF**：menuconfig 里没开，或者模式选了 Quad 而不是 Octal
+
+**这不是"我的板子有问题"，是配置没做。** 做完配置后重新完整编译（不要增量编译，有时旧的 sdkconfig 会残留）。
+:::
+
+:::danger[坑 2：GPIO33～37 碰不得，但很少有人告诉你为什么]
+现象：接了一个 LED 到 GPIO35，看起来能用，但程序偶尔崩，或者烧录后板子起不来。
+
+原因：GPIO35/36/37 是 **Octal 模式下 Flash/PSRAM 总线的 D6 / D7 / DQS 三根线**。你一驱动它，就等于往正在跑数据的总线上强行灌电平，**破坏的是正在执行的代码本身**。
+
+最坏的后果不是当次崩溃，而是**写坏了 Flash 里的内容**，之后每次上电都崩。这时候要用：
+
+```bash
+esptool.py --chip esp32s3 --port COM5 erase_flash
+```
+
+把整片 Flash 擦掉重来。**与其事后救，不如接线前就把 33～37 划掉。**
+:::
+
+:::warning[坑 3：双核不是自动的]
+很多人以为"双核 240 MHz"意味着自己的单线程代码自动快一倍。**不会。**
+
+默认情况下，`app_main` 跑在 Core 0 上，你的所有代码都是单线程的。要用上第二颗核，必须显式创建任务并指定核：
+
+```c
+/* 把计算任务钉到 Core 1，避开 WiFi 协议栈所在的 Core 0 */
+xTaskCreatePinnedToCore(my_task, "worker", 4096, NULL, 5, NULL, 1);
+/*                                                                 ^ 这个 1 就是 Core 1 */
+```
+
+而且并不是所有任务都该分核：两个任务频繁共享数据时，加锁的开销可能吃掉并行收益。**只有当一段计算确实很重、且能和另一段解耦时，双核才有意义。** FreeRTOS 的细节见 [20 FreeRTOS 任务](../../esp-basics/20-freertos-task)。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。**做到哪条卡住，问题就在那条。**
+
+### A. 硬件与连接
+
+- [ ] **插上 USB，板上电源灯亮**
+  成功标志：至少有一个 LED 常亮
+- [ ] **设备管理器里出现串口**
+  成功标志：看到 `USB-SERIAL CH340 (COMx)` 或类似的设备
+- [ ] **`esptool.py --chip esp32s3 --port COM5 flash_id` 成功**
+  成功标志：输出里有 `Chip is ESP32-S3`、Flash 容量、MAC 地址
+- [ ] **能看到 ROM 日志**
+  成功标志：串口里出现 `ESP-ROM:esp32s3-...` 开头的行
+
+### B. 芯片身份
+
+- [ ] **确认芯片型号**
+  成功标志：烧代码一后打印 `chip model : ESP32-S3`
+- [ ] **确认双核**
+  成功标志：打印 `cpu cores : 2`
+- [ ] **确认主频**
+  成功标志：Arduino 打印 `CPU freq : 240 MHz`
+
+### C. 存储
+
+- [ ] **Flash 大小对**
+  成功标志：打印 `flash size : 16 MB`（N16R8）或 4 MB（N4）
+- [ ] **PSRAM 被识别**
+  成功标志：打印 `psram : 8 MB (initialized)` 或 Arduino 的 `PSRAM size : 8388608`
+- [ ] **PSRAM 数据完整**
+  成功标志：代码一里 `bad bytes=0`
+- [ ] **能在 PSRAM 里分配 1 MB**
+  成功标志：`psram 1MB memset` 那行有正常耗时输出，没有 `分配失败`
+
+### D. 外设
+
+- [ ] **板载 RGB 灯能控**
+  成功标志：代码一跑完后灯闪烁，或 Arduino 的 `rgbProbe` 能看到红绿蓝
+- [ ] **LEDC 14 位能配**
+  成功标志：代码二不 abort，串口打印出 `LEDC 分辨率 = 14 位`
+- [ ] **ADC1 能读**
+  成功标志：转动电位器时 `raw` 在 0～4095 之间连续变化
+- [ ] **双核都在跑**
+  成功标志：串口里同时出现 `task core0 alive` 和 `task core1 alive`
+
+### E. 无线
+
+- [ ] **WiFi 能连**
+  成功标志：拿到 IP，Arduino 打印 `WiFi OK, IP = ...`
+- [ ] **WiFi 开启时 ADC1 仍可用**
+  成功标志：连上 WiFi 后 `raw` 仍随电位器变化（这验证了你用的是 ADC1 不是 ADC2）
+
+### F. 排错能力
+
+- [ ] **知道自己板子的 RGB 灯在哪个脚**
+- [ ] **知道 GPIO33～37 不能碰**
+- [ ] **知道 ADC2 在 WiFi 下不可用**
+- [ ] **知道烧不进去时怎么手动进下载模式**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：硬件、USB 线、驱动、插错口。先解决这个，别往下走
+- 卡在 **B**：板子卖错了，或者芯片是假的
+- 卡在 **C**：99% 是 PSRAM 配置（Arduino 的下拉框 / IDF 的 menuconfig）
+- 卡在 **D**：查引脚表，确认没接到禁区
+- 卡在 **E**：WiFi 名密码、2.4 GHz、路由器限制
+
+完整的排查树见 [27 疑难排查](../../esp-basics/27-troubleshoot)。
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| **刚拿到板子，想快点跑通** | [快速上手](../../../quickstart/)（米思齐积木，12 页） |
+| **想系统地学，从原理开始** | [完整教程 L0～L7](../../../course/)（43 页） |
+| **要看某个模块怎么接** | [硬件模块专栏](../../) |
+| **查引脚能不能用** | [引脚速查](../../../reference/pinout) |
+| **查 Arduino 和 IDF 的 API 对照** | [API 对照表](../../../reference/api-map) |
+| **不知道买哪块板** | [02 型号怎么选](../../esp-basics/02-choose-board) |
+| **想知道 S3 和其他型号的差异** | [跨型号移植指南](../../../reference/porting) |
+
+### 具体到 S3 的关键章节
+
+| 主题 | 页面 |
+| --- | --- |
+| 第一次点灯 | [06 第一个程序](../../esp-basics/06-first-blink) |
+| 串口输出 | [07 串口](../../esp-basics/07-serial) |
+| GPIO 矩阵与中断 | [L4 GPIO](../../../course/l4-peripherals/gpio) |
+| ADC 的真实精度 | [35 ADC 深度](../../esp-basics/35-adc-esp) |
+| PWM / LEDC | [08 PWM](../../esp-basics/08-pwm) |
+| 摄像头 | [摄像头专题](../../camera-esp32) |
+| 音频 | [I2S 音频](../../audio-i2s) |
+| USB 设备开发 | [L6 USB](../../../course/l6-system/usb) |
+| 低功耗与睡眠 | [31 低功耗](../../esp-basics/31-lowpower) |
+| 内存模型 | [29 内存](../../esp-basics/29-memory) |
+| 分区与 OTA | [25 OTA](../../esp-basics/25-ota) |
+| 掉坑排查 | [27 疑难排查](../../esp-basics/27-troubleshoot) |
+
+### 一句话总结
+
+**ESP32-S3 = 双核 240 MHz + 45 个 GPIO + 8 MB PSRAM + 原生 USB + WiFi/BLE。**
+
+买它不会错，但**记住三个数字再动手**：GPIO 只有 0～21 和 26～48（没有 22～25）、PSRAM 必须配 Octal 模式、LEDC 只到 14 位。
+
+其余的，它都能干。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 外设数量、GPIO 掩码、ADC 通道映射、LEDC 位宽、PSRAM 引脚 | 本机 ESP-IDF v5.5.6 源码 `components/soc/esp32s3/include/soc/*.h` |
+| 电流消耗、绝对最大额定值、推荐工作条件、DC 特性 | ESP32-S3 数据手册第 5 章（5.1 / 5.2 / 5.4 / 5.6 节），**本页不给具体数字** |
+| ADC 推荐测量区间、衰减档位对应量程 | ESP-IDF `components/hal/esp32s3/include/hal/adc_ll.h` |
+| Arduino API 名称与签名 | arduino-esp32 **3.3.8** 的 `cores/esp32/Esp.h`、`esp32-hal-ledc.h`、`esp32-hal-adc.h` |
+| 型号定位与选型口径 | 站内 [02 型号怎么选](../../esp-basics/02-choose-board)、[跨型号移植指南](../../../reference/porting) |
+| 价格区间 | 站内口径 25～40 元，非官方报价，仅作量级参考 |

@@ -27,7 +27,55 @@ const sidebars: SidebarsConfig = {
       ],
     },
   ],
-  hardwareSidebar: ['hardware/index'],
+  hardwareSidebar: [
+    'hardware/index',
+    {
+      type: 'category',
+      label: '开发板图鉴（一块板子一页）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/boards/index'},
+      items: [
+        {
+          type: 'category',
+          label: 'ESP 系列',
+          collapsed: true,
+          link: {type: 'doc', id: 'hardware/boards/esp/index'},
+          items: [
+            'hardware/boards/esp/esp32-s3',
+            // 待补：esp32-classic / esp32-c3 / esp32-c6 / esp32-s2 / esp32-cam
+          ],
+        },
+        {
+          type: 'category',
+          label: 'STM 系列',
+          collapsed: true,
+          link: {type: 'doc', id: 'hardware/boards/stm/index'},
+          items: [
+            'hardware/boards/stm/f103',
+            // 待补：f4 / g4 / l4 / h7
+          ],
+        },
+        {
+          type: 'category',
+          label: '其他 MCU',
+          collapsed: true,
+          link: {type: 'doc', id: 'hardware/boards/mcu/index'},
+          items: [
+            // 待补：stc8051 / atmega328p / rp2040 / domestic / nrf52 / msp430
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Linux 开发板',
+          collapsed: true,
+          link: {type: 'doc', id: 'hardware/boards/linux/index'},
+          items: [
+            // 待补：raspberry-pi / rk3568 / allwinner
+          ],
+        },
+      ],
+    },
+  ],
 
   // ============================================================
   // 软件编程 · 三条主线各自独立

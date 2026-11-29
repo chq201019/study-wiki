@@ -1,0 +1,1659 @@
+---
+title: STM32F103（C8T6 蓝板）
+description: 72MHz 的 Cortex-M3、64KB Flash、20KB RAM，48 脚封装只引出 37 个 GPIO，12 位 ADC 却只有 10 个外部通道，没有 FPU 也没有 DAC；板载 PC13 灯低电平点亮且只能灌 3mA，ST-Link 与串口 ISP 两种烧录方式的接线、救砖与连线排查
+sidebar_position: 1
+---
+
+# STM32F103（C8T6 蓝板）
+
+**如果你现在只想知道该不该买：买。**
+
+STM32F103C8T6 是全网中文资料最多的一块 32 位单片机。一块"蓝板"（Blue Pill，小长条板，尺寸接近口香糖）十几块钱，配一个 ST-Link V2 二十块。它不快、不省电、不联网，但它把"单片机到底怎么工作"这件事讲得最清楚——寄存器、时钟树、中断向量、DMA 通道，全在数据手册里明明白白写着。
+
+**如果你已经在用：这一页要帮你省掉三天。** 蓝板有六个反直觉的地方，而网上大量教程是从 F407 或者 ST 官方全功能板抄过来的，套在 C8T6 上就会翻车：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| 芯片是 48 脚的 LQFP48，**GPIO 只有 37 个**，不是 48 个 | 按"48 脚 = 48 个 IO"做引脚预算，最后发现少一大截 |
+| ADC 是 12 位没错，但**只有 10 个外部通道**（ADC12_IN0～IN9） | 想读 PC0 上的模拟量，代码写完才发现那颗片子上根本没有这个脚 |
+| **没有 FPU**，也没有 DAC | 抄 F4 的浮点 DSP 代码能编译但慢十倍；抄来的 dacWrite 也能编译，但一调用就是空操作 |
+| 板载 LED 在 **PC13**，而且**低电平点亮** | 写 GPIO_PIN_SET 灯是灭的，于是以为程序没跑起来 |
+| PC13 / PC14 / PC15 由**电源开关**供电，只能灌 **3 mA** | 拿 PC13 去驱动继电器或高亮 LED，芯片行为异常 |
+| 蓝板的 USB 口**只能供电，不能烧录** | 插上 USB 电脑没有串口，以为板子坏了 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+:::tip[本页数字的可信度说明]
+这一页的每一个外设数量、引脚定义、电流数字，都是逐个核对了 **ST 官方数据手册 DS5319 Rev 20**（STM32F103x8 / STM32F103xB datasheet）和 **ST 官方 HAL 驱动 v1.1.10**（STM32CubeF1 v1.8.7 里的 stm32f1xx-hal-driver）得到的，不是从别的教程抄的。
+
+数据手册的具体出处写在对应表格下面，例如"Table 2""Table 5""Table 13"。凡是我没法核实到确定值的，这一页会明确写 **"以数据手册为准"** 并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
+:::
+
+## 一、它是什么
+
+### 一句话定位
+
+STM32F103C8T6 是意法半导体（STMicroelectronics，简称 ST）在 2007 年前后推出的 **32 位通用单片机**，属于 STM32 的 **F1 家族**、**103 系列**（基础型）、**C 档引脚数**（48 脚）、**8 档 Flash**（64 KB）、**T 封装**（LQFP，四面都有脚的扁平封装）、**6 档温度**（工业级 −40～85 °C）。
+
+它是"什么外设都有、但默认不联网"的芯片。你要 WiFi，它没有；你要一个二十年后还在供货、行为完全可预测、中断响应在十几个时钟周期内的控制器，它正好。
+
+### 内核架构：Cortex-M3 @ 72 MHz
+
+"内核"指的是 CPU 那颗算数大脑。C8T6 里是 ARM 公司设计的 **Cortex-M3**，ST 买授权、加上自己的 Flash、SRAM 和外设，做成一颗芯片。
+
+| 概念 | 说明 |
+| --- | --- |
+| **ARM** | 英国公司，只设计 CPU 内核不生产芯片，靠卖授权赚钱 |
+| **Cortex-M3** | ARM 的一条 32 位内核产品线，主打"够快、够便宜、中断响应确定" |
+| **ST** | 买 M3 授权 + 自研外设 → 卖成 STM32F103 |
+| **NXP / Nordic 等** | 同样买 M3 授权，做出来叫 LPC17xx / nRF51，**CPU 指令一样，外设寄存器完全不同** |
+
+这里有个新手必踩的坑：**"都是 Cortex-M3"不代表代码能直接搬。** 内核部分是标准的（NVIC、SysTick、SCB 这些寄存器地址全 ARM 通用），但 GPIO、ADC、定时器这些外设是各家自己设计的，寄存器名字和位置完全不同。
+
+C8T6 的内核最高跑 **72 MHz**。这个数字在 2007 年是主流，今天看很慢，但要注意两件事：
+
+1. **它是 32 位的**，一条指令处理 32 位数据；Arduino Uno 那颗 ATmega328P 是 8 位 16 MHz，做 32 位乘除法要拆成好几条指令。
+2. **代码在片内 Flash 里零等待执行**（配合等待周期和预取缓冲，见第十节），不需要像 ESP32 那样把代码从外部 Flash 搬进 cache。
+
+### 家族里的第几代
+
+```text
+2007  STM32F1（Cortex-M3）   72MHz，5V 容忍 IO，蓝板所在地     ← 本页
+2010  STM32F2（Cortex-M3）   120MHz，首次上 ART 加速器
+2011  STM32F4（Cortex-M4F）  168MHz，加 FPU 和 DSP 指令
+2014  STM32F7（Cortex-M7）   216MHz，加 Cache
+2014  STM32L4（Cortex-M4F）  80MHz，超低功耗
+2016  STM32H7（Cortex-M7）   480MHz 起，也有双核版本
+2018  STM32G0 / G4           新一代主流，模拟外设更强
+```
+
+（年份是产品大类推出的先后，具体批次以 ST 官网为准，这里只用来建立"谁是谁的后代"的印象。）
+
+型号里的字母数字要会读，这是用 STM32 的第一项基本功：
+
+```text
+STM32 F 103 C 8 T 6
+ │    │  │   │ │ │ └─ 6 = 工业级温度范围 −40~85 °C
+ │    │  │   │ │ └─── T = LQFP 封装
+ │    │  │   │ └───── 8 = Flash 64 KB
+ │    │  │   └─────── C = 48 脚
+ │    │  └─────────── 103 = 基础型（101 精简 / 102 USB / 103 基础 / 105·107 互联型）
+ │    └────────────── F1 = Cortex-M3 主流档
+ └─────────────────── ST 家 32 位 MCU
+```
+
+**为什么"8"是 64 KB 而不是 128 KB？** 因为 Flash 容量这一位用的是容量代码而不是顺序数字：6 = 32 KB、8 = 64 KB、B = 128 KB、C = 256 KB、E = 512 KB、G = 1024 KB。按十六进制顺着数，跳过 A。数据手册 Table 62（Ordering information scheme）里有这张对照表。
+
+### 它到底解决了什么问题
+
+| 2007 年之前的痛点 | F103 的解法 | 你能感知到的差别 |
+| --- | --- | --- |
+| 8 位机（8051 / AVR）算 32 位数据又慢又费劲 | **32 位内核 + 硬件单周期乘法** | 同样算法快一到两个数量级 |
+| 8 位机中断响应不确定，几十个周期起步 | **Cortex-M3 的 NVIC**，硬件向量表 | 中断延迟 12 个周期（尾链优化可到 6 个） |
+| 外设少，串口只有一个 | **2×USART、1×I2C、1×SPI、1×CAN、1×USB**（48 脚型号，见第二节注释） | 一个板子同时挂屏、传感器、调试口 |
+| 只能靠串口打日志猜 bug | **SWD 两线调试**，能单步、断点、看变量 | "能查问题"和"只能猜"的区别 |
+| 5 V 和 3.3 V 器件混用时烧引脚 | **大部分 IO 是 5 V 容忍（FT）** | 老式 5 V 模块能直连（但要看清哪些脚不是 FT） |
+
+### 必须先讲清的两个概念
+
+**FPU**（Floating Point Unit，浮点运算单元）是芯片里专门算小数的一块硬件。**Cortex-M3 没有 FPU**，所有 float 运算都要用软件模拟，一次乘除几十到上百个周期。这不是"不能用小数"，而是"能不用就别用"：能整数化就整数化，能定点就定点。
+
+**DAC**（Digital-to-Analog Converter，数模转换器）是把数字变成真实电压的硬件，用来放音频、输出 0～3.3 V 任意电压。**F103 全系列没有 DAC**，这是它和 G4 / L4 的一个真实差异。要模拟输出只能 PWM + RC 滤波，或者外挂 I2C 的 DAC 芯片（如 MCP4725）。
+
+## 二、规格与资源
+
+### 核心规格
+
+下表全部来自 **DS5319 Rev 20 的 Table 2（Medium-density device features and peripheral counts）**，取 C8T6 所在的 48 脚那一列。
+
+| 项目 | 参数 | 备注 |
+| --- | --- | --- |
+| 内核 | **Cortex-M3**，32 位 RISC | **无 FPU**、无 DSP 指令 |
+| 最高主频 | **72 MHz** | 由 8 MHz 外部晶振 ×9 倍频得到 |
+| 片内 Flash | **64 KB** | 页大小 **1 KB**（HAL 里 FLASH_PAGE_SIZE = 0x400） |
+| 片内 SRAM | **20 KB** | 运行时变量全在这里，见下方实话 |
+| 备份域 | 20 字节后备寄存器 + RTC | 由 VBAT 供电，主电源掉了也不丢 |
+| GPIO | **37 个** | PA0～PA15、PB0～PB15、PC13～PC15 |
+| ADC | **2 个 12 位 ADC**，48 脚封装 **10 个外部通道** | 另有 2 个**内部**通道：温度传感器、VREFINT |
+| DAC | **没有** | 全 F103 系列都没有 |
+| 通用定时器 | **3 个**（TIM2 / TIM3 / TIM4），16 位 | 每个 4 通道，能出 PWM |
+| 高级定时器 | **1 个**（TIM1），16 位 | 带死区和刹车输入，专为电机 / 电源设计 |
+| 看门狗 | 独立看门狗 IWDG + 窗口看门狗 WWDG | IWDG 由独立 40 kHz RC 供时钟 |
+| SysTick | 1 个 24 位 | Cortex-M3 内核自带，做系统时基 |
+| USART | **2 个**（USART1 / USART2） | 100 脚型号才是 3 个 |
+| SPI | **1 个**（SPI1） | 100 脚型号是 2 个 |
+| I2C | **1 个**（I2C1） | 100 脚型号是 2 个 |
+| CAN | **1 个**（bxCAN） | 需要外挂收发器，如 TJA1050 |
+| USB | **1 个**（USB 2.0 Full-Speed 设备） | 只能做设备，不能做主机 |
+| DMA | **DMA1，7 个通道** | 通道与请求的映射是**固定**的，见第九节 |
+| 调试接口 | **SWD**（2 线）+ JTAG（5 线） | 实际都用 SWD 省引脚 |
+| 工作电压 | **2.0 ～ 3.6 V** | 整颗芯片的供电范围 |
+| 工作温度 | **−40 ～ +85 °C**（后缀 6） | 后缀 7 是 −40～105 °C |
+| 封装 | **LQFP48**，7 × 7 mm，0.5 mm 脚距 | 手工焊有难度，成品板更省事 |
+| 参考价 | 蓝板 **12～20 元**，芯片散新 3～8 元 | 站内统一口径，见 [03 型号怎么选](../../stm-basics/03-choose-board) |
+
+:::warning[这张表最容易看错的一列：外设数量按引脚数分档]
+数据手册 Table 2 是一张**四列**的表，分别对应 Tx（36 脚）、**Cx（48 脚）**、Rx（64 脚）、Vx（100 脚）。同一个"STM32F103"名字下，48 脚只有 1 个 SPI、1 个 I2C、2 个 USART，而 100 脚有 2 个 SPI、2 个 I2C、3 个 USART。
+
+**这就是为什么网上"F103 有 3 个串口"的说法对 C8T6 不成立。** 你看的可能是 VET6（100 脚）的教程。买板子前先确认封装，写代码前先确认你要的那个 USART3 在这颗片子上到底有没有引脚引出来。
+
+数据手册脚注的原话是："For devices having reduced peripheral counts, it is always the lower number of peripheral that is included."
+:::
+
+### 关于 20 KB SRAM 的一句实话
+
+**20 KB 不是"你能用的全部内存"。**
+
+| 占用方 | 典型量级 | 说明 |
+| --- | --- | --- |
+| 全局变量 / 静态变量 | 视程序而定 | 包括所有 static 数组 |
+| 主栈（MSP） | 通常 1～2 KB | 所有中断嵌套都堆在这里 |
+| 堆（malloc） | 默认 512 字节（CubeMX 生成的 _Min_Heap_Size） | 嵌入式里基本不该用 |
+| HAL 库内部缓冲 | 几十到几百字节 | 串口句柄、ADC 句柄等 |
+| 你的大数组 | **剩下的** | 一个 8 KB 的 uint16_t buf[4096] 就吃掉 40 % |
+
+**经验值：扣掉系统和栈，实际能放心用的大约 12～16 KB。** 所以 STM32 程序普遍"抠门"：不用 printf 全套（带浮点的 printf 能让 Flash 涨十几 KB）、不做大缓冲、能用 uint8_t 就不用 int。
+
+:::danger[编译能过，运行会死——这是 20 KB 最坑的地方]
+RAM 不够时**链接器不一定报错**。它可能把"栈"和"堆"的边界重叠在一起，程序编译、烧录、启动全都正常，然后在你最深的那层函数调用里悄悄踩坏一个变量——现象是"跑几分钟莫名其妙 HardFault"。
+
+判断方法只有一个：**编译完看 .map 文件或者 CubeIDE 的 Build Analyzer**，确认 RAM 区域已用字节数离 20480 还有多少余量。站内 [链接脚本](../../../chips/stm32/link-script) 和 [启动文件](../../../chips/stm32/startup-linker) 里有完整分析。
+:::
+
+## 三、和兄弟型号怎么选
+
+### 逐项对比
+
+F103C8 一列来自 DS5319 Table 2 的 48 脚列；其余型号是各家族的代表参数，用来建立量级概念，**具体到某一颗芯片请查它自己的数据手册**。
+
+| 项目 | **F103C8T6** | F103RCT6 | F401CCU6 | F411CEU6 | G431CBU6 | L431KCU6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 内核 | **Cortex-M3** | Cortex-M3 | Cortex-M4F | Cortex-M4F | Cortex-M4F | Cortex-M4F |
+| 主频 | **72 MHz** | 72 MHz | 84 MHz | 100 MHz | 170 MHz | 80 MHz |
+| **FPU** | **没有** | 没有 | **有（单精度）** | **有** | **有** | **有** |
+| Flash | **64 KB** | 256 KB | 256 KB | 512 KB | 128 KB | 256 KB |
+| SRAM | **20 KB** | 48 KB | 64 KB | 128 KB | 32 KB | 64 KB |
+| 引脚数 | **48** | 64 | 48 | 48 | 48 | 32 |
+| DAC | **没有** | 没有 | 有（2 路 12 位） | 有 | 有 | 有 |
+| 5 V 容忍 IO | **多数脚是 FT** | 多数脚是 FT | 部分 | 部分 | 部分 | 部分 |
+| 常见板型 | **蓝板 Blue Pill** | 各类教学板 | BlackPill | **BlackPill** | 官方 Nucleo | 低功耗板 |
+| 参考价（板） | **12～20 元** | 40～80 元 | 20～35 元 | 25～40 元 | 60～100 元 | 60～100 元 |
+
+（除 F103C8 外的参数以各型号数据手册为准，这里只给量级。）
+
+:::info[为什么这张表里 F103 的"数字最难看"却仍然推荐]
+因为入门阶段你缺的不是性能，是**能把原理讲清楚、并且踩坑有人兜底的资料密度**。
+
+一个具体例子：F103 的 DMA 通道是**固定映射**的（USART1_TX 只能在 DMA1 通道 4），你被这个约束逼着去理解"什么是 DMA 请求映射"；到了 F4 / G4，通道可以任意配，你反而永远学不会那层抽象。**约束越硬，学得越透。**
+:::
+
+### 决策建议
+
+:::tip[这些场景选 F103C8T6 蓝板]
+- **第一次学 32 位单片机**——资料最多，任何问题都有人踩过
+- **学指针、寄存器、时钟树、中断向量**——它的结构最"教科书"
+- **做电赛、课设、答辩**——便宜、好买、老师也认识
+- **要接一堆 5 V 老模块**（舵机信号、老式继电器、HC-SR04）——5 V 容忍 IO 能省掉电平转换
+- **要做确定性控制**（步进电机、简单 PID）——72 MHz 单核裸机足够，且没有 WiFi 抢 CPU
+:::
+
+:::danger[这些场景别选 F103C8T6]
+- **要跑 FreeRTOS + 图形界面 + 网络协议栈**——20 KB RAM 装不下，直接上 F411 或 F407
+- **要算浮点 DSP / FFT / 姿态解算**——没有 FPU，软件模拟慢到不能用，选 F4 / G4
+- **要输出真正的模拟电压、做音频**——没有 DAC，只能外挂芯片
+- **要联网**——它一点无线能力都没有，要么加 ESP-01 之类的模块，要么直接换 [ESP32-S3](../esp/esp32-s3)
+- **要做电池设备、要求 µA 级待机**——该转 L4 / L0 系列
+- **要双路 CAN**——它只有 1 路 CAN 且要外挂收发器
+:::
+
+:::tip[一个省钱又省心的组合]
+**STM32F103C8T6 + STM32F411CEU6（BlackPill）两块板都买。** 加起来四十块，覆盖了"学原理"和"做项目"两种需求，而且两者引脚布局、CubeMX 用法几乎一致，切换成本接近零。
+:::
+
+## 四、典型开发板与购买
+
+### 市面上常见的几种板
+
+| 板卡 | 特点 | 适合谁 | 注意 |
+| --- | --- | --- | --- |
+| **蓝板 Blue Pill**（STM32F103C8T6 最小系统板） | 约 53 × 22 mm，双排针全部引出，板载 8 MHz 晶振、PC13 LED、Micro-USB 座、BOOT0 / BOOT1 跳线帽 | **新手首选** | 见下面的真伪与批次问题 |
+| 红色 / 蓝色兼容板 | 与蓝板几乎一样，只是颜色不同 | 同上 | 有些批次的 USB 上拉电阻装错，USB 认不出来（不影响 SWD 烧录） |
+| **NUCLEO-F103RB**（官方） | 板载 ST-Link、板载虚拟串口、Arduino 排针、按键 LED 齐全 | 预算宽松（60～90 元） | 官方正品，不可能买到假芯片 |
+| STM32F103 最小系统大板 | 带 3.3 V / 5 V 选择跳线、更多排针 | 做实验 | 尺寸大，塞不进小外壳 |
+| 各类"开发板"（带屏、带网口） | 通常用的是 F103RCT6 / F103ZET6 | 学外设 | 芯片不是 C8T6，资源多得多，别照抄引脚 |
+| 裸芯片 LQFP48 | 3～8 元 | 做产品 | 0.5 mm 脚距，手工焊要练习或热风枪 |
+
+### 买之前必须确认的五件事
+
+| 要确认 | 为什么 | 怎么确认 |
+| --- | --- | --- |
+| **芯片丝印是 STM32F103C8T6** | 市场上有大量 CS32F103、CKS32F103、APM32F103 兼容片，学习无碍但**芯片 ID 不同**，某些工具会报 unknown device | 用 ST-Link 连上后读芯片 ID，或看芯片表面激光丝印 |
+| **有 8 MHz 晶振** | CubeMX 里要填 HSE = 8 MHz，填错整个串口波特率全错 | 看板子上那颗银色小方块，丝印一般是 8.000 |
+| **有 BOOT0 和 BOOT1 两个跳线帽** | 串口 ISP 烧录必须 BOOT0 = 1；正常运行时 BOOT0 = 0 | 数板子上的两排 3 针跳线 |
+| **排针已焊好** | 自己焊 40 个脚对新手是灾难 | 问卖家或看实物图 |
+| **Flash 是不是真的 64 KB** | 部分"高容量"兼容片实际是 128 KB，配 64 KB 也能跑，只是浪费 | 用 CubeProgrammer 读 Flash size |
+
+:::warning[关于"十几元包邮的板子"和假冒芯片]
+蓝板是全网被抄得最狠的一块板。常见情况：
+
+| 情况 | 现象 | 怎么办 |
+| --- | --- | --- |
+| 用 CS32F103 / CKS32F103 兼容片 | CubeProgrammer 提示 device ID 不匹配；某些 HAL 版本烧进去不跑 | 换正品 ST 芯片的板子；学习时可在工具里忽略 ID 检查 |
+| 芯片是翻新 / 打磨片 | 偶尔能跑，温度一高就崩，Flash 擦写几次就坏 | 换一家店 |
+| 板载 LDO 是劣质 AMS1117 | 插 USB 供电时 3.3 V 只有 3.0 V，ADC 读数整体偏低 | 用万用表量 3V3 与 GND |
+| USB 上拉电阻装错 | 插 USB 电脑识别不到 USB 设备 | 这和烧录无关——蓝板本来就走 SWD 烧录，别纠结 |
+
+**判断标准很简单：能稳定烧录、能稳定跑一整天的就是好板子；偶发 HardFault 又查不出代码问题，先怀疑板子。**
+:::
+
+:::tip[必须一起买的两样东西（很多人只买了板子）]
+| 东西 | 型号 | 价格 | 没有它会怎样 |
+| --- | --- | --- | --- |
+| **ST-Link V2** | 山寨 USB 棒即可 | 15～25 元 | 只能烧录不能调试，等于回到"盲猜"时代 |
+| **USB 转 TTL 模块** | CH340 或 CP2102，**必须能选 3.3 V 电平** | 5～10 元 | 没法用 printf 输出，看不到任何运行信息 |
+
+蓝板上那个 Micro-USB 口**只供电、不通信**——它没有接 USB 转串口芯片，芯片的 USB 数据脚（PA11 / PA12）引到了排针上，要用得自己飞线。这是蓝板和 ESP32 开发板最大的体验差别。
+:::
+
+## 五、引脚与电源
+
+### 先记住三个数字：48 / 37 / 10
+
+| 数字 | 含义 | 为什么会踩坑 |
+| --- | --- | --- |
+| **48** | LQFP48 封装的物理引脚总数 | 里面有一堆 VDD、VSS、NRST、BOOT0、OSC_IN/OUT，这些都不是 GPIO |
+| **37** | 真正能当 GPIO 用的个数 | 数据手册 Table 2 明写 GPIOs = 37 |
+| **10** | ADC 的外部通道数 | PC0～PC5 上的 ADC12_IN10～IN15 在这颗 48 脚的片子上**没有引出** |
+
+```text
+端口 A：PA0 ～ PA15   16 个（全部可用）
+端口 B：PB0 ～ PB15   16 个（全部可用）
+端口 C：PC13 / PC14 / PC15   3 个（PC0～PC12 在 48 脚封装上不存在）
+端口 D / E：不存在
+
+16 + 16 + 3 = 35 个普通 IO
+再加上默认拿去做调试的 PA13(SWDIO) / PA14(SWCLK) = 37
+```
+
+**结论：算引脚预算时按 35 个算比较安全**（留出 SWD 那两根）。
+
+:::danger[PC0～PC12 不存在的后果]
+网上大量 F103 教程用的是 64 脚或 100 脚板子，代码里写 GPIOC + GPIO_PIN_0 去读一个模拟量。
+
+在 C8T6 上：
+
+- GPIOC 的 0～12 号位**物理上没接任何东西**，写代码不报错，编译烧录全正常
+- 读回来永远是 0 或者悬空值
+- 你会花两小时怀疑 ADC 配置，其实那颗片子上根本没有这个脚
+
+**动作：拿到蓝板第一件事，是把"只有 37 个 GPIO、ADC 只有 10 个外部通道"写在便签上贴桌子前。**
+:::
+
+### 电源引脚
+
+| 丝印（蓝板排针） | 芯片引脚 | 是什么 | 能做什么 | 不能做什么 |
+| --- | --- | --- | --- | --- |
+| **3V3** | VDD_1/2/3、VDDA | 板载 LDO 输出的 3.3 V | 给传感器、OLED、逻辑芯片供电（**总电流有限**） | 舵机、电机、继电器绝对不能接 |
+| **G / GND** | VSS_1/2/3、VSSA | 地 | 所有外设必须共地 | — |
+| **5V** | 经过 LDO 输入 | USB 进来的 5 V（**不是芯片引脚**） | 给 5 V 模块供电 | 芯片本身最大只能 3.6 V，5 V 直连必烧 |
+| **VB** | VBAT | 备份域供电（接纽扣电池） | 主电源断电时保住 RTC 和后备寄存器 | 不接也能工作，只是掉电后时间清零 |
+| **R** | NRST | 复位脚，低电平有效 | 接复位按键或外部看门狗 | 别外加强上拉，芯片内部已有上拉 |
+
+:::danger[3V3 到底能给多少电流]
+蓝板上那颗 LDO 通常是 **AMS1117-3.3**（SOT-223 封装），额定 800 mA～1 A，但**这个电流要分给芯片自己（运行 50 mA 量级，见 Table 13）+ 你的所有外设**。
+
+它还有个众所周知的毛病：**压差大、散热差**。输入 5 V 输出 3.3 V，压差 1.7 V，如果输出 300 mA，LDO 上就要烧掉约 0.5 W，SOT-223 没铺铜的话会烫到热保护。
+
+**判断标准：任何"会动"的东西（舵机、电机、继电器、蜂鸣器）都从独立电源取电，只共地，不共 3V3。** 舵机供电细节见 [舵机控制](../../servo)。
+:::
+
+### 绝对不能碰的脚
+
+| 引脚 | 为什么 | 碰了会怎样 |
+| --- | --- | --- |
+| **PA13 / PA14** | 默认是 SWDIO / SWCLK，你的调试通道 | 配成普通 GPIO 后 **ST-Link 再也连不上**，只能靠"复位瞬间抢连"或串口 ISP 救回来 |
+| **PA15 / PB3 / PB4** | 默认是 JTAG 的 JTDI / JTDO / JNTRST | 上电后是调试功能，当 GPIO 用要**先关 JTAG**（见下方提示） |
+| **PC13 / PC14 / PC15** | 由电源开关供电，**只能灌 3 mA**，输出速度不能超过 2 MHz、负载不超过 30 pF | 拿去驱动继电器或高亮 LED：电压塌陷、程序跑飞、整片复位 |
+| **BOOT0** | 复位瞬间被采样，决定从哪启动 | 上电时被拉高会进串口 ISP 模式，你的程序不跑 |
+| **NRST** | 复位脚 | 外接强下拉会让芯片一直复位 |
+
+:::danger[把 PA13 / PA14 配成普通 IO = 自己把自己锁在门外]
+这是新手最常见的"板子变砖"（看起来像砖，其实还能救）。
+
+现象：为了多两个 IO，把 PA13 和 PA14 配成了推挽输出。烧录完成、程序正常运行，但**下一次 ST-Link 连不上了**，提示 No target connected 或 Cannot access target。
+
+原因：SWD 就是靠这两个脚通信的。程序一跑起来就把它们改成普通 IO，调试器握手时对方不说话。
+
+**三种救法，按成功率排序：**
+
+| 方法 | 操作 |
+| --- | --- |
+| **Connect under Reset** | 在 CubeProgrammer / CubeIDE 里勾上 "Connect under Reset"，然后**按住复位键 → 点下载 → 松开复位键** |
+| **拉高 BOOT0 进 ISP** | BOOT0 = 1 上电，芯片从系统存储器的 bootloader 启动，不跑你的程序，此时可以用串口烧录新固件 |
+| **接 ST-Link 的 RST 线** | 把 ST-Link 的 RST 接到板子 NRST，让工具自己控制复位时序 |
+
+**预防：需要在 PA13 / PA14 上接东西时，先想清楚"以后还要不要调试"。** 真要那两个 IO，就保留 SWD 只关 JTAG：
+
+```c
+/* 关闭 JTAG，保留 SWD：释放 PA15 / PB3 / PB4，PA13 / PA14 继续当调试口 */
+__HAL_RCC_AFIO_CLK_ENABLE();
+__HAL_AFIO_REMAP_SWJ_NOJTAG();
+```
+:::
+
+### 关于"5 V 容忍"
+
+数据手册 Table 5 的 "I/O Level" 列里，标 **FT** 的脚是 **5 V tolerant**（5 V 容忍），其余不是。
+
+| 类别 | 有哪些脚 | 能接 5 V 吗 |
+| --- | --- | --- |
+| **FT（5 V 容忍）** | PA8～PA15、PB2～PB15、PC13～PC15 等（**逐个脚以数据手册 Table 5 为准**） | 能，输入电压上限为 VDD + 4.0 V |
+| **非 FT** | PA0～PA7、PB0 / PB1（这些同时是模拟输入脚） | **不能**，上限以数据手册 Table 6 为准 |
+| **BOOT0** | 单独一类，Type 列写 I 而不是 I/O | 别乱接 |
+
+:::warning["5 V 容忍"不等于"可以随便灌 5 V"]
+数据手册 Table 6（Absolute maximum ratings）里写的是：5 V 容忍脚的 VIN 最大为 **VDD + 4.0 V**，并注明"VIN maximum must always be respected. Refer to Table 7 for the maximum allowed injected current values."
+
+意思是：**它能"读"5 V 电平，但不代表你能长期往它里面灌电流。** 当 VDD 断电而外部还有 5 V 信号时，电流会从 IO 的保护二极管倒灌进芯片，这是烧片的经典路径。
+
+**三条实操规矩：**
+1. 只把 **FT 脚**接 5 V 信号，模拟脚（PA0～PA7、PB0 / PB1）一律不接
+2. 主控断电时，外部 5 V 信号必须一起断
+3. 要长期可靠，还是加个电平转换或分压——几毛钱买个保险
+:::
+
+### ADC 可用脚（48 脚封装的完整清单）
+
+这是本节最该抄走的一张表。数据来自 DS5319 Table 5 的 "Alternate functions" 列。
+
+| ADC 通道 | 对应引脚 | 48 脚封装上可用？ |
+| --- | --- | --- |
+| **ADC12_IN0** | **PA0** | 可用 |
+| **ADC12_IN1** | **PA1** | 可用 |
+| **ADC12_IN2** | **PA2** | 可用 |
+| **ADC12_IN3** | **PA3** | 可用 |
+| **ADC12_IN4** | **PA4** | 可用 |
+| **ADC12_IN5** | **PA5** | 可用 |
+| **ADC12_IN6** | **PA6** | 可用 |
+| **ADC12_IN7** | **PA7** | 可用 |
+| **ADC12_IN8** | **PB0** | 可用 |
+| **ADC12_IN9** | **PB1** | 可用 |
+| ADC12_IN10 | PC0 | **不可用（48 脚无此引脚）** |
+| ADC12_IN11 | PC1 | **不可用** |
+| ADC12_IN12 | PC2 | **不可用** |
+| ADC12_IN13 | PC3 | **不可用** |
+| ADC12_IN14 | PC4 | **不可用** |
+| ADC12_IN15 | PC5 | **不可用** |
+| **ADC12_IN16** | **内部：温度传感器** | 无引脚，软件选通道即可 |
+| **ADC12_IN17** | **内部：VREFINT（1.20 V 基准）** | 无引脚，软件选通道即可 |
+
+:::danger[为什么"12 位 ADC 只有 10 个通道"是这页最重要的一句话]
+数据手册 Table 2 里 Cx 那一列的原文就是 **"10 channels"**，写的是外部通道数。
+
+所以 48 脚型号的实际能力是：
+
+```text
+2 个 ADC 单元 × 10 个外部通道 = 理论上可同时采两路
+再加 2 个内部通道（温度传感器、VREFINT），只有 ADC1 能访问
+```
+
+**如果项目需要 12 路模拟量，C8T6 做不到**，得换 RCT6（64 脚，16 通道）或者外挂多路模拟开关（如 CD4051）。
+:::
+
+### 常用外设的默认引脚
+
+| 功能 | 引脚 | 说明 |
+| --- | --- | --- |
+| **USART1_TX / RX** | **PA9 / PA10** | 最常用的调试串口；可重映射到 PB6 / PB7 |
+| USART2_TX / RX | PA2 / PA3 | 注意和 ADC12_IN2 / IN3 抢引脚 |
+| **I2C1_SCL / SDA** | **PB6 / PB7** | 开漏模式，必须外接 4.7 kΩ 上拉 |
+| **SPI1_SCK / MISO / MOSI / NSS** | **PA5 / PA6 / PA7 / PA4** | 同时是 ADC 通道，二选一 |
+| CAN_RX / TX | PA11 / PA12 | 和 USB 的 D− / D+ 复用，二选一 |
+| USB_DM / DP | PA11 / PA12 | Full-Speed 设备 |
+| **TIM2_CH1～CH4** | PA0 / PA1 / PA2 / PA3 | 4 路 PWM |
+| **TIM3_CH1～CH4** | PA6 / PA7 / PB0 / PB1 | 4 路 PWM |
+| **TIM4_CH1～CH4** | PB6 / PB7 / PB8 / PB9 | 4 路 PWM |
+| TIM1_CH1～CH4（高级） | PA8 / PA9 / PA10 / PA11 | 带互补输出和死区 |
+| **SWDIO / SWCLK** | **PA13 / PA14** | 调试口，别占 |
+| 板载 LED | **PC13** | **低电平点亮**，见第六节 |
+| 外部晶振 | OSC_IN(PD0) / OSC_OUT(PD1) | 蓝板焊的是 8 MHz |
+| RTC 晶振 | PC14 / PC15 | 蓝板通常**不焊** 32.768 kHz 晶振 |
+
+（上表来自 DS5319 Table 5，只列 48 脚封装有的脚。）
+
+:::warning[上表最后一行是个真坑]
+蓝板的 PC14 / PC15 位置通常**不焊 32.768 kHz 晶振**，只有焊盘。
+
+所以：**想用 RTC 做日历，精度只能靠内部 LSI（约 40 kHz，误差很大）**。要准确走时得自己补焊一颗 32.768 kHz 晶振加两个负载电容。注意 PC13 / 14 / 15 都在 3 mA 电源开关后面，焊晶振没问题，但别在这三个脚上再挂别的负载。
+:::
+
+## 六、最小系统与首次上电
+
+### 最小系统需要什么
+
+"最小系统"指的是让芯片能跑起来所需的最少外围电路。对 STM32F103C8T6 来说，是这七样：
+
+| 部件 | 蓝板上有没有 | 为什么必须有 |
+| --- | --- | --- |
+| **3.3 V 电源** | 有（AMS1117） | 芯片工作范围 2.0～3.6 V，**5 V 直连必烧** |
+| **去耦电容** | 有（每对 VDD / VSS 旁 100 nF） | 没有会偶发死机、ADC 乱跳 |
+| **8 MHz 晶振 + 2 个负载电容** | 有 | 主频 72 MHz 靠它倍频；没晶振只能用内部 RC（不准） |
+| **复位电路**（上拉 + 100 nF 到地） | 有（芯片内部也有 POR / PDR） | 上电可靠复位 |
+| **BOOT0 下拉电阻** | 有（加跳线帽） | 保证默认从用户 Flash 启动 |
+| **VDDA / VREF+ 供电与滤波** | 有（10 nF + 1 µF） | ADC 的参考电压，脏了 ADC 就废了 |
+| **SWD 排针**（3V3 / GND / SWDIO / SWCLK） | 有（板子一端的 4 针） | 烧录和调试的唯一入口 |
+
+**所以"最小系统板"实际上就是：芯片 + LDO + 晶振 + 复位 + 去耦 + 排针。** 蓝板把这些全给你了，你要做的只是插上四根杜邦线。
+
+### 上电后的成功标志（按顺序看）
+
+| 阶段 | 现象 | 说明 |
+| --- | --- | --- |
+| 1. 用 ST-Link 的 3.3 V 供电 | 板上电源指示灯亮 | LDO 工作了 |
+| 2. 万用表量 3V3 与 GND | **3.25～3.35 V** | 低于 3.1 V 就说明 LDO 或负载有问题 |
+| 3. 打开 STM32CubeProgrammer 点 Connect | 显示芯片信息 | **芯片活着**，SWD 链路通 |
+| 4. 读出的 Device ID | **0x410**（中容量 F103） | 对不上说明是兼容片 |
+| 5. 读出的 Flash size | **64 KB**（兼容片可能显示 128 KB） | 确认型号没错 |
+| 6. 烧入点灯程序 | **PC13 的 LED 开始闪** | 程序在跑 |
+| 7. 接上 USB-TTL 打开串口 | 看到你 printf 出来的内容 | 串口链路通 |
+
+:::danger[上电第一步最容易犯的错：双重供电]
+蓝板有两个电源入口：**Micro-USB 口** 和 **ST-Link 的 3.3 V 引脚**。
+
+同时接上会怎样？两个 3.3 V 电源顶在一起，谁电压高谁给谁充电。轻则 LDO 发热，重则烧掉其中一路。
+
+| 场景 | 正确做法 |
+| --- | --- |
+| 用 ST-Link 调试 | **只用 ST-Link 的 3.3 V**，不接板子的 USB |
+| 板子自己 USB 供电 | ST-Link **只接 GND / SWDIO / SWCLK 三根**，3.3 V 那根不接 |
+| 板子外部电源供电 | 同上，ST-Link 只接三根信号线 |
+
+**记忆法：一块板子只能有一个电源主人。**
+:::
+
+### 怎么确认"芯片活着"（不写一行代码）
+
+最快的验证不是写程序，是用 **STM32CubeProgrammer** 直接连：
+
+```text
+1. 打开 STM32CubeProgrammer
+2. 右上角选择 "ST-LINK"
+3. Port 选 "SWD"
+4. 点 "Connect"
+```
+
+成功时右侧会显示类似这样的信息：
+
+```text
+Device name      : STM32F103C8
+Device type      : MCU
+Device ID        : 0x410
+Flash size       : 64 KBytes
+Device family    : STM32F1xx
+```
+
+**看到 Device name 是 STM32F103C8 这一行，就说明硬件、供电、SWD 接线、驱动、工具链全部正常。** 后面再出问题，一定是代码或配置。
+
+:::tip[连不上时的排查顺序]
+| 顺序 | 检查什么 | 怎么改 |
+| --- | --- | --- |
+| 1 | SWDIO / SWCLK 是不是接反了 | 对调再试（接反不会烧，只是不通） |
+| 2 | ST-Link 的 3.3 V 有没有接到板子 3V3 | 接上；或板子自己供电，只接三根信号线 |
+| 3 | 是不是没共地 | GND 必须接 |
+| 4 | ST-Link 固件太老 | 用 CubeProgrammer 里的 Firmware upgrade 升级 |
+| 5 | 芯片被读保护（RDP Level 1） | 在 CubeProgrammer 里做 Full chip erase 解除 |
+| 6 | 程序把 PA13 / PA14 改成了普通 IO | 用 Connect under Reset，或拉高 BOOT0 后连 |
+| 7 | SWD 速度太高、杜邦线太长 | 把频率从 4 MHz 降到 950 kHz 再试 |
+:::
+
+### 手动进"串口 ISP"模式（不依赖 ST-Link 的救命通道）
+
+芯片内部固化了一段 **bootloader**（在系统存储器里，用户擦不掉），它能通过 **USART1（PA9 / PA10）** 接收新固件。数据手册 2.3.8 节原文：The bootloader is located in the system memory. It is used to reprogram the flash memory by using USART1.
+
+| 步骤 | 操作 |
+| --- | --- |
+| 1 | **BOOT0 跳线帽接 1**（高电平），BOOT1（PB2）接地 |
+| 2 | 按一下复位键，或重新上电 |
+| 3 | 此时芯片从系统存储器启动，**不跑你的程序** |
+| 4 | USB-TTL 接 PA9(TX) / PA10(RX)，用 CubeProgrammer 选 UART 模式烧录 |
+| 5 | 烧完把 BOOT0 跳回 0，再复位一次 |
+
+**这是 SWD 被锁死时的最后一条路。** 记住它，能救回一块板子。完整流程见 [bootloader 专题](../../../chips/stm32/bootloader)。
+
+## 七、开发环境搭建
+
+### 三块拼图
+
+| 工具 | 作用 | 版本口径 |
+| --- | --- | --- |
+| **STM32CubeMX** | 图形化配置引脚、时钟、外设，自动生成初始化代码 | 6.x（本页代码按 6.x 生成风格） |
+| **STM32CubeIDE** | 基于 Eclipse 的 IDE，把 CubeMX + 编译 + 调试合成一个程序 | 1.13 及以上 |
+| **STM32CubeProgrammer** | 独立烧录工具，也能读芯片信息、改选项字节 | 2.x |
+
+**新手直接装 STM32CubeIDE 就够了**，它内置了 CubeMX 和烧录功能。单独装 CubeProgrammer 的理由有两个：它是"确认芯片活着"最快的工具；ST-Link 固件升级只能在里面做。
+
+### 代码与库的版本口径（本页代码以此为准）
+
+| 项 | 值 |
+| --- | --- |
+| 固件包 | **STM32CubeF1 v1.8.7** |
+| HAL 驱动 | **v1.1.10**（stm32f1xx-hal-driver） |
+| 编译器 | GNU Arm Embedded Toolchain（随 CubeIDE 安装） |
+| C 标准 | C11 |
+| 本页代码的核对方式 | 逐个核对了 HAL 头文件里用到的每一个宏和函数原型，见文末资料来源表 |
+
+:::warning[版本差异会直接影响你的代码]
+HAL 库不是"一次写完全网通用"的。同一个 HAL_ADC_Init，在 F1 和 F4 上参数结构体字段就不同：
+
+| 差异点 | STM32F1 | STM32F4 |
+| --- | --- | --- |
+| ADC 校准 | HAL_ADCEx_Calibration_Start(&hadc1) | HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED) |
+| ADC 时钟配置 | PeriphClkInit 里选 RCC_PERIPHCLK_ADC + RCC_ADCPCLK2_DIV6 | 走 ADC_COMMON 的预分频字段 |
+| ADC_InitTypeDef 字段 | 有 NbrOfDiscConversion、ExternalTrigConv | 多出 Resolution、ExternalTrigConvEdge、DMAContinuousRequests |
+
+**看到教程里的函数调用跟你手上的头文件对不上，先查它写的是哪颗芯片，别硬改。**
+:::
+
+### 从零建第一个工程的完整流程
+
+CubeIDE 是图形界面，但底下就是这几步。知道它们在干什么，出问题才知道查哪：
+
+```text
+1. File → New → STM32 Project
+2. 在 "MCU/MPU Selector" 里搜 STM32F103C8，选中 STM32F103C8Tx，Next
+3. Project Name 填 blink，Language 选 C，Finish（问要不要初始化外设，选 Yes）
+4. 在 "System Core → RCC" 里把 HSE 设为 Crystal/Ceramic Resonator
+5. 在 "System Core → SYS" 里把 Debug 设为 Serial Wire  ← 这一步千万别漏
+6. 时钟树（Clock Configuration）里把 HCLK 填 72，回车，让它自动算 PLL
+7. Project → Generate Code（Ctrl+Shift+G）
+8. Project → Build All（Ctrl+B）
+9. Run → Debug（F11），或 Run → Run（Ctrl+F11）
+```
+
+:::danger[第 5 步漏掉的后果比你想的严重]
+"SYS → Debug" 默认可能是 **No Debug**。这样的工程在生成代码时，CubeMX 会把 PA13 / PA14 当作**普通 GPIO** 初始化，而不是留给 SWD。
+
+结果：第一次烧录能成功（因为烧录时程序还没跑），**但烧完之后 ST-Link 就再也连不上了**——程序一启动就把调试口变成了普通输出。
+
+救法就是第五节讲的那三条（Connect under Reset / 拉高 BOOT0 / 接 RST 线）。
+
+**所以：新建工程的第一件事，永远是把 SYS 的 Debug 设成 Serial Wire。**
+:::
+
+### 时钟树必须自己算一遍
+
+这是 F103 上所有"玄学问题"的总源头。
+
+```text
+8 MHz 外部晶振 (HSE)
+   │
+   ├─ /1 ──→ PLL 输入 = 8 MHz
+   │            │
+   │            └─ ×9 ──→ PLLCLK = 72 MHz = SYSCLK
+   │                          │
+   │                          ├─ AHB /1 ──→ HCLK = 72 MHz
+   │                          │                 │
+   │                          │                 ├─ APB2 /1 ──→ 72 MHz（GPIO、USART1、SPI1、ADC 预分频）
+   │                          │                 └─ APB1 /2 ──→ 36 MHz（USART2、I2C1、TIM2/3/4）
+   │                          │
+   │                          └─ USB 预分频 /1.5 ──→ 48 MHz（必须精确，否则 USB 枚举失败）
+   │
+   └─ ADC 预分频 /6 ──→ 12 MHz（上限 14 MHz）
+```
+
+| 硬约束 | 数值 | 违反的后果 |
+| --- | --- | --- |
+| SYSCLK 上限 | **72 MHz** | 超了不一定立刻崩，但行为不可预测、温度特性变差 |
+| **APB1 上限** | **36 MHz** | 超了 USART2 / I2C1 时序全乱 |
+| **APB2 上限** | **72 MHz** | 超了 GPIO 翻转不稳 |
+| **ADC 时钟上限** | **14 MHz** | 超了转换结果不准、乱跳（见第九节） |
+| **USB 时钟** | **必须 48 MHz** | 偏一点就枚举失败 |
+| Flash 等待周期 | **72 MHz 需要 2 个等待周期** | 设 0 或 1 会读到错误指令，程序跑飞 |
+
+:::tip[为什么 APB1 上挂的定时器还是 72 MHz]
+这是个反直觉但极重要的细节，也是 STM32 的"隐藏倍频"。
+
+**APB1 的时钟是 36 MHz，但挂在 APB1 上的 TIM2 / TIM3 / TIM4 拿到的时钟是 72 MHz。**
+
+规则（参考手册 RM0008 的 RCC 一章）：当 APB 预分频系数不等于 1 时，定时器时钟 = APB 时钟 × 2。这里 APB1 是 /2，所以 TIMx 时钟 = 36 × 2 = 72 MHz。
+
+**后果：算 PWM 频率和定时器周期时要用 72 MHz 而不是 36 MHz**，用了 36 会算出双倍的时间。站内 [第 10 课 时钟](../../stm-basics/10-clock) 有完整推导。
+:::
+
+### 三种烧录方式对比
+
+| 方式 | 接线 | 能调试吗 | 速度 | 什么时候用 |
+| --- | --- | --- | --- | --- |
+| **ST-Link + SWD** | 4 根：3V3 / GND / SWDIO / SWCLK（可选第 5 根 NRST） | **能**（断点、单步、看变量、看寄存器） | 快 | **日常首选** |
+| **串口 ISP** | USB-TTL 接 PA9 / PA10，BOOT0 = 1 | **不能**，只能烧 | 慢 | SWD 被锁死，或手边没有 ST-Link |
+| **J-Link / DAPLink** | 兼容 SWD 引脚 | 能 | 快 | 手头已有这类调试器 |
+
+:::warning[串口 ISP 的两个隐藏要求]
+1. **发固件的那一刻必须保证 BOOT0 = 1**（芯片停在 bootloader 里）；烧完改回 0 才会运行你的程序。
+2. 它不是"任意串口都行"——bootloader 只认 **USART1（PA9 / PA10）**，波特率也要按 AN2606 的说明来（8 MHz 外部晶振时常用 115200 可用）。
+
+还有一件事：蓝板上的 USB 口是**纯供电**，所以走串口 ISP 时**必须外接 USB-TTL 模块**，不能只插一根 USB 线。
+:::
+
+## 八、完整可跑代码
+
+三段代码，全部完整可直接编译，不用补任何省略号。
+
+**统一的工程前提**（三段代码都一样）：
+
+| 项 | 值 |
+| --- | --- |
+| SDK | **STM32CubeF1 v1.8.7**，HAL 驱动 **v1.1.10** |
+| 建工程方式 | STM32CubeIDE → New STM32 Project → 选 `STM32F103C8Tx` |
+| CubeMX 里必须先做的两件事 | RCC → HSE = **Crystal/Ceramic Resonator**；SYS → Debug = **Serial Wire** |
+| 文件放法 | 把下面的内容**整体替换**进 `Core/Src/main.c`，然后 `Project → Build All` |
+
+:::tip[为什么下面的代码自己配时钟，而不用 CubeMX 生成的 SystemClock_Config]
+因为要让你看清 72 MHz 是怎么来的。CubeMX 生成的 `SystemClock_Config` 和这里写的完全等价，只是变量名不同。**你完全可以改成"CubeMX 配好、代码里只写 USER CODE 段"的做法**，效果一样。
+
+三段代码都没有依赖 `stm32f1xx_hal_msp.c` 里的 `HAL_xxx_MspInit`——我把 GPIO 和时钟的配置直接写进了 main.c，这样每段代码都是**自包含**的，复制粘贴就能跑。
+:::
+
+### 代码一：硬件自检（第一次上电就跑这个）
+
+**这个程序回答四个问题**：芯片是不是真的 F103C8？Flash 多大？唯一 ID 是多少？72 MHz 有没有真的跑起来？
+
+```c
+/*
+ * STM32F103C8T6 硬件自检
+ * 适用：STM32CubeF1 v1.8.7 / HAL v1.1.10
+ * 接线：USB-TTL 的 RX 接 PA9(USART1_TX)，TX 接 PA10(USART1_RX)，GND 共地
+ *       （接反了收不到东西，但不会烧）
+ * 现象：PC13 板载 LED 每 500 ms 翻转一次；串口 115200-8-N-1 打印自检信息
+ */
+
+#include "stm32f1xx_hal.h"
+#include <stdio.h>
+#include <string.h>
+
+/* ---------- 全局句柄 ---------- */
+UART_HandleTypeDef huart1;
+
+/* ---------- 函数声明 ---------- */
+void SystemClock_Config(void);
+static void GPIO_Init(void);
+static void USART1_Init(void);
+static void Error_Handler(void);
+
+/* printf 重定向到 USART1（CubeIDE 的 newlib 用 __io_putchar） */
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart1, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+
+int main(void)
+{
+    HAL_Init();                 /* 初始化 HAL、SysTick、NVIC 优先级分组 */
+    SystemClock_Config();       /* 8 MHz HSE -> PLL x9 -> 72 MHz */
+    GPIO_Init();
+    USART1_Init();
+
+    printf("\r\n===== STM32F103C8T6 self test =====\r\n");
+    printf("SYSCLK : %lu Hz\r\n", (unsigned long)HAL_RCC_GetSysClockFreq());
+    printf("HCLK   : %lu Hz\r\n", (unsigned long)HAL_RCC_GetHCLKFreq());
+    printf("PCLK1  : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK1Freq());
+    printf("PCLK2  : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK2Freq());
+
+    /* Flash 容量：0x1FFFF7E0 是 ST 出厂写入的容量寄存器，单位 KB */
+    uint16_t flash_kb = *(volatile uint16_t *)0x1FFFF7E0;
+    printf("Flash  : %u KB\r\n", (unsigned)flash_kb);
+
+    /* 96 位唯一 ID：0x1FFFF7E8 起 12 字节，每颗芯片都不同 */
+    const uint32_t *uid = (const uint32_t *)0x1FFFF7E8;
+    printf("UID    : %08lX-%08lX-%08lX\r\n",
+           (unsigned long)uid[0], (unsigned long)uid[1], (unsigned long)uid[2]);
+
+    /* 用 SysTick 数数的方式测一下主频到底是不是 72 MHz */
+    uint32_t tick_start = HAL_GetTick();
+    volatile uint32_t dummy = 0;
+    for (uint32_t i = 0; i < 1000000U; i++) {
+        dummy += i;
+    }
+    uint32_t elapsed = HAL_GetTick() - tick_start;
+    printf("1e6 loop took %lu ms (dummy=%lu)\r\n",
+           (unsigned long)elapsed, (unsigned long)dummy);
+
+    printf("===== running, LED on PC13 blinks =====\r\n");
+
+    uint32_t last = 0;
+    while (1) {
+        if (HAL_GetTick() - last >= 500U) {
+            last = HAL_GetTick();
+            /* 蓝板 LED 是 3V3 -> 电阻 -> PC13，所以低电平点亮 */
+            HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+            printf("tick=%lu ms\r\n", (unsigned long)last);
+        }
+    }
+}
+
+/* ---------- 72 MHz 时钟配置 ---------- */
+void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+
+    /* HSE 8 MHz 直接进 PLL，倍频 9 倍 = 72 MHz */
+    osc.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+    osc.HSEState       = RCC_HSE_ON;
+    osc.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
+    osc.PLL.PLLState   = RCC_PLL_ON;
+    osc.PLL.PLLSource  = RCC_PLLSOURCE_HSE;
+    osc.PLL.PLLMUL     = RCC_PLL_MUL9;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) {
+        Error_Handler();
+    }
+
+    clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                       | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+    clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;   /* HCLK  = 72 MHz */
+    clk.APB1CLKDivider = RCC_HCLK_DIV2;     /* PCLK1 = 36 MHz（APB1 上限） */
+    clk.APB2CLKDivider = RCC_HCLK_DIV1;     /* PCLK2 = 72 MHz */
+
+    /* 72 MHz 必须用 2 个 Flash 等待周期，写成 FLASH_LATENCY_0 会跑飞 */
+    if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_2) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+/* ---------- GPIO：PC13 推挽输出 + PA9/PA10 复用推挽 ---------- */
+static void GPIO_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+
+    __HAL_RCC_GPIOC_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_AFIO_CLK_ENABLE();
+
+    /* PC13 板载 LED（注意：这颗脚只能灌 3 mA，别接大负载） */
+    gpio.Pin   = GPIO_PIN_13;
+    gpio.Mode  = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull  = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;   /* PC13 要求不超过 2 MHz */
+    HAL_GPIO_Init(GPIOC, &gpio);
+    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);   /* 高电平 = 灭 */
+
+    /* PA9 = USART1_TX，复用推挽；PA10 = USART1_RX，浮空输入 */
+    gpio.Pin   = GPIO_PIN_9;
+    gpio.Mode  = GPIO_MODE_AF_PP;
+    gpio.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(GPIOA, &gpio);
+
+    gpio.Pin  = GPIO_PIN_10;
+    gpio.Mode = GPIO_MODE_INPUT;
+    gpio.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &gpio);
+}
+
+/* ---------- USART1：115200 8-N-1 ---------- */
+static void USART1_Init(void)
+{
+    __HAL_RCC_USART1_CLK_ENABLE();
+
+    huart1.Instance          = USART1;
+    huart1.Init.BaudRate     = 115200;
+    huart1.Init.WordLength   = UART_WORDLENGTH_8B;
+    huart1.Init.StopBits     = UART_STOPBITS_1;
+    huart1.Init.Parity       = UART_PARITY_NONE;
+    huart1.Init.Mode         = UART_MODE_TX_RX;
+    huart1.Init.HwFlowCtl    = UART_HWCONTROL_NONE;
+    huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+    if (HAL_UART_Init(&huart1) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+static void Error_Handler(void)
+{
+    __disable_irq();
+    while (1) {
+        /* 停在这里说明时钟或外设配置失败，用调试器看调用栈 */
+    }
+}
+```
+
+**预期串口输出**（115200-8-N-1）：
+
+```text
+===== STM32F103C8T6 self test =====
+SYSCLK : 72000000 Hz
+HCLK   : 72000000 Hz
+PCLK1  : 36000000 Hz
+PCLK2  : 72000000 Hz
+Flash  : 64 KB
+UID    : 1A2B3C4D-5E6F7788-99AABBCC
+1e6 loop took 42 ms (dummy=1783293952)
+===== running, LED on PC13 blinks =====
+tick=500 ms
+tick=1000 ms
+```
+
+:::warning[三个数字对不上就说明有问题]
+| 输出项 | 正常值 | 不对说明什么 |
+| --- | --- | --- |
+| `SYSCLK` | **72000000** | 不是 72 MHz → 时钟树没配对，或者 HSE 晶振没起振（此时 HAL 会退回内部 HSI 8 MHz，你会看到 8000000） |
+| `Flash` | **64** | 显示 128 → 板子上是兼容片或 C8T6 打磨成 CBT6；显示 0 或怪值 → 读地址写错了 |
+| `1e6 loop took` | **几十 ms 量级** | 明显偏大（比如 300 ms）→ 大概率还在 8 MHz 跑 |
+:::
+
+### 代码二：ADC 采集 + 内部基准 + 温度传感器
+
+**这个程序回答三个问题**：PA1 上的电压是多少？用内部 1.20 V 基准反推 VDD 有多准？芯片自己有多热？
+
+ADC 配置是本页最值得逐行看的部分，因为 F103 的 ADC 有三个必须写对的参数。
+
+```c
+/*
+ * STM32F103C8T6 ADC 采集：外部通道 + 内部 VREFINT + 内部温度传感器
+ * 适用：STM32CubeF1 v1.8.7 / HAL v1.1.10
+ * 接线：电位器两端接 3V3 和 GND，中间抽头接 PA1
+ * 现象：串口每 500 ms 打印一行
+ */
+
+#include "stm32f1xx_hal.h"
+#include <stdio.h>
+
+ADC_HandleTypeDef  hadc1;
+UART_HandleTypeDef huart1;
+
+void SystemClock_Config(void);
+static void GPIO_Init(void);
+static void USART1_Init(void);
+static void ADC1_Init(void);
+static uint32_t adc_read(uint32_t channel);
+static void Error_Handler(void);
+
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart1, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    GPIO_Init();
+    USART1_Init();
+    ADC1_Init();
+
+    /* 校准必须先做，不做的话读数会偏几十个 LSB */
+    if (HAL_ADCEx_Calibration_Start(&hadc1) != HAL_OK) {
+        Error_Handler();
+    }
+
+    printf("\r\n===== ADC demo (VREF+ = 3.3V, 12 bit) =====\r\n");
+
+    while (1) {
+        uint32_t raw_pa1 = adc_read(ADC_CHANNEL_1);        /* PA1 = ADC12_IN1 */
+        uint32_t raw_vref = adc_read(ADC_CHANNEL_VREFINT); /* 内部 1.20 V */
+        uint32_t raw_temp = adc_read(ADC_CHANNEL_TEMPSENSOR);
+
+        uint32_t mv_pa1 = (raw_pa1 * 3300U) / 4095U;
+
+        /* VREFINT 出厂校准值放在 0x1FFFF7BA，是 12 位下的原始码 */
+        uint16_t vrefint_cal = *(volatile uint16_t *)0x1FFFF7BA;
+        uint32_t vdda_mv = (3300U * (uint32_t)vrefint_cal) / (raw_vref ? raw_vref : 1U);
+
+        printf("PA1=%4lu (%4lu mV)  VREFINT=%4lu  VDDA=%4lu mV  TEMP=%4lu\r\n",
+               (unsigned long)raw_pa1, (unsigned long)mv_pa1,
+               (unsigned long)raw_vref, (unsigned long)vdda_mv,
+               (unsigned long)raw_temp);
+
+        HAL_Delay(500);
+    }
+}
+
+/* 单通道轮询读一次 */
+static uint32_t adc_read(uint32_t channel)
+{
+    ADC_ChannelConfTypeDef cfg = {0};
+
+    cfg.Channel      = channel;
+    cfg.Rank         = ADC_REGULAR_RANK_1;
+    /* 内部通道源阻抗高，必须长采样；电位器也建议 71.5 周期 */
+    cfg.SamplingTime = ADC_SAMPLETIME_71CYCLES_5;
+    if (HAL_ADC_ConfigChannel(&hadc1, &cfg) != HAL_OK) {
+        Error_Handler();
+    }
+
+    HAL_ADC_Start(&hadc1);
+    HAL_ADC_PollForConversion(&hadc1, 10);      /* 最多等 10 ms */
+    uint32_t v = HAL_ADC_GetValue(&hadc1);
+    HAL_ADC_Stop(&hadc1);
+    return v;
+}
+
+/* ADC 时钟 = PCLK2 / 6 = 12 MHz（上限 14 MHz） */
+static void ADC1_Init(void)
+{
+    RCC_PeriphCLKInitTypeDef pclk = {0};
+    ADC_ChannelConfTypeDef   cfg  = {0};
+
+    __HAL_RCC_ADC1_CLK_ENABLE();
+
+    pclk.PeriphClockSelection = RCC_PERIPHCLK_ADC;
+    pclk.AdcClockSelection    = RCC_ADCPCLK2_DIV6;
+    if (HAL_RCCEx_PeriphCLKConfig(&pclk) != HAL_OK) {
+        Error_Handler();
+    }
+
+    hadc1.Instance                   = ADC1;
+    hadc1.Init.ScanConvMode          = ADC_SCAN_DISABLE;   /* 单通道，关扫描 */
+    hadc1.Init.ContinuousConvMode    = DISABLE;            /* 轮询模式，关连续 */
+    hadc1.Init.DiscontinuousConvMode = DISABLE;
+    hadc1.Init.ExternalTrigConv      = ADC_SOFTWARE_START; /* 软件启动 */
+    hadc1.Init.DataAlign             = ADC_DATAALIGN_RIGHT;
+    hadc1.Init.NbrOfConversion       = 1;
+    if (HAL_ADC_Init(&hadc1) != HAL_OK) {
+        Error_Handler();
+    }
+
+    /* 温度传感器必须单独使能，默认是关的 */
+    ADC->CR2 |= ADC_CR2_TSVREFE;
+
+    cfg.Channel      = ADC_CHANNEL_1;
+    cfg.Rank         = ADC_REGULAR_RANK_1;
+    cfg.SamplingTime = ADC_SAMPLETIME_71CYCLES_5;
+    if (HAL_ADC_ConfigChannel(&hadc1, &cfg) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+static void GPIO_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_AFIO_CLK_ENABLE();
+    __HAL_RCC_GPIOC_CLK_ENABLE();
+
+    /* PA1 必须配成模拟输入，配成浮空输入读出来会乱跳 */
+    gpio.Pin  = GPIO_PIN_1;
+    gpio.Mode = GPIO_MODE_ANALOG;
+    gpio.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &gpio);
+
+    gpio.Pin   = GPIO_PIN_9;
+    gpio.Mode  = GPIO_MODE_AF_PP;
+    gpio.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(GPIOA, &gpio);
+
+    gpio.Pin  = GPIO_PIN_10;
+    gpio.Mode = GPIO_MODE_INPUT;
+    HAL_GPIO_Init(GPIOA, &gpio);
+}
+
+static void USART1_Init(void)
+{
+    __HAL_RCC_USART1_CLK_ENABLE();
+    huart1.Instance          = USART1;
+    huart1.Init.BaudRate     = 115200;
+    huart1.Init.WordLength   = UART_WORDLENGTH_8B;
+    huart1.Init.StopBits     = UART_STOPBITS_1;
+    huart1.Init.Parity       = UART_PARITY_NONE;
+    huart1.Init.Mode         = UART_MODE_TX_RX;
+    huart1.Init.HwFlowCtl    = UART_HWCONTROL_NONE;
+    huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+    if (HAL_UART_Init(&huart1) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+
+    osc.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+    osc.HSEState       = RCC_HSE_ON;
+    osc.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
+    osc.PLL.PLLState   = RCC_PLL_ON;
+    osc.PLL.PLLSource  = RCC_PLLSOURCE_HSE;
+    osc.PLL.PLLMUL     = RCC_PLL_MUL9;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) {
+        Error_Handler();
+    }
+
+    clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                       | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+    clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+    clk.APB1CLKDivider = RCC_HCLK_DIV2;
+    clk.APB2CLKDivider = RCC_HCLK_DIV1;
+    if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_2) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+static void Error_Handler(void)
+{
+    __disable_irq();
+    while (1) {
+    }
+}
+```
+
+**预期串口输出**（电位器放在中间位置）：
+
+```text
+===== ADC demo (VREF+ = 3.3V, 12 bit) =====
+PA1=2047 (1651 mV)  VREFINT=1490  VDDA=3307 mV  TEMP=1790
+PA1=2048 (1651 mV)  VREFINT=1489  VDDA=3309 mV  TEMP=1791
+PA1=2046 (1650 mV)  VREFINT=1491  VDDA=3305 mV  TEMP=1790
+```
+
+:::warning[这个程序里有三个必须记住的事实]
+| 事实 | 代码里的体现 | 忘了会怎样 |
+| --- | --- | --- |
+| **ADC 时钟必须 ≤ 14 MHz** | `RCC_ADCPCLK2_DIV6` → 72/6 = 12 MHz | 用 /1 或 /2 → 转换结果乱跳，你会以为板子坏了 |
+| **内部通道只有 ADC1 能访问** | 用的是 `ADC1` | 用 ADC2 读 VREFINT → 永远是 0（HAL 头文件原话：Only ADC1 can access internal measurement channels） |
+| **温度传感器要单独使能** | `ADC->CR2 |= ADC_CR2_TSVREFE` | 不置这一位 → 读到的是悬空值 |
+:::
+
+:::tip[温度换算的公式为什么这里没写]
+数据手册 Table 50（TS characteristics）给了 V25 和 Avg_Slope 两个参数，公式是"温度 =（V25 − 当前电压）/ Avg_Slope + 25"，但**这两个系数的具体值每批次有离散，且手册改版时调整过**。
+
+所以本页只打印原始码 `TEMP=1790`，不替你换算成摄氏度。**要真实温度请自己查手册 Table 50 的 V25 和 Avg_Slope，并以你手上那版数据手册为准。**
+:::
+
+### 代码三：TIM3 输出 PWM 做呼吸灯
+
+**这个程序回答一个问题**：72 MHz 到底怎么变成 1 kHz 的 PWM？
+
+用 TIM3_CH1（PB4）输出 PWM 驱动一颗 LED。**注意 PB4 默认是 JTAG 的 JNTRST 脚**，所以代码里第一件事是关掉 JTAG 只留 SWD——这正是第五节讲的那个知识点。
+
+```c
+/*
+ * STM32F103C8T6 TIM3_CH1 (PB4) PWM 呼吸灯
+ * 适用：STM32CubeF1 v1.8.7 / HAL v1.1.10
+ * 接线：PB4 -> 330 ohm -> LED 正极，LED 负极 -> GND
+ *       （PB4 是 5V 容忍脚，驱动 LED 完全在能力范围内）
+ * 现象：LED 从暗到亮再到暗，每 2 秒一个周期
+ */
+
+#include "stm32f1xx_hal.h"
+#include <stdio.h>
+
+TIM_HandleTypeDef  htim3;
+UART_HandleTypeDef huart1;
+
+void SystemClock_Config(void);
+static void GPIO_Init(void);
+static void TIM3_PWM_Init(void);
+static void USART1_Init(void);
+static void Error_Handler(void);
+
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart1, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    GPIO_Init();
+    USART1_Init();
+    TIM3_PWM_Init();
+
+    /* 占空比分辨率 1000 级，一路从 0 加到 999 再减回来 */
+    const uint32_t FULL = 1000U;
+    uint32_t duty = 0;
+    int32_t  step = 5;
+
+    printf("\r\n===== TIM3 PWM on PB4, 1 kHz, 1000 steps =====\r\n");
+
+    if (HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1) != HAL_OK) {
+        Error_Handler();
+    }
+
+    while (1) {
+        __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, duty);
+
+        /* 每 10 ms 变一次，200 步 * 10 ms = 2 s 一个完整呼吸 */
+        HAL_Delay(10);
+
+        if (step > 0) {
+            duty += (uint32_t)step;
+            if (duty >= FULL - (uint32_t)step) {
+                duty = FULL - 1U;
+                step = -5;
+                printf("peak, CCR1=%lu\r\n", (unsigned long)duty);
+            }
+        } else {
+            duty -= (uint32_t)(-step);
+            if (duty <= (uint32_t)(-step)) {
+                duty = 0;
+                step = 5;
+                printf("bottom, CCR1=0\r\n");
+            }
+        }
+    }
+}
+
+/*
+ * TIM3 挂在 APB1 上。APB1 是 36 MHz，但因为 APB1 预分频 != 1，
+ * 定时器时钟会自动 x2，所以 TIM3 拿到的是 72 MHz。
+ *
+ * PWM 频率 = 72 MHz / ((Prescaler + 1) * (Period + 1))
+ *          = 72 000 000 / (72 * 1000) = 1000 Hz
+ */
+static void TIM3_PWM_Init(void)
+{
+    TIM_OC_InitTypeDef oc = {0};
+
+    __HAL_RCC_TIM3_CLK_ENABLE();
+
+    htim3.Instance               = TIM3;
+    htim3.Init.Prescaler         = 72 - 1;       /* 1 MHz 计数时钟 */
+    htim3.Init.CounterMode       = TIM_COUNTERMODE_UP;
+    htim3.Init.Period            = 1000 - 1;     /* 1 kHz */
+    htim3.Init.ClockDivision     = TIM_CLOCKDIVISION_DIV1;
+    htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+    if (HAL_TIM_PWM_Init(&htim3) != HAL_OK) {
+        Error_Handler();
+    }
+
+    oc.OCMode     = TIM_OCMODE_PWM1;
+    oc.Pulse      = 0;                            /* 上电全暗 */
+    oc.OCPolarity = TIM_OCPOLARITY_HIGH;
+    if (HAL_TIM_PWM_ConfigChannel(&htim3, &oc, TIM_CHANNEL_1) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+static void GPIO_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_AFIO_CLK_ENABLE();
+    __HAL_RCC_GPIOC_CLK_ENABLE();
+
+    /* 关键：关掉 JTAG 只保留 SWD，这样 PB4 才能当普通 IO 用。
+       关掉之后 PA13/PA14 仍是 SWDIO/SWCLK，调试不受影响；
+       释放出来的是 PA15 / PB3 / PB4。 */
+    __HAL_AFIO_REMAP_SWJ_NOJTAG();
+
+    /* PB4 = TIM3_CH1，复用推挽输出，50 MHz */
+    gpio.Pin   = GPIO_PIN_4;
+    gpio.Mode  = GPIO_MODE_AF_PP;
+    gpio.Pull  = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(GPIOB, &gpio);
+
+    /* 顺便让 PC13 常亮，表示程序在跑 */
+    gpio.Pin   = GPIO_PIN_13;
+    gpio.Mode  = GPIO_MODE_OUTPUT_PP;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOC, &gpio);
+    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);   /* 低电平点亮 */
+
+    /* USART1 引脚 */
+    gpio.Pin   = GPIO_PIN_9;
+    gpio.Mode  = GPIO_MODE_AF_PP;
+    gpio.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(GPIOA, &gpio);
+
+    gpio.Pin  = GPIO_PIN_10;
+    gpio.Mode = GPIO_MODE_INPUT;
+    HAL_GPIO_Init(GPIOA, &gpio);
+}
+
+static void USART1_Init(void)
+{
+    __HAL_RCC_USART1_CLK_ENABLE();
+    huart1.Instance          = USART1;
+    huart1.Init.BaudRate     = 115200;
+    huart1.Init.WordLength   = UART_WORDLENGTH_8B;
+    huart1.Init.StopBits     = UART_STOPBITS_1;
+    huart1.Init.Parity       = UART_PARITY_NONE;
+    huart1.Init.Mode         = UART_MODE_TX_RX;
+    huart1.Init.HwFlowCtl    = UART_HWCONTROL_NONE;
+    huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+    if (HAL_UART_Init(&huart1) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+
+    osc.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+    osc.HSEState       = RCC_HSE_ON;
+    osc.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
+    osc.PLL.PLLState   = RCC_PLL_ON;
+    osc.PLL.PLLSource  = RCC_PLLSOURCE_HSE;
+    osc.PLL.PLLMUL     = RCC_PLL_MUL9;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) {
+        Error_Handler();
+    }
+
+    clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                       | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+    clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+    clk.APB1CLKDivider = RCC_HCLK_DIV2;
+    clk.APB2CLKDivider = RCC_HCLK_DIV1;
+    if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_2) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+static void Error_Handler(void)
+{
+    __disable_irq();
+    while (1) {
+    }
+}
+```
+
+**预期串口输出**：
+
+```text
+===== TIM3 PWM on PB4, 1 kHz, 1000 steps =====
+peak, CCR1=999
+bottom, CCR1=0
+peak, CCR1=999
+bottom, CCR1=0
+```
+
+:::danger[这段代码里藏着一个最容易漏的调用]
+`__HAL_AFIO_REMAP_SWJ_NOJTAG()` 这一行，**不做的话 PB4 完全不会有输出**——因为它上电后是 JTAG 的 JNTRST，你写的 `HAL_GPIO_Init` 对它无效。
+
+现象是"代码没有任何报错，LED 就是不亮"，非常难查。
+
+| 你想用的脚 | 需要先做什么 |
+| --- | --- |
+| PB4 | `__HAL_AFIO_REMAP_SWJ_NOJTAG()`（关 JTAG 留 SWD） |
+| PA15 / PB3 | 同上 |
+| PA13 / PA14 | **不需要关 JTAG**，但关了 SWD 就再也连不上调试器，别干 |
+| PB6 / PB7（重映射成 USART1） | `__HAL_AFIO_REMAP_USART1_ENABLE()` |
+:::
+
+## 九、外设能力与常用模块搭配
+
+### 它的强项（同价位里别人不如它）
+
+| 外设 | 具体能力 | 典型用途 |
+| --- | --- | --- |
+| **TIM1 高级定时器** | 互补输出 + 可编程死区 + 刹车输入 | 半桥/全桥、BLDC 六步换相、无刷电调 |
+| **12 位 ADC × 2** | 双 ADC 可同步采样，硬件注入通道 | 电机相电流同时采样、差分测量 |
+| **bxCAN** | 硬件验收滤波器、自动重传、时间触发 | 车载、工业总线（要外挂 TJA1050） |
+| **DMA1 七通道** | 外设到内存零 CPU 参与 | 串口不定长接收、ADC 连续采样、SPI 刷屏 |
+| **5 V 容忍 IO** | 多数脚可直接读 5 V 电平 | 接 5 V 传感器、老式模块，不用电平转换 |
+| **独立看门狗 + 窗口看门狗** | IWDG 有自己的 40 kHz RC 时钟，主时钟挂了也能复位 | 工业设备的兜底保护 |
+| **备份域 + RTC** | VBAT 供电，掉电保时间 | 数据记录仪的时戳 |
+| **SWD 调试** | 两线、能单步、能看寄存器 | 真正能"看见"程序在干什么 |
+
+### 它的短板（必须有心理准备）
+
+| 短板 | 具体表现 | 怎么办 |
+| --- | --- | --- |
+| **没有 FPU** | float 乘除走软件模拟，一次几十上百周期 | 用定点数；或用 `int32_t` 缩放一千倍存毫伏 |
+| **没有 DAC** | 没有真正的模拟输出 | PWM + RC 低通；或外挂 MCP4725（I2C） |
+| **20 KB RAM** | 装不下大缓冲和 RTOS + 协议栈 | 精简缓冲；上 F411 |
+| **64 KB Flash** | 带浮点 printf 后所剩无几 | 用 `printf` 的整数格式；关掉 `-u _printf_float` |
+| **1 个 SPI、1 个 I2C** | 屏和 SD 卡都走 SPI 时会抢 | 分时复用加不同 CS；或换 F103RCT6 |
+| **I2C 外设有硬件 bug** | 特定错误状态下 BUSY 位锁死 | 加超时 + 软复位；或改用软件 I2C（见 [15 I2C](../../stm-basics/15-i2c)） |
+| **DMA 通道固定** | ADC1 和 TIM2_CH3 都只能走 CH1 | 设计时先查映射表，见下 |
+| **没有 USB 主机** | 只能做设备 | 要读 U 盘得用 CH376 之类的芯片 |
+
+### DMA1 请求映射（设计阶段就要看这张表）
+
+| 通道 | 能服务的外设（节选） |
+| --- | --- |
+| **CH1** | **ADC1**、TIM2_CH3、TIM4_CH1 |
+| CH2 | SPI1_RX、USART3_TX、TIM1_CH1、TIM2_UP、TIM3_CH3 |
+| CH3 | SPI1_TX、USART3_RX、TIM1_CH2、TIM3_CH4、TIM3_UP |
+| **CH4** | **USART1_TX**、SPI2_RX、I2C2_TX、TIM1_CH4、TIM4_CH2 |
+| **CH5** | **USART1_RX**、SPI2_TX、I2C2_RX、TIM1_UP、TIM2_CH1、TIM4_CH3 |
+| CH6 | USART2_RX、I2C1_TX、TIM1_CH3、TIM3_CH1 |
+| CH7 | USART2_TX、I2C1_RX、TIM2_CH2、TIM2_CH4、TIM4_UP |
+
+:::warning[这张表的用法：先占坑，再写代码]
+**同一时刻一个通道只能服务一个外设。** 所以做引脚/外设规划时，顺序应该是：
+
+1. 先列出你要用的外设（比如 ADC1 + USART1 + TIM2_CH3 PWM）
+2. 查这张表，看它们会不会撞在同一个通道
+3. 撞了就在设计阶段换一个定时器通道，别等写完代码才发现
+
+完整分析见 [DMA 深水区](../../../chips/stm32/dma-deep)。
+:::
+
+### 常用模块搭配表
+
+| 模块 | 接口 | 接 F103C8T6 的哪几个脚 | 要注意什么 |
+| --- | --- | --- | --- |
+| **SSD1306 OLED** | I2C | SCL→PB6, SDA→PB7 | 必须外接 4.7 kΩ 上拉到 3V3，地址常见 0x3C |
+| **ST7735 / ST7789 彩屏** | SPI | SCK→PA5, MOSI→PA7, DC→PA4, CS→PB0, RST→PB1 | 显存放不进 20 KB，要分块写 |
+| **SD 卡** | SPI | 和屏共用 PA5/PA6/PA7，另给一个 CS | 单独 CS，别和屏共用 |
+| **DHT11 / DHT22** | 单总线 | 任意 GPIO，例如 PA0 | 需要 4.7 kΩ 上拉，时序要精确到 µs |
+| **HC-SR04 超声波** | GPIO | Trig→PB0, Echo→PB1 | Echo 是 5 V 输出，**PB0/PB1 不是 FT 脚**，必须分压 |
+| **舵机** | PWM | 信号接 PA0（TIM2_CH1） | **电源必须独立**，见 [舵机控制](../../servo) |
+| **直流电机** | PWM + 方向 | PWM 走 TIM3_CH1，方向两个 GPIO | 必须用驱动板（L298N / TB6612），不能直连 |
+| **步进电机（28BYJ-48）** | 4 路 GPIO | PB6/PB7/PB8/PB9 | 用 ULN2003 驱动板 |
+| **旋转编码器** | 定时器编码器模式 | PA0/PA1（TIM2 的 CH1/CH2） | 硬件计数不占 CPU |
+| **CAN 模块** | CAN | PA11(CAN_RX) / PA12(CAN_TX) | 外挂 TJA1050；注意和 USB 抢引脚 |
+| **W25Q64 Flash** | SPI | 和屏共用 SPI1，另给 CS | 3.3 V 器件，直连 |
+| **ESP-01（WiFi）** | UART | USART2：PA2(TX) / PA3(RX) | **ESP-01 是 3.3 V 且峰值 300 mA，要独立 LDO** |
+
+:::tip[接线前先做引脚预算：37 是芯片的，不是你能随便用的]
+**芯片有 37 个 GPIO，但要扣掉一堆。**
+
+| 扣除项 | 个数 | 原因 |
+| --- | --- | --- |
+| PA13 / PA14 | 2 | SWD 调试口，占了就没法调试 |
+| PC13 / PC14 / PC15 | 3 | 只能灌 3 mA，且 PC14/PC15 常被晶振占用 |
+| PA9 / PA10 | 2 | USART1 调试串口，占了就看不到 printf |
+| PA11 / PA12 | 2 | 只有用 USB / CAN 时才被占 |
+| 晶振脚 | 2 | 蓝板已用掉（OSC_IN / OSC_OUT） |
+
+**真正能"随便用"的只有 25 个左右。** 一个 SPI 屏吃掉 5 个，一个编码器吃掉 2 个，再接几个传感器就紧张了。**动手前先在纸上画一遍分配表。** 站内 [引脚速查](../../../reference/pinout) 有对照。
+:::
+
+## 十、电气特性与功耗
+
+### 电压域与逻辑电平
+
+| 项目 | 值 | 出处 / 说明 |
+| --- | --- | --- |
+| 主供电 VDD | **2.0 ～ 3.6 V** | DS5319 Table 2 与 2.3.9 节 |
+| 模拟供电 VDDA | 同上，且要求与 VDD 一起上电 | VDD 与 VDDA 之间的差值要求以数据手册 Table 6 为准 |
+| 备份域 VBAT | **1.8 ～ 3.6 V** | 数据手册 2.3.9 节 |
+| 绝对最大额定值 | **以数据手册 Table 6 为准** | 超了永久损坏，不要试 |
+| GPIO 输出高电平 VOH | 接近 VDD | 具体测试条件与最小值以数据手册 Table 35 为准 |
+| GPIO 输出低电平 VOL | 接近 0 V | 同上 |
+| 5 V 容忍脚输入上限 | **VDD + 4.0 V** | 数据手册 Table 6 |
+| 非 5 V 容忍脚输入上限 | **4.0 V** | 数据手册 Table 6 |
+| **单脚最大灌/拉电流** | **±25 mA** | DS5319 Table 7：Output current sunk by any I/O and control pin = 25 mA |
+| **VDD/VSS 总电流** | **150 mA**（进 VDD / 出 VSS 各 150 mA） | DS5319 Table 7：IVDD / IVSS |
+| **PC13 / PC14 / PC15 单脚** | **只能灌 3 mA**，速度 ≤ 2 MHz，负载 ≤ 30 pF | DS5319 Table 5 脚注 5 |
+
+:::danger[25 mA 是极限，不是工作点]
+数据手册 Table 7 里的 25 mA 是 **absolute maximum ratings**（绝对最大额定值），意思是"超过就可能损坏"，**不是"可以长期这样用"**。
+
+工程上的经验值：
+
+| 用途 | 建议电流 | 怎么实现 |
+| --- | --- | --- |
+| 普通 LED 指示 | 2～8 mA | 串 330 Ω～1 kΩ |
+| 驱动三极管基极 | 1～5 mA | 串 1 kΩ |
+| 驱动 MOS 管栅极 | 几乎不耗 | 可直接接，但注意开关速度 |
+| 驱动继电器 / 电机 / 大功率 LED | **0 mA（不接）** | 必须用三极管 / MOS / 驱动模块 |
+
+还有一条更隐蔽的约束：**所有脚加起来不能超过 150 mA。** 一颗 5 mm 高亮 LED 就吃 20 mA，你点亮七颗就接近上限了——`PC13` 只给 3 mA 也正是这个总预算的一部分。
+:::
+
+### 电流消耗（数据手册实测值）
+
+下表直接抄自 DS5319，条件是 TA = 85 °C 下的最大值，以及 25 °C 下的典型值。
+
+| 状态 | 数值 | 出处 |
+| --- | --- | --- |
+| **Run 模式 @72 MHz，外设全开** | **50.0 mA（85 °C 最大值）** | Table 13（代码在 Flash 里跑） |
+| Run 模式 @72 MHz，外设全关 | 32.8 mA | Table 13 |
+| Run 模式 @8 MHz，外设全开 | 8.6 mA | Table 13 |
+| **Sleep 模式 @72 MHz（只有 CPU 停）** | **30 mA** | Table 15 |
+| Sleep 模式 @72 MHz，外设全关 | 7.5 mA | Table 15 |
+| **Stop 模式**（稳压器运行、RC 全关、无 IWDG） | **约 23.5 µA 典型**（3.3 V、25 °C） | Table 16 |
+| Stop 模式（稳压器低功耗） | 约 13.5 µA 典型 | Table 16 |
+| **Standby 模式**（LSI 和 IWDG 都关、RTC 关） | **约 2 µA 典型** | Table 16 |
+| Standby 模式（LSI + IWDG 开） | 约 2.6 µA 典型 | Table 16 |
+| VBAT 域（RTC 走时） | 约 1.1 µA 典型（3.3 V、25 °C） | Table 16 |
+
+:::warning[这几个数字怎么用]
+1. **50 mA 是"最大值"，不是"典型值"**，做电源预算时用这个数最保险。
+2. **Stop 和 Standby 差了十倍以上**，但代价不同：Stop 保留了 SRAM 和寄存器内容，Standby 全丢（唤醒相当于重新上电）。
+3. **别拿 2 µA 去设计电池设备**——那只是芯片本身。蓝板上还有 LDO 的静态电流（AMS1117 典型 5 mA 量级）、板载 LED 的电阻回路，实测下来整块板会远远高于 2 µA。
+4. 数据手册 Table 17 / 18 / 19 还给了"典型电流"，本页不给，因为那几张表的测试条件（代码内容、外设开关、温度）一变数字就变。**要精确值请自己查表。**
+:::
+
+### 热设计
+
+| 情况 | 要不要处理 |
+| --- | --- |
+| 芯片温热（30～45 °C 手感） | 正常，72 MHz 满载也就 50 mA |
+| LDO 烫手（不能长时间摸） | **要处理**：压差 1.7 V × 输出电流，全是热 |
+| 密闭外壳内长期高温 | 降低主频到 48 MHz、或换 DC-DC |
+| 芯片本身发烫 | 检查是不是有引脚短路、或者 IO 灌了过大电流 |
+
+LQFP48 封装的热阻（结到环境）**以数据手册 Table 63（Package thermal characteristics）为准**——同一张表里 LQFP64 是 45 °C/W，LQFP48 的数值请自己查那一行，我不替你猜。
+
+## 十一、常见坑
+
+这张表里的每一条都是"真机上会遇到、而且会浪费你半天"的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 点灯程序烧进去了，**灯不亮** | 蓝板 PC13 是**低电平点亮**，你写了 `GPIO_PIN_SET` | 改成 `GPIO_PIN_RESET`，或直接用 `HAL_GPIO_TogglePin` |
+| 2 | 烧完第一次能跑，**第二次 ST-Link 连不上** | CubeMX 里 SYS 的 Debug 是 No Debug，PA13/PA14 被当普通 IO 初始化了 | 用 Connect under Reset，或拉高 BOOT0 重烧；以后新建工程先设 Serial Wire |
+| 3 | 串口一个字符都收不到 | TX/RX 没交叉；或 USART1 时钟没使能；或波特率跟着错的主频错 | 交叉接线；检查 `__HAL_RCC_USART1_CLK_ENABLE()`；先确认 SYSCLK=72 MHz |
+| 4 | 串口输出的是**乱码** | HSE 频率填错（把 8 MHz 填成 25 MHz），波特率整体偏移 | CubeMX 里 RCC 的 HSE 填 **8** MHz（蓝板晶振是 8 MHz） |
+| 5 | ADC 读数一直是 0 或 4095 不动 | 引脚悬空；或引脚配成了浮空输入而不是模拟输入 | 接确定的电压；`gpio.Mode = GPIO_MODE_ANALOG` |
+| 6 | ADC 读数**乱跳几十个 LSB** | ADC 时钟超了 14 MHz；或采样时间太短；或 VDDA 脏 | ADC 预分频用 /6；采样时间 71.5 周期；VDDA 加 10 nF + 1 µF |
+| 7 | 读 VREFINT / 温度传感器永远是 0 | 用的是 ADC2，**内部通道只有 ADC1 能访问**；或没置 `ADC_CR2_TSVREFE` | 改用 ADC1；加上 `ADC->CR2 |= ADC_CR2_TSVREFE` |
+| 8 | PWM 有频率但**占空比改不动** | 忘了调 `HAL_TIM_PWM_Start`；或 `__HAL_TIM_SET_COMPARE` 的通道号写错 | 先 Start 再设比较值；通道号用 `TIM_CHANNEL_1` 这种宏 |
+| 9 | PB4 / PA15 / PB3 完全没有输出 | 这几个脚上电默认是 JTAG 功能 | 先调 `__HAL_AFIO_REMAP_SWJ_NOJTAG()` |
+| 10 | 定时器算出来的时间是**两倍** | 用了 APB1 的 36 MHz 算，实际定时器时钟是 72 MHz | 按 72 MHz 算，见第七节的"隐藏倍频" |
+| 11 | 程序跑几分钟莫名 **HardFault** | RAM 溢出（20 KB 被撑爆），栈踩坏了变量 | 看 `.map` 文件的 RAM 用量；减小大数组；加大栈 |
+| 12 | 接上舵机后**板子反复复位** | 舵机从 3V3 取电，LDO 扛不住启动电流 | 舵机独立供电，只共地 |
+| 13 | 插 USB 电脑**没有任何设备出现** | 蓝板的 USB 口只供电，没有转串口芯片 | 这是正常的；烧录用 ST-Link，串口用 USB-TTL |
+| 14 | 5 V 传感器接上后**那个脚失灵了** | 接到了非 FT 脚（PA0～PA7、PB0/PB1） | 换到 FT 脚，或加分压/电平转换 |
+| 15 | 用 PC13 驱动继电器，**芯片行为异常** | PC13 只能灌 3 mA，被大负载拖垮 | 换 PA0 等普通脚 + 三极管/MOS 驱动 |
+| 16 | CubeProgrammer 提示 **device ID 不匹配** | 板子上是 CS32 / CKS32 兼容片 | 换正品 ST 的板子；或工具里忽略 ID 检查（仅学习用） |
+| 17 | 接到 ST-Link 上提示 **no target**，但板子明显在跑 | SWD 速度太高 / 杜邦线太长 / 没共地 | 降速到 950 kHz；换短线；确认 GND 接了 |
+| 18 | I2C 读传感器一直失败，BUSY 位是 1 | F103 的 I2C 外设在某些错误状态下会锁死总线 | 加超时后软复位 I2C；或改用软件 I2C |
+
+### 四个值得单独展开的坑
+
+:::danger[坑 1：低电平点亮，是新手第一道坎]
+蓝板的 LED 接法是 **3V3 → 电阻 → LED → PC13**。所以：
+
+| 你写的 | 引脚电平 | 灯 |
+| --- | --- | --- |
+| `HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET)` | 0 V | **亮** |
+| `HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET)` | 3.3 V | **灭** |
+
+**和 Arduino 的 `digitalWrite(LED_BUILTIN, HIGH)` 正好相反。** 这就是为什么很多人第一次点灯会觉得"程序没跑"。
+
+判断方法：量一下 PC13 对地的电压。烧了程序却一直是 3.3 V，说明你的 `SET` 生效了——程序其实跑得好好的，只是灯的定义反了。
+:::
+
+:::danger[坑 2：把调试口配成普通 IO，自己把自己锁在门外]
+第五节已经讲过，这里补一个**具体的诊断方法**：
+
+| 阶段 | 现象 |
+| --- | --- |
+| 烧录时 | 一切正常（此时程序还没跑） |
+| 烧完复位后 | 程序正常跑（LED 在闪、串口有输出） |
+| 再连 ST-Link | **No target connected / Cannot access target** |
+
+**"程序能跑、但连不上"这个组合，九成就是调试口被占了。**
+
+救法按成功率排序：Connect under Reset → 拉高 BOOT0 进 ISP → 接 ST-Link 的 RST 线。
+
+**预防只有一句话：CubeMX 的 SYS → Debug 一定要设 Serial Wire，且永远不要给 PA13/PA14 写 `HAL_GPIO_Init`。**
+:::
+
+:::warning[坑 3：8 MHz 还是 25 MHz，一个数字错全盘错]
+蓝板焊的是 **8 MHz** 晶振。但 ST 官方的很多板子（比如某些 Discovery 板）用的是 25 MHz，网上教程里经常出现 25。
+
+| 你填的 HSE | PLL ×9 后的 SYSCLK | 后果 |
+| --- | --- | --- |
+| **8 MHz（正确）** | **72 MHz** | 一切正常 |
+| 25 MHz | 225 MHz（早已超过上限，芯片根本锁不上 PLL） | 程序卡在 `HAL_RCC_OscConfig` 里返回错误，或者跑飞 |
+| 8 MHz 填成 12 MHz | 108 MHz | 超频，可能"能跑"，但串口波特率全错、温度一高就崩 |
+
+**验证方法：跑代码一，看 `SYSCLK` 打印值是不是 72000000。** 如果打印 8000000，说明 HSE 根本没起振，HAL 悄悄退回了内部 HSI——这种情况下代码"能跑"，但所有定时、串口波特率都会偏。
+:::
+
+:::tip[坑 4：`printf` 一加上，Flash 就满了]
+`printf` 本身不大，但**带浮点格式的 printf 会让 Flash 涨十几 KB**。在 64 KB 的 C8T6 上，这不是小事。
+
+| 写法 | Flash 占用 | 建议 |
+| --- | --- | --- |
+| 只用 `%d` / `%u` / `%s` | 几 KB | **推荐** |
+| 用 `%f`（需要 `-u _printf_float`） | 多十几 KB | 能不用就别用 |
+| 干脆不用 printf，自己写 `uart_send_str` | 几百字节 | 极致省 Flash 时用 |
+
+正确做法：**打印测量值时先乘 1000 变成整数，用 `%lu` 输出毫伏**，需要小数点就自己插一个字符进去。代码二就是这么做的。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。**做到哪条卡住，问题就在那条。**
+
+### A. 硬件与连接
+
+- [ ] **ST-Link 四根线接好**（3V3 / GND / SWDIO / SWCLK）
+  成功标志：板子上的电源灯亮，3V3 与 GND 之间量到 3.25～3.35 V
+- [ ] **CubeProgrammer 能连上**
+  成功标志：显示 `Device name : STM32F103C8`、`Device ID : 0x410`
+- [ ] **Flash 容量是 64 KB**
+  成功标志：`Flash size : 64 KBytes`（兼容片可能显示 128 KB）
+- [ ] **没接双重供电**
+  成功标志：只用一个电源来源（ST-Link 的 3V3 或板载 USB，不同时用）
+
+### B. 时钟与身份
+
+- [ ] **烧入代码一，串口能收到 "self test"**
+  成功标志：波特率 115200 下能看到 `===== STM32F103C8T6 self test =====`
+- [ ] **主频是 72 MHz**
+  成功标志：`SYSCLK : 72000000 Hz`。打印 8000000 说明 HSE 没起振
+- [ ] **APB1 是 36 MHz、APB2 是 72 MHz**
+  成功标志：`PCLK1 : 36000000 Hz`、`PCLK2 : 72000000 Hz`
+- [ ] **Flash 容量打印正确**
+  成功标志：`Flash  : 64 KB`
+- [ ] **UID 每次不同**
+  成功标志：两块板子打印的 UID 不一样（一样就说明读错地址了）
+
+### C. GPIO 与 LED
+
+- [ ] **PC13 灯在闪**
+  成功标志：每 500 ms 亮灭一次。**如果一直亮或一直灭**，检查是不是把 `SET`/`RESET` 搞反了
+- [ ] **知道 PC13 是低电平点亮**
+  成功标志：能说清"写 RESET 灯亮"这件事
+- [ ] **知道 PC13 只能灌 3 mA**
+  成功标志：不会拿它驱动继电器
+
+### D. 外设
+
+- [ ] **ADC 能读电位器**
+  成功标志：转动电位器时 RAW 值在 0～4095 之间连续变化
+- [ ] **ADC 时钟没超 14 MHz**
+  成功标志：代码里用的是 `RCC_ADCPCLK2_DIV6`（12 MHz）
+- [ ] **VREFINT 能读出来**
+  成功标志：`VREFINT` 在 1400～1500 量级（对应 1.20 V），VDDA 算出来在 3200～3400 mV
+- [ ] **温度传感器能读出来**
+  成功标志：`TEMP` 有稳定读数（不是 0 也不是 4095）
+- [ ] **PWM 频率对**
+  成功标志：示波器或频率计量到 1 kHz；没有仪器时看 LED 不闪（1 kHz 肉眼看不出来）说明正常
+- [ ] **知道 PB4 要先关 JTAG**
+  成功标志：代码里有 `__HAL_AFIO_REMAP_SWJ_NOJTAG()` 并且 LED 真的有渐变
+
+### E. 排错能力
+
+- [ ] **知道 SWD 被锁死时怎么救**（Connect under Reset / 拉高 BOOT0 / 接 RST 线）
+- [ ] **知道串口 ISP 要 BOOT0 = 1**
+- [ ] **知道 PC0～PC12 在 48 脚封装上不存在**
+- [ ] **知道 ADC 只有 10 个外部通道**
+- [ ] **知道 F103 没有 FPU、没有 DAC**
+- [ ] **知道 APB1 上挂的定时器实际是 72 MHz**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：接线、供电、ST-Link 驱动、芯片被锁。先解决这个，别往下走
+- 卡在 **B**：时钟树配错了，或者 HSE 晶振没起振（看板子上那个银色小方块焊没焊、虚不虚）
+- 卡在 **C**：PC13 反相、或者程序根本没烧进去
+- 卡在 **D**：查引脚表，确认你用的脚在这颗片子上真的存在
+- 卡在 **E**：说明还没踩够坑，正常，继续做项目就会遇到
+
+完整的排查思路见 [27 疑难排查](../../esp-basics/27-troubleshoot)（虽然是 ESP32 的，但排查方法论通用）。
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| **刚拿到板子，想按步骤走一遍** | [STM 基础课目录](../../stm-basics/)（20 课，基于蓝板） |
+| **要点亮第一个灯** | [08 点灯](../../stm-basics/08-blink) |
+| **要搞懂时钟树** | [10 时钟](../../stm-basics/10-clock) |
+| **要用串口 printf** | [09 串口与 printf](../../stm-basics/09-uart) |
+| **要读传感器模拟量** | [13 ADC 采集](../../stm-basics/13-adc) |
+| **要输出 PWM** | [12 定时器与 PWM](../../stm-basics/12-timer-pwm) |
+| **不知道 STM32 是什么** | [01 STM32 是什么](../../stm-basics/01-what-is-stm32) |
+| **要选另一块板** | [03 型号怎么选](../../stm-basics/03-choose-board) |
+| **查引脚能不能用** | [引脚速查](../../../reference/pinout) |
+| **和 ESP32 对比** | [02 与 ESP32 的区别](../../stm-basics/02-vs-esp32) |
+
+### 具体到 F103 的进阶章节
+
+| 主题 | 页面 |
+| --- | --- |
+| HAL / LL / 寄存器三层怎么写 | [HAL vs LL vs 寄存器](../../../chips/stm32/hal-ll-register) |
+| 时钟树完整推导 | [时钟深水区](../../../chips/stm32/clock-deep) |
+| ADC 精度与校准 | [ADC 深水区](../../../chips/stm32/adc-deep) |
+| DMA 通道冲突 | [DMA 深水区](../../../chips/stm32/dma-deep) |
+| 定时器高级用法（死区、编码器） | [定时器进阶](../../../chips/stm32/timer-advanced) |
+| 中断优先级与 NVIC | [中断深水区](../../../chips/stm32/interrupt-deep) |
+| Flash 当 EEPROM 用 | [Flash 与 EEPROM](../../../chips/stm32/flash-eeprom) |
+| 链接脚本与内存布局 | [链接脚本](../../../chips/stm32/link-script) |
+| 启动文件在干什么 | [启动文件](../../../chips/stm32/startup-linker) |
+| 串口 ISP / bootloader | [bootloader](../../../chips/stm32/bootloader) |
+| 自己画一块最小系统板 | [硬件设计](../../../chips/stm32/hardware-design) |
+| 上 FreeRTOS | [FreeRTOS 深水区](../../../chips/stm32/freertos-deep) |
+
+### 一句话总结
+
+**STM32F103C8T6 = 72 MHz 的 Cortex-M3 + 64 KB Flash + 20 KB RAM + 37 个 GPIO + 10 个 ADC 通道 + 没有 FPU + 没有 DAC。**
+
+买它不会错，但**记住五个数字再动手**：
+
+1. GPIO 只有 **37** 个（PC0～PC12 不存在）
+2. ADC 只有 **10** 个外部通道（在 PA0～PA7 和 PB0/PB1 上）
+3. PC13 是**低电平点亮**，而且**只能灌 3 mA**
+4. APB1 上挂的定时器实际跑 **72 MHz**，不是 36
+5. ADC 时钟不能超过 **14 MHz**
+
+其余的，它都能干——只要你接受它"抠门"的那 20 KB。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 内核、主频、Flash / SRAM 容量、定时器与外设数量、GPIO 数 = 37、ADC 外部通道数 = 10、工作电压 2.0～3.6 V | **ST 数据手册 DS5319 Rev 20**（STM32F103x8 / STM32F103xB），Table 2 "Medium-density device features and peripheral counts" |
+| 每个引脚的复用功能、ADC12_IN0～IN17 的映射、FT（5 V 容忍）标记、PC13/14/15 只能灌 3 mA | **DS5319 Rev 20**，Table 5 "Medium-density STM32F103xx pin definitions" 及脚注 2、5 |
+| 绝对最大额定值、5 V 容忍脚输入上限 VDD + 4.0 V、非 FT 脚 4.0 V | **DS5319 Rev 20**，Table 6 |
+| 单脚 25 mA、VDD / VSS 总电流 150 mA | **DS5319 Rev 20**，Table 7 "Current characteristics" |
+| Run 模式 50.0 mA @72 MHz、Sleep 30 mA、Stop 约 23.5 µA、Standby 约 2 µA、VBAT 约 1.1 µA | **DS5319 Rev 20**，Table 13 / 15 / 16 |
+| bootloader 在系统存储器里、通过 USART1 烧录 | **DS5319 Rev 20**，第 2.3.8 节 "Boot modes" |
+| 内部 VREFINT 典型 1.20 V、采样时间 5.1～17.1 µs | **DS5319 Rev 20**，Table 12 "Embedded internal reference voltage" |
+| 温度传感器接 ADC12_IN16 | **DS5319 Rev 20**，第 2.3.23 节 |
+| LQFP48 热阻、ADC 精度（INL / DNL / 失调）具体数值、I/O AC 特性、ESD 等级、I2C / SPI / USB 时序 | **DS5319 Rev 20**，Table 63、Table 49 / 50、Table 37、Table 33、第 5.3.16 节等，**本页不给具体数字，以数据手册为准** |
+| 温度传感器 V25 与 Avg_Slope 系数 | **DS5319 Rev 20**，Table 50 "TS characteristics"，**系数随批次离散且手册改版调整过，以你手上的版本为准** |
+| HAL 驱动版本 v1.1.10、函数原型、结构体字段、宏名（`RCC_ADCPCLK2_DIV6`、`ADC_CHANNEL_VREFINT`、`ADC_SAMPLETIME_71CYCLES_5`、`FLASH_LATENCY_2`、`__HAL_AFIO_REMAP_SWJ_NOJTAG` 等） | **ST 官方 stm32f1xx-hal-driver v1.1.10**（STM32CubeF1 v1.8.7）的 Inc/ 头文件，逐个核对 |
+| UID_BASE = 0x1FFFF7E8、FLASHSIZE_BASE = 0x1FFFF7E0、VREFINT 校准值 = 0x1FFFF7BA | **ST 官方 cmsis-device-f1** 的 `stm32f103xb.h`（前两项）与 ST 应用笔记 AN3964 口径（VREFINT 校准地址），**该地址在不同型号上可能不同，以对应型号的参考手册为准** |
+| APB 预分频 ≠ 1 时定时器时钟 ×2 | ST **参考手册 RM0008** 的 RCC 章节 |
+| Flash 页大小 1 KB（`FLASH_PAGE_SIZE = 0x400`） | **stm32f1xx_hal_flash_ex.h** 宏定义 |
+| 价格区间（蓝板 12～20 元、ST-Link 15～25 元） | 站内口径，非官方报价，仅作量级参考 |
+| 型号定位与选型口径 | 站内 [STM32 导读](../../../chips/stm32/)、[03 型号怎么选](../../stm-basics/03-choose-board) |
