@@ -1,0 +1,479 @@
+---
+title: Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）
+description: 手上这块 Pico 的实操说明：Pico / Pico W / Pico 2 三个版本怎么一眼认出来、为什么必须按住 BOOTSEL 再上电才出现 RPI-RP2 盘、Pico W 的板载 LED 根本不在 GP25、40 针排针是空焊盘要自己焊、3V3(OUT) 只够 300 mA 量级、MicroPython 和 C SDK 两条路怎么起步
+sidebar_position: 1
+---
+
+# Raspberry Pi Pico / Pico W / Pico 2
+
+**如果你现在只想知道手上这块板怎么用：从第五节开始。** 这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚。
+
+**如果你在纠结买哪一版：** 三块板长得几乎一样，区别只有三条——**有没有无线（W 后缀）、芯片是 RP2040 还是 RP2350（Pico 2）、排针有没有焊好（H 后缀）**。第一节有一张对照表，先看清再下单。
+
+芯片本身的内核、SRAM 结构、PIO、ADC 通道、电气参数，全部在 [RP2040 芯片系列页](./rp2040) 里，**本页不重复那张规格表**。这一页只解决"我手里这块实物板"的问题。
+
+| 本页会讲 | 去哪一页看 |
+| --- | --- |
+| 三个版本怎么选、怎么认 | 第一、二节（本页） |
+| 排针每个针号对应哪个 GP | 第四节（本页） |
+| BOOTSEL 时序、UF2 拖拽、MicroPython / C SDK | 第五、六节（本页） |
+| 供电上限、配件买什么 | 第七节（本页） |
+| 双核 133 MHz、264 KB SRAM、8 个 PIO 状态机 | [RP2040 芯片页](./rp2040) |
+| 30 个 GPIO 的复用、ADC 通道、电气范围 | [RP2040 芯片页](./rp2040) |
+| 引脚速查总表 | [引脚速查](../../../reference/pinout) |
+
+## 一、这块板是什么
+
+一句话：**树莓派基金会给自家 RP2040 芯片配的一块 DIP-40 外形的入门底板——两根 20 针排针、一颗 BOOTSEL 键、一个 Micro-USB 口，再加一颗能直接点的板载 LED。**
+
+它存在的意义是**把入门门槛压到"拖一个文件"**：RP2040 的 USB 下载器固化在芯片 ROM 里，所以这块板不需要任何调试器、不需要装驱动、不需要命令行——按住一个键插上 USB，电脑上就多出一个 U 盘，把 .uf2 固件拖进去就烧完了。二十多块钱买到"开箱即跑"，这是它最硬的竞争力。
+
+板子两侧的长边是**半孔（castellated，也叫邮票孔）**——除了插排针，还可以把整块板像贴片元件一样回流焊到自己画的底板上，这让它同时是"开发板"和"模块"。
+
+### 三个版本 + 两个 H 变体
+
+| 型号 | 芯片 | 无线 | Flash | 排针 | 板载 LED 接在哪 | 适合谁 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Pico** | RP2040 | 无 | 2 MB | **空焊盘，要自己焊** | **GP25** | 学 MicroPython、点灯、跑 PIO、预算最紧 |
+| **Pico H** | RP2040 | 无 | 2 MB | **已焊好** + 3 针调试座 | GP25 | 不想动烙铁、需要插调试线 |
+| **Pico W** | RP2040 | **WiFi 4 + 蓝牙 5.2** | 2 MB | **空焊盘** | **无线芯片上的 WL_GPIO0，不在 GP25** | 要联网、要蓝牙 |
+| **Pico WH** | RP2040 | WiFi 4 + 蓝牙 5.2 | 2 MB | 已焊好 + 调试座 | 同 Pico W | 要联网又不想焊 |
+| **Pico 2** | **RP2350**（双核 M33 或双核 RISC-V） | 无 | **4 MB** | 空焊盘 | GP25 | 想要更强内核、更大内存，仍想跑 Pico 1 的例程 |
+| **Pico 2 W** | RP2350 | WiFi 4 + 蓝牙 5.2 | 4 MB | 空焊盘 | 无线芯片上的 WL_GPIO0 | 同上，且要联网 |
+
+:::tip[选型只用问三句话]
+1. **要联网吗？** 要 → 带 W 的型号。不要 → 省十几块。
+2. **要更强的芯片吗？** 只是学 MicroPython、点灯、读传感器，RP2040 完全够；要跑更大的程序、更多状态机 → Pico 2。
+3. **有烙铁吗？** 没有、也不想买 → 选带 H 的型号（排针已焊）。**注意：H 和 W 可以叠加，就是 Pico WH；Pico 2 H 同样存在。**
+:::
+
+:::warning[Pico 2 不是"Pico 1 换了颗芯片"这么简单]
+Pico 2 的芯片是 **RP2350**，不属于 RP2040 家族：默认主频、SRAM 容量、PIO 块数、启动流程都不同，**MicroPython 固件和 C SDK 的板型名也不一样**（pico2 / pico2_w）。三块板外形尺寸和 40 针定义一致，但**固件刷错版本就是黑屏不跑**。认版本的方法见第二节。
+:::
+
+## 二、实物辨认与验货
+
+### 板子上能看到的元件
+
+| 位置 | 元件 | 怎么认 |
+| --- | --- | --- |
+| 正面中部 | **RP2040 主控** | 方形 QFN 芯片，丝印 RP2040 与树莓派 logo |
+| 正面中部 | **QSPI Flash** | 小方形 8 脚芯片，丝印通常是 W25Q16JV（2 MB）；Pico 2 上是 4 MB 的料 |
+| 正面中部 | **12 MHz 晶振** | 银色小方块；RP2040 的 USB 下载器要求 12 MHz，**这块板不能换晶振** |
+| 正面靠 USB | **电源管理芯片** | 丝印 RT6150 系列，buck-boost 开关电源（不是普通 LDO），把 VSYS 转 3.3 V |
+| 一侧长边 | **BOOTSEL 按键** | 唯一的按键，白色小方块；**按下去不影响运行，只在上电瞬间被采样** |
+| 短边一端 | **Micro-USB 座** | Pico 1 / Pico 2 全系都是 Micro-USB，**没有 Type-C 版本** |
+| 短边另一端 | **3 个调试焊盘** | 丝印 DEBUG，顺序 SWCLK / GND / SWDIO，可焊 3 针排针或用探针 |
+| 正面 | **板载 LED** | Pico / Pico 2 上一颗绿色小灯接 GP25；**Pico W / Pico 2 W 上这颗灯在无线芯片的控制脚上** |
+| 两侧长边 | **半孔 + 焊盘** | 40 个半孔，2.54 mm 间距；出厂**没有焊排针** |
+| Pico W 正面 | **金属屏蔽罩** | 盖住 CYW43439 无线芯片，**有罩子基本就是 W 版** |
+| Pico W 正面 | **板载天线** | 屏蔽罩旁一段 PCB 走线天线（Pico 2 W 的天线形式以官方数据手册为准） |
+
+### 三分钟认出版本
+
+| 你要确认的 | 最快的办法 | 更稳的办法 |
+| --- | --- | --- |
+| **有没有无线** | 找金属屏蔽罩和 PCB 天线 | 进 BOOTSEL 模式后读 U 盘里的 INFO_UF2.TXT，模型名会写明 |
+| **是 RP2040 还是 RP2350** | 看主控丝印：RP2040 / RP2350（字很小，用手机微距拍） | 跑一行 MicroPython：import os; print(os.uname())，machine 字段会写出板卡名 |
+| **是 Pico 1 还是 Pico 2** | 看 Flash 容量（2 MB / 4 MB），更省事的是看 U 盘名 | 见第六节的 UF2 盘名对照 |
+| **排针焊没焊** | 直接看 | 带 H 后缀的型号出厂已焊 + 带调试座 |
+| **是不是官方板** | 板边丝印有没有 Raspberry Pi Pico 与认证标 | 看背面丝印版本号与元件布局是否和官方照片一致 |
+
+### 正品 / 克隆板 / 冒充货怎么分
+
+| 观察点 | 树莓派官方板 | 第三方 RP2040 板（正常商品） | 要警惕的 |
+| --- | --- | --- | --- |
+| 板型 | 官方 21 × 51 mm 长条 | 各种形状：有的加 Type-C、有的加屏、有的做成 Nano 尺寸 | 号称 Pico 但形状不同，其实是别家的板 |
+| 主控丝印 | RP2040 | 也是 RP2040（正品芯片） | 丝印被打磨、重打 |
+| USB 座 | Micro-USB | 常见 Type-C | 号称 Pico W 却既没屏蔽罩也没天线 |
+| 无线部分（W 版） | CYW43439 带屏蔽罩 + 板载天线 | — | 只有一块空焊盘，或贴了个无字芯片 |
+| 丝印质量 | 规整，有 Raspberry Pi logo | 各家自己的 logo | logo 模糊、形状走样 |
+| Flash | 2 MB（W25Q16JV） | 常见 2 / 4 / 8 / 16 MB | 号称 16 MB 实测 2 MB |
+| 价格 | 官方价，二十多元起 | 十多元起 | 明显低于官方价还自称官方板 |
+
+### 验货三件事
+
+| 步骤 | 怎么做 | 通过标准 |
+| --- | --- | --- |
+| **1. 进 BOOTSEL 模式** | 拔掉 USB → **按住 BOOTSEL 不放** → 插 USB → 松开 | 电脑出现一个名为 RPI-RP2（Pico 2 上是 RP2350）的 U 盘 |
+| **2. 读板卡信息文件** | 打开那个 U 盘，读 INFO_UF2.TXT | 里面有 Model 行，写着你手上这块板的确切型号 |
+| **3. 点灯验硬件** | 刷官方 MicroPython 固件，按第五节的程序跑一遍 | 板载 LED 每秒闪一次，串口打印板卡名 |
+
+:::danger[别把"能进 U 盘"当成全部通过]
+U 盘能出现只证明 **ROM 里的下载器正常**，不证明 Flash 好、不证明 LED 好、不证明无线芯片好（W 版）。
+**三步都要做完**：U 盘出现 → INFO_UF2.TXT 里型号与你买的一致 → 烧完固件灯真会闪。第三步才是"整块板活着"的证据。
+:::
+
+## 三、板载资源清单
+
+| 项目 | 具体是什么 | 关键说明 |
+| --- | --- | --- |
+| **USB 口** | 1 个 Micro-USB | 供电 + 烧录 + 串口 REPL + 用户 USB 设备，**一个口全包** |
+| **按键** | 1 颗 **BOOTSEL** | 接在 QSPI Flash 的片选线上，**不是 GPIO，程序里读不到** |
+| **复位** | **没有复位按键**，只有 RUN 引脚（第 30 针） | 想复位就短接 RUN 到 GND，或拔插 USB |
+| **板载 LED** | Pico / Pico 2：绿色 LED 接 GP25，高电平点亮 | **Pico W / Pico 2 W：LED 挂在无线芯片的 WL_GPIO0，不在 GP25** |
+| **电源管理** | RT6150 系列 buck-boost 开关电源 | 把 VSYS（1.8～5.5 V）转成 3.3 V，比线性 LDO 效率高、发热小 |
+| **主晶振** | 12 MHz | USB 下载器和 USB 通信都依赖它，**没有它就进不了 BOOTSEL 模式** |
+| **Flash** | QSPI 外挂，Pico 系 2 MB，Pico 2 系 4 MB | 芯片内部**没有 Flash**，程序靠 XIP 直接从这颗料里取指 |
+| **排针** | 2 × 20 针 = **40 针**，2.54 mm 间距 | **出厂不焊**，只有半孔焊盘 |
+| **调试口** | 3 个焊盘：SWCLK / GND / SWDIO | 有它才能单步调试、救砖；H 型号焊了 JST-SH 座 |
+| **无线（仅 W 版）** | CYW43439：WiFi 4（802.11n 2.4 GHz）+ 蓝牙 5.2 | 通过 SPI 挂在 RP2040 上，**用之前必须先初始化** |
+| **板载传感器** | **都没有** | 没有 IMU、没有麦克风；ADC 通道 4 测的是芯片内部温度 |
+| **尺寸与安装孔** | 约 21 × 51 mm，**没有安装孔** | 固定靠排针插座或双面胶；具体尺寸以官方数据手册的机械图为准 |
+
+## 四、引脚与接线
+
+### 先记住三个数字：30 / 26 / 40
+
+| 数字 | 含义 |
+| --- | --- |
+| **30** | RP2040 一共有 30 个用户 GPIO（GP0～GP29），另有 6 个 QSPI 专用脚接 Flash |
+| **26** | 这块板**真正引到排针上**的 GPIO 个数：GP0～GP22 + GP26～GP28 |
+| **40** | 排针总针数（两根各 20 针），其中 26 个是 GPIO，其余是地、电源和 RUN |
+
+**没引出的 4 个是 GP23 / GP24 / GP25 / GP29**——它们在板上被电源管理、VBUS 检测、板载 LED、VSYS 电压检测占用了。另外那 3 个 DEBUG 焊盘不算在 40 针里。
+
+### 一侧 20 针（USB 朝上时的**左列**，从上到下）
+
+| 针号 | 丝印 | 类型 | 芯片脚 | 丝印标注的常用复用 |
+| --- | --- | --- | --- | --- |
+| 1 | GP0 | I/O | GP0 | UART0 TX / I2C0 SDA / SPI0 RX |
+| 2 | GP1 | I/O | GP1 | UART0 RX / I2C0 SCL / SPI0 CSn |
+| 3 | GND | 地 | — | — |
+| 4 | GP2 | I/O | GP2 | I2C1 SDA / SPI0 SCK |
+| 5 | GP3 | I/O | GP3 | I2C1 SCL / SPI0 TX |
+| 6 | GP4 | I/O | GP4 | I2C0 SDA / SPI0 RX |
+| 7 | GP5 | I/O | GP5 | I2C0 SCL / SPI0 CSn |
+| 8 | GND | 地 | — | — |
+| 9 | GP6 | I/O | GP6 | I2C1 SDA / SPI0 SCK |
+| 10 | GP7 | I/O | GP7 | I2C1 SCL / SPI0 TX |
+| 11 | GP8 | I/O | GP8 | I2C0 SDA / SPI1 RX |
+| 12 | GP9 | I/O | GP9 | I2C0 SCL / SPI1 CSn |
+| 13 | GND | 地 | — | — |
+| 14 | GP10 | I/O | GP10 | I2C1 SDA / SPI1 SCK |
+| 15 | GP11 | I/O | GP11 | I2C1 SCL / SPI1 TX |
+| 16 | GP12 | I/O | GP12 | UART0 TX / I2C0 SDA / SPI1 RX |
+| 17 | GP13 | I/O | GP13 | UART0 RX / I2C0 SCL / SPI1 CSn |
+| 18 | GND | 地 | — | — |
+| 19 | GP14 | I/O | GP14 | I2C1 SDA / SPI1 SCK |
+| 20 | GP15 | I/O | GP15 | I2C1 SCL / SPI1 TX |
+
+### 另一侧 20 针（**右列**，从下往上数针号 21～40；即 USB 朝上时第 40 针在最上面）
+
+| 针号 | 丝印 | 类型 | 芯片脚 | 说明 |
+| --- | --- | --- | --- | --- |
+| 21 | GP16 | I/O | GP16 | SPI0 RX / I2C0 SDA |
+| 22 | GP17 | I/O | GP17 | SPI0 CSn / I2C0 SCL / UART0 RX |
+| 23 | GND | 地 | — | — |
+| 24 | GP18 | I/O | GP18 | SPI0 SCK / I2C1 SDA |
+| 25 | GP19 | I/O | GP19 | SPI0 TX / I2C1 SCL |
+| 26 | GP20 | I/O | GP20 | I2C0 SDA / SPI0 RX |
+| 27 | GP21 | I/O | GP21 | I2C0 SCL / SPI0 CSn |
+| 28 | GND | 地 | — | — |
+| 29 | GP22 | I/O | GP22 | 普通 GPIO（无默认外设） |
+| 30 | RUN | 输入 | RP2040 使能脚 | 内部约 50 kΩ 上拉；**拉低即复位**，等于复位键 |
+| 31 | GP26 | I/O / ADC | GP26（ADC0） | 模拟输入 0，I2C1 SDA |
+| 32 | GP27 | I/O / ADC | GP27（ADC1） | 模拟输入 1，I2C1 SCL |
+| 33 | AGND | 模拟地 | — | 接传感器地，采样更干净 |
+| 34 | GP28 | I/O / ADC | GP28（ADC2） | 模拟输入 2 |
+| 35 | ADC_VREF | 输入 | ADC 基准 | 默认由 3V3 经滤波供给；**外加电压不要超过 3.3 V** |
+| 36 | 3V3(OUT) | 电源输出 | — | 板载 3.3 V 输出，**给外设的能力见第七节** |
+| 37 | 3V3_EN | 输入 | 电源使能 | 拉低关掉 3.3 V；内部上拉到 VSYS，**别长期硬拉低** |
+| 38 | GND | 地 | — | — |
+| 39 | VSYS | 电源输入 | — | 板子主输入，**1.8～5.5 V**，电池接这里 |
+| 40 | VBUS | 电源 | — | USB 的 5 V，经二极管进 VSYS；**别从这里倒灌 5 V** |
+
+:::tip[两个反直觉的针号]
+- **GP14 / GP15 在第 19、20 针，不是板子末尾**——很多人照着"GP0 到 GP22 顺排"去数，结果数到 GP13 就断了。
+- **右列针号是"从下往上"数的**：第 40 针（VBUS）在最上面，第 21 针在最下面。**排版按机械位置走，不按数字大小走。**
+:::
+
+### 板内被占用的脚（能测不能用）
+
+| 引脚 | 被谁占用 | 后果 |
+| --- | --- | --- |
+| **GP23** | 板上开关电源的省电模式控制 | 外接负载会把电源管理搞乱 |
+| **GP24** | USB 供电检测（插着 USB 时为高） | 当输入用会误判供电状态 |
+| **GP25** | 板载 LED（Pico / Pico 2） | 只能点灯；**Pico W 上这个脚是无线芯片的 WL_GPIO0，点它不亮灯** |
+| **GP29** | ADC3，测 VSYS 的三分之一分压 | 不能接外部模拟量；Pico W 上还被无线 SPI 复用，**SPI 事务期间读不到 VSYS** |
+| **6 个 QSPI 脚** | 外挂 Flash 的总线 | 根本没引到排针上，**想接也接不到** |
+| **BOOTSEL** | QSPI Flash 片选 | 不是 GPIO；程序里没有"读 BOOTSEL 键"这回事 |
+
+### 电源引出点怎么用
+
+| 引出点 | 是什么 | 能做什么 | 不能做什么 |
+| --- | --- | --- | --- |
+| VBUS（40） | USB 5 V | 给 5 V 小外设取电（**电流算进 USB 口的总预算**） | 别从外部往这里灌 5 V，会和 USB 打架 |
+| VSYS（39） | 板子主输入，1.8～5.5 V | 接电池盒、接 5 V 电源做独立供电 | 超过 5.5 V 会损坏板子；**外部供电时别同时插 USB** |
+| 3V3(OUT)（36） | 板载 3.3 V 输出 | 给传感器、OLED、逻辑芯片 | 舵机、电机、继电器、灯带**绝对不能接** |
+| 3V3_EN（37） | 3.3 V 使能 | 拉低关电（低功耗实验） | 别长期硬拉低，也别外加强上拉 |
+| RUN（30） | 复位 | 接按钮做复位键；调试器用它复位 | 别外加强上拉 |
+| GND / AGND | 地 | 所有外设必须共地 | AGND 只给模拟部分用 |
+
+## 五、开箱到跑通
+
+从拆快递到板载灯闪起来，七步。每一步都给了"看到什么才算过"。
+
+| 步骤 | 动作 | 成功标志 |
+| --- | --- | --- |
+| **1. 决定焊不焊排针** | 要插面包板就焊 2 × 20 针；只用半孔贴片就不焊 | 排针垂直、不歪、每个针都上锡 |
+| **2. 目视检查** | 看 Micro-USB 座有没有虚焊、半孔有没有氧化 | 无肉眼可见损伤 |
+| **3. 按住 BOOTSEL 插 USB** | **按住不放** → 插线 → 松开 | 板上有一颗小灯亮；电脑出现 RPI-RP2 盘（**没盘 = 没进模式**，见第六节） |
+| **4. 拖固件** | 把官方 MicroPython 的 .uf2 拖进那个盘 | 盘自动消失、板子重启，此时板载灯不再常亮（说明在跑用户固件） |
+| **5. 连串口** | Windows 设备管理器找新增的 COM 口；Linux 是 /dev/ttyACM0 | 用 Thonny 或 mpremote 连上，出现 >>> 提示符 |
+| **6. 敲一行** | print("hello pico") | 立刻回显 hello pico |
+| **7. 跑点灯程序** | 把下面的程序粘进 REPL 或存成 main.py | 板载灯每秒闪一次，串口打印板卡信息 |
+
+:::tip[第 3 步是整条链路的分水岭]
+只要 RPI-RP2 盘出现，就同时证明了：**USB 线是数据线、板子活着、12 MHz 晶振正常、ROM 下载器正常、Flash 通信正常。**
+反之，第 3 步过不去就按第六节的失败表逐条排，**不要先怀疑自己写的代码**。
+:::
+
+### 刷 MicroPython 固件（两种做法）
+
+| 做法 | 步骤 | 适合谁 |
+| --- | --- | --- |
+| **拖拽（最稳）** | 官网下载对应板型的 .uf2 → 进 BOOTSEL 模式 → 拖进 RPI-RP2 盘 | 所有人，尤其是第一次 |
+| **Thonny 一键装** | Thonny → 解释器选 "MicroPython (Raspberry Pi Pico)" → 按提示装固件 | 完全不想碰文件系统 |
+
+固件文件名形如 rp2-pico-日期-v版本.uf2；**Pico W 要用带 -pico-w 的版本，Pico 2 要用 pico2 版本**。具体文件名与最新版本以 MicroPython 官网下载页为准。
+
+### 最小可跑程序（MicroPython）
+
+这块程序对 Pico / Pico W / Pico 2 通用——**注意它用的是板级别名 "LED"，不是 25**，所以 W 版也能点亮。
+
+```python
+# Pico 三兄弟通用：点灯 + 自报家门
+# 固件：官方 MicroPython（rp2 端口）
+from machine import Pin, freq
+import time, os
+
+led = Pin("LED", Pin.OUT)          # Pico/Pico2 -> GP25；Pico W -> 无线芯片上的 LED
+
+u = os.uname()
+print("sysname :", u.sysname)
+print("board   :", u.machine)      # 这里会写出你的板卡型号
+print("firmware:", u.release)
+print("cpu MHz :", freq() // 1000000)
+
+for i in range(10):
+    led.toggle()
+    print("blink", i + 1, "=", led.value())
+    time.sleep(0.5)
+
+led.off()
+print("done")
+```
+
+**成功标志：** 串口先打印五行信息（board 那行与你的实物型号一致），随后板载灯亮灭十次，最后打印 done。
+
+:::note[老固件上 Pin("LED") 会报错]
+板级别名 "LED" 是较新固件才有的。如果你的固件很老，Pico / Pico 2 上直接写 Pin(25, Pin.OUT)；Pico W 上没有等价写法，**必须升级固件**——这就是"W 版和老例程对不上"的根源。
+:::
+
+## 六、烧录与调试
+
+### 进 BOOTSEL 模式的两种时序
+
+| 场景 | 步骤 | 结果 |
+| --- | --- | --- |
+| **冷启动（最常用）** | 拔掉 USB → **按住 BOOTSEL** → 插 USB → 松开 | 出现 RPI-RP2 盘 |
+| **热复位（不用拔线）** | 板子正在跑程序时，**按住 BOOTSEL** → 用镊子或导线把 RUN（第 30 针）短接到 GND → 松开 RUN → 松开 BOOTSEL | 同样出现 RPI-RP2 盘 |
+
+**关键在"上电或复位的那一瞬间 BOOTSEL 是低电平"。** 板子跑起来之后再按 BOOTSEL 没有任何反应——它不按键、不中断、不弹盘。
+
+### UF2 盘名对照
+
+| 板子 | BOOTSEL 模式下的盘名 |
+| --- | --- |
+| Pico / Pico H / Pico W / Pico WH | RPI-RP2 |
+| Pico 2 / Pico 2 W | RP2350（以官方数据手册与实物为准） |
+
+盘里有一个 INFO_UF2.TXT，写着板型与下载器版本，**这是验货时最可靠的一行字**。
+
+### 烧录失败 / 连不上对照表
+
+| 现象 | 最可能原因 | 怎么解 |
+| --- | --- | --- |
+| 插上 USB 后**没有任何盘**，灯也不亮 | 用了**只能充电的 USB 线** | 换一根确定能传数据的线（能连手机传文件的就行） |
+| 有盘，但拖 UF2 后灯不闪 | **固件刷错板型**（Pico W 刷了 Pico 的固件，或反之） | 重新进 BOOTSEL，刷对应板型的固件 |
+| 拖到一半提示"文件太大" | 固件是 4 MB 版（Pico 2），板子是 2 MB 的 Pico 1 | 换成对应板型的固件 |
+| 串口里没有 >>> | 固件没跑起来，或串口工具连了错误的端口 | 重新进 BOOTSEL 看能不能出盘；换 Thonny 自动识别 |
+| Linux 下 /dev/ttyACM0 打不开 | 当前用户不在 dialout 组 | 把用户加进 dialout 组后重新登录 |
+| 程序跑一半卡死，重新插拔也没反应 | 代码把 USB 或时钟搞乱了 | 走"热复位"时序重进 BOOTSEL，刷回正常固件 |
+| C SDK 编译出的 UF2 拖进去没反应 | 板型参数错了（PICO_BOARD 没设或设错） | 见下面的 cmake 命令，W 版必须写 pico_w |
+
+### C SDK 路线（三分钟配好）
+
+```bash
+# 1. 取 SDK（也可以下压缩包）
+git clone https://github.com/raspberrypi/pico-sdk.git
+cd pico-sdk && git submodule update --init
+
+# 2. 让 CMake 找得到它
+export PICO_SDK_PATH=$HOME/pico-sdk        # Windows PowerShell: $env:PICO_SDK_PATH="C:/pico-sdk"
+
+# 3. 在工程目录里生成构建（Pico W 必须显式指定板型）
+cmake -B build -DPICO_BOARD=pico_w         # 普通 Pico 用 pico；Pico 2 用 pico2；Pico 2 W 用 pico2_w
+cmake --build build -j4
+
+# 4. 产物是一个 .uf2，按住 BOOTSEL 插 USB 后拖进去
+ls build/*.uf2
+```
+
+工具链还需要 **Arm GCC**（arm-none-eabi-gcc）与 CMake、Python 3；Windows 上最省事的是装官方 VS Code 扩展（Pico 扩展会一并装好工具链），也可以直接用 pico-vscode 模板工程。
+
+C 版最小点灯（**两段按板型二选一**）：
+
+```c
+#include "pico/stdlib.h"
+
+int main(void) {
+    stdio_init_all();
+#if defined(PICO_DEFAULT_LED_PIN)          // 普通 Pico / Pico 2：LED 在 GP25
+    gpio_init(PICO_DEFAULT_LED_PIN);
+    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
+    while (true) {
+        gpio_xor_mask(1u << PICO_DEFAULT_LED_PIN);
+        sleep_ms(500);
+    }
+#else                                       // Pico W / Pico 2 W：必须初始化无线芯片再点灯
+    if (cyw43_arch_init()) return -1;
+    while (true) {
+        cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, 1);
+        sleep_ms(500);
+        cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, 0);
+        sleep_ms(500);
+    }
+#endif
+}
+```
+
+W 版分支还需要在 CMakeLists.txt 里链接 pico_cyw43_arch_none（或带 lwIP 的变体），并 #include "pico/cyw43_arch.h"；具体链接名以 Pico SDK 官方示例 blink 工程为准。
+
+:::tip[还能用 picotool 少按几次键]
+官方 picotool 可以对已连上 USB 的板子执行 picotool reboot -f -u，直接让它重启进 BOOTSEL 模式，**不用拔线、不用按 BOOTSEL**。调试时非常省事。
+:::
+
+### 要不要买调试器
+
+| 你遇到的情况 | 需要 SWD 调试器吗 |
+| --- | --- |
+| 只是点灯、读传感器、跑 MicroPython | **不需要**，UF2 拖拽 + 串口打印够了 |
+| 程序崩溃后板子完全不出盘、只能靠盲猜 | **需要**，SWD 能直接看内核状态 |
+| 想单步、看寄存器、设断点 | **需要**（或第二块 Pico 刷成 picoprobe 当调试器） |
+
+调试接线只有三根：**SWCLK → SWCLK、SWDIO → SWDIO、GND → GND**（目标板不要再接 3V3，除非确实没有别的供电）。
+
+## 七、供电与配件清单
+
+### 这块板能给出多少 3.3 V
+
+| 项目 | 说明 |
+| --- | --- |
+| 电源拓扑 | RT6150 系列 **buck-boost 开关电源**，不是线性 LDO，发热小、效率高 |
+| 输入范围 | VSYS **1.8～5.5 V**（三节 AA、单节锂电、USB 5 V 都能喂） |
+| 3V3(OUT) 输出能力 | 官方数据手册给出的量级是**几百毫安**（常见标称值 300 mA 量级）；**实际可持续电流受板子散热与外设峰值影响，以官方数据手册为准** |
+| 输入保护 | VBUS 经二极管汇入 VSYS，插 USB 时 VSYS 约比 5 V 低一个二极管压降 |
+| 峰值注意 | WiFi 发射瞬间电流会明显上跳（W 版），电池供电时电压跌落可能导致掉电重启 |
+
+**规矩和所有开发板一样：会动的东西不从这个板子取电。** 舵机、电机、继电器、大功率灯带一律独立供电、只与 Pico 共地。为什么以及怎么接，见 [舵机控制](../../servo) 和 [电源与电池](../../power-battery)。
+
+### 供电要求
+
+| 项目 | 要求 |
+| --- | --- |
+| Micro-USB 供电 | 标准 USB 5 V；**必须是数据线**（充电线不会给电脑枚举设备） |
+| VSYS 排针供电 | 1.8～5.5 V，**别超过 5.5 V**；此时不要同时插 USB |
+| VBUS 排针取电 | 可以给 5 V 小外设，但电流算在 USB 口预算里 |
+| 3V3(OUT) 供电 | 只给"传感器级"负载（几十毫安内），别给执行器 |
+| 电池供电 | 3 节 AA（4.5 V）或单节锂电（3.7～4.2 V）接 VSYS，最简单 |
+
+### 配件清单
+
+| 配件 | 必买？ | 说明 | 价格量级 |
+| --- | --- | --- | --- |
+| **Micro-USB 数据线** | **必买** | 新手第一大坑：充电线插上去灯亮、却永远不出盘 | 5～15 元 |
+| **2.54 mm 排针（2 × 20）** | **必买（除非买 H 版）** | 官方板出厂不焊；买"单排 40 针"掰成两段也行 | 1～3 元 |
+| **电烙铁 + 焊锡** | 焊排针就要 | 没有烙铁就买带 H 的型号，别硬来 | 50～150 元 |
+| **面包板 + 杜邦线** | 强烈建议 | 40 针排针插面包板会占满一整条长边 | 10～30 元 |
+| **Thonny（软件）** | 免费 | 自带 MicroPython 固件安装与 REPL，新手最省心 | 免费 |
+| **万用表** | 强烈建议 | 量 3V3(OUT) 电压、查通断 | 30～100 元 |
+| **独立 5 V 电源（2 A 以上）** | 带电机/舵机时必买 | 必须与 Pico 共地 | 15～40 元 |
+| **电平转换模块** | 接 5 V 逻辑器件时需要 | RP2040 的 IO **不是 5 V 容忍** | 5～15 元 |
+| **SWD 调试器（picoprobe / CMSIS-DAP）** | 可选 | 救砖、单步调试才需要 | 20～50 元 |
+| **Pico 专用底座 / 底板** | 可选 | 焊好排针后插底座，换板方便 | 5～20 元 |
+
+:::danger[排针是这块板最容易报废的一步]
+- **先焊一个针固定，再回焊全部**：一次把所有针都插在面包板上再焊，容易因为受热膨胀把孔位焊歪，之后插不进面包板。
+- **别用大功率烙铁长时间烤焊盘**：半孔焊盘的铜很薄，反复补焊会整片脱落。
+- **焊完量一遍通断**：相邻两针之间不该导通，导通了就是连锡——**上电前一定要查**。
+:::
+
+## 八、这块板特有的坑
+
+**下面全是"这块实物板"才会遇到的问题**；RP2040 芯片层面的坑（没有内部 Flash、GPIO 不是 5 V 容忍、Core1 要手动启动等）在 [RP2040 芯片页](./rp2040) 的对应章节。
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| **插上 USB 等半天没有 U 盘** | 没按 BOOTSEL 就上电，跑的是用户程序 | 拔线 → **按住 BOOTSEL** → 插线 → 松开 |
+| **跑着的时候按 BOOTSEL 完全没反应** | 它只在上电/复位瞬间被采样 | 用"按住 BOOTSEL + 短接 RUN 到 GND"的热复位时序 |
+| **Pico W 上写 Pin(25) 点不亮灯** | **Pico W 的板载 LED 不在 GP25**，挂在无线芯片的 WL_GPIO0 上 | MicroPython 用 Pin("LED")；C SDK 先 cyw43_arch_init() 再用 CYW43_WL_GPIO_LED_PIN |
+| **Pico W 上 WiFi 初始化就崩 / 连不上** | 无线芯片没初始化，或刷的是非 W 版固件 | 刷 -pico-w 固件；C SDK 里 PICO_BOARD=pico_w 且链接 cyw43 组件 |
+| **想在程序里读 BOOTSEL 按键，怎么都读不到** | BOOTSEL 接在 QSPI Flash 的片选上，**不是 GPIO** | 放弃；要用户按键就在排针上外接一个 |
+| **想按"复位键"复位，却发现板上只有一个键** | 官方板**没有复位按键**，只有 RUN 脚 | 把 RUN（第 30 针）对 GND 短接一下；或拔插 USB |
+| **买回来发现排针插不进面包板** | 官方板出厂**不焊排针**，只有半孔 | 自己焊（或买 H 版本）；焊的时候别烤坏焊盘 |
+| **照着"GP0 顺序数"找 GP14/GP15，数不到** | 它们在**第 19、20 针**，右列针号还是从下往上排的 | 照第四节的表数，或直接看板面丝印 |
+| **接了个传感器，读数一直是 0 或满幅** | 接到了 GP29（VSYS/3 分压）、或脚没配成 ADC、或 W 版正在走 SPI | 用 GP26～GP28；W 版避开 SPI 事务期间读 VSYS |
+| **舵机一动板子就重启 / 电脑掉盘** | 从 3V3(OUT) 或 VBUS 抽了大电流，电源塌了 | 舵机改独立电源，只与板子共地 |
+| **接 5 V 传感器后那个脚再也不响应** | RP2040 的 IO **不是 5 V 容忍**，3.3 V 是上限 | 换脚 + 加分压或电平转换；这颗脚的输入保护可能已损坏 |
+| **换一块板刷同一个固件，灯不闪了** | Pico / Pico W / Pico 2 的固件与板型不通用 | 按板型重刷；C SDK 里改 PICO_BOARD |
+| **拖进去的固件"成功"了，但串口没有任何输出** | 程序里没初始化 USB 串口（C SDK 忘记 stdio_init_all()），或代码在别处卡死 | 补 stdio_init_all()；先用 MicroPython 验证硬件是好的 |
+
+## 九、下一步
+
+### 先把这块板吃透
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| **搞懂这颗芯片**（双核、264 KB SRAM、8 个 PIO 状态机、ADC 通道） | [RP2040 芯片系列页](./rp2040) |
+| **查某个针能不能用**（复用、禁区、电源） | [引脚速查](../../../reference/pinout) |
+| **看同目录其他 MCU 开发板** | [其他 MCU 开发板](../mcu/) |
+| **回到开发板图鉴总览** | [开发板图鉴](../) |
+| **需要更强的双核 + 无线** | [RP2040 芯片页](./rp2040) 的选型表；Pico 2 是直接升级项 |
+
+### 接着往下学
+
+| 主题 | 页面 |
+| --- | --- |
+| I2C 设备怎么接、地址怎么查 | [I2C 与地址表](../../i2c-addresses) |
+| SD 卡读写 | [SD 卡](../../sd-card) |
+| 舵机为什么不能从板子取电 | [舵机控制](../../servo) |
+| 电源与电池方案 | [电源与电池](../../power-battery) |
+| 功耗分级与低功耗 | [功耗分级](../../power-levels) |
+| 电机驱动 | [电机驱动](../../motor-driver) |
+| Flash 与文件系统 | [Flash 与 NVS](../../flash-nvs) |
+| 引脚速查总表 | [引脚速查](../../../reference/pinout) |
+
+### 一句话总结
+
+**Pico = RP2040 加一颗 2 MB Flash、一颗 12 MHz 晶振、一个 Micro-USB 口、一颗 BOOTSEL 键和一颗接在 GP25 的 LED，做成 40 针 DIP 外形的小板。** 三个版本只差三件事：无线（W）、芯片（Pico 2 = RP2350）、排针（H 已焊）。
+
+拿到手先做三件事：**换一根数据线、按住 BOOTSEL 插 USB、把固件拖进 RPI-RP2。** 这三件过了，剩下都是软件问题；**而 Pico W 上点不亮灯，九成是因为灯根本不在 GP25。**
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 40 针排针定义（针号、丝印、GP 对应，GND / RUN / GP26～GP28 / ADC_VREF / 3V3_EN / 3V3(OUT) / VSYS / VBUS 的位置）、GP14 / GP15 位于第 19 / 20 针、右侧针号自下而上 | Raspberry Pi《Pico Datasheet》2.1 节 Pinout，官方引脚图（raspberrypi.com/documentation/microcontrollers/pico-series.html） |
+| BOOTSEL 模式触发条件、RPI-RP2 U 盘与 INFO_UF2.TXT、ROM 内 USB MSC 下载器 | 同上 3.1.2 节 BOOTSEL mode；RP2040 Datasheet 2.8.4 节 USB Mass Storage Interface |
+| Pico 的 2 MB QSPI Flash、GP25 接 LED、GP23 / 24 / 25 / 29 板内占用、VSYS 1.8～5.5 V、RT6150 buck-boost 电源链、12 MHz 晶振 | 《Pico Datasheet》About 一节、4.4 节 Powerchain；机械尺寸以该手册机械图为准 |
+| Pico W 的 CYW43439（WiFi 4 / 蓝牙 5.2）、WL_GPIO0 接 LED、WL_GPIO1 接电源省电、WL_GPIO2 接 VBUS 检测、无线 SPI 与 VSYS 监控复用 | 《Pico W Datasheet》板级设计一章的无线接口小节（小节号以该版目录为准） |
+| Pico 2 / Pico 2 W：RP2350（双核 Cortex-M33 或双核 RISC-V Hazard3，150 MHz）、520 KB SRAM、4 MB Flash、3 块 PIO 共 12 个状态机、软硬件兼容 Pico 1 | 《Pico 2 Datasheet》About 一节；RP2350 产品简介 |
+| PICO_BOARD 板型名（pico / pico_w / pico2 / pico2_w）、pico_sdk_import.cmake、cyw43 组件链接方式、picotool reboot -f | Pico SDK 官方文档与 pico-examples 的 blink 工程（Pico SDK 2.x） |
+| Pin("LED") 板级别名、os.uname() 字段、machine.freq() 默认主频、REPL 走 USB CDC | MicroPython 官方文档（rp2 端口 Quick reference 与 machine 模块）；固件版本以 micropython.org 下载页为准 |
+| 3V3(OUT) 输出能力量级、ADC_VREF 用法、RUN 内部上拉 | 《Pico Datasheet》电源与引脚章节；具体数值以官方数据手册为准 |
+| 舵机 / 电机不能从开发板取电 | 站内 [舵机控制](../../servo)、[电源与电池](../../power-battery) |
+| 价格量级 | 站内口径，非官方报价，仅作量级参考 |

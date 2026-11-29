@@ -48,6 +48,17 @@ const sidebars: SidebarsConfig = {
             'hardware/boards/esp/esp32-s2',
             'hardware/boards/esp/esp32-cam',
             // ESP 系列已齐：classic(1) / s3(2) / c3(3) / c6(4) / s2(5) / cam(6)
+            {
+              type: 'category',
+              label: 'ESP 板卡（实物操作）',
+              collapsed: true,
+              items: [
+                'hardware/boards/esp/devkitc-1',
+                'hardware/boards/esp/esp32-cam-board',
+                'hardware/boards/esp/s3-mini',
+                'hardware/boards/esp/wroom-module',
+              ],
+            },
           ],
         },
         {
@@ -62,6 +73,16 @@ const sidebars: SidebarsConfig = {
             'hardware/boards/stm/l4',
             'hardware/boards/stm/h7',
             // STM 系列已齐：f103(1) / f4(2) / g4(3) / l4(4) / h7(5)
+            {
+              type: 'category',
+              label: 'STM 板卡（实物操作）',
+              collapsed: true,
+              items: [
+                'hardware/boards/stm/blue-pill',
+                'hardware/boards/stm/stm32-minimum-board',
+                'hardware/boards/stm/nucleo',
+              ],
+            },
           ],
         },
         {
@@ -77,6 +98,17 @@ const sidebars: SidebarsConfig = {
             'hardware/boards/mcu/nrf52',
             'hardware/boards/mcu/msp430',
             // 其他 MCU 已齐：stc8051(1) / atmega328p(2) / rp2040(3) / domestic(4) / nrf52(5) / msp430(6)
+            {
+              type: 'category',
+              label: 'MCU 板卡（实物操作）',
+              collapsed: true,
+              items: [
+                'hardware/boards/mcu/pico',
+                'hardware/boards/mcu/arduino-uno',
+                'hardware/boards/mcu/stc-minimum',
+                'hardware/boards/mcu/nrf52-devkit',
+              ],
+            },
           ],
         },
         {
@@ -89,6 +121,18 @@ const sidebars: SidebarsConfig = {
             'hardware/boards/linux/rk3568',
             'hardware/boards/linux/allwinner',
             // Linux 开发板已齐：raspberry-pi(1) / rk3568(2) / allwinner(3)
+            {
+              type: 'category',
+              label: 'Linux 板卡（实物操作）',
+              collapsed: true,
+              items: [
+                'hardware/boards/linux/rpi-4-5',
+                'hardware/boards/linux/rpi-zero',
+                'hardware/boards/linux/orange-pi',
+                'hardware/boards/linux/rk3568-board',
+                'hardware/boards/linux/rock-pi',
+              ],
+            },
           ],
         },
       ],

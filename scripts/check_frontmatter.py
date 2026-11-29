@@ -49,13 +49,14 @@ def main():
             raw = raw[3:]
 
         text = raw.decode("utf-8")
-        m = re.match(r"^---\n(.*?)\n---", text, re.S)
+        # 用 \r?\n 兼容 CRLF：知识库同步来的文件是 CRLF，不这样写会误报"没有 frontmatter"
+        m = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.S)
         if not m:
             print(f"{path}: 没有 frontmatter")
             problems += 1
             continue
 
-        for line in m.group(1).split("\n"):
+        for line in m.group(1).splitlines():
             km = KEY_RE.match(line)
             if not km:
                 continue

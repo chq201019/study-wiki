@@ -34,3 +34,6 @@ _ops/cookies.txt
 /scripts/push.ps1
 
 _deploy*.ps1
+# 子代理产生的临时抓取产物
+_tmp_*
+._tmp_*

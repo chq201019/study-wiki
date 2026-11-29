@@ -1,0 +1,638 @@
+---
+title: STM32 最小系统板（非蓝板形态）
+description: 手上这块不是蓝板的最小系统板怎么用：42×54 黑板与 25×25 小板的排针和取电点全不同、电源灯有的挂 5 V 轨有的挂 3.3 V 轨所以灯亮不等于 3.3 V 正常、绿板没有复位键、Micro 板根本没有 BOOT0 跳线、板载 LDO 从 150 mA 到 1 A 差六倍该怎么估、没有 USB 转串口时靠三颗灯验完货
+sidebar_position: 2
+---
+
+# STM32 最小系统板（非蓝板形态）
+
+**如果你现在只想知道手上这块板怎么用：从第五节开始。** 这一页只讲实物——一块没有外壳、没有调试器、没有说明书的裸板，丝印怎么读、先量哪两个电压、没有串口怎么判断它到底跑没跑起来。
+
+**如果你在纠结买哪种：** 蓝板（Blue Pill，那块 23 × 53 mm 的小长条）是这一类板子里名气最大的一种形态，但它**不是唯一形态**。搜"STM32 最小系统板"，你实际会拿到五六种完全不同的板：42 × 54 mm 的方黑板、60 × 70 mm 的绿板带电源开关、49 × 49 mm 的 RBT6 板、25 × 25 mm 的迷你板，甚至 20 × 52 mm 的 Type-C 版蓝板克隆。**它们用的芯片可能一样，排针顺序、取电点、按键数量、板载额外器件却全不一样。**
+
+芯片本身的内核、外设数量、电气参数、和兄弟型号怎么选，全部在 [STM32F103 芯片系列页](./f103) 里，**本页不重复**。这一页只解决"我手里这块实物板"的问题。
+
+| 本页会讲 | 去哪一页看 |
+| --- | --- |
+| 这块板长什么样、怎么确认不是别的板 | 第二、三节（本页） |
+| 排针上哪个针是 5 V、哪个是 3.3 V | 第四节（本页） |
+| 买到手先量什么、没有串口怎么验 | 第二、五节（本页） |
+| 烧录、调试、救砖 | 第六节（本页） |
+| 72 MHz、64 KB Flash、37 个 GPIO 是怎么来的 | [STM32F103 芯片系列页](./f103) |
+| 哪个脚是 ADC、哪个脚不能碰 | [STM32F103 芯片系列页](./f103) 第五节 |
+| 引脚速查总表 | [引脚速查](../../../reference/pinout) |
+
+## 一、这块板是什么
+
+一句话：**把 STM32F103 芯片、一颗 LDO、一颗 8 MHz 晶振、复位电路和几排 2.54 mm 排针焊在一块小 PCB 上，不带任何外设、不带任何调试器的裸板。**
+
+它存在的意义只有一条：**让人用最低成本、最小体积把芯片的全部引脚拿到手上。** 蓝板已经做到了，但蓝板有两个硬限制——形状是固定的小长条（塞不进方形外壳），而且只有 40 个针、板上一颗额外器件都没有。于是市场上长出了另外一批板：有的把板子做成方形好上 M3 铜柱，有的直接焊上一颗 EEPROM 或 SPI Flash，有的加一个电源选择开关，有的把 BOOT0 从跳线帽改成按键。
+
+**这些改造有的帮你，有的坑你。** 本页要做的就是把它们分清楚。
+
+### 它和蓝板、和官方板差在哪
+
+| 维度 | 蓝板 Blue Pill | 本页讲的最小系统板（黑板 / 绿板 / 小板） | 官方 Nucleo / Discovery |
+| --- | --- | --- | --- |
+| **尺寸** | 约 23 × 53 mm 的小长条 | 42 × 54、49 × 49、60 × 70、57 × 62、25 × 25 都有 | 通常 70 × 100 mm 以上 |
+| **排针** | 2 × 20，板上标称可直接插面包板 | 2 × 12 / 2 × 13 / 2 × 15 都有；间距同样是 2.54 mm，但**两排之间的跨距各板不同，能不能直插面包板必须量一下** | Arduino 排针 + morpho 双排针 |
+| **复位键** | 有 | **有的没有**（绿板就没有独立复位键） | 有 |
+| **BOOT0** | 2 位跳线帽 | 跳线帽 / **按键** / **根本没有** | 按键 |
+| **BOOT1** | 2 位跳线帽 | 有的有，有的没有 | 内部处理，不用管 |
+| **板载调试器** | 没有 | 没有 | **有 ST-Link** |
+| **板载额外器件** | 没有 | EEPROM、SPI Flash、OLED 座、nRF24L01 座、电源开关 | 没有 |
+| **安装孔** | 没有 | 方板常有 4 个 M3 孔 | 有 |
+| **USB 口** | Micro-USB，**只供电不通信** | Mini-USB / Micro-USB / Type-C，**多数也只供电** | 带虚拟串口 |
+
+:::tip[先分清"最小系统板"和"开发板"]
+- **最小系统板**：只保证芯片能跑起来的最少外围（电源、晶振、复位、启动选择、排针）。便宜、小、引脚全引出，但**什么都要你自己接**。
+- **开发板**：在最小系统之外再焊上屏、按键、传感器、调试器。贵，但开箱就能玩。
+
+这一页只讲第一种。你要是想少折腾，[STM32F103 芯片系列页](./f103) 第四节列了带板载 ST-Link 的官方板。
+:::
+
+## 二、实物辨认与验货
+
+### 正面能看到的六样东西
+
+拿到板子先做这件事：**用手机微距拍一张正反面，然后对着下表一项一项点。**
+
+| 观察点 | 该看到什么 | 看到别的意味着什么 |
+| --- | --- | --- |
+| **芯片丝印** | `STM32F103C8T6` 或 `STM32F103RCT6` 等完整型号，激光刻字边缘清晰 | 印 `CS32F103` / `CKS32F103` / `APM32F103` = 兼容片；字迹模糊或被磨过 = 打磨片 |
+| **LDO 丝印** | SOT-223 的 `AMS1117-3.3`，或 SOT-23 的 `662K`（XC6206）、`TX6211` 等 | 丝印磨掉 = 不知道能给多少电流，按最保守的 100 mA 估 |
+| **晶振** | 一颗银色金属壳的小方块，标 `8.000` 或 `8M` | **只看到两个焊盘没有元件** = 没焊晶振，只能用内部 RC，见下方"验货第二件事" |
+| **按键** | 至少一颗标 RESET 或 RST 的轻触键 | **一颗都没有** = 靠断电重启，很多操作会变得很难受 |
+| **排针** | 2.54 mm 黑色方块，成排焊好 | 2.0 mm 的细针 = 这不是本文这类板，杜邦线不通用 |
+| **额外芯片** | 8 脚小芯片（EEPROM / SPI Flash） | 它一定占掉了 2～4 个 GPIO，见第四节 |
+
+### "看着像其实不是"的四种情况
+
+| 你以为买到 | 实际可能是 | 怎么当场分辨 |
+| --- | --- | --- |
+| F103C8T6 最小系统板 | **F030F4P6 最小系统板**（长得几乎一样，便宜一半） | F030 只有 20 脚，排针比 F103 少一大截；丝印写 F030 |
+| 48 脚 C8T6 板 | **64 脚 RCT6 / RBT6 板**（同样叫"最小系统板"） | 板子更宽、排针 2 × 25 或 2 × 32，芯片引脚更密（UFQFPN64） |
+| 带 EEPROM 的加强版 | **带的是 SPI Flash 不是 I2C EEPROM** | 看它接哪几个脚：接 PB6 / PB7 是 I2C，接 PA4～PA7 是 SPI |
+| 正品 ST 芯片 | **兼容片**（CS32 / CKS32 / APM32） | 学习无碍，但部分工具会提示 device ID 不匹配；出厂 ID 不同，见 [STM32F103 芯片系列页](./f103) 第四节 |
+
+### 验货三件事（不用写代码，十分钟做完）
+
+这三件事按顺序做，**任何一件不过就别往下走**。
+
+| 顺序 | 量什么 | 怎么量 | 通过标准 |
+| --- | --- | --- | --- |
+| **1** | USB 供电时的 **5 V** | 万用表直流档，红笔点排针 `5V`，黑笔点 `GND` | 4.75 ～ 5.25 V（USB 线压降会让它偏低一点） |
+| **2** | LDO 输出的 **3.3 V** | 红笔点 `3V3`，黑笔点 `GND` | 3.2 ～ 3.4 V。**低于 3.1 V 说明 LDO 或板上已有短路**，先别接任何外设 |
+| **3** | **8 MHz 晶振有没有起振** | 有示波器：探头（×10）碰晶振任意一脚，看有没有 8 MHz 正弦。没示波器：跑第五节的程序，看 LED 是快闪还是慢闪 | 起振 = 能在 72 MHz 上跑；不起振 = 芯片退回内部 RC，串口波特率整体偏，见下方红框 |
+
+:::danger[电源灯亮，不等于 3.3 V 正常]
+这是"非蓝板"最要命的一条，因为**不同板把电源指示灯接在不同的电源轨上**：
+
+| 板型 | 电源指示灯挂在 | 灯亮能证明什么 |
+| --- | --- | --- |
+| 蓝板 Blue Pill | 3.3 V 轨 | 灯亮 ≈ LDO 有输出 |
+| 42 × 54 mm 黑方板（STM32 Smart V2.0 一类） | **5 V 轨** | **灯亮只证明 USB 有 5 V，LDO 死了它也亮** |
+| 绿板（60 × 70 mm） | 5 V 轨 | 同上 |
+| 迷你板（25 × 25 mm） | 3.3 V 轨 | 灯亮 ≈ LDO 有输出 |
+
+（上表的接法来自 stm32-base 对这几款板的元件级记录，**你手上那块以实物丝印与实测为准**。）
+
+**结论：永远用万用表量一次 `3V3`，不要用"灯亮不亮"代替。** 这一条能省掉你一整个下午。
+:::
+
+:::warning[晶振不起振会伪装成"串口乱码"]
+8 MHz 外部晶振（HSE）没起振时，HAL 的 `HAL_RCC_OscConfig` 会超时返回错误，很多教程代码直接忽略这个返回值继续跑，于是芯片退回内部 **HSI 8 MHz**。
+
+后果不是"跑得慢一点"，而是**所有基于主频的东西全错**：波特率靠 PCLK 算，PCLK 从 72 MHz 变成 8 MHz，串口输出就是一串乱码；定时器周期、PWM 频率、I2C 速率同步全偏。
+
+**判断办法只有一个：让程序把 HSE 的实际状态吐出来。** 第五节的程序就是为了这个写的——它会在晶振失败时把 LED 从快闪改成慢闪，不需要串口也能看出来。
+:::
+
+## 三、板载资源清单
+
+### 六种常见非蓝板形态的对照
+
+下表的尺寸、LDO 型号与输出能力、按键与 LED 的连接脚，来自 stm32-base 逐板记录；**同一型号不同批次会换料，最终以你手上实物为准。**
+
+| 板型 | 尺寸 | LDO | 按键 | 用户 LED | 额外器件 | 安装孔 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **黑方板**（STM32 Smart V2.0 一类） | 42 × 54 mm | AMS1117，SOT-223，3.3 V / 1 A | 复位 S1、用户键 S2（PA0） | PC13（低电平点亮） | I2C EEPROM AT24C04（PB6 / PB7） | 无 |
+| **绿板**（60 × 70 mm） | 60 × 70 mm | XC6204，SOT-89-3，3.3 V / 300 mA | BOOT0 跳线、用户键（PB2）、**电源选择开关**，**无复位键** | LED1 = PB0、LED2 = PB1（**高电平点亮**） | 纽扣电池座（RTC 备份） | 4 × M3 |
+| **迷你板**（25 × 25 mm） | 25 × 25 mm | XC6206（丝印 662K），SOT-23，3.3 V / 200 mA | 只有复位键，**没有 BOOT0 跳线** | PA11（低电平点亮，**和 USB 的 D− 同一个脚**） | 无 | 无 |
+| **RBT6 方板**（49 × 49 mm） | 49 × 49 mm | AMS1117，3.3 V / 1 A | 复位键、BOOT0 跳线、BOOT1 跳线 | PC13（低电平点亮） | I2C EEPROM AT24C08 | 无 |
+| **RC 大板**（STM32 Mini V2.0，RCT6） | 57 × 62 mm | AMS1117，3.3 V / 1 A | 复位键、BOOT0 / BOOT1（在排针里）、三个用户键（PA0 / PC13 / PC1） | PA8 等（低电平点亮） | SPI Flash W25Q16JV、OLED / TFT 座、nRF24L01 座 | 4 × M3 |
+| **Type-C 版蓝板克隆**（WeAct Blue Pill Plus 一类） | 20 × 52 mm | SOT-23，3.3 V / 150 mA | 复位键、**BOOT0 是按键不是跳线**、用户键（PA0） | **PB2**（低电平点亮），不是 PC13 | SPI EEPROM（PA4～PA7） | 无 |
+
+:::tip[这张表最该记住的一行是"用户 LED 在哪个脚"]
+新手第一段程序九成是点灯。而这六种板的灯分别在 **PC13 / PB0+PB1 / PA11 / PA8 / PB2**——**没有一个是统一的**。
+
+所以：**点灯之前先找丝印**（很多板会在 LED 旁边印 `PC13`、`LED1`），找不到就按第四节的办法反查。写死 `PC13` 然后抱怨"灯不亮"，是这类板子上最常见的一小时。
+:::
+
+### 板载额外器件占了哪些脚
+
+| 板载器件 | 常见占用的脚 | 你想用这几个脚时要注意什么 |
+| --- | --- | --- |
+| I2C EEPROM（AT24C04 / AT24C08 一类） | **PB6 = SCL、PB7 = SDA**，另有 4.7 kΩ 上拉 | 这两个脚上已经焊了上拉电阻，你再挂别的 I2C 器件一般没问题；但**别把它们当普通推挽输出去驱动东西** |
+| SPI Flash（W25Q16JV 一类） | **PA4 = CS、PA5 = CLK、PA6 = DO、PA7 = DI** | 这四个脚就是 SPI1 的标准脚；用它当 SPI1 没冲突，但当普通 IO 时要小心 Flash 被意外选中 |
+| OLED / TFT 座 | 各板不同，常见 PB12 / PB13 / PB15 / NRST | 座子只是座子，不插屏就不占资源 |
+| 用户按键 | PA0（多数板）、PB2、PC13、PC1 | 按键通常一端接地、另一端直接接脚，**没有外部上拉**，要开内部上拉 |
+| 32.768 kHz RTC 晶振 | PC14 / PC15 | 多数最小系统板**只留焊盘不焊元件**；这两个脚在 3 mA 电源开关后面，负载能力极弱 |
+
+## 四、引脚与接线
+
+### 先分清三个"电源点"
+
+37 个 GPIO、10 个 ADC 外部通道这些数字是**芯片**的属性，出处见 [STM32F103 芯片系列页](./f103) 第五节。这一节只讲**板子把它引到了哪根针上**——而这恰恰是最容易插错的地方。
+
+| 板型 | 5 V 在哪 | 3.3 V 在哪 | 地（GND）在哪 | 特别要注意 |
+| --- | --- | --- | --- | --- |
+| **蓝板** | 只在第 2 排第 3 针 | 第 1 排第 18 针、第 2 排第 1 针（**两个**） | 第 1 排第 19、20 针，第 2 排第 2 针（共 3 个） | 另有 `VB`（VBAT）在 1 排 1 针 |
+| **黑方板** | 第 1 排第 3 针是 3V3；**5 V 在独立 2 × 3 电源排针上** | 两排排针都有 + 电源排针 2 针 | 电源排针 2 针 + 各排针 | 电源排针是 `5V / 5V / 3V3 / 3V3 / GND / GND`，**两两重复，插错一针就换压** |
+| **绿板** | 第 1 排**第 1 针** | 第 1 排**第 2 针** | 第 1 排第 4、5 针等 | **5 V 和 3.3 V 是相邻两针**，且板上有电源选择开关，见下方红框 |
+| **迷你板** | 第 1 排**第 19 针** | 第 1 排**第 20 针** | 第 1 排第 18 针 | **5 V 和 3.3 V 又是相邻两针**，而且紧贴 GND |
+| **RC 大板** | **J7 第 30 针** | **J6 第 1、25、26 针** | J6 / J7 多处（26、28、29、30 针等） | 两排排针都是 15 × 2；另有独立 JTAG 座（VCC 在第 1、2 针）与 Mini-USB 座 |
+
+:::danger[相邻的 5 V 和 3.3 V 是这类板上最真实的一次事故]
+绿板和迷你板都把 `5V` 和 `3V3` 放在**物理相邻**的两根针上。杜邦线插偏一格，你就把 5 V 灌进了 3.3 V 网络——**这颗芯片的供电上限是 3.6 V**，多灌 1.4 V 的结果是当场报废，且没有任何保护。
+
+**两条规矩：**
+1. **上电前用万用表通断档，把每一根你插的线从针量到针**，不要凭颜色、不要凭排数。
+2. 供电只从一处来。这类板的 `5V` 针与 USB 座的 VBUS 是**直接连通的，中间没有二极管、没有保险丝**（stm32-base 对蓝板、黑方板、绿板、RC 大板都标了这条警告）。**插着 USB 又往 `5V` 针灌外部电源，就是两路 5 V 顶着干。**
+:::
+
+### 绿板那个电源选择开关
+
+绿板上有一个拨动开关，用来在"USB 进来的 5 V"和"外部 5 V 输入座"之间选一路。它的存在是为了解决上面那条"两路 5 V 打架"的问题。
+
+| 开关拨到 | 谁在供电 | 你必须做的事 |
+| --- | --- | --- |
+| USB 侧 | USB 座的 5 V | 外部 5 V 输入座**不要接** |
+| 外部侧 | 外部 5 V 输入座 | **USB 只用来通信时也要注意**：某些批次这样拨之后 USB 仍能给板子反向供电 |
+
+**不确定的时候：拔掉所有电源，用万用表量开关两端的通断，比猜快。**
+
+### 调试口有两套，别接错
+
+| 板型 | 调试排针 | 针序（按丝印） | 能不能直插常见 ST-Link 山寨棒 |
+| --- | --- | --- | --- |
+| 蓝板 | 4 针 2.54 mm | `3V3 / SWDIO(PA13) / SWCLK(PA14) / GND` | 通常可以（顺序一致） |
+| Type-C 蓝板克隆 | 4 针 2.54 mm | `3.3V / SWDIO / SWCLK / GND` | 通常可以 |
+| 黑方板 | **2 × 10 的 IDC 座**（JTAG 定义） | 第 1、2 针 VCC；3 针 TRST；5 针 TDI；7 针 TMS/SWDIO；9 针 TCLK/SWCLK；13 针 TDO/SWO；15 针 RESET；偶数针多为 GND | **不能**，要一根 20 针转 4 针的转接线 |
+| 迷你板 / RC 大板 | 各有 4 针或 IDC 座 | 以板上丝印为准 | 视板而定 |
+
+:::warning[4 针 SWD 的顺序不是行业标准]
+同一个 4 针排针，有的厂家做成 `3V3 / SWDIO / SWCLK / GND`，有的做成 `GND / SWCLK / SWDIO / 3V3`（完全反序）。
+
+**接反不会直接烧芯片，但会把 3.3 V 和 GND 顶在一起**——如果你的 ST-Link 是从板子取电的，这一下就是对着 3.3 V 轨短路。
+
+**动手前，逐针核对两边的丝印，或者先用万用表确认哪一根是 GND。**
+:::
+
+### 不能碰的脚
+
+| 引脚 | 为什么 | 碰了会怎样 |
+| --- | --- | --- |
+| **PA13 / PA14** | SWD 的 SWDIO / SWCLK，你唯一的调试通道 | 配成普通 IO 后 ST-Link 连不上，要用"复位瞬间抢连"或 BOOT0 拉高救 |
+| **PA9 / PA10** | USART1，串口 ISP 与 printf 都要它 | 占了就没法看日志；这俩也是串口 ISP 的唯一入口 |
+| **BOOT0** | 复位瞬间被采样，决定从哪启动 | 上电时被拉高，你的程序根本不跑 |
+| **NRST** | 复位脚 | 外部强下拉会让芯片一直复位 |
+| **PB2** | 在 F103 上是 **BOOT1**，同时被 Type-C 蓝板克隆拿去接用户 LED、被绿板拿去接用户键 | 当普通 IO 用没问题（BOOT1 只在复位瞬间采样），但**复位时别让它被外部强拉高** |
+| **PC13 / PC14 / PC15** | 由电源开关供电，**只能灌约 3 mA** | 驱动继电器或高亮 LED 会让电压塌陷、程序跑飞 |
+
+## 五、开箱到跑通
+
+从拆快递到确认"这块板确实活着、晶振确实起振"，六步。每一步都给了可以自己验证的成功标志。
+
+| 步骤 | 动作 | 成功标志 |
+| --- | --- | --- |
+| **1. 目视** | 看排针有没有歪、按键有没有塌、晶振位置有没有元件 | 无肉眼可见机械损伤；**记下晶振到底焊没焊** |
+| **2. 只插 USB（不接任何外设）** | 用一根确认能传数据的线 | 电源灯亮（但**别把它当 3.3 V 的证据**） |
+| **3. 量电压** | 万用表量 `5V` 与 `3V3` 对 `GND` | 5 V 在 4.75～5.25 V；3.3 V 在 3.2～3.4 V |
+| **4. 接 ST-Link** | 4 针按丝印接到 SWD 排针（**3.3 V 那根先别接**，让板子自己用 USB 供电） | ST-Link 上的指示灯由红转绿或不闪 |
+| **5. 连一次不写代码** | STM32CubeProgrammer 选 ST-LINK / SWD，点 Connect | 右侧显示 `Device name: STM32F103C8` 之类，说明**供电、接线、驱动、芯片**四个环节全通 |
+| **6. 烧第五节的程序** | 见下方代码 | **PC13 上的灯开始闪**：快闪 = 晶振起振跑在 72 MHz；慢闪 = 晶振没起来，退回内部 RC |
+
+:::tip[第 5 步是整条链路的分水岭]
+能 Connect 上，就证明硬件全部正常，后面再出问题一定是代码或配置。连不上时，按第六节的失败现象表逐条排，**不要先改代码**。
+:::
+
+### 一段能跑的自检程序
+
+这段程序回答三个问题，**而且不需要串口就能读答案**：
+
+1. 8 MHz 晶振起振了吗？
+2. 真的跑到 72 MHz 了吗？
+3. 这颗芯片是不是真 F103C8、Flash 有多大？
+
+```c
+/*
+ * STM32 最小系统板开箱自检（非蓝板形态通用）
+ * 适用：STM32CubeF1 v1.8.7 / HAL v1.1.10，芯片 STM32F103C8T6 / RCT6
+ *
+ * 现象（不需要串口）：
+ *   PC13 每 200 ms 翻转 + PB2 常亮  → HSE 晶振起振，跑在 72 MHz
+ *   PC13 每 1000 ms 翻转 + PB2 熄灭 → HSE 没起振，已退回内部 HSI 8 MHz
+ *   PB0 每 500 ms 翻转              → 程序在跑（绿板上就是 LED1 在闪）
+ *
+ * 串口（可选）：PA9 = TX，PA10 = RX，115200-8-N-1
+ */
+
+#include "stm32f1xx_hal.h"
+#include <stdio.h>
+
+UART_HandleTypeDef huart1;
+
+static uint8_t g_hse_ok  = 0;     /* 1 = 外部晶振起振并切到 PLL */
+static uint8_t g_uart_ok = 0;     /* 1 = 串口可用，printf 才有输出 */
+
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    if (g_uart_ok) {
+        HAL_UART_Transmit(&huart1, &c, 1, 100);
+    }
+    return ch;
+}
+
+static void SystemClock_Config(void);
+static void GPIO_Init(void);
+static void USART1_Init(void);
+
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();         /* 这里会把 g_hse_ok 定下来 */
+    GPIO_Init();
+    USART1_Init();
+
+    printf("\r\n=== STM32 minimum board self check ===\r\n");
+    printf("HSE 8MHz : %s\r\n", g_hse_ok ? "OK (PLL x9)" : "FAIL (fallback to HSI)");
+    printf("SYSCLK   : %lu Hz\r\n", (unsigned long)HAL_RCC_GetSysClockFreq());
+    printf("HCLK     : %lu Hz\r\n", (unsigned long)HAL_RCC_GetHCLKFreq());
+    printf("PCLK1    : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK1Freq());
+    printf("PCLK2    : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK2Freq());
+
+    /* 0x1FFFF7E0：ST 出厂写入的 Flash 容量，单位 KB */
+    printf("Flash    : %u KB\r\n", (unsigned)*(volatile uint16_t *)0x1FFFF7E0);
+
+    /* 0x1FFFF7E8 起 12 字节：96 位唯一 ID */
+    const uint32_t *uid = (const uint32_t *)0x1FFFF7E8;
+    printf("UID      : %08lX-%08lX-%08lX\r\n",
+           (unsigned long)uid[0], (unsigned long)uid[1], (unsigned long)uid[2]);
+
+    const uint32_t blink_ms = g_hse_ok ? 200U : 1000U;
+    uint32_t t_led = 0, t_pb0 = 0;
+
+    while (1) {
+        uint32_t now = HAL_GetTick();
+
+        if (now - t_led >= blink_ms) {           /* PC13：心跳，快慢代表晶振状态 */
+            t_led = now;
+            HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+        }
+        if (now - t_pb0 >= 500U) {               /* PB0：纯粹表示"我在跑" */
+            t_pb0 = now;
+            HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);
+        }
+    }
+}
+
+/* ---------- 时钟：先试 HSE，失败退回 HSI ---------- */
+static void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+
+    osc.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+    osc.HSEState       = RCC_HSE_ON;
+    osc.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
+    osc.PLL.PLLState   = RCC_PLL_ON;
+    osc.PLL.PLLSource  = RCC_PLLSOURCE_HSE;
+    osc.PLL.PLLMUL     = RCC_PLL_MUL9;           /* 8 MHz x9 = 72 MHz */
+
+    if (HAL_RCC_OscConfig(&osc) == HAL_OK) {
+        clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                           | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+        clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+        clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;    /* HCLK  = 72 MHz */
+        clk.APB1CLKDivider = RCC_HCLK_DIV2;      /* PCLK1 = 36 MHz */
+        clk.APB2CLKDivider = RCC_HCLK_DIV1;      /* PCLK2 = 72 MHz */
+        /* 72 MHz 必须 2 个 Flash 等待周期，写 0 会跑飞 */
+        if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_2) == HAL_OK) {
+            g_hse_ok = 1;
+        }
+    }
+
+    if (!g_hse_ok) {
+        RCC_OscInitTypeDef osc_hsi = {0};
+        RCC_ClkInitTypeDef clk_hsi = {0};
+
+        osc_hsi.OscillatorType      = RCC_OSCILLATORTYPE_HSI;
+        osc_hsi.HSIState            = RCC_HSI_ON;
+        osc_hsi.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+        osc_hsi.PLL.PLLState        = RCC_PLL_NONE;
+        (void)HAL_RCC_OscConfig(&osc_hsi);
+
+        clk_hsi.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                               | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+        clk_hsi.SYSCLKSource   = RCC_SYSCLKSOURCE_HSI;
+        clk_hsi.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+        clk_hsi.APB1CLKDivider = RCC_HCLK_DIV1;
+        clk_hsi.APB2CLKDivider = RCC_HCLK_DIV1;
+        (void)HAL_RCC_ClockConfig(&clk_hsi, FLASH_LATENCY_0);
+    }
+}
+
+/* ---------- GPIO ---------- */
+static void GPIO_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    __HAL_RCC_GPIOC_CLK_ENABLE();
+    __HAL_RCC_AFIO_CLK_ENABLE();
+
+    /* PC13：多数非蓝板把用户 LED 接这里，低电平点亮。
+       这颗脚只能灌约 3 mA，速度不能超过 2 MHz，所以用 SPEED_FREQ_LOW。 */
+    gpio.Pin   = GPIO_PIN_13;
+    gpio.Mode  = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull  = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOC, &gpio);
+    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);   /* 高 = 灭 */
+
+    /* PB2：在 Type-C 蓝板克隆上是用户 LED（低电平点亮），同时是 BOOT1。
+       这里当"晶振起振"的指示：起振则常亮。 */
+    gpio.Pin   = GPIO_PIN_2;
+    HAL_GPIO_Init(GPIOB, &gpio);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, g_hse_ok ? GPIO_PIN_RESET : GPIO_PIN_SET);
+
+    /* PB0：绿板的 LED1 高电平点亮，这里让它跟着闪。 */
+    gpio.Pin   = GPIO_PIN_0;
+    HAL_GPIO_Init(GPIOB, &gpio);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);
+
+    /* PA9 = USART1_TX 复用推挽；PA10 = USART1_RX 浮空输入 */
+    gpio.Pin   = GPIO_PIN_9;
+    gpio.Mode  = GPIO_MODE_AF_PP;
+    gpio.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(GPIOA, &gpio);
+
+    gpio.Pin  = GPIO_PIN_10;
+    gpio.Mode = GPIO_MODE_INPUT;
+    gpio.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &gpio);
+}
+
+/* ---------- 串口（不接也能跑，只是没有 printf 输出） ---------- */
+static void USART1_Init(void)
+{
+    __HAL_RCC_USART1_CLK_ENABLE();
+
+    huart1.Instance          = USART1;
+    huart1.Init.BaudRate     = 115200;
+    huart1.Init.WordLength   = UART_WORDLENGTH_8B;
+    huart1.Init.StopBits     = UART_STOPBITS_1;
+    huart1.Init.Parity       = UART_PARITY_NONE;
+    huart1.Init.Mode         = UART_MODE_TX_RX;
+    huart1.Init.HwFlowCtl    = UART_HWCONTROL_NONE;
+    huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+
+    if (HAL_UART_Init(&huart1) == HAL_OK) {
+        g_uart_ok = 1;
+    }
+}
+```
+
+### 只看灯怎么读数
+
+| 你看到的现象 | 结论 | 下一步 |
+| --- | --- | --- |
+| PC13 **每 200 ms** 闪，PB2 常亮，PB0 每 500 ms 闪 | 晶振起振、PLL 锁在 72 MHz | 硬件全通，可以开始写业务代码 |
+| PC13 **每 1000 ms** 慢闪，PB2 灭 | **HSE 没起振**，芯片退回内部 RC | 按第八节"晶振不起振"那条排 |
+| PC13 不动，PB0 也不动 | 程序没跑起来，或 LED 不在 PC13 上 | 先用万用表确认 LED 接哪个脚；再检查复位与 BOOT0 |
+| PC13 亮着但不闪 | 程序卡在某个死循环，或时钟没配好 | 用调试器暂停，看停在哪个函数 |
+| 全都不亮 | 3.3 V 没到位 | 回到第二节量电压 |
+
+## 六、烧录与调试
+
+### 三条通路，各有前提
+
+| 通路 | 接线 | 前提条件 | 能调试吗 | 什么时候用 |
+| --- | --- | --- | --- | --- |
+| **SWD（首选）** | 4 针：3V3 / SWDIO / SWCLK / GND（或 IDC 20 针转接） | 板子要有调试排针 | **能**：断点、单步、看变量、看寄存器 | 日常 |
+| **串口 ISP** | USB-TTL 接 **PA9 / PA10**，必须共地 | **BOOT0 = 1** 且芯片能从系统存储器启动 | 不能，只能烧 | 没有 ST-Link，或 SWD 被锁死 |
+| **USB 口直烧** | 只插 USB 线 | **基本不成立**——这类板的 USB 口绝大多数只接了 VBUS / D− / D+ 到排针，**板上没有 USB 转串口芯片** | 不能 | 不要指望 |
+
+:::danger["插上 USB 就能烧"是这类板上最大的误会]
+F103 确实有 USB 外设，但那是让**芯片当 USB 设备用**，不是"USB 能烧程序"。最小系统板上的 Micro-USB / Mini-USB 座基本只做三件事：送 5 V、把 D− / D+ 引到 PA11 / PA12（有的干脆悬空）。
+
+**所以你会遇到这个现象：插上 USB，电源灯亮，电脑的设备管理器里什么都没有。** 这不是板子坏了，这是设计如此。
+
+对照一下：ESP32 的官方板板载 USB 转串口芯片，插上就有 COM 口——[ESP32-S3-DevKitC-1](../esp/devkitc-1) 那一页讲的就是完全不同的体验。
+:::
+
+### 不同板怎么进 ISP 模式
+
+| 板型 | BOOT0 长什么样 | 怎么置 1 |
+| --- | --- | --- |
+| 蓝板 / RBT6 方板 / RC 大板 | 2 位或 3 位跳线帽 | 把跳线帽从 `0` 挪到 `1` |
+| 黑方板 | BOOT0 跳线 + 排针上也有 **BT0** 一针 | 跳线帽，或从排针上的 BT0 针加高电平 |
+| Type-C 蓝板克隆 | **一颗按键**，不是跳线 | 按住 BOOT0 键再按一下复位，然后松开复位 |
+| **迷你板** | **根本没有** | 只能飞线把 BOOT0 芯片脚拉高，或者放弃 ISP 走 SWD |
+
+:::warning[没有 BOOT0 跳线的板子，救砖会变难]
+BOOT0 拉高是 SWD 被锁死时的最后一条命。**买之前看一眼板上有几个跳线/按键**，比事后飞线省事得多。
+
+如果板上没有，至少确认 PA9 / PA10 引到了排针、且你能把 BOOT0 那一脚的焊盘找出来（在芯片旁边，丝印常写 `BOOT0`）。
+:::
+
+### 具体命令
+
+**STM32CubeProgrammer 图形界面**是最省事的：选 ST-LINK、Port 选 SWD、点 Connect。
+
+**命令行（适合写脚本、批量烧）：**
+
+```bash
+# 连上并读芯片信息
+STM32_Programmer_CLI -c port=SWD freq=4000
+
+# 烧 hex 并校验、烧完复位
+STM32_Programmer_CLI -c port=SWD freq=4000 -d build/app.hex -v -rst
+
+# 整片擦除（解除读保护也用它）
+STM32_Programmer_CLI -c port=SWD freq=4000 -e all
+
+# SWD 被程序占死时：连接时复位（Connect under Reset）
+STM32_Programmer_CLI -c port=SWD freq=4000 mode=UR -d build/app.hex -v -rst
+```
+
+（具体参数名以你装的 STM32CubeProgrammer 的 `-h` 输出为准。）
+
+**OpenOCD 路线：**
+
+```bash
+openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
+        -c "program build/app.hex verify reset exit"
+```
+
+**st-flash（装好 texane/stlink 工具包后）：**
+
+```bash
+st-flash --reset write build/app.bin 0x8000000
+```
+
+### 烧录失败现象对照
+
+| 现象 | 最可能原因 | 怎么解 |
+| --- | --- | --- |
+| 工具提示 `No STM32 target found` | SWDIO / SWCLK 接反，或没共地 | 对调 SWDIO 与 SWCLK 再试；**GND 一定要接** |
+| 能连上但一连就断 | 板子从 ST-Link 取电，电流不够 | 把 ST-Link 的 3.3 V 拔掉，让板子走 USB 供电 |
+| 连上一瞬间就 `Cannot access target` | 程序把 PA13 / PA14 配成了普通 IO | 用 `mode=UR`（Connect under Reset），或把 BOOT0 拉高后连 |
+| 设备管理器里没有 ST-Link | 驱动没装 / 线是充电线 | 装 ST 官方 ST-LINK 驱动；换一根能传数据的线 |
+| 烧完不跑，灯不闪 | BOOT0 还在 1 上（芯片停在 bootloader） | 把 BOOT0 拨回 0，再按一次复位 |
+| 烧到一半报 `Verification failed` | Flash 有坏块，或芯片是兼容片、容量标错 | 先 `-e all` 全擦再烧；仍失败换板 |
+| 反复 `Device ID mismatch` | 兼容片（CS32 / CKS32 / APM32） | 工具里允许 ID 不匹配即可继续；不影响学习 |
+
+## 七、供电与配件清单
+
+### 板载 LDO 到底能给多少
+
+这是所有最小系统板最容易高估的一项。**同一块"STM32 最小系统板"，板载 LDO 的额定输出能差六倍。**
+
+| LDO 型号 | 封装 | 标称输出 | 常见出现在 | 现实含义 |
+| --- | --- | --- | --- | --- |
+| **AMS1117-3.3** | SOT-223 | **1 A** | 黑方板、RBT6 方板、RC 大板 | 理论最强，但散热受限，见下表 |
+| **XC6204** | SOT-89-3 | **300 mA** | 绿板 | 带一块屏 + 两三个传感器还行 |
+| **TX6211B** | SOT-23-5 | **300 mA** | 蓝板 | 同上 |
+| **XC6206（丝印 662K）** | SOT-23 | **200 mA** | 迷你板 | **一块 1.3 寸 OLED 加一个传感器就快到头了** |
+| 未标型号的 SOT-23 | SOT-23 | **150 mA** | Type-C 蓝板克隆 | 最紧张的一档；带无线模块必崩 |
+
+（型号与标称电流来自 stm32-base 的逐板记录与各厂家数据手册；**具体数值以板载器件丝印和你查到的该型号数据手册为准**。）
+
+### AMS1117 那 1 A 是怎么被吃掉的
+
+按 AMS1117 数据手册：输入 5 V、输出 3.3 V，压差 1.7 V；标称压差在 1 A 时典型值约 1.4 V。SOT-223 封装的热阻，手册给出"芯片内部到封装基板约 20 °C/W"，以及"基板到环境在铜箔面积 5 cm × 5 cm（正反两面）时约 30 °C/W"。
+
+按这两项相加 ≈ **50 °C/W** 粗算（**这是器件级估算；手册"散热问题"一节的表述以原文为准**）：
+
+| 输出电流 | LDO 上耗散 | 估算温升（50 °C/W） | 结温（环境 25 °C） | 结论 |
+| --- | --- | --- | --- | --- |
+| 100 mA | 0.17 W | 约 9 °C | 34 °C | 无感 |
+| 200 mA | 0.34 W | 约 17 °C | 42 °C | 温热，长期没问题 |
+| 300 mA | 0.51 W | 约 26 °C | 51 °C | 可以，但要注意外设总量 |
+| 500 mA | 0.85 W | 约 43 °C | 68 °C | 烫手，已到该降额的区间 |
+| 1000 mA | 1.70 W | 约 85 °C | 110 °C | **只有把铜箔做到 5 cm × 5 cm 才勉强够；42 × 54 mm 的小板上根本铺不出这么大面积** |
+
+:::danger[任何"会动"的东西都不许从 3V3 取电]
+舵机、电机、继电器、蜂鸣器、电磁阀——这些的启动和堵转电流是安培级的，而板载 LDO 是 150～300 mA 级的（AMS1117 那档也扛不住瞬态）。
+
+接上去的典型现象：**外设一动，板子重启，你以为是代码崩了。** 正确做法是外设用独立电源，只与开发板**共地**，不共 3V3。完整方案见 [电源与电池](../../power-battery) 和 [舵机控制](../../servo)。
+:::
+
+### 供电要求
+
+| 项目 | 要求 |
+| --- | --- |
+| 输入（USB 口） | 标准 USB 5 V；**USB 座 VBUS 与 `5V` 排针直连，没有二极管也没有保险丝** |
+| 输入（`5V` 排针） | 5 V；**用排针供电时不要再插 USB** |
+| 输入（`3V3` 排针） | 3.3 V 且必须稳压；此时你的外设与芯片并联在同一颗 LDO 的输出上，不推荐新手这么用 |
+| ST-Link 的 3.3 V | **一块板只能有一个电源主人**：要么 ST-Link 供，要么板子自己的 USB 供，不要同时接 |
+| 要不要另买 5 V 电源 | 只点灯、跑传感器：不用。带电机 / 舵机 / 大功率灯：**必须买**，并共地 |
+
+### 配件清单
+
+| 配件 | 必买？ | 说明 | 价格量级 |
+| --- | --- | --- | --- |
+| **ST-Link V2（山寨棒即可）** | **必买** | 没有它就只能靠串口 ISP，等于放弃调试。买 4 针、丝印清晰的 | 15～30 元 |
+| **USB 转 TTL 模块（CH340 / CP2102）** | **强烈建议** | 唯一能看 printf 的路子；**必须能选 3.3 V 电平** | 5～12 元 |
+| 杜邦线（母对母 + 公对母） | 必买 | 2.54 mm；这类板多数靠杜邦线飞线接外设，别指望直接插面包板 | 10～20 元 |
+| 万用表 | **必买** | 这一页有四处让你"量一下"，没有万用表就只能猜 | 30～100 元 |
+| 洞洞板 / 面包板 | 建议 | 两排排针的跨距不一定对上，用洞洞板转接比硬插省事 | 5～15 元 |
+| 独立 5 V 电源（2 A 以上） | 带动电机时必买 | 必须共地 | 15～40 元 |
+| 20 针转 4 针调试转接线 | 板子是 IDC 座时必买 | 黑方板、RC 大板用的是 2 × 10 的 JTAG 座 | 8～20 元 |
+
+:::tip[没有 USB 转串口时的五条替代路径]
+| 路径 | 需要什么 | 你能看到什么 | 适合场景 |
+| --- | --- | --- | --- |
+| **LED 打点** | 什么都不用 | 快闪 / 慢闪 / 常亮 / 常灭，四档状态 | **验货、判断卡在哪一步，这一页主推** |
+| **调试器看变量** | ST-Link + IDE 的 Live Watch | 所有全局变量和寄存器的实时值 | 调逻辑，比 printf 干净 |
+| **断点 + 单步** | ST-Link | 执行到哪一行、调用栈 | 卡死、跑飞时最有效 |
+| **SWO 单线跟踪** | ST-Link + 接 SWO 脚（PB3） | printf 走另一条通道 | **多数最小系统板的 4 针 SWD 排针没引 SWO**；黑方板的 IDC 座第 13 针才是 |
+| **借一块现成的板子当 USB-TTL** | 任何带 USB 转串口的开发板（如 [ESP32-S3-DevKitC-1](../esp/devkitc-1)） | 完整 printf | 临时应急；记得共地、电平对 3.3 V |
+:::
+
+## 八、这块板特有的坑
+
+**下面全是"这块实物板"才会遇到的**，不是 F103 芯片的通用问题。芯片层面的坑（ADC 通道数、无 FPU、SRAM 只有 20 KB 等）在 [STM32F103 芯片系列页](./f103) 里。
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| **电源灯亮，但 3.3 V 只有 0.x V** | 这颗板的电源灯挂在 **5 V 轨**上（黑方板、绿板都是），灯亮只证明 USB 有电 | 用万用表量 `3V3`；LDO 输入输出短路或器件坏了就换板 |
+| **烧完程序不跑，按复位也没反应** | 绿板**没有复位键**；或者 BOOT0 还在 1 上 | 断电重上电代替按复位；把 BOOT0 拨回 0 |
+| **想用串口 ISP 救砖，但板上找不到 BOOT0** | 迷你板**根本没有 BOOT0 跳线** | 把 BOOT0 芯片脚飞线拉高，或改用 SWD 的 Connect under Reset |
+| **接了一个 I2C 模块，地址对但读不出数据** | 黑方板 / RBT6 板上已经焊了一颗 EEPROM 在 **PB6 / PB7**，且带 4.7 kΩ 上拉 | 换 I2C 脚，或接受多一个从设备；上拉已经存在，别再外加 |
+| **想用 PA5 / PA6 / PA7 当普通 IO，SPI Flash 行为异常** | RC 大板把 W25Q16JV 焊在这三个脚上 | 这几个脚留给 SPI，或者确认 CS 不被拉低 |
+| **插着 USB 又接外部 5 V，板子发烫** | 这几款板的 USB VBUS 与 `5V` 排针**直连，无任何保护** | 只保留一路供电；绿板用电源选择开关 |
+| **把 5 V 接到 3V3 针上，板子当场罢工** | 绿板 / 迷你板的 `5V` 与 `3V3` 是**相邻两针**，插偏一格就换压 | 上电前用通断档逐针确认 |
+| **串口输出全是乱码，换个波特率也一样** | **8 MHz 晶振没起振**，芯片退回内部 HSI 8 MHz，PCLK 从 72 MHz 掉到 8 MHz | 跑第五节的程序看 LED 快慢；晶振虚焊 / 负载电容错 / 干脆没焊，都要补 |
+| **点 PC13 灯不亮，换 PA8 就亮了** | 不同板的用户 LED 接在不同脚（PC13 / PB0 / PB2 / PA8 / PA11） | 找板上丝印，或用万用表二极管档反向找 LED 连到哪个针 |
+| **USB 插电脑，什么设备都不出现** | 这类板的 USB 座多数只送电；而且部分批次 USB D+ 的上拉电阻值装错（应为 1.5 kΩ，实际 10 kΩ 或 4.7 kΩ） | 正常现象，用 ST-Link 烧；想修就把那颗电阻换成 1.5 kΩ |
+| **ST-Link 一连上就断，或提示目标掉电** | ST-Link 的 3.3 V 与板子自己的 USB 供电在互相灌 | 拔掉 ST-Link 的 3.3 V，只留 SWDIO / SWCLK / GND |
+| **带一块 1.3 寸屏，一刷新就重启** | 迷你板的 LDO 只有 200 mA，SOT-23 封装还散不出热 | 屏改独立 3.3 V 供电，只共地 |
+
+## 九、下一步
+
+### 先把这块板吃透
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| 搞懂芯片本身（内核、外设、电气参数、和别的型号怎么选） | [STM32F103 芯片系列页](./f103) |
+| 看更省事的板型（带板载 ST-Link 的官方板） | [STM32F103 芯片系列页](./f103) 第四节 |
+| 对比 F4 / G4 / L4 / H7 该选谁 | [F4](./f4) / [G4](./g4) / [L4](./l4) / [H7](./h7) |
+| 看 ESP32 开发板是怎么做到"插上就能烧"的 | [ESP32-S3-DevKitC-1](../esp/devkitc-1) |
+| 查某个脚能不能用 | [引脚速查](../../../reference/pinout) |
+| 回到 STM 系列板卡目录 | [STM 系列开发板](./) |
+| 回到开发板图鉴总览 | [开发板图鉴](../) |
+
+### 接着往下学
+
+| 主题 | 页面 |
+| --- | --- |
+| 为什么不能像 ESP32 那样插 USB 就烧 | [04 硬件准备与 ST-Link](../../stm-basics/04-hardware) |
+| 装工具链、建第一个工程 | [05 装工具链](../../stm-basics/05-toolchain) |
+| 第一段点灯程序 | [08 点亮第一颗 LED](../../stm-basics/08-blink) |
+| 串口打印与调试 | [09 串口](../../stm-basics/09-uart) |
+| 时钟树为什么必须自己算一遍 | [10 时钟](../../stm-basics/10-clock) |
+| SWD 被锁死之后怎么救 | [bootloader 专题](../../../chips/stm32/bootloader) |
+| 画自己的板时要注意什么 | [硬件设计](../../../chips/stm32/hardware-design) |
+| 电源与功耗分级 | [功耗分级](../../power-levels) / [电源与电池](../../power-battery) |
+
+### 一句话总结
+
+**STM32 最小系统板 = 芯片 + 一颗 150 mA～1 A 的 LDO + 8 MHz 晶振 + 复位 + 几排 2.54 mm 排针的裸板。** 同名的板有五六种形态，差别全在**排针数量与顺序、5 V / 3.3 V 取电点、有没有复位键、有没有 BOOT0、用户 LED 在哪个脚、LDO 能给多少电流**这六件事上。
+
+拿到手先做三件事：**量一次 3.3 V、确认晶振位置焊没焊元件、跑一次第五节的自检程序看 LED 是快闪还是慢闪。** 这三件过了，剩下的都是软件问题。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 蓝板（Blue Pill）的 23 × 53 mm 尺寸、2 × 20 排针全部针号与对应引脚、SWD 排针 4 针顺序（3V3 / SWDIO / SWCLK / GND）、复位键接 NRST、BOOT0 与 BOOT1 跳线（BOOT1 接 PB2）、电源灯接 3.3 V 轨、用户灯接 PC13 且为低电平点亮、LDO 为 TX6211B（SOT-23-5，3.3 V / 300 mA）、USB 座 VBUS 与 5 V 排针直连无保护、部分批次 USB D+ 上拉电阻值装错（1.5 kΩ 实为 10 kΩ 或 4.7 kΩ） | STM32-base project，《STM32F103C8T6 - Blue Pill》板卡页（stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html） |
+| 黑方板（STM32 Smart V2.0）的 42 × 54 mm 尺寸、AMS1117（SOT-223，3.3 V / 1 A）、复位键 S1 与用户键 S2（PA0）、电源灯接 5 V 轨、JTAG 2 × 10 IDC 座针序（7 针 TMS/SWDIO、9 针 TCLK/SWCLK、13 针 TDO/SWO、15 针 RESET）、3 × 2 电源排针、OLED 座、AT24C04 接 PB6 / PB7、VDDA 引到排针 | 同上，《STM32F103C8T6 - SMT32 Smart V2.0》板卡页 |
+| 绿板的 60 × 70 mm 尺寸、**无复位键**、XC6204（SOT-89-3，3.3 V / 300 mA）、BOOT0 跳线、用户键接 PB2、LED1 = PB0 与 LED2 = PB1（高电平点亮）、电源选择开关（USB 5 V / 外部 5 V）、4 × M3 安装孔、纽扣电池座 | 同上，《STM32F103C8T6 - Green Board》板卡页 |
+| 迷你板（Micro Board）的 25 × 25 mm 尺寸、XC6206 / 丝印 662K（SOT-23，3.3 V / 200 mA）、**无 BOOT0 跳线**、用户灯接 PA11、5 V 与 3.3 V 位于第 1 排第 19 / 20 针 | 同上，《STM32F103C8T6 - Micro Board》板卡页 |
+| RBT6 方板的 49 × 49 mm 尺寸、AMS1117、复位键、BOOT0 / BOOT1 跳线、AT24C08 | 同上，《STM32F103RBT6 - vcc-gnd.com》板卡页 |
+| RC 大板（STM32 Mini V2.0，RCT6）的 57 × 62 mm 尺寸、AMS1117、三个用户键（PA0 / PC13 / PC1）、W25Q16JV SPI Flash、OLED / TFT 座、nRF24L01 座、4 × M3 孔 | 同上，《STM32F103RCT6 - STM32 Mini V2.0》板卡页 |
+| Type-C 蓝板克隆的 20 × 52 mm 尺寸、Type-C 座、**BOOT0 为按键**、用户灯接 PB2（不是 PC13）、SPI EEPROM 接 PA4～PA7、SOT-23 LDO 3.3 V / 150 mA | 同上，《STM32F103C8T6 - WeAct Blue Pill Plus Clone》板卡页 |
+| AMS1117 标称 1 A、1 A 时压差典型 1.4 V、SOT-223 芯片到基板热阻约 20 °C/W、5 cm × 5 cm 铜箔时基板到环境约 30 °C/W、结温上限 150 °C、过流保护约 1.1 A、过温保护约 120 °C | 《AMS1117 1A 低压差线性稳压器》数据手册（uni-semic 版本），极限参数表、电特性表、"散热问题"一节 |
+| 37 个 GPIO、Flash 容量寄存器地址 `0x1FFFF7E0`、96 位唯一 ID 寄存器地址 `0x1FFFF7E8`、PC13 只能灌约 3 mA、HSE 8 MHz ×9 得 72 MHz 与 2 个 Flash 等待周期 | ST 官方数据手册 DS5319 与参考手册 RM0008；本页这些数字与站内 [STM32F103 芯片系列页](./f103) 一致，逐项核对见该页资料来源表 |
+| 外部晶振起振判据、负载电容与振荡裕量的计算方法 | ST 应用笔记 AN2867《Oscillator design guide for STM8AF/AL/S and STM32 microcontrollers》；**具体电容数值以该笔记与你所用品振的规格书为准** |
+| `HAL_RCC_OscConfig` / `HAL_RCC_ClockConfig` / `FLASH_LATENCY_2` / `RCC_HSICALIBRATION_DEFAULT` 的行为与失败返回 | STM32CubeF1 v1.8.7，HAL 驱动 v1.1.10 的 `stm32f1xx_hal_rcc.c` / `stm32f1xx_hal_rcc.h` |
+| `STM32_Programmer_CLI`、`openocd`、`st-flash` 的用法 | 各工具官方文档；**参数名以你本机 `-h` 输出为准** |
+| 舵机启动电流、为什么不能从板载 3V3 取电 | 站内 [舵机控制](../../servo) |
+| 价格量级 | 站内口径，非官方报价，仅作量级参考 |

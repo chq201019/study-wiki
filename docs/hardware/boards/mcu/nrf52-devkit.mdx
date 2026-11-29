@@ -1,0 +1,484 @@
+---
+title: nRF52840 DK / Dongle（Nordic 官方板）
+description: 手上这块官方 nRF52840 板怎么用：DK 上的 J-Link OB 免买调试器、两个 Micro-USB 口哪个是调试口、4 颗 LED（P0.13～P0.16，低电平点亮）与 4 个按键（P0.11 / P0.12 / P0.24 / P0.25）的脚号、电流测量跳线拔掉以后必须外部供电、nRF Connect SDK 里 west build 与 west flash 的具体命令、Dongle 只能走 USB DFU 烧、买 Dongle 之前要想清楚的三件事
+sidebar_position: 4
+---
+
+# nRF52840 DK / Dongle
+
+**如果你现在只想知道手上这块板怎么用：从第三节开始。** 这一页只讲实物——两个 Micro-USB 口分别干什么、LED 和按键到底接在哪几个脚、电流测量跳线怎么插、烧第一段程序要敲哪几行命令。
+
+**如果你在纠结买 DK 还是 Dongle：** 这是两个完全不同的东西，只是用了同一颗芯片。**DK 是「开发板」，Dongle 是「U 盘形态的成品模块」**——DK 板载一颗 SEGGER J-Link OB 调试器，一根 USB 线就能烧录和调试；Dongle 没有调试器、没有排针、没有串口芯片，只能通过 USB DFU 烧固件。价格差好几倍，踩的坑也完全不同。
+
+芯片本身的内核架构、外设数量、电气参数、52832 与 52840 怎么选，全部在 [nRF52 芯片系列页](./nrf52) 里，**本页不重复**。这一页只解决「我手里这块实物板」的问题。
+
+| 本页会讲 | 去哪一页看 |
+| --- | --- |
+| 实物长什么样、怎么验货 | 第二、三节（本页） |
+| 4 个按键、4 颗 LED、串口各在哪几个脚 | 第四节（本页） |
+| 上电、编译、烧录、看日志的完整命令 | 第五、六节（本页） |
+| 电流测量跳线怎么用、配件买什么 | 第七节（本页） |
+| 64 MHz Cortex-M4F、1 MB Flash / 256 KB RAM | [nRF52 芯片页](./nrf52) 第二节 |
+| SoftDevice、EasyDMA、P0.xx 编号规则 | [nRF52 芯片页](./nrf52) 第七、五节 |
+| 引脚速查总表 | [引脚速查](../../../reference/pinout) |
+
+## 一、这块板是什么
+
+一句话：**nRF52840 DK（官方编号 PCA10056）是 Nordic 自己出的「芯片 + 原厂调试器 + 全套排针」开发板；nRF52840 Dongle（PCA10059）是同一颗芯片做成 U 盘大小、只能插 USB 用的最小硬件。**
+
+它们存在的意义完全不同：
+
+- **DK 的意义是「开箱即调」。** 板载那颗 SEGGER J-Link OB（On-Board，板载）让「买板子」和「买调试器」变成一件事——不用另花几百块买 J-Link，插一根 USB 线就能下载、单步、看内存。它还带一路虚拟串口（VCOM），日志也从同一根线出来。
+- **Dongle 的意义是「当外设用」。** Nordic 自家 nRF Connect for Desktop 里不少工具（蓝牙抓包、BLE 批量测试）需要一颗插在电脑上的 nRF52840，Dongle 就是为这个场景做的：便宜、小巧、即插即用，出厂自带 USB DFU bootloader。
+
+### 几种 nRF52840 形态的区别
+
+| 板子 | 形态 | 调试器 | 排针 / 引出脚 | USB | 适合谁 | 注意 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **nRF52840 DK（PCA10056）**（本页） | 手掌大开发板，两条长排针 + Arduino 兼容排针 | **板载 J-Link OB**，含 VCOM | 48 个 GPIO 全部引出 | **2 个 Micro-USB**（调试器口 + 芯片原生 USB 口） | 学习、原型、要单步调试 | 贵；Arduino 排针不能直接插面包板 |
+| **nRF52840 Dongle（PCA10059）**（本页） | U 盘大小，无外壳、无排针 | **没有** | 边缘 15 个半孔（castellated）焊盘，要焊线 | 1 个 USB-A 插头，直连芯片 | 当 BLE 外设、做成品原型、批量测试 | 只能 USB DFU 烧；bootloader 被覆盖就只能上 SWD 救 |
+| nRF52832 DK（PCA10040） | 老款官方开发板 | 板载调试器 | 有 | 有 | 学 52832 | 芯片 512 KB / 64 KB，无 USB、无 802.15.4 |
+| nRF52833 DK（PCA10100） | 与 52840 DK 外观几乎一样 | 板载调试器 | 有 | 有 | 做带测向（AoA / AoD）的 BLE | 丝印不同，别买成「以为的 52840」 |
+| 第三方 52840 小板（XIAO、Pro Micro 兼容等） | 邮票孔或小尺寸 | 多数没有 | 部分引出 | Type-C 或 Micro-USB | 穿戴类原型、挤空间 | 烧录要另配调试器，出厂 bootloader 各不相同 |
+| 裸模组 / 裸芯片 | 邮票孔模组或 QFN | 无 | 全部在焊盘上 | 无 | 做产品自己画板 | **不是开发板，买错就废** |
+
+:::tip[什么时候值得买 DK]
+- 你要**单步调试**：断点、看寄存器、看调用栈。Dongle 完全做不到
+- 你不想另买调试器：DK 上那颗 J-Link OB 还能反过来给**别的板子**烧录（板上有一组调试输出排针）
+- 你照着 Nordic 官方文档和 nRF Connect SDK 例程做，例程默认板就是 DK
+- 你要**测功耗**：DK 上有专门的电流测量跳线，Dongle 没有
+
+只做 BLE 广播、只当电脑上的无线外设，Dongle 更划算；但**先读完第七节的「常见买错」再下单**。
+:::
+
+## 二、实物辨认与验货
+
+### DK 正面能看到的元件
+
+| 位置 | 元件 | 怎么认 |
+| --- | --- | --- |
+| 板子中部 | **nRF52840 芯片**（aQFN73 封装） | 方形黑色芯片，丝印含 `NRF52840`；周围一圈去耦电容 |
+| 板边 | **两条长排针**，各 2 × 18 针 | 2.54 mm 间距，官方用户指南里各有 P 编号；**48 个 GPIO 全部引到这里** |
+| 两条排针内侧 | **Arduino Uno R3 兼容排针**（4 组） | 位置照着 Uno 摆的，但**排距不是面包板网格**，见第八节 |
+| 一排 4 颗 | **LED 1～4（LD1～LD4）** | 丝印 `LED1` ～ `LED4`，**低电平点亮**，见第四节 |
+| 一排 4 颗 | **BUTTON 1～4** | 丝印 `BUTTON1` ～ `BUTTON4`，按下为低 |
+| 单独一颗 | **RESET** 按键 | 接 P0.18，按下整板复位 |
+| 板边 | **两个 Micro-USB 座** | 一个走板载调试器（J-Link OB），一个直连芯片原生 USB |
+| 调试器一侧 | **J-Link OB 电路** | 一颗较大的 QFN 芯片 + 晶振，丝印区通常有 SEGGER / J-Link 字样 |
+| 板边 | **电流测量跳线** | 一小段可拔下的双针跳线，旁边丝印与 Current measurement 相关 |
+| 板边 | **调试输出排针** | 2 × 5 双排针，用来把 J-Link OB 接到**外部目标板** |
+| 板子一端 | **PCB 天线** | 板边一段蛇形走线，周围有明显净空区（不能贴铜箔、不能用手攥住） |
+| 板边 | **NFC 天线接口** | 小连接器，默认 NFC 脚是 P0.09 / P0.10 |
+| 板面 | **32 MHz 与 32.768 kHz 两颗晶振** | 银色小方块，射频和低功耗定时都靠它们 |
+| 板面 | **QSPI Flash** | 一颗小芯片，官方配置为 MX25R6435F 系列（容量以实物丝印与官方用户指南为准） |
+
+:::warning[两个 Micro-USB 口插错，是这块板第一大坑]
+两个口长得一样、并排在一起。**只有「靠调试器那一侧」的口能让电脑看到 J-Link 和虚拟串口。**
+
+插到芯片原生 USB 口时：板子照常上电、该亮的灯照常亮，但设备管理器里既没有 J-Link 也没有 COM 口，烧录工具报找不到调试器。新手会去重装驱动、换线、怀疑板子坏——**其实只是插错了洞。**
+:::
+
+### 正品 / 兼容板的区别
+
+| 观察点 | 官方 DK | 要注意的 |
+| --- | --- | --- |
+| 板载调试器 | 真 J-Link OB，SEGGER 授权固件，设备管理器显示 `JLink` 驱动 | 号称板载调试器实为 CMSIS-DAP / DAPLink，`west flash` 要换 runner |
+| 丝印 | `nRF52840 DK` / `PCA10056` 字样规整，有版本号 | 只印 `nRF52840` 不印 DK 型号 |
+| 按键与 LED | **4 按键 + 4 LED + 独立 RESET** | 少按键、只给 1～2 颗 LED 的，是缩水板 |
+| 排针 | 两条 2×18 全引出，另有 Arduino 兼容排针 | 只引出一半 GPIO |
+| 电流测量跳线 | **有** | 没有，就测不了功耗 |
+| 调试输出排针 | **有**（2×5） | 没有，就不能当调试器给外部板用 |
+| 天线 | 板载 PCB 天线 + 净空区 | 净空区被丝印或器件占用 |
+
+### 验货三件事（十五分钟做完）
+
+| 步骤 | 怎么做 | 通过标准 |
+| --- | --- | --- |
+| **1. 两个 USB 口都试一遍** | 分别插到调试器口和芯片原生 USB 口 | 调试器口：设备管理器出现 `JLink` 与一个 `COMx`；原生 USB 口：出厂固件下可能什么都不出现（正常，不是坏了） |
+| **2. 读芯片型号与容量** | 打开 nRF Connect for Desktop 的 **Programmer** 应用，选中板子 | 显示 `nRF52840`、1 MB Flash、256 KB RAM；读不出型号说明调试通路有问题 |
+| **3. 烧一个 blinky 并试按键** | 用第五节那段自检程序，或 SDK 自带的 blinky / button 例程 | LED1（P0.13）按 500 ms 节奏闪烁；按 BUTTON 1（P0.11）时 `button=` 跟着变 |
+
+:::danger[别用「灯会闪」当验货通过]
+出厂固件或某个例程能让灯闪，但**它不验证按键、不验证电流测量跳线、不验证调试输出排针**。这三样恰恰是 DK 比第三方小板贵的地方。第 2 步能读出芯片信息，才说明板载 J-Link 通路是好的。
+:::
+
+### 一段能跑的最小程序（nRF Connect SDK / Zephyr）
+
+这是第五、六节要用的程序。新建一个应用目录，放两个文件。
+
+`prj.conf`（最少只需要第一行，后面三行是为了让 `printk` 从虚拟串口出来）：
+
+```ini
+CONFIG_GPIO=y
+CONFIG_SERIAL=y
+CONFIG_CONSOLE=y
+CONFIG_PRINTK=y
+```
+
+`src/main.c`：
+
+```c
+/* nRF52840 DK 最小自检：闪 LED1 + 串口打印 + 读 BUTTON 1 */
+#include <zephyr/kernel.h>
+#include <zephyr/drivers/gpio.h>
+
+static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
+static const struct gpio_dt_spec btn = GPIO_DT_SPEC_GET(DT_ALIAS(sw0), gpios);
+
+int main(void)
+{
+	if (!gpio_is_ready_dt(&led) || !gpio_is_ready_dt(&btn)) {
+		printk("gpio not ready\n");
+		return 0;
+	}
+
+	/* 板上 LED 是低电平点亮，所以 INACTIVE 就是「灭」 */
+	gpio_pin_configure_dt(&led, GPIO_OUTPUT_INACTIVE);
+	gpio_pin_configure_dt(&btn, GPIO_INPUT);
+
+	printk("nRF52840 DK self check start\n");
+	printk("led on %s, button on %s\n", led.port->name, btn.port->name);
+
+	int count = 0;
+	while (1) {
+		gpio_pin_toggle_dt(&led);
+		printk("tick %d  button=%d\n", ++count, gpio_pin_get_dt(&btn));
+		k_msleep(500);
+	}
+	return 0;
+}
+```
+
+**成功标志：** 串口（115200）打印 `nRF52840 DK self check start`，随后每 500 ms 一行 `tick N button=0`，同时 LED1 闪烁；按下 BUTTON 1 时 `button=1`。
+
+:::note[led0 / sw0 是「别名」，不用背脚号]
+Zephyr 的板级 devicetree 给这块板定义了别名：`led0` 指向 LD1（P0.13），`sw0` 指向 BUTTON 1（P0.11）。写例程优先用别名，换板子不用改代码；要改脚号就改 devicetree，别在 C 里硬编码。
+:::
+
+## 三、板载资源清单
+
+| 项目 | 具体是什么 | 关键说明 |
+| --- | --- | --- |
+| **USB 口 1（调试器口）** | Micro-USB，接板载 J-Link OB | **默认用它**：供电 + 烧录 + 调试 + 虚拟串口，一根线全包 |
+| **USB 口 2（芯片口）** | Micro-USB，直连 nRF52840 的 USB 控制器 | 做 USB 设备（HID、CDC、MIDI）时用；**不能当调试口** |
+| **板载调试器** | SEGGER J-Link OB | 支持 SWD 下载、单步、RTT、VCOM；还能通过板上调试输出排针给**外部板**烧录 |
+| **虚拟串口（VCOM）** | J-Link OB 提供的 CDC ACM 串口，接到芯片 UART0 | 默认 **115200 8N1**；串口名是 `COMx`，不是 `JLink` |
+| **按键** | BUTTON 1～4（轻触），另有一颗 RESET | 全部**低电平有效**（内部上拉），按下读到 0 |
+| **LED** | LED 1～4（LD1～LD4） | 全部**低电平点亮**（输出低 = 亮） |
+| **晶振** | 32 MHz（射频 / 高速）+ 32.768 kHz（低功耗定时） | 板上已焊好，不需要外接 |
+| **板载 Flash** | QSPI Flash，官方配置为 MX25R6435F 系列 | 用于演示外部 Flash；占用 6 个 GPIO，脚号以 board dts 为准 |
+| **天线** | 板载 PCB 天线；另有 NFC 天线接口 | 2.4 GHz 天线不可拆；NFC 用 P0.09 / P0.10 |
+| **排针** | 两条 2×18（全部 48 个 GPIO）+ 4 组 Arduino Uno R3 兼容排针 + 2×5 调试输出排针 | 间距 2.54 mm |
+| **电流测量** | 一组可拔下的双针跳线，串在芯片 VDD 供电路径上 | 拔掉 = 芯片断电，见第七节 |
+| **稳压** | 板上 3.3 V 稳压，输入来自 USB 5 V | 具体型号以官方用户指南 / 原理图为准 |
+| **传感器** | **没有** | DK 上没有 IMU、没有麦克风、没有屏幕 |
+| **尺寸与安装孔** | 官方提供板卡布局图与机械尺寸 | **本页不给数字，以官方用户指南的板卡布局一节为准** |
+
+### 官方型号与版本
+
+| 名称 | 官方编号 | 芯片 | 说明 |
+| --- | --- | --- | --- |
+| nRF52840 DK | **PCA10056** | nRF52840 | 本页主角；版本号（如 v1.1.1）印在板面丝印上 |
+| nRF52840 Dongle | **PCA10059** | nRF52840 | U 盘形态，出厂带 USB DFU bootloader |
+| nRF52832 DK | PCA10040 | nRF52832 | 老款，别当成 52840 买 |
+| nRF52833 DK | PCA10100 | nRF52833 | 外观与 52840 DK 极像，靠丝印区分 |
+
+:::tip[先看板面丝印再动手]
+版本号、型号、排针编号都印在 PCB 上。**同一个型号的不同版本，跳线位置和默认脚位可能不同**——本页给的是常见版本的默认值，凡是与实物丝印冲突的，一律以实物 + 官方用户指南为准。
+:::
+
+## 四、引脚与接线
+
+### 板载器件占用的脚（这块板最该背下来的一张表）
+
+| 功能 | 芯片脚 | 有效电平 | 备注 |
+| --- | --- | --- | --- |
+| **LED 1（LD1）**，Zephyr 别名 `led0` | **P0.13** | **低电平点亮** | 输出 0 = 亮 |
+| **LED 2（LD2）**，别名 `led1` | **P0.14** | 低电平点亮 | 同上 |
+| **LED 3（LD3）**，别名 `led2` | **P0.15** | 低电平点亮 | 同上 |
+| **LED 4（LD4）**，别名 `led3` | **P0.16** | 低电平点亮 | 同上 |
+| **BUTTON 1**，别名 `sw0` | **P0.11** | 低电平有效 | 内部上拉，按下为 0 |
+| **BUTTON 2**，别名 `sw1` | **P0.12** | 低电平有效 | 同上 |
+| **BUTTON 3**，别名 `sw2` | **P0.24** | 低电平有效 | 同上 |
+| **BUTTON 4**，别名 `sw3` | **P0.25** | 低电平有效 | 同上 |
+| **RESET** | **P0.18** | 低电平复位 | 同时接板载复位电路，**不是普通按键** |
+| **UART0 TXD**（到 VCOM） | **P0.06** | — | 默认值，可在 devicetree 里改 |
+| **UART0 RXD**（到 VCOM） | **P0.08** | — | 默认值 |
+| **UART0 RTS / CTS** | **P0.05 / P0.07** | — | 默认接调试器；不用硬件流控时可释放 |
+| **NFC1 / NFC2** | **P0.09 / P0.10** | — | 配成 NFC 后**不能当普通 GPIO** |
+| **32.768 kHz 晶振** | **P0.00 / P0.01**（XL1 / XL2） | — | 已接晶振，**别当 I/O 用** |
+| **SWD 调试口** | SWDIO / SWDCLK | — | 板载调试器已连好，拿去当 I/O 会毁掉调试通路 |
+| **板载 QSPI Flash** | 占用 6 个 GPIO | — | **具体脚号以 board dts（`nrf52840dk_nrf52840.dts`）为准**，别接外设 |
+| **芯片原生 USB** | D+ / D− | — | 固定复用，只给第二个 USB 口用 |
+
+:::danger[两个「极性」混着用，例程永远不对]
+硬件上：**LED 低电平点亮、按键低电平有效**（不按是 1，按下是 0）。
+
+但 Zephyr 分两层，别混：
+- **`_dt` 系列 API 会用 devicetree 里的 `GPIO_ACTIVE_LOW` 替你取反**。所以 `gpio_pin_set_dt(&led, 1)` 是**点亮**，`GPIO_OUTPUT_INACTIVE` 是**灭**；`gpio_pin_get_dt(&btn)` 按下回 1、松开回 0。
+- **裸 HAL 与 `_raw` API 不取反**。`nrf_gpio_pin_set(P0.13)` 或 `gpio_pin_set_raw()` 输出高 = **灭**，和上一层的逻辑完全相反。
+
+最常见的翻车方式：一半代码用 `_dt`、一半直接调 `nrf_gpio_*`，结果灯和按键的行为互相打脸，还看不出错在哪。**一个工程只用一层。**
+:::
+
+### 哪些脚不能碰
+
+| 脚 / 信号 | 为什么不能碰 | 碰了会怎样 |
+| --- | --- | --- |
+| **SWDIO / SWDCLK** | 调试器就是靠这两根线工作的 | 被驱动成普通 I/O 后 J-Link 连不上，只能整片擦除或换外部调试器救 |
+| **P0.00 / P0.01（XL1 / XL2）** | 接了 32.768 kHz 晶振 | 加外部电路会让低频时钟不起振，低功耗定时与 BLE 时序全乱 |
+| **P0.09 / P0.10（NFC）** | 默认是 NFC 天线脚，启用 NFC 时 GPIO 被禁用 | 外接电路可能被 NFC 场打坏 |
+| **P0.18（RESET）** | 接了复位电路 | 强上拉 / 强下拉会导致上电复位异常 |
+| **芯片原生 USB 的 D+ / D−** | 固定复用 | 接外设后 USB 功能就没了 |
+| **板载 QSPI Flash 的 6 个脚** | 板上外挂 Flash 在用 | 一驱动就可能挂死或读不到 Flash |
+| **电流测量跳线两侧** | 串在 VDD 上 | 拔掉不接，芯片直接没电 |
+
+### 电源引出点
+
+| 引出点 | 是什么 | 能做什么 | 不能做什么 |
+| --- | --- | --- | --- |
+| 排针上的 **VDD** | 板上 3.3 V 网络（经电流测量跳线后到芯片） | 给低功耗外设供电；也可以当**测量点** | 别外接 5 V |
+| 排针上的 **5V**（丝印以实物为准） | USB VBUS 侧 5 V | 给 5 V 外设供电 | 外部同时供 5 V 会打架 |
+| 排针上的 **GND**（多处） | 地 | 所有外设必须共地 | — |
+| **调试输出排针** | 外部目标板的 SWD + VTG | **给别的板子烧录** | 别让两个 3.3 V 源同时推上去 |
+
+:::tip[想给外部板子烧录，用 DK 而不是再买一个 J-Link]
+DK 上的调试输出排针就是为这件事准备的：把 SWDIO / SWDCLK / GND / VTG 接到目标板的 SWD 口，烧录工具里选 J-Link、序列号选 DK 那颗，就能烧外部板。**目标板的 VDD 一定要接到 VTG 做电平参考**，否则工具会报目标电压异常。
+:::
+
+## 五、开箱到跑通
+
+从拆快递到串口打印出第一行字，六步。每一步都给「看到了什么才算过」。
+
+| 步骤 | 动作 | 成功标志 |
+| --- | --- | --- |
+| **1. 目视检查** | 看排针有没有歪、两个 USB 座有没有虚焊、芯片与调试器区有没有焊接痕迹 | 无肉眼可见机械损伤 |
+| **2. 插线** | 用**数据线**把**调试器侧的 Micro-USB 口**接到电脑 | 设备管理器出现 `JLink` 设备；装好 CDC 后多出一个 `COMx` |
+| **3. 装工具** | 装 SEGGER J-Link 软件包（Windows 驱动）+ nRF Connect for Desktop + nRF Connect SDK | J-Link 设备**没有黄色感叹号**；Programmer 应用能选中板子 |
+| **4. 确认调试通路** | 在 Programmer 里读芯片信息 | 显示 `nRF52840`、1 MB Flash、256 KB RAM |
+| **5. 编译** | 第六节的 `west build` | 最后一行打印 `FLASH: ... RAM: ...` 的用量，没有 error |
+| **6. 烧录并看日志** | `west flash`，再打开串口监视器（115200） | LED1 开始闪；串口打印 `nRF52840 DK self check start` 与 `tick N button=0` |
+
+:::tip[第 4 步是整条链路的分水岭]
+Programmer 能读出芯片型号，就证明：**USB 线是数据线、口插对了、J-Link 驱动装好了、板子活着、SWD 通着。** 后面再出问题一定是代码、板名或 SDK 版本的事，不用再怀疑硬件。
+
+反过来，第 4 步过不去，先别改代码——按第六节的失败现象表逐条排。
+:::
+
+**如果第 2 步之后什么都没有：** 九成是插了口 2（芯片原生 USB 口）。换到调试器那一侧；**DK 出厂固件不会主动枚举 USB 设备**，所以插芯片口时什么都没出现是正常现象，不是板子坏了。
+
+## 六、烧录与调试
+
+### 四条烧录路径，对应四种场景
+
+| 场景 | 用什么 | 关键命令 / 操作 | 说明 |
+| --- | --- | --- | --- |
+| **日常开发**（推荐） | nRF Connect SDK + west + 板载 J-Link | `west build -b nrf52840dk/nrf52840` 再 `west flash` | 默认用 SEGGER 工具下载，最省事 |
+| 拖拽烧录 | J-Link OB 的 U 盘模式（MSD） | 把 `.hex` 拖到资源管理器里出现的 `JLINK` 盘 | 应急最快，不用装 SDK |
+| 老 nRF5 SDK 项目 | `nrfjprog` | `nrfjprog --program app.hex --chiperase --verify -f NRF52 --reset` | nRF5 SDK 已停更，新项目别选这条 |
+| **Dongle**（没有调试器） | USB DFU | nRF Connect for Desktop 的 **Programmer**，选中 Dongle 后写 DFU 包 | 见下面单独一段 |
+
+### nRF Connect SDK 从零到烧进去
+
+**装什么（三件）**
+
+| 组件 | 作用 | 备注 |
+| --- | --- | --- |
+| nRF Connect for Desktop | 桌面工具集，含 **Programmer**、**Serial Terminal** 等 | 验货、看设备、看串口都靠它 |
+| nRF Connect SDK（NCS） | 基于 Zephyr 的完整 SDK，含蓝牙协议栈、例程、工具链 | 用 **Toolchain Manager** 装最省事，会一并装好编译器与 west |
+| SEGGER J-Link 软件包 | J-Link 驱动与命令行 | Windows 上一定要装，否则设备管理器有感叹号 |
+
+**敲什么**
+
+```bash
+# 1. 先确认板名写法对不对
+#    NCS 2.7 及以后：nrf52840dk/nrf52840
+#    NCS 2.6 及以前：nrf52840dk_nrf52840
+
+# 2. 编译官方例程（先验证整条链路，别急着编自己的代码）
+west build -b nrf52840dk/nrf52840 -p always zephyr/samples/basic/blinky
+
+# 3. 烧录（板载 J-Link，默认 runner 就是它）
+west flash
+
+# 4. 看日志：nRF Connect for Desktop 的 Serial Terminal，或任意串口工具
+#    115200 8N1，选 J-Link 带出来的那个 COM 口
+```
+
+```bash
+# 烧本页第二节那段自检程序（把目录换成你自己的工程目录）
+cd <你的工程目录>
+west build -b nrf52840dk/nrf52840 -p always .
+west flash
+```
+
+:::note[板名报错就是版本对不上]
+报 `unknown board` / `board not found`，几乎一定是板名写法与本机 NCS 版本不匹配：新版要斜杠，旧版要下划线。**两个都试一次**，比翻文档快。具体以你安装版本附带的 board 目录为准。
+:::
+
+### 调试手段
+
+| 手段 | 怎么用 | 适合什么 |
+| --- | --- | --- |
+| **断点单步** | VS Code + nRF Connect 扩展，选 Debug 配置（背后是 J-Link GDB Server） | 逻辑错误、变量值不对 |
+| **RTT 日志** | SEGGER RTT Viewer | 比 UART 快、不占串口 |
+| **VCOM 串口打印** | 115200 8N1 | 最简单，`printk` 默认走这里 |
+| **nrfjprog 读回** | `nrfjprog --memrd 0x0 --n 16` | 确认固件真的写进了 Flash |
+
+### Dongle 怎么烧（没有调试口，只能走 USB DFU）
+
+| 步骤 | 做法 | 成功标志 |
+| --- | --- | --- |
+| 1 | 把 Dongle 插进电脑 USB 口 | 系统枚举出一个 USB 设备 |
+| 2 | 打开 nRF Connect for Desktop 的 **Programmer** | 设备列表里出现 Dongle |
+| 3 | 载入 DFU 包（`.zip`，不是 `.hex`），点 **Write** | 进度条走完，设备重启 |
+| 4 | 用 Serial Terminal 看日志 | 能看到你的 `printk` 输出 |
+
+:::danger[给 Dongle 烧固件之前想清楚一件事]
+**Dongle 出厂自带 Nordic 的 USB DFU bootloader，这是你唯一的「救砖通道」。** 一旦烧进去的固件把它覆盖了（或者整片擦了 Flash），就再也无法通过 USB 升级，只能焊 SWD 线用外部调试器救。
+
+所以：**只烧应用 / DFU 包，不要整片擦除，不要烧包含 bootloader 区域的整镜像**，除非你已经在板子边缘焊好了 SWD 线。具体操作以《nRF52840 Dongle User Guide》的 Programming 一节与 Programmer 工具的提示为准。
+:::
+
+### 烧录失败现象对照
+
+| 现象 | 最可能原因 | 怎么解 |
+| --- | --- | --- |
+| 设备管理器里根本没有 J-Link | 插了**芯片原生 USB 口** / 是充电线 / J-Link 驱动没装 | 换到调试器口；换数据线；装 SEGGER J-Link 软件包 |
+| J-Link 有感叹号 | Windows 驱动没装好 | 重装 SEGGER J-Link 软件包，重插 USB |
+| `west flash` 报找不到 board | 板名写法与 NCS 版本不匹配 | 新版用 `nrf52840dk/nrf52840`，旧版用 `nrf52840dk_nrf52840` |
+| `west flash` 报连不上目标 / No debugger | 电流测量跳线被拔掉了（芯片没电），或 SWD 被自己的代码占用 | 把跳线插回去；`nrfjprog --recover` 后重烧 |
+| 烧录成功但串口没输出 | 波特率错 / 选错 COM 口 / 固件里 UART 脚被改掉 | 115200 8N1；确认是 J-Link 带出的 COM；检查 devicetree 的 uart0 |
+| 烧完没反应、Programmer 也读不到 | 芯片进了保护状态 / 供电被切断 | 查跳线；用 `nrfjprog --recover` 恢复 |
+| 插上电脑就发热、电流很大 | 电源短路（外接电路接错） | 立刻拔线，量 VDD 与 GND 之间的电阻 |
+
+## 七、供电与配件清单
+
+### 供电要求
+
+| 项目 | 要求 |
+| --- | --- |
+| 输入 | USB 5 V（两个口里**优先调试器口**） |
+| 板上逻辑电平 | **3.3 V**；GPIO **不耐 5 V**，5 V 器件必须电平转换 |
+| 电流 | 只跑 BLE 时几十毫安量级；射频发射峰值更高，**具体以芯片数据手册与官方用户指南为准** |
+| 能不能两个 USB 口同时插 | 不建议。两个源同时供电时的行为随版本电路不同，**以官方用户指南的供电一节为准** |
+
+### 电流测量跳线怎么用（这块板最值钱的功能）
+
+原理：跳线**串在芯片 VDD 的供电路径上**。插着 = 芯片由板上 3.3 V 供电；拔掉 = 芯片与板上电源断开，你可以把电流表串在跳线的两个针之间。
+
+| 步骤 | 做法 | 注意 |
+| --- | --- | --- |
+| 1 | 断电，把跳线帽拔掉 | 记住位置，别丢 |
+| 2 | 把电流表（或 Nordic PPK2）串在跳线的两个针之间 | **正负极别接反**；万用表 mA 档内阻大，会带来压降 |
+| 3 | 通过跳线给芯片**外部供电** | **拔掉跳线后板上 3.3 V 到不了芯片**，芯片是断电的，不是待机 |
+| 4 | 上电，读数 | 万用表读数含表内阻造成的误差 |
+| 5 | 测完把跳线插回去 | 忘了插，下次上电整块板像死机 |
+
+:::danger[三个必踩的坑]
+1. **拔了跳线就以为芯片在跑**——其实芯片没电。必须从跳线处外部供电，否则你测到的永远是 0。
+2. **用普通万用表测 µA 级休眠电流**——万用表的负担电压会把芯片拉到复位阈值以下，读数毫无意义。测低功耗请用 Nordic PPK2 或专门的电流测量板。
+3. **忘了板上还有别的耗电元件**——调试器电路、电平转换、上拉电阻都会贡献漏电。要测「裸芯片」电流，还得按官方用户指南断开对应焊桥（**焊桥编号以官方用户指南为准**），拔错焊桥会让板子功能异常。
+:::
+
+### 必须买的配件
+
+| 配件 | 必买？ | 说明 | 价格量级 |
+| --- | --- | --- | --- |
+| **Micro-USB 数据线** | **必买** | 只充电的线插上什么都不会发生，见第八节 | 5～15 元 |
+| **SEGGER J-Link 软件包** | 免费下载 | Windows 驱动 + GDB Server + RTT Viewer | 免费 |
+| **nRF Connect for Desktop** | 免费下载 | Programmer、Serial Terminal 都在里面 | 免费 |
+| **nRF Connect SDK** | 免费下载 | 装一次几个 GB，预留硬盘 | 免费 |
+| 面包板 + 杜邦线 | 强烈建议 | **但 DK 的 Arduino 排针插不进去**，见第八节 | 10～30 元 |
+| 万用表 | 强烈建议 | 量电压、量通断、测粗电流 | 30～100 元 |
+
+### 可选配件
+
+| 配件 | 什么时候需要 | 价格量级 |
+| --- | --- | --- |
+| **Nordic PPK2**（功耗分析仪） | 要测 µA 级休眠电流、画电流波形 | 官方约 100 美元量级，以实时报价为准 |
+| 外部 NFC 天线 | 要用 NFC 场配对 / 读卡 | 几十元 |
+| 2×5 SWD 排线 | 用 DK 给外部板烧录 | 10～30 元 |
+| 外部 J-Link / 兼容调试器 | **只买了 Dongle**，又想调试 | 100～400 元量级 |
+| 逻辑分析仪 | 调 SPI / I2C 时序 | 30～100 元 |
+| 电池盒 + 纽扣电池 | 测真实电池寿命 | 5～20 元 |
+
+### 常见买错（下单前对一遍）
+
+| 你以为买到的 | 实际可能买到的 | 后果 | 怎么避免 |
+| --- | --- | --- | --- |
+| nRF52840 DK | **nRF52832 DK（PCA10040）** | 无 USB、无 802.15.4、RAM 只有 64 KB，Thread / Zigbee 例程直接跑不了 | 看丝印型号与官方编号 |
+| nRF52840 DK | **nRF52833 DK（PCA10100）** | 外观几乎一样，Flash / RAM 更小 | 看芯片丝印 `NRF52833` |
+| nRF52840 Dongle | 第三方 `nRF52840 MDK USB Dongle` 之类 | 引脚、bootloader、烧录方式全不同，教程对不上 | 认 Nordic 官方编号 PCA10059 |
+| 能调试的板子 | 只买了 Dongle | 没有调试器、没有排针，**SWD 也没引出**，只能 DFU | 先买 DK，或同时买调试器 |
+| 一根线搞定 | 只有充电线 | 插上毫无反应，白折腾半天 | 拿线接 U 盘能传文件才算数据线 |
+| 现成排针 | Dongle 的半孔焊盘 | 要自己焊线或用转接板 | 买 Dongle 时一起买半孔转接板 |
+
+## 八、这块板特有的坑
+
+**下面全是「这块实物板」才会遇到的问题**，不是 nRF52840 芯片的通用问题。芯片层面的坑（SoftDevice 占 Flash 与 RAM、P0.xx 编号、52832 不支持 802.15.4 等）在 [nRF52 芯片页](./nrf52) 里。
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| **插上 USB 什么都没发生，也没有 COM 口** | 插了**芯片原生 USB 口**，或用的是充电线 | 换到调试器侧的口；换一根确认能传数据的线 |
+| **换用 `nrf_gpio_pin_set()` 之后灯的亮灭反过来** | LED 低电平点亮；裸 HAL 不像 `_dt` API 那样按 `GPIO_ACTIVE_LOW` 取反 | 要么全程用 `_dt` API，要么自己在裸 HAL 里手动取反，别混用两层 |
+| **按键例程读到的值和直觉相反** | 按键**低电平有效**、内部上拉，按下是 0 | 用 devicetree 的 `GPIO_ACTIVE_LOW`，别自己取反 |
+| **按 RESET 想当普通按键用，结果整板重启** | RESET 接 **P0.18** 且连着复位电路 | 用 BUTTON 1～4，别碰 P0.18 |
+| **板子突然完全没反应，Programmer 也连不上** | **电流测量跳线被拔掉没插回去**，芯片没供电 | 把跳线插回去再上电 |
+| **用万用表测休眠电流，读数一直是 0 或者很大** | 跳线没拔（测到整板电流）/ 万用表负担电压让芯片复位 | 拔跳线并外部供电；测 µA 级换 PPK2 |
+| **`west build` 报 unknown board** | 板名写法与 NCS 版本不匹配（斜杠 vs 下划线） | 两个写法各试一次 |
+| **Arduino 排针插不上面包板 / 插进去一边翘起来** | DK 的 Arduino 兼容排针**排距不是 100 mil 面包板网格** | 只用一侧排针插面包板，或改从长排针用杜邦线引出 |
+| **改了自己的 UART 脚，VCOM 立刻没输出** | VCOM 只连 **P0.06 / P0.08** 这一对默认脚 | 改回默认，或换个串口工具接你新用的脚 |
+| **烧了 Dongle 的自定义固件后，再也烧不进去** | bootloader 被覆盖，USB DFU 通道没了 | 只能焊 SWD 用外部调试器救；下次只烧 DFU 包 |
+| **拿着 Dongle 想接传感器，发现没地方插** | 只有边缘 15 个半孔焊盘，没有排针 | 焊线或用半孔转接板；长期用请换 DK |
+| **用 DK 给外部板烧录，报目标电压异常** | 外部板的 VDD 没接到调试输出排针的 VTG | 把目标板 VDD 接 VTG，并共地 |
+| **别人的例程 `led0` 不亮，换块板就亮** | 例程用的是别的板的 devicetree 别名 | 用 `-b nrf52840dk/nrf52840` 重新编译，别复用别人的 build 目录 |
+
+## 九、下一步
+
+### 先把这块板吃透
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| **搞懂这颗芯片本身**（内核、外设、SoftDevice、52832 与 52840 怎么选） | [nRF52 芯片系列页](./nrf52) |
+| **查某个脚能不能用**（禁用脚、复用、电平） | [引脚速查](../../../reference/pinout) |
+| **看同目录其他 MCU 开发板** | [其他 MCU 开发板](../mcu/) |
+| **回到开发板图鉴总览** | [开发板图鉴](../) |
+
+### 接着往下学
+
+| 主题 | 页面 |
+| --- | --- |
+| BLE 基本概念（广播、连接、GATT） | [17 蓝牙 BLE](../../esp-basics/17-ble) |
+| BLE 入门实践 | [36 BLE 入门](../../esp-basics/36-ble) |
+| 跨型号移植时的外设对照 | [跨型号移植指南](../../../reference/porting) |
+| 电源与电池 | [电源与电池](../../power-battery) |
+| 功耗分级 | [功耗分级](../../power-levels) |
+| 系统学一遍（L0～L7） | [完整教程](../../../course/) |
+
+### 一句话总结
+
+**nRF52840 DK = 芯片 + 原厂 J-Link OB + 全部 48 个 GPIO + 4 灯 4 键 + 电流测量跳线**，一根 Micro-USB 线（插调试器那一侧）就能编译、烧录、单步、看串口；**nRF52840 Dongle = 同一颗芯片做成 U 盘**，便宜、能当 BLE 外设，但没有调试器、没有排针、只能 USB DFU 烧，烧坏 bootloader 就得焊 SWD。
+
+拿到手先做三件事：**插对调试器口、在 Programmer 里读出芯片型号、烧一次官方 blinky。** 这三件过了，剩下都是代码和 SDK 版本的事。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| nRF52840 DK 官方编号 PCA10056、Dongle 官方编号 PCA10059 | Nordic Semiconductor 官网产品页与《nRF52840 DK User Guide》《nRF52840 Dongle User Guide》 |
+| 板载 J-Link OB 调试器、虚拟串口（VCOM）、USB 拖拽（MSD）烧录、调试输出排针给外部目标烧录 | 同上，User Guide 的 Hardware description 与 Programming and debugging 章节 |
+| LED 1～4 = P0.13 / P0.14 / P0.15 / P0.16；BUTTON 1～4 = P0.11 / P0.12 / P0.24 / P0.25；RESET = P0.18 | Nordic `pca10056.h`（nRF5 SDK components/boards/）与 Zephyr 板级 devicetree `boards/nordic/nrf52840dk/nrf52840dk_nrf52840.dts`，两者一致 |
+| LED 低电平点亮、按键低电平有效（`GPIO_ACTIVE_LOW`） | 同上 devicetree 的 leds / buttons 节点 |
+| UART0 默认 TXD = P0.06、RXD = P0.08、RTS = P0.05、CTS = P0.07（接 J-Link VCOM） | 同上 `pca10056.h` 的 RX_PIN_NUMBER / TX_PIN_NUMBER 等宏，与 Zephyr `uart0_default` pinctrl |
+| NFC1 / NFC2 = P0.09 / P0.10；XL1 / XL2 = P0.00 / P0.01 | nRF52840 Product Specification 的 Pin assignments 章 |
+| 电流测量跳线的用法、拔掉后芯片断电 | 《nRF52840 DK User Guide》Current measurement 一节；具体跳线编号与焊桥编号以该节与实物丝印为准 |
+| 板载 QSPI Flash（MX25R6435F 系列）占用 6 个 GPIO | Zephyr `nrf52840dk_nrf52840.dts` 的 qspi / mx25r64 节点（**具体脚号以该文件为准**） |
+| Dongle 边缘 15 个半孔（castellated）GPIO、无调试接口、出厂 USB DFU bootloader | 《nRF52840 Dongle User Guide》Hardware description 一节 |
+| Dongle 的 DFU 烧录流程、bootloader 被覆盖后只能靠 SWD 恢复 | 同上 User Guide 的 Programming 一节；Nordic 开发者论坛关于 Dongle 变砖的官方答复 |
+| `west build -b nrf52840dk/nrf52840` / `west flash` 用法；NCS 2.7 起板名改用斜杠写法（更早版本为 `nrf52840dk_nrf52840`） | nRF Connect SDK 官方文档（Getting started / Building and programming）与 Zephyr 板级目录命名；**以你安装的 NCS 版本为准** |
+| `nrfjprog --program ... --chiperase --verify -f NRF52 --reset`、`nrfjprog --recover`、`--memrd` | Nordic nRF Command Line Tools 文档（nrfjprog 用户指南） |
+| PPK2 功耗分析仪；低功耗测量不建议用普通万用表 | Nordic PPK2 产品页与《Power Profiler Kit II User Guide》 |
+| 价格量级 | 站内口径，非官方报价，仅作量级参考 |
