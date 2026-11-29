@@ -1,0 +1,1149 @@
+---
+title: ESP32-S2（ESP32-S2-Saola-1）
+description: 单核 LX7 240MHz、320KB SRAM、43 个 GPIO，只有 WiFi 没有蓝牙；USB 只有 OTG 没有 Serial/JTAG，一根线看日志在 S2 上不成立；ADC 是 13 位不是 12 位，两路 DAC 在 GPIO17 与 GPIO18，22 到 25 号 GPIO 根本不存在
+sidebar_position: 5
+---
+
+# ESP32-S2
+
+**如果你现在只想知道该不该买：新项目不要买 S2。** 它是乐鑫 2020 年前后的过渡型号，单核、没有蓝牙、没有向量指令，如今在 [02 型号怎么选](../../esp-basics/02-choose-board) 里被明确标为「过渡产品，不推荐」。同价位能买到 [ESP32-S3](./esp32-s3)（双核 + BLE + 8 MB PSRAM）或 [ESP32-C3](./esp32-c3)（便宜 RISC-V），没有理由新开坑选 S2。
+
+**如果你手上已经有一块：这一页帮你把能用的价值和会踩的坑讲清楚。** S2 并不是一无是处，它有两个今天看仍然稀罕的东西：**两路 8 位 DAC**（S3 和 C3 都没有），以及一颗 **13 位 RTC ADC**（其它 ESP32 家族基本是 12 位）。手上已有板子、需要模拟电压输出、需要多一点 ADC 精度、或者赶上清库存低价，S2 仍然能用。
+
+这一页有五个反直觉的点，网上老教程基本不会讲：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| **没有任何蓝牙**，只有 2.4 GHz WiFi | 想连手机 BLE 串口、蓝牙耳机，代码层面就做不到 |
+| USB 只有 **OTG 控制器**，没有 S3 那种 USB Serial/JTAG | 原生 USB 口不能当调试串口用，日志只能走 UART0 |
+| RTC ADC 是 **13 位**（量程 0～8191），不是 S3/经典 ESP32 的 12 位 | 照抄 12 位换算公式，电压算出来差一截 |
+| **两路 DAC 在 GPIO17 / GPIO18**，不是经典 ESP32 的 GPIO25 / GPIO26 | 照老教程接线，DAC 输出根本不在你接的脚上 |
+| GPIO 编号断层：**22、23、24、25 不存在**，GPIO46 只能输入 | 写 `gpio_set_level(GPIO_NUM_23, 1)` 直接返回错误 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+## 一、它是什么
+
+### 一句话定位
+
+ESP32-S2 是乐鑫（Espressif，上海的无晶圆厂芯片公司）在 2020 年前后推出的 **WiFi-only SoC**。SoC 是 System on Chip（片上系统）的缩写——把 CPU、内存、射频、外设做在同一块硅片上。它在家族里的位置很尴尬：比经典 ESP32 晚，补上了原生 USB 和更多 GPIO，但砍掉了蓝牙；性能又被后来的 S3 全面盖过，属于典型的过渡型号。
+
+### 内核架构：单核 Xtensa LX7
+
+「内核」指的是 CPU 那颗算数大脑。ESP32-S2 里只有一颗 **Xtensa 32 位 LX7** 内核。Xtensa 是 Tensilica 设计的可裁剪指令集架构（该公司已被 Cadence 收购），它不是 ARM，也不是 RISC-V，看汇编时和网上大量 ARM 教程对不上，这是新手容易懵的第一个点。
+
+数据手册 4.1.1.1 节给出的内核特征：
+
+| 项目 | 参数 | 出处 |
+| --- | --- | --- |
+| 内核 | 单核 Xtensa LX7，32 位 | DS 4.1.1.1 |
+| 流水线 | 7 级 | DS 4.1.1.1 |
+| 指令集 | 16/24 位可变长度 | DS 4.1.1.1 |
+| 乘法 / 除法 | 32 位硬件乘法器与除法器 | DS 4.1.1.1 |
+| 中断 | 32 个中断，6 个优先级 | DS 4.1.1.1 |
+| 通用寄存器 | 64 个 | DS 4.1.1.1 |
+| 调试 | JTAG + TRAX 跟踪缓冲（最大 16 KB） | DS 4.1.1.1 |
+| CoreMark | 542.80 @240 MHz，2.26 CoreMark/MHz | DS Features · CPU and Memory |
+
+:::warning[单核意味着什么]
+S2 只有一颗核，**没有 S3 那种「协议栈占一颗核、应用跑另一颗核」的实时性隔离**。WiFi 协议栈偶尔霸占 CPU 时，你的控制环会跟着被拖慢。做电机环、高频采集这类硬实时场景，单核是实打实的短板，该转去 [STM 系列](../../stm/) 评估。
+:::
+
+LX7 在 S2 上**不带向量指令**（SIMD）。向量指令是 S3 才加上的能力，做图像、音频、神经网络乘加时能快好几倍；S2 想跑轻量 AI 会比较吃力。
+
+除了主核，S2 还有两个低功耗协处理器，睡梦里可以替你采样：
+
+| 协处理器 | 架构 | 干什么 |
+| --- | --- | --- |
+| ULP-RISC-V | RV32IMC 指令集，32 个 32 位寄存器，32 位乘除 | Deep Sleep 下读 RTC 外设、采样传感器，主频来自内部 8 MHz 振荡器 |
+| ULP-FSM | 有限状态机 | 极简的定时 / 电平触发任务，和 RISC-V 协处理器**不能同时工作** |
+
+### 家族里的第几代
+
+```text
+2016  ESP32（经典）     双核 LX6 + WiFi + 经典蓝牙 + BLE，带 2 路 DAC
+2020  ESP32-S2          单核 LX7 + WiFi（没有蓝牙），首次加原生 USB  ← 本页
+2020  ESP32-S3          双核 LX7 + WiFi + BLE 5，原生 USB + 向量指令
+2021  ESP32-C3          单核 RISC-V + WiFi + BLE，便宜的「小杯」
+2022  ESP32-C6          单核 RISC-V + WiFi 6 + 802.15.4
+```
+
+（年份是产品大类推出的先后，具体批次见乐鑫官网，这里只用来建立「谁是谁的后代」的印象。）
+
+命名里的 **S / C / H / P** 是产品线：S 是高性能 Xtensa，C 是低成本 RISC-V，H 是只做 802.15.4 和 BLE 的无 WiFi 型号，P 是高性能多媒体。**后面跟的数字是第几代改进，不是性能等级**——S3 比 S2 强，但 C6 不一定比 C3 强，得看具体参数。
+
+### 它到底解决了什么问题，又为什么被淘汰
+
+| 经典 ESP32 的痛点 | S2 的解法 | 为什么还是没站住 |
+| --- | --- | --- |
+| 没有原生 USB，烧录必须靠转接芯片 | 加上全速 USB OTG | 但没有 USB Serial/JTAG，调试体验打折 |
+| GPIO 偏少（34 个） | 加到 **43 个**，带 LCD / 摄像头接口 | 单核 + 内存偏小，带不动重多媒体 |
+| 内存只有 520 KB | 320 KB 片上 SRAM + 外挂 PSRAM（模组最大 2 MB） | PSRAM 容量远小于后来 S3 的 8 MB |
+| 想做 BLE 外设 | —— | **直接没做蓝牙**，这是被市场淘汰的核心原因 |
+
+一句话：S2 是乐鑫在「Xtensa 单核 + 原生 USB」这条路上的试水，蓝牙缺位加上 S3 很快补上全部短板，导致它既不够便宜（打不过 C3），又不够强（打不过 S3），库存清完就基本退出新品选型了。
+
+### 一个必须先讲清的概念：PSRAM 是什么
+
+**PSRAM**（Pseudo Static RAM，伪静态随机存储器）是「长得像 SRAM、用起来像 SRAM、但内部其实是 DRAM」的芯片。它通过 SPI 总线和主控相连，速度比片内 SRAM 慢（访问要过 cache），但**容量大、便宜**。S2 片内 320 KB SRAM，模组外面再挂一颗 PSRAM（WROVER 模组为 2 MB），合起来才够放一帧摄像头图像或一段音频缓冲。
+
+「挂在外面」这个词很关键：PSRAM 的地址是**映射**进 CPU 地址空间的，不是硬盘。你可以像访问普通数组一样访问它，只是慢一点。也正因为它是外部芯片，**它占用了宝贵的 GPIO**——这就是第五节里那几个「绝对不能碰」的脚的由来。
+
+:::tip[本页数字的可信度说明]
+表格里的外设数量、引脚掩码、ADC 通道映射、DAC 引脚、LEDC 通道数，逐个核对了 ESP-IDF v5.5.2 源码 `components/soc/esp32s2/include/soc/` 下的 `soc_caps.h`、`gpio_num.h`、`adc_channel.h`、`dac_channel.h`、`spi_pins.h`，以及 HAL 层 `components/hal/esp32s2/include/hal/adc_ll.h`。内存、主频、电流、电气限值来自乐鑫 **ESP32-S2 Series Datasheet v1.9**，并标注了章节号或 Table 号。
+
+凡是没能核实到确定值的，这一页明确写 **「以数据手册为准」** 并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
+:::
+
+## 二、规格与资源
+
+### 核心规格
+
+| 项目 | 参数 | 备注 |
+| --- | --- | --- |
+| 内核 | **单核** Xtensa LX7，32 位 | 7 级流水线，无向量指令 |
+| 最高主频 | **240 MHz** | 可降频省电，DS 4.1.1.1 |
+| 片上 SRAM | **320 KB** | 实际可用远小于此，见下方说明 |
+| RTC SRAM | **16 KB**（RTC Fast 8 KB + RTC Slow 8 KB） | Deep Sleep 下保持，DS 4.1.2.1 |
+| 片上 ROM | **128 KB** | 启动代码与部分系统函数，DS 4.1.2.1 |
+| eFuse | 4 Kbit，其中 1792 位留给用户 | 存加密密钥、设备 ID，DS 4.1.2.1 |
+| Flash | 模组外挂，常见 **4 MB**（Quad SPI） | 裸芯片不带，见第四节模组表 |
+| PSRAM | 模组外挂，WROVER 为 **2 MB**（Quad SPI） | 比 S3 的 8 MB 小很多 |
+| 无线 | 2.4 GHz **WiFi 4**（802.11 b/g/n），1T1R，最高 150 Mbps | **没有经典蓝牙，也没有 BLE** |
+| 原生 USB | **USB 2.0 全速 OTG**（Full-Speed 12 Mbps） | **没有** USB Serial/JTAG 控制器 |
+| GPIO | **43 个**可用（0～21、26～46） | 22～25 不存在；GPIO46 仅输入 |
+| ADC | 2 个 SAR ADC，共 **20 通道**；RTC 控制器 **13 位**，数字控制器 12 位 | ADC1: GPIO1～10；ADC2: GPIO11～20 |
+| DAC | **2 路 8 位**，GPIO17 / GPIO18 | S3、C3 都没有，这是 S2 少有的保留项 |
+| 触摸 | **14 个**外部通道（GPIO1～14） | 另有 1 个内部去噪通道不引出 |
+| 通用定时器 | 2 组 × 2 个 = **4 个**，64 位计数 | DS 4.1.3.2 |
+| LEDC（PWM） | **8 通道** / 4 定时器，IDF 可配位宽上限 **14 位** | 数据手册称 1 ms 周期内占空比精度最高 18 位（见第九节说明） |
+| RMT | **4 通道**（1 组，收发共用），每通道 64 字内存 | WS2812、红外收发靠它 |
+| PCNT | **1 组 × 4 单元 × 2 通道** | 编码器硬件计数 |
+| I2S | **1 个** | 摄像头与并口 LCD 复用它的硬件资源 |
+| I2C | **2 个** | 任意引脚可映射 |
+| SPI | SPI0/1 服务片上 Flash/PSRAM；**SPI2、SPI3** 给用户 | SPI2 有固定 IOMUX 脚；SPI3 无固定 IOMUX |
+| UART | **2 个**（UART0 / UART1），最高 5 Mbps | UART0 = GPIO43 TX / GPIO44 RX，是日志口 |
+| TWAI（CAN） | **1 个**控制器，兼容 ISO 11898-1 | 能接 CAN 收发器 |
+| LCD 接口 | SPI2 出 8 位串行 RGB/8080/6800；I2S 出 8/16/24 位并口 8080 | DS 4.2.1.3 |
+| 摄像头接口 | **8/16 位 DVP**，时钟最高 40 MHz，走 I2S 硬件资源 | DS 4.2.1.7 |
+| 以太网 MAC | **没有** | 插网线要外挂 W5500 之类 SPI 网卡 |
+| 封装 | QFN56，7 × 7 mm | 手工焊不了，用模组 |
+| 参考价 | 兼容 S2 板 **15～30 元**（库存为主） | 站内口径，非官方报价，仅作量级参考 |
+
+### 关于 320 KB SRAM 的一句实话
+
+**320 KB 不是「你能用的内存」。** 里面已经有：
+
+| 占用方 | 说明 |
+| --- | --- |
+| 指令 / 数据 cache（8 KB 或 16 KB 可配，4 路组相联） | 关掉会慢一个数量级，不能关，DS 4.1.2.3 |
+| ROM 与启动代码的影子区 | 上电时占用一部分 |
+| WiFi 协议栈的静态缓冲 | 开了射频就吃掉几十 KB |
+| 静态变量、任务栈 | 你的 `static` 数组全在这里 |
+
+所以一块板子空跑时，`heap_caps_get_free_size(MALLOC_CAP_INTERNAL)` 打印出来通常只有两百多 KB（具体数字每块板、每个配置都不同）。**别拿 320 KB 去做分配预算。** 大缓冲要么推 PSRAM（`heap_caps_malloc(n, MALLOC_CAP_SPIRAM)`），要么改成流式处理。内存模型的细节见 [29 内存](../../esp-basics/29-memory)。
+
+:::warning[PSRAM 只有 2 MB，别按 S3 的 8 MB 规划]
+S2 常见 WROVER 模组只挂 **2 MB** PSRAM。一帧 QVGA 彩色图像就要上百 KB，再加 LVGL 缓冲池、音频环形缓冲，2 MB 很快见底。做视觉项目前先算清楚缓冲总量，不够就换 S3。
+:::
+
+### 无线：只有 WiFi，蓝牙一行都没有
+
+这是 S2 最需要先讲死的一点。核对结果：
+
+- 数据手册 Features 章节只有 **Wi-Fi** 一节，没有任何 Bluetooth 小节；
+- IDF `soc_caps.h` 里只有 `SOC_WIFI_SUPPORTED 1`，**没有** BLE / 经典蓝牙相关的宏；
+- `SOC_PHY_COMBO_MODULE 0`，注释写明「Only support Wi-Fi」。
+
+| 你想做的事 | S2 能不能做 |
+| --- | --- |
+| 连路由器、做 WiFi 物联网节点 | 能，b/g/n 全支持 |
+| 开 SoftAP 配网 | 能 |
+| 手机 BLE 串口调试、BLE 传感器组网 | **不能**，协议栈不存在 |
+| 连蓝牙耳机 / 音箱做 A2DP | **不能**，经典蓝牙和 BLE 都没有 |
+| 双模共存（WiFi + BLE 同时跑） | **不能** |
+
+:::danger[买之前先想清楚：你的项目要不要手机直连]
+如果需求是「手机通过蓝牙连板子」，S2 直接出局，不要买回来再改。手机和板子通信在 S2 上只能走 **WiFi**（同一局域网下走 TCP/UDP / WebSocket / HTTP），或者外挂一颗带蓝牙的模块做桥接。
+:::
+
+## 三、和兄弟型号怎么选
+
+### 逐项对比
+
+| 项目 | 经典 ESP32 | **ESP32-S2** | ESP32-S3 | ESP32-C3 |
+| --- | --- | --- | --- | --- |
+| 内核 | 双核 Xtensa LX6 | **单核 Xtensa LX7** | 双核 Xtensa LX7 | 单核 RISC-V |
+| 主频 | 240 MHz | **240 MHz** | 240 MHz | 160 MHz |
+| 可用 GPIO | 34 | **43** | 45 | 22 |
+| 片上 SRAM | 520 KB | **320 KB** | 512 KB | 400 KB |
+| 片上 ROM | 以数据手册为准 | **128 KB** | 以数据手册为准 | 以数据手册为准 |
+| PSRAM 支持 | 有（WROVER 模组） | **有，模组最大 2 MB** | 有，可到 8 MB | 无 |
+| WiFi | WiFi 4 | **WiFi 4** | WiFi 4 | WiFi 4 |
+| 蓝牙 | 经典 + BLE | **没有** | BLE 5.0 | BLE 5.0 |
+| 原生 USB | 没有 | **OTG（无 Serial/JTAG）** | OTG + Serial/JTAG | 无 |
+| ADC（RTC） | 12 位 | **13 位** | 12 位 | 12 位 |
+| DAC | **2 路 8 位** | **2 路 8 位** | 没有 | 没有 |
+| 触摸 | 10 路 | **14 路** | 14 路 | 没有 |
+| LEDC 最高分辨率（IDF 口径） | 20 位 | **14 位** | 14 位 | 14 位 |
+| LCD / 摄像头 | 没有专用外设 | **LCD + DVP 摄像头** | I80 + RGB + 摄像头 | 没有 |
+| 向量指令 | 没有 | **没有** | 有 | 没有 |
+| 以太网 MAC | **有** | 没有 | 没有 | 没有 |
+| 价格（开发板，站内口径） | 20～30 元 | **15～30 元（库存）** | 25～40 元 | 12～20 元 |
+
+价格和资料丰富度的口径与站内 [02 型号怎么选](../../esp-basics/02-choose-board) 保持一致，那里还有一张更偏「买哪块」的表。
+
+### 决策建议
+
+:::danger[这些场景不要选 S2]
+- **要连手机蓝牙、做 BLE 外设**——S2 没有蓝牙协议栈，编译 BLE 例程都找不到组件
+- **要做双核隔离、硬实时控制**——单核跑 WiFi 协议栈时控制环会被拖慢
+- **要做摄像头 + 大屏 + 音频的完整多媒体项目**——320 KB SRAM + 2 MB PSRAM 不够，且只有 1 个 I2S
+- **跟着站内教程学新手入门**——整套 L0～L7 按 S3 写，外设和引脚对不上
+- **新开产品选型**——S2 已属清库存阶段，供货和后续支持都不占优
+:::
+
+:::tip[这些场景 S2 可以留着用]
+- **手上已经有一块 S2**——不必为了「追新」换掉，下面的外设它基本都能跑
+- **需要两路真实模拟电压输出**——S2 和经典 ESP32 是家族里仅有的带 DAC 的型号，S3/C3 只能 PWM 加滤波凑
+- **需要 13 位 ADC 的分辨率**——RTC ADC 量程 0～8191，比 12 位多一级量化精度
+- **做低成本 WiFi 传感器节点、简单屏幕 / 摄像头演示**——清库存价格低，练练手不心疼
+- **研究原生 USB OTG 设备开发**——S2 的 OTG 控制器和 S3 同源，概念可以互通
+:::
+
+:::info[一个常见误解]
+「型号数字越大越好」在这条产品线上不成立。S2 的编号比 C3 大，但 C3 有蓝牙、有 RISC-V 现代工具链，生态反而更活。选型只看需求，不看数字。跨型号差异的完整地图见 [跨型号移植指南](../../../reference/porting)。
+:::
+
+## 四、典型开发板与购买
+
+### 市面上常见的几种板
+
+| 板卡 / 模组 | 特点 | 适合谁 | 注意 |
+| --- | --- | --- | --- |
+| **ESP32-S2-Saola-1**（官方） | 板载 WROVER 模组（4 MB Flash + 2 MB PSRAM），Micro-USB + USB 转串口桥，BOOT / RST 按键，WS2812 RGB 灯在 GPIO18 | 官方资料最齐，想跟着乐鑫例程跑 | 原装渠道存货不多；Micro-USB 座子老化是常见玄学故障 |
+| **ESP32-S2-DevKitC-1 / DevKitM-1**（官方） | 双排针引出，模组可选 WROOM / WROVER | 做面包板实验 | 同样以库存为主 |
+| **ESP32-S2-Kaluga-1 套件** | 主板 + 四块扩展板：音频（LyraT-8311A）、触摸（LyraP-TouchA，六键）、3.2 寸 LCD（LyraP-LCD32）、摄像头（LyraP-CAM，支持 OV2640 / OV3660） | 评估 S2 的多媒体能力 | 第三方渠道多已停产，价格偏高，不建议新买 |
+| 兼容 S2 最小系统板（国产） | 面包板友好，常见 4 MB Flash、无 PSRAM | 练手、静态展示 | 质量参差，看焊接和丝印；无 PSRAM 做不了视觉 |
+| **ESP32-S2-WROOM / WROOM-I** 模组 | 4 MB Flash，**无 PSRAM**，PCB 天线 / 天线座两种 | 自己画板做产品 | 官方状态 EOL，别当新物料选型 |
+| **ESP32-S2-WROVER / WROVER-I** 模组 | 4 MB Flash + **2 MB PSRAM**，PCB 天线 / 天线座 | 自己画板，需要图像缓冲 | Saola-1 用的就是这颗 |
+
+**「以什么价格能买到」这件事不给死数字。** 芯片和板子价格随批次、渠道、汇率变，S2 又以库存货为主，价格波动比主流型号大。站内统一口径是兼容板 15～30 元量级，自己搜「ESP32-S2 WROVER」比对即可；以下价格均为**非官方报价，仅作量级参考**。
+
+### 买之前必须确认的五件事
+
+| 要确认 | 为什么 | 怎么确认 |
+| --- | --- | --- |
+| **要不要 PSRAM** | 无 PSRAM 做不了摄像头、大缓冲 LVGL；S2 PSRAM 最大只有 2 MB | 看模组丝印：带 `R2` / WROVER 才有 PSRAM；WROOM 没有 |
+| **板上有没有 USB 转串口桥** | S2 原生 USB 不能当调试串口，没有桥就看不到日志、烧录只能靠外部串口 | 看商品图：有没有一颗转接芯片（CH340 / CP2102 一类），Saola-1 有 |
+| **有 BOOT 和 RST 两个按键** | 自动下载电路失效时靠它手动进下载模式 | 看丝印 |
+| **排针已焊好** | 自己焊几十个脚对新手是灾难 | 问卖家，或看图 |
+| **明确这是 S2 不是 S3** | 两者外观接近，卖家标题容易混；买回来发现没蓝牙无法补救 | 看模组丝印 `ESP32-S2-WROVER`；到手先用 esptool 读芯片型号 |
+
+:::warning[模组后缀的含义]
+`ESP32-S2-WROVER` 这种写法里，**WROVER = 带 PSRAM，WROOM = 不带 PSRAM**；后缀 `-I` 表示外置天线座（IPEX），不带 `-I` 是板载 PCB 天线。
+
+数据手册 Table 1-1 列出的芯片级变体：`S2FH2`（2 MB Flash，已 EOL）、`S2FH4`（4 MB Flash）、`S2FN4R2`（4 MB Flash + 2 MB PSRAM）、`S2R2`（2 MB PSRAM，无 Flash）。同一个链接里不同选项能力差很多，下单前一定点到具体型号那一行。
+:::
+
+## 五、引脚与电源
+
+### 先记住三组数字：43 / 0～21 / 26～46
+
+ESP32-S2 的 GPIO 编号**不连续**：0～21 有 22 个，26～46 有 21 个，一共 **43 个**。**GPIO22、23、24、25 这四个编号在芯片里根本不存在**，写 `gpio_set_level(GPIO_NUM_23, 1)` 只会返回错误。这是照抄老代码最容易翻车的地方——经典 ESP32 的 GPIO22/23 是正常的 I2C 脚。
+
+```text
+可用： 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+       26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46
+不存在：22 23 24 25
+```
+
+我核对了 IDF v5.5.2 的 `components/soc/esp32s2/include/soc/gpio_num.h`：枚举从 `GPIO_NUM_21` 直接跳到 `GPIO_NUM_26`，中间四个编号没有定义；`SOC_GPIO_PIN_COUNT` 是 47（编号空间到 46），有效掩码 `SOC_GPIO_VALID_GPIO_MASK` 把 22～25 位清掉了。
+
+### 电源引脚（Saola-1）
+
+| 丝印 | 是什么 | 能做什么 | 不能做什么 |
+| --- | --- | --- | --- |
+| **5V** | USB 进来的 5 V | 给外设供电（电流受 USB 口限制） | 不要一边从这里供电一边插 USB，两个 5 V 会打架 |
+| **3V3** | 板载 LDO 输出的 3.3 V | 给传感器、OLED、逻辑芯片供电 | **舵机、电机、继电器绝不能接** |
+| **G** | 地 | 所有外设必须共地 | — |
+
+:::danger[3V3 到底能给多少电流]
+开发板上的 LDO 额定电流有限，这路 3.3 V 要分给 ESP32 自己、WiFi 发射峰值、OLED、传感器。真实后果：接一个 SG90 舵机，静态测试一切正常，一让它动，板子就重启——串口刷 `Brownout detector was triggered`。这不是代码问题，是供电塌了。舵机供电的完整分析见 [舵机控制](../../servo)。
+
+**判断标准：任何「会动」的东西（舵机、电机、继电器、蜂鸣器）都从独立电源取电，只共地，不共 3V3。**
+:::
+
+### 绝对不能碰的脚
+
+| 引脚 | 被谁占用 | 碰了会怎样 |
+| --- | --- | --- |
+| **GPIO26～32** | SPI0/1 片上 Flash / PSRAM 总线（CS1、HD、WP、CS0、CLK、MISO、MOSI） | 驱动这些脚等于打乱正在跑代码的 Flash 总线，程序立刻崩，严重时写坏 Flash 内容 |
+| **GPIO33～37** | 8 线（Octal/OPI）模式下的 D4～D7 与 DQS | 模组若用 OSPI 模式，这几根同样是禁区；Quad 模组下理论可配，但**同板不同批次可能不一样，别赌** |
+| **GPIO19 / 20** | 原生 USB 的 D- / D+ | 用原生 USB 时不能接别的东西；不用 USB 时可以当普通脚（也是 ADC2_CH8 / CH9、U1RTS / U1CTS） |
+| **GPIO43 / 44** | UART0 的 TX / RX，也就是日志口 | 占了就看不到 `ESP_LOG` 输出，等于瞎了 |
+| **GPIO0** | BOOT 按键 + strapping（复位瞬间被采样） | 复位时被拉低会进下载模式，程序不跑 |
+| **GPIO45 / 46** | strapping | 复位瞬间电平不对会开不了机；外设慎接，别随便加上拉下拉 |
+| **GPIO39～42** | 外部 JTAG（MTCK / MTDO / MTDI / MTMS） | 不用 JTAG 调试时可作普通脚，但接了外设就没法外接调试器 |
+
+:::warning[为什么 Flash 占用脚是 26～37]
+模组里的 Flash 和 PSRAM 走芯片专用 MSPI 总线。我核对了 IDF `components/soc/esp32s2/include/soc/spi_pins.h`：CS1=GPIO26、HD=27、WP=28、CS0=29、CLK=30、MISO=31、MOSI=32，8 线模式下 D4～D7=GPIO33～36、DQS=GPIO37。
+
+数据手册 Table 2-14「Pin Mapping Between Chip and Flash or PSRAM」按 Single / Dual / Quad / Octal 四种模式分别列了映射。**结论：排针上规划外设时，先把 26～37 整段划掉。** 站内 [引脚速查](../../../reference/pinout) 的口径与此一致。
+:::
+
+### 关于「仅输入脚」
+
+| 型号 | 有没有仅输入脚 |
+| --- | --- |
+| 经典 ESP32 | **有，GPIO34～39，连输出都做不到** |
+| ESP32-S2 | **有 1 个：GPIO46，固定下拉，只能输入** |
+| ESP32-S3 | 没有，45 个脚全双向 |
+
+核对依据是 `soc_caps.h`：
+
+```c
+/* 0~46 valid except 22~25 */
+#define SOC_GPIO_VALID_GPIO_MASK         (0x7FFFFFFFFFFFULL & ~(0ULL | BIT22 | BIT23 | BIT24 | BIT25))
+/* GPIO 46 is input only */
+#define SOC_GPIO_VALID_OUTPUT_GPIO_MASK  (SOC_GPIO_VALID_GPIO_MASK & ~(0ULL | BIT46))
+```
+
+**除了 GPIO46，其余 42 个有效脚都是双向的。** 但「能输出」不等于「该输出」——上面那张禁区表优先级更高。老教程里「GPIO34 只能输入」的说法在 S2 上不适用（那个号在 S2 上根本不存在）。
+
+### Strapping 脚（复位瞬间被采样）
+
+strapping 是「上电或复位那一刻，芯片读几个脚的电平来决定怎么启动」的机制。这几个脚只在复位释放的瞬间被采样，之后就是普通 GPIO。数据手册 Table 3-1、3-3：
+
+| 引脚 | 决定什么 | 默认电平（内部电阻） | 你能怎么用 |
+| --- | --- | --- | --- |
+| **GPIO0** | 从 Flash 启动，还是进 Joint Download 下载模式 | 弱上拉，默认 1（SPI Boot） | 已接 BOOT 按键；**别外接下拉** |
+| **GPIO45** | VDD_SPI 电压（3.3 V 还是 1.8 V） | 弱下拉，默认 0 | **最危险的一个**，选错直接开不了机 |
+| **GPIO46** | 启动模式采样位 + ROM 日志输出通道选择 | 弱下拉，默认 0 | 可以接输入设备，别加上拉；它本身还是仅输入脚 |
+
+:::danger[GPIO45 是最容易被外设搞坏的一个]
+GPIO45 决定 Flash 的供电电压。模组内部 Flash 大多是 3.3 V 的，此时 GPIO45 必须保持低。
+
+如果你在 GPIO45 上接了一个自带上拉电阻的模块（很多 I2C 模块板载 4.7 kΩ 上拉到 3.3 V），复位瞬间它被拉高，芯片以为 Flash 是 1.8 V 的，于是**根本不启动，串口一片死寂**。
+
+现象是「板子完全不工作，连 ROM 日志都没有」。**第一件事就是拔掉 GPIO45 上的所有东西。**
+:::
+
+### ADC 通道分布
+
+| ADC 单元 | 通道 | 对应 GPIO | 注意事项 |
+| --- | --- | --- | --- |
+| **ADC1** | 0～9 | **GPIO1～GPIO10** | **首选**，WiFi 开着也能用 |
+| ADC2 | 0～9 | **GPIO11～GPIO20** | **WiFi 开启时不可用**（射频抢硬件） |
+| RTC 分辨率 | **13 位**（0～8191） | 全部通道 | IDF `adc_ll.h` 注明 ESP32-S2 RTC 控制器只支持 13 bit |
+| 数字控制器（DMA） | 12 位 | 全部通道 | `SOC_ADC_DIGI_MAX_BITWIDTH 12` |
+
+这条映射对着 `components/soc/esp32s2/include/soc/adc_channel.h` 逐个抄的：`ADC1_CHANNEL_0_GPIO_NUM` 是 1，`ADC1_CHANNEL_9_GPIO_NUM` 是 10，`ADC2_CHANNEL_0_GPIO_NUM` 是 11。
+
+:::tip[ADC 的选脚原则]
+**只规划 ADC1（GPIO1～10）。** 站内 [10 ADC](../../esp-basics/10-adc) 和 [35 ADC 深度](../../esp-basics/35-adc-esp) 里有完整的衰减档位、校准和真实精度讨论。
+
+S2 的 ADC 在 11 dB 衰减下推荐测量区间是 **150～2450 mV**，超出 2450 mV 线性度明显变差（数据手册 Table 5-6 与 `adc_ll.h` 注释）。各档位有效区间：0 dB 档 0～700 mV、2.5 dB 档 0～950 mV、6 dB 档 0～1200 mV、11 dB 档 0～2300 mV。
+:::
+
+:::warning[13 位这件事，手册文字和头文件口径不一致，以头文件为准]
+数据手册 v1.9 的 Features 和 4.2.2.1 小节文字写的是「12-bit SAR ADC」，但 IDF v5.5.2 的 `adc_ll.h` 明确写着 `Resolution: 13 bit`、「ESP32S2 RTC controller only support 13bit」，断言只接受 `ADC_BITWIDTH_13`。**RTC 单次转换按 13 位用（量程 0～8191）；走 DMA 的数字控制器是 12 位。** 写换算公式时别套 S3 的 4095 满量程。
+:::
+
+### DAC 通道分布
+
+| DAC 通道 | GPIO | 备注 |
+| --- | --- | --- |
+| **DAC_CHAN_0**（老名 DAC_CHANNEL_1） | **GPIO17** | 同时是 ADC2_CH6、U1TXD |
+| **DAC_CHAN_1**（老名 DAC_CHANNEL_2） | **GPIO18** | 同时是 ADC2_CH7、U1RXD；**Saola-1 上这只脚接了板载 WS2812 RGB 灯** |
+
+核对依据：`dac_channel.h` 与 HAL 层 `hal/dac_types.h` 注释——「DAC channel 0 is GPIO17(ESP32S2)」「DAC channel 1 is GPIO18(ESP32S2)」。**别照经典 ESP32 老教程接 GPIO25 / GPIO26**，那两个号在 S2 上不存在。
+
+### 常用功能推荐引脚
+
+| 功能 | 推荐脚 | 理由 |
+| --- | --- | --- |
+| I2C（软件或硬件都行） | **GPIO8 (SDA) / GPIO9 (SCL)** | 避开禁区，站内教程一致 |
+| SPI（用户 SPI2） | **12 SCK / 11 MOSI / 13 MISO / 10 CS** | SPI2 固定 IOMUX 脚，走硬件路径最快（`spi_pins.h`） |
+| 备用 UART（UART1） | **GPIO17 (TX) / GPIO18 (RX)** | 注意和 DAC、板载 RGB 灯复用；能换 GPIO 矩阵就换开 |
+| ADC | **GPIO1～10** | 只有 ADC1 在 WiFi 下稳定 |
+| DAC | **GPIO17**（CHAN0） | CHAN1 在 GPIO18，Saola-1 被 RGB 灯占用 |
+| 触摸 | **GPIO1～14** | 触摸通道只到 14 |
+| LED / 继电器 | **GPIO4 / GPIO5 / GPIO6 / GPIO7** | 无特殊功能，随便用 |
+| 板载 RGB 灯（Saola-1） | **GPIO18** | WS2812 单线，走 RMT 驱动 |
+| 深睡眠唤醒 | **GPIO0～21 之内** | RTC 域只覆盖到 21 |
+
+SPI2 那组同样对着 `spi_pins.h` 抄的：`SPI2_IOMUX_PIN_NUM_CS 10 / MOSI 11 / CLK 12 / MISO 13 / WP 14 / HD 9`。SPI3 没有固定 IOMUX 脚，只能走 GPIO 矩阵。
+
+### 深睡眠唤醒的引脚限制
+
+**只有 GPIO0～21 落在 RTC 域里，能做深睡眠唤醒源。** 核对 `soc_caps.h`：`SOC_RTCIO_PIN_COUNT` 是 22。
+
+把唤醒按键接到 GPIO26 以上（很常见的省脚思路）→ 深睡眠后再也醒不过来，只能断电重来。这条在站内 [31 低功耗](../../esp-basics/31-lowpower) 里反复强调。
+
+## 六、最小系统与首次上电
+
+### 好消息：模组把最难的部分做完了
+
+「最小系统」指的是让芯片能跑起来所需的最少外围电路。对裸芯片来说，这包括晶振、复位电路、Flash、去耦电容、天线匹配——非常难。**但对 S2 模组来说，这些都在金属屏蔽罩里面了。**
+
+| 部件 | 在模组内还是板子上 | 说明 |
+| --- | --- | --- |
+| 主晶振（模组标称 40 MHz） | **模组内** | 不能也不需要外接，DS 4.1.3.1 |
+| RTC 晶振（32.768 kHz） | 模组内可选 | 有的模组不焊，影响低功耗定时精度 |
+| Flash（4 MB） | **模组内** | 已在屏蔽罩下 |
+| PSRAM（2 MB，WROVER） | **模组内** | 同上 |
+| PCB 天线 / 天线座 | **模组内** | 别在模组天线附近铺铜、放电池 |
+| 去耦电容 | 模组内加板上 | 板上还会补几颗 |
+| 3.3 V LDO | **板子上** | 开发板提供，自己画板必须加 |
+| USB 转串口桥（CH340 / CP2102 一类） | **板子上** | **S2 没有 Serial/JTAG，没这颗桥就看不到日志** |
+| 复位按键 / BOOT 按键 | **板子上** | 建议一定要有 |
+| RGB 指示灯 | **板子上** | Saola-1 为 GPIO18 上的 WS2812 |
+
+**所以「最小系统」实际上就是：模组 + 3.3 V 电源（能提供足够电流）+ USB 转串口桥 + 两个按键。** 开发板已经全给你了。
+
+### 上电后的成功标志（按顺序看）
+
+| 阶段 | 现象 | 说明 |
+| --- | --- | --- |
+| 1. 插上 USB | 板上电源灯亮 | 至少 LDO 工作了 |
+| 2. 打开串口工具 | 看到 `ESP-ROM:esp32s2-...` 之类的行 | **芯片活着**，ROM 在跑 |
+| 3. 再往下 | `rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)` | 启动模式正常 |
+| 4. 烧过程序后 | 你自己的 `ESP_LOGI` 输出 | 程序在跑 |
+| 5. 出厂固件 | 板载 RGB 灯慢速呼吸或变色 | 出厂 demo 在跑 |
+| 6. 芯片信息 | `esptool.py flash_id` 打印 `Chip is ESP32-S2` | 硬件链路全通 |
+
+:::danger[S2 的日志从哪来：板载转串口桥，不是原生 USB]
+这是本页最重要的反直觉点，单独讲透。
+
+ESP32-S2 **只有 USB OTG 控制器**，**没有** S3 那种 USB Serial/JTAG 控制器。也就是说：把一根 USB 线插到 S2 的原生 USB 引脚上，电脑**不会**枚举出一个调试串口 / JTAG 设备，默认也看不到 ROM 日志和 `ESP_LOG` 输出。
+
+Saola-1 上你能「一根线看日志」，靠的是板子上那颗 **USB-to-UART 桥接芯片**：Micro-USB → 桥片 → UART0（GPIO43 TX / GPIO44 RX）。官方用户指南的框图里，USB 连接器只接到桥片，原生 USB 的 D-/D+（GPIO19/20）是引到排针上、**没有接到这颗桥片**的。
+
+| 接线方式 | 能烧录吗 | 能看日志吗 | 能 JTAG 调试吗 |
+| --- | --- | --- | --- |
+| 插板载 UART 桥对应的 USB 口 | 能 | **能**，日志走 UART0 | 不能 |
+| 把原生 USB（GPIO19/20）接到电脑 | ROM 支持 USB-OTG Download Boot，可烧录 | **默认不能**，要自己写 USB CDC 设备固件 | 不能，无 Serial/JTAG |
+| 外部 JTAG 调试器接 GPIO39～42 | 能 | 看日志仍需 UART 桥 | 能 |
+
+**如果你手上是一块没有转串口桥的最小系统板，第一次下载必须外接 USB-TTL 模块到 GPIO43/44**；之后想让原生 USB 出日志，要在固件里把 USB OTG 配成 CDC 设备，这属于进阶玩法。
+:::
+
+### 手动进下载模式的完整步骤
+
+自动下载电路（靠 DTR/RTS 控制 EN 和 GPIO0）九成情况都能工作，剩下一成需要手动：
+
+1. 按住 **BOOT**（对应 GPIO0）不放
+2. 按一下 **RST**（对应 CHIP_PU / EN），松开 RST
+3. **再松开 BOOT**
+4. 此时芯片停在 Joint Download 模式，执行烧录命令
+5. 烧完按一下 RST 正常启动
+
+数据手册 Table 3-3：GPIO0 为 1 是 SPI Boot（正常启动），GPIO0 为 0 且 GPIO46 为 0 进入 Joint Download；下载方式支持 USB-OTG Download、UART Download、SPI Download 三种。
+
+:::tip[一次就能验证「芯片活着」的最小实验]
+不用写代码，直接用 esptool 读芯片信息：
+
+```bash
+esptool.py --chip esp32s2 --port COM5 flash_id
+```
+
+成功输出里会有 `Chip is ESP32-S2`、晶体频率、Flash 容量、MAC 地址。**看到这行就说明硬件、USB、驱动、接线全部正常**，后面再有问题就一定是代码或配置。
+:::
+
+## 七、开发环境搭建
+
+### 两条路，先选一条
+
+| 路线 | 适合 | 上手时间 | 天花板 |
+| --- | --- | --- | --- |
+| **Arduino IDE / arduino-cli** | 零基础、想快速出效果 | 半小时 | 中等，复杂项目会别扭 |
+| **ESP-IDF（官方 SDK）** | 想真正掌握、要做产品 | 半天 | 高，所有功能都能用 |
+
+站内两条线都有：[快速上手](../../../quickstart/) 走米思齐和 Arduino，[完整教程 L0～L7](../../../course/) 走 ESP-IDF。
+
+**建议的顺序：先用 Arduino 点一个灯确认硬件没坏，再转 ESP-IDF。** 反过来做，第一次就卡在环境变量上会很挫败。
+
+### 路线 A：ESP-IDF v5.x
+
+| 项 | 值 |
+| --- | --- |
+| 工具链 | 随 IDF 一起装（xtensa-esp-elf），不需要单独装 |
+| SDK 版本 | **v5.x**（以你本机 `idf.py --version` 输出为准；S2 在早期 v4.x 起即被纳入支持） |
+| 构建系统 | CMake + Ninja |
+| 目标芯片名 | **`esp32s2`**（不是 `esp32s3`，也不是 `esp32`） |
+| 烧录 | 板载 UART 桥（最稳）、原生 USB-OTG 下载、外部 JTAG 调试器 |
+
+**装好后的标准流程：**
+
+```bash
+# 1. 确认环境（必须在 ESP-IDF 专用命令行里跑，不要在普通 PowerShell 里）
+idf.py --version
+
+# 2. 从模板创建工程
+idf.py create-project hello_s2
+cd hello_s2
+
+# 3. 指定目标芯片（重要：不指定会按 esp32 建）
+idf.py set-target esp32s2
+
+# 4. 配置 PSRAM（WROVER 模组需要开，见下面的警告）
+idf.py menuconfig
+
+# 5. 编译、烧录、看日志（一条命令全干）
+idf.py -p COM5 flash monitor
+
+# 退出 monitor：Ctrl + ]
+```
+
+:::warning[WROVER 模组第一次上电要开 PSRAM]
+默认配置下外挂 PSRAM 认不出来，`esp_psram_get_size()` 返回 0。在 `idf.py menuconfig` 里打开 `Component config → ESP PSRAM`（Support for external, SPI-connected RAM）。S2 模组是 **Quad** PSRAM，模式选 Quad 即可，不要去选 Octal——那是 S3 八线模组的配置。
+
+**验证方法**：程序里打印 `esp_psram_get_size()`，WROVER 应该是 2 MB 量级的数字（会略小于 2097152，系统保留一部分）。打印 0 就是没配对。
+:::
+
+:::warning[不要在普通 PowerShell 里敲 idf.py]
+会报 `command not found`。ESP-IDF 装上后会提供一个专用快捷方式（Windows 开始菜单里叫 "ESP-IDF 5.x CMD" 或 "ESP-IDF 5.x PowerShell"），**所有 idf.py 命令都要在里面跑**，因为它负责注入 PATH 和 IDF_PATH。
+
+这一点站内 [05 开发方式选择](../../esp-basics/05-dev-options) 里已经踩过并写下来了。
+:::
+
+### 路线 B：Arduino
+
+| 项 | 值 |
+| --- | --- |
+| 开发板包 | **arduino-esp32 3.x**（底层是 ESP-IDF 5.x） |
+| 安装方式 | Arduino IDE → 首选项 → 附加开发板管理器网址 → 装 "esp32 by Espressif Systems" |
+| 选板 | **ESP32S2 Dev Module**（或 ESP32-S2-Saola-1） |
+| 关键设置 | PSRAM 按模组选：WROVER 选 `PSRAM: Enabled`；Flash Size 按模组选 4 MB |
+| 烧录 | 选对 COM 口直接上传；日志走板载 UART 桥 |
+
+:::danger[Arduino 里最容易漏的一个下拉框]
+**Tools → PSRAM**。默认 Disabled。不选它，`ESP.getPsramSize()` 返回 0，所有需要 PSRAM 的库（摄像头、LVGL 大缓冲）全部失败。S2 的 PSRAM 是 Quad，没有 S3 那个 OPI 选项，别找错地方。
+:::
+
+### 三种烧录 / 调试方式对比
+
+| 方式 | 接线 | 速度 | 能调试吗 | 什么时候用 |
+| --- | --- | --- | --- | --- |
+| **板载 USB 转串口桥** | 一根 USB 线插 UART 桥对应的口 | 中 | 不能 | **日常首选，最稳，日志也走它** |
+| **原生 USB-OTG** | GPIO19/20 接到电脑 | 快 | 不能 JTAG；可做 USB 设备 | USB 键盘鼠标、CDC 串口、U盘等 OTG 玩法；ROM 下载也支持 |
+| **外部 JTAG 调试器** | 接 GPIO39～42（MTCK/MTMS/MTDO/MTDI） | 快 | 能（gdb、断点） | 板子焊死在设备里、程序跑飞要单步 |
+
+## 八、完整可跑代码
+
+三段代码，全部完整可直接编译，不用补任何省略号。SDK 均为 **ESP-IDF v5.x**，目标 `esp32s2`。工程结构用 `idf.py create-project` 生成的默认结构，把下面内容整个替换进 `main/main.c`。
+
+### 代码一：GPIO 闪烁（第一次上电就跑这个）
+
+**这个程序回答一个问题：我的程序有没有在跑。** 板载 WS2812 是单线灯带，不能当普通 LED 闪；所以外接一颗 LED 到 GPIO4（串 220 Ω 左右限流电阻到 GND），程序周期性翻转电平。
+
+```c
+/*
+ * ESP32-S2 GPIO 闪烁
+ * 适用：ESP-IDF v5.x，目标 esp32s2
+ * 用法：idf.py set-target esp32s2 && idf.py -p COM5 flash monitor
+ * 接线：GPIO4 -> 220 Ω -> LED 阳极，LED 阴极 -> GND
+ */
+
+#include <stdio.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "driver/gpio.h"
+#include "esp_log.h"
+
+static const char *TAG = "S2-BLINK";
+
+/* 外接 LED 的脚；Saola-1 板载 RGB 灯在 GPIO18（WS2812），不能这样直接翻转 */
+#define PIN_LED   4
+
+void app_main(void)
+{
+    gpio_config_t io = {
+        .pin_bit_mask = 1ULL << PIN_LED,
+        .mode         = GPIO_MODE_OUTPUT,
+        .pull_up_en   = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type    = GPIO_INTR_DISABLE,
+    };
+    ESP_ERROR_CHECK(gpio_config(&io));
+
+    int level = 0;
+    while (1) {
+        gpio_set_level(PIN_LED, level);
+        ESP_LOGI(TAG, "LED level = %d", level);
+        level = 1 - level;
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+}
+```
+
+**预期串口输出**（周期 500 ms 交替）：
+
+```text
+I (312) S2-BLINK: LED level = 0
+I (812) S2-BLINK: LED level = 1
+I (1312) S2-BLINK: LED level = 0
+```
+
+| 输出项 | 必须对上吗 | 说明 |
+| --- | --- | --- |
+| LED 周期性亮灭 | **必须** | 不亮先查接线、限流电阻、脚号 |
+| 串口有 `S2-BLINK` 日志 | **必须** | 没有日志说明串口桥 / 口选错，见第六节 |
+
+### 代码二：串口打印芯片信息（确认买的是不是真 S2）
+
+**这个程序回答四个问题**：芯片是不是 S2？几颗核？WiFi 在不在、蓝牙在不在？Flash / PSRAM / 堆内存各剩多少？
+
+```c
+/*
+ * ESP32-S2 芯片信息自检
+ * 适用：ESP-IDF v5.x，目标 esp32s2
+ * 用法：idf.py set-target esp32s2 && idf.py -p COM5 flash monitor
+ */
+
+#include <stdio.h>
+#include <inttypes.h>
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+#include "esp_chip_info.h"       /* esp_chip_info_t, CHIP_FEATURE_* */
+#include "esp_flash.h"           /* esp_flash_get_size */
+#include "esp_psram.h"           /* esp_psram_is_initialized, esp_psram_get_size */
+#include "esp_heap_caps.h"       /* heap_caps_get_free_size */
+#include "esp_log.h"
+
+static const char *TAG = "S2-CHECK";
+
+static void print_chip_info(void)
+{
+    esp_chip_info_t info;
+    esp_chip_info(&info);
+
+    ESP_LOGI(TAG, "chip model      : %s",
+             info.model == CHIP_ESP32S2 ? "ESP32-S2" : "NOT S2 (!)");
+    ESP_LOGI(TAG, "chip revision   : v%u.%u",
+             (unsigned)(info.revision / 100), (unsigned)(info.revision % 100));
+    ESP_LOGI(TAG, "cpu cores       : %u", (unsigned)info.cores);
+    ESP_LOGI(TAG, "features        : WiFi=%s BLE=%s ClassicBT=%s",
+             (info.features & CHIP_FEATURE_WIFI_BGN) ? "yes" : "no",
+             (info.features & CHIP_FEATURE_BLE) ? "yes" : "no",
+             (info.features & CHIP_FEATURE_BT) ? "yes" : "no");
+}
+
+static void print_storage(void)
+{
+    uint32_t flash_size = 0;
+    esp_err_t err = esp_flash_get_size(NULL, &flash_size);
+    if (err == ESP_OK) {
+        ESP_LOGI(TAG, "flash size      : %" PRIu32 " MB",
+                 flash_size / (1024U * 1024U));
+    } else {
+        ESP_LOGE(TAG, "flash size read failed: %s", esp_err_to_name(err));
+    }
+
+#if CONFIG_SPIRAM
+    if (esp_psram_is_initialized()) {
+        ESP_LOGI(TAG, "psram           : %u MB (initialized)",
+                 (unsigned)(esp_psram_get_size() / (1024U * 1024U)));
+    } else {
+        ESP_LOGE(TAG, "psram           : NOT initialized");
+        ESP_LOGE(TAG, "  -> menuconfig 里打开 ESP PSRAM（Quad 模式）");
+    }
+#else
+    ESP_LOGW(TAG, "psram           : compiled out (CONFIG_SPIRAM 未开启)");
+#endif
+}
+
+static void print_memory(void)
+{
+    size_t internal_free  = heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+    size_t internal_total = heap_caps_get_total_size(MALLOC_CAP_INTERNAL);
+
+    ESP_LOGI(TAG, "internal heap   : %u / %u KB free",
+             (unsigned)(internal_free / 1024U),
+             (unsigned)(internal_total / 1024U));
+
+#if CONFIG_SPIRAM
+    size_t spiram_free = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    ESP_LOGI(TAG, "psram heap      : %u KB free",
+             (unsigned)(spiram_free / 1024U));
+#endif
+}
+
+void app_main(void)
+{
+    ESP_LOGI(TAG, "===== ESP32-S2 self check start =====");
+
+    print_chip_info();
+    print_storage();
+    print_memory();
+
+    ESP_LOGI(TAG, "===== self check done, entering loop =====");
+
+    while (1) {
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+}
+```
+
+**预期串口输出**（数字每块板不同，格式如下）：
+
+```text
+I (312) S2-CHECK: ===== ESP32-S2 self check start =====
+I (312) S2-CHECK: chip model      : ESP32-S2
+I (322) S2-CHECK: chip revision   : v0.2
+I (322) S2-CHECK: cpu cores       : 1
+I (332) S2-CHECK: features        : WiFi=yes BLE=no ClassicBT=no
+I (342) S2-CHECK: flash size      : 4 MB
+I (352) S2-CHECK: psram           : 2 MB (initialized)
+I (362) S2-CHECK: internal heap   : xxx / xxx KB free
+I (372) S2-CHECK: psram heap      : xxxx KB free
+I (382) S2-CHECK: ===== self check done, entering loop =====
+```
+
+| 输出项 | 必须对上吗 | 说明 |
+| --- | --- | --- |
+| `chip model : ESP32-S2` | **必须** | 不是 S2 说明芯片不对或读错了口 |
+| `cpu cores : 1` | **必须** | 打印 2 就是芯片不对（那是 S3） |
+| `WiFi=yes BLE=no ClassicBT=no` | **必须** | S2 蓝牙两项都该是 no；看到 yes 反而说明芯片不是 S2 |
+| `flash size : 4 MB` | 看模组 | 2 MB / 4 MB 以实际模组为准 |
+| `psram : 2 MB` | 仅 WROVER | WROOM 没有 PSRAM，这行应为 compiled out 或 NOT initialized |
+| `internal heap` 的具体数字 | 不用 | 每块板、每个配置都不同 |
+
+### 代码三：DAC 输出锯齿波（S2 专属，S3 上不能照抄）
+
+**这段演示 S2 少有的保留项：两路 8 位 DAC。** 通道 0 走 GPIO17，输出 0 → 255 → 0 循环的锯齿波，用万用表或示波器量 GPIO17 对 GND 的电压，应该在 0～3.3 V 之间往复。
+
+```c
+/*
+ * ESP32-S2 DAC 锯齿波输出
+ * 适用：ESP-IDF v5.x，目标 esp32s2
+ * 用法：idf.py set-target esp32s2 && idf.py -p COM5 flash monitor
+ * 接线：GPIO17 (DAC_CHAN_0) -> 万用表 / 示波器探头，共地
+ * 注意：GPIO18 是 DAC_CHAN_1，但在 Saola-1 上接了板载 WS2812，别拿来出模拟电压
+ */
+
+#include <stdio.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp_log.h"
+#include "driver/dac_oneshot.h"
+
+static const char *TAG = "S2-DAC";
+
+/* GPIO17 = DAC_CHAN_0；GPIO18 = DAC_CHAN_1（被 Saola-1 RGB 灯占用） */
+#define DAC_TEST_CHAN   DAC_CHAN_0
+
+void app_main(void)
+{
+    dac_oneshot_handle_t handle = NULL;
+
+    dac_oneshot_config_t cfg = {
+        .chan_id = DAC_TEST_CHAN,
+    };
+    ESP_ERROR_CHECK(dac_oneshot_new_channel(&cfg, &handle));
+    ESP_LOGI(TAG, "DAC channel %d enabled on GPIO17", (int)DAC_TEST_CHAN);
+
+    uint8_t value = 0;
+    bool up = true;
+
+    while (1) {
+        /* 8 位 DAC：0 对应约 0 V，255 对应约 VDD3P3_RTC_IO（3.3 V 量级） */
+        ESP_ERROR_CHECK(dac_oneshot_output_voltage(handle, value));
+
+        if (up) {
+            value++;
+            if (value == 255) {
+                up = false;
+            }
+        } else {
+            value--;
+            if (value == 0) {
+                up = true;
+            }
+        }
+
+        /* 每步约 2 ms，一个完整锯齿周期约 1 秒；实测单次转换 S2 上约 10～21 us */
+        vTaskDelay(pdMS_TO_TICKS(2));
+    }
+}
+```
+
+**预期现象与输出**：
+
+```text
+I (312) S2-DAC: DAC channel 0 enabled on GPIO17
+```
+
+| 观察项 | 必须对上吗 | 说明 |
+| --- | --- | --- |
+| GPIO17 电压往复扫描 | **必须** | 万用表直流档应看到电压在 0～3.3 V 之间缓慢起伏 |
+| 编译能通过 | **必须** | 报错 `dac_oneshot.h: No such file` 说明目标芯片选错了 |
+
+:::warning[这段代码为什么不能照抄到 S3]
+**S3 没有 DAC 外设**，`SOC_DAC_SUPPORTED` 在 S3 头文件里不存在，`dac_oneshot_new_channel` 编译阶段就找不到。S3 上要出模拟电压，只能用 LEDC PWM 加 RC 低通滤波，或者外挂 MCP4725 一类 I2C DAC 芯片。反过来，经典 ESP32 的 DAC 脚是 GPIO25/26，S2 是 GPIO17/18，三份代码互不通用。
+:::
+
+## 九、外设能力与常用模块搭配
+
+### 它的强项（别人没有或者不如它）
+
+| 外设 | 具体能力 | 典型用途 |
+| --- | --- | --- |
+| **两路 8 位 DAC** | GPIO17 / GPIO18，电阻串 + 缓冲结构，RTC 域供电 | 真实模拟电压输出、简易波形发生器、可控偏置 |
+| **13 位 RTC ADC** | 20 通道，0～8191 量化 | 多一级分辨率的电压采集 |
+| **摄像头接口** | 8/16 位 DVP，时钟最高 40 MHz，DMA 搬运 | OV2640 / OV3660 图传、简单图像识别 |
+| **LCD 接口** | SPI2 出 8 位串行 RGB/8080/6800；I2S 出 8/16/24 位并口 | ST7789 / ILI9341 / 8080 并口屏 |
+| **原生 USB OTG** | USB 2.0 全速，可做设备也可做主机，集成 FS PHY | USB 键盘鼠标、USB 声卡、U 盘、CDC 串口 |
+| **TWAI（CAN）** | 1 路，ISO 11898-1，1 kbps～1 Mbps，64 字节接收 FIFO | 接 CAN 收发器做车载 / 工业总线 |
+| **RMT** | 4 通道，每通道 64 字内存 | WS2812 灯带、红外收发、DHT 单总线 |
+| **触摸** | 14 路电容触摸，支持防水、接近感应 | 无机械按键面板、防水按钮 |
+| **PCNT** | 4 单元 × 2 通道，硬件计数 | 编码器，高速转动不丢脉冲 |
+
+### 它的短板（必须有心理准备）
+
+| 短板 | 具体表现 | 怎么办 |
+| --- | --- | --- |
+| **没有蓝牙** | BLE 和经典蓝牙都没有，协议栈不存在 | 手机通信走 WiFi；要蓝牙换 S3 / C3 |
+| **单核** | WiFi 协议栈和应用抢同一颗核 | 硬实时控制换 STM32 或 S3 |
+| **没有向量指令** | 图像 / 音频 / AI 乘加没有 SIMD 加速 | 轻量 AI 项目换 S3 |
+| **PSRAM 最大 2 MB** | 大帧图像、音频环形缓冲吃紧 | 降分辨率 / 降帧率，或换 S3 的 8 MB |
+| **只有 1 个 I2S** | 摄像头、并口 LCD、音频复用它的硬件资源 | 同时上摄像头 + 音频会打架，先查引脚和资源占用 |
+| **没有以太网 MAC** | 插不了网线 | 加 W5500 一类 SPI 网卡 |
+| **ADC2 与 WiFi 冲突** | 开 WiFi 时 GPIO11～20 读不了模拟量 | 只用 ADC1（GPIO1～10） |
+| **USB 无 Serial/JTAG** | 原生 USB 不能当调试串口，不能 JTAG | 日志靠板载 UART 桥；调试接外部 JTAG |
+| **LEDC 位宽受 IDF 上限约束** | IDF 可配到 14 位；数据手册 4.2.1.10 称 1 ms 周期内占空比精度最高 18 位，属硬件理论口径 | 一般调光够用；高精度场合换方案 |
+
+### 常用模块搭配表
+
+| 模块 | 接口 | 接 S2 的哪几个脚 | 要注意什么 |
+| --- | --- | --- | --- |
+| **SSD1306 OLED** | I2C | SDA→8, SCL→9 | 地址常见 0x3C 或 0x3D |
+| **ST7789 彩屏** | SPI | SCK→12, MOSI→11, CS→10, DC 任选（如 13 之外的空闲脚）, RST 任选 | 大缓冲要放 PSRAM |
+| **OV2640 摄像头** | DVP 并口 | 占用十几个脚，走 I2S 资源 | 必须有 PSRAM；S2 只有 2 MB，分辨率别开高 |
+| **DHT11 / DHT22** | 单总线（RMT） | 任意脚，例如 4 | 需要 4.7 kΩ 上拉到 3V3 |
+| **SD 卡** | SPI | SCK→12, MISO→13, MOSI→11, CS→5 | 和屏幕共用 SPI 要分开 CS |
+| **WS2812 灯带** | RMT 单线 | 任意脚；板载灯在 GPIO18 | 5 V 供电，**必须共地** |
+| **I2S 麦克风（INMP441）** | I2S | BCK/WS/DATA 任选 | S2 只有 1 个 I2S，和摄像头 / 并口屏互斥 |
+| **I2S 功放（MAX98357A）** | I2S | BCK/WS/DIN 任选 | 同上，注意资源冲突 |
+| **MCP4725 外挂 DAC** | I2C | SDA→8, SCL→9 | 片内 DAC 不够用时的补充方案 |
+| **舵机** | LEDC PWM | 信号任意脚 | **独立 5 V 供电**，见 [舵机控制](../../servo) |
+| **直流电机** | PWM + 方向 | 见 [电机驱动](../../motor-driver) | 必须用驱动板，不能直连 |
+| **CAN 收发器（TJA1050 一类）** | TWAI | TX/RX 任意脚，走 GPIO 矩阵 | 外设侧要共地、加终端电阻 |
+
+:::tip[接线前先做引脚预算：43 是芯片的，不是板子的]
+**芯片有 43 个 GPIO，但 Saola-1 的排针只引出了一部分。** 差的那截是 GPIO26～37，被模组内部总线占用，板子上根本找不到。
+
+排针上能用的脚再往下扣：
+
+| 扣除项 | 个数 | 原因 |
+| --- | --- | --- |
+| **GPIO26～37** | 12 | Flash / PSRAM 总线，**接了会崩** |
+| **GPIO19 / 20** | 2 | 原生 USB 的 D-/D+，用了 USB 就不能用 |
+| **GPIO43 / 44** | 2 | UART0 日志口，占了就没法调试 |
+| **GPIO0 / 45 / 46** | 3 | strapping，复位瞬间被采样，尽量别接 |
+| **GPIO39～42** | 4 | 外部 JTAG，留着调试更稳妥 |
+| **GPIO18** | 1 | Saola-1 板载 WS2812 占用 |
+
+**真正能放心自由使用的只有二十个上下。** 一个摄像头就用掉十几个，再接屏幕和 SD 卡就紧张了。**动手前先在纸上画一遍引脚分配**，别接一半发现没脚了。站内 [引脚速查](../../../reference/pinout) 有完整的排针对照表。
+:::
+
+## 十、电气特性与功耗
+
+### 电压域与逻辑电平
+
+| 项目 | 值 | 出处 / 说明 |
+| --- | --- | --- |
+| 主供电（VDDA / VDD3P3 / VDD3P3_RTC） | **2.8～3.6 V，典型 3.3 V** | DS Table 5-2 |
+| VDD3P3_CPU | 2.8～3.6 V | DS Table 5-2 |
+| VDD_SPI | 1.8 V 或 3.3 V，由 strapping / eFuse 决定 | DS 3.2 节、Table 5-2 |
+| 累计输入电流 | **0.5 A** | DS Table 5-2 |
+| 输入功率脚电压范围 | **-0.3 ～ 3.6 V** | DS Table 5-1 绝对最大额定值 |
+| 累计 IO 输出电流 | **最大 1800 mA**（全部脚合计） | DS Table 5-1 |
+| GPIO 逻辑高电平输入门限 | 最小 0.75 × VDD（典型 2 V） | DS Table 5-4 |
+| GPIO 逻辑低电平输入门限 | 最大 0.25 × VDD | DS Table 5-4 |
+| 高电平输出电流（VOH ≥ 2.64 V） | 典型 **40 mA** | DS Table 5-4 |
+| 低电平灌电流（VOL ≤ 0.495 V） | 典型 **28 mA** | DS Table 5-4 |
+| 内部上拉 / 下拉电阻 | 典型 **45 kΩ** | DS Table 5-4 |
+| **GPIO 是否耐 5 V** | **不耐！** | 输入功率脚上限 3.6 V，直接接 5 V 会损坏 |
+| 存储温度 | -40 ～ 150 °C | DS Table 5-1 |
+
+:::danger[5 V 传感器直接接 S2 = 烧板子]
+很多 Arduino 时代的模块（特别是老款超声波 HC-SR04、老款继电器模块）输出 **5 V 电平**。S2 的 GPIO **不耐 5 V**。
+
+三种正确接法：
+
+| 方法 | 成本 | 适用 |
+| --- | --- | --- |
+| **电阻分压**（1 kΩ + 2 kΩ） | 几分钱 | 低速信号，最简单 |
+| **电平转换芯片**（TXS0108E、74LVC245） | 几块钱 | 多路、高速 |
+| **选 3.3 V 版本的模块** | 稍贵 | 最省心 |
+
+**HC-SR04 的 ECHO 脚输出 5 V。** 直接接会慢慢把 GPIO 的输入保护二极管打坏，症状是「用了两周突然这个脚就不灵了」。**接线时一定要看模块的 VCC 是 3.3 V 还是 5 V。**
+:::
+
+### 电流消耗
+
+下表数字全部来自数据手册 v1.9 第 5.6 节，测试条件为 3.3 V 供电、25 °C、RF 端口测量；具体到你的板子，会随主频、外设开关、PSRAM 型号、温度变化。
+
+| 状态 | 数值 | 出处 |
+| --- | --- | --- |
+| WiFi 发射（802.11b, 1 Mbps, @19.5 dBm） | 峰值 **310 mA** | DS Table 5-7 |
+| WiFi 发射（802.11g, 54 Mbps, @15 dBm） | 峰值 **220 mA** | DS Table 5-7 |
+| WiFi 发射（802.11n MCS7, @13 dBm, 20 MHz） | 峰值 **200 mA** | DS Table 5-7 |
+| WiFi 发射（802.11n MCS7, 40 MHz, @13 dBm） | 峰值 **160 mA** | DS Table 5-7 |
+| WiFi 接收 | **63 / 68 mA**（20 MHz / 40 MHz） | DS Table 5-7 |
+| Modem-sleep（240 MHz，CPU 空闲，外设关） | 典型 **20.0 mA** | DS Table 5-8 |
+| Modem-sleep（80 MHz，CPU 空闲，外设关） | 典型 **10.5 mA** | DS Table 5-8 |
+| Light-sleep | 典型 **750 µA** | DS Table 5-9 |
+| Deep-sleep（ULP-FSM 工作） | 典型 **170 µA** | DS Table 5-9 |
+| Deep-sleep（ULP-RISC-V 工作） | 典型 **190 µA** | DS Table 5-9 |
+| Deep-sleep（ULP 传感器监测模式） | 典型 **22 µA** | DS Table 5-9 |
+| Deep-sleep（仅 RTC 定时器 + 内存） | 典型 **25 µA** | DS Table 5-9 |
+| Deep-sleep（仅 RTC 定时器） | 典型 **20 µA** | DS Table 5-9 |
+| Power off（CHIP_PU 拉低） | 典型 **1 µA** | DS Table 5-9 |
+
+:::warning[带 PSRAM 的模组电流会更高]
+Table 5-8 注明：`ESP32-S2FN4R2`、`ESP32-S2R2` 这类片内带 PSRAM 的模组，实际功耗可能比表中数值高；Table 5-9 注 1 进一步说明，Light-sleep 下若相关 SPI 脚保持上拉，片内 PSRAM 自身耗电约 **140 µA**。做电池设备时以实测为准。
+:::
+
+### 电源设计的三条硬规矩
+
+| 规矩 | 原因 | 违反的后果 |
+| --- | --- | --- |
+| **LDO 至少给 500 mA，最好 1 A** | WiFi 发射瞬间峰值到 310 mA，远高于平均值 | 电压塌陷 → brownout 复位 |
+| **3.3 V 输入端必须有 10 µF 以上电容** | 峰值电流靠电容就近供给 | 同上 |
+| **模组电源脚旁边放 0.1 µF** | 高频去耦 | 偶发死机、WiFi 掉线 |
+
+:::danger[Brownout 是 S2 最常见的「玄学故障」]
+串口出现 `Brownout detector was triggered` 然后重启，只有一个意思：**供电电压瞬间跌到了阈值以下**。
+
+排查顺序（从最常见到最罕见）：
+
+| 顺序 | 检查什么 | 怎么改 |
+| --- | --- | --- |
+| 1 | 是不是接了舵机 / 电机 / 继电器到 3V3 或 5V | 拆掉，换独立电源 |
+| 2 | USB 线是不是又细又长 | 换一根短的、粗的 |
+| 3 | USB 口是不是插在键盘的扩展坞上 | 直插电脑主板口 |
+| 4 | 板载 LDO 是不是山寨的 | 换一块板子对比 |
+| 5 | 是不是自己画的板，LDO 选小了 | 换 ≥ 1 A 的 LDO |
+
+**九成的 brownout 是前两条。** 别去改代码里的 brownout 阈值——那只是把报警关掉，问题还在。
+:::
+
+### 热设计
+
+S2 满载（单核跑满 + WiFi 发射 + PSRAM 高速访问）时芯片会发热，**这是正常的**。手摸屏蔽罩觉得烫不代表坏了。
+
+| 情况 | 要不要处理 |
+| --- | --- |
+| 屏蔽罩温热（40～50 °C 手感） | 不用管 |
+| 烫手但仍能摸（60～70 °C） | 正常，注意别放在密闭盒子里 |
+| 烫到不能碰（80 °C 以上） | 检查是不是短路、或者 GPIO 驱动了过载 |
+| 密闭外壳内长期高温 | 加散热片，或降低主频 |
+
+:::info[降频省电的写法]
+不需要 240 MHz 时可以降频，功耗和发热都会降：
+
+```c
+#include "esp_pm_config.h"
+#include "esp_pm.h"
+
+esp_pm_config_t pm = {
+    .max_freq_mhz = 160,
+    .min_freq_mhz = 80,
+    .light_sleep_enable = false,
+};
+ESP_ERROR_CHECK(esp_pm_configure(&pm));
+```
+
+注意：用了 esp_pm 之后，很多驱动的行为会变（比如 LEDC 时钟源被切换）。**不是必须省电就别开。**
+:::
+
+## 十一、常见坑
+
+这张表里的每一条都是「真机上会遇到、而且会浪费你半天」的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 想调 BLE 串口 / 连蓝牙耳机，例程里找不到蓝牙组件 | **S2 没有任何蓝牙**，只有 WiFi | 需求是蓝牙就换 S3 / C3；S2 上手机通信走 WiFi |
+| 2 | 把原生 USB 插到电脑，设备管理器没有串口，日志一片空白 | S2 **没有 USB Serial/JTAG**；日志只走 UART0，靠板载转串口桥 | 插桥片对应的 USB 口；没桥的板子外接 USB-TTL 到 GPIO43/44 |
+| 3 | ADC 读数按 12 位公式换算，电压差一截 | S2 RTC ADC 是 **13 位**（0～8191），不是 S3 的 4095 满量程 | 按 8191 满量程换算；校准用 13 位 API |
+| 4 | 下单时以为 S2 和 S3 差不多，买回来发现没蓝牙、只有单核 | 两者外观接近，S2 是过渡型号 | 收货先跑代码二核对 `cpu cores : 1`、`BLE=no`；选型阶段就分清 |
+| 5 | 代码里用 GPIO22 / 23 / 24 / 25，初始化返回错误 | 这四个编号在 S2 芯片里**根本不存在** | 查 `gpio_num.h`；0～21 之后直接是 26 |
+| 6 | 想在 GPIO18 出 DAC 电压，板载灯乱闪 / 输出不对 | Saola-1 的 GPIO18 接了 **WS2812 RGB 灯**，同时它是 DAC_CHAN_1 | DAC 用 GPIO17（CHAN_0）；CHAN1 被板载灯硬连接占用，只能改板载走线或换 CHAN0 |
+| 7 | WiFi 连上后 ADC 读数变成 0 或乱跳 | 用了 **ADC2（GPIO11～20）**，射频抢硬件 | 改用 ADC1（GPIO1～10） |
+| 8 | 接了外设后板子反复重启，甚至起不来 | 外设接到 GPIO26～37 的 Flash / PSRAM 总线脚 | 立刻换脚；必要时 `esptool.py erase_flash` 整片擦除 |
+| 9 | 板子根本不启动，连 ROM 日志都没有 | GPIO45 / GPIO46 被外设的上拉 / 下拉在复位瞬间拉错电平 | 拔掉这两个脚上的所有东西再上电 |
+| 10 | 5 V 传感器接上后一段时间某个脚失灵 | GPIO **不耐 5 V**，输入保护二极管被打坏 | 电阻分压或电平转换，选 3.3 V 模块 |
+| 11 | 照经典 ESP32 教程把 DAC 接 GPIO25 / 26，没有输出 | S2 的 DAC 在 **GPIO17 / GPIO18**；25/26 号不存在 | 按本页第五节 DAC 表接线 |
+| 12 | 摄像头一初始化就内存分配失败 | 按 S3 的 8 MB PSRAM 规划，S2 只有 **2 MB**（WROVER） | 降分辨率 / 降帧率，大缓冲推 PSRAM，或换 S3 |
+| 13 | 深睡眠后再也唤不醒 | 唤醒源接到 GPIO22 以上，不在 RTC 域 | 换到 GPIO0～21，或改 Light Sleep |
+| 14 | 想像 S3 那样用原生 USB 做 JTAG 单步调试 | S2 无 USB-JTAG；调试器只能走 GPIO39～42 外部 JTAG | 接外部调试器；日志仍需 UART 桥 |
+| 15 | 板载 RGB 灯怎么都驱不动 | Saola-1 的灯是 WS2812 单线器件，不是普通 LED，不能直接 `gpio_set_level` | 用 RMT 驱动 WS2812 例程，脚号 GPIO18 |
+| 16 | `analogRead()` 在某个脚上一直返回满量程附近 | 引脚悬空（浮空输入读到最大值附近） | 接确定电平或加下拉电阻 |
+| 17 | 烧录时报 `Failed to connect to ESP32-S2: No serial data received` | 没进下载模式 | 按住 BOOT 再按 RST，见第六节 |
+
+### 三个值得单独展开的坑
+
+:::danger[坑 1：以为「一根 USB 线就能看日志」——S2 上这句话不成立]
+现象：按 S3 教程把 USB 线插上，电脑弹出一个陌生设备或者什么都没有，串口工具扫不到 COM 口，`ESP_LOG` 完全看不到。
+
+原因：S3 那颗 **USB Serial/JTAG** 控制器在 S2 上**不存在**。S2 的 USB 只有 OTG 控制器，它的本职工作是做 USB 设备 / 主机（键盘、鼠标、声卡、U盘），不是调试串口。ROM 虽然支持 USB-OTG Download Boot（能烧录），但应用层日志不会自动从 USB 吐出来。
+
+Saola-1 能一根线看日志，纯粹是因为板子上额外焊了一颗 **USB-to-UART 桥**，日志走的是 UART0（GPIO43/44）。**判断方法**：设备管理器里出现 `USB-SERIAL CH340 (COMx)` / `CP210x` 一类，就是桥片口；出现无名 USB 设备，才是原生 OTG 口。
+
+解决：第一次下载和看日志，一律走桥片对应的 UART 口；手上的板子没有桥片，就外接 USB-TTL 模块接 GPIO43（RX）/ GPIO44（TX），交叉连接、共地。
+:::
+
+:::danger[坑 2：ADC 是 13 位，不是 12 位——别照抄 S3 的换算]
+现象：S3 教程里 `raw / 4095 * 3.3` 的公式搬到 S2，测出来的电压总是偏低；或者代码里把分辨率设成 12 位，报警告 / 断言失败。
+
+原因：IDF v5.5.2 `adc_ll.h` 写明 ESP32-S2 RTC 控制器 **只支持 13 bit**，数据寄存器 `data` 段宽 13 位，满量程 **0～8191**。S3 和经典 ESP32 的 RTC ADC 是 12 位（0～4095）。数据手册 v1.9 文字沿用了「12-bit」旧口径，以 HAL 头文件为准。
+
+解决：换算按 8191 满量程；衰减档位区间见第五节 ADC 表；需要高精度就走硬件 + 软件校准，别指望裸读数。ADC 的完整讨论见 [35 ADC 深度](../../esp-basics/35-adc-esp)。
+:::
+
+:::warning[坑 3：把 S2 当 S3 买回来，是最不可逆的选错]
+现象：下单时搜「ESP32-S3 开发板」，到手丝印是 `ESP32-S2-WROVER`；想连手机蓝牙，发现 Arduino / IDF 里根本选不到 BLE 例程。
+
+原因：S2 和 S3 模组外观、排针布局都接近，第三方商品标题经常混写；而 S2 **无蓝牙、单核、PSRAM 最大 2 MB、无向量指令**，这几项都是硬件层面的缺失，软件补不回来。
+
+解决：收货第一步跑本页代码二，核对三行：`cpu cores : 1`、`BLE=no`、`ClassicBT=no`。对不上就联系卖家换货。新项目选型直接看第三节对比表，别只看「ESP32」三个字。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。**做到哪条卡住，问题就在那条。**
+
+### A. 硬件与连接
+
+- [ ] **插上 USB，板上电源灯亮**
+  成功标志：至少有一个 LED 常亮
+- [ ] **设备管理器里出现串口（桥片 COM 口）**
+  成功标志：看到 `USB-SERIAL CH340 (COMx)` 或 `CP210x` 一类设备；无名 USB 设备不是日志口
+- [ ] **`esptool.py --chip esp32s2 --port COM5 flash_id` 成功**
+  成功标志：输出里有 `Chip is ESP32-S2`、Flash 容量、MAC 地址
+- [ ] **能看到 ROM 日志**
+  成功标志：串口里出现 `ESP-ROM:esp32s2-...` 开头的行
+
+### B. 芯片身份
+
+- [ ] **确认芯片型号**
+  成功标志：代码二打印 `chip model : ESP32-S2`
+- [ ] **确认单核**
+  成功标志：打印 `cpu cores : 1`
+- [ ] **确认无蓝牙**
+  成功标志：打印 `BLE=no ClassicBT=no`
+- [ ] **确认主频**
+  成功标志：芯片信息或 Arduino 打印 CPU 频率为 240 MHz 量级
+
+### C. 存储
+
+- [ ] **Flash 大小对**
+  成功标志：打印 `flash size : 4 MB`（以实际模组为准）
+- [ ] **PSRAM 被识别（仅 WROVER）**
+  成功标志：打印 `psram : 2 MB (initialized)`；WROOM 无 PSRAM 属正常
+- [ ] **能在 PSRAM 里分配缓冲**
+  成功标志：大数组不报 `malloc failed`，必要时用 `heap_caps_malloc(n, MALLOC_CAP_SPIRAM)`
+
+### D. 外设
+
+- [ ] **外接 LED 能闪**
+  成功标志：代码一跑完后 GPIO4 上的 LED 周期亮灭
+- [ ] **ADC1 能读**
+  成功标志：转动电位器时 `raw` 在 0～8191 之间连续变化（13 位）
+- [ ] **DAC 能出电压**
+  成功标志：代码三运行时 GPIO17 电压在 0～3.3 V 之间往复
+- [ ] **LEDC 能配**
+  成功标志：PWM 初始化不 abort，位宽不超过 IDF 的 14 位上限
+
+### E. 无线
+
+- [ ] **WiFi 能连**
+  成功标志：拿到 IP，串口打印 `WiFi OK, IP = ...`
+- [ ] **WiFi 开启时 ADC1 仍可用**
+  成功标志：连上 WiFi 后 ADC1 读数仍随电位器变化（验证你没用 ADC2）
+
+### F. 排错能力
+
+- [ ] **知道 S2 没有蓝牙**
+- [ ] **知道日志走 UART0 桥片，原生 USB 不能看日志**
+- [ ] **知道 ADC 是 13 位、满量程 8191**
+- [ ] **知道 DAC 在 GPIO17 / GPIO18，不在 25 / 26**
+- [ ] **知道 GPIO22～25 不存在、GPIO46 仅输入**
+- [ ] **知道 GPIO26～37 不能碰**
+- [ ] **知道烧不进去时怎么手动进下载模式**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：硬件、USB 线、驱动、插错口。先解决这个，别往下走
+- 卡在 **B**：板子卖错了，或者芯片是假的
+- 卡在 **C**：99% 是 PSRAM 配置（Arduino 下拉框 / IDF menuconfig）
+- 卡在 **D**：查引脚表，确认没接到禁区
+- 卡在 **E**：WiFi 名密码、2.4 GHz、路由器限制
+
+完整的排查树见 [27 疑难排查](../../esp-basics/27-troubleshoot)。
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| **刚拿到板子，想快点跑通** | [快速上手](../../../quickstart/)（米思齐积木，12 页） |
+| **想系统地学，从原理开始** | [完整教程 L0～L7](../../../course/)（43 页） |
+| **要看某个模块怎么接** | [硬件模块专栏](../../) |
+| **查引脚能不能用** | [引脚速查](../../../reference/pinout) |
+| **查 Arduino 和 IDF 的 API 对照** | [API 对照表](../../../reference/api-map) |
+| **不知道买哪块板** | [02 型号怎么选](../../esp-basics/02-choose-board) |
+| **想知道 S2 和其他型号的差异** | [跨型号移植指南](../../../reference/porting) |
+
+### 具体到 S2 的关键章节
+
+| 主题 | 页面 |
+| --- | --- |
+| 第一次点灯 | [06 第一个程序](../../esp-basics/06-first-blink) |
+| 串口输出 | [07 串口](../../esp-basics/07-serial) |
+| GPIO 矩阵与中断 | [L4 GPIO](../../../course/l4-peripherals/gpio) |
+| ADC 的真实精度 | [35 ADC 深度](../../esp-basics/35-adc-esp) |
+| PWM / LEDC | [08 PWM](../../esp-basics/08-pwm) |
+| 摄像头 | [摄像头专题](../../camera-esp32) |
+| 音频 | [I2S 音频](../../audio-i2s) |
+| USB 设备开发 | [L6 USB](../../../course/l6-system/usb) |
+| 低功耗与睡眠 | [31 低功耗](../../esp-basics/31-lowpower) |
+| 内存模型 | [29 内存](../../esp-basics/29-memory) |
+| 分区与 OTA | [25 OTA](../../esp-basics/25-ota) |
+| 掉坑排查 | [27 疑难排查](../../esp-basics/27-troubleshoot) |
+
+### 一句话总结
+
+**ESP32-S2 = 单核 240 MHz + 43 个 GPIO + 2 MB PSRAM（模组）+ 全速 USB OTG + 只有 WiFi。**
+
+新项目别买它；手上已有、需要两路 DAC、需要 13 位 ADC、或者清库存低价时再用。记住五个数字再动手：**单核、无蓝牙、USB 无 Serial/JTAG、ADC 13 位满量程 8191、DAC 在 17/18。**
+
+其余的，它都能干，但天花板比 S3 低一截。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 内核主频、ROM 128 KB、SRAM 320 KB、RTC SRAM 16 KB、CoreMark、封装 QFN56 | ESP32-S2 Series Datasheet **v1.9**，Features · CPU and Memory；4.1.1.1 CPU；4.1.2.1 Internal Memory；封面 |
+| GPIO 编号、仅输入脚、 strapping 电平、启动模式、UART0 / JTAG / USB 引脚映射 | 数据手册 v1.9，Table 2-1 Pin Overview；Table 2-3 IO MUX Functions；Table 3-1 Default Configuration of Strapping Pins；Table 3-3 Chip Boot Mode Control；3.3 ROM Messages Printing Control |
+| ADC / DAC / 触摸通道映射，Flash 与 PSRAM 引脚映射 | 数据手册 v1.9，Table 2-8 Analog Functions；Table 2-9 Peripheral Pin Assignment；Table 2-14 Pin Mapping Between Chip and Flash or PSRAM |
+| 外设数量（SPI / I2S / I2C / UART / RMT / PCNT / LEDC / USB OTG / TWAI / 摄像头 / LCD） | 数据手册 v1.9，4.2.1.2 ～ 4.2.1.12；4.2.2.1 ～ 4.2.2.4；Features · Advanced Peripheral Interfaces |
+| 绝对最大额定值、推荐工作条件、DC 特性、ADC 量程与误差、电流消耗各模式数值 | 数据手册 v1.9，Table 5-1；Table 5-2；Table 5-4；Table 5-6；Table 5-7；Table 5-8；Table 5-9；5.5 ADC Characteristics |
+| 单核核数、ADC 13 位 RTC / 12 位数字控制器、DAC 两路、GPIO 掩码与断层、LEDC 8 通道 4 定时器 14 位、RMT 4 通道 64 字、定时器 4 个 64 位、I2C 2、I2S 1、UART 2、PCNT、TWAI、触摸通道数、USB OTG 数量、无 Serial/JTAG 宏 | ESP-IDF **v5.5.2** 源码 `components/soc/esp32s2/include/soc/soc_caps.h`、`gpio_num.h`、`adc_channel.h`、`dac_channel.h`、`spi_pins.h`；`components/hal/esp32s2/include/hal/adc_ll.h`；`components/esp_driver_dac/include/driver/dac_oneshot.h`、`driver/dac_types.h`；`components/hal/include/hal/dac_types.h` |
+| Saola-1 板载模组（4 MB Flash + 2 MB PSRAM）、USB-to-UART 桥、RGB 灯 GPIO18、排针功能 | Espressif《ESP32-S2-Saola-1 User Guide》**v1.2**，Description of Components；Header Block J2/J3；Block Diagram |
+| Kaluga-1 套件组成（音频 / 触摸 / LCD / 摄像头四块扩展板，OV2640 / OV3660） | Espressif《ESP32-S2-Kaluga-1 Kit User Guide》**v1.2**，Overview 与扩展板说明 |
+| 模组型号与 Flash / PSRAM 配置（WROOM 无 PSRAM、WROVER 2 MB PSRAM、各芯片变体） | 数据手册 v1.9 Table 1-1 ESP32-S2 Series Comparison；ESP32-S2-WROOM / WROVER 模组数据手册（乐鑫官网文档页） |
+| 选型口径（S2 为过渡产品、不推荐新项目） | 站内 [02 型号怎么选](../../esp-basics/02-choose-board) |
+| 价格区间 | 站内口径 15～30 元量级，非官方报价，仅作量级参考 |

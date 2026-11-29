@@ -1,0 +1,850 @@
+---
+title: RP2040（Raspberry Pi Pico）
+description: 双核 Cortex-M0+ 最高 133MHz、264KB SRAM 分 6 个 bank、片上没有 Flash 全靠外挂 QSPI 执行，30 个用户 GPIO 加 8 个 PIO 状态机；进 UF2 模式要按住 BOOTSEL 上电，GPIO 全是 3.3V 不能直连 5V，Pico W 无线必须先初始化 CYW43439
+sidebar_position: 3
+---
+
+# RP2040（Raspberry Pi Pico）
+
+**如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买。**
+
+RP2040 是树莓派基金会自己设计的第一颗单片机，官方开发板叫 Raspberry Pi Pico。它和 STM32 是两条思路：STM32 把常用外设（CAN、高级定时器、DAC）做进芯片；RP2040 把常用外设做一份，再给你两块可以自己写小电路的 PIO 协处理器。一块官方 Pico 二十多元，第三方板十多元，MicroPython 固件拖进去就能跑。
+
+**如果你已经在用：这一页先帮你避开六个反直觉的地方。**
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| **片上没有 Flash**，程序放在外挂 QSPI Flash 里，靠 XIP 直接执行 | 按 STM32 的思路找内部 Flash 地址、算片内 Flash 容量，方向就错了 |
+| **没有 FPU**，float 全靠软件模拟；ROM 里的是快速浮点软件库，不是硬件浮点单元 | 抄 F4 的浮点 DSP 代码能编译，但慢得多 |
+| 双核里 **Core1 不会自己跑 main**，必须由 Core0 用 `multicore_launch_core1()` 拉起来 | 以为写了两个 `main` 就能双核并行，实际只有一个核在跑 |
+| 下载模式要 **断电后按住 BOOTSEL 再上电**，正常插 USB 不会出现 U 盘 | 插上 USB 等半天，以为板子坏了 |
+| GPIO **全部 3.3 V 电平**，不是 5 V 容忍；5 V 直连会经保护二极管漏电损坏 | 接 5 V 传感器不加分压，那个脚可能直接废掉 |
+| Pico W 的板载 LED **不在 GP25**，挂在无线芯片 CYW43439 上 | 照 Pico 的例程点灯，灯一直不亮 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+:::tip[本页数字的可信度说明]
+这一页的外设数量、内存结构、引脚定义、封装与供电范围，逐个核对了 **RP2040 官方数据手册 RP-008371-DS-1**（2025-02-20 构建版）、**Pico 板级数据手册 RP-008307-DS-2**、**Pico W 数据手册 RP-008312-DS-1**、**Pico 2 数据手册 RP-008299-DS-2**，以及 **Pico SDK 2.3.1** 的头文件。
+
+手册里查不到确定值的地方，本页明确写「**以数据手册为准**」并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
+:::
+
+## 一、它是什么
+
+### 一句话定位
+
+RP2040 是树莓派基金会（Raspberry Pi Ltd）设计的 **32 位通用单片机**，40 nm 工艺，QFN-56 封装，7 × 7 mm。它面向低成本、低功耗的嵌入式控制场景：电机控制、人机交互、数据采集、需要自定义时序的数字接口。
+
+官方板卡 Pico 把 RP2040 配上一颗 2 MB 外挂 QSPI Flash、12 MHz 晶振、板上电源和 Micro-USB 座，做成一块 21 × 51 mm 的 DIP 外形小板。
+
+### 内核架构：双核 Cortex-M0+ @ 最高 133 MHz
+
+| 概念 | 说明 |
+| --- | --- |
+| **ARM** | 只设计 CPU 内核、不卖芯片，靠授权收费 |
+| **Cortex-M0+** | ARM 最低功耗档的 32 位内核，ARMv6-M 指令集，**没有 FPU、没有 DSP 扩展指令** |
+| **RP2040** | 买 M0+ 授权，加上自研 SRAM、外设、PIO、DMA、USB，做成一颗芯片 |
+| **双核** | 两颗对称的 M0+，共享同一块 SRAM 和外设，都能跑用户代码 |
+
+数据手册 1.2 节的关键特性写明：双核 Cortex-M0+，最高 **133 MHz**；在 1.15 V 核心电压下可到 200 MHz（见数据手册 2.15.3 节 Clock Generators）。日常开发按 133 MHz 设计即可。
+
+### 必须先讲清的三个概念
+
+**FPU**（浮点运算单元）是芯片里专门算小数的硬件。**Cortex-M0+ 本身就不带 FPU**，RP2040 也没有外加。所有 `float` 乘除都走软件模拟，一次几十到上百个周期。ROM 里固化了一组「快速浮点」实用库（数据手册 2.6.1 节），那是**优化过的软件例程**，不是硬件 FPU——这一点和 STM32F4 上那颗真 FPU 有本质区别。
+
+**XIP**（Execute In Place，就地执行）指代码不先拷贝进 SRAM，CPU 通过专用 QSPI 总线直接从外挂 Flash 取指执行。RP2040 片上有一块 16 KB 的 XIP Cache 改善命中率（Pico 板级数据手册 About 一节）。
+
+**PIO**（Programmable I/O，可编程 IO）是 RP2040 最大的卖点：两块 PIO 协处理器，每块 4 个状态机，一共 8 个。每个状态机跑一段很短的自定义小程序，直接操纵 GPIO，做芯片里没有硬件外设的协议。WS2812 灯带、DVI/VGA 时序、SDIO、I2S、逻辑分析仪采样，都可以用 PIO 自己造。
+
+### 它到底解决了什么问题
+
+| 传统单片机的痛点 | RP2040 的解法 | 你能感知到的差别 |
+| --- | --- | --- |
+| 芯片外设固定，缺一个协议就得外挂芯片 | **PIO 可编程造协议**，8 个状态机并行跑 | 没有硬件 I2S 也能出音频，没有硬件 WS2812 控制器也能点灯串 |
+| 单核做实时任务容易被中断和协议栈打断 | **双核对称**，一个核跑应用，一个核盯硬件 | 采集和控制可以分核，互不抢 CPU |
+| 入门门槛高，要装工具链、写启动文件 | **ROM 里有 UF2 下载器**，拖文件进 U 盘就烧录；官方 MicroPython 固件开箱即用 | 第一次点灯不用买调试器 |
+| SRAM 小，缓冲开不大 | **264 KB 片上 SRAM**，6 个 bank | 能放下中等规模的采样缓冲和协议栈 |
+| 协议引脚固定复用，换脚要改寄存器 | **每个 GPIO 都能接到多数外设上**，软件选功能 | 布线自由度高，PIO 程序里引脚还能整体平移 |
+
+## 二、规格与资源
+
+### 核心规格
+
+下表来自 **RP2040 数据手册 RP-008371-DS-1** 的 1.2 节 Summary、2.6 节 Memory、2.19 节 GPIO、第 3 章 PIO、4.1～4.9 节外设，以及 Pico SDK 2.3.1 头文件核对。
+
+| 项目 | 参数 | 备注 / 出处 |
+| --- | --- | --- |
+| 内核 | **双核 Arm Cortex-M0+**，32 位 ARMv6-M | **无 FPU**、无 DSP 指令（1.2 节） |
+| 最高主频 | **133 MHz** | 1.15 V 下可 200 MHz，见 2.15.3 节 |
+| 片上 SRAM | **264 KB**，分 **6 个 bank** | 4 × 64 KB + 2 × 4 KB，见 2.6.2 节 |
+| 片上 ROM | **16 KB**，地址 0x00000000 | 启动例程、Flash 启动流程、Flash 编程例程、USB MSC UF2 下载器、快速浮点软件库（2.6.1、2.8 节） |
+| 片上 Flash | **没有** | 程序放外挂 QSPI Flash，专用 XIP 总线，最大支持 16 MB 外挂（2.6.3 节） |
+| 用户 GPIO | **30 个**（GPIO0～GPIO29） | 另有 6 个 QSPI 专用脚接外挂 Flash（2.19.1 节） |
+| 模拟输入 | GPIO26～GPIO29 共 4 路可做 ADC | ADC 通道 0～3 对应 GP26～GP29，通道 4 是内部温度传感器（4.9 节；SDK `adc.h`） |
+| PIO | **2 块，每块 4 个状态机，共 8 个 SM** | 每块 PIO 的 32 条指令由 4 个状态机共享（第 3 章） |
+| ADC | **12 位，500 ksps**，4 路外部 + 内部温度传感器 | 4.9 节 |
+| 定时器 | 1 个 64 位微秒滴答定时器，**4 个报警通道**；1 个 RTC；看门狗 | 4.6 节 |
+| PWM | **8 个切片，每切片 2 通道，共 16 通道** | 4.5 节 |
+| UART | **2 个** | 4.2 节 |
+| SPI | **2 个** | 4.4 节 |
+| I2C | **2 个** | 4.3 节 |
+| USB | **1 个 USB 1.1** 控制器 + PHY，支持全速设备、全速/低速主机 | 4.1 节 |
+| DMA | DMA 控制器，通道数以数据手册 2.5 节为准 | 2.5 节 |
+| 调试接口 | **SWD**（SWCLK / SWDIO 两线） | 2.3.4 节 |
+| 时钟源 | 内部 ROSC + 外部 XOSC（Pico 用 **12 MHz** 晶振）+ 2 个片上 PLL | 2.15、2.16 节；USB 下载器要求 12 MHz 晶振或 12 MHz 时钟输入 |
+| IO 电压 | IOVDD 标称 **1.8～3.3 V**；Pico 板固定 3.3 V | 2.9.1 节 |
+| 工作温度 | 芯片 **−40 ～ +85 °C** | Pico 板 −20 ～ +85 °C；Pico W 板 −20 ～ +70 °C，以板级手册为准 |
+| 封装 | **QFN-56**，7 × 7 mm | 1.4.1 节 Figure 3 |
+| 参考价 | 官方 Pico 约 25～35 元；第三方 RP2040 板 10～25 元 | 站内口径，非官方报价，仅作量级参考 |
+
+### 264 KB SRAM 的 bank 结构（RP2040 的独特设计）
+
+这是 RP2040 内存设计里最值得讲透的一点。数据手册 2.6.2 节写明：264 KB 在逻辑上是一整块连续内存，物理上分成 **6 个 bank**——**4 个 16k × 32 位 bank（每个 64 KB）+ 2 个 1k × 32 位 bank（每个 4 KB）**。
+
+| bank 类别 | 数量 | 容量 | 地址区域 | 用途建议 |
+| --- | --- | --- | --- | --- |
+| 大 bank | 4 | 各 64 KB | 0x20000000 起的 256 KB，按字交错（word-striped）映射到 4 个大 bank | 一般代码、数据缓冲，多数场合直接用这块 |
+| 小 bank | 2 | 各 4 KB | 0x20040000、0x20041000 起，直连映射 | 可专门留给某一颗核当栈或高频执行代码，避免和别的主存访问抢 bank |
+
+为什么要分 bank：每个 bank 走独立的 AHB-Lite 仲裁器，不同总线主存（两颗核、DMA、PIO）可以同时访问不同 bank，一个系统时钟周期内最多并行完成 4 次 32 位访问。**分 bank 是为了带宽，不是为了限制你存什么**——代码、数据缓冲、混合存放都可以。
+
+另外两块可回收的小内存（2.6 节）：
+
+| 内存 | 容量 | 地址 | 条件 |
+| --- | --- | --- | --- |
+| XIP Cache | 16 KB | 0x15000000 | 关闭 Flash XIP Cache 后可当普通 RAM |
+| USB DPRAM | 4 KB | 0x50100000 | 不用 USB 时可当普通 RAM |
+
+两块都用上，片上可用内存到 284 KB 量级。
+
+### 关于「没有内部 Flash」的一句实话
+
+RP2040 和 STM32、AVR 最大的结构差别就在这里：
+
+| 对比项 | STM32F103 | RP2040 |
+| --- | --- | --- |
+| 程序存放 | 片内 64 KB Flash | 外挂 QSPI Flash（Pico 是 2 MB），XIP 执行 |
+| 代码取指 | 片内 Flash，零等待（配等待周期） | 走 QSPI 总线 + 16 KB Cache，命中不上时多几个周期 |
+| 改程序 | 片内 Flash 擦写 | 擦写外挂 Flash，同样走 QSPI |
+| 找容量 | 按芯片型号查片内 Flash | 按**板卡**查外挂 Flash 容量，第三方板 2～16 MB 不等 |
+
+**所以看到 RP2040 的规格表先找「外挂 Flash 多大」，而不是问「芯片 Flash 多少 KB」。**
+
+## 三、和兄弟型号怎么选
+
+### RP2040 与 STM32F103 逐项对比
+
+F103 一列来自站内专页 [STM32F103（C8T6 蓝板）](../stm/f103) 与 DS5319；RP2040 一列来自本页第二节。两者是入门最常被放在一起比的两块板。
+
+| 项目 | **RP2040** | **STM32F103C8T6** |
+| --- | --- | --- |
+| 内核 | 双核 Cortex-M0+ | 单核 Cortex-M3 |
+| 主频 | **133 MHz** | 72 MHz |
+| **FPU** | **没有**（浮点软件模拟，ROM 内快速浮点库） | **没有** |
+| 片内 Flash | **没有**，外挂 QSPI Flash（Pico 2 MB），XIP | 64 KB 片内 Flash |
+| SRAM | **264 KB**，6 bank | 20 KB |
+| PWM | 8 切片 16 通道 | 3 个通用定时器 + 1 个高级定时器 |
+| ADC | 12 位 500 ksps，4 路外部 + 温度通道 | 12 位，10 路外部通道 |
+| UART / SPI / I2C | 2 / 2 / 2 | 2 / 1 / 1 |
+| 独门外设 | **2 块 PIO × 4 状态机**，可造自定义协议 | bxCAN、高级定时器（互补输出 + 死区）、多数脚 5 V 容忍 |
+| 调试 | SWD | SWD + JTAG |
+| 参考板价 | 10～35 元 | 12～20 元 |
+
+三条核心差异讲透：
+
+1. **没有内部 Flash**：程序、变量划分、掉电保存、容量估算都要按外挂 Flash 来；不能用 STM32 那套「片内 Flash 地址 + 页擦除」的思路直接搬。
+2. **没有 FPU**：两边都没有，但 RP2040 的 M0+ 比 F103 的 M3 内核更基础，浮点性能预期要放低；能定点就定点，测量值乘 1000 存整数毫伏。
+3. **外设靠 PIO 补**：芯片里缺的协议（WS2812、I2S、DVI、SDIO、软件串口），用 PIO 状态机自己写；代价是要学一套 PIO 汇编，而不是直接调现成 HAL 函数。
+
+### 同家族 / 同形态板卡怎么选
+
+| 板卡 | 芯片 | 无线 | Flash | 适合谁 |
+| --- | --- | --- | --- | --- |
+| **Pico / Pico H** | RP2040 | 无 | 2 MB | 入门、裸机/MicroPython、不用联网 |
+| **Pico W / Pico WH** | RP2040 | CYW43439：WiFi 4 802.11n 2.4 GHz、蓝牙 5.2 | 2 MB | 要联网、要蓝牙，预算够 |
+| **Pico 2** | **RP2350** | 无（Pico 2 W 才有） | 4 MB | 想要更强内核、更大内存，且要兼容 Pico 1 软件生态 |
+| 第三方 RP2040 板（WeAct Studio 等） | RP2040 | 视版本 | 2 / 4 / 8 / 16 MB | 预算紧、需要更大 Flash 或 Pro Micro 外形 |
+
+### 决策建议
+
+:::tip[这些场景选 RP2040]
+- **第一次玩 MicroPython**——固件拖进去就能跑，不用装 ARM 工具链
+- **要试双核分工**——一颗核跑应用，一颗核盯采集或协议
+- **要用芯片里没有的协议**——WS2812 灯串、I2S 音频、自定义时序，用 PIO 实现
+- **做便宜的创客项目**——板卡便宜，引脚够多，社区例程多
+:::
+
+:::danger[这些场景别选 RP2040]
+- **要算浮点 DSP / FFT / 姿态解算**——没有 FPU，M0+ 软件模拟慢，选带 FPU 的 M4F 内核芯片
+- **要 CAN 总线、要 5 V 容忍 IO 直接接老模块**——RP2040 没有 CAN、IO 不是 5 V 容忍，看 [STM32F103](../stm/f103) 或其他型号
+- **要真 DAC 输出模拟电压**——RP2040 没有 DAC，只能 PWM + RC 或外挂 DAC 芯片
+- **要求 µA 级电池待机**——低功耗模式具体电流以数据手册 2.11 节为准，做电池设备前先查实测值
+- **要跑大型 RTOS + 协议栈 + 图形界面**——264 KB SRAM 不算紧张，但比不过更高档 MCU，按项目预算另选
+:::
+
+:::tip[关于 Pico 2（RP2350）]
+Pico 2 用的是 **RP2350**：双核 Cortex-M33 **或** 双核 Hazard3 RISC-V，最高 150 MHz，520 KB SRAM，板上 4 MB QSPI Flash，3 块 PIO 共 12 个状态机（数据手册 RP-008299-DS-2）。它在软件和硬件上与 Pico 1 兼容。**本页主角是 RP2040**；如果新项目不受预算限制、想要更强内核，Pico 2 是直接升级项。
+:::
+
+## 四、典型开发板与购买
+
+### 市面上常见的几种板
+
+| 板卡 | 特点 | 适合谁 | 注意 |
+| --- | --- | --- | --- |
+| **Raspberry Pi Pico** | RP2040 + 2 MB Flash，40 针 21 × 51 mm DIP 外形， castellated 半孔可贴板；排针不焊 | 官方正品，入门首选 | 板上只引出 26 个 GPIO，见第五节 |
+| **Pico H** | 即 Pico，**出厂预装 0.1 英寸排针** | 不想自己焊 40 个脚 | 价格略高于裸板 Pico |
+| **Pico W / Pico WH** | RP2040 + CYW43439 无线芯片，SPI 接到 RP2040；WH 预装排针 | 要 WiFi / 蓝牙 | 板载 LED 挂在无线芯片上；无线必须先初始化 |
+| **Pico 2** | RP2350，4 MB Flash，外形兼容 Pico 1 | 升级选型 | 芯片不是 RP2040，外设数量略有差异 |
+| 第三方 RP2040 最小系统板（WeAct Studio RP2040 Core Board、RP2040-Zero 等） | 外形有 Pico 兼容版和 Pro Micro 版，Flash 2 / 4 / 8 / 16 MB 可选，价格低 | 做产品、踩板级设计 | Flash 容量和板型要和 MicroPython 固件、链接脚本对上 |
+| 裸芯片 RP2040 | QFN-56，7 × 7 mm | 自研产品 | 0.5 mm 脚距，手工焊有难度 |
+
+### 买之前必须确认的五件事
+
+| 要确认 | 为什么 | 怎么确认 |
+| --- | --- | --- |
+| **芯片丝印是 RP2040** | 市面有兼容/翻新片，识别度不如 STM32 体系 | 看芯片表面激光丝印；上电后用 picotool 读芯片信息 |
+| **外挂 Flash 多大** | 第三方板容量从 2 MB 到 16 MB 不等，影响固件分区和可用代码空间 | 看商品页参数；上板后读 Flash ID 或看原理图 |
+| **排针是否已焊** | 自己焊 40 个脚对新手是灾难 | 问卖家，或选 H / WH 版本 |
+| **板型与固件匹配** | Pro Micro 外形和 Pico 外形引脚顺序不同，MicroPython 要选对应板型 | 下载固件时对照厂商文档，别刷成 Pico 固件 |
+| **供电范围** | Pico 板 VSYS 支持 1.8～5.5 V，第三方板 LDO 方案不同 | 看商品页供电说明，5 V 直灌前先确认 |
+
+:::warning[第三方板常见的批次差异]
+
+| 情况 | 现象 | 怎么办 |
+| --- | --- | --- |
+| Flash 容量虚标 | 商品写 16 MB，实际只有 8 MB | 上板读 Flash ID；换一家店 |
+| USB 上拉/晶振用料差 | USB 枚举不稳、串口偶发掉线 | 换用料口碑好的版本；关键项目用官方板 |
+| 板载 LDO 发热大 | 插 USB 后 3.3 V 偏低，ADC 读数整体偏移 | 万用表量 3V3 与 GND，低于 3.1 V 先查电源 |
+
+**判断标准和别的板子一样：能稳定烧录、稳定跑一整天的就是好板子；偶发死机又查不出代码问题，先怀疑板子。**
+:::
+
+:::tip[建议一起准备的两样东西]
+
+| 东西 | 说明 | 没有它会怎样 |
+| --- | --- | --- |
+| **一根 Micro-USB 数据线** | 注意是数据线不是纯充电线；Pico W / 第三方板有的是 USB-C | 只能供电不能通信，电脑认不出 RPI-RP2 盘 |
+| **SWD 调试器（可选）** | 兼容 CMSIS-DAP / DAPLink 即可，用于断点调试和救砖 | 没有也能靠 UF2 下载；但出问题只能盲猜 |
+
+Pico 的 USB 口本身就是数据口：插 USB 既能供电，也能进 UF2 下载器、跑用户代码里的 USB CDC。这一点和只供电的 STM32 蓝板不同。
+:::
+
+## 五、引脚与电源
+
+### 先记住三个数字：36 / 30 / 26
+
+| 数字 | 含义 | 出处 / 坑 |
+| --- | --- | --- |
+| **36** | RP2040 一共 36 个多功能 GPIO：用户 bank 30 个（GP0～GP29）+ QSPI bank 6 个 | 2.19.1 节 |
+| **30** | 用户能用的 GPIO 个数 | QSPI 那 6 个被外挂 Flash 占用，常规不当普通 IO 用 |
+| **26** | Pico 板排针实际引出的 GPIO 个数 | GP0～GP22 + GP26～GP28；GP23/24/25/29 被板内功能占用 |
+
+```text
+用户 bank：GP0 ～ GP29          30 个
+QSPI bank：QSPI_SS、SCLK、SD0～SD3  6 个（接外挂 Flash，XIP 专用）
+
+Pico 板内占用：
+  GP23  → 板上 SMPS 省电控制（输出）
+  GP24  → VBUS 检测（输入，有 USB 供电为高）
+  GP25  → 板载用户 LED
+  GP29  → ADC3，测 VSYS/3（三分压后的电源电压）
+```
+
+### 电源引脚（Pico 排针）
+
+| 丝印 | 是什么 | 能做什么 | 不能做什么 |
+| --- | --- | --- | --- |
+| **VBUS** | Micro-USB 输入电压，标称 5 V | 测 USB 是否接入 | 不是芯片电源脚 |
+| **VSYS** | 板上主输入电压，1.8～5.5 V | 给板上 buck-boost SMPS 供电；电池供电接这里 | 别把超过 5.5 V 的电源接进来 |
+| **3V3** | 板上 SMPS 出的 3.3 V | 给传感器、OLED、逻辑芯片供电，总电流有限 | 舵机、电机、继电器不能从这里取电 |
+| **GND / AGND** | 地；AGND 是 GP26～GP29 的模拟地 | 所有外设必须共地 | — |
+| **3V3_EN** | 板上 SMPS 使能脚，内部上拉到 VSYS | 拉低可关 3.3 V | 别长期外加强下拉 |
+| **RUN** | RP2040 使能脚，内部约 50 kΩ 上拉到 3.3 V | 拉低复位芯片 | 外加强上拉没必要 |
+
+:::danger[3V3 到底能给多少电流]
+板上 SMPS 出的 3.3 V 要分给 RP2040 自己和所有外接设备。**任何会动的东西（舵机、电机、继电器、蜂鸣器）都从独立电源取电，只共地，不共 3V3。** 舵机供电细节见 [舵机控制](../../servo)。
+:::
+
+### 绝对不能碰的脚
+
+| 引脚 | 为什么 | 碰了会怎样 |
+| --- | --- | --- |
+| **QSPI 6 脚** | 外挂 Flash 的 XIP 专用，程序从这里取指 | 当普通 IO 改动会导致芯片无法启动 |
+| **GP23 / GP24 / GP25 / GP29** | Pico 板内功能占用 | 外接负载会干扰板上电源管理、LED 指示和电源电压检测 |
+| **SWCLK / SWDIO** | SWD 调试口 | 配成普通 GPIO 后调试器连不上，只能靠 BOOTSEL 模式救回 |
+| **5 V 进任何 GPIO** | IO 电平由 IOVDD（3.3 V）决定，输入电压不能超过 IOVDD | 超过后电流经 ESD 保护二极管漏电，长期或大电流会损坏芯片（2.9.4、5.5.3 节） |
+
+:::danger[RP2040 的 GPIO 不是 5 V 容忍]
+和 STM32 上标注 FT 的脚不同，RP2040 数据手册没有给 GPIO 标 5 V 容忍等级。IOVDD 是 3.3 V 时，输入信号也应限制在 3.3 V 以内。接 5 V 传感器、HC-SR04 这类 5 V 输出模块，必须分压或电平转换，不要直连。
+:::
+
+### ADC 通道映射
+
+数据手册 4.9 节与 SDK `adc.h` 注释一致：RP2040 的 ADC 通道 0～3 对应 GP26～GP29，通道 4 是内部温度传感器。
+
+| ADC 通道 | 引脚 | Pico 上的用途 | 备注 |
+| --- | --- | --- | --- |
+| 0 | GP26 | ADC0，外部模拟输入 | 可用 |
+| 1 | GP27 | ADC1，外部模拟输入 | 可用 |
+| 2 | GP28 | ADC2，外部模拟输入 | 可用 |
+| 3 | GP29 | ADC3，**VSYS/3 分压检测** | 板内占用，不要接外部模拟量 |
+| 4 | 内部 | 片上温度传感器 | 软件选通道即可，无外部引脚 |
+
+:::warning[GP29 不能当普通 ADC 输入]
+Pico 原理图上 VSYS 经过 R5、R6 三分压和 C3 滤波后接到 GP29（ADC3），用来粗测电池电压。Pico W 上无线芯片的 SPI 时钟与 VSYS 监控复用，**SPI 事务进行期间不能读 VSYS**（见 Pico W 数据手册第 3 章无线接口小节）。
+:::
+
+### 默认外设引脚（Pico 板）
+
+下表来自 Pico 板级数据手册 2.1 节引脚图，是 SDK / 例程里常用的默认分配；RP2040 的引脚功能可软件重映射，换脚在 SDK 里改函数即可。
+
+| 功能 | 默认引脚 | 说明 |
+| --- | --- | --- |
+| UART0 TX / RX | GP0 / GP1 | 调试串口默认 |
+| SPI0 RX / Csn / SCK / TX | GP0 / GP1 / GP2 / GP3 | 与 UART0 共用 GP0、GP1，二选一 |
+| I2C0 SDA / SCL | GP4 / GP5 | OLED 常用 |
+| SPI1 RX / Csn / SCK / TX | GP12 / GP13 / GP14 / GP15 | 屏、SD 卡常用 |
+| I2C1 SDA / SCL | GP6 / GP7 | 第二路 I2C |
+| UART1 TX / RX | GP8 / GP9 | 第二路串口 |
+| 板载 LED | GP25 | **Pico W 上不在 GP25**，挂在 CYW43439 的 WL_GPIO0 |
+| SWD | SWCLK / GND / SWDIO | 板下边 3 针调试口 |
+
+## 六、最小系统与首次上电
+
+### 最小系统需要什么
+
+RP2040 自己跑起来，外围最少需要这些（数据手册 2.9 节电源、2.16 节晶振、2.6.3 节 Flash）：
+
+| 部件 | Pico 板上有没有 | 为什么必须有 |
+| --- | --- | --- |
+| **3.3 V 电源（IOVDD / DVDD / USB_VDD / ADC_AVDD）** | 有（板上 SMPS） | 芯片工作电压域，5 V 直连必损 |
+| **去耦电容** | 有 | 没有会偶发死机、ADC 乱跳 |
+| **外挂 QSPI Flash** | 有（W25Q16JV，2 MB） | 程序存放与 XIP 执行；没有 Flash 芯片只能进下载器 |
+| **12 MHz 晶振 + 两个负载电容** | 有 | USB 下载器要求 12 MHz 晶振或 12 MHz 时钟输入；内部 ROSC 频率不准 |
+| **复位 / 使能电路** | 有（RUN 内部上拉） | 上电可靠复位 |
+| **SWD 排针** | 有（3 针） | 烧录调试的备用通道；不靠 SWD 也能走 UF2 |
+
+**所以「最小系统板」就是：RP2040 + 外挂 Flash + 晶振 + 电源 + 去耦 + 排针。** Pico 把这些全做齐了，你插一根 USB 线即可。
+
+### 上电后的成功标志（按顺序看）
+
+| 阶段 | 现象 | 说明 |
+| --- | --- | --- |
+| 1. 插 USB | 板上电源链路接通（GP25 的 LED 状态取决于当前固件） | 电源链路通 |
+| 2. 进 BOOTSEL 模式 | 按住 BOOTSEL 再插 USB，电脑出现 **RPI-RP2** U 盘 | ROM 里的 USB MSC 下载器在工作 |
+| 3. 拖入 UF2 固件 | 写入完成后板子自动重启，U 盘消失 | Flash 烧录成功，跳到用户程序 |
+| 4. 烧入点灯程序 | GP25 的 LED 开始闪烁 | 用户代码在跑 |
+| 5. 打开串口 | 115200-8-N-1 看到 printf 输出 | USB CDC 链路通 |
+
+### 怎么进 UF2 下载模式（最容易卡住的一步）
+
+数据手册 2.8.4 节与 Pico 板级手册 3.1.2 节：ROM 里固化了 USB MSC 下载器，不会被用户程序覆盖。
+
+| 步骤 | 操作 |
+| --- | --- |
+| 1 | 给板子断电（拔掉 USB） |
+| 2 | **按住 BOOTSEL 按钮不放** |
+| 3 | 插上 USB 上电，再松开 BOOTSEL |
+| 4 | 电脑枚举出名为 **RPI-RP2** 的 U 盘（FAT16，里面有 INFO_UF2.TXT） |
+| 5 | 把 `.uf2` 固件文件拖进 U 盘；写入完成后 RP2040 自动重启运行新固件 |
+
+:::danger[正常插 USB 不会出现 U 盘]
+很多新手第一次上电，插上线就等 RPI-RP2 盘出现——**不按 BOOTSEL 上电，跑的是用户程序（或空 Flash 后的重试流程），不会进下载模式**。要烧录新固件，必须走上面的断电按住流程。
+:::
+
+### 双重供电提醒
+
+Pico 有 VSYS 外部供电和 USB 供电两个入口。同时接多个电源时，按「一块板子只有一个电源主人」的原则处理：外部电源供电时，USB 线只传数据或不接；调试器只接信号线和地，不要同时从调试器 3V3 馈电。
+
+## 七、开发环境搭建
+
+### 两条路线
+
+| 路线 | 工具 | 适合谁 | 版本口径 |
+| --- | --- | --- | --- |
+| **C / C++（Pico SDK）** | Pico SDK + CMake + arm-none-eabi-gcc，或官方 VS Code 扩展 | 裸机、性能敏感、要学底层 | 本页代码按 **Pico SDK 2.3.1** 核对 |
+| **MicroPython** | 官方 RPI_PICO UF2 固件 + Thonny 或 mpremote | 快速原型、教学、脚本化项目 | 本页按 **MicroPython v1.29.0** 官方固件核对 API |
+
+### Pico SDK 工程的基本拼图
+
+| 工具 / 组件 | 作用 |
+| --- | --- |
+| Pico SDK 2.3.1 | 板级初始化、GPIO / PIO / ADC / PWM / UART 等驱动与头文件 |
+| CMake | 工程配置，`pico_enable_stdio_usb()` 选 USB CDC 标准输出 |
+| ARM GCC（arm-none-eabi-gcc） | 交叉编译 |
+| picotool / OpenOCD + CMSIS-DAP | 读芯片信息、SWD 烧录与调试（可选） |
+
+最小 CMake 要点（官方例程结构）：
+
+```text
+cmake_minimum_required(VERSION 3.13)
+include(pico_sdk_import.cmake)
+project(blink)
+pico_sdk_init()
+add_executable(blink blink.c)
+target_link_libraries(blink pico_stdlib hardware_pio)
+pico_enable_stdio_usb(blink 1)
+pico_add_extra_outputs(blink)
+```
+
+### MicroPython 上手要点
+
+1. 按第六节进 BOOTSEL 模式，把官方 `RPI_PICO` 的 `.uf2` 固件拖进 RPI-RP2 盘。
+2. 用 Thonny 选 MicroPython（Raspberry Pi Pico），或用 `mpremote` 连板。
+3. REPL 直接跑语句；`.py` 文件可复制到板上运行。
+
+:::warning[版本差异会影响代码]
+SDK 从 1.x 到 2.x 有过接口调整；MicroPython 不同版本对 `machine` 模块的封装也有小差别。看到教程里的函数和你本地头文件对不上，先确认它基于哪个 SDK / 固件版本，别硬改。
+:::
+
+## 八、完整可跑代码
+
+三段代码都完整可编译、可直接烧录，不含省略号。
+
+**统一前提**：
+
+| 项 | 值 |
+| --- | --- |
+| 板卡 | Raspberry Pi Pico（RP2040，2 MB Flash）；Pico W 点灯见代码二备注 |
+| SDK / 固件 | C 段：Pico SDK 2.3.1，`pico_stdlib`；Python 段：MicroPython v1.29.0 |
+| 串口 | USB CDC，115200-8-N-1；USB 枚举完成前打印会丢失 |
+| 文件放法 | C 段把内容写进工程主 `.c` 文件；Python 段直接在 REPL 或 Thonny 运行 |
+
+### 代码一：Pico SDK 点灯 + USB 串口打印
+
+```c
+/*
+ * RP2040 / Pico 点灯 + USB 串口打印
+ * 适用：Pico SDK 2.3.1（pico_stdlib）
+ * 接线：板载 LED = GP25；Micro-USB 接电脑，串口 115200-8-N-1
+ * 现象：LED 每 500ms 翻转一次；串口周期性打印 tick
+ */
+#include <stdio.h>
+#include "pico/stdlib.h"
+
+#define LED_PIN 25
+
+int main(void) {
+    stdio_init_all();              /* 初始化 USB CDC + UART0 标准输入输出 */
+
+    gpio_init(LED_PIN);
+    gpio_set_dir(LED_PIN, GPIO_OUT);
+
+    sleep_ms(2000);                /* 等 USB 枚举完成，避免前几行打印丢失 */
+    printf("RP2040 blink start, LED on GP%d\r\n", LED_PIN);
+
+    uint32_t tick = 0;
+    while (true) {
+        gpio_put(LED_PIN, tick & 1u);
+        printf("tick=%lu\r\n", (unsigned long)tick);
+        sleep_ms(500);
+        tick++;
+    }
+}
+```
+
+**预期串口输出**（枚举完成后）：
+
+```text
+RP2040 blink start, LED on GP25
+tick=0
+tick=1
+tick=2
+tick=3
+```
+
+:::tip[两个容易漏的点]
+- `stdio_init_all()` 不调，USB CDC 不工作，`printf` 没有输出。
+- `sleep_ms(2000)` 是等枚举；刚上电就 `printf`，前几行可能被主机漏掉。
+:::
+
+### 代码二：MicroPython 点灯 + 串口打印
+
+```python
+# RP2040 / Pico 点灯 + 串口打印
+# 固件：MicroPython v1.29.0 官方 RPI_PICO UF2（BOOTSEL 模式拖入）
+# 板载 LED = GP25（Pico W 的 LED 在无线芯片上，见下方备注）
+from machine import Pin
+import time
+
+led = Pin(25, Pin.OUT)
+tick = 0
+
+print("RP2040 MicroPython blink start")
+while True:
+    led.toggle()
+    print("tick=", tick)
+    tick += 1
+    time.sleep_ms(500)
+```
+
+**预期 REPL / 串口输出**：
+
+```text
+RP2040 MicroPython blink start
+tick= 0
+tick= 1
+tick= 2
+```
+
+:::warning[Pico W 备注]
+Pico W 的板载 LED 接在 CYW43439 的 **WL_GPIO0**，不在 GP25。SDK 下要先 `cyw43_arch_init()` 初始化无线芯片，再通过 CYW43 的 GPIO 接口点灯；MicroPython 下可用 `Pin("LED", Pin.OUT)` 这类板级别名。直接写 `Pin(25, Pin.OUT)` 在 Pico W 上点不亮板载灯。
+:::
+
+### 代码三：PIO 驱动 WS2812 灯带
+
+这一段演示 RP2040 的独门能力：用 PIO 状态机产生 WS2812 需要的精确时序，CPU 不参与电平翻转。程序基于官方 `pico-examples/pio/ws2812`，精简为 8 颗灯的红 / 绿 / 蓝追逐。
+
+先放 PIO 程序文件 `ws2812.pio`（`pico_generate_pio_header()` 会据此生成 C 头文件）：
+
+```asm
+; ws2812.pio —— WS2812 / WS2812B / SK6812 兼容
+.pio_version 0
+
+.program ws2812
+.side_set 1
+
+.define public T1 3
+.define public T2 3
+.define public T3 4
+
+.wrap_target
+bitloop:
+    out x, 1       side 0 [T3 - 1] ; 移出 1 位，side-set 拉低
+    jmp !x do_zero side 1 [T1 - 1] ; 该位为 1，出长脉冲
+do_one:
+    jmp  bitloop   side 1 [T2 - 1]
+do_zero:
+    nop            side 0 [T2 - 1]
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+
+static inline void ws2812_program_init(PIO pio, uint sm, uint offset,
+                                        uint pin, float freq, bool rgbw) {
+    pio_gpio_init(pio, pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin, 1, true);
+
+    pio_sm_config c = ws2812_program_get_default_config(offset);
+    sm_config_set_sideset_pins(&c, pin);
+    sm_config_set_out_shift(&c, false, true, rgbw ? 32 : 24);
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_TX);
+
+    int cycles_per_bit = ws2812_T1 + ws2812_T2 + ws2812_T3;
+    float div = clock_get_hz(clk_sys) / (freq * cycles_per_bit);
+    sm_config_set_clkdiv(&c, div);
+
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}
+```
+
+C 主程序 `ws2812.c`：
+
+```c
+/*
+ * RP2040 PIO 驱动 WS2812 灯带（RGB）
+ * 适用：Pico SDK 2.3.1，hardware_pio
+ * 接线：数据线接 GP2；灯带 5V/GND 独立供电，只共地
+ * 现象：8 颗灯上红、绿、蓝依次追逐；串口打印初始化信息
+ * 构建：CMake 用 pico_generate_pio_header() 生成 ws2812.pio.h
+ */
+#include <stdio.h>
+#include "pico/stdlib.h"
+#include "hardware/pio.h"
+#include "hardware/clocks.h"
+#include "ws2812.pio.h"
+
+#define IS_RGBW     false
+#define NUM_PIXELS  8
+#define WS2812_PIN  2
+
+static inline void put_pixel(PIO pio, uint sm, uint32_t grb) {
+    pio_sm_put_blocking(pio, sm, grb << 8u);
+}
+
+static inline uint32_t urgb_u32(uint8_t r, uint8_t g, uint8_t b) {
+    return ((uint32_t)r << 8) | ((uint32_t)g << 16) | (uint32_t)b;
+}
+
+int main(void) {
+    stdio_init_all();
+    sleep_ms(2000);
+    printf("WS2812 PIO demo, pin %d, %d pixels\r\n",
+           WS2812_PIN, NUM_PIXELS);
+
+    PIO pio;
+    uint sm;
+    uint offset;
+    bool ok = pio_claim_free_sm_and_add_program_for_gpio_range(
+        &ws2812_program, &pio, &sm, &offset, WS2812_PIN, 1, true);
+    hard_assert(ok);
+
+    ws2812_program_init(pio, sm, offset, WS2812_PIN, 800000, IS_RGBW);
+
+    const uint32_t colors[3] = {
+        urgb_u32(255, 0, 0),
+        urgb_u32(0, 255, 0),
+        urgb_u32(0, 0, 255),
+    };
+
+    uint32_t step = 0;
+    while (true) {
+        for (uint i = 0; i < NUM_PIXELS; ++i) {
+            uint32_t c = (i == step % NUM_PIXELS) ? colors[step % 3] : 0;
+            put_pixel(pio, sm, c);
+        }
+        sleep_ms(100);
+        step++;
+    }
+}
+```
+
+**预期串口输出**：
+
+```text
+WS2812 PIO demo, pin 2, 8 pixels
+```
+
+:::tip[双核补充：Core1 怎么跑起来]
+RP2040 两颗核，Core0 复位后跑启动流程，Core1 默认在低功耗等待。要让 Core1 执行代码，Core0 调用 `multicore_launch_core1(函数地址)` 拉起它；核间通信用 `multicore_fifo_push_blocking()` / `multicore_fifo_pop_blocking()`。Core1 的栈和向量都要放在 SRAM 里，不能指向 Flash 里不存在的区域。
+:::
+
+## 九、外设能力与常用模块搭配
+
+### 它的强项
+
+| 外设 / 能力 | 具体表现 | 典型用途 |
+| --- | --- | --- |
+| **PIO 协处理器** | 2 块 × 4 状态机，各带 32 条指令、移位寄存器、scratch 寄存器、TX/RX FIFO、分数时钟分频 | WS2812、I2S、DVI/VGA、SDIO、软件串口、逻辑分析仪采样 |
+| **双核对称** | 两颗 M0+ 共享 SRAM 与外设，可分工跑应用与硬件监控 | 采集 + 控制分核，协议处理不打断实时任务 |
+| **264 KB SRAM** | 6 bank 并行访问，带宽高 | 中等规模采样缓冲、协议栈、帧缓冲 |
+| **灵活引脚映射** | 每个 GPIO 可接 SIO / PIO / SPI / UART / I2C / PWM / 时钟输出 / ADC | 布线自由度高，PIO 程序引脚可整体平移 |
+| **DMA** | 后台搬数据，不占 CPU | 串口不定长接收、ADC 连续采样、SPI 刷屏 |
+| **USB 1.1** | 设备 / 主机两用，带 PHY | USB CDC 串口、U盘、USB 主机接设备 |
+| **插值器 / 整数除法器** | 片上加速整数运算与坐标插值 | 定点运算、编码器计数 |
+
+### 它的短板
+
+| 短板 | 具体表现 | 怎么办 |
+| --- | --- | --- |
+| **没有 FPU** | float 全软件模拟，M0+ 内核基础 | 定点化；测量值存整数毫伏；别搬 F4 的浮点 DSP 代码 |
+| **没有 DAC** | 无真正模拟电压输出 | PWM + RC 低通；或外挂 I2C DAC（如 MCP4725） |
+| **无 CAN** | 芯片没有 CAN 控制器 | 需要 CAN 换其他型号；外挂 CAN 控制器成本高 |
+| **IO 非 5 V 容忍** | 输入不能超过 IOVDD（3.3 V） | 老 5 V 模块先分压 / 电平转换 |
+| **PIO 要学汇编** | 不是现成 HAL 函数，要写状态机程序 | 从官方例程改起，先跑 WS2812 和方形波 |
+| **外挂 Flash 容量有限** | Pico 2 MB，大容量程序和帧缓冲要算着用 | 选 4 / 8 / 16 MB 第三方板；代码放 SRAM 执行热路径 |
+
+### 常用模块搭配表
+
+| 模块 | 接口 | 接 Pico 哪几个脚（默认） | 要注意什么 |
+| --- | --- | --- | --- |
+| **SSD1306 OLED** | I2C | SDA→GP4，SCL→GP5 | I2C 需上拉，地址常见 0x3C；3.3 V 器件直连 |
+| **ST7789 / ST7735 彩屏** | SPI | SCK→GP14，TX→GP15，DC/CS 另分配 GPIO | 帧缓冲放不进 SRAM 时分块写 |
+| **WS2812 灯串** | PIO | 数据线→GP2（见代码三） | 灯带电源独立，只共地；RGBW 变体要改通道顺序 |
+| **DHT11 / DHT22** | 单总线 | 任意 GPIO，如 GP15 | 需上拉；时序可用 PIO 或精确延时 |
+| **HC-SR04 超声波** | GPIO | Trig、Echo 各一脚 | Echo 是 5 V 输出，**必须分压**，不能直连 GPIO |
+| **舵机** | PWM | 信号接任意 PWM 通道脚 | **舵机独立供电**，见 [舵机控制](../../servo) |
+| **直流电机** | PWM + 方向 | PWM 一脚，方向两 GPIO | 必须经驱动板（TB6612 等），不能直连 |
+| **旋转编码器** | 定时器 / PIO / GPIO | 两相各一脚 | 正交解码可用 PIO 状态机 |
+| **SD 卡** | SPI | 与屏共用 SPI1，另给 CS | 单独 CS，别和屏共用片选 |
+| **NTC / 电位器** | ADC | GP26 / GP27 / GP28 | 输入电压不超 3.3 V；分压电阻按量程算 |
+
+:::tip[引脚预算：30 是芯片的，26 是板子的]
+芯片 30 个用户 GPIO，扣掉板内占用的 GP23/24/25/29，Pico 排针能用 26 个；再扣掉调试口和串口，真正自由分配的约二十个。动手前先在纸上画一遍分配表，站内 [引脚速查](../../../reference/pinout) 可对照。
+:::
+
+## 十、电气特性与功耗
+
+### 电压域与逻辑电平
+
+| 项目 | 值 | 出处 / 说明 |
+| --- | --- | --- |
+| 数字 IO 供电 IOVDD | 标称 **1.8 ～ 3.3 V** | 2.9.1 节；Pico 板固定 3.3 V |
+| 核心供电 DVDD | 片上稳压输出，标称约 1.1 V | 2.9.2、2.10 节 |
+| USB PHY 供电 USB_VDD | 标称 3.3 V | 2.9.4 节 |
+| ADC 供电 ADC_AVDD | 标称 3.3 V；低于 2.97 V 时性能下降 | 2.9.5 节 |
+| IO 电平 | 由 IOVDD 决定；输入电压不得超过 IOVDD | 2.9.4、5.5.3 节 |
+| 输出驱动强度 | 可选 **2 / 4 / 8 / 12 mA** | 2.19.4 节 Pads |
+| 板卡输入 VSYS | **1.8 ～ 5.5 V** | Pico 板级手册 |
+| 绝对最大额定值 | **以数据手册第 5 章 Pin Specifications 为准** | 超了永久损坏，不要试 |
+
+### 电流与功耗
+
+| 状态 | 数值 | 出处 / 说明 |
+| --- | --- | --- |
+| Run 模式运行电流 | **以数据手册 2.11 节与第 5 章电气表为准** | 不同主频、外设开关、温度下差异很大，本页不估数 |
+| Sleep / Dormant 低功耗模式 | 具体 µA 级数值以数据手册 2.11.2、2.11.3 节为准 | 电池设备设计前先查实测曲线 |
+| 板上 SMPS | buck-boost，VSYS 1.8～5.5 V 出 3.3 V | Pico 板级手册 4.4 节 Powerchain |
+
+:::warning[功耗数字怎么用]
+1. 芯片低功耗电流和整块板电流是两回事：板上 Flash、LED、电源管理电路都有静态消耗。
+2. 本页不替你估 Run 电流和待机 µA 数——测试条件（主频、外设、温度、代码内容）一变数字就变，**做电源预算前请自己翻数据手册 2.11 节和第 5 章对应表格**。
+3. 电机、舵机、高亮 LED 的启动电流不要从 Pico 3V3 取，独立供电只共地。
+:::
+
+### 热设计
+
+| 情况 | 处理建议 |
+| --- | --- |
+| 芯片温热（手感 30～45 °C） | 通常正常，满载电流不大 |
+| 板上电源芯片烫手 | 查外接负载电流是否过大、压差是否过高 |
+| 密闭外壳长期高温 | 降主频、改善铺铜通风；必要时换外部电源方案 |
+| 芯片异常发烫 | 先查引脚短路、IO 是否被灌入过大电流 |
+
+封装热阻与 ESD 等级具体数值，以数据手册第 5 章封装与电气表为准，本页不列估算值。
+
+## 十一、常见坑
+
+这张表里每一条都是真机上会遇到、而且会浪费半天的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 插 USB 等不到 RPI-RP2 U 盘 | 没按 BOOTSEL 上电，跑的是用户程序 | 断电 → 按住 BOOTSEL → 上电 → 松开，再拖 UF2 |
+| 2 | Pico W 板载 LED 不亮，无线连不上 | 无线芯片 CYW43439 没初始化；板载 LED 挂在 WL_GPIO0 | SDK 先调 `cyw43_arch_init()`，再用 CYW43 GPIO 接口点灯 |
+| 3 | 5 V 传感器接上后那个脚失灵 | GPIO 不是 5 V 容忍，5 V 经保护二极管漏电 | 换 3.3 V 模块，或加分压 / 电平转换 |
+| 4 | 按 STM32 思路找内部 Flash 地址、算片内容量 | RP2040 片上没有 Flash，程序在外挂 QSPI Flash | 按板卡查外挂 Flash 容量；代码走 XIP，别找片内 Flash 基址 |
+| 5 | 双核只有一颗核在跑 | Core1 默认低功耗等待，没人拉起 | Core0 调 `multicore_launch_core1()` 启动 Core1 |
+| 6 | 串口一个字符都收不到 | `stdio_init_all()` 没调；或 USB 枚举前打印丢失；或接了 UART0 但线没交叉 | 先调 `stdio_init_all()`；等枚举再打印；UART 接线 TX/RX 交叉并共地 |
+| 7 | ADC 读数一直 0 或满幅不动 | 引脚悬空；或选了 GP29（板内 VSYS/3）；或引脚没配成模拟输入 | 接确定电压；用 GP26～GP28；SDK 里 `adc_gpio_init()` 对应引脚 |
+| 8 | 温度传感器通道读出来是悬空值 | 选错通道；RP2040 温度传感器是通道 4 | 选 ADC 通道 4，使能温度传感器后再读 |
+| 9 | 第三方板刷固件后行为异常 | 板型 / Flash 容量与固件不匹配 | 选对应厂商的板型固件；确认 Flash 容量和分区 |
+| 10 | 接舵机后板子反复复位 | 舵机从 3V3 取电，电源扛不住启动电流 | 舵机独立供电，只共地 |
+| 11 | PIO 程序加载 / 引脚映射失败 | 引脚超出 PIO 可映射范围，或状态机 / 程序槽位没申请成功 | 用 `pio_claim_free_sm_and_add_program_for_gpio_range()` 申请，检查返回值 |
+| 12 | 3.3 V 轨带不动外接负载，ADC 整体偏移 | 板上电源裕量有限，负载把 3.3 V 拉低 | 万用表量 3V3；大负载独立供电 |
+| 13 | 把 QSPI 占用脚当普通 IO 用，芯片起不来 | 外挂 Flash 的 XIP 脚被改动 | 保留 QSPI 6 脚给 Flash，不当普通 IO |
+| 14 | MicroPython 下 `Pin(25)` 在 Pico W 上点不亮灯 | Pico W LED 不在 GP25 | 用板级 LED 别名，或走 CYW43 GPIO |
+| 15 | 算时间 / 串口波特率时主频用错 | 实际系统时钟是 133 MHz 量级，别按 48 MHz 算 | 先用 SDK 读系统时钟频率，再算分频和延时 |
+
+### 四个值得单独展开的坑
+
+:::danger[坑 1：不按 BOOTSEL，永远进不了下载模式]
+RP2040 的下载器在 ROM 里，但触发条件是「上电瞬间采样到 BOOTSEL 脚为低」。热插拔、只按一下按钮都不算。
+
+正确顺序：拔掉 USB → 按住 BOOTSEL 不放 → 插 USB → 松开按钮 → 电脑出现 RPI-RP2 盘。拖入 UF2 后自动重启跑用户程序。
+:::
+
+:::danger[坑 2：Pico W 的无线必须先初始化，LED 也归它管]
+CYW43439 通过 SPI 挂在 RP2040 上，上电后默认不工作。SDK 下第一步要 `cyw43_arch_init()`；在初始化之前，板载 LED（WL_GPIO0）、VBUS 检测（WL_GPIO2）、SMPS 省电（WL_GPIO1）都走无线芯片那一侧，不能按 Pico 裸板的引脚思路用。
+:::
+
+:::warning[坑 3：没有内部 Flash，别用 STM32 的内存地图]
+STM32 程序从片内 Flash 0x08000000 起步；RP2040 的代码区在 XIP 地址空间（0x10000000 起，数据手册 2.2 节），SRAM 在 0x20000000 起，ROM 在 0x00000000 起。搬启动文件、链接脚本、调试地址时先确认地址空间，别把 Flash 擦写函数套到片内地址上。
+:::
+
+:::tip[坑 4：浮点能编译，但慢得超预期]
+RP2040 没有 FPU。ROM 里的快速浮点库只是把软件例程优化过，一次 `float` 除法仍然是几十上百周期。工程上优先定点：电压乘 1000 存整数，用 `%lu` 打印毫伏；只有必须用小数时再上 `float`。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。做到哪条卡住，问题就在那条。
+
+### A. 硬件与连接
+
+- [ ] **USB 数据线是数据线**（不是纯充电线）
+  成功标志：插 USB 后板子电源灯亮，电脑能枚举出 RPI-RP2 盘（BOOTSEL 模式下）
+- [ ] **供电不冲突**
+  成功标志：只用一个电源来源，外部电源与调试器不同时馈电
+- [ ] **外接负载独立供电**
+  成功标志：舵机 / 电机不接 Pico 3V3，只共地
+
+### B. 下载与启动
+
+- [ ] **能进 BOOTSEL 模式**
+  成功标志：按住 BOOTSEL 上电后出现 RPI-RP2 U 盘，里面有 INFO_UF2.TXT
+- [ ] **UF2 烧录成功**
+  成功标志：拖入固件后 U 盘消失，板子自动重启
+- [ ] **点灯程序跑起来**
+  成功标志：GP25 LED 按程序闪烁（Pico W 先确认 LED 走无线芯片接口）
+
+### C. 串口与外设
+
+- [ ] **`stdio_init_all()` 已调用**
+  成功标志：115200-8-N-1 下能看到 `printf` 输出
+- [ ] **ADC 用对引脚**
+  成功标志：GP26～GP28 读数随输入电压连续变化；GP29 留给 VSYS/3
+- [ ] **温度传感器选通道 4**
+  成功标志：通道 4 有稳定读数，不是 0 也不是满幅
+- [ ] **知道 PIO 要先申请状态机和程序槽**
+  成功标志：`pio_claim_free_sm_and_add_program...` 返回成功
+
+### D. 概念与避坑
+
+- [ ] **知道 RP2040 没有内部 Flash**，程序在外挂 QSPI Flash 上 XIP 执行
+- [ ] **知道没有 FPU**，浮点走软件模拟，能定点就定点
+- [ ] **知道 Core1 要 `multicore_launch_core1()` 拉起**
+- [ ] **知道 GPIO 全是 3.3 V，不接 5 V 直连**
+- [ ] **知道 Pico 板内占用 GP23/24/25/29**，不再外接负载到这几个脚
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：换数据线、查供电、查外接负载
+- 卡在 **B**：BOOTSEL 流程没走对，或固件与板型不匹配
+- 卡在 **C**：查引脚表，确认用的脚在这颗片子、这块板子上真的可用
+- 卡在 **D**：说明还没踩够坑，继续做项目自然会遇到
+
+排查方法论与其他平台通用，可参考站内 [移植速查](../../../reference/porting)。
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| **和 STM32 体系对比选型** | [STM32F103（C8T6 蓝板）](../stm/f103) |
+| **查通用引脚与电平规则** | [引脚速查](../../../reference/pinout) |
+| **跨平台移植 / 概念对照** | [移植速查](../../../reference/porting) |
+| **舵机供电与接线** | [舵机控制](../../servo) |
+| **回到开发板图鉴总览** | [图鉴总览](../) |
+
+### RP2040 进阶方向
+
+| 主题 | 入门路径 |
+| --- | --- |
+| PIO 汇编与自定义协议 | 官方 pico-examples 的 `pio/` 目录：先 squarewave、ws2812，再 uart_tx、i2c |
+| 双核分工 | SDK `multicore` 例程：FIFO 通信、分核跑任务 |
+| 低功耗设计 | 数据手册 2.11 节 Sleep / Dormant 模式，配合 RTC 唤醒 |
+| 板级自研 | 官方 Hardware design with RP2040 设计指南，对照最小系统清单 |
+| MicroPython 深入 | 官方 rp2 端口文档，`machine` 模块与板级引脚别名 |
+
+### 一句话总结
+
+**RP2040 = 双核 Cortex-M0+ @133 MHz + 264 KB SRAM（6 bank）+ 无内部 Flash（外挂 QSPI XIP）+ 30 个用户 GPIO + 8 个 PIO 状态机。**
+
+买它之前记住五个数字和三条边界：
+
+1. 用户 GPIO **30** 个，Pico 板引出 **26** 个，GP23/24/25/29 板内占用
+2. SRAM **264 KB**，6 个 bank（4 × 64 KB + 2 × 4 KB）
+3. ADC **12 位 500 ksps**，通道 0～3 = GP26～GP29，通道 4 = 温度传感器
+4. PIO **2 块 × 4 状态机 = 8 个 SM**
+5. 主频 **133 MHz**，无 FPU，IO 固定 3.3 V
+
+三条边界：**没有内部 Flash**（按外挂 Flash 设计）、**没有 FPU**（浮点定点化）、**外设不够用靠 PIO 补**（要学 PIO 汇编）。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 双核 M0+、最高 133 MHz（1.15 V 下 200 MHz）、264 KB SRAM、30 用户 GPIO、4 路 ADC、USB 1.1、2 UART / 2 SPI / 2 I2C / 16 PWM、2 PIO 共 8 状态机、QFN-56 封装 | **RP2040 Datasheet RP-008371-DS-1**，1.2 节 Summary、1.4.1 节 Figure 3、2.19.1 节 GPIO、4.1～4.9 节外设 |
+| 16 KB ROM 内容：启动例程、Flash 启动流程、Flash 编程例程、USB MSC UF2 下载器、快速浮点软件库；Bootrom 启动顺序与 RPI-RP2 盘 | **RP2040 Datasheet RP-008371-DS-1**，2.6.1 节 ROM、2.8 节 Bootrom、2.8.4 节 USB Mass Storage Interface |
+| 264 KB SRAM 分 6 bank：4 × 64 KB + 2 × 4 KB，交错映射与直连镜像；Cache 16 KB、USB DPRAM 4 KB 可回收 | **RP2040 Datasheet RP-008371-DS-1**，2.6.2 节 SRAM、2.6 节 Memory |
+| 无片上 Flash，专用 QSPI XIP 总线，最大支持 16 MB 外挂 Flash；地址地图 ROM 0x00000000 / XIP 0x10000000 / SRAM 0x20000000 | **RP2040 Datasheet RP-008371-DS-1**，2.6.3 节 Flash、2.2 节 Address Map |
+| ADC 通道 0～3 对应 GP26～GP29，通道 4 为内部温度传感器；12 位 500 ksps | **RP2040 Datasheet RP-008371-DS-1**，4.9 节 ADC and Temperature Sensor；**Pico SDK 2.3.1** `hardware_adc/include/hardware/adc.h` 注释 |
+| IOVDD 1.8～3.3 V；输入电压不得超过 IOVDD；驱动强度 2 / 4 / 8 / 12 mA；各电压域供电范围 | **RP2040 Datasheet RP-008371-DS-1**，2.9 节 Power Supplies、2.19.4 节 Pads、5.5.3 节 Pin Specifications |
+| 12 MHz 外部晶振；USB 下载器要求 12 MHz 晶振或 12 MHz 时钟输入 | **RP2040 Datasheet RP-008371-DS-1**，2.16 节 Crystal Oscillator、1.4.2 节 Pin Descriptions |
+| Pico 板 2 MB Flash（W25Q16JV）、引出 26 GPIO、GP29 测 VSYS/3、GP25 接 LED、GP24 VBUS 检测、GP23 SMPS 省电、VSYS 1.8～5.5 V、BOOTSEL 模式流程、SWD 3 针 | **Raspberry Pi Pico Datasheet RP-008307-DS-2**，About 一节、2.1 节 Pinout、3.1.2 节 BOOTSEL mode、4.4 节 Powerchain |
+| Pico W 的 CYW43439：WiFi 4 802.11n 2.4 GHz、蓝牙 5.2，SPI 连接；WL_GPIO0 接 LED、WL_GPIO1 接 SMPS、WL_GPIO2 接 VBUS；CLK 与 VSYS 监控复用 | **Pico W Datasheet RP-008312-DS-1**，第 3 章板级设计中的无线接口与引脚复用小节（具体小节号以该版手册目录为准） |
+| Pico 2 / RP2350：双核 M33 或 Hazard3 RISC-V @150 MHz、520 KB SRAM、4 MB Flash、3 PIO 共 12 状态机，软硬件兼容 Pico 1 | **Pico 2 Datasheet RP-008299-DS-2**，About 一节；**RP2350 Product Brief RP-008374** |
+| PIO 状态机结构、32 条指令共享、WS2812 时序示例 | **RP2040 Datasheet RP-008371-DS-1**，第 3 章 PIO，3.6.2 节 WS2812 LEDs |
+| SDK 函数与宏名（`stdio_init_all`、`gpio_init`、`pio_claim_free_sm_and_add_program_for_gpio_range`、`multicore_launch_core1`、`adc_gpio_init` 等） | **Pico SDK 2.3.1** 头文件与官方 pico-examples 仓库 `pio/ws2812` |
+| MicroPython API（`machine.Pin`、`Pin.OUT`、`toggle`、`time.sleep_ms`）与板型固件 | **MicroPython v1.29.0** 官方 RPI_PICO 固件与文档 |
+| Run / Sleep / Dormant 具体电流 µA 值、封装热阻、ESD 等级、ADC 精度（INL / DNL） | **RP2040 Datasheet RP-008371-DS-1**，2.11 节 Power Control、第 5 章 Pin Specifications，**本页不列估算值，以数据手册为准** |
+| 价格区间（官方 Pico 25～35 元、第三方板 10～25 元） | 站内口径，非官方报价，仅作量级参考 |

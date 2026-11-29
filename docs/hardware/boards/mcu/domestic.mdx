@@ -1,0 +1,700 @@
+---
+title: GD32 / CH32 / AT32（国产 MCU 三家）
+description: 三家国产 32 位 MCU 合页：GD32F103 引脚对齐 STM32F103 但主频 108MHz、CH32V003 是 16KB Flash 2KB SRAM 的几毛钱 RISC-V、AT32F403A 跑到 240MHz 带 FPU；含三家对照大表、与 F103 替代表、工具链、三段点灯代码和十二条真机坑
+sidebar_position: 4
+---
+
+# GD32 / CH32 / AT32（国产 MCU 三家）
+
+**如果你现在只想知道选谁：做 STM32 项目的平替、不想换生态，选 GD32；做超便宜的小节点、能接受 RISC-V 工具链，选 CH32V003；要主频、浮点和大内存，又不想上 F4/H7，选 AT32。**
+
+这一页把国内最常见的三家 32 位单片机放在一起讲：兆易创新的 **GD32**、沁恒（WCH）的 **CH32**、雅特力（Artery）的 **AT32**。它们和站内的 [STM32F103](../stm/f103) 是直接对标关系，所以本页每一处对比都拿 F103 当基准。
+
+**如果你已经在用，这一页先帮你避开三类翻车：**
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| GD32 引脚和 STM32F103 对得上，**但代码不能直接烧**，Flash 算法、等待周期、外设时序都有差异 | 把 STM32 的 hex 烧进去，要么不跑，要么模拟时序全乱 |
+| CH32V003 是 **RISC-V**，不是 ARM，工具链、调试接口、指令集都换了一套 | 拿 STM32 的工程和 ST-Link 思路过来，编译和烧录都过不去 |
+| AT32 主频和内存都比 F103 高一档，但**库函数名字全不一样** | 照抄 STM32 HAL 代码，编译期就找不到函数 |
+| 三家都有"白片""打磨片""兼容丝印"混在散新料里 | 买到翻新片，常温能跑、高温就崩，Flash 擦几次就坏 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+:::tip[本页数字的可信度说明]
+本页的内核、主频、Flash、SRAM、GPIO 数、ADC 位数与通道数、封装、供电范围，逐个核对了三家官方数据手册与选型表：兆易 **GD32F103xx Datasheet Rev3.3** 与官网选型表、沁恒 **CH32V003DS0 Rev1.8** 与 **CH32V003RM V1.9**、沁恒官网 CH32V307 产品页与 CH32V30x Datasheet V3.4、雅特力 **DS_AT32F403A V2.04** 与 **RM_AT32F403A_407 V2.06**、**DS_AT32F435_437 V2.20**。出处写在文末「外部资料来源」表，精确到手册版本与章节。
+
+凡没法核实到确定值的电流、采样率离散性等，本页一律写 **"以数据手册为准"**，不凑整、不照抄二手博客。价格是站内口径，非官方报价，只作量级参考。
+:::
+
+## 一、它是什么
+
+### 为什么会有"国产替代"
+
+STM32F103 这一类芯片在 2020 年前后经历过缺货和涨价，国内厂商趁机做出了一批**引脚、外设、开发习惯尽量对齐 STM32** 的替代品。到今天，这条线已经分成三种走法：
+
+| 路线 | 代表 | 内核来源 | 思路 |
+| --- | --- | --- | --- |
+| **ARM 授权 + 引脚兼容** | GD32F103、AT32F403A | 买 ARM Cortex-M 授权 | 电路板改动最小，工程从 STM32 迁过来成本最低 |
+| **自研 RISC-V 内核** | CH32V003、CH32V307 | 沁恒自研青稞（QingKe）内核，RISC-V 指令集 | 不交 ARM 授权费，把成本压到极低，生态另起一套 |
+| **ARM 授权 + 性能拉高** | AT32F435 | ARM Cortex-M4F | 主频、内存、外设直接对标 STM32F4 甚至更高一档 |
+
+这里先解释三个后面会反复出现的词：
+
+- **内核（Core）**：芯片里那颗算数大脑。ARM 的 Cortex-M3 / M4 是 ARM 公司设计的；青稞 V2A / V4F 是沁恒自己按 RISC-V 指令集设计的。
+- **RISC-V**：一条开放的指令集架构，不需要向 ARM 交授权费。指令集开放不等于芯片随便用，沁恒的青稞内核是自己实现的。
+- **FPU**（浮点运算单元）：专门算小数的硬件。Cortex-M3 和 RV32EC 这类小内核没有 FPU，小数靠软件模拟，慢；Cortex-M4F 和 V4F 带单精度 FPU。
+
+### 三家各自的定位
+
+#### GD32：兆易创新，ARM 路线，引脚对齐 STM32F103
+
+GD32 是兆易创新（GigaDevice）的 MCU 产品线。**GD32F103 在引脚排布和外设划分上对标 STM32F103**，LQFP48 / LQFP64 / LQFP100 / LQFP144 这些封装和 F103 一一对应，老 PCB 改料时改动最小。它的主频做到 **108 MHz**，比 F103 的 72 MHz 高一档；F303 系列换成 Cortex-M4，主频 120 MHz。
+
+要注意：**引脚兼容不等于代码兼容**。GD32 的外设寄存器大部分沿用了 F103 的布局，但时钟使能顺序、Flash 取指等待、ADC 采样时序、个别寄存器位都有差异，第五节和第十一节会展开。
+
+#### CH32：沁恒自研 RISC-V，把成本压到几毛钱
+
+CH32 是南京沁恒微电子（WCH）的产品线，分两条：
+
+- **CH32V 系列**：青稞 RISC-V 内核。入门款 **CH32V003** 是一颗只有 16 KB Flash、2 KB SRAM 的小片子，SOP8 封装就能做，批量价在一元上下，是"几毛钱 RISC-V"这个说法的来源；高端款 **CH32V307** 带 USB 高速接口和以太网，定位和 V003 差了好几个档次。
+- **CH32F 系列**：ARM Cortex-M 内核，同样对标 STM32F103 外设划分，本页不展开。
+
+沁恒的调试是**单线串行调试接口（SDI）**，和 STM32 的两线 SWD 不是一回事；烧录调试要用沁恒自己的 WCH-Link 系列。
+
+#### AT32：雅特力，ARM 路线，主频和外设更猛
+
+AT32 是雅特力（Artery）的产品线。**AT32F403A 用 Cortex-M4F 内核，主频 240 MHz**，自带 FPU 和 DSP 指令，SRAM 最高 224 KB，带以太网、两路 CAN、XMC 外部存储器控制器；**AT32F435** 进一步做到 288 MHz，SRAM 默认 384 KB、最大可配 512 KB，支持外挂 SDRAM、两路 QSPI、摄像头接口。
+
+AT32 的库是自家的标准外设库（BSP），函数命名和 STM32 HAL 不同，但工程模板同时给了 Keil、IAR、AT32 IDE、eclipse GCC 几种。
+
+### 和站内其他页面的关系
+
+| 你已经了解的 | 在本页的位置 |
+| --- | --- |
+| [STM32F103](../stm/f103) | GD32F103 / AT32F403A 的直接对标基准，所有"能不能替"都对着它说 |
+| [STM32F4](../stm/f4) | AT32F435 的性能参照对象 |
+| [ESP32 经典](../esp/esp32-classic) | 带无线的另一条路线；本页三家都不带原生 WiFi / 蓝牙 |
+| [RP2040](./rp2040) | 另一颗低成本双核 Cortex-M0+，对照看 RISC-V 路线的取舍 |
+| [STC8051](./stc8051)、[ATmega328P](./atmega328p) | 8 位机参照；本页三家都是 32 位 |
+
+## 二、规格与资源
+
+下表是本页的核心对照。每个家族挑两个代表型号：GD32F103C8T6 与 GD32F303、CH32V003 与 CH32V307、AT32F403A（以 LQFP100 的 RGT7 级配置为例）与 AT32F435。数字出处见文末来源表。
+
+### 三家族代表型号对照大表
+
+| 项目 | GD32（兆易创新） | CH32（沁恒） | AT32（雅特力） |
+| --- | --- | --- | --- |
+| 代表型号 | GD32F103C8T6；GD32F303 | CH32V003；CH32V307 | AT32F403A；AT32F435 |
+| 内核 | Cortex-M3（F103）；Cortex-M4（F303） | 青稞 V2A，RV32EC（V003）；青稞 V4F，IMAFC 含单精度 FPU（V307） | Cortex-M4F，带单精度 FPU 与 DSP 指令 |
+| 最高主频 | 108 MHz（F103）；120 MHz（F303） | 48 MHz（V003）；144 MHz（V307） | 240 MHz（F403A）；288 MHz（F435） |
+| 片内 Flash | 64 KB（C8T6）；F303 最高 3072 KB | 16 KB CodeFlash + 1920 B 出厂 BootLoader（V003）；480 KB CodeFlash，其中 256 KB 零等待（V307） | 256～1024 KB（F403A）；256～4032 KB（F435） |
+| 片内 SRAM | 20 KB（C8T6）；F303 最高 96 KB | 2 KB（V003）；64 KB（V307） | 最高 224 KB（F403A）；默认 384 KB，最大可配 512 KB（F435） |
+| GPIO 数 | 最多 37（LQFP48，C8T6） | 最多 18（V003）；80（V307） | 最多 80（LQFP100，F403A）；具体以所选封装数据手册为准 |
+| ADC | 2 个 12 位，10 个外部通道（C8T6） | 1 个 10 位，8 个外部通道 + 2 个内部信号源（V003）；2 个 12 位 16 通道（V307） | 3 个 12 位，最多 16 个输入通道，0.5 µs 转换时间（F403A） |
+| DAC | 部分型号有 2 个 12 位 DAC；C8T6 不带 | 无（V003）；2 个 12 位 DAC（V307） | 2 个 12 位 DAC（F403A） |
+| 定时器 | 3 个通用 16 位 + 1 个高级 16 位（C8T6）；全系列最多 10 通用 + 2 高级 + 2 基本 | 1 个高级 16 位 + 1 个通用 16 位（V003）；10 组定时器（V307） | 17 个定时器（F403A）；18 个（F435） |
+| 通信接口 | 3 USART、2 I2C、2 SPI、1 CAN 2.0B、USB 2.0 FS（C8T6） | 1 USART、1 I2C、1 SPI（V003）；3 USART + 5 UART、2 I2C、3 SPI、2 I2S、2 CAN、SDIO（V307） | 最多 8 USART/UART、4 SPI/I2S、2 CAN、USB FS、10/100M 以太网 MAC（F403A）；23 个通信接口、双 OTGFS（F435） |
+| 高级外设 | EXMC 外部存储器控制器、SDIO（大封装型号） | DMA 1 通道、运放比较器（V003）；USB 2.0 高速 480 Mbps 内置 PHY、千兆以太网 MAC 内置 10M PHY、FSMC、DVP 摄像头接口（V307） | XMC 支持 SDRAM / NOR / NAND / PSRAM、两路 QSPI、并口 LCD 8080/6800 模式、DVP（F435） |
+| 封装 | QFN36、LQFP48 / 64 / 100 / 144 | TSSOP20、QFN20、SOP16、SOP8（V003）；V307 封装以数据手册为准 | LQFP100 / 64 / 48、QFN48（F403A） |
+| 供电电压 | 2.6 ～ 3.6 V | 2.7 ～ 5.5 V 宽电压（V003，3.3 V 或 5 V 供电）；2.5 / 3.3 V（V307） | 2.6 ～ 3.6 V，IO 可承受 5 V 电平 |
+| 工作温度 | −40 ～ +85 °C | −40 ～ +85 °C | −40 ～ +105 °C（F403A） |
+| 参考价位（站内口径，非官方） | C8T6 芯片 3～6 元，核心板 10～18 元 | V003 芯片 1 元上下，最小系统板 3～10 元；V307 芯片 15～30 元 | F403A 芯片 10～20 元，AT-START 板 40～80 元 |
+
+### 几个必须说清的细节
+
+**CH32V003 的 Flash 为什么写成 16 KB？** 数据手册把存储分成三块：16 KB 用户 CodeFlash、1920 B 出厂固化的 BootLoader、64 B 用户自定义存储。你能写的程序空间是 16 KB，BootLoader 那块不能当普通 Flash 用。
+
+**CH32V307 的 480 KB 不是全部零等待。** 其中 256 KB 是零等待应用区，其余是非零等待数据区；分配和等待策略以 CH32V30x 数据手册为准。
+
+**AT32F403A 的 SRAM 为什么写 96+128？** 手册里是两块 SRAM 拼成最高 224 KB：主 SRAM 96 KB，外加一块 128 KB 的附加 SRAM；小容量型号不一定带第二块，选型号时看具体订货号。
+
+**GD32F303 的 FPU。** Cortex-M4 内核带 DSP 指令集，但是否带硬件浮点要看具体型号——F303 部分型号是 M4 不带 FPU、部分是 M4F，选型时以官网选型表的内核列为准，别看见 M4 就默认有 FPU。
+
+### 和 STM32F103 的纸面差距
+
+| 对比项 | STM32F103C8T6（基准） | 本页三家的代表水平 |
+| --- | --- | --- |
+| 内核 | Cortex-M3，无 FPU | GD32F103 同为 M3；AT32F403A 是 M4F；CH32V003 是 RV32EC 小内核 |
+| 主频 | 72 MHz | GD32F103 108 MHz；AT32F403A 240 MHz；CH32V003 48 MHz |
+| Flash / SRAM | 64 KB / 20 KB | GD32F103 同为 64 KB / 20 KB；AT32F403A 256 KB 起 / 最高 224 KB；CH32V003 16 KB / 2 KB |
+| 以太网 | 无 | CH32V307、AT32F403A / F435 带 ETH MAC |
+| 高速 USB | 仅 FS 设备 | CH32V307 带 HS 480 Mbps PHY |
+
+## 三、和兄弟型号怎么选
+
+### 什么时候选谁
+
+| 你的场景 | 推荐 | 理由 |
+| --- | --- | --- |
+| 老 F103 项目换料，PCB 不想大改 | **GD32F103** | 引脚排布和外设划分对齐 F103，ARM 内核，老工程迁移成本最低 |
+| 学生入门、板子便宜、想把单片机基础走一遍 | **GD32F103 核心板** 或 **CH32V003 小黑板** | GD32 生态接近 STM32 教程最多；V003 极便宜但资源极小，适合练寄存器 |
+| 料钱敏感的小节点：指示灯、按键、简单传感器、单总线器件 | **CH32V003** | 一元上下，16 KB Flash / 2 KB SRAM 够跑控制逻辑；别指望它跑协议栈或大显示 |
+| 需要浮点运算、电机控制、数字电源、图形界面 | **AT32F403A / F435** | M4F 带 FPU，主频 240 / 288 MHz，SRAM 大，定时器和 ADC 数量足 |
+| 要做 USB 高速设备或以太网设备 | **CH32V307** 或 **AT32F435** | V307 带 HS PHY 和 ETH MAC；F435 带双 OTGFS、ETH、DVP |
+| 想玩 RISC-V 指令集、看开源生态 | **CH32V 系列** | 自研青稞内核，MounRiver Studio 免费，社区有 ch32fun、CH32duino 等第三方生态 |
+| 电池供电、要极低待机电流 | 本页三家都不是首选 | 低功耗要另看 STM32L4、nRF52 这类低功耗路线；本页不展开 |
+
+### 与 STM32F103 的替代表
+
+| 维度 | 能不能直接替 | 要注意什么 |
+| --- | --- | --- |
+| **PCB 引脚排布**（GD32F103 对 F103） | 大体能替 | 引脚号和复用功能大部分对齐，但个别脚的复用、5 V 容忍标记、电源脚定义要对照两份数据手册的引脚定义表逐脚核 |
+| **直接烧 STM32 的 hex** | **不能替** | 芯片 ID、Flash 编程算法、中断向量表起始布局不同；hex 是针对具体链接脚本和 Flash 算法生成的，跨芯片必须重新编译 |
+| **寄存器级代码**（GD32 对 F103） | 大部分能改后跑 | GPIO / 定时器 / 串口寄存器布局接近，但时钟使能顺序、复位位、个别控制位有差异；照抄前先核对参考手册 |
+| **STM32 HAL 库代码** | **不能直接用** | HAL 是 ST 自己的抽象层，GD32 / AT32 用自家标准外设库，CH32 用沁恒 SPL 风格库；函数名、结构体、句柄全不同 |
+| **模拟时序**（软件 I2C / SPI / 单总线） | 不能无脑替 | 主频不同 + Flash 取等待策略不同，软件循环延时的实际时长会变；必须改成定时器定时或重新标定循环次数 |
+| **ADC 采样结果** | 不能照搬参数 | 采样保持时间、内部基准电压、温度系数两家不完全相同；换到国产片要重新调采样周期并校准 |
+| **AT32F403A 对 F103 的性能替** | 能替但要重新设计 | 内核升到 M4F、主频 240 MHz、APB1/APB2 都到 120 MHz；启动时间、Standby 唤醒时间和 F103 差很多，时序敏感电路要复核 |
+| **CH32V003 对 F103** | **不能替** | 内核是 RISC-V、资源小一个数量级、封装和引脚完全不同；只能算"同档位 32 位小 MCU"，不是引脚兼容关系 |
+
+### 同家族内部怎么挑
+
+| 家族 | 低端档 | 高端档 | 跨档差异 |
+| --- | --- | --- | --- |
+| GD32 | F103（M3，108 MHz） | F303（M4，120 MHz） | F303 带 DSP 指令、外设更多；是否有 FPU 看具体型号 |
+| CH32 | V003（V2A，48 MHz，16 KB） | V307（V4F，144 MHz，480 KB，HS USB + ETH） | 两者不是一个量级，V307 对标互联型，V003 对标入门小节点 |
+| AT32 | F403A（M4F，240 MHz，最高 224 KB SRAM） | F435（M4F，288 MHz，最高 512 KB SRAM，SDRAM / DVP） | F435 内存和外部接口强一档，适合屏、摄像头、大缓冲数据 |
+
+## 四、典型开发板与购买
+
+### 三家常见板子
+
+| 板卡 / 套件 | 家族 | 特点 | 适合谁 | 注意 |
+| --- | --- | --- | --- | --- |
+| GD32F103C8T6 国产核心板 | GD32 | 与蓝板尺寸接近，引出主要 GPIO，板载 LED 与复位键 | 从 STM32 转过来练手 | 核心板上的 LED 接哪个脚各家不一致，先量丝印 |
+| GD32 官方 EVAL 评估板 | GD32 | 板载资源全，带 LCD 接口、按键、扩展座 | 评估外设、做演示 | 价格高于核心板，芯片型号和小核心板不同，别照抄引脚 |
+| CH32V003 小黑板 / 最小系统板 | CH32 | 几元到十几元，引出 TSSOP20 或 SOP8 可用脚，板载 LED | 超低成本节点、玩 RISC-V | 引出脚很少，上电前先对照封装引脚表 |
+| CH32V307 评估板 | CH32 | 带以太网口、USB 高速座、Flash、排针 | 做网络 / USB 实验 | 板子资源和 V003 完全不同，教程不通用 |
+| AT-START-F403A 官方评估板 | AT32 | 板载 AT-Link-EZ 调试器、按键 LED、Arduino Uno R3 扩展座 | 官方入门、量产参考 | 板载调试器不用另买仿真器；板载 LED 引脚以板卡 UM 为准 |
+| AT32F435 评估板 | AT32 | 带 SDRAM 焊盘 / 座、LCD 接口、ETH、USB | 高性能项目验证 | 价格高于 F403A 板 |
+| 裸芯片（散新 / 原装） | 三家 | 做产品打样 | 有焊接和烧录条件的人 | 散新料风险高，见第十一节 |
+
+### 买之前要确认什么
+
+| 要确认 | 为什么 | 怎么确认 |
+| --- | --- | --- |
+| 芯片丝印完整、激光刻字清晰 | 市场上有打磨片：把低档片磨成高档片丝印，Flash / SRAM 实际不够 | 看丝印边缘、对照官网订货号；到手用工具读 Flash size 和芯片 ID |
+| 板载晶振频率 | 时钟树配置要填对晶振频率，填错串口波特率全偏 | 看板子上银色晶振的丝印，或读例程里的 HSE 配置 |
+| 调试器型号匹配 | CH32V003 只支持 WCH-LinkE 及后续型号，老款 WCH-Link R1v1 不支持 | 对照沁恒 WCH-Link 使用说明里的支持型号表 |
+| 核心板引出脚清单 | 小封装片子很多脚没引到排针，按"封装脚数"做 IO 预算会缺脚 | 对照数据手册引脚表和板子排针丝印 |
+| 是否带板载转串口 | 有些小板的 USB 口只供电，没有 USB 转 TTL 芯片 | 问卖家，或自备 USB-TTL 模块（3.3 V 电平） |
+
+### 必备配件
+
+| 东西 | 说明 | 参考价（站内口径） |
+| --- | --- | --- |
+| GD32 / AT32 调试器 | 兼容 SWD 的 J-Link / DAPLink / 板载 AT-Link-EZ；Keil 侧需装对应 DFP / PACK | 15～40 元 |
+| WCH-LinkE | CH32 系列在线下载调试，支持 RISC-V 单线调试 | 10～20 元 |
+| USB-TTL 模块 | CH340 / CP2102，必须能选 3.3 V 电平 | 5～10 元 |
+| 万用表 | 量 3V3 电压、查短路、确认 LED 电平方向 | 已有 |
+
+## 五、引脚与电源
+
+### 兼容性陷阱：引脚排布兼容 ≠ 电气与时序兼容
+
+这是本页最该记住的一节。GD32F103 虽然引脚排布对齐 STM32F103，但下面这些层面**没有兼容保证**，照抄 F103 设计会翻车：
+
+| 差异层 | 具体表现 | 不能无脑替换的情况 |
+| --- | --- | --- |
+| **Flash 等待周期 / 取指策略** | GD32F10x 标称 Flash 零等待执行，F103 在 72 MHz 需要 2 个等待周期；同样的代码在 GD32 上跑得更快 | 用 for / while 循环做的精确延时、模拟 I2C / SPI / 单总线时序，时长整体偏短，必须重标定 |
+| **ADC 采样时间** | 两家 ADC 的采样保持周期、内部基准、温度系数定义不同 | 直接照抄 F103 的采样周期配置，读数偏差或跳变；要按自家手册重调 |
+| **时钟使能顺序** | GD32 要求**先开外设时钟、再配置外设寄存器**；ST 的库习惯可以先配置后开时钟 | 先写寄存器后开时钟，GD32 上配置可能不生效 |
+| **HSE 起振超时** | GD 与 ST 的外部晶振起振时间不同，标准库里的超时宏要放大 | 用外部晶振又不改超时宏，起振慢的批次可能卡在等待状态 |
+| **寄存器个别位** | USB、部分定时器、时钟树个别控制位、Flash 编程算法有差异 | 用到这些外设时不能直接搬寄存器代码 |
+| **上电 / 启动时序** | AT32F403A 从复位到 main 约 13 ms，F103 约 2.5 ms；Standby 唤醒 8 ms 对 50 µs | 上位机要求芯片上电立刻应答、或唤醒后马上采样的电路要复核 |
+| **5 V 容忍脚** | 哪些脚是 FT 容忍 5 V，各家引脚定义表标记不同 | 把 5 V 信号接到非 FT 脚，可能损坏输入缓冲 |
+
+### 各家族禁区引脚
+
+| 家族 | 引脚 | 为什么不能碰 | 碰了会怎样 |
+| --- | --- | --- | --- |
+| GD32F103 | PA13 / PA14 | 默认 SWDIO / SWCLK 调试口 | 配成普通 GPIO 后调试器连不上，只能靠复位瞬间抢连或串口 ISP 救回 |
+| GD32F103 | BOOT0 | 复位瞬间被采样，决定启动模式 | 上电时被拉高进 BootLoader，用户程序不跑 |
+| GD32F103 | PC13 / PC14 / PC15 | 备份域供电，驱动能力受限 | 大负载拖垮引脚，行为异常；具体灌电流以 GD32 数据手册为准 |
+| CH32V003 | PD1 | 单线调试接口 SDI（唯一调试线） | 被当普通 IO 占用后无法再下载调试，只能靠 BootLoader 恢复 |
+| CH32V003 | 未引出的封装脚 | SOP8 / SOP16 只引出少数 IO | 按 TSSOP20 的引脚表接线，接到不存在的脚上 |
+| CH32V307 | PA13 / PA14（SWD 模式下） | 调试口 | 同 GD32，占了就锁死调试通道 |
+| AT32F403A | PA13 / PA14 | SWD / JTAG 调试口 | 同上 |
+| AT32 | NRST | 复位脚 | 外接强下拉会让芯片一直复位 |
+
+### 电源与电平
+
+| 项目 | GD32F103 | CH32V003 | AT32F403A |
+| --- | --- | --- | --- |
+| 主供电 VDD | 2.6 ～ 3.6 V | 2.7 ～ 5.5 V 宽电压 | 2.6 ～ 3.6 V |
+| 逻辑电平基准 | 跟随 VDD | 跟随 VDD（3.3 V 或 5 V 供电时 IO 电平跟着变） | 跟随 VDD，IO 可承受 5 V 输入 |
+| 能不能直接接 5 V 电源 | 不能，超 3.6 V 可能永久损坏 | 可以用 5 V 供电，但 IO 电平是 5 V 域，对接 3.3 V 器件要查容忍标记 | 不能把 VDD 接 5 V；输入信号 5 V 容忍脚可直连，非容忍脚要分压 |
+| 去耦电容 | 每对 VDD / VSS 旁放 100 nF，VDDA 单独滤波 | 同左，小封装更要注意电源走线 | 同左 |
+
+:::tip[宽电压不等于随便接]
+CH32V003 支持 3.3 V 或 5 V 供电，但 **IO 高电平等于你的 VDD**。用 5 V 供电时，IO 输出 5 V，直接接到 3.3 V 的 OLED、传感器主控上会打坏对方；用 3.3 V 供电时，输入 5 V 信号也要先查该脚是不是容忍 5 V。供电选哪一档，先定电平再接线。
+:::
+
+## 六、最小系统与首次上电
+
+### 最小系统必须有的部件
+
+| 部件 | 作用 | 板子上常见问题 |
+| --- | --- | --- |
+| 3.3 V 电源与去耦电容 | 给内核和外设供电，滤除电源毛刺 | 劣质 LDO 输出不到 3.1 V，ADC 整体读数偏低、偶发死机 |
+| 复位电路 | 上电可靠复位，NRST 内部已有上拉，外部按需加 100 nF 到地 | 外接强下拉导致一直复位 |
+| 时钟源 | 外部晶振（HSE）或内部 RC | 内部 RC 频率不准，串口波特率有偏差；需要精确时序就用晶振 |
+| 调试接口 | GD32 / AT32 走 SWD 两线；CH32V003 走单线 SDI | 调试线被程序改成普通 IO，第二次连不上 |
+| 启动配置 | BOOT0 / 启动脚下拉，保证默认从用户 Flash 启动 | 启动脚悬空或被拉高，进 BootLoader 不跑用户程序 |
+| VDDA / VREF+ 滤波 | ADC 模拟参考电源 | 模拟电源脏，ADC 读数乱跳 |
+
+### 首次上电检查顺序
+
+| 步骤 | 现象 / 读数 | 不对说明什么 |
+| --- | --- | --- |
+| 1. 只接电源，不接调试器 | 电源指示灯亮 | LDO 工作了 |
+| 2. 万用表量 3V3 对地 | 3.25 ～ 3.35 V（3.3 V 系统） | 低于 3.1 V 查 LDO、短路、负载过重 |
+| 3. 接调试器连接 | 能读出芯片型号 / ID | 调试链路通；读不到查线序、共地、调试脚被占 |
+| 4. 读 Flash size | 与订货号一致 | 容量对不上可能是打磨片或兼容片 |
+| 5. 烧入点灯程序 | 板载 LED 按周期亮灭 | 程序在跑；灯不亮查电平方向和引脚 |
+| 6. 接 USB-TTL 打开串口 | 能看到打印内容 | 串口链路通；乱码先查主频和波特率 |
+
+### 供电方式选择
+
+| 场景 | 正确做法 |
+| --- | --- |
+| 调试器给板子供电 | 只接调试器的 3.3 V，不再接板子 USB 或外部电源，避免双供电 |
+| 板子自己 USB 供电 | 调试器只接 GND + 调试信号线，不接 3.3 V |
+| 外部电源供电 | 同样只接信号线和共地；大电流外设（电机、舵机）独立供电，只共地 |
+
+## 七、开发环境搭建
+
+### 三家工具链对照
+
+| 项目 | GD32 | CH32 | AT32 |
+| --- | --- | --- | --- |
+| 官方 IDE | GD32 Embedded Builder；也可用 Keil MDK / IAR / ARM GCC | **MounRiver Studio（MRS）**，基于 Eclipse，内置 RISC-V 工具链 | **AT32 IDE**；也支持 Keil MDK、IAR、eclipse GCC |
+| 固件库 / SDK | GD32F10x Firmware Library **V2.7.0**（标准外设库 SPL 风格） | CH32V003 EVT 例程包（沁恒官网 CH32V003EVT.ZIP，GitHub `openwch/ch32v003` 的 EVT 目录） | AT32F403A_407_Firmware_Library **V2.x.x**（BSP），模板工程覆盖 Keil_v5 / Keil_v4 / IAR / eclipse_gcc / at32_ide |
+| Keil 支持 | 装 GD32F10x DFP **2.3.0** pack（Keil 5.27 及以上）；AddOn 2.1.0 支持 Keil4 / IAR | Keil 可通过沁恒 AddOn 支持 ARM 内核 CH32；RISC-V 型号主要走 MRS | 装 AT32 PACK 把型号加入 Keil / IAR |
+| 烧录调试工具 | J-Link / DAPLink / GD32 全编程器；SWD 接口 | **WCH-LinkE**（V003 必需）；WCH-LinkUtility **V3.2** 离线烧录 | 板载 AT-Link-EZ；也支持 SWD 调试器 |
+| 图形化配置 | GD32 Embedded Builder 可图形配置生成代码 | MRS 以工程模板为主，没有对标 CubeMX 的成熟图形配置器 | AT32 Workbench 图形化配置，可生成 Keil / IAR / AT32 IDE 工程 |
+| 第三方生态 | 接近 STM32 的 SPL 习惯，移植资料多 | 社区有 ch32fun 精简库、CH32duino Arduino Core | 库结构接近 ARM 标准外设库，模板齐全 |
+
+### 安装要点
+
+**GD32（Keil 路线）：**
+
+1. 装 Keil MDK 5.27 或以上；
+2. 从兆易官网下载 GD32F10x DFP 2.3.0 pack 并安装，器件列表里才能选到 GD32F103；
+3. 解压 GD32F10x Firmware Library V2.7.0，例程在 `Examples` 目录，库源码在 `Firmware` 目录；
+4. 用 ARM GCC 也可以，但要自己准备启动文件和链接脚本，资料比 Keil 路线少。
+
+**CH32（MounRiver Studio 路线）：**
+
+1. 从 mounriver.com 下载 MounRiver Studio（本页核对到的版本为 **V1.92**），安装时内置 RISC-V 交叉工具链；
+2. 从沁恒官网下载 CH32V003EVT.ZIP，或克隆 GitHub `openwch/ch32v003`，EVT 目录里是官方例程和库；
+3. 接 WCH-LinkE，在 MRS 里选芯片型号 CH32V003，单线调试；
+4. 想脱离 MRS 用命令行，社区 ch32fun 提供了 GCC 工程结构，但那是第三方库，函数名和官方 EVT 不一样。
+
+**AT32（AT32 IDE / Keil 路线）：**
+
+1. 从雅特力官网下载 AT32 IDE 并安装；在资源管理器里升级对应系列的 BSP 包和 OpenOCD；
+2. 或在 Keil 里装 AT32 PACK；
+3. 解压 BSP（`AT32F403A_407_Firmware_Library_V2.x.x`），模板工程在 `project/at_start_f4xx/templates`，按 IDE 选对应文件夹；
+4. AT-START 板载 AT-Link-EZ，第一次用确认固件版本可在线升级。
+
+### 库风格差异（写代码前先看）
+
+| 习惯 | STM32 HAL（对照） | GD32 SPL | CH32 EVT 库 | AT32 BSP |
+| --- | --- | --- | --- | --- |
+| 时钟使能 | `__HAL_RCC_GPIOA_CLK_ENABLE()` | `rcu_periph_clock_enable(RCU_GPIOA)` | `RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE)` | `crm_periph_clock_enable(CRM_GPIOA_PERIPH_CLOCK)` |
+| GPIO 初始化 | `HAL_GPIO_Init()` + 句柄 | `gpio_init(GPIOx, 模式, 速度, 引脚位)` | `GPIO_InitTypeDef` + `GPIO_Init()` | `gpio_init_type` 结构体 + `gpio_init()` |
+| 置位 / 复位 | `HAL_GPIO_WritePin()` | `gpio_bit_set()` / `gpio_bit_reset()` | `GPIO_SetBits()` / `GPIO_ResetBits()` | `gpio_bits_set()` / `gpio_bits_reset()` |
+| 句柄概念 | 每外设一个 `handle` 结构体 | 无句柄，直接操作寄存器库函数 | 无句柄 | 无句柄 |
+
+## 八、完整可跑代码
+
+三段代码分别对应三家，都是 GPIO 点灯。每段都给了 SDK / 库版本和预期输出。**引脚号按示例写，实际板子上的 LED 脚以核心板丝印或板卡手册为准。**
+
+### 代码一：GD32F103C8T6 点灯（GD32F10x 固件库 V2.7.0）
+
+| 项 | 值 |
+| --- | --- |
+| SDK | GD32F10x Firmware Library **V2.7.0** |
+| 目标芯片 | GD32F103C8T6，LQFP48 |
+| 建工程方式 | Keil 装 DFP 2.3.0 后选 GD32F103C8；或 GD32 Embedded Builder 生成模板 |
+| 示例引脚 | PB5 推挽输出（接 LED 串限流电阻） |
+| 预期输出 | LED 每 500 ms 亮灭交替 |
+
+```c
+#include "gd32f10x.h"
+
+#define LED_PORT    GPIOB
+#define LED_PIN     GPIO_PIN_5
+
+/* 简易忙等延时：只用于点灯演示。精确时序请改用定时器，
+   不要用循环延时做 I2C / SPI / 单总线协议 */
+static void delay_ms(volatile uint32_t ms)
+{
+    volatile uint32_t i;
+    while (ms--) {
+        for (i = 0; i < 800000; i++) {
+            __NOP();
+        }
+    }
+}
+
+static void led_gpio_init(void)
+{
+    /* GD32 要求先开时钟，再配置外设 */
+    rcu_periph_clock_enable(RCU_GPIOB);
+    gpio_init(LED_PORT, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, LED_PIN);
+    gpio_bit_reset(LED_PORT, LED_PIN);
+}
+
+int main(void)
+{
+    led_gpio_init();
+
+    while (1) {
+        gpio_bit_set(LED_PORT, LED_PIN);
+        delay_ms(500);
+        gpio_bit_reset(LED_PORT, LED_PIN);
+        delay_ms(500);
+    }
+}
+```
+
+**和 STM32 同名函数的差异提示：**
+
+| STM32 HAL 写法 | GD32 对应写法 | 注意 |
+| --- | --- | --- |
+| `__HAL_RCC_GPIOB_CLK_ENABLE()` | `rcu_periph_clock_enable(RCU_GPIOB)` | 时钟宏前缀是 `RCU_`，不是 `__HAL_RCC_` |
+| `HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, GPIO_PIN_SET)` | `gpio_bit_set(GPIOB, GPIO_PIN_5)` | 没有句柄；电平宏直接用置位 / 复位函数 |
+| `GPIO_InitTypeDef` 填 `Mode / Pull / Speed / Pin` | `gpio_init()` 参数顺序是 端口 / 模式 / 速度 / 引脚 | 模式名是 `GPIO_MODE_OUT_PP` 这类 SPL 风格，不是 HAL 的 `GPIO_MODE_OUTPUT_PP` |
+
+### 代码二：CH32V003 点灯（沁恒 EVT SDK，openwch/ch32v003 仓库 EVT 目录）
+
+| 项 | 值 |
+| --- | --- |
+| SDK | CH32V003 EVT 例程包（官网 CH32V003EVT.ZIP；GitHub `openwch/ch32v003`，EVT/EXAM/GPIO 目录） |
+| 工具链 | MounRiver Studio **V1.92** 内置 RISC-V GCC |
+| 目标芯片 | CH32V003，以 TSSOP20 为例 |
+| 示例引脚 | PD0 推挽输出（SOP8 封装上该脚是否引出以数据手册引脚表为准） |
+| 预期输出 | LED 每 500 ms 亮灭交替 |
+
+```c
+#include "debug.h"
+
+int main(void)
+{
+    GPIO_InitTypeDef GPIO_InitStructure = {0};
+
+    SystemCoreClockUpdate();
+    Delay_Init();
+
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOD, ENABLE);
+
+    GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+    GPIO_Init(GPIOD, &GPIO_InitStructure);
+
+    while (1) {
+        GPIO_SetBits(GPIOD, GPIO_Pin_0);
+        Delay_Ms(500);
+        GPIO_ResetBits(GPIOD, GPIO_Pin_0);
+        Delay_Ms(500);
+    }
+}
+```
+
+**和 STM32 同名函数的差异提示：**
+
+| 对比点 | 说明 |
+| --- | --- |
+| 内核不同 | 这是 RISC-V RV32EC，不能用 ARM 的启动文件、寄存器定义和调试器；工程必须在 MRS 或 RISC-V GCC 工具链下编译 |
+| 函数名像 STM32 标准库 | `RCC_APB2PeriphClockCmd`、`GPIO_InitTypeDef` 名字沿用了 F1 标准库风格，但寄存器地址、位定义是沁恒自己的，别拿 ST 的寄存器头文件来对 |
+| 延时函数 | `Delay_Ms()` 来自 EVT 公共例程（`debug.h` / 例程延时文件）；库本身只提供外设驱动 |
+| 资源红线 | 2 KB SRAM，别在这个工程里加大数组、别开浮点 printf；16 KB Flash 装不下协议栈 |
+
+### 代码三：AT32F403A 点灯（AT32 BSP V2.x.x）
+
+| 项 | 值 |
+| --- | --- |
+| SDK | AT32F403A_407_Firmware_Library **V2.x.x**（BSP 模板工程） |
+| 目标芯片 | AT32F403A |
+| 建工程方式 | AT32 IDE 导入 BSP 模板，或 Keil 装 AT32 PACK 打开 `templates/Keil_v5` |
+| 示例引脚 | PB5 推挽输出；AT-START 板载 LED 引脚以板卡 UM 为准 |
+| 预期输出 | LED 每 500 ms 亮灭交替 |
+
+```c
+#include "at32f403a_407.h"
+
+#define LED_PORT    GPIOB
+#define LED_PIN     GPIO_PINS_5
+
+static void led_gpio_init(void)
+{
+    gpio_init_type gpio_init_struct;
+
+    crm_periph_clock_enable(CRM_GPIOB_PERIPH_CLOCK);
+
+    gpio_init_struct.gpio_pins = LED_PIN;
+    gpio_init_struct.gpio_mode = GPIO_MODE_OUTPUT;
+    gpio_init_struct.gpio_pull = GPIO_PULL_NONE;
+    gpio_init_struct.gpio_output_type = GPIO_OUTPUT_TYPE_PUSH_PULL;
+    gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_MODERATE;
+    gpio_init(LED_PORT, &gpio_init_struct);
+
+    gpio_bits_reset(LED_PORT, LED_PIN);
+}
+
+int main(void)
+{
+    system_clock_config();
+    led_gpio_init();
+
+    while (1) {
+        gpio_bits_set(LED_PORT, LED_PIN);
+        delay_ms(500);
+        gpio_bits_reset(LED_PORT, LED_PIN);
+        delay_ms(500);
+    }
+}
+```
+
+**和 STM32 同名函数的差异提示：**
+
+| STM32 HAL 写法 | AT32 BSP 写法 | 注意 |
+| --- | --- | --- |
+| `__HAL_RCC_GPIOB_CLK_ENABLE()` | `crm_periph_clock_enable(CRM_GPIOB_PERIPH_CLOCK)` | 时钟外设叫 CRM，宏前缀 `CRM_` |
+| `HAL_GPIO_Init()` | `gpio_init()` + `gpio_init_type` 结构体 | 结构体字段是 `gpio_pins / gpio_mode / gpio_pull / gpio_output_type / gpio_drive_strength`，和 HAL 字段名不同 |
+| `HAL_GPIO_WritePin()` | `gpio_bits_set()` / `gpio_bits_reset()` | 引脚宏是 `GPIO_PINS_5`（复数 PINS），不是 `GPIO_PIN_5` |
+| 时钟配置 | `system_clock_config()` 来自 BSP 模板的系统文件 | 主频、APB 分频在这个文件里改；F403A 的 APB1 / APB2 最高都到 120 MHz |
+
+### 三段代码共同的坑
+
+| 检查项 | 怎么确认 |
+| --- | --- |
+| LED 电平方向 | 量引脚对地电压：高电平亮还是低电平亮，决定先 Set 还是先 Reset |
+| 引脚是否被调试口占用 | 别选 PA13 / PA14；CH32V003 别选 PD1 |
+| 主频配置 | 串口乱码时先读系统时钟确认主频，再查晶振频率填得对不对 |
+| 延时基准 | 点灯用忙等无所谓；做协议一律换定时器中断或 SysTick |
+
+## 九、外设能力与常用模块搭配
+
+### 外设搭配表
+
+| 模块 | 接口 | 接 GD32 / AT32（ARM 路线） | 接 CH32V003（小资源 RISC-V） | 要注意什么 |
+| --- | --- | --- | --- | --- |
+| SSD1306 OLED | I2C | I2C 引脚 + 4.7 kΩ 上拉 | V003 只有 1 组 I2C，能带但 RAM 紧张 | 128×64 全屏缓冲就吃掉 1 KB，V003 要分块刷新 |
+| ST7735 / ST7789 彩屏 | SPI | SPI + DC / CS / RST | V003 资源勉强，不推荐彩色大屏 | 帧缓冲放不进 2 KB SRAM，必须逐段写 |
+| DHT11 / DHT22 | 单总线 | 任意 GPIO | 任意 GPIO | 时序用定时器测，别用软件循环 |
+| HC-SR04 超声波 | GPIO 输入 / 输出 | 任意 GPIO | 任意 GPIO | Echo 多为 5 V 电平，查接收脚容忍度或分压 |
+| 舵机 | PWM 定时器通道 | 通用 / 高级定时器通道 | V003 有 1 个高级 + 1 个通用定时器 | 舵机电源独立，只共地，见 [舵机控制](../../servo) |
+| 直流电机 | PWM + 方向 GPIO | 定时器 PWM + 两个 GPIO | 同上 | 必须走驱动板，不能直连 |
+| 旋转编码器 | 定时器编码器模式 | GD32 / AT32 定时器支持 | V003 定时器功能有限，可能要 GPIO 中断计数 | 看手册定时器章节是否带编码器接口 |
+| CAN 模块 | CAN | GD32F103、AT32F403A、CH32V307 带 CAN | V003 没有 CAN | 外挂收发器 TJA1050 一类 |
+| 以太网 | ETH MAC | AT32F403A / F435、CH32V307 | V003 没有 | 外挂 PHY（V307 内置 10M PHY，千兆 MAC 需外接千兆 PHY） |
+| W25Q 系列 Flash | SPI | SPI + 片选 | 可以但要自己写读取驱动 | 3.3 V 器件，直连 |
+| 温度 / 电位器模拟量 | ADC | 12 位 ADC | V003 是 10 位 ADC，8 个外部通道 | 采样周期和基准按各家手册调 |
+
+### 引脚预算提醒
+
+| 扣除项 | GD32F103（LQFP48） | CH32V003（TSSOP20） | AT32F403A（LQFP100） |
+| --- | --- | --- | --- |
+| 调试口 | PA13 / PA14 占 2 个 | PD1 占 1 个 | PA13 / PA14 占 2 个 |
+| 调试串口 | USART 收发占 2 个 | 1 个 USART 收发占 2 个 | 8 路 U(S)ART 富余 |
+| 晶振脚 | OSC_IN / OUT 占 2 个 | 可用内部 RC 省掉 | 视板子设计 |
+| 备份域 / 弱驱动脚 | PC13～15 慎用 | 无对应概念 | 以手册脚注为准 |
+
+小封装片子做设计前，先在纸上把每个外设的脚列出来，再对照数据手册确认这些脚在你选的封装上真的引出来了。站内 [移植速查](../../../reference/porting) 有跨芯片迁移的核对清单。
+
+## 十、电气特性与功耗
+
+### 电压与电平硬约束
+
+| 硬约束 | GD32F103 | CH32V003 | AT32F403A | 违反的后果 |
+| --- | --- | --- | --- | --- |
+| VDD 范围 | 2.6 ～ 3.6 V | 2.7 ～ 5.5 V | 2.6 ～ 3.6 V | 超压可能永久损坏 |
+| 非容忍脚输入上限 | 以 GD32 数据手册引脚表为准 | 以 V003 数据手册为准 | 非 FT 脚以 AT32 数据手册为准 | 5 V 直打非容忍脚，损坏输入缓冲 |
+| 时钟上限 | 108 MHz | 48 MHz | 240 MHz（F403A） | 超频不一定立刻崩，但时序和温度特性不可预测 |
+| ADC 时钟上限 | 以 GD32 手册 ADC 章节为准 | ADC 输入时钟最高 24 MHz | 以 AT32 手册 ADC 章节为准 | 超上限转换结果乱跳 |
+
+### 电流与功耗
+
+本页不抄未经核实的运行电流数字。各家数据手册里 Run / Sleep / Stop / Standby 电流都按测试条件（主频、外设开关、温度、代码在 Flash 还是 RAM 执行）给出，离散性很大。做电源预算时：
+
+| 状态 | 取数原则 |
+| --- | --- |
+| Run 模式满载 | 查对应数据手册的电气特性表最大值，留 50% 余量 |
+| 待机 / 停机模式 | 手册典型值只是芯片本身，板子上 LDO 静态电流、LED 回路、外设漏电都要另算 |
+| IO 单脚驱动 | 以数据手册绝对最大额定值为准，那是上限不是工作点；继电器、电机、高亮 LED 一律走驱动 |
+| 总电流预算 | 所有脚加起来不能超过手册给的 VDD / VSS 总电流上限 |
+
+### 热设计
+
+| 情况 | 处理建议 |
+| --- | --- |
+| 芯片温热（30 ～ 45 °C 手感） | 通常正常，先核对主频和外设开关 |
+| LDO 烫手 | 压差乘输出电流全是热；大电流改用 DC-DC |
+| 密闭外壳长期高温 | 降主频、加散热铜箔、或换封装更大的型号 |
+| 芯片异常发烫 | 查引脚短路、IO 灌了过大电流、电源接反 |
+
+## 十一、常见坑
+
+这张表里每一条都是真机上会浪费半天的问题。现象 / 原因 / 解决三列对照。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | STM32 的 hex 烧到 GD32 上不跑 | 芯片 ID、Flash 编程算法、向量表布局不同，hex 不能跨芯片用 | 用对应 GD32 工程重新编译，装 DFP 选对 Flash 算法 |
+| 2 | 软件 I2C / SPI / 单总线时序全乱 | GD32 取指零等待、主频又高，循环延时比 F103 短 | 改用定时器产生时序，或重新标定循环次数 |
+| 3 | 外设配置写了不生效 | GD32 要求先开 RCU 时钟再配寄存器，顺序反了 | 把 `rcu_periph_clock_enable` 放到 GPIO / 外设初始化之前 |
+| 4 | ADC 读数偏差大、跳变 | 采样保持时间、内部基准和 F103 不同，照抄参数 | 按 GD32 / AT32 / CH32 各自手册重调采样周期并校准 |
+| 5 | MRS / Keil 里认不到 CH32 / GD32 / AT32 芯片 | 没装对应 DFP / PACK，或 IDE 版本太老 | 装官网 DFP 2.3.0（GD32）、AT32 PACK；MRS 升级到支持该型号的版本 |
+| 6 | CH32V003 工程编译不过、链接爆 RAM / Flash | 2 KB SRAM、16 KB Flash，浮点 printf 和大数组放不下 | 去掉浮点格式，大数组改分块处理；资源不够就换 V303 / V307 |
+| 7 | 买到的片子常温能跑、高温崩，Flash 擦几次就坏 | 白片、打磨片、翻新片，实际容量或晶圆等级不够 | 换渠道；到手读芯片 ID 和 Flash size 核对订货号 |
+| 8 | 丝印型号和工具读出的 ID 对不上 | 散新料混有兼容片或改印片 | 以调试工具读出的 ID / Flash size 为准，别只信丝印 |
+| 9 | AT32 代码编译报一堆找不到函数 | AT32 BSP 函数名、结构体字段和 STM32 HAL 完全不同 | 按第七节库风格表改写；用 BSP 模板工程起步 |
+| 10 | CH32 用 ST-Link 烧不上 | V003 是 RISC-V 单线调试，老 WCH-Link R1v1 也不支持 | 用 WCH-LinkE + MRS / WCH-LinkUtility |
+| 11 | 上电后芯片半天不响应上位机 | AT32F403A 复位到 main 约 13 ms，Standby 唤醒 8 ms，比 F103 慢很多 | 上位机等待时间放宽；时序敏感电路查启动与唤醒流程 |
+| 12 | 用 5 V 给 CH32V003 供电后，对接的 3.3 V 器件被打坏 | IO 高电平跟随 VDD，5 V 供电时 IO 也是 5 V 域 | 3.3 V 系统就用 3.3 V 供电；必须 5 V 供电时加电平转换 |
+| 13 | 小封装板子上某个脚怎么配置都没反应 | 该脚在这个封装上根本没引出 | 对照封装引脚表，换一个引出的脚 |
+| 14 | 串口乱码 | 主频没配对、晶振频率填错，波特率整体偏移 | 先打印系统时钟确认主频，再核对 HSE 频率 |
+
+### 四个值得单独展开的坑
+
+:::tip[坑 1：引脚兼容是最大的错觉]
+GD32F103 的 PCB 可以贴着 F103 画，但**兼容只到引脚排布这一层**。Flash 等待策略、ADC 时序、时钟使能顺序、个别寄存器位、启动时间都有差异。把 F103 的原理图和工程直接搬过来，硬件能上电，软件却可能在延时、ADC、USB 这些地方出隐蔽问题。替换前后对照两份数据手册的引脚定义表和参考手册外设章节。
+:::
+
+:::tip[坑 2：CH32V003 是另一套生态，不是便宜的 STM32]
+从内核、指令集、调试接口到 IDE 全换了：RISC-V 工具链、单线 SDI 调试、MounRiver Studio。用 ST-Link、Keil 工程、ARM 启动文件的思路过来会处处碰壁。反过来，它的库函数名字模仿了 STM32 标准库，容易让人以为寄存器也兼容——实际地址和位定义是沁恒自己的。
+:::
+
+:::tip[坑 3：小资源片子的内存是算着用的]
+CH32V003 只有 2 KB SRAM。一段带浮点的 printf、一个几十字节的缓冲、几个局部大数组，就可能把栈和堆挤爆，表现为跑几秒莫名复位。写 V003 程序前先算内存：全局变量、栈、中断嵌套、库缓冲、数组各占多少，剩下的才是你的。
+:::
+
+:::tip[坑 4：散新料先验身份再上机]
+拿到芯片先做两件事：调试器连上读芯片 ID 和 Flash size；对照官网订货号核对容量和封装。常温能跑不等于料是好的，打磨片往往要到高温、多次擦写后才暴露。量产料走正规渠道，学习板上的兼容片可以用，但要知道它不是原厂 ST。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。做到哪条卡住，问题就在那条。
+
+### A. 硬件与连接
+
+- [ ] **电源电压量得到 3.25 ～ 3.35 V**（3.3 V 系统）
+  成功标志：万用表 3V3 对 GND 读数正常；低于 3.1 V 查 LDO 和短路
+- [ ] **调试器型号与芯片匹配**
+  成功标志：GD32 / AT32 用 SWD 调试器能连上；CH32V003 用 WCH-LinkE 能识别
+- [ ] **只接了一个电源来源**
+  成功标志：调试器供电和板载 USB / 外部电源不同时接入
+- [ ] **共地**
+  成功标志：调试器、USB-TTL、外部模块的 GND 连在一起
+
+### B. 芯片身份与时钟
+
+- [ ] **工具读出的芯片型号 / ID 与订货号一致**
+  成功标志：不是陌生 ID；Flash size 与标称容量一致
+- [ ] **主频配置正确**
+  成功标志：代码读出的系统时钟等于目标主频（108 / 120 / 48 / 144 / 240 / 288 MHz 对应型号）
+- [ ] **晶振频率填对**
+  成功标志：串口 115200 没有乱码；HSE 不起振时退回内部 RC，时钟读数会偏低
+
+### C. GPIO 与 LED
+
+- [ ] **LED 引脚选在引出脚、且不是调试口**
+  成功标志：GD32 / AT32 没碰 PA13 / PA14；V003 没碰 PD1
+- [ ] **知道 LED 是高电平亮还是低电平亮**
+  成功标志：量引脚电平能判断出程序有没有生效
+- [ ] **点灯程序跑起来**
+  成功标志：LED 按 500 ms 周期亮灭
+
+### D. 外设与资源
+
+- [ ] **用到的外设引脚在所选封装上存在**
+  成功标志：引脚表逐个核对过，尤其小封装型号
+- [ ] **ADC 采样周期按本家手册配置**
+  成功标志：转动电位器读数在量程内连续变化，不乱跳
+- [ ] **RAM / Flash 占用算过**
+  成功标志：编译输出的内存用量没超过芯片容量；V003 上没有大数组和浮点 printf
+- [ ] **外设接口没抢同一个脚**
+  成功标志：I2C / SPI / 串口 / 定时器引脚分配表无冲突
+
+### E. 排错能力
+
+- [ ] **知道 hex 不能跨芯片直接烧**
+- [ ] **知道软件循环延时在换芯片后必须重标定**
+- [ ] **知道三家库函数命名互不通用**
+- [ ] **知道 CH32V003 的调试线是单线 SDI，不是 SWD**
+- [ ] **知道买到散新片要先读 ID 和 Flash size 验收**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：供电、接线、调试器型号、共地，先解决再往下
+- 卡在 **B**：芯片身份不对、时钟树配错、晶振没起振
+- 卡在 **C**：LED 电平方向反了，或引脚被调试口占用
+- 卡在 **D**：查封装引脚表和内存占用
+- 卡在 **E**：说明还没踩够坑，继续做项目就会遇到
+
+迁移跨芯片的通用核对思路见 [移植速查](../../../reference/porting)；STM32 基础概念从 [01 STM32 是什么](../../stm-basics/01-what-is-stm32) 补起。
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| 看本页对照的基准芯片 | [STM32F103（C8T6 蓝板）](../stm/f103) |
+| 看高性能 ARM 路线参照 | [STM32F4](../stm/f4) |
+| 对比另一颗低成本多核 MCU | [RP2040](./rp2040) |
+| 看 8 位机参照 | [STC8051](./stc8051)、[ATmega328P](./atmega328p) |
+| 看带无线的路线 | [ESP32 经典](../esp/esp32-classic) |
+| 补单片机基础概念 | [01 STM32 是什么](../../stm-basics/01-what-is-stm32) |
+| 跨芯片迁移核对清单 | [移植速查](../../../reference/porting) |
+| 回到图鉴总览 | [开发板图鉴](../) |
+| 回到本分类目录 | [其他 MCU 开发板](./) |
+
+### 按家族进阶
+
+| 方向 | 资料入口 |
+| --- | --- |
+| GD32 寄存器与库 | 兆易官网 GD32F10x 数据手册、用户手册与固件库 V2.7.0 例程 |
+| CH32 RISC-V | 沁恒官网产品手册与 EVT 例程；GitHub `openwch/ch32v003`、`openwch/ch32v307`；社区 ch32fun、CH32duino |
+| AT32 高性能外设 | 雅特力官网 BSP、AT32 IDE 用户手册、AT-START 板卡 UM |
+
+### 一句话总结
+
+**GD32 = 对齐 F103 的 ARM 平替；CH32V003 = 一元上下的 RISC-V 小节点；AT32 = 主频和内存都拉高的 ARM 高性能档。**
+
+动手前记住五个数字和事实：
+
+1. GD32F103：Cortex-M3，108 MHz，64 KB Flash，20 KB SRAM，37 个 GPIO（LQFP48）
+2. CH32V003：RV32EC，48 MHz，16 KB Flash，2 KB SRAM，18 个 GPIO，10 位 ADC
+3. CH32V307：V4F 带 FPU，144 MHz，64 KB SRAM，480 KB Flash，USB HS + 以太网
+4. AT32F403A：Cortex-M4F，240 MHz，最高 224 KB SRAM，3 个 12 位 ADC
+5. AT32F435：Cortex-M4F，288 MHz，SRAM 默认 384 KB 最大 512 KB，支持 SDRAM 与摄像头接口
+
+其余的，先确认你的项目要多少 IO、多少内存、什么外设，再回第三节选家族。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| GD32F103 内核 Cortex-M3、108 MHz、Flash / SRAM 分档、GPIO 数、ADC 与定时器 / 通信外设数量、2.6 ～ 3.6 V 供电、封装 | **兆易创新 GD32F103xx Datasheet Rev3.3**（GD32F103xx Datasheet_Rev3.3.pdf）概述与特性表；官网选型表 GD32F103C8T6 / C6T6 / RCT6 页面 |
+| GD32F303 为 Cortex-M4、120 MHz、最高 3072 KB Flash / 96 KB SRAM、2.6 ～ 3.6 V | **兆易创新 GD32F30x 系列产品页**与 GD32F303 选型表（GD32F303RIT6 页面） |
+| GD32 固件库版本、Keil DFP 版本、开发工具 | **兆易创新官网下载页**：GD32F10x Firmware Library V2.7.0、GD32F10x AddOn / DFP 2.3.0、GD32 Embedded Builder v1.5.12_Rel；**AN076 GD32F10x Hardware Development Guide Rev1.3** 电源章节 |
+| GD32 与 STM32 迁移差异（先开时钟再配置、HSE 超时放大、零等待取指导致软件延时偏短、ADC 重调） | 兆易迁移口径应用笔记（AN001 体系），经电子工程世界、电子工程专辑迁移文章交叉核对；具体寄存器位以 **GD32F10x 用户手册**对应章节为准 |
+| CH32V003 内核青稞 V2A / RV32EC、48 MHz、16 KB CodeFlash + 1920 B BootLoader、2 KB SRAM、18 IO、10 位 ADC 8 外部通道 + 2 内部、定时器 / 接口、封装 TSSOP20 / QFN20 / SOP16 / SOP8、2.7 ～ 5.5 V | **沁恒 CH32V003DS0 Rev1.8**（CH32V003DS0.PDF）；**CH32V003 Reference Manual V1.9** 第 1 章存储器分配、第 7 章 GPIO、第 9 章 ADC（ADC 输入时钟最高 24 MHz） |
+| CH32V003 官方例程与库函数命名、单线调试 | **GitHub openwch/ch32v003** 仓库 EVT/EXAM/GPIO 目录；沁恒官网 CH32V003EVT.ZIP；**MounRiver Studio V1.92** 下载页；**WCH-Link 使用说明**支持型号表（CH32V003 需 WCH-LinkE） |
+| CH32V307 青稞 V4F、144 MHz、单精度 FPU、64 KB SRAM、480 KB CodeFlash（256 KB 零等待）、80 IO、双 ADC / DAC、USB HS 480 Mbps 内置 PHY、千兆 ETH MAC 内置 10M PHY、8 路 U(S)ART、双 CAN、SDIO / FSMC / DVP | **沁恒官网 CH32V307 产品页**；**CH32V303/305/307/317 Datasheet V3.4** 第 2 章规格与型号对照表 |
+| AT32F403A 内核 Cortex-M4F、240 MHz、Flash 256 ～ 1024 KB、SRAM 96+128 KB 最高 224 KB、3 个 12 位 ADC 最多 16 通道 0.5 µs、2 个 DAC、17 定时器、双 CAN、ETH MAC、封装与 2.6 ～ 3.6 V、5 V 容忍 IO | **雅特力 DS_AT32F403A V2.04**；**RM_AT32F403A_407 V2.06** 功能概述与 ADC 章节；**MG0007 Migrating from SXX32F103 to AT32F403A V2.0.1** 差异对照表（主频 / APB、启动 13 ms、Standby 唤醒 8 ms、SRAM、18 KB Boot Memory） |
+| AT32F435 内核 Cortex-M4F、288 MHz、Flash 256 ～ 4032 KB、SRAM 默认 384 KB 最大 512 KB、XMC 支持 SDRAM / NOR / NAND / PSRAM、双 QSPI、双 OTGFS、ETH、DVP、18 定时器、3 ADC、23 通信接口 | **雅特力 DS_AT32F435_437 V2.20**；**RM_AT32F435_437 V2.07** 功能概述与存储器章节 |
+| AT32 BSP 结构、模板工程、IDE 支持 | **AN0023 AT32F403A/407 入门使用指南 V2.0.5**；**AT32 IDE 用户手册**（UM_AT32IDE_CH）；官网 AT-START-F403A V1.2 板卡资料；BSP 包名 `AT32F403A_407_Firmware_Library_V2.x.x` |
+| 价格区间（GD32 核心板 10 ～ 18 元、V003 板 3 ～ 10 元、AT-START 40 ～ 80 元等） | 站内口径，非官方报价，仅作量级参考 |
+| 未经本页核实、以手册为准的项 | 各家 Run / Stop / Standby 具体电流、IO 单脚灌拉电流上限、GD32F303 各型号 FPU 有无、AT32F435 各封装 GPIO 数、ADC 精度（INL / DNL）与 ESD 等级，均以对应型号数据手册电气特性表为准 |

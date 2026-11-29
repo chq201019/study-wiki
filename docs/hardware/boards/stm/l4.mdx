@@ -1,0 +1,899 @@
+---
+title: STM32L4（NUCLEO-L476RG）
+description: 80MHz Cortex-M4F，L476RG 是 1MB Flash 加 128KB SRAM，L452RE 是 512KB 加 160KB；Stop2 约 1.1µA、带 RTC 1.4µA，LPUART 能在 Stop 模式唤醒；ADC 原生 12 位靠过采样到 16 位，不是 L4+ 的原生 16 位，无 AES 引擎
+sidebar_position: 4
+---
+
+# STM32L4（NUCLEO-L476RG）
+
+**如果你现在只想知道该不该买：要做电池供电的采集节点、表计、传感器网关，选 L4；要跑浮点运算、刷彩屏、做电机控制，别选它，看 [F4](./f4)、[G4](./g4) 或 [H7](./h7)。**
+
+STM32L4 是 ST 家族里把"省电"摆在第一位的 Cortex-M4F 单片机。主频只有 80 MHz，运算能力跟 [F4](./f4) 那一档没法比，但一颗纽扣电池能让它睡几个月、醒一次采个数再睡回去。本页以 **STM32L476RG**（NUCLEO-L476RG）和 **STM32L452RE**（NUCLEO-L452RE）为主线，配套板卡还有 Discovery 物联网节点板 B-L475E-IOT01A1。
+
+**如果你已经在用：这一页先帮你避开六个反直觉的点。**
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| 主频 80 MHz 带 FPU，但设计目标是**省电**不是性能 | 拿它跑信号处理、刷屏、电机环路会又慢又吃力 |
+| **L476 与 L452 资源差一大截**：3 路 ADC 对 1 路、2 路 DAC 对 1 路、带段码屏对不带 | 照 L476 的引脚分配写 L452 工程，编译能过但外设不存在 |
+| ADC 是 **12 位**，"到 16 位"是硬件过采样算出来的，不是原生 16 位 | 当 L4+ 的原生 16 位 ADC 去对标，精度预期会落空 |
+| Stop 模式里能唤醒你的外设**是白名单制**，Stop2 只剩 LPUART1、I2C3、LPTIM1、COMP、RTC 等少数几个 | 想靠 USART1 在 Stop2 里收字节唤醒，这个功能在 Stop2 下不存在 |
+| 片上**没有 AES 硬件加密引擎**，只有 PCROP 代码读保护和 RNG 随机数 | 需要对称加密只能走软件库，Flash 和 RAM 预算要留出来 |
+| Nucleo 板的 **HSE 没有接**，RTC 示例官方用内部 LSI | 照抄 F103 的 8 MHz 外部晶振时钟方案，L476RG 上不起振 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+:::tip[本页数字的可信度说明]
+本页外设数量、容量、GPIO 数、电流档位，逐个核对了 **ST 数据手册 DS10198 Rev 9**（STM32L476xx）和 **DS11912 Rev 7**（STM32L452xx）的 Table 2 与模式总览表，并对照 **STM32CubeL4 v1.18.0（Patch 1.18.2）** 捆绑的 **HAL 驱动 V1.13.4** 头文件核对函数原型与宏名。参考手册为 **RM0351**。凡没法核实到确定值的，本页明确写 **"以数据手册为准"** 并给出章节号或 Table 号。
+:::
+
+## 一、它是什么
+
+### 一句话定位
+
+STM32L4 是意法半导体（STMicroelectronics，简称 ST）的 **超低功耗** 32 位单片机家族，内核是 ARM **Cortex-M4F**（带单精度浮点单元 FPU 和 DSP 指令），最高 **80 MHz**。核心卖点不是算力，而是一整套从 Run 到 Shutdown 的低功耗档位：芯片大部分时间睡在微安甚至纳安级状态里，被 RTC、LPUART 或唤醒引脚叫醒，干完活立刻再睡回去。
+
+| 适合用 L4 的场景 | 不适合用 L4 的场景 |
+| --- | --- |
+| 电池供电的温湿度、气体、振动采集节点 | 电机 FOC、开关电源环路（要看 [G4](./g4)） |
+| 智能表计（水表、气表、电表）周期记录 | 彩屏人机界面、图形渲染（要看 [H7](./h7)） |
+| 出门才上电的传感器、NFC 标签节点 | 持续跑音频编解码、视觉算法 |
+| 需要段码 LCD 显示的便携式仪表 | 多路高速并行采集（要看 [F4](./f4) / [H7](./h7)） |
+
+### 内核架构：Cortex-M4F @ 80 MHz
+
+| 概念 | 说明 |
+| --- | --- |
+| **ARM** | 英国公司，只设计 CPU 内核不生产芯片，靠卖授权赚钱 |
+| **Cortex-M4F** | M4 内核加 **FPU**（浮点运算单元），单精度小数有硬件指令；带 DSP 指令和 MPU 内存保护单元 |
+| **ART Accelerator** | ST 自家指令预取队列加分支缓存，让 80 MHz 下从 Flash 执行接近零等待 |
+| **ST** | 买 M4F 授权 + 自研外设 → 卖成 STM32L476 / L452 |
+
+和 [F103](./f103) 的 Cortex-M3 相比，L4 的 M4F 多了 FPU 和 DSP 指令；但它把主频压到 80 MHz，换来漏电和动态功耗的全面下调。
+
+### 型号里的字母数字怎么读
+
+以 `STM32L476RGT6` 为例：
+
+```text
+STM32 L 476 R G T 6
+L4 = 超低功耗家族；476 = 子系列；R = 64 脚；G = 1 MB Flash；T = LQFP；6 = -40~85 °C
+```
+
+Flash 容量代码：`6`=32 KB、`8`=64 KB、`B`=128 KB、`C`=256 KB、`E`=512 KB、`G`=1 MB，按十六进制跳着排，对照以数据手册订货信息表为准。
+
+### L4 和 L4+ 不是一回事
+
+| 对比项 | L4（本页） | L4+（L4R9 / L4S5 / L496 / L4A6） |
+| --- | --- | --- |
+| 内核 | Cortex-M4F @ 80 MHz | Cortex-M4F @ 120 MHz |
+| SRAM | 128 KB（L476）/ 160 KB（L452） | 最大 320 KB |
+| ADC | 原生 **12 位**，硬件过采样可到 16 位 | **原生 16 位** ADC |
+| 参考手册 | RM0351 | RM0432 |
+
+本页结论只针对 L476 / L452 这一档，**不要把 L4+ 的 16 位 ADC、大 SRAM 套到 L4 上**。
+
+### 必须先讲清的三个概念
+
+**LPUART**（Low-Power UART，低功耗串口）是一条可以在 Stop 模式下靠自身时钟工作的串口。普通 USART 在 Stop 模式里时钟停了收不到东西；LPUART 能在 Stop 态监听总线，收到起始位或地址匹配就把芯片唤醒。电池设备里"串口醒片"靠的就是它。
+
+**DFSDM**（Digital Filter for Sigma-Delta Modulators，Σ-Δ 调制器数字滤波器）是接外部 Σ-Δ 调制器芯片的外设，也能接 PDM 数字麦克风做 PDM 转 PCM。它不是普通 ADC，模拟前端在芯片外面，芯片只做数字滤波。
+
+**PCROP**（Proprietary Code Read Out Protection，专有代码读保护）是 Flash 分区的一种读保护：受保护区域只能被 CPU 当指令取指执行，调试口、DMA、CPU 数据读取都碰不到它。它是**保护机制，不是加密算法**，和 AES 硬件加密是两回事。
+
+## 二、规格与资源
+
+### 两个主线型号分型号对照
+
+下表全部来自 **DS10198 Rev 9 Table 2**（L476xx，取 Rx 64 脚列）和 **DS11912 Rev 7 Table 2**（L452xx，取 Rx 64 脚列）。两颗片子名字像，资源差得不少，**必须分型号看**。
+
+| 项目 | **STM32L476RG** | **STM32L452RE** | 备注 |
+| --- | --- | --- | --- |
+| 内核 | Cortex-M4F，单精度 FPU + DSP + MPU | 同左 | 两者一致 |
+| 最高主频 | **80 MHz** | **80 MHz** | Range 1 到 80 MHz，Range 2 限 26 MHz |
+| 片内 Flash | **1 MB**（双 bank，可读写并行） | **512 KB**（单 bank） | L476 另有 512 KB 型号 |
+| 片内 SRAM | **128 KB**（SRAM1 96 KB + SRAM2 32 KB） | **160 KB**（SRAM1 128 KB + SRAM2 32 KB 带奇偶校验） | L452 总量反而更大 |
+| 封装 | LQFP64（10 × 10 mm） | LQFP64 | R = 64 脚 |
+| GPIO | **51 个** | **52 个** | 数据手册 Table 2 |
+| 唤醒引脚 | 4 个 | 4 个 | 见第五节 |
+| ADC | **3 路** 12 位，16 个外部通道 | **1 路** 12 位，16 个外部通道 | 5 Msps；过采样可到 16 位 |
+| DAC | **2 路** 12 位 | **1 路** 12 位 | 带低功耗采样保持 |
+| 运算放大器 OPAMP | **2 个**（内置 PGA） | **1 个**（内置 PGA） | — |
+| 比较器 COMP | **2 个** | **2 个** | 超低功耗 |
+| 段码屏 LCD 驱动 | **有**（8×28 或 4×32） | **没有** | L476 专属外设 |
+| DFSDM | **4 个滤波器，8 通道** | **2 个滤波器，4 通道** | 接 Σ-Δ 调制器 / PDM 麦 |
+| 高级定时器 | 2 个 16 位（TIM1、TIM8） | 1 个 16 位（TIM1） | 带死区和刹车 |
+| 通用定时器 | 5 个 16 位 + 2 个 32 位 | 2 个 16 位 + 1 个 32 位 | — |
+| 基本定时器 | 2 个 16 位（TIM6、TIM7） | 2 个 16 位 | — |
+| 低功耗定时器 | 2 个（LPTIM1、LPTIM2） | 2 个 | Stop 模式下可工作 |
+| SPI | **3 个**（另有 1 个 Quad SPI） | **3 个**（另有 1 个 Quad SPI） | — |
+| I2C | **3 个** FM+（1 Mbit/s） | **4 个** FM+ | — |
+| USART | **3 个** | **3 个** | 支持 ISO 7816、LIN、IrDA |
+| UART | **2 个** | **1 个** | — |
+| LPUART | **1 个**（Stop2 可唤醒） | **1 个**（Stop2 可唤醒） | 第九节展开 |
+| CAN | **1 个** bxCAN 2.0B Active | **1 个** | 需要外挂收发器 |
+| USB | **USB OTG FS**（设备 / 主机 / OTG） | **USB FS 设备**（无晶振方案） | 两者能力不同 |
+| PCROP / Firewall | 有 | 有 | Flash 读保护与代码防火墙 |
+| AES / HASH 硬件加密 | **没有** | **没有** | 加密只能走软件库 |
+
+### 存储分区实话
+
+| 区块 | 地址 | 容量 | 特点 |
+| --- | --- | --- | --- |
+| SRAM1 | `0x20000000` 起 | 96 KB（L476）/ 128 KB（L452） | 跑代码、放全局变量、栈和堆都在这里 |
+| SRAM2 | `0x10000000` 起 | 32 KB | 带硬件奇偶校验；Standby 下可选保留（RRS 位） |
+
+Flash 页大小 **2 KB**（L452 数据手册 3.4 节明写 2-Kbyte 粒度；L476 同口径）。擦除按页来，做参数存储时注意这个粒度。
+
+### RAM 预算怎么估
+
+主栈（MSP）通常 1～2 KB，堆（malloc）嵌入式里基本不该用；HAL 句柄占几十到几百字节，剩下的才是你的大数组。L476 有 128 KB，比 F103 宽裕，但别按 H7 量级写。
+
+## 三、和兄弟型号怎么选
+
+### STM32 几条线横向对比
+
+| 项目 | [F103](./f103) | [F4](./f4) | [G4](./g4) | **L476** | [H7](./h7) |
+| --- | --- | --- | --- | --- | --- |
+| 内核 | Cortex-M3 | Cortex-M4F | Cortex-M4F | **Cortex-M4F** | Cortex-M7 |
+| 主频 | 72 MHz | 168 MHz | 170 MHz | **80 MHz** | 480 MHz 起 |
+| FPU | 没有 | 有 | 有 | **有（单精度）** | 有（双精度） |
+| Flash | 64 KB | 512 KB～1 MB | 128 KB | **1 MB** | 1 MB 起 |
+| SRAM | 20 KB | 128～256 KB | 32 KB | **128 KB** | 512 KB 起 |
+| 主打方向 | 入门教学 | 通用性能 | 精密模拟 / 电机 | **超低功耗** | 高性能 |
+| Stop 级待机 | 约 23.5 µA | 微安级但非设计目标 | 微安级 | **Stop2 约 1.1 µA** | 功耗不敏感 |
+| 段码 LCD | 无 | 无 | 部分有 | **L476 有** | 部分有 |
+
+### L476 和 L452 怎么挑
+
+| 你的需求 | 选谁 | 理由 |
+| --- | --- | --- |
+| 要挂段码 LCD、2 路 DAC、3 路 ADC | **L476RG** | 这些外设 L452 上没有或只有一路 |
+| 只要一路模拟采集、一路 DAC，想要更大 RAM | **L452RE** | 160 KB SRAM 比 L476 多，I2C 也多一路 |
+| 电池节点、外设不多、成本敏感 | **L452RE** 档位 | 外围简单，静态功耗档位两者接近 |
+| 要 USB 主机或 OTG | **L476RG** | L452 只能做 USB 设备 |
+
+### 什么时候别硬上 L4
+
+- 电机 FOC、数字电源：G4 的高级定时器和高精度模拟更对口。
+- 彩屏、协议栈、复杂算法：F4 / H7 的主频和 RAM 更够。
+- 想要 WiFi / 蓝牙：L4 本身**没有无线模块**，得外挂 SPI 射频芯片；要联网节点也可以直接看 [ESP32-S3](../esp/esp32-s3) 那一页的对照。
+
+## 四、典型开发板与购买
+
+### 三款代表板卡
+
+| 板卡 | 板载芯片 | 特点 | 适合谁 | 注意 |
+| --- | --- | --- | --- | --- |
+| **NUCLEO-L476RG** | STM32L476RGT6（LQFP64，1 MB / 128 KB） | 板载 ST-LINK/V2-1、虚拟串口、Arduino Uno V3 排针 + ST morpho 排针、用户 LED + 按键、32.768 kHz 晶振（视板次） | **本页主线板**，学低功耗外设首选 | USB 口走 ST-LINK 调试与虚拟串口，不是芯片原生 USB |
+| **NUCLEO-L452RE** | STM32L452RET6（LQFP64，512 KB / 160 KB） | 同样 Nucleo-64 布局，排针兼容 | 想对比 L452 精简外设 | 没有段码 LCD、只有 1 路 ADC 和 1 路 DAC |
+| **B-L475E-IOT01A1**（Discovery IoT 节点） | STM32L475VGT6（LQFP100，1 MB / 128 KB） | 板载 LSM6DSL 加速度陀螺、LIS3MDL 磁力计、HTS221 温湿度、LPS22HB 气压计、VL53L0X 测距、MP34DT01 数字麦 ×2，另有 BLE / Sub-GHz / Wi-Fi 模块 | 做低功耗无线传感器节点原型参考 | 板载传感器接线固定，改引脚前先查 UM2153 |
+
+### 下单前要核对什么
+
+| 要确认 | 为什么 | 怎么确认 |
+| --- | --- | --- |
+| **芯片丝印是 STM32L476RG / L452RE** | 翻新打磨片仍可能存在 | ST-LINK 连上读芯片 ID，或看激光丝印 |
+| **是 Nucleo-64 布局** | 排针定义和 Nucleo-32 不通用 | 看板子尺寸和 Arduino 排针 |
+| **板载 ST-LINK 还是只排针** | 便宜核心板不带调试器，要另配 ST-LINK；LSE 晶振是否焊接看板子那颗 32.768 kHz 小晶振 | 商品图看有没有 Mini-USB 调试口 |
+
+### 价格量级（站内口径，非官方报价）
+
+| 东西 | 参考量级 | 说明 |
+| --- | --- | --- |
+| NUCLEO-L476RG / L452RE 官方板 | 国内渠道约 **80～150 元**（L476RG 偏上沿） | ST 官网标价美元量级，随渠道批次波动 |
+| 国产 L476RG / L452RE 核心板 | 约 **30～60 元** | 多数只引排针，无 ST-LINK，LSE 常不焊 |
+
+以上都是量级参考，**不是 ST 官方报价**，选型口径与 [03 型号怎么选](../../stm-basics/03-choose-board) 保持一致。配套工具：ST-LINK（Nucleo 已板载，外接山寨棒 15～25 元）、USB 转 TTL 模块（CH340 / CP2102，**必须能选 3.3 V 电平**）、万用表（量 3V3 和休眠电流必备）。
+
+## 五、引脚与电源
+
+### 封装脚数和 GPIO 的区别
+
+| 数字 | 含义 | 为什么会踩坑 |
+| --- | --- | --- |
+| **64** | LQFP64 物理引脚总数 | 里面有 VDD、VSS、NRST、BOOT0、OSC_IN/OUT、VDDA 等，都不是 GPIO |
+| **51 / 52** | 真正能当 GPIO 的个数 | DS10198 / DS11912 Table 2 明写 GPIOs |
+| **16** | ADC 外部通道数（每路 ADC） | 不是 51 个脚都能做模拟输入 |
+
+### 绝对不能碰的脚
+
+| 引脚 | 为什么 | 碰了会怎样 |
+| --- | --- | --- |
+| **PA13 / PA14** | 默认 SWDIO / SWCLK，调试通道 | 配成普通 GPIO 后 ST-LINK 再也连不上，只能 Connect under Reset 或进 ISP 救回 |
+| **BOOT0（PH3-BOOT0）** | 复位瞬间被采样决定启动模式；也可由 nSWBOOT0 选项位改成内部取值 | 上电时被拉高会进系统存储器 bootloader，用户程序不跑 |
+| **PC13** | Nucleo 用户按键接在这；备份域相关脚，驱动能力有限 | 拿它驱动继电器或高亮 LED 会拖垮电平 |
+| **NRST** | 复位脚，低有效 | 外接强下拉会让芯片一直复位 |
+| **VBAT** | 备份域供电（RTC + 后备寄存器） | 不接也能工作，掉电后时间和备份寄存器清零 |
+| **VDDIO2** | 独立 IO 电源域，外接 SMPS 时用 | 普通 LDO 方案下按手册要求处理，别乱接 |
+
+### 电源域与电平
+
+| 项目 | 值 | 出处 / 说明 |
+| --- | --- | --- |
+| 主供电 VDD | **1.71 ～ 3.6 V** | DS10198 / DS11912 Table 2 |
+| 模拟供电 VDDA | 与 VDD 同范围 | ADC / DAC / OPAMP / COMP 的参考源，脏了模拟量就废 |
+| VBAT | 1.55 ～ 3.6 V | 给 RTC 和后备寄存器供电 |
+| 5 V 容忍 | 多数数字 IO 是 FT（5 V tolerant），模拟脚和特定脚不是 | **逐个脚以数据手册 pin definitions 表为准** |
+| 工作温度 | −40 ～ +85 °C（后缀 6） | 后缀 7 为 −40 ～ 105 °C，以订货代码为准 |
+
+### 唤醒引脚（Standby / Shutdown 可用）
+
+DS10198 脚注 13 列出的 Standby / Shutdown 唤醒脚：**PA0、PC13、PE6、PA2、PC5**。L452 可用唤醒脚数量以 DS11912 Table 2 脚注为准。这些脚在深度睡眠时仍能检测边沿，是"按一下按钮醒过来"的硬件入口。
+
+### Nucleo-64 板上常用脚（L476RG / L452RE 同布局）
+
+| 板上丝印 | 芯片引脚 | 功能 | 说明 |
+| --- | --- | --- | --- |
+| LD2（D13） | **PA5** | 用户 LED，**高电平点亮** | UM1724 Table 23；和 F103 蓝板低电平点亮正好相反 |
+| B1 按键 | **PC13** | 用户按键，EXTI15_10 | 内部上拉，按下为低 |
+| VCP TX | **PA2** | USART2_TX | 默认连板载 ST-LINK 虚拟串口 |
+| VCP RX | **PA3** | USART2_RX | 同上 |
+| SCK / MISO / MOSI | PA5 / PA6 / PA7 | SPI1 | 注意 PA5 同时是板载 LED |
+| SCL / SDA | PB8 / PB9 | I2C1 | 开漏，需外部上拉 |
+| SWDIO / SWCLK | PA13 / PA14 | 调试口 | 别占 |
+
+## 六、最小系统与首次上电
+
+### 最小系统需要什么
+
+| 部件 | Nucleo 板上有没有 | 为什么必须有 |
+| --- | --- | --- |
+| 3.3 V 电源 | 有（ST-LINK USB 供电或外部供电） | 芯片 1.71～3.6 V，**5 V 直连 GPIO 必烧** |
+| 去耦电容 | 有（每对 VDD/VSS 旁 100 nF，VDDA 另加滤波） | 没有会偶发死机、ADC 乱跳 |
+| 主时钟 | 板上 **无 HSE 晶振**，默认用内部 MSI / HSI16；32.768 kHz LSE 部分板次焊接，高精度走时才需要 | UM1724 6.7.2：L476RG / L452RE 上 ST-LINK MCO 未接 OSCIN，HSE 未用；用内部 LSI 可不依赖 LSE |
+| 复位电路 | 有（内部 POR / PDR + 外部按键） | 上电可靠复位；BOOT0 默认从用户 Flash 启动 |
+| SWD 排针 | 板载 ST-LINK 已引出 | 烧录和调试入口 |
+
+### 首次上电七步
+
+| 阶段 | 现象 | 说明 |
+| --- | --- | --- |
+| 1. USB 接 ST-LINK 口，量 3V3 | 电源灯亮；3V3 量到 3.25～3.35 V | 板子供电正常，低于 3.1 V 查 LDO 和负载 |
+| 2. CubeProgrammer 点 Connect | 显示型号与 Device ID，Flash size 与型号一致 | 芯片活着、SWD 链路通；容量对不上说明型号或片子有问题 |
+| 3. 烧入点灯程序 + 打开虚拟串口 | PA5 按周期亮灭，收到 printf | 程序在跑、USART2 链路通 |
+| 4. 进一次 STOP2 再唤醒 | 串口看到唤醒计数增加 | 低功耗链路通，见代码三 |
+
+### 供电方式约定
+
+| 场景 | 正确做法 |
+| --- | --- |
+| ST-LINK 调试 | 只用 ST-LINK 的 3.3 V，不另接板子电源 |
+| 板子自己 USB 供电 | ST-LINK 只接 GND / SWDIO / SWCLK，3.3 V 不接 |
+| 外部电源供电 | 共地；电平确认 3.3 V 域 |
+| 电池设备实测 | 断开板载 ST-LINK 和 LED 回路再测休眠电流，否则数字没参考意义 |
+
+## 七、开发环境搭建
+
+### 三块拼图
+
+| 工具 | 作用 | 版本口径 |
+| --- | --- | --- |
+| **STM32CubeMX** | 图形化配引脚、时钟、外设，生成初始化代码 | 随 CubeIDE 内置，6.x 系列 |
+| **STM32CubeIDE** | Eclipse 系 IDE，集成 CubeMX + 编译 + 调试 | 1.13 及以上；新版 2.1.x 亦可，用法一致 |
+| **STM32CubeProgrammer** | 独立烧录、读芯片信息、选项字节操作 | 2.x |
+
+新手直接装 CubeIDE 就够；单独装 CubeProgrammer 是为了最快确认芯片活着和升级 ST-LINK 固件。
+
+### 代码与库的版本口径（本页代码以此为准）
+
+| 项 | 值 |
+| --- | --- |
+| 固件包 | **STM32CubeL4 v1.18.0**（Patch 1.18.2） |
+| HAL 驱动 | **V1.13.4**（stm32l4xx-hal-driver，CubeL4 1.18.0 内捆绑；独立仓库最新 v1.13.6） |
+| 编译器 | GNU Arm Embedded Toolchain（随 CubeIDE 安装） |
+| C 标准 | C11 |
+| 核对方式 | 逐个核对 HAL 头文件里用到的宏、结构体字段和函数原型，见文末来源表 |
+
+:::warning[版本差异会直接影响代码]
+同一个 HAL 函数，在 L4 和 F103 / F4 上参数结构体字段可能不同。看到教程里的调用跟你手上的头文件对不上，先查它写的是哪颗芯片，别硬改。本页代码基于内部 MSI 起振，**不依赖外部 HSE 晶振**，在 NUCLEO-L476RG / L452RE 上可以直接跑。
+:::
+
+### 从零建第一个工程
+
+```text
+1. File → New → STM32 Project
+2. MCU Selector 搜 STM32L476RG（或 L452RE），选中对应 Tx 型号，Next
+3. Project Name 填 blink，Language 选 C，Finish（问要不要初始化外设选 Yes）
+4. System Core → SYS：Debug 设 Serial Wire   ← 这一步千万别漏
+5. System Core → RCC：HSE 保持 Disable（板子未接 HSE）
+6. Clock Configuration：HCLK 填 80，让它按 MSI → PLL 自动算
+7. Project → Generate Code
+8. Project → Build All
+9. Run → Debug（F11）或 Run（Ctrl+F11）
+```
+
+**第 4 步漏掉的后果**：SYS Debug 默认为 No Debug 时，生成代码会把 PA13 / PA14 当普通 GPIO 初始化；第一次烧录能成功，烧完程序一跑，ST-LINK 就再也连不上。救法是 Connect under Reset、拉高 BOOT0 进 ISP、或接 RST 线。
+
+### 时钟树（本页代码口径）
+
+```text
+MSI 内部 4 MHz (RCC_MSIRANGE_6)
+   ├─ PLL_M = 1 → PLL 输入 4 MHz → PLL_N = 40 → 160 MHz
+   │              → PLL_R = 2 → 80 MHz = SYSCLK（PLL_P=7 给 SAI，PLL_Q=4 给 USB）
+   ├─ AHB /1 → HCLK = 80 MHz
+   ├─ APB1 /1 → PCLK1 = 80 MHz
+   └─ APB2 /1 → PCLK2 = 80 MHz
+Flash 等待周期：80 MHz 用 FLASH_LATENCY_4
+```
+
+| 硬约束 | 数值 | 违反的后果 |
+| --- | --- | --- |
+| SYSCLK 上限 | **80 MHz** | 超频行为不可预测，温度特性变差 |
+| Range 2 频率上限 | **26 MHz** | 低压档跑高频会不稳 |
+| Flash 等待周期 | 80 MHz 配 4 WS | 配低会读到错误指令、程序跑飞 |
+| USB 时钟 | 需 48 MHz 量级 | 偏多了枚举失败 |
+
+### 三种烧录方式对比
+
+| 方式 | 接线 | 能调试吗 | 什么时候用 |
+| --- | --- | --- | --- |
+| **ST-LINK + SWD** | 3V3 / GND / SWDIO / SWCLK（可选 NRST） | 能，断点、单步、看变量 | 日常首选 |
+| **串口 ISP** | USB-TTL 接对应 USART，BOOT0 条件满足 | 不能，只能烧 | SWD 被锁死或手边无调试器 |
+| **J-Link / DAPLink** | 兼容 SWD 引脚 | 能 | 手头已有这类调试器 |
+
+## 八、完整可跑代码
+
+三段代码全部完整可直接编译，没有省略号，不用补"此处略"。
+
+**统一工程前提**：SDK 为 STM32CubeL4 v1.18.0 / HAL V1.13.4；CubeIDE 新建工程选 `STM32L476RGTx`（L452 工程选 `STM32L452RET x`）；先做 SYS → Debug = Serial Wire，HSE = Disable；把对应内容整体替换进 `Core/Src/main.c` 后 Build All。三段代码都把 GPIO 和时钟配置直接写进 main.c，自包含。
+
+### 代码一：HAL GPIO 点灯（PA5）
+
+**这个程序回答一个问题：芯片跑起来没有。** LD2 接 PA5，**高电平点亮**，每 500 ms 翻转一次。
+
+```c
+/* STM32L476RG 点灯自检；CubeL4 v1.18.0 / HAL V1.13.4；LD2=PA5 高电平点亮，500 ms 翻转 */
+#include "stm32l4xx_hal.h"
+static void SystemClock_Config(void);
+static void LED_GPIO_Init(void);
+static void Error_Handler(void);
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    LED_GPIO_Init();
+    uint32_t last = 0;
+    while (1)
+    {
+        if (HAL_GetTick() - last >= 500U)
+        {
+            last = HAL_GetTick();
+            HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+        }
+    }
+}
+/* MSI 4 MHz -> PLL(M=1, N=40, R=2) -> 80 MHz */
+static void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+    osc.OscillatorType = RCC_OSCILLATORTYPE_MSI;
+    osc.MSIState = RCC_MSI_ON;
+    osc.MSIClockRange = RCC_MSIRANGE_6;
+    osc.MSICalibrationValue = RCC_MSICALIBRATION_DEFAULT;
+    osc.PLL.PLLState = RCC_PLL_ON;
+    osc.PLL.PLLSource = RCC_PLLSOURCE_MSI;
+    osc.PLL.PLLM = 1; osc.PLL.PLLN = 40;
+    osc.PLL.PLLR = 2; osc.PLL.PLLP = 7; osc.PLL.PLLQ = 4;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) Error_Handler();
+    clk.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                  | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    clk.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+    clk.AHBCLKDivider = RCC_SYSCLK_DIV1;
+    clk.APB1CLKDivider = RCC_HCLK_DIV1;
+    clk.APB2CLKDivider = RCC_HCLK_DIV1;
+    if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_4) != HAL_OK) Error_Handler();
+}
+static void LED_GPIO_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    gpio.Pin = GPIO_PIN_5;
+    gpio.Mode = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOA, &gpio);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+}
+static void Error_Handler(void) { while (1) { } }
+```
+
+**预期输出**：板载 LD2 绿色 LED 以约 1 Hz 闪烁。串口无输出。若灯一直灭，先确认是不是把点亮电平搞反了——L4 Nucleo 是 **高电平点亮**，和 F103 蓝板相反。
+
+### 代码二：USART2 printf 重定向
+
+**这个程序回答三个问题：主频真跑到 80 MHz 了吗？Flash 多大？芯片唯一 ID 是多少？** 虚拟串口走 USART2：PA2 = TX，PA3 = RX，115200-8-N-1。
+
+```c
+/* STM32L476RG 串口自检 + printf 重定向；CubeL4 v1.18.0 / HAL V1.13.4
+ * 接线：ST-LINK 虚拟串口 = USART2（PA2 TX / PA3 RX），115200-8-N-1 */
+#include "stm32l4xx_hal.h"
+#include <stdio.h>
+UART_HandleTypeDef huart2;
+static void SystemClock_Config(void);
+static void USART2_Init(void);
+static void Error_Handler(void);
+/* CubeIDE 的 newlib 通过 __io_putchar 把 printf 接到串口 */
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart2, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    USART2_Init();
+    printf("\r\n===== STM32L476RG self test =====\r\n");
+    printf("SYSCLK : %lu Hz\r\n", (unsigned long)HAL_RCC_GetSysClockFreq());
+    printf("HCLK   : %lu Hz\r\n", (unsigned long)HAL_RCC_GetHCLKFreq());
+    printf("PCLK1  : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK1Freq());
+    printf("PCLK2  : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK2Freq());
+    /* Flash 容量寄存器：0x1FFF75E0，单位 KB */
+    uint16_t flash_kb = *(volatile uint16_t *)0x1FFF75E0;
+    printf("Flash  : %u KB\r\n", (unsigned)flash_kb);
+    /* 96 位唯一 ID：0x1FFF7590 起 12 字节，每颗芯片不同 */
+    const uint32_t *uid = (const uint32_t *)0x1FFF7590;
+    printf("UID    : %08lX-%08lX-%08lX\r\n",
+           (unsigned long)uid[0], (unsigned long)uid[1], (unsigned long)uid[2]);
+    uint32_t last = 0;
+    while (1)
+    {
+        if (HAL_GetTick() - last >= 1000U)
+        {
+            last = HAL_GetTick();
+            HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+            printf("tick=%lu ms\r\n", (unsigned long)last);
+        }
+    }
+}
+static void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+    osc.OscillatorType = RCC_OSCILLATORTYPE_MSI;
+    osc.MSIState = RCC_MSI_ON;
+    osc.MSIClockRange = RCC_MSIRANGE_6;
+    osc.MSICalibrationValue = RCC_MSICALIBRATION_DEFAULT;
+    osc.PLL.PLLState = RCC_PLL_ON;
+    osc.PLL.PLLSource = RCC_PLLSOURCE_MSI;
+    osc.PLL.PLLM = 1; osc.PLL.PLLN = 40;
+    osc.PLL.PLLR = 2; osc.PLL.PLLP = 7; osc.PLL.PLLQ = 4;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) Error_Handler();
+    clk.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                  | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    clk.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+    clk.AHBCLKDivider = RCC_SYSCLK_DIV1;
+    clk.APB1CLKDivider = RCC_HCLK_DIV1;
+    clk.APB2CLKDivider = RCC_HCLK_DIV1;
+    if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_4) != HAL_OK) Error_Handler();
+}
+static void USART2_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_USART2_CLK_ENABLE();
+    /* PA2 = USART2_TX，PA3 = USART2_RX，复用 AF7 */
+    gpio.Pin = GPIO_PIN_2 | GPIO_PIN_3;
+    gpio.Mode = GPIO_MODE_AF_PP;
+    gpio.Pull = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    gpio.Alternate = GPIO_AF7_USART2;
+    HAL_GPIO_Init(GPIOA, &gpio);
+    huart2.Instance = USART2;
+    huart2.Init.BaudRate = 115200; huart2.Init.WordLength = UART_WORDLENGTH_8B;
+    huart2.Init.StopBits = UART_STOPBITS_1; huart2.Init.Parity = UART_PARITY_NONE;
+    huart2.Init.Mode = UART_MODE_TX_RX; huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+    huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+    huart2.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+    if (HAL_UART_Init(&huart2) != HAL_OK) Error_Handler();
+}
+static void Error_Handler(void) { while (1) { } }
+```
+
+**预期输出**（115200-8-N-1）：
+
+```text
+===== STM32L476RG self test =====
+SYSCLK : 80000000 Hz
+HCLK   : 80000000 Hz
+PCLK1  : 80000000 Hz
+PCLK2  : 80000000 Hz
+Flash  : 1024 KB
+UID    : xxxxxxxx-xxxxxxxx-xxxxxxxx
+tick=1000 ms
+```
+
+若 `SYSCLK` 打印 4000000，说明 PLL 没锁上、程序退回了 MSI；若全是乱码，先核对波特率和 PA2 / PA3 有没有接反。
+
+### 代码三：进入 STOP2，靠 RTC 定时唤醒（本页灵魂代码）
+
+**这段代码演示 L4 最核心的工作循环：干完活 → 把 GPIO 全配成模拟态 → 进 STOP2 → RTC 定时唤醒 → 重配时钟 → 打印唤醒次数 → 再睡。** RTC 用内部 LSI 驱动（不依赖板上 LSE 晶振），唤醒周期约 4 秒。
+
+```c
+/* STM32L476RG STOP2 + RTC 定时唤醒；CubeL4 v1.18.0 / HAL V1.13.4
+ * 流程：干活 -> GPIO 模拟态 -> EnterSTOP2Mode -> RTC 唤醒 -> 重配时钟 -> 计数打印 */
+#include "stm32l4xx_hal.h"
+#include <stdio.h>
+RTC_HandleTypeDef hrtc;
+UART_HandleTypeDef huart2;
+static volatile uint32_t wakeup_count = 0;
+static void SystemClock_Config(void);
+static void SYSCLKConfig_STOP(void);
+static void GPIO_Analog_Init(void);
+static void UART2_Init(void);
+static void RTC_Init(void);
+static void Error_Handler(void);
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart2, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    __HAL_RCC_PWR_CLK_ENABLE();
+    /* 退出 STOP 后系统时钟选 MSI，由软件再切回 PLL */
+    __HAL_RCC_WAKEUPSTOP_CLK_CONFIG(RCC_STOP_WAKEUPCLOCK_MSI);
+    GPIO_Analog_Init();
+    UART2_Init();
+    RTC_Init();
+    printf("\r\n===== STOP2 + RTC wakeup demo =====\r\n");
+    while (1)
+    {
+        /* 干活：这里换成你的采集 / 上报逻辑 */
+        wakeup_count++;
+        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+        printf("running, wakeup count = %lu\r\n", (unsigned long)wakeup_count);
+        HAL_Delay(500);
+        HAL_RTCEx_DeactivateWakeUpTimer(&hrtc);
+        HAL_RTCEx_SetWakeUpTimer_IT(&hrtc, 0x1F40, RTC_WAKEUPCLOCK_RTCCLK_DIV16);
+        /* 进入 STOP2，WFI 等中断唤醒 */
+        HAL_PWREx_EnterSTOP2Mode(PWR_STOPENTRY_WFI);
+        /* 唤醒后：PLL 已在 STOP 中关闭，必须重配系统时钟 */
+        SYSCLKConfig_STOP();
+        printf("woke up from STOP2, count = %lu\r\n",
+               (unsigned long)wakeup_count);
+    }
+}
+/* RTC 唤醒中断回调：HAL_RTCEx_WakeUpTimerIRQHandler 内部调用 */
+void HAL_RTCEx_WakeUpTimerEventCallback(RTC_HandleTypeDef *hrtc) { }
+void RTC_WKUP_IRQHandler(void) { HAL_RTCEx_WakeUpTimerIRQHandler(&hrtc); }
+static void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+    osc.OscillatorType = RCC_OSCILLATORTYPE_MSI;
+    osc.MSIState = RCC_MSI_ON;
+    osc.MSIClockRange = RCC_MSIRANGE_6;
+    osc.MSICalibrationValue = RCC_MSICALIBRATION_DEFAULT;
+    osc.PLL.PLLState = RCC_PLL_ON;
+    osc.PLL.PLLSource = RCC_PLLSOURCE_MSI;
+    osc.PLL.PLLM = 1; osc.PLL.PLLN = 40;
+    osc.PLL.PLLR = 2; osc.PLL.PLLP = 7; osc.PLL.PLLQ = 4;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) Error_Handler();
+    clk.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                  | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    clk.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+    clk.AHBCLKDivider = RCC_SYSCLK_DIV1;
+    clk.APB1CLKDivider = RCC_HCLK_DIV1;
+    clk.APB2CLKDivider = RCC_HCLK_DIV1;
+    if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_4) != HAL_OK) Error_Handler();
+}
+/* 唤醒后重新使能 PLL 并切回 PLL 作为系统时钟 */
+static void SYSCLKConfig_STOP(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+    uint32_t latency = 0;
+    __HAL_RCC_PWR_CLK_ENABLE();
+    HAL_RCC_GetOscConfig(&osc);
+    osc.OscillatorType = RCC_OSCILLATORTYPE_NONE;
+    osc.PLL.PLLState = RCC_PLL_ON;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) Error_Handler();
+    HAL_RCC_GetClockConfig(&clk, &latency);
+    clk.ClockType = RCC_CLOCKTYPE_SYSCLK;
+    clk.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+    if (HAL_RCC_ClockConfig(&clk, latency) != HAL_OK) Error_Handler();
+}
+/* 所有 GPIO 配成模拟态，减少漏电 */
+static void GPIO_Analog_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+    GPIO_TypeDef *ports[] = {GPIOA, GPIOB, GPIOC, GPIOD,
+                             GPIOE, GPIOF, GPIOG, GPIOH};
+    __HAL_RCC_GPIOA_CLK_ENABLE(); __HAL_RCC_GPIOB_CLK_ENABLE();
+    __HAL_RCC_GPIOC_CLK_ENABLE(); __HAL_RCC_GPIOD_CLK_ENABLE();
+    __HAL_RCC_GPIOE_CLK_ENABLE(); __HAL_RCC_GPIOF_CLK_ENABLE();
+    __HAL_RCC_GPIOG_CLK_ENABLE(); __HAL_RCC_GPIOH_CLK_ENABLE();
+    gpio.Mode = GPIO_MODE_ANALOG;
+    gpio.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+    gpio.Pull = GPIO_NOPULL;
+    gpio.Pin = GPIO_PIN_All;
+    for (uint32_t i = 0; i < 8; i++) HAL_GPIO_Init(ports[i], &gpio);
+    /* 重新把 PA5 留给板载 LED */
+    gpio.Mode = GPIO_MODE_OUTPUT_PP;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    gpio.Pin = GPIO_PIN_5;
+    HAL_GPIO_Init(GPIOA, &gpio);
+}
+static void UART2_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_USART2_CLK_ENABLE();
+    gpio.Pin = GPIO_PIN_2 | GPIO_PIN_3;
+    gpio.Mode = GPIO_MODE_AF_PP;
+    gpio.Pull = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    gpio.Alternate = GPIO_AF7_USART2;
+    HAL_GPIO_Init(GPIOA, &gpio);
+    huart2.Instance = USART2;
+    huart2.Init.BaudRate = 115200; huart2.Init.WordLength = UART_WORDLENGTH_8B;
+    huart2.Init.StopBits = UART_STOPBITS_1; huart2.Init.Parity = UART_PARITY_NONE;
+    huart2.Init.Mode = UART_MODE_TX_RX; huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+    huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+    if (HAL_UART_Init(&huart2) != HAL_OK) Error_Handler();
+}
+static void RTC_Init(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_PeriphCLKInitTypeDef periph = {0};
+    /* LSI 内部 32 kHz 量级，不依赖外部 LSE */
+    osc.OscillatorType = RCC_OSCILLATORTYPE_LSI;
+    osc.PLL.PLLState = RCC_PLL_NONE;
+    osc.LSIState = RCC_LSI_ON;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) Error_Handler();
+    periph.PeriphClockSelection = RCC_PERIPHCLK_RTC;
+    periph.RTCClockSelection = RCC_RTCCLKSOURCE_LSI;
+    if (HAL_RCCEx_PeriphCLKConfig(&periph) != HAL_OK) Error_Handler();
+    __HAL_RCC_RTC_ENABLE();
+    hrtc.Instance = RTC;
+    hrtc.Init.HourFormat = RTC_HOURFORMAT_24;
+    hrtc.Init.AsynchPrediv = 0x7F; hrtc.Init.SynchPrediv = 0xF9;
+    hrtc.Init.OutPut = RTC_OUTPUT_DISABLE;
+    hrtc.Init.OutPutPolarity = RTC_OUTPUT_POLARITY_HIGH;
+    hrtc.Init.OutPutType = RTC_OUTPUT_TYPE_OPENDRAIN;
+    if (HAL_RTC_Init(&hrtc) != HAL_OK) Error_Handler();
+    HAL_NVIC_SetPriority(RTC_WKUP_IRQn, 0, 0);
+    HAL_NVIC_EnableIRQ(RTC_WKUP_IRQn);
+}
+static void Error_Handler(void) { while (1) { } }
+```
+
+**预期输出**（每轮约 4 秒）：
+
+```text
+===== STOP2 + RTC wakeup demo =====
+running, wakeup count = 1
+woke up from STOP2, count = 1
+running, wakeup count = 2
+woke up from STOP2, count = 2
+```
+
+:::tip[这段代码里最容易漏的两件事]
+1. **唤醒后必须重配时钟**：STOP 模式下 PLL 被关闭，唤醒后系统跑在 MSI 上，不重新使能 PLL 并切回，串口波特率、定时全部按 4 MHz 算。
+2. **进 STOP2 前把 GPIO 配成模拟态**：引脚悬空或保持数字输入会有漏电，休眠电流下不来。
+:::
+
+RTC 唤醒周期算法：`RTC_WAKEUPCLOCK_RTCCLK_DIV16` 下时基 = 16 / LSI 频率；LSI 是内部 RC，精度有限，**周期以实测为准**，需要精确走时换 LSE 32.768 kHz 晶振。
+
+## 九、外设能力与常用模块搭配
+
+### 模拟外设
+
+| 外设 | L476RG | L452RE | 要点 |
+| --- | --- | --- | --- |
+| ADC | 3 路 12 位，5 Msps，16 通道 | 1 路 12 位，5 Msps，16 通道 | 硬件过采样可把有效位数推到 16 位，**不是原生 16 位**；内部通道含温度传感器、VREFINT、VBAT 监测 |
+| DAC | 2 路 12 位 | 1 路 12 位 | 带低功耗采样保持 |
+| OPAMP | 2 个，内置 PGA | 1 个，内置 PGA | 可配成跟随、放大、比较辅助 |
+| COMP | 2 个超低功耗比较器 | 2 个 | Stop1 / Stop2 里可做唤醒源 |
+
+### 通信与定时外设
+
+| 外设 | L476RG | L452RE | 低功耗备注 |
+| --- | --- | --- | --- |
+| LPUART | 1 | 1 | **Stop2 唤醒源之一**，可在 Stop 态收起始位 / 地址匹配 |
+| USART / UART | 3 USART + 2 UART | 3 USART + 1 UART | Stop0 / Stop1 可唤醒，Stop2 不行 |
+| I2C | 3 | 4 | I2C3 在 Stop2 可做地址匹配唤醒 |
+| SPI | 3 + Quad SPI | 3 + Quad SPI | 接外部 Flash、显示屏、传感器 |
+| LPTIM | 2 | 2 | 低功耗定时器，Stop2 里 LPTIM1 可唤醒 |
+| CAN | 1 bxCAN 2.0B Active | 1 | 外挂收发器，如 TJA1050 / SN65HVD230 |
+| USB | OTG FS | FS 设备 | L452 无主机能力 |
+| DFSDM | 4 滤波器 / 8 通道 | 2 滤波器 / 4 通道 | Σ-Δ 调制器、PDM 麦克风 |
+| LCD 段码屏 | 有（8×28 / 4×32） | 无 | L476 专属 |
+
+### 常用模块搭配
+
+| 模块 | 接什么 | 走哪个外设 | 备注 |
+| --- | --- | --- | --- |
+| 温湿度 / 气体传感器 | I2C 数字传感器（SHT3x、BME280 等） | I2C1 / I2C2 / I2C3 | 开漏加上拉 |
+| 模拟光照 / 电位器 | 电阻分压输出 | ADC 通道 | VDDA 滤波要干净 |
+| PDM 数字麦克风 | 数字麦数据 / 时钟 | DFSDM | 硬件 PDM 转 PCM |
+| 段码 LCD / 外挂 SPI Flash | 玻璃段码屏 / W25Q 等 | LCD 控制器 / SPI1 / Quad SPI | LCD 仅 L476 |
+| 射频模块 | LoRa / 蓝牙模组 | SPI 或 LPUART | L4 本身无无线 |
+
+## 十、电气特性与功耗
+
+### 电压域
+
+| 项目 | 值 | 出处 |
+| --- | --- | --- |
+| VDD | 1.71 ～ 3.6 V | DS10198 / DS11912 Table 2 |
+| VDDA | 与 VDD 同范围 | 模拟独立供电，建议与 VDD 一起上电 |
+| VBAT | 1.55 ～ 3.6 V | RTC + 后备寄存器备份 |
+| 5 V 容忍 | 多数数字 IO 为 FT，模拟脚除外 | 逐个脚以 pin definitions 表为准 |
+| 绝对最大额定值 | **以数据手册 Table 6 为准** | 超了永久损坏，不要试 |
+
+### 低功耗档位总览（DS10198 Table 4 / Table 5）
+
+| 模式 | 稳压器 | CPU | Flash | SRAM 保留 | 可工作的唤醒外设（摘） | 唤醒源 | 典型电流（VDD 1.8 V，25 °C） | 唤醒时间 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Run** | MR / SMPS | 是 | ON | 全部 | 全部 | 不适用 | 100 µA/MHz（LDO）；39 µA/MHz（SMPS） | 不适用 |
+| **Low-power Run** | LPR | 是 | ON | 全部 | 除 OTG_FS、RNG 外 | 不适用 | 136 µA/MHz | 到 Range1 4 µs / Range2 64 µs |
+| **Sleep** | MR / SMPS | 否 | ON | 全部 | 全部 / 除 OTG、RNG | 任意中断或事件 | 13～37 µA/MHz | 6 个时钟周期 |
+| **Low-power Sleep** | LPR | 否 | ON | 全部 | 除 OTG_FS、RNG 外 | 任意中断或事件 | 40 µA/MHz | 6 个时钟周期 |
+| **Stop0** | MR Range1/2 | 否 | Off | SRAM1 + SRAM2 | BOR/PVD/PVM、RTC、LCD、IWDG、COMP、DAC1、OPAMP、USART、LPUART、I2C、LPTIM、OTG、SWPMI | 复位脚、所有 IO、BOR/PVD/PVM、RTC/LCD/IWDG/COMP、USART、LPUART1、I2C、LPTIM、OTG、SWPMI | 108 µA | 0.7 µs（SRAM）/ 4.5 µs（Flash） |
+| **Stop1** | LPR | 否 | Off | SRAM1 + SRAM2 | 同 Stop0 清单 | 复位脚、所有 IO、上述外设 | 6.6 µA（无 RTC）/ 6.9 µA（带 RTC） | 4 µs（SRAM）/ 6 µs（Flash） |
+| **Stop2** | LPR | 否 | Off | SRAM1 + SRAM2 | BOR/PVD/PVM、RTC、LCD、IWDG、COMP、I2C3、LPUART1、LPTIM1 | 复位脚、BOR/PVD/IWDG、RTC/LCD/IWDG、COMP、I2C3、LPUART1、LPTIM1 | **1.1 µA（无 RTC）/ 1.4 µA（带 RTC）** | 5 µs（SRAM）/ 7 µs（Flash） |
+| **Standby** | 关 | 否 | Off | 仅可选保留 SRAM2 | BOR、RTC、IWDG | 复位脚、5 个 WKUP 脚、BOR/RTC/IWDG | 0.12 µA（无 RTC）/ 0.42 µA（带 RTC）；LPR 档 0.35 / 0.65 µA | 14 µs |
+| **Shutdown** | 关 | 否 | Off | 仅备份域 | RTC | 复位脚、5 个 WKUP 脚、RTC | **0.03 µA（无 RTC）/ 0.33 µA（带 RTC）** | 256 µs |
+
+### 保留什么、丢什么（DS10198 Table 5）
+
+| 内容 | Run / Sleep / LPRun / LPSleep | Stop0 / Stop1 / Stop2 | Standby | Shutdown |
+| --- | --- | --- | --- | --- |
+| SRAM1 | 保留 | 保留 | 丢失 | 丢失 |
+| SRAM2 | 保留 | 保留 | 可选保留（RRS 位） | 丢失 |
+| 备份寄存器 | 保留 | 保留 | 保留 | 保留 |
+| RTC | 可运行 | 可运行 | 可运行 | 可运行 |
+| 寄存器内容 | 保留 | 保留 | 丢失（仅备份域除外） | 丢失（仅备份域除外） |
+
+### L452 的电流对照（DS11912 封面 Features）
+
+| 状态 | L452RE 典型值 |
+| --- | --- |
+| VBAT 模式 | 145 nA |
+| Shutdown | 22 nA |
+| Standby | 106 nA |
+| Standby 带 RTC | 375 nA |
+| Stop2 带 RTC | 2.05 µA |
+| Run（LDO） | 84 µA/MHz |
+| Run（SMPS） | 36 µA/MHz |
+
+:::warning[这些电流数字怎么用]
+1. 表里的 µA/MHz 是**每兆赫兹**的动态电流，主频拉低能直接省电；电池节点平时用 Low-power Run 或 Stop 档位。
+2. **别拿芯片休眠电流去设计整机电池**：Nucleo 板上还有 LDO 静态电流、ST-LINK 供电回路、LED 电阻、外设漏电，实测整块板会远高于手册值。做产品要断开调试器和无用负载再测。
+3. Standby / Shutdown 唤醒相当于重新上电，SRAM 内容不保留；要保留现场就用 Stop 档位。
+4. 更细的温度曲线、I/O 灌拉电流、ESD 等级以数据手册第 6 章电气特性为准，本页不逐项抄。
+:::
+
+### 热设计
+
+| 情况 | 要不要处理 |
+| --- | --- |
+| 芯片温热（30～45 °C 手感） | 正常，80 MHz 满载电流不大 |
+| LDO 烫手 / 密闭外壳高温 | 压差乘电流全是热，改 DC-DC、降主频、选 Range 2、加强通风 |
+| 芯片异常发烫 | 查引脚短路、IO 过流、外设挂死 |
+
+## 十一、常见坑
+
+这张表里每条都是真机上会遇到、而且会浪费半天的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 点灯程序烧进去灯不亮 | Nucleo 的 LD2 在 PA5，**高电平点亮**，写了 RESET 以为反了；或引脚配错 | 用 `HAL_GPIO_TogglePin`；确认 PA5 推挽输出 |
+| 2 | 第二次 ST-Link 连不上 | SYS Debug 配成 No Debug，PA13/PA14 被初始化成普通 IO | Connect under Reset；以后新建工程先设 Serial Wire |
+| 3 | 串口全是乱码 | 时钟没起来就按 80 MHz 算波特率；或 USART2 引脚复用配错 | 先打印 SYSCLK 确认 80 MHz；核对 PA2/PA3 = AF7 |
+| 4 | 照教程配 8 MHz HSE，PLL 锁不上 | L476RG / L452RE **板子没接 HSE 晶振** | 时钟源选内部 MSI 或 HSI16，别填外部晶振频率 |
+| 5 | Stop2 里串口收不到数据 | USART 在 Stop2 不是唤醒外设，Stop2 只剩 LPUART1 等白名单 | 低功耗唤醒改用 LPUART，或把档位提到 Stop0 / Stop1 |
+| 6 | 唤醒后串口波特率翻倍或定时全乱 | 唤醒后没重配时钟，系统还跑在 MSI 4 MHz | 唤醒后重新使能 PLL 并切回 PLLCLK（代码三的 `SYSCLKConfig_STOP`） |
+| 7 | 休眠电流下不来，几百 µA | GPIO 没配模拟态，引脚悬空漏电；未用外设时钟没关 | 进 STOP 前把所有 GPIO 配 ANALOG，关掉未用外设时钟 |
+| 8 | 以为 ADC 是 16 位，标定后精度不够 | L4 原生 **12 位**，16 位是过采样结果；和 L4+ 原生 16 位不是一回事 | 按 12 位评估精度；需要更高位数看 L4+ 或外挂 ADC |
+| 9 | 找 AES 加密外设找不到 | L476 / L452 **没有 AES/HASH 引擎**，只有 PCROP 和 RNG | 加密走软件库，预留 Flash/RAM |
+| 10 | 在 L452 工程里调 DAC2 / OPAMP2 / LCD 编译能过运行无效 | 这些只在 L476 上有，L452 是 1 路 DAC / 1 个 OPAMP / 无 LCD | 按 DS11912 Table 2 核对型号外设 |
+| 11 | 进 Standby 后变量全丢 | Standby 只保留备份域和可选 SRAM2，普通 SRAM 清零 | 要保现场用 Stop 档；Standby 前把关键数据写备份寄存器或 Flash |
+| 12 | RTC 走时一天偏几秒 | 用了内部 LSI（RC 振荡器，精度有限），没接 LSE | 高精度走时换 32.768 kHz LSE 晶振并把 RTC 时钟源切到 LSE |
+| 13 | I2C 读传感器一直 BUSY | 上拉电阻没加，或引脚复用 / 时钟没使能 | I2C 开漏加 4.7 kΩ 上拉；开 `__HAL_RCC_I2Cx_CLK_ENABLE` |
+| 14 | Flash 写参数时按 1 KB 擦页 | L4 Flash 页粒度是 **2 KB** | 按 2 KB 对齐缓冲区和擦除逻辑 |
+
+### 两个值得单独展开的坑
+
+:::danger[坑 1：退出 STOP 不重配时钟，是低功耗代码第一大翻车点]
+STOP 模式下 PLL 被关闭，唤醒后系统时钟回到默认 MSI。如果直接拿 80 MHz 的假设去跑串口和定时：USART 按 4 MHz 配的分频，实际波特率只有设定值的约二十分之一，全乱码；SysTick / HAL_Delay 时基变慢，延时实际拉长；PWM / 定时器频率全部偏移。解决：唤醒后立刻调一次时钟重配（代码三的 `SYSCLKConfig_STOP`），再做任何通信和时序操作。
+:::
+
+:::warning[坑 2：Stop 档位是白名单制，不是"睡了都能醒"]
+从 Stop0 到 Stop2，允许在睡眠中工作的外设一档比一档少：Stop0 / Stop1 还能留 USARTx 和 LPUART1，**Stop2 只剩 LPUART1**。想让普通 USART 在 Stop2 里收字节唤醒，这个需求在硬件上不存在。要么换 LPUART 接总线，要么把睡眠档位提到 Stop1。
+:::
+
+:::tip[坑 3：`printf` 带浮点会吃掉 Flash]
+`%f` 需要链接浮点 printf 支持，Flash 占用多十几 KB。测量值先乘 1000 变整数，用 `%lu` 输出毫伏，需要小数点自己插字符；极致省 Flash 时自己写 `uart_send_str`。
+:::
+
+:::danger[坑 4：把 PC13 当普通驱动脚用]
+Nucleo 的用户按键在 PC13，这颗脚属于备份域相关引脚，驱动能力有限。拿它去驱动继电器、高亮 LED 或长走线，会出现电平塌陷、程序跑飞甚至整片复位。功率负载一律走三极管 / MOS / 驱动模块，GPIO 只给控制信号。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确成功标志。做到哪条卡住，问题就在那条。
+
+**A. 硬件与连接**
+
+- [ ] **ST-LINK 四根线接好**（3V3 / GND / SWDIO / SWCLK）：电源灯亮，3V3 量到 3.25～3.35 V
+- [ ] **CubeProgrammer 能连上**：显示对应型号，Device ID 与手册一致；Flash 容量 L476RG 1024 KB / L452RE 512 KB；没有双重供电
+
+**B. 时钟与身份**
+
+- [ ] **代码二串口收到自检信息**：115200 下看到 `===== STM32L476RG self test =====`
+- [ ] **主频 80 MHz**：`SYSCLK : 80000000 Hz`，`PCLK1`、`PCLK2` 同为 80000000；打印 4000000 说明 PLL 没锁上；UID 两颗板不一样
+
+**C. GPIO 与 LED**
+
+- [ ] **PA5 LED 在闪**：每 500 ms 翻转一次；知道 LD2 是高电平点亮，和 F103 蓝板相反；PC13 不驱动大负载
+
+**D. 低功耗**
+
+- [ ] **代码三进 STOP2 被 RTC 唤醒**：串口交替打印 `running` 与 `woke up from STOP2`，计数递增；唤醒后时钟恢复 80 MHz、不乱码；进睡前 GPIO 已配模拟态；能说出 Stop2 唤醒外设 LPUART1、I2C3、LPTIM1、COMP、RTC
+
+**E. 排错能力**
+
+- [ ] **SWD 被锁死时知道怎么救**（Connect under Reset / BOOT0 / RST 线）；板子没有 HSE 晶振；分得清 L476 与 L452 外设差异；知道 L4 没有 AES、ADC 原生 12 位；Standby 不保留普通 SRAM
+
+:::tip[卡住了怎么定位]
+卡在 **A**：接线、供电、调试器驱动、芯片被锁，先解决这个；卡在 **B**：时钟树配错，或 MSI/PLL 没起振；卡在 **C**：LED 电平搞反，或程序根本没烧进去；卡在 **D**：查唤醒源白名单、唤醒后时钟重配、GPIO 漏电；卡在 **E**：说明还没踩够坑，继续做项目就会遇到。
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| 刚拿到板子，想按步骤走一遍 | [STM 基础课目录](../../stm-basics/03-choose-board) |
+| 搞懂时钟树和 MSI/PLL | [10 时钟](../../stm-basics/10-clock) |
+| 搞懂低功耗档位与唤醒机制 | [19 低功耗](../../stm-basics/19-lowpower) |
+| 电池供电与电源预算 | [电池供电](../../power-battery) |
+| 功耗档位与整机电流口径 | [功耗等级](../../power-levels) |
+| 选另一块板 | [03 型号怎么选](../../stm-basics/03-choose-board) |
+| 跨芯片移植口径 | [移植速查](../../../reference/porting) |
+| 对比其他 STM32 | [F103](./f103) · [F4](./f4) · [G4](./g4) · [H7](./h7) |
+| 和 ESP32-S3 对照 | [ESP32-S3 专页](../esp/esp32-s3) |
+| 回到 STM 分类 / 图鉴总览 | [本分类](./) · [图鉴总览](../) |
+
+### 一句话总结
+
+**STM32L476RG = 80 MHz Cortex-M4F + 1 MB Flash + 128 KB SRAM + 51 个 GPIO + 3 路 12 位 ADC + 2 路 DAC + 段码 LCD；L452RE = 512 KB Flash + 160 KB SRAM + 1 路 ADC + 1 路 DAC + 无 LCD。**
+
+买它之前记住五个数字：
+
+1. Stop2 约 **1.1 µA**，带 RTC **1.4 µA**（L476，DS10198 Table 4）
+2. 主频上限 **80 MHz**，Flash 等待周期 **4 WS**
+3. L476 **51** 个 GPIO，L452 **52** 个，不是 64 个
+4. ADC 原生 **12 位**，过采样到 16 位；**没有 AES**
+5. Flash 页粒度 **2 KB**
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| L476 内核、主频、Flash 1 MB、SRAM 128 KB、GPIO 51、ADC 3 路 16 通道、DAC 2 路、OPAMP 2、COMP 2、定时器与通信接口数量、LCD、DFSDM 4 滤波器 8 通道、USB OTG、工作电压 1.71～3.6 V | **ST 数据手册 DS10198 Rev 9**（STM32L476xx），Table 2 "STM32L476xx family device features and peripheral counts" |
+| L452 Flash 512 KB、SRAM 160 KB、GPIO 52、ADC 1 路、DAC 1 路、OPAMP 1、定时器与通信接口数量、USB 设备 | **ST 数据手册 DS11912 Rev 7**（STM32L452xx），Table 2 "STM32L452xx family device features and peripheral counts" 及脚注 1、2 |
+| Run / LPRun / Sleep / LPSleep / Stop0 / Stop1 / Stop2 / Standby / Shutdown 的稳压器、SRAM 保留、唤醒外设、唤醒源、典型电流与唤醒时间 | **DS10198 Rev 9**，Table 4 "STM32L476xx modes overview"、Table 5 "Functionalities depending on the working mode"，脚注 8～14 |
+| 各模式电流（VBAT 300 nA、Shutdown 30 nA、Standby 120 nA / 420 nA 带 RTC、Stop2 1.1 / 1.4 µA、Run 100 µA/MHz LDO、39 µA/MHz SMPS） | **DS10198 Rev 9**，第 1 页 Features 与 Table 4 |
+| L452 各模式电流（VBAT 145 nA、Shutdown 22 nA、Standby 106 nA / 375 nA 带 RTC、Stop2 2.05 µA 带 RTC、Run 84 / 36 µA/MHz） | **DS11912 Rev 7**，第 1 页 Features |
+| 低功耗模式行为、SRAM1/SRAM2 保留规则、RTC 与备份域、唤醒引脚 PA0/PC13/PE6/PA2/PC5 | **ST 参考手册 RM0351**（STM32L47xxx/48xxx/49xxx/4Axxx），PWR、RCC、RTC、EXTI 章节；行为描述另见 DS10198 第 3.9.4 节 |
+| Nucleo-64 用户 LED = PA5（高电平点亮）、USART2 = PA2/PA3 接 ST-LINK 虚拟串口、HSE 未连接、LSE 32.768 kHz 说明 | **ST 用户手册 UM1724 Rev 12**（STM32 Nucleo-64 boards），Table 23 "Arduino connectors on NUCLEO-L476RG"、6.7.2 OSC 32 kHz 时钟、6.8 USART communication |
+| B-L475E-IOT01A1 板载传感器与无线模块清单（LSM6DSL / LIS3MDL / HTS221 / LPS22HB / VL53L0X / MP34DT01×2） | **ST 用户手册 UM2153**（Discovery kit for IoT node, multi-channel communication with STM32L4），7.12 sensors 章节 |
+| HAL 函数原型与宏名：`HAL_PWREx_EnterSTOP2Mode`、`PWR_STOPENTRY_WFI`、`HAL_RTCEx_SetWakeUpTimer_IT`、`HAL_RTCEx_WakeUpTimerIRQHandler`、`RTC_WAKEUPCLOCK_RTCCLK_DIV16`、`RCC_MSIRANGE_6`、`RCC_PLLSOURCE_MSI`、`FLASH_LATENCY_4`；UID_BASE = 0x1FFF7590、FLASHSIZE_BASE = 0x1FFF75E0 | **stm32l4xx-hal-driver V1.13.4**（STM32CubeL4 v1.18.0 捆绑）对应 `stm32l4xx_hal_pwr_ex.h` / `pwr.h` / `rtc_ex.h` / `rcc.h` 与 cmsis `stm32l476xx.h` |
+| HAL 驱动版本 V1.13.4、固件包 STM32CubeL4 v1.18.0（Patch 1.18.2） | **STM32CubeL4 v1.18.0 Release_Notes.html** 包内版本表；HAL 独立仓库标签 v1.13.6 |
+| 单脚灌拉电流、绝对最大额定值、FT 脚清单、I/O AC 特性、ESD 等级、ADC 精度（INL/DNL/失调）、温度传感器系数 | **DS10198 / DS11912** 第 6 章电气特性与对应 Table，**本页不给具体数字，以数据手册为准** |

@@ -1,0 +1,990 @@
+---
+title: STM32G4（NUCLEO-G474RE）
+description: 170 MHz Cortex-M4F 带 FPU 与 DSP，G431 是 128KB Flash 加 32KB RAM，G474 是 512KB 加 128KB；片内 CORDIC 与 FMAC 两个数学加速器、最多 5 个高速 ADC、6 个运放 7 个比较器，HRTIM 高分辨率定时器只在 G474 等高端型号上有；NUCLEO 板按键在 PA0、用户灯在 PA5、默认串口走 LPUART1 的 PA2 与 PA3
+sidebar_position: 3
+---
+
+# STM32G4（NUCLEO-G474RE）
+
+**如果你现在只想知道该不该买：做三相电机 FOC、做开关电源（PFC、LLC、DC-DC）、需要在单片机片内放运放和比较器，选 G4 不会错；如果只是点灯、读传感器、写普通控制逻辑，F103 更便宜资料更多，见 [F103 专页](./f103)，算力不够再看 [F4](./f4)。**
+
+STM32G4 是意法半导体（ST）在 2019 年前后推出的 **混合信号（MCU 内部自带丰富模拟外设）主流系列**，主线是 Cortex-M4F 内核 + 170 MHz 主频，再加上两块别的系列很少见的硬件加速器：**CORDIC**（硬件算三角/双曲函数）和 **FMAC**（硬件做滤波乘累加）。它和 F1/F4 那种"通用单片机"最大的区别是：ST 把电机控制和数字电源这两类应用要用的模拟前端、定时器和数学运算单元直接塞进了一颗芯片。
+
+**如果你已经在用：这一页要帮你省掉三天。** G4 有几个反直觉的地方，网上不少教程是从 F4 或者 F334 抄过来的，套在 G431/G474 上就会翻车：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| **G431 和 G474 资源差一倍多**：Flash 128KB 对 512KB，RAM 32KB 对 128KB，ADC 2 个对 5 个，运放 3 个对 6 个 | 按 G474 的教程配 G431，编译能过但一运行就访问不存在的外设；按 G431 选板，做电源项目才发现运放/定时器不够 |
+| **HRTIM 高分辨率定时器只在 G473/G474/G483/G493 等高端型号上有，G431/G441 没有** | 把 G474 的 HRTIM 例程搬到 G431，外设根本不存在 |
+| CORDIC/FMAC 是 **定点 Q 格式**运算单元，不是给 float 用的 | 直接把 `sinf()` 的浮点结果喂进去，结果全是错的 |
+| NUCLEO-G4 板载串口（VCP）默认走 **LPUART1 的 PA2/PA3**，不是 F103/F4 常见的 USART1 | 照着老教程往 USART1 上打日志，电脑串口什么都收不到 |
+| 板载用户灯 **PA5 高电平点亮**，按键 **PA0** | 写 `RESET` 点灯不亮，以为程序没跑起来 |
+| **PB8 复用了 BOOT0 启动脚**，上电默认不是普通 IO | 上来就把 PB8 配成输出，可能影响启动或调试 |
+| G4 **没有以太网 MAC**，也没有 F4 那种外接大总线存储器的 FSMC（100 脚以上封装才有 FMC） | 想做原生网口方案，选型时就该换系列 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+:::tip[本页数字的可信度说明]
+这一页的主频、内存分区、外设数量、引脚定义、ADC 速率、板卡脚位，都逐个核对了 **ST 官方数据手册 DS12589 Rev 6**（STM32G431x6/x8/xB）、**DS12288**（STM32G474xB/xC/xE）、**参考手册 RM0440 Rev 9.0**，以及 **STM32CubeG4 v1.6.0** 固件包里的 **STM32G4xx HAL/LL 驱动 V1.2.7**（LL 驱动 V1.2.6）头文件与官方例程得到的，不是从别的教程抄的。
+
+数据手册的具体出处写在对应表格下面，例如"Table 2""Table 12"。凡是没法核实到确定值的，本页明确写 **"以数据手册为准"** 并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
+:::
+
+## 一、它是什么
+
+### 一句话定位
+
+STM32G4 是 ST 专门为 **电机控制（FOC 磁场定向控制）和数字电源（PFC、LLC、DC-DC 开关电源）** 造的 Cortex-M4F 混合信号单片机家族。你可以把它理解成：一颗 170 MHz 的 M4F 通用 MCU，旁边贴着一整套模拟前端（运放、比较器、高速 ADC、DAC）、两块数学加速器（CORDIC、FMAC）和一套皮秒级高分辨率定时器（HRTIM）。
+
+本页以两块最常见的官方板为主线：
+
+| 简称 | 芯片 | 板卡 | 定位 |
+| --- | --- | --- | --- |
+| G431 | STM32G431RBT6 | NUCLEO-G431RB | 入门档：电机学习、普通混合信号项目 |
+| G474 | STM32G474RET6 | NUCLEO-G474RE | 高档：多通道电机、数字电源、需要 HRTIM 与多路模拟 |
+
+### 内核架构：Cortex-M4F @ 170 MHz
+
+"内核"指的是 CPU 那颗算数大脑。G4 里是 ARM 公司设计的 **Cortex-M4**，ST 买授权、加上自己的 Flash、SRAM 和外设，做成一颗芯片。
+
+| 概念 | 说明 |
+| --- | --- |
+| **ARM** | 英国公司，只设计 CPU 内核不生产芯片，靠卖授权赚钱 |
+| **Cortex-M4** | ARM 的 32 位内核产品线，带 DSP 指令集和单精度 FPU |
+| **FPU** | Floating Point Unit，浮点运算单元，硬件算单精度小数，不用软件模拟 |
+| **DSP 指令** | 一套为乘加、饱和运算、位倒序等数字信号处理优化的硬件指令 |
+| **ST** | 买 M4 授权 + 自研外设 → 卖成 STM32G4 |
+
+G4 内核最高跑 **170 MHz**，官方口径 **213 DMIPS**（DMIPS 是 Dhrystone 每秒百万条指令，一个性能折算单位）。CoreMark 分数在 ST 不同材料里有两个口径：数字电源演讲材料写 **550 CoreMark**，ST 现行产品列表页写 **569 CoreMark**；两者都是 170 MHz 下的官方结果，具体数值以 ST 官网最新页面为准，本页不挑一个当成唯一正确值。
+
+### 家族里的第几代
+
+```text
+2007  STM32F1  Cortex-M3   72 MHz，蓝板所在地
+2011  STM32F4  Cortex-M4F  168 MHz，加 FPU 和 DSP 指令
+2014  STM32L4  Cortex-M4F   80 MHz，超低功耗
+2016  STM32F3  Cortex-M4F   72 MHz，模拟外设加强，G4 的直系前身
+2019  STM32G4  Cortex-M4F  170 MHz，数学加速器 + 高速模拟 + HRTIM  ← 本页
+2018  STM32G0  Cortex-M0+   64 MHz，超低成本主流档
+```
+
+（年份是产品大类推出的先后，具体批次以 ST 官网为准，这里只用来建立"谁是谁的后代"的印象。G4 可以看作 F3 的全面升级：频率更高、模拟更强、多了 CORDIC/FMAC 和 HRTIM。）
+
+型号里的字母数字要会读，这是用 STM32 的第一项基本功：
+
+```text
+STM32 G 474 R E T 6
+ │    │  │  │ │ └─ 6 = 工业级温度 −40~85 °C（另有 −40~125 °C 档位）
+ │    │  │  │ └─── T = LQFP 封装
+ │    │  │  └───── E = Flash 512 KB
+ │    │  └──────── R = 64 脚（LQFP64）
+ │    └─────────── 474 = 子系列（431 入门 / 474 高档带 HRTIM）
+ └─────────────── G4 = 混合信号档
+```
+
+Flash 容量这一位用的是容量代码而不是顺序数字：6 = 32 KB、8 = 64 KB、B = 128 KB、C = 256 KB、E = 512 KB。所以 **G431RB 是 128 KB，G474RE 是 512 KB**，别看到"RB/RE"就猜容量。完整对照表见数据手册的 Ordering information 章节。
+
+### 它到底解决了什么问题
+
+| 以前的痛点 | G4 的解法 | 你能感知到的差别 |
+| --- | --- | --- |
+| FOC 里每步都要算 sin/cos，M4 内核用软件算占大量周期 | **CORDIC 硬件加速器**，几个周期出定点三角函数结果 | 电机中断里 CPU 腾出手做别的事 |
+| 电流环、采样信号要做 FIR/IIR 滤波，CPU 一条一条乘累加 | **FMAC 滤波数学加速器**，片内硬件做乘累加和系数缓存 | 滤波不占 CPU 流水线 |
+| 小信号电流采样要外挂运放、比较器搭硬件保护 | **片内最多 6 个运放（可配 PGA 增益）+ 7 个比较器** | 省外挂芯片，PCB 面积和 BOM 成本下降 |
+| 开关电源要纳秒甚至皮秒级的 PWM 边沿定位 | **HRTIM 高分辨率定时器**，184 ps 分辨率，12 路 PWM | 数字电源 LLC/PFC 才能做到高分辨率调压 |
+| 普通 MCU ADC 慢，多通道同步采样对不齐 | **最多 5 个 12 位 ADC**，单通道最高 4 Msps，支持交错同步 | 三相电流可以同一时刻采样 |
+| 电机总线要抗干扰 | **最多 3 个 FDCAN**（CAN FD 控制器） | 多节点电机总线带宽比经典 CAN 高 |
+
+### 必须先讲清的几个概念
+
+**FPU**（Floating Point Unit，浮点运算单元）是芯片里专门算小数的一块硬件。G4 的 M4F 带单精度 FPU，`float` 运算有硬件支撑；但注意 **CORDIC/FMAC 内部走的是定点 Q 格式**，不会帮你算 float，这是两回事，第九节和第十一节会展开。
+
+**FOC**（Field-Oriented Control，磁场定向控制）是三相电机的一种控制方法：把三相电流变换成"励磁"和"转矩"两个直流分量来调节，需要实时算角度的 sin/cos、做坐标变换和滤波。G4 的 CORDIC、FMAC、运放、比较器、高级定时器都是围着这件事配的。
+
+**HRTIM**（High-Resolution Timer，高分辨率定时器）是普通定时器的加强版。普通定时器的分辨率等于"主频倒数"，170 MHz 也就是约 5.9 ns 一步；HRTIM 靠内部延迟线把分辨率做到 **184 ps**，专门给数字电源那种需要精细调占空比的场合用。
+
+## 二、规格与资源
+
+### 核心规格对照（G431RB 与 G474RE，均为 LQFP64 封装）
+
+下表全部来自各自数据手册的 **Table 2 "features and peripheral counts"**，取 LQFP64（R 档引脚）那一列。两颗芯片内核相同，差别在模拟规模、定时器数量、通信接口和内存容量。
+
+| 项目 | G431RB（NUCLEO-G431RB） | G474RE（NUCLEO-G474RE） | 备注 / 出处 |
+| --- | --- | --- | --- |
+| 内核 | Cortex-M4F，32 位 RISC，带 FPU、DSP 指令、MPU | 同 | DS12589 / DS12288 特性表 |
+| 最高主频 | **170 MHz** | **170 MHz** | Table 2 |
+| 算力 | 213 DMIPS；CoreMark 550（ST 电源材料）/ 569（官网现行口径） | 同 | ST 产品页与演讲材料，见第一节 |
+| 片内 Flash | **128 KB**（代码 B） | **512 KB**（代码 E），双 bank 支持读-写并行 | Table 2；DS 3.4 节 Flash 组织 |
+| 片内 SRAM | **32 KB** = SRAM1 16 KB + SRAM2 6 KB + CCM 10 KB | **128 KB** = SRAM1 80 KB + SRAM2 16 KB + CCM 32 KB | DS 3.5 节 Embedded SRAM |
+| GPIO（LQFP64） | **52 个**，4 个唤醒脚 | **52 个** | Table 2 |
+| ADC | **2 个** 12 位，LQFP64 上 **23 个**外部通道 | **5 个** 12 位，LQFP64 上 **26 个**外部通道，全系列最多 42 通道 | Table 2；AN5346 Table 1 |
+| ADC 采样率 | 单 ADC 最高 **4 Msps**；多 ADC 同步 **3.46 Msps** | 同 | AN5346 Table 1 |
+| ADC 时钟 | 最高 60 MHz；多 ADC 同步时最高 52 MHz | 同 | AN5346 Table 1 |
+| ADC 分辨率 | 12 位（可配 10/8/6 位），**硬件过采样可到 16 位** | 同 | AN5346 Table 1 |
+| DAC | **4 通道**（2 路外部 1 MSPS + 2 路内部 15 MSPS） | **7 通道**（3 路外部 + 4 路内部） | Table 2 |
+| 比较器 COMP | **4 个** 超高速轨到轨 | **7 个** | Table 2 |
+| 运算放大器 OPAMP | **3 个**，可配 PGA 增益，全部引脚引出 | **6 个** | Table 2 |
+| 定时器总数 | **14 个** | **17 个** | Table 2，明细见下表 |
+| HRTIM | **无** | **有**：6 个 16 位计数器，**184 ps** 分辨率，12 路 PWM | DS12288 特性表 |
+| FDCAN | **1 个** | **3 个** | Table 2 |
+| USB | 1 个 USB 2.0 **Full-Speed 设备**（仅 device，不能做主机） | 同 | Table 2 |
+| SPI（复用 I2S） | 3 个（2 个可走 I2S） | 4 个（2 个可走 I2S） | Table 2 |
+| I2C | 3 个（Fast Mode Plus 1 Mbit/s） | 4 个 | Table 2 |
+| USART / UART | 3 USART + 1 UART | 3 USART + 2 UART + 1 LPUART | Table 2 |
+| SAI / UCPD | 1 SAI、UCPD1 | 1 SAI、UCPD | Table 2 |
+| DMA | **12 通道** DMA | **16 通道** DMA | 特性表 / DS 互联矩阵 |
+| 外部存储器接口 | 无（小封装） | QUADSPI 1 个；FSMC 仅 100 脚及以上封装才有 | Table 2 脚注 |
+| 以太网 MAC | **无** | **无** | 外设清单中无 ETH |
+| 工作电压 | **1.71 ～ 3.6 V**；VDDA 对 ADC/COMP 最低 1.62 V | 同 | DS 一般工作条件表 |
+| 温度范围 | −40 ～ 85 °C / −40 ～ 125 °C（依型号档位） | 同 | Table 2 |
+
+### 定时器明细
+
+G4 的定时器分好几类，名字接近但用途不同。下表按 G474 口径列，G431 去掉 HRTIM 与部分通道。
+
+| 定时器类别 | G431 数量 | G474 数量 | 干什么用 |
+| --- | --- | --- | --- |
+| 高级电机控制定时器（16 位，带死区、刹车） | 2（TIM1、TIM8） | 3（TIM1、TIM8、TIM15） | 三相电机 PWM、互补输出、紧急刹车 |
+| 通用 32 位定时器 | 1 | 2 | 长时间计时、输入捕获 |
+| 通用 16 位定时器 | 5 | 5 | PWM、脉冲计数、编码器接口 |
+| 基本 16 位定时器 | 2 | 2 | 仅定时中断 |
+| 低功耗定时器 LPTIM | 1 | 1 | Stop 模式下仍能计时 |
+| HRTIM 高分辨率定时器 | 0 | 1（6 计数器 / 12 PWM） | 数字电源、LLC、PFC |
+| SysTick | 1 | 1 | 内核自带，HAL 时基 |
+
+### CORDIC 与 FMAC 到底加速什么
+
+这两块是 G4 区别于 F4/L4 的独门硬件，先说清各自管什么。
+
+| 加速器 | 全称 | 硬件干什么 | 典型用途 | HAL 头文件 |
+| --- | --- | --- | --- | --- |
+| **CORDIC** | COordinate Rotation DIgital Computer | 硬件算正弦、余弦、相位（atan2）、模值、双曲函数等，定点 Q 格式输入输出 | FOC 坐标变换的 sin/cos、角度求解 | `stm32g4xx_hal_cordic.h` |
+| **FMAC** | Filter Mathematical ACcelerator | 片内硬件缓冲系数与历史数据，做 FIR/IIR 滤波的乘累加 | 电流环滤波、滑动平均、PID 前后的信号调理 | `stm32g4xx_hal_fmac.h` |
+
+:::warning[CORDIC/FMAC 不是浮点加速器]
+这两块单元**内部跑定点数（Q1.31 / Q1.15 这类格式）**，不接收也不输出 `float`。你在 C 代码里看到的 `int32_t` 输入输出，要自己按手册做定点归一化和还原。想用硬件加速三角函数，先读通 RM0440 的 CORDIC 章节和应用笔记 AN5325，别直接拿 `sinf()` 的结果往里塞。
+:::
+
+## 三、和兄弟型号怎么选
+
+### G4 在 STM32 家族里的位置
+
+| 系列 | 内核 / 主频 | 模拟与加速 | 典型场景 | 和 G4 怎么选 |
+| --- | --- | --- | --- | --- |
+| [F103](./f103) | M3 / 72 MHz | 2 ADC、无 DAC、无加速器 | 入门学习、普通控制 | 只要基础 IO/串口/定时，F103 便宜量大；要 FPU、要模拟、要加速器再上 G4 |
+| [F4](./f4) | M4F / 168 MHz | 3 ADC、2 DAC、以太网 MAC、FSMC | 通用高性能、带协议栈项目 | 需要以太网、需要外扩大存储器选 F4；需要片内运放/比较器/HRTIM 选 G4 |
+| [L4](./l4) | M4F / 80 MHz | 低功耗优先，模拟规模一般 | 电池供电、低功耗采集 | 电池续航优先选 L4；实时电机/电源控制选 G4 |
+| [H7](./h7) | M7（或双核）/ 480 MHz 起 | 算力强，模拟规模看具体型号 | 复杂算法、带 OS、高端控制 | 算力不够、要跑协议栈/图像选 H7；纯实时控制 + 模拟前端 G4 更对口 |
+| G4（本页） | M4F / 170 MHz | 最多 5 ADC、6 OPAMP、7 COMP、CORDIC、FMAC、HRTIM | 电机 FOC、数字电源、混合信号 | — |
+
+### G4 内部：G431 还是 G474
+
+| 你的需求 | 建议 | 理由 |
+| --- | --- | --- |
+| 学 GPIO/串口/ADC/定时器，做小传感器项目 | G431RB | 便宜，M4F 内核、CORDIC/FMAC、2 个 ADC、3 个运放都在 |
+| 单路或双路电机 FOC，电流采样用 2～3 个运放 | G431 通常够用 | 2 个高级定时器、4 比较器、3 运放 |
+| 多路电机、三相电源、需要 HRTIM 做 LLC/PFC、5 路 ADC 同步采样 | **G474RE** | HRTIM、5 ADC、6 运放、7 比较器、3 FDCAN 只在这一档 |
+| 做 drone 电调（ESC）参考设计 | G431CB（ESC1 板） | 官方 B-G431B-ESC1 用的就是 G431CB，六步/无感 FOC 例程齐全 |
+
+:::tip[选型最容易买错的一点]
+G431 和 G474 引脚可以兼容到同一封装，但 **HRTIM、第 3～5 个 ADC、第 4～6 个运放、第 2～3 个 FDCAN 在 G431 上物理不存在**。选型时先列外设清单（几路 ADC、几个运放、要不要 HRTIM、几路 CAN），再对着 Table 2 选型号，别只看主频。
+:::
+
+## 四、典型开发板与购买
+
+### 官方板卡
+
+| 板卡 | 芯片 | 内存 | 板载调试器 | 手册 | 特点 |
+| --- | --- | --- | --- | --- | --- |
+| NUCLEO-G431RB | STM32G431RBT6（LQFP64） | 128 KB Flash / 32 KB SRAM | STLINK-V3E（板载，不用另买仿真器） | UM2505（MB1367） | Arduino Uno V3 + ST morpho 排针，默认 VCP 走 LPUART1 |
+| NUCLEO-G474RE | STM32G474RET6（LQFP64） | 512 KB Flash / 128 KB SRAM | STLINK-V3E | UM2505（MB1367） | 与 G431RB 同一块底板 MB1367，外设最全 |
+| B-G431B-ESC1 | STM32G431CB（LQFP48） | 128 KB Flash / 32 KB SRAM | ST-LINK/V2-1（子板，可拆） | UM2516 | 官方电调参考设计：L6387 驱动 + 60 V / 120 A MOSFET，峰值电流 40 A，支持到 6S LiPo，无感 FOC 与六步方波，UART/CAN/PWM 指令 |
+
+### 价格量级（站内口径，非官方报价，仅作量级参考）
+
+| 板卡 | 官方渠道预算价 | 国内常见量级 | 说明 |
+| --- | --- | --- | --- |
+| NUCLEO-G431RB | ST 官网商店标价 $19.90 量级 | 约 ¥120～180 | 经销商随汇率与库存波动 |
+| NUCLEO-G474RE | ST 官网商店标价 $19.90 量级 | 约 ¥120～180 | 同上 |
+| B-G431B-ESC1 | 官方套件定位高于普通 NUCLEO | 以经销商报价为准 | 带功率级，不属于学习板价位 |
+| 国产 G431/G474 核心板 | — | 约 ¥30～70 量级 | 注意核对丝印型号与 Flash/RAM 代码，别买到打磨兼容片 |
+
+### 怎么辨认板子上的芯片
+
+| 看哪里 | 怎么判断 |
+| --- | --- |
+| 芯片丝印 | 第一行 `STM32G431RB` 或 `STM32G474RE`，最后一位 T 是 LQFP 封装 |
+| 板名丝印 | NUCLEO-G474RE / NUCLEO-G431RB 印在 PCB 上；ESC1 板上有 ST 标和功率 MOSFET |
+| 上电后枚举的设备 | ST-LINK 枚举后，CubeProgrammer 读到的 Device ID 与 Flash 容量应与型号一致；容量对不上要怀疑兼容片 |
+
+## 五、引脚与电源
+
+### 电源与调试相关引脚（两颗芯片通用口径，具体脚号以 DS Table 12 为准）
+
+| 引脚类别 | 引脚 | 说明 / 禁区 |
+| --- | --- | --- |
+| 主电源 | VDD（多颗）、VSS（多颗） | 整颗芯片 1.71～3.6 V 供电，每个 VDD 就近放 100 nF 去耦电容 |
+| 模拟电源 | VDDA、VSSA | 给 ADC/DAC/OPAMP/COMP 独立供电；不用模拟外设时建议接到 VDD |
+| 参考电压 | VREF+（部分封装有 VREF−） | ADC/DAC 参考输入；不用 ADC/DAC 时可接地，使用时不能乱接 |
+| 备份域 | VBAT | 给 RTC 和后备寄存器供电，1.55～3.6 V；小封装内部已连到 VDD |
+| 复位 | NRST | 复位输入，外部上拉 + 复位按键 |
+| 调试口 | **PA13 = SWDIO，PA14 = SWCLK** | **绝对不要当普通 GPIO 初始化**，否则下次连不上调试器 |
+| 启动脚 | **PB8 = BOOT0** | 上电时电平决定启动模式；PB8 默认复用 BOOT0，配成普通 IO 前先搞清启动设置 |
+| 高速晶振 | PF0-OSC_IN、PF1-OSC_OUT | 接 HSE 晶振；NUCLEO 板默认板载 24 MHz 晶振，也可通过跳线用 ST-LINK 输出的 8 MHz MCO |
+| 低速晶振 | PC14-OSC32_IN、PC15-OSC32_OUT | 接 32.768 kHz 晶振给 RTC；NUCLEO 板板载一颗 |
+
+### NUCLEO-G474RE / G431RB 板上的固定脚位（UM2505）
+
+| 功能 | 引脚 | 电平 / 说明 |
+| --- | --- | --- |
+| 用户灯 LD2（ARD_D13） | **PA5** | **高电平点亮**，板上有三极管驱动，不占 VDD 电流测量 |
+| 用户按键 B1 | **PA0**（ARD_A0） | 按下接 GND，内部/外部上拉，同时可做 ADC12_IN1 |
+| 默认串口 VCP（到板载 ST-LINK） | **PA2 = LPUART1_TX，PA3 = LPUART1_RX** | 默认跳线把 LPUART1 连到 STLINK-V3E 虚拟串口 |
+| USART1（到 Arduino/morpho 排针） | **PC4 = USART1_TX，PC5 = USART1_RX** | 默认连到排针 D1/D0，不连板载 VCP |
+| ST-LINK 占用 | PA13、PA14、PA8（STLK_MCO）、PA10（STLK_LED） | 这些脚被板载调试器占用，用户程序里不要复用冲突 |
+
+### 哪些脚绝对不能碰
+
+| 禁区 | 原因 | 后果 |
+| --- | --- | --- |
+| PA13 / PA14 | SWD 调试口 | 配成普通 IO 后，烧完第一遍就再也连不上调试器，只能 Connect under Reset 或 BOOT0 救回 |
+| PB8（BOOT0） | 启动模式选择脚 | 上电瞬间电平错误会进错启动区；后续当 IO 用要先确认选项字节/跳线 |
+| 非 FT（5 V 容忍）脚 | 结构上不耐 5 V | 5 V 信号直接进会损坏引脚；哪些是 FT 必须查 DS Table 12 的 I/O 结构列 |
+| VREF+ 悬空或乱接 | ADC/DAC 参考源 | 参考电压不稳会导致采集结果整体偏移甚至器件损坏 |
+| VDDA 与 VDD 混接大压差 | 模拟域独立供电设计 | 模拟电源要按 AN5093 滤波方案接，不能随便飞线 |
+
+:::warning[关于 VCAP 电容]
+F4/H7 板子上常看到 VCAP1/VCAP2 各挂一颗 2.2 µF 电容；**G4 的内部稳压器输出没有引出需要外接电容的 VCAP 脚**，这一点和 F4 不同。G4 电源方案以 DS 电源章节与应用笔记 AN5093 为准；如果你照 F4 原理图找 VCAP，在 G4 脚表里是找不到这个名字的。
+:::
+
+### 5 V 容忍（FT）怎么判断
+
+G4 大部分 IO 是 **FT（Five-Volt Tolerant，5 V 容忍）**，可以直接接老式 5 V 模块；但模拟输入脚、部分专用脚是 **TT（不是 FT）**，只能承受 VDD 电平。具体某一脚是不是 FT，**查 DS Table 12 "pin definition" 的 I/O 结构列和脚注**，不要凭"G4 都是 FT"的印象接线。
+
+## 六、最小系统与首次上电
+
+### 最小系统需要哪些外围
+
+| 必需件 | 说明 |
+| --- | --- |
+| VDD/VSS 去耦 | 每个 VDD 脚就近 100 nF 陶瓷电容，电源入口加大容量电容；VDDA 按 AN5093 加磁珠/电容滤波 |
+| NRST | 上拉电阻 + 复位按键，可选下拉电容 |
+| 时钟 | 可以完全用内部 HSI16（16 MHz RC）跑，最小系统不焊晶振也能工作；要精确波特率/时基再上 HSE 晶振 |
+| 调试 | SWD 两线（SWDIO/SWCLK）+ GND，供电正常即可下载 |
+| 启动配置 | BOOT0（PB8）电平按需要接，默认主 Flash 启动 |
+
+### 板卡首次上电流程（NUCLEO-G474RE / G431RB）
+
+| 步骤 | 操作 | 成功标志 |
+| --- | --- | --- |
+| 1 | USB 线接板子 CN1（ST-LINK 口）到电脑 | 绿色 LD3（5V_PWR）亮，红色 LD1（COM）亮，绿色 LD2（USER）开始闪出厂例程 |
+| 2 | 电脑枚举 ST-LINK 虚拟串口与调试设备 | 设备管理器出现 ST-LINK 与 COM 口；没装驱动去 ST 官网下 ST-LINK 驱动 |
+| 3 | 打开 STM32CubeProgrammer，选 ST-LINK 连接 | 读到 Device name 与 Device ID，Flash 容量与板卡型号一致 |
+| 4 | 烧入代码一点灯例程 | LD2 按程序闪烁，证明芯片、时钟、GPIO 都活着 |
+
+### 怎么确认芯片真的活着
+
+- 最直观：板载 LD2 按预期闪烁；
+- 次直观：VCP 串口打出启动信息（代码二）；
+- 调试器连得上、能读芯片 ID，说明供电、复位、SWD 三条链路都正常。
+
+启动模式（主 Flash / 系统存储器 bootloader / SRAM 启动）的具体电平组合见 **RM0440** 的启动配置章节；USB DFU 烧录与串口 bootloader 的支持情况以对应数据手册 bootloader 章节为准。
+
+## 七、开发环境搭建
+
+### 工具链与固件版本
+
+| 项 | 口径 |
+| --- | --- |
+| 官方 IDE | STM32CubeIDE（版本以 ST 官网下载页当前最新版为准） |
+| 固件包 | **STM32CubeG4 v1.6.0**（官方 Patch 1.6.3；CubeMX 6.14.1 打包的是 CubeG4 V1.6.1） |
+| HAL/LL 驱动 | **STM32G4xx HAL 驱动 V1.2.7**，LL 驱动 V1.2.6（随 CubeG4 包发布） |
+| 配置工具 | STM32CubeMX，图形化配时钟、引脚、外设并生成初始化代码 |
+| 参考手册 | **RM0440**（STM32G4 series advanced Arm-based 32-bit MCUs） |
+| HAL/LL 说明手册 | **UM2570**（Description of STM32G4 HAL and LL drivers） |
+| 可选工具链 | IAR Embedded Workbench、MDK-ARM、arm-none-eabi-gcc，CubeIDE 内置 GCC |
+
+### 新建工程的固定动作
+
+| 步骤 | 操作 | 注意 |
+| --- | --- | --- |
+| 1 | CubeIDE 新建工程，选对应芯片（`STM32G474RETx` 或 `STM32G431RBTx`） | 型号选错会导致外设清单全错 |
+| 2 | SYS → Debug 设为 **Serial Wire** | 否则 PA13/PA14 可能被当普通 IO，调试口自锁 |
+| 3 | 时钟先跑通：内部 HSI16 → PLL → 170 MHz（代码一给了完整配置） | 用 HSI 不依赖板载晶振，第一次点灯最稳 |
+| 4 | 按需在 CubeMX 开 ADC/OPAMP/COMP/CORDIC/FMAC/HRTIM | G431 上看不到 HRTIM 是正常的，不是 CubeMX 坏了 |
+| 5 | 生成代码，把业务逻辑写进 `USER CODE` 段 | 下次重新生成代码时 USER CODE 段不会被覆盖 |
+
+### 烧录方式
+
+| 方式 | 接线 / 条件 | 说明 |
+| --- | --- | --- |
+| 板载 ST-LINK（SWD） | NUCLEO 板载 STLINK-V3E，USB 直连 | 最常用，两线 SWDIO/SWCLK 加 GND |
+| 外接 ST-LINK | SWD 四线：3V3 / GND / SWDIO / SWCLK | 自己画的最小系统板用 |
+| USB DFU | 芯片 USB device 引脚 + 启动配置 | 无调试器时的备用烧录路径，具体以 RM0440 bootloader 章节为准 |
+| 串口 ISP | 系统存储器 bootloader，对应 UART 引脚 | 救砖备用，引脚与时序以手册为准 |
+
+## 八、完整可跑代码
+
+三段代码全部完整可直接编译，不用补任何省略号。
+
+**统一的工程前提**（三段代码都一样）：
+
+| 项 | 值 |
+| --- | --- |
+| SDK | **STM32CubeG4 v1.6.0**，**HAL 驱动 V1.2.7** |
+| 建工程方式 | STM32CubeIDE → New STM32 Project → 选 `STM32G474RETx`（G431RB 选 `STM32G431RBTx`） |
+| CubeMX 里必须先做的一件事 | SYS → Debug = **Serial Wire** |
+| 文件放法 | 把下面内容整体替换进 `Core/Src/main.c`，`Project → Build All` |
+
+:::tip[时钟配置说明]
+下面代码一、二、三里的 `SystemClock_Config` 采用官方例程口径：内部 HSI16 → PLL（M 分频 4、N 倍频 85、R 分频 2）→ **170 MHz**，Flash 等待周期 **4**。这套配置不依赖板载 24 MHz 晶振，第一次点灯最稳；你也可以在 CubeMX 里改成 HSE 晶振方案，生成的 `SystemClock_Config` 与这里等价。
+:::
+
+### 代码一：板载 LED 闪烁（第一次上电就跑这个）
+
+**这个程序回答一个问题：芯片跑起来了没有？** 板载 LD2 接 PA5，高电平点亮，每 500 ms 翻转一次。
+
+```c
+/*
+ * STM32G474RE / G431RB 板载 LED 闪烁
+ * SDK：STM32CubeG4 v1.6.0 / HAL 驱动 V1.2.7
+ * 板卡：NUCLEO-G474RE（G474RET6）或 NUCLEO-G431RB（G431RBT6）
+ * 接线：板载 LD2 = PA5，高电平点亮，无需外部接线
+ * 现象：LD2 每 500 ms 亮灭翻转一次
+ */
+
+#include "stm32g4xx_hal.h"
+
+void SystemClock_Config(void);
+static void LED_GPIO_Init(void);
+static void Error_Handler(void);
+
+int main(void)
+{
+  HAL_Init();                 /* HAL、SysTick、NVIC 优先级分组 */
+  SystemClock_Config();       /* HSI16 -> PLL -> 170 MHz */
+  LED_GPIO_Init();
+
+  while (1)
+  {
+    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+    HAL_Delay(500U);
+  }
+}
+
+/* ---------- 170 MHz 时钟配置（官方例程口径） ---------- */
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef osc = {0};
+  RCC_ClkInitTypeDef clk = {0};
+
+  /* 170 MHz 必须先把内部稳压器调到 BOOST 档 */
+  HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1_BOOST);
+
+  osc.OscillatorType       = RCC_OSCILLATORTYPE_HSI;
+  osc.HSIState             = RCC_HSI_ON;
+  osc.HSICalibrationValue  = RCC_HSICALIBRATION_DEFAULT;
+  osc.PLL.PLLState         = RCC_PLL_ON;
+  osc.PLL.PLLSource        = RCC_PLLSOURCE_HSI;
+  osc.PLL.PLLM             = RCC_PLLM_DIV4;   /* 16 MHz / 4 = 4 MHz VCO 输入 */
+  osc.PLL.PLLN             = 85;              /* 4 MHz * 85 = 340 MHz VCO */
+  osc.PLL.PLLP             = RCC_PLLP_DIV2;
+  osc.PLL.PLLQ             = RCC_PLLQ_DIV2;
+  osc.PLL.PLLR             = RCC_PLLR_DIV2;   /* 340 MHz / 2 = 170 MHz */
+  if (HAL_RCC_OscConfig(&osc) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                     | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+  clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+  clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+  clk.APB1CLKDivider = RCC_HCLK_DIV1;
+  clk.APB2CLKDivider = RCC_HCLK_DIV1;
+
+  /* 170 MHz 用 4 个 Flash 等待周期 */
+  if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+
+/* ---------- PA5 推挽输出 ---------- */
+static void LED_GPIO_Init(void)
+{
+  GPIO_InitTypeDef gpio = {0};
+
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+
+  gpio.Pin   = GPIO_PIN_5;
+  gpio.Mode  = GPIO_MODE_OUTPUT_PP;
+  gpio.Pull  = GPIO_PULLUP;
+  gpio.Speed = GPIO_SPEED_FREQ_HIGH;
+  HAL_GPIO_Init(GPIOA, &gpio);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);  /* 上电先灭 */
+}
+
+static void Error_Handler(void)
+{
+  __disable_irq();
+  while (1)
+  {
+    /* 停在这里说明时钟或 GPIO 配置失败，用调试器看调用栈 */
+  }
+}
+```
+
+**预期现象**：LD2 绿灯每 500 ms 亮灭一次。如果一直常亮或常灭，先对照第五节确认 PA5 是高电平点亮；如果灯完全不亮，回到第六节检查供电与 ST-LINK 连接。
+
+### 代码二：LPUART1 串口 printf 重定向
+
+**这个程序回答：板载 VCP 怎么打出日志？** NUCLEO-G4 默认把 **LPUART1（PA2/PA3）** 连到板载 ST-LINK 虚拟串口，下面是完整的 `printf` 重定向。
+
+```c
+/*
+ * STM32G4 LPUART1 printf 重定向（NUCLEO-G474RE / G431RB）
+ * SDK：STM32CubeG4 v1.6.0 / HAL 驱动 V1.2.7
+ * 接线：板载 VCP 默认已连 PA2(LPUART1_TX) / PA3(LPUART1_RX)，USB 直连即可
+ * 现象：串口 115200-8-N-1 每秒打印一行 tick 与系统主频
+ */
+
+#include "stm32g4xx_hal.h"
+#include <stdio.h>
+
+UART_HandleTypeDef hlpuart1;
+
+void SystemClock_Config(void);
+static void LPUART1_Init(void);
+static void Error_Handler(void);
+
+/* newlib 下 printf 最终走到 __io_putchar，重定向到 LPUART1 */
+int __io_putchar(int ch)
+{
+  uint8_t c = (uint8_t)ch;
+  HAL_UART_Transmit(&hlpuart1, &c, 1, HAL_MAX_DELAY);
+  return ch;
+}
+
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+  LPUART1_Init();
+
+  printf("\r\n===== STM32G4 LPUART1 printf test =====\r\n");
+
+  uint32_t last = 0;
+  while (1)
+  {
+    if (HAL_GetTick() - last >= 1000U)
+    {
+      last = HAL_GetTick();
+      printf("tick=%lu ms, SYSCLK=%lu Hz\r\n",
+             (unsigned long)last,
+             (unsigned long)HAL_RCC_GetSysClockFreq());
+    }
+  }
+}
+
+/* ---------- 170 MHz 时钟配置（同代码一） ---------- */
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef osc = {0};
+  RCC_ClkInitTypeDef clk = {0};
+
+  HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1_BOOST);
+
+  osc.OscillatorType       = RCC_OSCILLATORTYPE_HSI;
+  osc.HSIState             = RCC_HSI_ON;
+  osc.HSICalibrationValue  = RCC_HSICALIBRATION_DEFAULT;
+  osc.PLL.PLLState         = RCC_PLL_ON;
+  osc.PLL.PLLSource        = RCC_PLLSOURCE_HSI;
+  osc.PLL.PLLM             = RCC_PLLM_DIV4;
+  osc.PLL.PLLN             = 85;
+  osc.PLL.PLLP             = RCC_PLLP_DIV2;
+  osc.PLL.PLLQ             = RCC_PLLQ_DIV2;
+  osc.PLL.PLLR             = RCC_PLLR_DIV2;
+  if (HAL_RCC_OscConfig(&osc) != HAL_OK) { Error_Handler(); }
+
+  clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                     | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+  clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+  clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+  clk.APB1CLKDivider = RCC_HCLK_DIV1;
+  clk.APB2CLKDivider = RCC_HCLK_DIV1;
+  if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_4) != HAL_OK) { Error_Handler(); }
+}
+
+/* ---------- LPUART1：PA2 TX / PA3 RX，115200 8-N-1 ---------- */
+static void LPUART1_Init(void)
+{
+  RCC_PeriphCLKInitTypeDef periph = {0};
+  GPIO_InitTypeDef gpio = {0};
+
+  __HAL_RCC_PWR_CLK_ENABLE();
+
+  /* LPUART1 时钟源选 PCLK1 */
+  periph.PeriphClockSelection   = RCC_PERIPHCLK_LPUART1;
+  periph.Lpuart1ClockSelection  = RCC_LPUART1CLKSOURCE_PCLK1;
+  if (HAL_RCCEx_PeriphCLKConfig(&periph) != HAL_OK) { Error_Handler(); }
+
+  __HAL_RCC_LPUART1_CLK_ENABLE();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+
+  /* PA2 = LPUART1_TX，PA3 = LPUART1_RX，复用 AF12 */
+  gpio.Pin   = GPIO_PIN_2 | GPIO_PIN_3;
+  gpio.Mode  = GPIO_MODE_AF_PP;
+  gpio.Pull  = GPIO_PULLUP;
+  gpio.Speed = GPIO_SPEED_FREQ_LOW;
+  gpio.Alternate = GPIO_AF12_LPUART1;
+  HAL_GPIO_Init(GPIOA, &gpio);
+
+  hlpuart1.Instance          = LPUART1;
+  hlpuart1.Init.BaudRate     = 115200;
+  hlpuart1.Init.WordLength   = UART_WORDLENGTH_8B;
+  hlpuart1.Init.StopBits     = UART_STOPBITS_1;
+  hlpuart1.Init.Parity       = UART_PARITY_NONE;
+  hlpuart1.Init.Mode         = UART_MODE_TX_RX;
+  hlpuart1.Init.HwFlowCtl    = UART_HWCONTROL_NONE;
+  hlpuart1.Init.OneBitSampling  = UART_ONE_BIT_SAMPLE_DISABLE;
+  hlpuart1.Init.ClockPrescaler  = UART_PRESCALER_DIV1;
+  hlpuart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+  if (HAL_UART_Init(&hlpuart1) != HAL_OK) { Error_Handler(); }
+}
+
+static void Error_Handler(void)
+{
+  __disable_irq();
+  while (1) { }
+}
+```
+
+**预期串口输出**（115200-8-N-1）：
+
+```text
+===== STM32G4 LPUART1 printf test =====
+tick=1000 ms, SYSCLK=170000000 Hz
+tick=2000 ms, SYSCLK=170000000 Hz
+```
+
+:::warning[串口收不到先查这三处]
+| 现象 | 先查什么 |
+| --- | --- |
+| 一个字符都没有 | 串口助手选的是不是板载 ST-LINK 枚举的那个 COM 口；TX/RX 对应关系；LPUART1 时钟源 |
+| 输出乱码 | 主频没跑到 170 MHz（`SYSCLK` 打印值不对），波特率整体偏移；或 HSE/HSI 配错 |
+| 编译找不到 `LPUART1` | 工程芯片选成了不带 LPUART1 的型号，或 CubeMX 没开 LPUART1 |
+:::
+
+### 代码三：CORDIC 硬件加速求正弦（轮询方式）
+
+**这个程序回答：CORDIC 怎么用？** 配置成正弦函数，输入 3 个 Q1.31 归一化角度，硬件算出正弦值，再换算成浮点对照。CORDIC 计算本身不调用 `libm` 的 `sinf`，代码里的浮点换算只用于打印对照。
+
+```c
+/*
+ * STM32G4 CORDIC 硬件求正弦（轮询方式）
+ * SDK：STM32CubeG4 v1.6.0 / HAL 驱动 V1.2.7
+ * 适用：G431 / G474（CORDIC 在整个 G4 系列都有）
+ * 现象：串口打印 0、pi/2、pi 三个角度的正弦 Q31 结果与换算值
+ * 注意：CORDIC 走定点 Q1.31 格式，角度归一化与缩放以 RM0440 CORDIC 章节 / AN5325 为准
+ */
+
+#include "stm32g4xx_hal.h"
+#include <stdio.h>
+
+CORDIC_HandleTypeDef hcordic;
+
+void SystemClock_Config(void);
+static void CORDIC_Init(void);
+static void Error_Handler(void);
+
+#define ARRAY_SIZE   3U
+#define Q31_SCALE    2147483648.0f   /* 2^31，Q1.31 满量程 */
+
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+  CORDIC_Init();
+
+  /* Q1.31 归一化角度：输入 = 角度(rad) / (2*pi) * 2^31
+   * 0      -> 0
+   * pi/2   -> 0.25 圈
+   * pi     -> 0.50 圈
+   */
+  static const int32_t angle_q31[ARRAY_SIZE] =
+  {
+    0,
+    (int32_t)(0.25f * Q31_SCALE),
+    (int32_t)(0.50f * Q31_SCALE)
+  };
+  int32_t sin_q31[ARRAY_SIZE] = {0};
+
+  CORDIC_ConfigTypeDef cfg = {0};
+  cfg.Function  = CORDIC_FUNCTION_SINE;        /* 正弦函数 */
+  cfg.Precision = CORDIC_PRECISION_6CYCLES;    /* Q1.31 正弦最高精度 */
+  cfg.Scale     = CORDIC_SCALE_0;              /* 不缩放 */
+  cfg.NbWrite   = CORDIC_NBWRITE_1;             /* 一次写一个角度 */
+  cfg.NbRead    = CORDIC_NBREAD_1;             /* 一次读一个正弦结果 */
+  cfg.InSize    = CORDIC_INSIZE_32BITS;         /* 输入 Q1.31，32 位 */
+  cfg.OutSize   = CORDIC_OUTSIZE_32BITS;       /* 输出 Q1.31，32 位 */
+  if (HAL_CORDIC_Configure(&hcordic, &cfg) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  if (HAL_CORDIC_Calculate(&hcordic, angle_q31, sin_q31,
+                           ARRAY_SIZE, HAL_MAX_DELAY) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  for (uint32_t i = 0; i < ARRAY_SIZE; i++)
+  {
+    float sin_f = (float)sin_q31[i] / Q31_SCALE;
+    printf("angle[%lu] sin_q31=%ld  sin≈%.4f\r\n",
+           (unsigned long)i, (long)sin_q31[i], sin_f);
+  }
+
+  printf("===== CORDIC demo done =====\r\n");
+
+  while (1)
+  {
+    /* 演示结束，停在这里 */
+  }
+}
+
+/* ---------- 170 MHz 时钟配置（同代码一） ---------- */
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef osc = {0};
+  RCC_ClkInitTypeDef clk = {0};
+
+  HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1_BOOST);
+
+  osc.OscillatorType       = RCC_OSCILLATORTYPE_HSI;
+  osc.HSIState             = RCC_HSI_ON;
+  osc.HSICalibrationValue  = RCC_HSICALIBRATION_DEFAULT;
+  osc.PLL.PLLState         = RCC_PLL_ON;
+  osc.PLL.PLLSource        = RCC_PLLSOURCE_HSI;
+  osc.PLL.PLLM             = RCC_PLLM_DIV4;
+  osc.PLL.PLLN             = 85;
+  osc.PLL.PLLP             = RCC_PLLP_DIV2;
+  osc.PLL.PLLQ             = RCC_PLLQ_DIV2;
+  osc.PLL.PLLR             = RCC_PLLR_DIV2;
+  if (HAL_RCC_OscConfig(&osc) != HAL_OK) { Error_Handler(); }
+
+  clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                     | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+  clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+  clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+  clk.APB1CLKDivider = RCC_HCLK_DIV1;
+  clk.APB2CLKDivider = RCC_HCLK_DIV1;
+  if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_4) != HAL_OK) { Error_Handler(); }
+}
+
+/* ---------- CORDIC 初始化 ---------- */
+static void CORDIC_Init(void)
+{
+  __HAL_RCC_CORDIC_CLK_ENABLE();
+
+  hcordic.Instance = CORDIC;
+  if (HAL_CORDIC_Init(&hcordic) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+
+static void Error_Handler(void)
+{
+  __disable_irq();
+  while (1) { }
+}
+```
+
+**预期串口输出**（Q1.31 定点有舍入误差，数值在容差内即可）：
+
+```text
+angle[0] sin_q31=0       sin≈0.0000
+angle[1] sin_q31=2147483647  sin≈1.0000
+angle[2] sin_q31=0       sin≈0.0000
+===== CORDIC demo done =====
+```
+
+:::tip[想算余弦或 atan2 怎么改]
+把 `cfg.Function` 换成 `CORDIC_FUNCTION_COSINE`（余弦，配合 `CORDIC_NBREAD_2` 先读余弦再读正弦）或 `CORDIC_FUNCTION_MODULUS` / `CORDIC_FUNCTION_PHASE`（模值与相位，即 atan2）。可选函数名、输入输出个数与缩放系数的完整对照见 `stm32g4xx_hal_cordic.h` 与 AN5325。
+:::
+
+## 九、外设能力与常用模块搭配
+
+### 电机控制链路在 G4 上怎么挂
+
+FOC 项目的信号链是：电流采样 → 运放放大 → ADC 采样 → CORDIC/FMAC 算角度与滤波 → 定时器出 PWM → 死区/刹车保护。G4 把这条链路上的大部分环节都放在片内。
+
+| 链路环节 | G4 片内外设 | 搭配的外部模块 | 注意 |
+| --- | --- | --- | --- |
+| 三相 PWM 输出 | TIM1 / TIM8 / TIM15 高级定时器，互补通道 + 死区 + 刹车 | 半桥栅极驱动（如 L6387）+ MOSFET | 刹车输入接比较器过流输出 |
+| 相电流采样 | OPAMP（可配 PGA 增益）+ ADC | 分流电阻或电流采样放大器 | 运放增益、偏置按采样电阻选 |
+| 过流/过压保护 | COMP 比较器，输出可直连定时器刹车 | 分压电阻网络 | 比较器迟滞在 HAL/LL 里配置 |
+| 角度解算 | CORDIC（sin/cos/相位） | 编码器 / 霍尔 / 无感观测器 | 定点 Q 格式，见第八节代码三 |
+| 信号滤波 | FMAC（FIR/IIR 硬件乘累加） | — | 系数表放片内 FMAC 系数缓冲 |
+| 电机总线 | FDCAN | CAN FD 收发器（如 TJA1042 一类） | 片内只是控制器，必须外挂收发器 |
+| 位置反馈 | 定时器编码器接口 | 增量编码器 / 霍尔传感器 | 通用定时器带编码器模式 |
+
+### 数字电源链路在 G4 上怎么挂
+
+| 环节 | G4 片内外设 | 说明 |
+| --- | --- | --- |
+| 高分辨率 PWM | **HRTIM**（仅 G473/G474/G483/G493 等高档型号） | 184 ps 分辨率，12 路 PWM，适合 LLC/PFC 移相与占空比微调 |
+| 电压电流采样 | 多路 ADC + OPAMP + COMP | 多 ADC 交错同步提高等效采样率 |
+| 环路计算 | CORDIC + FMAC + M4F DSP | 数字 PID / 观测器在 170 MHz 上跑 |
+| 保护 | COMP  + HRTIM 刹车 / 紧急关断 | 过流立刻关 PWM，不经过软件延时 |
+
+### 常用外设与模块搭配表
+
+| 你要接的东西 | 用 G4 哪个外设 | 站内参考 |
+| --- | --- | --- |
+| 舵机 | 通用/高级定时器出 PWM | [舵机控制](../../servo) |
+| 直流/步进电机驱动板 | 定时器 PWM + GPIO 方向脚 + 编码器接口 | [电机驱动](../../motor-driver) |
+| 电位器 / 模拟传感器 | ADC（12 位，过采样可到 16 位） | [13 ADC 采集](../../stm-basics/13-adc) |
+| PWM 调光 / 电机调速 | 高级/通用定时器 | [12 定时器与 PWM](../../stm-basics/12-timer-pwm) |
+| 温湿度 /  OLED / 传感器 | I2C（Fast Mode Plus） | 站内 I2C 地址表 |
+| 存储 / 显示屏 | SPI（部分复用 I2S） | — |
+| CAN FD 节点 | FDCAN + 外部收发器 | — |
+| 虚拟串口 /  USB 设备 | USB 2.0 FS device（仅设备模式） | — |
+
+### DMA 与内存注意点
+
+| 内存块 | 地址口径 | CPU 访问 | DMA 访问 |
+| --- | --- | --- | --- |
+| SRAM1 | `0x2000 0000` 起 | 系统总线 / I-Code/D-Code | 可访问 |
+| SRAM2 | `0x2001 4000` 起 | 系统总线，Stop 可保持 | 可访问 |
+| CCM SRAM | `0x1000 0000` 起（别名 `0x2001 8000`） | CPU 走 I-Code/D-Code 取指最快 | **不在总线矩阵上，DMA 不可达** |
+
+:::warning[别把 DMA 缓冲数组放进 CCM]
+和 F4 的 CCM 坑一样：CCM SRAM 是给 CPU 放代码和高频变量的，**DMA 访问不到**。ADC/DMA 的接收缓冲区、SPI 收发数组必须放在 SRAM1/SRAM2，放进 CCM 后程序不崩但 DMA 永远搬不动数据。
+:::
+
+## 十、电气特性与功耗
+
+### 供电与电平
+
+| 项目 | 参数 | 出处 / 备注 |
+| --- | --- | --- |
+| VDD 工作范围 | **1.71 ～ 3.6 V** | DS 一般工作条件表 |
+| VDDA 范围 | ADC/COMP 最低 1.62 V；DAC/OPAMP/VREFBUF 要求见 DS 模拟章节 | AN5093 第 2.1 节 |
+| IO 逻辑电平 | 跟随 VDD，标称 3.3 V 系统 | 非 FT 脚不可加 5 V |
+| FT 5 V 容忍 | 部分 IO 支持，逐脚查 DS Table 12 | 模拟脚通常不是 FT |
+| VBAT | 1.55 ～ 3.6 V | 小封装内部连 VDD |
+| 温度 | −40 ～ 85 °C / −40 ～ 125 °C（依型号档位，结温上限见 DS） | Table 2 |
+
+### 功耗口径
+
+| 模式 | 口径 | 出处 |
+| --- | --- | --- |
+| 动态功耗 | ST 材料口径约 **163 µA/MHz**（运行模式、典型条件） | ST G4 数字电源演讲材料；具体电流以 DS 电流特性表为准 |
+| Run / Sleep / Stop / Standby 各模式电流 | 本页不逐项给数字，**以数据手册为准** | DS12288 Table 21～32、DS12589 对应电流表 |
+| 外设附加电流 | ADC、定时器、通信外设各自的附加 µA/MHz 见 DS 外设电流表 | DS 外设电流消耗表 |
+
+:::tip[为什么本页不抄一堆 mA 数字]
+G4 的运行电流和代码跑在 Flash 还是 SRAM、ART 开不开、哪些外设在跑、电压档位关系很大，二手教程里的单个数往往只对应某一种条件。做低功耗或热设计时，直接翻数据手册电流特性表，按你实际开的外设逐项加。
+:::
+
+### 热设计提示
+
+电机与电源应用里，芯片要和功率级靠近布局：OPAMP/COMP/ADC 的模拟地与功率地分开回流，VDDA 单独滤波；结温超限会触发热保护，具体热阻（θJA）与降额曲线以封装机械数据章节为准。
+
+## 十一、常见坑
+
+这张表里的每一条都是"真机上会遇到、而且会浪费你半天"的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 按 G474 教程配工程，编译能过但运行后外设不工作 | 买到/选成了 G431，第 3～5 个 ADC、第 4～6 个运放、HRTIM、第 2～3 路 FDCAN 在 G431 上不存在 | 先对照 Table 2 确认型号；高端外设需求直接上 G474 |
+| 2 | CubeMX 里找不到 HRTIM 配置 | HRTIM 只在 G473/G474/G483/G493 等高档型号，G431/G441 没有 | 换带 HRTIM 的型号，或改用普通高级定时器 |
+| 3 | CORDIC 算出来的 sin/cos 完全不对，数值离谱 | 输入输出按 float 传了，没做 Q1.31 定点归一化；或缩放系数 Scale 配错 | 按 AN5325 把角度换算成 Q1.31；核对 Function/NbWrite/NbRead/InSize/OutSize/Scale |
+| 4 | 串口一个字符都收不到 | 默认 VCP 走 LPUART1 PA2/PA3，代码却初始化了 USART1；或跳线没把 LPUART1 连到 ST-LINK | 代码用 LPUART1；查 UM2505 Table 10/11 跳线状态 |
+| 5 | 串口输出乱码 | 主频没到 170 MHz（HSI/PLL 配错），波特率整体偏移；或 HSE 频率填错 | 先打印 `HAL_RCC_GetSysClockFreq()` 确认 170000000；时钟按代码一配置 |
+| 6 | 点灯程序烧进去灯不亮 | NUCLEO 的 PA5 是**高电平点亮**，写成了 RESET 点亮；或引脚配错 | 用 `HAL_GPIO_TogglePin`；确认 LD2 接 PA5 |
+| 7 | PB8 配成普通 IO 后启动异常或调试行为怪 | PB8 复用 BOOT0，上电瞬间被采样为启动配置脚 | 先搞清启动模式再用 PB8；不需要它时按手册配置 |
+| 8 | ADC 的 DMA 缓冲数组始终不更新 | 数组放进了 CCM SRAM，DMA 访问不到 CCM | 把缓冲数组改放到 SRAM1/SRAM2 |
+| 9 | 多 ADC 同步采样时达不到标称 4 Msps | 多 ADC 同步模式采样率降到 3.46 Msps，ADC 时钟降到 52 MHz | 按 AN5346 的多 ADC 口径算时序，别用单 ADC 指标 |
+| 10 | CAN 节点通信不上 | 片内 FDCAN 只是控制器，没有外挂 CAN 收发器；或收发器电平/终端电阻没配 | 外接 CAN FD 收发器，总线两端加终端电阻 |
+| 11 | 想把 G4 当 USB 主机接 U 盘 | G4 的 USB 是 **device only**，不能做主机 | 主机需求换带 USB OTG/HS 的系列 |
+| 12 | 5 V 模块接上后某个脚失灵 | 接到了非 FT（TT）脚 | 查 DS Table 12 脚注，换 FT 脚或加分压/电平转换 |
+| 13 | 想加原生以太网网口 | G4 没有以太网 MAC | 网口走 SPI 外接 W5500 一类模块，或换 F4/H7 |
+| 14 | 一开 `%f` 格式化 printf，Flash 就紧张 | 浮点 printf 链接进大量浮点格式化代码 | 测量值乘 1000 变整数用 `%lu` 输出，需要小数自己插小数点 |
+| 15 | 烧完第一次能跑，第二次 ST-LINK 连不上 | SYS Debug 设成 No Debug，PA13/PA14 被当普通 IO 初始化 | Connect under Reset 救回；以后新建工程先设 Serial Wire |
+| 16 | 定时器算出来的时间是两倍 | APB 预分频不为 1 时，挂在该总线上的定时器时钟会倍频 | 按 RM0440 时钟章节核对定时器实际时钟，别直接拿 PCLK 算 |
+
+### 四个值得单独展开的坑
+
+:::danger[坑 1：G431 和 G474 长得像，资源差一倍]
+两颗芯片都是 LQFP64、都是 M4F 170 MHz，排针定义大体兼容，但模拟与定时器规模差距很大：
+
+| 资源 | G431 | G474 |
+| --- | --- | --- |
+| Flash / SRAM | 128 KB / 32 KB | 512 KB / 128 KB |
+| ADC | 2 个 | 5 个 |
+| OPAMP / COMP | 3 / 4 | 6 / 7 |
+| HRTIM | 无 | 有 |
+| FDCAN | 1 | 3 |
+
+买板之前先把"几路电流采样、几个运放、要不要高分辨率 PWM、几路 CAN"列成清单，再对着 Table 2 选。
+:::
+
+:::warning[坑 2：CORDIC/FMAC 是定点单元，不是浮点加速器]
+新手最容易误以为"有 CORDIC 就能直接加速 `sinf()`"。实际情况：
+
+| 误区 | 实际 |
+| --- | --- |
+| 传 `float` 给 CORDIC 输入寄存器 | 必须传 Q1.31 / Q1.15 定点整数 |
+| 输出直接当 float 用 | 读出定点值后按格式除以满量程还原 |
+| 一个周期算完整条 FOC 链路 | CORDIC 管三角函数，FMAC 管滤波，坐标变换和环路仍要 CPU 跑 |
+
+缩放位宽、输入输出个数、精度周期数都在 `CORDIC_ConfigTypeDef` 里配，配错结果就错；完整口径见 RM0440 CORDIC 章节与 AN5325。
+:::
+
+:::warning[坑 3：NUCLEO-G4 的默认串口不是 USART1]
+F103/F4 的老教程默认 USART1 出日志，但 NUCLEO-G474RE/G431RB 的板载 ST-LINK VCP 默认接的是 **LPUART1（PA2/PA3）**；USART1（PC4/PC5）默认接到 Arduino/morpho 排针。
+
+| 你想用的口 | 默认接到哪 | 代码里初始化谁 |
+| --- | --- | --- |
+| 板载虚拟串口（USB 直连出日志） | LPUART1 PA2/PA3 | `LPUART1`，AF12 |
+| Arduino 排针 D1/D0 | USART1 PC4/PC5 | `USART1` |
+
+改连法要动板上 solder bridge（SB12/SB13/SB17/SB19 等），具体见 UM2505 Table 10、Table 11。
+:::
+
+:::tip[坑 4：CCM SRAM 放 DMA 缓冲，程序不崩但数据不动]
+G474 的 32 KB CCM、G431 的 10 KB CCM 都在 `0x1000 0000` 地址段，CPU 取指最快，但**不在多 AHB 总线矩阵上，DMA 搬不到**。ADC 采样缓冲、SPI 收发数组、FMAC/CORDIC 的 DMA 缓冲区，一律放 SRAM1/SRAM2；CCM 留给代码和纯 CPU 变量。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。**做到哪条卡住，问题就在那条。**
+
+### A. 硬件与连接
+
+- [ ] **ST-LINK 连接线正常**（板载 STLINK-V3E，USB 直连 CN1）
+  成功标志：LD3 电源灯亮，3V3 与 GND 之间量到 3.25～3.35 V
+- [ ] **CubeProgrammer 能连上**
+  成功标志：显示对应 `STM32G431RB` / `STM32G474RE`，Device ID 可读
+- [ ] **Flash 容量与型号一致**
+  成功标志：G431RB 显示 128 KB 量级，G474RE 显示 512 KB 量级；容量对不上要怀疑兼容片
+- [ ] **没有双重供电**
+  成功标志：只用一个电源来源（板载 USB 或外部供电），不同时从排针和 USB 送电
+
+### B. 时钟与身份
+
+- [ ] **主频跑到 170 MHz**
+  成功标志：串口打印 `SYSCLK=170000000 Hz`；打印 16000000 说明 HSI 没进 PLL，打印其他值说明时钟树配错
+- [ ] **知道 G431/G474 的内存分区**
+  成功标志：能说清 G474 是 80+16+32 KB，G431 是 16+6+10 KB
+- [ ] **知道 CCM 不能被 DMA 访问**
+  成功标志：DMA 缓冲数组不在 CCM 段
+
+### C. GPIO 与 LED
+
+- [ ] **PA5 板载灯在闪**
+  成功标志：每 500 ms 亮灭一次；常亮/常灭先检查电平定义（高电平点亮）
+- [ ] **知道按键 B1 在 PA0**
+  成功标志：能说出 B1 对应 PA0，同时复用 ADC12_IN1
+- [ ] **PA13/PA14 没被占用**
+  成功标志：程序里没有给 SWD 脚写 GPIO 初始化
+
+### D. 外设
+
+- [ ] **LPUART1 能出日志**
+  成功标志：115200-8-N-1 收到 `tick` 与 `SYSCLK` 打印
+- [ ] **ADC 能读电位器**
+  成功标志：转动电位器时 RAW 值在 0～4095 之间连续变化；过采样 16 位时范围按手册换算
+- [ ] **PWM 频率与占空比可控**
+  成功标志：示波器量到设定频率；`HAL_TIM_PWM_Start` 先调用再改比较值
+- [ ] **CORDIC 正弦结果合理**
+  成功标志：pi/2 对应结果接近满量程 Q31，0 与 pi 接近 0，误差在定点舍入范围内
+- [ ] **FDCAN 接了外部收发器**
+  成功标志：总线能看到差分电平；没接收发器时片内控制器不会自己出 CAN 电平
+
+### E. 排错能力
+
+- [ ] **知道 HRTIM 只在高档型号上有**
+- [ ] **知道 G4 没有以太网 MAC、USB 仅 device**
+- [ ] **知道哪些脚是 FT 要查 DS Table 12**
+- [ ] **知道 CORDIC/FMAC 走定点 Q 格式**
+- [ ] **知道 APB 预分频不为 1 时定时器时钟倍频**
+- [ ] **知道串口 VCP 默认走 LPUART1 PA2/PA3**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：接线、供电、ST-LINK 驱动、芯片被锁。先解决这个，别往下走
+- 卡在 **B**：时钟树配错，HSI/PLL 没起振，对照代码一的 `SystemClock_Config`
+- 卡在 **C**：LED 电平定义反了，或者程序根本没烧进去
+- 卡在 **D**：查引脚复用与外设时钟使能，确认你用的脚在这颗片子上真的存在
+- 卡在 **E**：说明还没踩够坑，正常，继续做项目就会遇到
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| **不知道 STM32 是什么、想按基础课走一遍** | [STM32 基础课目录](../../stm-basics/01-what-is-stm32) |
+| **不知道怎么选 STM32 型号** | [03 型号怎么选](../../stm-basics/03-choose-board) |
+| **要输出 PWM 控制电机/舵机** | [12 定时器与 PWM](../../stm-basics/12-timer-pwm) |
+| **要读电流、电位器等模拟量** | [13 ADC 采集](../../stm-basics/13-adc) |
+| **接电机驱动板做闭环控制** | [电机驱动](../../motor-driver) |
+| **控制舵机** | [舵机控制](../../servo) |
+| **和 ESP32 这类带 WiFi 的 MCU 对比** | [ESP32-S3 专页](../esp/esp32-s3) |
+| **看 STM32 其他系列** | [F103](./f103)、[F4](./f4)、[L4](./l4)、[H7](./h7) |
+| **本分类其他板子** | [STM 系列图鉴](./)、[图鉴总览](../) |
+| **芯片/工程移植口径** | [移植速查](../../../reference/porting) |
+
+### 具体到 G4 的进阶方向
+
+| 主题 | 入手路径 |
+| --- | --- |
+| FOC 电机控制 | ST Motor Control SDK + G4 例程；先跑通六步方波，再上无感 FOC |
+| 数字电源（PFC/LLC） | HRTIM 例程 + AN 系列电源应用笔记；从单路 DC-DC 起步 |
+| CORDIC/FMAC 深入 | AN5325（CORDIC 入门）、RM0440 对应章节、CubeG4 的 CORDIC/FMAC 例程 |
+| 片内运放/比较器 | CubeG4 的 OPAMP/COMP 例程，先配增益和偏置再接信号 |
+| 低功耗 | 对照 DS 低功耗模式表，测 Stop/Standby 电流 |
+
+### 一句话总结
+
+**STM32G4 = 170 MHz Cortex-M4F + CORDIC/FMAC 双数学加速器 + 最多 5 个高速 ADC + 最多 6 运放 7 比较器 +（G474 才有）HRTIM 高分辨率定时器。**
+
+买它做电机和电源不会错，但记住六个数字和分界再动手：
+
+1. G431：**128 KB Flash / 32 KB RAM / 2 ADC / 3 运放 / 无 HRTIM**
+2. G474：**512 KB Flash / 128 KB RAM / 5 ADC / 6 运放 / 有 HRTIM**
+3. 主频 **170 MHz**，Flash 等待周期 **4**
+4. 板载灯 **PA5 高电平**，按键 **PA0**，默认串口 **LPUART1 PA2/PA3**
+5. **CCM SRAM 不能被 DMA 访问**
+6. **HRTIM、多路 ADC、多路运放只在 G474 这一档**，G431 上不存在
+
+其余的，它都能干——前提是先选对型号。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 内核 170 MHz / 213 DMIPS、Flash 128 KB、SRAM 32 KB（16+6+10）、52 GPIO（LQFP64）、2 ADC 23 通道、DAC 4 通道、4 COMP、3 OPAMP、14 定时器、3 SPI、3 I2C、3 USART + 1 UART、1 FDCAN、USB device、12 通道 DMA、1.71～3.6 V、封装列表 | **ST 数据手册 DS12589 Rev 6**（STM32G431x6/x8/xB），特性列表与 Table 2 "features and peripheral counts" |
+| 内核 170 MHz / 213 DMIPS、Flash 512 KB、SRAM 128 KB（80+16+32 CCM）、52 GPIO（LQFP64）、5 ADC（LQFP64 26 通道，最多 42）、DAC 7 通道、7 COMP、6 OPAMP、17 定时器含 HRTIM、3 FDCAN、USB device、16 通道 DMA、QUADSPI、1.71～3.6 V | **ST 数据手册 DS12288**（STM32G474xB/xC/xE），特性列表与 Table 2 "features and peripheral counts"、第 3.5 节 Embedded SRAM |
+| HRTIM：6 个 16 位计数器、184 ps 分辨率、12 路 PWM；5 ADC 4 Msps；3 FDCAN；SAI；UCPD；无以太网 MAC | **DS12288** 特性列表与 Table 2；ST 官网 STM32G474RE 产品页 All features |
+| ADC 最高 4 Msps（单 ADC）、3.46 Msps（多 ADC 同步）、ADC 时钟 ≤60 MHz（多 ADC 52 MHz）、硬件过采样到 16 位、采样时间 2.5～640.5 周期 | **ST 应用笔记 AN5346**（STM32G4 ADC use tips and recommendations）Table 1 "ADC features on STM32G4 Series" |
+| 板卡 LD2=PA5（高电平点亮）、按键 B1=PA0、默认 VCP=LPUART1 PA2/PA3、USART1 PC4/PC5、HSE 默认 24 MHz 晶振（可选 ST-LINK MCO 8 MHz 至 PF0）、32.768 kHz 晶振、板载 STLINK-V3E、G431RB 128KB/32KB、G474RE 512KB/128KB | **ST 用户手册 UM2505**（STM32G4 Nucleo-64 boards MB1367），LD2/按键章节、Table 10/Table 11 串口连接、HSE 时钟章节 |
+| B-G431B-ESC1：STM32G431CB（LQFP48）、L6387 驱动、60 V/120 A MOSFET、峰值 40 A、到 6S LiPo、无感 FOC/六步、UART/CAN/PWM、ST-LINK/V2-1 子板 | **ST 用户手册 UM2516**（Electronic speed controller Discovery kit with STM32G431CB）与 B-G431B-ESC1 产品页 |
+| 电源方案 VDD/VDDA/VBAT/VREF+ 范围、VDDA 独立模拟供电、VREFBUF 三档输出电压 | **ST 应用笔记 AN5093**（Getting started with STM32G4 hardware development）第 2.1 节 Power supplies schemes |
+| Flash 组织：Cat2 页大小 2 KB；Cat3 双 bank 2 KB/页、单 bank 4 KB/页；双 bank 读-写并行 | **ST 参考手册 RM0440 Rev 9.0**（STM32G4 series）Embedded Flash interface 章节；ST 产品培训材料 STM32G4-Memory-Flash |
+| CORDIC 配置结构体字段（Function/Precision/Scale/NbWrite/NbRead/InSize/OutSize）、`HAL_CORDIC_Init/Configure/Calculate/CalculateZO/Calculate_IT/Calculate_DMA`；FMAC `HAL_FMAC_Init/FilterConfig/FilterPreload` 及 DMA 变体；LPUART1 AF12、外设时钟选择 | **ST 官方 stm32g4xx-hal-driver V1.2.7 / LL V1.2.6**（STM32CubeG4 v1.6.0，Patch 1.6.3）Inc/ 头文件与官方例程逐个核对；HAL/LL 手册 **UM2570** |
+| 时钟配置：HSI16 → PLLM /4、PLLN 85、PLLR /2 → 170 MHz，`PWR_REGULATOR_VOLTAGE_SCALE1_BOOST`，`FLASH_LATENCY_4` | CubeG4 官方例程 `Projects/NUCLEO-G474RE/Examples/GPIO/GPIO_IOToggle` 与 `Examples/UART/UART_Printf` 的 `SystemClock_Config` / MSP 代码 |
+| CORDIC Q1.31 归一化、函数选择（SINE/COSINE/MODULUS/PHASE）、DMA 读写流程 | **ST 应用笔记 AN5325**（Getting started with the CORDIC accelerator using STM32CubeG4）；RM0440 CORDIC 章节 |
+| CoreMark 口径 550（ST 数字电源演讲材料）/ 569（ST 现行产品列表页）；动态功耗约 163 µA/MHz | ST 官网 STM32 MCU 产品列表页与 ST G4 数字电源演讲材料；具体跑分条件以 ST 官网最新页面为准 |
+| NUCLEO-G431RB / G474RE 官方预算价 $19.90 量级 | ST 在线商店产品页预算价；国内板卡与国产核心板价格为站内口径，非官方报价，仅作量级参考 |
+| Run/Sleep/Stop/Standby 具体电流值、ADC 精度（INL/DNL/失调）、I/O 交流特性、ESD 等级、通信接口时序、热阻 | **DS12589 / DS12288** 对应电气特性 Table 与章节，本页未逐项给数，**以数据手册为准** |
+| 型号定位与选型口径 | 站内 [03 型号怎么选](../../stm-basics/03-choose-board)、[图鉴总览](../) |

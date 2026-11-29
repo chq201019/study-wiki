@@ -1,0 +1,752 @@
+---
+title: 全志 H 系列（香橙派 Orange Pi）
+description: H3 是 32 位 A7、H5 起转 64 位 A53，Zero 系列小板子网口常只有百兆，单 Type-C 口既是供电又是 OTG，WiFi 固件与内存整定表依赖厂商 blob，刷错板型要靠 FEL 模式救砖
+sidebar_position: 3
+---
+
+# 全志 H 系列（香橙派 Orange Pi）
+
+**如果你现在只想知道该不该买：预算紧、想跑一个带图形界面的 Linux 小主机，它是最便宜的一档；但你要接受「社区支持挑板卡、无线和内存初始化要靠厂商给的二进制、网口和供电容易踩坑」这三件事。** 几十到两百块就能拿到四核 CPU、HDMI 输出、40-pin 排针的板子，这是全志 H 系列在创客圈长期存在的理由。
+
+**如果你已经在用：这一页先帮你避开五个最浪费时间的坑。**
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| 同属 H 系列，H3 是 32 位 ARMv7，H5 之后才是 64 位 ARMv8，镜像不能乱刷 | 刷了 arm64 镜像到 H3 上直接启动失败 |
+| 官方参数页写着 10/100/1000M 字样，小尺寸 Zero 板很多实际只接了百兆 PHY | 买回家跑 NAS 才发现网口只有百兆 |
+| 小板子只有一个 Type-C（或 Micro-USB）口，既供电又当 OTG | 带电混用外设，轻则掉电重启，重则烧口 |
+| 主线 Linux 内核能点亮主板，但 WiFi、蓝牙、GPU 加速可能没有驱动或固件 | 装完系统找不到无线网卡 |
+| 刷错板型镜像不会变砖报废，全志芯片内置 FEL 恢复通道，但你得先知道它存在 | 出问题时以为板子已经救不回来 |
+
+本页覆盖 **H3 / H5 / H6 / H616 / H618** 这一串四核入门级 SoC，它们是香橙派（Orange Pi）、NanoPi、Banana Pi 以及大量电视盒子的心脏。Linux 是什么、发行版怎么选，先看 [01 Linux 是什么](../../linux-basics/01-what-is-linux) 和 [02 怎么开始用](../../linux-basics/02-get-started)；和树莓派、RK3568 的横向对比见 [开发板图鉴总览](../)。
+
+## 一、它是什么
+
+### 一句话定位
+
+全志（Allwinner，珠海的一家无晶圆厂芯片公司）H 系列是 **2014 年起面向 OTT 电视盒子、HDMI 小主机市场推出的四核应用处理器**。SoC 是 System on Chip（片上系统）的缩写——把 CPU、GPU、视频解码、内存控制器、各类接口控制器做在同一块硅片上。H 系列最早是给机顶盒做的，后来被单板电脑厂商拿来做成开发板，于是有了香橙派、NanoPi 这一大批便宜的 Linux 板子。
+
+### 两个代际分界：A7 与 A53，32 位与 64 位
+
+看全志 H 系列，第一个要分清的是 CPU 架构：
+
+| 代际 | 型号 | CPU 架构 | 位数 | 说明 |
+| --- | --- | --- | --- | --- |
+| 第一代 | H3（以及同门 H2+） | 4× Cortex-A7 | ARMv7，32 位 | 2014 年前后的入门四核，跑 32 位用户态程序 |
+| 第二代起 | H5 / H6 / H616 / H618 | 4× Cortex-A53 | ARMv8，64 位 | 可以跑 arm64 镜像，也能跑 32 位程序 |
+
+**这一点直接决定你下载哪个镜像。** H3 板子只能用 armv7l（32 位）系统；H5 及以后的板子用 arm64 镜像。下载页或镜像文件名里的 `armhf` 对应 32 位，`arm64` / `aarch64` 对应 64 位，刷之前先核对。
+
+### 家族时间线
+
+```text
+2014  H3 / H2+      4× A7 @约1.2GHz，Mali-400，电视盒子鼻祖方案
+2016  H5            4× A53 64位，Mali-450，H3 的 64 位换代
+2017  H6            4× A53，Mali-T720，HDMI 2.0a，4K@60 解码
+2020  H616          4× A53 @1.5GHz，Mali-G31 MP2，H6 的简化量产版
+2023  H618          4× A53 @1.5GHz，Mali-G31 MP2，改进编码与内存支持 ← 近年小板主力
+```
+
+（年份是产品大类推出的先后，具体批次与步进以全志官方数据手册为准。）
+
+### 它解决了什么问题，又留下了什么问题
+
+| 需求 | H 系列的做法 | 代价 |
+| --- | --- | --- |
+| 便宜地跑一个完整 Linux | 四核 A53、千兆级 MAC、HDMI、40-pin 排针集成在一颗芯片里 | 性能只够轻量服务、桌面、学习，不适合重负载 |
+| 视频播放 | 硬件解码 H.265/H.264，老型号到 4K@30，新型号到 4K@60 | GPU 3D 加速弱，主线内核驱动不全 |
+| 批量出盒子 | 芯片成本低、方案成熟、厂商镜像齐全 | 主板设计质量参差不齐，供电和内存用料看厂商 |
+| 开源社区折腾 | linux-sunxi 社区长年维护，Armbian 提供系统镜像 | 越新的 SoC（H616/H618）主线支持补齐得越慢 |
+
+### 一个必须先讲清的概念：blob（二进制固件）是什么
+
+**blob** 指不提供源码、只能拿到编译好的二进制文件的固件片段。在全志平台上，有两类东西经常以 blob 形式存在：
+
+1. **内存初始化参数**：DRAM（运行内存）的时序整定表、训练参数，早期由厂商的 SPL / boot0 代码带着；主线 U-Boot 对新板卡的适配可能直接沿用这套参数。
+2. **无线固件**：WiFi/蓝牙芯片启动时需要加载的固件文件（通常放在系统的 `/lib/firmware` 目录），固件由射频芯片厂商提供，开源社区拿不到源码。
+
+:::tip[本页数字的可信度说明]
+本页的 CPU 架构、GPU 型号、内存类型、视频解码能力、显示接口，逐个核对了全志官方介绍材料、香橙派官方 wiki 硬件规格表、Armbian 板卡页与内核主线文档。不同板卡上的实际主频、内存容量档位、网口速率以**该板卡官方 wiki 与数据手册**为准；凡是没能核实到确定值的，本页明确写「以数据手册为准」，不估数、不凑整。
+:::
+
+## 二、规格与资源
+
+### 2.1 代际对照表（核心表）
+
+| 项目 | H3 | H5 | H6 | H616 | H618 |
+| --- | --- | --- | --- | --- | --- |
+| CPU | 4× Cortex-A7 | 4× Cortex-A53 | 4× Cortex-A53 | 4× Cortex-A53 | 4× Cortex-A53 |
+| 位数 | 32 位 ARMv7 | 64 位 ARMv8 | 64 位 ARMv8 | 64 位 ARMv8 | 64 位 ARMv8 |
+| 标称主频 | 约 1.2 GHz（1.296 GHz，板卡宣传偶有其他标注，以手册为准） | 标称 1.4 GHz（部分板卡降频到 1.0/1.2 GHz，以板卡页为准） | 板卡常见 1.488 GHz 至 1.8 GHz，以板卡页为准 | 1.5 GHz | 1.5 GHz |
+| GPU | Mali-400 MP2 @600 MHz | Mali-450 MP6（2 几何 + 4 像素） | Mali-T720 MP2 | Mali-G31 MP2 | Mali-G31 MP2 |
+| GPU 图形标准 | OpenGL ES 2.0 | OpenGL ES 2.0 / OpenVG 1.1 | OpenGL ES 3.1 | OpenGL ES 3.2 / OpenCL 2.0 | OpenGL ES 3.2 / OpenCL 2.0 / Vulkan 1.1 |
+| 内存类型 | DDR3 / DDR3L / LPDDR2 / LPDDR3 | DDR3 / DDR3L | DDR3 / DDR3L / LPDDR3 / DDR4 | DDR3 / DDR3L / LPDDR3 / DDR4 / LPDDR4 | DDR3 / DDR3L / LPDDR3 / DDR4 / LPDDR4 |
+| 内存容量档位 | 板卡常见 256 MB ~ 1 GB | 板卡常见 512 MB ~ 2 GB | 板卡常见 1 ~ 3 GB | 板卡常见 512 MB ~ 2 GB | 板卡常见 1 ~ 4 GB |
+| 典型视频解码 | H.265 4K@30，多格式 1080p@60 | H.265/H.264 4K@30，1080p@60 | H.265 4K@60（10 bit），VP9 4K@30 | H.265 4K@60 或 6K@30，VP9 4K@60 | H.265 8K@24，H.264/VP9/AVS2 4K@30 |
+| 显示输出 | HDMI 1.4 + CVBS | HDMI + CVBS | HDMI 2.0a + CVBS，可双显 | HDMI 2.0a 4K@60 + CVBS | HDMI 4K@60 + CVBS |
+| 以太网 | 板卡多为百兆 PHY | 板卡有千兆也有百兆 | GMAC，板卡 PHY 看设计 | GMAC，板卡 PHY 看设计 | GMAC，板卡 PHY 看设计 |
+| 典型板卡 | Orange Pi PC / One / Zero | Orange Pi PC2 / Prime，NanoPi NEO2 / K1 Plus | PINE H64，Orange Pi 3 | Orange Pi Zero 2 | Orange Pi Zero 3 / Zero 2W |
+
+### 2.2 内存与存储
+
+| 项目 | 说明 |
+| --- | --- |
+| DRAM（运行内存） | 直接焊在板子上，不能后期加装；买的时候就要选好容量。1 GB 跑 CLI 服务够用，带桌面建议 2 GB 起 |
+| microSD（TF）卡 | 绝大多数 H 系列板子的默认启动盘，容量与速度看板卡 wiki 标注 |
+| eMMC | 部分板卡带 eMMC 插槽或板载 eMMC；eMMC 比 TF 卡快得多，做常用系统盘优先用它 |
+| SPI NOR Flash | 部分板载 2 MB / 16 MB SPI Flash，用来放 bootloader 或小系统，容量很小 |
+| NAND Flash | 盒子方案常用，开发板上较少见 |
+
+### 2.3 视频与显示能力
+
+| 能力 | H3 | H5 | H6 / H616 / H618 |
+| --- | --- | --- | --- |
+| 最高 HDMI 分辨率 | 1080p 级别，HDMI 1.4 | 1080p 级别 | 4K@60（H6 起 HDMI 2.0a） |
+| 4K 硬件解码 | H.265 4K@30 | H.265/H.264 4K@30 | H6 起 H.265 4K@60 |
+| 第二路显示 | CVBS（AV 复合输出） | CVBS | CVBS，H6 支持双显同出/异出 |
+| 摄像头接口 | DVP / CSI（8 位 YUV422） | DVP / CSI | DVP / CSI，具体引脚看板卡 |
+
+:::tip[4K 解码不等于 4K 体验]
+能解 4K 视频只代表播放盒子够用；这一档 GPU 没有桌面 3D 加速余量，浏览器放 4K 网页视频、跑 3D 游戏不要抱期望。视频解码的具体档位以数据手册「Video Decoding」章节为准。
+:::
+
+### 2.4 网络、USB 与无线
+
+| 项目 | 常见情况 | 备注 |
+| --- | --- | --- |
+| 有线网口 | H3 板多为 10/100M；H5 之后部分板卡上千兆；**标称三档速率不等于实际 PHY 速率** | 下单前查板卡 wiki 的 PHY 型号或实测带宽 |
+| USB 主机口 | 多为 USB 2.0 Host，常见 1~3 个；H6 方案可带 USB 3.0 | 接 U 盘、键盘、网卡、摄像头 |
+| USB OTG 口 | 1 个，可连电脑烧录或做 USB 设备；**很多小板子这个口同时是供电口** | 见第五节与第十一节 |
+| WiFi | SoC 本身不带无线，由外挂 SDIO/USB 芯片提供；常见 XR819、AP6212、8723BS、AW859A、20U5622 等 | 芯片型号不同，驱动和固件不同 |
+| 蓝牙 | 随无线芯片附带，常见 BT4.0 / BT5.0；部分芯片只有 WiFi 没有蓝牙 | 以板卡 wiki 的无线条目为准 |
+| 调试串口 | 3-pin TTL UART（TX / RX / GND），是无显示器时排障的第一通道 | 电平 3.3 V，别接 5 V TTL |
+
+### 2.5 软件生态真实情况
+
+| 层级 | 现状 | 说明 |
+| --- | --- | --- |
+| 主线 Linux 内核 | H3、H6、H616 等已进入主线支持列表；H618 随 H616 平台逐步补齐 | 主线意味着新内核能跑，但具体板卡的外设可用性要逐个核 |
+| U-Boot | 主线 U-Boot 支持 H5 / H6 / H616 等 64 位 SoC；64 位平台还需要 Arm Trusted Firmware（BL31） | 启动链：BootROM → SPL → U-Boot → 内核 |
+| Armbian 镜像 | 分 Standard（官方维护）与 Community（社区维护）等级，另有已停止支持的条目 | 等级含义见第四节与第十一节 |
+| 厂商镜像 | 香橙派官方提供 Ubuntu / Debian / Android TV 镜像，内核多为厂商分支版本 | 外设最全，但内核版本偏旧 |
+| 无线与 GPU | 部分 WiFi/BT 驱动不在主线内核；Mali GPU 的用户态驱动与主线内核配套有限 | 用无线先确认板卡 wiki 的支持状态 |
+
+## 三、和兄弟型号怎么选
+
+### 3.1 五个 SoC 横向选型
+
+| 你的需求 | 推荐型号 | 理由 | 避开什么 |
+| --- | --- | --- | --- |
+| 最便宜地学 ARM Linux、跑轻量服务 | H3（二手库存板） | 资料多、Armbian 仍有社区镜像；注意是 32 位 | 别拿它跑需要 arm64 的新软件 |
+| 要 64 位系统、预算有限 | H5 | 64 位 A53，部分板卡带千兆和 eMMC 座 | 老板卡内存偏小，认准 2 GB 档位 |
+| 要 4K@60 视频输出、做盒子/桌面终端 | H6 | HDMI 2.0a，解码规格高一档 | 早期 H6 板卡社区镜像少，先查 Armbian |
+| 近年新小板、要 LPDDR4 大内存 | H616 / H618 | 1.5 GHz，Mali-G31，板卡内存到 4 GB | 新 SoC 主线支持仍在补齐，无线看具体板卡 |
+| 做 NAS / 路由器 / 多网口服务 | 优先看 H5/H6 千兆板卡，或直接换 RK3568 平台 | H 系列小尺寸板网口多为百兆 | 别用百兆小板子跑 NAS |
+
+### 3.2 和站内其他 Linux 板子的关系
+
+| 对比对象 | 定位差异 | 链接 |
+| --- | --- | --- |
+| 树莓派 | 生态最完整、文档最多、价格更高；全志板是「便宜平替」，但外设兼容性和社区资源少一档 | [树莓派](./raspberry-pi) |
+| RK3568 | 瑞芯微平台，性能与接口强一档，主线支持更成熟，价格更高 | [RK3568](./rk3568) |
+| STM32 H7 | 单片机（MCU），跑裸机或 RTOS，不跑完整 Linux；全志板跑完整发行版，两者不是一类东西 | [STM32 H7](../stm/h7) |
+
+### 3.3 选板卡时先看的四个参数
+
+| 核对项 | 怎么看 | 为什么重要 |
+| --- | --- | --- |
+| 网口速率 | 板卡 wiki 找 PHY 型号，或看实测带宽 | 百兆口做不了 NAS、大文件传输很慢 |
+| 内存容量 | 买板时的档位，焊死不可加 | 桌面环境少于 2 GB 会卡 |
+| 是否带 eMMC | wiki 存储条目；有的是插槽有的是板载 | 系统盘速度和寿命 |
+| WiFi 芯片型号 | wiki 无线条目写的芯片名 | 直接决定驱动好不好找、蓝牙有没有 |
+
+## 四、典型开发板与购买
+
+### 4.1 常见板卡对照
+
+| 板卡 | SoC | 内存 | 有线网口 | 无线 | 存储 | 供电 | 参考价（站内口径） |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Orange Pi PC | H3 | 1 GB DDR3 | 10/100M | 无 | microSD | DC 5V/2A 起步；Micro-USB OTG 口不能供电 | 二手 / 库存约 50~100 元 |
+| Orange Pi PC2 | H5 | 1 GB DDR3 | 10/100/1000M | 无 | microSD + eMMC 座 + 2 MB NOR | DC 供电；OTG 口不供电 | 约 100~150 元 |
+| Orange Pi Prime | H5 | 2 GB DDR3 | 千兆 | 8723BS，b/g/n + BT4.0 | microSD | DC 供电 | 约 100~150 元 |
+| Orange Pi Zero 2 | H616 | 512 MB / 1 GB DDR3 | 官方标称三档，实际 PHY 以 wiki 为准（小板常见百兆） | AW859A，ac + BT5.0 | microSD + 2 MB SPI Flash | USB Type-C | 约 80~130 元 |
+| Orange Pi Zero 3 | H618 | 1 / 1.5 / 2 / 4 GB LPDDR4 | 官方标称三档，实际 PHY 以 wiki 为准 | AW859A / 5622，WiFi5 + BT5.0 | microSD + 16 MB SPI Flash | Type-C 5V/3A | 约 100~200 元（按内存档位） |
+| Orange Pi Zero 2W | H618 | 1 / 1.5 / 2 / 4 GB LPDDR4 | 百兆（经 24-pin 扩展板引出） | 20U5622，ac + BT5.0 | microSD + 16 MB SPI Flash | Type-C 5V/2A | 约 100~200 元（按内存档位） |
+| NanoPi K1 Plus | H5 | 2 GB DDR3 | 千兆（RTL8211E） | SDIO WiFi 模组 | microSD + eMMC 座 | DC 5V/2A | 二手约 100 元上下 |
+
+:::tip[价格口径说明]
+上表价格是站内整理的量级参考，**不是官方报价**，随渠道、内存档位、是否带散热片和外壳波动；下单以店铺实时标价为准。
+:::
+
+### 4.2 Armbian 支持等级对照
+
+Armbian 板卡页上的等级决定了你能拿到什么样的系统镜像：
+
+| 等级 | 含义 | 本页涉及板卡示例（2026-11 抓取，以 Armbian 官网板卡页为准） |
+| --- | --- | --- |
+| Standard | Armbian 团队维护，镜像经过测试，状态稳定 | Orange Pi PC2（H5） |
+| Community | 社区维护者出镜像，可用但测试覆盖少 | Orange Pi PC（H3）、Orange Pi Zero2（H616）、Orange Pi Zero3（H618） |
+| EOS / 停止支持 | 不再更新镜像，老板子可能归入此类 | 购买前在 Armbian 官网搜板卡名确认 |
+
+### 4.3 辨认一块板卡「是什么料」
+
+| 看哪里 | 辨认要点 |
+| --- | --- |
+| 丝印 /  wiki | 板名和 SoC 型号对应；Zero 2 是 H616，Zero 3 与 Zero 2W 是 H618 |
+| 内存颗粒 | 板上 DRAM 颗粒的容量与型号；LPDDR4 小板常见于 H618 |
+| 网口变压器 / PHY | 小尺寸板子只有百兆变压器的，跑不到千兆 |
+| 无线模块 | 模组上的芯片丝印；没有模组就是无 WiFi 版本 |
+| 接口布局 | 有没有 eMMC 座、是 DC 座还是只有 Type-C 口 |
+
+## 五、引脚与电源
+
+### 5.1 40-pin 排针：和树莓派「排布兼容」，但电气不完全兼容
+
+H 系列板子大多带一根 40-pin 排针，外形排布与树莓派 B+ 的 40-pin 一致，电源脚位置也对得上：
+
+| 排针物理脚 | 信号 | 说明 |
+| --- | --- | --- |
+| 1 | 3.3 V | 逻辑电源，**不能供 5 V 外设** |
+| 2 | 5 V | 板上 5 V 输入，来自电源 |
+| 4 | 5 V | 板上 5 V 输入 |
+| 6 | GND | 地 |
+| 9 / 14 / 20 / 25 / 30 / 34 / 39 | GND | 地 |
+| 17 | 3.3 V | 逻辑电源 |
+| 其余 | GPIO / UART / I2C / SPI / PWM / I2S 等复用 | 复用定义随 SoC 和板卡不同 |
+
+**必须讲清的三条差异：**
+
+1. **电平是 3.3 V。** GPIO 输出高电平 3.3 V，输入不耐 5 V；5 V 信号直接进 GPIO 可能打坏输入保护。接传感器先确认电平。
+2. **引脚编号体系不同。** 树莓派用 BCM 编号，全志用 PA / PB / PC / PL 这样的端口组编号；WiringOP 库另有一套 wPi 编号。代码里该用哪个号，以 `gpio readall` 打印的映射表为准，**不能照抄树莓派教程的脚号**。
+3. **同名脚的复用功能不一定一样。** 排针上的 UART、I2C、SPI、PWM 映射到哪组 GPIO，由板卡设备树决定；树莓派上某个脚是 PWM，全志板上同位置可能是普通 IO 或别的复用。
+
+### 5.2 绝对不能碰的脚
+
+| 禁区 | 原因 | 正确做法 |
+| --- | --- | --- |
+| 5 V 脚（2 / 4）与 3.3 V 脚（1 / 17）短接 | 电源短路，直接烧板 | 接线前先对照排针图，电源与地分开走 |
+| GPIO 输入接 5 V 电平 | 3.3 V 引脚保护二极管被打坏 | 加电平转换或电阻分压 |
+| 调试串口 TX/RX 接反 | 通信不通，严重时倒灌电平 | 共地后先测电压，TX 对 RX |
+| 启动期占用 SD / eMMC 相关复用脚 | 启动阶段电平被拉错会导致不启动 | 启动用到的脚先别接外设 |
+| 板上预留的 FEL / Recovery 测试点 | 误短接会进下载模式而不是正常启动 | 不熟的测试点不要碰 |
+
+### 5.3 供电要求
+
+| 项目 | 常见情况 | 备注 |
+| --- | --- | --- |
+| 供电电压 | 5 V | 不要用 9 V / 12 V 电源直接喂排针 |
+| 电流 | H3/H5 板常见 5V/2A 起步，建议留余量；Zero 3 官方标 5V/3A | 接 USB 外设、硬盘、屏幕时电流要另算 |
+| 供电接口 | 老式板多为 DC 直流座；Zero 系列小板用 Type-C | 有 DC 座优先走 DC 座 |
+| OTG 口供电 | **部分板子的 USB OTG 口官方明确不能供电**（如 Orange Pi PC） | 只靠 OTG 口插电脑时板子可能起不来 |
+| 电源质量 | 劣质线、劣质充电器压降大，高负载时掉电重启 | 见第十一节供电坑 |
+
+## 六、最小系统与首次上电
+
+### 6.1 启动顺序
+
+全志芯片上电后的启动路径：
+
+```text
+BootROM（片内固化）
+  → 检测启动介质：microSD → eMMC → SPI NOR / NAND → USB FEL
+  → SPL（二级启动程序）
+  → U-Boot（引导加载器）
+  → 内核 + 设备树 + 根文件系统
+```
+
+BootROM 是芯片出厂固化的一小段代码，负责在没有任何系统的情况下找启动介质；找不到有效介质时就进入 FEL 等待 USB 命令。
+
+### 6.2 首次上电准备
+
+| 步骤 | 动作 | 成功标志 |
+| --- | --- | --- |
+| 1. 选镜像 | 按板卡型号 + CPU 位数（H3 选 armhf，H5 之后选 arm64）下载 Armbian 或厂商镜像 | 镜像文件名含板卡代号 |
+| 2. 写卡 | 用 balenaEtcher / Raspberry Pi Imager / dd 把镜像写入 microSD | 写入完成后读卡器能看到 boot 分区 |
+| 3. 插卡上电 | 插卡、接电源；有显示器先接 HDMI | 电源灯亮，串口或屏幕有启动日志 |
+| 4. 首次登录 | 串口或 HDMI 进系统，默认用户名密码按镜像说明改 | 能登录 shell |
+| 5. 连网更新 | 接网线或配 WiFi，`apt update` 后装基础工具 | 能拉到软件包 |
+
+### 6.3 无显示器：调试串口
+
+没有屏幕时，3-pin TTL 串口是第一排障通道：
+
+| 串口脚 | 接 USB-TTL 模块 | 注意 |
+| --- | --- | --- |
+| TX | 模块 RX | 交叉连接 |
+| RX | 模块 TX | 交叉连接 |
+| GND | 模块 GND | 必须共地 |
+
+波特率常见 115200，具体以板卡 wiki 为准。串口工具与基础命令行用法见 [03 终端与 Shell](../../linux-basics/03-terminal)（如本站该课已上线）。
+
+### 6.4 eMMC 烧录
+
+板子从 SD 卡启动进系统后，可以把系统装进 eMMC：
+
+| 方式 | 命令 / 工具 | 说明 |
+| --- | --- | --- |
+| Armbian 系统内安装 | `armbian-install` 或 Armbian 提供的安装脚本 | 按提示选 eMMC 设备 |
+| 厂商脚本 | 厂商镜像里的 `install_to_emmc` 一类脚本 | 板型代号要选对 |
+| Windows 下 USB 烧录 | 全志 PhoenixUSBPro / LiveSuit 一类工具，走 FEL 通道 | 适合板子已经进不了系统时 |
+
+磁盘分区与挂载的概念见 [13 磁盘](../../linux-basics/13-disk)。
+
+### 6.5 FEL 模式：刷砖救命的通道
+
+**FEL** 是全志 BootROM 内建的 USB 下载模式。芯片进 FEL 后，主机通过 USB OTG 口和芯片直接对话，可以下载运行 U-Boot、写 SPI Flash、写 eMMC。
+
+进入 FEL 的几种方式：
+
+| 方式 | 操作 |
+| --- | --- |
+| 按键进入 | 上电 / 复位时按住板上 FEL / Recovery / U-Boot 键 |
+| 无有效介质 | 拔掉 SD 卡和 eMMC，BootROM 找不到可启动介质即落入 FEL |
+| 运行中触发 | 在 U-Boot 命令行执行 `efex`；在 Linux 侧按板卡支持触发 `reboot efex` 一类命令 |
+| FEL 引导卡 | 用 sunxi-tools 生成的 fel-sdboot 镜像写入 SD 卡触发 |
+
+主机端确认进入 FEL：`lsusb` 看到 USB 设备 ID `1f3a:efe8`，描述为全志 OTG 下载模式。配套工具是 `sunxi-fel`（sunxi-tools 包）。
+
+## 七、开发环境搭建
+
+### 7.1 系统选择
+
+| 场景 | 建议系统 | 说明 |
+| --- | --- | --- |
+| 学习 Linux、跑服务、跑脚本 | Armbian Debian / Ubuntu（CLI 最小版） | 内核新、包管理规范、社区资料多 |
+| 要图形桌面 | Armbian Xfce 桌面版，或厂商 Ubuntu/Debian 镜像 | 内存建议 2 GB 起 |
+| 用盒子原厂 Android | 厂商 Android TV 镜像 | 不做 Linux 开发时再考虑 |
+| 自行编译内核 / U-Boot | Armbian build 框架或主线源码交叉编译 | 见 [跨型号移植指南](../../../reference/porting) |
+
+### 7.2 基础工具安装
+
+Armbian / Debian / Ubuntu 系在板子上直接用 `apt`：
+
+```bash
+sudo apt update
+sudo apt install -y git build-essential gcc make device-tree-compiler
+sudo apt install -y gpiod libgpiod-dev
+```
+
+| 工具 | 用途 |
+| --- | --- |
+| `gpiod` / `libgpiod-dev` | 现代 GPIO 用户态库与命令行工具，新内核推荐 |
+| `build-essential` | C 编译器与 make |
+| `device-tree-compiler` | 编译 / 检查设备树 |
+| `armbianmonitor` | Armbian 自带的状态监控与信息采集工具 |
+
+### 7.3 GPIO 开发库：WiringOP 与 libgpiod
+
+| 库 | 来历 | 特点 |
+| --- | --- | --- |
+| WiringOP | 树莓派 WiringPi 的 Orange Pi 适配分支（GitHub: orangepi-xunlong/wiringOP），API 与 WiringPi 同名 | `gpio readall` 看映射；C 接口上手快；引脚编号用 wPi 号 |
+| libgpiod | 主线内核推荐的 GPIO 用户态库，`gpiod` 命令集与之配套 | 不依赖第三方分支库，新内核兼容性好；API 偏底层 |
+
+:::tip[WiringOP 和树莓派 WiringPi 的关系]
+WiringPi 原本是树莓派的 GPIO 库；WiringOP 是社区把它移植到 Orange Pi 全志平台后的分支，函数名大致沿用，但**引脚映射表、寄存器操作、板型判断全部换过**。树莓派教程里的脚号不能直接搬到 WiringOP，先跑 `gpio readall` 对照。
+:::
+
+### 7.4 远程登录
+
+板子接上网线或连上 WiFi 后，日常开发用 SSH 连上去，不用接显示器键盘：
+
+```bash
+ssh 用户名@板子IP
+```
+
+SSH 的原理与配置见 [15 SSH](../../linux-basics/15-ssh)。
+
+## 八、完整可跑代码
+
+下面三段都在 Armbian（Debian / Ubuntu 系）环境下验证思路；引脚号以你自己板子的 `gpio readall` 为准，代码里的示例脚号请按排针图替换。
+
+### 8.1 GPIO 操作：WiringOP 控制 LED 闪烁
+
+环境：Armbian，WiringOP（orangepi-xunlong/wiringOP 分支，构建脚本 `sudo ./build` 安装），gcc 12 系。WiringOP 是 WiringPi 的全志适配分支，API 同名。
+
+```c
+/* led_blink.c —— WiringOP 控制一个外接 LED 闪烁
+ * 编译：gcc -o led_blink led_blink.c -lwiringPi
+ * 运行：sudo ./led_blink
+ * 脚号：wPi 编号，先用 gpio readall 查外接 LED 接的物理脚对应的 wPi 号
+ */
+#include <wiringPi.h>
+#include <stdio.h>
+#include <unistd.h>
+
+#define LED_WPI_PIN  25   /* 改成你板子上 LED 对应的 wPi 编号 */
+
+int main(void)
+{
+    /* 初始化 WiringOP，使用 wPi 编号体系 */
+    if (wiringPiSetup() == -1) {
+        fprintf(stderr, "wiringPiSetup 失败，检查权限与库安装\n");
+        return 1;
+    }
+
+    pinMode(LED_WPI_PIN, OUTPUT);
+
+    for (int i = 0; i < 5; i++) {
+        digitalWrite(LED_WPI_PIN, HIGH);
+        printf("loop %d: LED ON\n", i);
+        sleep(1);
+        digitalWrite(LED_WPI_PIN, LOW);
+        printf("loop %d: LED OFF\n", i);
+        sleep(1);
+    }
+
+    return 0;
+}
+```
+
+预期输出（5 次亮灭后退出）：
+
+```text
+loop 0: LED ON
+loop 0: LED OFF
+loop 1: LED ON
+loop 1: LED OFF
+loop 2: LED ON
+loop 2: LED OFF
+loop 3: LED ON
+loop 3: LED OFF
+loop 4: LED ON
+loop 4: LED OFF
+```
+
+新内核上的等价做法是 libgpiod 命令行：
+
+```bash
+# 把 GPIO 编号换成 gpioinfo 里查到的线号
+gpioset gpiochip0 25=1
+gpioget gpiochip0 25
+gpioset gpiochip0 25=0
+```
+
+### 8.2 温度与频率监控脚本
+
+环境：Armbian 内核 6.x。温度读数优先走 `/sys/class/thermal`，不存在时回退到 `/sys/class/hwmon`；频率读 `cpufreq` 的当前调速值。
+
+```bash
+#!/bin/bash
+# cpu_monitor.sh —— 打印 CPU 温度与当前频率，每秒一次，共 10 次
+# 运行：chmod +x cpu_monitor.sh && sudo ./cpu_monitor.sh
+
+THERMAL_ZONE="/sys/class/thermal/thermal_zone0/temp"
+HWMON_TEMP="/sys/class/hwmon/hwmon0/temp1_input"
+FREQ_FILE="/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq"
+
+read_temp() {
+    if [ -r "$THERMAL_ZONE" ]; then
+        raw=$(cat "$THERMAL_ZONE")
+        echo $((raw / 1000))
+    elif [ -r "$HWMON_TEMP" ]; then
+        raw=$(cat "$HWMON_TEMP")
+        echo $((raw / 1000))
+    else
+        echo "N/A"
+    fi
+}
+
+for i in $(seq 1 10); do
+    temp=$(read_temp)
+    if [ -r "$FREQ_FILE" ]; then
+        freq=$(cat "$FREQ_FILE")
+        freq_mhz=$((freq / 1000))
+    else
+        freq_mhz="N/A"
+    fi
+    echo "[$(date +%H:%M:%S)] CPU temp=${temp}°C  freq=${freq_mhz} MHz"
+    sleep 1
+done
+```
+
+预期输出示例（数值随负载与板子不同）：
+
+```text
+[14:30:01] CPU temp=42°C  freq=480 MHz
+[14:30:02] CPU temp=42°C  freq=480 MHz
+[14:30:03] CPU temp=55°C  freq=1200 MHz
+[14:30:04] CPU temp=56°C  freq=1200 MHz
+```
+
+:::tip[温度路径因内核而异]
+Armbian 上温度也可以直接看 `armbianmonitor -m` 的实时面板；`/etc/armbianmonitor/datasources/soctemp` 指向当前 SoC 温度源。读数单位是千分之一摄氏度，脚本里除以 1000 得到摄氏度。
+:::
+
+### 8.3 Armbian 环境系统信息采集
+
+环境：Armbian 26.x，自带 `armbianmonitor`。下面脚本一次性收集排障常用信息：系统版本、内核、CPU、内存、温度、当前频率。
+
+```bash
+#!/bin/bash
+# sysinfo_collect.sh —— 采集板子基础信息，输出到终端并写一份报告
+# 运行：chmod +x sysinfo_collect.sh && ./sysinfo_collect.sh
+
+REPORT="board-report-$(date +%Y%m%d-%H%M%S).txt"
+
+{
+    echo "===== 系统版本 ====="
+    grep -E "PRETTY_NAME|VERSION=" /etc/os-release
+
+    echo "===== 内核与架构 ====="
+    uname -a
+
+    echo "===== CPU ====="
+    lscpu | grep -E "Architecture|CPU\(s\)|Model name|CPU max MHz|CPU min MHz"
+
+    echo "===== 内存 ====="
+    free -h
+
+    echo "===== 温度 ====="
+    if [ -r /sys/class/thermal/thermal_zone0/temp ]; then
+        t=$(cat /sys/class/thermal/thermal_zone0/temp)
+        echo "thermal_zone0: $((t / 1000)) °C"
+    elif [ -r /sys/class/hwmon/hwmon0/temp1_input ]; then
+        t=$(cat /sys/class/hwmon/hwmon0/temp1_input)
+        echo "hwmon0: $((t / 1000)) °C"
+    fi
+
+    echo "===== 当前频率 ====="
+    for f in /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq; do
+        echo "$f: $(cat "$f") kHz"
+    done
+
+    echo "===== 板卡与内核包（armbianmonitor） ====="
+    armbianmonitor -u 2>/dev/null | head -40
+} | tee "$REPORT"
+
+echo "报告已保存到 $REPORT"
+```
+
+预期输出示例（H5 板卡，数值为示例口径）：
+
+```text
+===== 系统版本 =====
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+VERSION="13 (trixie)"
+===== 内核与架构 =====
+Linux orangepipc2 6.18.44-current-sun50i #1 SMP aarch64 GNU/Linux
+===== CPU =====
+Architecture:        aarch64
+CPU(s):              4
+CPU max MHz:         1400.0000
+CPU min MHz:         480.0000
+===== 内存 =====
+               total        used        free
+Mem:           976Mi        180Mi       620Mi
+===== 温度 =====
+thermal_zone0: 45 °C
+===== 当前频率 =====
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: 480000 kHz
+报告已保存到 board-report-20261129-143000.txt
+```
+
+## 九、外设能力与常用模块搭配
+
+### 9.1 接口能力一览
+
+| 外设接口 | 引出情况 | 典型用途 |
+| --- | --- | --- |
+| GPIO | 40-pin 排针，3.3 V 电平 | LED、按键、继电器、传感器 |
+| UART | 排针复用 + 调试串口 | 串口模块、GPS、蓝牙串口 |
+| I2C | 排针复用 | OLED、温湿度传感器、EEPROM |
+| SPI | 排针复用 | SPI 屏幕、ADC、Flash |
+| PWM | 部分脚复用 | 舵机、LED 调光；可用脚以板卡 wiki 为准 |
+| USB 2.0 Host | 1~3 个 | U 盘、键盘、USB 网卡、摄像头 |
+| CSI / DVP | 部分板卡带排座 | 并口摄像头，模组兼容性看 wiki |
+| HDMI | 板载 | 显示器、电视 |
+| 音频 | HDMI 音频 / 3.5 mm / I2S | 耳机、功放；I2S 外接 DAC |
+
+### 9.2 常用模块搭配建议
+
+| 模块 | 接线要点 | 注意事项 |
+| --- | --- | --- |
+| LED + 限流电阻 | GPIO → 电阻 → LED → GND | 电流别直接从 GPIO 取大电流 |
+| 按键 | 一脚接 GPIO，一脚接 GND，内部上拉 | 避免浮空电平误触发 |
+| 舵机 | 信号脚接 PWM，电源独立供电 | 舵机电流不能从板子 5 V 硬挤，见 [舵机控制](../../servo) |
+| I2C 传感器 | SDA / SCL / VCC / GND 对应接 | VCC 用 3.3 V，确认模块耐压 |
+| USB 摄像头 | 插 USB Host | 带宽走 USB 2.0，帧率受限 |
+| HDMI 屏幕 | 直插 HDMI | 分辨率与刷新率看板卡显示支持 |
+| USB 串口模块 | 调试串口 TX/RX 交叉 | 3.3 V 电平，共地 |
+
+### 9.3 供电给外设的原则
+
+| 外设类型 | 供电方式 |
+| --- | --- |
+| 小信号模块（传感器、OLED） | 板子 3.3 V / 5 V 可取，电流按模块标称核对 |
+| 电机、舵机、继电器 | 独立电源供电，信号地与板子共地 |
+| USB 硬盘、大功率 USB 设备 | 带外部供电的 USB Hub，别指望板子口直推 |
+
+## 十、电气特性与功耗
+
+### 10.1 功耗量级
+
+| 状态 | 典型表现 | 备注 |
+| --- | --- | --- |
+| 空载 / 桌面空闲 | 几瓦量级 | 具体功耗随板卡设计、内存、无线模块不同 |
+| 四核满载 | 功耗与温度明显上升，无散热片会降频 | 以板卡实测与数据手册为准 |
+| 挂 USB 外设 | 每加一个 USB 设备都要预留电流 | 机械硬盘单独供电 |
+
+:::tip[电流与功耗数字怎么看]
+全志公开材料里 SoC 级别的电流参数需要查对应数据手册的电气特性章节；**整机功耗由板子电源设计、内存、无线和外设共同决定**，本页不给未核实的毫安数。做电池供电项目前，先用 `free -h` 之外接电流表实测整机待机与满载电流。
+:::
+
+### 10.2 散热与降频
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 高负载变卡、频率上不去 | 芯片过热，温控降频 | 贴散热片，必要时加小风扇 |
+| 随机重启、跑一会儿死机 | 供电不足或过热 | 换足流电源，查散热 |
+| 壳子里温度攒得高 | 密闭外壳不通风 | 留通风孔或外置散热 |
+
+### 10.3 电气红线
+
+| 红线 | 后果 |
+| --- | --- |
+| GPIO 进 5 V 信号 | 损坏输入保护，脚位失灵 |
+| 5 V 与 3.3 V 短接 | 电源短路烧板 |
+| OTG 口带电反复插拔大电流设备 | 口部器件损伤，严重时烧板 |
+| 用非 5 V 电源喂板子 | 过压损坏 SoC 与电源管理 |
+
+## 十一、常见坑
+
+这张表里的每一条都是真机上会遇到、而且会浪费你半天的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 买回家发现网口只有百兆，跑 NAS 带宽不够 | 官方参数页写三档速率，小尺寸板只接了百兆 PHY | 下单前查 wiki 的 PHY 型号或实测；要千兆认准 H5/H6 千兆板卡 |
+| 2 | 只有一个 Type-C / Micro-USB 口，接了 OTG 外设后板子掉电或重启 | 这个口既是供电口又是 OTG，外设倒灌或供电不足 | 有 DC 座走 DC 供电；OTG 外设用带供电 Hub；插拔前先断电 |
+| 3 | 装完系统找不到 WiFi，蓝牙也没有 | 射频芯片驱动不在主线内核，或缺固件 blob | 看板卡 wiki 的无线支持状态；用厂商分支内核或补装 `/lib/firmware` 固件 |
+| 4 | 按 Standard 板子的期待找镜像，结果功能缺一半 | 板卡是 Community 等级，维护者测试覆盖少 | 先在 Armbian 官网确认等级；关键外设找厂商镜像对照 |
+| 5 | 系统随机死机、内存容量识别偏小、烤机报错 | DRAM 整定表 / 内存频率不匹配，板卡内存初始化参数不对 | 换板卡对应镜像与 SPL；核对内存颗粒；别混用不同批次板型的固件 |
+| 6 | 跑十几分钟就卡，频率一直上不去 | 没贴散热片，过热降频 | 贴散热片加风扇；改善外壳通风 |
+| 7 | 照树莓派教程接线，某个脚冒烟或失灵 | 排针只是排布兼容，电平 3.3 V、编号与复用都不同 | 先 `gpio readall` 对照；5 V 信号加电平转换；不抄树莓派脚号 |
+| 8 | 刷错板型镜像后起不来，以为报废 | 板型设备树 / bootloader 不匹配，BootROM 进不了系统 | 进 FEL 模式，用 `sunxi-fel` 或 PhoenixUSBPro 重刷正确镜像 |
+| 9 | 高负载或接外设时反复重启、网口断流 | 电源电流余量不足，线损压降大 | 换 5V/2A 起步（建议 3A）足流电源与短线；外设独立供电 |
+| 10 | 镜像写卡后板子不启动 | TF 卡速度 / 容量不兼容，或镜像是错位数架构 | 换优质 TF 卡；H3 刷 armhf，H5 之后刷 arm64；核对板型代号 |
+| 11 | H3 板子刷 arm64 镜像启动失败 | H3 是 32 位 ARMv7，不支持 64 位内核 | 下载 armhf / armv7l 镜像 |
+| 12 | 串口完全没日志 | TX/RX 接反、没共地、波特率不对，或接的不是调试串口 | 交叉接线、共地、115200 波特率；对照 wiki 串口脚位 |
+| 13 | WiFi 连上后速率很慢或断流 | 天线被金属挡住，或板载天线位置贴了外壳 | 清出天线区域；必要时换外接天线 |
+| 14 | 桌面环境卡顿、内存报警 | 内存只有 1 GB 还跑桌面，后台服务吃满内存 | 用 CLI 版系统，或选 2 GB 以上档位板卡 |
+
+### 三个值得单独展开的坑
+
+:::tip[坑 1：百兆口当千兆口买]
+现象：板子参数页写着 10/100/1000M，买回来 iperf 实测只有九十多兆bps。
+
+原因：SoC 里的以太网 MAC 可以支持千兆，但板子外接的 PHY 芯片和变压器可能只做了百兆。参数页标注的是 MAC 能力，不是板子实际出口速率。
+
+解决：下单前在板卡 wiki 找 PHY 型号，或看已购用户的实测带宽；要跑 NAS、大文件传输，直接选确认千兆的板卡，别赌参数页。
+:::
+
+:::tip[坑 2：供电口和 OTG 口是同一个]
+现象：用 Type-C 线连电脑传文件，板子一会儿掉电一会儿重启；或者接了个 USB 小风扇后系统直接关机。
+
+原因：Zero 系列很多小板只引出一个 USB 口，电源管理把它同时当作供电输入和 OTG 设备口。OTG 枚举外设时电流方向和电压都在变化，劣质线和口部器件扛不住就出问题；部分老板子（如 Orange Pi PC）官方明确 OTG 口不能供电。
+
+解决：有 DC 电源座优先用 DC 座供电；OTG 只用来连电脑烧录；USB 外设走带供电的 Hub；不要在带电状态反复插拔大电流设备。
+:::
+
+:::tip[坑 3：刷错板型别慌，FEL 是最后一道保险]
+现象：镜像刷错板型，插卡后电源灯亮但无显示无串口日志，看起来像变砖。
+
+原因：全志平台启动链对板型设备树和 SPL 敏感，错板型镜像会让 U-Boot 起不来；但只要 BootROM 没被破坏，芯片就还能被 FEL 拉起来。
+
+解决：按住 FEL / Recovery 键上电，或拔掉所有启动介质上电；主机 `lsusb` 确认 `1f3a:efe8`；用 `sunxi-fel` 加载正确的 U-Boot，或用 Windows 下 PhoenixUSBPro / LiveSuit 重刷正确镜像。救砖通道的存在前提是 BootROM 本身完好。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。做到哪条卡住，问题就在那条。
+
+### A. 硬件与连接
+
+- [ ] **电源灯亮**
+  成功标志：板上电源 LED 常亮
+- [ ] **调试串口能看到日志**（无显示器时）
+  成功标志：115200 波特率下有 U-Boot 与内核启动信息
+- [ ] **HDMI 有画面**（接显示器时）
+  成功标志：启动日志或登录界面输出到屏幕
+
+### B. 系统身份
+
+- [ ] **板型与 SoC 对应正确**
+  成功标志：`cat /etc/os-release` 与 `uname -m` 显示的架构和 SoC 位数一致（H3 为 armv7l，H5 之后为 aarch64）
+- [ ] **内存容量识别正确**
+  成功标志：`free -h` 总量与购买档位一致
+- [ ] **内核与 Armbian 等级符合预期**
+  成功标志：`armbianmonitor -u` 能看到板卡代号、内核版本与维护信息
+
+### C. 外设
+
+- [ ] **有线网口能上网**
+  成功标志：拿到 IP，能 `apt update`
+- [ ] **WiFi 可用**（带无线的板卡）
+  成功标志：能扫描到 SSID 并连上；连不上先查固件与驱动
+- [ ] **GPIO 可控制**
+  成功标志：8.1 的 LED 代码按预期亮灭
+- [ ] **温度与频率可读**
+  成功标志：8.2 脚本输出温度与 MHz 数值，不是 N/A
+
+### D. 排错能力
+
+- [ ] **知道自己板子的网口是百兆还是千兆**
+- [ ] **知道供电口与 OTG 口是不是同一个**
+- [ ] **知道 WiFi 芯片型号与驱动状态**
+- [ ] **知道怎么进 FEL 模式、用什么工具救砖**
+- [ ] **知道排针是 3.3 V 电平，不能接 5 V**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：电源、线、串口接线、显示线，先解决这个再往下走
+- 卡在 **B**：镜像架构刷错、板型选错、内存识别异常
+- 卡在 **C**：查 wiki 外设支持状态、固件缺失、引脚复用
+- 卡在 **D**：对照第十一节坑表逐条排除
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| 刚接触 Linux，先搞清内核与发行版 | [01 Linux 是什么](../../linux-basics/01-what-is-linux) |
+| 把第一个 Linux 环境跑起来 | [02 怎么开始用](../../linux-basics/02-get-started) |
+| 搞懂磁盘分区与挂载 | [13 磁盘](../../linux-basics/13-disk) |
+| 远程连板子开发 | [15 SSH](../../linux-basics/15-ssh) |
+| 和其他平台做移植对照 | [跨型号移植指南](../../../reference/porting) |
+| 看同分类其他板子 | [Linux 开发板分类页](./) |
+| 回图鉴总览对比四条产品线 | [开发板图鉴总览](../) |
+
+### 具体到全志平台的关键动作
+
+| 主题 | 方向 |
+| --- | --- |
+| 系统镜像 | 先在 Armbian 官网搜板卡名，确认 Standard / Community 等级再下载 |
+| GPIO 开发 | `gpio readall` 拿到映射表，再选 WiringOP 或 libgpiod |
+| 无线问题 | 看板卡 wiki 的无线条目，确认芯片驱动与固件来源 |
+| 救砖 | 记住 FEL 模式与 `1f3a:efe8`，提前装好 sunxi-tools |
+| 内核 / U-Boot 编译 | 从 Armbian build 框架入手，设备树按板卡代号对齐 |
+
+### 一句话总结
+
+**全志 H 系列 = 便宜的四核 Linux 入门板：H3 是 32 位 A7，H5 之后是 64 位 A53，H616/H618 是近年小板主力。**
+
+买它的理由是便宜、能跑完整 Linux；动手前记住三件事：**网口速率以实测 PHY 为准、无线和内存初始化依赖厂商给的固件、排针兼容树莓派排布但电平与复用不完全兼容**。出问题先找 FEL，它是全志板子最后的保险。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| H3 CPU 架构（4× Cortex-A7）、主频 1.296 GHz、Mali-400 MP2 @600 MHz、HDMI 1.4 与 CVBS、40nm | postmarketOS Wiki「Allwinner H2+/H3」条目 CPU / GPU / Display 节；H3 OTT 处理器规格资料（内存接口 LPDDR2/LPDDR3/DDR3/DDR3L） |
+| H5 CPU（4× Cortex-A53）、Mali-450 MP6（2 GP + 4 PP）、DDR3/DDR3L 内存控制器、4K@30 解码 | Allwinner H5 Datasheet Rev 1.0 Features 节；Neutis 文档「Allwinner H5」CPU / GPU / Memory 节；Orange Pi PC2 / Prime 官方 wiki 硬件规格表 |
+| H6 CPU（4× Cortex-A53）、Mali-T720、内存接口 DDR3/DDR3L/LPDDR3/DDR4、HDMI 2.0a、H.265 4K@60 解码、USB3.0/PCIe/以太网接口 | 全志官方《H6 高性能 SoC 介绍》材料 Features 表（CPU / 3D GPU / Memory Control Interfaces / Audio Video Interfaces 节） |
+| H616 / H618 CPU（4× Cortex-A53 @1.5 GHz）、Mali-G31 MP2、内存类型、H.265/VP9 解码档位、HDMI 4K@60、USB 2.0 OTG 与 Host | 全志官网 H618 产品页规格表；Orange Pi Zero 2（H616）、Zero 3（H618）、Zero 2W（H618）官方 wiki 硬件特性表（CPU / GPU / Memory / WIFI+Bluetooth / Power Supply 行） |
+| Armbian 板卡支持等级（Standard / Community）与当前内核版本 | Armbian 官网板卡页：orangepipc（Community）、orangepipc2（Standard）、orangepizero2（Community）、orangepizero3（Community），2026-11 抓取 |
+| FEL 模式进入方式、USB ID `1f3a:efe8`、`sunxi-fel` 协议与命令 | sunxi-tools `sunxi-fel(1)` Debian manpage；U-Boot 官方文档 board/allwinner/sunxi（USB(-OTG) FEL mode 节）；OSDev Wiki PinePhone「Accessing FEL」条目 |
+| 主线内核 SoC 支持列表、H6/H616 数据手册与用户手册链接、64 位平台 TF-A BL31 支持 | Linux Kernel 文档 v6.18 `arch/arm/sunxi.rst`（ARM Allwinner SoCs 列表）；U-Boot 文档 Allwinner SoC based boards（Building Arm Trusted Firmware 节） |
+| 温度数据源路径（soctemp 指向 hwmon / thermal）与 `armbianmonitor -m` / `-u` 用法 | Armbian 官方博客「armbianmonitor saves the day!」；Armbian 论坛 CPU temperature readout 条目（`/etc/armbianmonitor/datasources/soctemp` 路径说明） |
+| 板卡接口、供电与无线芯片型号（XR819 / 8723BS / AW859A / 20U5622 等） | Orange Pi 官方 wiki：Orange Pi PC、Prime、Zero、Zero 2、Zero 3、Zero 2W 各板硬件规格表；友善电子 NanoPi K1 Plus 产品页 |
+| 价格区间 | 站内整理口径，非官方报价，仅作量级参考；随渠道与内存档位波动 |

@@ -1,0 +1,700 @@
+---
+title: 树莓派（Raspberry Pi 5 / 4B）
+description: 跑完整 Linux 的 ARM 单板机：Pi 5 用 BCM2712 四核 A76 @2.4GHz、用户 GPIO 归 RP1 南桥管、RPi.GPIO 与 pigpio 在 Pi 5 上直接失效、排针全是 3.3V 且没有 ADC、5V 进 GPIO 会烧板
+sidebar_position: 1
+---
+
+# 树莓派（Raspberry Pi 5 / 4B）
+
+**如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买。** 树莓派是一块**跑完整 Linux 操作系统**的单板计算机（SBC，Single-Board Computer），和 [ESP32-S3](../esp/esp32-s3)、[STM32 H7](../stm/h7) 那种“烧录固件的单片机”是两条路线：它没有“烧录程序到芯片”这一步，你是往存储卡里**装一个完整系统**，开机后用命令行或桌面去操作它。
+
+**如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点。** 网上大量十年前的 Python 教程在 Pi 5 上已经跑不起来，原因不是你写错了，而是底层硬件和库都换了一代：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| Pi 5 的用户 GPIO 不再由主控 SoC 直连，而是挂在 **RP1 南桥**上，通过 PCIe 总线连接 | 老的内存映射库（RPi.GPIO、pigpio）看不到这些脚 |
+| `RPi.GPIO` 在 Pi 5 上**直接不能用**，报错或挂死 | 照着十年前教程写的点灯程序起不来 |
+| 40-pin 排针**全是 3.3 V 逻辑、没有模拟输入（无 ADC）**，也不接受 5 V 信号 | 把 5 V 传感器接上会烧脚，以为能读电位器结果没有这个功能 |
+| Pi 5 必须 **5 V / 5 A 的 USB-C PD** 电源；用老的 3 A 充电器，USB 外设电流被压到 600 mA | 接了硬盘、摄像头后反复重启或掉设备 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。Linux 基础概念（内核、发行版、命令行）见站内 [01 Linux 是什么](../../linux-basics/01-what-is-linux) 和 [02 怎么开始用](../../linux-basics/02-get-started)，这一页默认你已经知道“系统装在存储卡上”是怎么回事。
+
+## 一、它是什么
+
+### 一句话定位
+
+树莓派（Raspberry Pi）是英国 Raspberry Pi Ltd.（原 Raspberry Pi 基金会）推出的 ARM 架构单板计算机，2012 年第一代发布。它把 CPU、GPU、内存、USB、网络、无线、GPIO 排针做在一块约信用卡大小的 PCB 上，装一张 microSD 卡就能启动一个 Linux 发行版。
+
+和单片机路线的本质区别：
+
+| 维度 | 树莓派（Linux SBC） | 单片机（ESP32 / STM32） |
+| --- | --- | --- |
+| 跑的东西 | 完整 Linux 发行版，带进程调度、文件系统、包管理器 | 一个裸机程序或 RTOS，开机直接跑你的固件 |
+| 软件模型 | 多进程、多用户，可以装几百个软件包 | 单工程编译进芯片，代码即全部 |
+| 启动介质 | microSD 卡或 SSD 上的操作系统镜像 | 芯片内 Flash 里的固件 |
+| 实时性 | Linux 内核调度，**不是硬实时**，毫秒级抖动常见 | 中断响应可以做到微秒级，确定性强 |
+| 功耗 | 空载瓦级，需要稳压电源 | 可以做到微安～毫安级休眠 |
+| 适合做 | 桌面、网关、服务器、视觉处理、Python 原型、带界面的项目 | 电机闭环、传感器采集、低功耗节点、确定性控制 |
+
+### 内核与架构：ARM Cortex-A
+
+树莓派各代用的都是 ARM 的 Cortex-A 应用处理器内核（A53 / A72 / A76）。“Cortex-A”和单片机上常见的 Cortex-M 是两类东西：A 系列跑 MMU（内存管理单元），支持虚拟内存和完整操作系统；M 系列跑裸机或 RTOS，追求确定性和低功耗。这也是为什么“在树莓派上做硬实时控制”从架构上就不占优。
+
+:::tip[本页数字的可信度说明]
+本页的 SoC 型号、主频、内存档位、接口数量、供电要求、GPIO 电气规格，均核对自 Raspberry Pi 官方产品简报（Product Brief）、官方文档站 `raspberrypi.com/documentation`、官方 GPIO 应用白皮书（RP-006553-WP-2）以及 gpiozero 官方文档。凡是官方材料里没有给出确定值的（例如某型号空载电流的具体毫安数），本页明确写“以官方数据手册为准”，不估算、不凑整、不抄二手博客。
+:::
+
+### 家族里的三条线
+
+```text
+Pi 5 系列    BCM2712，四核 Cortex-A76 @2.4GHz，RP1 南桥        ← 本页主线
+Pi 4 系列    BCM2711，四核 Cortex-A72 @1.8GHz（早期批次 1.5GHz）
+Zero 2 W     RP3A0 SiP（BCM2710A1），四核 Cortex-A53 @1GHz，512MB
+```
+
+本页以 **Pi 5** 和 **Pi 4B** 为主线，**Zero 2 W** 作为小体积低预算型号对照。同分类下还有国产 RK3568 平台与全志平台，见 [./rk3568](./rk3568) 与 [./allwinner](./allwinner)；图鉴总览在 [../](../)。
+
+### 它到底解决了什么问题
+
+| 典型需求 | 树莓派的做法 | 你能感知到的差别 |
+| --- | --- | --- |
+| 跑 Python 程序、开桌面、连显示器 | 直接装 Raspberry Pi OS，带官方桌面环境 | 不用自己移植操作系统 |
+| 接摄像头、跑图像识别 | CSI 排线接官方摄像头，Linux 下用 `picamera2` / OpenCV | 内存和算力够跑轻量视觉流程 |
+| 做家庭网关、NAS、服务器 | 千兆网口 + USB/PCIe 外接存储，SSH 远程管理 | 完整 Linux 工具链直接可用 |
+| 接一堆传感器、按钮、LED | 40-pin 排针引出 28 个用户 GPIO，走 I2C / SPI / UART | 接线方式和单片机类似，但软件层是 Linux |
+| 硬实时电机闭环、微安级休眠 | **不适合** | 这类需求应回到单片机路线 |
+
+## 二、规格与资源
+
+### 三款主线型号核心规格
+
+| 项目 | Raspberry Pi 5 | Raspberry Pi 4 Model B | Zero 2 W |
+| --- | --- | --- | --- |
+| 主控 SoC | Broadcom **BCM2712** | Broadcom **BCM2711** | RP3A0 SiP（内含 **BCM2710A1**） |
+| CPU 内核 | 四核 64-bit Arm **Cortex-A76** | 四核 64-bit Arm **Cortex-A72** | 四核 64-bit Arm **Cortex-A53** |
+| 最高主频 | **2.4 GHz** | **1.8 GHz**（早期批次数据手册标 1.5 GHz） | **1.0 GHz** |
+| 缓存 | 每核 512 KB L2，共享 2 MB L3 | 每核 32 KB 数据 + 48 KB 指令 L1，1 MB L2 | 以官方简报为准 |
+| GPU | VideoCore VII（800 MHz） | VideoCore VI（500 MHz） | VideoCore IV（400 MHz） |
+| 内存类型 | LPDDR4X-4267 SDRAM | LPDDR4-3200 SDRAM | 512 MB LPDDR2 |
+| 内存档位 | 1 / 2 / 4 / 8 / 16 GB（销售档位随批次，以官网为准） | 1 / 2 / 3 / 4 / 8 GB | 512 MB（固定） |
+| 无线 | 双频 802.11ac WiFi，蓝牙 5.0 / BLE | 双频 802.11ac WiFi，蓝牙 5.0 / BLE | 2.4 GHz 802.11 b/g/n，蓝牙 4.2 / BLE |
+| 有线网络 | 千兆以太网（PoE+ 需另购 HAT） | 千兆以太网 | 无 |
+| USB | 2 × USB 3.0 + 2 × USB 2.0 | 2 × USB 3.0 + 2 × USB 2.0 | 1 × USB 2.0 OTG |
+| 摄像头 / 显示 | 2 × 4-lane MIPI 收发器 | 2-lane CSI + 2-lane DSI | 1 × CSI-2 排线座 |
+| 扩展总线 | PCIe 2.0 x1（接 NVMe SSD 需 M.2 转接板） | 无 PCIe 引出 | 无 |
+| 视频输出 | 2 × micro-HDMI，最高 4Kp60 | 2 × micro-HDMI，最高 4Kp60 | 1 × Mini HDMI |
+| 供电接口 | USB-C（PD） | USB-C | micro USB |
+| 推荐电源 | 5 V / 5 A（27 W USB-C PD） | 5 V / 3 A（15 W USB-C） | 5 V / 2.5 A（micro USB） |
+| 参考价格 | 见第四节，站内口径仅作量级参考 | 见第四节 | 见第四节 |
+
+### 接口与存储细节
+
+| 项目 | Pi 5 | Pi 4B | Zero 2 W |
+| --- | --- | --- | --- |
+| 系统存储 | microSD 卡槽（高速 SDR104 模式） | microSD 卡槽 | microSD 卡槽 |
+| GPIO 排针 | 标准 40-pin，28 个用户 GPIO | 标准 40-pin，28 个用户 GPIO | 40-pin  footprint（排针通常未焊接） |
+| PCIe | 1 × PCIe 2.0 x1 | 无 | 无 |
+| MIPI 座形式 | 22-way、0.5 mm 间距 “mini” FPC | 15-way、1 mm 间距 “standard” FPC | 15-way CSI 座 |
+| PoE | 支持 PoE+，需独立 PoE+ HAT | 支持 PoE，需 PoE HAT | 不支持 |
+
+### 一个必须先讲清的概念：RP1 南桥
+
+Pi 5 最大的架构变化是引入了 **RP1**（Raspberry Pi 自研的 I/O 控制器，官方资料里称南桥 / southbridge）。在 Pi 4 及更早的板子上，GPIO、USB、以太网这些外设大多由主控 SoC 内部的外设块直连；Pi 5 上，面向用户的 GPIO 线由 RP1 提供，RP1 通过 PCIe 总线挂到 BCM2712 上。
+
+这个变化直接决定了软件生态：凡是“直接把 SoC 寄存器映射进进程内存来翻脚电平”的老库，都够不到 RP1 上的 GPIO。第七节的库选型和第八节的代码会围绕这一点展开。
+
+### 关于内存的一句实话
+
+表里的内存容量是“你能看到的总内存”，不是“空闲内存”。Linux 启动后，内核、显示缓冲、桌面组件、无线协议栈都会先占掉一部分。跑桌面 + 浏览器 + 视觉处理时，4 GB 是比较舒服的起步档位；纯命令行服务、网关类用途，2 GB 甚至 1 GB 也能跑。内存不够时系统会用交换空间（swap）托底，但会明显变慢，具体内存查看方法见第七节。
+
+## 三、和兄弟型号怎么选
+
+### 决策表
+
+| 你的情况 | 推荐 | 理由 |
+| --- | --- | --- |
+| 做视觉、跑模型、桌面多任务，预算充足 | **Pi 5（8 GB）** | A76 架构 + LPDDR4X，算力和内存都留有余量 |
+| 做网关、轻量服务、学习 Linux，追求性价比 | **Pi 4B（4 GB）** | 生态成熟、货源多，性能够用 |
+| 体积优先、电池供电、只做简单联网节点 | **Zero 2 W** | 65 × 30 mm，功耗和成本最低，但性能和接口都缩水 |
+| 需要多路 4K 编解码或工业级宽温 | 看 [./rk3568](./rk3568) / [./allwinner](./allwinner) | 国产平台在接口和性价比上另成一路 |
+| 要硬实时控制、低功耗休眠、微安级电流 | **不要选树莓派** | 回到 [ESP32-S3](../esp/esp32-s3) 或 [STM32 H7](../stm/h7) 路线 |
+
+### 和单片机路线怎么权衡
+
+| 你要做的事 | 选树莓派 | 选单片机 |
+| --- | --- | --- |
+| 跑 Python、连桌面、装现成软件包 | 是 | 否 |
+| 多传感器轮询、数据落盘、上传云端 | 是（Linux 工具链省事） | 也可以，但要自己写存储与网络栈 |
+| 电机 PID 闭环、编码器高频计数 | 否（调度抖动不可控） | 是（中断与定时器确定性强） |
+| 电池长期待机、休眠电流压到毫安以下 | 否 | 是 |
+| 快速原型验证一个带界面的产品 | 是 | 否 |
+
+### 型号记忆要点
+
+- **Pi 5**：A76 @2.4 GHz + RP1 南桥，新库生态；老库基本失效。
+- **Pi 4B**：A72 @1.8 GHz，SoC 直连 GPIO，老教程大多还能跑。
+- **Zero 2 W**：A53 @1 GHz + 512 MB，只能做轻量节点。
+
+## 四、典型开发板与购买
+
+### 板卡与配件清单
+
+| 物品 | Pi 5 | Pi 4B | Zero 2 W | 备注 |
+| --- | --- | --- | --- | --- |
+| 主板（4 GB 档） | 需另购 | 需另购 | 512 MB 固定 | 注意内存档位别买错 |
+| 主板（8 GB 档） | 需另购 | 需另购 | 无此档位 | 视觉 / 多任务建议 8 GB |
+| 电源 | 5 V / 5 A USB-C PD（27 W） | 5 V / 3 A USB-C（15 W） | 5 V / 2.5 A micro USB | 电源不达标是大坑，见第十节 |
+| 散热 | 散热器或主动风扇（Pi 5 有专用 JST-SH 风扇口） | 散热器 | 一般不需要 | 长期满载建议装散热 |
+| microSD 卡 | A1/A2 高速卡，建议 32 GB 以上 | 同左 | 同左 | 劣质卡是系统损坏高发原因 |
+| 外壳 | 专用 Pi 5 壳 | 专用 Pi 4 壳 | Zero 壳 | 尺寸互不通用 |
+| 摄像头 / 显示屏 | 需 22-way 转接线（见第九节） | 15-way 标准线 | 仅 CSI 摄像头 | 排线不通用 |
+
+### 价格区间（站内口径，非官方报价，仅作量级参考）
+
+| 型号 | 人民币量级区间 | 说明 |
+| --- | --- | --- |
+| Pi 5 4 GB | 约 430～500 元 | 渠道与批次差异大 |
+| Pi 5 8 GB | 约 550～630 元 | 16 GB 档价格更高，以官网为准 |
+| Pi 4B 4 GB | 约 320～400 元 | 性价比档 |
+| Pi 4B 8 GB | 约 400～480 元 | 老型号清货价格波动明显 |
+| Zero 2 W | 约 130～180 元 | 排针常需另焊或买焊好版本 |
+| 国产替代（RK3568 / 全志 H 系列） | 约 200～600 元 | 见 [./rk3568](./rk3568)、[./allwinner](./allwinner) |
+
+### 到手怎么辨认真货与状态
+
+| 检查项 | 怎么看 | 正常表现 |
+| --- | --- | --- |
+| 板型与接口 | 核对主板接口布局、排线座形态 | 与官网 Pi 5 / Pi 4 图一致 |
+| 散热件 | Pi 5 满载是否有散热片或风扇 | 无散热件的 Pi 5 长期编译会降频 |
+| 电源规格 | 看电源标签的输出电压电流 | Pi 5 必须支持 5 V / 5 A PD 档位 |
+| PoE 标识 | 板子是否预留 PoE 触点 / HAT 安装位 | 裸板不带 PoE 供电，需外接 HAT |
+| 排针 | Zero 2 W 排针是否已焊 | 未焊版本需要自己上锡 |
+
+## 五、引脚与电源
+
+### 40-pin 排针总览
+
+标准 40-pin 排针从上一代 Pi 1 B+ 起固定下来，Pi 4、Pi 5、Zero 2 W 物理兼容。排针上引出 **28 个用户 GPIO**，外加电源脚和接地脚。引脚编号有两套体系，**代码里一律用 BCM 编号（GPIO 号），不要用排针物理位置号**。
+
+### 电源脚与接地脚位置
+
+| 排针位置 | 信号 | 说明 |
+| --- | --- | --- |
+| 1 | 3.3 V | 3.3 V 电源输出脚 |
+| 2 | 5 V | 5 V 电源输入 / 输出脚 |
+| 4 | 5 V | 5 V 电源输入 / 输出脚 |
+| 17 | 3.3 V | 另一个 3.3 V 电源脚 |
+| 6 / 9 / 14 / 20 / 25 / 30 / 34 / 39 | GND | 接地脚 |
+
+### 绝对不能碰的禁区
+
+:::tip[排针第一安全规则：5 V 绝不能进任何 GPIO]
+所有用户 GPIO 都是 **3.3 V 逻辑**：输出高电平是 3.3 V，输入**只接受最高 3.3 V**，没有 5 V 容忍能力。把 5 V 信号直接接到 GPIO 上，可能烧坏引脚输入保护乃至主控。需要接 5 V 传感器时，必须用电平转换芯片或电阻分压，不能直连。
+:::
+
+| 禁区 / 慎用点 | 原因 | 正确做法 |
+| --- | --- | --- |
+| 5 V 信号进 GPIO | GPIO 无 5 V 容忍，输入保护会被打穿 | 加电平转换 / 分压后再接 |
+| 用 GPIO 读模拟电压 | 排针上**没有 ADC**，无法直接读电位器 / 模拟传感器 | 外挂 SPI 或 I2C ADC（如 MCP3008 一类） |
+| 多个 LED / 继电器线圈直接挂 GPIO | 单个脚电流与 3.3 V 轨总电流都有限 | 外设走三极管 / 驱动板，信号只给 3.3 V 电平 |
+| 带电插拔排线碰相邻脚 | 短路可能拉垮电源轨 | 断电接线，确认无短路再上电 |
+| 占用已被系统功能复用的脚 | 部分脚接了电源管理、ID 等内部功能 | 接线前用 `pinout` 命令核对当脚用途 |
+
+### 电气额定值（官方口径）
+
+| 项目 | 数值 / 说明 | 出处 |
+| --- | --- | --- |
+| GPIO 逻辑电平 | 3.3 V，输入高电平判定下限约 1.6 V | 官方硬件文档 Voltage specifications 节 |
+| 单脚输出电流设计上限 | 16 mA（安全设计值，不建议长期顶满） | 官方硬件文档 Why don't I set all my pads to the maximum current 节 |
+| 全部 GPIO 合计电流 | 最大总计约 50 mA | 官方 GPIO 说明 |
+| 3.3 V 轨设计平均负载 | 每脚约 3 mA 量级；按 16 mA 全挂会压垮 3.3 V 轨 | 官方硬件文档 Safe current 节 |
+| ADC | **排针上无模拟输入** | 官方 GPIO 白皮书 |
+| 5 V 容忍 | **无** | 官方 Voltage specifications 节 |
+
+### 硬件 PWM 脚
+
+树莓派的硬件 PWM 通道数量有限，不是随便哪个脚都能做 PWM：
+
+| GPIO 编号 | 复用功能 | 备注 |
+| --- | --- | --- |
+| GPIO12 | PWM0 | 硬件 PWM |
+| GPIO13 | PWM1 | 硬件 PWM |
+| GPIO18 | PWM0（复用自 PCM_CLK） | 与 PCM 音频复用 |
+| GPIO19 | PWM1（复用自 PCM_FS） | 与 PCM 音频复用 |
+
+其余脚做 PWM 属于软件模拟，精度和稳定性都不如硬件通道；舵机、调光这类场景优先选上表四个脚。PWM 与舵机的脉宽换算见站内 [舵机控制 SG90 / MG996R](../../servo)。
+
+### GPIO 在 Linux 里长什么样：gpiochip 是什么
+
+Linux 把每个 GPIO 控制器抽象成一个 **gpiochip**（GPIO 芯片设备），在 `/dev/` 下表现为 `gpiochip0`、`gpiochip1` 这类字符设备。每个 chip 下挂若干条 line（线），线号就是 offset。这里有 Pi 5 上最容易写错的一点：
+
+| 型号 | 面向用户的 GPIO 所在 chip | 标签 / 控制器 |
+| --- | --- | --- |
+| Pi 4B | `gpiochip0` | `pinctrl-bcm2711`（另有一个 8 线扩展芯片在 gpiochip1） |
+| Pi 5（早期内核镜像） | `gpiochip4` | `pinctrl-rp1` |
+| Pi 5（2024 年 7 月后内核与设备树重排） | `gpiochip0` | `pinctrl-rp1`，SoC 内部芯片挪到 gpiochip10 以上 |
+
+**结论：不要把 chip 号写死在脚本里。** 同一颗 Pi 5，不同系统版本看到的编号可能不同；正确做法是先跑 `gpiodetect` 找到标签是 `pinctrl` 的那个芯片，或用 `gpiofind` 按线名解析。第七、八节的命令都按这个原则写。
+
+## 六、最小系统与首次上电
+
+### 和单片机“烧录固件”的区别
+
+树莓派没有“把程序烧进主控芯片”这一步。完整流程是：在电脑上用官方烧录工具把 **Raspberry Pi OS 镜像**写入 microSD 卡，卡插入板子，上电后从卡里启动系统。你的 Python 程序是系统启动之后再装、再跑的普通软件。
+
+### 首次上电步骤
+
+| 步骤 | 操作 | 成功标志 |
+| --- | --- | --- |
+| 1 | 电脑安装 Raspberry Pi Imager | 能选择树莓派型号与系统镜像 |
+| 2 | 选 Raspberry Pi OS（基于 Debian Bookworm 的 64 位版本），写入 microSD 卡 | 工具提示写入完成并校验通过 |
+| 3 | 在 Imager 的高级选项里预设用户名、密码、WiFi、SSH | 信息写入镜像分区 |
+| 4 | 断电状态下把卡插入卡槽，接好外设与电源 | 卡听到到位卡位 |
+| 5 | 插上电源 | 板上电源指示灯亮，接显示器能看到启动画面 |
+| 6 | 首次启动后完成系统更新 | `apt` 能正常安装软件 |
+
+### 启动后第一件事
+
+```bash
+# 看系统版本与内核
+cat /etc/os-release
+
+# 看 CPU 与内存
+cat /proc/cpuinfo
+free -h
+
+# 更新软件包列表并升级（Debian 系用 apt）
+sudo apt update
+sudo apt upgrade -y
+```
+
+系统管理、包管理、文件权限的通用知识见 [01 Linux 是什么](../../linux-basics/01-what-is-linux)、[02 怎么开始用](../../linux-basics/02-get-started)；远程登录的配置见 [15 SSH](../../linux-basics/15-ssh)。
+
+## 七、开发环境搭建
+
+### 软件栈分层
+
+| 层 | 内容 | Pi 5 状态 |
+| --- | --- | --- |
+| 操作系统 | Raspberry Pi OS（Debian 12 Bookworm 基础） | 官方主力支持 |
+| 系统配置工具 | `raspi-config`（改配置、开接口、设密码） | 自带 |
+| 排针查看工具 | `pinout`（gpiozero 自带，打印引脚图） | 自带 / apt 安装 |
+| GPIO 字符设备 | Linux 内核 `/dev/gpiochipX`，经 libgpiod / lgpio 访问 | 现代标准路径 |
+| Python 高层库 | gpiozero（LED、按钮、舵机等封装） | 推荐主力 |
+| Python 底层库 | lgpio（liblgpio），gpiozero 在 Pi 5 的默认后端 | Pi 5 必需 |
+
+### 基础环境安装
+
+```bash
+# 系统工具与 GPIO 命令行工具（gpiod 包提供 gpiodetect / gpioset / gpioget / gpiomon）
+sudo apt update
+sudo apt install -y python3-pip python3-gpiozero gpiod libgpiod-dev
+
+# 若仓库里没有 lgpio 的 Python 绑定，按 gpiozero 文档补装：
+# sudo apt install -y python3-dev swig liblgpio-dev
+# pip install lgpio
+
+# 验证 gpiozero 版本与当前后端工厂
+python3 -c "import gpiozero; print(gpiozero.__version__)"
+pinout
+```
+
+### 库选型：哪些能用，哪些在 Pi 5 上失效
+
+| 库 / 工具 | 访问方式 | Pi 5 支持 | 说明与替代 |
+| --- | --- | --- | --- |
+| gpiozero | 经后端工厂访问字符设备 | 支持 | Python 高层封装；Pi 5 上默认后端是 lgpio |
+| lgpio（liblgpio） | 内核字符设备接口 | 支持 | gpiozero 在 Pi 5 上唯一可用的 Python 后端之一 |
+| libgpiod（C 库 + 命令行） | `/dev/gpiochipX` 字符设备 | 支持 | 官方推荐的 Linux GPIO 路径；系统内为 v1 命令集 |
+| RPi.GPIO | 直接映射 SoC 寄存器到进程内存 | **不支持** | 到不了 RP1；可用同 API 的 `rpi-lgpio`（libgpiod 后端）过渡 |
+| pigpio / pigpiod | DMA + 内存映射直连 | **不支持** | Pi 5 上被硬编码拒绝启动；新项目不要选，替代见第八节 |
+| wiringPi（`gpio` 命令） | 直连寄存器 | 不支持且已停更 | 2019 年停止维护；改用 `pinctrl` / libgpiod |
+
+### 常用命令速查
+
+| 命令 | 作用 |
+| --- | --- |
+| `pinout` | 打印当前板子的引脚编号图与功能复用 |
+| `gpiodetect` | 列出系统里所有 gpiochip 及线数 |
+| `gpioinfo <chip>` | 查看某芯片下每条线的方向、用途、消费方 |
+| `gpiofind <线名>` | 按线名解析出 chip 号与 offset |
+| `sudo raspi-config` | 打开系统配置菜单（接口、密码、串口、摄像头等） |
+
+### Pi 5 上 gpiozero 的后端要点
+
+gpiozero 通过“pin factory（引脚工厂）”对接不同底层库。官方文档明确：Pi 5 上 **只有 lgpio 后端可用**；`rpigpio`（RPi.GPIO 后端）和 `pigpio` 后端都不支持 Pi 5。确认当前工厂：
+
+```python
+from gpiozero import Device
+print(Device.pin_factory)
+```
+
+输出里出现 `LGPIOFactory` 即为 Pi 5 上的正确状态。如果环境变量里强制设了 `GPIOZERO_PIN_FACTORY=rpigpio` 或 `pigpio`，在 Pi 5 上会初始化失败，改回默认 lgpio 即可。
+
+## 八、完整可跑代码
+
+下面三段代码分别对应：Python gpiozero 点灯加按钮、libgpiod 命令行操作一个脚、PWM 驱动舵机。运行环境统一为 Raspberry Pi OS Bookworm（Debian 12）、Python 3；库版本在每段开头注明。
+
+### 代码一：gpiozero 点灯 + 按钮读取
+
+- 库版本：gpiozero 2.0.x，后端 lgpio（Pi 5 默认且唯一可用后端）
+- 接线：LED 长脚接 GPIO17，串联 220 Ω 电阻后接地；按钮一端接 GPIO27，另一端接 GND
+- 编号体系：BCM（GPIO 号），不是排针位置号
+
+```python
+# led_button.py
+# 环境：Raspberry Pi OS Bookworm，Python 3，gpiozero 2.0.x，lgpio 后端
+# 接线：LED → GPIO17（串 220Ω）→ GND；按钮 → GPIO27 与 GND 之间
+from gpiozero import LED, Button
+from signal import pause
+
+led = LED(17)
+button = Button(27)
+
+# 按下点亮，松开熄灭
+button.when_pressed = led.on
+button.when_released = led.off
+
+# 想演示闪烁的话，取消下一行注释：亮 0.5 秒、灭 0.5 秒循环
+# led.blink(on_time=0.5, off_time=0.5)
+
+print("等待按钮动作，按 Ctrl-C 退出")
+pause()
+```
+
+预期输出：
+
+```text
+等待按钮动作，按 Ctrl-C 退出
+```
+
+按下按钮时 GPIO17 上的 LED 点亮，松开熄灭；程序停在 `pause()` 等待事件，Ctrl-C 退出。如果启动就报工厂相关错误，先按第七节确认后端是 `LGPIOFactory`，不要回退到 RPi.GPIO。
+
+### 代码二：libgpiod 命令行操作一个脚
+
+- 工具版本：libgpiod v1（Raspberry Pi OS 内置命令集；v2 参数行为不同，以本机 `man gpioset` 为准）
+- 涉及线：GPIO17（输出演示）、GPIO27（边沿监听演示）
+- 关键原则：chip 号不写死，先 `gpiodetect` 找 `pinctrl` 标签的芯片
+
+```bash
+# 0. 列出所有 gpiochip，找到标签里带 pinctrl 的那一个
+gpiodetect
+
+# Pi 4B 示例输出（用户 GPIO 在 gpiochip0）：
+# gpiochip0 [pinctrl-bcm2711] (58 lines)
+# gpiochip1 [raspberrypi-exp-gpio] (8 lines)
+#
+# Pi 5 早期镜像示例输出（用户 GPIO 在 gpiochip4）：
+# gpiochip4 [pinctrl-rp1] (54 lines)
+#
+# Pi 5 新内核示例输出（用户 GPIO 已重排回 gpiochip0）：
+# gpiochip0 [pinctrl-rp1] (54 lines)
+
+# 1. 按线名解析 chip 与 offset（避免记编号）
+gpiofind SDA1
+
+# 2. 读 GPIO17 的电平（把 gpiochip0 换成上一步找到的 pinctrl 芯片）
+gpioget gpiochip0 17
+
+# 3. 把 GPIO17 拉高并保持到 Ctrl-C
+#    libgpiod v1 默认执行完立即退出，--mode=wait 让它驻留等待
+gpioset --mode=wait gpiochip0 17=1
+
+# 4. 监听 GPIO27 的边沿事件，按下 / 松开时打印
+gpiomon gpiochip0 27
+```
+
+预期输出：
+
+```text
+# gpioget 读到低电平：
+0
+
+# gpiomon 检测到下降沿 / 上升沿：
+event: falling edge
+event: rising edge
+```
+
+注意事项：
+
+- `gpioset` 在 v1 里不加 `--mode=wait` 会立刻退出，脚电平不一定保持住；要常驻控制就加 `--mode=wait`，或用 `--mode time --sec 3` 定时保持。
+- libgpiod 占用某条线期间对其他进程排他，用完释放；脚本退出后默认是否保留电平，受内核 `strict_gpiod` 参数影响，具体见官方 GPIO 白皮书。
+- Pi 5 上脚本如果写死 `gpiochip4`，换到新内核镜像就会找不到脚；写死 `gpiochip0` 在早期 Pi 5 镜像上同样会错。动态解析才是跨版本做法。
+
+### 代码三：PWM 驱动舵机
+
+- 库版本：gpiozero 2.0.x，后端 lgpio；**不依赖 pigpio**
+- 接线：舵机信号线接 GPIO18（硬件 PWM 复用脚）；舵机电源接外部 5 V 电源；舵机地线与树莓派 GND 共地
+- 舵机参数：SG90 一类小舵机，脉宽 0.5～2.5 ms，周期 20 ms（50 Hz）
+
+```python
+# servo_demo.py
+# 环境：Raspberry Pi OS Bookworm，Python 3，gpiozero 2.0.x，lgpio 后端
+# 接线：信号线 → GPIO18；电源 → 外部 5V；GND 与主板共地
+# 注意：pigpio 在 Pi 5 上不可用；本程序不使用 pigpio
+from gpiozero import Servo
+from time import sleep
+
+# min/max 脉宽按舵机手册校准；frame_width 为控制周期（秒）
+servo = Servo(
+    18,
+    min_pulse_width=0.5 / 1000,
+    max_pulse_width=2.5 / 1000,
+    frame_width=20 / 1000,
+)
+
+try:
+    while True:
+        servo.min()   # 0° 位置
+        sleep(1)
+        servo.mid()   # 90° 位置
+        sleep(1)
+        servo.max()   # 180° 位置
+        sleep(1)
+except KeyboardInterrupt:
+    servo.detach()   # 退出前释放 PWM 占用
+```
+
+预期输出：舵机在最低位、中位、最高位之间每秒切换一次往复摆动；终端无报错。
+
+关于 pigpio 的明确说明：
+
+- pigpio 与 `pigpiod` 在 Pi 5 上**不能运行**。官方 GPIO 白皮书的结论是：由于 Pi 5 底层硬件变化，pigpio 暂不工作，不建议用于新项目；上游仓库中也有针对 Pi 5 的硬编码拒绝逻辑。
+- Pi 5 上的替代路径：gpiozero + lgpio、libgpiod 字符设备、或官方 `pinctrl` 工具。
+- 舵机**不要从排针 5 V 脚取大电流**：启动与堵转电流可达数百毫安到 1 A 量级，独立电源并共地才稳。舵机电流与接线细节见 [舵机控制 SG90 / MG996R](../../servo)。
+
+### 代码四：系统信息核查（辅助）
+
+```bash
+# CPU 型号、核数、主频
+cat /proc/cpuinfo | grep -E "Model|Hardware|CPU part|Revision"
+nproc
+vcgencmd measure_clock arm
+
+# 内存总量与占用
+free -h
+
+# 当前温度与是否降频
+vcgencmd measure_temp
+vcgencmd get_throttled
+
+# 排针全景
+pinout
+```
+
+`vcgencmd get_throttled` 返回的位掩码里包含欠压、温度降频等状态位；具体位定义以官方 `vcgencmd` 文档为准。
+
+## 九、外设能力与常用模块搭配
+
+### 常用接口与模块
+
+| 外设类型 | 接口 | 典型模块 / 用途 | 备注 |
+| --- | --- | --- | --- |
+| I2C 传感器 | I2C（GPIO2/SDA1、GPIO3/SCL1） | 温湿度、加速度计、OLED 屏 | I2C 设备地址需对照模块手册核对 |
+| SPI 设备 | SPI0（GPIO10/9/11，CE0/CE1） | SPI 显示屏、外挂 ADC、SD 卡模块 | 注意片选脚分配 |
+| 串口 UART | TXD / RXD | 接其他单片机、GPS 模块、调试串口 | 控制台串口需在 raspi-config 里释放 |
+| 摄像头 | CSI MIPI | 官方 Camera Module 系列 | Pi 5 排线座形式不同，见下方说明 |
+| 触摸屏 | DSI MIPI | 官方 7 寸触摸屏等 | 同样受排线座兼容性影响 |
+| USB 设备 | USB 2.0 / 3.0 | 键鼠、网卡、硬盘、声卡、加密狗 | 供电预算内挂载 |
+| 电机 / 继电器 | GPIO + 驱动板 | 继电器板、电机驱动板 | GPIO 只给信号，不直接带负载 |
+| 模拟传感器 | 外挂 ADC（SPI/I2C） | 电位器、光敏、模拟电压采集 | 排针本身无 ADC |
+
+### 摄像头与显示屏排线：Pi 5 换了座型
+
+Pi 5 提供两个 **4-lane MIPI 收发器**，摄像头和显示屏都可以接；但板上连接器是 **22-way、0.5 mm 间距的 “mini” FPC**，而 Pi 4 及更早板子上的摄像头 / 显示屏用的是 **15-way、1 mm 间距的 “standard” FPC**。老排线不能直接插进 Pi 5，需要专用的 mini-to-standard 转接线。
+
+| 事项 | Pi 4 及更早 | Pi 5 |
+| --- | --- | --- |
+| 板端座型 | 15-way，1 mm 间距 | 22-way，0.5 mm 间距 |
+| 连接线 | 标配 15-way 转 15-way FFC | 需另购 22-way 转 15-way 转接线 |
+| 摄像头线与显示屏线 | 不可互换 | 同样不可互换（方向 / 走线定义不同） |
+
+### 搭配原则
+
+- 信号脚只传 3.3 V 电平；任何需要更大电流的器件（电机、电磁铁、大功率 LED）都走驱动板或独立电源。
+- 传感器优先选 I2C / SPI 版本；需要读模拟量时先外挂 ADC，别指望排针自带。
+- 接 USB 硬盘、摄像头等耗电设备时，把供电预算留足，见第十节。
+
+## 十、电气特性与功耗
+
+### 供电要求一览
+
+| 型号 | 推荐电压 / 电流 | 接口 | 供电不足时的表现 |
+| --- | --- | --- | --- |
+| Pi 5 | 5 V / 5 A（27 W USB-C PD） | USB-C | 未检测到 5 A 档位时，USB 外设总电流限制到 600 mA；可能限频、掉设备 |
+| Pi 4 Model B | 5 V / 3 A（15 W USB-C） | USB-C | 欠压时限频、USB 设备掉线 |
+| Zero 2 W | 5 V / 2.5 A | micro USB | 无线高负载时重启或掉线 |
+
+补充事实（官方 USB PD 白皮书口径）：
+
+- Pi 5 在 5 V / 5 A 电源下，可为下游 USB 设备提供约 1.6 A；使用其他兼容电源时，USB 设备电流被限制到 600 mA。
+- Pi 5 通过 USB PD 协商 5 V 5A；协商不到 5A PDO 时回落到 3A，只要外设负载在 3A  envelope 内可平稳运行。
+- 所有 SBC 只使用 5 V 电源档位，不协商其他电压档。
+
+### 热管理与降频
+
+| 项目 | 官方口径 |
+| --- | --- |
+| 软降频区间 | 80～85 °C 之间 Arm 核逐步节流 |
+| 硬降频点 | 达到 85 °C 时 Arm 与 GPU 一起压频率电压 |
+| Pi 5 默认 Arm 最高频率 | 2400 MHz |
+| Pi 4 默认 Arm 最高频率 | 1800 MHz（部分批次 / 系统版本为 1500 MHz） |
+| 风扇接口 | Pi 5 板上有四针 JST-SH PWM 风扇口，接官方主动散热件 |
+
+长期编译、视频处理、跑模型这类满载任务，没有散热片或风扇会很快撞到降频点；空载轻载时SoC 会自动降电压降频率。
+
+### 功耗数值的口径说明
+
+各型号空载、满载的具体毫安 / 瓦数，随内存档位、外设挂载、无线状态和系统版本变化明显，官方数据手册按型号分表给出。本页不估写具体空载电流；需要做电池供电或电源预算时，以对应型号官方 Product Brief 与硬件文档的电气章节为准。
+
+## 十一、常见坑
+
+这张表里的每一条都是真机上会遇到、而且会浪费半天的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 5 V 传感器接上后，某个 GPIO 失灵甚至板子异常 | GPIO 全是 3.3 V 逻辑，**无 5 V 容忍**，输入保护被打坏 | 电平转换芯片或电阻分压后再接；已损坏的脚不要再用 |
+| 2 | 接电位器 / 模拟传感器后读不出变化值 | 排针上**没有 ADC**，硬件就不存在模拟输入通道 | 外挂 SPI / I2C ADC，或换数字传感器 |
+| 3 | 照老教程写的 `RPi.GPIO` 程序在 Pi 5 上报错或挂死 | RPi.GPIO 靠直接映射 SoC 寄存器工作，访问不到 RP1 上的 GPIO | 改用 gpiozero + lgpio；旧代码可试 `rpi-lgpio` 过渡 |
+| 4 | 脚本里把 chip 号写成 `gpiochip0`（或 `gpiochip4`），换块板就找不到脚 | Pi 4 用户 GPIO 在 gpiochip0；Pi 5 早期在 gpiochip4，新内核重排后又回到 gpiochip0 | 用 `gpiodetect` / `gpiofind` 动态解析，不写死编号 |
+| 5 | Pi 5 接了硬盘 / 摄像头后反复重启、USB 设备掉线 | 用了 3 A 或更差的充电器 / 线材，PD 协商不到 5 A 档位，外设电流被压到 600 mA | 换 5 V / 5 A 27 W PD 电源与合格线材，外设供电留预算 |
+| 6 | 系统随机损坏、分区变只读、启动失败 | microSD 卡质量差或寿命到，Linux 写日志对卡损耗大 | 换 A1/A2 高速卡；重要项目上 USB / PCIe SSD，并定期备份 |
+| 7 | 一满载就明显变卡、编译很慢 | 散热不足，80 °C 后开始软降频、85 °C 硬降频 | 装散热片 / 主动风扇，Pi 5 用专用风扇口 |
+| 8 | 老摄像头 / 显示屏排线插不上 Pi 5，或插歪后接触不良 | Pi 5 是 22-way 0.5 mm mini FPC，老线是 15-way 1 mm standard FPC | 买对应 mini-to-standard 转接线；摄像头线与显示屏线不互换 |
+| 9 | `pigpiod` / pigpio 程序在 Pi 5 起不来 | pigpio 为 Broadcom SoC 内存映射量身定制，Pi 5 上被硬编码拒绝 | 换 lgpio / libgpiod 路径；新项目不选 pigpio |
+| 10 | 舵机一动板子就重启或掉电 | 舵机启动 / 堵转电流数百毫安到 1 A，从排针取电压垮电源轨 | 舵机独立电源，与主板共地；GPIO 只给信号 |
+| 11 | 多个 LED 或小继电器全挂 GPIO，3.3 V 轨异常 | 3.3 V 轨按每脚约 3 mA 平均负载设计，合计上限约 50 mA | 外设走驱动板 / 三极管，GPIO 只输出电平 |
+| 12 | 老教程里的 `gpio` 命令（wiringPi）在新系统找不到 | wiringPi 2019 年停更，不兼容 RP1 | 改用 `pinctrl`、gpiozero 或 libgpiod |
+
+### 三个值得单独展开的坑
+
+:::tip[坑 1：RPi.GPIO 失效不是“版本没装对”，是硬件路径变了]
+现象：在 Pi 5 上 `import RPi.GPIO` 后初始化或翻脚时报错，程序直接挂死。
+
+原因：RPi.GPIO 的工作方式是把主控 SoC 的 GPIO 寄存器直接映射进进程内存翻位。Pi 5 的用户 GPIO 在 RP1 南桥后面，经 PCIe 连接，SoC 内存映射够不到这片寄存器。这不是重装库、升级版本能解决的。
+
+迁移路径按优先级：gpiozero + lgpio（推荐，代码改动最小）；需要保留 RPi.GPIO 风格 API 的旧工程，换 `rpi-lgpio`（libgpiod 后端，接口对齐）；底层 C 开发直接用 libgpiod 字符设备 API。
+:::
+
+:::tip[坑 2：chip 编号写死，是从 Pi 4 搬到 Pi 5 最常见的移植错误]
+现象：同一段 libgpiod 脚本在 Pi 4 上正常，到 Pi 5 上报“设备不存在”；或者在早期 Pi 5 镜像上正常，刷新系统后又失效。
+
+原因：Linux 的 gpiochip 编号由内核枚举顺序决定。Pi 4 的 `pinctrl-bcm2711` 固定在 gpiochip0；Pi 5 早期枚举里 `pinctrl-rp1` 是 gpiochip4，2024 年 7 月内核与设备树重排后 RP1 又回到 gpiochip0，SoC 内部芯片挪到 10 号以上。编号本身不是稳定 ABI。
+
+做法：命令行用 `gpiofind <线名>` 解析；脚本里先 `gpiodetect` 按标签 `pinctrl` 找芯片，再打开对应 line。跨型号移植的通用注意事项见 [跨型号移植指南](../../../reference/porting)。
+:::
+
+:::tip[坑 3：以为树莓派能做确定性控制]
+现象：用树莓派跑电机闭环或高频采集，发现周期抖动在毫秒级，偶尔丢脉冲。
+
+原因：树莓派跑的是通用 Linux，内核调度、桌面进程、文件系统写入、无线协议栈都会插进来抢占 CPU；它不是 RTOS，也没有单片机那种中断级确定性。功耗上同样如此：Linux 空载就是瓦级，做不到电池节点的微安级休眠。
+
+结论：确定性控制、低功耗节点回到单片机路线（[ESP32-S3](../esp/esp32-s3)、[STM32 H7](../stm/h7)）；树莓派负责上层界面、数据处理、网络与原型验证。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。**做到哪条卡住，问题就在那条。**
+
+### A. 硬件与供电
+
+- [ ] **电源规格匹配**
+  成功标志：Pi 5 用 5 V / 5 A PD 电源，Pi 4 用 5 V / 3 A，Zero 2 W 用 5 V / 2.5 A
+- [ ] **存储卡可启动**
+  成功标志：上电后电源灯亮，接显示器能进系统或 SSH 能连上
+- [ ] **散热到位**
+  成功标志：满载时 `vcgencmd measure_temp` 不长期贴在 85 °C 附近
+
+### B. 芯片身份
+
+- [ ] **认出主控型号**
+  成功标志：`cat /proc/cpuinfo` 里型号与所购板子一致（Pi 5 = BCM2712，Pi 4B = BCM2711，Zero 2 W = BCM2710A1）
+- [ ] **核数与主频对得上**
+  成功标志：`nproc` 为 4；`vcgencmd measure_clock arm` 显示的频率与标称主频同量级
+
+### C. GPIO 与软件栈
+
+- [ ] **gpiozero 后端正确**
+  成功标志：`Device.pin_factory` 为 `LGPIOFactory`；没有强制 rpigpio / pigpio
+- [ ] **能列出 gpiochip**
+  成功标志：`gpiodetect` 里能找到带 `pinctrl` 标签的芯片
+- [ ] **点灯程序跑通**
+  成功标志：代码一运行，按钮按下 LED 亮、松开灭
+- [ ] **舵机程序跑通**
+  成功标志：代码三运行后舵机在三个位置往复摆动，无报错退出
+
+### D. 外设与系统
+
+- [ ] **SSH 可远程登录**
+  成功标志：另一台机器能 SSH 连上板子（配置见 [15 SSH](../../linux-basics/15-ssh)）
+- [ ] **包管理器可用**
+  成功标志：`sudo apt update` 正常，能安装新软件包
+- [ ] **知道排针禁区**
+  成功标志：能说出 GPIO 是 3.3 V、无 ADC、不接受 5 V 信号
+
+### E. 排错能力
+
+- [ ] **知道 Pi 5 上哪些老库不能用**
+- [ ] **知道 chip 号要动态解析，不能写死**
+- [ ] **知道摄像头排线在 Pi 5 上需要转接线**
+- [ ] **知道舵机必须独立供电共地**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：电源、线材、存储卡、接线短路，先解决这个再往下走
+- 卡在 **B**：板子买错型号或系统镜像不对
+- 卡在 **C**：99% 是后端库或 chip 编号问题，对照第七节库选型表
+- 卡在 **D**：网络配置、包源、SSH 设置
+- 卡在 **E**：回读第五节禁区表和第十一节坑表
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| 刚拿到板子，想把 Linux 环境跑起来 | [02 怎么开始用](../../linux-basics/02-get-started) |
+| 搞懂内核与发行版的区别 | [01 Linux 是什么](../../linux-basics/01-what-is-linux) |
+| 远程登录板子操作 | [15 SSH](../../linux-basics/15-ssh) |
+| 对比同分类其他 Linux 板 | [RK3568 平台](./rk3568)、[全志平台](./allwinner)、[本分类首页](./) |
+| 看图鉴总览与四条路线对比 | [开发板图鉴总览](../) |
+| 想转去单片机路线做确定性控制 | [ESP32-S3](../esp/esp32-s3)、[STM32 H7](../stm/h7) |
+| 舵机接线与电流细节 | [舵机控制 SG90 / MG996R](../../servo) |
+| 跨型号移植时的通用注意事项 | [跨型号移植指南](../../../reference/porting) |
+
+### 具体到树莓派的关键主题
+
+| 主题 | 资料方向 |
+| --- | --- |
+| 系统配置（接口、串口、摄像头） | 官方 `raspi-config` 文档与 Raspberry Pi Documentation Configuration 节 |
+| GPIO 现代用法 | libgpiod 官方手册、gpiozero 官方文档 |
+| 摄像头软件 | `picamera2` 与官方 Camera Module 文档 |
+| 散热与电源预算 | 官方 Cooling 白皮书与 USB PD on Pi 5 白皮书 |
+| 国产替代对照 | [./rk3568](./rk3568)、[./allwinner](./allwinner) |
+
+### 一句话总结
+
+**树莓派 = 跑完整 Linux 的 ARM 单板机：Pi 5 是 A76 @2.4 GHz + RP1 南桥，Pi 4B 是 A72 @1.8 GHz，Zero 2 W 是 A53 @1 GHz 的小体积节点。**
+
+选它来做界面、视觉、Python 原型和网络服务；别指望它做硬实时控制和微安级待机。动手前记住三件事：GPIO 全是 3.3 V 且没有 ADC、5 V 绝不进脚、Pi 5 上 RPi.GPIO 与 pigpio 已经失效。
+
+其余的，装系统、接外设、慢慢跑。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| Pi 5 SoC、内核、缓存、内存档位、WiFi/蓝牙、USB、以太网、MIPI、PCIe、供电接口 | Raspberry Pi 5 Product Brief，RP-008348-DS-3，Specification 节 |
+| Pi 4B SoC、主频、内存档位、无线、USB、以太网、排线与视频接口 | Raspberry Pi 4 Model B Product Brief，RP-008344-DS-5，Specification 节 |
+| Zero 2 W SoC（BCM2710A1 / RP3A0）、512 MB LPDDR2、无线、接口、5 V / 2.5 A 供电 | Raspberry Pi Zero 2 W Product Brief，RP-008359-DS-1，Specification 节 |
+| 各型号推荐电源电压电流、Pi 5 3 A 下外设限 600 mA、下游 USB 电流预算 | Raspberry Pi Documentation，Getting started / Power supply 表；USB Power Delivery on Raspberry Pi 5，RP-009856-WP-1 |
+| GPIO 3.3 V 电平、无 5 V 容忍、单脚 16 mA 与总计 50 mA、3.3 V 轨平均负载、温度降频 80～85 °C | Raspberry Pi Documentation，Raspberry Pi hardware：Voltage specifications、Frequency management and thermal control 节 |
+| gpiochip 枚举（Pi 4 `pinctrl-bcm2711`、Pi 5 `pinctrl-rp1` 与编号重排）、RPi.GPIO / pigpio / libgpiod 状态与命令用法 | GPIO Usage on Raspberry Pi Devices and Current Best Practices，RP-006553-WP-2，GPIO on Raspberry Pi SBCs、RPi.GPIO、libgpiod、pigpio 节 |
+| gpiozero 后端工厂支持矩阵（Pi 5 仅 lgpio）、Servo / PWMOutputDevice 参数与默认脉宽 | gpiozero 2.0.1.post3 文档，API - Pins、API - Output Devices 章，Changelog post3 |
+| Pi 5 与老板子排线座型差异（22-way 0.5 mm mini FPC 转 15-way 1 mm standard FFC，摄像头线与显示屏线不互换） | Raspberry Pi Documentation，Touch Display / Touch Display 2 兼容性节；Camera Module hardware 文档 |
+| 选型口径与舵机电流、共地原则 | 站内 [舵机控制 SG90 / MG996R](../../servo)、[跨型号移植指南](../../../reference/porting) |
+| 价格区间 | 站内口径，非官方报价，仅作量级参考，随渠道与批次波动 |

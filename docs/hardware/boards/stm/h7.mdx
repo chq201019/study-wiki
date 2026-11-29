@@ -1,0 +1,899 @@
+---
+title: STM32H7（NUCLEO-H743ZI2）
+description: 480 MHz Cortex-M7 带双精度 FPU 与各 16 KB 一级指令数据缓存，约 1 MB RAM 分散在 DTCM、ITCM、AXI SRAM 与 SRAM1 到 SRAM4，DTCM 对 DMA1 和 DMA2 不可达；收发 DMA 数据前后必须手动 Clean 与 Invalidate 缓存，冲到 480 MHz 需要 VOS0 电压等级并挂两颗 2.2 微法 VCAP 电容
+sidebar_position: 5
+---
+
+# STM32H7（NUCLEO-H743ZI2）
+
+**如果你现在只想知道该不该买：要跑图形界面、复杂算法、多路高速采集，或者需要以太网加屏幕一起上，H7 是 STM32 里性能天花板那一档；如果只是学 GPIO、串口、定时器这些基础概念，[F103](./f103) 更便宜、资料更多，见 [F4 专页](./f4) 做中间对照。**
+
+STM32H7 是意法半导体（ST）面向高性能场景的 **Cortex-M7** 单片机系列，本页以 **STM32H743** 和 **STM32H750** 为主线，代表板卡是官方的 **NUCLEO-H743ZI2**，国产板卡以正点原子阿波罗 H743、野火 H743 挑战者为对照。它把 STM32 能给的算力、内存和外设几乎拉满：480 MHz 内核、双精度浮点、一级 Cache、约 1 MB RAM、三个 16 位 ADC、FMC 外部存储总线、LTDC 屏幕控制器、以太网、USB HS。
+
+**如果你已经在用：这一页要帮你省掉三天。** H7 是"性能最强，但坑也最深"的一档，下面这些反直觉的点，网上不少教程从 F4/F7 抄过来，套在 H7 上就会翻车：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| 约 1 MB RAM **分散在 8 个互相独立的内存块**里，地址、总线域、可达 DMA 都不同 | 把缓冲数组放错块，程序不崩但 DMA 再也搬不动数据 |
+| **DTCM / ITCM 只有 CPU 和 MDMA 能访问**，DMA1、DMA2 是黑洞 | ADC、串口、SPI 的 DMA 缓冲放进 DTCM，数据永远是旧的或者直接传输出错 |
+| Cortex-M7 带 **D-Cache**，DMA 绕过 Cache 直接读写内存 | CPU 读到缓存里的旧值，或者写回前被 DMA 覆盖，必须手动 Clean / Invalidate |
+| 480 MHz 不是默认就能跑：要 **VOS0** 电压等级、LDO 工作在对应档位，VCAP 电容不能省 | 电压等级配错，芯片锁不上 PLL、起振不稳，现象很像"程序跑飞" |
+| H7 的 ADC 是 **16 位**，不是 F1/F4 那种 12 位；通道还分快通道、慢通道 | 按 12 位量程换算电压，读数放大了四倍 |
+| 时钟分成 **D1 / D2 / D3 三个电源域**，总线分频关系比 F1/F4 复杂 | 直接套用 F103 的 APB 定时计算，定时器频率差一倍 |
+| USB HS 要外接 **ULPI PHY** 芯片；板载通常只引出 USB FS | 想当然把 HS 当 FS 用，高速枚举不出来 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+:::tip[本页数字的可信度说明]
+这一页的主频、Cache 容量、内存分区与起始地址、外设数量、ADC 位数与速率、VCAP 电容、电压等级分档，都是逐个核对 **ST 官方数据手册 DS12110 Rev 10**（STM32H742xI/G、STM32H743xI/G）、**DS12556 Rev 8**（STM32H750xB）、**参考手册 RM0433**，以及 **stm32h7xx-hal-driver v1.11.7** 头文件得到的；板卡引脚与串口连线核对了 **UM2409（MB1364）** 用户手册。
+
+数据手册的具体出处写在对应表格下面，例如"Table 2""Table 7""Table 25"。凡是没法核实到确定值的，本页明确写 **"以数据手册为准"** 并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
+:::
+
+## 一、它是什么
+
+### 一句话定位
+
+STM32H743/750 是 ST 在 40 nm 工艺上做的 **高性能 Cortex-M7 MCU**：内核算力做到 480 MHz，内存和外设规模是普通 STM32 的好几倍，定位是"能跑图形界面、跑信号处理、跑网络协议栈"的控制器，而不是捏个传感器点灯就完事的入门片。
+
+型号里的字母数字要会读，这是用 STM32 的第一项基本功：
+
+```text
+STM32 H 7 4 3 Z I T 6
+ │    │ │ │ │ │ │ └─ 6 = 工业级温度范围 −40~85 °C
+ │    │ │ │ │ │ └─── T = LQFP 封装
+ │    │ │ │ │ └───── I = Flash 2 Mbyte（G = 1 Mbyte，B = 128 Kbyte 档）
+ │    │ │ │ └─────── Z = 144 脚封装（V = 100，B = 176，X = 240）
+ │    │ │ └───────── 43 = 产品线（42/43/50/53 等，外设与加密有别）
+ │    │ └─────────── 7 = H7 高性能系列
+ │    └───────────── H = ST 家 32 位 MCU 的高性能线
+ └────────────────── ST 品牌
+```
+
+### 内核架构：Cortex-M7 @ 480 MHz
+
+"内核"指 CPU 那颗算数大脑。H7 里是 ARM 公司设计的 **Cortex-M7**，ST 买授权、加上自己的 Flash、SRAM 和外设，做成一颗芯片。
+
+| 概念 | 说明 |
+| --- | --- |
+| **ARM** | 英国公司，只设计 CPU 内核不生产芯片，靠卖授权赚钱 |
+| **Cortex-M7** | ARM 的 32 位内核产品线，主打高性能、带 Cache 和浮点，面向数字信号与图形场景 |
+| **FPU（浮点单元）** | 专门算小数的硬件。H7 的 FPU 支持 **双精度（IEEE 754 double）和单精度（float）**，F4/F7 的 M4F/M7 只到单精度 |
+| **L1 Cache** | 内核和内存之间的一级缓存，分 **指令 Cache（I-cache）** 和 **数据 Cache（D-cache）**，H7 各 **16 KB** |
+| **TCM** | Tightly-Coupled Memory，紧耦合内存，挂在 CPU 专用接口上，零等待、确定性强，但普通 DMA 够不着，见第二节 |
+| **DSP 指令** | 一套面向乘加、滤波、FFT 的硬件指令，做信号处理时比纯标量代码快得多 |
+
+**"都是 Cortex-M7"不代表代码能直接搬**：内核部分（NVIC、SCB、Cache 维护接口）是 ARM 标准的；GPIO、ADC、定时器这些外设是 ST 自己设计的，寄存器名字和位置各系列不同。
+
+### 官方口径的性能数字
+
+下表是 ST 产品页与数据手册给出的官方口径，不是第三方跑分：
+
+| 指标 | 官方数值 | 出处口径 |
+| --- | --- | --- |
+| 最高主频 | **480 MHz** | DS12110 特性列表 |
+| FPU | **双精度 + 单精度** IEEE 754，带 DSP 指令 | DS12110 第 3.1 节 |
+| L1 Cache | **16 KB I-cache + 16 KB D-cache** | DS12110 第 3.1 节 |
+| DMIPS | **1027 DMIPS**，2.14 DMIPS/MHz（Dhrystone 2.1） | ST 产品页 / DS12110 |
+| CoreMark | **2424 CoreMark** @480 MHz，从 Flash 执行、Cache 零等待口径 | ST H743/753 产品页 |
+
+### 家族里的辈分
+
+```text
+2007  STM32F1（Cortex-M3）    72 MHz，入门经典，[F103 专页](./f103)
+2011  STM32F4（Cortex-M4F）   168 MHz，单精度 FPU + DSP，[F4 专页](./f4)
+2014  STM32F7（Cortex-M7）    216 MHz，M7 首代，带 Cache
+2014  STM32L4（Cortex-M4F）   80 MHz，超低功耗，[L4 专页](./l4)
+2016  STM32H7（Cortex-M7）    480 MHz 起，本页；也有双核版本
+2018  STM32G4（Cortex-M4F）   170 MHz，模拟外设强，[G4 专页](./g4)
+```
+
+### 它到底解决了什么问题
+
+| 以前的痛点 | H7 的解法 | 你能感知到的差别 |
+| --- | --- | --- |
+| M4F 只到单精度浮点，物理建模、滤波算 double 很慢 | **双精度 FPU** + DSP 指令 | 浮点算法不用手工拆成定点 |
+| 大内存放在一块连续 SRAM 里，DMA 和 CPU 抢总线 | **多总线矩阵 + 分域 SRAM**，AXI/D2/D3 各走各的 | 高速采集时总线不容易堵死 |
+| 跑屏要外挂显存控制器，刷屏靠 CPU 逐像素搬 | **LTDC 屏幕控制器 + DMA2D Chrom-ART + 硬件 JPEG** | 屏幕刷新不吃内核算力 |
+| 168 MHz 级别跑协议栈、GUI 余量不足 | **480 MHz + 1 MB 级 RAM + 以太网 MAC** | 可以同时跑网络、界面和控制环 |
+### 必须先讲清的四个概念
+
+**Cache 一致性（cache coherence）**：D-Cache 是 CPU 内存和内核之间的小缓冲。CPU 先读内存进 Cache，之后优先用 Cache 里的副本；DMA 不经过 Cache，直接改内存。两边各有一份副本时就会"不一致"。H7 上凡是 DMA 参与的内存块，收发前后都要手动维护 Cache，这是本页第八节代码三的灵魂。
+
+**TCM（紧耦合内存）**：ITCM 放指令、DTCM 放数据，挂 CPU 专用接口，访问零等待、时序确定，适合放中断服务、栈和时间关键代码。代价是 **普通 DMA 控制器够不着它**，只有 MDMA 能访问。
+
+**总线域（D1/D2/D3）**：H7 把芯片分成三个电源/时钟域。D1 是高性能域（内核、AXI SRAM、Cache），D2 是通信外设和定时器域（DMA1/DMA2、SRAM1/2/3），D3 是复位时钟与低功耗管理域（BDMA、SRAM4、备份 SRAM）。跨域要走总线桥，这决定了"哪块内存哪个 DMA 能到"。
+
+**双精度 vs 单精度**：`float` 是单精度 32 位，`double` 是双精度 64 位。F4/F7 的 FPU 只有单精度，`double` 运算走软件模拟；H7 的 FPU 两种都有硬件指令，做 double 运算不会掉到软件模拟那一档。
+
+## 二、规格与资源
+
+### 核心规格（H743 主线）
+
+下表全部来自 **DS12110 Rev 10 的 Table 2 "STM32H742xI/G and STM32H743xI/G features and peripheral counts"**，取 H743 那一列。
+
+| 项目 | 参数 | 备注 |
+| --- | --- | --- |
+| 内核 | **Cortex-M7**，32 位 RISC | 双精度 FPU、DSP、MPU |
+| 最高主频 | **480 MHz** | 需 VOS0 电压等级，见第十节 |
+| 片内 Flash | 最大 **2 Mbyte**，双 bank | 每 bank 8 个 128 Kbyte 扇区；H750 为 128 Kbyte |
+| 片内 RAM | **约 1 Mbyte** | 192 Kbyte TCM + 864 Kbyte 用户 SRAM + 4 Kbyte 备份 SRAM，分布见下表 |
+| GPIO | 最多 **168 个**（240 脚封装）；LQFP144 为 **140 个** | 多数为 5 V 容忍（FT），逐脚标记见引脚表 |
+| ADC | **3 个**，最大 **16 位**分辨率 | 最多 36 个通道，最高 **3.6 MSPS**，支持伪差分输入 |
+| DAC | **2 路 12 位** | 转换速率 1 MHz 口径 |
+| 比较器 / 运放 | 2 个超低功耗比较器、2 个运放 | — |
+| DFSDM | 1 个，8 通道 / 4 滤波器 | Sigma-Delta 调制器数字滤波 |
+| 高级定时器 | **2 个** 16 位（TIM1、TIM8） | 电机控制，带死区与刹车 |
+| 32 位定时器 | **2 个**（TIM2、TIM5） | 编码器接口，最高 240 MHz 计数 |
+| 通用定时器 | **10 个** 16 位 | 最高 240 MHz 计数 |
+| 基本定时器 | 2 个（TIM6、TIM7） | 触发 DAC / 中断 |
+| 低功耗定时器 | 5 个（LPTIM1～5） | — |
+| 高分辨率定时器 | **1 个 HRTIM1** | 最大分辨率 2.1 ns |
+| 看门狗 | 独立看门狗 IWDG + 窗口看门狗 WWDG | — |
+| SysTick | 1 个 24 位 | 内核自带，HAL 时基 |
+| USART / UART / LPUART | **4 USART + 4 UART + 1 LPUART** | 最高 12.5 Mbit/s 口径 |
+| SPI / I2S | **6 个 SPI**，其中 3 个复用 I2S | I2S 最高 150 MHz 口径 |
+| I2C | **4 个**，FM+ | 支持 SMBus/PMBus |
+| SAI / SPDIFRX | 4 个 SAI 音频接口 + 1 个 SPDIFRX | — |
+| SDMMC | **2 个** SD/SDIO/MMC | 最高 125 MHz 口径 |
+| FDCAN | **2 路** CAN FD，其中 1 路带 TT-CAN | 需外挂收发器 |
+| USB | **1 个 OTG_FS + 1 个 OTG_HS/FS** | HS 需外接 ULPI PHY |
+| 以太网 | **1 个 MAC**，带专用 DMA | 10/100，MII/RMII |
+| 摄像头接口 | **DCMI**，8～14 位 | 最高 80 MHz |
+| 屏幕控制器 | **LTDC**，最高 XGA 分辨率 | H743 具备；DMA2D Chrom-ART 配合刷屏 |
+| 图形加速 | **DMA2D（Chrom-ART）+ 硬件 JPEG 编解码加速器** | 见第九节 |
+| 外部存储 | **FMC**（SRAM/PSRAM/NOR/NAND/SDRAM）+ **QUADSPI** | FMC 8/16/32 位总线 |
+| 调试接口 | **SWD + JTAG** | 带嵌入式跟踪缓冲 |
+| 工作电压 | **1.62 ～ 3.6 V** | 整颗芯片供电范围 |
+| 工作温度 | **−40 ～ +85 °C**（后缀 6） | 其他温度后缀以数据手册为准 |
+
+### RAM 分布与 DMA 可达性（本页最关键的一张表）
+
+H7 的内存不是一块大 SRAM，而是 8 个独立块，挂在不同总线域上。下表地址来自 **DS12110 Table 7 "Flash memory and SRAM memory mapping"** 与 **RM0433 第 2.2 节存储器映射**；DMA 可达性口径来自 **RM0433 总线矩阵章节** 与应用笔记 AN4891。
+
+| 内存块 | 容量（H743） | 起始地址 | 总线域 | CPU | MDMA | DMA1 / DMA2 | BDMA |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ITCM RAM（指令 TCM） | 64 Kbyte | `0x00000000` | D1 | ✔ | ✔ | ✘ | ✘ |
+| DTCM RAM（数据 TCM） | 128 Kbyte | `0x20000000` | D1 | ✔ | ✔ | ✘ | ✘ |
+| AXI SRAM | 512 Kbyte | `0x24000000` | D1 | ✔ | ✔ | ✔ | ✘ |
+| SRAM1 | 128 Kbyte | `0x30000000` | D2 | ✔ | ✔ | ✔ | ✘ |
+| SRAM2 | 128 Kbyte | `0x30020000` | D2 | ✔ | ✔ | ✔ | ✘ |
+| SRAM3 | 32 Kbyte | `0x30040000` | D2 | ✔ | ✔ | ✔ | ✘ |
+| SRAM4 | 64 Kbyte | `0x38000000` | D3 | ✔ | ✔ | ✔ | ✔ |
+| 备份 SRAM | 4 Kbyte | `0x38800000` | D3 | ✔ | ✔ | ✘ | ✔ |
+
+三条必须记住的规则：
+
+1. **DTCM / ITCM 是 DMA1、DMA2 的黑洞。** 除了 CPU，只有 **MDMA**（D1 域的高速主设备 DMA）能访问 TCM。把 ADC、串口、SPI 的普通 DMA 缓冲放进 DTCM，传输走不通。
+2. **DMA1 / DMA2 在 D2 域**，能访问 AXI SRAM、SRAM1/2/3/4 和备份域周边内存，但到不了 TCM；做高速采集时，缓冲优先放 D2 域的 SRAM1/2/3，少走域间桥。
+3. **BDMA 在 D3 域**，只能访问 SRAM4 和备份 SRAM，用于低功耗外设的搬运。
+
+:::tip[为什么 TCM 明明快，却不拿来放 DMA 缓冲]
+TCM 挂在 CPU 专用的 TCM 接口上，物理上没有接到通用总线矩阵，所以普通 DMA  master 发不出访问请求。它适合放中断服务程序、栈、时间关键的算法数据；DMA 缓冲请放 AXI SRAM 或 SRAM1～SRAM3。
+:::
+
+### Flash 结构
+
+| 项目 | H743 | H750 |
+| --- | --- | --- |
+| 容量 | 最大 2 Mbyte | 128 Kbyte |
+| 组织 | **双 bank**，每 bank 8 个 128 Kbyte 扇区 | 单 bank |
+| 等待周期 | 按 AXI/HCLK 频率和 VOS 等级查 **RM0433 Table 17**，由 Flash 控制器配置 | 同左 |
+
+H750 只有 128 Kbyte 片内 Flash，跑稍大的工程就要把代码或数据放到外部 QUADSPI Flash 或 FMC 扩存上，这是它和 H743 在硬件设计上最大的区别。
+
+### 关于 1 Mbyte RAM 的实话
+
+"约 1 Mbyte RAM"听起来很多，但和 F103 那种一块连续 SRAM 不同，H7 的内存要按用途分配：
+
+| 占用方 | 典型量级 | 放在哪里 |
+| --- | --- | --- |
+| 全局变量 / 静态数组 | 视程序而定 | AXI SRAM 或 SRAM1/2/3，能被 DMA 访问 |
+| 主栈（MSP） | 几 Kbyte 起 | 可放 DTCM，中断嵌套快；但不能配 DMA |
+| DMA 缓冲（ADC / 串口 / SPI / 屏幕） | 几十到几十 Kbyte | **必须在 DMA 可达块**，禁止放 DTCM/ITCM |
+| 时间关键代码 | 中断服务、控制环 | ITCM 执行，DTCM 放对应数据 |
+
+## 三、和兄弟型号怎么选
+
+### 同系列内外对比
+
+| 项目 | [F103](./f103) | [F4](./f4) | [G4](./g4) | [L4](./l4) | **H743/H750** |
+| --- | --- | --- | --- | --- | --- |
+| 内核 | Cortex-M3 | Cortex-M4F | Cortex-M4F | Cortex-M4F | **Cortex-M7** |
+| 主频 | 72 MHz | 168 MHz | 170 MHz | 80 MHz | **480 MHz** |
+| FPU | 无 | 单精度 | 单精度 | 单精度 | **双精度 + 单精度** |
+| RAM | 20 Kbyte | 192 Kbyte | 少 Kbyte 级 | 少 Kbyte 级 | **约 1 Mbyte** |
+| Cache | 无 | ART 加速器 | 无 | 无 | **16 KB I + 16 KB D** |
+| ADC | 2×12 位 | 3×12 位 | 强模拟 | 12 位 | **3×16 位，3.6 MSPS** |
+| 屏幕控制器 | 无 | 无（F407） | 无 | 无 | **LTDC + DMA2D + JPEG** |
+| 以太网 | 无 | 有 | 无 | 无 | **有 MAC** |
+| 典型场景 | 入门、点灯、基础外设 | 电机、采集、协议栈 | 电源、电机、精密模拟 | 电池设备 | 图形界面、复杂算法、多路高速采集 |
+
+### H743 和 H750 怎么挑
+
+| 项目 | H743 | H750 |
+| --- | --- | --- |
+| Flash | 最大 **2 Mbyte** 双 bank | **128 Kbyte** 单 bank |
+| 定位 | 高性能主力，片内资源拉满 | 超值线，靠外部 Flash 扩存；RAM 分布同口径见 DS12556 Table 1 |
+| 加密加速器 | 以 DS12110 对应型号为准 | 带 AES/TDES、HASH、RNG（DS12556 特性列表） |
+| 适合 | 代码量大、要片内 Flash 直接跑 | 成本敏感、愿意把工程放外部 QUADSPI/FMC；128 Kbyte Flash 容易满，外存要提前规划 |
+
+### 选型建议
+
+| 你的目标 | 建议 |
+| --- | --- |
+| 第一次学 STM32，搞懂 GPIO / 串口 / 定时器 / ADC / DMA / 中断 | 先从 [F103](./f103) 入门，概念通用、成本最低 |
+| 电机控制、信号采集、带协议栈的中等项目 | 看 [F4](./f4) |
+| 电源、电机，重点是高精度模拟和高分辨率定时器 | 看 [G4](./g4) |
+| 电池供电，待机电流敏感 | 看 [L4](./l4) |
+| 要跑 LCD 界面、网络协议栈、复杂滤波或控制算法，多路高速采样 | **选 H7**，并按第二节把内存块和 DMA 可达性先规划好 |
+
+## 四、典型开发板与购买
+
+### 常见板卡对照
+
+| 板卡 | 主控 | 封装 / Flash | 板上调试器 | 特点 |
+| --- | --- | --- | --- | --- |
+| **NUCLEO-H743ZI2**（官方） | STM32H743ZIT6 | LQFP144 / 2 Mbyte | 集成 **STLINK-V3E** | Arduino Uno V3 + ST Zio + morpho 排针，带以太网口、USB FS、3 个用户 LED |
+| 正点原子 阿波罗 H743 | STM32H743IIT6 等 | LQFP176 / 2 Mbyte | 外接板载调试口 | 底板资源全，外扩 SDRAM，中文教程与例程齐全 |
+| 野火 H743 挑战者 V2 / H7 PRO | STM32H743II / XI 等 | LQFP176 或 BGA240 | 板载调试口 | 核心板加底板结构，资料以野火文档站为准 |
+
+### 价格量级（非官方报价）
+
+| 类别 | 价格量级 | 说明 |
+| --- | --- | --- |
+| NUCLEO-H743ZI2 官方板 | 海外渠道单片约 **28 美元**量级（分销商标价，随渠道与库存波动） | 以 ST 官网与分销商实时报价为准 |
+| 国产 H743 核心板 / 开发板 | **数百元**量级，随底板资源和配套资料不同拉开差距 | 站内口径，非官方报价，仅作量级参考；散片以电商实时价为准 |
+
+:::tip[买板前先确认两件事]
+一是 **主控后缀**：同样叫"H743"，Z/I/B/X 对应不同脚数和 Flash，引脚预算要按封装来；二是 **调试器怎么连**：官方 Nucleo 板集成 STLINK-V3E，国产板有的只引出 SWD 排针，需要自备 ST-Link 或 J-Link。
+:::
+
+## 五、引脚与电源
+
+### 绝对不能碰的脚
+
+| 引脚 / 信号 | 作用 | 为什么不能乱动 |
+| --- | --- | --- |
+| **PA13（SWDIO）** | SWD 数据线 | 被当普通 GPIO 初始化后，调试器再也连不上；救法见第十一节 |
+| **PA14（SWCLK）** | SWD 时钟线 | 同上，永远不要给它写 GPIO 初始化 |
+| **PA15（JTDI）/ PB3（JTDO/TRACESWO）/ PB4（NJTRST）** | JTAG 跟踪脚 | 用作普通 IO 前要先确认调试接口配置，否则 JTAG 功能被占 |
+| **NRST** | 复位脚 | 不能接强上拉或外加大电容；悬空或按复位电路设计 |
+| **BOOT0** | 启动模式选择脚 | 决定从 Flash、系统存储器还是 SRAM 启动；改错会进不了主程序 |
+| **VCAP_1 / VCAP_2** | 内部稳压器输出电容脚 | 必须各挂一颗 2.2 µF 电容到地，缺失或错容量会起振不稳，见第十节 |
+| **VBAT** | 备份域供电脚 | 不接电池时接 VDD，备份 SRAM 和 RTC 才能保持 |
+| **PH0/PH1（OSC_IN/OSC_OUT）** | HSE 晶振脚 | Nucleo 默认由 ST-LINK MCO 供 8 MHz；板载 25 MHz 晶振默认未焊，别照教程硬配 |
+| **VDDA / VSSA** | 模拟电源 | ADC/DAC 精度依赖干净的模拟电源，去耦不能省 |
+
+### GPIO 与 FT 说明
+
+- H743 最多 168 个 GPIO，LQFP144 封装引出 140 个；每个脚可配推挽/开漏输出、带上拉/下拉输入或复用功能。
+- **多数脚是 5 V 容忍（FT）**，可以直接接老式 5 V 模块；但个别模拟专用脚、备份域脚不是 FT，逐脚能不能接 5 V，以 **DS12110 引脚定义表** 的 FT 标记为准。上电默认所有 IO 处于模拟输入状态，外设关闭。
+
+### 板上 LED 与按键（NUCLEO-H743ZI2，UM2409 第 7.6 节）
+
+| 板上元件 | 引脚 | 有效电平 | 备注 |
+| --- | --- | --- | --- |
+| LD1（绿，用户 LED） | **PB0**（默认，可改接 PA5） | **高电平点亮** | 对应 ST Zio D13 |
+| LD2（黄，用户 LED） | **PE1** | **高电平点亮** | — |
+| LD3（红，用户 LED） | **PB14** | **高电平点亮** | 代码一用这颗 |
+| B1（用户按键） | **PC13**（默认，可改接 PA0） | 按下为低 |  tamper / wake 功能靠焊桥切换 |
+| B2（复位按键） | NRST | — | 板载复位 |
+
+:::tip[和 F103 蓝板正好相反]
+F103 板载 PC13 灯是**低电平点亮**；NUCLEO-H743ZI2 的三颗用户 LED 是**高电平点亮**。点灯代码里写 `GPIO_PIN_SET` 才是亮，别把蓝板的习惯搬过来。
+:::
+
+### 供电入口
+
+| 电源脚 | 说明 |
+| --- | --- |
+| VDD / VSS | 数字 IO 与内核供电，1.62～3.6 V，每个 VDD 对都要去耦 |
+| VDDA / VSSA | 模拟供电，给 ADC/DAC/参考电压 |
+| VDDLDO | 内部稳压器供电输入，范围 1.62～3.6 V |
+| VBAT | 备份域电池/超级电容输入 |
+
+## 六、最小系统与首次上电
+
+### 上电顺序与检查点
+
+1. **供电**：官方 Nucleo 板默认由 ST-LINK 的 USB 5 V 供电（JP2 在 1-2），板上 PWR 绿灯（LD5）亮。
+2. **连接调试器**：板载 STLINK-V3E 已经接到 SWD（PA13/PA14），插 USB 后电脑枚举出 ST-LINK 设备和虚拟串口。
+3. **第一个工程**：CubeIDE 新建工程选 `STM32H743ZITx`，SYS → Debug 设 **Serial Wire**，先烧代码一点灯，确认调试链路通。
+4. **串口对通**：默认 VCP 走 **USART3，PD8 发 / PD9 收**，115200-8-N-1，见第八节代码二。
+
+### 时钟来源
+
+| 时钟源 | 频率 | 说明 |
+| --- | --- | --- |
+| HSI | 64 MHz 内部 RC | 上电默认时钟，无需外部晶振即可跑 |
+| HSE | 外部 4～48 MHz | Nucleo 默认由 ST-LINK MCO 供 **8 MHz**；板载 25 MHz 晶振默认未焊 |
+| LSE | 32.768 kHz 外部晶振 | 板载焊装，给 RTC |
+| LSI | 32 kHz 内部 RC | 独立看门狗 / RTC 后备 |
+
+### 启动模式
+
+H7 的启动由 **BOOT0 引脚** 与选项字节里的 BOOT_ADDx 共同决定，可选择从片内 Flash、系统存储器（出厂 bootloader）或片内 SRAM 启动。串口 ISP 烧录时按 bootloader 要求把 BOOT0 拉到对应电平，具体映射以 **RM0433 第 2.5 节启动配置** 为准。
+
+### 第一次跑通的成功标志
+
+- STLINK 能在 CubeProgrammer / CubeIDE 里识别到器件 ID；
+- 用户 LED 按预期闪烁，电平方向和第五节表格一致；
+- 串口 115200 能收到代码二打印的时钟频率信息，SYSCLK 与时钟树配置一致，没有悄悄退回 HSI。
+
+## 七、开发环境搭建
+
+### SDK 与工具链版本
+
+| 项 | 版本 / 口径 | 出处 |
+| --- | --- | --- |
+| STM32CubeH7 MCU 包 | 官网最新 **1.13.0** | ST 官网 STM32CubeH7 页面 |
+| HAL 驱动 | **stm32h7xx-hal-driver v1.11.7**（GitHub 官方仓库最新 tag） | STMicroelectronics GitHub 仓库 Inc/ 头文件 |
+| STM32CubeIDE | **2.2.0**（Eclipse 版，2026-06 发布） | ST 官网 CubeIDE 页面 / RN0114 |
+| 参考手册 | **RM0433**（H742/H743/753、H750 Value Line） | ST 官网 |
+
+:::tip[版本号怎么对应]
+CubeH7 包版本和 HAL 驱动版本是两个编号：CubeH7 是整个 MCU 包（HAL、LL、中间件、例程），HAL 驱动版本看包内 `stm32h7xx_hal.h` 与 GitHub 上的驱动 tag。下面代码按 HAL v1.11.7 的 API 写法，若你用的包内驱动版本不同，以头文件里的宏名和函数原型为准。
+:::
+
+### 新建工程步骤
+
+1. 打开 STM32CubeIDE，New STM32 Project，选 `STM32H743ZITx`（按你手上的板卡选后缀）。
+2. CubeMX 配置里先做两件事：**SYS → Debug = Serial Wire**；**RCC → HSE** 按板卡实际来源选（Nucleo 默认 MCO 8 MHz，先用 HSI 也能跑通）。
+3. 配好时钟树：主频、AHB/APB 分频按目标分配；要上 480 MHz 时，电压等级选 VOS0，Flash 等待周期由控制器按 RM0433 Table 17 配置。
+4. 生成工程，把第八节代码整体替换进 `Core/Src/main.c`，Build All 下载运行。
+
+### 工程里要知道的文件
+
+| 文件 / 目录 | 作用 |
+| --- | --- |
+| `Core/Src/main.c` | 主函数与外设初始化，下面代码替换这里；HAL 驱动在 `Drivers/STM32H7xx_HAL_Driver` |
+| 链接脚本（`.ld`） | 定义各内存块起始地址、栈/堆大小、段放置位置；DMA 缓冲放哪个块由它决定 |
+
+## 八、完整可跑代码
+
+三段代码全部完整可直接编译，不用补省略号。
+
+**统一的工程前提**：
+
+| 项 | 值 |
+| --- | --- |
+| SDK | STM32CubeH7 1.13.0，HAL 驱动 v1.11.7，CubeIDE 2.2.0 |
+| 建工程方式 | CubeIDE → New STM32 Project → 选 `STM32H743ZITx` |
+| CubeMX 必做项 | SYS → Debug = Serial Wire；RCC 按板卡配 HSE，先用 HSI 也能跑 |
+| 文件放法 | 把下面内容整体替换进 `Core/Src/main.c`，Build All |
+
+:::tip[为什么代码里时钟用默认 HSI]
+下面三段代码先跑在 HSI 64 MHz 默认时钟下，目的是把 GPIO、串口、ADC+DMA 这条链路讲清楚；480 MHz 的 VOS0 + PLL 配置建议在 CubeMX 时钟图形界面里完成，避免手写 PLL 分频系数出错。代码里的 HAL 调用与具体主频无关，换到 480 MHz 工程同样适用。
+:::
+
+### 代码一：板载 LED 闪烁
+
+**这个程序回答一个问题：调试链路和 GPIO 方向对不对。** LD3 红灯接 PB14，高电平点亮。
+
+```c
+/* 代码一：板载 LED 闪烁；SDK CubeH7 1.13.0 / HAL v1.11.7 / CubeIDE 2.2.0
+ * LD3（PB14）高电平点亮，每 500 ms 翻转一次，约 1 Hz */
+#include "stm32h7xx_hal.h"
+
+static void LED_GPIO_Init(void);
+
+int main(void)
+{
+    HAL_Init();
+    LED_GPIO_Init();
+
+    while (1) {
+        HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_14);
+        HAL_Delay(500);
+    }
+}
+
+static void LED_GPIO_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+
+    gpio.Pin   = GPIO_PIN_14;
+    gpio.Mode  = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull  = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(GPIOB, &gpio);
+
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_14, GPIO_PIN_RESET);
+}
+```
+
+**预期输出**：PB14 上用示波器或万用表量到周期性翻转；板上红灯以 500 ms 间隔亮灭。如果一直亮或一直灭，先对照第五节确认 LED 有效电平方向。
+
+### 代码二：UART printf 重定向
+
+**这个程序把 printf 接到板载虚拟串口。** Nucleo 默认 VCP 走 USART3：PD8 是 TX，PD9 是 RX，115200-8-N-1。
+
+```c
+/* 代码二：USART3 + printf 重定向；SDK CubeH7 1.13.0 / HAL v1.11.7 / CubeIDE 2.2.0
+ * 板载 VCP：USART3_TX = PD8，USART3_RX = PD9，115200-8-N-1 */
+#include "stm32h7xx_hal.h"
+#include <stdio.h>
+
+UART_HandleTypeDef huart3;
+
+static void UART3_Init(void);
+static void Error_Handler(void);
+int __io_putchar(int ch);
+
+int main(void)
+{
+    HAL_Init();
+    UART3_Init();
+
+    printf("\r\n===== STM32H743ZI2 board test =====\r\n");
+    printf("SYSCLK : %lu Hz\r\n", (unsigned long)HAL_RCC_GetSysClockFreq());
+    printf("HCLK   : %lu Hz\r\n", (unsigned long)HAL_RCC_GetHCLKFreq());
+    printf("PCLK1  : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK1Freq());
+    printf("PCLK2  : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK2Freq());
+
+    while (1) {
+        printf("tick: %lu ms\r\n", (unsigned long)HAL_GetTick());
+        HAL_Delay(1000);
+    }
+}
+
+static void UART3_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+
+    __HAL_RCC_USART3_CLK_ENABLE();
+    __HAL_RCC_GPIOD_CLK_ENABLE();
+
+    /* PD8 = USART3_TX，PD9 = USART3_RX，复用 AF7 */
+    gpio.Pin      = GPIO_PIN_8 | GPIO_PIN_9;
+    gpio.Mode     = GPIO_MODE_AF_PP;
+    gpio.Pull     = GPIO_NOPULL;
+    gpio.Speed    = GPIO_SPEED_FREQ_HIGH;
+    gpio.Alternate = GPIO_AF7_USART3;
+    HAL_GPIO_Init(GPIOD, &gpio);
+
+    huart3.Instance           = USART3;
+    huart3.Init.BaudRate      = 115200;
+    huart3.Init.WordLength    = UART_WORDLENGTH_8B;
+    huart3.Init.StopBits      = UART_STOPBITS_1;
+    huart3.Init.Parity        = UART_PARITY_NONE;
+    huart3.Init.Mode          = UART_MODE_TX_RX;
+    huart3.Init.HwFlowCtl     = UART_HWCONTROL_NONE;
+    huart3.Init.OverSampling  = UART_OVERSAMPLING_16;
+    if (HAL_UART_Init(&huart3) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+/* newlib 把 printf 落到这个函数，转发到 USART3 */
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart3, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+
+static void Error_Handler(void)
+{
+    while (1) {
+        HAL_Delay(100);
+    }
+}
+```
+
+**预期输出**：串口助手 115200 收到 `SYSCLK`、`HCLK`、`PCLK1`、`PCLK2` 四行频率，之后每秒一行 `tick: nnn ms`。如果收到乱码，先核对 HSE/HSI 频率和波特率；如果一个字符都没有，核对 PD8/PD9 焊桥与 TX/RX 方向。
+
+### 代码三：ADC1 + DMA + Cache 维护（本页灵魂）
+
+**这个程序回答 H7 最出名的坑：DMA 和 D-Cache 怎么配合。** ADC1 采集 PA0（ADC1_INP0），DMA1 循环搬运 32 点到 SRAM1 缓冲；启动前 Clean 缓存，CPU 读之前 Invalidate 缓存。
+
+```c
+/* 代码三：ADC1 + DMA1 + D-Cache 维护；SDK CubeH7 1.13.0 / HAL v1.11.7 / CubeIDE 2.2.0
+ * PA0 = ADC1_INP0 接电位器；DMA 循环采 32 点，打印前 8 个 16 位 RAW 值
+ * 缓冲放 SRAM1（DMA 可达），禁止放 DTCM/ITCM */
+#include "stm32h7xx_hal.h"
+#include <stdio.h>
+
+#define ADC_BUF_LEN 32U
+
+ADC_HandleTypeDef  hadc1;
+DMA_HandleTypeDef  hdma_adc1;
+UART_HandleTypeDef huart3;
+
+/* 缓冲放 SRAM1（D2 域，DMA 可达），按 32 字节缓存行对齐；
+ * 链接脚本把 .sram1 段放到 0x30000000 起，绝不能落在默认 DTCM 段 */
+#if defined(__GNUC__)
+__attribute__((section(".sram1"), aligned(32)))
+#endif
+static uint16_t adc_buf[ADC_BUF_LEN];
+
+volatile uint8_t adc_done = 0;
+
+static void GPIO_Init(void);
+static void DMA_Init(void);
+static void ADC1_Init(void);
+static void UART3_Init(void);
+static void Error_Handler(void);
+int __io_putchar(int ch);
+
+int main(void)
+{
+    HAL_Init();
+    UART3_Init();
+    GPIO_Init();
+    DMA_Init();
+    ADC1_Init();
+
+    /* 单端模式偏移校准（H7 校准要指定单端/差分） */
+    HAL_ADCEx_Calibration_Start(&hadc1, LL_ADC_CALIB_OFFSET, ADC_SINGLE_ENDED);
+
+    /* 启动 DMA 前：把 CPU 侧脏缓存行写回内存，避免旧值覆盖 */
+    SCB_CleanDCache_by_Addr((uint32_t *)adc_buf, ADC_BUF_LEN * 2U);
+
+    if (HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_buf, ADC_BUF_LEN) != HAL_OK) {
+        Error_Handler();
+    }
+
+    while (1) {
+        if (adc_done) {
+            /* DMA 写完、CPU 读之前：作废缓存，强制下次读从内存取新值 */
+            SCB_InvalidateDCache_by_Addr((uint32_t *)adc_buf, ADC_BUF_LEN * 2U);
+
+            printf("ADC1: ");
+            for (uint32_t i = 0; i < 8U; i++) {
+                printf("%5u ", (unsigned)adc_buf[i]);
+            }
+            printf("\r\n");
+
+            adc_done = 0;
+            HAL_Delay(200);
+
+            /* 下一轮采样前先 Clean，保证缓冲与内存一致 */
+            SCB_CleanDCache_by_Addr((uint32_t *)adc_buf, ADC_BUF_LEN * 2U);
+            HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_buf, ADC_BUF_LEN);
+        }
+    }
+}
+
+static void GPIO_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    /* PA0 = ADC1_INP0，模拟输入 */
+    gpio.Pin  = GPIO_PIN_0;
+    gpio.Mode = GPIO_MODE_ANALOG;
+    HAL_GPIO_Init(GPIOA, &gpio);
+}
+
+static void DMA_Init(void)
+{
+    __HAL_RCC_DMA1_CLK_ENABLE();
+
+    hdma_adc1.Instance                 = DMA1_Stream0;
+    hdma_adc1.Init.Request             = DMA_REQUEST_ADC1;
+    hdma_adc1.Init.Direction           = DMA_PERIPH_TO_MEMORY;
+    hdma_adc1.Init.PeriphInc           = DMA_PINC_DISABLE;
+    hdma_adc1.Init.MemInc              = DMA_MINC_ENABLE;
+    hdma_adc1.Init.PeriphDataAlignment  = DMA_PDATAALIGN_HALFWORD;
+    hdma_adc1.Init.MemDataAlignment     = DMA_MDATAALIGN_HALFWORD;
+    hdma_adc1.Init.Mode                = DMA_CIRCULAR;
+    hdma_adc1.Init.Priority            = DMA_PRIORITY_HIGH;
+    hdma_adc1.Init.FIFOMode             = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_adc1) != HAL_OK) {
+        Error_Handler();
+    }
+
+    __HAL_LINKDMA(&hadc1, DMA_Handle, hdma_adc1);
+}
+
+static void ADC1_Init(void)
+{
+    ADC_ChannelConfTypeDef sConfig = {0};
+
+    __HAL_RCC_ADC12_CLK_ENABLE();
+
+    hadc1.Instance                   = ADC1;
+    hadc1.Init.ClockPrescaler        = ADC_CLOCK_SYNC_PCLK_DIV4;
+    hadc1.Init.Resolution            = ADC_RESOLUTION_16B;
+    hadc1.Init.ScanConvMode          = ADC_SCAN_DISABLE;
+    hadc1.Init.EOCSelection          = ADC_EOC_SINGLE_CONV;
+    hadc1.Init.LowPowerAutoWait      = DISABLE;
+    hadc1.Init.ContinuousConvMode    = ENABLE;
+    hadc1.Init.NbrOfConversion       = 1;
+    hadc1.Init.DiscontinuousConvMode = DISABLE;
+    hadc1.Init.ExternalTrigConv       = ADC_SOFTWARE_START;
+    hadc1.Init.ExternalTrigConvEdge  = ADC_EXTERNALTRIGCONVEDGE_NONE;
+    hadc1.Init.ConversionDataManagement = ADC_CONVERSIONDATA_DMA_CIRCULAR;
+    hadc1.Init.Overrun               = ADC_OVR_DATA_OVERWRITTEN;
+    if (HAL_ADC_Init(&hadc1) != HAL_OK) {
+        Error_Handler();
+    }
+
+    sConfig.Channel      = ADC_CHANNEL_0;
+    sConfig.Rank         = ADC_REGULAR_RANK_1;
+    sConfig.SingleDiff   = ADC_SINGLE_ENDED;
+    sConfig.SamplingTime = ADC_SAMPLETIME_387CYCLES_5;
+    sConfig.OffsetNumber = ADC_OFFSET_NONE;
+    sConfig.Offset       = 0;
+    if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+/* ADC 转换完成回调：置标志，主循环里做缓存维护与打印 */
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+    if (hadc->Instance == ADC1) {
+        adc_done = 1;
+    }
+}
+
+static void UART3_Init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+
+    __HAL_RCC_USART3_CLK_ENABLE();
+    __HAL_RCC_GPIOD_CLK_ENABLE();
+
+    gpio.Pin      = GPIO_PIN_8 | GPIO_PIN_9;
+    gpio.Mode     = GPIO_MODE_AF_PP;
+    gpio.Pull     = GPIO_NOPULL;
+    gpio.Speed    = GPIO_SPEED_FREQ_HIGH;
+    gpio.Alternate = GPIO_AF7_USART3;
+    HAL_GPIO_Init(GPIOD, &gpio);
+
+    huart3.Instance          = USART3;
+    huart3.Init.BaudRate     = 115200;
+    huart3.Init.WordLength   = UART_WORDLENGTH_8B;
+    huart3.Init.StopBits     = UART_STOPBITS_1;
+    huart3.Init.Parity       = UART_PARITY_NONE;
+    huart3.Init.Mode         = UART_MODE_TX_RX;
+    huart3.Init.HwFlowCtl    = UART_HWCONTROL_NONE;
+    huart3.Init.OverSampling = UART_OVERSAMPLING_16;
+    HAL_UART_Init(&huart3);
+}
+
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart3, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+
+static void Error_Handler(void)
+{
+    while (1) {
+        HAL_Delay(100);
+    }
+}
+```
+
+**预期输出**：转动电位器，串口打印的 RAW 值在 **0～65535** 之间连续变化；数值稳定、不跳变，说明缓存维护到位。如果数值卡在固定值、乱跳或者永远是 0/65535，先按第十一节的 Cache 与 DTCM 两条坑排查。
+
+:::tip[缓存维护的两条方向别搞反]
+**CPU 写内存、DMA 去读**（如串口发数据、屏幕刷屏）：启动 DMA 前 `SCB_CleanDCache_by_Addr` 把脏行写回内存。**DMA 写内存、CPU 去读**（如 ADC 采集、SPI 接收）：CPU 读之前 `SCB_InvalidateDCache_by_Addr` 作废旧副本。缓冲按 32 字节对齐、长度凑成 32 的倍数，维护区间才不会越界踩到相邻变量。
+:::
+
+## 九、外设能力与常用模块搭配
+
+### 常用模块搭配表
+
+| 你要做什么 | 用 H7 的哪个外设 | 搭配要点 |
+| --- | --- | --- |
+| 点亮 TFT 彩屏 | **LTDC** + **DMA2D** | LTDC 负责刷屏时序，显存放 SDRAM/AXI SRAM；DMA2D 做图形填充与拷贝，减轻 CPU |
+| 接摄像头 | **DCMI** | 8～14 位并行口，最高 80 MHz，数据走 DMA 进 SRAM |
+| 以太网联网 | **以太网 MAC**（RMII/MII） | 需外挂 PHY；Nucleo 板载 RMII PHY，协议栈走 LwIP |
+| 高速模拟采集 | **3 个 16 位 ADC** | 缓冲放 SRAM1/2/3，DMA + 缓存维护，见代码三 |
+| 电机控制 | **TIM1/TIM8** + HRTIM1 | 高级定时器带死区刹车；HRTIM 面向开关电源/数字电源 |
+| 外挂大内存 | **FMC** 接 SDRAM/NOR/NAND，或 **QUADSPI** 接串行 Flash | FMC 支持 8/16/32 位；H750 尤其依赖外部 Flash |
+| USB 设备/主机 | OTG_FS + OTG_HS | HS 必须外接 ULPI PHY；板载一般只接 FS |
+
+### 通信外设速览
+
+| 类别 | 数量与接口 | 备注 |
+| --- | --- | --- |
+| 串口 | 4 USART + 4 UART + 1 LPUART | LPUART 可在低功耗域工作 |
+| SPI | 6 路，3 路复用 I2S | 最高速率以 RM0433 通信接口章节为准 |
+| I2C | 4 路 FM+ | 支持 SMBus/PMBus |
+| USB | 1 FS OTG + 1 HS/FS OTG | HS 走 ULPI |
+
+### 图形链路怎么跑
+
+H7 做彩屏的典型链路是：**摄像头/图片 → DCMI/JPEG → DMA2D 搬运 → LTDC 刷屏 → 屏幕**。显存和帧缓冲放在 DMA 可达的 SRAM 或外挂 SDRAM 里，DMA2D 负责矩形填充、颜色转换和块拷贝，CPU 只画界面逻辑。和 F407 那种没有 LTDC、靠 CPU 逐像素刷屏的做法相比，H7 的屏幕刷新基本不占主控算力。
+
+## 十、电气特性与功耗
+
+### 电压等级与主频（DS12110 电源特性表）
+
+| 电压等级 | 稳压器 | 最高主频 | 最高结温 | 最低 VDDLDO | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| **VOS0** | LDO | **480 MHz** | 105 °C | 1.70 V | 仅 LDO 开启时可用 |
+| VOS1 | LDO | 400 MHz | 125 °C | 1.62 V | — |
+| VOS2 | LDO | 300 MHz | 125 °C | 1.62 V | — |
+| VOS3 | LDO | 200 MHz | 125 °C | 1.62 V | — |
+
+H743/750 这一线用的是**内置 LDO 稳压器**；外置 SMPS 供电是 H7 其他型号（如 H745/H747/H757、H7A3/H7B3 等）的配置，具体以对应型号数据手册为准。
+
+### VCAP 电容（DS12110 Table 25 / Table 124）
+
+| 项目 | 参数 | 说明 |
+| --- | --- | --- |
+| VCAP 外接电容 | **2 颗 2.2 µF**（VCAP_1、VCAP_2 各一颗）到地 | 典型值，容差 ±20% |
+| 电容 ESR | **低于 100 mΩ** | 建议低 ESR 陶瓷电容 |
+| 旁路稳压器模式 | 两颗 2.2 µF 换成两颗 100 nF 去耦电容 | 以数据手册条件为准 |
+
+VCAP 是内部主稳压器的稳定电容，缺一颗、容量错、ESR 太高，都会表现为起振不稳、跑飞、反复复位，现象很像程序坏了。
+
+### 功耗量级
+
+| 模式 | 电流口径 | 出处与条件 |
+| --- | --- | --- |
+| Run @480 MHz（VOS0） | 典型百毫安量级 | DS12110 Table 129，代码从 ITCM 运行、LDO 开启、外设关闭口径；具体典型/最大值以表为准 |
+| Run 降频 | 随 VOS 等级和主频下降 | 见 Table 129 各分档 |
+
+:::tip[供电设计要点]
+H7 全速跑时是百毫安级控制器，USB 口供电（限 500 mA）带上大屏、PHY、外挂 SDRAM 时余量要算够；每个 VDD/VSS 对就近放 100 nF 陶瓷去耦，VDDA 单独滤波。板载 USB 过流 LED 点亮说明供电已经超预算，需要外部电源。
+:::
+
+### 其他电气边界
+
+| 项目 | 口径 | 出处 |
+| --- | --- | --- |
+| 工作电压 | 1.62～3.6 V | DS12110 特性列表 |
+| 工作温度 | −40～+85 °C（后缀 6） | 其他后缀以数据手册为准 |
+| IO 5 V 容忍 | 逐脚 FT 标记 | DS12110 引脚定义表 |
+| ESD、IO 交流特性、通信时序 | 本页不给具体数字 | **以数据手册为准** |
+
+## 十一、常见坑
+
+这张表里的每一条都是"真机上会遇到、而且会浪费你半天"的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | ADC/串口 DMA 缓冲数据不更新，或传输直接出错 | 缓冲放在 **DTCM/ITCM**，DMA1/DMA2 访问不到 TCM | 缓冲改放 AXI SRAM 或 SRAM1/2/3；只有 MDMA 能访问 TCM |
+| 2 | DMA 采回来的数据偶发错乱、读到旧值，时好时坏 | **D-Cache 没维护**，CPU 用了缓存副本，DMA 改的是内存 | 发前 CleanDCache，收前 InvalidateDCache，按代码三来 |
+| 3 | 冲不到 480 MHz，PLL 锁不上或跑飞 | 电压等级没配 **VOS0**，或 LDO/VCAP 条件不满足 | 时钟树里选 VOS0；核对 VDDLDO 下限与 VCAP 电容 |
+| 4 | 芯片起振不稳、反复复位，很像程序坏了 | VCAP 电容缺失、容量错或 ESR 太高 | 两颗 2.2 µF、ESR 低于 100 mΩ，靠近芯片摆放 |
+| 5 | 串口乱码、波特率整体偏 | HSE 频率填错；Nucleo 默认是 ST-LINK MCO 8 MHz，板载 25 MHz 晶振未焊 | 按板卡实际时钟源填 HSE；先用 HSI 排除时钟问题 |
+| 6 | ADC 读数按 12 位换算，电压放大四倍 | H7 ADC 是 **16 位**，量程 0～65535 | 按 16 位换算；分辨率在 CubeMX 里确认 |
+| 7 | 烧完能跑，再连 ST-Link 提示 no target | PA13/PA14 被当普通 IO 初始化，调试口被占 | Connect under Reset / 拉高 BOOT0 重烧；工程里 SYS 设 Serial Wire |
+| 8 | 程序跑一会儿 HardFault | RAM 溢出踩坏栈，或大数组放错区域 | 看 map 文件 RAM 用量；栈/堆/缓冲分块规划，见第二节 |
+| 9 | USB HS 枚举不出来 | HS 需要外接 **ULPI PHY**，板载只接了 FS | 用 FS 接口，或按原理图外挂 ULPI PHY |
+| 10 | H750 编译后 Flash 放不下 | 片内只有 **128 Kbyte** | 提前规划 QUADSPI/FMC 外存，代码或数据搬外部 |
+| 11 | 差分信号读不对 | 通道配成了单端，或没做差分校准 | 用 `ADC_DIFFERENTIAL_ENDED`，校准模式选差分，INPx/INNx 按手册接 |
+| 12 | 刷新 Flash 后行为异常 | 等待周期没随主频/VOS 等级配置 | 按 RM0433 Table 17 配 Flash LATENCY，交给 CubeMX 时钟树自动算 |
+
+### 坑 1 展开：DTCM 是 DMA 黑洞
+
+DTCM 访问快、零等待，很多人习惯把所有数组都丢进去。但在 H7 上，**DTCM/ITCM 只接在 CPU 的 TCM 接口上，DMA1/DMA2 的总线请求到不了这里**。
+
+| 缓冲用途 | 能不能放 DTCM | 应该放哪 |
+| --- | --- | --- |
+| ADC DMA 采样缓冲 | ✘ | SRAM1/2/3 或 AXI SRAM |
+| 串口 / SPI / I2S / 屏幕帧缓冲 | ✘ | SRAM1/2/3、AXI SRAM 或外挂 SDRAM |
+| 中断服务栈、时间关键变量 | ✔（CPU 访问快） | DTCM |
+
+判断方法：链接脚本看 `.bss` / `.data` 默认落在哪个区域；DMA 工程里主动把缓冲段放到 DMA 可达块，不要图省事全压在 DTCM。
+
+### 坑 2 展开：Cache 一致性是 H7 最出名的坑
+
+Cortex-M7 的 D-Cache 让 CPU 优先读写缓存副本，DMA 却绕过缓存直接操作内存。两边不同步时，就会出现"内存里是新值、CPU 读到旧值"或者"CPU 写了新值、DMA 发出去的是旧值"。
+
+| 方向 | 谁先写 | 谁后读 | 维护动作 |
+| --- | --- | --- | --- |
+| CPU → DMA（发送） | CPU 写缓冲 | DMA 读走 | 启动 DMA 前 `SCB_CleanDCache_by_Addr` 写回脏行 |
+| DMA → CPU（接收） | DMA 写缓冲 | CPU 读取 | CPU 读前 `SCB_InvalidateDCache_by_Addr` 作废旧副本 |
+
+缓冲要 32 字节对齐、长度按 32 字节凑整；维护区间覆盖整个缓冲，不要只维护一半。代码三把这两步都写出来了，照着套到串口接收、SPI 接收上即可。
+
+### 坑 3 展开：480 MHz 是有前提的
+
+480 MHz 不是"主频填 480"就生效。它要求：电压等级 **VOS0**、内置 LDO 工作、VCAP 两颗 2.2 µF 就位、VDDLDO 满足下限 1.70 V，Flash 等待周期按 Table 17 配好。缺任何一项，轻则跑不到标称频率，重则起振不稳、反复复位。VOS1/VOS2/VOS3 分别对应 400/300/200 MHz，降频运行时按表选等级即可。
+
+### 坑 4 展开：Nucleo 的 HSE 容易配错
+
+NUCLEO-H743ZI2 默认 HSE 不是板载晶振，而是 **ST-LINK 输出的 8 MHz MCO**；板上预留的 25 MHz 晶振位置默认未焊。照抄其他 Nucleo 教程填 25 MHz，PLL 输入就错了，串口乱码、定时全偏。拿不准时先用 HSI 64 MHz 跑通链路，再切 HSE。
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。**做到哪条卡住，问题就在那条。**
+
+### A. 硬件与连接
+
+- [ ] **ST-LINK 枚举正常**：CubeProgrammer 能识别 STM32H743，STLINK-V3E 被电脑识别；只接一路供电
+- [ ] **VCAP 与去耦到位**（自研板）：两颗 2.2 µF 靠近 VCAP 脚，VDD 对都有 100 nF 去耦
+
+### B. 时钟与身份
+
+- [ ] **代码二串口能收到时钟信息**
+  成功标志：115200 下打印 SYSCLK/HCLK/PCLK1/PCLK2，数值与时钟树一致
+- [ ] **主频等级匹配**：跑 480 MHz 时电压等级是 VOS0；降频运行按 VOS1/2/3 对应档位，HSE 来源按板卡实际配置
+
+### C. GPIO 与 LED
+
+- [ ] **LD3（PB14）闪烁方向正确**
+  成功标志：高电平点亮，`SET` 亮、`RESET` 灭，和 F103 蓝板相反
+- [ ] **SWD 脚没被占用**
+  成功标志：PA13/PA14 没有 GPIO 初始化，反复烧录调试都能连上
+
+### D. 外设
+
+- [ ] **ADC 能读电位器**
+  成功标志：RAW 值在 0～65535 连续变化，16 位量程
+- [ ] **ADC DMA 缓冲在可达块**
+  成功标志：缓冲位于 AXI SRAM 或 SRAM1/2/3，不在 DTCM/ITCM
+- [ ] **Cache 维护到位**：DMA 收前 Invalidate、发前 Clean，读数稳定不跳变；串口 USART3 PD8/PD9 在 115200 收到心跳
+
+### E. 排错能力
+
+- [ ] 知道 **DTCM/ITCM 只有 CPU 和 MDMA 能访问**，DMA 缓冲不能放 TCM
+- [ ] 知道 **480 MHz 要 VOS0 + 两颗 2.2 µF VCAP**
+- [ ] 知道 **H7 ADC 是 16 位**，不是 12 位；**USB HS 要外接 ULPI PHY**；**H750 片内 Flash 只有 128 Kbyte**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：接线、供电、调试器驱动、器件被锁，先解决这个再往下走
+- 卡在 **B**：时钟树配错、HSE 来源不对，或电压等级没跟上主频
+- 卡在 **C**：LED 电平方向反了，或调试口被占用
+- 卡在 **D**：查内存块归属、DMA 请求映射、Cache 维护顺序；卡在 **E**：说明还没踩够坑，继续做项目就会遇到
+
+DMA 与 ADC 的基础概念见 [17 DMA](../../stm-basics/17-dma)、[13 ADC 采集](../../stm-basics/13-adc)，时钟树推导见 [10 时钟](../../stm-basics/10-clock)。
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| 选另一块入门板 | [03 型号怎么选](../../stm-basics/03-choose-board) |
+| 点灯入门 | [08 点灯](../../stm-basics/08-blink) |
+| 搞懂时钟树 | [10 时钟](../../stm-basics/10-clock) |
+| ADC 采集原理 | [13 ADC 采集](../../stm-basics/13-adc) |
+| DMA 搬运原理 | [17 DMA](../../stm-basics/17-dma) |
+| 对比 F103 / F4 / G4 / L4 | [F103](./f103) · [F4](./f4) · [G4](./g4) · [L4](./l4) |
+| 对照 ESP32-S3 | [ESP32-S3 专页](../esp/esp32-s3) |
+| 对照 Linux 开发板 | [树莓派专页](../linux/raspberry-pi) |
+| 定时器深度用法 | [定时器驱动](../../driver-timing) |
+| 跨芯片移植口径 | [移植速查](../../../reference/porting) |
+| 回 STM 分类 / 图鉴总览 | [本分类](./) · [图鉴总览](../) |
+
+### 一句话总结
+
+**STM32H743 = 480 MHz Cortex-M7 + 双精度 FPU + 各 16 KB L1 Cache + 约 1 Mbyte 分域 RAM + 3 个 16 位 ADC + LTDC/DMA2D/JPEG + 以太网 + FMC。**
+
+上手先记住五个数字和三条边界：
+
+1. 主频 **480 MHz**，前提是 **VOS0** 电压等级
+2. RAM 分 **8 个块**，DTCM/ITCM **DMA1/DMA2 不可达**
+3. 缓冲要做 **Cache Clean / Invalidate** 维护
+4. ADC 是 **16 位**，量程 0～65535
+5. VCAP 两颗 **2.2 µF**，缺了会起振不稳
+
+性能它几乎都给了，代价是：内存规划、缓存一致性、供电电压等级，这三门课躲不掉。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 内核 480 MHz、双精度 FPU、16 KB I-cache + 16 KB D-cache、1027 DMIPS、2424 CoreMark、Flash 最大 2 Mbyte 双 bank、RAM 分布、GPIO 最多 168、3 ADC 16 位 3.6 MSPS 最多 36 通道、2 DAC 12 位、定时器清单、通信接口数量、USB FS/HS、以太网、DCMI、LTDC、DMA2D、JPEG、FMC、工作电压 1.62～3.6 V、封装列表 | **ST 数据手册 DS12110 Rev 10**（STM32H742xI/G、STM32H743xI/G），特性列表与 Table 2 "features and peripheral counts"；DMIPS/CoreMark 口径见 ST H743/753 产品页 |
+| 各内存块起始地址：ITCM `0x00000000`、DTCM `0x20000000`、AXI SRAM `0x24000000`、SRAM1 `0x30000000`、SRAM2 `0x30020000`、SRAM3 `0x30040000`、SRAM4 `0x38000000`、备份 SRAM `0x38800000` | **DS12110 Rev 10**，Table 7 "Flash memory and SRAM memory mapping"；**RM0433** 第 2.2 节存储器映射 |
+| VOS0/1/2/3 对应主频、结温与 VDDLDO 下限；VOS0 仅 LDO 开启可用 | **DS12110 Rev 10**，电源特性表（电压调节章节） |
+| VCAP 外接电容 2.2 µF、ESR 低于 100 mΩ、容差 ±20%，旁路模式换 100 nF | **DS12110 Rev 10**，Table 25 / Table 124 "VCAP operating conditions" 与电源方案图 |
+| Run 模式 @480 MHz VOS0 百毫安量级典型电流；各分档功耗 | **DS12110 Rev 10**，Table 129 "Typical and maximum current consumption in Run mode"，第 7.3.6 节 Supply current characteristics |
+| Flash 等待周期按 AXI/HCLK 频率与 VCORE 范围查表；总线矩阵、DMA1/DMA2/BDMA/MDMA 内存可达性；D1/D2/D3 域划分；PLL 与时钟树 | **ST 参考手册 RM0433**（H742/H743/753、H750 Value Line），Table 17 "Flash recommended number of wait states"、第 2 章存储器和总线架构、第 8 章 RCC |
+| TCM 仅 CPU 与 MDMA 可访问；多总线矩阵与域间桥口径 | **RM0433** 总线矩阵章节；**ST 应用笔记 AN4891**（单核 H74x/75x 系统架构与性能）TCM 总线接口章节 |
+| ADC 伪差分输入（INPx/INNx）与单端/差分选择口径 | **ST 应用笔记 AN6606**（ADC pseudo-differential mode）；差分通道可用范围以 RM0433 ADC 章节与 DS12110 引脚表为准 |
+| H750：128 Kbyte 单 bank Flash、512 Kbyte AXI SRAM、SRAM1 128 / SRAM2 128 / SRAM3 32 / SRAM4 64、TCM 64+128、备份 4 Kbyte；AES/TDES、HASH、RNG | **ST 数据手册 DS12556 Rev 8**（STM32H750xB），Table 1 "features and peripheral counts" 与特性列表 |
+| NUCLEO-H743ZI2 = MB1364、主控 STM32H743ZIT6、STLINK-V3E；LED LD1 PB0 / LD2 PE1 / LD3 PB14 高电平点亮；按键 PC13；VCP = USART3 PD8/PD9；HSE 默认 ST-LINK MCO 8 MHz；LSE 32.768 kHz | **ST 用户手册 UM2409**（DM00499160，STM32H7 Nucleo-144 boards MB1364），第 7.5、7.6 节与 Table 10/11 |
+| HAL 函数原型、结构体字段与宏名（`HAL_ADC_Start_DMA`、`__HAL_LINKDMA`、`DMA_REQUEST_ADC1`、`ADC_RESOLUTION_16B`、`ADC_CONVERSIONDATA_DMA_CIRCULAR`、`ADC_SAMPLETIME_387CYCLES_5`、`SCB_CleanDCache_by_Addr` 等） | **ST 官方 stm32h7xx-hal-driver v1.11.7**（GitHub 官方仓库 tag）Inc/ 头文件逐个核对；STM32CubeH7 包官网版本 1.13.0；STM32CubeIDE 2.2.0 |
+| 价格区间（官方 Nucleo 板海外约 28 美元量级、国产核心板/开发板数百元量级） | 站内口径，非官方报价，仅作量级参考 |
+| 型号定位与选型口径 | 站内 [STM32 基础课 · 型号怎么选](../../stm-basics/03-choose-board)、[图鉴总览](../) |

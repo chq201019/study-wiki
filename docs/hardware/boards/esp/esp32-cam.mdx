@@ -1,0 +1,900 @@
+---
+title: ESP32-CAM（AI-Thinker 摄像头模组）
+description: 经典 ESP32 加 OV2640 加 microSD 槽的摄像模组：没有 USB 口必须 USB-TTL 加 GPIO0 拉低烧录、摄像头占 15 个脚、引出脚不到 10 个、GPIO4 兼闪光灯和 SD D1、部分廉价板没焊 PSRAM、拍照即重启多是供电不足
+sidebar_position: 6
+---
+
+# ESP32-CAM（AI-Thinker 摄像头模组）
+
+**如果你现在只想知道该不该买：做监控抓拍、门铃拍照、二维码识别这类小项目，它十几块钱就能跑通，值得买；但要做好心理准备——它没有 USB 口，第一次烧录必须外接 USB-TTL 转接板，还要手动把 GPIO0 拉低进下载模式。** 它本质上不是一颗新芯片，而是一块把经典 ESP32、OV2640 摄像头、microSD 卡槽、闪光灯和板载天线焊在一起的集成模组，选型和坑都要按「经典 ESP32」来套。
+
+**如果你已经在用：这一页要帮你省掉两天。** 这块板子有几个反直觉的地方，网上老教程基本不会讲清楚：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| 板子上没有 USB 座，也没有 BOOT 键 | 不接 USB-TTL 就烧不进程序，新手卡在第一步 |
+| GPIO0 既是摄像头 XCLK，又是下载模式 strapping 脚 | 下载时必须接 GND，跑完忘断开就永远停在下载模式 |
+| 摄像头一根并口占掉 15 个 GPIO，引出的脚不到 10 个 | 想再接传感器基本没脚可用，只能换 S3 |
+| GPIO4 同时是闪光灯和 SD 卡 D1 | 插卡又开灯会互相打架，表现为花屏或卡识别失败 |
+| 部分低价兼容板根本没焊 PSRAM 芯片 | 摄像头初始化直接失败，或者一抓帧就重启 |
+| 板载稳压余量小，摄像头加 WiFi 发射的峰值叠加 | 拍照瞬间复位，日志刷 brownout，以为是代码问题 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。图像链路、分辨率帧率、推流方案这些内容不在本页重复，统一放到 [摄像头专题](../../camera-esp32)，本页只讲这块板子本身。
+
+## 一、它是什么
+
+### 一句话定位
+
+ESP32-CAM 是深圳安信可（AI-Thinker）推出的**集成摄像头模组**：一块经典 ESP32 无线模组，板载 OV2640 摄像头（24-pin FPC 排线）、microSD 卡槽、一颗闪光灯 LED 和一块 PCB 板载天线，DIP 排针引出，可以独立当最小系统工作。
+
+**第一件必须讲清的事：它不是新芯片。** 模组里跑的是乐鑫第一代经典 ESP32（双核 Xtensa LX6，240 MHz），和 [ESP32（经典）](./esp32-classic) 是同一颗硅片；所谓「CAM」只是安信可在模组外围焊了摄像头和卡槽，芯片能力、禁区脚、内存结构都按经典 ESP32 来。它不是 ESP32-S3，没有向量指令，没有原生 USB，GPIO 数量也是经典款的水平。
+
+### 板上组成拆解
+
+| 板上部件 | 型号 / 接口 | 说明 |
+| --- | --- | --- |
+| 主控 | 经典 ESP32（ESP32-D0WDQ6 级别，双核 LX6） | WiFi 4 + 蓝牙 4.2 BR/EDR + BLE， exact 丝印以模组背面为准 |
+| 摄像头 | OV2640（200 万像素，DVP 8 位并口） | 24-pin FPC 排线，原厂设计也兼容 OV7670，常见兼容板换用其他 sensor |
+| 存储卡 | microSD 卡槽 | 接在 ESP32 SDMMC Slot 1，规格书标注最大支持 4G，实测容量以格式化结果为准 |
+| 闪光灯 | 白色 LED + 驱动管 | 接 GPIO4，高电平点亮 |
+| 天线 | 板载 PCB 天线，增益 2 dBi | 天线区域不能贴金属；原版部分批次带 IPEX 座 |
+| 按键 | 只有一颗 RST（EN 复位） | **没有 BOOT 键**，下载模式靠 GPIO0 手动接 GND |
+| 串口 | UART0 引到排针（U0T / U0R） | 烧录和日志都走这两根 |
+
+### 和「ESP32-S3 + 摄像头模块」的区别
+
+很多教程把两种方案混着讲，实际上它们是两类东西，完整对比口径见 [摄像头专题](../../camera-esp32) 第一节：
+
+| 对比项 | ESP32-CAM（本页） | ESP32-S3 外接 OV2640 / OV5640 |
+| --- | --- | --- |
+| 主控 | 经典 ESP32，双核 LX6 240 MHz | ESP32-S3，双核 LX7 240 MHz，带向量指令 |
+| 摄像头 | 排线固定在板上，OV2640 | 排线可换 OV2640 / OV5640 |
+| 引出 IO | 排针不到 10 个 | 20 个以上 |
+
+### 一个必须先讲清的概念：PSRAM 在这块板子上意味着什么
+
+**PSRAM**（Pseudo Static RAM，伪静态 RAM）是挂在模组外面的一颗大内存芯片，通过 SPI 总线映射进 CPU 地址空间，访问比片内 SRAM 慢，但容量大得多。经典 ESP32 片内只有 520 KB SRAM，扣掉协议栈和系统后可用三百多 KB，**一整帧图像根本放不下**——所以跑摄像头必须靠 PSRAM 存帧缓冲。
+
+ESP32-CAM 的原版板载外部 PSRAM，但不同批次、不同语言版本的规格书标注不一致（中文规格书写「外置 4M PSRAM」，英文资料标注 8MB，也有资料按 8Mbit 描述）。**这个容量数字不要照抄二手博客，上电后用代码实测**，判断方法见第二节。更要紧的是：**部分十几块钱的兼容板根本没焊这颗 PSRAM 芯片**，买回来摄像头初始化就失败，这是低价板第一号踩坑点。
+
+:::tip[本页数字的可信度说明]
+本页引脚表逐个核对了安信可 ESP32-CAM 规格书的「管脚定义」表、乐鑫 ESP-IDF v6.0 SDMMC 文档的 Slot 1 引脚映射，以及 espressif/esp32-camera 组件里 AI-Thinker 板级配置。电流值来自安信可规格书的功耗表；PSRAM 容量因批次口径不一，本页只给实测判断方法，不写死单一体积。
+
+凡是没能核实到确定值的地方，本页明确写 **「以数据手册为准」** 并给出章节号。**宁可少写一个数，也不给一个编出来的数。**
+:::
+
+## 二、规格与资源
+
+### 核心规格
+
+| 项目 | 参数 | 备注 |
+| --- | --- | --- |
+| 内核 | 双核 **Xtensa LX6**，32 位，单精度 FPU | 经典 ESP32 同款，无向量指令 |
+| 最高主频 | **240 MHz** | 可降频到 80 / 160 MHz 省电 |
+| 片上 SRAM | **520 KB** | 扣除协议栈与系统后可用三百多 KB，不能按 520 KB 做缓冲预算 |
+| Flash | 默认 **32 Mbit（4 MB）** | 模组内 SPI Flash，见规格书「产品技术规格」表 |
+| PSRAM | 原版板载外部 PSRAM，容量批次不一 | **低价兼容板可能未焊接**；以运行时实测为准，见下方代码 |
+| 无线 | 2.4 GHz **WiFi 4**（802.11 b/g/n/e/i）+ **蓝牙 4.2 BR/EDR + BLE** | 经典蓝牙可用，不能连 BLE 5 外设的新特性 |
+| 摄像头接口 | DVP 8 位并口 + XCLK / PCLK / VSYNC / HREF + SCCB | 硬绑到第十五节那张引脚表，不能随意改 |
+| 图像格式 | **JPEG（仅 OV2640 硬件编码）**、BMP、GRAYSCALE | 规格书「图像输出格式」表 |
+| 卡槽 | microSD，SDMMC Slot 1 | 数据线 D1 与闪光灯复用 GPIO4 |
+| 引出 IO | 规格书口径 **9 个 IO**（另含电源地） | 见第五节完整对照表 |
+| 串口速率 | 默认 **115200 bps** | 日志与烧录同口 |
+| 天线 | PCB 板载天线，**增益 2 dBi** | 发射功率与接收灵敏度见规格书射频表 |
+| 供电 | **5 V**（规格书「供电范围」） | 3V3 脚是稳压输出，不要从这里反灌供电 |
+| 工作温度 | **-20 ℃ ～ 85 ℃** | 存储 -40 ℃ ～ 90 ℃ |
+| 尺寸 | **27 × 40.5 × 4.5 mm**（±0.2） | DIP-16 封装 |
+| 参考价 | 裸板 **10～20 元**；带 USB 底板版 **20～30 元** | 站内口径，非官方报价，仅作量级参考 |
+
+### 规格书里的帧率口径（OV2640，XCLK 20 MHz，WiFi 传到浏览器）
+
+| 分辨率 | JPEG 帧率 | BMP 帧率 | GRAYSCALE 帧率 |
+| --- | --- | --- | --- |
+| QQVGA（160×120） | 6 fps | 9 fps | 9 fps |
+| QVGA（320×240） | 7 fps | 9 fps | 8 fps |
+| VGA（640×480） | 7 fps | 不支持 | 不支持 |
+| SVGA（800×600） | 8 fps | 不支持 | 不支持 |
+
+上表是安信可规格书给出的出厂测试口径，实际帧率受 WiFi 信号、JPEG 质量、缓冲数量影响，分辨率与内存的三角关系见 [摄像头专题](../../camera-esp32) 第三节。
+
+### 怎么判断手上这块板有没有 PSRAM、有多大
+
+买低价板、接手二手板之后，**第一件事不是跑摄像头，而是把 PSRAM 容量打印出来**。下面两段是补充自检片段，不是第八节的完整工程。
+
+Arduino（arduino-esp32 core 3.x）：
+
+```cpp
+#include <Arduino.h>
+
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+  size_t psram = ESP.getPsramSize();
+  Serial.printf("Flash size : %u bytes\n", ESP.getFlashChipSize());
+  Serial.printf("PSRAM size : %u bytes\n", psram);
+  if (psram == 0) {
+    Serial.println("No PSRAM: 这块板没有外挂 PSRAM，摄像头只能跑很低分辨率的 JPEG");
+  }
+}
+
+void loop() {
+}
+```
+
+ESP-IDF v5.x：
+
+```c
+#include "esp_log.h"
+#include "esp_psram.h"
+#include "esp_flash.h"
+
+void app_main(void) {
+  size_t psram = esp_psram_get_size();
+  uint32_t flash_size = 0;
+  esp_flash_get_size(NULL, &flash_size);
+  ESP_LOGI("psram", "Flash size : %u bytes", (unsigned)flash_size);
+  ESP_LOGI("psram", "PSRAM size : %u bytes", (unsigned)psram);
+  if (psram == 0) {
+    ESP_LOGW("psram", "No PSRAM: 帧缓冲只能放内部 SRAM，高分辨率会分配失败");
+  }
+}
+```
+
+**预期输出**：有 PSRAM 时打印出非零字节数（4 MB 或 8 MB 量级，按实测）；没有 PSRAM 时 `PSRAM size : 0`，后续 `esp_camera_init` 很可能返回 `ESP_ERR_NO_MEM`。Arduino 下还要在 Tools 菜单把 PSRAM 设为 Enabled，否则芯片有 PSRAM 也读成 0。
+
+另外，片内 520 KB SRAM 不是「你能用的内存」：ROM 影子区、两路 cache、WiFi 协议栈静态缓冲、任务栈都先吃掉一块，WiFi 连上之后往往只剩一百来 KB。摄像头帧缓冲**必须放 PSRAM**（`CAMERA_FB_IN_PSRAM`），完整内存账见 [摄像头专题](../../camera-esp32) 第六节。
+
+## 三、和兄弟型号怎么选
+
+### 横向对比
+
+| 对比项 | ESP32-CAM | 经典 ESP32 DevKitC | ESP32-S3-DevKitC | 备注 |
+| --- | --- | --- | --- | --- |
+| 芯片 | 经典 ESP32 LX6 双核 | 经典 ESP32 LX6 双核 | S3 LX7 双核 | 本页与经典款同代 |
+| 摄像头 | 板载 OV2640 | 无，需外接排线模块 | 无，需外接 | 见 [ESP32-S3](./esp32-s3) |
+| 可用 GPIO | 不到 10 个引出脚 | 三十来个放心脚 | 36 个引到排针 | CAM 脚最紧张 |
+| USB | 无，靠 USB-TTL | 板载 CH340 / CP2102 | 原生 USB | 见第六节 |
+| PSRAM | 板载（批次不一，低价板可能无） | 视模组，WROOM 无 / WROVER 有 | N16R8 等型号板载 | 第二节有判断方法 |
+| 大缓冲能力 | 靠 PSRAM，跑单路画面 | 内部 SRAM 紧张 | 8 MB Octal PSRAM 常见 | 多传感器项目选 S3 |
+| 两路 8 位 DAC | 有（经典款特性） | 有 | 没有 | 经典款独有 |
+| 典型用途 | 抓拍、监控、识别、门牌拍照 | 通用入门、蓝牙音频 | 屏幕 + 摄像头 + 传感器的复合项目 | 选型口径见 [02 型号怎么选](../../esp-basics/02-choose-board) |
+
+### 什么情况买它，什么情况别买
+
+| 你的需求 | 建议 |
+| --- | --- |
+| 只要一个能拍照、能 WiFi 传图的独立节点 | ESP32-CAM 划算，十几块钱集成度最高 |
+| 还要接屏幕、多路传感器、电机、键盘 | 脚不够用，换 [ESP32-S3](./esp32-s3) |
+| 想要一根 USB 线搞定下载和日志，不想折腾转接板 | 选 MB 底板版，或直接换 S3 |
+| 做音频、经典蓝牙音箱 | 经典 ESP32 板子，CAM 脚太紧张 |
+| 学习 GPIO / 外设原理 | 别拿 CAM 练手，占用关系太绕，看 [03 硬件基础](../../esp-basics/03-hardware) |
+
+## 四、典型开发板与购买
+
+### 市面上的三种形态
+
+| 形态 | 特征 | 价格区间（站内口径） | 适合谁 |
+| --- | --- | --- | --- |
+| **AI-Thinker 原版裸板** | DIP 排针，无 USB 座，无 BOOT 键，板载 PCB 天线，模组带 PSRAM | 10～20 元 | 已有 USB-TTL 转接板、想自己搭底板 |
+| **ESP32-CAM-MB 底板组合** | CAM 主板插在一块带 CH340 / CP2102 的 Micro-USB 底板上，底板带 BOOT / RST 按键，自动下载 | 20～30 元 | 新手，省去接线和外接转接板 |
+| **低价兼容板** | 丝印各异，部分用 OV3660 等其他 sensor，**PSRAM 可能未焊接**，排线与焊点品质参差 | 4～10 元 | 预算极紧、能接受排查硬件问题 |
+
+价格为站内收集的电商量级，非官方报价，仅作量级参考；批次不同桥片有 CH340G 与 CP2102 两种，驱动见 [07 串口](../../esp-basics/07-serial)。
+
+### 下单前怎么辨认
+
+| 要确认的点 | 怎么看 |
+| --- | --- |
+| 有没有 PSRAM | 看模组背面除 Flash 外是否还有一颗封装芯片；最稳的是到手后跑第二节的检测片段，`PSRAM size` 为 0 就是没焊 |
+| 摄像头型号 | 排线上的标签写 OV2640 / OV3660 / OV7670；代码里的 sensor 配置要和实际一致，选错型号会 init failed |
+| Flash 容量 | 规格书默认 32 Mbit（4 MB）；低价板可能缩水，到手用 `ESP.getFlashChipSize()` 打印核对 |
+| 天线形式 | PCB 板载天线为主；带 IPEX 座的版本可以外接天线，固定安装时信号更稳 |
+| 底板桥片 | MB 底板看 USB 座旁芯片丝印 `CH340G` 或 `CP2102`，Windows 缺驱动时设备管理器会有黄色感叹号 |
+
+### 配套要买的东西（裸板用户）
+
+| 配件 | 说明 |
+| --- | --- |
+| USB-TTL 转接板 | CH340G 或 CP2102，必须引出 5V / 3V3 / TXD / RXD / GND；买前确认 5V 脚能输出 |
+| 5 V 电源与导线 | 独立 5 V / 2 A 适配器或稳压电源，不要长期依赖电脑 USB 口；电源线短而粗，别用太细的长线，压降会触发复位 |
+| microSD 卡 | FAT32 格式化，容量以板子实测兼容为准；做 WiFi 直传不落盘可以不插卡 |
+
+## 五、引脚与电源
+
+这一节是本页最有价值的一张表。ESP32-CAM 的脚被摄像头、SD 卡、串口、PSRAM 分掉之后，能自由用的很少，接线前先把这张表读完。
+
+### 排针完整对照表（AI-Thinker 原版）
+
+| 排针丝印 | GPIO | 板上用途 | 能否自由用 | 备注 |
+| --- | --- | --- | --- | --- |
+| 5V | 电源 | 5 V 供电输入 | 电源脚 | 推荐供电入口，见第六节接线 |
+| 3V3 | 电源 | 板上 LDO 稳压输出 | **不可反灌** | 不要从 3V3 脚给整块板供电，电流能力不足 |
+| GND | 地 | 公共地 | — | 多个 GND 任选其一，接线必须共地 |
+| U0T | GPIO1 | UART0 TX | 受限 | 烧录与日志占用；串口不用时可作普通 IO，但会丢日志 |
+| U0R | GPIO3 | UART0 RX | 受限 | 同上 |
+| IO0 | GPIO0 | 摄像头 XCLK + 下载 strapping 脚 | **否** | 下载时接 GND；运行时保持悬空或上拉，见第六节 |
+| IO4 | GPIO4 | 闪光灯 LED + SD D1 | 受限 | 高电平点亮闪光灯；SD 4-bit 模式下与 D1 冲突 |
+| IO2 | GPIO2 | SD D0 | 不用 SD 时可用 | strapping 脚，启动瞬间电平有要求 |
+| IO14 | GPIO14 | SD CLK | 不用 SD 时可用 | strapping 脚 |
+| IO15 | GPIO15 | SD CMD | 不用 SD 时可用 | strapping 脚 |
+| IO13 | GPIO13 | SD D3 | 不用 SD 时可用 | 摄像头启用、不插卡时最稳的通用脚之一 |
+| IO12 | GPIO12 | SD D2 | 不用 SD 时可用 | strapping 脚，与 Flash 电压采样有关 |
+| IO16 | GPIO16 | 板载 PSRAM 片选 | **否** | WROVER 型模组内部占用，接外设会打乱 PSRAM |
+
+### 摄像头占用引脚（DVP 并口，硬绑定）
+
+| 摄像头信号 | GPIO | 说明 |
+| --- | --- | --- |
+| D0（Y2） | GPIO5 | 数据位 0 |
+| D1（Y3） | GPIO18 | 数据位 1 |
+| D2（Y4） | GPIO19 | 数据位 2 |
+| D3（Y5） | GPIO21 | 数据位 3 |
+| D4（Y6） | GPIO36 | 仅输入脚 |
+| D5（Y7） | GPIO39 | 仅输入脚 |
+| D6（Y8） | GPIO34 | 仅输入脚 |
+| D7（Y9） | GPIO35 | 仅输入脚 |
+| PCLK | GPIO22 | 像素时钟，由摄像头输出 |
+| VSYNC | GPIO25 | 场同步 |
+| HREF | GPIO23 | 行有效 |
+| XCLK | GPIO0 | 主控给摄像头的主时钟，兼 strapping 脚 |
+| SIOD（SDA） | GPIO26 | SCCB 配置总线，类 I2C |
+| SIOC（SCL） | GPIO27 | SCCB 时钟 |
+| PWDN | GPIO32 | 掉电控制，高电平掉电 |
+| RESET | 未连接（代码里写 `-1`） | 模组硬件复位没引出来，走软件复位 |
+
+这 15 根信号脚里，GPIO5 / 18 / 19 / 21 / 22 / 25 / 23 / 26 / 27 / 32 都没有引到排针上，你在排针表上看不到它们；GPIO34 / 35 / 36 / 39 是经典 ESP32 的仅输入脚，已经被数据总线占死。改引脚必须同步改 `camera_config_t`，但这张表是原厂硬件连线，**自己飞线改脚没有实际意义**。
+
+### microSD 卡槽占用引脚（SDMMC Slot 1）
+
+| SD 信号 | GPIO | 备注 |
+| --- | --- | --- |
+| CLK | GPIO14 | SD 时钟 |
+| CMD | GPIO15 | 命令线 |
+| D0 | GPIO2 | 1-bit 模式只用这根数据线 |
+| D1 | GPIO4 | **兼闪光灯 LED**，复用冲突点 |
+| D2 | GPIO12 | 4-bit 模式使用 |
+| D3 | GPIO13 | 4-bit 模式使用 |
+
+### 绝对不能碰的脚
+
+| 引脚 | 原因 | 后果 |
+| --- | --- | --- |
+| **GPIO6 ～ GPIO11** | 模组内部 SPI Flash 的 CLK / MISO / MOSI / HD / WP / CS | 接外设打乱总线，芯片从 Flash 取指失败，**根本不启动，串口一片死寂**；CAM 板上这排脚没引出，也别飞线 |
+| **GPIO16** | 板载 PSRAM 片选（WROVER 型模组内部连线） | 接外设会打乱 PSRAM 访问，摄像头缓冲崩溃 |
+| **GPIO34 ～ GPIO39** | 仅输入脚，没有输出驱动器，没有内部上下拉 | 已被摄像头数据占用；空闲时也接不了 LED，悬空输入读数是乱码 |
+| **GPIO0** | strapping 脚 + 摄像头 XCLK | 启动瞬间电平决定下载 / 运行模式，外设在这个脚上会导致误进下载模式 |
+| **GPIO12** | strapping 脚，启动时采样决定 Flash 电压 | 外设把电平拉错可能导致 Flash 工作电压异常 |
+
+经典 ESP32 的 strapping 脚还有 GPIO2、GPIO5、GPIO15，启动瞬间电平都有要求；其中 GPIO5 已被摄像头 D0 占用，GPIO2 / 15 在排针上，接外设时注意不要在复位瞬间把它们拉到错误电平。经典款完整引脚掩码与仅输入脚说明见 [ESP32（经典）](./esp32-classic) 第五节。
+
+### 供电脚怎么选
+
+| 入口 | 能不能供电 | 说明 |
+| --- | --- | --- |
+| 5V 排针 | **推荐** | 板上 LDO 从 5V 降到 3.3 V，峰值电流余量最大 |
+| 3V3 排针 | 不推荐当输入 | 这是 LDO 的输出脚，反灌供电超过 LDO 能力，摄像头和 WiFi 峰值时必然掉压 |
+| USB-TTL 的 3V3 | 只够下载调试 | 跑摄像头 + WiFi 时电流不够，容易复位 |
+
+## 六、最小系统与首次上电
+
+:::danger[这块板子没有 USB 口]
+ESP32-CAM 裸板上只有排针，**没有 USB 座，也没有板载 USB 转串口芯片**。第一次烧录必须外接 USB-TTL 转接板（CH340G / CP2102），靠 UART0 进 ROM 下载模式。这是本页第一号读者痛点，下面写到傻瓜级。
+:::
+
+### USB-TTL 接线表
+
+| USB-TTL 转接板 | ESP32-CAM 排针 | 说明 |
+| --- | --- | --- |
+| 5V | 5V | 供电入口；转接板 5V 输出能力不足时改用独立 5V 电源，GND 仍要共地 |
+| GND | GND | **必须共地**，不共地串口乱码 |
+| TXD | U0R（GPIO3） | **交叉**：转接板发，板子收 |
+| RXD | U0T（GPIO1） | **交叉**：板子发，转接板收 |
+| GND | IO0（GPIO0） | **只在下载时接这根跳线**，跑完必须断开 |
+| 3V3 输出 | 不接 | 3V3 是板子输出脚，不要反灌 |
+
+### 分步烧录流程（裸板）
+
+1. **先接线再上电**：照上表接好 5V / GND / TXD / RXD，GPIO0 用一根杜邦线接到 GND。
+2. **电脑识别串口**：设备管理器里出现 `USB-SERIAL CH340 (COMx)` 或 `CP210x (COMx)`；没有串口先装驱动，见 [07 串口](../../esp-basics/07-serial)。
+3. **Arduino IDE 选板**：开发板选 `AI Thinker ESP32-CAM`，Flash 大小按实测（默认 4 MB），PSRAM 按第二节检测结果使能，端口选刚才的 COMx。
+4. **点上传**：看到 `Connecting....` 卡住时，按一下板上 **RST（EN）** 键让芯片复位进下载模式；正常情况下很快进入下载进度条。
+5. **上传完成后**：**断开 GPIO0 到 GND 的跳线**，这一步最容易忘。
+6. **再按一次 RST**，板子从 Flash 启动跑你的程序；串口监视器 115200 能看到日志。
+
+### 忘记断开 GPIO0 的表现
+
+程序上传成功，但一上电就不跑用户程序，串口反复打印 `waiting for download` 或 ROM 下载提示。原因就是 GPIO0 还接着 GND，芯片每次复位都进下载模式。**断开跳线后按 RST 即可**，不用重新烧录。
+
+### MB 底板版的差别
+
+带 CH340 的 MB 底板把转接板和自动下载电路做进了底座：插好主板，Micro-USB 连电脑，底板上 BOOT 键按住再按 RST 即可进下载；多数批次带自动复位电路，上传时不用手动拉 GPIO0。底板仍走 5V 供电，峰值电流不足时同样要换独立电源。上电后的逐项自检见第十二节。
+
+## 七、开发环境搭建
+
+### Arduino IDE（arduino-esp32 core 3.x）
+
+1. 加乐鑫板包地址，安装 **ESP32 Arduino core 3.x**（板包内自带经典 ESP32 的板级支持）。
+2. 开发板选 **`AI Thinker ESP32-CAM`**；如果列表里没有，升级板包到最新版。板级配置选错型号是高频坑，见第十一节。
+3. 工具菜单核对：Flash Size 与实测一致；**PSRAM 选 Enabled**（板子没焊 PSRAM 时选 Enabled 也会读成 0）；Partition Scheme 用默认 `Default 4MB` 即可。
+4. 摄像头驱动用 **esp32-camera** 组件：Arduino core 3.x 已内置对应 API；独立工程可从组件仓库补齐 `esp_camera.h`。
+5. 串口监视器波特率 **115200**，换行模式与日志匹配。
+
+### ESP-IDF v5.x
+
+1. 安装 ESP-IDF v5.x，目标芯片选 `esp32`（不是 esp32s3）。
+2. 工程里通过组件依赖加入 **espressif/esp32-camera**（组件注册表 id 为 `espressif/esp32-camera`）。
+3. `menuconfig` 里打开 PSRAM 支持（Component config → ESP PSRAM），Flash 大小按实测配置。
+4. 摄像头引脚配置照第五节两张表填 `camera_config_t`，不要照抄 WROVER-KIT 或 S3 板的示例脚位；自定义任务和内存精细管理用这套环境，注意先初始化摄像头再连 WiFi，顺序反了容易 OOM。
+5. 烧录同样需要进下载模式；IDF 工具链会通过 DTR / RTS 自动控制复位，裸板仍要手动拉 GPIO0。
+
+## 八、完整可跑代码
+
+下面三段都是完整工程骨架：有 include、有初始化、有主循环或主函数，不留「此处略」。第一段 Arduino WebServer，第二段 ESP-IDF 抓帧，第三段闪光灯加 SD 存图。
+
+### 代码一：Arduino + esp32-camera，CameraWebServer 完整版
+
+框架：arduino-esp32 core 3.x，esp32-camera 组件。WiFi 账号密码替换占位符后烧录 AI Thinker ESP32-CAM。
+
+```cpp
+#include <Arduino.h>
+#include <WiFi.h>
+#include <WebServer.h>
+#include "esp_camera.h"
+
+const char *WIFI_SSID = "你的WiFi名称";
+const char *WIFI_PASS = "你的WiFi密码";
+
+// AI-Thinker ESP32-CAM 引脚，照第五节摄像头表填写
+#define PWDN_GPIO_NUM     32
+#define RESET_GPIO_NUM    -1
+#define XCLK_GPIO_NUM      0
+#define SIOD_GPIO_NUM     26
+#define SIOC_GPIO_NUM     27
+#define Y9_GPIO_NUM       35
+#define Y8_GPIO_NUM       34
+#define Y7_GPIO_NUM       39
+#define Y6_GPIO_NUM       36
+#define Y5_GPIO_NUM       21
+#define Y4_GPIO_NUM       19
+#define Y3_GPIO_NUM       18
+#define Y2_GPIO_NUM        5
+#define VSYNC_GPIO_NUM    25
+#define HREF_GPIO_NUM     23
+#define PCLK_GPIO_NUM     22
+
+#define FLASH_GPIO_NUM     4   // 闪光灯，高电平点亮
+
+WebServer server(80);
+
+camera_config_t cameraConfig() {
+  camera_config_t config;
+  config.ledc_channel = LEDC_CHANNEL_0;
+  config.ledc_timer   = LEDC_TIMER_0;
+  config.pin_d0 = Y2_GPIO_NUM;
+  config.pin_d1 = Y3_GPIO_NUM;
+  config.pin_d2 = Y4_GPIO_NUM;
+  config.pin_d3 = Y5_GPIO_NUM;
+  config.pin_d4 = Y6_GPIO_NUM;
+  config.pin_d5 = Y7_GPIO_NUM;
+  config.pin_d6 = Y8_GPIO_NUM;
+  config.pin_d7 = Y9_GPIO_NUM;
+  config.pin_xclk = XCLK_GPIO_NUM;
+  config.pin_pclk = PCLK_GPIO_NUM;
+  config.pin_vsync = VSYNC_GPIO_NUM;
+  config.pin_href = HREF_GPIO_NUM;
+  config.pin_sscb_sda = SIOD_GPIO_NUM;
+  config.pin_sscb_scl = SIOC_GPIO_NUM;
+  config.pin_pwdn = PWDN_GPIO_NUM;
+  config.pin_reset = RESET_GPIO_NUM;
+  config.xclk_freq_hz = 20000000;
+  config.frame_size = FRAMESIZE_VGA;
+  config.pixel_format = PIXFORMAT_JPEG;
+  config.grab_mode = CAMERA_GRAB_LATEST;
+  config.fb_count = 2;
+  config.fb_location = CAMERA_FB_IN_PSRAM;  // 无 PSRAM 的板删掉这行并降分辨率
+  config.jpeg_quality = 12;
+  return config;
+}
+
+void handleRoot() {
+  String html = "<html><body>";
+  html += "<h3>ESP32-CAM</h3>";
+  html += "<p><a href=\"/capture\">抓拍一张 JPEG</a></p>";
+  html += "<p><a href=\"/flash\">开闪光灯 1 秒</a></p>";
+  html += "</body></html>";
+  server.send(200, "text/html", html);
+}
+
+void handleCapture() {
+  camera_fb_t *fb = esp_camera_fb_get();
+  if (!fb) {
+    server.send(500, "text/plain", "fb_get 失败：查 PSRAM / 供电 / 分辨率");
+    return;
+  }
+  server.send(200, "image/jpeg", (const char *)fb->buf, fb->len);
+  esp_camera_fb_return(fb);  // 借了必须还，漏还几帧后内存耗尽
+}
+
+void handleFlash() {
+  digitalWrite(FLASH_GPIO_NUM, HIGH);
+  delay(1000);
+  digitalWrite(FLASH_GPIO_NUM, LOW);
+  server.send(200, "text/plain", "flash done");
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+
+  Serial.printf("PSRAM size : %u bytes\n", ESP.getPsramSize());
+
+  camera_config_t config = cameraConfig();
+  esp_err_t err = esp_camera_init(&config);
+  if (err != ESP_OK) {
+    Serial.printf("camera init failed: 0x%x\n", err);
+    return;
+  }
+  Serial.println("camera init OK");
+
+  pinMode(FLASH_GPIO_NUM, OUTPUT);
+  digitalWrite(FLASH_GPIO_NUM, LOW);
+
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(300);
+    Serial.print(".");
+  }
+  Serial.printf("\nWiFi OK, IP = %s\n", WiFi.localIP().toString().c_str());
+
+  server.on("/", handleRoot);
+  server.on("/capture", handleCapture);
+  server.on("/flash", handleFlash);
+  server.begin();
+}
+
+void loop() {
+  server.handleClient();
+}
+```
+
+**预期输出**：串口依次打印 `PSRAM size : ...`、`camera init OK`、一串点之后 `WiFi OK, IP = 192.168.x.x`；浏览器打开该 IP，点「抓拍一张 JPEG」返回 VGA 画面，点「开闪光灯 1 秒」板上白灯亮一秒。初始化失败时先看第十一节坑 4 与坑 5。
+
+### 代码二：ESP-IDF v5.x，`esp_camera_init` 抓帧并打印分辨率
+
+框架：ESP-IDF v5.x + espressif/esp32-camera 组件。工程 `main` 目录下这个文件作为 `app_main` 入口。
+
+```c
+#include <string.h>
+#include "esp_log.h"
+#include "esp_err.h"
+#include "esp_psram.h"
+#include "esp_camera.h"
+
+static const char *TAG = "cam";
+
+// AI-Thinker ESP32-CAM 引脚映射
+#define PWDN_GPIO_NUM     32
+#define RESET_GPIO_NUM    -1
+#define XCLK_GPIO_NUM      0
+#define SIOD_GPIO_NUM     26
+#define SIOC_GPIO_NUM     27
+#define Y9_GPIO_NUM       35
+#define Y8_GPIO_NUM       34
+#define Y7_GPIO_NUM       39
+#define Y6_GPIO_NUM       36
+#define Y5_GPIO_NUM       21
+#define Y4_GPIO_NUM       19
+#define Y3_GPIO_NUM       18
+#define Y2_GPIO_NUM        5
+#define VSYNC_GPIO_NUM    25
+#define HREF_GPIO_NUM     23
+#define PCLK_GPIO_NUM     22
+
+static camera_config_t make_camera_config(void) {
+  camera_config_t config = {
+    .ledc_channel = LEDC_CHANNEL_0,
+    .ledc_timer   = LEDC_TIMER_0,
+    .pin_d0 = Y2_GPIO_NUM,
+    .pin_d1 = Y3_GPIO_NUM,
+    .pin_d2 = Y4_GPIO_NUM,
+    .pin_d3 = Y5_GPIO_NUM,
+    .pin_d4 = Y6_GPIO_NUM,
+    .pin_d5 = Y7_GPIO_NUM,
+    .pin_d6 = Y8_GPIO_NUM,
+    .pin_d7 = Y9_GPIO_NUM,
+    .pin_xclk = XCLK_GPIO_NUM,
+    .pin_pclk = PCLK_GPIO_NUM,
+    .pin_vsync = VSYNC_GPIO_NUM,
+    .pin_href = HREF_GPIO_NUM,
+    .pin_sscb_sda = SIOD_GPIO_NUM,
+    .pin_sscb_scl = SIOC_GPIO_NUM,
+    .pin_pwdn = PWDN_GPIO_NUM,
+    .pin_reset = RESET_GPIO_NUM,
+    .xclk_freq_hz = 20000000,
+    .frame_size = FRAMESIZE_QVGA,
+    .pixel_format = PIXFORMAT_JPEG,
+    .grab_mode = CAMERA_GRAB_LATEST,
+    .fb_count = 1,
+    .fb_location = CAMERA_FB_IN_PSRAM,
+    .jpeg_quality = 12,
+  };
+  return config;
+}
+
+void app_main(void) {
+  ESP_LOGI(TAG, "PSRAM size: %u bytes", (unsigned)esp_psram_get_size());
+
+  camera_config_t config = make_camera_config();
+  esp_err_t err = esp_camera_init(&config);
+  if (err != ESP_OK) {
+    ESP_LOGE(TAG, "esp_camera_init failed: 0x%x", err);
+    return;
+  }
+  ESP_LOGI(TAG, "camera init OK");
+
+  camera_fb_t *fb = esp_camera_fb_get();
+  if (fb == NULL) {
+    ESP_LOGE(TAG, "fb_get returned NULL: 分辨率太高或 PSRAM 不足");
+    esp_camera_deinit();
+    return;
+  }
+
+  ESP_LOGI(TAG, "frame: %ux%u, format=%d, len=%u bytes",
+           fb->width, fb->height, fb->format, (unsigned)fb->len);
+
+  esp_camera_fb_return(fb);
+  esp_camera_deinit();
+  ESP_LOGI(TAG, "done");
+}
+```
+
+**预期输出**：日志先打印 PSRAM 字节数，然后 `camera init OK`，再打印 `frame: 320x240, format=... , len=... bytes`（QVGA JPEG 几十 KB 量级），最后 `done`。`fb_get returned NULL` 时先降分辨率、检查 PSRAM 配置；不要忘记 `esp_camera_fb_return`。
+
+### 代码三：Arduino 闪光灯控制 + microSD 存图
+
+框架：arduino-esp32 core 3.x，`SD_MMC` 1-bit 模式（GPIO14 CLK / GPIO15 CMD / GPIO2 D0）。抓一帧 JPEG 存到 `/sdcap/` 目录，开灯补光一秒。
+
+```cpp
+#include <Arduino.h>
+#include <SD_MMC.h>
+#include <esp_camera.h>
+
+#define FLASH_GPIO_NUM     4
+#define PWDN_GPIO_NUM     32
+#define RESET_GPIO_NUM    -1
+#define XCLK_GPIO_NUM      0
+#define SIOD_GPIO_NUM     26
+#define SIOC_GPIO_NUM     27
+#define Y9_GPIO_NUM       35
+#define Y8_GPIO_NUM       34
+#define Y7_GPIO_NUM       39
+#define Y6_GPIO_NUM       36
+#define Y5_GPIO_NUM       21
+#define Y4_GPIO_NUM       19
+#define Y3_GPIO_NUM       18
+#define Y2_GPIO_NUM        5
+#define VSYNC_GPIO_NUM    25
+#define HREF_GPIO_NUM     23
+#define PCLK_GPIO_NUM     22
+
+bool initCamera() {
+  camera_config_t config;
+  config.ledc_channel = LEDC_CHANNEL_0;
+  config.ledc_timer   = LEDC_TIMER_0;
+  config.pin_d0 = Y2_GPIO_NUM;
+  config.pin_d1 = Y3_GPIO_NUM;
+  config.pin_d2 = Y4_GPIO_NUM;
+  config.pin_d3 = Y5_GPIO_NUM;
+  config.pin_d4 = Y6_GPIO_NUM;
+  config.pin_d5 = Y7_GPIO_NUM;
+  config.pin_d6 = Y8_GPIO_NUM;
+  config.pin_d7 = Y9_GPIO_NUM;
+  config.pin_xclk = XCLK_GPIO_NUM;
+  config.pin_pclk = PCLK_GPIO_NUM;
+  config.pin_vsync = VSYNC_GPIO_NUM;
+  config.pin_href = HREF_GPIO_NUM;
+  config.pin_sscb_sda = SIOD_GPIO_NUM;
+  config.pin_sscb_scl = SIOC_GPIO_NUM;
+  config.pin_pwdn = PWDN_GPIO_NUM;
+  config.pin_reset = RESET_GPIO_NUM;
+  config.xclk_freq_hz = 20000000;
+  config.frame_size = FRAMESIZE_VGA;
+  config.pixel_format = PIXFORMAT_JPEG;
+  config.grab_mode = CAMERA_GRAB_LATEST;
+  config.fb_count = 1;
+  config.fb_location = CAMERA_FB_IN_PSRAM;
+  config.jpeg_quality = 12;
+  return esp_camera_init(&config) == ESP_OK;
+}
+
+bool initSdCard() {
+  // 1-bit：只接 CLK=14, CMD=15, D0=2；D1=4 留给闪光灯
+  if (!SD_MMC.begin("/sdcard", true, false, SDMMC_FREQ_DEFAULT)) {
+    Serial.println("SD_MMC mount failed: 查卡、格式与接线");
+    return false;
+  }
+  if (!SD_MMC.exists("/sdcap")) {
+    SD_MMC.mkdir("/sdcap");
+  }
+  return true;
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+
+  pinMode(FLASH_GPIO_NUM, OUTPUT);
+  digitalWrite(FLASH_GPIO_NUM, LOW);
+
+  if (!initCamera()) {
+    Serial.println("camera init failed");
+    return;
+  }
+  Serial.println("camera init OK");
+
+  if (!initSdCard()) {
+    return;
+  }
+  Serial.printf("SD card size: %lu MB\n",
+                 (unsigned long)(SD_MMC.cardSize() / 1024 / 1024));
+}
+
+void loop() {
+  static uint32_t seq = 0;
+
+  digitalWrite(FLASH_GPIO_NUM, HIGH);
+  delay(500);
+
+  camera_fb_t *fb = esp_camera_fb_get();
+  if (fb == NULL) {
+    Serial.println("fb_get NULL");
+    digitalWrite(FLASH_GPIO_NUM, LOW);
+    delay(3000);
+    return;
+  }
+
+  char path[64];
+  snprintf(path, sizeof(path), "/sdcap/cap_%04lu.jpg", (unsigned long)seq++);
+  File file = SD_MMC.open(path, FILE_WRITE);
+  if (!file) {
+    Serial.printf("open %s failed\n", path);
+  } else {
+    file.write(fb->buf, fb->len);
+    file.close();
+    Serial.printf("saved %s (%u bytes)\n", path, (unsigned)fb->len);
+  }
+
+  esp_camera_fb_return(fb);
+  digitalWrite(FLASH_GPIO_NUM, LOW);
+  delay(3000);
+}
+```
+
+**预期输出**：串口打印 `camera init OK`、`SD card size: ... MB`，之后每三秒一行 `saved /sdcap/cap_0000.jpg (... bytes)`；把卡插到电脑能看到 VGA JPEG 文件。注意 GPIO4 是闪光灯兼 SD D1，**SD 跑 1-bit 模式才互不冲突**；切 4-bit 必须放弃闪光灯，见第九节。
+
+## 九、外设能力与常用模块搭配
+
+:::info[分工说明]
+图像链路（DVP 并口、SCCB、JPEG 编码、分辨率帧率内存三角、MJPEG / WebSocket / 上传三种推流方案、fb_get / fb_return 纪律）统一在 [摄像头专题](../../camera-esp32) 讲；本页只讲这块板子剩下的脚能接什么、有哪些复用限制。
+:::
+
+### 剩余脚能接什么
+
+| 场景 | 可用脚（摄像头运行、不插 SD 卡） | 注意 |
+| --- | --- | --- |
+| 数字传感器（DHT11 / 超声波 / 按键） | GPIO13 优先；GPIO2 / 12 / 14 / 15 次选 | GPIO1 / 3 留给串口日志；接前确认不是 strapping 敏感电平 |
+| 继电器 / MOS 管控制 | GPIO13、GPIO14 等可输出脚 | 经典 ESP32 IO 是 3.3 V 电平，继电器模块要看触发电平 |
+| ADC 采样 | GPIO32 已被 PWDN 占用；仅输入脚 34～39 被数据总线占用 | 板上基本没有放心的 ADC 通道，需要模拟量采集建议换板 |
+| I2C 外设 | SCCB 占用 GPIO26 / 27，类 I2C 但已给摄像头 | 想挂其他 I2C 设备要走 GPIO 矩阵软 I2C，脚位紧张 |
+| 串口扩展 | GPIO1 / 3 已是 UART0 | 硬件 UART1 / UART2 可映射到剩余脚，但排针资源少 |
+
+### 与 SD 卡、闪光灯的复用关系
+
+| 配置 | 占用脚 | 冲突点 |
+| --- | --- | --- |
+| 仅摄像头 | 摄像头 15 脚（多数未引出） | 排针上 GPIO1 / 3 串口可用 |
+| 摄像头 + SD 1-bit | 再加 GPIO14 / 15 / 2 | 闪光灯 GPIO4 仍可用 |
+| 摄像头 + SD 4-bit | 再加 GPIO4 / 12 / 13 | **GPIO4 被 D1 抢走，闪光灯不能用** |
+| 摄像头 + SD + 闪光灯 | 硬件上互斥 | 4-bit 与闪光灯不能同时要，二选一 |
+
+SD 卡的接线、SPI / SDMMC 模式与 FATFS 细节见 [SD 卡与文件系统](../../sd-card)；1-bit 与 4-bit 的速度取舍见该页 SPI 模式一节。
+
+### 搭配限制速查
+
+| 想接的东西 | 这块板子行不行 | 替代方案 |
+| --- | --- | --- |
+| OLED / TFT 屏幕 | 脚不够，且屏幕总线与摄像头并口冲突多 | 换 [ESP32-S3](./esp32-s3) |
+| 音频输入输出 | I2S 可映射，但内存与脚位紧张 | 见 [I2S 音频](../../audio-i2s)，优先 S3 |
+| 电机 / 灯带 | 剩余脚能控一路，PWM 资源按经典 ESP32 算 | 电机驱动见 [电机驱动](../../motor-driver) |
+| 低功耗休眠 | 支持多种休眠模式，深睡电流规格书口径 6 mA | 唤醒源必须在 RTC 域内，见 [31 低功耗](../../esp-basics/31-lowpower) |
+
+## 十、电气特性与功耗
+
+### 规格书给出的电流口径（5 V 供电）
+
+| 状态 | 电流 | 来源 |
+| --- | --- | --- |
+| 关闭闪光灯，常规运行 | **180 mA @ 5 V** | 安信可规格书功耗表 |
+| 闪光灯亮度最大开启 | **310 mA @ 5 V** | 安信可规格书功耗表 |
+| Modem-sleep（轻度休眠） | **20 mA @ 5 V** | 安信可规格书功耗表 |
+| Deep-sleep（深度睡眠） | **6 mA @ 5 V** | 安信可规格书功耗表 |
+
+WiFi 发射峰值与芯片具体批次、天线距离有关，**以 ESP32 数据手册「电流消耗」章节为准**，本页不估一个固定值。摄像头抓图瞬间和 WiFi 发射瞬间的峰值叠加，是下一节「拍照即重启」的硬件背景。
+
+### 「拍照即重启」的真实原因
+
+表现：单独跑摄像头正常，单独连 WiFi 正常；一抓拍、一推流，板子立刻复位重启，串口刷 `Brownout detector was triggered` 或 `rst:0x...`。原因通常不是代码，而是供电：
+
+| 环节 | 问题 | 后果 |
+| --- | --- | --- |
+| 电源入口 | 电脑 USB 口或廉价转接板 5V 限流，峰值供不上 | 两个峰值叠加时电压跌穿复位阈值 |
+| 导线 | 杜邦线太细、太长，线上压降大 | 板上实际电压低于 LDO 最低输入 |
+| 板上余量 | CAM 板载稳压余量小，没有大电容储备 | 峰值瞬间没有缓冲，直接掉压 |
+| 闪光灯 | 开灯瞬间额外拉电流 | 与抓图峰值叠加，加重欠压 |
+
+### 供电建议
+
+| 做法 | 建议 |
+| --- | --- |
+| 电源 | 独立 5 V / 2 A 适配器或稳压电源，不要长期靠电脑 USB 口 |
+| 线 | 电源线短而粗，避免 26AWG 长杜邦线串两级 |
+| 去耦 | 底板入口并一颗 100 μF 量级电解电容 + 0.1 μF 陶瓷电容 |
+| 闪光灯 | 不要长时间常亮；补光用短促脉冲，长时间点亮既拉电流又发热 |
+| 电平 | GPIO 全部 3.3 V 电平，**严禁 5 V 直接进 GPIO**；传感器输出 5 V 要分压或电平转换 |
+
+供电分级、电源裕量与电池场景的通用口径见 [供电与电平](../../power-levels)。
+
+## 十一、常见坑
+
+这张表里的每一条都是真机上会遇到、而且会浪费半天的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 上传报 `Failed to connect` / `No serial data received` | TXD、RXD 没交叉，或没共地，或 GPIO0 没接 GND | 照第六节接线表交叉接，GND 必连，GPIO0 拉低后按 RST |
+| 2 | 程序上传成功但不跑用户程序，串口反复 `waiting for download` | **下载后忘记断开 GPIO0 到 GND** | 断开 GPIO0 跳线，再按一次 RST |
+| 3 | 抓拍或推流瞬间复位，刷 Brownout | 供电峰值不足、线损过大、USB 口限流 | 换独立 5V 电源，缩短加粗电源线，入口加大电容，见第十节 |
+| 4 | `esp_camera_init` 返回 `ESP_ERR_NO_MEM` 或 camera init failed | 板上没焊 PSRAM，或 Arduino / menuconfig 没开 PSRAM，或帧缓冲配在内部 SRAM | 先跑第二节检测片段确认 PSRAM；使能 PSRAM；`fb_location` 用 PSRAM，降分辨率 |
+| 5 | 插了 SD 卡后闪光灯不亮，或卡识别失败 | GPIO4 是 SD D1 与闪光灯复用，4-bit 模式下冲突 | SD 改 1-bit 模式；要 4-bit 就放弃闪光灯 |
+| 6 | 摄像头画面全绿 / 全粉 / 颜色错位 | FPC 排线反插、接触不良，或排线金手指氧化 | 断电重插排线，确认方向；擦金手指 |
+| 7 | 编译能过、画面全黑或花屏 | 代码里选了别的板子配置，引脚映射与硬件不符 | 核对 `camera_config_t` 与第五节表；Arduino 选板 `AI Thinker ESP32-CAM` |
+| 8 | WiFi 信号弱、距离稍远就断连 | PCB 天线贴了金属外壳 / 电池，或天线区铺铜 | 天线方向留空，避开金属；必要时用带 IPEX 的版本接外置天线 |
+| 9 | 先连 WiFi 再初始化摄像头，init 失败 | WiFi 已吃掉几十 KB 内部 SRAM，摄像头 DMA 描述符分配失败 | 先初始化摄像头，再连 WiFi；顺序细节见 [摄像头专题](../../camera-esp32) 第六节 |
+| 10 | 接了外设后板子根本不启动，串口死寂 | 外设在 GPIO6～11（Flash 总线）或 GPIO16（PSRAM）上 | 立刻挪脚；CAM 板上这两类脚本来就不该外接 |
+| 11 | 开灯瞬间花屏 / 重启 | 闪光灯电流叠加峰值，且与 SD D1 复用打架 | 缩短开灯时间；SD 用 1-bit；检查电源余量 |
+| 12 | 插上电脑识别不到 COM 口 | CH340 / CP2102 驱动没装，或数据线是只充电的线 | 装对应驱动，换数据线；设备管理器看黄色感叹号 |
+
+### 三个值得单独展开的坑
+
+:::danger[坑 1：没有 PSRAM 时，摄像头不是「慢一点」，是起不来]
+现象：`esp_camera_init` 直接返回 `ESP_ERR_NO_MEM`，或者初始化成功但 `esp_camera_fb_get()` 一直返回 NULL；QVGA 以上分辨率完全跑不动。
+
+原因分三层：板子没焊 PSRAM；Arduino 工具菜单 PSRAM 没开；`fb_location` 配成了内部 DRAM。先跑第二节的检测片段确认硬件，再查软件配置。**不要一上来就怀疑摄像头排线**，内存问题的日志特征是分配失败，不是画面花屏。
+:::
+
+:::warning[坑 2：GPIO0 一身二任，下载模式和摄像头时钟打架]
+GPIO0 既是摄像头 XCLK 输出脚，又是决定启动模式的 strapping 脚。上电瞬间它被拉低就进 ROM 下载模式，拉高才从 Flash 启动。摄像头模组内部对 XCLK 有上下拉，个别批次上电时序下会误进下载模式，表现为程序明明烧进去了却一上电没反应。
+
+规避方法：下载时手动接 GND，跑完断开；运行期不要在 GPIO0 上挂外设；误进下载模式时按一次 RST 复位即可。
+:::
+
+:::warning[坑 3：`board_config.h` / 选板型号选错，引脚全错]
+网上大量示例是给 WROVER-KIT、ESP32-S3 或其他底板写的，引脚表和 CAM 板完全不同。照抄过来编译不报错，但 D0～D7、SCCB、PWDN 全对不上，表现为全黑、花屏或 init failed。
+
+接线前先回到第五节两张表核对每一个脚；Arduino 开发板必须选 `AI Thinker ESP32-CAM`；IDF 工程不要套其他板子的板级配置。跨型号移植的通用注意事项见 [跨型号移植指南](../../../reference/porting)。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。**做到哪条卡住，问题就在那条。**
+
+### A. 硬件与接线
+
+- [ ] **USB-TTL 转接板被电脑识别**
+  成功标志：设备管理器出现 CH340 或 CP210x 的 COM 口，无黄色感叹号
+- [ ] **接线交叉且共地**
+  成功标志：转接板 TXD 接 U0R，RXD 接 U0T，GND 相连
+- [ ] **GPIO0 下载时接 GND，运行时断开**
+  成功标志：跑完用户程序后串口不再出现 `waiting for download`
+- [ ] **摄像头排线方向正确、压扣锁紧**
+  成功标志：初始化日志能读到 sensor 标识，画面不是全绿全粉
+
+### B. 芯片身份与存储
+
+- [ ] **Flash 容量打印正确**
+  成功标志：代码里打印的 Flash 字节数与购买标称一致（默认 4 MB 量级）
+- [ ] **PSRAM 被识别**
+  成功标志：`ESP.getPsramSize()` 或 `esp_psram_get_size()` 返回非零；返回 0 就是无 PSRAM 或未使能
+- [ ] **代码能在 PSRAM 里拿到帧缓冲**
+  成功标志：`fb_location = CAMERA_FB_IN_PSRAM` 配置下 `fb_get` 不为 NULL
+
+### C. 摄像头
+
+- [ ] **初始化成功**
+  成功标志：串口打印 `camera init OK`，无 `ESP_ERR_NO_MEM`
+- [ ] **抓帧能读出分辨率**
+  成功标志：代码二打印出 `320x240` 或所选分辨率的宽高与帧长
+- [ ] **帧缓冲有借有还**
+  成功标志：连续抓几十帧不卡死、不重启；每帧 `fb_get` 都配 `fb_return`
+
+### D. SD 卡与闪光灯
+
+- [ ] **SD 卡挂载成功**
+  成功标志：`SD_MMC.begin` 返回真，能打印卡容量；1-bit 下使用 GPIO14 / 15 / 2
+- [ ] **闪光灯可控**
+  成功标志：GPIO4 输出高电平白灯亮，低电平灭；与 SD 4-bit 不同时启用
+- [ ] **存图文件可读**
+  成功标志：电脑读卡能打开 `/sdcap/` 下的 JPEG，文件大小非零
+
+### E. 无线
+
+- [ ] **WiFi 能连上**
+  成功标志：拿到 IP，串口打印 `WiFi OK, IP = ...`
+- [ ] **距离稍远画面仍稳定**
+  成功标志：天线区域无金属遮挡；推流不频繁断连
+
+### F. 排错能力
+
+- [ ] **知道裸板没有 USB、没有 BOOT 键**
+- [ ] **知道排针上哪些脚被 SD / 串口 / PSRAM 占用**
+- [ ] **知道供电不足时先换电源而不是改代码**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：接线、交叉、共地、驱动、数据线，先解决这个再往下走
+- 卡在 **B**：PSRAM 硬件或配置，第二节检测片段先跑
+- 卡在 **C**：引脚表核对、排线方向、分辨率与内存
+- 卡在 **D**：1-bit 模式、GPIO4 复用、卡格式
+- 卡在 **E**：WiFi 名密码、2.4 GHz、天线遮挡
+
+完整排查树见 [27 疑难排查](../../esp-basics/27-troubleshoot)。
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| **图像链路、推流方案、分辨率内存三角** | [ESP32 摄像头专题](../../camera-esp32) |
+| **SD 卡接线与文件系统** | [SD 卡与文件系统](../../sd-card) |
+| **供电裕量与电平** | [供电与电平](../../power-levels) |
+| **了解经典 ESP32 完整引脚禁区** | [ESP32（经典）](./esp32-classic) |
+| **想换脚更多的板子** | [ESP32-S3](./esp32-s3) |
+| **不知道买哪块板** | [02 型号怎么选](../../esp-basics/02-choose-board) |
+| **查引脚能不能用** | [引脚速查](../../../reference/pinout) |
+| **跨型号移植** | [跨型号移植指南](../../../reference/porting) |
+
+### 具体到本板的关键章节
+
+| 主题 | 页面 |
+| --- | --- |
+| 串口与下载 | [07 串口](../../esp-basics/07-serial) |
+| GPIO 输入输出 | [09 GPIO 输入](../../esp-basics/09-gpio-input) |
+| PWM / LEDC | [08 PWM](../../esp-basics/08-pwm) |
+| WiFi 连接 | [14 WiFi](../../esp-basics/14-wifi) |
+| HTTP 服务 | [19 WebServer](../../esp-basics/19-webserver) |
+| 内存模型 | [29 内存](../../esp-basics/29-memory) |
+| 低功耗休眠 | [31 低功耗](../../esp-basics/31-lowpower) |
+| 疑难排查 | [27 疑难排查](../../esp-basics/27-troubleshoot) |
+
+### 一句话总结
+
+**ESP32-CAM = 经典 ESP32 + OV2640 + microSD + 闪光灯 + PCB 天线的集成摄像模组，芯片不是新型号，脚位和禁区都按经典 ESP32 算。**
+
+买它之前记住三件事：裸板必须配 USB-TTL 并手动拉 GPIO0 进下载；摄像头和 SD 卡把脚占得所剩无几；先确认手上的板焊了 PSRAM。其余的，抓拍、推流、存图它都能干。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 管脚定义（CAM / SD 引脚对照）、产品技术规格、功耗电流、天线增益、尺寸与工作温度 | 安信可 ESP32-CAM 模组规格书（LCSC 镜像 C277946），「产品技术规格」表、「管脚定义」表、「最小系统图」 |
+| Flash / PSRAM 配置、模组供电电流与最小供电能力 | 乐鑫 ESP32-WROVER 数据手册 Rev 2.5，Table 1 订货信息、Table 2 模组规格 |
+| SDMMC Slot 1 引脚映射（CMD=15、CLK=14、D0=2、D1=4、D2=12、D3=13） | 乐鑫 ESP-IDF v6.0 编程指南「SDMMC 主机驱动 — ESP32」引脚映射表 |
+| AI-Thinker 板级摄像头引脚（PWDN=32、XCLK=0、SIOD=26、SIOC=27、D0～D7、VSYNC=25、HREF=23、PCLK=22） | espressif/esp32-camera GitHub 组件板级配置 |
+| OV2640 分辨率上限、JPEG 硬件输出、XCLK 频率范围 | OmniVision OV2640 数据手册，具体章节以手册为准 |
+| SD_MMC 1-bit / 4-bit 总线配置与引脚 API | Arduino-ESP32 文档 SD_MMC API 页 |
+| 分辨率帧率内存口径、推流方案、fb_get / fb_return 纪律 | 站内 [ESP32 摄像头专题](../../camera-esp32) |
+| 价格区间 | 站内口径 10～30 元，非官方报价，仅作量级参考 |

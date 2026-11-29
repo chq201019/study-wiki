@@ -1,0 +1,1126 @@
+---
+title: STM32F4（探索者 STM32F407ZGT6）
+description: 168 MHz Cortex-M4F 带硬件浮点与 DSP，192 KB SRAM 里 64 KB CCM 不能被 DMA 访问，VCAP1/VCAP2 必须各挂一颗 2.2 µF 电容否则起振不稳；3 个 12 位 ADC、2 路 12 位 DAC、有以太网与 FSMC，但没有 LCD-TFT 控制器也不能接 SDRAM
+sidebar_position: 2
+---
+
+# STM32F4（探索者 STM32F407ZGT6）
+
+**如果你现在只想知道该不该买：做电机、做信号采集、做带协议栈的项目，选 F4 不会错；如果只是学 GPIO、串口、定时器这些基础概念，F103 更便宜、资料更多，见 [F103 专页](./f103)。**
+
+STM32F4 是意法半导体（ST）在 2011 年前后推出的 **32 位通用单片机**，主线是 Cortex-M4F 内核 + 168 MHz 主频 + ART 加速器。相比 F103 的 Cortex-M3，F4 多了三样硬东西：**单精度硬件浮点单元（FPU）**、**一整套 DSP 指令**、**大得多的 RAM 和外设规模**。它是很多人从"点灯入门"走向"做一个完整产品"时跨的第一级台阶。
+
+**如果你已经在用：这一页要帮你省掉三天。** F4 有几个反直觉的地方，网上不少教程是从 F429/H7 抄过来的，套在 F407 上就会翻车：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| 192 KB SRAM 里有 **64 KB 是 CCM 内存**，DMA1/DMA2 **访问不到** | 把 ADC 的 DMA 缓冲数组放进 CCM，程序不崩但 DMA 再也搬不动数据 |
+| **VCAP1 / VCAP2** 两个脚必须各接一颗 **2.2 µF** 陶瓷电容到地 | 电容缺失或用错容量，芯片起振不稳、跑飞、反复复位，现象很像"程序坏了" |
+| F407 有 **FSMC**（静态存储器控制器），但**不能接 SDRAM**；也**没有 LTDC 液晶控制器** | 照着 F429 的原理图接 SDRAM 屏控制器，硬件上根本走不通 |
+| F407 是 **168 MHz**，F446 是 **180 MHz**，F401 只有 **84 MHz**，F411 是 **100 MHz** | 把 F401/F411 教程里的时钟配置抄到 F407，波特率、定时全偏 |
+| F407 有 **3 个 ADC、2 路 DAC**；F401/F411 只有 **1 个 ADC、没有 DAC** | 按 F407 的外设清单去买 F411 的板子，会发现模拟外设不够用 |
+| 定时器挂在两条总线上，**APB1 上的定时器有时钟倍频** | 用总线时钟直接算定时周期，时间差一倍，和 F103 是同一个坑 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+:::tip[本页数字的可信度说明]
+这一页的主频、内存分区、外设数量、引脚数量、ADC 速率、电容容量、电流数字，都是逐个核对 **ST 官方数据手册 DS8626 Rev 10**（STM32F405xx / STM32F407xx）、**参考手册 RM0090**，以及 **STM32CubeF4 v1.29.0** 固件包里的 HAL 头文件（stm32f4xx-hal-driver v1.8.5）得到的；F401 / F411 / F446 的对比数字分别核对 DS10086、DS9405、DS10689 对应产品页口径。
+
+数据手册的具体出处写在对应表格下面，例如"Table 3""Table 16""Table 20"。凡是没法核实到确定值的，本页明确写 **"以数据手册为准"** 并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
+:::
+
+## 一、它是什么
+
+### 一句话定位
+
+STM32F407 是 F4 家族里的**性能主线**：Cortex-M4F 内核最高 168 MHz，片上 Flash 最大 1 MB，SRAM 最大 192 KB，带 3 个 12 位 ADC、2 路 12 位 DAC、以太网 MAC、USB OTG（FS + HS）、FSMC 静态存储器控制器和 DCMI 摄像头接口。常见的代表型号是 **STM32F407ZGT6**（LQFP144 封装、1 MB Flash），正点原子探索者、野火霸天虎这类国产全功能板用的就是它。
+
+型号名要会读，这是用 STM32 的第一项基本功：
+
+```text
+STM32 F 407 Z G T 6
+ │    │  │   │ │ └─ 6 = 工业级温度范围 −40~85 °C（后缀 7 为 −40~105 °C）
+ │    │  │   │ └─── T = LQFP 封装
+ │    │  │   └───── G = Flash 1024 KB（容量代码：6=32K、8=64K、B=128K、C=256K、E=512K、G=1024K）
+ │    │  └───────── Z = 144 脚（R=64 脚、V=100 脚、Z=144 脚、I=176 脚）
+ │    └──────────── 407 = F4 家族性能主线（401/411 精简线，446 增强互联线）
+ └───────────────── ST 家 32 位 MCU
+```
+
+### 内核架构：Cortex-M4F @ 168 MHz
+
+"内核"指的是 CPU 那颗算数大脑。F407 里是 ARM 公司设计的 **Cortex-M4**，ST 买授权，加上自己的 Flash、SRAM 和外设，做成一颗芯片。
+
+| 概念 | 说明 |
+| --- | --- |
+| **ARM** | 英国公司，只设计 CPU 内核不生产芯片，靠卖授权赚钱 |
+| **Cortex-M4** | ARM 的一条 32 位内核产品线，比 M3 多了 FPU 和 DSP 指令集 |
+| **FPU** | Floating Point Unit，浮点运算单元；M4 带的是**单精度**（32 位 float）硬件浮点 |
+| **DSP 指令** | 乘加（MAC）、饱和运算、SIMD 这类信号处理专用指令，做滤波、控制算法更快 |
+| **ST** | 买 M4 授权 + 自研外设 → 卖成 STM32F407 |
+
+这里有个新手必踩的坑：**"都是 Cortex-M4"不代表代码能直接搬。** 内核部分是标准的（NVIC、SysTick、SCB 这些寄存器全 ARM 通用），但 GPIO、ADC、定时器这些外设是各家自己设计的，寄存器名字和位置完全不同。
+
+F407 内核最高跑 **168 MHz**，DS8626 标注的整数性能为 **210 DMIPS**（Dhrystone 2.1，1.25 DMIPS/MHz）。DMIPS 是一个粗略的算力对比单位，只用来跨家族比大小，不代表具体算法的速度。
+
+### ART 加速器是什么
+
+**ART Accelerator**（Adaptive Real-Time Accelerator，自适应实时加速器）是 ST 给 Flash 取指做的一层加速缓存 + 预取机制。数据手册的原话是"allowing 0-wait state execution from flash memory"，但这里要讲清楚真实含义：
+
+| 说法 | 真实情况 |
+| --- | --- |
+| "Flash 零等待" | 指 **CPU 侧被加速器掩盖住了等待周期**，取指吞吐接近零等待；不是 Flash 物理上不需要等待周期 |
+| Flash 物理等待周期 | 随主频增加而增加：0~30 MHz 为 0 等待，30~60 MHz 为 1 等待，60~90 MHz 为 2 等待，90~120 MHz 为 3 等待，168 MHz 时按参考手册配 5 个等待周期 |
+| 没开 ART 会怎样 | 代码从 Flash 跑时流水线被等待周期反复卡住，实际算力明显下降，功耗也更高 |
+
+一句话：**ART 让 168 MHz 从片内 Flash 跑起来不拖后腿；等待周期数由时钟配置里的 Flash latency 决定，CubeMX 会自动算。**
+
+### 家族里的第几代
+
+```text
+2007  STM32F1（Cortex-M3）   72 MHz，5V 容忍 IO，蓝板所在地
+2010  STM32F2（Cortex-M3）   120 MHz，首次上 ART 加速器
+2011  STM32F4（Cortex-M4F）  168 MHz，加 FPU 和 DSP 指令        ← 本页
+2014  STM32F7（Cortex-M7）   216 MHz，加 Cache
+2014  STM32L4（Cortex-M4F）  80 MHz，超低功耗
+2016  STM32H7（Cortex-M7）   480 MHz 起，也有双核版本
+2018  STM32G0 / G4           新一代主流，模拟外设更强
+```
+
+（年份是产品大类推出的先后，具体批次以 ST 官网为准，这里只用来建立"谁是谁的后代"的印象。）
+
+### 它到底解决了什么问题
+
+| 之前的痛点 | F407 的解法 | 你能感知到的差别 |
+| --- | --- | --- |
+| M3 内核算小数全靠软件模拟，一次乘除几十上百个周期 | **硬件单精度 FPU** | 浮点滤波、姿态解算这类小数算法快一个量级 |
+| 8/16 位机做信号处理缺乘加指令 | **DSP 指令集**（MAC、饱和、SIMD） | FFT、FIR 滤波、电机控制向量运算更顺手 |
+| RAM 太小，采样缓冲开不大 | **192 KB SRAM**（含 64 KB CCM） | 能放下成百上千个采样点做批处理 |
+| 想联网只能外挂以太网模块 | **10/100 以太网 MAC**（MII/RMII，带 IEEE 1588v2） | 接一片 PHY 芯片就能跑 TCP/IP |
+| 外扩 SRAM/ NOR Flash 没接口 | **FSMC** 静态存储器控制器 | 并行总线外扩存储器、并口屏 |
+| 同时挂屏、传感器、网口、摄像头，串口 SPI 不够分 | **最多 15 个通信接口**（3 I2C、4 USART + 2 UART、3 SPI、2 CAN、SDIO、DCMI） | 一块板子跑完整外设组合 |
+
+### 必须先讲清的三个概念
+
+**FPU**（浮点运算单元）前面讲过：F4 的 FPU 只加速 **32 位单精度 `float`**，不加速 64 位 `double`。工程里凡是能用 `float` 就别用 `double`；`double` 会退回软件模拟，和 M3 一样慢。
+
+**DMA**（Direct Memory Access，直接存储器访问）是不经过 CPU、由硬件在"外设"和"内存"之间搬数据的控制器。F4 有 **DMA1 + DMA2 共 16 个流（stream）**，每个流带 FIFO 和突发传输。ADC 采样、串口收数、SPI 收发都可以让 DMA 在后台搬，CPU 只在缓冲满了之后处理一次。
+
+**CCM**（Core Coupled Memory，内核耦合内存）是 F4 里单独划给内核的一块 64 KB RAM。它和内核的 D-bus 直连，但**不在 AHB 总线矩阵上**，DMA1/DMA2、以太网、USB 这些总线主设备都访问不到它。这个限制是 F4 最容易踩的内存坑，第二节和第十一节会展开。
+
+## 二、规格与资源
+
+### 核心规格
+
+下表以 **STM32F405xx / STM32F407xx** 为主线，数字来自 **DS8626 Rev 10** 的特性列表与 Table 3（Features and peripheral counts），取资源最全的 176 脚那一列；64/100/144 脚引出的 GPIO 和外设数量更少，见第五节的分封装表。
+
+| 项目 | 参数 | 备注 |
+| --- | --- | --- |
+| 内核 | **Cortex-M4F**，32 位 RISC | 带单精度 FPU、DSP 指令集、MPU |
+| 最高主频 | **168 MHz** | 210 DMIPS @168 MHz（Dhrystone 2.1） |
+| 片内 Flash | **最大 1 MB** | 另有 512 字节 OTP 区域 |
+| 片内 SRAM | **最大 192 KB**（112 KB SRAM1 + 16 KB SRAM2 + 64 KB CCM） | 另加 4 KB 备份 SRAM |
+| 备份域 | 20 × 32 位后备寄存器 + 可选 4 KB 备份 SRAM | VBAT 供电，主电源掉了也不丢 |
+| GPIO | 最多 **140 个**（176 脚封装） | 最多 138 个 5 V 容忍（FT）脚 |
+| ADC | **3 个 12 位 ADC** | 单 ADC 最高 **2.4 MSPS**；三重交错模式最高 **7.2 MSPS**；最多 24 个通道 |
+| DAC | **2 个 12 位 DAC** | 带输出缓冲，可直接驱动小负载 |
+| 高级定时器 | **2 个**（TIM1、TIM8），16 位 | 带死区、刹车输入，电机/电源用 |
+| 通用定时器 | **10 个**（TIM2、TIM5 为 32 位；TIM3、TIM4、TIM9、TIM10、TIM11、TIM12、TIM13、TIM14 为 16 位） | 每个最多 4 路输入/输出/PWM，带编码器接口 |
+| 基本定时器 | **2 个**（TIM6、TIM7），16 位 | 主要给 DAC/触发事件用 |
+| 看门狗 | 独立看门狗 IWDG + 窗口看门狗 WWDG | IWDG 由独立 RC 供时钟 |
+| SysTick | 1 个 24 位 | Cortex-M4 内核自带，做系统时基 |
+| DMA | **DMA1 + DMA2，共 16 个流** | 带 FIFO、突发支持 |
+| USART/UART | **4 个 USART + 2 个 UART** | 最高 10.5 Mbit/s，支持 LIN、IrDA、ISO 7816 |
+| SPI | **3 个**（最高 42 Mbit/s） | 其中 2 个可复用全双工 I2S |
+| I2C | **3 个** | 支持 SMBus/PMBus |
+| CAN | **2 个**（CAN 2.0B Active） | 需要外挂收发器，如 TJA1050 |
+| SDIO | **1 个** | 接 SD/MMC 卡 |
+| 摄像头接口 | **DCMI**（8/10/12/14 位并行） | 接并口摄像头模组 |
+| USB | **OTG FS**（片上 FS PHY）+ **OTG HS**（片上 FS PHY + 支持 ULPI 外挂高速 PHY） | 可做设备/主机/OTG |
+| 以太网 | **10/100 MAC**，专用 DMA | 支持 IEEE 1588v2，MII/RMII |
+| 外部存储控制器 | **FSMC**（SRAM、PSRAM、NOR、NAND、CompactFlash） | **不支持 SDRAM**，见第十一节坑表 |
+| 显示接口 | 8080/6800 并行接口 | **不是 LTDC 液晶控制器**，见第十一节坑表 |
+| 调试接口 | **SWD**（2 线）+ JTAG（5 线）+ ETM 追踪 | 实际都用 SWD 省引脚 |
+| 工作电压 | **1.8 ～ 3.6 V** | 0~70 °C 范围经外部监控可低至 1.7 V |
+| 工作温度 | −40 ～ +85 °C（后缀 6）/ −40 ～ +105 °C（后缀 7） | 以型号后缀为准 |
+| 封装 | LQFP64 / 100 / 144 / 176，另有 UFBGA176、WLCSP90 | 0.5 mm 脚距（BGA 除外） |
+
+:::warning[这张表最容易看错的一列：外设数量按引脚数分档]
+DS8626 的 Table 3 是一张按封装分档的表。同一个"STM32F407"名字下，LQFP64 只引出 51 个 GPIO，通信外设也被砍掉一部分；LQFP176 才是 140 个 GPIO、全量外设。**买板子、写代码前先确认封装，别拿 176 脚的教程往 64 脚上套。**
+:::
+
+### 192 KB SRAM 到底怎么分的
+
+**192 KB 不是"所有总线主设备都能用的统一内存"。** 分区和访问权限是 F4 内存模型里最重要的一张表：
+
+| 分区 | 容量 | 起始地址 | 谁能访问 | 典型用途 |
+| --- | --- | --- | --- | --- |
+| **SRAM1** | 112 KB | `0x2000 0000` | CPU + DMA1/DMA2 + 以太网 + USB 等所有 AHB 主设备 | 全局变量、堆、DMA 缓冲、采样数组 |
+| **SRAM2** | 16 KB | 紧接 SRAM1 之后 | 同上，所有 AHB 主设备 | 高速缓冲、紧接 SRAM1 连续分配 |
+| **CCM 数据 RAM** | 64 KB | `0x1000 0000` | **只能由 CPU 通过 D-bus 访问** | 放计算中间变量、栈、对延迟敏感的常数表 |
+| 备份 SRAM | 4 KB | 备份域地址段 | 只能由 CPU 访问 | 掉电不丢的小量数据，由 VBAT 供电 |
+
+:::danger[CCM 不能被 DMA 访问——这是 F4 DMA 踩坑的根源]
+RM0090 的 Memory and bus architecture 章节原话：CCM 不在总线矩阵上，**can be accessed only through the CPU**。这意味着：
+
+- 放进 CCM 的数组，**DMA1/DMA2 搬不动**；
+- 以太网、USB OTG HS 的 DMA 也**不能以 CCM 为源或目的**；
+- 现象往往是"程序照常跑、不报错，但 DMA 传输就是没有数据"，很难第一时间想到是内存放错了区。
+
+**规则一句话：DMA 缓冲、外设接收数组，一律放 SRAM1/SRAM2；CCM 留给 CPU 自己算东西用。**
+:::
+
+### Flash 分区（1 MB 型号）
+
+F4 的 Flash 按"扇区（sector）"组织，擦除只能按扇区整扇区擦。1 MB 型号的扇区布局（RM0090 的 Flash 章节）：
+
+| 扇区 | 容量 | 说明 |
+| --- | --- | --- |
+| 扇区 0 ～ 3 | 每个 16 KB | 开头四个小扇区 |
+| 扇区 4 | 64 KB | 中间一个中扇区 |
+| 扇区 5 ～ 11 | 每个 128 KB | 后面七个大扇区 |
+
+512 KB 型号只到扇区 7，具体扇区容量划分以你手上型号的数据手册为准。Flash 当 EEPROM 存参数时，要选一个剩余空间最多的扇区反复擦写，别把程序所在扇区擦掉。
+
+## 三、和兄弟型号怎么选
+
+### F4 家族内部：F401 / F411 / F407 / F446 对比
+
+F4 不是一颗芯片，是一串定位不同的型号。下表按各自主线数据手册口径整理：
+
+| 项目 | **F401** | **F411** | **F405/407**（本页主线） | **F446** |
+| --- | --- | --- | --- | --- |
+| 内核 | Cortex-M4F | Cortex-M4F | Cortex-M4F | Cortex-M4F |
+| 最高主频 | **84 MHz** | **100 MHz** | **168 MHz** | **180 MHz** |
+| Flash 上限 | 512 KB | 512 KB | 1 MB | 512 KB |
+| SRAM | 64 KB（xB）/ 96 KB（xD/xE） | 128 KB | 192 KB（含 64 KB CCM） | 128 KB（另加 4 KB 备份） |
+| ADC | 1 个 12 位 | 1 个 12 位 | 3 个 12 位，2.4 MSPS | 3 个 12 位，2.4 MSPS |
+| DAC | 无 | 无 | 2 个 12 位 | 2 个 12 位 |
+| USB | OTG FS | OTG FS | OTG FS + OTG HS | OTG FS + OTG HS |
+| 以太网 MAC | 无 | 无 | 有（10/100，MII/RMII） | 无 |
+| 外部存储器控制器 | 无 | 无 | FSMC（静态存储器） | FMC，**支持 SDRAM/LPSDR** |
+| 其他特色 | 精简、便宜 | 动态能效线、BAM 批采集 | 外设最全、资料最多 | 双 QSPI、SAI、SPDIF-Rx、20 个通信接口 |
+| 数据手册 | DS10086 | DS9405 | DS8626 | DS10689 |
+
+:::warning[F446 有 SDRAM 控制器，不代表 F407 也有]
+F446 的 FMC 支持 SDRAM/LPSDR SDRAM；**F407 的 FSMC 只支持 SRAM、PSRAM、NOR、NAND 这类静态存储器**。想外贴 SDRAM，要选 F446 或更高的 F429/F439，不能在 F407 上硬接。
+:::
+
+### 和站内其他 STM32 家族怎么比
+
+| 家族 | 内核 | 主频 | 定位 | 什么时候选它而不是 F4 |
+| --- | --- | --- | --- | --- |
+| [F103](./f103) | Cortex-M3 | 72 MHz | 入门经典、最便宜 | 只学基础外设、预算紧、不需要浮点和大 RAM |
+| **F4（本页）** | Cortex-M4F | 168 MHz | 性能与生态的平衡点 | 要浮点/DSP、要 DMA 大数据量、要以太网或外扩存储 |
+| [G4](./g4) | Cortex-M4F | 170 MHz | 模拟外设强（高精度 ADC/DAC、高分辨率定时器） | 电机控制、开关电源、需要精密模拟前端 |
+| [L4](./l4) | Cortex-M4F | 80 MHz | 超低功耗 | 电池供电、待机电流敏感的设备 |
+| [H7](./h7) | Cortex-M7 | 480 MHz 起 | 性能最强、RAM 大 | 图形界面、复杂算法、多路高速采集 |
+
+### 决策建议
+
+| 你的情况 | 建议 |
+| --- | --- |
+| 第一次玩 STM32，目标是搞懂 GPIO/串口/定时器/ADC/I2C/SPI/DMA/中断 | 先从 [F103](./f103) 蓝板入门，概念通用，成本最低 |
+| 已经会基础外设，要做电机驱动、信号采集、协议栈项目 | **选 F407**：算力、RAM、外设、中文教程都够用 |
+| 只需要一颗带浮点的便宜片，不需要以太网和大外设 | F411（NUCLEO-F411RE 是官方板，省心） |
+| 做电源、电机，重点是高精度模拟和定时器 | 看 [G4](./g4) |
+| 电池设备，睡觉也要省电 | 看 [L4](./l4) |
+| 要跑图形界面、跑复杂算法 | 看 [H7](./h7) |
+
+## 四、典型开发板与购买
+
+### 市面上常见的几种板
+
+| 板卡 | 主控 | 封装/Flash | 大致配置 | 参考价（非官方报价，仅作量级参考） |
+| --- | --- | --- | --- | --- |
+| **正点原子探索者** | STM32F407ZGT6 | LQFP144 / 1 MB Flash | 板载 TFT 屏接口、SRAM/PSRAM 外扩位、多种外设接口，配套中文教程全 | 全功能板 **300～400 元** 量级 |
+| **野火霸天虎 V2** | STM32F407ZGT6 | LQFP144 / 1 MB Flash | 同档全功能板，配套视频与教程 | **200～350 元** 量级 |
+| **NUCLEO-F401RE** | STM32F401RET6 | LQFP64 / 512 KB Flash | ST 官方板，板载 ST-Link、USB 转串口、Arduino 排针 | **100～150 元** 量级 |
+| **NUCLEO-F411RE** | STM32F411RET6 | LQFP64 / 512 KB Flash | 同上，F411 主线官方板 | **100～150 元** 量级 |
+| **F407 核心板 / 最小系统板** | F407VET6 / ZGT6 等 | LQFP100/144 | 只引出排针，外围最少，适合自己搭电路 | **30～70 元** 量级 |
+
+价格随渠道、批次波动很大，以上是站内口径的量级参考，不是 ST 官方报价。选型口径与 [STM32 基础课 · 型号怎么选](../../stm-basics/03-choose-board) 保持一致。
+
+### 买之前必须确认的五件事
+
+| # | 要确认的点 | 为什么重要 |
+| --- | --- | --- |
+| 1 | 主控到底是 **F407 还是 F401/F411** | 主频、RAM、ADC/DAC 数量差别很大，教程不能互套 |
+| 2 | 封装是 **64 / 100 / 144 / 176 脚** 哪一种 | 决定引出多少 GPIO、哪些外设可用 |
+| 3 | 板上有没有 **ST-Link 或兼容调试器** | 没有的话要另买，见下方清单 |
+| 4 | 板载晶振是 **8 MHz** 还是别的 | 时钟配置要和实际晶振一致，填错波特率全偏 |
+| 5 | 板载 LED、按键接在哪个 GPIO | 点灯程序先按板子原理图写，别照抄别人的引脚号 |
+
+### 配套采购清单（站内口径）
+
+| 东西 | 建议 | 参考价 |
+| --- | --- | --- |
+| 开发板 | 探索者/霸天虎全功能板，或 F407 核心板 | 见上表 |
+| 调试器 | ST-Link V2（棒状兼容版），带 SWD 排线 | **15～25 元** |
+| USB-TTL 模块 | CH340 或 CP2102，板载没有转串口芯片时用 | **5～10 元** |
+| 面包板 + 杜邦线 | 公对公、公对母各一组 | **15 元** 量级 |
+| 可选：电位器 10 k | ADC 采样练习用 | **3 元** 量级 |
+
+:::tip[官方 Nucleo 省掉什么]
+NUCLEO 板板载了 ST-Link 和 USB 转串口，插一根 USB 线就能下载、能 `printf`，还带 Arduino 兼容排针；代价是比核心板贵一截。**不想折腾假货和接线，预算允许就上官方 Nucleo。**
+:::
+
+## 五、引脚与电源
+
+### 先记住封装与 GPIO 数量
+
+DS8626 Table 3 的分封装 GPIO 数：
+
+| 封装 | GPIO 数量 | 常见型号后缀 |
+| --- | --- | --- |
+| LQFP64 | **51** | R |
+| LQFP100 | **82** | V |
+| LQFP144 | **114** | Z（探索者/霸天虎用这个） |
+| LQFP176 | **140** | I |
+
+### 电源引脚
+
+| 引脚 | 作用 | 接线要点 |
+| --- | --- | --- |
+| **VDD / VSS** | 内核与 IO 主电源对 | 每对都要就近去耦；手册口径为 15 × 100 nF + 1 × 4.7 µF（以 Figure 21 电源方案为准） |
+| **VDDA / VSSA** | 模拟电源对，给 ADC/DAC 供电 | 建议与 VDD 同源；上电期间 VDD 与 VDDA 最大允许差 300 mV |
+| **VREF+** | ADC/DAC 参考电压输入 | 100/144/176 脚封装引出；未引出时内部接 VDDA |
+| **VBAT** | 备份域电源（RTC、后备寄存器、备份 SRAM） | 不接后备电池时接 VDD |
+| **VCAP_1 / VCAP_2** | 内部稳压输出端 | **各接一颗 2.2 µF 陶瓷电容到 VSS**，ESR 低于 2 Ω，见下方专表 |
+
+### VCAP1/VCAP2：F4 特有的坑
+
+F4 内部有一个稳压电路，把 VDD 降到内核需要的电压。VCAP_1、VCAP_2 就是这个稳压器的输出端，**必须外挂稳定电容**：
+
+| 项目 | 参数 | 出处 |
+| --- | --- | --- |
+| 外接电容容量 | **每颗 2.2 µF** 陶瓷电容 | DS8626 Table 16（VCAP_1/VCAP_2 operating conditions） |
+| 电容 ESR | **低于 2 Ω** | 同上 |
+| 接法 | 两颗分别从 VCAP_1、VCAP_2 接到 VSS | DS8626 Figure 21 电源方案 |
+| 稳压器旁路模式 | 若用外部稳压供 V12，两颗 2.2 µF 换成两颗 100 nF 去耦电容 | DS8626 Table 16 脚注 1 |
+
+:::danger[VCAP 电容没接好的典型现象]
+VCAP 电容缺失、容量不对或虚焊时，稳压器输出不稳，表现为：芯片偶尔起振、跑一会儿复位、时钟异常、调试时好时坏。这类问题外观上完全看不出来，容易被误判成"程序写坏了"。**画最小系统板时，VCAP 电容和 VDD 去耦电容一样，是必须件，不是可选件。**
+:::
+
+### 绝对不能碰的脚
+
+| 引脚/区域 | 为什么不能碰 | 正确做法 |
+| --- | --- | --- |
+| **BOOT0** | 决定启动模式：拉高从系统存储器 bootloader 启动，正常运行应接低（或按板子设计） | 当普通 IO 用之前先搞清启动配置；救砖时才临时拉高 |
+| **PA13（SWDIO）/ PA14（SWCLK）** | SWD 调试口，被配成普通 GPIO 后调试器再也连不上 | CubeMX 的 SYS → Debug 设为 Serial Wire，永远不要给这两个脚写 `HAL_GPIO_Init` |
+| **PA15 / PB3 / PB4** | 上电默认是 JTAG 功能（JTDI / JTDO / NJTRST） | 当普通 IO 用要先关闭 JTAG、保留 SWD（参考 RM0090 的 GPIO 复用章节） |
+| **VCAP_1 / VCAP_2** | 内部稳压输出，不能接电源、不能随意引线 | 只接指定的 2.2 µF 电容到地 |
+| **VBAT** | 备份域，电平不能乱接 | 不用备份电池就接 VDD，别接 5 V |
+| 调试复位线 **NRST** | 复位脚，外接电路不能把它一直按住 | 上拉或按板子设计；调试连不上时再接 ST-Link 的 RST |
+
+### 关于"5 V 容忍"（FT 脚）
+
+DS8626 标注最多 **138 个 5 V 容忍 I/O**（176 脚封装口径）。FT（Five volts Tolerant）脚可以承受 5 V 高电平输入，非 FT 脚不行。判断某个脚是不是 FT，以 **DS8626 Table 7（pin and ball definitions）** 里该脚的 I/O 结构列为准，别凭印象接。
+
+:::warning[5 V 容忍不等于可以直接接 5 V 电源]
+FT 只是**输入电平**容忍 5 V；引脚输出高电平仍然是 VDD 量级（3.3 V），也不能用 IO 脚直接驱动大电流负载。5 V 模块接过来前，先确认对应脚是 FT。
+:::
+
+### ADC 可用脚与内部通道
+
+F407 的 3 个 ADC 共享外部通道 **ADC123_IN0 ～ IN15**（在 PA0～PA7、PB0、PB1、PC0～PC5 等脚上，具体映射以 DS8626 Table 7 为准）。内部通道只在 **ADC1** 上：
+
+| 内部通道 | 接在哪个 ADC | 用途 |
+| --- | --- | --- |
+| 温度传感器 | ADC1 内部通道 | 测芯片结温，系数以数据手册为准 |
+| VREFINT | ADC1 内部通道 | 内部基准电压，用来反推 VDDA 实际值 |
+
+### 常用外设的默认引脚（NUCLEO / 常见核心板口径）
+
+| 外设 | 默认引脚 | 备注 |
+| --- | --- | --- |
+| USART2（printf 常用） | PA2 = TX，PA3 = RX | NUCLEO 板载串口走这一组 |
+| SWD 调试 | PA13 = SWDIO，PA14 = SWCLK | 外加 GND、3.3V，可选 NRST |
+| ADC1 通道 1 | PA1 = ADC1_IN1 | 代码三用这一路 |
+| I2C1 | PB6 = SCL，PB7 = SDA | 接 OLED、传感器常见 |
+| SPI1 | PA5 = SCK，PA6 = MISO，PA7 = MOSI | 接屏、Flash 常见 |
+
+具体到某块板子，板载 LED、按键、串口脚位以该板原理图为准。
+
+## 六、最小系统与首次上电
+
+### 最小系统需要什么
+
+| 必需件 | 说明 |
+| --- | --- |
+| 主电源 | 1.8～3.6 V（常用 3.3 V），VDD/VSS 全部电源对接好去耦电容 |
+| VCAP 电容 | VCAP_1、VCAP_2 各一颗 2.2 µF 陶瓷电容到地 |
+| 复位电路 | NRST 上拉，按板子设计；内部已有 POR/PDR/BOR |
+| 时钟源 | 外部 HSE 晶振（常见 8 MHz），或用内部 16 MHz HSI；RTC 另配 32.768 kHz 晶振 |
+| 启动配置 | BOOT0 接低，从片内 Flash 启动 |
+| 调试口 | 引出 PA13/PA14，方便 SWD 下载调试 |
+
+### 上电后的成功标志（按顺序看）
+
+| 顺序 | 检查项 | 成功标志 |
+| --- | --- | --- |
+| 1 | 电源电压 | 3.3 V 脚对地电压在允许范围，不短路 |
+| 2 | 复位释放 | NRST 为高电平，没有被一直按住 |
+| 3 | 调试器识别 | ST-Link 连得上，能读到芯片 ID |
+| 4 | 时钟起振 | 代码里打印的 SYSCLK 等于配置值（168 MHz） |
+| 5 | 第一个程序 | LED 按预期闪烁，或串口打出日志 |
+
+### 不写代码怎么确认"芯片活着"
+
+先用 **STM32CubeProgrammer** 或 ST-Link 工具连 SWD：能读出芯片 ID、能读到 Flash 内容，说明内核、电源、调试口基本正常。如果工具提示 no target，按第十一节的调试连接排查表走：先查 GND、3.3V、SWDIO/SWCLK 接线，再降 SWD 速度、缩短排线、接上 NRST。
+
+### 进系统存储器 bootloader 的救命通道
+
+当程序把调试口占了、SWD 连不上时，可以拉高 BOOT0 后复位，让芯片从系统存储器里的 bootloader 启动，走串口 ISP 重新烧录。bootloader 占用的串口、引脚和时序以 RM0090 的 bootloader 章节与对应 AN 为准。
+
+## 七、开发环境搭建
+
+### 三块拼图
+
+| 工具 | 作用 | 版本口径 |
+| --- | --- | --- |
+| **STM32CubeMX** | 图形化配置引脚、时钟、外设，自动生成初始化代码 | 6.x（随 CubeIDE 内置） |
+| **STM32CubeIDE** | 基于 Eclipse 的 IDE，把 CubeMX + 编译 + 调试合成一个程序 | 1.15 及以上 |
+| **STM32CubeProgrammer** | 独立烧录工具，读芯片信息、改选项字节、升级 ST-Link 固件 | 2.x |
+
+新手直接装 STM32CubeIDE 就够了，它内置了 CubeMX 和烧录功能。单独装 CubeProgrammer 的理由：它是确认芯片活着最快的工具，ST-Link 固件升级也只能在里面做。
+
+### 代码与库的版本口径（本页代码以此为准）
+
+| 项 | 值 |
+| --- | --- |
+| 固件包 | **STM32CubeF4 v1.29.0** |
+| HAL 驱动 | **stm32f4xx-hal-driver v1.8.5** |
+| CMSIS（F4 器件层） | V2.6.11；CMSIS Core V5.9.0 |
+| 编译器 | GNU Arm Embedded Toolchain（随 CubeIDE 安装） |
+| C 标准 | C11 |
+| 本页代码核对方式 | 逐个核对 HAL 头文件里用到的宏和函数原型，见文末资料来源表 |
+
+:::warning[版本差异会直接影响你的代码]
+HAL 库不是"一次写完全网通用"的。同一个 HAL_ADC_Init，F1 和 F4 的结构体字段就不同；F4 的 ADC 也不需要像 F1 那样调 `HAL_ADCEx_Calibration_Start` 做校准。**看到教程里的函数调用跟你手上的头文件对不上，先查它写的是哪颗芯片、哪个 HAL 版本，别硬改。**
+:::
+
+### 从零建第一个工程的完整流程
+
+```text
+1. File → New → STM32 Project
+2. 在 MCU/MPU Selector 里搜 STM32F407，选中对应型号（如 STM32F407ZGTx），Next
+3. Project Name 填 blink，Language 选 C，Finish（问要不要初始化外设，选 Yes）
+4. System Core → RCC：HSE 设为 Crystal/Ceramic Resonator
+5. System Core → SYS：Debug 设为 Serial Wire   ← 这一步千万别漏
+6. Clock Configuration：HCLK 填 168，回车，让它自动算 PLL
+7. Project → Generate Code（Ctrl+Shift+G）
+8. Project → Build All（Ctrl+B）
+9. Run → Debug（F11），或 Run → Run（Ctrl+F11）
+```
+
+:::danger[第 5 步漏掉的后果比你想的严重]
+SYS → Debug 默认可能是 No Debug。这样生成的工程会把 PA13/PA14 当普通 GPIO 初始化：第一次烧录能成功（此时程序还没跑），**烧完之后 ST-Link 就再也连不上**——程序一启动就把调试口变成普通输出。救法：Connect under Reset、拉高 BOOT0 进 ISP、接 RST 线。**新建工程第一件事，永远是把 Debug 设成 Serial Wire。**
+:::
+
+### 时钟树必须自己算一遍
+
+F407 常见配置：外部 8 MHz HSE → PLL（M=8、N=336、P=2）→ 168 MHz SYSCLK；AHB 不分频，HCLK=168 MHz；APB1 四分频（PCLK1=42 MHz，APB1 上限）；APB2 二分频（PCLK2=84 MHz）。
+
+:::warning[APB 预分频不等于 1 时，定时器时钟会倍频]
+和 F103 同一个坑：APBx 预分频系数不是 1 时，挂在该总线上的定时器时钟 = 总线时钟 ×2。算 PWM 频率、定时周期时，先按 RM0090 的时钟树确认定时器实际时钟，别直接拿 PCLK 算。
+:::
+
+### 三种烧录方式对比
+
+| 方式 | 接线 | 适用场景 |
+| --- | --- | --- |
+| SWD（ST-Link） | 3.3V、GND、SWDIO、SWCLK（可选 NRST） | 日常下载 + 调试，最常用 |
+| 串口 ISP | BOOT0 拉高，TX/RX 交叉，GND 共地 | SWD 被占后的救砖通道 |
+| USB DFU / OTG | 走 USB 口 | 特定项目，新手阶段用不上 |
+
+## 八、完整可跑代码
+
+三段代码，全部完整可直接编译，不用补任何省略号。
+
+**统一的工程前提**（三段代码都一样）：
+
+| 项 | 值 |
+| --- | --- |
+| SDK | **STM32CubeF4 v1.29.0**，HAL 驱动 **v1.8.5** |
+| 建工程方式 | STM32CubeIDE → New STM32 Project → 选 `STM32F407ZGTx`（F401/F411 工程改对应型号即可） |
+| CubeMX 里必须先做的两件事 | RCC → HSE = Crystal/Ceramic Resonator；SYS → Debug = Serial Wire |
+| 文件放法 | 把下面内容整体替换进 `Core/Src/main.c`，然后 Build All |
+
+:::tip[代码是自包含的]
+下面三段都把 GPIO、时钟、外设初始化直接写进了 main.c，不依赖 `stm32f4xx_hal_msp.c` 里的 `HAL_xxx_MspInit`，复制粘贴就能跑。实际工程里也可以改成"CubeMX 配好、代码只写 USER CODE 段"的做法，效果一样。
+:::
+
+### 代码一：GPIO 点灯 + 主频自检
+
+**这个程序回答两个问题**：芯片是不是真跑到 168 MHz？板载灯能不能翻转？示例用 PA5 输出（NUCLEO 用户灯位置）；你的板子 LED 接在别的脚，改 `LED_GPIO_Port` 和 `LED_Pin` 即可。
+
+```c
+/*
+ * STM32F407 GPIO 点灯 + 主频自检
+ * 适用：STM32CubeF4 v1.29.0 / HAL v1.8.5
+ * 现象：PA5 板载 LED 每 500 ms 翻转一次；串口 115200-8-N-1 打印时钟频率
+ */
+
+#include "stm32f4xx_hal.h"
+#include <stdio.h>
+
+UART_HandleTypeDef huart2;
+
+void SystemClock_Config(void);
+static void GPIO_LED_Init(void);
+static void USART2_Init(void);
+static void Error_Handler(void);
+
+/* printf 重定向到 USART2（CubeIDE newlib 用 __io_putchar） */
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart2, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    GPIO_LED_Init();
+    USART2_Init();
+
+    printf("\r\n===== STM32F407 self test =====\r\n");
+    printf("SYSCLK : %lu Hz\r\n", (unsigned long)HAL_RCC_GetSysClockFreq());
+    printf("HCLK   : %lu Hz\r\n", (unsigned long)HAL_RCC_GetHCLKFreq());
+    printf("PCLK1  : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK1Freq());
+    printf("PCLK2  : %lu Hz\r\n", (unsigned long)HAL_RCC_GetPCLK2Freq());
+
+    uint32_t last = 0;
+    while (1) {
+        if (HAL_GetTick() - last >= 500U) {
+            last = HAL_GetTick();
+            HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+            printf("tick=%lu ms, LED toggled\r\n", (unsigned long)last);
+        }
+    }
+}
+
+/* 8 MHz HSE -> PLL(M=8,N=336,P=2) -> 168 MHz */
+void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+
+    __HAL_RCC_PWR_CLK_ENABLE();
+    __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+
+    osc.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+    osc.HSEState       = RCC_HSE_ON;
+    osc.PLL.PLLState   = RCC_PLL_ON;
+    osc.PLL.PLLSource  = RCC_PLLSOURCE_HSE;
+    osc.PLL.PLLM       = 8;
+    osc.PLL.PLLN       = 336;
+    osc.PLL.PLLP       = RCC_PLLP_DIV2;
+    osc.PLL.PLLQ       = 7;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) {
+        Error_Handler();
+    }
+
+    clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                       | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+    clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+    clk.APB1CLKDivider = RCC_HCLK_DIV4;
+    clk.APB2CLKDivider = RCC_HCLK_DIV2;
+    if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_5) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+static void GPIO_LED_Init(void)
+{
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    GPIO_InitTypeDef gpio = {0};
+    gpio.Pin   = GPIO_PIN_5;
+    gpio.Mode  = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull  = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOA, &gpio);
+}
+
+static void USART2_Init(void)
+{
+    __HAL_RCC_USART2_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitTypeDef gpio = {0};
+    /* PA2 = USART2_TX, PA3 = USART2_RX */
+    gpio.Pin   = GPIO_PIN_2 | GPIO_PIN_3;
+    gpio.Mode  = GPIO_MODE_AF_PP;
+    gpio.Pull  = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    gpio.Alternate = GPIO_AF7_USART2;
+    HAL_GPIO_Init(GPIOA, &gpio);
+
+    huart2.Instance          = USART2;
+    huart2.Init.BaudRate     = 115200;
+    huart2.Init.WordLength    = UART_WORDLENGTH_8B;
+    huart2.Init.StopBits      = UART_STOPBITS_1;
+    huart2.Init.Parity        = UART_PARITY_NONE;
+    huart2.Init.Mode          = UART_MODE_TX_RX;
+    huart2.Init.HwFlowCtl    = UART_HWCONTROL_NONE;
+    huart2.Init.OverSampling  = UART_OVERSAMPLING_16;
+    if (HAL_UART_Init(&huart2) != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+static void Error_Handler(void)
+{
+    while (1) {
+        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+        HAL_Delay(100U);
+    }
+}
+```
+
+**预期输出**（串口 115200-8-N-1）：
+
+```text
+===== STM32F407 self test =====
+SYSCLK : 168000000 Hz
+HCLK   : 168000000 Hz
+PCLK1  : 42000000 Hz
+PCLK2  : 84000000 Hz
+tick=500 ms, LED toggled
+tick=1000 ms, LED toggled
+```
+
+如果 SYSCLK 打印成 8000000，说明 HSE 没起振、HAL 退回了内部 HSI，先查晶振和 RCC 配置。
+
+### 代码二：UART printf 完整重定向
+
+**这个程序把 `printf` 接到 USART2**，主循环周期性打印毫秒计数和一个浮点示例。F4 的硬件 FPU 会加速 `float` 运算；注意 `double` 仍走软件模拟。
+
+```c
+/*
+ * STM32F407 USART2 printf 重定向
+ * 适用：STM32CubeF4 v1.29.0 / HAL v1.8.5
+ * 接线：USB-TTL 的 RX 接 PA2(USART2_TX)，TX 接 PA3(USART2_RX)，GND 共地
+ */
+
+#include "stm32f4xx_hal.h"
+#include <stdio.h>
+
+UART_HandleTypeDef huart2;
+
+void SystemClock_Config(void);
+static void USART2_Init(void);
+static void Error_Handler(void);
+
+/* newlib 入口：CubeIDE 下重写 __io_putchar 即可 */
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart2, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    USART2_Init();
+
+    printf("\r\n===== printf retarget on USART2 =====\r\n");
+
+    float factor = 1.5f;
+    uint32_t count = 0;
+
+    while (1) {
+        count++;
+        float value = factor * (float)count;
+        printf("count=%lu, factor*count=%.2f, uptime=%lu ms\r\n",
+               (unsigned long)count, value, (unsigned long)HAL_GetTick());
+        HAL_Delay(1000U);
+    }
+}
+
+void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+
+    __HAL_RCC_PWR_CLK_ENABLE();
+    __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+
+    osc.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+    osc.HSEState       = RCC_HSE_ON;
+    osc.PLL.PLLState   = RCC_PLL_ON;
+    osc.PLL.PLLSource  = RCC_PLLSOURCE_HSE;
+    osc.PLL.PLLM       = 8;
+    osc.PLL.PLLN       = 336;
+    osc.PLL.PLLP       = RCC_PLLP_DIV2;
+    osc.PLL.PLLQ       = 7;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) { Error_Handler(); }
+
+    clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                       | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+    clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+    clk.APB1CLKDivider = RCC_HCLK_DIV4;
+    clk.APB2CLKDivider = RCC_HCLK_DIV2;
+    if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_5) != HAL_OK) { Error_Handler(); }
+}
+
+static void USART2_Init(void)
+{
+    __HAL_RCC_USART2_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitTypeDef gpio = {0};
+    gpio.Pin       = GPIO_PIN_2 | GPIO_PIN_3;
+    gpio.Mode      = GPIO_MODE_AF_PP;
+    gpio.Pull      = GPIO_NOPULL;
+    gpio.Speed     = GPIO_SPEED_FREQ_LOW;
+    gpio.Alternate = GPIO_AF7_USART2;
+    HAL_GPIO_Init(GPIOA, &gpio);
+
+    huart2.Instance         = USART2;
+    huart2.Init.BaudRate   = 115200;
+    huart2.Init.WordLength = UART_WORDLENGTH_8B;
+    huart2.Init.StopBits    = UART_STOPBITS_1;
+    huart2.Init.Parity      = UART_PARITY_NONE;
+    huart2.Init.Mode        = UART_MODE_TX_RX;
+    huart2.Init.HwFlowCtl   = UART_HWCONTROL_NONE;
+    huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+    if (HAL_UART_Init(&huart2) != HAL_OK) { Error_Handler(); }
+}
+
+static void Error_Handler(void)
+{
+    while (1) { HAL_Delay(100U); }
+}
+```
+
+**预期输出**：
+
+```text
+===== printf retarget on USART2 =====
+count=1, factor*count=1.50, uptime=1000 ms
+count=2, factor*count=3.00, uptime=2000 ms
+count=3, factor*count=4.50, uptime=3000 ms
+```
+
+:::tip[printf 带浮点的 Flash 代价]
+`%f` 会链接进浮点格式化代码，Flash 占用明显增加。F4 有最大 1 MB Flash，一般够用；要是 Flash 紧张，先乘 1000 变整数、用 `%lu` 输出毫伏这类定点做法。
+:::
+
+### 代码三：ADC1 + DMA 循环采集 + 浮点平均
+
+**这个例子体现 F4 相对 F103 的两处增量**：16 流 DMA 后台搬 ADC 数据；FPU 做浮点平均。ADC1 通道 1 接 PA1，DMA2 Stream0 通道 0 搬数据（DMA 请求映射以 RM0090 的 DMA 章节表为准）。缓冲数组放在 **SRAM**，不要放进 CCM。
+
+```c
+/*
+ * STM32F407 ADC1 + DMA 循环采集 + 浮点平均
+ * 适用：STM32CubeF4 v1.29.0 / HAL v1.8.5
+ * 接线：PA1 = ADC1_IN1，接电位器动臂或 0~3.3 V 模拟电压；VDDA 接 3.3 V
+ */
+
+#include "stm32f4xx_hal.h"
+#include <stdio.h>
+
+#define ADC_BUF_LEN   16U
+
+ADC_HandleTypeDef hadc1;
+DMA_HandleTypeDef hdma_adc1;
+UART_HandleTypeDef huart2;
+
+uint16_t adc_buf[ADC_BUF_LEN];
+
+void SystemClock_Config(void);
+static void ADC1_DMA_Init(void);
+static void USART2_Init(void);
+static void Error_Handler(void);
+int __io_putchar(int ch);
+
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    USART2_Init();
+    ADC1_DMA_Init();
+
+    /* 启动 ADC + DMA：循环模式，数据自动搬进 adc_buf */
+    if (HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_buf, ADC_BUF_LEN) != HAL_OK) {
+        Error_Handler();
+    }
+
+    printf("\r\n===== ADC1 DMA sampling =====\r\n");
+
+    uint32_t last = 0;
+    while (1) {
+        if (HAL_GetTick() - last >= 1000U) {
+            last = HAL_GetTick();
+
+            float sum = 0.0f;
+            for (uint32_t i = 0; i < ADC_BUF_LEN; i++) {
+                sum += (float)adc_buf[i];
+            }
+            float avg = sum / (float)ADC_BUF_LEN;
+
+            /* 12 位满量程 4095，参考 3.3 V，换算成毫伏（整数输出） */
+            uint32_t mv = (uint32_t)(avg * 3300.0f / 4095.0f);
+            printf("avg=%.1f, Vdda=3300 mV -> Vin=%lu mV\r\n", avg, (unsigned long)mv);
+        }
+    }
+}
+
+static void ADC1_DMA_Init(void)
+{
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_ADC1_CLK_ENABLE();
+    __HAL_RCC_DMA2_CLK_ENABLE();
+
+    /* PA1 模拟输入 */
+    GPIO_InitTypeDef gpio = {0};
+    gpio.Pin  = GPIO_PIN_1;
+    gpio.Mode = GPIO_MODE_ANALOG;
+    gpio.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &gpio);
+
+    /* DMA2 Stream0 通道 0 -> ADC1 */
+    hdma_adc1.Instance                 = DMA2_Stream0;
+    hdma_adc1.Init.Channel             = DMA_CHANNEL_0;
+    hdma_adc1.Init.Direction           = DMA_PERIPH_TO_MEMORY;
+    hdma_adc1.Init.PeriphInc           = DMA_PINC_DISABLE;
+    hdma_adc1.Init.MemInc              = DMA_MINC_ENABLE;
+    hdma_adc1.Init.Mode                = DMA_CIRCULAR;
+    hdma_adc1.Init.Priority             = DMA_PRIORITY_HIGH;
+    hdma_adc1.Init.FIFOMode            = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_adc1) != HAL_OK) { Error_Handler(); }
+
+    __HAL_LINKDMA(&hadc1, DMA_Handle, hdma_adc1);
+
+    hadc1.Instance                   = ADC1;
+    hadc1.Init.ClockPrescaler        = ADC_CLOCK_SYNC_PCLK_DIV4;
+    hadc1.Init.Resolution            = ADC_RESOLUTION_12B;
+    hadc1.Init.ScanConvMode          = DISABLE;
+    hadc1.Init.ContinuousConvMode     = ENABLE;
+    hadc1.Init.DiscontinuousConvMode = DISABLE;
+    hadc1.Init.ExternalTrigConvEdge   = ADC_EXTERNALTRIGCONVEDGE_NONE;
+    hadc1.Init.ExternalTrigConv      = ADC_SOFTWARE_START;
+    hadc1.Init.DataAlign             = ADC_DATAALIGN_RIGHT;
+    hadc1.Init.NbrOfConversion        = 1;
+    hadc1.Init.DMAContinuousRequests  = ENABLE;
+    if (HAL_ADC_Init(&hadc1) != HAL_OK) { Error_Handler(); }
+
+    ADC_ChannelConfTypeDef sConfig = {0};
+    sConfig.Channel      = ADC_CHANNEL_1;
+    sConfig.Rank         = 1;
+    sConfig.SamplingTime = ADC_SAMPLETIME_15CYCLES;
+    if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK) { Error_Handler(); }
+}
+
+void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef osc = {0};
+    RCC_ClkInitTypeDef clk = {0};
+
+    __HAL_RCC_PWR_CLK_ENABLE();
+    __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+
+    osc.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+    osc.HSEState       = RCC_HSE_ON;
+    osc.PLL.PLLState   = RCC_PLL_ON;
+    osc.PLL.PLLSource  = RCC_PLLSOURCE_HSE;
+    osc.PLL.PLLM       = 8;
+    osc.PLL.PLLN       = 336;
+    osc.PLL.PLLP       = RCC_PLLP_DIV2;
+    osc.PLL.PLLQ       = 7;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) { Error_Handler(); }
+
+    clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                       | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+    clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+    clk.APB1CLKDivider = RCC_HCLK_DIV4;
+    clk.APB2CLKDivider = RCC_HCLK_DIV2;
+    if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_5) != HAL_OK) { Error_Handler(); }
+}
+
+int __io_putchar(int ch)
+{
+    uint8_t c = (uint8_t)ch;
+    HAL_UART_Transmit(&huart2, &c, 1, HAL_MAX_DELAY);
+    return ch;
+}
+
+static void USART2_Init(void)
+{
+    __HAL_RCC_USART2_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitTypeDef gpio = {0};
+    gpio.Pin       = GPIO_PIN_2 | GPIO_PIN_3;
+    gpio.Mode      = GPIO_MODE_AF_PP;
+    gpio.Pull      = GPIO_NOPULL;
+    gpio.Speed     = GPIO_SPEED_FREQ_LOW;
+    gpio.Alternate = GPIO_AF7_USART2;
+    HAL_GPIO_Init(GPIOA, &gpio);
+
+    huart2.Instance         = USART2;
+    huart2.Init.BaudRate   = 115200;
+    huart2.Init.WordLength = UART_WORDLENGTH_8B;
+    huart2.Init.StopBits    = UART_STOPBITS_1;
+    huart2.Init.Parity      = UART_PARITY_NONE;
+    huart2.Init.Mode        = UART_MODE_TX_RX;
+    huart2.Init.HwFlowCtl   = UART_HWCONTROL_NONE;
+    huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+    if (HAL_UART_Init(&huart2) != HAL_OK) { Error_Handler(); }
+}
+
+static void Error_Handler(void)
+{
+    while (1) { HAL_Delay(100U); }
+}
+```
+
+> 注意：DMA 缓冲 `adc_buf` 必须在 SRAM 段（默认 `.bss` 即可），不要链接到 CCM 区，否则 DMA 搬不动数据。
+
+**预期输出**（PA1 接约 1.65 V 中点电压时）：
+
+```text
+===== ADC1 DMA sampling =====
+avg=2047.8, Vdda=3300 mV -> Vin=1650 mV
+avg=2048.1, Vdda=3300 mV -> Vin=1651 mV
+```
+
+读数随输入电压线性变化；若一直是 0 或 4095 不动，按第十一节 ADC 排查表走。
+
+## 九、外设能力与常用模块搭配
+
+### 它的强项（同价位里别人不如它）
+
+| 强项 | 说明 |
+| --- | --- |
+| 浮点 + DSP | M4F 硬件 FPU 和 DSP 指令，做滤波、姿态解算、电机向量控制比 M3 快 |
+| DMA 规模 | 16 个流的 DMA 控制器，ADC、串口、SPI、以太网可以后台并行搬数据 |
+| 通信齐全 | 多串口、SPI、I2C、CAN、SDIO、DCMI、USB、以太网，接口组合够搭一个完整设备 |
+| 外扩能力 | FSMC 并口总线可外扩 SRAM/PSRAM/NOR/NAND，接并口屏和存储 |
+| 生态成熟 | 中文教程、开源工程、开发板配套资料在 STM32 家族里属于最多的一档 |
+
+### 它的短板（必须有心理准备）
+
+| 短板 | 说明 |
+| --- | --- |
+| 没有 SDRAM 控制器 | FSMC 只支持静态存储器；要贴 SDRAM 得选 F446 / F429 / F439 |
+| 没有 LTDC 液晶控制器 | 只有 8080/6800 并口模拟，刷大尺寸彩屏要靠 CPU 推帧，刷新率受限 |
+| CCM DMA 用不了 | 64 KB CCM 只能 CPU 访问，DMA 缓冲不能放进去 |
+| 模拟精度不如 G4 | 论 ADC/DAC 的精度和定时器分辨率，做电源/电机不如 [G4](./g4) |
+| 低功耗不如 L4 | 电池待机场景，[L4](./l4) 的功耗表现更好 |
+
+### DMA 流与请求映射（设计阶段就要看）
+
+F4 的 DMA 分 DMA1、DMA2 两组，每组 8 个流；哪个外设请求接哪个流、哪个通道，是 **RM0090 DMA 章节里的固定映射表**，不是随意配的。写 DMA 工程前先查那张表，确认外设对应的流和通道号，再在 CubeMX 里勾选。
+
+### 常用模块搭配表
+
+| 模块 | 接在哪 | 用到的外设 | 备注 |
+| --- | --- | --- | --- |
+| OLED（SSD1306，128×64） | I2C1：PB6/PB7 | I2C | 最常见的小屏 |
+| 并口 TFT 屏 | FSMC 总线 | FSMC | F407 走并口推帧，无 LTDC |
+| 电位器 / 模拟传感器 | PA0～PA7 等 ADC 脚 | ADC1/2/3 | 采样时间按信号源阻抗调整 |
+| 舵机 / 电机 PWM | 定时器 CH 脚 | TIM1/TIM8（高级）或通用定时器 | 电机闭环用高级定时器的死区/刹车 |
+| CAN 收发器（TJA1050） | CAN_RX/CAN_TX | CAN1/CAN2 | 必须外挂收发器 |
+| 以太网 PHY（如 LAN8720） | RMII：REF_CLK、TXD0/1、RXD0/1、CRS_DV 等 | 以太网 MAC | 配 RMII 或 MII，时钟由 PHY 提供 |
+| SD 卡 | SDIO 引脚 | SDIO | 配 FAT 文件系统 |
+| 并口摄像头（DCMI） | D[7:0] + PCLK + VSYNC + HREF | DCMI | 并行总线采集图像 |
+
+## 十、电气特性与功耗
+
+### 电压域与逻辑电平
+
+| 项目 | 参数 | 出处/备注 |
+| --- | --- | --- |
+| 主供电 VDD | **1.8 ～ 3.6 V** | DS8626 特性列表；0～70 °C 经外部监控可低至 1.7 V |
+| IO 高电平 | 跟 VDD 同量级（常用 3.3 V 系统） | FT 脚输入可容忍 5 V |
+| VDDA 与 VDD 差值 | 上电期间最大 300 mV | 建议同源供电 |
+| VBAT | 1.65 ～ 3.6 V | 给备份域供电 |
+| 工作温度 | −40 ～ +85 °C（后缀 6）/ −40 ～ +105 °C（后缀 7） | 以型号后缀为准 |
+
+### 电流消耗（数据手册口径）
+
+DS8626 Table 20 给出 Run 模式、代码从 Flash 运行、ART 开启、外设关闭条件下的典型/最大电流：
+
+| 运行条件 | 典型电流 | 备注 |
+| --- | --- | --- |
+| Run @168 MHz，Flash 运行，ART 开启 | **87 mA（典型）** | Table 20；最大值随电压、温度、负载变化，以手册表内数值为准 |
+| Run @160 MHz 以下各档 | 按 Table 20 分档 | 频率越低电流越小 |
+| Sleep / Stop / Standby | 以 DS8626 电流特性表为准 | Stop 保留 SRAM 与寄存器内容，Standby 掉电最深 |
+
+:::warning[电流数字的前提条件]
+上面 87 mA 是"外设全关、代码跑 Flash、ART 开"的口径。实际板子把以太网、USB、ADC、屏幕都挂起来后，电流会明显高于这个数；估算供电时按最坏情况留余量。各 Stop/Standby 具体微安级数值，**以 DS8626 第 6.3.6 节 Supply current characteristics 为准**，本页不替手册估数。
+:::
+
+### 热设计
+
+| 封装 | 结到环境热阻 ΘJA（量级） | 备注 |
+| --- | --- | --- |
+| LQFP64 | 约 46 °C/W | DS8626 热阻表 |
+| LQFP100 | 约 43 °C/W | 同上 |
+| LQFP144 | 约 40 °C/W | 同上 |
+| LQFP176 | 约 38 °C/W | 同上 |
+
+满载跑 168 MHz、外设全开时，芯片温升不小；全功能板一般把芯片铺在大面积铜面上散热。长期高负载使用时，用温度计或内部温度传感器看下结温，别把芯片捂在封闭外壳里。
+
+## 十一、常见坑
+
+这张表里的每一条都是"真机上会遇到、而且会浪费你半天"的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 程序不崩，但 ADC/DMA 收不到数据 | DMA 缓冲数组被放进了 **CCM**，DMA 访问不到 | 把缓冲数组挪到 SRAM1/SRAM2 段，CCM 只放 CPU 计算用变量 |
+| 2 | 芯片起振不稳、跑一会儿复位、时好时坏 | **VCAP_1/VCAP_2** 没接 2.2 µF 电容，或电容虚焊/容量错 | 两颗各接 2.2 µF 陶瓷电容到 VSS，ESR 低于 2 Ω，靠近芯片摆放 |
+| 3 | 照 F429/H7 原理图接 SDRAM，硬件走不通 | **F407 的 FSMC 不支持 SDRAM** | SDRAM 项目换 F446/F429/F439；F407 只接静态存储器 |
+| 4 | 想驱动大彩屏，找 LTDC 配置项找不到 | F407 **没有 LTDC 液晶控制器**，只有 8080/6800 并口 | 并口屏靠 CPU 推帧；要硬件加速显示选 F429/F439 |
+| 5 | 烧完第一次能跑，再连 ST-Link 提示 no target | SYS Debug 设成 No Debug，PA13/PA14 被当普通 IO 初始化 | Connect under Reset / 拉高 BOOT0 进 ISP / 接 NRST；以后新建工程先设 Serial Wire |
+| 6 | 串口全是乱码 | HSE 频率填错（把 8 MHz 填成别的），波特率整体偏移 | CubeMX 的 RCC 里按板子实际晶振填 8 MHz；先确认 SYSCLK=168 MHz |
+| 7 | 串口一个字符都收不到 | TX/RX 没交叉；或 USART 时钟没使能；或波特率跟着错主频错 | 交叉接线；检查 `__HAL_RCC_USART2_CLK_ENABLE()`；先确认系统时钟 |
+| 8 | ADC 读数一直 0 或 4095 不动 | 引脚悬空；或配成了普通输入而不是模拟输入 | 接确定电压；`gpio.Mode = GPIO_MODE_ANALOG` |
+| 9 | ADC 读数乱跳几十个 LSB | ADC 时钟过快、采样时间太短、VDDA 脏 | 按手册配 ADC 预分频；加长采样时间；VDDA 加去耦电容 |
+| 10 | 定时器算出来的时间差一倍 | APBx 预分频不是 1，定时器时钟被 ×2，却按总线时钟算 | 按 RM0090 时钟树确认定时器实际时钟再算周期 |
+| 11 | 把 F401/F411 的工程配置搬到 F407，主频不对 | 三者 PLL 倍频目标不同（84/100/168 MHz） | 按目标型号重新配时钟树，别照抄他型号的 PLL 参数 |
+| 12 | 程序跑几分钟莫名 HardFault | RAM 溢出，栈踩坏变量；或数组越界踩到 CCM 边界 | 看 `.map` 文件 RAM 用量；减小大数组；确认缓冲在 SRAM 段 |
+| 13 | 接上舵机/电机后板子反复复位 | 负载从 3V3 取电，板载 LDO 扛不住启动电流 | 大功率负载独立供电，只共地 |
+| 14 | 5 V 模块接上后那个脚失灵 | 接到了非 FT 脚 | 换到 FT 脚，或加分压/电平转换；FT 标记以 DS8626 Table 7 为准 |
+| 15 | 调 JTAG 功能脚（PA15/PB3/PB4）没输出 | 上电默认是 JTAG 复用功能 | 先关闭 JTAG 保留 SWD，再把这些脚配成 GPIO |
+| 16 | 以太网 PHY 起不来 | RMII/MII 模式选错，或 PHY 地址、时钟接线不对 | 按 PHY 手册核对 RMII 接线与参考时钟，查 ETH 配置 |
+
+### 三个值得单独展开的坑
+
+:::danger[坑 1：CCM 放 DMA 缓冲，不报错但就是没数据]
+这是 F4 最隐蔽的内存坑。CCM 64 KB 地址在 `0x1000 0000`，不在 AHB 总线矩阵上，DMA1/DMA2、以太网、USB 的 DMA 都连不上去。
+
+| 场景 | 结果 |
+| --- | --- |
+| ADC DMA 缓冲在 SRAM1/SRAM2 | 正常搬数，循环采集 |
+| 同样的数组挪进 CCM | 程序不崩、不进 HardFault，但 DMA 目标地址写不进去，缓冲一直是旧值 |
+
+**排查方法**：确认 DMA 缓冲变量的链接地址在 `0x2000 0000` 起的 SRAM 段；`0x1000 0000` 段只放栈、中间计算变量。
+:::
+
+:::warning[坑 2：VCAP 电容是必须件，不是滤波选配]
+F4 内部稳压器靠 VCAP 上的电容稳定环路。电容缺失或容量偏离 Table 16 的 2.2 µF（ESR 低于 2 Ω），稳压器输出抖动，内核供电不干净，表现就是"时好时坏、难以复现"。
+
+画最小系统板时，VCAP_1、VCAP_2 到地各一颗指定电容，位置尽量贴芯片；改版前对照 DS8626 Figure 21 电源方案核对所有电源脚和去耦。
+:::
+
+:::tip[坑 3：F407 没有 LTDC，也没有 SDRAM 控制器]
+新手常把"高端 STM32 都有屏控制器和 SDRAM"当成默认前提。实际上：
+
+| 能力 | F407 | F446 | F429/F439 |
+| --- | --- | --- | --- |
+| 静态存储器（SRAM/PSRAM/NOR/NAND） | 有 FSMC | 有 FMC | 有 FMC |
+| SDRAM/LPSDR | **无** | 有 | 有 |
+| LTDC 液晶控制器 | **无** | 无 | 有 |
+
+要做带 SDRAM 的大彩屏项目，选型阶段就按这张表挑芯片，别买到 F407 再补硬件。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。**做到哪条卡住，问题就在那条。**
+
+### A. 硬件与连接
+
+- [ ] 3.3 V 电源对地电压正常，不短路
+- [ ] VCAP_1、VCAP_2 各接了 2.2 µF 电容到地
+- [ ] GND 与调试器、USB-TTL 共地
+- [ ] SWD 四根线（3.3V、GND、SWDIO、SWCLK）接对，必要时接 NRST
+
+### B. 时钟与身份
+
+- [ ] CubeProgrammer 能连上芯片并读到 ID
+- [ ] 代码打印的 SYSCLK 等于目标主频（F407 为 168 MHz）
+- [ ] HSE 频率与板上晶振一致（常见 8 MHz）
+
+### C. GPIO 与 LED
+
+- [ ] 板载 LED 按预期闪烁
+- [ ] 引脚模式配成推挽输出，引脚号与板子原理图一致
+
+### D. 串口与 printf
+
+- [ ] USB-TTL 交叉接线（TX 接 RX、RX 接 TX）
+- [ ] 115200-8-N-1 能打印出可读字符，不是乱码
+- [ ] `printf` 重定向函数已接在对应 UART 句柄上
+
+### E. 外设
+
+- [ ] ADC 输入接确定电压，读数随电压线性变化
+- [ ] DMA 缓冲在 SRAM 段，不在 CCM
+- [ ] 用到的外设时钟已使能（`__HAL_RCC_xxx_CLK_ENABLE`）
+
+### F. 排错能力
+
+- [ ] 知道 SWD 连不上时的三条救法（Under Reset / BOOT0 ISP / NRST）
+- [ ] 会看 `.map` 文件确认 RAM/Flash 用量
+- [ ] 分得清 F407 / F401 / F411 / F446 的主频和外设差异
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| 不知道 STM32 是什么 | [01 STM32 是什么](../../stm-basics/01-what-is-stm32) |
+| 要选另一块板 | [03 型号怎么选](../../stm-basics/03-choose-board) |
+| 搭开发环境、装工具链 | [05 工具链](../../stm-basics/05-toolchain) |
+| 要点亮第一个灯 | [08 点灯](../../stm-basics/08-blink) |
+| 要用串口 printf | [09 串口与 printf](../../stm-basics/09-uart) |
+| 搞懂时钟树 | [10 时钟](../../stm-basics/10-clock) |
+| 读传感器模拟量 | [13 ADC 采集](../../stm-basics/13-adc) |
+| 搞懂 DMA 搬运 | [17 DMA](../../stm-basics/17-dma) |
+| 看定时器与 PWM | [12 定时器与 PWM](../../stm-basics/12-timer-pwm) |
+| 和 ESP32 对比 | [02 与 ESP32 的区别](../../stm-basics/02-vs-esp32) |
+| 对比 F103 | [F103 专页](./f103) |
+| 对比 G4 / L4 / H7 | [G4](./g4) · [L4](./l4) · [H7](./h7) |
+| 与 ESP32-S3 对照 | [ESP32-S3 专页](../esp/esp32-s3) |
+| 定时器深度用法 | [定时器驱动](../../driver-timing) |
+| 跨芯片移植口径 | [移植速查](../../../reference/porting) |
+| 回到 STM 分类 / 图鉴总览 | [本分类](./) · [图鉴总览](../) |
+
+### 一句话总结
+
+**STM32F407 = 168 MHz Cortex-M4F + 最大 1 MB Flash + 192 KB SRAM（含 64 KB CCM）+ 3 个 12 位 ADC + 2 路 12 位 DAC + 以太网 + FSMC。**
+
+买它不会错，但记住五个数字和三条边界：
+
+1. 主频 **168 MHz**（F401 为 84、F411 为 100、F446 为 180，别混）
+2. SRAM **192 KB**，其中 **64 KB CCM 只能 CPU 访问，DMA 用不了**
+3. VCAP_1/VCAP_2 各一颗 **2.2 µF** 电容，缺失会起振不稳
+4. **没有 SDRAM 控制器、没有 LTDC 液晶控制器**
+5. ADC 最多 **3 个 12 位**，单路 2.4 MSPS，三重交错 7.2 MSPS
+
+其余的，它都能干——只要你接受它在低功耗和模拟精度上不如 L4、G4。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 内核、168 MHz 主频、210 DMIPS、Flash 最大 1 MB、SRAM 192 KB（112+16+64 CCM）、4 KB 备份 SRAM、GPIO 最多 140、3 ADC 2.4 MSPS / 7.2 MSPS 三重交错、2 DAC、定时器 2 高级 + 10 通用 + 2 基本、DMA 16 流、通信接口数量、USB OTG FS/HS、以太网 10/100 MII/RMII、FSMC、DCMI、工作电压 1.8～3.6 V、封装列表 | **ST 数据手册 DS8626 Rev 10**（STM32F405xx / STM32F407xx），特性列表与 Table 3 "Features and peripheral counts" |
+| 分封装 GPIO 数：LQFP64=51、LQFP100=82、LQFP144=114、LQFP176=140；FT（5 V 容忍）标记；引脚复用功能；VREF+ 引出条件 | **DS8626 Rev 10**，Table 7 "STM32F40xxx pin and ball definitions" 及脚注 |
+| VCAP_1/VCAP_2 外接电容 2.2 µF、ESR 低于 2 Ω；旁路模式换 100 nF；稳压器 V12 条件 | **DS8626 Rev 10**，Table 16 "VCAP_1/VCAP_2 operating conditions" 与 Figure 21 电源方案 |
+| Run 模式 @168 MHz 典型 87 mA（ART 开启、代码从 Flash 运行、外设关闭）；各主频分档电流；Sleep/Stop/Standby 条件 | **DS8626 Rev 10**，Table 20 "Typical and maximum current consumption in Run mode"，第 6.3.6 节 Supply current characteristics |
+| Flash 等待周期分档（0～30 MHz 0 等待、30～60 MHz 1 等待、60～90 MHz 2 等待、90～120 MHz 3 等待）；Flash 扇区布局；PLL 与时钟树；APB 预分频下定时器时钟 ×2 | **ST 参考手册 RM0090**（STM32F405/415、F407/417、F427/437、F429/439），Embedded Flash interface、RCC、DMA 章节 |
+| SRAM1 112 KB @`0x2000 0000`、SRAM2 16 KB、CCM 64 KB @`0x1000 0000` 仅 CPU 通过 D-bus 访问、不在总线矩阵、DMA 不可达 | **RM0090**，Memory and bus architecture / Embedded SRAM 章节 |
+| DMA2 Stream0 通道 0 对应 ADC1；DMA 请求与流/通道固定映射 | **RM0090**，DMA controller 请求映射表 |
+| F401：84 MHz、SRAM 64/96 KB、1 ADC、无 DAC、OTG FS；F411：100 MHz、128 KB SRAM、512 KB Flash、1 ADC、OTG FS；F446：180 MHz、128 KB SRAM、3 ADC、2 DAC、FMC 支持 SDRAM、双 QSPI | **DS10086**（F401）、**DS9405**（F411）、**DS10689**（F446）对应产品页与数据手册，对比表数字以各手册最新版为准 |
+| HAL 函数原型、结构体字段、宏名（`HAL_GPIO_TogglePin`、`HAL_ADC_Start_DMA`、`__HAL_LINKDMA`、`ADC_CLOCK_SYNC_PCLK_DIV4`、`ADC_SAMPLETIME_15CYCLES`、`FLASH_LATENCY_5`、`PWR_REGULATOR_VOLTAGE_SCALE1`、`GPIO_AF7_USART2` 等） | **ST 官方 stm32f4xx-hal-driver v1.8.5**（STM32CubeF4 v1.29.0）Inc/ 头文件逐个核对；CMSIS F4 V2.6.11 |
+| Flash 扇区容量、ADC 精度（INL/DNL/失调）、I/O 交流特性、ESD 等级、通信接口时序、Stop/Standby 微安级电流 | **DS8626 Rev 10** 对应电气特性 Table 与章节，本页未逐项给数，**以数据手册为准** |
+| 价格区间（全功能板 300～400 元量级、核心板 30～70 元、NUCLEO 100～150 元、ST-Link 15～25 元） | 站内口径，非官方报价，仅作量级参考 |
+| 型号定位与选型口径 | 站内 [STM32 基础课 · 型号怎么选](../../stm-basics/03-choose-board)、[图鉴总览](../) |

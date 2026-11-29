@@ -41,8 +41,13 @@ const sidebars: SidebarsConfig = {
           collapsed: true,
           link: {type: 'doc', id: 'hardware/boards/esp/index'},
           items: [
+            'hardware/boards/esp/esp32-classic',
             'hardware/boards/esp/esp32-s3',
-            // 待补：esp32-classic / esp32-c3 / esp32-c6 / esp32-s2 / esp32-cam
+            'hardware/boards/esp/esp32-c3',
+            'hardware/boards/esp/esp32-c6',
+            'hardware/boards/esp/esp32-s2',
+            'hardware/boards/esp/esp32-cam',
+            // ESP 系列已齐：classic(1) / s3(2) / c3(3) / c6(4) / s2(5) / cam(6)
           ],
         },
         {
@@ -52,7 +57,11 @@ const sidebars: SidebarsConfig = {
           link: {type: 'doc', id: 'hardware/boards/stm/index'},
           items: [
             'hardware/boards/stm/f103',
-            // 待补：f4 / g4 / l4 / h7
+            'hardware/boards/stm/f4',
+            'hardware/boards/stm/g4',
+            'hardware/boards/stm/l4',
+            'hardware/boards/stm/h7',
+            // STM 系列已齐：f103(1) / f4(2) / g4(3) / l4(4) / h7(5)
           ],
         },
         {
@@ -61,7 +70,13 @@ const sidebars: SidebarsConfig = {
           collapsed: true,
           link: {type: 'doc', id: 'hardware/boards/mcu/index'},
           items: [
-            // 待补：stc8051 / atmega328p / rp2040 / domestic / nrf52 / msp430
+            'hardware/boards/mcu/stc8051',
+            'hardware/boards/mcu/atmega328p',
+            'hardware/boards/mcu/rp2040',
+            'hardware/boards/mcu/domestic',
+            'hardware/boards/mcu/nrf52',
+            'hardware/boards/mcu/msp430',
+            // 其他 MCU 已齐：stc8051(1) / atmega328p(2) / rp2040(3) / domestic(4) / nrf52(5) / msp430(6)
           ],
         },
         {
@@ -70,7 +85,10 @@ const sidebars: SidebarsConfig = {
           collapsed: true,
           link: {type: 'doc', id: 'hardware/boards/linux/index'},
           items: [
-            // 待补：raspberry-pi / rk3568 / allwinner
+            'hardware/boards/linux/raspberry-pi',
+            'hardware/boards/linux/rk3568',
+            'hardware/boards/linux/allwinner',
+            // Linux 开发板已齐：raspberry-pi(1) / rk3568(2) / allwinner(3)
           ],
         },
       ],

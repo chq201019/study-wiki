@@ -1,0 +1,947 @@
+---
+title: ESP32-C6（ESP32-C6-DevKitC-1）
+description: 单核 160 MHz RISC-V 加一颗 20 MHz 低功耗核、512 KB 片上 SRAM、WiFi 6 加 802.15.4 支持 Thread 与 Zigbee；没有 PSRAM、没有 DAC、GPIO24 到 30 被 Flash 占用、ESP-IDF 要 v5.1 以上才认这个芯片
+sidebar_position: 4
+---
+
+# ESP32-C6
+
+**如果你现在只想知道该不该买：普通创客项目先别买，继续用 [ESP32-S3](./esp32-s3) 或 [ESP32-C3](./esp32-c3)。** ESP32-C6 是乐鑫第一颗带 **WiFi 6** 和 **802.15.4**（Thread / Zigbee / Matter）的 RISC-V 芯片，定位是智能家居网关节点和低功耗 Mesh 设备。它的外设规模、内存扩展能力都不如 S3，中文教程也少一截。**只有当你明确要做 Thread / Zigbee / Matter 设备，或者要用 WiFi 6 的 OFDMA、TWT 低功耗特性时，C6 才值得入手。**
+
+**如果你已经在用：这一页要帮你省掉三天。** 这个型号有五个反直觉的地方，网上的老教程基本不会告诉你：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| C6 是「一颗 HP 核 + 一颗 LP 核」，两颗核的内存**不共享**，LP 核摸不到 HP 的 512 KB SRAM | 把双核当 S3 那样共享变量，程序直接跑飞 |
+| **没有 PSRAM**，片外只能挂 Flash，最大 16 MB | 照 S3 的经验申请大缓冲，`malloc` 直接失败 |
+| 多了 802.15.4、LP UART、LP I2C，但 GPIO 编号、USB 脚、串口脚和 C3 **对不上** | 把 C3 代码抄过来，引脚全错 |
+| WiFi 6 是 1T1R、20 MHz 带宽，单设备峰值 150 Mbps，**不会比 WiFi 4 快一倍** | 以为换 C6 网速就翻倍，实际感知不到 |
+| 跑 Thread 必须网络里另有一台**边界路由器（Border Router）**，单片 C6 自己上不了外网 | 做完节点发现手机 App 连不上，不知道缺什么 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+## 一、它是什么
+
+### 一句话定位
+
+ESP32-C6 是乐鑫（Espressif）在 2022 年之后推出的 **WiFi 6 + BLE + 802.15.4 三模 SoC**。SoC 是 System on Chip（片上系统）的缩写——把 CPU、内存、无线射频、各种外设做在同一块硅片上。它属于乐鑫 **C 系列低成本 RISC-V 产品线**，但和同系列的 C3 相比，最大的不同是把 802.15.4 无线基带和 MAC 也集成了进来。
+
+### 内核架构：一颗 HP 核 + 一颗 LP 核
+
+C6 里有两颗 RISC-V 处理器，分工和 S3 那种「双核跑同一个 FreeRTOS」完全不同：
+
+| 核 | 全称 | 主频 | 流水线 | 干什么 |
+| --- | --- | --- | --- | --- |
+| **HP 核**（高性能核） | High-Performance RISC-V | 最高 **160 MHz** | 四级流水线 | 跑 FreeRTOS、WiFi / BLE / 802.15.4 协议栈、你的应用逻辑 |
+| **LP 核**（低功耗核） | Low-Power RISC-V | 最高 **20 MHz** | 两级流水线 | 深睡眠下保持运行，轮询 LP 外设、定时唤醒 HP 核 |
+
+这是 C6 区别于 C3、S3 的**独特结构**：C3 和 S3 只有一颗（或两颗同档）应用核，没有独立的低功耗小核。LP 核的存在是为了让设备在主核睡死的时候，仍然能用极低功耗盯着传感器、守着 LP UART / LP I2C。
+
+:::warning[两颗核的内存不共享，这是头号大坑]
+HP 核的 512 KB HP SRAM 和 LP 核的 16 KB LP SRAM 是**两套地址空间**。数据手册图 4-1（Address Mapping Structure）里标成深色的区域，LP CPU 不可访问；反过来，HP 核可以访问 LP SRAM，但 LP 核不能直接读写 HP SRAM 里的变量。
+
+两颗核之间传数据，要靠 LP SRAM 里约定好的缓冲区、寄存器或者 IDF 提供的核间通信机制，**不能像 S3 双核那样直接共享一个全局数组**。
+:::
+
+CoreMark 跑分（数据手册 Features 节）：496.66 CoreMark，3.10 CoreMark/MHz @160 MHz。这个数字只用来横向比较同架构芯片，不代表实际项目速度。
+
+### 命名怎么读
+
+命名里的 **S / C / H / P** 是产品线：S 是高性能 Xtensa，C 是低成本 RISC-V，H 是只做 802.15.4 和 BLE 的无 WiFi 型号，P 是高性能多媒体。**后面跟的数字是「第几代改进」，不是性能等级**——C6 编号比 C3 大，但它主打无线协议，GPIO 和内存扩展反而不如 S3。
+
+### 它到底解决了什么问题
+
+| 上一代的痛点 | C6 的解法 | 你能感知到的差别 |
+| --- | --- | --- |
+| 智能家居里 WiFi 设备多了互相抢信道 | **WiFi 6 OFDMA**，上下行多用户分时共享信道 | 路由器下面挂十几个节点时，卡顿和冲突更少 |
+| 电池设备靠频繁唤醒连 WiFi，耗电快 | **TWT**（目标唤醒时间），和路由器约定唤醒间隔 | 间隔内休眠，平均功耗下降（需路由器支持 TWT） |
+| 想做 Thread / Zigbee 节点，C3 没有 15.4 基带 | **片上 802.15.4**，Thread 1.3、Zigbee 3.0 直接跑 | 不用外挂 15.4 芯片，一颗芯片三模共存 |
+| 深睡眠下还想偶尔读个传感器 | **LP 核 + LP SRAM**，主核睡死时小核继续干活 | 平均电流压到 µA 量级 |
+
+### 一个必须先讲清的概念：C6 为什么没有 PSRAM
+
+**PSRAM**（Pseudo Static RAM，伪静态随机存储器）是通过 SPI 总线外挂的大容量内存，地址映射进 CPU 空间，用起来像 SRAM 但慢一点。S3 的 N16R8 模组外面挂了 8 MB PSRAM，所以能跑摄像头和音频缓冲。
+
+**C6 的片外存储器只支持 Flash，不支持 PSRAM。** 数据手册 4.1.2.2 节「External Memory」只列了 off-package flash（最大 16 MB），没有外挂 PSRAM 的条目；本机 ESP-IDF v5.5.6 的 C6 soc 头文件里也没有 PSRAM 相关能力位。所以 C6 的可用内存就是片上 512 KB HP SRAM 加 16 KB LP SRAM，**做大缓冲、图像、音频这类项目不要选 C6**。
+
+:::tip[本页数字的可信度说明]
+表格里的外设数量、GPIO 掩码、ADC 通道映射、LEDC 位宽、UART / I2C / SPI 数量，逐个核对了本机 ESP-IDF v5.5.6 源码 `components/soc/esp32c6/include/soc/soc_caps.h`（以及 `gpio_num.h`、`adc_channel.h`、`spi_pins.h`、`rtc_io_channel.h` 等配套头文件）。你打开同样的文件搜 `SOC_LEDC_TIMER_BIT_WIDTH`、`SOC_GPIO_PIN_COUNT` 就能自己复核。
+
+主频、内存容量、无线协议版本、引脚功能、Strapping 配置、电流与电压数值，核对的是乐鑫《ESP32-C6 Series Datasheet》v1.6（含 Table 2-4、Table 2-7、Table 2-9、Table 3-1、Table 3-3、Table 5-1 至 Table 5-12）和《ESP32-C6-WROOM-1 / 1U Datasheet》v1.4。
+
+凡是没能核实到确定值的，这一页明确写 **"以数据手册为准"** 并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
+:::
+
+## 二、规格与资源
+
+### 核心规格
+
+| 项目 | 参数 | 备注 |
+| --- | --- | --- |
+| HP 内核 | 单核 **RISC-V 32 位**，最高 **160 MHz** | 四级流水线，跑应用与协议栈 |
+| LP 内核 | 单核 **RISC-V 32 位**，最高 **20 MHz** | 两级流水线，深睡眠下运行 |
+| L1 Cache | **32 KB** | 指令数据共享 |
+| 片上 ROM | **320 KB** | 启动代码与部分系统函数 |
+| HP SRAM | **512 KB** | HP 核主用，LP 核不可直接访问 |
+| LP SRAM | **16 KB** | 两颗核都可访问，深睡眠下保持数据 |
+| 外挂 Flash | 模组外挂 Quad SPI，**N4 / N8 / N16** | 最大 16 MB，见 WROOM 数据手册 Table 1-1 / 1-2 |
+| 外挂 PSRAM | **不支持** | 数据手册 4.1.2.2 节只有 Flash，没有 PSRAM |
+| WiFi | 2.4 GHz **WiFi 6**（802.11ax），1T1R，20 MHz | 向下兼容 b/g/n；峰值 150 Mbps |
+| 蓝牙 | **BLE 5.3 认证**，支持 BLE Mesh | **没有经典蓝牙**；不支持 A2DP 音箱 |
+| 802.15.4 | **IEEE 802.15.4-2015**，O-QPSK 2.4 GHz，250 kbps | **Thread 1.3、Zigbee 3.0** |
+| USB | **USB Serial/JTAG**（Full-Speed 12 Mbps） | 只有串口/JTAG 用途，**没有 USB OTG 主机** |
+| GPIO | **30 个**（QFN40）/ **22 个**（QFN32） | 编号 GPIO0～30，见第五节 |
+| ADC | **1 个** 12 位 SAR ADC，**7 通道** | ADC1_CH0～6 对应 GPIO0～6，没有 ADC2 |
+| DAC | **没有** | 经典 ESP32 才有，别照抄 `dacWrite` |
+| 温度传感器 | 1 个片上温度传感器 | 随芯片供电域 |
+| 通用定时器 | **2 个** 54 位 GPTimer（2 组 × 1） | 另有 52-bit 系统定时器、LP 定时器 |
+| LEDC（PWM） | **6 通道** / 4 定时器，最高 **20 位**分辨率 | 比 S3 的 14 位宽 |
+| RMT | **4 通道**（2 发 2 收），每通道 48 字内存 | WS2812、红外收发、单总线 |
+| MCPWM | **1 组**，3 定时器 / 3 算子 | 电机控制，硬件死区 |
+| PCNT | **1 组 × 4 单元 × 2 通道** | 编码器硬件计数 |
+| I2S | **1 个** | 支持 PCM / PDM，可接麦克风和功放 |
+| I2C | **2 个**：1 个 HP I2C + 1 个 **LP I2C** | LP I2C 深睡眠下可由 LP 核使用 |
+| SPI | **2 个**：SPI0/1 给 Flash，SPI2 给你用 | 支持 1/2/4 线模式 |
+| UART | **3 个**：2 个 HP UART + 1 个 **LP UART** | LP UART FIFO 16 字节，HP FIFO 128 字节 |
+| TWAI（CAN） | **2 个**控制器 | 兼容 ISO 11898-1 / CAN 2.0 |
+| 其他外设 | PARLIO 并口、SDIO 从机、SDM Σ-Δ 调制器、GDMA（3 发 3 收）、ETM、UHCI | 以数据手册 4.2 节为准 |
+| 安全 | 安全启动 v2（RSA / ECC）、Flash 加密 XTS-AES-128、AES-128/256、ECC、HMAC、RSA、SHA、DS、RNG、APM / TEE | 数据手册 Security 节 |
+| 封装 | QFN40（5 × 5 mm）/ QFN32（5 × 5 mm） | 手工焊不了，用模组 |
+| 参考价 | 第三方小板 **15～25 元**；官方 DevKitC-1 **30～50 元**量级 | 站内口径，非官方报价，仅作量级参考 |
+
+### 关于 512 KB HP SRAM 的一句实话
+
+**512 KB 不是"你能用的内存"。** 32 KB L1 Cache 不能关，ROM 影子区、WiFi / BLE / 802.15.4 协议栈静态缓冲、静态变量和任务栈都从里面占。空跑时 `heap_caps_get_free_size(MALLOC_CAP_INTERNAL)` 打印的空闲堆通常**明显小于 512 KB**（每块板、每个配置都不同），**别拿 512 KB 做分配预算**，第八节的自检代码会把它打印出来。
+
+:::warning[C6 上没有 PSRAM 可以兜底]
+S3 上大缓冲还能推到 PSRAM；**C6 上所有缓冲都挤在片内 512 KB 里**。协议栈一开，再放两个几十 KB 的数组就可能 `malloc failed`。正确做法只有两条：缓冲改小、改流式处理；或者换内存更大的型号。内存模型的细节见 [29 内存模型](../../esp-basics/29-memory)。
+:::
+
+### 无线三模是怎么共存的
+
+WiFi、BLE、802.15.4 三套基带和 MAC **共用同一根天线**，芯片内部有共存（coexistence）调度机制。这意味着：
+
+- 三套协议可以同时启用，但发射时刻由硬件仲裁，不会真正同时发；
+- 高密度并发场景下，协议之间会互相让出时隙；
+- 做产品时不要假设三套射频能跑满各自的峰值吞吐。
+
+## 三、和兄弟型号怎么选
+
+### 逐项对比
+
+| 项目 | ESP32-C3 | **ESP32-C6** | ESP32-S3 |
+| --- | --- | --- | --- |
+| 内核 | 单核 RISC-V | **单核 RISC-V（HP）+ 单核 RISC-V（LP）** | 双核 Xtensa LX7 |
+| HP 主频 | 160 MHz | **160 MHz** | 240 MHz |
+| 可用 GPIO | 22 | **30（QFN40）/ 22（QFN32）** | 45 |
+| 片上 SRAM | 400 KB（以 [C3 页](./esp32-c3)为准） | **512 KB HP + 16 KB LP** | 512 KB |
+| PSRAM 支持 | 无 | **无** | 有，可到 8 MB |
+| WiFi | WiFi 4（802.11 b/g/n） | **WiFi 6（802.11ax）** | WiFi 4 |
+| 蓝牙 | BLE 5.0 | **BLE 5.3 认证 + BLE Mesh** | BLE 5.0 |
+| 802.15.4 | **没有** | **有（Thread 1.3 / Zigbee 3.0）** | 没有 |
+| 原生 USB | 无 | USB Serial/JTAG | OTG + Serial/JTAG |
+| DAC | 没有 | **没有** | 没有 |
+| LEDC 最高分辨率 | 14 位 | **20 位** | 14 位 |
+| 低功耗小核 | 无 | **有 LP 核（20 MHz）** | 无 |
+| 以太网 MAC | 没有 | **没有** | 没有 |
+| 价格（开发板） | 12～20 元 | **15～25 元（第三方）** | 25～40 元 |
+
+价格和"资料丰富度"的口径与站内 [02 型号怎么选](../../esp-basics/02-choose-board) 保持一致，那里还有一张更偏"买哪块"的表。C3 的详细参数以 [C3 页面](./esp32-c3) 为准，S3 的详细参数以 [S3 页面](./esp32-s3) 为准。
+
+### 决策建议
+
+:::tip[这些场景选 C6]
+- **做 Thread 设备**（Matter 灯、传感器、智能开关，需要接入 Thread 网络）——C6 是乐鑫少数同时带 WiFi 和 15.4 的芯片
+- **做 Zigbee 3.0 节点**——片上 15.4 基带直接跑 Zigbee 协议栈
+- **需要 WiFi 6 的低功耗特性**——TWT 休眠、OFDMA 多用户并发，且路由器支持
+- **深睡眠下要小核盯传感器**——LP 核轮询 LP I2C / LP UART，定时唤醒主核
+:::
+
+:::danger[这些场景别选 C6]
+- **普通点灯、读传感器、连个 WiFi 上传数据**——C3 更便宜，教程更多；S3 性能余量更大
+- **要接摄像头、屏幕、音频、跑大缓冲**——C6 没有 PSRAM，片内 512 KB 扛不住，选 S3
+- **要连经典蓝牙音箱 / 做 A2DP**——C6 只有 BLE，没有 BR/EDR
+- **要做 USB 外设**（模拟键盘鼠标、USB 声卡）——C6 只有 Serial/JTAG，没有 OTG 主机
+- **跟着站内入门教程学**——站内 L0～L7 和大部分例程按 S3 / C3 写，C6 资料少
+:::
+
+:::info[一个常见误解]
+"编号越大性能越强"在这条产品线上不成立。**C6 的编号比 C3 大，但它换来的是 WiFi 6 和 15.4，不是主频和内存。** 选型只看需求，不看数字。跨型号差异的完整地图见 [跨型号移植指南](../../../reference/porting)。
+:::
+
+## 四、典型开发板与购买
+
+### 市面上常见的几种板
+
+| 板卡 | 模组 / Flash | 特点 | 适合谁 | 注意 |
+| --- | --- | --- | --- | --- |
+| **ESP32-C6-DevKitC-1**（官方） | WROOM-1 / 1U，**N8 8 MB** | 双排针全引出，两个 USB-C 口，板载 WS2812 RGB 灯（GPIO8），BOOT + RST 按键，J5 电流测量跳针 | 想一步到位、要官方原理图和质保 | 官方板偏贵，兼容板看焊接和丝印 |
+| **ESP32-C6-DevKitM-1**（官方） | MINI-1 / 1U，**FH4 4 MB** 封装内 Flash | 体积更小，同样两个 USB-C、RGB 灯、按键 | 空间受限的原型 | 只有 4 MB Flash，分区要省着用 |
+| 第三方 SuperMini / nano C6 小板 | 多为 FH4 / FH8 或 WROOM 兼容模组 | 面包板友好，排针常有未焊版本 | 做小节点、打样 | 商家混卖严重，见下面的辨认方法 |
+| 邮票孔模组（WROOM-1 / MINI-1） | 裸模组 | 要自己画板、自己画天线匹配 | 做量产产品 | **不是开发板，别买错** |
+
+**"以什么价格能买到"这件事不给死数字。** 芯片和板子价格随批次、渠道、汇率变。站内统一口径：第三方 C6 小板 15～25 元，官方 DevKitC-1 在 30～50 元量级，自己搜 "ESP32-C6 DevKitC" 比对即可。
+
+### 买之前必须确认的五件事
+
+| 要确认 | 为什么 | 怎么确认 |
+| --- | --- | --- |
+| **芯片确实是 C6，不是 C3 改丝印** | 电商页面上 C3 / C6 SuperMini 经常混在一个链接里，属性表写着 C3 也有可能 | 到手后 `esptool.py --chip esp32c6 flash_id`，看到 `Chip is ESP32-C6` 才算数 |
+| **Flash 容量（N4 / N8 / N16）** | 4 MB 跑 WiFi + Thread + Zigbee 协议栈分区会紧张 | 看模组屏蔽罩丝印后缀；`flash_id` 打印容量 |
+| **有 BOOT 和 RST 两个按键** | 烧不进去时靠它手动进下载模式 | 看板子丝印 |
+| **排针已焊好** | 自己焊一排脚对新手是灾难 | 问卖家，或看商品图 |
+| **USB 口是数据线** | 很多便宜线只能充电，没有数据芯 | 买标注数据线的 USB-A 转 USB-C 线 |
+
+:::warning[模组后缀的含义]
+`ESP32-C6-WROOM-1-N8` 这种写法里，**N8 = 8 MB Flash**；另有 `N4`（4 MB）、`N16`（16 MB）。C6 **没有 R 开头的 PSRAM 后缀**——看到"C6-R8"之类的说法可以直接判定是不懂行的商家乱写。
+
+`-1U` 表示外接天线座版本，不带 U 的 WROOM-1 是板载 PCB 天线。做金属外壳产品时注意天线区域不能铺铜、不能贴电池。
+:::
+
+### 官方两块板的差别
+
+DevKitC-1 用 WROOM-1 / 1U 模组、8 MB Flash；DevKitM-1 用 MINI-1 / 1U 模组、4 MB 封装内 Flash。两块板都是两个 USB-C 口（原生 C6 USB + 转串口桥）、GPIO8 上的 WS2812 RGB 灯、BOOT + RST 按键，天线看后缀是板载 PCB 天线还是外接座。
+
+## 五、引脚与电源
+
+### 先记住三个数字：30 / 0～30 / 6 个 Flash 脚
+
+C6（QFN40）芯片一共有 **GPIO0～GPIO30** 共 31 个编号，其中可用 GPIO 为 30 个（GPIO27 是电源脚，不是普通 IO）。QFN32 封装只引出 22 个。模组把除 Flash 总线外的脚引到排针上，WROOM 模组对外提供 23 个 GPIO。
+
+### 绝对不能碰的脚
+
+| 脚 | 功能 | 碰了会怎样 |
+| --- | --- | --- |
+| **GPIO24** | SPI Flash CS0（SPIQS） | 打乱 Flash 总线，程序跑飞甚至起不来 |
+| **GPIO25** | SPI Flash MISO（SPIQ） | 同上 |
+| **GPIO26** | SPI Flash WP（SPIWP） | 同上 |
+| **GPIO28** | SPI Flash HD（SPIHD） | 同上 |
+| **GPIO29** | SPI Flash CLK（SPICLK） | 同上 |
+| **GPIO30** | SPI Flash MOSI（SPID） | 同上 |
+| **GPIO27** | **VDD_SPI 电源脚**，不是 GPIO | 当 IO 用会直接影响 Flash 供电 |
+
+这 6 个 Flash 脚的对应关系来自本机 IDF `components/soc/esp32c6/include/soc/spi_pins.h` 和数据手册 Table 2-4。**接线前先把 24、25、26、28、29、30 这六个号从你的引脚分配表里划掉。**
+
+### 其他被专用功能占用的脚
+
+| 脚 | 专用功能 | 说明 |
+| --- | --- | --- |
+| **GPIO12** | USB Serial/JTAG **D-** | 用 USB 串口/JTAG 时不能当普通 IO |
+| **GPIO13** | USB Serial/JTAG **D+** | 同上 |
+| **GPIO16** | U0TXD（UART0 发送） | 默认日志口，占了没法看启动日志 |
+| **GPIO17** | U0RXD（UART0 接收） | 同上 |
+| **GPIO4 / 5 / 6 / 7** | JTAG MTMS / MTDI / MTCK / MTDO | 4、5 同时是 Strapping 脚；6、7 复用 LP I2C，见下表 |
+| **GPIO18～23** | SDIO 从机 CMD / CLK / DATA0～3 | 不用 SDIO 从机时可释放给 GPIO 矩阵 |
+
+### Strapping 脚（复位瞬间被采样）
+
+C6 一共有 **5 个 Strapping 脚**：**GPIO4（MTMS）、GPIO5（MTDI）、GPIO8、GPIO9、GPIO15**。这些脚在 CHIP_PU 拉高复位的瞬间被锁存，决定启动模式等配置；复位释放后才作为普通 IO 使用。
+
+| Strapping 脚 | 采样什么 | 默认电平 | 备注 |
+| --- | --- | --- | --- |
+| **GPIO8** | 启动模式位之一；同时控制 ROM 消息是否从 UART0 打印 | 浮空 | 还连着板载 RGB 灯的数据脚 |
+| **GPIO9** | 启动模式位之一 | **内部弱上拉（默认 1）** | 拉成 0 会进入 Joint Download 下载模式 |
+| **GPIO4（MTMS）** | SDIO 采样 / 驱动时钟边沿 | 浮空 | 也是 JTAG 脚 |
+| **GPIO5（MTDI）** | SDIO 采样 / 驱动时钟边沿 | 浮空 | 也是 JTAG 脚 |
+| **GPIO15** | JTAG 信号来源选择（Pad JTAG 还是 USB JTAG） | 浮空，无内部上下拉 | 外部电平必须确定 |
+
+启动模式真值表（数据手册 Table 3-3）：
+
+| 启动模式 | GPIO8 | GPIO9 |
+| --- | --- | --- |
+| SPI Boot（从 Flash 正常启动） | 任意值 | **1**（默认） |
+| Joint Download Boot（USB-JTAG / UART / SDIO 下载） | 1 | 0 |
+| 非法组合，应避免 | 0 | 0 |
+
+:::danger[Strapping 脚上别接会把电平拉死的外设]
+复位瞬间，如果 GPIO8 / GPIO9 被外设拉到错误电平，芯片会进下载模式或者直接起不来，表现为"板子插上去没反应、串口刷下载模式日志"。接传感器、LED、按键之前先查这张表；GPIO8 本身还驱动板载 RGB 灯，复用它时要知道这个背景。
+:::
+
+### LP 核能用的脚：GPIO0～7
+
+深睡眠下 HP IO MUX 不工作，只有 **LP IO MUX** 可用。C6 的 LP GPIO 就是 **GPIO0～GPIO7**（LP_GPIO0～7），由 VDDDPST1 供电：
+
+| LP GPIO | 复用的 LP 外设功能 |
+| --- | --- |
+| LP_GPIO0（GPIO0） | LP_UART_DTRN / ADC1_CH0 / XTAL_32K_P |
+| LP_GPIO1（GPIO1） | LP_UART_DSRN / ADC1_CH1 / XTAL_32K_N |
+| LP_GPIO2（GPIO2） | LP_UART_RTSN / ADC1_CH2 / FSPIQ |
+| LP_GPIO3（GPIO3） | LP_UART_CTSN / ADC1_CH3 |
+| LP_GPIO4（GPIO4） | LP_UART_RXD / ADC1_CH4 |
+| LP_GPIO5（GPIO5） | LP_UART_TXD / ADC1_CH5 |
+| LP_GPIO6（GPIO6） | **LP_I2C_SDA** / ADC1_CH6 |
+| LP_GPIO7（GPIO7） | **LP_I2C_SCL** |
+
+深睡眠唤醒源也只在这 8 个脚里（本机 `soc_caps.h`：`SOC_GPIO_DEEP_SLEEP_WAKE_VALID_GPIO_MASK` = BIT0～BIT7）。**GPIO8 以上的脚不能做深睡眠唤醒脚。**
+
+### ADC 通道分布
+
+C6 只有 **1 个 ADC（ADC1）**，7 个通道，全部在 GPIO0～6：
+
+| ADC 通道 | 引脚 | 备注 |
+| --- | --- | --- |
+| ADC1_CH0 | GPIO0 | 同时是 LP_GPIO0 |
+| ADC1_CH1 | GPIO1 | 同时是 LP_GPIO1 |
+| ADC1_CH2 | GPIO2 | 同时是 LP_GPIO2 |
+| ADC1_CH3 | GPIO3 | 同时是 LP_GPIO3 |
+| ADC1_CH4 | GPIO4 | Strapping / JTAG 脚 |
+| ADC1_CH5 | GPIO5 | Strapping / JTAG 脚 |
+| ADC1_CH6 | GPIO6 | LP_I2C_SDA |
+
+分辨率 12 位，采样率最高 100 kSPS（数据手册 Table 5-5）。四个衰减档对应量程：0～1000 mV / 0～1300 mV / 0～1900 mV / 0～3300 mV（Table 5-6）。**没有 ADC2**，所以不存在 S3 那种"开 WiFi 后 ADC2 读不了"的冲突；但 GPIO4 / GPIO5 是 Strapping 脚，做模拟输入要权衡。
+
+### 常用功能推荐引脚（DevKitC-1 排针）
+
+| 用途 | 推荐脚 | 说明 |
+| --- | --- | --- |
+| 普通数字输出 / 输入 | GPIO2、GPIO3、GPIO10、GPIO11 | 不在 Strapping / USB / Flash 名单里，最省心 |
+| I2C（HP） | SDA / SCL 任意可映射脚，如 GPIO10 / GPIO11 | GPIO 矩阵映射，优先避开禁区 |
+| SPI2（通用 SPI） | SCK=GPIO6、MOSI=GPIO7、MISO=GPIO2、CS=GPIO16 附近 | IOMUX 固定脚见 `spi_pins.h`，也可矩阵映射 |
+| 普通 LED（电平翻转） | GPIO2 等空闲脚 | 板载 RGB 是 WS2812，见第八节说明 |
+| 单总线（DHT / 红外） | 任意空闲脚，RMT 驱动 | 如 GPIO3 |
+| LP I2C（深睡眠下用） | SDA=GPIO6、SCL=GPIO7 | 由 LP 核控制 |
+| LP UART（深睡眠下用） | RXD=GPIO4、TXD=GPIO5 | 由 LP 核控制 |
+
+完整排针对照见官方 DevKitC-1 用户指南 Header Block 表，站内 [引脚速查](../../../reference/pinout) 有通用映射规则。
+
+## 六、最小系统与首次上电
+
+### 好消息：模组把最难的部分做完了
+
+"最小系统"指让芯片能跑起来所需的最少外围电路。对裸芯片来说，包括晶振、复位电路、Flash、去耦电容、天线匹配——非常难。**但对 WROOM / MINI 模组来说，这些都在金属屏蔽罩里面了。**
+
+| 部件 | 在模组内还是板子上 | 说明 |
+| --- | --- | --- |
+| 主晶振（40 MHz） | **模组内** | 不能也不需要外接 |
+| 32.768 kHz RTC 晶振 | 可选，看模组版本 | 不焊会影响低功耗定时精度，以模组手册为准 |
+| Flash（4 / 8 / 16 MB） | **模组内** | 已在屏蔽罩下；C6 不支持 PSRAM，不用找 |
+| PCB 天线 / 天线座 | **模组内** | 别在天线附近铺铜、放电池 |
+| 3.3 V LDO | **板子上** | 开发板提供，自己画板必须加 |
+| USB 转串口桥 | **板子上** | DevKitC-1 / M-1 都有 |
+| 复位 / BOOT 按键 | **板子上** | 建议一定要有 |
+| RGB 指示灯 | **板子上** | GPIO8，WS2812 单线灯珠 |
+
+**所以"最小系统"实际上就是：模组 + 3.3 V 电源（能提供足够电流）+ USB 转串口 + 两个按键。** 开发板已经全给你了。
+
+### 上电后的成功标志（按顺序看）
+
+| 阶段 | 现象 | 说明 |
+| --- | --- | --- |
+| 1. 插上 USB | 板上 3.3 V 电源灯亮 | 至少 LDO 工作了 |
+| 2. 打开串口工具 | 看到 `ESP-ROM:esp32c6-...` 之类的行 | **芯片活着**，ROM 在跑 |
+| 3. 再往下 | `rst:0x1 (POWERON),boot:0x... (SPI_FAST_FLASH_BOOT)` | 启动模式正常 |
+| 4. 烧过程序后 | 你自己的 `ESP_LOGI` 输出 | 程序在跑 |
+| 5. 芯片信息 | `esptool.py flash_id` 打印 `Chip is ESP32-C6` | 硬件链路全通 |
+
+:::danger[看不到任何输出的第一嫌疑：插错口]
+DevKitC-1 / DevKitM-1 都有**两个 USB-C 口**：
+
+| 口 | 丝印常见写法 | 连到哪 | 用来干什么 |
+| --- | --- | --- | --- |
+| **UART 口** | UART 或 COM | 板载 USB 转串口桥（最高 3 Mbps） | **看日志、烧录最稳**，新手插这个 |
+| **USB 口** | USB | 芯片原生 USB Serial/JTAG（Full-Speed 12 Mbps） | USB-JTAG 调试，也能当串口用 |
+
+插 USB 口时，电脑上出现的是 USB JTAG/serial debug 设备；插 UART 口才出现 COM 口。两个口都能供电，**但第一次看日志请插 UART 口**。
+:::
+
+### 手动进下载模式的完整步骤
+
+自动下载电路九成情况都能工作，剩下一成需要手动：
+
+1. 按住 **BOOT** 不放
+2. 按一下 **RST**，松开 RST
+3. **再松开 BOOT**
+4. 此时芯片停在下载模式，执行烧录命令
+5. 烧完按一下 RST 正常启动
+
+:::tip[一次就能验证"芯片活着"的最小实验]
+不用写代码，直接用 esptool 读芯片信息：
+
+```bash
+esptool.py --chip esp32c6 --port COM5 flash_id
+```
+
+成功输出里会有 `Chip is ESP32-C6`、晶体频率、Flash 容量、MAC 地址。**看到这行就说明硬件、USB、驱动、接线全部正常**，后面再有问题就一定是代码或配置。
+:::
+
+## 七、开发环境搭建
+
+### 两条路，先选一条
+
+| 路线 | 适合 | 上手时间 | 天花板 |
+| --- | --- | --- | --- |
+| **Arduino IDE / arduino-cli** | 零基础、想快速出效果 | 半小时 | 中等，15.4 / Thread 支持不如 IDF 直接 |
+| **ESP-IDF（官方 SDK）** | 要做 Thread / Zigbee / Matter、要掌握低功耗 | 半天 | 高，所有官方协议栈都在这上面 |
+
+站内两条线都有：[快速上手](../../../quickstart/) 走米思齐和 Arduino，[完整教程 L0～L7](../../../course/) 走 ESP-IDF。**做 Thread / Zigbee 直接上 ESP-IDF**，这些协议栈在 Arduino 里要么没有要么版本滞后。
+
+### ESP-IDF 版本门槛（这条对 C6 特别实际）
+
+:::danger[C6 不能用老版本 IDF]
+核对了乐鑫 GitHub 仓库：`release/v5.0` 以及 v5.0.1 / v5.0.2 / v5.0.9 的 `components/soc/` 目录下**都没有 esp32c6**；从 **`release/v5.1` 分支起**才内置 C6 的 soc 组件。
+
+也就是说：
+
+- **ESP-IDF v5.1 及以上**才能在 release 版本里 `set-target esp32c6`；
+- v5.0.x 及更早版本里 `idf.py set-target esp32c6` 会找不到目标；
+- 本机已装 **v5.5.6** 和 **v6.1**，两个版本都内置 esp32c6，直接用即可；
+- 做正式项目建议跟当前稳定的 v5.5.x 或更新版本，早期 v5.1 里 C6 仍在逐步完善。
+:::
+
+### 路线 A：ESP-IDF v5.x
+
+| 项 | 值 |
+| --- | --- |
+| 工具链 | 随 IDF 一起装（riscv32-esp-elf），不需要单独装 |
+| SDK 版本 | **v5.1 起支持 C6**；本机 v5.5.6 / v6.1 实测可编译 |
+| 构建系统 | CMake + Ninja |
+| 烧录 | USB 转串口桥（最稳）、原生 USB-JTAG |
+
+**装好后的标准流程：**
+
+```bash
+# 1. 确认环境（必须在 ESP-IDF 专用命令行里跑，不要在普通 PowerShell 里）
+idf.py --version
+
+# 2. 从模板创建工程
+idf.py create-project hello_c6
+cd hello_c6
+
+# 3. 指定目标芯片（重要：不指定不会按 c6 建）
+idf.py set-target esp32c6
+
+# 4. 按需配置（C6 没有 PSRAM 选项，不用找 PSRAM 菜单）
+idf.py menuconfig
+
+# 5. 编译、烧录、看日志（一条命令全干）
+idf.py -p COM5 flash monitor
+
+# 退出 monitor：Ctrl + ]
+```
+
+:::warning[不要在普通 PowerShell 里敲 idf.py]
+会报 `command not found`。ESP-IDF 装上后会提供专用快捷方式（Windows 开始菜单里叫 "ESP-IDF 5.x CMD" 或 "ESP-IDF 5.x PowerShell"），**所有 idf.py 命令都要在里面跑**，因为它负责注入 PATH 和 IDF_PATH。这一点站内 [05 开发方式选择](../../esp-basics/05-dev-options) 里已经写过。
+:::
+
+### 路线 B：Arduino
+
+| 项 | 值 |
+| --- | --- |
+| 开发板包 | arduino-esp32 3.x（底层基于 ESP-IDF 5.x，具体支持的 C6 修订版本以 arduino-esp32 发布说明为准） |
+| 安装方式 | Arduino IDE → 首选项 → 附加开发板管理器网址 → 装 "esp32 by Espressif Systems" |
+| 选板 | **ESP32C6 Dev Module** |
+| 注意 | Arduino 下 802.15.4 / Thread / Zigbee 例程很少，复杂协议栈仍建议回 IDF |
+
+### 三种烧录方式对比
+
+| 方式 | 接线 | 速度 | 能调试吗 | 什么时候用 |
+| --- | --- | --- | --- | --- |
+| **USB 转串口桥** | 一根 USB 线插 UART 口 | 中 | 不能 | **日常首选，最稳** |
+| **原生 USB-JTAG** | 一根 USB 线插 USB 口 | 快 | **能**（gdb、断点） | 程序跑飞、要单步调试 |
+| **外部 JTAG 调试器** | 接 GPIO4～7（MTMS / MTDI / MTCK / MTDO） | 快 | 能 | 板子焊死在设备里时 |
+
+## 八、完整可跑代码
+
+三段代码，全部完整可直接编译，不用补任何省略号。工程基于 **ESP-IDF v5.5.6**（v5.1 以上均可），目标 `esp32c6`。
+
+### 代码一：GPIO 电平翻转点灯（ESP-IDF v5.5.6）
+
+:::warning[板载 RGB 灯不是普通 LED]
+DevKitC-1 / M-1 板载的是 **WS2812 类单线可寻址 RGB 灯珠**，数据脚 GPIO8，不能用普通 GPIO 高低电平点亮颜色。下面这段代码假设你在 **GPIO2** 上外接了一颗普通 LED（串联限流电阻到 GND）。要点板载 RGB，请用 IDF 官方 `get-started/blink` 例程里的 `led_strip`（RMT 后端）。
+:::
+
+```c
+#include <stdio.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "driver/gpio.h"
+#include "esp_log.h"
+
+static const char *TAG = "blink_c6";
+
+/* 外接普通 LED 的脚；板载 RGB 在 GPIO8，是 WS2812，不要用这个脚做电平翻转 */
+#define BLINK_GPIO 2
+
+static uint8_t s_led_state = 0;
+
+static void configure_led(void)
+{
+    ESP_LOGI(TAG, "configure GPIO%d as output", BLINK_GPIO);
+    gpio_reset_pin(BLINK_GPIO);
+    gpio_set_direction(BLINK_GPIO, GPIO_MODE_OUTPUT);
+}
+
+void app_main(void)
+{
+    configure_led();
+
+    while (1) {
+        ESP_LOGI(TAG, "LED state: %s", s_led_state ? "ON" : "OFF");
+        gpio_set_level(BLINK_GPIO, s_led_state);
+        s_led_state = !s_led_state;
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+}
+```
+
+**预期串口输出：**
+
+```text
+I (xxx) blink_c6: configure GPIO2 as output
+I (xxx) blink_c6: LED state: OFF
+I (xxx) blink_c6: LED state: ON
+I (xxx) blink_c6: LED state: OFF
+...
+```
+
+### 代码二：串口打印芯片与内存信息（ESP-IDF v5.5.6）
+
+这段代码把芯片核数、修订版本、片内空闲堆、Flash 容量、IDF 版本全部打印出来，第一次上电就跑它，用来核对板子和环境。
+
+```c
+#include <stdio.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp_chip_info.h"
+#include "esp_heap_caps.h"
+#include "esp_flash.h"
+#include "esp_idf_version.h"
+#include "esp_log.h"
+
+static const char *TAG = "chip_info";
+
+void app_main(void)
+{
+    esp_chip_info_t chip_info;
+    esp_chip_info(&chip_info);
+
+    uint32_t flash_size = 0;
+    esp_flash_get_size(NULL, &flash_size);
+
+    size_t free_internal = heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+
+    ESP_LOGI(TAG, "ESP-IDF version : %s", esp_get_idf_version());
+    ESP_LOGI(TAG, "chip cores      : %d", chip_info.cores);
+    ESP_LOGI(TAG, "chip revision   : %d", chip_info.revision);
+    ESP_LOGI(TAG, "free internal heap : %u bytes", (unsigned)free_internal);
+    ESP_LOGI(TAG, "flash size      : %u bytes (%.1f MB)",
+             (unsigned)flash_size, flash_size / 1024.0 / 1024.0);
+
+    while (1) {
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+}
+```
+
+**预期串口输出（数值随板子和配置变化，格式对齐即可）：**
+
+```text
+I (xxx) chip_info: ESP-IDF version : v5.5.6
+I (xxx) chip_info: chip cores      : 1
+I (xxx) chip_info: chip revision   : 0
+I (xxx) chip_info: free internal heap : 400xxx bytes
+I (xxx) chip_info: flash size      : 8388608 bytes (8.0 MB)
+```
+
+:::tip[怎么读这组数字]
+- `chip cores` 是 HP 核数，固定 1；LP 核不计在这个字段里；
+- `free internal heap` 明显小于 512 KB 是正常的，Cache、协议栈静态缓冲都占了；
+- `flash size` 对上你买的 N4 / N8 / N16 就行；C6 上不会出现 PSRAM 容量字段。
+:::
+
+### 代码三：WiFi Station 连接路由器（ESP-IDF v5.5.6）
+
+改下面两个宏为你自己的 **2.4 GHz** WiFi 名和密码。C6 没有 5 GHz 射频，连不上 5 GHz 热点。
+
+```c
+#include <string.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "freertos/event_groups.h"
+#include "esp_system.h"
+#include "esp_wifi.h"
+#include "esp_event.h"
+#include "esp_netif.h"
+#include "esp_log.h"
+#include "nvs_flash.h"
+#include "lwip/err.h"
+#include "lwip/sys.h"
+
+#define WIFI_SSID      "your-ssid"
+#define WIFI_PASSWORD  "your-password"
+#define WIFI_MAX_RETRY 5
+
+static EventGroupHandle_t s_wifi_event_group;
+#define WIFI_CONNECTED_BIT BIT0
+#define WIFI_FAIL_BIT      BIT1
+
+static const char *TAG = "wifi_sta_c6";
+static int s_retry_num = 0;
+
+static void event_handler(void *arg, esp_event_base_t event_base,
+                          int32_t event_id, void *event_data)
+{
+    if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_START) {
+        esp_wifi_connect();
+    } else if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_DISCONNECTED) {
+        if (s_retry_num < WIFI_MAX_RETRY) {
+            esp_wifi_connect();
+            s_retry_num++;
+            ESP_LOGI(TAG, "retry to connect to the AP");
+        } else {
+            xEventGroupSetBits(s_wifi_event_group, WIFI_FAIL_BIT);
+        }
+        ESP_LOGI(TAG, "connect to the AP fail");
+    } else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP) {
+        ip_event_got_ip_t *event = (ip_event_got_ip_t *)event_data;
+        ESP_LOGI(TAG, "got ip: " IPSTR, IP2STR(&event->ip_info.ip));
+        s_retry_num = 0;
+        xEventGroupSetBits(s_wifi_event_group, WIFI_CONNECTED_BIT);
+    }
+}
+
+static void wifi_init_sta(void)
+{
+    s_wifi_event_group = xEventGroupCreate();
+
+    ESP_ERROR_CHECK(esp_netif_init());
+    ESP_ERROR_CHECK(esp_event_loop_create_default());
+    esp_netif_create_default_wifi_sta();
+
+    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_ERROR_CHECK(esp_wifi_init(&cfg));
+
+    esp_event_handler_instance_t instance_any_id;
+    esp_event_handler_instance_t instance_got_ip;
+    ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT,
+                                                        ESP_EVENT_ANY_ID,
+                                                        &event_handler, NULL, &instance_any_id));
+    ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT,
+                                                        IP_EVENT_STA_GOT_IP,
+                                                        &event_handler, NULL, &instance_got_ip));
+
+    wifi_config_t wifi_config = {
+        .sta = {
+            .ssid = WIFI_SSID,
+            .password = WIFI_PASSWORD,
+            .threshold.authmode = WIFI_AUTH_WPA2_PSK,
+        },
+    };
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));
+    ESP_ERROR_CHECK(esp_wifi_start());
+
+    EventBits_t bits = xEventGroupWaitBits(s_wifi_event_group,
+            WIFI_CONNECTED_BIT | WIFI_FAIL_BIT,
+            pdFALSE, pdFALSE, portMAX_DELAY);
+
+    if (bits & WIFI_CONNECTED_BIT) {
+        ESP_LOGI(TAG, "connected to AP SSID:%s", WIFI_SSID);
+    } else if (bits & WIFI_FAIL_BIT) {
+        ESP_LOGE(TAG, "Failed to connect to SSID:%s", WIFI_SSID);
+    }
+}
+
+void app_main(void)
+{
+    esp_err_t ret = nvs_flash_init();
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        ret = nvs_flash_init();
+    }
+    ESP_ERROR_CHECK(ret);
+
+    ESP_LOGI(TAG, "ESP_WIFI_MODE_STA on ESP32-C6");
+    wifi_init_sta();
+}
+```
+
+**预期串口输出：**
+
+```text
+I (xxx) wifi_sta_c6: ESP_WIFI_MODE_STA on ESP32-C6
+I (xxx) wifi_sta_c6: got ip: 192.168.x.x
+I (xxx) wifi_sta_c6: connected to AP SSID:your-ssid
+```
+
+:::info[Thread / 802.15.4 例程在哪]
+Thread 节点例程在 IDF `examples/openthread/` 目录下（`ot_cli`、`ot_sleepy_device` 等），Zigbee 例程在 `examples/zigbee/`。这些工程依赖额外的协议栈组件，代码量比 WiFi Station 大得多，本页不贴完整工程；**第一次跑 Thread 请直接用 IDF 自带例程，不要从 WiFi 工程硬改。**
+:::
+
+## 九、外设能力与常用模块搭配
+
+### 它的强项（别人没有或者不如它）
+
+| 外设 / 能力 | 具体能力 | 典型用途 |
+| --- | --- | --- |
+| **802.15.4 基带 + MAC** | Thread 1.3、Zigbee 3.0，250 kbps O-QPSK | Matter 终端节点、Zigbee 传感器、Mesh 灯 |
+| **WiFi 6 OFDMA** | 上下行多用户正交频分复用 | 路由器下多设备并发，减少互相抢信道 |
+| **TWT** | 目标唤醒时间，与路由器约定休眠间隔 | 电池供电节点降低平均功耗 |
+| **LP 核 + LP 外设** | 20 MHz 小核、LP I2C、LP UART、LP SRAM 16 KB | 深睡眠下轮询传感器、定时唤醒主核 |
+| **LEDC 20 位** | 6 通道 / 4 定时器，分辨率上限 20 位 | 高精度调光、电机 PWM |
+| **双 TWAI 控制器** | 2 路 CAN 2.0 | 工业总线、车载小节点 |
+| **RMT 4 通道** | 2 发 2 收，每通道 48 字 | WS2812、红外收发、DHT 单总线 |
+
+### 它的短板（必须有心理准备）
+
+| 短板 | 具体表现 | 怎么办 |
+| --- | --- | --- |
+| **没有 PSRAM** | 片外只能挂 Flash，大缓冲全挤 512 KB | 缓冲改小、流式处理；大项目换 S3 |
+| **没有 DAC** | `dacWrite()` 不存在 | PWM + RC 低通滤波，或外挂 MCP4725 |
+| **没有经典蓝牙** | 连不了蓝牙音箱，A2DP 用不了 | 要音频换经典 ESP32 或走 BLE 音频方案先核实支持情况 |
+| **USB 只有 Serial/JTAG** | 不能做 USB 鼠标键盘、U盘主机 | 需要 USB 外设选 S3 |
+| **只有 2.4 GHz WiFi** | 连不上 5 GHz 热点，近距离干扰多 | 路由器 2.4 G 频段下规划信道 |
+| **GPIO 数量中等** | QFN40 可用 30 个，扣掉专用脚余量不大 | 接线前先做引脚预算 |
+| **不支持 LE Audio** | 本机 IDF v5.5.6 / v6.1 的 C6 能力位都没有 `SOC_BLE_ISO_SUPPORTED` / `SOC_BLE_AUDIO_SUPPORTED`（这两个位目前只在 H4、S31 等芯片上定义），数据手册蓝牙特性也未列 ISO / LC3 | 做 LE Audio 耳机 / 音箱不要选 C6，以乐鑫最新文档复核 |
+
+### 常用模块搭配表
+
+| 模块 | 接口 | 接 C6 的哪几个脚 | 要注意什么 |
+| --- | --- | --- | --- |
+| **SSD1306 OLED** | HP I2C | SDA / SCL 任选，如 GPIO10 / GPIO11 | 地址常见 0x3C 或 0x3D |
+| **DHT11 / DHT22** | 单总线（RMT） | 任意空闲脚，如 GPIO3 | 需要 4.7 kΩ 上拉到 3V3 |
+| **WS2812 灯带** | 单线（RMT） | 任意空闲脚；板载灯在 GPIO8 | 5 V 供电，**必须共地** |
+| **I2S 麦克风 / 功放**（INMP441 / MAX98357A） | I2S | BCK / WS / DATA 任选 | 只有 1 个 I2S，麦克风和功放分时复用 |
+| **SPI 传感器 / 屏幕** | SPI2 | SCK=6、MOSI=7、MISO=2、CS 任选 | CS 多设备分开 |
+| **舵机** | LEDC PWM | 信号任意空闲脚 | **独立 5 V 供电**，见 [舵机控制](../../servo) |
+| **CAN 收发器（TJA1050 等）** | TWAI | TX / RX 任意可映射脚 | 两个 TWAI 控制器任选一路 |
+| **LP I2C 传感器（深睡眠轮询）** | LP I2C | SDA=GPIO6、SCL=GPIO7 | 由 LP 核驱动 |
+
+:::tip[接线前先做引脚预算：30 是芯片的，不是板子的]
+芯片 30 个 GPIO 里先扣：
+
+| 扣除项 | 个数 | 原因 |
+| --- | --- | --- |
+| **GPIO24 / 25 / 26 / 28 / 29 / 30** | 6 | SPI Flash 总线，**接了会崩** |
+| **GPIO27** | 1 | VDD_SPI 电源脚，不是 IO |
+| **GPIO12 / 13** | 2 | USB Serial/JTAG D- / D+ |
+| **GPIO16 / 17** | 2 | UART0 日志口 |
+| **GPIO4 / 5 / 8 / 9 / 15** | 5 | Strapping 脚，复位瞬间被采样 |
+
+**真正能放心随便用的脚只有十几个。** 动手前先在纸上画一遍引脚分配，别接一半发现没脚了。
+:::
+
+## 十、电气特性与功耗
+
+### 电压域与逻辑电平
+
+| 项目 | 值 | 说明 |
+| --- | --- | --- |
+| 主供电（VDD3P3 / VDD2 / VDD2A / VDD3P3） | **3.0～3.6 V**，典型 3.3 V | 数据手册 Table 5-2 推荐工作条件 |
+| 绝对最大输入电源电压 | **-0.3～3.6 V** | Table 5-1，超了会永久损坏 |
+| GPIO 输入高门限 | 0.75 × VDD | Table 5-4 DC 特性 |
+| GPIO 输入低门限 | -0.3～0.25 × VDD | 同上 |
+| 单脚高电平源出电流 | **40 mA**（VOH ≥ 2.64 V，PAD_DRIVER=3） | Table 5-4，别用它直接驱动继电器、电机 |
+| 单脚低电平吸入电流 | **28 mA**（VOL = 0.495 V，PAD_DRIVER=3） | 同上 |
+| 所有脚输出电流总和 | **1000 mA**（累计 IO 输出电流） | Table 5-1 |
+| 内部上下拉电阻 | 典型 **45 kΩ** | Table 5-4 |
+| **GPIO 是否耐 5 V** | **不耐** | 直接接 5 V 会损坏，必须电平转换或分压 |
+| 环境温度 | -40～105 °C（芯片）；模组 -40～85 °C | 以对应手册为准 |
+
+:::danger[5 V 传感器直接接 C6 = 烧板子]
+很多 Arduino 时代的模块（老款超声波 HC-SR04、老款继电器模块）输出 **5 V 电平**。C6 的 GPIO **不耐 5 V**。
+
+三种正确接法：
+
+| 方法 | 成本 | 适用 |
+| --- | --- | --- |
+| **电阻分压**（1 kΩ + 2 kΩ） | 几分钱 | 低速信号，最简单 |
+| **电平转换芯片**（TXS0108E、74LVC245） | 几块钱 | 多路、高速 |
+| **选 3.3 V 版本的模块** | 稍贵 | 最省心 |
+
+**HC-SR04 的 ECHO 脚输出 5 V。** 直接接会慢慢把 GPIO 的输入保护二极管打坏，症状是"用了两周突然这个脚就不灵了"。
+:::
+
+### 电流消耗
+
+以下数值来自数据手册 Table 5-7 至 Table 5-11，测试条件 3.3 V、25 °C，TX 按 100% 占空比标称。**实际值随主频、外设开关、协议栈配置变化，这里只给量级和手册出处。**
+
+| 状态 | 数值 / 量级 | 出处 |
+| --- | --- | --- |
+| WiFi TX（802.11ax MCS9 @16.5 dBm） | 峰值 **252 mA** | Table 5-7 |
+| WiFi TX（802.11b 1 Mbps @21.0 dBm） | 峰值 **354 mA** | Table 5-7 |
+| WiFi RX（ax HE20） | **78 mA** | Table 5-7 |
+| BLE TX（@20.0 dBm） | 峰值 **315 mA** | Table 5-8 |
+| BLE RX | **71 mA** | Table 5-8 |
+| 802.15.4 TX（@20.0 dBm） | 峰值 **305 mA** | Table 5-9 |
+| 802.15.4 RX | **74 mA** | Table 5-9 |
+| Modem-sleep（160 MHz，外设时钟关闭） | 典型 **27 mA**；外设开启 38 mA | Table 5-10 |
+| Light-sleep | 典型 **180 µA** | Table 5-11 |
+| **Deep-sleep** | 典型 **7 µA**（RTC 定时器与 LP 内存保持供电） | Table 5-11 |
+| Power off（CHIP_PU 拉低） | 典型 **1 µA** | Table 5-11 |
+
+:::warning[发射峰值电流是电源设计的关键约束]
+WiFi / BLE / 15.4 发射瞬间峰值都在 **250～350 mA** 量级。USB 供电或 LDO 余量不足时，电压瞬间塌陷会触发 brownout 复位。
+
+电源三条硬规矩：
+
+| 规矩 | 原因 | 违反的后果 |
+| --- | --- | --- |
+| **LDO 至少给 500 mA，最好 1 A** | 发射峰值远高于平均值 | 电压塌陷 → brownout 复位 |
+| **3.3 V 输入端必须有 10 µF 以上电容** | 峰值电流靠电容就近供给 | 同上 |
+| **模组电源脚旁边放 0.1 µF** | 高频去耦 | 偶发死机、无线掉线 |
+:::
+
+### 热设计
+
+满载（160 MHz + 射频发射）时屏蔽罩温热属正常。手摸觉得烫不代表坏了；密闭外壳内长期高温要加散热措施或降频。不需要跑满 160 MHz 时，可以通过电源管理配置降频省电，具体 API 见 IDF `esp_pm` 组件，低功耗概念见 [31 低功耗](../../esp-basics/31-lowpower)。
+
+## 十一、常见坑
+
+这张表里的每一条都是"真机上会遇到、而且会浪费你半天"的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | `idf.py set-target esp32c6` 报找不到目标 | IDF 版本太老，v5.0.x 及更早 release 分支没有 C6 soc 组件 | 升到 **ESP-IDF v5.1 以上**，本机 v5.5.6 / v6.1 可直接用 |
+| 2 | 照着 C3 教程接线 / 写寄存器，脚全错 | C6 的 USB 脚（12/13）、UART0（16/17）、Flash 脚、LP 外设映射和 C3 不一样 | 以本页第五节和 C6 数据手册 Table 2-4 为准，别凭 C3 记忆 |
+| 3 | 以为换了 WiFi 6 网速就翻倍 | C6 是 1T1R、20 MHz 带宽，单设备峰值 150 Mbps；WiFi 6 的收益在多用户 OFDMA 和 TWT 省电，不在单用户速率 | 管理预期；确认路由器支持 ax / OFDMA / TWT |
+| 4 | Thread 节点跑起来了，手机 App 却连不上、上不了外网 | 单片 C6 只是 Thread 节点；网络里必须另有一台**边界路由器（Border Router）**把 Thread 桥接到 IPv6 / WiFi | 用另一块乐鑫板或 Linux 主机 + RCP 搭 BR，见 IDF `examples/openthread/ot_br` |
+| 5 | LP 核程序直接读写 HP 核的全局数组，跑飞或读到乱码 | 两颗核内存不共享，LP CPU 不可访问 HP SRAM | 约定 LP SRAM 缓冲区 + 核间通信机制，别跨核共享普通变量 |
+| 6 | 申请几十 KB 缓冲就 `malloc failed` | C6 **没有 PSRAM**，全部缓冲挤在 512 KB HP SRAM 里，协议栈还要占一块 | 缓冲改小、流式处理；大项目换 S3 |
+| 7 | 串口完全没输出，连 ROM 日志都没有 | 插的是原生 USB 口而不是 UART 口；或 Strapping 脚被外设拉错电平 | 换插 UART 口；拔掉 GPIO4 / 5 / 8 / 9 / 15 上的外设 |
+| 8 | 接了外设后板子根本不启动 | 外设把 GPIO8 / GPIO9 等 Strapping 脚复位瞬间电平拉错，进了下载模式或非法组合 | 挪到空闲脚；上电瞬间确认 Strapping 电平 |
+| 9 | 驱动 GPIO24 / 25 / 26 / 28 / 29 / 30 后程序偶发崩溃 | 这 6 个脚是 SPI Flash 总线，等于往正在跑代码的总线上灌电平 | 立刻换脚；必要时 `esptool.py --chip esp32c6 erase_flash` 整片擦除 |
+| 10 | 板载 RGB 灯怎么都不亮（用 `gpio_set_level` 翻转） | 板载灯是 WS2812 单线可寻址灯珠（GPIO8），不是普通 LED | 用 `led_strip`（RMT 后端）驱动，参考官方 blink 例程 |
+| 11 | 深睡眠后 GPIO8 以上的脚唤不醒芯片 | 深睡眠唤醒只支持 GPIO0～7（LP IO） | 唤醒源接到 GPIO0～7，或改用 Light Sleep |
+| 12 | 连不上 WiFi | 只输了 5 GHz 热点；或密码错误；或路由器 2.4 G 关闭 | 确认 2.4 GHz 频段；用代码三的例程看重试日志 |
+| 13 | 5 V 传感器接上一段时间某个脚失灵 | GPIO 不耐 5 V，输入保护二极管被打坏 | 分压或电平转换，模块选 3.3 V 版本 |
+| 14 | 烧录报 `Failed to connect to ESP32-C6` | 没进下载模式，或串口选错 | 按住 BOOT 再按 RST 手动进下载模式，见第六节 |
+| 15 | 想做 LE Audio 耳机，翻遍文档找不到 ISO / LC3 配置 | C6 在本机 IDF v5.5.6 / v6.1 均无 BLE ISO / BLE Audio 能力位（仅 H4、S31 定义），数据手册蓝牙特性也未列 LE Audio | 不要按 C6 规划 LE Audio 产品；选支持该能力的型号，乐鑫最新文档复核 |
+| 16 | 以为 C6 有第二个 ADC 可以和 WiFi 错开用 | C6 只有 1 个 ADC、7 通道 GPIO0～6，没有 ADC2 | 模拟输入只在这 7 个脚里分配 |
+
+### 三个值得单独展开的坑
+
+:::danger[坑 1：把 C6 当 C3 抄代码，是移植阶段最高频的错误]
+C6 和 C3 都是 RISC-V、都带 WiFi + BLE，教程经常混着讲。但两块芯片的引脚映射差异很大：
+
+| 功能 | ESP32-C3 | **ESP32-C6** |
+| --- | --- | --- |
+| USB D- / D+ | GPIO18 / 19 | **GPIO12 / 13** |
+| UART0 TXD / RXD | GPIO20 / 21 | **GPIO16 / 17** |
+| Flash 占用脚 | GPIO12～17 | **GPIO24 / 25 / 26 / 28 / 29 / 30** |
+| 802.15.4 | 无 | **有** |
+| LP 核 / LP UART / LP I2C | 无 | **有** |
+
+照 C3 的接线表把外设接到 18～21，要么接到专用功能上起不来，要么根本找不到对应脚。**移植前先在 C6 数据手册 Table 2-4 上把每个脚重新对一遍。**
+
+:::
+
+:::danger[坑 2：Thread 不是"烧个固件就能上网"]
+Thread 是一个 **Mesh 无线网络协议**，单片 C6 烧上 Thread 固件后只是网络里的一个**节点**（终端 / 休眠节点 / 路由节点）。它要加入一个已有的 Thread 网络；要让节点被手机 App 发现、接入家庭局域网和外网，网络里必须有一台 **Border Router（边界路由器）** 负责 Thread 到 IPv6 / WiFi 的网桥。
+
+| 角色 | 谁来当 | 说明 |
+| --- | --- | --- |
+| Thread 节点（本页 C6） | C6 跑 `ot_cli` / `ot_sleepy_device` 例程 | 采集数据、受控开关 |
+| 边界路由器 BR | 另一块乐鑫板跑 `ot_br`，或 Linux 主机 + RCP | 网桥、设备配网、外网访问 |
+
+只买一块 C6 想"做出一套 Thread 智能家居"，做完会卡在配网和互通这一步。
+:::
+
+:::warning[坑 3：双核不是"两套内存随便用"]
+C6 的 HP 核和 LP 核容易被理解成 S3 那样的双核，但两者内存模型完全不同：
+
+- HP 核：512 KB HP SRAM + 32 KB Cache + 320 KB ROM，跑 FreeRTOS 和协议栈；
+- LP 核：16 KB LP SRAM，深睡眠下保持供电；
+- HP 可以访问 LP SRAM，**LP 不能访问 HP SRAM**（数据手册图 4-1 深色区域）。
+
+LP 核程序里如果 `malloc` 一个缓冲、再等 HP 核去读，方向就反了。跨核传数据走 LP SRAM 约定缓冲区或 IDF 核间接口，变量作用域先想清楚再写。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。**做到哪条卡住，问题就在那条。**
+
+### A. 硬件与连接
+
+- [ ] **插上 USB，板上电源灯亮** —— 至少有一个 LED 常亮
+- [ ] **设备管理器里出现串口** —— 看到 USB 转串口桥对应的 COM 口（插 UART 口）
+- [ ] **`esptool.py --chip esp32c6 --port COM5 flash_id` 成功** —— 输出里有 `Chip is ESP32-C6`、Flash 容量、MAC 地址
+- [ ] **能看到 ROM 日志** —— 串口里出现 `ESP-ROM:esp32c6-...` 开头的行
+
+### B. 芯片身份
+
+- [ ] **确认 HP 核数** —— 代码二打印 `chip cores : 1`
+- [ ] **确认芯片修订版本** —— 打印 `chip revision : 0` 或更高，与模组丝印批次一致
+- [ ] **确认 IDF 版本** —— 打印的 IDF 版本不低于 v5.1，建议 v5.5.x
+
+### C. 存储
+
+- [ ] **Flash 大小对** —— 打印 `flash size` 对上 N4 / N8 / N16（4 / 8 / 16 MB）
+- [ ] **确认没有 PSRAM** —— 代码里查不到 PSRAM 容量字段属正常，C6 本就不支持
+- [ ] **片内空闲堆在合理范围** —— `free internal heap` 为几百 KB 以内的正数，不是 0 或负数
+
+### D. 外设
+
+- [ ] **外接普通 LED 能闪** —— 代码一跑起来，GPIO2 上的 LED 每 500 ms 翻转一次
+- [ ] **LEDC 20 位能配** —— PWM 配置分辨率设到 20 位不 abort
+- [ ] **ADC1 能读** —— 转动电位器时 GPIO0～6 上的 `raw` 在 0～4095 之间连续变化
+- [ ] **LP I2C / LP UART 脚位清楚** —— 知道 SDA=GPIO6、SCL=GPIO7、RXD=GPIO4、TXD=GPIO5
+
+### E. 无线
+
+- [ ] **WiFi 能连** —— 代码三打印 `got ip: 192.168.x.x`
+- [ ] **确认连的是 2.4 GHz** —— 热点列表里只有 2.4 G 信号能被扫描到
+- [ ] **（选做）Thread 节点能入网** —— 在已有 BR 的网络里，`ot_cli` 能拿到 Thread 地址
+- [ ] **（选做）BLE 能被扫描到** —— 手机 nRF Connect 能看到广播包，见 [17 BLE 基础](../../esp-basics/17-ble)
+
+### F. 排错能力
+
+- [ ] **知道 GPIO24 / 25 / 26 / 28 / 29 / 30 不能碰**
+- [ ] **知道 5 个 Strapping 脚是 4 / 5 / 8 / 9 / 15**
+- [ ] **知道 C6 没有 PSRAM、没有 DAC、没有经典蓝牙**
+- [ ] **知道烧不进去时怎么手动进下载模式**
+- [ ] **知道 Thread 必须另有边界路由器**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：硬件、USB 线、驱动、插错口。先解决这个，别往下走
+- 卡在 **B**：板子卖错了，或者芯片是假货；esptool 识别不出型号就换板
+- 卡在 **C**：Flash 容量与模组后缀不符；C6 不存在 PSRAM 配置问题
+- 卡在 **D**：查第五节引脚表，确认没接到禁区或 Strapping 脚
+- 卡在 **E**：WiFi 名密码、2.4 GHz、路由器限制；Thread 先确认 BR 在线
+
+完整的排查树见 [27 疑难排查](../../esp-basics/27-troubleshoot)。
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| **刚拿到板子，想快点跑通** | [快速上手](../../../quickstart/)（米思齐积木，12 页）；[06 第一个程序](../../esp-basics/06-first-blink)、[07 串口](../../esp-basics/07-serial) |
+| **想系统地学，从原理开始** | [完整教程 L0～L7](../../../course/)（43 页）；[L4 GPIO](../../../course/l4-peripherals/gpio) |
+| **要看某个模块怎么接** | [硬件模块专栏](../../)；[引脚速查](../../../reference/pinout)；[API 对照表](../../../reference/api-map) |
+| **不知道买哪块板 / 型号差异** | [02 型号怎么选](../../esp-basics/02-choose-board)；[跨型号移植指南](../../../reference/porting) |
+| **ADC / PWM / BLE / WiFi 深度** | [35 ADC 深度](../../esp-basics/35-adc-esp)、[08 PWM](../../esp-basics/08-pwm)、[17 BLE 基础](../../esp-basics/17-ble)、[38 WiFi 深度](../../esp-basics/38-wifi-deep) |
+| **低功耗 / 内存 / 分区 / 排查** | [31 低功耗](../../esp-basics/31-lowpower)、[29 内存](../../esp-basics/29-memory)、[25 OTA](../../esp-basics/25-ota)、[27 疑难排查](../../esp-basics/27-troubleshoot) |
+
+### 一句话总结
+
+**ESP32-C6 = 单核 160 MHz RISC-V（HP）+ 20 MHz LP 核 + 512 KB SRAM + WiFi 6 + BLE 5.3 + 802.15.4（Thread / Zigbee），没有 PSRAM、没有 DAC、没有经典蓝牙。**
+
+买它只有一个硬理由：**你要做 Thread / Zigbee / Matter 节点，或者明确要用 WiFi 6 的 OFDMA 和 TWT。** 普通联网传感器、点灯、屏幕、音频项目，回到 [S3](./esp32-s3) 或 [C3](./esp32-c3) 更省心。
+
+其余的，协议栈和低功耗细节，等你真要做 15.4 设备时再深挖。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 内核主频、Cache、ROM、HP/LP SRAM、无线协议版本、外设清单、封装、Strapping 总数、Deep-sleep 7 µA | 《ESP32-C6 Series Datasheet》v1.6，Features 节（p.3～4）、4.1.2.1 Internal Memory、4.1.2.2 External Memory |
+| Flash 占用脚、USB 脚、UART0 脚、JTAG 脚、SDIO 脚、IO MUX 功能分配 | 本机 ESP-IDF v5.5.6 `components/soc/esp32c6/include/soc/spi_pins.h`；数据手册 Table 2-4（QFN40 IO MUX）、Table 2-1 / 2-2 Pin Overview |
+| LP GPIO 编号、LP I2C / LP UART 复用、深睡眠唤醒脚 | 数据手册 Table 2-7 LP IO MUX Functions、Table 2-6 LP Peripheral Signals；本机 `rtc_io_channel.h`、`soc_caps.h` 唤醒掩码 |
+| ADC 通道映射、位数、衰减量程、采样率 | 本机 `adc_channel.h`；数据手册 Table 5-5 ADC Characteristics、Table 5-6 ADC Calibration Results |
+| Strapping 脚定义与启动模式真值表 | 数据手册第 3 章 Boot Configurations，Table 3-1 Default Configuration of Strapping Pins、Table 3-3 Chip Boot Mode Control |
+| 推荐工作电压、绝对最大额定值、DC 特性、上下拉电阻 | 数据手册 Table 5-1 Absolute Maximum Ratings、Table 5-2 Recommended Operating Conditions、Table 5-4 DC Characteristics |
+| WiFi / BLE / 802.15.4 / Modem-sleep / Light-sleep / Deep-sleep 电流 | 数据手册 Table 5-7 至 Table 5-11 Current Consumption |
+| Flash 容量规格、擦写寿命、保持时间 | 数据手册 Table 5-12 Flash Specifications；《ESP32-C6-WROOM-1 / 1U Datasheet》v1.4 Table 1-1 / 1-2 |
+| 外设数量（LEDC 6 通道 20 位、RMT 4 通道、UART 3、I2C 2、SPI 2、GPTimer 2、TWAI 2、PCNT 4 单元等） | 本机 ESP-IDF v5.5.6 `components/soc/esp32c6/include/soc/soc_caps.h` |
+| IDF 版本门槛（v5.1 起内置 esp32c6，v5.0.x 无该 soc 目录） | 乐鑫 esp-idf GitHub 仓库 `release/v5.0`、`v5.0.1/2/9`、`release/v5.1` 分支 `components/soc/` 目录核对；本机 v5.5.6 / v6.1 实测支持 |
+| DevKitC-1 / DevKitM-1 板载组件、双 USB 口、RGB 灯 GPIO8、排针功能 | 乐鑫 ESP32-C6-DevKitC-1 v1.2 User Guide、ESP32-C6-DevKitM-1 User Guide（Description of Components、Header Block） |
+| BLE 5.3 认证表述；LE Audio / ISO 不支持判定 | 数据手册 Features → Bluetooth；本机 IDF v5.5.6 / v6.1 `soc/esp32c6/include/soc/soc_caps.h` 无 `SOC_BLE_ISO_SUPPORTED` / `SOC_BLE_AUDIO_SUPPORTED`（对比 esp32h4、esp32s31 已定义该两位） |
+| 型号定位与选型口径 | 站内 [02 型号怎么选](../../esp-basics/02-choose-board)、[跨型号移植指南](../../../reference/porting) |
+| 价格区间 | 站内口径 15～25 元（第三方小板）、30～50 元（官方板），非官方报价，仅作量级参考 |

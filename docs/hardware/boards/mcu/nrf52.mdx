@@ -1,0 +1,769 @@
+---
+title: nRF52（nRF52840 Dongle / 开发板）
+description: 64 MHz Cortex-M4F，52832 是 512KB Flash 加 64KB RAM、52840 是 1MB 加 256KB RAM；必须 SWD 加 J-Link 烧录、不能串口直烧；SoftDevice 先占掉一段 Flash 和 RAM；GPIO 写成 P0.00 这种编号；52832 不支持 802.15.4
+sidebar_position: 5
+---
+
+# nRF52
+
+**如果你现在只想知道该不该买：做 BLE 产品就买，只想连个手机玩玩先看 ESP32。** nRF52 是 Nordic（北欧半导体）的超低功耗蓝牙 SoC 家族，手环、信标、传感器标签、HID 键盘鼠标背后大量用的都是它。它的射频和功耗表现是 BLE 产品圈的事实标准，但芯片本身不便宜、开发工具链比 ESP32 重、烧录必须走 SWD。站内对比口径见 [ESP32-S3](../esp/esp32-s3) 与 [ESP32-C6](../esp/esp32-c6)。
+
+**如果你已经在用：这一页要帮你省掉三天。** 这个家族有几个网上老教程不会主动讲清楚的点：
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| nRF52 **不能用串口直接烧录**，必须 SWD 接 J-Link 或兼容调试器 | 照着 ESP32 的思路找串口下载模式，永远烧不进去 |
+| 蓝牙协议栈不是你代码里链接进去的库，而是一颗叫 **SoftDevice** 的预编译固件，先烧进 Flash、先占走一段 RAM | 内存预算不把 SoftDevice 算进去，一跑就溢出 |
+| GPIO 编号是 `P0.00` 这种「端口号.脚位号」写法，不是 STM32 的 PA0，也不是 Arduino 的 0、1、2 | 照着板子丝印和 Arduino 映射写代码，脚位全对不上 |
+| **52832 不支持 802.15.4**，Thread、Zigbee 只能在 52840（以及 52833）上跑 | 拿 52832 评估 Thread 方案，做完才发现硬件不支持 |
+| 52840 才有原生 USB 和 QSPI，52832 没有 | 选型时漏看这两条，原理图少画了接口 |
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。BLE 的通用概念（广播、连接、GATT、Service、Characteristic）站内已有课文，本页不重复展开，只讲 nRF52 特有的部分：先读 [17 蓝牙 BLE](../../esp-basics/17-ble) 和 [36 BLE 入门](../../esp-basics/36-ble) 再回来。
+
+## 一、它是什么
+
+### 一句话定位
+
+nRF52 是 Nordic Semiconductor（挪威公司，专做超低功耗短距离无线芯片）在 nRF51 之后推出的第二代 BLE SoC 家族。**SoC**（System on Chip，片上系统）指把 CPU、内存、射频收发器、各类外设做在同一块硅片上。家族里本页讲两条主线：**nRF52832**（成本优先的通用 BLE 型号）和 **nRF52840**（外设最全、带 USB 和 802.15.4 的高配型号）。
+
+### 内核架构：Cortex-M4F
+
+nRF52 全家族用一颗 **Arm Cortex-M4** 内核，带 **FPU**（浮点运算单元，单精度浮点有硬件指令，不用软件模拟）。内核这一点在 52832 和 52840 上是一样的，差别主要在内存、外设和无线协议能力上。
+
+| 概念 | 说明 |
+| --- | --- |
+| Cortex-M4 | Arm 的 32 位单片机内核，带 DSP 指令集，做滤波、音频、传感器数据处理比 M0/M0+ 强 |
+| FPU | Floating Point Unit，浮点单元；带 FPU 的内核跑 `float` 运算不依赖软件浮点库 |
+| CoreMark | 衡量内核整数性能的标准跑分，Nordic 在数据手册里给出从 Flash 运行的分数 |
+| SoC | 片上系统，CPU、内存、射频、外设集成在一颗芯片里 |
+| SoftDevice | Nordic 特有的预编译蓝牙协议栈固件，详见第七节 |
+
+### 家族里的位置
+
+```text
+2012  nRF51        Cortex-M0 + BLE 4.x，老一代，现在只在老产品里见到
+2015  nRF52832    Cortex-M4F 64 MHz，512KB Flash / 64KB RAM，通用 BLE   ← 本页主线之一
+2017  nRF52840    Cortex-M4F 64 MHz，1MB Flash / 256KB RAM，USB + 802.15.4 ← 本页主线之一
+2020  nRF52833    512KB Flash / 128KB RAM，带测向，定位介于两者之间（本页只做对照）
+2022  nRF5340     双核（应用核 + 网络核），新一代，不在本页范围
+2023  nRF54L 系列 最新一代，Bare Metal / Zephyr 路线，不在本页范围
+```
+
+（年份是产品大类推出的先后，具体批次见 Nordic 官网；这里只用来建立「谁是谁的后代」的印象。）
+
+### 它到底解决了什么问题
+
+| 传统方案的痛点 | nRF52 的解法 | 你能感知到的差别 |
+| --- | --- | --- |
+| 通用 MCU 外接蓝牙模块，接线多、协议栈要自己移植 | 射频、协议栈（SoftDevice）、MCU 做在一颗芯片里 | 一颗芯片出 BLE 信号，外围只要晶振、天线和去耦 |
+| 蓝牙设备靠纽扣电池供电，功耗撑不住 | 射频收发电流毫安级，System OFF 休眠亚微安级 | 一颗纽扣电池能撑几个月到几年（取决于广播间隔和连接频率） |
+| BLE 协议栈实现复杂，自己写链路层不现实 | SoftDevice 由 Nordic 预编译并通过蓝牙联盟认证 | 应用代码只调 `sd_ble_*` 接口，不用管链路层细节 |
+| 做传感器要 ADC、PWM、I2C、SPI 配齐 | 片上外设齐全，带 EasyDMA 自动搬数据 | 采集、调光、接传感器不占 CPU |
+
+### 和 ESP32 怎么取舍（先看这张表）
+
+| 维度 | nRF52 | ESP32 家族（见 [ESP32-S3](../esp/esp32-s3)） |
+| --- | --- | --- |
+| 无线 | 只做 2.4 GHz 短距离：BLE、802.15.4、ANT、私有 2.4 G | BLE + WiFi（经典款另有经典蓝牙） |
+| 定位 | 电池供电的 BLE 产品：手环、标签、HID、传感器 | 要联网、要数据上云、要屏幕的多功能设备 |
+| 功耗 | 超低功耗是设计目标，休眠电流亚微安级 | 性能强，但同等睡眠电流高于 nRF52 |
+| 烧录 | 必须 SWD + J-Link（52840 Dongle 除外，走 USB） | 串口直烧，一根 USB 线搞定 |
+| 生态 | 官方工具链偏专业，教程多围绕 Nordic 自家 DK | 开源资料极多，Arduino 友好，上手快 |
+| 价格 | 芯片与官方 DK 偏贵，第三方小板居中 | 开发板二三十元量级，便宜 |
+
+**结论一句话：BLE 要做成产品、要控功耗、要进量产，选 nRF52；只是课堂作业连个手机亮个灯，ESP32 更省事。**
+
+:::tip[本页数字的可信度说明]
+本页的主频、Flash/RAM、GPIO 数、ADC 位数、定时器与外设实例数量、发射功率、接收灵敏度、供电范围、休眠电流，均核对 Nordic 官方一手材料：nRF52832 Product Specification v1.8 / v1.9、nRF52840 Product Specification v1.9、nRF5 SDK v17.1.0 文档与 SoftDevice 发布说明。具体章节号与 Table 号列在文末「外部资料来源」表。
+
+凡是没能核实到确定值的，本页明确写 **"以数据手册为准"** 并给出章节号，宁可少写一个数，也不给一个编出来的数。
+:::
+
+## 二、规格与资源
+
+### 核心规格：分型号列表（两款差很多，不要混着记）
+
+| 项目 | nRF52832 | nRF52840 | 备注 |
+| --- | --- | --- | --- |
+| 内核 | Arm Cortex-M4F，64 MHz | Arm Cortex-M4F，64 MHz | 两款内核相同，都带 FPU |
+| Flash | 512 KB（另有 256 KB 容量版本） | **1024 KB（1 MB）** | 52840 容量大一倍 |
+| RAM | 64 KB（另有 32 KB 容量版本） | **256 KB** | 52840 RAM 是 52832 的四倍 |
+| 射频协议 | BLE、蓝牙 Mesh、ANT、2.4 GHz 私有协议 | BLE、蓝牙 Mesh、**802.15.4 / Thread / Zigbee**、ANT、2.4 GHz 私有 | 802.15.4 是 52840 独占能力之一 |
+| BLE 速率 | 1 Mbps、2 Mbps | 2 Mbps、1 Mbps、500 kbps、125 kbps（Long Range） | 52832 不支持 Long Range 编码 PHY |
+| 发射功率 | -20 ～ +4 dBm，4 dB 步进 | -20 ～ **+8 dBm**，4 dB 步进 | 52840 最大发射功率更高 |
+| 接收灵敏度 | -96 dBm @ 1 Mbps BLE | -95 dBm @ 1 Mbps；-103 dBm @ 125 kbps | 数值为官方 BLE 模式典型值 |
+| 原生 USB | **没有** | **USB 2.0 Full Speed（12 Mbps）设备控制器** | 52832 外接串口芯片才行 |
+| QSPI | **没有** | **有**，32 MHz QSPI 接口 | 52840 可外接 QSPI Flash / 显示屏 |
+| GPIO | **32 个**，P0.00 ～ P0.31 | **48 个**，P0.00 ～ P0.31 加 P1.00 ～ P1.15 | 编号规则见第五节 |
+| ADC | 12 位，200 ksps，8 个可配置通道，可编程增益 | 12 位，200 ksps，8 个可配置通道，可编程增益 | 两款 ADC 规格相同 |
+| PWM | **3 个**单元，每个 4 通道，EasyDMA | **4 个**单元，每个 4 通道，EasyDMA | 通道数差异 |
+| SPI | 最多 3 个主/从 | 最多 4 个主机 / 3 个从机，EasyDMA | 与 TWI 共用实例，见第九节 |
+| TWI（I2C） | 最多 2 个主/从 | 最多 2 个主/从 | 与 SPI 成对共用实例号 |
+| UART（UARTE） | 1 个（带 RTS/CTS，EasyDMA，以 PS 为准） | **2 个**（带 RTS/CTS，EasyDMA） | UARTE 是带 DMA 的 UART |
+| 定时器 | 5 个 32 位定时器/计数器（以 PS 为准） | 5 个 32 位定时器/计数器 | 另有 3 个 RTC 实时计数器 |
+| 音频外设 | I2S、PDM 数字麦克风接口 | I2S、PDM 数字麦克风接口 | 两款都有 |
+| NFCT | 有，NFC-A 标签 | 有，NFC-A 标签 | 用于触摸配对，见第五节 |
+| 安全硬件 | 128 位 AES ECB/CCM/AAR 协处理器 | 上述外加 CryptoCell-310、Arm TrustZone、RNG | 52840 安全子系统更强 |
+| 供电范围 | 1.7 ～ 3.6 V | 1.7 ～ 5.5 V | 52840 高压范围更宽 |
+| 封装 | aQFN48（6 × 6 mm）、WLCSP50 | aQFN73（7 × 7 mm）、QFN48（6 × 6 mm）、WLCSP | 手工焊接建议用模组 |
+| 参考定位 | 通用 BLE 外设、信标、简单传感器 | 多功能 BLE 产品、Thread/Zigbee 网关、USB HID | 选型见第三节 |
+
+### 无线电关键参数表
+
+| 参数 | nRF52832 | nRF52840 | 出处 |
+| --- | --- | --- | --- |
+| 频段 | 2.4 GHz ISM | 2.4 GHz ISM | 两款 PS Feature list |
+| 最大发射功率 | +4 dBm | +8 dBm | 两款 PS Radio 章 |
+| 功率步进 | 4 dB | 4 dB | 两款 PS Radio 章 |
+| BLE 1 Mbps 灵敏度 | -96 dBm | -95 dBm | 两款 PS Radio 章 |
+| BLE 2 Mbps 灵敏度 | -89 dBm | 以 PS 为准 | 52832 Product Brief；52840 查 PS Radio 章 |
+| Long Range（125 kbps）灵敏度 | 不支持 | -103 dBm | 52840 PS Feature list |
+| 802.15.4 速率 | 不支持 | 250 kbps | 52840 PS Feature list |
+| 片上 Balun | 有，单端天线输出 | 有，单端天线输出 | 两款 PS Reference circuitry 章 |
+
+### 关于「Flash/RAM 容量」的一句实话
+
+**数据手册上的 Flash 和 RAM 不是你应用代码能用的全部。** 跑 BLE 时，内存已经被分走几块：
+
+| 占用方 | 说明 |
+| --- | --- |
+| SoftDevice（协议栈固件） | 占一段低位 Flash 和一段 RAM，具体占用见第七节 SoftDevice 表 |
+| MBR（主引导记录） | SoftDevice 带的引导区，留在 Flash 最开头 |
+| 协议栈动态缓冲 | 连接数、MTU、服务表配置不同，RAM 占用会变 |
+| 静态变量、栈、堆 | 你的全局数组和函数栈都在这里 |
+
+所以 52832 标称 64 KB RAM，扣掉 SoftDevice 最低占用和协议栈缓冲后，应用能自由支配的内存要按三四十五 KB 量级做预算（具体数值随连接数和配置变化，以你工程的 map 文件为准）。**别拿标称 RAM 直接去申请大数组。**
+
+### 一个 nRF52 特有的概念：EasyDMA
+
+**EasyDMA** 是 Nordic 给片上外设配的自动数据搬运机制：外设和内存之间收发数据不需要 CPU 逐项拷贝，配好缓冲区地址后硬件自己搬，搬完发事件通知 CPU。SPI、TWI、UARTE、PWM、PDM、I2S 这些外设都带 EasyDMA。写驱动时给外设准备好内存缓冲区，就是在配合这套机制。
+
+## 三、和兄弟型号怎么选
+
+### 型号对照表
+
+| 型号 | Flash / RAM | 无线能力 | USB / QSPI | 典型用途 |
+| --- | --- | --- | --- | --- |
+| nRF52832 | 512 KB / 64 KB（另有 256/32 版本） | BLE、Mesh、ANT、私有 2.4 G | 都没有 | 信标、简单传感器、HID、低功耗外设 |
+| nRF52840 | 1024 KB / 256 KB | BLE、Mesh、**802.15.4、Thread、Zigbee**、ANT | **都有** | 多功能 BLE 产品、Thread/Zigbee 节点与网关、USB 设备 |
+| nRF52833 | 512 KB / 128 KB | BLE、Mesh、测向、Thread、Zigbee | 无 USB（以官网为准） | 带测向要求的 BLE 定位，本页不展开 |
+| nRF52810/811/820 | 容量更小 | 只做 BLE | 视型号而定 | 成本压到最低的简单外设，本页不展开 |
+
+### 按场景推荐
+
+| 你要做的东西 | 建议 | 理由 |
+| --- | --- | --- |
+| 蓝牙信标、温湿度标签、简单开关 | nRF52832 或国产替代 | 用不到 USB 和 802.15.4，省下的成本和面积都是收益 |
+| BLE 手环、HID 键盘鼠标、带屏幕的传感器 | nRF52840 | RAM 足、外设全，USB 可直接当键盘/串口设备 |
+| Thread / Zigbee 节点或网关 | **只能选 52840（或 52833）** | 52832 射频层不支持 802.15.4，软件救不回来 |
+| 要 USB 直连电脑、枚举成串口或 HID | **只能选 52840** | 52832 没有 USB 控制器 |
+| 只想连个手机玩玩、作业演示 | 先看 [ESP32-S3](../esp/esp32-s3) 或 [ESP32-C6](../esp/esp32-c6) | 便宜、资料多、串口直烧；nRF52 的工具链成本更高 |
+| 量产电池产品，对功耗有硬指标 | nRF52 家族 | 低功耗是这条产品线的设计目标，功耗口径见第十节 |
+
+### 和站内其他 MCU 页的位置关系
+
+| 需求 | 去哪一页 |
+| --- | --- |
+| 8 位 8051 裸机、低成本数字逻辑 | [stc8051](./stc8051) |
+| AVR 架构、Arduino Uno 原版路线 | [atmega328p](./atmega328p) |
+| 双核心、PIO 编程、USB 直驱 | [rp2040](./rp2040) |
+| 国产 Cortex-M 替代 STM32 路线 | [domestic](./domestic) |
+| 跨型号移植时的寄存器与外设对照 | [跨型号移植指南](../../../reference/porting) |
+
+## 四、典型开发板与购买
+
+### 官方开发板
+
+| 板卡 | 芯片 | 板载资源 | 调试/烧录 | 备注 |
+| --- | --- | --- | --- | --- |
+| nRF52840 DK（PCA10056） | nRF52840 | 4 个 LED、4 个按钮、NFC 天线、板载 QSPI Flash、Arduino Uno R3 兼容排针、全部 GPIO 引到排针 | **板载 J-Link OB**，USB 一根线完成调试和烧录 | 官方主力 DK，做 52840 开发首选 |
+| nRF52840 Dongle（PCA10059） | nRF52840 | 1 颗 RGB LED、1 颗绿色 LED、1 个按钮、边缘 **15 个 castellated（半孔焊盘）GPIO**，**没有排针** | **无调试接口**，只能通过 USB 烧录和通信 | 插电脑上当 nRF Connect 应用的无线设备，也能烧自定义固件 |
+| nRF52832 DK（PCA10040） | nRF52832 | LED、按钮、排针，板载调试器 | 板载调试器，SWD | 老款官方 DK，市面库存逐步减少 |
+
+### 第三方板卡与模组（量级参考）
+
+| 类型 | 常见形态 | 说明 |
+| --- | --- | --- |
+| nRF52840 第三方小板 | XIAO nRF52840、Pro Micro 兼容 52840 板等 | 体积小，带天线和纽扣电池座，适合穿戴类原型 |
+| nRF52832 / 52840 模组 | 芯片 + Flash + 晶振 + 天线一体化模组 | 量产产品用，省去射频布线；模组认证可直接复用 |
+| 裸芯片 | QFN48 / aQFN73 / WLCSP 封装 | 手工焊难度高，原型阶段不建议直接打裸片板 |
+
+### 价格区间（站内口径，非官方报价，仅作量级参考）
+
+| 物品 | 量级 | 说明 |
+| --- | --- | --- |
+| nRF52840 DK（PCA10056） | 海外零售约 49 美元；国内分销约 400 元量级 | 价格随渠道和关税波动，以实时报价为准 |
+| nRF52840 Dongle（PCA10059） | 官方发布指导价约 10 美元；国内分销约 90 ～ 150 元量级 | 不同渠道价差较大 |
+| 第三方 52840 小板 | 约 80 元上下量级 | 以电商实时标价为准 |
+| nRF52840 裸芯片 | 单片数美元量级，千片单价更低 | 分销报价随订货量变化 |
+| nRF52832 裸芯片 | 十元人民币上下量级 | 同上，且注意区分 512/64 与 256/32 容量版本 |
+
+:::tip[买板建议]
+学习和原型验证直接上 **nRF52840 DK**：板载调试器、排针全、文档例子默认跑这块板，踩坑最少。只想先试 BLE 通信、不接外设在天面上玩，可以买 **Dongle**，但它没有调试口、没有排针，做硬件拓展不方便。预算紧再考虑第三方 52840 小板，注意确认天线方案和引出脚位。
+:::
+
+## 五、引脚与电源
+
+### GPIO 命名规则（新手最容易懵的一点）
+
+nRF52 的 GPIO **不是** STM32 那种 `PA0`、`PB1` 写法，也**不是** Arduino 板上印的 0、1、2 流水号。它的写法是：
+
+```text
+P<端口号>.<脚位号>
+
+P0.00   端口 0 的第 0 号脚
+P0.15   端口 0 的第 15 号脚
+P1.03   端口 1 的第 3 号脚（仅 52840 等带 P1 的型号）
+```
+
+| 型号 | 端口 | 脚位范围 | 数量 |
+| --- | --- | --- | --- |
+| nRF52832 | P0 | P0.00 ～ P0.31 | 32 个 |
+| nRF52840 | P0、P1 | P0.00 ～ P0.31，P1.00 ～ P1.15 | 48 个 |
+
+SDK 里用宏把「端口号 + 脚位号」拼成一个 32 位引脚号：`NRF_GPIO_PIN_MAP(0, 2)` 对应 `P0.02`。板子级别的宏（如 `BSP_LED_0`）已经把具体板卡的灯脚映射好了，写例子时优先用板级宏；自己接外设时，一定要对着板子丝印和 PS 的 Pin assignment 表确认 `P0.xx`，不要拿 Arduino 引脚号直接套。
+
+### 电源域
+
+| 项目 | nRF52832 | nRF52840 | 说明 |
+| --- | --- | --- | --- |
+| 供电范围 | 1.7 ～ 3.6 V | 1.7 ～ 5.5 V | 标称范围以 PS 电气特性章为准 |
+| 片上稳压 | DC/DC + LDO 两套，自动切换 | DC/DC + LDO 两套，自动切换 | DCC 脚接电感到 DC/DC 输出 |
+| 外部元件供电 | 片上 1.8 ～ 3.3 V 稳压输出可供外部 | 同左 | 具体电压档位以 PS 为准 |
+| GPIO 电平 | 跟随 VDD，3.3 V 域 | 跟随 VDD，3.3 V 域 | **GPIO 不耐 5 V**，5 V 信号要分压或电平转换 |
+| USB 供电 | 无 | VBUS 5 V 输入，片上出 3.3 V | 仅 52840 |
+
+### 哪些脚绝对不能碰
+
+| 脚位 / 信号 | 功能 | 碰了会怎样 |
+| --- | --- | --- |
+| SWDCLK、SWDIO | SWD 调试时钟与数据线 | 当成普通 IO 驱动后，调试器连不上，需要整片擦除恢复调试通道 |
+| XC1、XC2 | 32 MHz 高速晶振输入 | 晶振起不来，射频没有参考时钟，BLE 完全不工作 |
+| XL1、XL2（52840 上对应 P0.00、P0.01） | 32.768 kHz 低速晶振 | 低功耗定时和 BLE 时序不准，广播/连接异常；用内部 RC 可临时跑但精度差 |
+| NFC1、NFC2 | NFCT 天线脚，与 GPIO 复用 | UICR 里配成 NFC 功能时 GPIO 被禁用；直接外接电路可能被 NFC 场击穿保护 |
+| DEC1 ～ DEC6、DCC | 内部稳压去耦脚 / DC/DC 输出 | 不按参考电路接电容电感，芯片工作不稳定甚至损坏 |
+| VDD、VSS、VSS_PA | 电源与地，含射频供电地 | 接错电压或共地不良，射频性能崩、芯片复位 |
+| ANT | 单端射频天线输出 | 走线和净空按 PS Reference circuitry 处理，乱铺铜会让距离大幅缩短 |
+| VBUS、D-、D+（52840） | USB 供电与数据线 | 仅 52840；52832 上不存在这些信号 |
+
+### 引脚复用与映射的通用规则
+
+- nRF52 的数字外设信号（SCK、MOSI、MISO、TXD、RXD 等）可以映射到**任意 GPIO**，通过外设的 `PSEL` 寄存器配置，不是固定复用表。
+- 同一时刻一个 GPIO 只能分给一个外设；分给两个会出现不可预测行为。
+- 部分脚是「标准驱动、低频 IO」类型，驱动能力和高速边沿有限制，具体标记见 PS Pin assignments 表。
+
+## 六、最小系统与首次上电
+
+### 最小系统需要的外部器件
+
+| 器件 | 作用 | 缺失后果 |
+| --- | --- | --- |
+| 32 MHz 晶振（XC1/XC2） | 射频与高速时钟参考 | 射频无法工作；可临时用内部 64 MHz RC 跑内核，但 BLE 时序不达标 |
+| 32.768 kHz 晶振（XL1/XL2） | 低速定时、低功耗唤醒、BLE 连接计时 | 可用内部 32 kHz RC 或合成时钟顶替，但精度差，长时间睡眠和连接容易出问题 |
+| 去耦电容 | 各 DEC 脚、VDD 脚按 PS 参考电路接电容 | 供电纹波大，随机复位、功耗异常 |
+| DC/DC 电感（DCC 脚） | 片上 DC/DC 降压输出 | 不开 DC/DC 也能靠 LDO 跑，但电流明显变大；电感不按要求接会不稳 |
+| 天线与匹配电路 | 2.4 GHz 射频收发 | 天线净空被遮挡或匹配缺失，发射距离和灵敏度大幅下降 |
+| 复位脚、SWD 调试口 | 下载与调试 | 不引出 SWD 就无法烧录和调试（Dongle 除外，走 USB 出厂 bootloader） |
+
+### 用官方 DK 首次上电的检查顺序
+
+| 步骤 | 操作 | 成功标志 |
+| --- | --- | --- |
+| 1 | USB 线接 DK 板载调试器口（不是目标芯片侧的口） | 板上电源指示灯亮 |
+| 2 | 电脑设备管理器出现 J-Link / 串口设备 | 驱动正常，调试器枚举成功 |
+| 3 | 打开 nRF Connect for Desktop 的 Programmer 应用 | 能识别到开发板和芯片型号 |
+| 4 | 烧入一个板载例子（如 blinky） | 板上 LED 按例程节奏闪烁 |
+| 5 | 跑 BLE 例子前先烧 SoftDevice，再烧应用固件 | 手机 nRF Connect 能扫描到广播设备 |
+
+### 两块容易混淆的 USB 口
+
+官方 DK 上通常有两类 USB 连接：一类接**板载调试器（J-Link OB）**，负责烧录、调试、串口转 USB；另一类（52840 DK）接**目标芯片的原生 USB**，用来演示 USB 设备功能。插线前看背面丝印，插错口会出现「板子有电但看不到调试器」的情况。
+
+## 七、开发环境搭建
+
+### 两条官方软件路线怎么选
+
+Nordic 给 nRF52 准备了两套 SDK，这是入坑前必须先想清楚的分叉：
+
+| 维度 | nRF5 SDK（老路线） | nRF Connect SDK（NCS，新路线） |
+| --- | --- | --- |
+| 底层模型 | 裸机为主，可选配 FreeRTOS | 基于 **Zephyr RTOS**，也支持 Bare Metal（新系列） |
+| 协议栈形态 | **SoftDevice** 预编译固件，应用通过 `sd_*` 接口调用 | 协议栈以 Zephyr 模块形式集成，配 SoftDevice 或原生栈视项目而定 |
+| 最新状态 | **维护模式**：只修必要 bug 和安全问题，不新增 BLE 5 之后的特性 | **活跃开发**，新特性、新协议都先进 NCS |
+| 工具链 | SEGGER Embedded Studio / Keil / GCC，工程文件按板卡给 | west 多仓管理 + nRF Connect for VS Code 扩展 |
+| 适用场景 | 维护老项目、跟随老教程、只做基础 BLE 外设 | 新项目、需要 BLE Mesh / Thread / Matter / 新蓝牙特性 |
+| 版本口径 | nRF5 SDK **v17.1.0**（2021 年 8 月发布） | v3.4 分支是最后一个仍带 nRF52 支持的 LTS 分支；nRF52 已被官方视为功能完备 |
+
+**选择建议：** 跟着 Nordic 老教程或老产品维护，用 nRF5 SDK；新开项目、预计长期迭代，直接上 nRF Connect SDK（Zephyr）。两条路的例子代码本页第八节各给一段。
+
+### SoftDevice 是什么（nRF 生态特有概念，必须讲透）
+
+**SoftDevice 是 Nordic 预编译好、不提供源码的无线协议栈固件二进制。** 它不是你工程里链接进来的 `.c` 库，而是一个独立的固件映像，烧在 Flash 开头；你的应用固件烧在它后面，运行时通过一组 `sd_ble_*`、`sd_nvic_*` 之类的系统调用请求协议栈服务。
+
+| 要点 | 说明 |
+| --- | --- |
+| 为什么这么设计 | 协议栈通过蓝牙联盟认证的是这份二进制；应用层改动不影响已认证的链路层和基带 |
+| 内存占用 | SoftDevice + MBR 先占一段 Flash 和一段 RAM，应用链接脚本的起始地址要排在它后面 |
+| 怎么烧 | 先用 Programmer / nrfjprog 烧 SoftDevice hex，再烧应用 hex；只烧应用、不烧 SoftDevice，BLE 功能起不来 |
+| 选型对应芯片 | 不同 SoftDevice 支持的芯片和角色不同，选错型号链接/烧录后跑不起来 |
+
+### 常用 SoftDevice 编号对照
+
+| SoftDevice | 角色 | 支持芯片（节选） | 内存占用（官方发布说明口径） |
+| --- | --- | --- | --- |
+| S112 | 仅 Peripheral（外设从机），内存优化 | nRF52805 / 52810 / 52811 / 52820 / **52832** | 以 S112 发布说明为准 |
+| S132 | Central + Peripheral，主从都能当 | nRF52810 / **52832** | v7.0.1 口径：Flash 约 152 KB，RAM 最低约 5.54 KB |
+| S140 | Central + Peripheral，功能最全 | nRF52811 / 52820 / 52833 / **52840** | 官方口径：Flash 约 148 KB，RAM 最低约 5.296 KB，其余随连接数配置增长 |
+
+> 说明：上表 RAM 是最低占用，实际随最大连接数、MTU、服务表配置变化；Flash/RAM 数值对应具体 SoftDevice 版本号，换版本要重新查发布说明。S132 / S140 均为蓝牙 5.1 认证（以对应 SoftDevice 发布说明为准）。
+
+### 工具链与软件清单
+
+| 工具 | 用途 | 备注 |
+| --- | --- | --- |
+| nRF Connect for Desktop | 桌面应用框架，内含 Programmer（烧录）、Bluetooth Low Energy（手机侧扫描对照）等应用 | 烧录 Dongle 和 DK 都用它 |
+| nRF Command Line Tools（nrfjprog） | 命令行烧录、读芯片信息、擦除 | 配 J-Link 驱动使用 |
+| SEGGER J-Link（DK 板载 OB 或独立调试器） | SWD 调试、单步、读寄存器 | nRF52 调试链路是 SWD，不支持串口下载 |
+| nRF5 SDK v17.1.0 | 老路线的例程、驱动、SoftDevice 二进制 | 解压即用，工程按板卡分目录 |
+| nRF Connect SDK + west + VS Code 扩展 | 新路线的 Zephyr 开发环境 | 按官方文档安装工具链管理器 |
+| 兼容调试器 | 支持 J-Link 协议的兼容探头可用于 SWD | 兼容性以调试器厂商说明为准；官方稳妥选择是 J-Link |
+
+### 烧录方式对照表
+
+| 硬件 | 烧录通道 | 调试支持 | 常用工具 |
+| --- | --- | --- | --- |
+| nRF52832 裸片 / 模组 | **SWD（SWDCLK + SWDIO）** | SWD 单步调试 | J-Link / 兼容探头 + nrfjprog 或 Programmer |
+| nRF52840 DK | SWD（板载 J-Link OB 引出） | 完整 SWD 调试 | 板载调试器，USB 直连 |
+| nRF52840 Dongle（PCA10059） | **USB**，出厂 bootloader | **无调试支持**，只能烧录和 USB 通信 | nRF Connect Programmer / nrfutil |
+
+:::tip[nRF52 没有串口下载模式]
+和 ESP32 按住 BOOT 进串口下载不同，nRF52 通用情况下**不存在串口直烧路线**。52832 连 USB 控制器都没有，必须 SWD；52840 虽然有 USB，但应用调试仍走 SWD，Dongle 上的 USB 烧录依赖出厂 bootloader，不是通用的串口下载协议。
+:::
+
+## 八、完整可跑代码
+
+下面三段代码分别对应：nRF5 SDK 点灯、nRF5 SDK + SoftDevice 做 BLE 广播、nRF Connect SDK（Zephyr）点灯。例程板卡默认按官方 DK 写；换板卡时改板级 LED 宏或设备树节点即可。
+
+### 代码一：nRF5 SDK GPIO 点灯
+
+**环境**：nRF5 SDK **v17.1.0**，板卡 nRF52840 DK（PCA10056）或 nRF52832 DK（PCA10040），不依赖 SoftDevice。对应 SDK 例程目录 `examples/peripheral/blinky`。
+
+```c
+#include <stdbool.h>
+#include <stdint.h>
+#include "nrf_gpio.h"
+#include "boards.h"
+#include "nrf_delay.h"
+
+/* BSP_LED_0 是板级宏，已经映射到 DK 板上第一颗 LED 的 P0.xx 脚 */
+#define LED_PIN  BSP_LED_0
+
+int main(void)
+{
+    /* 把 LED 引脚配置为输出 */
+    nrf_gpio_cfg_output(LED_PIN);
+
+    while (true)
+    {
+        /* 翻转电平，LED 亮灭交替 */
+        nrf_gpio_pin_toggle(LED_PIN);
+        /* 阻塞延时 500 ms */
+        nrf_delay_ms(500);
+    }
+}
+```
+
+**预期输出**：板上第一颗 LED 以 1 秒周期闪烁（亮 500 ms、灭 500 ms），串口无日志输出。如果灯不亮，先核对板级宏对应的脚位，再确认 LED 是低电平点亮还是高电平点亮（DK 板载 LED 通常接成低电平点亮）。
+
+### 代码二：nRF5 SDK + SoftDevice 做 BLE 广播
+
+**环境**：nRF5 SDK **v17.1.0**；52832 配 **S132 v7.0.x**，52840 配 **S140 v7.0.x**。烧录顺序：先烧 SoftDevice hex，再烧本应用 hex。对应 SDK 例程目录 `examples/ble_peripheral/ble_app_beacon` 一类，下面是剥掉业务逻辑后的最小广播骨架。
+
+```c
+#include <stdint.h>
+#include <string.h>
+#include "nrf_sdh.h"
+#include "nrf_sdh_ble.h"
+#include "ble_advdata.h"
+#include "ble_gap.h"
+#include "nrf_log.h"
+#include "nrf_log_ctrl.h"
+#include "nrf_util.h"
+#include "boards.h"
+
+#define APP_BLE_CONN_CFG_TAG    1
+#define DEVICE_NAME             "nRF52-Adv"
+
+static ble_gap_adv_params_t m_adv_params;
+static uint8_t              m_advdata[BLE_GAP_ADV_MAX_SIZE];
+
+/* 初始化并使能 SoftDevice（协议栈） */
+static void ble_stack_init(void)
+{
+    ret_code_t err_code;
+
+    err_code = nrf_sdh_enable_request();
+    APP_ERROR_CHECK(err_code);
+
+    uint32_t ram_start = 0;
+    err_code = nrf_sdh_ble_default_cfg_set(APP_BLE_CONN_CFG_TAG, &ram_start);
+    APP_ERROR_CHECK(err_code);
+
+    err_code = nrf_sdh_ble_enable(&ram_start);
+    APP_ERROR_CHECK(err_code);
+}
+
+/* 设置设备名 */
+static void gap_params_init(void)
+{
+    ble_gap_sec_mode_t sec_mode;
+    ret_code_t        err_code;
+
+    sec_mode.sm = BLE_GAP_SEC_MODE_1;
+    sec_mode.lv = BLE_GAP_SEC_LEVEL_1;
+
+    err_code = sd_ble_gap_device_name_set(
+        &sec_mode,
+        (const uint8_t *)DEVICE_NAME,
+        strlen(DEVICE_NAME));
+    APP_ERROR_CHECK(err_code);
+}
+
+/* 填充并编码广播数据 */
+static void advertising_init(void)
+{
+    ble_advdata_t advdata;
+    uint8_t       len = BLE_GAP_ADV_MAX_SIZE;
+    ret_code_t    err_code;
+
+    memset(&advdata, 0, sizeof(advdata));
+    advdata.name_type = BLE_ADVDATA_FULL_NAME;
+    advdata.flags     = BLE_GAP_ADV_FLAGS_LE_ONLY_GENERAL_DISC_MODE;
+
+    err_code = ble_advdata_encode(&advdata, m_advdata, &len);
+    APP_ERROR_CHECK(err_code);
+
+    memset(&m_adv_params, 0, sizeof(m_adv_params));
+    m_adv_params.type        = BLE_GAP_ADV_TYPE_ADV_IND;
+    m_adv_params.interval   = MSEC_TO_UNITS(100, UNIT_0_625_MS);
+    m_adv_params.filter_policy = BLE_GAP_ADV_FP_ANY;
+}
+
+/* 启动广播 */
+static void advertising_start(void)
+{
+    ret_code_t err_code = sd_ble_gap_adv_start(&m_adv_params);
+    APP_ERROR_CHECK(err_code);
+}
+
+int main(void)
+{
+    ret_code_t err_code = NRF_LOG_INIT(NULL);
+    APP_ERROR_CHECK(err_code);
+
+    ble_stack_init();
+    gap_params_init();
+    advertising_init();
+    advertising_start();
+
+    NRF_LOG_INFO("Advertising started as %s", DEVICE_NAME);
+
+    while (true)
+    {
+        /* 交给 SoftDevice 等待事件，事件到来时被唤醒 */
+        (void)sd_app_evt_wait();
+        NRF_LOG_FLUSH();
+    }
+}
+```
+
+**预期输出**：串口日志打印 `Advertising started as nRF52-Adv`；手机打开 nRF Connect 或系统蓝牙扫描，能看到名为 `nRF52-Adv` 的设备持续广播。广播包有效载荷上限 31 字节，能塞的自定义数据量有限，这点和站内 [17 蓝牙 BLE](../../esp-basics/17-ble) 课文口径一致。
+
+### 代码三：nRF Connect SDK（Zephyr）点灯
+
+**环境**：nRF Connect SDK **v3.4.x**（基于 Zephyr 4.4，最后一个带 nRF52 支持的 LTS 分支），板卡 `nrf52840dk/nrf52840`。对应 Zephyr 例程 `samples/basic/blinky`。
+
+```c
+#include <zephyr/kernel.h>
+#include <zephyr/drivers/gpio.h>
+
+/* 设备树别名 led0，对应 DK 板上的第一颗 LED */
+#define LED0_NODE  DT_ALIAS(led0)
+
+static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
+
+int main(void)
+{
+    int ret;
+
+    if (!gpio_is_ready_dt(&led))
+    {
+        return 0;
+    }
+
+    ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE);
+    if (ret < 0)
+    {
+        return 0;
+    }
+
+    while (1)
+    {
+        gpio_pin_toggle_dt(&led);
+        k_sleep(K_MSEC(500));
+    }
+}
+```
+
+**预期输出**：板上第一颗 LED 以 1 秒周期闪烁。Zephyr 路线下引脚来自设备树（`.dts` / `.overlay`），换板卡只需改 board target，不改应用代码。
+
+### 三段代码的对照小结
+
+| 代码 | SDK / 框架 | 协议栈 | 引脚来源 | 主循环等待方式 |
+| --- | --- | --- | --- | --- |
+| 代码一 | nRF5 SDK v17.1.0 | 无 | 板级宏 `BSP_LED_0` | `nrf_delay_ms` 阻塞 |
+| 代码二 | nRF5 SDK v17.1.0 | S132 / S140 SoftDevice | 板级宏 | `sd_app_evt_wait` 等协议栈事件 |
+| 代码三 | NCS v3.4.x / Zephyr 4.4 | Zephyr BLE 栈（本例未开 BLE） | 设备树 `led0` 别名 | `k_sleep` 交给内核调度 |
+
+## 九、外设能力与常用模块搭配
+
+### 外设速查表
+
+| 外设 | nRF52832 | nRF52840 | 说明与搭配建议 |
+| --- | --- | --- | --- |
+| ADC（SAADC） | 12 位，200 ksps，8 通道，可编程增益 | 同左 | 读电位器、电池电压、模拟传感器；增益档位与输入范围以 PS SAADC 章为准 |
+| PWM | 3 单元 × 4 通道，EasyDMA | 4 单元 × 4 通道，EasyDMA | 调光、蜂鸣器音调、电机简易调速 |
+| SPI | 最多 3 个主/从 | 最多 4 主 / 3 从 | 接屏幕、Flash、传感器；信号脚可任意映射 |
+| TWI（I2C） | 最多 2 个 | 最多 2 个 | 接温湿度、OLED、传感器；地址冲突查 [I2C 地址表](../../i2c-addresses) |
+| UARTE | 1 个（以 PS 为准） | 2 个 | 带 DMA，可加 RTS/CTS 流控 |
+| 定时器 | 5 个 32 位（以 PS 为准） | 5 个 32 位 | 定时、输入捕获、脉冲计数 |
+| RTC | 3 个 | 3 个 | 低功耗定时，睡眠状态下继续跑 |
+| NFCT | NFC-A 标签 | NFC-A 标签 | 触摸配对、NFC 标签；天线脚复用 GPIO |
+| USB | 无 | USB 2.0 Full Speed 设备 | 枚举成串口、HID 键盘鼠标、U盘类设备 |
+| QSPI | 无 | 32 MHz QSPI | 外接 QSPI Flash 或显示屏 |
+| PDM | 有 | 有 | 接数字 MEMS 麦克风 |
+| I2S | 有 | 有 | 音频输入输出 |
+| QDEC | 有 | 有 | 正交编码器解码 |
+| 加密协处理 | AES ECB/CCM/AAR | 外加 CryptoCell-310、TrustZone | BLE 配对加密由协议栈使用 |
+
+### SPI 与 TWI 共用实例（容易踩的坑）
+
+nRF52 的 SPI 和 TWI **成对共用同一组外设实例号**：实例 0 既能配成 SPI0 也能配成 TWI0，实例 1 既能配成 SPI1 也能配成 TWI1。也就是说：
+
+- 同一实例**不能同时**既跑 SPI 又跑 TWI；
+- 要用两路 SPI 加一路 TWI，就得把总线分配到不同实例上；
+- 初始化某实例前先确认它没被另一种总线占用，否则寄存器配置互相覆盖。
+
+### 常用模块搭配表
+
+| 想接的东西 | 走哪个外设 | 备注 |
+| --- | --- | --- |
+| 电位器 / 模拟传感器 | SAADC 通道 | 注意 ADC 输入范围和增益档位，超范围先分压 |
+| WS2812 灯带 | PWM 或 GPIO + PPI 时序 | 严格时序靠 PPI/GPIOTE 硬件配合，软件翻转不稳 |
+| OLED 屏幕（SSD1306） | TWI | 经典 0.96 寸屏，地址常见 0x3C |
+|  SPI 屏幕 / Flash | SPI | 注意片选脚和 SPI 实例分配 |
+| 数字麦克风 | PDM | 52832 / 52840 都带 PDM 接口 |
+| 蜂鸣器 | PWM | 定音调频，音量加三极管驱动 |
+| 按键 | GPIO + GPIOTE | 可用内部上拉，消抖在软件或定时器里做 |
+| USB 键盘 / 鼠标 | 52840 原生 USB | 52832 做不了 USB HID |
+
+## 十、电气特性与功耗
+
+### 供电与电平
+
+| 项目 | nRF52832 | nRF52840 | 出处 |
+| --- | --- | --- | --- |
+| 供电范围 | 1.7 ～ 3.6 V | 1.7 ～ 5.5 V | 两款 PS Power 章 |
+| GPIO 电平 | 3.3 V 域，不耐 5 V | 3.3 V 域，不耐 5 V | 以 PS GPIO 电气特性为准 |
+| 片上稳压 | DC/DC + LDO 自动切换 | DC/DC + LDO 自动切换 | DCC 按参考电路接电感 |
+| 温度范围 | -40 ～ 85 ℃（以 PS 为准） | -40 ～ 85 ℃（以 PS 为准） | 两款 PS 额定条件章 |
+
+### 射频收发电流（官方典型值，DC/DC @ 3 V 口径）
+
+| 状态 | nRF52832 | nRF52840 |
+| --- | --- | --- |
+| TX @ 0 dBm | 约 5.3 mA | 约 4.8 mA |
+| RX @ 1 Mbps | 约 5.4 mA | 约 4.6 mA |
+| TX @ 最大发射功率 | 约 7.5 mA @ +4 dBm | 以 PS Radio 章为准 |
+
+### 低功耗模式
+
+| 模式 | nRF52832 典型电流 | nRF52840 典型电流 | 说明 |
+| --- | --- | --- | --- |
+| System OFF（不保留 RAM） | 约 0.3 µA @ 3 V | 约 0.4 µA @ 3 V | 最低功耗，靠引脚或 NFC 场唤醒 |
+| System OFF（保留全部 RAM） | 约 0.7 µA @ 3 V | 以 PS 为准 | RAM 保持供电 |
+| System ON（不保留 RAM，RTC 唤醒） | 约 1.9 µA @ 3 V | 约 1.5 µA @ 3 V | 外设空闲，低速时钟跑 RTC |
+| 运行 CoreMark | 约 58 µA/MHz（从 Flash） | 约 52 µA/MHz（从 Flash） | 功耗效率指标，随主频变化 |
+
+> 以上电流为官方数据手册典型值，实际板子电流取决于外设挂载、广播间隔、连接间隔、DC/DC 是否启用和外围器件漏电；具体最大值、各模式逐项电流以对应 PS Current consumption 章为准。电池容量估算与供电方案见 [电源与电池](../../power-battery)。
+
+### 功耗设计要点
+
+| 要点 | 说明 |
+| --- | --- |
+| 广播间隔与连接间隔 | 间隔越短越费电；产品量产前按实测功耗调间隔参数 |
+| 不用的外设及时关 | 每个外设可独立电源管理，初始化了但不用会漏电 |
+| 32.768 kHz 晶振 | 低功耗定时精度依赖它；省掉晶振改用内部 RC 会牺牲计时精度 |
+| DC/DC 使能 | 按参考电路接电感并使能 DC/DC，比纯 LDO 省电 |
+| GPIO 悬空 | 悬空脚不定态会增加漏电，不用的脚配成输出或上下拉 |
+
+## 十一、常见坑
+
+这张表里的每一条都是真机上会遇到、而且会浪费半天的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 照着 ESP32 思路找串口下载模式，怎么都烧不进去 | nRF52 没有通用串口下载路线，52832 必须 SWD | 接 SWDCLK/SWDIO/GND，用 J-Link 或兼容探头 + Programmer / nrfjprog |
+| 2 | 编译通过、烧录成功，但 BLE 起不来，手机扫不到 | 只烧了应用固件，**没烧 SoftDevice**；或 SoftDevice 型号与芯片不匹配 | 先烧对应芯片的 SoftDevice（52832 用 S132/S112，52840 用 S140），再烧应用 |
+| 3 | 链接时报 RAM 不够，或运行后随机崩溃 | SoftDevice 先占走一段 RAM，应用链接脚本的 RAM 起始地址没排在它后面 | 用 SDK 对应 SoftDevice 的链接脚本，按 `nrf_sdh_ble_app_ram_start_get` 口径调整应用 RAM 起点 |
+| 4 | 代码里写 `PA0`、`GPIO2`，编译过了但灯不亮、外设不动 | nRF52 编号是 `P0.00` 式端口.脚位号，和 Arduino/STM32 引脚号不是一套 | 对着 PS Pin assignment 和板级宏写，用 `NRF_GPIO_PIN_MAP` 拼引脚号 |
+| 5 | 项目要做 Thread / Zigbee，选了 52832 才发现跑不起来 | **52832 射频层不支持 802.15.4**，软件协议栈救不回来 | 换 52840 或 52833，选型阶段先核对协议支持表 |
+| 6 | Dongle 上想接传感器，翻遍板子找不到排针 | PCA10059 只有边缘 15 个半孔焊盘，没有排针，也没有调试口 | 原型接外设用 DK；Dongle 只做无线网关或极简应用 |
+| 7 | 天线距离近、 RSSI 差，或一装外壳就断连 | 天线净空区被金属、电池、铺铜遮挡 | 按 PS Reference circuitry 留净空，天线下方不铺铜，外壳避开金属遮挡 |
+| 8 | 上电后射频不起振，或睡眠唤醒后广播时序乱 | 32 MHz 晶振 / 32.768 kHz 晶振没接好、不起振，或用了内部 RC 硬撑 | 两颗晶振按参考电路接好；低功耗定时优先用 32.768 kHz 晶振 |
+| 9 | 老教程工程在新机器上编译不过，新蓝牙特性加不上去 | nRF5 SDK v17.1.0 已是维护模式，BLE 5 之后的特性（测向、LE Audio 等）不再支持 | 新项目评估迁移 nRF Connect SDK（Zephyr）；老维护项目留在 SDK17 |
+| 10 | 把 NFC1/NFC2 当普通 GPIO 接了外设，功能异常还漏电 | 这两脚默认 UICR 配成 NFC 功能，GPIO 被禁用且带特殊保护 | 不用 NFC 时按手册改 UICR 的 NFCPINS 配置；要 NFC 就别接普通外设 |
+| 11 | 5 V 传感器接到 GPIO 后不久脚位失灵 | nRF52 GPIO 是 3.3 V 域，不耐 5 V | 加电阻分压或电平转换芯片，5 V 信号直进 GPIO 会伤输入保护 |
+| 12 | 同一根总线上 SPI 和 I2C 都想用，波形互相打架 | SPI/TWI 成对共用实例号，一个实例不能同时跑两种总线 | 把两种总线分到不同实例，初始化前确认实例没被占用 |
+| 13 | 烧录后调试器突然连不上 SWD | 应用代码把 SWDCLK/SWDIO 当普通 IO 驱动了，或调试口被配置关闭 | 按住复位/擦除流程恢复 SWD；后续不要占用这两个脚 |
+| 14 | 内存表里标称 64 KB RAM，申请两个 20 KB 数组就崩 | 标称 RAM 要先扣 SoftDevice、协议栈缓冲和系统占用 | 按 map 文件里应用可用 RAM 做预算，大缓冲流式处理 |
+
+### 三个值得单独展开的坑
+
+:::tip[坑 1：只烧应用不烧 SoftDevice，是最常见的第一次失败]
+现象：例程编译烧录都成功，板载 LED 可能还闪，但手机 nRF Connect 扫描完全看不到设备，日志停在协议栈初始化附近。
+
+原因：BLE 功能跑在 SoftDevice 这份独立固件里。应用固件只是排在 SoftDevice 后面的第二段程序；没有 SoftDevice，`sd_ble_gap_adv_start` 这类调用根本没有服务可请求。
+
+解决：在 Programmer 里先烧对应型号的 SoftDevice hex（52832 选 S132 或 S112，52840 选 S140），确认烧录成功后再烧应用 hex。换 SoftDevice 版本后注意应用链接脚本和 RAM 起点要配套。
+:::
+
+:::tip[坑 2：GPIO 命名体系和 Arduino 直觉对不上]
+现象：买的第三方板标着「D2」「A0」，自己查 SDK 例子写的是 `P0.02`，两边怎么都对不上。
+
+原因：nRF52 芯片级编号是端口加脚位（`P0.00` ～ `P0.31`，52840 另有 `P1.00` ～ `P1.15`）；Arduino 核心或第三方板再把这套编号映射成流水号，映射规则每家不同。芯片手册上只有 `P0.xx`，没有「D2」。
+
+解决：先看板子丝印和原理图给的芯片脚位，用 `NRF_GPIO_PIN_MAP(port, pin)` 写代码；用板级 LED/按键宏时，确认宏展开对应的 `P0.xx`。跨平台移植时的引脚对照思路见 [跨型号移植指南](../../../reference/porting)。
+:::
+
+:::tip[坑 3：老 nRF5 SDK 不再加新特性，选型时就要想清路线]
+现象：跟着几年前的教程用 nRF5 SDK 做项目，后来想加蓝牙测向、LE Audio 或新的 Mesh 特性，发现 SDK 里根本没有对应接口。
+
+原因：nRF5 SDK 自 v17.1.0 起进入维护模式，只做必要的缺陷和安全更新，BLE 5 之后的新特性不会再 backport；新特性优先进 nRF Connect SDK（Zephyr）。
+
+解决：新项目直接评估 NCS；老项目继续在 SDK17 上维护，记录好后续迁移成本。NCS v3.4 分支是最后一个带 nRF52 支持的 LTS 分支，nRF52 在官方路线图上已被视为功能完备。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。做到哪条卡住，问题就在那条。
+
+### A. 硬件与连接
+
+- [ ] **DK 上电后电源灯亮**
+  成功标志：板上至少一个电源指示 LED 常亮
+- [ ] **调试器在电脑上枚举成功**
+  成功标志：设备管理器 / nRF Connect Programmer 能看到 J-Link 或对应调试设备
+- [ ] **Programmer 能读到芯片型号和 Flash 容量**
+  成功标志：识别出 nRF52832 或 nRF52840，容量与选型一致
+- [ ] **SWD 两根线接触可靠**
+  成功标志：能读出芯片信息，不需要反复重插
+
+### B. 芯片身份
+
+- [ ] **确认内核与主频**
+  成功标志：资料核对为 Cortex-M4F 64 MHz
+- [ ] **确认 Flash / RAM 容量**
+  成功标志：52832 为 512 KB / 64 KB（或 256/32 版本），52840 为 1 MB / 256 KB
+- [ ] **确认无线能力边界**
+  成功标志：做 Thread/Zigbee 的板子是 52840 或 52833，不是 52832
+
+### C. 软件环境
+
+- [ ] **SDK 路线已定**
+  成功标志：维护老项目用 nRF5 SDK v17.1.0；新项目用 NCS v3.4.x（Zephyr）
+- [ ] **SoftDevice 型号与芯片匹配**
+  成功标志：52832 配 S132/S112，52840 配 S140，版本与 SDK 文档一致
+- [ ] **点灯例程跑通**
+  成功标志：代码一或代码三编译烧录后，板载 LED 闪烁
+- [ ] **BLE 广播例程跑通**
+  成功标志：手机 nRF Connect 能扫描到自定义设备名
+
+### D. 外设
+
+- [ ] **ADC 能读模拟量**
+  成功标志：转动电位器时原始值在 0 ～ 4095 之间连续变化
+- [ ] **一路 SPI 或 TWI 设备通信正常**
+  成功标志：传感器 / 屏幕能读到固定标识或正常显示
+- [ ] **PWM 能调光或定调**
+  成功标志：LED 亮度可调或蜂鸣器发出稳定音调
+
+### E. 功耗与低功耗
+
+- [ ] **进睡眠模式后电流下降**
+  成功标志：万用表测到休眠电流明显低于运行电流（具体值以 PS 口径为准）
+- [ ] **RTC 或引脚能唤醒**
+  成功标志：唤醒后程序从睡眠处继续，数据不丢
+
+### F. 排错能力
+
+- [ ] **知道 SWDCLK / SWDIO 不能当普通 IO**
+- [ ] **知道 NFC1 / NFC2 默认不是普通 GPIO**
+- [ ] **知道 32 MHz 与 32.768 kHz 两颗晶振各自的作用**
+- [ ] **知道烧不进去时先检查调试器连接和 SoftDevice 是否烧过**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：USB 线、调试器驱动、SWD 接线、插错口
+- 卡在 **B**：芯片买错型号或容量批次不符
+- 卡在 **C**：SoftDevice 没烧、型号配错、链接脚本 RAM 起点不对
+- 卡在 **D**：引脚编号写错、SPI/TWI 实例冲突、增益档位超范围
+- 卡在 **E**：晶振未起振、外设没关、GPIO 悬空漏电
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| 搞清 BLE 广播、连接、GATT 概念 | [17 蓝牙 BLE](../../esp-basics/17-ble)、[36 BLE 入门](../../esp-basics/36-ble) |
+| 对比 WiFi + BLE 路线的 MCU | [ESP32-S3](../esp/esp32-s3)、[ESP32-C6](../esp/esp32-c6) |
+| 看其他裸机 MCU 路线 | [其他 MCU 图鉴](./)、[图鉴总览](../) |
+| 理解电池供电与功耗预算 | [电源与电池](../../power-battery) |
+| 跨芯片移植时的外设与引脚对照 | [跨型号移植指南](../../../reference/porting) |
+| 8051 / AVR / RP2040 / 国产 MCU | [stc8051](./stc8051)、[atmega328p](./atmega328p)、[rp2040](./rp2040)、[domestic](./domestic) |
+
+### 具体到 nRF52 的深入方向
+
+| 主题 | 建议材料 |
+| --- | --- |
+| BLE 服务与特征开发 | nRF Connect SDK 的 Bluetooth  samples；站内 [36 BLE 入门](../../esp-basics/36-ble) 的 GATT 模型通用 |
+| SoftDevice 接口与内存布局 | nRF5 SDK v17.1.0 文档的 SoftDevice 章与对应版本发布说明 |
+| Thread / Zigbee 开发 | nRF Connect SDK 的 Thread / Zigbee 样例（仅 52840 / 52833 硬件） |
+| USB 设备枚举（HID / 串口） | nRF52840 PS USB 章 + NCS USB samples |
+| 低功耗优化 | 对应 PS Current consumption 章与 Nordic 功耗优化白皮书 |
+
+### 一句话总结
+
+**nRF52 = Cortex-M4F 64 MHz + 超低功耗 BLE；52832 通用省钱，52840 外设全、带 USB 和 802.15.4。**
+
+选型记住三个分界：要 Thread/Zigbee 选 52840，要 USB 选 52840，只做简单 BLE 外设 52832 足够；上手记住三件事：**SWD 烧录、SoftDevice 先占内存、GPIO 按 P0.xx 编号**。其余的，照着官方例程一步步来。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| 内核 64 MHz Cortex-M4F、512/256 KB Flash、64/32 KB RAM、32 GPIO、12 位 200 ksps ADC 8 通道、3 个 4 通道 PWM、最多 3 SPI / 2 TWI、供电 1.7 ～ 3.6 V、发射 -20 ～ +4 dBm、灵敏度 -96 dBm @ 1 Mbps | **nRF52832 Product Specification v1.8 / v1.9**，Feature list 章与 Radio / Power 章；Mouser 托管 PS v1.8 文本核对 |
+| 52832 收发电流 5.3 mA TX @ 0 dBm、5.4 mA RX @ 1 Mbps、System OFF 0.3 µA、System ON 1.9 µA、CoreMark 215、58 µA/MHz | **nRF52832 Product Specification v1.9**，Current consumption 章；nRF52832 Product Brief v2.2 对照 |
+| 1 MB Flash、256 KB RAM、48 GPIO、4 个 4 通道 PWM、5 个 32 位定时器、最多 4 SPI 主 / 3 SPI 从、2 TWI、2 UART、USB 2.0 FS、QSPI 32 MHz、ADC 8 通道、供电 1.7 ～ 5.5 V | **nRF52840 Product Specification v1.9**（4413_417），Feature list 章、4.2 Memory 节、6.9 GPIO 节、Peripherals 各节 |
+| 52840 发射 -20 ～ +8 dBm、灵敏度 -95 dBm @ 1 Mbps、-103 dBm @ 125 kbps、802.15.4 250 kbps、4.8 mA TX @ 0 dBm、4.6 mA RX、0.4 µA OFF / 1.5 µA ON、CoreMark 212 | **nRF52840 Product Specification v1.9**，Feature list 章与 Power / Radio 章 |
+| SWDCLK / SWDIO 调试脚、XC1/XC2 32 MHz 晶振、XL1/XL2 32.768 kHz 晶振、NFC1/NFC2 复用脚、USB D-/D+、各 DEC 去耦脚 | **nRF52840 Product Specification v1.9**，Pin assignments 章（页 845 起）与 Reference circuitry 章 |
+| S112 / S132 / S140 支持芯片范围与角色、S132 v7.0.1 Flash 152 KB / RAM 5.54 KB、S140 Flash 148 KB / RAM 5.296 KB | Nordic 官网 SoftDevice 产品页（S112 / S132 / S140）与 S132 v7.0.1 发布说明、S140 下载页内存说明 |
+| nRF5 SDK v17.1.0 发布日期 2021 年 8 月、维护模式定位、支持的 SoftDevice 版本；NCS v3.4 为最后带 nRF52 支持的 LTS 分支、基于 Zephyr 4.4 | Nordic 官网 nRF5 SDK 页、DevZone「nRF Connect SDK and nRF5 SDK statement」、NCS v3.4.0 / v3.4.2 Release Notes |
+| 板卡资源：nRF52840 DK（PCA10056）板载 LED/按钮/NFC/QSFlash/排针/板载 J-Link；Dongle（PCA10059）15 个半孔 GPIO、无调试口、USB 烧录 | Nordic 官网 nRF52840 DK 页与 nRF52840 Dongle 页；DigiKey 产品页价格口径 |
+| 价格区间（DK 约 49 美元 / 国内约 400 元量级、Dongle 约 10 美元指导价 / 90 ～ 150 元量级、裸芯片数美元或十元量级） | DigiKey / DigiKey CN 产品页与 1688 分销挂牌价，**站内口径，非官方报价，仅作量级参考** |
+| ADC 增益档位明细、单脚驱动能力、ESD 等级、各外设最大电流、52832 定时器/RTC 与 UART 实例精确计数、52840 2 Mbps 灵敏度 | 对应型号 Product Specification 的 SAADC / GPIO / Electrical specification / Peripherals 章节，**本页不给具体数字，以数据手册为准** |

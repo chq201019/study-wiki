@@ -1,0 +1,972 @@
+---
+title: RK3568（泰山派 LubanCat）
+description: 四核 A55 2.0GHz、Mali-G52 2EE、NPU 官方标称 1 TOPS（厂商规格书常标 0.8 TOPS@INT8）、双千兆、PCIe3.0 与 SATA3.0；接口比树莓派猛，但 BSP 内核偏老、GPU/NPU 驱动依赖厂商包、mainline 支持有限，刷错固件变砖要靠 MaskRom 救命
+sidebar_position: 2
+---
+
+# RK3568（泰山派 LubanCat）
+
+**如果你现在只想知道该不该买：先想清楚你要 Linux 生态还是要工业接口。** RK3568 是瑞芯微的中端应用处理器，四核 Cortex-A55，板载双千兆网口、PCIe、SATA、USB3.0、多路显示和一颗轻量 NPU，接口密度明显高于同价位树莓派。但它的软件生态没有树莓派省心：系统镜像由板卡厂商提供，内核大多停留在厂商维护的 BSP 版本，GPU 要装专有用户态库，NPU 要走瑞芯微自家的 RKNN 工具链，上游 mainline 内核对 GPU/NPU 的支持也还不完整。
+
+**如果你已经在用：这一页先帮你避开三个最浪费时间的坑。**
+
+| 反直觉的点 | 后果 |
+| --- | --- |
+| 调试串口默认波特率是 **1500000**，不是 MCU 教程里常见的 115200 | 串口连上去全是乱码，以为线坏了 |
+| 网口数量、M.2/SATA、WiFi 模组都是**板卡决定**的，不是芯片决定的 | 照芯片手册接线，发现板子上根本没有这个口 |
+| 变砖之后靠 **MaskRom 模式**救机，进不去就只能反复短接测试点 | 刷机失败后以为板子报废 |
+
+本页以野火 LubanCat-2（鲁班猫2，RK3568 版本）为主要参照板，同时对照 Firefly ROC-RK3568-PC、荣品 PRO-RK3568 核心板。「泰山派」是市面上对一类瑞芯微开发板的称呼，不同厂商同名板卡的接口与配置可能不同，**购买和接线前以你手上那块板卡的官方手册为准**。
+
+下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
+
+## 一、它是什么
+
+### 一句话定位
+
+RK3568 是瑞芯微（Rockchip，福建福州的 Fabless 芯片设计公司）在 2021 年前后推出的 **中端应用处理器**。应用处理器（Application Processor）和你在 MCU 页面见到的单片机（如 STM32、ESP32）不是一类东西：它内部跑的是一颗完整的 Linux 或 Android 操作系统，有 MMU（内存管理单元），能挂大容量内存和 eMMC，职责是「跑系统、跑图形、跑网络服务」；MCU 则是裸机或实时系统，职责是「确定地读电平、控时序」。两者的区别可以先读站内 [01 Linux 是什么](../../linux-basics/01-what-is-linux)。
+
+它的典型去向是物联网网关、NVR/XVR 硬盘录像机、云终端、工控 HMI、商业显示和边缘 AI 盒子，而不是手机。
+
+### 内核架构：四核 Cortex-A55
+
+| 项目 | 说明 |
+| --- | --- |
+| CPU | 四核 64 位 ARM Cortex-A55，ARMv8.2-A 架构 |
+| 最高主频 | 2.0 GHz |
+| 制程 | 22 nm |
+| 缓存 | 每核 32 KB L1 指令缓存 + 32 KB L1 数据缓存；片内 512 KB 统一 L3 缓存（带 ECC） |
+| 扩展指令 | ARM Neon SIMD、单双精度 VFP、ARMv8 密码扩展、TrustZone |
+| 电源域 | 四个 CPU 核各有独立电源域，可按场景开关 |
+
+Cortex-A55 是 ARM 的**能效核**设计：单核性能不强，主打每瓦效率和多核吞吐。它不是 Cortex-A76/A78 那种大核，别拿它和旗舰手机 SoC 比峰值性能；在 Linux 桌面上开几个终端、跑 Web 服务、做轻量推理才是它的主战场。
+
+### 在瑞芯微家族里的位置
+
+```text
+2021  RK3566   四核 A55 @1.8GHz，Mali-G52，1 TOPS 档 NPU，单/双千兆，入门面板与教育板
+2021  RK3568   四核 A55 @2.0GHz，Mali-G52，1 TOPS 档 NPU，双千兆，PCIe3.0/SATA/USB3.0  ← 本页
+2024  RK3576   四核 A72 + 四核 A53，6 TOPS 档 NPU，性能与 AI 再上一档
+2022  RK3588   四核 A76 + 四核 A55，6 TOPS 档 NPU，8K 解码，旗舰桌面/边缘算力板
+```
+
+（年份与定位是产品大类口径，具体批次频率、后缀见瑞芯微官网。）
+
+RK3568 还有若干后缀版本：商业级 RK3568 / RK3568B2、工业级 RK3568J、车规或宽温档 RK3568M。后缀主要差别在温度等级、出厂标定和供货场景，**核心 IP 与外设清单一致**，具体差异以芯片数据手册为准。
+
+### 本页必须先讲清的核心矛盾
+
+RK3568 这颗芯片的宣传参数很好看，但真正决定上手难度的是软件生态，这也是它和树莓派最大的差别：
+
+| 维度 | RK3568 板卡 | 树莓派（对照） |
+| --- | --- | --- |
+| 系统镜像来源 | 板卡厂商基于瑞芯微 BSP 自行打包 Debian / Ubuntu / Android / Buildroot | 树莓派官方维护 Raspberry Pi OS，社区镜像众多 |
+| 内核 | 多为厂商下游 BSP 内核（4.19 / 5.10 / 6.1 各档），主线合并进度有限 | 官方内核长期跟进上游，mainline 支持成熟 |
+| GPU | Mali-G52 2EE，需要厂商提供的专有用户态库；mainline 走 Panfrost，完整度随版本变化 | 官方闭源驱动 + 社区开源方案都有资料 |
+| NPU | 必须用瑞芯微 RKNN 工具链（PC 端转模型、板端 Lite2 推理库 + 下游 rknpu2 驱动） | 树莓派无独立 NPU |
+| 软件安装 | 老 BSP 发行版源里新软件版本偏旧，碰到「装不上」先查内核与发行版年代 | 发行版新、包多、踩坑资料多 |
+
+一句话：**买 RK3568 是买「工业接口和板级资料」，不是买「开箱即用的 Linux 社区生态」。**
+
+:::tip[本页数字的可信度说明]
+本页芯片级参数核对了瑞芯微官网 RK3568 产品页与 RK3568 Datasheet Rev 2.4 的特性章节；板卡级参数核对了野火 LubanCat 选型手册与快速使用手册、Firefly ROC-RK3568-PC 规格书 V1.1 及社区升级文档、荣品核心板商品规格表。凡是没查到确定值的（具体功耗电流、完整引脚复用表、内存容量上限），本页写「以数据手册为准」并给出出处章节，不估数、不照抄二手博客。
+:::
+
+## 二、规格与资源
+
+### 核心规格（芯片级）
+
+| 项目 | 参数 | 备注 |
+| --- | --- | --- |
+| CPU | 四核 64 位 Cortex-A55，最高 2.0 GHz | 22 nm，ARMv8.2-A |
+| GPU | ARM Mali-G52 2EE（双核） | 支持 OpenGL ES 1.1/2.0/3.2、OpenCL 2.0、Vulkan 1.1，带 2D 加速 |
+| NPU | 官方标称最高 1 TOPS | 精度与口径见下方「NPU 算力说明」 |
+| 内存接口 | DDR3 / DDR3L / DDR4 / LPDDR3 / LPDDR4 / LPDDR4X，带 ECC | 具体档位由板卡决定 |
+| 存储介质 | eMMC 5.1、SD/SDIO 3.0、SPI NOR / NAND | 板卡引出情况各有不同 |
+| 以太网 | 双路 GMAC（支持 10/100/1000M），一路可走 QSGMII | 是否引到两个 RJ45 看板子设计 |
+| PCIe | PCIe 3.0（1×2 lane 或 2×1 lane）+ PCIe 2.1 | 板卡常把 PCIe3.0 接到 M.2 NVMe |
+| SATA | SATA 3.0，芯片多通道 | 板卡常见引出 1 路 |
+| USB | USB 3.0 双通道、USB 2.0 多通道 | 板卡引出 1～2 路 USB3.0 HOST + OTG 口 |
+| 显示接口 | eDP、HDMI 2.0、MIPI-DSI、LVDS、24-bit RGB、EBC | 支持多屏异显 |
+| 摄像头接口 | MIPI-CSI（配合 8 MP ISP，支持 HDR） | 路数与 lane 数看板卡 |
+| 音频 | I2S/TDM、PDM、SPDIF | 具体通道数见数据手册 |
+| 封装 | 以数据手册封装章节为准 | 板级设计参考厂商 EVB |
+
+### NPU 算力说明（口径容易打架，先看这条）
+
+NPU 是 Neural Processing Unit（神经网络加速单元），专门跑卷积、全连接这类乘加运算，不跑通用程序。RK3568 这颗 NPU 的算力在不同材料里有两种写法：
+
+| 口径 | 数值 | 出处类型 |
+| --- | --- | --- |
+| 瑞芯微官网 / 数据手册宣传口径 | 最高 **1 TOPS** | 芯片产品页与 Datasheet 特性表 |
+| 板卡厂商规格书口径 | **0.8 TOPS @ INT8** | Firefly 规格书 V1.1、瑞芯微 NVR 方案新闻稿 |
+
+两种写法不矛盾：1 TOPS 是满精度档位的宣传值，0.8 TOPS@INT8 是量化后的实测档位。**精度支持范围以数据手册 1.2.2 节为准：INT8 / INT16 / FP16 / BFP16 混合 MAC 运算，不支持 INT4。** 拿 INT4 模型去套这颗 NPU 是找错了对象。
+
+### 多媒体能力
+
+| 能力 | 参数 | 备注 |
+| --- | --- | --- |
+| 视频解码 | 4K@60fps H.265 / H.264 / VP9 | 多路 1080P 同解能力见数据手册 |
+| 视频编码 | 1080P@60fps H.265 / H.264 | 编码上限明显低于解码 |
+| ISP | 8 MP，支持 HDR | 配合 MIPI-CSI 摄像头 |
+| 显示输出 | HDMI 2.0 最高 4K@60；eDP 1.3；MIPI-DSI；LVDS；RGB | 多屏异显路数由板卡引脚复用决定 |
+| JPEG | 硬件 JPEG 编解码 | 数据手册多媒体章节 |
+
+### 内存与存储档位（板卡级常见配置）
+
+| 板卡 | 内存档位 | 内存类型 / 频率 | eMMC 档位 | 扩展存储 |
+| --- | --- | --- | --- | --- |
+| 野火 LubanCat-2 | 1 / 2 / 4 / 8 GB | LPDDR4/4X，1560 MHz | 8 / 32 / 64 / 128 GB | TF 卡槽，官方口径最高 512 GB |
+| Firefly ROC-RK3568-PC | 2 / 4 / 8 GB | LPDDR4，1600 MHz，32-bit | 32 / 64 / 128 GB | TF 卡、M.2 NVMe、SATA |
+| 荣品 PRO-RK3568 | 标配 2 GB，选配 1 / 4 / 8 GB | LPDDR4 / DDR4（按底板） | 标配 8 GB，选配 16 / 32 / 64 / 128 GB，eMMC 5.1 | 底板按设计引出 |
+
+:::tip[内存别按宣传值做预算]
+板卡标称内存是 LPDDR4(X) 颗粒容量。开机后内核、GPU 固件、预留区会占掉一部分，可用内存看 `/proc/meminfo`。跑桌面、浏览器、Docker 服务时，**4 GB 是比较舒服的起步档**，2 GB 只适合无头服务或轻量界面。
+:::
+
+### 接口在板卡上的常见落位
+
+芯片接口很全，但板子不可能把每一路都引出来。以三款代表板为例：
+
+| 接口 | LubanCat-2 | ROC-RK3568-PC | 荣品 PRO-RK3568（底板） |
+| --- | --- | --- | --- |
+| 以太网 | 双千兆 RJ45 | 双千兆 RJ45 + WiFi 6 / BT5.0 | 按底板设计，常见双路 GMAC 引出 |
+| USB3.0 | 1 路 Type-A HOST | 1 路 USB3.0 Top + 1 路 USB3.0 OTG（Type-C） | 按底板设计 |
+| USB2.0 | 1 路 Type-A HOST + 1 路 Type-C OTG | 2 路 USB2.0 HOST | 按底板设计 |
+| NVMe | M.2 M-Key，PCIe3.0 ×2 lane，2280 | M.2 PCIe3.0 ×1，2242 / 2280 | 按底板设计 |
+| SATA | 排线接口，需转接板，5 V 供电硬盘 | SATA 3.0 ×1，2.5 寸 SSD/HDD | 按底板设计 |
+| 显示 | HDMI 2.0 + MIPI-DSI（2 路，双屏异显） | HDMI 2.0 + 2× MIPI-DSI + 1× eDP1.3，最多三屏 | HDMI / eDP / LVDS / MIPI DSI / RGB 按底板 |
+| 摄像头 | MIPI-CSI（配 OV5648 一类模组） | 1× MIPI-CSI | 按底板设计 |
+| 无线 | 板载无 WiFi，经 Mini PCIe / M.2 外接模块 | 板载 WiFi 6 + BT5.0 | 按底板选配 |
+
+## 三、和兄弟型号怎么选
+
+### 瑞芯微同家族横向对比
+
+| 项目 | RK3566 | RK3568 | RK3576 | RK3588 |
+| --- | --- | --- | --- | --- |
+| CPU | 四核 A55 @1.8 GHz | 四核 A55 @2.0 GHz | 四核 A72 + 四核 A53 | 四核 A76 + 四核 A55 |
+| NPU 档位 | 1 TOPS 档 | 1 TOPS 档 | 6 TOPS 档 | 6 TOPS 档 |
+| 解码 | 4K60 | 4K60 | 8K 档 | 8K60 |
+| 以太网 | 常见单千兆 | 双千兆 | 双千兆 | 双 2.5G 档 |
+| 扩展 | PCIe2.1 档 | PCIe3.0 + SATA3.0 + USB3.0 | PCIe3.0 多路 | PCIe3.0 多路 |
+| 定位 | 面板、 kiosk、教育 | 网关、NVR、工控、NAS 类 | 中端边缘 AI | 旗舰桌面、多路视觉 |
+| 参考价量级 | 低于 RK3568 | 见第四节 | 高于 RK3568 | 最高 |
+
+### 和树莓派怎么选
+
+| 维度 | RK3568 板卡 | 树莓派 4 / 5 |
+| --- | --- | --- |
+| CPU 性能 | 四核 A55 能效核，单核偏弱 | 树莓派 5 四核 A76 大核，单线程明显更强 |
+| 接口密度 | 双千兆、PCIe3.0、SATA、多路显示，工业接口多 | 接口偏消费级，千兆单路（Pi5 带 PCIe） |
+| 网络场景 | 网关、双网口路由、NVR | 个人项目、桌面、教学 |
+| 软件生态 | 厂商 BSP 为主，包旧、资料分散 | 官方系统 + 社区资料最齐 |
+| AI 推理 | 有 NPU，走 RKNN 工具链 | 无 NPU，靠 CPU/GPU |
+| 上手门槛 | 高，要接受 BSP 与驱动折腾 | 低 |
+
+### 和全志 H 系列怎么选
+
+| 维度 | RK3568 | 全志 H 系列（H618 / H710 一类） |
+| --- | --- | --- |
+| 定位 | 工业控制、网关、NVR、带 NPU 的边缘盒 | 电视盒子、平板、消费类影音 |
+| 工业接口 | PCIe/SATA/双网口/RS232/RS485 底板丰富 | 偏音视频输出，工业底板资料少 |
+| NPU | 有，RKNN 工具链 | 部分型号有轻量 NPU，工具链成熟度看具体型号 |
+| 上游支持 | 中等，板卡维护看厂商 | 社区 mainline 投入因型号而异 |
+
+### 决策建议
+
+| 你的情况 | 建议 |
+| --- | --- |
+| 要双网口、SATA/NVMe、工业串口、长期供货，能接受 BSP 折腾 | RK3568 合适 |
+| 只想快速跑通 Linux、桌面、 Docker，遇到问题好搜资料 | 优先树莓派，见 [树莓派页面](./raspberry-pi) |
+| 做盒子、影音、消费类产品，成本敏感 | 看全志路线，见 [全志页面](./allwinner) |
+| 要多路摄像头、8K、大算力 AI | 直接看 RK3576 / RK3588，别在 3568 上硬扛 |
+| 学嵌入式 Linux 原理与交叉编译 | 站点 [Linux 基础课](../../linux-basics/01-what-is-linux) 先打底，再选板 |
+
+## 四、典型开发板与购买
+
+### 三款代表板卡
+
+| 板卡 | 厂商 | 形态 | 主打场景 | 备注 |
+| --- | --- | --- | --- | --- |
+| LubanCat-2 / 鲁班猫2（含 2N 网络版） | 野火 | 卡片电脑，兼容树莓派 40 Pin | 教学、机器人、网关、二次开发 | 中文教程与例程最全；2N 为网络版，网口规格不同 |
+| ROC-RK3568-PC | Firefly 天启 | 开源主板，带 M.2/SATA/RS485/RS232 | 物联网网关、NVR、工业控制 | 社区文档与论坛活跃；出厂系统含 Android 11 / Ubuntu 18.04 / Buildroot+QT 等口径 |
+| PRO-RK3568 核心板（含 BTB / 金手指） | 荣品 | 核心板 + 定制底板 | 产品化、批量方案 | 提供宽温/工业级/车规档后缀；底板接口按方案设计 |
+
+### 买之前怎么辨认配置
+
+同一块 RK3568 板子，不同套餐差价全在内存、eMMC、无线模组和配件上。收货后先看这四项：
+
+| 辨认点 | 怎么看 | 说明 |
+| --- | --- | --- |
+| 内存大小 | 开机后 `free -h`；或商品页 2+8 / 4+32 标注 | 前一个数是内存 GB，后一个是 eMMC GB |
+| eMMC 容量 | `lsblk` 看板载存储；商品页 eMMC 档位 | 8 GB 只够 lite 系统，桌面建议 32 GB 起 |
+| 网口数量 | 数 RJ45 口；区分千兆与 2.5G | 2N 网络版与标准版网口规格不同，别混买配件 |
+| WiFi/蓝牙 | 看板载天线座与模组；标准版常需 Mini PCIe / M.2 外接 | 没有天线座的板子默认不带无线 |
+| 摄像头 / 屏 | 看 MIPI-CSI、MIPI-DSI 座子数量 | 座子在正面还是背面以手册丝印为准 |
+
+### 价格区间（站内口径，非官方报价，仅作量级参考）
+
+| 板卡 | 参考区间 | 口径说明 |
+| --- | --- | --- |
+| LubanCat-2（2+8 GB 档整机） | 约 ¥600～700 | 电商页面标价，套餐含屏/摄像头后上浮 |
+| LubanCat-2N 网络版（2+8 / 4+32） | 约 ¥490～580 | 电商页面标价，配置不同有差价 |
+| ROC-RK3568-PC（2+32） | 官网 USD 139～149 量级；4+32 档海外站约 USD 219 | 折人民币约 ¥1000～1600 量级，随汇率与库存波动 |
+| 荣品 PRO-RK3568 核心板 + 底板套件 | 整机套件约 ¥1000 上下 | 核心板单卖与底板、配件分开计价，批量价另议 |
+
+:::tip[价格怎么看]
+芯片本身的批发价不等于板子价。上面的区间来自公开电商页面与厂商商城，**只用来判断量级**；实际成交价以购买当天店铺页面为准。工业级后缀、宽温档、车规档通常比商业级贵。
+:::
+
+## 五、引脚与电源
+
+### 40 Pin 排针：兼容树莓派口径
+
+LubanCat 系列把一部分 GPIO 引到 40 Pin 排针，引脚顺序兼容树莓派 40 Pin，支持 PWM、GPIO、I2C、SPI、UART。但「兼容排针位置」不等于「兼容树莓派软件」：引脚复用、电平上拉、外设编号都按瑞芯微设备树走，**移植树莓派的 WiringPi 代码必须逐个脚核对**。
+
+### Rockchip GPIO 命名规则
+
+瑞芯微引脚命名格式是 `GPIO{bank}_{port}{index}`，例如 `GPIO1_C4`：
+
+| 部分 | 含义 | 取值 |
+| --- | --- | --- |
+| bank | GPIO 控制器组 | 0、1、2、3、4（rk356x 共 5 个控制器） |
+| port | 组内端口 | A=0、B=1、C=2、D=3，每端口 8 个脚 |
+| index | 端口内序号 | 0～7 |
+
+两套编号换算：
+
+| 接口 | 编号公式 | 例子：GPIO1_C4 |
+| --- | --- | --- |
+| sysfs 全局编号 | `32 × bank + 8 × port + index` | 32×1 + 8×2 + 4 = 52 |
+| libgpiod 行号 | chip=bank，line=`8 × port + index` | chip 1，line 20 |
+
+具体哪个排针脚对应哪个 `GPIOx_yN`，**以板卡手册的 40 Pin 对照表为准**，本页不逐个抄脚号。
+
+### 电源引脚
+
+| 项目 | 口径 | 备注 |
+| --- | --- | --- |
+| LubanCat-2 供电 | 5 V @3 A，DC 口或 Type-C | 两个口均可供电，见板卡丝印 |
+| ROC-RK3568-PC 供电 | 12 V DC 口，另带 Type-C OTG | 12 V 档由底板电源树决定 |
+| 荣品核心板 | 核心板 3.3 V 域，底板 12 V 输入（按底板手册） | PMIC 常见 RK809 系列 |
+| GPIO 电平 | 3.3 V 域 | 禁止 5 V 信号直接进 GPIO |
+
+### 绝对不能碰的脚
+
+| 禁区 | 原因 | 后果 |
+| --- | --- | --- |
+| 5 V 与 3.3 V 不可混接 | 电源域不同，混接倒灌 | 烧 PMIC、烧主控 |
+| 5 V 传感器输出直接接 GPIO | GPIO 是 3.3 V 电平，无 5 V 容忍 | 输入保护二极管击穿，脚口失效 |
+| 内核已占用的脚（板载 LED、PHY 复位、PMIC、按键） | 设备树已绑定驱动，`export` 会失败或冲突 | 强行操作可能影响启动与网卡 |
+| eMMC / TF 卡总线脚 | 存储总线，碰了破坏启动介质 | 板子起不来，需 MaskRom 救机 |
+| 调试串口 TX/RX 脚 | 已接 debug UART，复用会抢日志口 | 看不到启动日志 |
+| 未在手册对照表列出的预留脚 | 复用功能不确定 | 接线前查原理图，别猜 |
+
+### 调试串口
+
+| 项目 | LubanCat-2 口径 | 备注 |
+| --- | --- | --- |
+| 串口 | Debug UART（板卡标注 UART2 一类） | 具体 UART 号见底板丝印 |
+| 波特率 | **1500000**，8 数据位，无校验，1 停止位 | 不是 115200 |
+| 电平 | 3.3 V TTL | 接 USB-TTL 转换器要共地 |
+| 用途 | 看 BootROM / U-Boot / 内核日志，救机排查第一入口 | 其他厂商板卡波特率以其手册为准 |
+
+### 板上按键
+
+| 按键 | 标注 | 作用 |
+| --- | --- | --- |
+| 电源键 | ON/OFF | 开关机 |
+| 恢复键 | REC / Recovery | 进 Loader（恢复）模式烧录 |
+| MaskRom 键 | MR / MaskRom | 强制进 MaskRom 模式，变砖救机用 |
+
+## 六、最小系统与首次上电
+
+### 最小外围需要什么
+
+RK3568 不是 MCU，不需要自己焊晶振、复位电路——PMIC、DDR、eMMC 都在板上。最小启动一套：
+
+| 必需 | 说明 |
+| --- | --- |
+| 合规电源 | 按板子供电规格（5 V@3 A 或 12 V），线径够、电流足 |
+| 启动介质 | 板载 eMMC 已烧镜像，或插了可启动 TF 卡 |
+| Type-C / USB OTG 数据线 | 接电脑烧录、ADB 或调试，必须是数据线不是充电线 |
+| 可选：调试串口 | 第一次点亮建议接，黑屏时能判断卡在哪一步 |
+| 可选：HDMI 屏 | 看桌面与图形输出 |
+
+### 启动方式与介质优先级
+
+RK3568 板卡支持从 eMMC、TF 卡、USB 设备启动，部分板卡带 SPI NOR。**具体启动顺序由板卡 U-Boot 与底板设计决定**，常见行为是插了可启动 TF 卡时优先于 eMMC；要改启动介质或顺序，查板卡手册的启动开关与 U-Boot 环境变量。
+
+### 上电成功标志（按顺序看）
+
+| 步骤 | 成功标志 |
+| --- | --- |
+| 1. 电源灯 | 板上电源指示灯常亮 |
+| 2. 串口日志 | 1500000 波特率下能看到 BootROM / U-Boot / 内核启动串 |
+| 3. 登录提示 | 串口或 HDMI 出现登录提示符；默认账号密码见镜像发布说明 |
+| 4. 网络 | 插网线后 `ip addr` 拿到地址，或 WiFi 按手册配好 |
+| 5. 桌面（如装桌面版） | HDMI 输出进桌面环境 |
+
+### 第一次登录后先确认三件事
+
+```bash
+# ① 看系统与内核版本（发行版和内核是两回事，见 01 课）
+cat /etc/os-release
+uname -r
+
+# ② 看内存与存储
+free -h
+lsblk
+
+# ③ 看网口与无线
+ip addr
+```
+
+:::tip[默认账号别瞎猜]
+不同厂商镜像的默认用户名、密码不同（常见 root 或厂商用户，密码写在镜像发布页）。首次登录后按 [15 远程登录](../../linux-basics/15-ssh) 的建议改密码、配 SSH，别把默认账号直接暴露到网络上。
+:::
+
+### 串口怎么连
+
+USB-TTL 转换器接板子 Debug 口（TX/RX/GND，共地），电脑端工具按 1500000 打开：
+
+```bash
+# Linux 主机示例（波特率 1500000，8N1）
+picocom -b 1500000 /dev/ttyUSB0
+# 退出 picocom：Ctrl+A 再按 Ctrl+X
+```
+
+Windows 下用串口工具选 1500000、8、N、1。连上如果全是乱码，先换波特率排查，再怀疑线和转换器。
+
+## 七、开发环境搭建
+
+### 两条路线，先选一条
+
+| 路线 | 做法 | 适合 |
+| --- | --- | --- |
+| 开箱镜像 | 下载厂商打包好的 Debian / Ubuntu / Android 镜像，烧到 eMMC 或 TF 卡直接用 | 跑应用、接外设、做项目 |
+| SDK 编译 | 拉瑞芯微 / 厂商 Linux SDK，自己编译 U-Boot、内核、根文件系统与镜像 | 改设备树、加驱动、产品化定制 |
+
+Linux 系统的基础概念（内核、发行版、包管理器）见 [02 怎么开始用](../../linux-basics/02-get-started)。
+
+### 软件生态的真实情况（动手前必须知道）
+
+| 项目 | 现状 | 说明 |
+| --- | --- | --- |
+| 厂商 BSP 内核 | 老 rk356x SDK 走 4.19；Generic SDK 分 5.10 档与 6.1 档 | 野火文档口径：4.19 SDK 对应 Debian 10 / Ubuntu 20.04；5.10 对应 Debian 11 / Ubuntu 20.04；6.1 对应 Debian 12 / Ubuntu 22.04 |
+| 发行版提供方 | 板卡厂商打包，不是上游官方 Debian/Ubuntu 直接适配 | 换内核、换大版本发行版要跟厂商 SDK 走 |
+| GPU 用户态库 | Mali 专有用户态库随 BSP 镜像提供；mainline 走 Panfrost，完整度随 Mesa 版本变化 | 桌面 / OpenGL / Vulkan 程序先确认镜像里 GPU 栈是否就绪 |
+| NPU 软件栈 | PC 端 RKNN-Toolkit2 转模型；板端 rknpu2 下游驱动 + `librknnrt.so` + RKNN Toolkit Lite2 | 模型必须先转成 `.rknn` 才能上 NPU，ONNX 不能直接跑 |
+| mainline 内核 | CPU 与基础外设上游支持逐步完善；NPU 上游驱动仍在补丁合并与功能验证阶段，GPU 加速随版本变化 | 想用完整 NPU 能力，现阶段仍以厂商下游 BSP 为准 |
+| Armbian | 部分 RK3568 板卡有社区 Armbian 镜像，基于较新 mainline 内核 | 具体支持型号、GPU/NPU 可用度看 Armbian 板卡页面；Armbian 不保证所有板卡外设齐全 |
+
+### 烧录工具
+
+| 平台 | 工具 | 说明 |
+| --- | --- | --- |
+| Windows | RKDevTool（瑞芯微官方图形工具，含驱动包） | 识别 MASKROM 设备，按分区写 Loader 与镜像 |
+| Linux / macOS | rkdeveloptool（开源命令行）；厂商另有 `upgrade_tool` | 烧 Loader、写镜像、重启；`upgrade_tool` 支持多设备 |
+| 镜像格式 | 厂商发布的 `.img`（可能打包在 `.img.xz` / `.img.gz` 里，先解压） | 工具不会自动解压压缩包 |
+
+### 进入 Loader（Recovery）模式
+
+Loader 模式是正常救砖通道，优先于 MaskRom 使用：
+
+1. 设备断开电源，Type-C 数据线接板子 OTG 口与电脑。
+2. 按住 REC / Recovery 键不松手。
+3. 给板子上电。
+4. 稍候松开按键；RKDevTool 识别到 Loader 设备后即可烧录。
+
+### 进入 MaskRom 模式（变砖最后防线）
+
+MaskRom 是 BootROM 提供的最底层 USB 通道，位于 U-Boot、内核、eMMC 内容之下。只有进不了 Loader 时才用它。
+
+**按键法（板上有 MR 键）：**
+
+1. 断开电源，拔掉可启动 TF 卡。
+2. 用 USB-A 转 USB-A 或对应数据线，把 OTG 口接到电脑。
+3. 上电前按住 MR（MaskRom）键。
+4. 接电源上电，稍等片刻再松开按键。
+5. RKDevTool 提示「发现一个 MASKROM 设备」（Linux 下 `sudo rkdeveloptool ld` 能列出设备，USB 厂商 ID 通常为 2207）即成功。
+
+**短接法（板上没有 MR 键，或按键无效）：**
+
+- 原理是上电瞬间让存储数据脚对地短接，BootROM 判定存储不可引导，从而进入 MaskRom。
+- 短接点是 eMMC 的 D0 与 GND，或 SPI NOR 附近的 D0-GND 测试点；**具体位置必须查本板卡原理图 / 手册，不能照搬别的板子的点位**。
+- 板上同时有 NOR Flash 与 eMMC 时，MaskRom 模式下默认写入目标可能是 NOR Flash，烧整包前要在工具里切换到 eMMC。
+
+### 烧录命令示例（Linux，rkdeveloptool）
+
+```bash
+# 先解压镜像（xz / gz 二选一）
+xz -d rock_debian_xxx.img.xz
+# 或 gunzip -d rock_debian_xxx.img.gz
+
+# 烧 Loader
+sudo rkdeveloptool db loader.bin
+
+# 写镜像到存储设备 0
+sudo rkdeveloptool wl 0 rock_debian_xxx.img
+
+# 重启设备
+sudo rkdeveloptool rd
+```
+
+:::tip[固件必须和板卡型号对上]
+不同板卡的设备树、DDR 参数、屏参、网口 PHY 都不同。刷错型号固件轻则起不来，重则要 MaskRom 重救。下载镜像时认准板子的完整型号后缀。
+:::
+
+### 开发机与交叉编译
+
+在板子上直接跑 Python / 轻量服务没问题；要编译 C/C++ 原生程序，通常在 Linux 开发机上做交叉编译，工具链随厂商 SDK 提供。交叉编译的基本概念见站内[跨型号移植指南](../../../reference/porting)。
+
+## 八、完整可跑代码
+
+### 代码一：GPIO 控制（libgpiod 为主，sysfs 对照）
+
+适用环境：RK3568 板卡 Linux 镜像（Debian / Ubuntu）。下面以 `GPIO1_C4` 为例，实际换成你 40 Pin 对照表里的引脚。
+
+**路线 A：libgpiod（推荐 5.10 / 6.1 内核镜像；4.19 老镜像也可装 `gpiod` 包）**
+
+```bash
+# 安装命令行工具
+sudo apt update
+sudo apt install -y gpiod
+
+# 列出所有 GPIO 控制器
+gpiodetect
+
+# 查看控制器 1 的引脚状态
+gpioinfo 1
+
+# GPIO1_C4：chip=1，line=8*2+4=20，输出拉高
+gpioset 1 20=1
+
+# 读回电平
+gpioget 1 20
+```
+
+**路线 B：sysfs 接口（4.19 老镜像常见；新内核 sysfs GPIO 接口已逐步废弃，优先用 libgpiod）**
+
+```bash
+# GPIO1_C4 的 sysfs 编号 = 32*1 + 8*2 + 4 = 52
+echo 52 | sudo tee /sys/class/gpio/export
+echo out | sudo tee /sys/class/gpio/gpio52/direction
+echo 1 | sudo tee /sys/class/gpio/gpio52/value
+cat /sys/class/gpio/gpio52/value
+# 用完释放
+echo 52 | sudo tee /sys/class/gpio/unexport
+```
+
+预期输出（libgpiod 路线，拉高后读回）：
+
+```text
+1
+```
+
+注意事项：
+
+- 被内核占用的脚 `export` 会失败、libgpiod 也拿不到句柄，先查设备树与板卡手册。
+- sysfs 编号与 libgpiod line 号换算公式见第五节，别混用。
+- 引脚方向、上拉、复用功能由设备树 pinctrl 决定，纯用户态读写改不了复用。
+
+### 代码二：libgpiod C 程序闪烁 GPIO（v1.6 API）
+
+适用环境：RK3568 板卡 Debian / Ubuntu 镜像，已装 `gpiod` 与 `libgpiod-dev` 开发包。下面按 **libgpiod v1.6** API 写，默认操作 `/dev/gpiochip1` 的 line 20（对应 `GPIO1_C4`，line 号 = 8×2+4），接在该脚上的 LED 每 0.5 秒翻转一次。
+
+```bash
+# 安装命令行工具与 C 开发头文件
+sudo apt update
+sudo apt install -y gpiod libgpiod-dev
+```
+
+```c
+/* gpio_blink.c —— RK3568 板端 libgpiod v1.6 GPIO 闪烁例程
+ * 编译：gcc -o gpio_blink gpio_blink.c -lgpiod
+ * 运行：./gpio_blink [gpiochip 路径] [line 偏移]
+ * 默认：/dev/gpiochip1，line 20（GPIO1_C4）
+ */
+#include <errno.h>
+#include <gpiod.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+#define DEFAULT_CHIP "/dev/gpiochip1"
+#define DEFAULT_LINE 20
+#define BLINK_US 500000
+
+int main(int argc, char **argv)
+{
+    const char *chip_path = (argc > 1) ? argv[1] : DEFAULT_CHIP;
+    int line_offset = (argc > 2) ? atoi(argv[2]) : DEFAULT_LINE;
+
+    struct gpiod_chip *chip = NULL;
+    struct gpiod_line *line = NULL;
+    int ret = -1;
+    int value = 0;
+
+    chip = gpiod_chip_open(chip_path);
+    if (chip == NULL) {
+        perror("gpiod_chip_open");
+        return 1;
+    }
+
+    line = gpiod_chip_get_line(chip, line_offset);
+    if (line == NULL) {
+        perror("gpiod_chip_get_line");
+        goto close_chip;
+    }
+
+    ret = gpiod_line_request_output(line, "gpio_blink", 0);
+    if (ret < 0) {
+        fprintf(stderr, "gpiod_line_request_output failed, errno=%d\n", errno);
+        goto release_line;
+    }
+
+    printf("blinking chip=%s line=%d, press Ctrl+C to stop\n",
+           chip_path, line_offset);
+
+    while (1) {
+        value = value ? 0 : 1;
+        ret = gpiod_line_set_value(line, value);
+        if (ret < 0) {
+            perror("gpiod_line_set_value");
+            goto release_line;
+        }
+        printf("line %d = %d\n", line_offset, value);
+        usleep(BLINK_US);
+    }
+
+release_line:
+    gpiod_line_release(line);
+close_chip:
+    gpiod_chip_close(chip);
+    return ret < 0 ? 1 : 0;
+}
+```
+
+编译与运行：
+
+```bash
+gcc -o gpio_blink gpio_blink.c -lgpiod
+sudo ./gpio_blink
+# 指定其他控制器与引脚：sudo ./gpio_blink /dev/gpiochip0 6
+```
+
+预期输出（line 号与电平按实际引脚变化，仅作格式参考）：
+
+```text
+blinking chip=/dev/gpiochip1 line=20, press Ctrl+C to stop
+line 20 = 1
+line 20 = 0
+line 20 = 1
+line 20 = 0
+```
+
+现象：该脚上的 LED 以约 0.5 秒间隔闪烁；`Ctrl+C` 退出后引脚电平不保证保持。查本机 libgpiod 版本：`dpkg -l | grep gpiod` 或 `pkg-config --modversion libgpiod`。
+
+**v1.x 与 v2.x 的 API 差异（照抄前必看）：**
+
+- 本程序按 **v1.6** 写，对应 rk356x BSP 常见的 Debian 11 / Ubuntu 20.04 一档镜像。v1.x 的句柄流程是 `gpiod_chip_open()` → `gpiod_chip_get_line()` → `gpiod_line_request_output()` → `gpiod_line_set_value()`，收尾 `gpiod_line_release()` + `gpiod_chip_close()`。
+- **v2.0 起 API 整体重构**：`gpiod_chip_get_line()`、`gpiod_line_request_output()` 这套旧函数被移除，改为 `gpiod_line_settings()`、`gpiod_line_config`、`gpiod_request_config`、`gpiod_chip_request_lines()` 一族新接口。在 v2 系统上照抄本程序，会报 `implicit declaration of function 'gpiod_line_request_output'` 一类编译错误，必须按 v2 文档改写。
+- 命令行工具名（`gpiodetect`、`gpioset`、`gpioget` 等）两版通用，但 C 语言 API 不通用，移植时先确认大版本。
+
+### 代码三：Python 监控脚本（CPU 频率 + 核心温度）
+
+适用环境：Debian / Ubuntu 镜像，Python 3 标准库，不装第三方包。读 `/sys` 下的 cpufreq 与 thermal 节点，每 2 秒打印一次。
+
+```python
+#!/usr/bin/env python3
+# monitor.py —— RK3568 板端 CPU 频率与温度监控
+# 依赖：Python3 标准库；内核需开放 cpufreq 与 thermal 节点
+
+import glob
+import time
+
+
+def read_cpu_freq_mhz():
+    """读取每颗核当前频率，单位 MHz。"""
+    freqs = []
+    pattern = "/sys/devices/system/cpu/cpu[0-9]/cpufreq/scaling_cur_freq"
+    for path in sorted(glob.glob(pattern)):
+        with open(path) as f:
+            freqs.append(int(f.read().strip()) // 1000)
+    return freqs
+
+
+def read_temps():
+    """读取所有 thermal zone，温度单位摄氏度。"""
+    result = []
+    for zone in sorted(glob.glob("/sys/class/thermal/thermal_zone*")):
+        with open(zone + "/temp") as f:
+            raw = f.read().strip()
+        result.append((zone, int(raw) / 1000.0))
+    return result
+
+
+def main():
+    while True:
+        freqs = read_cpu_freq_mhz()
+        print("CPU MHz: " + " ".join(str(x) for x in freqs))
+        for name, temp in read_temps():
+            print("  %s: %.1f C" % (name, temp))
+        print("-" * 40)
+        time.sleep(2)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+运行：
+
+```bash
+python3 monitor.py
+```
+
+预期输出（数值随负载与档位变化，仅作格式参考）：
+
+```text
+CPU MHz: 816 816 816 816
+  /sys/class/thermal/thermal_zone0: 42.3 C
+----------------------------------------
+CPU MHz: 1800 1800 1200 1200
+  /sys/class/thermal/thermal_zone0: 48.7 C
+----------------------------------------
+```
+
+说明：
+
+- `scaling_cur_freq` 单位是 kHz，脚本除以 1000 得 MHz；`thermal/temp` 是毫摄氏度，除以 1000 得摄氏度。
+- 若 thermal 节点不存在或频率恒为 0，先查镜像内核是否启用对应驱动，别拿脚本输出当芯片故障结论。
+
+### 代码四：NPU / RKNN 板端推理最小示例
+
+适用环境：RK3568 板端 Linux，已装 RKNN Toolkit Lite2 运行时与 `librknnrt.so`。模型是在 PC 端用 RKNN-Toolkit2 从 ONNX / TensorFlow 等转出的 `.rknn` 文件（目标平台选 `rk3568`），板端不能直接加载 ONNX。
+
+版本口径：野火 rk356x Python 指南测试环境为 RKNN-Toolkit2 1.4.0、板端 NPU 驱动 0.7.2、rknnrt 1.4.0（Debian 10，Python 3.7.3，OpenCV 4.7.0.68）；新版 SDK 可见 rknn-toolkit2 2.3.2 / rknnrt 2.3.2、驱动 0.9.8 一档，Lite2 用户指南 V1.5.0。**以你镜像内自带的 RKNN 版本为准**，先用官方 ResNet18 例程跑通再换自己的模型。
+
+```python
+#!/usr/bin/env python3
+# rknn_resnet18.py —— RK3568 板端 ResNet18 分类推理最小示例
+# 运行前确认：resnet18.rknn 与测试图在当前目录，rknnlite 运行时已安装
+
+import cv2
+import numpy as np
+from rknnlite.api import RKNNLite
+
+RKNN_MODEL = "resnet18.rknn"
+IMG_PATH = "space_shuttle_224.jpg"
+INPUT_SIZE = (224, 224)
+
+
+def check(ret, stage):
+    if ret != 0:
+        raise RuntimeError("%s failed, ret=%d" % (stage, ret))
+
+
+def main():
+    rknn = RKNNLite()
+
+    check(rknn.load_rknn(RKNN_MODEL), "load rknn model")
+    check(rknn.init_runtime(), "init runtime")
+
+    img = cv2.imread(IMG_PATH)
+    if img is None:
+        raise RuntimeError("read image failed: " + IMG_PATH)
+
+    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    img = cv2.resize(img, INPUT_SIZE)
+
+    outputs = rknn.inference(inputs=[img])
+    probs = np.array(outputs[0]).flatten()
+    top5 = probs.argsort()[::-1][:5]
+
+    print("----- TOP 5 -----")
+    for idx in top5:
+        print("[%d]: %.6f" % (idx, probs[idx]))
+
+    rknn.release()
+
+
+if __name__ == "__main__":
+    main()
+```
+
+运行：
+
+```bash
+python3 rknn_resnet18.py
+```
+
+预期输出（类别号与概率随模型不同，格式参考官方 ResNet18 例程）：
+
+```text
+----- TOP 5 -----
+[812]: 0.999638
+[404]: 0.000281
+[657]: 0.000163
+...
+```
+
+### 附：把推理脚本挂成系统服务
+
+要让推理程序开机自启、崩溃重启，写一个 systemd 单元（服务管理见 [19 systemd](../../linux-basics/19-systemd)）：
+
+```ini
+# /etc/systemd/system/rknn-demo.service
+[Unit]
+Description=RKNN inference demo
+After=multi-user.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/rknn_demo/rknn_resnet18.py
+Restart=on-failure
+User=root
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now rknn-demo.service
+sudo systemctl status rknn-demo.service
+```
+
+## 九、外设能力与常用模块搭配
+
+### 强项（别人没有或不如它的）
+
+| 能力 | 说明 |
+| --- | --- |
+| 双千兆网口 | 做网关、路由、NVR、双网口隔离场景很实用 |
+| PCIe3.0 + SATA3.0 | 可上 NVMe SSD 与 2.5 寸硬盘，做轻量 NAS / 本地存储 |
+| 多路显示 | HDMI / eDP / MIPI-DSI / LVDS / RGB，支持双屏乃至三屏异显 |
+| 轻量 NPU | 跑分类、检测、人体/手势跟踪等轻量视觉模型，走 RKNN 链路 |
+| 工业串口 | 底板常引 RS232 / RS485，接工控设备、仪表 |
+| 长供货场景 | 工业级后缀面向批量产品方案 |
+
+### 短板（要有心理准备）
+
+| 短板 | 说明 |
+| --- | --- |
+| CPU 单核性能弱 | A55 能效核，重单线程任务、编译、桌面多开吃力 |
+| 编码上限低 | 1080P60 编码，别指望它做多路 4K 录像编码 |
+| 软件包偏旧 | 老 BSP 发行版源里软件版本旧，新依赖可能装不上 |
+| GPU/NPU 绑定厂商栈 | 换 mainline 系统后图形加速与 NPU 能力要逐项验证 |
+| 资料碎片化 | 不同板卡手册、SDK 版本差异大，搜到的命令可能对不上你的镜像 |
+
+### 常用模块搭配表
+
+| 想接什么 | 接口 | 注意点 |
+| --- | --- | --- |
+| MIPI 显示屏 | MIPI-DSI | 屏参 / 设备树要匹配野火或厂商指定模组，改屏通常要改设备树 |
+| MIPI 摄像头 | MIPI-CSI | 模组型号与 ISP 配置对应；OV5648 一类为常见例程模组 |
+| NVMe 固态硬盘 | M.2 PCIe3.0 | 确认 lane 数与供电；2280 长度看板卡空间 |
+| 2.5 寸硬盘 | SATA3.0 | 5 V 供电能力要够，机械硬盘启动电流大 |
+| 4G / WiFi 模块 | Mini PCIe / M.2 / SIM 座 | 标准版无线多为外接方案，确认天线与 SIM 卡座 |
+| 风扇 / 散热片 | 风扇排针 | 高温降频时先查散热，见第十节 |
+| 传感器 / 舵机 | 40 Pin GPIO / I2C / SPI / UART | 电平 3.3 V，I2C 地址见 [I2C 地址表](../../i2c-addresses) |
+
+## 十、电气特性与功耗
+
+### 电压域与逻辑电平
+
+| 项目 | 口径 | 备注 |
+| --- | --- | --- |
+| GPIO 逻辑电平 | 3.3 V | 5 V 信号必须分压或加电平转换 |
+| 核心 / 内存供电 | 由板载 PMIC 管理 | 核心板设计参考 RK809 一类 PMIC 方案 |
+| 底板输入 | LubanCat-2 5 V@3A；ROC-RK3568-PC 12 V DC | 以板卡手册电源章节为准 |
+| 电平容忍 | GPIO 不耐 5 V | 输入保护二极管损坏后脚口可能永久失效 |
+
+### 供电要求
+
+| 场景 | 建议 |
+| --- | --- |
+| 空载 / 跑服务 | 满足板卡标称输入电流即可 |
+| 接 NVMe / SATA 机械硬盘 / 多 USB 设备 | 预留峰值电流，劣质电源会导致掉电重启 |
+| 接风扇、屏、摄像头全套 | 按总电流选电源，别靠 USB 口取大电流外设 |
+
+### 功耗与散热
+
+具体空载 / 满载电流与功耗数值以芯片数据手册电气特性章节和板卡规格书为准，本页不估数。实操上要记住：
+
+| 现象 | 原因方向 | 处理 |
+| --- | --- | --- |
+| 跑满后变慢、频率上不去 | 触发热降频 | 加散热片 / 风扇，改善通风 |
+| 接硬盘后反复重启 | 电源峰值电流不足 | 换足流电源，硬盘单独供电 |
+| 外壳烫手 | 散热设计余量小 | 查环境温度与安装密闭性 |
+
+### eMMC 寿命与写放大
+
+板载 eMMC 是 Flash 存储，有擦写寿命。长期跑日志、数据库、频繁写缓存的场景：
+
+- 把频繁写入的目录放到 NVMe / SATA 或 tmpfs（内存盘），减少 eMMC 写入。
+- 定期看 eMMC 健康度与读写量；工业场景选高耐久度颗粒档位。
+- 异常掉电可能损坏文件系统，关键数据有备份。
+
+## 十一、常见坑
+
+这张表里的每一条都是真机上会遇到、而且会浪费半天的。
+
+### 坑速查表
+
+| # | 现象 | 原因 | 解决 |
+| --- | --- | --- | --- |
+| 1 | 串口全是乱码，日志看不清 | 波特率用了 115200，板卡默认 **1500000** | 串口工具改 1500000、8N1，共地连接 |
+| 2 | `apt install` 装不上新软件，版本太旧 | 老 BSP 发行版（4.19 / Debian10 一档）源里包旧 | 先确认内核与发行版档位；能用 5.10/6.1 新 SDK 镜像就换；依赖问题按厂商文档处理 |
+| 3 | mainline / Armbian 下 GPU 加速或 NPU 用不了 | 上游驱动未完整支持 Mali-G52 与这颗 NPU | 完整图形与 NPU 能力用厂商下游 BSP 镜像；mainline 只取其支持成熟的部分 |
+| 4 | MaskRom 按键法进不去，电脑识别不到设备 | 按键时机不对、用了充电线、插错 HOST 口 | 先拔 TF 卡；按住 MR 再上电；确认 OTG 数据线；装 Rockchip USB 驱动 |
+| 5 | 刷完固件板子变砖，起不来 | 固件型号与板卡不匹配，或 DDR / 设备树对不上 | 走 MaskRom 重刷对应型号固件；短接点查本板原理图 |
+| 6 | 接外设后板子反复重启、掉电 | 电源电流不足，机械硬盘 / 多 USB 峰值拉垮 | 换足流电源，大电流外设单独供电 |
+| 7 | 高负载下频率上不去、机身发烫 | 散热不足触发热降频 | 加散热片 / 风扇，改善通风 |
+| 8 | 点不亮 MIPI 屏 | 屏参、设备树与模组不匹配 | 换厂商指定屏参；改 MIPI 屏通常要调设备树 |
+| 9 | `export` 某个 GPIO 失败 / 引脚不响应 | 脚被内核占用，或编号算错 | 查设备树与 40 Pin 对照表；用 libgpiod 重新核对 chip 与 line |
+| 10 | NPU 程序加载 `.onnx` 报错 | 模型没转成 `.rknn` | PC 端 RKNN-Toolkit2 转模型，目标平台选 rk3568 |
+| 11 | eMMC 用久后偶发掉盘、文件系统错误 | 长期写入消耗寿命，或异常掉电 | 减少 eMMC 直写，关键数据备份，评估换高耐久颗粒 |
+| 12 | WiFi 搜不到 / 蓝牙没有 | 标准版无线靠外接模组，板上没装 | 按板卡接口加 Mini PCIe / M.2 无线模组与天线 |
+| 13 | 烧录工具识别不到设备 | 驱动没装、线是充电线、插了 HOST 口 | 装 Rockchip 驱动，换数据线，插 OTG 口 |
+| 14 | 烧整包后写到了 NOR Flash 而不是 eMMC | 双存储板卡 MaskRom 默认目标不同 | 工具里切换写入介质到 eMMC，再执行烧录 |
+| 15 | 树莓派搬来的 GPIO 代码行为不对 | 引脚复用、编号、上拉都按瑞芯微设备树走 | 逐个脚核对板卡对照表，别照搬 WiringPi 编号 |
+
+### 三个值得单独展开的坑
+
+:::tip[坑 1：BSP 内核老，是很多「装不上」的根源]
+现象：照着新教程装某个 Python 包或桌面组件，编译报错、依赖冲突，或者库版本对不上。
+
+原因：厂商 BSP 内核与发行版是绑定的老档位。4.19 SDK 对应 Debian 10 / Ubuntu 20.04 一类老系统，源里的 glibc、gcc、Python 版本都旧；新软件要求的基础库可能根本装不上。这不是你操作错了。
+
+处理顺序：先 `uname -r` 和 `cat /etc/os-release` 确认档位 → 查厂商 SDK 是否提供 5.10 / 6.1 新镜像 → 新镜像能换就换；必须留在老系统时，按厂商文档找兼容版本的依赖，不要盲目追最新包。
+:::
+
+:::tip[坑 2：GPU/NPU 在非厂商系统里「看起来有芯片，用不起来」]
+现象：换上 mainline 内核或社区镜像后，桌面卡、OpenGL 程序起不来，NPU 推理库初始化失败。
+
+原因：Mali-G52 的用户态库随 BSP 提供；NPU 依赖下游 rknpu2 驱动与 `librknnrt.so`，上游 mainline 的 NPU 驱动仍在补丁合并和功能验证阶段，GPU 加速完整度随 Mesa / Panfrost 版本变化。芯片在，不等于 mainline 把驱动补全了。
+
+处理：要完整 GPU 桌面与 NPU 推理，用厂商 BSP 镜像；选 Armbian / mainline 前先看该板卡页面的外设支持清单，逐项确认 GPU、NPU、网口、显示是否就绪。
+:::
+
+:::tip[坑 3：MaskRom 进不去，先别急着短接]
+现象：按教程按住按键上电，RKDevTool 还是 No Devices Found。
+
+排查顺序：先拔掉 TF 卡等可启动介质 → 确认插的是 OTG / Download 口而不是纯 HOST 口 → 换一根能传数据的 Type-C / A-C 线（充电线只能供电）→ 装好 Rockchip USB 驱动 → 确认是「按住 MR 再上电」而不是上电后才按。按键仍无效再考虑短接测试点，**短接点只认本板卡原理图，不要照抄别的板子**。
+:::
+
+## 十二、自检清单
+
+照着做，每条都有明确的成功标志。做到哪条卡住，问题就在那条。
+
+### A. 硬件与连接
+
+- [ ] **电源灯常亮**
+  成功标志：板上电源指示灯点亮，不随负载闪烁
+- [ ] **OTG 数据线能被电脑识别**
+  成功标志：烧录工具或 `lsusb` 出现 Rockchip 设备（USB ID 通常 2207 开头）
+- [ ] **调试串口能出日志**
+  成功标志：1500000 波特率下看到启动串，不是乱码
+
+### B. 芯片身份
+
+- [ ] **确认 SoC 为 RK3568 系列**
+  成功标志：镜像或日志中识别到 RK3568 / RK3568B2 / RK3568J 等后缀
+- [ ] **确认四核 A55**
+  成功标志：`nproc` 为 4， `/proc/cpuinfo` 显示 Cortex-A55
+- [ ] **确认主频档位**
+  成功标志：cpufreq 节点频率在标称档位内，最高 2.0 GHz 档
+
+### C. 存储
+
+- [ ] **内存容量对**
+  成功标志：`free -h` 显示的内存与购买档位一致
+- [ ] **eMMC 与 TF 都识别**
+  成功标志：`lsblk` 能看到板载 eMMC 与插入的 TF 卡
+- [ ] **可从 TF 卡启动验证**
+  成功标志：刷入对应镜像的 TF 卡能引导进系统（按板卡启动顺序）
+
+### D. 外设
+
+- [ ] **网口拿到地址**
+  成功标志：`ip addr` 下 RJ45 口有 IP，能 ping 通网关
+- [ ] **GPIO 可控**
+  成功标志：代码一的 `gpioset` / `gpioget` 读回电平正确
+- [ ] **温度与频率可读**
+  成功标志：代码三打印出每核频率与 thermal 温度
+- [ ] **显示输出正常**
+  成功标志：HDMI（或 MIPI / eDP）出画面，双屏场景按手册验证异显
+
+### E. 软件生态
+
+- [ ] **内核与发行版档位清楚**
+  成功标志：`uname -r` 与 `/etc/os-release` 记录在案，知道自己是 4.19 / 5.10 / 6.1 哪一档
+- [ ] **NPU 运行时就位**（如需 AI 推理）
+  成功标志：`librknnrt.so` 在位，官方 ResNet18 例程能出 TOP5
+- [ ] **GPU 栈状态明确**（如需桌面 / 图形）
+  成功标志：桌面与 GL 程序正常，或已确认当前镜像 GPU 未启用并接受该状态
+
+### F. 排错能力
+
+- [ ] **知道 Debug 串口波特率是 1500000**
+- [ ] **知道 REC 键进 Loader、MR 键进 MaskRom**
+- [ ] **知道固件必须和板卡型号后缀对上**
+- [ ] **知道进不去 MaskRom 时先查线、口、驱动，再考虑短接**
+
+:::tip[卡住了怎么定位]
+- 卡在 **A**：电源、线、驱动、插错口，先解决这个再往下走
+- 卡在 **B**：板子型号或镜像不对，核对购买记录与镜像发布页
+- 卡在 **C**：存储介质、镜像烧录、启动顺序问题
+- 卡在 **D**：查引脚复用、设备树与外设连接
+- 卡在 **E**：内核档位、GPU/NPU 驱动栈问题，别在老 BSP 上硬追新软件
+:::
+
+## 十三、下一步
+
+### 站内继续读
+
+| 你现在想做什么 | 去哪 |
+| --- | --- |
+| 先补 Linux 基础概念 | [01 Linux 是什么](../../linux-basics/01-what-is-linux) |
+| 把 Linux 环境跑起来 | [02 怎么开始用](../../linux-basics/02-get-started) |
+| 板子上远程登录、传文件 | [15 远程登录与传文件](../../linux-basics/15-ssh) |
+| 配置开机自启服务 | [19 systemd 服务管理](../../linux-basics/19-systemd) |
+| 对比其他 Linux 板 | [树莓派](./raspberry-pi) · [全志](./allwinner) · [Linux 板分类](./) |
+| 从 MCU 思路转到 Linux 平台 | [STM32 H7](../stm/h7) 对照看裸机与应用处理器的差别 |
+| 跨芯片移植与引脚核对 | [跨型号移植指南](../../../reference/porting) |
+| 回到图鉴总览 | [开发板图鉴](../) |
+
+### 具体到 RK3568 的关键章节
+
+| 主题 | 入口 |
+| --- | --- |
+| GPIO 编号与控制 | 本页第五节、第八节代码一 |
+| 烧录与救机 | 本页第七节 Loader / MaskRom 步骤 |
+| NPU 推理链路 | 本页第八节代码四，RKNN 模型转换见厂商 SDK 文档 |
+| 服务化部署 | 本页第八节 systemd 单元 + [19 systemd](../../linux-basics/19-systemd) |
+| 串口与日志排查 | 本页第五节调试串口、第六节上电检查 |
+
+### 一句话总结
+
+**RK3568 = 四核 A55 2.0 GHz + Mali-G52 2EE + 1 TOPS 档 NPU + 双千兆 + PCIe3.0/SATA3.0 + 多路显示。**
+
+买它是买工业接口和板级资料；上手前先接受一件事：**软件生态跟着厂商 BSP 走，GPU/NPU 离不开瑞芯微工具链，mainline 还不能指望。** 接口需求匹配、愿意查手册跟 SDK，它就是一块很能打的工业板；想要开箱即用的 Linux 社区体验，同价位先看树莓派。
+
+---
+
+**外部资料来源**
+
+| 内容 | 来源 |
+| --- | --- |
+| CPU 架构 / 主频 / 缓存、NPU 精度（INT8/INT16/FP16/BFP16）、内存类型、多媒体编解码、显示与接口清单 | RK3568 Datasheet Rev 2.4，1.1 Overview、1.2 Features（1.2.1 Microprocessor、1.2.2 NPU、1.2.3 Memory Organization） |
+| 芯片宣传口径 1 TOPS、GPU API、4K60 解码 / 1080P60 编码、接口大类 | 瑞芯微官网 RK3568 产品页「主要特性 / 详细参数」表（rock-chips.com） |
+| LubanCat-2 内存 / eMMC 档位、双千兆、USB、M.2 PCIe3.0×2、MIPI-DSI/CSI、TF 卡容量口径 | 野火《鲁班猫 RK 系列选型手册》PDF，LubanCat2 / 2N 硬件参数表 |
+| Debug 串口 1500000-8-N-1、ON/OFF / MR / REC 按键、板卡资源表、MaskRom 与 Recovery 键定义 | 野火快速使用手册《LubanCat-2 系列硬件介绍》板卡资源表章节 |
+| NPU 0.8 TOPS@INT8 口径、内存 2/4/8 GB LPDDR4 1600 MHz、eMMC 档位、M.2/SATA/TF、双千兆、WiFi6、显示接口（HDMI2.0 / 2×MIPI DSI / eDP1.3） | Firefly《ROC-RK3568-PC 规格书》V1.1 Basic 参数表；Firefly 社区文档「USB 升级固件」MaskRom 章节 |
+| 4.19 / 5.10 / 6.1 内核与 Debian 10/11/12、Ubuntu 20.04/22.04 的对应关系 | 野火《Linux 镜像构建与部署》13 Debian 根文件系统、14 Ubuntu 根文件系统章节 |
+| RKNN-Toolkit2 1.4.0、NPU 驱动 0.7.2、rknnrt 1.4.0 测试环境；rknpu2 / Lite2 板端部署口径 | 野火《Python 应用开发实战指南》NPU 使用章节；RKNN Toolkit Lite2 用户指南 V1.5.0 |
+| 核心板内存 / eMMC5.1 档位、PMIC RK809-5、系统支持（Android / Debian / Buildroot+QT / Ubuntu）、温度等级后缀 | 荣品 PRO-RK3568 核心板商品规格表（1688 页面主要硬件指标表） |
+| mainline / Armbian 支持口径：社区镜像基于较新内核，外设完整度逐板核对；NPU 上游驱动处于补丁阶段 | Armbian 文档 FAQ 与 RK3568 板卡页面；LWN.net「accel: rocket: Add RK3568 NPU support」补丁记录 |
+| 价格区间 | 公开电商页面与厂商商城，站内口径，非官方报价，仅作量级参考 |
