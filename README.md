@@ -18,7 +18,6 @@
 外加：
 
 - **快速上手**（`docs/quickstart/`）：全程米思齐拖积木，零基础做出能跑的东西，不讲原理
-- **赛事实战**（`docs/quickstart/competition/`）：一次性的比赛内容，可整目录删除
 - **速查表**（`docs/reference/`）：引脚映射、API 对照、错误码、示例库
 - **AI 辅助开发**（`docs/ai-coding/`）：怎么让 agent 真正干活，而不是产出一堆看起来对的代码
 
@@ -50,7 +49,7 @@ docs/
 │   └── linux/           Linux 进阶（含 linux-basics/）
 ├── course/              ESP32 完整教程 L0~L7
 ├── chips/               STM32 深讲 + 其他芯片
-├── quickstart/          米思齐快速上手 + 赛事实战
+├── quickstart/          米思齐快速上手
 ├── reference/           速查表
 └── ai-coding/           AI 辅助开发
 

@@ -7,10 +7,6 @@
     "message": "快速上手（赛事版）",
     "description": "The label for category '快速上手（赛事版）' in sidebar 'quickstartSidebar'"
   },
-  "sidebar.quickstartSidebar.category.赛事实战": {
-    "message": "赛事实战",
-    "description": "The label for category '赛事实战' in sidebar 'quickstartSidebar'"
-  },
   "sidebar.courseSidebar.category.完整教程": {
     "message": "完整教程",
     "description": "The label for category '完整教程' in sidebar 'courseSidebar'"

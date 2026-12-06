@@ -236,37 +236,21 @@ ESP-IDF 5.x 的默认编译标准较新（GCC 13 工具链下为 `gnu++2b` 量�
 
 学会 C++17 之后，补 C++20 只需要学三样：Concepts、ranges、`consteval`。
 
-## 5. 这条主线怎么读
+## 学习路径
 
-```mermaid
-flowchart LR
-  A["index<br/>导读"] --> B["transition<br/>从 C 到 C++"]
-  B --> C["classes<br/>类与对象"]
-  C --> D["raii-smartptr<br/>资源与智能指针"]
-  D --> E["stl-containers<br/>容器"]
-  E --> F["templates<br/>模板"]
-  F --> G["stl-algorithms<br/>算法与 lambda"]
-  G --> H["move-semantics<br/>移动语义"]
-  H --> I["advanced<br/>进阶特性"]
-  I --> J["build<br/>构建与工具链"]
-  J --> K["embedded-cpp<br/>嵌入式实战"]
-```
+**起点**：从 [从 C 到 C++（分页版）](./transition) 开始，前提是 C 已经学到指针和内存模型这一层（先过 [C 主线](../c/) 的指针、内存、位运算三关）｜**总时长**：约 10 周
 
-| # | 页面 | 解决什么 | 前置 |
+| 阶段 | 读什么 | 学完能做到 | 时长 |
 | --- | --- | --- | --- |
-| 1 | [导读](./) | 定位与版本选型 | — |
-| 2 | [从 C 到 C++](./transition) | 引用、const、命名空间、auto、nullptr | C 基础 |
-| 3 | [类与对象](./classes) | 构造析构、拷贝移动、RAII、Rule of 0/3/5 | transition |
-| 4 | [资源管理与智能指针](./raii-smartptr) | RAII 深入、三种智能指针、循环引用 | classes |
-| 5 | [STL 容器](./stl-containers) | 各容器内部结构、复杂度、迭代器失效 | transition |
-| 6 | [模板](./templates) | 函数/类模板、特化、变长、SFINAE、Concepts、CRTP | stl-containers |
-| 7 | [STL 算法与函数对象](./stl-algorithms) | algorithm 全览、lambda 深度、ranges | stl-containers |
-| 8 | [移动语义与完美转发](./move-semantics) | 左右值、引用折叠、`std::move` 真相、RVO | classes |
-| 9 | [进阶特性](./advanced) | 异常安全、constexpr、vtable 原理 | classes, templates |
-| 10 | [构建与工具链](./build) | 编译链接、ODR、CMake、vcpkg/Conan | — |
-| 11 | [嵌入式 C++ 实战](./embedded-cpp) | 关异常/RTTI、无堆编程、寄存器封装 | 以上全部 |
+| 1 · 从 C 过来 | [从 C 到 C++（分页版）](./transition) | 举出 3 个"C 代码不能原样通过 C++ 编译"的例子并改对，不查资料写出引用、`const` 正确性、`auto`、`nullptr`、命名空间的代码 | 约 1 周 |
+| 2 · 类与资源 | [类与对象（分页版）](./classes)、[资源管理与智能指针（分页版）](./raii-smartptr) | 能写出符合 Rule of 0/3/5 的类，能用 `unique_ptr`/`shared_ptr` 替代项目里所有裸 `new`，能解释循环引用为什么会泄漏 | 约 3 周 |
+| 3 · STL 与模板 | [STL 容器（分页版）](./stl-containers)、[STL 算法与函数对象（分页版）](./stl-algorithms)、[模板（分页版）](./templates) | 给定场景能当场选出容器并说出复杂度与迭代器失效点，能用 `algorithm` + lambda 替代手写循环，能写出函数/类模板、特化与一个 Concepts 约束 | 约 3 周 |
+| 4 · 移动语义与进阶 | [移动语义与完美转发（分页版）](./move-semantics)、[进阶特性（分页版）](./advanced) | 能说清 `std::move` 本身不移动任何东西、能画出引用折叠的推导结果，能说明 `std::vector` 扩容时为什么走移动而不是拷贝 | 约 2 周 |
+| 5 · 落地 | [构建与工具链（分页版）](./build)、[嵌入式 C++ 实战（分页版）](./embedded-cpp) | 能从零写出一份可用的 CMakeLists 并说清 ODR 与头文件包含链，能在 `-fno-exceptions -fno-rtti` 下写不依赖堆的驱动代码 | 约 1 周 |
 
-**可以不按顺序读的两页**：`build`（构建）和 `embedded-cpp`（嵌入式）与其他页耦合较弱，卡住了可以先跳。
+**卡住怎么办**：模板报错读不懂，回上面「逐个展开：这些特性属于哪个版本」查清是哪个版本引入的，再降到 C++17 重试；分不清"标准保证"和"实现相关"，看 §6 提醒二和「常见坑」表；从 C 拷过来的代码编不过，按 [从 C 到 C++（分页版）](./transition) 的对照表逐条改，或用 `extern "C"` 隔开。
+
+**学完之后**：想把这套 C++ 用到板子上，接 [嵌入式 C++ 实战（分页版）](./embedded-cpp)；想往系统层走，接 [系统编程入门（分页版）](../../hardware/linux/sysprog/)。
 
 ## 6. 学习方式的三个提醒
 
@@ -356,11 +340,9 @@ for (auto& x : v) { }              // 范围 for
 
 ## 下一步
 
-- 刚从 C 转过来 → [从 C 到 C++](./transition)
+- 刚从 C 转过来 → [从 C 到 C++](./transition)（完整顺序与每阶段时长见上面的「学习路径」）
 - 想先搞懂资源管理的革命 → [类与对象](./classes)
 - 直接关心嵌入式能不能用 → [嵌入式 C++ 实战](./embedded-cpp)
 - 想看构建怎么配 → [构建与工具链](./build)
-
----
 
 **其他主线**：[Python](../python/) · [C](../c/) · 返回 [软件编程总览](../)

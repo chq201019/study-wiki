@@ -875,19 +875,6 @@ const sidebars: SidebarsConfig = {
     },
   ],
 
-  competitionSidebar: [
-    {
-      type: 'category',
-      label: '赛事实战',
-      collapsed: false,
-      link: {type: 'doc', id: 'quickstart/competition/index'},
-      items: [
-        'quickstart/competition/methodology',
-        'quickstart/competition/checklist',
-      ],
-    },
-  ],
-
   // ============================================================
   // AI 辅助开发
   // ============================================================

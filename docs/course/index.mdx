@@ -31,20 +31,39 @@ flowchart LR
 - 没懂 [外设寄存器原理](./l4-peripherals/) 就只能抄例程，出错不会调
 - 没懂 [组件模型与 CMake](./l2-programming-model/component-cmake) 就用不动官方组件
 
-## 阶段总览
+## 学习路径
 
-| 阶段 | 内容 | 核心产出 | 时长 |
+**起点**：从 [程序和计算机到底是什么](./l0-basics/what-is-computing) 开始，前提是会开机、会装软件即可，不要求写过代码｜**总时长**：约 14～20 周
+
+| 阶段 | 读什么 | 学完能做到 | 时长 |
 | --- | --- | --- | --- |
-| [L0 预备知识](./l0-basics/) | 计算机是什么、C 语言从零讲起、嵌入式心智模型、学习方法 | 能读懂带指针的代码，建立自己的错误笔记 | 2～3 周 |
-| [L1 硬件与最小系统](./l1-hardware/) | 芯片选型、原理图、工程搭建 | 一个自己的 IDF 工程 | 1 周 |
-| [L2 编程模型](./l2-programming-model/) | FreeRTOS、组件、分区、日志 | 多任务 + 队列 + 优雅崩溃 | 2～3 周 |
-| [L3 Arduino 快速通道](./l3-arduino/) | Arduino 框架本质与边界 | 知道什么时候该用它 | 0.5 周 |
-| [L4 外设深度](./l4-peripherals/) | GPIO/ADC/PWM/总线/音频/摄像头 | 每个外设都能从零调通 | 3～4 周 |
-| [L5 无线与网络](./l5-wireless/) | WiFi、BLE、lwIP、OTA | 一个可靠的联网设备 | 2～3 周 |
-| [L6 系统能力](./l6-system/) | 存储、功耗、安全、USB、GUI、AI | 能做产品化的功能 | 2～3 周 |
-| [L7 工程化](./l7-engineering/) | 项目模板、测试、性能、毕业项目 | 可交付的工程 | 1～2 周 |
+| 0 · 预备 | [程序和计算机到底是什么](./l0-basics/what-is-computing)、[C 语言核心（分页版）](./l0-basics/c-language)、[嵌入式心智模型](./l0-basics/embedded-model)、[L0 练习册](./l0-basics/practice) | 能不查资料写出带结构体和指针的 C 程序，并为每个踩过的坑留下三行错误笔记 | 约 2～3 周 |
+| 1 · 入门 | [开发板与硬件原理](./l1-hardware/board)、[搭建自己的 IDF 工程](./l1-hardware/project-setup)、[框架本质与能力边界](./l3-arduino/framework-nature) | 能独立把 IDF 工程编译烧录进板子，并说清这块板子的引脚约束和 Arduino 通道的适用边界 | 约 1～2 周 |
+| 2 · 核心 | [FreeRTOS 多任务](./l2-programming-model/freertos)、[组件模型与构建](./l2-programming-model/component-cmake)、[分区表与 OTA](./l2-programming-model/partition-ota)、[日志与崩溃定位](./l2-programming-model/logging-backtrace) | 能不看例程写出双任务 + 队列的工程，并从崩溃 backtrace 定位到具体源码行 | 约 2～3 周 |
+| 3 · 外设 | [GPIO 与中断](./l4-peripherals/gpio)、[I2C / SPI / UART](./l4-peripherals/i2c-spi-uart)、[ADC 与模拟信号](./l4-peripherals/adc-dac)、[PWM 与电机控制](./l4-peripherals/pwm) | 能不看资料为每个外设写出初始化与收发代码，出错时能自己判断是时序问题还是配置问题 | 约 3～4 周 |
+| 4 · 联网 | [WiFi 深度](./l5-wireless/wifi)、[BLE 深度](./l5-wireless/ble)、[lwIP 与网络栈](./l5-wireless/lwip)、[OTA 升级](./l5-wireless/ota) | 能做一个断电重连、断网自恢复、可远程 OTA 升级的联网设备 | 约 2～3 周 |
+| 5 · 交付 | [存储](./l6-system/storage)、[功耗管理](./l6-system/power)、[项目模板与规范](./l7-engineering/project-template)、[测试](./l7-engineering/testing) | 能按项目模板组织代码并写出通过 CI 的单元测试，交付一个带低功耗策略的可回滚固件 | 约 3～4 周 |
 
-全程约 14～20 周。如果时间紧，配合[快速上手](../quickstart/)走双通道：先用快速上手出成果，再回来逐阶段补原理。
+**卡住怎么办**：概念卡住先回[嵌入式心智模型](./l0-basics/embedded-model)和[怎么学：查资料、读手册、提问](./l0-basics/how-to-learn)；报错先查[错误码速查](../reference/error-codes)，引脚对不上查[引脚映射](../reference/pinout)；不确定该查哪张表，看[速查表](../reference/)。
+
+**学完之后**：时间紧可先走[快速上手](../quickstart/)出成果再回来补原理；想交付一个完整作品，直接进[毕业项目](./l7-engineering/capstones)。
+
+## 八个阶段各自包含什么
+
+上面那张表只给了阶段和时长，这里补上每个阶段的目录页和它到底装了什么，方便你按需跳查：
+
+| 阶段 | 目录页 | 内容 | 核心产出 |
+| --- | --- | --- | --- |
+| L0 · 预备知识 | [L0 预备知识](./l0-basics/) | 计算机是什么、C 语言从零讲起、嵌入式心智模型、学习方法 | 能读懂带指针的代码，建立自己的错误笔记 |
+| L1 · 硬件与最小系统 | [L1 硬件与最小系统](./l1-hardware/) | 芯片选型、原理图、工程搭建 | 一个自己的 IDF 工程 |
+| L2 · 编程模型 | [L2 编程模型](./l2-programming-model/) | FreeRTOS、组件、分区、日志 | 多任务 + 队列 + 优雅崩溃 |
+| L3 · Arduino 快速通道 | [L3 Arduino 快速通道](./l3-arduino/) | Arduino 框架本质与边界 | 知道什么时候该用它 |
+| L4 · 外设深度 | [L4 外设深度](./l4-peripherals/) | GPIO/ADC/PWM/总线/音频/摄像头 | 每个外设都能从零调通 |
+| L5 · 无线与网络 | [L5 无线与网络](./l5-wireless/) | WiFi、BLE、lwIP、OTA | 一个可靠的联网设备 |
+| L6 · 系统能力 | [L6 系统能力](./l6-system/) | 存储、功耗、安全、USB、GUI、AI | 能做产品化的功能 |
+| L7 · 工程化 | [L7 工程化](./l7-engineering/) | 项目模板、测试、性能、毕业项目 | 可交付的工程 |
+
+L3 只有一页，是 L2 的旁支，可以放在任意阶段之后读（0.5 周）。各阶段时长相加约 14～20 周，与上面的学习路径一致。如果时间紧，配合[快速上手](../quickstart/)走双通道：先用快速上手出成果，再回来逐阶段补原理。
 
 ## 版本基线
 
@@ -76,14 +95,14 @@ N16R8 的意思：N16 = 16MB Flash，R8 = 8MB PSRAM
 :::
 
 :::tip[换一家芯片会怎样（STM32 等）]
-本教程的原理层（C 语言、FreeRTOS、外设协议、中断、时钟）是全行业通用的；换厂商重学的只有工具链和引脚规则。想往 STM32 及其他主流芯片走，去[其他芯片专栏](../chips/)——那里有 STM32 六页深讲和各家的选型地图。
+本教程的原理层（C 语言、FreeRTOS、外设协议、中断、时钟）是全行业通用的；换厂商重学的只有工具链和引脚规则。想往 STM32 及其他主流芯片走，去[其他芯片](../chips/)——那里有 STM32 六页深讲和各家的选型地图。
 :::
 
-每个页面涉及版本差异时都会单独标注。版本清单见[库与版本对照](../reference/libraries)。
+每个页面涉及版本差异时都会单独标注。版本清单见[库与版本清单](../reference/libraries)。
 
 ## 学习方法
 
-1. **每章先跑通官方示例，再自己写。** 官方示例是对 API 的唯一权威解释——原因和查资料的优先级，见 [L0 的"怎么学"一节](./l0-basics/how-to-learn)
+1. **每章先跑通官方示例，再自己写。** 官方示例是对 API 的唯一权威解释——原因和查资料的优先级，见 [怎么学：查资料、读手册、提问](./l0-basics/how-to-learn)
 2. **所有示例都要改成自己的需求。** 抄一遍没有意义，改一遍才有
 3. **主动制造故障。** 拔掉传感器看程序怎么反应，注释掉 WiFi 看重连逻辑，这个练习的收益极高
 4. **随手记错误码。** 建一个自己的错误笔记，每解决一个报错记三行（日期、现象、解法）。收集到 [错误码速查](../reference/error-codes) 里的东西，是全站复用率最高的页面
