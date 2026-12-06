@@ -1,7 +1,7 @@
 ---
 title: L3 Arduino 快速通道
 sidebar_position: 1
-description: Arduino 框架的本质、能力边界与适用场景，3~4 小时可读完。
+description: Arduino 框架的本质、能力边界与适用场景，3～4 小时可读完。
 ---
 
 # L3 Arduino 快速通道
@@ -11,6 +11,19 @@ description: Arduino 框架的本质、能力边界与适用场景，3~4 小时�
 | 章节 | 内容 |
 | --- | --- |
 | [框架本质](./framework-nature) | Arduino 是 IDF 的一个 component，能力边界在哪 |
+
+## 学习路径
+
+**起点**：从 [框架本质与能力边界](./framework-nature) 开始，前提是已经跑过一遍快速上手里的点灯示例｜**总时长**：约 0.5 周
+
+| 阶段 | 读什么 | 学完能做到 | 时长 |
+| --- | --- | --- | --- |
+| 0 · 先摸一遍框架 | [QS-4 GPIO 与按键](../../quickstart/arduino-basics) | 能在 Arduino IDE 里编译上传，点亮一盏灯并读到按键状态变化 | 约 0.2 周 |
+| 1 · 看清边界 | [框架本质与能力边界](./framework-nature) | 能说出 Arduino 只是 IDF 的一个 component，并列出三项它做起来吃力的场景（多任务、深度睡眠、音视频） | 约 0.3 周 |
+
+**卡住怎么办**：概念上觉得"Arduino 和 IDF 是两套东西"，回[框架本质与能力边界](./framework-nature)重读 component 那一节；环境装不上、示例跑不通，回[快速上手](../../quickstart/)按步骤重装一遍工具链。
+
+**学完之后**：回主线补[L2 编程模型](../l2-programming-model/)，再进[L4 外设深度](../l4-peripherals/)。
 
 ## 核心结论
 

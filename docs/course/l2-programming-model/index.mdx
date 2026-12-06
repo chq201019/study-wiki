@@ -15,6 +15,21 @@ ESP-IDF 与 Arduino 最本质的差距在这里：Arduino 给你一个 `setup` +
 | [分区表与 OTA](./partition-ota) | Flash 分区、三种 OTA 方案 | 决定固件大小上限和升级能力 |
 | [日志与崩溃定位](./logging-backtrace) | ESP_LOG、看门狗、backtrace、GDB | 决定你能不能快速定位问题 |
 
+## 学习路径
+
+**起点**：从 [FreeRTOS 多任务](./freertos) 开始，前提条件是能独立新建、编译并烧录一个 IDF 工程｜**总时长**：约 2～3 周
+
+| 阶段 | 读什么 | 学完能做到 | 时长 |
+| --- | --- | --- | --- |
+| 0 · 任务与并发 | [FreeRTOS 多任务](./freertos) | 能不看例程写出双任务 + 队列传数据的程序，并用信号量保护一处共享变量，跑一晚上不崩 | 约 1 周 |
+| 1 · 组件与构建 | [组件模型与构建](./component-cmake) | 能新建一个自己的 component，让别的组件通过 REQUIRES 引到它的头文件并编译通过 | 约 0.5 周 |
+| 2 · 分区与升级 | [分区表与 OTA](./partition-ota) | 能改分区表给固件挪出空间，并完整跑通一次 OTA 升级且升级后能启动 | 约 0.5 周 |
+| 3 · 日志与崩溃定位 | [日志与崩溃定位](./logging-backtrace) | 能故意触发一次崩溃，再用 backtrace 地址经 addr2line 定位到具体源码行 | 约 0.5 周 |
+
+**卡住怎么办**：程序偶发卡死、任务饿死，回[FreeRTOS 多任务](./freertos)检查优先级与阻塞方式；链接报找不到头文件或重复定义，回[组件模型与构建](./component-cmake)核对 REQUIRES 与 Kconfig；升级后进不了系统，回[分区表与 OTA](./partition-ota)核对 ota_0/ota_1 的分区地址和大小；崩溃日志只剩一串地址，回[日志与崩溃定位](./logging-backtrace)学会解 backtrace。
+
+**学完之后**：主线进[L4 外设深度](../l4-peripherals/)；想快速验证想法，随时可以插读[L3 Arduino 快速通道](../l3-arduino/)。
+
 ## 从按下复位到 app_main：先建立这条主线
 
 在讲多任务之前，先要知道**程序是怎么起来的**。很多人调不通程序，根本原因是不知道代码跑到哪一步了：
