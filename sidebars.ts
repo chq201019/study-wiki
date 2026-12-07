@@ -616,6 +616,19 @@ const sidebars: SidebarsConfig = {
             'course/l7-engineering/testing',
             'course/l7-engineering/profiling',
             'course/l7-engineering/capstones',
+            {
+              type: 'category',
+              label: '实战项目（5 个）',
+              collapsed: true,
+              link: {type: 'doc', id: 'course/l7-engineering/projects/index'},
+              items: [
+                'course/l7-engineering/projects/01-env-monitor',
+                'course/l7-engineering/projects/02-camera-stream',
+                'course/l7-engineering/projects/03-mesh-sensors',
+                'course/l7-engineering/projects/04-line-car',
+                'course/l7-engineering/projects/05-voice-lamp',
+              ],
+            },
           ],
         },
       ],
@@ -903,11 +916,53 @@ const sidebars: SidebarsConfig = {
       link: {type: 'doc', id: 'reference/index'},
       items: [
         'reference/pinout',
+        'reference/module-wiring',
         'reference/porting',
         'reference/api-map',
         'reference/error-codes',
         'reference/examples',
         'reference/libraries',
+      ],
+    },
+  ],
+
+  // ============================================================
+  // 学科专区（高中数学 / 物理 / 化学）
+  // ============================================================
+  subjectsSidebar: [
+    'subjects/index',
+    {
+      type: 'category',
+      label: '数学',
+      collapsed: false,
+      link: {type: 'doc', id: 'subjects/math/index'},
+      items: [
+        'subjects/math/01-functions',
+        'subjects/math/02-sequences',
+        'subjects/math/03-vectors-solid',
+        'subjects/math/04-probability',
+      ],
+    },
+    {
+      type: 'category',
+      label: '物理',
+      collapsed: true,
+      link: {type: 'doc', id: 'subjects/physics/index'},
+      items: [
+        'subjects/physics/01-mechanics',
+        'subjects/physics/02-electromagnetism',
+        'subjects/physics/03-circuits',
+      ],
+    },
+    {
+      type: 'category',
+      label: '化学',
+      collapsed: true,
+      link: {type: 'doc', id: 'subjects/chemistry/index'},
+      items: [
+        'subjects/chemistry/01-structure',
+        'subjects/chemistry/02-reactions',
+        'subjects/chemistry/03-organic',
       ],
     },
   ],

@@ -118,6 +118,18 @@ const config: Config = {
           position: 'left',
           label: '速查表',
         },
+        {
+          type: 'dropdown',
+          label: '学科',
+          position: 'left',
+          items: [
+            {type: 'doc', docId: 'subjects/index', label: '学科总览'},
+            {type: 'docSidebar', sidebarId: 'subjectsSidebar', label: '数学 / 物理 / 化学'},
+            {type: 'doc', docId: 'subjects/math/index', label: '数学'},
+            {type: 'doc', docId: 'subjects/physics/index', label: '物理'},
+            {type: 'doc', docId: 'subjects/chemistry/index', label: '化学'},
+          ],
+        },
         {to: '/docs/reference/examples', label: '参考示例', position: 'right'},
       ],
     },

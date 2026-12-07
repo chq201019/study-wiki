@@ -1,0 +1,328 @@
+---
+title: 项目五 · 离线语音控制灯
+sidebar_position: 6
+description: INMP441 麦克风 + ESP-SR 唤醒词与命令词，不联网也能"说一句，灯就变"，顺带把状态机写清楚。
+---
+
+# 项目五 · 离线语音控制灯
+
+前四个项目都在"采数据、发数据"，这个项目要处理**时序**：人说话是连续的，识别结果是离散的，灯的状态又要在两者之间正确切换。做完你会得到一套"唤醒 → 听命令 → 执行 → 回语音"的完整状态机。
+
+:::warning[这个项目用 ESP-IDF，不用 Arduino]
+唤醒词与命令词识别依赖乐鑫官方的 **ESP-SR** 组件，它不在 arduino-esp32 里。想用 Arduino 也能做，但要把 `esp-sr` 当预编译库链进来，配置比直接用 IDF 更麻烦。**本项目全程 `idf.py`。**
+:::
+
+## 1. 需求与验收
+
+| 编号 | 需求 | 验收标准 |
+| --- | --- | --- |
+| R1 | 说"你好小智"能唤醒 | 安静环境 1 m 内唤醒率 ≥90%，10 次至少 9 次 |
+| R2 | 支持 5 条命令词 | "开灯/关灯/亮一点/暗一点/换颜色" 识别率 ≥85% |
+| R3 | 执行响应 < 1.5 s | 从说完到灯变化，录像计时 |
+| R4 | 有语音反馈 | 执行后播一句"好的"，能听清 |
+| R5 | 误唤醒 < 1 次/小时 | 电视开着连续 2 小时 |
+| R6 | 断电重启后保持上次亮度 | 存 NVS，重启读回 |
+
+## 2. 器材清单
+
+| 物料 | 型号 | 数量 | 参考价 | 说明 |
+| --- | --- | --- | --- | --- |
+| 主控 | ESP32-S3-DevKitC-1 N16R8 | 1 | 45 元 | **必须 N16R8**，模型要占 Flash 和 PSRAM |
+| 麦克风 | INMP441（I2S） | 1 | 12 元 | 数字麦，比模拟麦干净 |
+| 功放 | MAX98357A（I2S） | 1 | 15 元 | 带 3W 喇叭 |
+| 喇叭 | 4Ω 3W | 1 | 8 元 | |
+| 灯 | WS2812 灯环 12 位 | 1 | 10 元 | 亮度/颜色都可控 |
+| 电源 | 5V 2A | 1 | 15 元 | 功放峰值电流大 |
+
+## 3. 接线
+
+### 3.1 麦克风 INMP441
+
+| INMP441 | 接到 | 说明 |
+| --- | --- | --- |
+| VDD | 3V3 | **不要接 5V** |
+| GND | GND | |
+| L/R | GND | 接地 = 左声道 |
+| WS | GPIO4 | 帧同步 |
+| SCK | GPIO5 | 位时钟 |
+| SD | GPIO6 | 数据 |
+
+### 3.2 功放 MAX98357A
+
+| MAX98357A | 接到 | 说明 |
+| --- | --- | --- |
+| VIN | 5V | |
+| GND | GND | |
+| LRC | GPIO7 | 帧同步 |
+| BCLK | GPIO15 | 位时钟 |
+| DIN | GPIO16 | 数据 |
+| GAIN | 悬空 | 默认 9 dB |
+| SD | 悬空 | 悬空即开启 |
+
+### 3.3 灯
+
+| WS2812 | 接到 |
+| --- | --- |
+| VCC | 5V |
+| GND | GND（与板子共地） |
+| DIN | GPIO48（v1.0 板）/ GPIO38（v1.1 板） |
+
+灯环 12 颗全白时电流约 700 mA，**从 5V 直取，不要走板载 3V3**。
+
+## 4. 系统结构
+
+```mermaid
+flowchart LR
+  M[INMP441] -->|I2S 16k 单声道| F[AFE 前端<br/>降噪+AEC]
+  F --> W[WakeNet<br/>你好小智]
+  W -->|唤醒| V[MultiNet<br/>命令词]
+  V --> S[状态机]
+  S --> L[WS2812]
+  S --> A[MAX98357 反馈音]
+```
+
+**为什么要有 AFE**：麦克风直接进识别模型，环境噪声会让识别率掉一半。`esp_afr` 里的 AFE 做降噪、自动增益、回声消除，是识别率的地基。
+
+## 5. 工程搭建
+
+### 5.1 创建工程与依赖
+
+```bash
+idf.py create-project voice_lamp
+cd voice_lamp
+idf.py add-dependency "espressif/esp-sr^2.1.0"
+```
+
+### 5.2 分区表（必须改）
+
+模型文件放不进默认的 1 MB app 分区。新建 `partitions.csv`：
+
+```csv
+# Name,   Type, SubType, Offset,   Size
+nvs,      data, nvs,     0x9000,   0x6000
+phy_init, data, phy,     0xf000,   0x1000
+factory,  app,  factory, 0x10000,  0x300000
+model,    data, spiffs,  0x310000, 0xE00000
+```
+
+`idf.py menuconfig` 里：
+
+| 项 | 值 |
+| --- | --- |
+| Partition Table → Custom | `partitions.csv` |
+| Component config → ESP-SR → Model in flash | `model` 分区 |
+| ESP-SR → Wake word | `wn9_nihaoxiaozhi_tts` |
+| ESP-SR → Command word | `mn5q8_cn` |
+| PSRAM | `Octal Mode 80 MHz` |
+| CPU 频率 | 240 MHz |
+
+### 5.3 烧模型
+
+```bash
+# 模型路径在组件目录下，编译时会自动打包进 model 分区
+idf.py build flash monitor
+```
+
+`idf.py` 会把 `srmodels.bin` 写进 `model` 分区，串口日志里能看到 `model partition mounted`。
+
+## 6. 核心代码
+
+### 6.1 识别任务
+
+```c
+#include "esp_afe_sr_models.h"
+#include "esp_mn_iface.h"
+#include "esp_mn_models.h"
+#include "model_path.h"
+
+static const char* TAG = "voice";
+
+esp_afe_sr_iface_t *afe_handle = NULL;
+esp_mn_iface_t *mn_handle = NULL;
+model_iface_data_t *mn_model = NULL;
+
+void voice_task(void *arg)
+{
+    srmodel_list_t *models = esp_srmodel_init("model");
+    afe_config_t *afe_cfg = afe_config_init("M", models, AFE_TYPE_SR, AFE_MODE_LOW_COST);
+    afe_handle = esp_afe_handle_from_config(afe_cfg);
+    esp_afe_sr_data_t *afe_data = afe_handle->create_from_config(afe_cfg);
+
+    char *mn_name = esp_srmodel_filter(models, ESP_MN_PREFIX, ESP_MN_CHINESE);
+    mn_handle = esp_mn_handle_from_name(mn_name);
+    mn_model = mn_handle->create(mn_name, 6000);
+
+    // 五条命令词：ID 与命令一一对应
+    esp_mn_commands_clear();
+    esp_mn_commands_add(1, "turn on the light");
+    esp_mn_commands_add(2, "turn off the light");
+    esp_mn_commands_add(3, "brighter");
+    esp_mn_commands_add(4, "darker");
+    esp_mn_commands_add(5, "change color");
+    esp_mn_commands_update();
+
+    int16_t *buf = NULL;
+    while (1) {
+        afe_fetch_result_t *res = afe_handle->fetch(afe_data);
+        if (!res || res->ret_value == ESP_FAIL) continue;
+
+        if (res->wakeup_state == WAKENET_DETECTED) {
+            ESP_LOGI(TAG, "wake up!");
+            mn_handle->set_detected(mn_model);   // 进入命令词阶段
+            play_prompt("hello");                // 反馈音
+            continue;
+        }
+
+        if (mn_handle->get_detected(mn_model) == ESP_MN_STATE_DETECTING) {
+            esp_mn_state_t st = mn_handle->detect(mn_model, res->data);
+            if (st == ESP_MN_STATE_DETECTED) {
+                esp_mn_results_t *r = mn_handle->get_results(mn_model);
+                handle_command(r->command_id[0]);
+                mn_handle->reset(mn_model);
+            } else if (st == ESP_MN_STATE_TIMEOUT) {
+                ESP_LOGI(TAG, "command timeout");
+                mn_handle->reset(mn_model);
+            }
+        }
+    }
+}
+```
+
+### 6.2 状态机与执行
+
+```c
+typedef struct {
+    uint8_t brightness;   // 0~255
+    uint8_t mode;         // 0=暖白 1=冷白 2=呼吸 3=彩虹
+    bool power;
+} lamp_state_t;
+
+static lamp_state_t lamp = { .brightness = 80, .mode = 0, .power = true };
+
+void handle_command(int id)
+{
+    switch (id) {
+    case 1: lamp.power = true;              play_prompt("ok");   break;
+    case 2: lamp.power = false;             play_prompt("ok");   break;
+    case 3: lamp.brightness = MIN(255, lamp.brightness + 50);    break;
+    case 4: lamp.brightness = MAX(10,  lamp.brightness - 50);    break;
+    case 5: lamp.mode = (lamp.mode + 1) % 4;                     break;
+    default: return;
+    }
+    apply_lamp();
+    save_state();
+    ESP_LOGI(TAG, "cmd=%d b=%d mode=%d", id, lamp.brightness, lamp.mode);
+}
+```
+
+### 6.3 灯效与持久化
+
+```c
+#include "led_strip.h"
+#include "nvs_flash.h"
+
+static led_strip_handle_t strip;
+
+void lamp_init(void)
+{
+    led_strip_config_t cfg = {
+        .strip_gpio_num = 38,          // v1.0 板改 48
+        .max_leds = 12,
+        .led_pixel_format = LED_PIXEL_FORMAT_GRB,
+        .led_model = LED_MODEL_WS2812,
+    };
+    led_strip_rmt_config_t rmt = { .resolution_hz = 10 * 1000 * 1000 };
+    led_strip_new_rmt_device(&cfg, &rmt, &strip);
+    led_strip_clear(strip);
+}
+
+void apply_lamp(void)
+{
+    if (!lamp.power) { led_strip_clear(strip); return; }
+    uint8_t r = 0, g = 0, b = 0;
+    switch (lamp.mode) {
+    case 0: r = lamp.brightness; g = lamp.brightness * 0.8; break;   // 暖白
+    case 1: r = lamp.brightness; g = lamp.brightness; b = lamp.brightness; break;
+    case 2: r = lamp.brightness; g = 0; b = lamp.brightness / 2; break;
+    default: for (int i = 0; i < 12; i++) led_strip_set_pixel(strip, i, lamp.brightness, 0, lamp.brightness);
+    }
+    if (lamp.mode != 3) {
+        for (int i = 0; i < 12; i++) led_strip_set_pixel(strip, i, r, g, b);
+    }
+    led_strip_refresh(strip);
+}
+
+void save_state(void)
+{
+    nvs_handle_t h;
+    nvs_open("lamp", NVS_READWRITE, &h);
+    nvs_set_u8(h, "bri", lamp.brightness);
+    nvs_set_u8(h, "mode", lamp.mode);
+    nvs_set_u8(h, "pwr", lamp.power ? 1 : 0);
+    nvs_commit(h);
+    nvs_close(h);
+}
+```
+
+### 6.4 反馈音
+
+```c
+// 把 wav 转成 C 数组（xxd -i ok.wav > ok.h），用 I2S 直接推流
+void play_prompt(const char *name)
+{
+    // 简化：两段 16k/16bit 单声道 PCM，ok 与 hello
+    const int16_t *pcm = (strcmp(name, "ok") == 0) ? ok_pcm : hello_pcm;
+    size_t len = (strcmp(name, "ok") == 0) ? ok_len : hello_len;
+    size_t written = 0;
+    i2s_channel_write(tx_handle, pcm, len, &written, portMAX_DELAY);
+}
+```
+
+## 7. 调试步骤
+
+| 步骤 | 做什么 | 通过标志 |
+| --- | --- | --- |
+| 1 | 只跑麦克风，串口打印 RMS | 说话时数值明显变大 |
+| 2 | 只跑功放，播音阶 | 喇叭有声音，不破音 |
+| 3 | 只跑唤醒词 | 说"你好小智"，日志出现 `wake up` |
+| 4 | 加命令词 | 说"开灯"，日志出现 `cmd=1` |
+| 5 | 接灯 | 灯跟着命令变 |
+| 6 | 噪声测试 | 开电视跑 2 小时，记误唤醒次数 |
+
+## 8. 常见坑
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| 编译报 `model partition not found` | 分区表没换 | 确认 `partitions.csv` 与 menuconfig 一致 |
+| 唤醒率极低 | 麦克风增益不够 | `afe_config` 里调 `agc_init_gain` 到 20 以上 |
+| 全是噪声、识别乱 | I2S 时钟或声道错 | `L/R` 接地，采样率固定 16 kHz |
+| 一播语音就重启 | 功放抢电流导致欠压 | 5V 独立供电，加 470µF |
+| 唤醒后马上超时 | 命令词列表没 `esp_mn_commands_update()` | 每次改命令都要 update |
+| 识别到但灯不变 | `command_id` 与 `switch` 不对应 | 打日志核对 ID |
+| 中文命令词不生效 | 模型是英文 | menuconfig 选 `mn5q8_cn` |
+
+## 9. 能力边界
+
+| 项 | 实际值 |
+| --- | --- |
+| 唤醒词数量 | 1 个（自定义需训练） |
+| 命令词数量 | 官方中文模型约 200 条上限，实际用 20 条以内最稳 |
+| 识别距离 | 安静 3 m，有噪声 1 m |
+| 占用内存 | PSRAM 约 4 MB，Flash 约 6 MB |
+| 首次响应延迟 | 约 0.6～1.2 s |
+
+## 10. 扩展方向
+
+| 方向 | 做法 |
+| --- | --- |
+| 语义理解 | 识别结果接本地小模型（如 Qwen 0.5B）做意图解析 |
+| 多房间 | 每个房间一个节点，MQTT 上报识别结果由中心统一控制 |
+| 声纹 | 用说话人识别区分家庭成员，做个性化场景 |
+| 离线 TTS | 接 `esp-tts` 做中文合成，反馈更自然 |
+| 场景联动 | "睡觉了"→ 关灯 + 关继电器 + 播放白噪声 |
+
+## 下一步
+
+- 语音与 LLM 结合：[语音大模型](../../l6-system/llm-voice)
+- AI 辅助能力：[AI 能力](../../l6-system/ai)
+- 回到总览：[实战项目总览](./)

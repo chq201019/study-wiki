@@ -131,3 +131,114 @@ flowchart TD
 // 遇到新错误就加到本页的表格里
 #define ERR_CHECK(x) do {     esp_err_t e = (x);     if (e != ESP_OK) {         ESP_LOGE(TAG, "[%s:%d] %s -> %s", __func__, __LINE__, #x, esp_err_to_name(e));     } } while (0)
 ```
+
+## 通用 `esp_err_t` 全表
+
+这些值在 `esp_err.h` 里定义，**所有组件共用**。记不住就记规律：`0x10x` 是通用错误，`0x2xx` 是 Wi-Fi，`0x3xx` 是 NVS，`0x4xx` 是 HTTP。
+
+| 错误名 | 值 | 含义 | 最常见原因 |
+| --- | --- | --- | --- |
+| `ESP_OK` | 0 | 成功 | — |
+| `ESP_FAIL` | -1 | 一般性失败 | 底层函数返回负值，几乎无信息量 |
+| `ESP_ERR_NO_MEM` | 0x101 | 内存不足 | 大数组放栈上、PSRAM 没开、任务栈太小 |
+| `ESP_ERR_INVALID_ARG` | 0x102 | 参数非法 | 引脚号超范围、频率为 0、句柄为 NULL |
+| `ESP_ERR_INVALID_STATE` | 0x103 | 状态不对 | 重复 init、未 init 就调用、ISR 服务没装 |
+| `ESP_ERR_INVALID_SIZE` | 0x104 | 长度不对 | 缓冲区小于要求长度 |
+| `ESP_ERR_NOT_FOUND` | 0x105 | 没找到 | I2C 从机不应答、NVS 键不存在、分区不存在 |
+| `ESP_ERR_NOT_SUPPORTED` | 0x106 | 不支持 | 该芯片没这个外设（如 S3 的 DAC） |
+| `ESP_ERR_TIMEOUT` | 0x107 | 超时 | I2C 总线被拉死、WiFi 连不上、等信号量超时 |
+| `ESP_ERR_INVALID_RESPONSE` | 0x108 | 应答非法 | 从机返回的字节不符合协议 |
+| `ESP_ERR_INVALID_CRC` | 0x109 | 校验错 | Flash 读写出错、OTA 包损坏 |
+| `ESP_ERR_INVALID_VERSION` | 0x10A | 版本不匹配 | 固件与分区表版本不一致 |
+| `ESP_ERR_INVALID_MAC` | 0x10B | MAC 非法 | eFuse 里的 MAC 全 0 或全 F |
+| `ESP_ERR_NOT_FINISHED` | 0x10C | 未完成 | 分片发送还没结束 |
+| `ESP_ERR_NOT_ALLOWED` | 0x10D | 不允许 | 权限/模式限制 |
+
+## NVS 专用错误（0x3xx）
+
+| 错误名 | 值 | 含义 | 排查 |
+| --- | --- | --- | --- |
+| `ESP_ERR_NVS_BASE` | 0x1100 | 起始值 | 取模看低字节 |
+| `ESP_ERR_NVS_NOT_INITIALIZED` | 0x1101 | 没调 `nvs_flash_init()` | 在 `app_main` 开头补上 |
+| `ESP_ERR_NVS_NOT_FOUND` | 0x1102 | 键不存在 | 正常现象，给默认值即可 |
+| `ESP_ERR_NVS_TYPE_MISMATCH` | 0x1103 | 类型不匹配 | 存的时候是 `u8`，读的时候用了 `str` |
+| `ESP_ERR_NVS_READ_ONLY` | 0x1104 | 只读 | 命名空间以 `ro` 方式打开 |
+| `ESP_ERR_NVS_NOT_ENOUGH_SPACE` | 0x1105 | 空间不足 | 删旧键，或扩大 `nvs` 分区 |
+| `ESP_ERR_NVS_INVALID_NAME` | 0x1106 | 键名非法 | 键名超过 15 字符、含空格 |
+| `ESP_ERR_NVS_INVALID_HANDLE` | 0x1107 | 句柄无效 | 未 `nvs_open()` 就用 |
+| `ESP_ERR_NVS_REMOVE_FAILED` | 0x1108 | 删除失败 | Flash 写保护 |
+| `ESP_ERR_NVS_KEY_TOO_LONG` | 0x1109 | 键名太长 | 上限 15 字节 |
+| `ESP_ERR_NVS_PAGE_FULL` | 0x110A | 页满 | 正常，需要 `nvs_commit()` 触发 GC |
+| `ESP_ERR_NVS_INVALID_STATE` | 0x110B | 状态错 | 分区被擦除中 |
+| `ESP_ERR_NVS_INVALID_LENGTH` | 0x110C | 长度错 | 读缓冲区小于实际值 |
+| `ESP_ERR_NVS_NEW_VERSION_FOUND` | 0x1110 | 新版本数据 | 固件降级了，需 `nvs_flash_erase()` |
+
+**`ESP_ERR_NVS_NEW_VERSION_FOUND` 是新手最常撞的墙**：刷了旧固件或改了分区表，NVS 里躺着新格式数据，`nvs_flash_init()` 直接失败。标准处理：
+
+```c
+esp_err_t err = nvs_flash_init();
+if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+    ESP_ERROR_CHECK(nvs_flash_erase());
+    err = nvs_flash_init();
+}
+ESP_ERROR_CHECK(err);
+```
+
+## Wi-Fi 断开原因码（`reason`）
+
+`WIFI_EVENT_STA_DISCONNECTED` 事件里的 `reason` 字段，比错误码更能说明问题。
+
+| reason | 含义 | 处理 |
+| --- | --- | --- |
+| 2 | AUTH_EXPIRE | 密码错 / 认证超时，先查密码 |
+| 4 | ASSOC_EXPIRE | 关联超时，信号太弱或 AP 拒绝 |
+| 8 | ASSOC_LEAVE | 自己调用了 `disconnect()` |
+| 15 | 4WAY_HANDSHAKE_TIMEOUT | **密码错误**（最常见） |
+| 201 | NO_AP_FOUND | 没扫到该 SSID，注意 5 GHz 不兼容 |
+| 202 | AUTH_FAIL | 认证失败，多为密码或加密方式 |
+| 203 | ASSOC_FAIL | 关联失败，AP 满了或 MAC 过滤 |
+| 204 | HANDSHAKE_TIMEOUT | 握手超时，路由器兼容性 |
+| 205 | CONNECTION_FAIL | 连接失败，综合原因 |
+| 206 | AP_TSF_RESET | AP 重启了 |
+| 207 | ROAMING | 漫游切换中 |
+
+两个高频坑：
+
+- **201 NO_AP_FOUND**：ESP32 只支持 **2.4 GHz**，你手机连的是 5 GHz 就会一直 201。
+- **15 4WAY_HANDSHAKE_TIMEOUT**：密码打错、或者路由器是 WPA3-only 模式。
+
+## HTTP 与 OTA 相关
+
+| 现象 | 码 / 原因 | 排查 |
+| --- | --- | --- |
+| `esp_http_client` 返回 -1 | 连接失败 | DNS 没解析、端口不对、没联网 |
+| 401 / 403 | 鉴权失败 | Token 过期、请求头少字段 |
+| 404 | 路径错 | 检查 URL 是否少了 `/` |
+| `ESP_ERR_OTA_VALIDATE_FAILED` | 固件校验失败 | 下载不完整、分区表 `ota_0` 太小 |
+| `ESP_ERR_OTA_ROLLBACK_FAILED` | 回滚失败 | 没有可回滚分区 |
+| `esp_ota_end` 失败 | 镜像非法 | 编译目标芯片与板子不符（S3 固件刷到 C3） |
+
+## 启动失败的五种 `rst:` 原因
+
+串口第一行 `rst:0xX (XXXXX)` 直接告诉你上次为什么重启：
+
+| 值 | 名称 | 含义 | 常见原因 |
+| --- | --- | --- | --- |
+| 0x1 | POWERON | 正常上电 | — |
+| 0x3 | SW_SYSTEM | 软件重启 | `esp_restart()` |
+| 0x4 | HW_SYSTEM | 硬件复位 | 复位键、掉压 |
+| 0x7 | TG0WDT_SYS | 任务看门狗 | `loop()` 里死循环、任务不喂狗 |
+| 0x8 | TG1WDT_SYS | 中断看门狗 | ISR 里干了耗时的事 |
+| 0x9 | RTCWDT_SYS | RTC 看门狗 | 深睡眠唤醒异常 |
+| 0xc | SW_CPU_RESET | CPU 复位 | `abort()`、panic |
+| 0xf | EXT_CPU_RESET | 外部复位 | 复位脚被拉低 |
+
+看到 `TG0WDT` 就先找"哪个任务卡住了"，看到 `SW_CPU_RESET` 就去找 panic 的 `Last panic reason`。
+
+## 三个"报错但代码没错"的经典场景
+
+| 场景 | 表现 | 真相 |
+| --- | --- | --- |
+| I2C 扫描扫不到 | `ESP_ERR_TIMEOUT` | SDA/SCL 接反，或模块没共地 |
+| 摄像头初始化失败 | `ESP_ERR_NOT_SUPPORTED` | PSRAM 没开（OV2640 必须要 PSRAM） |
+| 大数组分配失败 | `ESP_ERR_NO_MEM` | 数组定义在函数内是栈上，改 `static` 或 `heap_caps_malloc(..., MALLOC_CAP_SPIRAM)` |

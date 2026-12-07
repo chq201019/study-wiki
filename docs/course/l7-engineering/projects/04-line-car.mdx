@@ -1,0 +1,289 @@
+---
+title: 项目四 · PID 循迹小车
+sidebar_position: 5
+description: 五路灰度 + 编码器 + TB6612，从"能沿线走"调到"2 米直道不蛇形"，把 PID 的三个参数真正调明白。
+---
+
+# 项目四 · PID 循迹小车
+
+循迹小车的分水岭在**闭环**：开环的车过弯必甩尾，闭环的车能贴着线跑。这个项目要做的是同一台车，先跑通开环，再上 PID，用数据看到差别。
+
+## 1. 需求与验收
+
+| 编号 | 需求 | 验收标准 |
+| --- | --- | --- |
+| R1 | 五路灰度能正确识别黑线位置 | 手动把线放在任意探头下，串口输出对应编号 |
+| R2 | 开环循迹跑完 3 米直线 | 不冲出赛道，但允许蛇形 |
+| R3 | 闭环后 3 米直线偏差 ≤ 1 cm | 录像逐帧看，车轮始终压线 |
+| R4 | 直角弯不脱线 | 连过 4 个 90° 弯不掉线 |
+| R5 | 支持在线调参 | 手机浏览器改 Kp/Ki/Kd 立即生效，不用重烧 |
+| R6 | 编码器测速误差 ≤ 5% | 与秒表实测 10 秒圈数对比 |
+
+## 2. 器材清单
+
+| 物料 | 型号 | 数量 | 参考价 | 说明 |
+| --- | --- | --- | --- | --- |
+| 主控 | ESP32-S3-DevKitC-1 | 1 | 45 元 | |
+| 底盘 | 2WD 亚克力 + TT 电机（带编码器） | 1 套 | 55 元 | **一定要买带霍尔编码器的** |
+| 电机驱动 | TB6612FNG 模块 | 1 | 12 元 | 比 L298N 效率高、发热小 |
+| 循迹 | 五路 TCRT5000 | 1 | 12 元 | 数字输出，比模拟好调 |
+| 电源 | 18650 ×2 + 电池盒 | 1 套 | 25 元 | 7.4V 给电机，降压 5V 给板子 |
+| 降压 | MP1584 / LM2596 | 1 | 8 元 | 调到 5V 再进开发板 |
+| 轮子/码盘 | 随机附带 | — | — | |
+
+**总价约 150 元**。买套件时确认电机尾部有 6 根线（编码器 A/B + 电源），只有 2 根线的是普通 TT 电机。
+
+## 3. 接线
+
+### 3.1 电机驱动
+
+| TB6612 | 接到 | 说明 |
+| --- | --- | --- |
+| VM | 电池 7.4V | 电机电源 |
+| VCC | 3V3 | 逻辑电源 |
+| GND | 共地 | **必须与开发板共地** |
+| STBY | 3V3 | 拉低就全停 |
+| PWMA | GPIO4 | 左轮调速（PWM） |
+| AIN1 / AIN2 | GPIO5 / GPIO6 | 左轮方向 |
+| PWMB | GPIO7 | 右轮调速 |
+| BIN1 / BIN2 | GPIO15 / GPIO16 | 右轮方向 |
+| AO1/AO2 | 左电机 | |
+| BO1/BO2 | 右电机 | |
+
+### 3.2 编码器与灰度
+
+| 信号 | GPIO | 说明 |
+| --- | --- | --- |
+| 左编码器 A | GPIO17 | 中断脚 |
+| 左编码器 B | GPIO18 | 方向判断 |
+| 右编码器 A | GPIO8 | 中断脚 |
+| 右编码器 B | GPIO9 | 方向判断 |
+| 灰度 S1～S5 | GPIO10,11,12,13,14 | 从左到右，黑线输出 0（多数模块低有效） |
+
+:::caution[中断脚要避开 Flash 与 JTAG]
+S3 上 GPIO35/36/37 不可用，39～42 是 JTAG。编码器必须接**支持中断的普通 GPIO**，上表的 17/18/8/9 都可以。接线前先对照[引脚映射](../../../reference/pinout)。
+:::
+
+## 4. 控制结构
+
+```mermaid
+flowchart TD
+  G[五路灰度] --> E[位置误差 e]
+  E --> P[PID 计算]
+  P --> M[左右轮 PWM 差速]
+  M --> C[车体]
+  C --> G
+  ENC[编码器] --> SP[实际速度]
+  SP --> P
+```
+
+两层控制：
+
+| 层 | 频率 | 输入 | 输出 |
+| --- | --- | --- | --- |
+| 内环（速度） | 50 Hz | 编码器脉冲 | 每个轮子的 PWM |
+| 外环（循迹） | 100 Hz | 灰度位置 | 左右轮目标速度差 |
+
+**先调内环再调外环**，内环不稳，外环怎么调都抖。
+
+## 5. 完整代码
+
+### 5.1 电机与编码器
+
+```cpp
+#define PWMA 4
+#define AIN1 5
+#define AIN2 6
+#define PWMB 7
+#define BIN1 15
+#define BIN2 16
+#define ENC_LA 17
+#define ENC_LB 18
+#define ENC_RA 8
+#define ENC_RB 9
+
+volatile long encL = 0, encR = 0;
+const float PPR = 11.0 * 30.0;   // 11 线 × 30 减速比 = 330 脉冲/圈
+
+void IRAM_ATTR onEncL() { encL += (digitalRead(ENC_LB) == HIGH) ? 1 : -1; }
+void IRAM_ATTR onEncR() { encR += (digitalRead(ENC_RB) == HIGH) ? -1 : 1; }
+
+void motorInit() {
+  pinMode(PWMA, OUTPUT); pinMode(AIN1, OUTPUT); pinMode(AIN2, OUTPUT);
+  pinMode(PWMB, OUTPUT); pinMode(BIN1, OUTPUT); pinMode(BIN2, OUTPUT);
+  ledcAttach(PWMA, 20000, 10);   // 20 kHz，超出人耳范围，电机不啸叫
+  ledcAttach(PWMB, 20000, 10);
+  pinMode(ENC_LA, INPUT_PULLUP); pinMode(ENC_LB, INPUT_PULLUP);
+  pinMode(ENC_RA, INPUT_PULLUP); pinMode(ENC_RB, INPUT_PULLUP);
+  attachInterrupt(ENC_LA, onEncL, RISING);
+  attachInterrupt(ENC_RA, onEncR, RISING);
+}
+
+// speed: -1.0 ~ 1.0
+void setMotor(int ch, float speed) {
+  int duty = (int)(fabsf(speed) * 1023);
+  bool fwd = speed >= 0;
+  if (ch == 0) {
+    digitalWrite(AIN1, fwd ? HIGH : LOW);
+    digitalWrite(AIN2, fwd ? LOW : HIGH);
+    ledcWrite(PWMA, duty);
+  } else {
+    digitalWrite(BIN1, fwd ? HIGH : LOW);
+    digitalWrite(BIN2, fwd ? LOW : HIGH);
+    ledcWrite(PWMB, duty);
+  }
+}
+```
+
+### 5.2 灰度读位置
+
+```cpp
+const int SENSOR_PIN[5] = {10, 11, 12, 13, 14};
+
+// 返回 -2.0 ~ +2.0 的位置（0 为正中）
+float readLineError() {
+  int w[5] = {-2, -1, 0, 1, 2};
+  int sum = 0, cnt = 0;
+  for (int i = 0; i < 5; i++) {
+    if (digitalRead(SENSOR_PIN[i]) == LOW) {   // 黑线
+      sum += w[i];
+      cnt++;
+    }
+  }
+  if (cnt == 0) return NAN;       // 全白：脱线
+  return (float)sum / cnt;
+}
+```
+
+五路全白时返回 `NAN`，交给上层做"找回线"动作——**这个分支决定了车会不会冲出赛道**。
+
+### 5.3 PID 与主控
+
+```cpp
+float Kp = 1.8, Ki = 0.0, Kd = 0.35;
+float baseSpeed = 0.45;      // 基础占空比
+float lastErr = 0, integral = 0;
+
+void lineFollowStep() {
+  float e = readLineError();
+
+  if (isnan(e)) {                       // 脱线：按上一次的转向记忆找回来
+    setMotor(0, 0.35 * (lastErr > 0 ? -1 : 1));
+    setMotor(1, 0.35 * (lastErr > 0 ? 1 : -1));
+    return;
+  }
+
+  integral += e;
+  integral = constrain(integral, -20, 20);        // 抗积分饱和
+  float d = e - lastErr;
+  lastErr = e;
+
+  float turn = Kp * e + Ki * integral + Kd * d;
+  float l = baseSpeed + turn * 0.20;
+  float r = baseSpeed - turn * 0.20;
+
+  setMotor(0, constrain(l, -1.0f, 1.0f));
+  setMotor(1, constrain(r, -1.0f, 1.0f));
+}
+```
+
+### 5.4 在线调参与测速
+
+```cpp
+#include <WebServer.h>
+WebServer srv(80);
+
+void setupWeb() {
+  srv.on("/", []() {
+    String p = "<form action='/set'>Kp<input name=kp value='" + String(Kp) +
+               "'><br>Ki<input name=ki value='" + String(Ki) +
+               "'><br>Kd<input name=kd value='" + String(Kd) +
+               "'><br>V<input name=v value='" + String(baseSpeed) +
+               "'><br><button>OK</button></form>";
+    srv.send(200, "text/html; charset=utf-8", p);
+  });
+  srv.on("/set", []() {
+    Kp = srv.arg("kp").toFloat();
+    Ki = srv.arg("ki").toFloat();
+    Kd = srv.arg("kd").toFloat();
+    baseSpeed = srv.arg("v").toFloat();
+    srv.send(200, "text/plain", "ok");
+  });
+  srv.begin();
+}
+
+// 每 1 秒算一次实际转速（转/秒）
+void reportSpeed() {
+  static long lastL = 0, lastR = 0;
+  static uint32_t t = 0;
+  if (millis() - t < 1000) return;
+  t = millis();
+  float rpsL = (encL - lastL) / PPR;
+  float rpsR = (encR - lastR) / PPR;
+  lastL = encL; lastR = encR;
+  Serial.printf("[speed] L=%.2f R=%.2f rps\n", rpsL, rpsR);
+}
+```
+
+### 5.5 setup / loop
+
+```cpp
+void setup() {
+  Serial.begin(115200);
+  for (int i = 0; i < 5; i++) pinMode(SENSOR_PIN[i], INPUT);
+  motorInit();
+  WiFi.begin("your-ssid", "your-pass");
+  while (WiFi.status() != WL_CONNECTED) delay(200);
+  setupWeb();
+}
+
+uint32_t lastCtrl = 0;
+void loop() {
+  srv.handleClient();
+  reportSpeed();
+  if (micros() - lastCtrl >= 10000) {    // 100 Hz
+    lastCtrl = micros();
+    lineFollowStep();
+  }
+}
+```
+
+## 6. 调参顺序（别跳步）
+
+| 步骤 | 做法 | 目标 |
+| --- | --- | --- |
+| 1 | `Kp=0, Ki=0, Kd=0`，只给 `baseSpeed` | 车能直走，不偏太多 |
+| 2 | `Kp` 从 0.5 开始加，每次 +0.3 | 车开始左右摆，但要能回中 |
+| 3 | 加到开始持续震荡，退回上一档 | 拿到临界 Kp |
+| 4 | 加 `Kd`（从 0.1 起） | 摆动明显收敛 |
+| 5 | 最后才加 `Ki`（0.01 起） | 消除稳态偏差；一般循迹不需要 |
+| 6 | 提高 `baseSpeed` 重调 | 速度变了参数要重来 |
+
+**经验值**（S3 + TT 电机 + 五路灰度）：`Kp 1.5～2.5`、`Kd 0.2～0.5`、`Ki 0`。
+
+## 7. 常见坑
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| 电机不转但板子正常 | 没接 VM 或 STBY 未拉高 | 量 VM 是否有 7.4V，STBY 接 3V3 |
+| 一动就重启 | 电机启动电流把电压拉垮 | 电池换成满电、加 470µF 电解电容 |
+| 编码器计数乱跳 | 上拉没开或线太长 | `INPUT_PULLUP`，线绞在一起 |
+| 循迹左右反了 | 灰度顺序与电机接反 | 交换 AIN1/AIN2 或反转权重数组 |
+| 直角弯必脱线 | 五路间距太宽 / 速度太快 | 降速到 0.35，或换七路 |
+| 车原地打转 | 只有一个轮子收到 PWM | 检查 TB6612 的 B 通道接线 |
+
+## 8. 扩展方向
+
+| 方向 | 做法 |
+| --- | --- |
+| 串级 PID | 外环出目标速度，内环用编码器闭环，抗电池电压下降 |
+| 陀螺仪辅助 | 加 MPU6050，直道用陀螺仪保持航向 |
+| 地图记忆 | 记录每个路口转向，第二圈全速跑 |
+| 视觉循迹 | 换 K230 / MaixCAM，识别彩色赛道 |
+| 遥控接管 | 加 BLE 手柄，随时中断自动控制 |
+
+## 下一步
+
+- PID 原理与整定：[PID 控制](../../../software/pid-control)
+- 电机驱动细节：[电机驱动模块](../../../hardware/motor-driver)
+- 编码器测速：[四路编码器电机](../../../hardware/motor-4ch-encoder)

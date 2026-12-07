@@ -1,0 +1,342 @@
+---
+title: 项目一 · 室内环境监测终端
+sidebar_position: 2
+description: SHT30 + BH1750 + OLED + MQTT，做成一台能连续跑一周、断网自动重连的桌面监测站。
+---
+
+# 项目一 · 室内环境监测终端
+
+一块板子、三个模块，把"温度 / 湿度 / 光照"采上来，本地屏显、远端可查。看起来简单，但它是**第一个真正需要处理异常**的项目：WiFi 会掉、MQTT 会断、I2C 会卡死，代码必须扛得住。
+
+## 1. 需求与验收
+
+| 编号 | 需求 | 验收标准 |
+| --- | --- | --- |
+| R1 | 每 5 秒采一次温湿度与光照 | 串口日志间隔稳定在 5 s ± 0.2 s |
+| R2 | OLED 本地显示当前值与状态 | 断网时显示 `offline`，联网显示 `online` |
+| R3 | 每 30 秒向 MQTT 发布一次 JSON | `mosquitto_sub` 能连续收到，字段齐全 |
+| R4 | WiFi 断开后自动重连 | 关掉路由器 60 秒再开，3 分钟内自动恢复 |
+| R5 | 连续运行 7 天不重启 | `rst:` 日志里没有 `TG0WDT` / `SW_CPU_RESET` |
+
+:::tip[验收的关键是"环境要真的坏一次"]
+把路由器关掉、把 SHT30 拔掉、把 MQTT 服务停掉，各试一遍。只在顺利条件下跑通不算完成。
+:::
+
+## 2. 器材清单
+
+| 物料 | 型号 | 数量 | 参考价 | 替代 |
+| --- | --- | --- | --- | --- |
+| 主控 | ESP32-S3-DevKitC-1 N16R8 | 1 | 45 元 | 任何 S3 开发板 |
+| 温湿度 | SHT30（I2C 模块） | 1 | 12 元 | AHT20（8 元）、SHT31 |
+| 光照 | BH1750（GY-302） | 1 | 8 元 | 光敏电阻 + ADC1 |
+| 显示 | SSD1306 0.96" I2C | 1 | 10 元 | 不接也能跑（仅串口输出） |
+| 杜邦线 | 母对母 10 cm | 12 根 | 5 元 | — |
+| 外壳 | 3D 打印 / 纸盒 | 1 | — | 无所谓，别挡传感器开孔 |
+
+**总成本 60～90 元**。全部模块都是 3.3V 供电，不用电平转换，这是选它们的主要原因。
+
+## 3. 接线
+
+三个 I2C 模块**挂在同一条总线上**，靠地址区分，不需要额外引脚。
+
+| 模块 | 模块脚 | 接到 ESP32-S3 | 说明 |
+| --- | --- | --- | --- |
+| SHT30 | VCC | 3V3 | |
+| SHT30 | GND | GND | |
+| SHT30 | SDA | GPIO8 | |
+| SHT30 | SCL | GPIO9 | |
+| BH1750 | VCC | 3V3 | |
+| BH1750 | GND | GND | |
+| BH1750 | SDA | GPIO8 | 与 SHT30 并联 |
+| BH1750 | SCL | GPIO9 | 与 SHT30 并联 |
+| SSD1306 | VCC | 3V3 | |
+| SSD1306 | GND | GND | |
+| SSD1306 | SDA | GPIO8 | |
+| SSD1306 | SCL | GPIO9 | |
+
+| 模块 | I2C 地址 | 地址怎么改 |
+| --- | --- | --- |
+| SHT30 | 0x44 | ADDR 脚拉高变 0x45 |
+| BH1750 | 0x23 | ADDR 悬空 0x23，接 3V3 为 0x5C |
+| SSD1306 | 0x3C | 板上电阻改 0x3D |
+
+三个地址互不冲突，可以直接并。**上电先用 I2C 扫描确认三个地址都在**，见[常用模块接线速查](../../../reference/module-wiring)。
+
+## 4. 系统结构
+
+```mermaid
+flowchart LR
+  S1[SHT30 温湿度] -->|I2C 0x44| B[ESP32-S3]
+  S2[BH1750 光照] -->|I2C 0x23| B
+  S3[SSD1306 OLED] -->|I2C 0x3C| B
+  B -->|WiFi| M[MQTT Broker]
+  M --> D[手机 / Home Assistant]
+```
+
+单个 `loop()` 用 `millis()` 分时，不建任务也能稳定运行——**这个项目的复杂度还不需要 FreeRTOS**，过早引入任务只会让问题难查。
+
+| 周期 | 动作 |
+| --- | --- |
+| 5 s | 读传感器，刷新 OLED |
+| 30 s | 组 JSON，发布 MQTT |
+| 10 s | 检查 WiFi / MQTT 连接，断了就重连 |
+
+## 5. 完整代码
+
+### 5.1 依赖库
+
+| 库 | 版本 | 用途 |
+| --- | --- | --- |
+| `Adafruit SHT31 Library` | 2.x | SHT30 驱动 |
+| `Adafruit BH1750` | 1.x | 光照 |
+| `Adafruit SSD1306` + `Adafruit GFX` | 2.5.x / 1.11.x | OLED |
+| `PubSubClient` | 2.8 | MQTT |
+| `ArduinoJson` | 7.x | 组 JSON |
+
+### 5.2 配置与主体
+
+```cpp
+#include <WiFi.h>
+#include <Wire.h>
+#include <PubSubClient.h>
+#include <ArduinoJson.h>
+#include <Adafruit_SHT31.h>
+#include <Adafruit_BH1750.h>
+#include <Adafruit_SSD1306.h>
+
+// ---------- 需要你改的部分 ----------
+const char* WIFI_SSID = "your-ssid";
+const char* WIFI_PASS = "your-pass";
+const char* MQTT_HOST = "192.168.1.10";   // 局域网里的 broker
+const uint16_t MQTT_PORT = 1883;
+const char* MQTT_USER = "";
+const char* MQTT_PASS = "";
+const char* DEVICE_ID = "env-node-01";
+// ------------------------------------
+
+#define PIN_SDA 8
+#define PIN_SCL 9
+#define SCR_W 128
+#define SCR_H 64
+#define OLED_ADDR 0x3C
+
+Adafruit_SHT31 sht;
+Adafruit_BH1750 light;
+Adafruit_SSD1306 oled(SCR_W, SCR_H, &Wire, -1);
+WiFiClient net;
+PubSubClient mqtt(net);
+
+struct Sample {
+  float temp = NAN;
+  float humi = NAN;
+  float lux = NAN;
+  bool ok = false;
+};
+
+const char* TOPIC_STATE  = "home/env-node-01/state";
+const char* TOPIC_STATUS = "home/env-node-01/status";  // LWT 用
+
+void oledShow(const Sample& s) {
+  oled.clearDisplay();
+  oled.setTextSize(1);
+  oled.setCursor(0, 0);
+  oled.print("ENV NODE  ");
+  oled.print(WiFi.status() == WL_CONNECTED ? "online" : "offline");
+  oled.setCursor(0, 16);
+  oled.setTextSize(2);
+  if (s.ok) {
+    oled.printf("%.1fC\n", s.temp);
+    oled.printf("%.0f%%\n", s.humi);
+    oled.setTextSize(1);
+    oled.setCursor(0, 48);
+    oled.printf("%.0f lux", s.lux);
+  } else {
+    oled.print("sensor\n");
+    oled.print("error");
+  }
+  oled.display();
+}
+```
+
+### 5.3 传感器读取（带失败处理）
+
+```cpp
+Sample readSensors() {
+  Sample s;
+  // SHT30 读失败不抛异常，返回 NAN，必须自己判
+  s.temp = sht.readTemperature();
+  s.humi = sht.readHumidity();
+
+  if (light.begin(BH1750::CONTINUOUS_HIGH_RES_MODE, 0x23, &Wire)) {
+    s.lux = light.readLightLevel();
+  } else {
+    s.lux = NAN;
+  }
+
+  s.ok = !isnan(s.temp) && !isnan(s.humi);
+  return s;
+}
+
+// I2C 卡死后重新初始化总线：这是长时间运行的关键
+void recoverI2C() {
+  Wire.end();
+  delay(10);
+  Wire.begin(PIN_SDA, PIN_SCL, 100000);
+  sht.begin(0x44);
+  light.begin(BH1750::CONTINUOUS_HIGH_RES_MODE, 0x23, &Wire);
+  Serial.println("[i2c] bus re-init");
+}
+```
+
+### 5.4 WiFi 与 MQTT：非阻塞重连
+
+```cpp
+unsigned long lastWifiTry = 0;
+
+void ensureWifi() {
+  if (WiFi.status() == WL_CONNECTED) return;
+  if (millis() - lastWifiTry < 10000) return;   // 10 秒重试一次，别打死循环
+  lastWifiTry = millis();
+  Serial.println("[wifi] reconnecting...");
+  WiFi.disconnect();
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+}
+
+void ensureMqtt() {
+  if (mqtt.connected()) return;
+  if (WiFi.status() != WL_CONNECTED) return;
+  String willTopic = String(TOPIC_STATUS);
+  if (mqtt.connect(DEVICE_ID, MQTT_USER, MQTT_PASS,
+                   willTopic.c_str(), 1, true, "offline")) {
+    mqtt.publish(TOPIC_STATUS, "online", true);
+    Serial.println("[mqtt] connected");
+  }
+}
+```
+
+:::caution[重连一定要节流]
+新手最常见的写法是 `while (WiFi.status() != WL_CONNECTED) { delay(500); }`——路由器拔了电，程序就永远卡死在这行，看门狗还会重启板子。正确做法是**在主循环里带时间戳地重试**，其余逻辑照常跑。
+:::
+
+### 5.5 主循环
+
+```cpp
+unsigned long lastSample = 0, lastPublish = 0;
+Sample last;
+
+void setup() {
+  Serial.begin(115200);
+  delay(200);
+
+  Wire.begin(PIN_SDA, PIN_SCL, 100000);
+  sht.begin(0x44);
+  light.begin(BH1750::CONTINUOUS_HIGH_RES_MODE, 0x23, &Wire);
+
+  oled.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR);
+  oled.setTextColor(SSD1306_WHITE);
+  oled.clearDisplay();
+  oled.display();
+
+  WiFi.mode(WIFI_STA);
+  WiFi.setAutoReconnect(true);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+  mqtt.setKeepAlive(60);
+  mqtt.setBufferSize(512);
+}
+
+void loop() {
+  ensureWifi();
+  ensureMqtt();
+  mqtt.loop();
+
+  if (millis() - lastSample >= 5000UL) {
+    lastSample = millis();
+    last = readSensors();
+    if (!last.ok) {
+      recoverI2C();          // 读不到就重建总线，别放着不管
+      last = readSensors();
+    }
+    oledShow(last);
+    Serial.printf("[data] t=%.2f h=%.1f lux=%.0f ok=%d\n",
+                  last.temp, last.humi, last.lux, last.ok);
+  }
+
+  if (millis() - lastPublish >= 30000UL && last.ok) {
+    lastPublish = millis();
+    if (mqtt.connected()) {
+      JsonDocument doc;
+      doc["id"] = DEVICE_ID;
+      doc["t"] = serialized(String(last.temp, 2));
+      doc["h"] = serialized(String(last.humi, 1));
+      doc["lux"] = serialized(String(last.lux, 0));
+      doc["rssi"] = WiFi.RSSI();
+      doc["up"] = millis() / 1000;
+      char buf[256];
+      size_t n = serializeJson(doc, buf, sizeof(buf));
+      mqtt.publish(TOPIC_STATE, (const uint8_t*)buf, n, false);
+    }
+  }
+}
+```
+
+### 5.6 数据格式
+
+```json
+{
+  "id": "env-node-01",
+  "t": "24.31",
+  "h": "56.2",
+  "lux": "312",
+  "rssi": -58,
+  "up": 3600
+}
+```
+
+用字符串存浮点是为了避免不同平台解析精度不一致；上位机拿到再转 `float`。
+
+## 6. 调试步骤
+
+按这个顺序做，每一步都能独立验证，出错好定位：
+
+| 步骤 | 做什么 | 通过标志 |
+| --- | --- | --- |
+| 1 | 只上 OLED，跑 I2C 扫描 | 串口打印 `0x3C 0x44 0x23` |
+| 2 | 只读 SHT30，串口打印 | 温度和手摸发热后的变化一致 |
+| 3 | 加 BH1750 | 用手遮住读数明显下降 |
+| 4 | 连 WiFi，打印 IP | 串口出现 `192.168.x.x` |
+| 5 | 连 MQTT，`mosquitto_sub -t '#' -v` | 每 30 秒收到一条 |
+| 6 | 破坏测试 | 断网 / 拔传感器，能自恢复 |
+
+`mosquitto_sub` 一行就能验证全链路，比写上位机快：
+
+```bash
+mosquitto_sub -h 192.168.1.10 -t 'home/env-node-01/#' -v
+```
+
+## 7. 常见坑
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| 三个 I2C 模块接上后全部失联 | 某个模块内部上拉把总线拉死，或线太长 | 逐个接，缩短到 20 cm 内 |
+| 温度总是 0 或 NAN | SHT30 地址其实是 0x45 | 用 `sht.begin(0x45)` |
+| 显示正常但 MQTT 发不出去 | `setBufferSize` 默认 256，JSON 超了 | 调到 512，并检查 `publish` 返回值 |
+| 每隔几分钟重启 | WiFi 掉线重连时阻塞太久，触发看门狗 | 用上面的节流式重连，不要 `while` 等 |
+| 光照值恒定 54612 | BH1750 没接好，读出的是浮空值 | 查 SDA/SCL 与地址 |
+
+## 8. 扩展方向
+
+| 方向 | 做法 | 难度 |
+| --- | --- | --- |
+| 加 CO₂ | 接 SCD40（I2C 0x62），一次拿温湿度和 CO₂ | ★ |
+| 历史曲线 | MQTT → InfluxDB → Grafana | ★★ |
+| 电池供电 | 加 TP4056 + 18650，改用 60 s 上报 + 深睡眠 | ★★★ |
+| 本地网页 | 加 `WebServer`，手机直连看实时值 | ★★ |
+| 告警推送 | 温度超阈值时发 MQTT 到 Node-RED 触发微信 | ★★ |
+
+## 下一步
+
+- 联网细节：[WiFi](../../l5-wireless/wifi) / [MQTT](../../l5-wireless/ota)
+- 低功耗：[电源管理](../../l6-system/power)
+- 下一个项目：[摄像头抓拍与远程预览](./02-camera-stream)
