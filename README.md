@@ -18,8 +18,10 @@
 外加：
 
 - **快速上手**（`docs/quickstart/`）：全程米思齐拖积木，零基础做出能跑的东西，不讲原理
-- **速查表**（`docs/reference/`）：引脚映射、API 对照、错误码、示例库
+- **速查表**（`docs/reference/`）：引脚映射、常用模块接线、API 对照、错误码、示例库、库版本
+- **实战项目**（`docs/course/l7-engineering/projects/`）：五个可直接动手的完整项目，接线 + 代码 + 验收标准
 - **AI 辅助开发**（`docs/ai-coding/`）：怎么让 agent 真正干活，而不是产出一堆看起来对的代码
+- **学科专区**（`docs/subjects/`）：高中数学 / 物理 / 化学复习专题，考点、公式、例题与易错点
 
 ## 内容原则
 
@@ -47,10 +49,11 @@ docs/
 │   ├── esp-basics/      ESP32 零基础
 │   ├── stm-basics/      STM32 零基础
 │   └── linux/           Linux 进阶（含 linux-basics/）
-├── course/              ESP32 完整教程 L0~L7
+├── course/              ESP32 完整教程 L0~L7（l7-engineering/projects/ 为五个实战项目）
 ├── chips/               STM32 深讲 + 其他芯片
 ├── quickstart/          米思齐快速上手
 ├── reference/           速查表
+├── subjects/            学科专区（数学 / 物理 / 化学）
 └── ai-coding/           AI 辅助开发
 
 static/img/diagrams/     示意图（由 scripts/gen_diagrams*.py 生成，可重跑）
