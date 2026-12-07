@@ -6,7 +6,7 @@ description: "系统编程入门 第 3 部分：多路复用 IO：select / poll 
 ---
 
 # 03 多路复用 IO：select / poll / epoll 的演进
-### 4.1 问题：怎么同时监听多个 fd
+## 4.1 问题：怎么同时监听多个 fd
 
 写一个服务器要同时处理多个客户端，或者一个嵌入式程序要同时监听**串口 + 网络 + 按键**，怎么办？
 
@@ -16,7 +16,7 @@ description: "系统编程入门 第 3 部分：多路复用 IO：select / poll 
 | **非阻塞 + 轮询（busy loop）** | CPU 100% 空转 |
 | **多路复用（select/poll/epoll）** | ✅ 一个线程监听多个 fd，有事件才唤醒 |
 
-### 4.2 select：最老的方案
+## 4.2 select：最老的方案
 
 ```c
 fd_set readfds;
@@ -42,7 +42,7 @@ sizeof(fd_set)=128 -> FD_SETSIZE=1024
 
 128 字节 × 8 bit = 1024 位 = **最多监听 1024 个 fd**。这是编译期固定的，**改不了**（除非重编内核和 glibc）。
 
-### 4.3 poll：去掉了数量限制
+## 4.3 poll：去掉了数量限制
 
 ```c
 struct pollfd fds[2];
@@ -67,7 +67,7 @@ poll(1 fd)   -> 1 revents=0x1
 
 `revents=0x1` 就是 `POLLIN`。
 
-### 4.4 epoll：真正的 O(就绪数)
+## 4.4 epoll：真正的 O(就绪数)
 
 ![select / poll / epoll 监听大量 fd 的差别：前两者每次全量扫描，epoll 靠回调把就绪 fd 放进链表](/img/diagrams/linux-epoll.svg)
 
@@ -122,7 +122,7 @@ sizeof(fd_set)=128 -> FD_SETSIZE=1024
 sizeof(struct epoll_event)=12
 ```
 
-### 4.5 epoll 事件常量（实测值）
+## 4.5 epoll 事件常量（实测值）
 
 ```
 EPOLLIN=0x1 EPOLLOUT=0x4 EPOLLERR=0x8 EPOLLHUP=0x10
@@ -140,7 +140,7 @@ EPOLL_CTL_ADD=1 DEL=2 MOD=3
 | `EPOLLET` | **边沿触发**模式 |
 | `EPOLLONESHOT` | 只触发一次，之后需重新注册（多线程场景用） |
 
-### 4.6 LT vs ET：实测差异（重点）
+## 4.6 LT vs ET：实测差异（重点）
 
 - **LT（Level Triggered，水平触发）**：**默认模式**。只要 fd 处于"可读"状态，每次 `epoll_wait` 都会通知你。你这次没读完？**下次还会再通知**。
 - **ET（Edge Triggered，边沿触发）**：只在**状态发生变化**时通知一次（比如"从不可读变成可读"）。如果你这次没读完，**不会再通知**。

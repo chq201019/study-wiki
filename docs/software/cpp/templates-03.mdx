@@ -10,7 +10,7 @@ description: "模板 第 3 部分：SFINAE"
 
 这是 C++11/14 时代做"模板重载决议"的核心机制。原理：编译器在把模板参数**替换**进函数签名时，如果替换导致**无效类型/表达式**，这个候选函数就被**静默地从候选集中移除**，而不是报错。
 
-### 经典例子
+## 经典例子
 
 ```cpp
 // sfinae.cpp
@@ -58,7 +58,7 @@ sfinae.cpp:6:59: error: call of overloaded 'print_size(std::vector<int>&)' is am
 **正确做法是给两个重载不同的"优先级标签"参数**（`int` vs `long`，或 `int` vs `...`）。这是 SFINAE 时代的标准技巧——也正说明了它有多别扭：**C++20 的 Concepts 完全不需要这一套。**
 :::
 
-### std::enable_if：SFINAE 的标准工具
+## std::enable_if：SFINAE 的标准工具
 
 ```cpp
 // enable_if.cpp

@@ -6,11 +6,11 @@ description: "交叉编译与工具链 第 3 部分：第三方库交叉编译�
 ---
 
 # 03 第三方库交叉编译流程
-### 7.1 三种构建系统各自的写法
+## 7.1 三种构建系统各自的写法
 
 假设 sysroot 在 `/opt/sysroot/aarch64`，工具链前缀 `aarch64-linux-gnu-`。
 
-#### Autotools（configure 脚本）
+### Autotools（configure 脚本）
 
 ```bash
 # 📋 示例（本机无交叉编译器，未实测）
@@ -49,7 +49,7 @@ make install DESTDIR=/opt/sysroot/aarch64
 **错误示范**：把 `--prefix` 设成宿主机的绝对路径 → 程序到板子上会去找那个宿主机路径，找不到就崩。
 :::
 
-#### CMake
+### CMake
 
 ```bash
 cmake -DCMAKE_TOOLCHAIN_FILE=toolchain-aarch64.cmake \
@@ -61,7 +61,7 @@ cmake --install . --prefix /opt/sysroot/aarch64
 
 （toolchain file 内容见 [构建系统](./build-system)）
 
-#### 手写 Makefile
+### 手写 Makefile
 
 ```bash
 make CC=aarch64-linux-gnu-gcc \
@@ -70,7 +70,7 @@ make CC=aarch64-linux-gnu-gcc \
      LDFLAGS="--sysroot=/opt/sysroot/aarch64 -L/opt/sysroot/aarch64/usr/lib"
 ```
 
-### 7.2 依赖传递：一个真实场景
+## 7.2 依赖传递：一个真实场景
 
 假设你要交叉编译一个用到 **OpenSSL + zlib + cJSON** 的程序：
 
@@ -96,7 +96,7 @@ graph TB
 **Buildroot 和 Yocto 本质上就是"自动化依赖链 + 交叉编译 + 生成 rootfs"的框架**。当你开始移植第 5 个库时，就应该考虑它们了。
 :::
 
-### 7.3 部署到板子
+## 7.3 部署到板子
 
 ```bash
 # 只拷贝需要的库（不要整个 sysroot 拷过去，太大）

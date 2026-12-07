@@ -6,7 +6,7 @@ description: "Shell 与命令行 第 2 部分：权限位：文件与目录的�
 ---
 
 # 02 权限位：文件与目录的语义完全不同
-### 2.1 先看长格式输出
+## 2.1 先看长格式输出
 
 ```bash
 $ ls -l f1
@@ -42,7 +42,7 @@ mode=640 type=regular empty file links=1 inode=31050 size=0
 | `4` | `r--` | 100 |
 | `0` | `---` | 000 |
 
-### 2.2 重点：目录的 rwx 和文件的 rwx 含义不同
+## 2.2 重点：目录的 rwx 和文件的 rwx 含义不同
 
 **这是本节最重要的内容**，也是初学者最容易搞混的地方。
 
@@ -78,7 +78,7 @@ cat: /tmp/permtest/inside: Permission denied
 所以 `/tmp` 是 `drwxrwxrwt`（人人可写），任何用户都能删掉别人的临时文件——**所以才需要 sticky 位**（见 2.4）。
 :::
 
-### 2.3 umask：新建文件的默认权限
+## 2.3 umask：新建文件的默认权限
 
 新建文件/目录时，程序会用一个"基准权限"再**减去 umask**：
 
@@ -124,7 +124,7 @@ $ chmod 600 f1; touch f1; stat -c '%a %n' f1
 很多人误以为改了 umask 再 touch 就能"修正"已有文件权限——不能，要用 `chmod`。
 :::
 
-### 2.4 三个特殊位：setuid / setgid / sticky
+## 2.4 三个特殊位：setuid / setgid / sticky
 
 除了 `rwx`，还有三个特殊位（占用 `x` 的位置显示）：
 
@@ -157,7 +157,7 @@ setuid 程序是提权攻击的头号目标。**不要给自己的程序随便�
 设置方法：`chmod u+s file`、`chmod g+s dir`、`chmod +t dir`，或八进制 `chmod 4755 file`。
 :::
 
-### 2.5 权限检查的实际顺序
+## 2.5 权限检查的实际顺序
 
 当进程访问文件时，内核按这个顺序判定（**不是"取最宽松的"**）：
 

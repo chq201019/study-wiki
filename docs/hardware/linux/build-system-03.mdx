@@ -6,7 +6,7 @@ description: "构建系统 第 3 部分：pkg-config"
 ---
 
 # 03 pkg-config
-### 6.1 解决什么问题
+## 6.1 解决什么问题
 
 要用一个第三方库，你得知道：
 
@@ -16,7 +16,7 @@ description: "构建系统 第 3 部分：pkg-config"
 
 手工记这些很痛苦。pkg-config 让库自己**声明**这些参数。
 
-### 6.2 实测
+## 6.2 实测
 
 ```bash
 $ pkg-config --version
@@ -37,7 +37,7 @@ $ pkg-config --variable=pc_path pkg-config
 
 **注意 `--cflags zlib` 输出为空**：因为 zlib 的头文件在系统默认搜索路径（`/usr/include`），不需要额外的 `-I`。这是正常现象，不是出错。
 
-### 6.3 .pc 文件长什么样
+## 6.3 .pc 文件长什么样
 
 pkg-config 的信息来自 `.pc` 文件：
 
@@ -56,7 +56,7 @@ Cflags: -I${includedir}
 
 `${libdir}` 这种写法在 .pc 里是变量引用（**注意这是 pkg-config 自己的语法，不是 shell 语法**）。
 
-### 6.4 在 Makefile / CMake 里使用
+## 6.4 在 Makefile / CMake 里使用
 
 Makefile：
 
@@ -74,7 +74,7 @@ target_include_directories(app PRIVATE ${FOO_INCLUDE_DIRS})
 target_link_libraries(app PRIVATE ${FOO_LIBRARIES})
 ```
 
-### 6.5 交叉编译时的陷阱（重点）
+## 6.5 交叉编译时的陷阱（重点）
 
 实测中 `PKG_CONFIG_PATH` 是未设置的：
 

@@ -6,7 +6,7 @@ description: "STL 算法与函数对象 第 3 部分：std::function：灵活但
 ---
 
 # 03 std::function：灵活但有代价
-### 它能做什么
+## 它能做什么
 
 `std::function<Signature>` 是一个**类型擦除**的可调用对象包装器——能存 lambda、函数指针、仿函数、`bind` 结果，只要签名匹配：
 
@@ -57,7 +57,7 @@ bool(f) = 1
 after nullptr, bool(f) = 0
 ```
 
-### 代价：为什么不该到处用
+## 代价：为什么不该到处用
 
 `std::function` 的代价有三层：
 
@@ -140,7 +140,7 @@ void for_each_item(std::function<void(Item&)> cb);
 ```
 :::
 
-### 陷阱：std::function 抛异常
+## 陷阱：std::function 抛异常
 
 调用空的 `std::function` 会抛 `std::bad_function_call`：
 

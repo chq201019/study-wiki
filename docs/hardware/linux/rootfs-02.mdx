@@ -6,7 +6,7 @@ description: "根文件系统 第 2 部分：init 系统对比"
 ---
 
 # 02 init 系统对比
-### 4.1 init 的职责
+## 4.1 init 的职责
 
 PID 1 是**所有进程的祖先**，它要：
 
@@ -25,7 +25,7 @@ PID 1 是**所有进程的祖先**，它要：
 所以 init 程序可以非常简单，但**必须不退出**。
 :::
 
-### 4.2 三种选择
+## 4.2 三种选择
 
 | init 系统 | 体积 | 启动速度 | 功能 | 适用 |
 | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ PID 1 是**所有进程的祖先**，它要：
 | **systemd** | **大**（几十 MB） | 较慢（但并行化做得好） | **极强**：依赖管理、socket 激活、cgroup、journald | 复杂产品、需要完整服务管理 |
 | **自定义程序** | — | — | — | 单一用途设备，直接跑你的应用当 PID 1 |
 
-### 4.3 BusyBox init 与 /etc/inittab
+## 4.3 BusyBox init 与 /etc/inittab
 
 BusyBox init 读 `/etc/inittab`，格式是：
 
@@ -99,7 +99,7 @@ ifconfig eth0 192.168.1.100 up
 **这是 BusyBox init 最常见的错误**——rcS 里第一条就该是挂载伪文件系统。
 :::
 
-### 4.4 systemd（实测本机）
+## 4.4 systemd（实测本机）
 
 ```bash
 $ ps -p 1 -o comm=
@@ -151,7 +151,7 @@ $ ls -1d /etc/systemd/system /lib/systemd/system /usr/lib/systemd/system
 
 **优先级**：`/etc/systemd/system`（管理员）高于 `/usr/lib/systemd/system`（发行版提供）
 
-### 4.5 选型建议
+## 4.5 选型建议
 
 ```mermaid
 graph TB

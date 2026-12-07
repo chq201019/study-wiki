@@ -6,7 +6,7 @@ description: "文件系统与存储 第 2 部分：挂载机制"
 ---
 
 # 02 挂载机制
-### 3.1 挂载做了什么
+## 3.1 挂载做了什么
 
 **挂载 = 把一个文件系统的根，接到现有目录树的某个目录（挂载点）上。**
 
@@ -26,7 +26,7 @@ graph TB
     BEFORE -->|"mount"| AFTER
 ```
 
-### 3.2 实测：查看已挂载的文件系统
+## 3.2 实测：查看已挂载的文件系统
 
 ```bash
 $ findmnt -rno TARGET,SOURCE,FSTYPE,OPTIONS -T /
@@ -47,7 +47,7 @@ tmpfs /dev/shm tmpfs rw,nosuid,nodev,inode64 0 0
 
 `/proc/mounts` 每一行格式是：`设备 挂载点 文件系统类型 挂载选项 dump pass`
 
-### 3.3 常用挂载选项（嵌入式很关键）
+## 3.3 常用挂载选项（嵌入式很关键）
 
 | 选项 | 作用 | 嵌入式意义 |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ tmpfs /dev/shm tmpfs rw,nosuid,nodev,inode64 0 0
 配合 [overlayfs](./rootfs) 提供可写层，这是很多路由器/ IoT 设备的标准做法。
 :::
 
-### 3.4 /etc/fstab：开机自动挂载
+## 3.4 /etc/fstab：开机自动挂载
 
 ```bash
 $ cat /etc/fstab
