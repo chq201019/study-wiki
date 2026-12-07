@@ -1,0 +1,247 @@
+---
+id: ring-buffer
+title: 环形缓冲：中断与任务之间怎么传数据
+sidebar_position: 6
+description: 串口粘包、采样丢点、ISR 里不能做的事——根源都是数据流没设计。给出三种环形缓冲实现（单生产单消费无锁、加锁版、DMA 版）与容量估算方法。
+---
+
+# 环形缓冲：中断与任务之间怎么传数据
+
+中断里收到的字节，任务还没处理完，下一批又来了——**这就是所有丢数据问题的原型**。环形缓冲（ring buffer / FIFO）是标准答案，而且它只有三十行。
+
+## 1. 先看问题长什么样
+
+```c
+// 反例：ISR 里直接处理业务
+void IRAM_ATTR uart_isr(void *arg) {
+    uint8_t b;
+    uart_read_bytes(UART_NUM_0, &b, 1, 0);
+    parse_frame(b);          // 在中断里解析协议 → 阻塞其他中断
+    if (is_complete()) {
+        save_to_flash();     // 中断里写 Flash → 直接崩
+    }
+}
+```
+
+| 反例里的错 | 后果 |
+| --- | --- |
+| ISR 里做耗时操作 | 其他中断被延迟，丢数据 |
+| ISR 里写 Flash / 分配内存 | 触发断言或崩溃 |
+| ISR 里 `printf` | 串口自己再用中断，死锁 |
+| 没有缓冲，一次只读 1 字节 | 高速数据必丢 |
+
+**正确结构**：ISR（或 DMA）只负责**把字节塞进缓冲区**，任务从缓冲区取。中间那层就是环形缓冲。
+
+## 2. 环形缓冲的基本原理
+
+一块固定大小的数组 + 两个指针（写 `head`、读 `tail`）：
+
+| 状态 | 条件 |
+| --- | --- |
+| 空 | `head == tail` |
+| 满 | `(head + 1) % size == tail` |
+| 可读字节数 | `(head - tail + size) % size` |
+| 剩余空间 | `size - 1 - 可读字节数` |
+
+**为什么满的判断要留一个空位**：不留空位时"满"和"空"都是 `head == tail`，无法区分。代价是损失一个字节容量。
+
+```mermaid
+flowchart LR
+  subgraph buf[数组 size=8]
+    A0[0] --- A1[1] --- A2[2] --- A3[3] --- A4[4] --- A5[5] --- A6[6] --- A7[7]
+  end
+  T[tail=2] --> A2
+  H[head=5] --> A5
+  A2 -.可读.-> A5
+```
+
+上图可读 3 字节（下标 2、3、4），剩余 4 字节。
+
+## 3. 实现一：单生产单消费，无锁
+
+前提：**只有一个地方写（ISR 或一个任务），只有一个地方读（另一个任务）**。这时用 `volatile` 索引即可，不需要互斥量。
+
+```c
+#define RB_SIZE 256          // 必须是 2 的幂，方便用位运算取模
+
+typedef struct {
+    uint8_t buf[RB_SIZE];
+    volatile uint32_t head;  // 只由生产者改
+    volatile uint32_t tail;  // 只由消费者改
+} ringbuf_t;
+
+static inline uint32_t rb_count(const ringbuf_t *rb) {
+    return (rb->head - rb->tail) & (RB_SIZE - 1);
+}
+
+// 生产者侧（ISR 里也可调用，不阻塞）
+static inline bool rb_put(ringbuf_t *rb, uint8_t b) {
+    uint32_t next = (rb->head + 1) & (RB_SIZE - 1);
+    if (next == rb->tail) return false;   // 满，丢弃或计数
+    rb->buf[rb->head] = b;
+    rb->head = next;                      // 最后更新 head，保证数据先可见
+    return true;
+}
+
+// 消费者侧（任务里）
+static inline bool rb_get(ringbuf_t *rb, uint8_t *out) {
+    if (rb->head == rb->tail) return false;  // 空
+    *out = rb->buf[rb->tail];
+    rb->tail = (rb->tail + 1) & (RB_SIZE - 1);
+    return true;
+}
+```
+
+**三个关键细节**：
+
+| 细节 | 原因 |
+| --- | --- |
+| `RB_SIZE` 取 2 的幂 | `& (SIZE-1)` 代替取模，单周期 |
+| `head` 最后写 | 保证写入的数据对消费者可见 |
+| 索引类型用无符号 | 溢出回绕是"自动正确"的，不用处理负数 |
+
+**为什么无锁能成立**：每个索引只有一个写者，32 位读写本身原子；消费者读 `head` 可能读到旧值，最坏情况是"以为空"，下一轮就看到了，不会读到脏数据。
+
+## 4. 实现二：多生产者，加锁
+
+中断 + 多个任务都可能写，就得保护。
+
+```c
+#include "freertos/FreeRTOS.h"
+#include "freertos/portmacro.h"
+
+typedef struct {
+    uint8_t buf[RB_SIZE];
+    uint32_t head, tail;
+    portMUX_TYPE lock;
+} locked_rb_t;
+
+bool lrb_put(locked_rb_t *rb, uint8_t b) {
+    bool ok = false;
+    taskENTER_CRITICAL(&rb->lock);       // 关中断，几微秒
+    uint32_t next = (rb->head + 1) & (RB_SIZE - 1);
+    if (next != rb->tail) {
+        rb->buf[rb->head] = b;
+        rb->head = next;
+        ok = true;
+    }
+    taskEXIT_CRITICAL(&rb->lock);
+    return ok;
+}
+```
+
+| 选择 | 何时用 |
+| --- | --- |
+| `taskENTER_CRITICAL` | 临界区极短（几十条指令） |
+| 互斥量 `xSemaphoreTake` | 临界区长，但只能在任务里用（ISR 不能拿互斥量） |
+| 队列 `xQueueSend` | 想要阻塞等待，让消费者睡眠 |
+
+**FreeRTOS 队列本身就是环形缓冲**，还自带阻塞与唤醒，所以"用队列还是自己写"的答案是：**要阻塞就用队列，要零拷贝/极高吞吐才自己写**。
+
+## 5. 实现三：DMA + 双缓冲
+
+串口、I2S、SPI 大数据量时，让 DMA 直接写内存，CPU 只在"半满 / 全满"中断时处理。
+
+```c
+#define DMA_BUF 512
+static uint8_t dma_buf[DMA_BUF];
+static size_t  half_len = 0;
+
+// 使用 IDF 的 UART DMA 或 I2S 事件回调
+static bool on_uart_event(const uart_event_t *ev) {
+    if (ev->type == UART_DATA) {
+        // 数据已经在 dma_buf 里，交给任务或直接送环形缓冲
+        rb_put_bytes(&rb, dma_buf, ev->size);
+    }
+    return true;
+}
+```
+
+| 方案 | 吞吐 | CPU 占用 | 复杂度 |
+| --- | --- | --- | --- |
+| 逐字节中断 | 低（约 100 KB/s 上限） | 高 | 低 |
+| 中断 + 环形缓冲 | 中 | 中 | 低 |
+| DMA + 双缓冲 | 高（Mbps 级） | 很低 | 中 |
+
+## 6. 容量怎么算
+
+缓冲区不是越大越好，按最坏情况算：
+
+$$
+N \ge R_{\text{peak}} \times T_{\text{block}}
+$$
+
+$R_{\text{peak}}$ 是峰值到达速率，$T_{\text{block}}$ 是消费者最长被阻塞时间。
+
+**例**：串口 115200 bps（约 11.5 KB/s），任务最坏 50 ms 拿不到 CPU：
+
+$$
+N \ge 11.5\ \mathrm{KB/s} \times 0.05\ \mathrm{s} \approx 576\ \mathrm{B}
+$$
+
+取 1024 字节（2 的幂）。**如果算出超过几 KB**，说明消费者阻塞太久，该改架构而不是加大缓冲。
+
+| 场景 | 建议容量 |
+| --- | --- |
+| 串口命令解析 | 256～1024 B |
+| 传感器采样（100 Hz × 8 字节） | 512 B |
+| 音频 16 kHz × 2 通道 × 2 字节 | 4～16 KB |
+| 图像一帧 | 不开环形缓冲，用整帧缓冲 + 生产者消费者队列 |
+
+## 7. 粘包与拆包
+
+环形缓冲解决"数据不丢"，**协议层要解决"数据怎么切"**。串口来的字节流没有边界，常见三种切法：
+
+| 方式 | 规则 | 适用 |
+| --- | --- | --- |
+| 定长帧 | 每 N 字节一帧 | 传感器固定格式 |
+| 分隔符 | 以 `\n` 或 `\r\n` 结尾 | 文本命令、AT 指令 |
+| 长度字段 | `帧头 + 长度 + 数据 + 校验` | 二进制协议，最稳 |
+
+```c
+// 分隔符方式：从环形缓冲里找 '\n'
+static char line[128];
+static size_t line_len = 0;
+
+void poll_uart(void) {
+    uint8_t b;
+    while (rb_get(&rb, &b)) {
+        if (b == '\n') {
+            line[line_len] = '\0';
+            handle_command(line);       // 完整一行，交给业务
+            line_len = 0;
+        } else if (line_len < sizeof(line) - 1) {
+            line[line_len++] = b;
+        } else {
+            line_len = 0;               // 超长，丢弃这行
+        }
+    }
+}
+```
+
+**必须处理"超长"**：不判断边界的话，一帧异常数据就能把 `line` 写越界。
+
+## 8. 常见坑
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| 偶发丢数据 | 缓冲区满了没处理 | 满时计数并上报，别静默丢弃 |
+| 数据错位 | 多生产者没加锁 | 加临界区，或改成单生产者 |
+| 读到重复数据 | `tail` 更新在拷贝之前 | 先拷数据再推进 `tail` |
+| 高负载下崩溃 | 在 ISR 里调用了带锁的函数 | ISR 只用无锁版或 `FromISR` 接口 |
+| 内存吃紧 | 缓冲区开太大 | 按公式算，别拍脑袋给 64 KB |
+| 数据看起来"晚一拍" | 消费者只在空闲时读 | 用队列或信号量唤醒消费者 |
+
+## 9. 自测清单
+
+- [ ] 能说清"满"为什么必须留一个空位
+- [ ] 能写出单生产单消费的无锁版本，并解释为什么不用锁
+- [ ] 能按最坏阻塞时间算出缓冲容量
+- [ ] 能说出定长/分隔符/长度字段三种拆包方式各自适合什么协议
+- [ ] 知道 ISR 里哪些 API 不能用（互斥量、Flash、动态内存）
+
+## 10. 下一步
+
+- 任务与优先级：[FreeRTOS](./freertos)
+- 状态机配合数据流：[状态机](./state-machine)
+- 串口调试实操：[串口与调试](../../quickstart/debug)

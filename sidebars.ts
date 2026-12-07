@@ -563,6 +563,7 @@ const sidebars: SidebarsConfig = {
             'course/l2-programming-model/partition-ota',
             'course/l2-programming-model/logging-backtrace',
             'course/l2-programming-model/state-machine',
+            'course/l2-programming-model/ring-buffer',
           ],
         },
         {
@@ -586,6 +587,7 @@ const sidebars: SidebarsConfig = {
             'course/l4-peripherals/adc-dac',
             'course/l4-peripherals/pwm',
             'course/l4-peripherals/i2c-spi-uart',
+            'course/l4-peripherals/bus-timing',
             'course/l4-peripherals/audio',
             'course/l4-peripherals/touch-camera',
           ],
