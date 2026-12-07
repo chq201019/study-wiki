@@ -59,35 +59,49 @@ flowchart LR
 
 ## 3. 实现一：单生产单消费，无锁
 
-前提：**只有一个地方写（ISR 或一个任务），只有一个地方读（另一个任务）**。这时用 `volatile` 索引即可，不需要互斥量。
+前提：**只有一个地方写（ISR 或一个任务），只有一个地方读（另一个任务）**。
+
+先破除一个流传很广的误解：**`volatile` 不是同步工具**。它只保证"每次都去内存里读写、不把这个变量缓存进寄存器"，既不产生内存屏障，也不保证"数据写完了索引才更新"对**另一个核**可见。ESP32 是双核 + 带 cache 的芯片，生产者写进缓冲区的数据可能还停在写缓冲/cache 里，消费者却已经看到了新 `head`——`volatile` 版无锁队列在这里会真实出错，而且只在优化等级变化或双核负载下偶发。
+
+正确做法是给索引加 **acquire / release 语义**（C11 原子操作，GCC/Clang 都支持）：
 
 ```c
+#include <stdatomic.h>
+#include <stdbool.h>
+#include <stdint.h>
+
 #define RB_SIZE 256          // 必须是 2 的幂，方便用位运算取模
 
 typedef struct {
     uint8_t buf[RB_SIZE];
-    volatile uint32_t head;  // 只由生产者改
-    volatile uint32_t tail;  // 只由消费者改
+    atomic_uint head;        // 只由生产者改
+    atomic_uint tail;        // 只由消费者改
 } ringbuf_t;
 
 static inline uint32_t rb_count(const ringbuf_t *rb) {
-    return (rb->head - rb->tail) & (RB_SIZE - 1);
+    uint32_t h = atomic_load_explicit(&rb->head, memory_order_acquire);
+    uint32_t t = atomic_load_explicit(&rb->tail, memory_order_relaxed);
+    return (h - t) & (RB_SIZE - 1);
 }
 
 // 生产者侧（ISR 里也可调用，不阻塞）
 static inline bool rb_put(ringbuf_t *rb, uint8_t b) {
-    uint32_t next = (rb->head + 1) & (RB_SIZE - 1);
-    if (next == rb->tail) return false;   // 满，丢弃或计数
-    rb->buf[rb->head] = b;
-    rb->head = next;                      // 最后更新 head，保证数据先可见
+    uint32_t h    = atomic_load_explicit(&rb->head, memory_order_relaxed);
+    uint32_t t    = atomic_load_explicit(&rb->tail, memory_order_acquire);
+    uint32_t next = (h + 1) & (RB_SIZE - 1);
+    if (next == t) return false;     // 满，丢弃或计数
+    rb->buf[h] = b;
+    atomic_store_explicit(&rb->head, next, memory_order_release);  // ★ release：buf[h] 先写，head 后可见
     return true;
 }
 
 // 消费者侧（任务里）
 static inline bool rb_get(ringbuf_t *rb, uint8_t *out) {
-    if (rb->head == rb->tail) return false;  // 空
-    *out = rb->buf[rb->tail];
-    rb->tail = (rb->tail + 1) & (RB_SIZE - 1);
+    uint32_t t = atomic_load_explicit(&rb->tail, memory_order_relaxed);
+    uint32_t h = atomic_load_explicit(&rb->head, memory_order_acquire);  // ★ acquire：看到 h 就一定看得到 buf
+    if (h == t) return false;        // 空
+    *out = rb->buf[t];
+    atomic_store_explicit(&rb->tail, (t + 1) & (RB_SIZE - 1), memory_order_release);
     return true;
 }
 ```
@@ -97,14 +111,20 @@ static inline bool rb_get(ringbuf_t *rb, uint8_t *out) {
 | 细节 | 原因 |
 | --- | --- |
 | `RB_SIZE` 取 2 的幂 | `& (SIZE-1)` 代替取模，单周期 |
-| `head` 最后写 | 保证写入的数据对消费者可见 |
+| `head` 用 `release` 写、`acquire` 读 | 建立 happens-before，双核下也不会"看到索引却读到旧数据" |
 | 索引类型用无符号 | 溢出回绕是"自动正确"的，不用处理负数 |
 
-**为什么无锁能成立**：每个索引只有一个写者，32 位读写本身原子；消费者读 `head` 可能读到旧值，最坏情况是"以为空"，下一轮就看到了，不会读到脏数据。
+**为什么无锁能成立**：每个索引只有一个写者，原子读写本身不会撕裂；`release`↔`acquire` 配对保证"写数据" happens-before "看到索引"，所以不需要关中断，也不会拖慢 ISR。
+
+**能直接用现成的就别自己写**：ESP-IDF 自带 `xRingbufferCreate(size, RINGBUF_TYPE_BYTEBUF)` / `xRingbufferSend()` / `xRingbufferSendFromISR()` / `xRingbufferReceiveUpTo()`，或 FreeRTOS 的 Stream Buffer，已经把 ISR 安全、双核语义都处理好了。自己写只在你需要零拷贝、定长消息或极低延迟时才有意义。
+
+:::caution[老工具链没有 C11 原子]
+如果你的工具链不支持 `<stdatomic.h>`，用 GCC 内建：`__atomic_load_n(&rb->head, __ATOMIC_ACQUIRE)` / `__atomic_store_n(&rb->head, next, __ATOMIC_RELEASE)`，语义完全对应。**不要用 `volatile` 顶替**——那是把"能跑"交给运气。
+:::
 
 ## 4. 实现二：多生产者，加锁
 
-中断 + 多个任务都可能写，就得保护。
+中断 + 多个任务都可能写，就得保护。这里有两个必须做对的地方：**锁要初始化**，**ISR 和任务用的上锁 API 不是同一个**。
 
 ```c
 #include "freertos/FreeRTOS.h"
@@ -116,9 +136,15 @@ typedef struct {
     portMUX_TYPE lock;
 } locked_rb_t;
 
-bool lrb_put(locked_rb_t *rb, uint8_t b) {
+void lrb_init(locked_rb_t *rb) {
+    rb->head = rb->tail = 0;
+    portMUX_INITIALIZE(&rb->lock);   // ★ 不初始化就在未定义的锁状态上上锁，第一次调用就可能崩
+}
+
+// 任务上下文调用
+static inline bool lrb_put(locked_rb_t *rb, uint8_t b) {
     bool ok = false;
-    taskENTER_CRITICAL(&rb->lock);       // 关中断，几微秒
+    taskENTER_CRITICAL(&rb->lock);       // 关本核中断 + 拿自旋锁，几微秒
     uint32_t next = (rb->head + 1) & (RB_SIZE - 1);
     if (next != rb->tail) {
         rb->buf[rb->head] = b;
@@ -128,40 +154,77 @@ bool lrb_put(locked_rb_t *rb, uint8_t b) {
     taskEXIT_CRITICAL(&rb->lock);
     return ok;
 }
-```
 
-| 选择 | 何时用 |
-| --- | --- |
-| `taskENTER_CRITICAL` | 临界区极短（几十条指令） |
-| 互斥量 `xSemaphoreTake` | 临界区长，但只能在任务里用（ISR 不能拿互斥量） |
-| 队列 `xQueueSend` | 想要阻塞等待，让消费者睡眠 |
-
-**FreeRTOS 队列本身就是环形缓冲**，还自带阻塞与唤醒，所以"用队列还是自己写"的答案是：**要阻塞就用队列，要零拷贝/极高吞吐才自己写**。
-
-## 5. 实现三：DMA + 双缓冲
-
-串口、I2S、SPI 大数据量时，让 DMA 直接写内存，CPU 只在"半满 / 全满"中断时处理。
-
-```c
-#define DMA_BUF 512
-static uint8_t dma_buf[DMA_BUF];
-static size_t  half_len = 0;
-
-// 使用 IDF 的 UART DMA 或 I2S 事件回调
-static bool on_uart_event(const uart_event_t *ev) {
-    if (ev->type == UART_DATA) {
-        // 数据已经在 dma_buf 里，交给任务或直接送环形缓冲
-        rb_put_bytes(&rb, dma_buf, ev->size);
+// 中断上下文调用：必须换 _ISR 版本
+static inline bool lrb_put_from_isr(locked_rb_t *rb, uint8_t b) {
+    bool ok = false;
+    taskENTER_CRITICAL_ISR(&rb->lock);
+    uint32_t next = (rb->head + 1) & (RB_SIZE - 1);
+    if (next != rb->tail) {
+        rb->buf[rb->head] = b;
+        rb->head = next;
+        ok = true;
     }
-    return true;
+    taskEXIT_CRITICAL_ISR(&rb->lock);
+    return ok;
 }
 ```
 
+`taskENTER_CRITICAL` 是任务级 API，在中断里调用会触发断言/未定义行为；ISR 里一律用 `taskENTER_CRITICAL_ISR`，或者干脆改用 `xQueueSendFromISR` 这类 `FromISR` 接口。
+
+| 选择 | 何时用 |
+| --- | --- |
+| 临界区 `taskENTER_CRITICAL` / `_ISR` | 临界区极短（几十条指令），任务和 ISR 都可能进 |
+| 互斥量 `xSemaphoreTake` | 临界区长，但**只能在任务里用**（ISR 不能拿互斥量） |
+| 队列 `xQueueSend` / `xQueueSendFromISR` | 想要阻塞等待、让消费者睡眠 |
+
+在 ESP32 上，`portMUX_TYPE` 临界区同时做了"关本核中断 + 跨核自旋锁"，所以两个核共享的队列也能保护住——这是它和裸机 `cli()` 的本质区别。
+
+**FreeRTOS 队列本身就是环形缓冲**，还自带阻塞与唤醒，所以"用队列还是自己写"的答案是：**要阻塞就用队列，要零拷贝/极高吞吐才自己写**。
+
+## 5. 实现三：DMA（让硬件搬数据）
+
+串口、I2S、SPI 大数据量时，让 DMA 直接往内存里搬，CPU 只在"攒够一批"时被叫一次。ESP-IDF 的 UART 驱动已经把 DMA/中断 + 内部环形缓冲 + 事件队列这套做好了，你不需要自己写寄存器：
+
+```c
+#define UART_RX_BUF 4096
+static QueueHandle_t uart_queue;
+static ringbuf_t rb;                       // 自己的环形缓冲，给协议层用
+
+// 初始化：第 4 个参数是事件队列长度，非 0 才会创建事件队列
+uart_driver_install(UART_NUM_1, UART_RX_BUF, 0, 20, &uart_queue, 0);
+
+void uart_rx_task(void *arg) {
+    uart_event_t ev;
+    uint8_t chunk[128];
+    for (;;) {
+        if (xQueueReceive(uart_queue, &ev, portMAX_DELAY) != pdTRUE) continue;
+        if (ev.type == UART_DATA) {
+            size_t got = 0;
+            while (got < ev.size) {                       // 一次事件可能有多个字节
+                int n = uart_read_bytes(UART_NUM_1, chunk, sizeof(chunk), 0);
+                if (n <= 0) break;
+                rb_put_bytes(&rb, chunk, n);
+                got += n;
+            }
+        } else if (ev.type == UART_FIFO_OVF || ev.type == UART_BUFFER_FULL) {
+            uart_flush_input(UART_NUM_1);                 // 溢出：清掉积压
+            xQueueReset(uart_queue);
+            // ★ 这里要计数上报——溢出说明缓冲太小或任务被阻塞太久
+        }
+    }
+}
+```
+
+**"双缓冲"到底指什么**：DMA 写内存时 CPU 不能同时读同一块——所以用两块 buffer 乒乓切换：DMA 填 A 时 CPU 处理 B，A 填满后中断里把 DMA 指向 B，CPU 转去处理 A。UART 驱动内部就是这么做的，你只管把数据搬进自己的环形缓冲。
+
+I2S 这类流式接口也提供了对应的事件：`I2S_EVENT_RX_Q_OVF`（接收溢出）需要处理，否则听起来就是"咔哒"声。
+
 | 方案 | 吞吐 | CPU 占用 | 复杂度 |
 | --- | --- | --- | --- |
-| 逐字节中断 | 低（约 100 KB/s 上限） | 高 | 低 |
+| 逐字节中断 | 低（115200 bps 就已经吃掉可观 CPU） | 高 | 低 |
 | 中断 + 环形缓冲 | 中 | 中 | 低 |
-| DMA + 双缓冲 | 高（Mbps 级） | 很低 | 中 |
+| DMA + 环形缓冲 | 高（Mbps 级） | 很低 | 中 |
 
 ## 6. 容量怎么算
 
@@ -235,10 +298,11 @@ void poll_uart(void) {
 ## 9. 自测清单
 
 - [ ] 能说清"满"为什么必须留一个空位
-- [ ] 能写出单生产单消费的无锁版本，并解释为什么不用锁
+- [ ] 能写出单生产单消费的无锁版本，并解释 acquire/release 各解决什么问题
+- [ ] 能说清 `volatile` 为什么不能当同步用
 - [ ] 能按最坏阻塞时间算出缓冲容量
 - [ ] 能说出定长/分隔符/长度字段三种拆包方式各自适合什么协议
-- [ ] 知道 ISR 里哪些 API 不能用（互斥量、Flash、动态内存）
+- [ ] 知道 ISR 里哪些 API 不能用（互斥量、Flash、动态内存），以及要用 `_ISR` 版本的临界区
 
 ## 10. 下一步
 
