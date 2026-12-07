@@ -1,0 +1,295 @@
+---
+id: 03-migrate
+title: 从 Arduino 迁到 ESP-IDF
+sidebar_position: 4
+description: 一份可以照着做的迁移路线：能力对照表、逐层替换顺序、CMake 工程骨架、日志与任务改造，附带一次完整的迁移实例。
+---
+
+# 从 Arduino 迁到 ESP-IDF
+
+Arduino 上手快，但要做**多任务、低功耗、量产、稳定后台服务**，最终都会碰到封装层的天花板。迁移本身不难，难在**顺序**——按对的顺序改，每一步都能编译通过、能跑起来验证。
+
+## 1. 先判断：该不该迁
+
+| 场景 | 建议 |
+| --- | --- |
+| 几十行的传感器读取、单任务 | 留在 Arduino，没必要迁 |
+| 要 3 个以上并行任务、严格时序 | 迁 IDF（FreeRTOS 是原生） |
+| 要精确控制功耗（µA 级） | 迁 IDF（`esp_pm`、睡眠模式更细） |
+| 要做产品、需要单元测试与 CI | 迁 IDF（CMake + 组件化） |
+| 已经用大量 Arduino 库 | 先做"混合模式"（IDF 工程里挂 Arduino 组件） |
+
+**混合模式**可以两头兼顾：IDF 工程 + `arduino-esp32` 作为组件，`setup/loop` 照旧跑，新功能用 IDF API 写。这是阻力最小的过渡路线。
+
+## 2. 能力对照表
+
+| 需求 | Arduino | ESP-IDF |
+| --- | --- | --- |
+| 入口 | `setup()` / `loop()` | `app_main()` |
+| 延时 | `delay(ms)` | `vTaskDelay(pdMS_TO_TICKS(ms))` |
+| 串口 | `Serial.printf` | `ESP_LOGI(TAG, ...)` |
+| GPIO | `pinMode` / `digitalWrite` | `gpio_config()` / `gpio_set_level()` |
+| PWM | `ledcWrite` | `ledc_set_duty()` + `ledc_update_duty()` |
+| I2C | `Wire.beginTransmission` | `i2c_master_transmit()` |
+| SPI | `SPI.beginTransaction` | `spi_bus_add_device()` |
+| 任务 | 手动 `xTaskCreate` | `xTaskCreate` / `xTaskCreatePinnedToCore` |
+| 队列 | `QueueHandle_t` | 同（FreeRTOS 原生） |
+| 存储 | `Preferences` | `nvs_open` / `nvs_set_str` |
+| 定时 | `millis()` 判断 | `esp_timer_create()` |
+| 构建 | `.ino` 自动 | `CMakeLists.txt` + `idf_component_register` |
+
+## 3. 逐层替换的顺序
+
+按这个顺序改，每一步都能编译、能烧、能验证：
+
+```mermaid
+flowchart TD
+  A[1. 建 IDF 工程骨架] --> B[2. 灌入 Arduino 组件<br/>混合模式先跑通]
+  B --> C[3. 换日志系统]
+  C --> D[4. 换延时与定时]
+  D --> E[5. GPIO/PWM/I2C 逐个换]
+  E --> F[6. 把 loop 拆成任务]
+  F --> G[7. 去掉 Arduino 组件]
+```
+
+**为什么先换日志**：日志是后面每一步的验证手段，先把 `Serial.printf` 换成 `ESP_LOGI`，出问题才看得清。
+
+## 4. 工程骨架
+
+```
+my_project/
+├── CMakeLists.txt
+├── sdkconfig.defaults
+└── main/
+    ├── CMakeLists.txt
+    └── main.c
+```
+
+根 `CMakeLists.txt`：
+
+```cmake
+cmake_minimum_required(VERSION 3.16)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(my_project)
+```
+
+`main/CMakeLists.txt`：
+
+```cmake
+idf_component_register(
+  SRCS "main.c"
+  INCLUDE_DIRS "."
+  REQUIRES driver esp_timer nvs_flash
+)
+```
+
+`main/main.c`：
+
+```c
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "driver/gpio.h"
+#include "esp_log.h"
+#include "esp_timer.h"
+
+static const char *TAG = "app";
+#define LED_GPIO GPIO_NUM_48
+
+static void blink_task(void *arg)
+{
+    gpio_config_t io = {
+        .pin_bit_mask = 1ULL << LED_GPIO,
+        .mode = GPIO_MODE_OUTPUT,
+    };
+    gpio_config(&io);
+
+    while (1) {
+        gpio_set_level(LED_GPIO, 1);
+        vTaskDelay(pdMS_TO_TICKS(500));
+        gpio_set_level(LED_GPIO, 0);
+        vTaskDelay(pdMS_TO_TICKS(500));
+        ESP_LOGI(TAG, "uptime=%lld ms", esp_timer_get_time() / 1000);
+    }
+}
+
+void app_main(void)
+{
+    ESP_LOGI(TAG, "boot");
+    xTaskCreate(blink_task, "blink", 3072, NULL, 5, NULL);
+}
+```
+
+:::tip[混合模式怎么写]
+在 `main/CMakeLists.txt` 里加 `REQUIRES arduino`，并把 `idf_component.yml` 的依赖写成本地组件路径（`arduino-esp32` 的 `idf_component.yml` 已自带声明）。这样 `app_main` 里可以直接 `initArduino()`，也能继续用 `setup/loop`。
+:::
+
+## 5. 日志：从 printf 到分级日志
+
+| 项 | Arduino | IDF |
+| --- | --- | --- |
+| 输出 | `Serial.printf("v=%d\n", v)` | `ESP_LOGI(TAG, "v=%d", v)` |
+| 级别 | 无 | `ESP_LOGE/W/I/D/V` |
+| 编译期裁剪 | 无 | `CONFIG_LOG_MAXIMUM_LEVEL` |
+| 开关 | 手动注释 | `esp_log_level_set("app", ESP_LOG_DEBUG)` |
+
+```c
+#define TAG "sensor"
+ESP_LOGE(TAG, "i2c timeout");          // 一定保留
+ESP_LOGW(TAG, "retry %d", n);
+ESP_LOGI(TAG, "temp=%.2f", t);
+ESP_LOGD(TAG, "raw=%d", raw);          // 默认不输出
+```
+
+**好处**：出问题时用 `idf.py monitor` 一行命令按级别过滤，不用改代码加 `if (debug)`。
+
+## 6. 延时与定时
+
+| Arduino 写法 | IDF 写法 | 区别 |
+| --- | --- | --- |
+| `delay(1000)` | `vTaskDelay(pdMS_TO_TICKS(1000))` | 前者忙等（部分核心实现会让出 CPU），后者让出 CPU |
+| `millis()` 轮询 | `esp_timer_get_time()` | 微秒精度，64 位不会溢出 |
+| 定时回调 | `esp_timer_create()` | 硬件定时器精度，不占任务栈 |
+
+```c
+static void on_tick(void *arg)
+{
+    static int n;
+    ESP_DRAM_LOGI("tick", "n=%d", ++n);
+}
+
+esp_timer_handle_t t;
+const esp_timer_create_args_t args = {
+    .callback = on_tick,
+    .name = "tick",
+};
+esp_timer_create(&args, &t);
+esp_timer_start_periodic(t, 1000 * 1000);   // 1 s，单位 µs
+```
+
+**注意**：定时器回调在中断上下文（`esp_timer` 任务里），不能 `vTaskDelay`、不能做长耗时操作，要短。
+
+## 7. 把 loop 拆成任务
+
+Arduino 只有一个 `loop`，任何阻塞都会拖慢全局。IDF 里按**职责**拆：
+
+| 任务 | 优先级 | 栈 | 职责 |
+| --- | --- | --- | --- |
+| `sensor_task` | 5 | 4096 | 周期采样，结果进队列 |
+| `net_task` | 4 | 8192 | WiFi + MQTT 上报（栈要大） |
+| `ui_task` | 3 | 3072 | OLED 刷新 |
+| `led_task` | 2 | 2048 | 呼吸灯 |
+
+任务间用队列通信：
+
+```c
+typedef struct { float t; float h; } sample_t;
+static QueueHandle_t q;
+
+// 生产者
+sample_t s = { .t = 25.1f, .h = 60.0f };
+xQueueSend(q, &s, pdMS_TO_TICKS(100));
+
+// 消费者
+sample_t r;
+if (xQueueReceive(q, &r, portMAX_DELAY) == pdTRUE) {
+    ESP_LOGI(TAG, "%.1f %.1f", r.t, r.h);
+}
+```
+
+**栈大小**是迁移最常见的崩溃原因：Arduino 里随便用的 `printf` 大缓冲，在 IDF 里可能直接把任务栈撑爆（`***ERROR*** A stack overflow in task`）。经验值：只用日志 3072 够，带 WiFi/MQTT 给 8192。
+
+## 8. 一次完整迁移实例
+
+原 Arduino 代码：
+
+```cpp
+#include <Wire.h>
+#include <Adafruit_BME280.h>
+
+Adafruit_BME280 bme;
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(8, 9);
+  if (!bme.begin(0x76)) {
+    Serial.println("BME280 not found");
+    while (1) delay(1000);
+  }
+}
+
+void loop() {
+  Serial.printf("T=%.2f H=%.2f\n", bme.readTemperature(), bme.readHumidity());
+  delay(2000);
+}
+```
+
+迁移后（IDF + 混合模式保留 BME280 库）：
+
+```c
+#include <Arduino.h>
+#include <Wire.h>
+#include <Adafruit_BME280.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp_log.h"
+
+static const char *TAG = "bme280";
+static Adafruit_BME280 bme;
+
+static void sensor_task(void *arg)
+{
+    while (1) {
+        float t = bme.readTemperature();
+        float h = bme.readHumidity();
+        ESP_LOGI(TAG, "T=%.2f H=%.2f", t, h);
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+}
+
+extern "C" void app_main(void)
+{
+    initArduino();                 // 初始化 Arduino 层
+    Serial.begin(115200);
+    Wire.begin(8, 9);
+    if (!bme.begin(0x76)) {
+        ESP_LOGE(TAG, "BME280 not found, check wiring");
+        return;                    // 别死循环，交给上层决策
+    }
+    xTaskCreate(sensor_task, "sensor", 4096, NULL, 5, NULL);
+}
+```
+
+**改动清单**：
+
+| 原写法 | 新写法 | 原因 |
+| --- | --- | --- |
+| `setup()` | `app_main()` + `initArduino()` | IDF 入口 |
+| `loop()` | `sensor_task` 里的 `while(1)` | 独立任务 |
+| `Serial.printf` | `ESP_LOGI` | 分级、可过滤 |
+| `delay(2000)` | `vTaskDelay` | 让出 CPU |
+| `while(1) delay()` | `return` | 死等会卡住启动流程 |
+
+## 9. 迁移后必做的三项验证
+
+| 验证 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 栈够不够 | `idf.py size-components` + 跑 24 小时 | 无 `stack overflow` |
+| 内存泄漏 | `heap_caps_get_free_size()` 周期打印 | 24 小时下降 < 2 KB |
+| 功耗 | 万用表串在电源 | 达到设计目标（如深睡眠 < 20 µA） |
+
+## 10. 常见坑
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| `undefined reference to app_main` | 文件名是 `.cpp` 没加 `extern "C"` | `extern "C" void app_main(void)` |
+| 编译报 Arduino 头找不到 | 组件没声明 `REQUIRES arduino` | 补 `REQUIRES` |
+| 任务跑起来就崩 | 栈太小 | 512 递增试，或看崩溃日志的 `stack` 字段 |
+| WiFi 连不上但 Arduino 下正常 | `sdkconfig` 里没开 WiFi | `idf.py menuconfig` 检查 |
+| 定时器回调卡死系统 | 回调里做了阻塞操作 | 只置标志，交给任务处理 |
+| `monitor` 看不到日志 | 波特率或 UART 引脚不同 | 检查 `CONFIG_ESP_CONSOLE_UART_*` |
+
+## 11. 下一步
+
+- 库机制先搞清：[Arduino 库是怎么工作的](./02-library)
+- 框架分层：[Arduino 框架的本质](./framework-nature)
+- IDF 侧 API 对照：[API 速查](../../reference/api-map)

@@ -1,6 +1,8 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 const config: Config = {
   title: 'chennet 的学习站',
@@ -28,6 +30,9 @@ const config: Config = {
   markdown: {
     mermaid: true,
   },
+
+  // KaTeX 样式（含字体）随产物打包，见 src/client/katex-css.ts
+  clientModules: [require.resolve('./src/client/katex-css.ts')],
 
   themes: [
     [
@@ -58,6 +63,10 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           editUrl: undefined,
           showLastUpdateTime: false,
+          // 数学公式：$...$ 行内，$$...$$ 块级。KaTeX 的 CSS 由 clientModules 引入，
+          // 字体从 node_modules 打进产物，不依赖任何境外 CDN。
+          remarkPlugins: [remarkMath],
+          rehypePlugins: [rehypeKatex],
         },
         blog: false,
         sitemap: {

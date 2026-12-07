@@ -543,7 +543,14 @@ const sidebars: SidebarsConfig = {
           label: 'L1 硬件与最小系统',
           collapsed: true,
           link: {type: 'doc', id: 'course/l1-hardware/index'},
-          items: ['course/l1-hardware/board', 'course/l1-hardware/project-setup'],
+          items: [
+            'course/l1-hardware/board',
+            'course/l1-hardware/project-setup',
+            'course/l1-hardware/02-power',
+            'course/l1-hardware/03-minimum-system',
+            'course/l1-hardware/04-pcb-basics',
+            'course/l1-hardware/05-soldering',
+          ],
         },
         {
           type: 'category',
@@ -555,6 +562,7 @@ const sidebars: SidebarsConfig = {
             'course/l2-programming-model/component-cmake',
             'course/l2-programming-model/partition-ota',
             'course/l2-programming-model/logging-backtrace',
+            'course/l2-programming-model/state-machine',
           ],
         },
         {
@@ -562,7 +570,11 @@ const sidebars: SidebarsConfig = {
           label: 'L3 Arduino 快速通道',
           collapsed: true,
           link: {type: 'doc', id: 'course/l3-arduino/index'},
-          items: ['course/l3-arduino/framework-nature'],
+          items: [
+            'course/l3-arduino/framework-nature',
+            'course/l3-arduino/02-library',
+            'course/l3-arduino/03-migrate',
+          ],
         },
         {
           type: 'category',

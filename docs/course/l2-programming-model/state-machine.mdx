@@ -1,0 +1,247 @@
+---
+id: state-machine
+title: 状态机：把 loop 里的 if 拆干净
+sidebar_position: 5
+description: 为什么按键、菜单、联网流程写到后面必然崩，以及三种状态机写法（switch、表驱动、状态模式）在嵌入式里的取舍与落地代码。
+---
+
+# 状态机：把 loop 里的 if 拆干净
+
+`loop()` 里堆 `if` 是所有人的起点，也是所有"加一个功能就带出三个 bug"的根源。状态机不难，它是**把"现在处于什么阶段"变成显式变量**，让每段代码只关心自己那一步。
+
+## 1. 什么时候该上状态机
+
+| 信号 | 例子 |
+| --- | --- |
+| 有先后顺序 | 先连 WiFi 再连 MQTT 再订阅 |
+| 有等待 | 等按键松开、等超时、等应答 |
+| 同一事件在不同阶段含义不同 | 按键在"运行中"是暂停，在"菜单里"是确认 |
+| 一堆 `if (step == 3 && flag && !busy)` | 你自己已经数不清了 |
+
+**判断标准**：如果一个函数里出现了两个以上"标志位"互相组合判断，就该拆状态机。
+
+## 2. 反例：为什么 if 会崩
+
+```cpp
+void loop() {
+  if (digitalRead(BTN) == LOW) {
+    delay(20);                       // 阻塞，其他逻辑全停
+    if (digitalRead(BTN) == LOW) {
+      if (mode == 0) { mode = 1; }
+      else if (mode == 1) { mode = 2; }
+      else { mode = 0; }
+      while (digitalRead(BTN) == LOW); // 死等松开，期间不做任何事
+    }
+  }
+  // ... 还有 5 个 if
+}
+```
+
+问题清单：
+
+| 问题 | 后果 |
+| --- | --- |
+| `delay` 阻塞 | 采样丢点、通讯超时 |
+| `while` 死等 | 长按就卡死，看门狗复位 |
+| 用 `mode` 数字当状态 | 加一个阶段就要改所有分支 |
+| 状态隐含在变量组合里 | 无法枚举，无法打印调试 |
+
+## 3. 写法一：switch 状态机（够用 90% 的场景）
+
+把"阶段"定义成枚举，每个阶段只做一件事，并明确"什么条件下转到哪"。
+
+```cpp
+enum class State { Idle, Debounce, Pressed, Released };
+
+State st = State::Idle;
+uint32_t tStamp = 0;
+
+void loop() {
+  bool btn = (digitalRead(BTN_PIN) == LOW);
+  uint32_t now = millis();
+
+  switch (st) {
+    case State::Idle:
+      if (btn) { st = State::Debounce; tStamp = now; }
+      break;
+
+    case State::Debounce:                       // 等 20 ms 确认
+      if (now - tStamp >= 20) {
+        st = btn ? State::Pressed : State::Idle;
+      }
+      break;
+
+    case State::Pressed:                        // 确认按下，执行动作
+      onButtonPressed();                        // 只在这里做一次
+      st = State::Released;
+      break;
+
+    case State::Released:                       // 等松开，防连发
+      if (!btn) { st = State::Idle; }
+      break;
+  }
+
+  // 其他任务不受影响，继续跑
+  taskSensor();
+  taskDisplay();
+}
+```
+
+**关键点**：
+
+| 要点 | 说明 |
+| --- | --- |
+| 每轮只走一个分支 | 天然非阻塞 |
+| 状态切换必须有条件 | 不要在一个 case 里连跳两个状态 |
+| 动作放在"进入状态"的时刻 | 避免重复执行 |
+| 时间用 `millis()` 差值 | 不用 `delay`，不怕溢出（无符号减法） |
+
+## 4. 写法二：表驱动（状态多的时候）
+
+状态一多，`switch` 会变成几百行。这时把"状态 × 事件 → 新状态 + 动作"写成表：
+
+```cpp
+enum class Ev { None, Press, Release, Timeout, Ok, Fail };
+
+struct Trans {
+  State from;
+  Ev    ev;
+  State to;
+  void (*action)();
+};
+
+const Trans TABLE[] = {
+  {State::Idle,     Ev::Press,   State::Connecting, &startConnect},
+  {State::Connecting, Ev::Ok,    State::Online,     &onOnline},
+  {State::Connecting, Ev::Fail,  State::Retry,      &onFail},
+  {State::Connecting, Ev::Timeout, State::Retry,    &onFail},
+  {State::Retry,    Ev::Timeout, State::Idle,       &giveUp},
+  {State::Online,   Ev::Fail,    State::Connecting, &startConnect},
+};
+
+void dispatch(Ev ev) {
+  for (const auto &t : TABLE) {
+    if (t.from == st && t.ev == ev) {
+      st = t.to;
+      if (t.action) t.action();
+      return;
+    }
+  }
+  // 未定义的事件：忽略，或记日志
+}
+```
+
+| 优点 | 缺点 |
+| --- | --- |
+| 逻辑集中，一眼看全 | 需要额外的事件分发 |
+| 加状态只加一行 | 动作函数要拆得很细 |
+| 可以做状态图导出、单元测试 | 表大了要按状态分组 |
+
+**适合**：联网流程、UI 菜单、充电管理这类状态多且有明确事件源的场景。
+
+## 5. 写法三：状态模式（C++ 项目）
+
+每个状态一个类，切换靠换对象。适合状态里带大量私有数据、状态各自有独立逻辑的项目。
+
+```cpp
+struct Ctx;
+
+struct IState {
+  virtual ~IState() = default;
+  virtual void onEnter(Ctx &) {}
+  virtual void onEvent(Ctx &, Ev) {}
+};
+
+struct IdleState : IState {
+  void onEvent(Ctx &c, Ev e) override;
+};
+```
+
+**代价**：代码量翻倍，动态分配要注意（嵌入式里建议静态实例 + 指针切换）。**收益**：每个状态的逻辑互不干扰，好测试。
+
+一般项目用不到，除非状态超过 8 个且各自复杂。
+
+## 6. 三种写法怎么选
+
+| 条件 | 选 |
+| --- | --- |
+| 状态 ≤ 5，逻辑简单 | switch |
+| 状态 5～15，事件明确 | 表驱动 |
+| 状态各自有复杂逻辑、需单元测试 | 状态模式 |
+| 只是按键消抖、闪烁 | switch（甚至不必叫状态机） |
+
+## 7. 落地要点
+
+| 要点 | 做法 |
+| --- | --- |
+| 状态可观测 | 每次状态切换 `ESP_LOGI(TAG, "%d -> %d", from, to)` |
+| 超时保护 | 每个等待状态都带超时，避免永久挂住 |
+| 不阻塞 | 禁止在状态里 `delay`，要等待就"记住时间，下轮检查" |
+| 单一职责 | 一个状态只做一件事，动作函数独立 |
+| 可复位 | 提供 `reset()` 把状态机拉回初始态 |
+
+**超时写法**：
+
+```cpp
+case State::Connecting:
+  if (now - tStamp > 10000) { dispatch(Ev::Timeout); }
+  break;
+```
+
+## 8. 一个完整例子：按键长按/短按
+
+需求：短按切换模式，长按 1 秒进配网。
+
+```cpp
+enum class BtnState { Idle, Down, WaitLong };
+BtnState bs = BtnState::Idle;
+uint32_t tDown = 0;
+
+void btnTask() {
+  bool pressed = (digitalRead(BTN_PIN) == LOW);
+  uint32_t now = millis();
+
+  switch (bs) {
+    case BtnState::Idle:
+      if (pressed) { tDown = now; bs = BtnState::Down; }
+      break;
+
+    case BtnState::Down:                       // 20 ms 后确认
+      if (now - tDown < 20) break;
+      if (!pressed) { bs = BtnState::Idle; break; }
+      bs = BtnState::WaitLong;
+      break;
+
+    case BtnState::WaitLong:
+      if (!pressed) {                          // 先松手 → 短按
+        nextMode();
+        bs = BtnState::Idle;
+      } else if (now - tDown >= 1000) {        // 一直按着 → 长按
+        startProvisioning();
+        while (digitalRead(BTN_PIN) == LOW) {  // 等松开，但要喂狗
+          vTaskDelay(pdMS_TO_TICKS(10));
+        }
+        bs = BtnState::Idle;
+      }
+      break;
+  }
+}
+```
+
+**注意**：长按触发后仍需处理"等松开"，否则一次长按会重复触发。这里用 `vTaskDelay` 而不是空 `while`，避免触发看门狗。
+
+## 9. 常见坑
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| 按键偶尔触发两次 | 状态里直接动作 + 没等松开 | 动作只在"进入状态"时执行一次 |
+| 长按把系统卡死 | `while` 死等没喂狗 | 用 `vTaskDelay` 轮询，或超时退出 |
+| 状态乱跳 | 一个 case 里改两次状态 | 每轮只允许一次切换 |
+| 超时永远不触发 | `tStamp` 没在进入状态时更新 | 进入状态时统一刷新 |
+| 调试看不出在哪个状态 | 没有日志 | 切换处打日志，带 from/to |
+
+## 10. 下一步
+
+- 任务与队列：[FreeRTOS](./freertos)
+- 日志与回溯：[日志与回溯](./logging-backtrace)
+- 工程结构：[组件与 CMake](./component-cmake)

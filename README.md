@@ -156,6 +156,8 @@ python scripts/gen_diagrams.py        # 输出到 static/img/diagrams/
 - `index.mdx` 不要写 `id:`（会整体替换路径 id，多个 index 会撞车）
 - 站内链接指向目录首页写 `../xxx/`，不写 `../xxx/index`
 - admonition 用方括号标题语法 `:::tip[标题]`；MDX 不支持 `<!-- -->` 注释
+- 数学公式用 KaTeX：行内 `$...$`，块级 `$$...$$`（`remark-math` + `rehype-katex`，CSS 在 `src/client/katex-css.ts` 引入，字体随构建自托管）
+- 正文里要写**字面美元符号**必须转义成 `\$`（否则会被当成公式起始）
 - 一页不超过约 2000 行，超了就拆
 
 ## 许可
