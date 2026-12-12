@@ -12824,11 +12824,19 @@
     {
       "round": 7,
       "started_at": "2026-12-12T21:32:00+08:00",
-      "closed_at": null,
+      "closed_at": "2026-12-12T13:59:55.884Z",
       "tasks": 6,
-      "deployed": false,
-      "commit": null
+      "deployed": true,
+      "commit": "7989372",
+      "live": [
+        "/docs/hardware/esp-basics/24-filesystem",
+        "/docs/software/systems/08-timer-eventloop",
+        "/docs/ai-coding/workflow",
+        "/docs/software/edge-ai",
+        "/docs/software/edge-ai/01-tflite-micro",
+        "/docs/software/edge-ai/02-cmsis-nn"
+      ]
     }
   ],
-  "updated_at": "2026-12-12T13:49:45.209Z"
+  "updated_at": "2026-12-12T13:59:55.953Z"
 }
