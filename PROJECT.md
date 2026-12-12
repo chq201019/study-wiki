@@ -221,13 +221,13 @@ ESP 与 STM32 的内容**物理位置未迁移**（仍在 `course/` 与 `chips/s
 
 ## 站点现状（自动统计）
 
-> 数据由脚本统计于 2026-12-08：617 篇 `.mdx` 页面、167,037 行正文，`static/img` 下 98 个图文件。
+> 数据按文件行数统计于 2026-12-12：675 篇 `.mdx` 页面、163,430 行，`static/img` 下 99 个图文件。
 
 | 指标 | 数值 |
 | --- | --- |
-| 总页数 | **617** |
-| 总行数 | 167037 |
-| 示意图与图片 | **98 张** |
+| 总页数 | **675** |
+| 总行数 | 163430 |
+| 示意图与图片 | **99 张** |
 
 ### 六条课程线
 
@@ -251,6 +251,11 @@ python scripts/check_jsx_safe.py         # 正文裸 < 会被当 JSX
 python scripts/check_links.py            # 相对链接是否指向真实页面
 python scripts/check_mdx_all.py          # admonition ::: 配对
 python scripts/check_frontmatter.py      # frontmatter（title/description/sidebar_position）合法性
+
+# 长期流水线门禁（见 _ops/PIPELINE.md）
+node _ops/pipeline.mjs gate --changed                                   # 本轮改动页的硬错误
+node _ops/pipeline.mjs gate --round _ops/rounds/round-NNN.json --strict  # 本轮新页/扩充页的完整验收
+node _ops/pipeline.mjs sources --round _ops/rounds/round-NNN.json        # 参考资料 URL 可达性
 ```
 
 构建：
