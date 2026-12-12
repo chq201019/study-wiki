@@ -1,0 +1,523 @@
+---
+id: 02-cmsis-nn
+title: "CMSIS-NN：让卷积在 Cortex-M 上跑快"
+sidebar_position: 2
+description: "CMSIS-NN 的 int8 定点算子怎么工作：requantize 的三步、input_offset/output_offset 的符号、卷积/全连接/池化的参数替换、DSP 与 Helium 两条指令路径。"
+---
+
+# CMSIS-NN：让卷积在 Cortex-M 上跑快
+
+## 问题场景：接上内核之后，三种新麻烦
+
+模型已经在 TFLM 里跑通了（[上一页](./01-tflite-micro) 负责那一段），但 `Invoke()` 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加。
+
+换成 CMSIS-NN 之后，通常会撞上三种新麻烦：
+
+- **接不上**：`arm_fully_connected_wrapper_s8` 编译报未定义，或者 `cmsis_nn_quant_params` 这个类型不存在。这不是你写错了，是 CMSIS-NN 与 TFLM 的版本对不上。
+- **接上了但结果错**：输出整体偏一个常数、某一层开始崩、或者只有边界一圈错。多半是 offset 的符号、dims 的顺序、或者 padding 的语义搞反了。
+- **接上了没变快**：编译时没选中 DSP/MVE 分支、通道数小于 4、scratch buffer 没给、或者这个 shape 落到了通用路径而不是 1x1 快路。
+
+这页只讲内核这一层：**每个 int8 算子在算什么、参数怎么填、怎么证明它算对了、怎么量它的时间**。模型怎么从 float 变成 int8、arena 怎么划、算子怎么注册，在 [TFLite Micro](./01-tflite-micro) 那一页；定点数的 Q 格式与误差分析在 [嵌入式算法](../algorithms/12-embedded-algorithms) 那一页，这页讲的是 CMSIS-NN 已经替你实现好的那套定点运算。
+
+## 原理
+
+### 一次 int8 卷积只有三步
+
+不管 kernel 是纯 C 还是 Helium 汇编，一个输出元素的计算都是同一件事：
+
+1. **累加**：`acc = bias + Σ (q_in + input_offset) × w`。其中 `q_in` 是 int8 激活，`input_offset` 等于「输入零点的相反数」，所以括号里就是「减掉零点」；权重是 int8 对称量化，零点为 0，没有对应的减法项。`bias` 是 int32，在 requantize 之前直接加进累加器；把浮点 bias 折算到这个整数域，是转换器的活。
+2. **重缩放**：`r = arm_nn_requantize(acc, multiplier, shift)`，返回 `(acc × multiplier) / 2^shift` 的舍入值。`multiplier` 是 Q31 量级的定点乘子，`shift` 的合法区间是 `[-31, 30]`——正数左移、负数右移。
+3. **加零点再截断**：`out = clamp(r + output_offset, act_min, act_max)`。`output_offset` 就是输出张量的零点，`act_min/max` 是融合激活（比如 ReLU6）折算到 int8 之后的上下界。
+
+三步里只有第 1 步吃算力，第 2、3 步是每个输出元素一次乘加加两次比较。所以卷积的耗时几乎完全由「输出元素数 × 每元素乘加次数」决定，而每元素乘加次数就是 `KH × KW × C_IN`。
+
+```mermaid
+flowchart LR
+    A["TFLite 张量参数<br/>scale / zero_point"] --> B["conv_params<br/>input_offset = -z_in<br/>output_offset = +z_out"]
+    A --> C["per_channel_quant_params<br/>multiplier[] / shift[]"]
+    D["int8 输入 NHWC"] --> E["im2col 缓冲<br/>padding 位置填 -input_offset"]
+    E --> F["int32 累加<br/>DSP: SMLAD / MVE: 向量乘加"]
+    B --> G["requantize<br/>+ output_offset<br/>+ clamp"]
+    C --> G
+    F --> G
+    G --> H["int8 输出 NHWC"]
+```
+
+:::warning[两个 offset 的符号不一样，别照抄注释]
+`cmsis_nn_conv_params` 的字段注释把 `input_offset` 和 `output_offset` 都写成「零点的负值」。但 TFLM 的胶水层填的是 `input_offset = -input_zero_point`、`output_offset = +output_zero_point`，`arm_convolve_s8` 的实现也是 `requantize(...) + out_offset`。
+
+**以实现和 TFLM 的填充方式为准**：`input_offset` 取负，`output_offset` 取正。填反了不会报错，只会让整层输出平移一个常数，是这一层最常见的「精度莫名掉了」。
+:::
+
+### 三档实现：同一份 API，三种内核
+
+CMSIS-NN 对同一批算子写了多套实现，用编译宏切换，**不是运行时选择**：
+
+| 目标内核 | 可用指令 | CMSIS-NN 走的分支 | 典型现象 |
+| --- | --- | --- | --- |
+| Cortex-M0/M0+/M3 | 没有 SIMD | 纯 C 逐元素乘加 | 能跑，但每 MAC 要几条指令 |
+| Cortex-M4/M7/M33/M35P | DSP 扩展（`SMLAD` 等） | `ARM_MATH_DSP` 分支：int8 先转 int16、按对打包、一条指令算两个乘加 | 明显快于纯 C，但幅度取决于通道数与 kernel 大小 |
+| Cortex-M55/M85 | Helium（MVE） | `ARM_MATH_MVEI` 分支：一次处理 4 行 im2col、向量乘加 | 再上一个台阶，但吃对齐与通道数 |
+
+**上表最后一列只给方向，不给数字**：真实倍数取决于通道数、kernel 大小、是否命中 cache，必须以你自己板子上的测量为准（见下面「验证」）。
+
+选哪一档由工具链宏决定：`ARM_MATH_DSP` 来自器件的启动文件/编译选项，`ARM_MATH_MVEI` 来自 `-mcpu=cortex-m55` 这类目标选项。**同一份源码，宏没开就是纯 C**——这是「加了 CMSIS-NN 却没变快」的第一嫌疑。
+
+### DSP 分支在做什么
+
+`arm_convolve_s8` 的非 MVE 路径有一段很能说明问题的代码：
+
+- 先把 int8 的 im2col 行用 `arm_s8_to_s16_unordered_with_offset`（DSP 版）或 `arm_q7_to_q15_with_offset`（纯 C 版）转成 int16，顺便把 `input_offset` 加进去。
+- 再用 `read_and_pad_reordered` 把 int8 权重重新打包成 16 位对，喂给下一步的双乘加。
+- 最后用 `SMLAD` 一次完成「两个 16 位乘 + 累加」。
+
+`SMLAD` 是 Cortex-M4/M7 的 DSP 指令：把两个 32 位寄存器各拆成两个 16 位，一次做两个 16×16 乘加并累加进 32 位累加器。CMSIS-NN 把 int8 数据「抬」到 int16 再用它，是因为 int8 之间没有对应的双乘加指令；代价是同一块 scratch buffer 里既要放 int8 的 im2col 行、又要放转换后的 int16 行，两部分叠加才是真实占用——**用 `get_buffer_size` 就不会算错，手估一定会少**。
+
+MVE 路径则换了一套写法：不再逐列转 int16，而是直接对 int8 的 im2col 做 4 行一批的矩阵乘（`arm_nn_mat_mult_nt_t_s8`），把「4 个输出行 × N 个通道」摊到向量寄存器上。
+
+### 为什么必须是 NHWC
+
+int8 算子的 `cmsis_nn_dims` 按 `[N, H, W, C]` 解释，也就是 **channel-last**。原因在 im2col 那一行拷贝：
+
+```c
+arm_memcpy_s8(im2col_buf,
+              input_data + (k_y * input_x + k_x) * input_ch + i_group * kernel_ch,
+              sizeof(int8_t) * kernel_ch);
+```
+
+一个 kernel tap 要拷的是「同一个空间位置上的 `C_IN` 个通道」，在 NHWC 下这 `C_IN` 个字节连续，一次 `memcpy` 搞定；在 NCHW 下它们相隔 `H × W` 个元素，只能逐个 gather。**所以 NHWC 不是风格问题，是这条快路的前提**。（新的 float 接口才带 `layout` 参数，int8 接口仍按 NHWC 约定。）
+
+padding 的处理也在这段：越界位置不是填 0，而是填 `-input_offset`（也就是 `zero_point`），这样加上 `input_offset` 之后恰好等于「实数值 0」。这就是为什么**直接拿一份手写的 im2col 去喂 kernel 会对不上**——padding 的填充值错了，边界一圈就会系统性偏移。
+
+### requantize 才是数值差异的来源
+
+`arm_nn_requantize` 的文档写得很直白：返回 `(val × multiplier) / 2^shift`，舍入方式取决于是否定义 `CMSIS_NN_USE_SINGLE_ROUNDING`。默认是「双舍入」（先高乘再移位），定义后是「单舍入」。
+
+这意味着两件事：
+
+- **乘子不要自己从浮点 scale 手推**。`multiplier/shift` 是量化工具算好的（TFLM 在 `Prepare` 阶段算完填进 `cmsis_nn_per_channel_quant_params`），你手推的版本差一位就会让整层偏。
+- **对拍两端的宏必须一致**。一端用单舍入、一端用双舍入，输出会差 1 个 LSB；这种差异不会让模型崩，但会让「和 PC 上逐字节一致」这个验证目标永远达不成。
+
+### 缓冲区：三种算子三种规矩
+
+这是最容易踩的一处，因为三个算子的 buffer 语义完全不同：
+
+| 算子 | 需要 scratch buffer？ | 谁来决定大小 | 额外要求 |
+| --- | --- | --- | --- |
+| `arm_convolve_s8` | **必须非空** | `arm_convolve_s8_get_buffer_size(input_dims, filter_dims)` | `ctx.buf == NULL` 直接返回 `ARM_CMSIS_NN_ARG_ERROR` |
+| `arm_fully_connected_s8` | 可能为 0 | `arm_fully_connected_s8_get_buffer_size(filter_dims)` | 只要大小 > 0，**必须先调 `arm_vector_sum_s8` 把权重行和算进去** |
+| `arm_avgpool_s8` | 可能需要 | `arm_avgpool_s8_get_buffer_size(output_width, depth)` | 参数是「输出宽度 + 通道数」，不是 dims 结构 |
+| `arm_max_pool_s8` | 不需要 | — | 传 `{ .buf = NULL, .size = 0 }` 即可 |
+
+全连接那一行值得单独解释：CMSIS-NN 的 s8 全连接会把「权重按列求和 × 输入 offset」预先折进 bias，这个行和存在 scratch buffer 里。**buffer 给了却不填，内核读到的是未初始化内存**，现象是输出每次都不一样（栈上的残值）或者完全随机。TFLM 的胶水层就是在 `Eval` 里先调 `arm_vector_sum_s8` 再调 `arm_fully_connected_wrapper_s8`。
+
+## 怎么做
+
+### 第一步：确认档位，别猜
+
+先看目标核和编译选项，再看 CMSIS-NN 实际编进去的是哪个分支。可查的地方：
+
+- `-mcpu` 是 `cortex-m4` / `cortex-m7` / `cortex-m33` 还是 `cortex-m0plus`；
+- 预处理后的 `ARM_MATH_DSP` / `ARM_MATH_MVEI` 是否为 1（`arm-none-eabi-gcc -dM -E` 加上同样的 `-mcpu` 就能看）；
+- 链接产物里有没有把对应源文件编进来（`arm_convolve_s8.c` 一个文件里就包含全部三档分支，靠宏裁剪）。
+
+核对了这三处，才能回答「为什么没变快」。
+
+### 第二步：量化参数从模型里取，不要手算
+
+`input_offset`、`output_offset`、每通道的 `multiplier/shift`、`activation.min/max`，全部来自量化产物。手上有 `.tflite` 时，从张量的 `quantization` 里读 `(scale, zero_point)`；per-channel 的 scale 是每个输出通道一个。
+
+判据：**同一层的 `multiplier[]` 长度必须等于输出通道数**。长度不对时 kernel 不会检查，只会越界读下一层的乘子，输出看起来「有点像但不对」。
+
+### 第三步：按算子的约定填 dims
+
+这四个算子的 dims 约定不一样，混用是最常见的错误来源：
+
+| 算子 | `input_dims` | `filter_dims` | `output_dims` |
+| --- | --- | --- | --- |
+| 卷积 | `[N, H, W, C_IN]` | `[C_OUT, KH, KW, C_IN]` | `[N, H', W', C_OUT]` |
+| 全连接 | `[N, 1, 1, accum_depth]` | `[accum_depth, 1, 1, output_depth]` | `[N, 1, 1, output_depth]` |
+| 池化 | `[N, H, W, C]` | `[1, KH, KW, 1]`（N、C 不参与） | `[N, H', W', C]` |
+| Softmax | 不用 dims，直接传指针 + `num_rows` / `row_size` | — | — |
+
+两个容易看反的点：
+
+- 全连接的 `filter_dims` 是 **`[累加深度, 输出深度]`**，和卷积的 `[C_OUT, KH, KW, C_IN]` 顺序相反。卷积的 `n` 字段其实不被 kernel 读取（`arm_convolve_s8` 只用 `h/w/c`），但 `get_buffer_size` 的文档按 `[C_OUT, HK, WK, C_IN]` 写，照文档填空最省事。
+- 池化的 `filter_dims` 里，`n` 和 `c` 都要给 1，只有 `h/w` 是窗口大小。TFLM 自己也是这么填的。
+
+### 第四步：先算 buffer，再决定用静态数组还是 arena
+
+裸机上推荐静态数组，但要按 runtime 算出的需求做上界检查：
+
+```c
+const int32_t need = arm_convolve_s8_get_buffer_size(&in_dims, &flt_dims);
+if (need <= 0 || need > (int32_t)sizeof(g_conv_buf)) {
+    return -1;  // 参数写错了，或者数组给小了
+}
+```
+
+放在 TFLM 里则相反：让 `MicroInterpreter` 的算子实现去 `RequestScratchBufferInArena`，你只需要把 arena 给够。两条路的取舍是「可预测」对「省事」，不是性能差异。
+
+### 第五步：优先用 wrapper，再考虑 basic
+
+`arm_convolve_wrapper_s8` / `arm_fully_connected_wrapper_s8` 会按 shape 挑快路，`arm_convolve_s8` 是通用路径。手写调用时先用 wrapper，等确认「这条 shape 没走到快路」再去看判据：
+
+```mermaid
+flowchart TD
+    A["arm_convolve_wrapper_s8"] --> B{"1x1、stride=1、无 padding、C_IN=C_OUT?"}
+    B -- 是 --> C["arm_convolve_1x1_s8_fast"]
+    B -- 否 --> D{"H=1、dilation=1、KH=1?"}
+    D -- 是 --> E["arm_convolve_1_x_n_s8"]
+    D -- 否 --> F["arm_convolve_s8<br/>im2col + 矩阵乘"]
+    F --> G["DSP: SMLAD 路径<br/>MVE: NT/T GEMM 路径"]
+```
+
+（判据来自 `arm_nnsupportfunctions.h` 里的 `arm_nn_is_convolve_1x1*` / `arm_nn_is_convolve_1_x_n*` 谓词，上图是简化示意。）
+
+## 代码
+
+下面四段分别是：裸机直接调卷积、全连接 + 池化 + softmax 的尾巴、TFLM 侧的计时包法、以及用来对拍的标量参考实现。C 代码用 C99 的指定初始化器，字段名与 `arm_nn_types.h` 一致。
+
+### 一段：卷积层替换
+
+```c
+#include <stdint.h>
+#include "arm_nnfunctions.h"
+
+/* 3x3 / stride 1 / same padding 的 int8 卷积层。
+ * 权重布局按 [C_OUT][KH][KW][C_IN]，与 kernel 的读取顺序一致。 */
+#define IN_H   32
+#define IN_W   32
+#define IN_C   16
+#define OUT_C  32
+#define KH     3
+#define KW     3
+#define CONV_BUF_BYTES 8192   /* 静态上界，运行时再用 get_buffer_size 校验 */
+
+static const int8_t  g_in_q[IN_H * IN_W * IN_C];
+static const int8_t  g_w_q[OUT_C * KH * KW * IN_C];
+static const int32_t g_bias_q[OUT_C];
+static int8_t        g_out_q[IN_H * IN_W * OUT_C];
+
+static int32_t g_mult[OUT_C];   /* 每个输出通道一个乘子 */
+static int32_t g_shift[OUT_C];  /* 每个输出通道一个右移位数 */
+
+static uint8_t g_conv_buf[CONV_BUF_BYTES] __attribute__((aligned(4)));
+
+int conv3x3_s8(int32_t in_zp, int32_t out_zp,
+               int32_t act_min, int32_t act_max)
+{
+    cmsis_nn_dims in_dims  = { .n = 1, .h = IN_H, .w = IN_W, .c = IN_C };
+    cmsis_nn_dims flt_dims = { .n = OUT_C, .h = KH, .w = KW, .c = IN_C };
+    cmsis_nn_dims out_dims = { .n = 1, .h = IN_H, .w = IN_W, .c = OUT_C };
+    cmsis_nn_dims bias_dims = { .n = 1, .h = 1, .w = 1, .c = OUT_C };
+
+    const int32_t need = arm_convolve_s8_get_buffer_size(&in_dims, &flt_dims);
+    if (need <= 0 || need > (int32_t)sizeof(g_conv_buf)) {
+        return -1;
+    }
+
+    cmsis_nn_context ctx = { .buf = g_conv_buf, .size = need };
+
+    /* input_offset 取负、output_offset 取正（与 TFLM 的填法一致）。
+     * 文档给出的合法区间：input_offset [-127, 128]，output_offset [-128, 127]。 */
+    cmsis_nn_conv_params cp = {
+        .input_offset  = -in_zp,
+        .output_offset =  out_zp,
+        .stride        = { .w = 1, .h = 1 },
+        .padding       = { .w = 1, .h = 1 },
+        .dilation      = { .w = 1, .h = 1 },
+        .activation    = { .min = act_min, .max = act_max },
+    };
+
+    cmsis_nn_per_channel_quant_params qp = {
+        .multiplier = g_mult,
+        .shift      = g_shift,
+    };
+
+    /* 普通卷积传 NULL；upscale_dims 只用于输入经过 2 倍上采样的特殊路径
+     * （源码注释：此时输入索引要右移一位），普通卷积层用不到。 */
+    return (int)arm_convolve_s8(&ctx, &cp, &qp,
+                                &in_dims, g_in_q,
+                                &flt_dims, g_w_q,
+                                &bias_dims, g_bias_q,
+                                NULL,
+                                &out_dims, g_out_q);
+}
+```
+
+注意 `arm_convolve_s8` 的 `bias_dims` 参数内部并不使用（实现里直接 `(void)bias_dims`），但按文档给全更安全；`multiplier/shift` 必须是**数组**，长度等于 `OUT_C`。
+
+### 二段：全连接 + 平均池化 + softmax
+
+```c
+/* 与上一段同一个文件：接在 conv3x3_s8 之后 */
+#define POOL_IN   16
+#define CH        16
+#define POOL_OUT  8
+#define FEAT      (POOL_OUT * POOL_OUT * CH)
+#define CLASSES   10
+#define FC_BUF_BYTES 256
+
+static int8_t  g_pool_q[POOL_IN * POOL_IN * CH];
+static int8_t  g_feat_q[FEAT];
+static int8_t  g_logits_q[CLASSES];
+static int8_t  g_prob_q[CLASSES];
+static const int8_t  g_fc_w[FEAT * CLASSES];
+static const int32_t g_fc_bias[CLASSES];
+static int32_t g_fc_mult, g_fc_shift;          /* per-tensor */
+static int32_t g_sm_mult, g_sm_shift, g_sm_diff_min;
+static uint8_t g_pool_buf[512];
+static uint8_t g_fc_buf[FC_BUF_BYTES] __attribute__((aligned(4)));
+
+int tail_s8(int32_t in_zp, int32_t out_zp)
+{
+    /* ---- 平均池化：buffer 大小按 (输出宽度, 通道数) 算 ---- */
+    const int32_t pool_need = arm_avgpool_s8_get_buffer_size(POOL_OUT, CH);
+    if (pool_need > (int32_t)sizeof(g_pool_buf)) {
+        return -1;
+    }
+    cmsis_nn_context pool_ctx = { .buf = g_pool_buf, .size = pool_need };
+
+    cmsis_nn_pool_params pp = {
+        .stride     = { .w = 2, .h = 2 },
+        .padding    = { .w = 0, .h = 0 },
+        .activation = { .min = -128, .max = 127 },
+    };
+    cmsis_nn_dims pin  = { .n = 1, .h = 16, .w = 16, .c = CH };
+    cmsis_nn_dims pf   = { .n = 1, .h = 2,  .w = 2,  .c = 1 };
+    cmsis_nn_dims pout = { .n = 1, .h = POOL_OUT, .w = POOL_OUT, .c = CH };
+
+    if (arm_avgpool_s8(&pool_ctx, &pp, &pin, g_pool_q, &pf, &pout, g_feat_q)
+        != ARM_CMSIS_NN_SUCCESS) {
+        return -2;
+    }
+
+    /* ---- 全连接：filter_dims 是 [accum_depth, output_depth] ---- */
+    cmsis_nn_dims fin  = { .n = 1, .h = 1, .w = 1, .c = FEAT };
+    cmsis_nn_dims fflt = { .n = FEAT, .h = 1, .w = 1, .c = CLASSES };
+    cmsis_nn_dims fout = { .n = 1, .h = 1, .w = 1, .c = CLASSES };
+    cmsis_nn_dims fbias = { .n = 1, .h = 1, .w = 1, .c = CLASSES };
+
+    cmsis_nn_fc_params fp = {
+        .input_offset  = -in_zp,
+        .filter_offset = 0,        /* int8 权重对称量化，零点为 0 */
+        .output_offset =  out_zp,
+        .activation    = { .min = -128, .max = 127 },
+    };
+    cmsis_nn_per_tensor_quant_params fq = {
+        .multiplier = g_fc_mult,
+        .shift      = g_fc_shift,
+    };
+
+    cmsis_nn_context fc_ctx = { .buf = NULL, .size = 0 };
+    const int32_t fc_need = arm_fully_connected_s8_get_buffer_size(&fflt);
+    if (fc_need > 0) {
+        if (fc_need > (int32_t)sizeof(g_fc_buf)) {
+            return -3;
+        }
+        /* 只要 buffer > 0，就必须先把权重行和算进去，否则内核读未初始化值。 */
+        arm_vector_sum_s8((int32_t *)g_fc_buf, fflt.n, fflt.c, g_fc_w,
+                          fp.input_offset, fp.filter_offset, g_fc_bias);
+        fc_ctx.buf  = g_fc_buf;
+        fc_ctx.size = fc_need;
+    }
+
+    if (arm_fully_connected_s8(&fc_ctx, &fp, &fq,
+                               &fin, g_feat_q,
+                               &fflt, g_fc_w,
+                               &fbias, g_fc_bias,
+                               &fout, g_logits_q) != ARM_CMSIS_NN_SUCCESS) {
+        return -4;
+    }
+
+    /* ---- softmax：不吃 dims，直接给行列数 + 三个量化参数 ---- */
+    arm_softmax_s8(g_logits_q, 1, CLASSES,
+                   g_sm_mult, g_sm_shift, g_sm_diff_min, g_prob_q);
+    return 0;
+}
+```
+
+`arm_vector_sum_s8` 的实参依次是「buffer、累加深度、输出深度、权重指针」，再跟 `input_offset`、`filter_offset` 和 bias。它算的是「权重按通道求和，再乘以输入 offset」这类项（TFLM 里把这块内容叫 `kernel_sums`，LSTM 结构体注释写作 `kernel_sum * lhs_offset`）。**它只依赖权重和 bias，不依赖输入张量**，所以可以提前算好、甚至挪到初始化阶段，但一定要在第一次 `arm_fully_connected_s8` 之前完成。
+
+### 三段：TFLM 侧把 `Invoke()` 包起来
+
+```cpp
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+#include "tensorflow/lite/micro/micro_interpreter.h"
+#include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
+#include "tensorflow/lite/schema/schema_generated.h"
+
+/* 板级实现：翻转一个调试引脚，或用周期计数器取样。 */
+extern "C" void scope_mark(int level);
+
+namespace {
+
+constexpr int kIters = 100;
+
+bool time_invoke(tflite::MicroInterpreter* interp, int8_t* input,
+                 size_t input_bytes, int8_t* out_first)
+{
+    std::memcpy(interp->input(0)->data.int8, input, input_bytes);
+
+    /* 预热一次：第一次 Invoke 会带上 cache 冷启动的代价 */
+    if (interp->Invoke() != kTfLiteOk) {
+        return false;
+    }
+
+    scope_mark(1);
+    for (int i = 0; i < kIters; ++i) {
+        if (interp->Invoke() != kTfLiteOk) {
+            scope_mark(0);
+            return false;
+        }
+    }
+    scope_mark(0);
+
+    *out_first = interp->output(0)->data.int8[0];
+    return true;
+}
+
+}  // namespace
+```
+
+`scope_mark()` 在示波器上给出的脉宽是 `kIters` 次推理的总时间，除以 `kIters` 得到单次耗时。**为什么要除以次数而不是单次计时**：单次调用很短，GPIO 翻转和探头延迟会吃掉可观的比例；累加多次把这项误差摊薄。同样的方法可以用来单独量一个算子——把 `arm_convolve_s8` 的调用放进循环（第一段代码那样），外面包 `scope_mark`。
+
+### 四段：标量参考实现，用来对拍
+
+```c
+/* 逐元素参考卷积：故意写成最笨的四重循环，
+ * 但复用 arm_nn_requantize，把「舍入差异」从比较中排除，
+ * 这样一旦不一致，问题一定在索引、布局或 padding。 */
+static void ref_conv_s8(const int8_t *in_q, int H, int W, int C_IN,
+                        const int8_t *w_q, int C_OUT, int KH, int KW,
+                        const int32_t *bias, int32_t in_zp, int32_t out_zp,
+                        const int32_t *mult, const int32_t *shift,
+                        int32_t act_min, int32_t act_max,
+                        int stride, int pad, int8_t *out_q)
+{
+    const int OH = (H + 2 * pad - KH) / stride + 1;
+    const int OW = (W + 2 * pad - KW) / stride + 1;
+
+    for (int oy = 0; oy < OH; ++oy) {
+        for (int ox = 0; ox < OW; ++ox) {
+            for (int oc = 0; oc < C_OUT; ++oc) {
+                int32_t acc = bias ? bias[oc] : 0;
+
+                for (int ky = 0; ky < KH; ++ky) {
+                    for (int kx = 0; kx < KW; ++kx) {
+                        const int iy = oy * stride - pad + ky;
+                        const int ix = ox * stride - pad + kx;
+                        const int8_t *src = NULL;
+
+                        if (iy >= 0 && iy < H && ix >= 0 && ix < W) {
+                            src = in_q + ((iy * W + ix) * C_IN);
+                        }
+                        for (int ic = 0; ic < C_IN; ++ic) {
+                            /* padding 视为实数值 0，也就是量化值 0 + in_zp 的反面 */
+                            const int32_t v = src ? src[ic] : 0;
+                            const int32_t wv =
+                                w_q[((oc * KH + ky) * KW + kx) * C_IN + ic];
+                            acc += (v - in_zp) * wv;
+                        }
+                    }
+                }
+
+                int32_t r = arm_nn_requantize(acc, mult[oc], shift[oc]) + out_zp;
+                if (r < act_min) r = act_min;
+                if (r > act_max) r = act_max;
+                out_q[((oy * OW + ox) * C_OUT) + oc] = (int8_t)r;
+            }
+        }
+    }
+}
+```
+
+参考实现里 padding 位置用「量化值 0」而不是「跳过」，恰好对应 kernel 在 im2col 里填 `-input_offset`（即 `zero_point`）再统一加 `input_offset` 的做法——两者都等价于「实数值 0 参与卷积」。**如果参考实现把 padding 当成「跳过」，stride 和 pad 一组合，边界一圈就会差出来**，而这个差异正是要抓的 bug。
+
+## 验证
+
+验证分四层，从便宜到贵。前两层不需要板子。
+
+### 1. 逐元素对拍（不用板子）
+
+把参考实现和 CMSIS-NN 都编到主机上跑（CMSIS-NN 保留纯 C 路径，可以脱离板子编译），用第四段代码和 `arm_convolve_s8` 的输出逐字节比。判据是**全等**，不是「差不多」：两边都走 `arm_nn_requantize`，没有浮点参与，任何差异都说明索引/布局/padding 有 bug。
+
+不一致时按现象定位：
+
+| 现象 | 先查 |
+| --- | --- |
+| 只有第一行/第一列错 | padding 填充值，或 `oy*stride - pad` 的符号 |
+| 边界一圈错、中间对 | im2col 的越界判断（`k_x/k_y` 与 `input_x/input_y` 比较） |
+| 整层平移一个常数 | `input_offset` / `output_offset` 的符号 |
+| 每 4 个通道错 1 个 | 权重打包顺序（DSP 路径会重排 int8 → int16） |
+| 全错但形状对 | `filter_dims` 的 `c` 给成了 `C_OUT`，或 `[C_OUT, KH, KW, C_IN]` 顺序反了 |
+
+### 2. 与 TFLM 的 reference kernel 对拍
+
+[上一页](./01-tflite-micro) 在 PC 上导出了 golden 向量，这里直接复用它：同一份模型、同一份输入，一边跑 TFLM 的 `reference_ops`，一边跑 CMSIS-NN 后端，逐字节比。
+
+**目标：完全一致。** 不一致时先查编译宏，而不是先怀疑算法：
+
+- `CMSIS_NN_USE_SINGLE_ROUNDING` 两端是否一致；
+- 两端的 CMSIS-NN 版本是否同一份（接口在演进，见「常见坑」最后一行）；
+- 两端是否真的链接了同一份 `arm_nn_requantize`（有的工程会自己替换成单舍入版本）。
+
+### 3. 时间：先分算子，再整模型
+
+顺序不能反。整模型慢了，你不知道该动哪一层；先量出每层耗时，才知道优化有没有打中。
+
+测量口径必须写全，否则数字没有可比性：
+
+- 主频、内核型号、是否开 D-Cache/I-Cache；
+- 编译选项（`-O2` / `-O3` / `-Ofast`）与 `-mcpu`；
+- CMSIS-NN 与 TFLM 的版本（commit 或 release tag）；
+- 通道数、feature map 尺寸——这两项对耗时的影响比编译器选项大。
+
+**不要引用别人的倍数**：同一段 CMSIS-NN 代码在 Cortex-M4 和 M7 上不是一回事，换成 M55 又不同；离开主频、编译选项和 shape 谈倍数没有意义。
+
+### 4. 饱和与精度
+
+最后才是「准不准」：
+
+- 统计每一层落在 `act_min/act_max` 上的元素比例。比例异常高说明这一层的量化范围没校准好，不是内核问题。
+- 反量化后与 float 模型比 top-1，在固定验证集上比，不要用训练集。
+- 如果只有边界样本掉点，回到第 1 层的 padding 检查，而不是去调量化参数。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 返回 `ARM_CMSIS_NN_ARG_ERROR`，输出数组一个字没动 | `arm_convolve_s8` 开头就检查 `ctx->buf == NULL`，为空直接报错返回 | 用 `arm_convolve_s8_get_buffer_size` 算出大小，分配后挂到 `ctx.buf` |
+| 整层输出平移一个常数 | `output_offset` 照注释填成了 `-zero_point` | `input_offset = -z_in`，`output_offset = +z_out` |
+| 全连接结果每次不一样，或完全随机 | buffer 大小 > 0 却没调 `arm_vector_sum_s8`，内核读未初始化的权重行和 | 先 `arm_vector_sum_s8` 再 `arm_fully_connected_s8`；或让 buffer 大小为 0 |
+| 和 PC 上的结果差 1 个 LSB | 两端 `CMSIS_NN_USE_SINGLE_ROUNDING` 不一致 | 两端固定同一组宏，golden 向量进 CI |
+| 加了 CMSIS-NN 但速度没变 | 没编进 DSP/MVE 分支（宏没开），仍在跑纯 C | 查 `-mcpu`、`ARM_MATH_DSP`/`ARM_MATH_MVEI`、map 文件 |
+| 1x1 卷积没走快路 | 不满足 `1x1 + stride=1 + 无 padding + dilation=1` 的判据 | 用 `arm_convolve_wrapper_s8`，或改掉 padding 让判据成立 |
+| 平均池化结果错位或踩内存 | buffer 参数按 dims 结构给了，实际接口是 `(output_width, depth)` | 按 `arm_avgpool_s8_get_buffer_size(POOL_OUT, C)` 调用 |
+| 换台机器/换工具链后结果对不上 | TFLM 的 `kernels/cmsis_nn` 与 CMSIS-NN 版本错配（新接口是 `arm_fully_connected_wrapper_s8` + `cmsis_nn_quant_params`） | 固定两者的 commit，或用官方 `microlite` 一起构建 |
+
+## 下一步
+
+- [本栏导读](./)：先判断这个模型该不该上 MCU——算力、内存、功耗三笔账怎么估。
+- [TFLite Micro 上板](./01-tflite-micro)：模型怎么转 int8、arena 怎么划、golden 向量怎么导出。这页的「对拍」直接依赖那一页的产物。
+- [嵌入式算法：定点、环形缓冲与滑动窗口](../algorithms/12-embedded-algorithms)：`Q` 格式怎么选、定点乘法的舍入与误差怎么估。理解了那页，`multiplier/shift` 为什么是 Q31 就顺了。
+- [STM32 性能与优化](../../chips/stm32/performance)：如果卡在「M7 上反而更慢」，cache 配置、内存对齐、编译选项的排查在那页。
+
+## 参考资料
+
+1. [CMSIS-NN: Convolution Functions](https://arm-software.github.io/CMSIS-NN/latest/group__NNConv.html) — 支撑：`arm_convolve_s8` 与 `arm_convolve_wrapper_s8` 的签名、`input_offset` 区间 `[-127,128]` 与 `output_offset` 区间 `[-128,127]`、input/filter/output 的 `[N,H,W,C]` 约定、1x1 与 1xN 快路的存在。
+2. [CMSIS-NN: Fully-connected Layer Functions](https://arm-software.github.io/CMSIS-NN/latest/group__FC.html) — 支撑：`arm_fully_connected_s8` 用 per-tensor 量化参数、per-channel 走 `arm_fully_connected_per_channel_s8`、`filter_dims` 为 `[accum_depth, output_depth]`、bias 为 int32。
+3. [CMSIS-NN: Pooling Functions](https://arm-software.github.io/CMSIS-NN/latest/group__Pooling.html) — 支撑：`arm_avgpool_s8` / `arm_max_pool_s8` 的参数顺序、池化输入为 `[H,W,C_IN]` 且 N 不参与、输出通道数等于输入通道数。
+4. [CMSIS-NN: Softmax Functions](https://arm-software.github.io/CMSIS-NN/latest/group__Softmax.html) — 支撑：`arm_softmax_s8(input, num_rows, row_size, mult, shift, diff_min, output)` 的签名、`shift` 范围 `[0,31]`、`diff_min` 的含义、s8 softmax 标注为 bit-accurate。
+5. [CMSIS-NN: GetBufferSizeFC](https://arm-software.github.io/CMSIS-NN/latest/group__GetBufferSizeFC.html) — 支撑：「buffer 大小 > 0 时必须同时使用 `arm_vector_sum_s8`」这一条。
+6. [CMSIS-NN: `Include/arm_nn_types.h`](https://github.com/ARM-software/CMSIS-NN/blob/main/Include/arm_nn_types.h) — 支撑：`cmsis_nn_conv_params` / `cmsis_nn_fc_params` / `cmsis_nn_pool_params` / `cmsis_nn_per_channel_quant_params` 的字段与顺序，`input_offset` 的「零点相反数」定义。
+7. [CMSIS-NN: `Source/ConvolutionFunctions/arm_convolve_s8.c`](https://github.com/ARM-software/CMSIS-NN/blob/main/Source/ConvolutionFunctions/arm_convolve_s8.c) — 支撑：`ctx->buf` 非空检查、`requantize → +out_offset → clamp` 的执行顺序、im2col 的 padding 填充值、`ARM_MATH_DSP` 分支里的 `SMLAD` / `read_and_pad_reordered`、MVE 分支的 `arm_nn_mat_mult_nt_t_s8`、以及「通道数为 4 的倍数时最优」的注释。
+8. [CMSIS-NN: `Include/arm_nnsupportfunctions.h`](https://github.com/ARM-software/CMSIS-NN/blob/main/Include/arm_nnsupportfunctions.h) — 支撑：`arm_nn_requantize` 的语义（`(val*multiplier)/2^shift`）、`multiplier` 与 `shift` 的取值范围、`CMSIS_NN_USE_SINGLE_ROUNDING` 对舍入的影响、`arm_s8_to_s16_unordered_with_offset` 的乱序语义、1x1/1xN 判据谓词。
+9. [TFLM: `kernels/cmsis_nn/conv.cc`](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/kernels/cmsis_nn/conv.cc) — 支撑：TFLM 如何填 `input_offset = -zero_point` 与 `output_offset = +zero_point`、per-channel `multiplier/shift` 由 `Prepare` 阶段算好、以及调用的是 wrapper 而非 basic。
+10. [TFLM: `kernels/cmsis_nn/fully_connected.cc`](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/kernels/cmsis_nn/fully_connected.cc) — 支撑：全连接的 dims 填法、buffer 与 `arm_vector_sum_s8` 的配合、多维输出且 `accum_depth % 4 == 0` 时降级为 1x1 卷积快路、以及 `arm_fully_connected_wrapper_s8` + `cmsis_nn_quant_params` 的新接口形态。
+11. [TFLM: `kernels/cmsis_nn/pooling.cc`](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/kernels/cmsis_nn/pooling.cc) — 支撑：池化的 `filter_dims` 填法、`arm_avgpool_s8_get_buffer_size(output_width, depth)` 的参数顺序、max pool 不需要 scratch buffer。
+12. [CMSIS-Core (Cortex-M) Overview](https://arm-software.github.io/CMSIS_6/latest/Core/index.html) — 支撑：DSP/SIMD 指令对应 Armv7E-M（M4/M7）、Armv8-M Mainline（M33/M35P）、Armv8.1-M（M55/M85），以及 Helium/MVE 的定义与支持范围。

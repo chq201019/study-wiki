@@ -90,6 +90,17 @@ const sidebars: SidebarsConfig = {
         'software/security/02-flash-encryption-debug',
       ],
     },
+    {
+      type: 'category',
+      label: '边缘 AI（2 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'software/edge-ai/index'},
+      items: [
+        'software/edge-ai/index',
+        'software/edge-ai/01-tflite-micro',
+        'software/edge-ai/02-cmsis-nn',
+      ],
+    },
   ],
   hardwareSidebar: [
     'hardware/index',

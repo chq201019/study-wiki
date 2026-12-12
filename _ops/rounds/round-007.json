@@ -1,0 +1,85 @@
+{
+  "round": 7,
+  "started_at": "2026-12-12T21:32:00+08:00",
+  "goal": "第 7 轮：新开「边缘 AI」栏目 3 页（backlog 最后一项）；校验文件系统与定时器 2 页；扩充 AI 工作流页",
+  "tasks": [
+    {
+      "id": "V-fs",
+      "lane": "V",
+      "path": "docs/hardware/esp-basics/24-filesystem.mdx",
+      "title": "文件系统",
+      "strict": true,
+      "focus": "SPIFFS/FAT/LittleFS 的差异与限制、分区表与挂载、路径与 VFS、写入寿命与掉电、文件大小上限、格式化与只读挂载",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/spiffs.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/fatfs.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/littlefs.html"
+      ]
+    },
+    {
+      "id": "V-timer",
+      "lane": "V",
+      "path": "docs/software/systems/08-timer-eventloop.mdx",
+      "title": "定时器与事件循环",
+      "strict": true,
+      "focus": "时间源（CLOCK_MONOTONIC/REALTIME）、定时器轮与最小堆、epoll_wait 超时语义、时间轮精度与漂移、回调里阻塞、取消与重入、定时器泄漏",
+      "sources": [
+        "https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
+        "https://man7.org/linux/man-pages/man2/epoll_wait.2.html",
+        "https://man7.org/linux/man-pages/man2/timerfd_create.2.html"
+      ]
+    },
+    {
+      "id": "E1-workflow",
+      "lane": "E1",
+      "path": "docs/ai-coding/workflow.mdx",
+      "title": "agent 开发工作流",
+      "strict": true,
+      "focus": "从 102 行扩到 320 行左右：任务拆解、上下文组织、计划-执行-验证循环、工具权限、失败恢复、代码审查、把 agent 接进仓库的纪律",
+      "sources": [
+        "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "https://docs.github.com/en/actions",
+        "https://git-scm.com/docs/git-bisect"
+      ]
+    },
+    {
+      "id": "E2-ml-index",
+      "lane": "E2",
+      "path": "docs/software/edge-ai/index.mdx",
+      "title": "边缘 AI 与 MCU",
+      "strict": false,
+      "focus": "栏目首页 100～150 行：MCU 上跑模型的边界（算力/内存/功耗）、TFLite Micro 与 CMSIS-NN 的分工、量化与算子支持、选型与两页阅读顺序",
+      "sources": [
+        "https://ai.google.dev/edge/litert/microcontrollers/overview",
+        "https://github.com/tensorflow/tflite-micro",
+        "https://arm-software.github.io/CMSIS-NN/"
+      ]
+    },
+    {
+      "id": "E2-tflite",
+      "lane": "E2",
+      "path": "docs/software/edge-ai/01-tflite-micro.mdx",
+      "title": "TFLite Micro：把模型跑在 MCU 上",
+      "strict": true,
+      "focus": "模型转换与量化（int8）、TFLite Micro 解释器与 arena、算子注册、输入输出张量、ESP32-S3/STM32 上的集成、内存与延迟预算、验证",
+      "sources": [
+        "https://ai.google.dev/edge/litert/microcontrollers/overview",
+        "https://github.com/tensorflow/tflite-micro",
+        "https://ai.google.dev/edge/litert/microcontrollers/python"
+      ]
+    },
+    {
+      "id": "E2-cmsis",
+      "lane": "E2",
+      "path": "docs/software/edge-ai/02-cmsis-nn.mdx",
+      "title": "CMSIS-NN 与算子优化：让推理快一个量级",
+      "strict": true,
+      "focus": "CMSIS-NN 的定点算子、int8 量化参数、卷积/全连接/池化的替换、DSP 指令与内存布局、与 TFLite Micro 的对接、基准测量与验证",
+      "sources": [
+        "https://arm-software.github.io/CMSIS-NN/",
+        "https://github.com/ARM-software/CMSIS-NN",
+        "https://www.st.com/en/embedded-software/x-cube-ai.html"
+      ]
+    }
+  ]
+}

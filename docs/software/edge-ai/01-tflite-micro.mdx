@@ -1,0 +1,445 @@
+---
+id: 01-tflite-micro
+title: "TFLite Micro 上板：int8 转换、解释器与 arena"
+sidebar_position: 1
+description: "把一个 float32 模型改成能在 MCU 上跑的 int8 模型：量化公式与代表数据集、MicroInterpreter 与 tensor arena 布局、算子注册的链接期代价、ESP32-S3 与 STM32 的集成差异。"
+---
+
+# TFLite Micro 上板：int8 转换、解释器与 arena
+
+**这页解决什么问题**：模型在 PC 上 `predict()` 一切正常，转成 `.tflite` 烧进板子，`AllocateTensors()` 却返回 `kTfLiteError`；或者勉强跑起来，输出是一串几乎不变的常数；或者结果看着对，但一次 `Invoke()` 要几百毫秒，采样周期被直接拖垮。这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上——**转换、内存、算子**。
+
+这页按这三层拆开：先讲 int8 量化到底约定了什么（哪些数可以调、哪些是规范写死的），再讲 TFLM 运行时里模型、arena、resolver 各占什么，然后是 ESP32-S3 与 STM32 两条集成路径的差异，最后给一套能落地的验证与预算方法。
+
+这一栏的分工：[本栏导读](./) 讲边缘 AI 的整体取舍与选型；[CMSIS-NN 与 Cortex-M 加速](./02-cmsis-nn) 讲 Arm 侧算子库与量化内核的实现细节。本页只负责**从训练产物到板子上跑通、并且能证明它跑对了**这一段。
+
+## 问题场景：三种失败，三个层
+
+先看一张定位表。板子上的 TFLM 出错几乎没有"详细报错"，`MicroPrintf` 输出的往往只有一行，所以关键在于**知道该往哪一层看**：
+
+| 症状 | 大概率所在的层 | 先查什么 |
+| --- | --- | --- |
+| `AllocateTensors()` 返回 `kTfLiteError`，日志提到找不到算子 | 算子注册 | resolver 里是不是漏了某个 `Add*`；模板参数 `N` 是不是小于实际注册数 |
+| `AllocateTensors()` 失败，日志只提到内存 | tensor arena | arena 是否够大、是否 16 字节对齐；换 `RecordingMicroInterpreter` 看分配明细 |
+| 能 `Invoke()`，但输出恒定或接近某个常数 | 输入量化 | 是不是把 float 直接写进了 `int8` 缓冲；`scale`/`zero_point` 是否用对 |
+| 板上精度明显低于 PC 上的 int8 模型 | 校准数据 | 代表数据集是否覆盖了真实分布（暗光、噪声、极端姿态） |
+| 延迟比预期高一到两个数量级 | 算子实现 | 是不是在跑 reference kernel（没开 ESP-NN / CMSIS-NN） |
+| 同一模型换台设备结果对不上 | 工具链与宏 | CMSIS-NN 的舍入选项、编译器版本、内核版本是否固定 |
+
+这张表背后是一条重要的结构性事实：**TFLM 不做动态内存分配，也不做运行时类型检查**。模型、arena、resolver 三样东西在编译期就定死了大小，任何一样配错，运行时只会给你一个笼统的失败。所以"上板"这件事，本质是把这三样东西的账提前算对。
+
+## 原理
+
+### int8 量化：一个公式，两条硬约束
+
+TFLite 的 8 位量化用同一个仿射映射描述所有张量：
+
+```text
+real_value = (int8_value - zero_point) × scale
+```
+
+反解就是你在板子上必须手写的那两行：量化 `q = round(x / scale) + zero_point`，反量化 `x = (q - zero_point) × scale`。
+
+真正容易踩的是**规范里写死的取值范围**，它决定了你的代码能不能 clamp 到 `[-128, 127]` 就完事：
+
+| 张量角色 | 数据类型与范围 | 粒度 | 约束 |
+| --- | --- | --- | --- |
+| 权重（Conv2D / FullyConnected） | `int8`，`[-127, 127]` | per-axis（Conv 沿输出通道，dim=0） | `zero_point = 0`（对称量化） |
+| 权重（DepthwiseConv2D） | `int8`，`[-127, 127]` | per-axis（dim=3） | `zero_point = 0` |
+| 激活 / 输入 / 输出 | `int8`，`[-128, 127]` | per-tensor | `zero_point ∈ [-128, 127]`，非对称 |
+| 偏置 | `int32` | per-axis（逐通道） | `scale = input_scale × weight_scale`，`zero_point = 0` |
+| Softmax / Logistic 输出 | `int8`，`[-128, 127]` | per-tensor | 固定 `scale = 1/256`、`zero_point = -128` |
+| Tanh 输出 | `int8`，`[-128, 127]` | per-tensor | 固定 `scale = 1/128`、`zero_point = 0` |
+
+注意两件事。第一，**权重最小值是 -127 而不是 -128**：`-128` 留给"权重侧的对称范围"做对齐，所以自己写内核或做定点仿真时不能假设权重能取到 -128。第二，Softmax 的输出 scale 是规范固定的 `1/256`、`zero_point = -128`，这意味着输出张量的 `int8` 值 `-128` 对应概率 0、`127` 对应约 `255/256`——你在应用层比较两个类别的分数时，其实可以直接比 `int8` 大小，不必先反量化。这一条能省掉一次浮点乘加，在 100 Hz 的环里不算多，但它说明"先读规范再写代码"是有回报的。
+
+为什么权重必须对称（`zero_point = 0`）？因为卷积/全连接的核心是 `Σ q_a·q_b` 这一项不可避免的点积，而 `Σ q_a·z_b` 这一项每次推理都要重算。把`z_b` 强制为 0，这一项直接消失，这才是 int8 内核能跑得动的算术前提，而不是"对称看起来更整齐"。
+
+```mermaid
+flowchart TD
+    A["训练：float32 模型<br/>预处理与归一化固定下来"] --> B["转换：TFLiteConverter<br/>optimizations=Optimize.DEFAULT"]
+    B --> C{"每个算子都有<br/>int8 实现吗"}
+    C -->|"有"| D["全整型模型<br/>inference_input_type=int8"]
+    C -->|"没有"| E["混合：该算子退回 float<br/>或换算子、改结构"]
+    E --> B
+    D --> F["板子上：模型字节数组<br/>+ resolver + arena"]
+    F --> G["量化输入 → Invoke → 反量化输出"]
+    G --> H{"输出与 PC 侧<br/>golden 一致吗"}
+    H -->|"不一致"| I["回到转换或输入量化<br/>而不是去改内核"]
+    H -->|"一致"| J["进入延迟与内存预算"]
+```
+
+### 运行时只有三样东西：模型、arena、resolver
+
+TFLM 的设计目标是在没有 MMU、没有堆的裸机上跑推理，所以它把内存问题变成了一个显式的三件套：
+
+- **模型（flatbuffer）**：只读。`tflite::GetModel(ptr)` 不拷贝、不解析，只是把字节数组解释成结构体视图。这就是为什么模型可以直接放在 Flash/DROM 里，不占 RAM。
+- **tensor arena**：一整块由你提供的连续内存，所有中间激活、算子持久状态、`NodeAndRegistration` 都从这里分配。它分三段：Head（张量缓冲，由 `GreedyMemoryPlanner` 复用出最小长度）、Temporary（调用期的临时/scratch）、Tail（持久分配）。
+- **resolver**：把算子码映射到内核函数。它是纯代码，占 Flash，不占 arena。
+
+```mermaid
+flowchart TD
+    M["模型 flatbuffer<br/>只读，放 Flash/DROM，不占 RAM"] --> I["MicroInterpreter"]
+    R["resolver<br/>纯代码，占 Flash"] --> I
+    I --> H["arena · Head：张量缓冲<br/>规划器复用出最小长度"]
+    H --> T["arena · Temporary：调用期临时 / scratch"]
+    T --> TL["arena · Tail：持久<br/>节点、算子状态、量化参数"]
+    TL --> O["input(0) / output(0)<br/>读写都落在这块 arena 里"]
+```
+
+这个布局解释了一个常见困惑：**arena 大小不等于"权重 + 激活"之和**。权重在 flatbuffer 里，不进 arena；arena 里放的是激活和运行时状态，而激活可以被规划器复用——上一层算完的缓冲可以给下一层用。所以"模型 300 KB，那我给 300 KB arena 总够了吧"这个推理是错的，方向也反了：它可能远小于 300 KB，也可能因为某一层的中间张量特别大而超出预期。
+
+### 算子注册是链接期的决定，不是运行期的
+
+`tflite::MicroMutableOpResolver<N>` 的 `N` 是**数组长度**：内部就是 `TFLMRegistration registrations_[N]`。`AddConv2D()` 这类函数往里塞一项，塞满后再塞会打印 `resolver size is too small` 并返回 `kTfLiteError`；同一个算子重复注册也会失败。
+
+这带来两个必须记住的结论：
+
+1. `N` 比实际注册数大**只是浪费 RAM**：内部有 `registrations_`、`builtin_codes_`、`builtin_parsers_` 三个长度为 `N` 的定长数组，`N` 越大静态占用越大，但不会报错；`N` 小了则 `Add*` 直接失败。
+2. 注册的算子集合必须**覆盖模型里出现的每一个算子**，多一个无所谓（只是多链接了内核代码），少一个就 `AllocateTensors()` 失败。
+
+官方示例把这条权衡写得很直白：`AllOpsResolver` 最省事，但会链接进模型根本用不到的算子，白占代码空间；`person_detection` 的例子只用 5 个算子（`AddAveragePool2D`、`AddConv2D`、`AddDepthwiseConv2D`、`AddReshape`、`AddSoftmax`），正好对应它的模型。**"能跑"和"跑得省"之间的差距，往往就是这几行 `Add*`。**
+
+### 延迟由内核实现决定，不由模型结构决定
+
+同一个模型、同一块板子，换一套内核实现，`Invoke()` 的时间可以差一个数量级以上。Espressif 官方 README 给出的 Person Detection 数据是最直观的例子：
+
+| 目标 | 无 ESP-NN（reference kernel） | 有 ESP-NN | CPU 频率 |
+| --- | --- | --- | --- |
+| ESP32-S3 | 2300 ms | 54 ms | 240 MHz |
+| ESP32 | 4084 ms | 380 ms | 240 MHz |
+| ESP32-C3 | 3355 ms | 426 ms | 160 MHz |
+
+（这是官方 README 里的数字，不是本页的实测；上表是 `invoke()` 的耗时。）
+
+40 倍的差距说明：**int8 量化只是拿到了入场券，真正的加速来自"针对指令集写的内核"**。Cortex-M 侧对应的是 CMSIS-NN——它按处理器能力分三档实现同一批算子：纯 C（M0/M3）、DSP 扩展的 SIMD（M4/M33）、Helium/MVE（M55/M85）。ESP32-S3 侧对应的是 ESP-NN，按 Xtensa 的向量指令写。
+
+这也解释了为什么 CMSIS-NN 的 README 要专门强调"与 TFLite reference kernel 位精确（bit-exact）"：一旦你换了内核实现，就必须能证明换前换后输出一致，否则性能数据毫无意义。
+
+## 怎么做
+
+### 第一步：把预处理固定成"可量化"的形式
+
+量化误差的大头往往不在模型里，而在输入。转换器要校准输入张量的 `(min, max)`，而它只能看到你喂给 `representative_dataset` 的那些样本。
+
+- 归一化方式写成显式常量（比如 `x / 255.0 - 0.5`），不要依赖 `ImageDataGenerator` 的隐式 rescale。
+- 代表数据集用**真实数据**：从产线/现场采的视频帧、麦克风录音，而不是 `np.random.rand`。官方文档给的量级是 100～500 个样本就够校准，但前提是它们覆盖了真实分布。
+- 训练时如果做了数据增强，校准集里也要有增强后的样本；否则暗光帧在板子上会整片饱和到 `-128`。
+
+### 第二步：转成"全整型"模型
+
+只做动态范围量化（只量化权重）对 MCU 没用——激活仍是 float，reference kernel 照样跑浮点。要的是全整型，并且输入输出也必须是 `int8`，否则 ESP-NN / CMSIS-NN 的优化内核直接不生效：
+
+```python
+import tensorflow as tf
+
+def representative_dataset():
+    # 用真实样本，形状必须与部署时一致
+    for images, _ in calib_ds.take(200):
+        yield [tf.cast(images, tf.float32)]
+
+converter = tf.lite.TFLiteConverter.from_saved_model("saved_model/")
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.representative_dataset = representative_dataset
+# 关键三行：只允许 int8 内置算子，且输入输出也是 int8
+converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+converter.inference_input_type = tf.int8
+converter.inference_output_type = tf.int8
+
+tflite_model = converter.convert()
+open("model_int8.tflite", "wb").write(tflite_model)
+print("size:", len(tflite_model))
+```
+
+如果转换器报"某算子没有 int8 实现"，先别急着加 `TFLITE_BUILTINS` 回退——那会让这个算子留在 float：板上要么多链接一份 float 内核（多占 Flash、多花时间），要么因为 TFLM 里压根没有该算子而 `AllocateTensors()` 失败。正确做法是换掉那个算子（比如把动态形状的部分改成 `Reshape` + `FullyConnected`），或者接受混合量化但明确知道代价。
+
+### 第三步：把模型变成 C 数组
+
+```bash
+xxd -i model_int8.tflite > model_int8.h   # 生成 unsigned char 数组 + 长度变量
+ls -l model_int8.tflite                   # 与数组长度核对，必须一致
+```
+
+生成的数组形如：
+
+```c
+unsigned char model_int8_tflite[] = { 0x1c, 0x00, 0x00, 0x00, /* ... */ };
+unsigned int model_int8_tflite_len = 123456;
+```
+
+把数组声明成 `alignas(8)`（C 里是 `_Alignas(8)`）或者放在 `static const` 里让链接器按自然边界放置：TFLM 直接从 flatbuffer 里读 32 位整数，对齐访问在所有目标上都成立，未对齐至少变慢、某些内核上会触发异常。这是防御性做法，不是文档强制要求——但代价只有几个字节。
+
+### 第四步：先估 arena，再让板子告诉你真值
+
+没有任何公式能算出准确的 arena 大小，因为激活复用取决于图结构。可行的流程是"给大 → 量 → 收"：
+
+1. 先按"最大中间张量的 2～3 倍"给一个明显偏大的值，保证能跑起来。
+2. `AllocateTensors()` 成功后立刻打印 `arena_used_bytes()`，这是规划器真实用掉的字节数。
+3. 按 `arena_used_bytes() + 余量` 收紧。注意 `arena_used_bytes()` 只有在 `AllocateTensors()` 之后才有意义，且 arena 起始地址需要 16 字节对齐才能用满——不对齐时官方注释给的估算是 `arena_used_bytes() + 16`。
+4. 想知道钱花在哪，把 `MicroInterpreter` 换成 `RecordingMicroInterpreter`，调 `GetMicroAllocator().PrintAllocations()`，它会按 Head/Tail 和分配类别列出明细。
+
+参考量级：官方 `hello_world`（一个全连接层拟合正弦）用 2000 字节就够；ESP32 的 `person_detection` 用 `100 KB + 60 KB scratch`（开启优化内核时）。你自己的模型落在这两者之间的哪个位置，只能量出来。
+
+### 第五步：选集成路径——ESP32-S3 还是 STM32
+
+两条路的差别不在 API（都是同一套 `MicroInterpreter`），而在"内核从哪来"和"arena 放哪"：
+
+| 维度 | ESP32-S3 | STM32（Cortex-M4/M7） |
+| --- | --- | --- |
+| 运行时来源 | `esp-tflite-micro` 组件（`idf.py add-dependency`） | 自行用 TFLM Makefile 编 `microlite` 静态库，或直接把源码加进工程 |
+| 优化内核 | ESP-NN，menuconfig 里开关 | CMSIS-NN，构建时 `OPTIMIZED_KERNEL_DIR=cmsis_nn` |
+| arena 放哪 | 内部 SRAM 优先；太大时可放 PSRAM（官方示例优先 PSRAM） | 内部 SRAM（TCM/SRAM1 等），按链接脚本划 |
+| 特殊注意 | arena 在 PSRAM 时延迟受外部总线影响 | 编译选项必须匹配内核（M4 的 DSP 扩展、M7 的 `__restrict`） |
+
+ESP32 侧的最小步骤：
+
+```bash
+idf.py add-dependency "esp-tflite-micro"
+idf.py set-target esp32s3
+idf.py menuconfig     # ESP TFLite-Micro → 打开 ESP-NN 优化内核
+idf.py -p /dev/ttyUSB0 flash monitor
+```
+
+arena 太大放不进内部 RAM 时，官方示例的做法是先要 PSRAM、失败再退回内部 RAM：
+
+```cpp
+#include <esp_heap_caps.h>
+
+uint8_t* arena = (uint8_t*)heap_caps_malloc_prefer(
+    kArenaSize, 2, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT, MALLOC_CAP_8BIT);
+```
+
+外部 PSRAM 的访问延迟高于内部 SRAM，而 arena 是每次 `Invoke()` 里被反复读写的那块内存，所以"能放内部就放内部"是默认策略；放 PSRAM 是用延迟换容量的取舍，差多少取决于 cache 命中率，只能在自己的模型上量。
+
+STM32 侧用官方 Makefile 编静态库，再链进你的工程（以 Cortex-M7 为例）：
+
+```bash
+make -f tensorflow/lite/micro/tools/make/Makefile \
+  TARGET=cortex_m_generic TARGET_ARCH=cortex-m7 \
+  OPTIMIZED_KERNEL_DIR=cmsis_nn microlite
+```
+
+Cortex-M4 带 FPU 时用 `TARGET_ARCH=cortex-m4+fp`。CMSIS-NN 的 README 还提到：M7 上建议定义 `OPTIONAL_RESTRICT_KEYWORD=__restrict`；不要用 `-fno-builtin` 或 `-ffreestanding`，它们会让 `memcpy`/`memset` 失去优化实现，而这两个函数在卷积里被大量调用。
+
+## 代码
+
+先看板子侧的推理骨架：模型数组、resolver、arena、量化输入、反量化输出，每一步都把"可能失败"显式检查一遍。
+
+```cpp
+#include <cmath>
+#include <cstdint>
+
+#include "tensorflow/lite/micro/micro_interpreter.h"
+#include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
+#include "tensorflow/lite/schema/schema_generated.h"
+
+#include "model_int8.h"  // xxd -i 生成：model_int8_tflite[] 与 model_int8_tflite_len
+
+namespace {
+
+// 先给大，量出 arena_used_bytes() 后再收
+constexpr size_t kArenaSize = 128 * 1024;
+alignas(16) uint8_t g_arena[kArenaSize];
+
+const tflite::Model* g_model = nullptr;
+tflite::MicroInterpreter* g_interp = nullptr;
+TfLiteTensor* g_in = nullptr;
+TfLiteTensor* g_out = nullptr;
+
+bool model_init() {
+  g_model = tflite::GetModel(model_int8_tflite);
+  if (g_model->version() != TFLITE_SCHEMA_VERSION) {
+    MicroPrintf("schema v%d != %d", g_model->version(), TFLITE_SCHEMA_VERSION);
+    return false;
+  }
+
+  // N 必须 >= 下面实际注册的算子数；大了只浪费 RAM，小了 Add* 直接失败
+  static tflite::MicroMutableOpResolver<6> resolver;
+  resolver.AddConv2D();
+  resolver.AddDepthwiseConv2D();
+  resolver.AddFullyConnected();
+  resolver.AddAveragePool2D();
+  resolver.AddReshape();
+  resolver.AddSoftmax();
+
+  static tflite::MicroInterpreter interp(g_model, resolver, g_arena, sizeof(g_arena));
+  g_interp = &interp;
+
+  if (g_interp->AllocateTensors() != kTfLiteOk) {
+    MicroPrintf("AllocateTensors failed: arena too small, or op not registered");
+    return false;
+  }
+
+  g_in = g_interp->input(0);
+  g_out = g_interp->output(0);
+  if (g_in->type != kTfLiteInt8 || g_out->type != kTfLiteInt8) {
+    MicroPrintf("expect int8 in/out, got %d/%d", (int)g_in->type, (int)g_out->type);
+    return false;
+  }
+
+  MicroPrintf("arena %u / %u bytes, in dims %d",
+              (unsigned)g_interp->arena_used_bytes(), (unsigned)sizeof(g_arena),
+              (int)g_in->dims->size);
+  return true;
+}
+
+int8_t quantize(float x, const TfLiteTensor* t) {
+  // 四舍五入而非截断：截断会引入固定方向的偏置
+  int32_t q = (int32_t)lrintf(x / t->params.scale) + t->params.zero_point;
+  if (q < -128) q = -128;
+  if (q > 127) q = 127;
+  return (int8_t)q;
+}
+
+float dequantize(int8_t q, const TfLiteTensor* t) {
+  return (q - t->params.zero_point) * t->params.scale;
+}
+
+bool run_frame(const float* gray, size_t pixels, float* score) {
+  size_t hw = (size_t)g_in->dims->data[1] * (size_t)g_in->dims->data[2];
+  if (pixels != hw) return false;  // 布局/尺寸不符，先在这里挡住
+
+  int8_t* dst = g_in->data.int8;
+  for (size_t i = 0; i < pixels; ++i) dst[i] = quantize(gray[i], g_in);
+
+  if (g_interp->Invoke() != kTfLiteOk) return false;
+
+  *score = dequantize(g_out->data.int8[0], g_out);
+  return true;
+}
+
+}  // namespace
+```
+
+三个细节值得单独说：
+
+- `alignas(16)` 加在 arena 上，是因为官方注释明确要求 16 字节对齐才能用满；不对齐时"最优大小"要按 `arena_used_bytes() + 16` 算。
+- `quantize()` 里用 `lrintf` 而不是直接赋值。官方 `hello_world` 示例写的是 `x / scale + zero_point` 直接赋给 `int8_t`，那是截断；截断对 `x` 恒为正的输入会系统性偏小半个量化步长，属于"精度看起来莫名掉了几个点"的常见来源。
+- `run_frame()` 一开始就校验尺寸。张量形状写错（训练用 96×96，部署给 128×128）时 TFLM 不会拦你，它只会按自己的形状读越界或读错位置，现象是"精度崩了"而不是"崩了"。
+
+第二段是配套的板载自检：把 PC 侧导出的 golden 向量编进固件，开机跑一遍，不通过就不进主循环。
+
+```cpp
+#include <cstring>
+
+// golden_vectors.h 由 PC 侧脚本生成：input 指向长度 = g_in->bytes 的 int8 数组
+struct GoldenVector {
+  const int8_t* input;
+  int8_t expected;
+};
+
+bool self_test(const GoldenVector* vecs, size_t n) {
+  for (size_t i = 0; i < n; ++i) {
+    std::memcpy(g_in->data.int8, vecs[i].input, g_in->bytes);
+    if (g_interp->Invoke() != kTfLiteOk) return false;
+    int8_t got = g_out->data.int8[0];
+    if (got != vecs[i].expected) {
+      MicroPrintf("golden %u mismatch: got %d want %d",
+                  (unsigned)i, (int)got, (int)vecs[i].expected);
+      return false;
+    }
+  }
+  return true;
+}
+```
+
+这段自检的价值在于**把"是不是内核/工具链变了"变成一个开机就能回答的问题**。它跑的是纯推理路径，不含摄像头、不含前处理，所以失败时排查范围立刻收窄到模型、arena、内核三样。
+
+## 验证
+
+验证的目标不是"看起来能跑"，而是四件事：**数值对得上、内存算得清、延迟量得准、边界不饱和**。
+
+### 1. 先在 PC 上把 int8 模型的数值钉死
+
+用 TFLite 的 Python 解释器跑同一份模型，导出输入输出量化参数和一组 golden 向量：
+
+```python
+import numpy as np
+import tensorflow as tf
+
+interp = tf.lite.Interpreter(model_path="model_int8.tflite")
+interp.allocate_tensors()
+inp = interp.get_input_details()[0]
+out = interp.get_output_details()[0]
+print("in ", inp["dtype"], inp["shape"], inp["quantization"])   # (scale, zero_point)
+print("out", out["dtype"], out["shape"], out["quantization"])
+
+for seed in range(5):
+    x = np.random.default_rng(seed).integers(-128, 128, inp["shape"], dtype=np.int8)
+    interp.set_tensor(inp["index"], x)
+    interp.invoke()
+    y = interp.get_tensor(out["index"])
+    print(x.ravel()[:8].tolist(), "->", y.ravel().tolist())
+```
+
+这五组 `(输入, 输出)` 直接烧进固件的单元测试里，板上跑 `Invoke()` 后逐字节比对。**用固定的 int8 输入而不是图片**，是为了把"前处理差异"和"内核差异"分开：CMSIS-NN 官方声明自己与 TFLite reference kernel 位精确，所以 Arm 侧这一比对可以做得很严；ESP-NN 没有同样的公开承诺，更要靠自己的 golden 向量确认。若两边差了一个 `LSB`，先怀疑内核实现差异；差很多，则是量化参数或输入填充错了。
+
+### 2. 精度对比要在同一批真实数据上做
+
+| 对比项 | 怎么比 | 判读 |
+| --- | --- | --- |
+| float32 模型 vs int8 模型 | 同一验证集，比 top-1 一致率与各类别召回 | 掉 1～2 个百分点通常可接受；掉到两位数说明校准集不具代表性（这是经验判断，你的模型可能更敏感） |
+| PC 上的 int8 vs 板上的 int8 | 同一条样本，比反量化后的分数 | 差超过一个量化步长（`scale`）说明链路有 bug |
+| 板上的分数 vs 应用阈值 | 打印分数分布，不只看单帧 | 分数集中在阈值附近说明量化把区分度压掉了 |
+
+第三行最容易被忽略：分类模型的 top-1 没变，但分数被压缩到 0.5 附近，你的阈值逻辑就失效了。这属于"精度没掉但可用性掉了"。
+
+### 3. 内存：三个数都要看
+
+- `arena_used_bytes()`：规划器真实用量，与 `sizeof(arena)` 的差就是余量。余量留 10%～20% 用于吸收编译器/内核版本变化。
+- 剩余堆：ESP32 上用 `esp_get_free_heap_size()` 与 `heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL)`。**看最大连续块，不看总量**——碎片化时总量还很富裕，但分配不出 arena。
+- 任务栈高水位：`Invoke()` 的调用栈深度取决于算子实现（优化内核往往比 reference 用更多 scratch），把推理放进独立任务时给它单独的栈，并测高水位。
+
+### 4. 延迟：量 `Invoke()`，不要量"整个程序"
+
+- ESP32 上用 `esp_timer_get_time()` 包住 `Invoke()`，与官方示例一致。
+- Cortex-M 上用 DWT 的周期计数器，或者更省事的办法：在推理前后翻转一个 GPIO，用逻辑分析仪看脉宽。GPIO 翻转的绝对精度不受调试器影响，适合作为交叉验证。
+- 至少跑 100 次取中位数，同时记最小值和最大值。**第一次调用通常偏慢**（cache 冷、分支预测未训练），要么预热后丢弃前几次，要么把冷启动单独报。
+- 报数据时带上：CPU 频率、是否开优化内核、arena 在内部 RAM 还是 PSRAM。缺一项，别人就无法复现。
+
+### 5. 饱和检查：最便宜也最有效的一条
+
+把一帧"最亮"和"最暗"的真实图像喂进去，在 `quantize()` 里统计被 clamp 的像素比例。如果某个场景的比例明显高于其他场景，说明输入范围没覆盖住——这不是模型问题，是校准集或归一化的问题，但它表现为"某些场景精度突然崩"。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `AllocateTensors()` 失败，日志提示找不到算子 | resolver 漏注册，或 `N` 小于注册数 | 按失败信息补 `Add*`；`N` 取实际注册数（多留会浪费 RAM） |
+| `AllocateTensors()` 失败，只提示内存不足 | arena 偏小，或起始地址没 16 字节对齐 | 先放大到能跑，再用 `arena_used_bytes()` 收紧；确认对齐 |
+| `Invoke()` 成功但输出恒定 | 把 float 直接写进了 `int8` 缓冲，或漏了 `zero_point` | 用 `params.scale` / `params.zero_point` 做仿射变换并 clamp |
+| 板上精度远低于 PC 上的 int8 模型 | 代表数据集与真实分布不符（未覆盖暗光/噪声） | 用现场数据重新校准并重转，样本 100～500 即可但要有代表性 |
+| 模型转出来仍然带 float 算子 | `supported_ops` 回退到了 `TFLITE_BUILTINS` | 换掉不支持的算子；或明确接受混合量化并核对 TFLM 是否链接了对应内核 |
+| 延迟比预期高一个数量级以上 | 在跑 reference kernel | ESP32 开 ESP-NN、STM32 加 `OPTIMIZED_KERNEL_DIR=cmsis_nn`，并确认编译宏生效 |
+| 开了优化内核后 RAM 不够了 | 优化内核的 scratch 更大（官方 person_detection 单列 60 KB） | 用 `OPTIMIZE_KERNELS_FOR=KERNELS_OPTIMIZED_FOR_SIZE` 换空间，代价是延迟 |
+| 换编译器/内核版本后结果对不上 | CMSIS-NN 的单/双舍入选项、内核版本差异 | 固定工具链与宏（如 `CMSIS_NN_USE_SINGLE_ROUNDING`），golden 向量进 CI |
+| 用了 uint8 模型，优化内核结果异常 | ESP-NN/CMSIS-NN 面向 int8 模型 | 转 int8 in/out；uint8 输入用异或 `0x80` 转有符号 |
+| arena 放 PSRAM 后延迟抖动大 | 外部 RAM 访问延迟 + cache miss | 优先内部 RAM；确需 PSRAM 时减小模型或分块，并单独量抖动 |
+| 跑一段时间后看门狗复位 | `Invoke()` 栈深大 + 任务栈不足，或长时间不让出 CPU | 加大任务栈、把推理放低优先级任务，长推理前后喂狗 |
+| 形状/通道顺序写错，结果全错 | 训练 NHWC、部署按 NCHW 填，或宽高颠倒 | 上板前打印 `input->dims` 与训练侧逐维核对 |
+
+:::warning[能跑通不等于验证过]
+`AllocateTensors()` 返回 `kTfLiteOk`、`Invoke()` 不报错，只证明内存够、算子齐。它不证明数值正确，也不证明延迟达标。本页所有"应当一致"的说法，都建立在 golden 向量逐字节比对这一步真的做过的基础上。
+:::
+
+## 下一步
+
+- [本栏导读](./)：先想清楚"这个模型该不该上 MCU"——模型体积、算力、功耗三笔账怎么估。
+- [CMSIS-NN 与 Cortex-M 加速](./02-cmsis-nn)：Arm 侧算子库怎么接、哪些算子有优化实现、Helium/DSP 两条路径的差别。
+- [嵌入式 C++ 实战](../cpp/embedded-cpp-01)：TFLM 是 C++ 库，异常/RTTI 能不能关、堆能不能用，边界在这一页。
+- [内存错误四大类与检测](../c/memory-03)：arena 越界和栈溢出的现象与这页的"输出恒定"很像，排查手法可以复用。
+- [中断服务程序（ISR）的约束](../c/embedded-02)：把推理放进中断上下文之前，先看 ISR 里什么不能做。
+
+## 参考资料
+
+- [TFLite 8-bit quantization specification](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/g3doc/performance/quantization_spec.md) — 支撑「`real = (int8 - zero_point) × scale`」「权重 `[-127,127]`、per-axis、`zero_point=0`」「激活 `[-128,127]`、per-tensor、非对称」「Conv2D 权重 dim=0、DepthwiseConv2D dim=3、FullyConnected dim=0」「偏置 int32 且 scale = input_scale × weight_scale」「Softmax/Logistic 固定 `scale=1/256, zero_point=-128`、Tanh 固定 `1/128, 0`」「权重对称化可消掉 `Σ q_a·z_b` 项」。
+- [Post-training quantization（TFLite 官方指南）](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/g3doc/performance/post_training_quantization.md) — 支撑「全整型量化 4 倍体积、3 倍以上加速」「代表数据集约 100～500 样本」「`converter.optimizations`、`representative_dataset`、`TFLITE_BUILTINS_INT8`、`inference_input_type`/`inference_output_type` 的写法」「仅动态范围量化时输入输出仍为 float，不适用于纯整型设备」。
+- [TFLM: Memory Management](https://github.com/tensorflow/tflite-micro/blob/main/docs/memory_management.md) — 支撑「arena 是单块 `char`/`int8_t` 缓冲」「Head/Temporary/Tail 三段与 `GreedyMemoryPlanner` 的复用」「`RecordingMicroInterpreter` 与 `PrintAllocations()` 的用法与输出字段」。
+- [TFLM: `micro_interpreter.h`](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/micro_interpreter.h) — 支撑「`MicroInterpreter(model, resolver, arena, size)` 构造签名」「`AllocateTensors()` / `Invoke()` / `input(i)` / `output(i)`」「`arena_used_bytes()` 只在 `AllocateTensors()` 之后有效」「arena 需 16 字节对齐，不对齐时按 `arena_used_bytes()+16` 估算」。
+- [TFLM: `micro_mutable_op_resolver.h`](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/micro_mutable_op_resolver.h) — 支撑「`MicroMutableOpResolver<N>` 的 `N` 是注册数组长度」「注册满或重复注册返回 `kTfLiteError` 并打印 `resolver size is too small`」「`AddConv2D`/`AddDepthwiseConv2D`/`AddFullyConnected`/`AddAveragePool2D`/`AddReshape`/`AddSoftmax` 等函数名」。
+- [esp-tflite-micro: README](https://github.com/espressif/esp-tflite-micro) — 支撑「`idf.py add-dependency "esp-tflite-micro"`」「menuconfig 中 `ESP TFLite-Micro` 下开关 ESP-NN，`CONFIG_ESP_TFLITE_MICRO_USE_ESP_NN`」「Person Detection 的 `invoke()` 对比：ESP32-S3 2300 ms → 54 ms @240 MHz、ESP32 4084 → 380、C3 3355 → 426」。
+- [esp-tflite-micro: `person_detection` 示例](https://github.com/espressif/esp-tflite-micro/blob/master/examples/person_detection/main/main_functions.cc) — 支撑「arena `100*1024 + 60*1024` scratch（开优化内核时）」「`heap_caps_malloc_prefer` 优先 PSRAM 再退回内部 RAM 的写法」「`resolver<5>` 对应五个 `Add*`」「uint8 像素用 `^ 0x80` 转 int8」「用 `esp_timer_get_time()` 量 `Invoke()`」。
+- [esp-tflite-micro: `hello_world` 示例](https://github.com/espressif/esp-tflite-micro/blob/416f16bda361aa2f50b795f1b88523d41d5f51c1/examples/hello_world/main/main_functions.cc) — 支撑「`kTensorArenaSize = 2000`」「`resolver<1>` 只注册 `AddFullyConnected`」「输入量化的原始写法 `x / scale + zero_point`（截断）与输出反量化 `(q - zp) * scale`」。
+- [ARM CMSIS-NN: README](https://github.com/ARM-software/CMSIS-NN) — 支撑「遵循 TFLite int8/int16 量化规范，与 reference kernel 位精确」「纯 C / DSP 扩展 / MVE 三档实现分别对应 M0-M3、M4-M33、M55-M85」「Conv2D、DepthwiseConv2D、FullyConnected、Softmax 等算子的支持矩阵」「默认 `-Ofast`、避免 `-fno-builtin` 与 `-ffreestanding`、M7 建议 `OPTIONAL_RESTRICT_KEYWORD=__restrict`、`CMSIS_NN_USE_SINGLE_ROUNDING` 会影响输出」。
+- [TFLM: Cortex-M generic README](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/cortex_m_generic/README.md) — 支撑「`TARGET=cortex_m_generic` + `TARGET_ARCH=cortex-m7`（或 `cortex-m4+fp`）+ `OPTIMIZED_KERNEL_DIR=cmsis_nn` 生成 `microlite` 静态库」的官方命令。
+- [ESP-IDF: Memory Types (ESP32-S3)](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/memory-types.html) — 支撑「DRAM/IRAM/IROM/DROM 的划分与用途」「内部 SRAM 未作 IRAM 的部分作为 DRAM 供静态数据与堆使用」「把热点代码放 IRAM 可减少 cache miss 带来的延迟」——用来界定"arena 该放哪、模型该放哪"。

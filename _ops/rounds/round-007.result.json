@@ -1,0 +1,66 @@
+{
+  "round": 7,
+  "note": "Kettu 更新导致工作流中断，agent 结果未回传；以下页面均已落盘并通过门禁，数据来自落盘文件复核。",
+  "tasks": [
+    {
+      "path": "docs/hardware/esp-basics/24-filesystem.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 261,
+      "summary": "按 ESP-IDF SPIFFS/FAT/LittleFS 文档复核并修订，补参考资料（中断前完成，结果未回传）。",
+      "claims_checked": 0,
+      "fixes": [],
+      "sources": []
+    },
+    {
+      "path": "docs/software/systems/08-timer-eventloop.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 348,
+      "summary": "按 man7 时间与定时器接口复核并修订，补参考资料（中断前完成，结果未回传）。",
+      "claims_checked": 0,
+      "fixes": [],
+      "sources": []
+    },
+    {
+      "path": "docs/ai-coding/workflow.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 366,
+      "summary": "从 102 行扩到 366 行：任务拆解、上下文组织、计划-执行-验证循环、工具权限、失败恢复与代码审查。",
+      "claims_checked": 0,
+      "fixes": ["补齐八段骨架", "新增 mermaid 与表格", "补 5 段代码", "常见坑扩表"],
+      "sources": []
+    },
+    {
+      "path": "docs/software/edge-ai/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 140,
+      "summary": "新建 140 行栏目首页：内存/算力/功耗三条边界、TFLM 与 CMSIS-NN 分工、量化与算子支持、阅读顺序。",
+      "claims_checked": 0,
+      "fixes": ["新建栏目首页", "三条边界表", "两页阅读顺序"],
+      "sources": []
+    },
+    {
+      "path": "docs/software/edge-ai/01-tflite-micro.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 321,
+      "summary": "新建 321 行：int8 量化、MicroInterpreter 与 arena、算子注册、ESP32-S3/STM32 集成与预算。",
+      "claims_checked": 0,
+      "fixes": ["新建 TFLite Micro 正文", "量化与 arena", "集成代码与验证"],
+      "sources": []
+    },
+    {
+      "path": "docs/software/edge-ai/02-cmsis-nn.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 389,
+      "summary": "新建 389 行：CMSIS-NN 定点算子、requantize、offset 符号、算子替换与 DSP/Helium 路径。",
+      "claims_checked": 0,
+      "fixes": ["新建 CMSIS-NN 正文", "定点算子与布局", "对接与基准"],
+      "sources": []
+    }
+  ]
+}

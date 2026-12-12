@@ -2,7 +2,7 @@
 id: 24-filesystem
 title: 24 文件系统
 sidebar_position: 24
-description: SPIFFS 与 LittleFS 的选择、分区表怎么加数据分区、怎么读写文件，以及文件系统为什么不适合频繁写。
+description: SPIFFS、FAT 与 LittleFS 怎么选、分区表怎么加数据分区、怎么读写文件、格式化与只读挂载，以及文件系统为什么不适合频繁写。
 ---
 
 # 24 文件系统
@@ -17,7 +17,13 @@ description: SPIFFS 与 LittleFS 的选择、分区表怎么加数据分区、�
 | 存网页文件（HTML/CSS/JS） | ❌ | ✅ |
 | 存字库、图片 | ❌ | ✅ |
 | 存日志 | ❌ | ✅ |
-| 存超过 4 KB 的数据 | ❌ | ✅ |
+| 存几十 KB 以上的大块数据 | ⚠️ 能存，但不划算 | ✅ |
+
+:::note[判据不是"超过 4 KB 就不能存"]
+NVS 的 blob 支持任意长度，真正的问题是**每次更新都要同时放下新旧两份**（写入放大），官方也明确说它不适合日志这类"频繁、大块"的写入，并建议 NVS 分区控制在 **128 KB 左右**。
+
+所以判断标准是"**大块 + 频繁 = 换文件系统**"，不是某个字节数。
+:::
 
 :::tip[典型用途：把网页放进 Flash]
 做 Web 服务器时（[第 19 课](./19-webserver)），网页写在 C 字符串里很难维护。
@@ -33,21 +39,37 @@ description: SPIFFS 与 LittleFS 的选择、分区表怎么加数据分区、�
 **改网页不用重新编译固件**（只要重新烧文件系统）。
 :::
 
-## SPIFFS vs LittleFS
+## SPIFFS / FAT / LittleFS
 
-| | SPIFFS | **LittleFS** |
-| --- | --- | --- |
-| 断电安全 | 较弱 | **强** |
-| 磨损均衡 | 有 | **更好** |
-| 目录支持 | ❌ 扁平 | ✅ 支持 |
-| 官方态度 | **已弃用**（deprecated） | **推荐** |
+这三种 ESP-IDF 都支持，挂载后都通过 VFS 暴露同一套 `fopen`/`read`/`write`。差别在掉电行为、目录和兼容性：
 
-:::danger[SPIFFS 已被 ESP-IDF 标记为弃用]
-新版 ESP-IDF 推荐 **LittleFS**（或 FAT）。
+| | SPIFFS | **LittleFS** | FAT |
+| --- | --- | --- | --- |
+| 掉电安全 | 部分（要 `esp_spiffs_check` 修） | **有（内置）** | 弱（靠 2 份 FAT 表兜底） |
+| 磨损均衡 | 内置（静态） | 内置（动态） | 可选，SPI Flash 上要额外挂 WL 层 |
+| 目录支持 | ❌ 扁平 | ✅ 支持 | ✅ 支持 |
+| PC 直接读 | ❌ | ❌ | ✅ |
+| 维护状态 | **已停止开发与维护** | 活跃 | 活跃（上游 FatFs） |
 
-**新项目一律用 LittleFS。**
+:::danger[SPIFFS 已停止开发与维护]
+ESP-IDF《File System Considerations》的原话是 SPIFFS"不再开发与维护"，官方给的推荐是：
+
+- **要掉电安全 + 目录** → **LittleFS**（通用项目的推荐选择）
+- **要 PC 能直接读、要存日志** → **FAT**（最通用、兼容性最好）
 
 （老教程大量使用 SPIFFS，看到时知道它已被取代即可。）
+:::
+
+### 能放多大
+
+| | 官方给的上限 |
+| --- | --- |
+| SPIFFS | 只能可靠用到分区容量的 **约 75%**；单文件上限官方没给 |
+| LittleFS | 分区理论上限约 2 GB；**单个文件 2 GB − 1 字节**（`LFS_FILE_MAX = 2147483647`） |
+| FAT | 分区：FAT16 约 4 GB、FAT32 约 8 TB（理论值）；单文件还受 FAT 规范自身限制 |
+
+:::warning[刚格式化完就"少了 8 KB"是正常的]
+LittleFS 按块（block）分配，ESP32 上块大小是 **4 KB**；**刚格式化的文件系统会先占掉 2 个块**，所以 `esp_littlefs_info` 里 used 一开始就不是 0。别把它当成内存泄漏。
 :::
 
 ## 第一步：加数据分区
@@ -78,9 +100,9 @@ storage,  data, spiffs,  ,         0x100000
 storage,  data, spiffs,  ,  0x100000
 ```
 
-**`spiffs` 只是个分区类型标识**，LittleFS 也能挂在这个分区上。
+**`spiffs` 只是个分区类型标识**。`esp_vfs_littlefs_register` 是按 `partition_label` 找分区的，不看 SubType，所以 LittleFS 挂在 `data, spiffs` 的分区上没问题。
 
-（也可以写 `littlefs`，但需要工具链支持。）
+（也可以写 `littlefs`——`0x83` 是 ESP-IDF 分区表工具内置的子类型，官方文档里有，不需要额外装什么。）
 :::
 
 ### 让工程用这个分区表
@@ -101,14 +123,14 @@ set(PARTITION_TABLE_CUSTOM_FILENAME "partitions.csv")
 Partition Table → Custom partition table CSV
 ```
 
-:::danger[分区大小算错会导致编译失败]
-```text
-Error: app partition is too small for binary
-```
+:::danger[分区大小算错会导致构建失败]
+构建系统会检查固件放不放得进 app 分区，放不下就直接报错退出（提示 app 分区太小）。
 
-**`factory` 分区要比固件实际大小大**（留 20% 余量）。
+注意：**报错时 `.bin` 其实已经生成了**，只是别拿去烧——大概率起不来。
 
-**所有分区加起来不能超过 Flash 总容量**（16 MB 的板子别写 20 MB 的分区表）。
+**`factory` 分区要比固件实际大小大**（经验上留 20% 余量）。
+
+**分区表要放进实际 Flash 容量内**（16 MB 的板子别写 20 MB 的分区）。
 :::
 
 ## 读写文件（用标准 C 文件 API）
@@ -181,12 +203,18 @@ idf_component_register(SRCS "main.c"
 用 `EMBED_FILES` 把文件**直接嵌入固件**（变成符号）：
 
 ```c
-extern const char index_html_start[] asm("_binary_index_html_start");
-extern const char index_html_end[]   asm("_binary_index_html_end");
+extern const uint8_t index_html_start[] asm("_binary_index_html_start");
+extern const uint8_t index_html_end[]   asm("_binary_index_html_end");
 
 size_t len = index_html_end - index_html_start;
 httpd_resp_send(req, index_html_start, len);
 ```
+
+:::note[符号名是文件名生成的]
+`_binary_` 前缀由 objcopy 加，后缀 `_start` / `_end` 是起止地址。中间那段就是你写在 `EMBED_FILES` 里的文件名，其中 `/`、`.` 等字符会被替换成下划线——`index.html` → `_binary_index_html_start`。
+
+所以改文件名就要改 `asm()` 里的符号名。
+:::
 
 :::tip[`EMBED_FILES` 和文件系统怎么选]
 | 场景 | 用哪个 |
@@ -198,15 +226,19 @@ httpd_resp_send(req, index_html_start, len);
 
 ## Flash 寿命：这是最大的限制
 
-:::danger[Flash 擦写寿命约 10 万次]
+:::danger[单个扇区约 10 万次擦除]
+ESP-IDF 文档给的是数量级：**NOR Flash 每个扇区通常能撑 10 万次以上擦除**。同一份文档还给了个真实案例：**写 Flash 的频率到 500 ms 一次，几天就能写坏一片普通 ESP32 的 Flash**。
+
 | 存储方式 | 寿命影响 |
 | --- | --- |
-| NVS | 磨损均衡，可接受 |
-| **文件系统频繁写** | **很快写坏** |
-| 每分钟写一次日志 | 约 2 个月就到寿命 |
-
-**计算**：10 万次 ÷ (60×24×30 次/月) ≈ **2.3 个月**。
+| NVS | 天生磨损均衡 + 原子更新，适合低频小配置 |
+| **文件系统频繁写** | **磨损均衡会把它摊到整个分区，但分区小 / 快写满时很快就退化** |
+| 每分钟写一次日志 | 裸算约 2.3 个月（见下） |
 :::
+
+**那个 2.3 个月怎么来的**：10 万次 ÷ (60×24×30 次/月) ≈ **2.3 个月**。
+
+**这是最坏情况**——它假设每次都擦同一个扇区、而且没有磨损均衡。真机上 WL 会把擦除摊到整个分区，分区越大越耐用，所以这个数字只能当"下限"看。完整的推导见 [02 掉电与磨损](../storage/02-powerloss-wear)。
 
 | 做法 | 是否推荐 |
 | --- | --- |
@@ -216,6 +248,30 @@ httpd_resp_send(req, index_html_start, len);
 | 只在关机/关键事件写 | ✅ 推荐 |
 | 用 RAM 缓冲 + 定期落盘 | ✅ 推荐 |
 
+## 格式化与只读挂载
+
+**`format_if_mount_failed = true` 不等于"每次启动都格式化"**，它只在**挂载失败**时才格式化。首次上电分区是空的（不是合法文件系统），挂载必然失败 → 于是触发格式化，这才是"首次自动格式化"的来源。分区里已经有重要数据时，别随手开这个开关。
+
+**想主动格式化**：
+
+```c
+esp_littlefs_format("storage");   /* LittleFS，参数是分区 label */
+```
+
+FAT 对应的入口是 `esp_vfs_fat_spiflash_format_rw_wl()`（带磨损均衡），SD 卡用 `esp_vfs_fat_sdcard_format()`。
+
+**要只读，三种做法选一种就够**：
+
+| 做法 | 怎么写 | 效果 |
+| --- | --- | --- |
+| LittleFS 挂载配置 | `.read_only = true` | 挂载为只读 |
+| FAT 挂载配置 | `.read_only = true` | 写操作被 VFS 拒绝，`errno = EROFS` |
+| 分区表标志 | `storage, data, spiffs, , 1M, readonly` | 整个分区只读，`fopen` 写模式直接返回 `NULL` |
+
+:::tip[FAT 还有个不带磨损均衡的只读入口]
+`esp_vfs_fat_spiflash_mount_ro()` 直接读裸分区、**不挂 WL 层**，适合出厂就烧好的只读资源。代价是这种分区在板子上**没法重新格式化**，镜像得在主机侧用 `fatfs_create_rawflash_image` 生成。
+:::
+
 ## 常见错误
 
 | 错误 | 现象 | 原因 | 解决 |
@@ -224,21 +280,34 @@ httpd_resp_send(req, index_html_start, len);
 | 分区类型不是 `data` | 挂载失败 | 类型错 | `data, spiffs` |
 | 挂载路径写错 | `fopen` 失败 | base_path 不匹配 | 检查前缀 |
 | 频繁写文件 | Flash 写坏 | 寿命有限 | 缓冲后批量写 |
-| 用 SPIFFS | 弃用警告 | 官方已弃用 | 改 LittleFS |
-| 忘卸载就重启 | 数据可能丢 | 没 flush | `esp_vfs_littlefs_unregister` |
+| 用 SPIFFS | 没有编译告警，但容易踩 GC / 掉电的坑 | 官方已停止维护 | 新项目改 LittleFS 或 FAT |
+| 没 `fclose` 就掉电 | 最后一段写入不见了 | 数据还在缓冲里 | 写完 `fclose` / `fflush`；卸载用 `esp_vfs_littlefs_unregister` |
+| 只读分区里写文件 | `fopen` 返回 `NULL` 或 `-1` | 分区/挂载是只读的 | 看 `read_only` 和分区表 `readonly` 标志，`errno` 会是 `EROFS` |
 
 ## 本课自检
 
-- [ ] 知道什么该用 NVS、什么该用文件系统
-- [ ] **知道 SPIFFS 已弃用，新项目用 LittleFS**
+- [ ] 知道什么该用 NVS、什么该用文件系统（判断标准是"大块 + 频繁"，不是 4 KB）
+- [ ] **知道 SPIFFS 已停止开发与维护，新项目用 LittleFS 或 FAT**
 - [ ] 会写 `partitions.csv` 加数据分区
 - [ ] 会算分区大小（不能超 Flash 总量）
 - [ ] 会用 `esp_vfs_littlefs_register` 挂载
 - [ ] 会用标准 `fopen`/`fprintf`/`fgets` 读写
-- [ ] 知道 `format_if_mount_failed` 的作用
+- [ ] 知道 `format_if_mount_failed` 只在挂载失败时格式化
+- [ ] 会用 `read_only` / 分区表 `readonly` 把数据护成只读
 - [ ] **知道 `EMBED_FILES` 是打包只读资源的更简单方式**
-- [ ] **知道 Flash 擦写寿命约 10 万次，不能频繁写**
+- [ ] **知道 NOR Flash 单扇区约 10 万次擦除，不能频繁写**
 
 ## 下一步
 
 [25 OTA 升级](./25-ota) —— 不拆机、不接线，远程更新固件。
+
+## 参考资料
+
+1. [ESP-IDF《SPIFFS Filesystem》](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/spiffs.html) —— 支撑：SPIFFS 不支持目录、是扁平结构；只能可靠使用分区容量的约 **75%**；空间紧张时 GC 会多次扫描、单次写可能耗时数秒；掉电可能导致损坏、可尝试用 `esp_spiffs_check` 恢复；`esp_vfs_spiffs_conf_t` 的 `base_path` / `partition_label` / `format_if_mount_failed` 字段语义。
+2. [ESP-IDF《File System Considerations》](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/file-system-considerations.html) —— 支撑：FatFS / SPIFFS / LittleFS 对比表（磨损均衡是"可选 / 内置静态 / 内置动态"、掉电保护是"无 / 部分 / 有"、目录支持、各类最大分区）；SPIFFS **已停止开发与维护**、LittleFS 是通用项目推荐选择、FatFS 最通用；NOR Flash 每扇区 **10 万次以上**擦除、**500 ms 写一次几天就能写坏**；NVS 支持任意长度 blob、不适合日志与频繁大块写入、NVS 分区建议 **128 KB 左右**。
+3. [ESP-IDF《FAT Filesystem Support》](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/fatfs.html) —— 支撑：`esp_vfs_fat_mount_config_t.read_only = true` 时写操作被 VFS 拒绝并置 `errno = EROFS`；`esp_vfs_fat_spiflash_mount_ro()` 不带磨损均衡、此类分区无法在板子上重新格式化；格式化入口 `esp_vfs_fat_spiflash_format_rw_wl()` / `esp_vfs_fat_sdcard_format()`；FAT 最小分区与掉电弱、靠 2 份 FAT 表兜底。
+4. [ESP-IDF《Partition Tables》](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/partition-tables.html) —— 支撑：`fat`(0x81) / `spiffs`(0x82) / `littlefs`(0x83) 是内置 data 子类型；分区名最长 16 字节；`Offset` 留空自动计算、app 分区须 0x10000 对齐；`readonly` 标志的语义（`fopen` 写模式返回 `NULL`、`errno = EROFS`）；构建系统会检查固件能否放进 app 分区、放不下即失败（但 bin 仍会生成）。
+5. [joltwallet/esp_littlefs 头文件 `esp_littlefs.h`（官方仓库）](https://github.com/joltwallet/esp_littlefs/blob/master/include/esp_littlefs.h) —— 支撑：`esp_vfs_littlefs_conf_t` 的字段（`base_path`、`partition_label`、`format_if_mount_failed`、`read_only`、`grow_on_mount`，**没有 `max_files`**）；`esp_vfs_littlefs_register()` / `esp_vfs_littlefs_unregister()` / `esp_littlefs_info()` / `esp_littlefs_format()` 的签名与返回值；按 `partition_label` 找分区、label 为空时才退回找 `littlefs` 子类型。
+6. [ESP 组件注册表：joltwallet/littlefs](https://components.espressif.com/components/joltwallet/littlefs) —— 支撑：`idf.py add-dependency "joltwallet/littlefs"` 的安装方式；LittleFS 在 ESP32 上块大小为 **4 KB**；**刚格式化会占掉 2 个块（约 8 KB）**；`littlefs_create_partition_image()` 生成镜像。
+7. [ESP-IDF《Build System》](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/build-system.html) —— 支撑：`idf_component_register(... EMBED_FILES ...)` 的用法、嵌入数据用 `extern const uint8_t` 加 `asm("_binary_<文件名>_start")` 读取、符号名由文件名生成且 `/`、`.` 等字符替换为下划线、`_binary_` 前缀由 objcopy 添加。
+8. [littlefs 上游 `lfs.h`](https://github.com/littlefs-project/littlefs/blob/master/lfs.h) —— 支撑：`LFS_FILE_MAX = 2147483647`（单文件上限 2 GB − 1）、`LFS_NAME_MAX = 255`（文件名上限）。

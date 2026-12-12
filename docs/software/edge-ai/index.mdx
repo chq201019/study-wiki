@@ -1,0 +1,140 @@
+---
+title: 边缘 AI：MCU 上的模型推理
+sidebar_position: 0
+description: 训练在 PC、推理在板子：算力、内存、功耗三条边界怎么估，TFLM 与 CMSIS-NN 怎么分工，int8 量化与算子支持怎么落地。
+---
+
+# 边缘 AI：MCU 上的模型推理
+
+**这一栏解决什么问题**：模型在 PC 上训好、精度也够，搬到板子上却是三连问——**装得下吗、跑得动吗、电池撑得住吗**。这三个问题分别对应内存、算力、功耗三条边界，它们不是靠调参解决的，是靠先把边界算清楚。
+
+## 三条边界，先分清再谈优化
+
+| 边界 | 卡的是什么 | 有出处的锚点 | 越界表现 |
+| --- | --- | --- | --- |
+| 算力 | 一次 `invoke()` 多少毫秒，够不够你的采样周期 | Cortex-M7 @216 MHz 跑 CIFAR-10 小 CNN 99.1 ms/帧 [4]；ESP32-S3 @240 MHz 跑 Person Detection 54 ms [7] | 帧率掉、队列积压、看门狗复位 |
+| 内存 | 权重 + 激活峰值 + 运行时开销，能不能全塞进 SRAM | 同一模型权重 87 KB、激活 55 KB、峰值约 133 KB [4]；TFLM 目标平台只有几十～几百 KB [1] | `AllocateTensors()` 直接失败；或被迫外扩 PSRAM，而外部 RAM 有带宽与缓存限制 [9] |
+| 功耗 | 平均电流 × 电池容量，不是峰值电流 | ESP32-S3-WROOM-1：active 23.88 mA、deep-sleep 8.14 µA、20 s 周期平均 6.37 mW [10] | 电池撑不到标称时长、低压时复位 |
+
+三条边界的排序不是并列的：**内存是硬门槛**（装不下就是跑不了），算力是软门槛（可以降帧率），功耗是乘法项（前面两个都会放大它）。所以本栏的顺序也是先内存、再算力、最后功耗。
+
+## 为什么不能把 PC 那套搬过来
+
+一个能用的视觉模型动辄几十 MB，而 TFLM 的目标平台是内存只有"几十 KB 到几百 KB"的裸机、DSP 与 MCU [1]；本站常用的 ESP32-S3，内部 RAM 也只有"几百 KB"这个量级，外部 PSRAM 才把可用空间拉到 32 MB 虚拟地址 [9]。中间差了三个数量级，补上的不是更快的芯片，而是三件事：**换执行引擎（TFLM）、换内核（CMSIS-NN）、换数值格式（int8）**。这一栏就讲这三件事怎么配合，以及配合失败时先怀疑哪一环。
+
+## 算力与内存：按档位看，别拿上一档的数字外推
+
+下面这张表只写"有出处"的锚点。没有出处的格子留空——空白不是遗漏，是提醒你自己去数据手册和实测里补。
+
+| 档位 | 算力锚点 | 内存锚点 | 能跑 / 不能跑 |
+| --- | --- | --- | --- |
+| Cortex-M0+ / M3，无 DSP | CMSIS-NN 在这些核上只有**纯 C 实现**，没有 SIMD 快路 [3] | TFLM 设计目标：几十 KB～几百 KB [1] | 关键词识别、几 KB 的 MLP；摄像头 CNN 不要想 |
+| Cortex-M4F / M33（DSP 扩展） | 走 SIMD 乘加（`SMLAD` 一类），CMSIS-NN 有 DSP 专用实现 [3]；官方没给统一倍数 | 同上；模型与 arena 都得落在 SRAM 里 | 小 CNN、手势与关键词；别指望实时视频 |
+| Cortex-M7 @216 MHz | CIFAR-10 小 CNN：每帧 24.7 M 次运算、**99.1 ms/帧**、约 10.1 帧/秒 [4] | 权重 87 KB + 激活 55 KB，峰值约 **133 KB** [4] | 单帧百毫秒级的小模型；再大就超内存 |
+| Cortex-M55 / M85（Helium） | 走 MVE 向量指令；float 内核是**实验性、默认关闭** [3] | 同上 | int8 为主；float 只在整数实在扛不住时用 |
+| Cortex-M55 + Ethos-U55 | Vela 把能下沉的算子打成 custom op 交给 microNPU，其余算子仍由 CPU 跑 [12] | 模型仍须放进 SoC 内存，NPU 另有片上缓冲 | 视觉类模型；但要接受"不是所有算子都能下沉" |
+
+:::warning[这张表最容易用错的地方]
+**不要把上一档的数字外推。** 99.1 ms 是 Cortex-M7 @216 MHz 上一个特定 CNN 的结果 [4]，不是"M7 跑什么都 100 ms"，更不能按主频比例折算成 M4 的数字——内核从 DSP 的 SIMD 掉到纯 C，差的是数量级，不是百分比。
+:::
+
+Xtensa 侧的数字来源不同，但结论一样：ESP32-S3 @240 MHz 跑 TFLM 自带的 Person Detection，关掉优化内核是 2300 ms，打开 ESP-NN 是 **54 ms**；ESP32-C3 @160 MHz 是 3355 ms → 426 ms [7]。同一个模型、同一块板子，差别只在"用哪套内核"——这就是下一节的分工。
+
+内存别靠估，靠记账。TFLM 的所有张量都从一块 `tensor_arena` 里切，运行时分成 head / temporary / tail 三段，head 部分由 `GreedyMemoryPlanner` 复用 buffer [2]。把 `MicroInterpreter` 换成 `RecordingMicroInterpreter`，`Invoke()` 后调 `PrintAllocations()`，它会按类别打印实际占用 [2]——这是"模型到底要多少 RAM"唯一可靠的答案。顺带一个量级参考：TFLM 官方 Person Detection 用的 visual wakewords 模型是 250 KB [8]。
+
+## 功耗：边界不在峰值，在占空比
+
+能直接引用的整机数字很少。Espressif 的测量文档给了一组：ESP32-S3-WROOM-1 在 deep-sleep 下 **8.14 µA / 26.85 µW**，active 下 **23.88 mA / 78.32 mW**，20 秒一个唤醒周期的平均功耗 **6.37 mW** [10]。前提是这是 `deep_sleep` 例程的测量，**不是推理场景**，只能当量级参考。
+
+所以功耗预算要自己算，三步：
+
+1. **算占空比**：单次 `invoke()` 54 ms [7]、1 Hz 触发，占空比约 5.4%（不含采集与前后处理）。
+2. **按周期求平均**：平均电流 ≈ 占空比 × 推理时电流 + (1 − 占空比) × 休眠电流。峰值电流只决定电源与去耦，不决定续航。
+3. **真测**：开发板不能直接测（板载 USB 转串口和 LDO 有静态电流），要断开模组供电；普通万用表量程切换太慢，用 Joulescope 或 Nordic PPK2 这类动态量程的表，采完整业务周期 [10]。
+
+## TFLM 与 CMSIS-NN 的分工
+
+一句话：**TFLM 决定"跑什么、按什么顺序跑"，CMSIS-NN 决定"一次乘加跑多快"。**
+
+| 层 | 谁 | 负责 | 不负责 |
+| --- | --- | --- | --- |
+| 运行时 | TFLM | 解析 `.tflite`、算子表与调度、arena 内存规划、输入输出张量 | 不为某颗核做指令级优化 |
+| 硬件内核库 | CMSIS-NN | Cortex-M 上的卷积、全连接、池化、激活等内核，分纯 C / DSP / MVE 三档 [3] | 不管模型解析与内存规划 |
+| 胶水层 | TFLM 的 `kernels/cmsis_nn` | 把 TFLM 的调用翻译成 CMSIS-NN 的调用，薄封装 [6] | 不改算法 |
+
+这个分层不是本站编的，是 TFLM 官方的扩展架构：硬件专用 NN 库 + 薄封装内核 + 逐位一致的测试 [6]。它带来的直接好处是**换硬件只换中间那层**——Arm 侧是 CMSIS-NN，Xtensa 侧是 ESP-NN [7]，上层代码一行不改。也解释了为什么同一个模型开不开优化内核能差 40 倍（2300 ms → 54 ms）：上层没问题，是内核库没生效。
+
+还有一条容易被忽略：TFLM 的**参考内核按设计就不追求性能**，它只是正确性的基准 [6]。所以"我什么都没开"的基线数字通常非常难看，别拿它当芯片能力。
+
+## 量化与算子支持：两份"合同"
+
+### 量化：int8 是默认答案
+
+TFLite 的 8 位规范很短，关键就几条 [5]：
+
+- 反量化：`real = (q - zero_point) × scale`。
+- **权重对称**：`zero_point = 0`，范围 `[-127, 127]`；**激活非对称**：`[-128, 127]`，`zero_point` 落在整个区间里。
+- **bias 是 int32**，其 scale 固定为 `input_scale × weight_scale`。
+- 卷积权重是 **per-axis**：`Conv2D` 的 `quantized_dimension = 0`，`DepthwiseConv2D` 是 `3` [5]。
+
+权重强制 `zero_point = 0` 不是审美：规范写明了原因——那一项每次推理都要重算，对称化之后可以直接消掉 [5]。
+
+代价是精度。CMSIS-NN 论文里那个 CIFAR-10 模型，浮点 80.3%、int8 量化后 79.9% [4]——掉了 0.4 个百分点，但**这是那一个模型的一次结果，不是"int8 只掉 0.4%"的保证**，你自己的模型掉多少只能在验证集上量。
+
+CMSIS-NN 支持 int8 / int16，也支持 int4 权重配 int8 激活；float16 / float32 是实验性的、默认关闭 [3]。所以选型顺序是：**先试 int8，不够再 int16，float 是最后手段**——不是精度不够就上 float，float 在 Cortex-M 上既慢又占内存。
+
+### 算子：编译期就要定死
+
+TFLM 的算子表是**编译期定长**的：写 `MicroMutableOpResolver<8>` 就只能注册 8 个算子，超了直接报 `resolver size is too small`；模型里用到没注册的算子，`FindOp` 返回 `nullptr`，初始化阶段就失败 [11]。这是好事——它把"模型用了什么算子"变成硬约束，而不是运行时惊喜。
+
+CMSIS-NN 只覆盖一部分算子（`Conv2D`、`DepthwiseConv2D`、`FullyConnected`、池化、`Softmax`、`LSTM`、`SVDF` 等）[3]，没覆盖的会回落到 TFLM 参考内核：**能跑，但慢**。所以排查顺序永远是：先看算子集，再看内核是否生效，最后才怀疑主频。
+
+实操上守一条纪律：**模型定稿后冻结算子集**，导出时打印 op 列表，resolver 只加用得到的几个。训练侧换个版本、换个算子融合策略，这份列表就会变——升级 TFLite 之后第一件事是重跑注册表，而不是重训模型。
+
+## 两页阅读顺序
+
+只有两页，顺序不要换：第 1 页解决"能跑起来"，第 2 页解决"跑得快"。
+
+| # | 页面 | 解决什么 | 读完能做什么 |
+| --- | --- | --- | --- |
+| 1 | [TFLite Micro：把模型塞进 MCU](./01-tflite-micro) | arena 怎么划、算子怎么注册、输入输出怎么对齐、耗时怎么量 | 能在板子上跑通一个 `.tflite`，并报出 arena 峰值与单帧 `invoke()` 耗时 |
+| 2 | [CMSIS-NN：让卷积在 Cortex-M 上跑快](./02-cmsis-nn) | 三档内核怎么选、requantize 在做什么、布局与对齐的坑 | 能判断一个模型该走哪档内核，并解释换内核后为什么快（或没快） |
+
+:::tip[第 1 页读完再来第 2 页]
+第 2 页的结论都建立在"你已经有一份能跑但很慢"的基线上：没有基线，你无法判断换内核到底有没有用。别为了省时间先看第 2 页。
+:::
+
+## 和 ESP-IDF / STM32 页面怎么分工
+
+这一栏是**跨平台的方法与边界**，不写具体工程的命令清单。工程细节在硬件线：
+
+| 你的问题 | 去哪 |
+| --- | --- |
+| TFLM 怎么调度、CMSIS-NN 怎么加速、量化与算子怎么定 | 就是这一栏 |
+| ESP-IDF 里怎么加组件、menuconfig 怎么开 ESP-NN、PSRAM 怎么配、ESP-DL / ESP-SR / esp-who 怎么选 | [ESP 系列](../../hardware/esp/) · [L6 系统能力 · AI](../../course/l6-system/ai) |
+| STM32 的 CubeMX / HAL 配置、DSP 与 FPU 选项、时钟与供电 | [STM 系列](../../hardware/stm/) |
+| 组件版本、模型库列表、API 速查 | [库与组件速查](../../reference/libraries) |
+
+**不要两边都抄一遍**：ESP-IDF 侧保留 `idf.py` 命令与 menuconfig 选项，本栏只解释"为什么这块要开、开了之后谁在跑"；STM32 侧保留工具链与工程结构，本栏只解释"换到 M7 之后算力边界怎么变"。重复的部分以硬件线为准。
+
+## 下一步
+
+- 想在板子上先跑通一个模型 → [TFLite Micro](./01-tflite-micro)
+- 想搞清楚同样是卷积，为什么 CMSIS-NN 快 → [CMSIS-NN](./02-cmsis-nn)
+- 想补定点与位运算的地基 → [算法与数据结构](../algorithms/) · [C 语言位运算](../c/bitops)
+- 想看 ESP32 上的完整 AI 工程路径 → [L6 系统能力 · AI](../../course/l6-system/ai)
+
+## 参考资料
+
+1. [TensorFlow Lite Micro README](https://github.com/tensorflow/tflite-micro) — 支撑「面向几十 KB～几百 KB 内存的裸机、DSP 与 MCU」「Cortex-M 一等公民走 CMSIS-NN」「ESP32 为社区支持平台」。
+2. [TFLM: Memory Management](https://github.com/tensorflow/tflite-micro/blob/main/docs/memory_management.md) — 支撑「所有张量共用一块 tensor arena」「head / temporary / tail 三段与 GreedyMemoryPlanner 复用」「`PrintAllocations()` 按类别打印实际占用」。
+3. [Arm CMSIS-NN README](https://github.com/ARM-software/CMSIS-NN) — 支撑「int8 / int16 遵循 TFLite 规范且与 TFLM 参考内核逐位一致」「纯 C / DSP / MVE 三档实现」「int4 权重 + int8 激活」「float 实验性且默认关闭」「各算子覆盖表」。
+4. [CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs (arXiv:1801.06601)](https://arxiv.org/abs/1801.06601) — 支撑「Cortex-M7 @216 MHz、CIFAR-10 每帧 24.7 M 次运算、99.1 ms/帧、10.1 帧/秒」「87 KB 权重 / 55 KB 激活 / 峰值约 133 KB」「4.6× 吞吐、4.9× 能效」「int8 79.9% 对浮点 80.3%」。
+5. [TensorFlow Lite 8-bit 量化规范](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/g3doc/performance/quantization_spec.md) — 支撑「`real = (q - zero_point) × scale`」「权重对称、`zero_point = 0`、范围 `[-127, 127]`」「激活 `[-128, 127]`」「bias 为 int32」「Conv2D per-axis dim=0、DepthwiseConv2D dim=3」以及权重对称化消掉求和项的原因。
+6. [TFLM: Optimized Kernel Implementations](https://github.com/tensorflow/tflite-micro/blob/main/docs/optimized_kernel_implementations.md) — 支撑「硬件专用 NN 库 + 薄封装内核 + 逐位一致测试」的分层，与「参考内核按设计不追求性能」。
+7. [espressif/esp-tflite-micro 组件页](https://components.espressif.com/components/espressif/esp-tflite-micro) — 支撑 ESP-NN 的存在，以及 Person Detection 的 `invoke()` 耗时：S3 2300→54 ms @240 MHz、C3 3355→426 ms @160 MHz、ESP32 4084→380 ms @240 MHz、P4 1395→73 ms @360 MHz。
+8. [TFLM: Benchmarks](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/benchmarks/README.md) — 支撑「Person Detection 使用的 visual wakewords 模型为 250 KB」。
+9. [ESP-IDF: Support for External RAM (ESP32-S3)](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/external-ram.html) — 支撑「ESP32-S3 内部 RAM 为几百 KB 量级」「外部 PSRAM 最多 32 MB 虚拟地址」。
+10. [ESP-IDF: Current Consumption Measurement of Modules](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/current-consumption-measurement-modules.html) — 支撑「deep-sleep 8.14 µA / 26.85 µW、active 23.88 mA / 78.32 mW、20 s 周期平均 6.37 mW」，以及「开发板不宜直接测、需 Joulescope 或 PPK2 这类动态量程电流表」。
+11. [TFLM: `micro_mutable_op_resolver.h`](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/micro_mutable_op_resolver.h) — 支撑「算子表编译期定长 `tOpCount`」「注册超限报 `resolver size is too small`」「`FindOp` 找不到返回 `nullptr`」。
+12. [TFLM: Ethos-U 集成说明](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/kernels/ethos_u/README.md) — 支撑「Vela 把可下沉算子打包成 Ethos-U custom op」「其余算子仍由 TFLM 在 CPU 上执行」。
