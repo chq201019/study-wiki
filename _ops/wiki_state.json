@@ -12421,11 +12421,23 @@
     {
       "round": 2,
       "started_at": "2026-12-12T17:16:00+08:00",
-      "closed_at": null,
+      "closed_at": "2026-12-12T09:52:30.030Z",
       "tasks": 10,
-      "deployed": false,
-      "commit": null
+      "deployed": true,
+      "commit": "02c3239",
+      "live": [
+        "/docs/software/iot-protocols",
+        "/docs/hardware/boards/esp/esp32-cam",
+        "/docs/software/c-basics/08-printf",
+        "/docs/hardware/linux/tools-find",
+        "/docs/ai-coding/pitfalls",
+        "/docs/hardware/linux/boot-03",
+        "/docs/hardware/linux/sysprog-01",
+        "/docs/hardware/motor",
+        "/docs/hardware/motor/01-foc-basics",
+        "/docs/hardware/motor/02-foc-tuning"
+      ]
     }
   ],
-  "updated_at": "2026-12-12T09:42:14.970Z"
+  "updated_at": "2026-12-12T09:52:30.086Z"
 }
