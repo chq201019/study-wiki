@@ -34,7 +34,7 @@ _ops/cookies.txt
 /scripts/push.ps1
 
 _deploy*.ps1
-# 子代理产生的临时抓取产物
+# 锟接达拷锟斤拷锟斤拷锟斤拷锟斤拷锟斤拷时抓取锟斤拷锟斤拷
 _tmp_*
 ._tmp_*
 
@@ -44,6 +44,7 @@ _ops/*
 !/_ops/PIPELINE.md
 !/_ops/WRITING_SPEC.md
 !/_ops/pipeline.mjs
+!/_ops/gaps.mjs
 !/_ops/wiki_state.json
 !/_ops/rounds/
 !/_ops/rounds/**
