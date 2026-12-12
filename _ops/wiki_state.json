@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 5,
+  "round": 6,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -2846,21 +2846,35 @@
       "notes": ""
     },
     "docs/hardware/esp-basics/13-spi.mdx": {
-      "title": "13 SPI 与总线概念",
+      "title": "SPI",
       "section": "hardware/esp-basics",
-      "lines": 179,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 25,
+      "lines": 389,
+      "status": "verified",
+      "lane": "V",
+      "round": 6,
+      "claim_score": 60,
       "desc_len": 57,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "claims_checked": 12,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html",
+          "title": "ESP-IDF SPI Master"
+        },
+        {
+          "url": "https://github.com/espressif/esp-idf/blob/v5.3/components/esp_driver_spi/include/driver/spi_master.h",
+          "title": "spi_master.h"
+        },
+        {
+          "url": "https://www.kernel.org/doc/Documentation/spi/spi-summary",
+          "title": "Linux SPI 概述"
+        }
+      ],
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "按 ESP-IDF SPI Master 与头文件核对 12 条，修正模式默认值与 CS 极性，补 CS 时序、最高时钟、rxlength、DMA 事务与多从机接线。",
+      "source_count": 3
     },
     "docs/hardware/esp-basics/14-wifi.mdx": {
       "title": "14 WiFi 连接",
@@ -5357,9 +5371,9 @@
       "notes": "核对 16 条充电参数：修正终止阈值、保护板动作点与 NTC 推荐值，补 TP4056/BQ24075 对照表；删除无出处的容量阈值。"
     },
     "docs/hardware/power/03-power-budget.mdx": {
-      "title": "功耗预算",
+      "title": "功耗预算：把'能用多久'算清楚",
       "section": "hardware/power",
-      "lines": 357,
+      "lines": 250,
       "status": "verified",
       "lane": "V",
       "round": 5,
@@ -5388,8 +5402,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 TI SNVA533/INA219/ESP32 数据手册核对 12 条，修正自放电、温度折减、内阻与模式电流，补预算表口径。",
-      "source_count": 4
+      "notes": "按 TI SNVA533/INA219/ESP32 数据手册核对 12 条，修正自放电、温度折减、内阻与模式电流，补预算表口径。"
     },
     "docs/hardware/power/04-lowpower-design.mdx": {
       "title": "低功耗设计：把平均电流压下去",
@@ -8077,8 +8090,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/advanced-02.mdx": {
       "title": "02 constexpr：编译期计算",
@@ -8095,8 +8107,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/advanced-03.mdx": {
       "title": "03 vtable：多态的实现原理",
@@ -8113,8 +8124,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/advanced-04.mdx": {
       "title": "04 虚调用的代价",
@@ -8131,8 +8141,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/advanced.mdx": {
       "title": "进阶特性（分页版）",
@@ -8166,8 +8175,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/build-02.mdx": {
       "title": "02 CMake 从入门到工程化",
@@ -8184,8 +8192,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/build-03.mdx": {
       "title": "03 让工具帮你找 bug",
@@ -8202,8 +8209,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/build.mdx": {
       "title": "构建与工具链（分页版）",
@@ -8254,8 +8260,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/classes-02.mdx": {
       "title": "02 RAII：C++ 最重要的一个思想",
@@ -8272,8 +8277,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/classes-03.mdx": {
       "title": "03 this 指针",
@@ -8290,8 +8294,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/classes.mdx": {
       "title": "类与对象（分页版）",
@@ -8376,8 +8379,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/embedded-cpp-02.mdx": {
       "title": "02 constexpr 编译期计算",
@@ -8394,8 +8396,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/embedded-cpp-03.mdx": {
       "title": "03 与 ESP-IDF / Arduino 混编",
@@ -8497,8 +8498,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/move-semantics-02.mdx": {
       "title": "02 std::forward 与完美转发",
@@ -8515,8 +8515,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/move-semantics-03.mdx": {
       "title": "03 常见误区汇总",
@@ -8533,8 +8532,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/move-semantics.mdx": {
       "title": "移动语义与完美转发（分页版）",
@@ -8585,8 +8583,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/raii-smartptr-02.mdx": {
       "title": "02 shared_ptr：控制块与引用计数",
@@ -8603,8 +8600,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/raii-smartptr-03.mdx": {
       "title": "03 weak_ptr：打破循环引用",
@@ -8621,8 +8617,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/raii-smartptr.mdx": {
       "title": "资源管理与智能指针（分页版）",
@@ -8673,8 +8668,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/stl-algorithms-02.mdx": {
       "title": "02 lambda 深度",
@@ -8691,8 +8685,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/stl-algorithms-03.mdx": {
       "title": "03 std::function：灵活但有代价",
@@ -8709,8 +8702,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/stl-algorithms-04.mdx": {
       "title": "04 实战：一个综合例子",
@@ -8727,8 +8719,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/stl-algorithms.mdx": {
       "title": "STL 算法与函数对象（分页版）",
@@ -8762,8 +8753,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/stl-containers-02.mdx": {
       "title": "02 迭代器失效规则：最重要的表",
@@ -8780,8 +8770,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/stl-containers-03.mdx": {
       "title": "03 std::string 与 SSO",
@@ -8798,8 +8787,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/stl-containers.mdx": {
       "title": "STL 容器（分页版）",
@@ -8867,8 +8855,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/templates-02.mdx": {
       "title": "02 模板特化",
@@ -8885,8 +8872,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/templates-03.mdx": {
       "title": "03 SFINAE",
@@ -8903,8 +8889,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/templates-04.mdx": {
       "title": "04 CRTP：编译期多态",
@@ -8921,8 +8906,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/templates.mdx": {
       "title": "模板（分页版）",
@@ -8973,8 +8957,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/transition-02.mdx": {
       "title": "02 命名空间：替代 `xxx_` 前缀",
@@ -8991,8 +8974,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/transition-03.mdx": {
       "title": "03 范围 for",
@@ -9009,8 +8991,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/transition-04.mdx": {
       "title": "04 其它必须知道的小改动",
@@ -9027,8 +9008,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp/transition.mdx": {
       "title": "从 C 到 C++（分页版）",
@@ -9079,8 +9059,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp-basics/02-first-program.mdx": {
       "title": "02 第一个 C++ 程序",
@@ -9131,8 +9110,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp-basics/05-auto-range.mdx": {
       "title": "05 auto 与范围 for",
@@ -9404,8 +9382,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp-basics/21-exceptions.mdx": {
       "title": "21 异常处理",
@@ -9881,8 +9858,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/concurrency-02.mdx": {
       "title": "02 竞态：GIL 不保护你的逻辑",
@@ -9959,20 +9935,37 @@
     "docs/software/python/concurrency-04.mdx": {
       "title": "04 验证：预测这些行为",
       "section": "software/python",
-      "lines": 52,
-      "status": "polished",
-      "lane": "Q",
-      "round": 5,
-      "claim_score": 1,
-      "desc_len": 54,
+      "lines": 447,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 6,
+      "claim_score": 2,
+      "desc_len": 78,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html",
+          "title": "threading"
+        },
+        {
+          "url": "https://docs.python.org/3/library/multiprocessing.html",
+          "title": "multiprocessing"
+        },
+        {
+          "url": "https://docs.python.org/3/library/asyncio-task.html",
+          "title": "asyncio task"
+        },
+        {
+          "url": "https://docs.python.org/3/library/queue.html",
+          "title": "queue"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": "从 64 行扩到 447 行：GIL 竞态、锁、队列、线程池/进程池、asyncio 阻塞、超时取消六个可复现实验。",
+      "source_count": 4
     },
     "docs/software/python/concurrency-models.mdx": {
       "title": "并发模型对比",
@@ -10057,8 +10050,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/datatypes-02.mdx": {
       "title": "02 dict：哈希表",
@@ -10075,8 +10067,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/datatypes-03.mdx": {
       "title": "03 tuple：不可变序列",
@@ -10093,8 +10084,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/datatypes.mdx": {
       "title": "内建数据类型（分页版）",
@@ -10145,8 +10135,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/engineering-02.mdx": {
       "title": "02 mypy：静态类型检查",
@@ -10163,8 +10152,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/engineering-03.mdx": {
       "title": "03 完整例子：从零建一个项目",
@@ -10181,8 +10169,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/engineering.mdx": {
       "title": "工程化（分页版）",
@@ -10250,8 +10237,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/functions-02.mdx": {
       "title": "02 `global` 与 `nonlocal`",
@@ -10268,8 +10254,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/functions-03.mdx": {
       "title": "03 类型注解",
@@ -10286,8 +10271,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/functions.mdx": {
       "title": "函数与作用域（分页版）",
@@ -10423,8 +10407,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/oop-02.mdx": {
       "title": "02 魔术方法：让自定义类型像内建类型",
@@ -10441,8 +10424,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/oop-03.mdx": {
       "title": "03 dataclass：告别样板代码",
@@ -10459,8 +10441,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/oop-04.mdx": {
       "title": "04 私有与名称改写",
@@ -10477,8 +10458,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/oop.mdx": {
       "title": "面向对象（分页版）",
@@ -10580,8 +10560,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/stdlib-02.mdx": {
       "title": "02 functools：函数工具",
@@ -10598,8 +10577,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/stdlib-03.mdx": {
       "title": "03 datetime：时间处理",
@@ -10616,8 +10594,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/stdlib-04.mdx": {
       "title": "04 一个完整例子：日志分析器",
@@ -10634,8 +10611,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/stdlib.mdx": {
       "title": "标准库精讲（分页版）",
@@ -10686,8 +10662,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/syntax-02.mdx": {
       "title": "02 运算符（Python）",
@@ -10704,8 +10679,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/syntax-03.mdx": {
       "title": "03 控制流：缩进就是语法",
@@ -10722,8 +10696,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/syntax-04.mdx": {
       "title": "04 解包：Python 的标志性甜语法",
@@ -10740,8 +10713,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python/syntax.mdx": {
       "title": "语法基础（分页版·Python）",
@@ -10860,8 +10832,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python-basics/04-editor.mdx": {
       "title": "04 编辑器与第一个项目",
@@ -10895,8 +10866,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python-basics/06-numbers.mdx": {
       "title": "06 数字与运算",
@@ -10930,8 +10900,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python-basics/08-io.mdx": {
       "title": "08 输入与输出",
@@ -10999,8 +10968,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python-basics/12-dict.mdx": {
       "title": "12 字典 dict",
@@ -11034,8 +11002,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python-basics/14-project-guess.mdx": {
       "title": "14 阶段实战：猜数字游戏（Python）",
@@ -11450,9 +11417,9 @@
       "notes": "按 man7 与内核文档核对 16 条，修正 fsync/O_DSYNC 语义与示例顺序，补短读短写、O_DIRECT、稀疏文件、io_uring 边界。"
     },
     "docs/software/systems/04-socket-basics.mdx": {
-      "title": "Socket 基础",
+      "title": "Socket 编程：从连接到关闭的完整生命周期",
       "section": "software/systems",
-      "lines": 427,
+      "lines": 327,
       "status": "verified",
       "lane": "V",
       "round": 5,
@@ -11481,25 +11448,42 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 man7 与 RFC 9293 核对 15 条，修正 TIME_WAIT/MSG_NOSIGNAL/EPIPE 表述，补 Nagle、TCP_NODELAY、缓冲区与背压。",
-      "source_count": 4
+      "notes": "按 man7 与 RFC 9293 核对 15 条，修正 TIME_WAIT/MSG_NOSIGNAL/EPIPE 表述，补 Nagle、TCP_NODELAY、缓冲区与背压。"
     },
     "docs/software/systems/05-tcp-framing.mdx": {
-      "title": "TCP 粘包与协议设计：消息边界到底该谁定",
+      "title": "TCP 分帧",
       "section": "software/systems",
-      "lines": 277,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 26,
+      "lines": 374,
+      "status": "verified",
+      "lane": "V",
+      "round": 6,
+      "claim_score": 31,
       "desc_len": 88,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "claims_checked": 12,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+          "title": "RFC 9293 TCP"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man7/tcp.7.html",
+          "title": "tcp(7)"
+        },
+        {
+          "url": "https://docs.python.org/3/library/struct.html",
+          "title": "Python struct"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
+          "title": "RFC 9112 HTTP/1.1"
+        }
+      ],
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "按 RFC 9293/man7/Python struct 核对 12 条，补 keepalive 默认关闭、protobuf 2GiB 上限、HTTP 三种定界并修正验证数字。",
+      "source_count": 4
     },
     "docs/software/systems/06-http-server.mdx": {
       "title": "HTTP 服务：从手写报文到反向代理",
@@ -12309,7 +12293,7 @@
       "notes": "新建 115 行栏目首页：介质对比、文件系统选型、掉电与寿命两条主线、两页阅读顺序与站内分工。"
     },
     "docs/software/security/01-secure-boot.mdx": {
-      "title": "安全启动：从 eFuse 到签名镜像",
+      "title": "安全启动：信任根、签名块与不可逆的 eFuse",
       "section": "software/security",
       "lines": 301,
       "status": "created",
@@ -12340,11 +12324,10 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 301 行：信任根、ESP32-S3 Secure Boot v2 签名块与 eFuse、STM32 RDP、签名验签与量产回滚边界。",
-      "source_count": 4
+      "notes": "新建 301 行：信任根、ESP32-S3 Secure Boot v2 签名块与 eFuse、STM32 RDP、签名验签与量产回滚边界。"
     },
     "docs/software/security/02-flash-encryption-debug.mdx": {
-      "title": "Flash 加密与调试口：把钥匙管住",
+      "title": "Flash 加密与调试口熔断：读不出来，还得能救回来",
       "section": "software/security",
       "lines": 315,
       "status": "created",
@@ -12375,13 +12358,12 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 315 行：加密分区与 AES-XTS、eFuse 密钥、首启自加密、JTAG/UART 熔断顺序、产线 provisioning 与砖机分级。",
-      "source_count": 4
+      "notes": "新建 315 行：加密分区与 AES-XTS、eFuse 密钥、首启自加密、JTAG/UART 熔断顺序、产线 provisioning 与砖机分级。"
     },
     "docs/software/security/index.mdx": {
       "title": "嵌入式安全",
       "section": "software/security",
-      "lines": 107,
+      "lines": 68,
       "status": "created",
       "lane": "E2",
       "round": 5,
@@ -12406,21 +12388,115 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 107 行栏目首页：固件/密钥/调试口三条攻击面、三件套组合与开启顺序、密钥生命周期与两页阅读顺序。",
-      "source_count": 3
+      "notes": "新建 107 行栏目首页：固件/密钥/调试口三条攻击面、三件套组合与开启顺序、密钥生命周期与两页阅读顺序。"
+    },
+    "docs/hardware/usb/01-usb-device.mdx": {
+      "title": "USB 设备：描述符、枚举与三大类",
+      "section": "hardware/usb",
+      "lines": 387,
+      "status": "created",
+      "lane": "E2",
+      "round": 6,
+      "claim_score": 67,
+      "desc_len": 96,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_device.html",
+          "title": "ESP-USB 设备栈"
+        },
+        {
+          "url": "https://docs.tinyusb.org/en/latest/reference/usb_concepts.html",
+          "title": "TinyUSB 概念"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/standard-usb-descriptors",
+          "title": "标准 USB 描述符"
+        },
+        {
+          "url": "https://www.usb.org/defined-class-codes",
+          "title": "USB-IF 类代码"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 387 行：描述符树、枚举流程、端点预算、CDC-ACM/HID/MSC 的实现与验证判据。",
+      "source_count": 4
+    },
+    "docs/hardware/usb/02-usb-troubleshooting.mdx": {
+      "title": "USB 排查：上电、枚举与传输",
+      "section": "hardware/usb",
+      "lines": 337,
+      "status": "created",
+      "lane": "E2",
+      "round": 6,
+      "claim_score": 60,
+      "desc_len": 99,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.kernel.org/usb/usbmon.html",
+          "title": "Linux usbmon"
+        },
+        {
+          "url": "https://docs.kernel.org/driver-api/usb/error-codes.html",
+          "title": "USB 错误码"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor",
+          "title": "USB 端点描述符"
+        },
+        {
+          "url": "https://wiki.wireshark.org/CaptureSetup/USB",
+          "title": "Wireshark USB 抓包"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 337 行：VBUS/枚举/描述符/端点/带宽/信号六层定位，错误码对照与抓包取证流程。",
+      "source_count": 4
+    },
+    "docs/hardware/usb/index.mdx": {
+      "title": "USB 设备与主机",
+      "section": "hardware/usb",
+      "lines": 146,
+      "status": "created",
+      "lane": "E2",
+      "round": 6,
+      "claim_score": 18,
+      "desc_len": 100,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 4,
+      "sources": [
+        {
+          "url": "https://www.usb.org/defined-class-codes",
+          "title": "USB-IF 类代码"
+        },
+        {
+          "url": "https://docs.tinyusb.org/en/latest/reference/usb_concepts.html",
+          "title": "TinyUSB USB Concepts"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_device.html",
+          "title": "ESP-USB Device Stack"
+        },
+        {
+          "url": "https://github.com/STMicroelectronics/stm32-mw-usb-device",
+          "title": "ST USB Device 中间件"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 146 行栏目首页：角色与三类设备、硬件要点、两条协议栈路线、两页阅读顺序与 UART 分工。",
+      "source_count": 4
     }
   },
   "backlog": [
-    {
-      "slug": "hardware/usb",
-      "title": "USB 设备与主机（CDC/HID/MSC）",
-      "priority": 6,
-      "why": "站内多处提到 USB-CDC，但没有枚举、描述符、端点与故障排查的系统讲解。",
-      "sources": [
-        "https://www.usb.org/documents",
-        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/usb_device.html"
-      ]
-    },
     {
       "slug": "software/ml-on-mcu",
       "title": "MCU 上的机器学习（TFLite Micro / CMSIS-NN）",
@@ -12688,7 +12764,15 @@
         "/docs/software/python-basics/11-list",
         "/docs/software/python-basics/13-tuple-set"
       ]
+    },
+    {
+      "round": 6,
+      "started_at": "2026-12-12T20:52:00+08:00",
+      "closed_at": null,
+      "tasks": 6,
+      "deployed": false,
+      "commit": null
     }
   ],
-  "updated_at": "2026-12-12T12:53:52.654Z"
+  "updated_at": "2026-12-12T13:16:24.933Z"
 }

@@ -1,0 +1,470 @@
+---
+id: 02-usb-troubleshooting
+title: "USB 排障：从 VBUS 到端点 stall"
+sidebar_position: 2
+description: "把「插上没反应」「时好时坏」「能枚举但传不动」拆成供电、枚举、描述符、端点、带宽、信号六层，用 lsusb、dmesg、usbmon 与 Wireshark 取证，按错误码判读，而不是靠换线碰运气。"
+---
+
+# USB 排障：从 VBUS 到端点 stall
+
+## 问题场景
+
+一块自制的控制板插到 Linux 主机上，`dmesg` 一直刷读设备描述符失败的行，`lsusb` 里那个设备时而出现时而消失；换一根短一点的线就好了，可同一根线接别的板子又一切正常。
+
+另一台设备的表现完全不同：枚举正常，`lsusb -t` 里速度也对，业务跑几分钟后读操作返回 `-EPIPE`，应用层看到的是"偶尔卡一下，然后自己重连"；再有一台是摄像头加麦克风一起插在 hub 上就掉帧，单独插任意一个都正常。
+
+还有一类最容易被误判：枚举正常、速率也对、什么都不报错，就是吞吐只有预期的一半。它既不算"坏"，也不算"慢"，而是预算或请求方式的问题——同步小包一发一等、URB 队列空着，都会把一条 480 Mbit/s 的链路浪费掉大半。
+
+这几类故障的现象都出现在应用层，根因却分别落在物理层、协议层和调度层。上来就换线、换电脑、重装驱动，最大的问题不是没用，而是**把变量搅乱了**：改完好了，你也不知道是哪一处好的。
+
+排障的正确顺序只有一句话：**先用最小代价确定失败在哪一层，再在该层取证**。这一页就是把这条链切开，给出每层的判据。
+
+读完这一页，你应该能回答：
+
+- 插上完全没反应、时有时无、能枚举但传不动，分别该先看什么；
+- 枚举卡在读设备描述符、分配地址、读配置描述符，各意味着什么；
+- `bmAttributes` 的 self-powered 位和 `bMaxPower` 到底约束了什么，为什么"能亮灯"不算证据；
+- `-EPIPE`、`-EPROTO`、`-EOVERFLOW`、`-ENOSPC` 各自指向哪一层；
+- `bInterval` 为什么不是"毫秒数"，高速下怎么换算成轮询周期；
+- 一条线缆、一个 hub、一次 VBUS 塌陷，会以什么形式留下证据；
+- `lsusb`、`usbmon`、Wireshark 三者各自能看到什么、看不到什么。
+
+边界先说清楚：设备端描述符怎么写、类请求怎么实现、端点状态机怎么设计，在 [USB 设备：描述符、枚举与 CDC/HID/MSC](./01-usb-device)；供电拓扑与 hub 选型这类"选什么"的问题在栏目首页 [USB 设备与主机](./)。这一页只谈"已经插上了、不工作或者不稳，怎么定位到具体一层并修掉"。
+
+## 原理
+
+### 六层模型：先定位失败层
+
+USB 难查的地方在于，六层里任何一层出问题，用户看到的都是"不工作"。把从插上到传数据这条链切开，每层都有独立的判据，而且判据的获取成本差别很大——先拿便宜的。
+
+| 层 | 你看到的现象 | 第一手证据 | 常见根因 |
+| --- | --- | --- | --- |
+| 供电（VBUS） | 插上完全无反应，或一插就掉 | `dmesg` 里连接事件后紧跟断开；万用表测 VBUS | 端口限流、线阻过大、浪涌、自供电声明与实际不符 |
+| 枚举 | 主机反复重试，设备时有时无 | `dmesg` 里的 `-EPROTO` / 超时；`usbmon` 里看不到分配地址 | 上拉电阻、EP0 包长、复位时序、信号质量 |
+| 描述符 | 能枚举，但驱动不绑或功能不对 | `lsusb -v` 的字段全文 | 长度链错、包长错、方向位错、供电声明错 |
+| 端点 | 偶发 `-EPIPE`、读超时 | 抓包里的 STALL 应答与重试 | 请求码非法、状态机没复位、端点被 halt 未清 |
+| 带宽 | 掉帧、延迟抖动、`-ENOSPC` | `usbmon` 里的间隔与实际事务数 | 间隔取太小、每微帧事务太多、同时开的流太多 |
+| 信号 | 换根线就好，长线才出问题 | 换线对比、误码类错误码 | 差分对、阻抗、屏蔽、连接器磨损、供电塌陷 |
+
+```mermaid
+flowchart TD
+  A["设备插入"] --> B{"VBUS 有电且不掉"}
+  B -- 否 --> B1["查端口限流 / 线阻 / 浪涌"]
+  B -- 是 --> C{"主机能读到设备描述符"}
+  C -- 否 --> C1["查信号质量 / EP0 包长 / 上拉"]
+  C -- 是 --> D{"能分配地址并读完配置描述符"}
+  D -- 否 --> D1["查描述符长度链与固件状态机"]
+  D -- 是 --> E{"SET_CONFIGURATION 成功且驱动绑定"}
+  E -- 否 --> E1["查供电预算 / 接口类 / alt setting"]
+  E -- 是 --> F{"业务数据传得稳"}
+  F -- 否 --> F1["查端点 stall / 带宽预算 / 线材"]
+  F -- 是 --> G["达标，进入回归"]
+```
+
+这张图的用法是**自上而下走一遍**，每一步只回答一个是非问题。跳过上面几层直接抓包，往往会抓到一堆正常流量，然后得出"协议没问题"的错误结论。
+
+### 枚举：失败点决定你要抓什么
+
+枚举是主机用控制传输把设备"问"出来的过程：复位之后设备在默认地址上响应，主机先读设备描述符，从里面拿到端点 0 的包长和厂商/产品号；然后给设备分配一个地址，再读完整描述符与配置描述符，最后选一个配置、把接口交给驱动。
+
+设备描述符里的 `bMaxPacketSize0` 只能是 8、16、32、64 这四个值，这是 Microsoft 在结构体文档里明确写死的约束。主机在读到这个字段之前，只能用最保守的方式跟设备通信，所以**"读设备描述符失败"几乎总是物理层或 EP0 实现的问题**，而"描述符字段写错"要等读得出来之后才轮得到。
+
+```mermaid
+flowchart LR
+  P["上电 / 复位"] --> Q["默认地址响应"]
+  Q --> R["读设备描述符"]
+  R --> S["分配地址"]
+  S --> T["读配置描述符"]
+  T --> U["SET_CONFIGURATION"]
+  U --> V["驱动绑定接口"]
+  R -.-> R1["失败：多为信号 / EP0 / 供电"]
+  S -.-> S1["失败：固件没处理地址切换"]
+  T -.-> T1["失败：长度链 / wTotalLength"]
+  U -.-> U1["失败：供电或配置不支持"]
+```
+
+还有一层拓扑因素会改变故障形态：全速/低速设备挂在高速 hub 后面时，要经过 hub 里的事务翻译器（TT），把低速/全速事务转成高速的 split 事务。内核 EHCI 文档把这个设计的收益（不浪费带宽）和代价都写了：**同一个设备直连和挂在 hub 后面，报出来的错误可能不一样**。所以"hub 后面复现"和"直连复现"要当成两个独立实验，不能混着下结论。
+
+把 `dmesg` 的输出对到这张图上，比看错误码本身更有用：
+
+| 卡在哪一步 | 典型形态 | 说明 |
+| --- | --- | --- |
+| 读设备描述符 | 反复出现 `-EPROTO`，或读超时 | 线材、供电、上拉、EP0 包长；先换线换端口，别急着改固件 |
+| 分配地址之后失联 | 复位后再无该设备 | 设备没按规范处理地址切换，或复位后状态机没回到默认态 |
+| 读配置描述符 | 报错，或返回长度与 `wTotalLength` 不一致 | 描述符链断了、`bLength` 写错、字符串描述符索引越界 |
+| 选配置 | 请求被 STALL | 设备不支持该配置、供电预算不够、接口号不连续 |
+
+内核打印的是负的数值形式（例如 `-71`、`-110`），不是符号名。下面"代码"一节的脚本会用系统的 `errno` 表把数值翻回 `EPROTO`、`ETIMEDOUT` 这类名字——**别去背数字**，背错一次就会把信号问题当成固件问题查一整天。
+
+### VBUS 与自供电：三件独立的事
+
+很多人把"供电问题"当成一件事，其实是三件，而且判据完全不同。
+
+**第一件：端口的电压是不是你想的那样。** USB-IF 的合规更新里有一条说得很直接：2014 年的 ECN 把 VBUS 允许的最高电压抬到了 5.5 V。也就是说"5 V 就是 5 V"这个假设不成立，前端保护和耐压要按上限留余量。
+
+**第二件：设备声明了多少。** 配置描述符的 `bmAttributes` 有一位表示自供电（self-powered），`bMaxPower` 声明从总线取多少电。Microsoft 的配置描述符文档给了一个示例：`bmAttributes` 为 0x80（Bus Powered）、`MaxPower` 为 0xFA 即 500 mA。这里要注意换算：**该字段一个单位是 2 mA**，0xFA 是 250 个单位，才等于 500 mA。另外，USB-IF 的合规更新强调：不管电源来自哪里，从总线取的平均电流都不得超过当前配置描述符 `bMaxPower` 里声明的值；而"取电少于 100 mA 的外设可以报成 bus-powered 或 self-powered"这条，说明 100 mA 是那条分界线。
+
+**第三件：上电瞬间的浪涌。** USB-IF 的 inrush 测试口径是插合后至少 100 ms 的窗口：超过 100 mA 的部分算浪涌，一个"区间"从电流超过 100 mA 开始，到电流低于 100 mA 并持续 100 µs 才结束。这条对带大电容、带电机、带继电器的板子尤其重要——稳态电流算得再准，插上那一下仍然可能把端口拉塌。
+
+| 现象 | 更像哪一件 | 怎么判 |
+| --- | --- | --- |
+| 插上完全没反应，VBUS 测不到电压 | 第一件 | 换端口、换线，直接量 VBUS 与 GND |
+| 插上瞬间掉，主机日志立刻断开 | 第三件 | 看大电容与电机上电时序，加软启动或限流 |
+| 带载才掉线（继电器、Wi-Fi 发射、电机启动） | 第二件 | 峰值电流对照 `bMaxPower` 声明值 |
+| 自供电设备拔掉外部适配器后消失 | 声明与实际不符 | 检查 self-powered 位与 `bMaxPower` 是否如实 |
+
+另外还有一条容易忽略的：**端口的"逻辑关闭"不等于 VBUS 一定断了**。Linux 内核的电源管理文档写得很清楚：内核把端口置为逻辑关闭时，可能触发真正的 VBUS 掉电，也可能因为多个端口共用一个电源域、或者该端口被配成充电用途而继续供电。所以"我用软件把端口关了"不能当作"设备一定断电"。
+
+:::warning[别用"灯亮了"证明供电够]
+LED 亮只说明平均电流小于端口限流，不说明浪涌合格、也不说明带载时不塌。要证明供电够，得在**最坏负载**下看 VBUS 与电流的同时序波形。
+:::
+
+### 描述符错在哪，主机就错到哪
+
+主机不猜，只按描述符办事。所以描述符字段错，表现往往不是"报错"，而是"行为不对"——这类问题最难查，因为它一路顺利通过枚举。
+
+| 字段 | 规范/文档口径 | 写错之后的现象 |
+| --- | --- | --- |
+| `bMaxPacketSize0` | 只能是 8、16、32、64（Microsoft 结构体文档） | 枚举在读描述符阶段就失败，表现为反复重试 |
+| `bLength`、`wTotalLength` | 描述符链靠长度串起来 | 主机越界读，后续描述符整体错位，配置读不全 |
+| `bEndpointAddress` | 低 4 位是端点号，最高位是方向（Microsoft） | IN/OUT 弄反：读永远超时，写永远 STALL |
+| `wMaxPacketSize` | 低 11 位是包长，bit 12..11 是每微帧额外事务数（Microsoft） | 带宽算错，大包被拆，高速下拿不到该有的吞吐 |
+| `bmAttributes`（端点） | 低 2 位是传输类型（Microsoft） | 传输类型与管道不匹配，提交时就 `-EPIPE` |
+| `bInterval` | 中断/等时的轮询间隔，是编码不是毫秒（Microsoft） | 延迟大、抖动，或周期性带宽申请被拒 |
+| `MaxPower`、self-powered | 单位 2 mA；self-powered 是 `bmAttributes` 的位 | 供电预算算错，自供电设备被当成总线供电 |
+
+:::tip[描述符要"对照读"，不要"看着像"就过]
+`lsusb -v` 的输出是给人看的，不是给编译器看的。逐字段对照规范的口径（尤其是方向位、包长的位域、`bInterval` 的编码）比整体扫一眼可靠得多。
+:::
+
+### 端点 stall：是设备的回答，不是主机的故障
+
+STALL 是设备对某个请求的**协议级回答**，不是"链路坏了"。Linux 内核把它翻译成 `-EPIPE`，并且明确写了处理方式：非控制端点的这个状态，要用 `usb_clear_halt()` 清除。
+
+两类要分开看：
+
+- **控制管道上的 STALL**：多半是这个请求本身设备不支持——请求码、`wLength`、数据阶段的方向对不上。
+- **非控制端点的 halt**：设备侧状态机进了错误分支，或者上一次传输被中止。清掉 halt 之后要**重新开始一次完整传输**，而不是从断点接着发。
+
+内核的 USB 错误码文档是这一节最该收藏的一页，它把每个返回值的含义写得很细：
+
+| 错误码 | 内核文档的解释 | 你该往哪查 |
+| --- | --- | --- |
+| `-EPIPE` | 端点 stall；非控制端点用 `usb_clear_halt()` 复位 | 请求是否合法、设备状态机是否复位 |
+| `-EOVERFLOW` | 返回数据超过端点包长或缓冲区（babble） | 设备多发了、声明的包长偏小、缓冲区给少了 |
+| `-EPROTO`、`-EILSEQ` | bitstuff 错、CRC 错、总线周转时间内无响应 | 线材、供电、终端匹配、连接器 |
+| `-ENOSPC` | 该请求会超订为周期性传输预留的带宽 | 间隔、包长、同时开着的流数量 |
+| `-EMSGSIZE` | 端点 maxpacket 为 0（当前 altsetting 不可用），或 ISO 包超过 maxpacket | alt setting 没选、描述符里包长为 0 |
+| `-ENODEV` | 设备已被移除 | 供电、接触、线材；注意它前面常有一串别的错误 |
+
+文档里还有一句能省下大量时间的话：`-EPROTO`、`-EILSEQ`、`-EOVERFLOW` **通常指向硬件问题**——坏设备（包括固件）或线材。看到这三个，先别在驱动里找 bug。
+
+### 带宽与间隔：周期性传输先预约再发
+
+USB 2.0 的调度单位是帧与微帧：全速一帧 1 ms；高速一帧切成 8 个微帧，每个 125 µs。等时与中断传输按帧/微帧预约时间片，控制与批量传输用剩下的带宽。速率本身是：低速 1.5 Mbit/s、全速 12 Mbit/s、高速 480 Mbit/s（内核 EHCI 文档折算成 60 MB/s）。
+
+几个直接影响预算的数字，都有明确出处：
+
+- 批量传输固定 512 字节包，一个微帧里最多放 13 个，所以理论上 50 MB/s 以上是有的；但同一份文档也说，单个 USB 2.0 设备常常在 20 MB/s 上下就到顶了。
+- 等时传输全速一个包最多 1023 字节；高速一个包 1024 字节，`wMaxPacketSize` 的 bit 12..11 还能再要 1 或 2 个事务，即每微帧最多 3072 字节，折合每帧 24576 字节（Microsoft 的等时传输文档正是用这组数做的算例）。
+- 周期性带宽默认只分配标准额度（内核 EHCI 文档提到可以通过 `uframe_periodic_max` 提高），一旦申请超过，返回的就是 `-ENOSPC`。
+
+`bInterval` 是这一节最大的坑：**它不是毫秒数，是编码**。Microsoft 的端点描述符文档把换算表列全了，并且直说"该值不代表固定时间"，实际轮询频率还取决于设备速度与主控。摘几个关键格子：
+
+| 场景 | `bInterval` | 实际轮询周期 |
+| --- | --- | --- |
+| 全速中断/等时 | 1 | 1 个 1 ms 帧 |
+| 全速中断/等时 | 2 到 3 | 2 帧 |
+| 全速中断/等时 | 4 到 7 | 4 帧 |
+| 全速中断/等时 | 8 到 15 | 8 帧 |
+| 全速等时 | 16 及以上 | 不支持（中断仍可用，周期 16 或 32 帧） |
+| 高速中断/等时 | 1 到 4 | 1、2、4、8 个微帧，即 `2^(bInterval-1)` |
+| 高速中断 | 5 及以上 | 最多 32 个微帧封顶 |
+| 任意 | 大于 255 | 规范禁止 |
+
+Linux 侧还有两条约束值得记住：间隔必须是 2 的幂，而且驱动提交时内核会把请求值**向下取到能实现的间隔**（URB 文档明确写了这一点，传了非法间隔会得到 `-EINVAL`）。所以"我明明设了 1 ms"这句话，要先确认自己设的是编码还是时间。
+
+估算预算只需要两步：
+
+```text
+每帧字节   = 包长 × 每微帧事务数 × 每帧微帧数
+占用比例   = 每帧字节 ÷ 该配置下可用的每帧字节
+```
+
+一路 1024 字节/微帧、`bInterval` 为 1 的等时流，每帧就是 1024 × 8 = 8192 字节；按最大事务数算，单个端点每帧能到 24576 字节。这说明"每帧能塞多少"是被事务数卡住的，不是被 480 Mbit/s 卡住的——算吞吐时拿 480 去除，一定会高估。
+
+### 线材与信号完整性：最后才怀疑芯片
+
+高速 USB 是 480 Mbit/s 的差分信号，线材不是"能通就行"。USB-IF 的合规更新给了全速线缆的长度口径：Standard-B 5 米、Mini-B 4.5 米、Micro-B 2 米、USB-C 4 米；低速设备必须是固定线缆，所以没有单独的线长要求。这几个数字是**线缆合规的口径**，不是"超过就一定坏"，但它解释了为什么同一根长线在不同设备上表现不同。
+
+接收端的门限更能说明问题：squelch 必须在 100 mV 以下动作（EL_16），接收灵敏度要求 150 mV 以上能可靠收包（EL_17，在测试夹具上另有 50 mV 余量）。余量不够时，表现就是"时好时坏"——温度、插拔深度、旁边有没有电机，都能改变结果。
+
+边沿速率也有口径：USB-IF 把高速边沿的合格线定在 300 ps 以上（约 2133 V/µs），100 ps 是绝对下限，更快的边沿要额外考虑 EMI 与串扰。
+
+还有一个很实用的观察角度：Microsoft 的 USB FAQ 在解释"为什么 SuperSpeed 设备没比高速设备快"时，把"USB 3.0 线缆有信号完整性问题，设备可能退回高速"列为原因之一。也就是说，**速率降级本身就是信号质量的证据**，而不是"驱动没装好"。
+
+工程上真正要控制的是四件事，没有捷径：差分对等长、参考地连续、连接器与线材的阻抗一致、屏蔽与机械固定（现场振动会让接触电阻慢慢变）。
+
+### 抓包：软件只能看到 URB，看不到总线上的包
+
+这一节要先泼一点冷水。Linux 上的 usbmon、Windows 上的 USBPcap 都是**软件抓包**，抓到的是驱动提交给主控的请求块（URB），不是总线上的令牌包、数据包、握手包。Wireshark 文档写得很直接：USB 2.0 规范第 8 章描述的那些单个包，软件嗅探器抓不到。
+
+这带来三个具体后果：
+
+- 你看到的"间隔"是驱动提交的节奏，不是总线上真实的调度节奏；
+- 握手包（ACK/NAK/STALL）不一定以包的形式出现，而是折叠进了 URB 的状态字段；
+- 主控自己有问题时，usbmon 的记录可能与总线事务对不上——内核文档自己也提醒了这一点。
+
+要抓真实的总线包，只能上硬件嗅探器：把设备串在中间，抓包主机与被测主机分开。Wireshark 文档还提到一个现实约束：目前没有带 Wireshark 支持的 USB 3.x 抓包硬件。所以"抓不到"有时不是你的配置问题，而是工具边界。
+
+| 你想回答的问题 | 用什么 | 能看到 | 看不到 |
+| --- | --- | --- | --- |
+| 驱动到底发了什么请求 | `usbmon`、`lsusb -v` | URB 内容、setup 包、方向与长度 | 总线时序、握手细节 |
+| 链路稳不稳 | 换线/换端口对比 + 错误码 | 现象是否随线变化 | 具体是哪个位出错 |
+| 电气指标合不合规 | 示波器 + 合规夹具 | 眼图、边沿、幅度、squelch | 协议层因果 |
+| 真实的包级时序 | 硬件嗅探器 | 令牌/数据/握手包 | 驱动内部状态 |
+
+## 怎么做
+
+### 第 0 步：先固定变量，写好基线
+
+排障前先记三样东西，后面每次改动都对照它：`lsusb -t` 的拓扑与速率、`dmesg` 的插入事件、以及"哪根线、哪个端口、有没有 hub"。没有基线，改完"好像好了"是没有意义的结论。
+
+### 第 1 步：确认有没有电、有没有枚举
+
+先回答最便宜的两个问题：VBUS 在不在、主机有没有看到设备。`lsusb` 看不到设备而 `dmesg` 有插入事件，说明枚举没走完；两者都没有，说明连电都没通或者端口没使能。
+
+### 第 2 步：区分"枚举失败"和"枚举成功但不对"
+
+能出现在 `lsusb` 里，说明设备描述符已经读到了，问题在描述符内容、配置选择或驱动绑定，不必再怀疑上拉和 EP0。反过来，如果设备在 `lsusb` 里一闪而过，那多半是信号或供电，先别动固件。
+
+### 第 3 步：读描述符，逐字段对照
+
+用 `lsusb -v` 拿全文，按上一节的字段表逐条对：方向位、包长位域、`bInterval` 编码、`MaxPower` 与 self-powered。这一步能解释大部分"能枚举但用不了"的问题。
+
+### 第 4 步：抓一次完整的业务操作
+
+抓包不要抓"插上电到拔下来"，那样信噪比太低。正确做法是：先开抓包，然后只做**一次**出问题的操作（一次读、一次写、一次切接口），停止，再分析。这样时间轴上只有一条因果链。
+
+### 第 5 步：算带宽预算
+
+把这条链上所有周期性端点列出来，按上一节的公式算每帧字节，再看是不是接近或超过可用额度。掉帧类问题在这一步通常就能定性，不必先去换线。
+
+### 第 6 步：最后才动硬件
+
+到这一步再做四组对比：换线（同长度、不同批次）、换端口（同主控、不同端口）、去掉 hub、外部供电。**一次只改一个变量**，每改一次都回到第 1 步重新确认。
+
+:::tip[换线也要控制变量]
+"换了根线就好了"是最容易骗人的结论。要记录：换的是长度、线规、还是带屏蔽；换完之后速率是否变化（`lsusb -t` 里的 480M/12M）；以及是不是只是插拔让接触变好了。
+:::
+
+### 一张可以照着问的清单
+
+把上面的步骤压成八个问题，现场排障时按顺序问，答不上来的那个就是下一步要取证的地方：
+
+1. 设备插上后，主机有没有发出复位？`dmesg` 里有插入事件吗？
+2. 设备描述符读到了吗？读到了，说明物理层和 EP0 基本没问题。
+3. `lsusb -t` 里的速率是多少？和设备能力、线材能力对得上吗？
+4. `lsusb -v` 里的方向位、包长、`bInterval`、`MaxPower` 和规范口径一致吗？
+5. 失败是每次都发生，还是只在特定负载、特定线材、特定端口下发生？
+6. 错误码是哪一类？`-EPIPE` 往请求合法性查，`-EPROTO` 往硬件查。
+7. 周期性端点的每帧字节算过吗？离额度还有多少余量？
+8. 直连和过 hub，表现一样吗？不一样就先解决拓扑，再谈别的。
+
+这八个问题不需要任何专用设备就能答前七个，而它们能覆盖大部分现场故障。**"重启就好了"也是线索**：重新枚举会把端点的 halt、alt setting 这些状态全部清掉，所以"重插就恢复"说明问题在设备侧的状态机，而不在主机驱动。
+
+## 代码
+
+下面三段是配套的取证工具，不是"一键诊断脚本"。第一段收集现场，第二段把 `usbmon` 的文本流按设备聚合，第三段是内核文档里的原始行，用来校准你对格式的理解。
+
+### 采集现场：拓扑、描述符、事件、抓包
+
+```bash
+# 1. 拓扑与速率：设备挂在哪条总线、跑在什么速度、中间有几层 hub
+lsusb -t
+
+# 2. 目标设备的描述符全文（bus:dev 从 lsusb 输出里抄）
+lsusb -s 3:2 -v
+
+# 3. 内核侧事件：只留插入与错误，边插边看
+sudo dmesg -w
+
+# 4. 打开 usbmon（步骤来自内核文档：先挂 debugfs，再加载模块）
+sudo mount -t debugfs none_debugs /sys/kernel/debug
+sudo modprobe usbmon
+ls /sys/kernel/debug/usb/usbmon     # 0u 是所有总线，3u 是 3 号总线
+
+# 5. 只抓一条总线，避免满屏噪声；写文件后再分析
+sudo cat /sys/kernel/debug/usb/usbmon/3u > /tmp/usb-3u.log
+
+# 6. 也可以直接交给 Wireshark 的命令行：接口名就是 usbmonN
+sudo tshark -i usbmon3 -w /tmp/usb3.pcapng
+```
+
+`lsusb -t` 里的速率列是第一个该看的东西：它同时反映了设备能力和链路质量。如果设备支持高速却停在 12M，先怀疑线材、端口和 hub，而不是驱动。
+
+### 把 usbmon 的文本流按设备聚合
+
+```python
+#!/usr/bin/env python3
+"""按 (总线, 设备地址, 端点) 聚合 usbmon 文本流，先列出失败的 URB。
+
+输入是 `cat /sys/kernel/debug/usb/usbmon/3u` 得到的内容。
+地址字的格式（URB 类型+方向 : 总线 : 设备地址 : 端点）与
+setup 包的 5 个词，都来自内核文档 usbmon.rst。
+"""
+
+import errno
+import re
+import sys
+from collections import Counter, defaultdict
+
+ADDR = re.compile(r"^([A-Za-z]{2}):(\d+):(\d+):(\d+)$")
+
+
+def errname(code):
+    """把负的 errno 数值翻成 EPIPE / EPROTO 这类名字。"""
+    n = abs(code)
+    return errno.errorcode.get(n, str(code))
+
+
+def parse(path):
+    stats = defaultdict(Counter)
+    ctrl = []                       # (总线, 设备, setup 的 5 个词)
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            t = line.split()
+            if len(t) < 5:
+                continue
+            ev, addr = t[2], t[3]   # 事件类型 S/C/E，地址字
+            m = ADDR.match(addr)
+            if not m:
+                continue
+            kind, bus, dev, ep = m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4))
+            rest = t[4:]
+
+            # 控制传输的提交事件里，第 5 个词是 setup 标记，随后 5 个词是 setup 包：
+            # bmRequestType bRequest wValue wIndex wLength
+            setup = None
+            if rest and rest[0] == "s" and len(rest) >= 6:
+                setup = [int(w, 16) for w in rest[1:6]]
+                rest = rest[6:]
+
+            if setup is not None and ev == "S":
+                ctrl.append((bus, dev, setup, kind))
+
+            if ev != "C":           # 只在回调事件上看状态
+                continue
+            try:
+                status = int(rest[0], 10)
+            except (IndexError, ValueError):
+                continue
+
+            key = (bus, dev, ep, kind)
+            stats[key]["urbs"] += 1
+            if status != 0:
+                stats[key][errname(status)] += 1
+    return stats, ctrl
+
+
+def main(path):
+    stats, ctrl = parse(path)
+
+    print("== 失败的 URB（按端点） ==")
+    for (bus, dev, ep, kind), c in sorted(stats.items()):
+        fails = {k: v for k, v in c.items() if k not in ("urbs",)}
+        if fails:
+            print(f"bus {bus} dev {dev} ep {ep} {kind}: urbs={c['urbs']} {fails}")
+
+    print("\n== 控制请求（前 20 条） ==")
+    for bus, dev, setup, kind in ctrl[:20]:
+        bm, req, val, idx, ln = setup
+        print(f"bus {bus} dev {dev} {kind} bmRequestType=0x{bm:02x} "
+              f"bRequest=0x{req:02x} wValue=0x{val:04x} "
+              f"wIndex=0x{idx:04x} wLength={ln}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "/tmp/usb-3u.log")
+```
+
+这段脚本故意只做两件事：**把失败聚出来**、**把控制请求按顺序列出来**。前者回答"哪条端点不稳定"，后者回答"驱动到底发了什么"。真正的逐包解析交给 Wireshark，别自己造轮子。
+
+### 校准格式：内核文档里的原始行
+
+```text
+d5ea89a0 3575914555 S Ci:1:001:0 s a3 00 0000 0003 0004 4 <
+d5ea89a0 3575914560 C Ci:1:001:0 0 4 = 01050000
+
+dd65f0e8 4128379752 S Bo:1:005:2 -115 31 = 55534243 ad000000 ...
+dd65f0e8 4128379808 C Bo:1:005:2 0 31 >
+```
+
+第一对是控制传输：`Ci` 表示控制输入，`s` 后面五个词就是 `bmRequestType`、`bRequest`、`wValue`、`wIndex`、`wLength`（这里是 `a3 00 0000 0003 0004`，即读 4 个字节，索引 3），回调里 `0 4 =` 表示状态 0、实际传了 4 字节，`01050000` 是数据。
+
+第二对是批量输出：提交事件的 `-115` 是"正在排队"的占位值，不是错误；回调里的 `0 31` 才是真正的完成状态与长度。**把提交事件的 `-115` 当成失败，是新手最常见的读日志错误。**
+
+## 验证
+
+排障做完要做三件事才算收工：证明现象消失、证明根因被消除、证明没有引入新问题。
+
+| 验证项 | 方法 | 通过判据 |
+| --- | --- | --- |
+| 枚举稳定 | 反复插拔同一端口，边看 `dmesg` | 每次都能读到描述符并绑定，没有 `-EPROTO` 类错误 |
+| 速率正确 | `lsusb -t` 看速率列 | 与设备能力、线材能力一致，不出现莫名的降速 |
+| 描述符自洽 | `lsusb -v` 对照字段表 | 长度链完整、方向位正确、包长与 `bInterval` 符合规范口径 |
+| 无异常 stall | 跑聚合脚本，只做一次业务操作 | 正常完成的 URB 状态应为 0，没有意外的非零状态 |
+| 带宽有余量 | 按公式算周期性占用 | 不接近额度上限，留出峰值余量 |
+| 最坏负载供电 | 满负载（发射、电机、继电器）时测 VBUS | 不塌到设备复位阈值以下，不出现断开事件 |
+| 长时稳定 | 连续跑业务，期间插拔相邻端口 | 不断连、不丢帧、不出现新的错误码 |
+
+还有一条容易被跳过：**验证要在"最坏条件"下做**。短线 + 好端口 + 空 hub 上通过，只能证明这套组合能用；真正要证明的是"现场那套线、那个 hub、那个负载"能用。把变量列成矩阵，比"再试一次"可靠：
+
+| 组合 | 目的 | 预期 |
+| --- | --- | --- |
+| 短线 + 直连主机端口 | 建立基线 | 稳定枚举、速率达标、无异常错误码 |
+| 短线 + hub | 排除 hub 影响 | 与基线一致；不一致则查 hub 供电与 TT |
+| 现场线 + 直连 | 定位线材 | 若失败，线材就是主因，不必再查固件 |
+| 现场线 + hub | 复现现场 | 必须与现场表现一致，否则说明复现条件还不全 |
+| 现场线 + hub + 满载 | 找余量边界 | 仍稳定，说明余量够；一碰就掉，说明余量在边界上 |
+
+:::warning[别把"换个端口好了"当成修好了]
+换端口能好，说明原端口的供电或信号余量不足——这是**信息**，不是解决方案。要么把这条约束写进产品说明（"必须直连主机端口"），要么把硬件改到不依赖运气。
+:::
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 插上完全没反应，`dmesg` 也没有插入事件 | 端口没使能、VBUS 没到、D+/D- 断线 | 先量 VBUS 与地，再查连接器与走线连续性 |
+| 设备在 `lsusb` 里一闪而过 | 枚举中途失败，多半是信号或 EP0 包长 | 换短认证线、换端口；再核对 `bMaxPacketSize0` |
+| 枚举成功但驱动不绑 | 描述符里的类/接口号不对，或接口号不连续 | `lsusb -v` 对照规范，检查 `bInterfaceNumber` 与 alt setting |
+| 读操作偶发 `-EPIPE` | 端点进了 halt 没清，或请求本身非法 | 清 halt 后重开一次完整传输；核对请求码与 `wLength` |
+| 偶发 `-EPROTO` / `-EOVERFLOW` | 线材、供电、终端匹配 | 按内核文档的提示先查硬件，别先改驱动 |
+| 大数据量传输吞吐上不去 | 同步小包循环，URB 队列空着 | 加大请求长度、用 URB 队列而不是一次一发 |
+| 周期性传输申请被拒（`-ENOSPC`） | 间隔太小、包长太大、同时开的流太多 | 重算每帧字节，拉开间隔或降包长 |
+| 自供电设备拔掉适配器就消失 | self-powered 位与实际不符，`bMaxPower` 也没如实声明 | 如实声明；总线供电时按 `bMaxPower` 约束设计 |
+| 长线能用、短线不能用（或反之） | 信号余量在边界上，接插件或阻抗批次不同 | 固定线材型号，做来料一致性检查 |
+| 直连正常、过 hub 就出问题 | TT/split 事务转换，或 hub 端口供电不足 | 直连对比；换带外部供电的 hub，逐级排除 |
+| 抓包里看不到握手包，以为没发生 STALL | 软件抓包只到 URB 层，握手折叠成状态码 | 改看 URB 的状态字段，必要时上硬件嗅探器 |
+| 把提交事件的 `-115` 当成失败 | 误读 usbmon 文本格式 | 只看回调事件的状态字段 |
+
+## 下一步
+
+先把"设备本来应该长什么样"补上：描述符的每个字段、类请求的语义、端点状态机怎么设计，都在 [USB 设备：描述符、枚举与 CDC/HID/MSC](./01-usb-device)；回到栏目首页看整体分工与选型，见 [USB 设备与主机](./)。
+
+如果你是在 Linux 主机上做产品，接着可以看 [Linux 排障](../linux/troubleshoot)，把内核日志、sysfs 与抓包这套方法串起来；如果问题最后落到"这块板子的电源设计裕量不够"，那就不是 USB 这一栏能解决的了，得回到供电与 PCB 那一侧。
+
+## 参考资料
+
+1. Linux 内核文档，*usbmon — The Linux Kernel documentation*。支撑本文：usbmon 的挂载与抓取步骤（`mount -t debugfs`、`modprobe usbmon`、`/sys/kernel/debug/usb/usbmon` 下 `0u` 与 `Nu` 的含义）、文本格式的地址字与 setup 包 5 个词的字段顺序、`Ci/Co/Zi/Zo/Ii/Io/Bi/Bo` 的类型方向编码、以及"usbmon 报告的是驱动发给 HCD 的请求，可能与总线事务不完全一致"的限定。[https://docs.kernel.org/usb/usbmon.html](https://docs.kernel.org/usb/usbmon.html)
+2. Linux 内核文档，*USB Error codes*。支撑本文：`-EPIPE`（端点 stall，非控制端点用 `usb_clear_halt()`）、`-EOVERFLOW`（babble）、`-EPROTO`/`-EILSEQ`（bitstuff/CRC/无响应）、`-ENOSPC`（超订周期性带宽）、`-EMSGSIZE`（maxpacket 为 0 或 ISO 包超长）、`-ENODEV`（设备移除），以及"这三类错误通常指向硬件问题"的结论。[https://docs.kernel.org/driver-api/usb/error-codes.html](https://docs.kernel.org/driver-api/usb/error-codes.html)
+3. Linux 内核文档，*USB Request Block (URB)*。支撑本文：`interval` 必须是 2 的幂、全速/低速以帧为单位而高速以微帧为单位、内核会把请求间隔向下取到可实现值、非法间隔返回 `-EINVAL`。[https://docs.kernel.org/driver-api/usb/URB.html](https://docs.kernel.org/driver-api/usb/URB.html)
+4. Linux 内核文档，*EHCI driver*。支撑本文：三档速率（480 Mbit/s 折合 60 MB/s、12 Mbit/s、1.5 Mbit/s）、批量传输 512 字节包且每微帧最多 13 个、一帧 8 个微帧且微帧 125 µs、单设备常见吞吐在 20 MB/s 量级、周期性带宽默认只分配标准额度（`uframe_periodic_max`）。[https://docs.kernel.org/usb/ehci.html](https://docs.kernel.org/usb/ehci.html)
+5. Linux 内核文档，*Power Management for USB*。支撑本文：端口"逻辑关闭"时 VBUS 可能仍然存在——多端口共用电源域，或该端口被配成充电用途，都会让供电继续。[https://docs.kernel.org/driver-api/usb/power-management.html](https://docs.kernel.org/driver-api/usb/power-management.html)
+6. Microsoft Learn，*USB configuration descriptors*。支撑本文：配置描述符示例里 `bmAttributes` 0x80 表示总线供电、`MaxPower` 0xFA 即 500 mA（该字段单位为 2 mA）、`bEndpointAddress` 的端点号与方向位、`wMaxPacketSize` 的 bit 12..11 表示每微帧事务数、`bInterval` 的含义。[https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-configuration-descriptors](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-configuration-descriptors)
+7. Microsoft Learn，*USB\_ENDPOINT\_DESCRIPTOR structure*。支撑本文：端点描述符各字段语义、`bEndpointAddress` 低 4 位与最高位的定义、`bmAttributes` 低 2 位表示传输类型、`bInterval` 不是固定时间以及全速/高速的完整换算表（高速 `period = 2^(bInterval-1)`，最大 32 个微帧，大于 255 被规范禁止）。[https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor)
+8. Microsoft Learn，*How to transfer data to USB isochronous endpoints*。支撑本文：全速一帧 1 ms、高速微帧 125 µs 且 8 个微帧构成一帧、全速等时包上限 1023 字节、高速 `wMaxPacketSize` 1024 字节并可要 1 或 2 个额外事务（每微帧最多 3072 字节、每帧 24576 字节）、全速等时在 Windows 栈上只按间隔 1 处理。[https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/transfer-data-to-isochronous-endpoints](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/transfer-data-to-isochronous-endpoints)
+9. Microsoft Learn，*USB\_DEVICE\_DESCRIPTOR structure* 与 *USB in Windows - FAQ*。支撑本文：`bMaxPacketSize0` 只能是 8、16、32、64；三档速率的标称值（低速 1.5 Mbps、全速 12 Mbps、高速 480 Mbps）；以及"USB 3.0 线缆有信号完整性问题时设备可能退回高速"这一现象。[https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_device_descriptor](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_device_descriptor) 、 [https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-faq--introductory-level](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-faq--introductory-level)
+10. USB-IF，*Compliance Updates（Electrical）*。支撑本文：2014 年 ECN 把 VBUS 最高电压抬到 5.5 V；"取电少于 100 mA 的外设可报成 bus-powered 或 self-powered"，且平均电流不得超过 `bMaxPower` 声明值；inrush 测试口径（插合后至少 100 ms、100 mA 分界、区间以低于 100 mA 持续 100 µs 结束）；全速线缆长度口径（Standard-B 5 米、Mini-B 4.5 米、Micro-B 2 米、USB-C 4 米）与低速设备必须使用固定线缆；EL_16 squelch 100 mV、EL_17 接收灵敏度 150 mV（夹具余量 50 mV）；高速边沿 300 ps 合格、100 ps 为绝对下限。[https://compliance.usb.org/index.asp?Format=Standard&UpdateFile=Electrical](https://compliance.usb.org/index.asp?Format=Standard&UpdateFile=Electrical)
+11. Wireshark Wiki，*CaptureSetup/USB*。支撑本文：软件抓包拿到的是 URB 而不是总线上的单个包（USB 2.0 规范第 8 章描述的包无法用软件嗅探器抓到）、Linux 侧走 usbmon 且接口名为 `usbmonN`、`usbmon0` 是合并流、Windows 侧用 USBPcap、要抓真实总线包必须上硬件嗅探器且目前没有带 Wireshark 支持的 USB 3.x 抓包硬件。[https://wiki.wireshark.org/CaptureSetup/USB](https://wiki.wireshark.org/CaptureSetup/USB)

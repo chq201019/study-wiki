@@ -1,0 +1,135 @@
+{
+  "round": 6,
+  "tasks": [
+    {
+      "path": "docs/hardware/esp-basics/13-spi.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 389,
+      "title": "SPI",
+      "claims_checked": 12,
+      "fixes": [
+        "修正 Mode 0 默认值与常用模式表述",
+        "补 CS 建立/保持与最高时钟",
+        "补全双工 rxlength 与 DMA 事务边界",
+        "删除无出处的设备速率表",
+        "CS 低有效补 POSITIVE_CS 反例"
+      ],
+      "summary": "按 ESP-IDF SPI Master 与头文件核对 12 条，修正模式默认值与 CS 极性，补 CS 时序、最高时钟、rxlength、DMA 事务与多从机接线。",
+      "sources": [
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html", "title": "ESP-IDF SPI Master"},
+        {"url": "https://github.com/espressif/esp-idf/blob/v5.3/components/esp_driver_spi/include/driver/spi_master.h", "title": "spi_master.h"},
+        {"url": "https://www.kernel.org/doc/Documentation/spi/spi-summary", "title": "Linux SPI 概述"}
+      ]
+    },
+    {
+      "path": "docs/software/systems/05-tcp-framing.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 374,
+      "title": "TCP 分帧",
+      "claims_checked": 12,
+      "fixes": [
+        "keepalive 补默认关闭前提",
+        "变长整数上限改为编码规则决定",
+        "HTTP 正文定界补三种方式",
+        "验证步骤 used 进度修正为 2→7→17",
+        "参考资料补 tcp(7)/RFC 9112"
+      ],
+      "summary": "按 RFC 9293/man7/Python struct 核对 12 条，补 keepalive 默认关闭、protobuf 2GiB 上限、HTTP 三种定界并修正验证数字。",
+      "sources": [
+        {"url": "https://www.rfc-editor.org/rfc/rfc9293.html", "title": "RFC 9293 TCP"},
+        {"url": "https://man7.org/linux/man-pages/man7/tcp.7.html", "title": "tcp(7)"},
+        {"url": "https://docs.python.org/3/library/struct.html", "title": "Python struct"},
+        {"url": "https://www.rfc-editor.org/rfc/rfc9112.html", "title": "RFC 9112 HTTP/1.1"}
+      ]
+    },
+    {
+      "path": "docs/software/python/concurrency-04.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 447,
+      "title": "04 验证：预测这些行为",
+      "claims_checked": 0,
+      "fixes": [
+        "从 64 行扩成 447 行实验课",
+        "六个实验统一预测/运行/判据/解释",
+        "补线程栈与 Windows spawn 说明",
+        "7 段代码逐个执行校验",
+        "常见坑扩到 13 行"
+      ],
+      "summary": "从 64 行扩到 447 行：GIL 竞态、锁、队列、线程池/进程池、asyncio 阻塞、超时取消六个可复现实验。",
+      "sources": [
+        {"url": "https://docs.python.org/3/library/threading.html", "title": "threading"},
+        {"url": "https://docs.python.org/3/library/multiprocessing.html", "title": "multiprocessing"},
+        {"url": "https://docs.python.org/3/library/asyncio-task.html", "title": "asyncio task"},
+        {"url": "https://docs.python.org/3/library/queue.html", "title": "queue"}
+      ]
+    },
+    {
+      "path": "docs/hardware/usb/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 146,
+      "title": "USB 设备与主机",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 146 行栏目首页",
+        "host/device 角色与 CDC/HID/MSC 对比",
+        "硬件四要点",
+        "TinyUSB 与厂商协议栈对比"
+      ],
+      "summary": "新建 146 行栏目首页：角色与三类设备、硬件要点、两条协议栈路线、两页阅读顺序与 UART 分工。",
+      "sources": [
+        {"url": "https://www.usb.org/defined-class-codes", "title": "USB-IF 类代码"},
+        {"url": "https://docs.tinyusb.org/en/latest/reference/usb_concepts.html", "title": "TinyUSB USB Concepts"},
+        {"url": "https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_device.html", "title": "ESP-USB Device Stack"},
+        {"url": "https://github.com/STMicroelectronics/stm32-mw-usb-device", "title": "ST USB Device 中间件"}
+      ]
+    },
+    {
+      "path": "docs/hardware/usb/01-usb-device.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 387,
+      "title": "USB 设备：描述符、枚举与三大类",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 387 行设备页",
+        "四层描述符与枚举时序",
+        "ESP32-S3 端点预算",
+        "CDC/HID/MSC 代码与回调语义",
+        "13 行常见坑"
+      ],
+      "summary": "新建 387 行：描述符树、枚举流程、端点预算、CDC-ACM/HID/MSC 的实现与验证判据。",
+      "sources": [
+        {"url": "https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_device.html", "title": "ESP-USB 设备栈"},
+        {"url": "https://docs.tinyusb.org/en/latest/reference/usb_concepts.html", "title": "TinyUSB 概念"},
+        {"url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/standard-usb-descriptors", "title": "标准 USB 描述符"},
+        {"url": "https://www.usb.org/defined-class-codes", "title": "USB-IF 类代码"}
+      ]
+    },
+    {
+      "path": "docs/hardware/usb/02-usb-troubleshooting.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 337,
+      "title": "USB 排查：上电、枚举与传输",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 337 行排查页",
+        "六层故障定位模型",
+        "枚举失败与端点错误码",
+        "usbmon/lsusb/tshark 取证",
+        "12 行常见坑"
+      ],
+      "summary": "新建 337 行：VBUS/枚举/描述符/端点/带宽/信号六层定位，错误码对照与抓包取证流程。",
+      "sources": [
+        {"url": "https://docs.kernel.org/usb/usbmon.html", "title": "Linux usbmon"},
+        {"url": "https://docs.kernel.org/driver-api/usb/error-codes.html", "title": "USB 错误码"},
+        {"url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor", "title": "USB 端点描述符"},
+        {"url": "https://wiki.wireshark.org/CaptureSetup/USB", "title": "Wireshark USB 抓包"}
+      ]
+    }
+  ]
+}

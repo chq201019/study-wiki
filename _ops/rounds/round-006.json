@@ -1,0 +1,85 @@
+{
+  "round": 6,
+  "started_at": "2026-12-12T20:52:00+08:00",
+  "goal": "第 6 轮：新开「USB 设备与主机」栏目 3 页；校验 SPI 与 TCP 分帧 2 页；把并发自测页扩成完整实验课",
+  "tasks": [
+    {
+      "id": "V-spi",
+      "lane": "V",
+      "path": "docs/hardware/esp-basics/13-spi.mdx",
+      "title": "SPI",
+      "strict": true,
+      "focus": "SPI 四种模式（CPOL/CPHA）、时钟极性与采样沿、最高时钟与走线、CS 建立/保持、全双工与短读、DMA 与事务边界、多从机接线",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+        "https://man7.org/linux/man-pages/man2/ioctl.2.html"
+      ]
+    },
+    {
+      "id": "V-framing",
+      "lane": "V",
+      "path": "docs/software/systems/05-tcp-framing.mdx",
+      "title": "TCP 分帧",
+      "strict": true,
+      "focus": "字节流没有消息边界、长度前缀与分隔符的取舍、字节序、最大帧长与内存、粘包/半包、超时与心跳、协议版本与向前兼容",
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc9293.html",
+        "https://man7.org/linux/man-pages/man7/tcp.7.html",
+        "https://docs.python.org/3/library/struct.html"
+      ]
+    },
+    {
+      "id": "E1-concurrency",
+      "lane": "E1",
+      "path": "docs/software/python/concurrency-04.mdx",
+      "title": "04 验证：预测这些行为",
+      "strict": true,
+      "focus": "从 64 行扩到 280 行左右：把自测题扩成可复现实验课（GIL 竞态、锁、队列、进程池、asyncio 阻塞、超时与取消），每个实验给预测、运行、判据与解释",
+      "sources": [
+        "https://docs.python.org/3/library/threading.html",
+        "https://docs.python.org/3/library/multiprocessing.html",
+        "https://docs.python.org/3/library/asyncio-task.html"
+      ]
+    },
+    {
+      "id": "E2-usb-index",
+      "lane": "E2",
+      "path": "docs/hardware/usb/index.mdx",
+      "title": "USB 设备与主机",
+      "strict": false,
+      "focus": "栏目首页 100～150 行：USB 2.0 的 host/device 角色、CDC/HID/MSC 三类设备、硬件（连接器、ESD、VBUS、差分线）、两条路线（TinyUSB / 厂商协议栈）、两页阅读顺序",
+      "sources": [
+        "https://www.usb.org/document-library/usb-20-specification",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/usb_device.html",
+        "https://docs.tinyusb.org/en/latest/"
+      ]
+    },
+    {
+      "id": "E2-usb-device",
+      "lane": "E2",
+      "path": "docs/hardware/usb/01-usb-device.mdx",
+      "title": "USB 设备：描述符、枚举与三大类",
+      "strict": true,
+      "focus": "设备/配置/接口/端点描述符、枚举流程、CDC-ACM 收发、HID 报告描述符、MSC 块传输；ESP32-S3 TinyUSB 代码与验证",
+      "sources": [
+        "https://www.usb.org/document-library/usb-20-specification",
+        "https://docs.tinyusb.org/en/latest/",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/usb_device.html"
+      ]
+    },
+    {
+      "id": "E2-usb-troubleshoot",
+      "lane": "E2",
+      "path": "docs/hardware/usb/02-usb-troubleshooting.mdx",
+      "title": "USB 排查：上电、枚举与传输",
+      "strict": true,
+      "focus": "VBUS 与自供电、枚举失败、描述符错误、端点 stall、带宽与间隔、线材与信号完整性、lsusb/usbmon/Wireshark 抓包、常见故障表",
+      "sources": [
+        "https://docs.kernel.org/usb/usbmon.html",
+        "https://www.usb.org/document-library/usb-20-specification",
+        "https://docs.tinyusb.org/en/latest/"
+      ]
+    }
+  ]
+}

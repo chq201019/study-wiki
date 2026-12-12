@@ -1,0 +1,505 @@
+---
+id: 01-usb-device
+title: USB 设备：描述符、枚举与 CDC/HID/MSC
+sidebar_position: 1
+description: 从设备/配置/接口/端点四层描述符讲到枚举流程，用 ESP32-S3 的 esp_tinyusb 落地 CDC-ACM 收发、HID 报告描述符与 MSC 块传输，并给出可逐条核对的验证判据。
+---
+
+# USB 设备：描述符、枚举与 CDC/HID/MSC
+
+## 问题场景
+
+同一份固件，插在 A 电脑上是一个 COM 口，插在 B 电脑上什么也不发生；换一根线又好了。或者枚举成功、端口也在，但发出去的数据对方收不到；再或者"U 盘"出来了，容量却是 0。这类问题最容易在"驱动没装"这个错误方向上耗掉一整天，因为 **USB 设备侧的故障几乎都发生在三个固定位置：描述符、枚举、类协议**，而主机的报错信息只会告诉你最后一层的结果。
+
+按现象先分层，能省掉一半的排查时间：
+
+| 你看到的现象 | 大概率卡在哪一层 | 该去的章节 |
+| --- | --- | --- |
+| 插上完全没动静，`dmesg` 一行都不出 | 电气与 PHY：D+/D- 接反、线只有电源、PHY 被 USB-Serial-JTAG 占着 | [怎么做](#怎么做) 第 1 步 |
+| 设备管理器报"未知 USB 设备（设备描述符请求失败）" | 描述符自身：长度字段与内容不一致、`wTotalLength` 与实际拼进去的字节数对不上 | [描述符速查](#描述符速查) |
+| 枚举成功，但没有出现端口 / 盘符 | 类代码或接口归属：`bInterfaceClass` 写错、复合设备缺 UFD 或 IAD | [类代码写在哪一层](#类代码写在哪一层决定主机怎么绑驱动) |
+| 端口打开就断，或只收到第一包 | 端点与缓冲：`write_queue` 的返回值没管、DTR 没置位、回调里阻塞 | [CDC-ACM 代码](#1-cdc-acm-回环) |
+| 盘符出现但容量 0，写入立刻失败 | 类协议：`capacity` / `read10` / `write10` 的返回值语义用错 | [MSC 代码](#3-msc-只读盘) |
+
+**这一页讲什么**：把"描述符怎么写、主机怎么问、类协议怎么接"连成一条线，落到 ESP32-S3 上的 `esp_tinyusb` 代码，最后给出能一条条核对的验证动作。
+
+**边界**：只讲设备侧（Device）。主机侧（Host，让板子去读 U 盘/键盘）不在本页；音频（UAC）与摄像头（UVC）不展开。排障的完整清单在 [02 USB 排障](./02-usb-troubleshooting)。
+
+**口径**：描述符字段以 `usbspec.h` 的 DDI 文档与 USB-IF 的类代码表为准；ESP32-S3 的引脚、端点数、`esp_tinyusb` 的 API 以 Espressif 的 ESP-USB 编程指南与组件 README 为准；TinyUSB 的回调签名以上游头文件（`hid_device.h`、`msc_device.h`、`tinyusb_cdc_acm.h`）为准。组件版本之间字段会变，抄之前对一眼你本地 `managed_components/` 里的头文件。
+
+## 原理
+
+### 描述符是一棵树，主机按树读
+
+主机不"猜"设备能力，它从设备描述符开始，一层层往下读：设备 → 配置 → 接口 → 端点，中间还可能夹着类特定描述符。每一层都用 `bLength` + `bDescriptorType` 开头，所以主机能像走链表一样跳过它不认识的描述符——厂商自定义描述符能混进去，靠的就是长度字段诚实。
+
+```mermaid
+graph TD
+  D["设备描述符<br/>bcdUSB、VID/PID、bMaxPacketSize0"] --> C["配置描述符<br/>bNumInterfaces、MaxPower"]
+  C --> I0["接口 0<br/>bInterfaceClass 0x02"]
+  C --> I1["接口 1<br/>bInterfaceClass 0x0A"]
+  I0 --> N["端点 IN，中断<br/>串口状态通知"]
+  I1 --> TX["端点 IN，批量<br/>设备到主机"]
+  I1 --> RX["端点 OUT，批量<br/>主机到设备"]
+  C --> CS["类特定描述符<br/>CDC 功能描述符 / HID 0x21"]
+  CS --> RD["报告描述符 0x22<br/>HID 才有"]
+```
+
+### 描述符速查
+
+| 描述符 | 长度 | 你真正要关心的字段 | 最容易写错的地方 |
+| --- | --- | --- | --- |
+| 设备 | 18 字节（`usbspec.h` 里 14 个字段相加） | `bcdUSB`、`idVendor`/`idProduct`、`bMaxPacketSize0`、`bNumConfigurations` | `bMaxPacketSize0` 只能取 8/16/32/64，填别的值主机直接不认 |
+| 配置 | **固定 9 字节**，后面跟着下级描述符 | `wTotalLength`、`bNumInterfaces`、`bmAttributes`、`MaxPower` | `wTotalLength` 只算了自己，没把接口和端点算进去——这是"描述符请求失败"的第一大原因 |
+| 接口 | 9 字节（7 个单字节字段 + 2 字节头） | `bInterfaceNumber`、`bAlternateSetting`、`bNumEndpoints`、类/子类/协议三元组 | `bNumEndpoints` 与实际端点描述符个数不一致 |
+| 端点 | 7 字节（6 个字段相加） | `bEndpointAddress`、`bmAttributes`、`wMaxPacketSize`、`bInterval` | 方向位（bit 7）与端点号（低 4 位）写反；`wMaxPacketSize` 超过该传输类型在全速下的上限 |
+| 字符串 | 变长 | `iManufacturer`/`iProduct`/`iSerialNumber` 是**索引**，不是字符串本身 | 索引指向一个不存在的字符串描述符，主机取到 0 长度 |
+
+几条字段语义值得单独记：
+
+- **`wTotalLength` 是整棵子树的长度**：配置描述符本身 + 所有接口 + 所有端点 + 所有类特定描述符。MS Learn 的定义里明确写了它"包含随配置描述符一起返回的所有接口、端点、类或厂商描述符"。
+- **`bmAttributes`（配置层）的第 5/6/7 位**分别是"支持远程唤醒""自供电""总线供电"。`MaxPower` 的单位是 **2 mA**，所以 500 mA 要写 0xFA；并且它只在 bit 7 置位时有效。
+- **端点方向在 `bEndpointAddress` 的 bit 7**，1 是 IN（设备到主机），0 是 OUT；低 4 位是端点号，端点 0 固定给控制传输。
+- **端点类型在 `bmAttributes` 的低 2 位**，取值对应 `USB_ENDPOINT_TYPE_CONTROL` / `ISOCHRONOUS` / `BULK` / `INTERRUPT` 四个常量；`bInterval` 只对中断和等时端点有意义，其它类型忽略。
+- **全速下 `bInterval` 以 1 ms 帧为单位**：写 1 就是每帧轮询一次，也就是 1 ms 一次。
+
+### 类代码写在哪一层，决定主机怎么绑驱动
+
+USB-IF 的类代码表把 Base Class 分成"只能写在设备描述符""只能写在接口描述符""两处都行"三类。这条规则直接决定了复合设备怎么写：
+
+| 类代码 | 含义 | 能写在哪 |
+| --- | --- | --- |
+| 0x00 | 由接口描述符决定 | 仅设备 |
+| 0x02 | 通信与 CDC 控制 | 设备或接口 |
+| 0x03 | HID | 仅接口 |
+| 0x08 | 大容量存储（MSC） | 仅接口 |
+| 0x0A | CDC-Data | 仅接口 |
+
+于是**复合设备**（比如 CDC + MSC 二合一）的设备描述符要么写 0x00 让主机去接口里找，要么写 0xEF（Miscellaneous）。`esp_tinyusb` 的 `tinyusb_driver_install()` 文档里还有一条硬约束：自己写带 Interface Association Descriptor 的复合描述符时，`bDeviceClass` 必须保持 `TUSB_CLASS_MISC`、`bDeviceSubClass` 保持 `MISC_SUBCLASS_COMMON`。
+
+### 四种传输类型，和它们各自的包大小上限
+
+| 传输类型 | 谁发起 | 全速单包上限 | 典型用途 | 出错时的行为 |
+| --- | --- | --- | --- | --- |
+| 控制 | 主机 | 64 字节 | 枚举、标准请求、类请求 | 有握手与重传，失败会 STALL |
+| 批量 | 主机 | 64 字节 | CDC 数据、MSC 读写 | 有握手与重传，带宽让给别的传输 |
+| 中断 | 主机轮询 | 64 字节 | HID 报告、CDC 通知 | 有重传，延迟有上界 |
+| 等时 | 主机 | 见规范按速率分配 | 音频、视频 | 不重传，丢了就是丢了 |
+
+高速批量端点可以到 512 字节，但 **ESP32-S3 的 USB 只有全速（12 Mbps）**，所以本页所有端点都是 64 字节包。这一点会被忽略，然后出现"照抄高速例程、`wMaxPacketSize` 写 512、主机不理"的情况。
+
+### 端点预算：组合类之前先算一遍
+
+ESP32-S3 的 USB 设备控制器提供 **端点 0 加 6 个可配置端点**，其中**最多 5 个 IN 端点（含端点 0）可以同时工作**。这决定了一个设备能不能同时挂多个类：
+
+| 组合 | 需要的端点 | 是否放得下 |
+| --- | --- | --- |
+| 只做 CDC-ACM | 中断 IN ×1 + 批量 IN ×1 + 批量 OUT ×1，加 EP0 | 放得下，还剩 3 个 |
+| 只做 HID | 中断 IN ×1，加 EP0 | 放得下 |
+| 只做 MSC | 批量 IN ×1 + 批量 OUT ×1，加 EP0 | 放得下 |
+| CDC + MSC | IN：EP0 + 通知 + CDC 数据 + MSC 数据 = 4 | 放得下 |
+| CDC ×2 + HID + MSC | IN 会超过 5 个 | 放不下，得砍类或换芯片 |
+
+算不出来时就先用默认描述符跑通一个类，再逐个加——加不上去的那一个，通常就是端点或 IN 数量撞墙了，而不是代码写错。
+
+### 枚举：主机一层层问，设备一层层答
+
+TinyUSB 的文档把枚举概括成七步：检测连接 → 复位 → 读描述符 → 分配地址 → 配置设备 → 加载类驱动 → 正常工作。把这些展开成主机侧的动作，就是下面这条时序：
+
+```mermaid
+sequenceDiagram
+    participant H as 主机
+    participant D as 设备
+    H->>D: 检测到连接（D+ 上拉）
+    H->>D: 复位总线，设备进入 Default，地址 0
+    H->>D: GET_DESCRIPTOR（设备描述符）
+    D-->>H: 18 字节设备描述符
+    H->>D: SET_ADDRESS（分配唯一地址）
+    H->>D: GET_DESCRIPTOR（配置描述符，9 字节固定头）
+    D-->>H: wTotalLength 告诉主机还要读多少
+    H->>D: GET_DESCRIPTOR（整棵配置树）
+    H->>D: GET_DESCRIPTOR（字符串描述符）
+    H->>D: SET_CONFIGURATION
+    D-->>H: 进入 Configured，类驱动开始工作
+```
+
+对应到排障上，每一步失败的表现完全不同：
+
+| 卡在哪一步 | 现象 | 说明 |
+| --- | --- | --- |
+| 第 1 步之前 | 什么都没有 | 电气问题：线、D+/D- 极性、PHY 被占、上拉缺失 |
+| 读设备描述符 | "设备描述符请求失败" | 设备描述符长度或内容不合法，主机读不到完整 18 字节 |
+| 读配置描述符 | "未知设备"、枚举反复重试 | `wTotalLength` 大于实际能返回的字节数，主机越读越错 |
+| 读字符串 | 设备名空白但功能正常 | `iProduct` 等索引越界，字符串描述符缺失 |
+| SET_CONFIGURATION 之后 | 设备在线，但没有端口/盘符 | 类代码不对，或复合设备缺 UFD/IAD，主机不知道把几个接口当"一个功能" |
+
+枚举本身由协议栈完成，应用侧唯一要主动做的事是**把描述符写对**，以及在 `TINYUSB_EVENT_ATTACHED` / `TINYUSB_EVENT_DETACHED` 这类事件里维护自己的状态。
+
+### CDC-ACM：两个接口假装成一个串口
+
+CDC-ACM 不是一个接口，是**一组**：通信接口的 `bInterfaceClass` 是 0x02、子类是 ACM（0x02），数据接口的 `bInterfaceClass` 是 0x0A；两者用 Union Functional Descriptor 绑在一起，主机才知道"这两个接口是一个串口"。通信接口上挂一个**中断 IN 端点**送串口状态通知（DTR/RTS、线路编码变化），数据接口上挂**批量 IN/OUT** 搬真正的字节。
+
+协议字段由所选的控制模型决定：CDC 允许任意值，用 AT 命令集时取 0x01。协议号影响主机加载哪个驱动，但不影响你收发字节。
+
+最容易被误解的一点：**USB CDC 传的是字节流，不是 UART 时序**。TinyUSB 文档写得很直白——波特率、数据位、校验位只是主机"请求"的设置，你可以照做、可以翻译成真实 UART 的配置、也可以完全忽略。所以"改了波特率速度没变"不是 bug。
+
+### HID：报告描述符是 item 流，不是定长结构
+
+HID 有两份描述符：接口层的 HID 描述符（类型 0x21，说明报告描述符多长）和**报告描述符**（类型 0x22）。后者是一串 item，不是结构体，每个 item 的头部一个字节按固定规则拼：
+
+```text
+item 头字节 = (tag << 4) | (type << 2) | size
+type：0 = Main，1 = Global，2 = Local
+size：0 = 无数据，1/2/3 = 后面跟 1/2/4 字节小端数据
+```
+
+常用的 item 字节（按上面规则算出来的，TinyUSB 的 `hid.h` 就是这套编码）：
+
+| 字节 | 含义 | 后面跟的数据 |
+| --- | --- | --- |
+| `0x05` | Usage Page（Global，tag 0） | 1 字节页号，0x01 是通用桌面，0x07 是键盘 |
+| `0x09` | Usage（Local，tag 0） | 1 字节用法号 |
+| `0x15` / `0x25` | Logical Minimum / Maximum | 1 字节，有符号语义 |
+| `0x19` / `0x29` | Usage Minimum / Maximum | 1 字节，用于成组声明 |
+| `0x75` / `0x95` | Report Size / Report Count | 1 字节，一个字段几位、共几个字段 |
+| `0x81` | Input（Main，tag 8） | 1 字节属性位，0x02 = 数据/变量/绝对，0x01 = 常量（填充） |
+| `0xA1` / `0xC0` | Collection 开始 / 结束 | 0xA1 后跟 1 字节集合类型，0xC0 不带数据 |
+| `0x85` | Report ID（Global，tag 8） | 1 字节；一旦用了它，每个报告的第一个字节就是 ID |
+
+把这几条拼起来，键盘报告描述符的骨架就是：`05 01`（通用桌面）→ `09 06`（键盘）→ `A1 01`（应用集合）→ 然后是 8 个修饰键位（`75 01` + `95 08` + `81 02`）、1 字节保留（`75 08` + `95 01` + `81 01`）、6 个键码字节（`75 08` + `95 06` + `81 00`）→ `C0`。这和 TinyUSB 的 `hid_keyboard_report_t` 布局一一对应：
+
+```c
+typedef struct {
+  uint8_t modifier;   /* 8 个修饰键，一位一个 */
+  uint8_t reserved;   /* 恒为 0 */
+  uint8_t keycode[6]; /* 当前按下的键码，HID_KEY_A = 0x04 */
+} hid_keyboard_report_t;
+```
+
+**描述符与报告必须逐字节对齐**：这段描述符算出来的报告长度是 8 字节，`tud_hid_n_report()` 就只能发 8 字节；多一个字节或少一个字节，主机的表现都是"设备在，按键没反应"。另外，TinyUSB 的 HID 端点缓冲 `CFG_TUD_HID_EP_BUFSIZE` 默认 64 字节，并且**用了 Report ID 时要把那 1 个 ID 字节算进去**。
+
+发键盘报告还有一条纪律：**按下和松开都要发**。只发按下不发松开，主机会认为你一直按着。TinyUSB 的 HID 文档专门写了这一点。
+
+### MSC：BOT 三阶段，块是唯一单位
+
+MSC 用的是 Bulk-Only Transport（BOT），一次命令固定三段：主机发命令块（CBW）→ 数据阶段（可能没有）→ 设备回状态块（CSW）。命令是 SCSI 的 `READ10` / `WRITE10`，单位是**逻辑块**，地址算成 `lba × 块大小 + offset`。`offset` 只在传输缓冲小于一个块时才用得上。
+
+对应用来说，MSC 只要求你回答四个问题：介质在不在（`test_unit_ready`）、有多大（`capacity`）、这一块读什么（`read10`）、这一块写什么（`write10`）。**文件系统不在这层**——FAT、LittleFS 是介质那一侧的事，TinyUSB 只搬块。所以"插上电脑提示要格式化"通常说明你的介质里本来就没有合法文件系统，不是 USB 的问题。
+
+## 怎么做
+
+### 第 1 步：先把硬件和 PHY 确认掉
+
+ESP32-S3 把 USB 1.1 全速外设的 **D+ 接 GPIO20、D- 接 GPIO19**。这两根线同时归 USB-OTG 和 USB-Serial-JTAG 两套控制器使用，而**芯片只有一个 PHY，两者只能有一个在跑**。所以：
+
+| 检查项 | 正确做法 | 错了会怎样 |
+| --- | --- | --- |
+| 用哪个口 | 开发板上丝印 `USB` 的口一般就是 OTG 口 | 插到 `UART` 口上，永远枚举不出来 |
+| 调试日志走哪 | 跑 TinyUSB 设备时，日志走 UART0 的引脚 | 日志和 USB 抢同一个 PHY，谁都不正常 |
+| 自供电设备 | 用分压或比较器把 VBUS 降到 3.3V 逻辑，接 `vbus_monitor_io` | 拔线后设备不知道自己已被拔掉，主机侧状态错乱 |
+| 烧录 | TinyUSB 占了 USB 后，按住 BOOT 复位进 ROM 下载模式 | 以为板子变砖了 |
+
+自供电设备要监测 VBUS 的判据是：**高于 4.75 V 视为有效、低于 4.35 V 视为无效**，并且拔线后 3 ms 内检测脚必须变为低电平。ESP32-S3 的引脚只能耐 3.3 V，所以不能把 VBUS 直接接上去。
+
+### 第 2 步：装组件
+
+```bash
+idf.py add-dependency "espressif/esp_tinyusb^3.0.1"
+```
+
+`esp_tinyusb` 已经把 TinyUSB 作为子模块打包进来，不需要再单独加一个 `tinyusb` 依赖。
+
+### 第 3 步：在 menuconfig 里打开要用的类
+
+| 选项 | 作用 | 不开的后果 |
+| --- | --- | --- |
+| `CONFIG_TINYUSB_CDC_ENABLED` | 编进 CDC-ACM 类 | `tinyusb_cdcacm_init()` 在头文件里就报错 |
+| `CONFIG_TINYUSB_MSC_ENABLED` | 编进 MSC 类 | MSC 的存储 API 链接不到 |
+| `CONFIG_TINYUSB_HID_COUNT` | HID 接口实例数 | `tud_hid_*` 全部不可用 |
+| `CONFIG_TINYUSB_MSC_BUFSIZE` | MSC 单缓冲大小 | 太小则吞吐极低，见第 5 步 |
+| `CONFIG_TINYUSB_DESC_*` | 默认描述符里的厂商/产品字符串 | 用默认值时设备名全是占位符 |
+
+TinyUSB 的日志级别也在这里调；枚举类问题基本都要先把日志开大才看得见。
+
+### 第 4 步：装驱动，并决定描述符用默认还是自己写
+
+`esp_tinyusb` 的默认描述符**只覆盖 CDC、MSC、NCM** 这几类"很少需要改描述符"的设备。这句话是决定要不要手写描述符的分水岭：
+
+| 你的需求 | 描述符怎么处理 |
+| --- | --- |
+| 只做 CDC-ACM 或只做 MSC | 用 `TINYUSB_DEFAULT_CONFIG()`，描述符字段全留 `NULL` |
+| CDC + MSC 复合 | 同上，默认配置已经覆盖 |
+| 做 HID、MIDI、DFU、Vendor | **配置描述符必须自己写**（这几类没有默认配置描述符）；设备描述符可留 `NULL` 用默认值 |
+| 要改 VID/PID 或产品名 | 改 `CONFIG_TINYUSB_DESC_*`，或整份自定义 |
+
+`TINYUSB_DEFAULT_CONFIG()` 的用法是先拿默认值、再只改需要的字段；没填的描述符指针在安装时会被替换成默认值。默认序列号取自芯片 eFuse 里的 MAC，是 12 个大写十六进制字符，所以同一份固件烧到不同板子上能被主机区分开。
+
+### 第 5 步：按类填回调
+
+| 你要的功能 | 用哪个类 | 必须实现的东西 |
+| --- | --- | --- |
+| 虚拟串口 | CDC-ACM | `tinyusb_cdcacm_init()` + 收数据回调（或在任务里轮询 `read`） |
+| 键盘/鼠标/自定义输入 | HID | 报告描述符 + `tud_hid_ready()` 判断 + 报告发送 |
+| 把 Flash 或 SD 卡变成 U 盘 | MSC | `test_unit_ready` / `capacity` / `read10` / `write10` / `scsi` |
+| 自定义协议 | Vendor | 收发端点 + `tud_vendor_*` 回调 |
+
+MSC 的缓冲大小值得单独调一次。官方 README 在 ESP32-S3 上给出的量级是：512 字节缓冲时读约 0.566 MB/s、写约 0.236 MB/s；8192 字节缓冲时读约 0.925 MB/s、写约 0.928 MB/s。**这是官方给出的参考值，不是本页实测**，但趋势很清楚：缓冲小于一个块，吞吐会掉一个档次。另外内部 SPI Flash 做 MSC 时，写 Flash 期间代码执行会被挂起，所以官方把它定位成"演示用"，真要速度就上 SD 卡。
+
+## 代码
+
+### 1 CDC-ACM 回环
+
+```c
+#include "tinyusb.h"
+#include "tinyusb_default_config.h"
+#include "tinyusb_cdc_acm.h"
+#include "esp_log.h"
+
+#define CDC_ITF TINYUSB_CDC_ACM_0
+static const char *TAG = "cdc";
+
+/* 收到数据时被调用；itf 是接口号，event->type 区分 RX / 线路状态 / 线路编码 */
+static void cdc_rx_cb(int itf, cdcacm_event_t *event)
+{
+    uint8_t buf[256];
+    size_t rx_size = 0;
+
+    if (event->type != CDC_EVENT_RX) {
+        return;
+    }
+    if (tinyusb_cdcacm_read(itf, buf, sizeof(buf), &rx_size) != ESP_OK || rx_size == 0) {
+        return;
+    }
+
+    /* write_queue 返回"实际排进队列"的字节数，可能小于 rx_size；
+       剩下的必须自己留着下次再发，直接丢掉就是 FLOW 丢失 */
+    size_t queued = tinyusb_cdcacm_write_queue(itf, buf, rx_size);
+    if (queued < rx_size) {
+        ESP_LOGW(TAG, "TX 队列只吃下 %u/%u 字节", (unsigned)queued, (unsigned)rx_size);
+    }
+    /* timeout_ticks = 0 表示非阻塞；不要在 CDC 回调里用带超时的 flush，
+       TinyUSB 可能把端点刷新推迟到回调结束之后，flush 会一直等到超时 */
+    tinyusb_cdcacm_write_flush(itf, 0);
+}
+
+void app_main(void)
+{
+    const tinyusb_config_t tusb_cfg = TINYUSB_DEFAULT_CONFIG();
+    ESP_ERROR_CHECK(tinyusb_driver_install(&tusb_cfg));
+
+    const tinyusb_config_cdcacm_t acm_cfg = {
+        .cdc_port = CDC_ITF,
+        .callback_rx = cdc_rx_cb,
+        .callback_rx_wanted_char = NULL,
+        .callback_line_state_changed = NULL,
+        .callback_line_coding_changed = NULL,
+    };
+    ESP_ERROR_CHECK(tinyusb_cdcacm_init(&acm_cfg));
+}
+```
+
+三个 API 的语义（都在 `tinyusb_cdc_acm.h` 里写明了）：
+
+| 函数 | 返回值 | 什么时候用 |
+| --- | --- | --- |
+| `tinyusb_cdcacm_write_queue(itf, buf, len)` | 实际入队字节数，接口没初始化或缓冲满时返回 0 | 所有发送都走它，先入队 |
+| `tinyusb_cdcacm_write_flush(itf, timeout_ticks)` | `ESP_OK` / `ESP_ERR_NOT_FINISHED` / `ESP_ERR_TIMEOUT` / `ESP_FAIL` | 入队后立刻推出去；`0` 为非阻塞 |
+| `tinyusb_cdcacm_read(itf, buf, sz, &rx_size)` | `ESP_OK`，实际长度写在 `rx_size` | 收数据，回调里或任务里都行 |
+
+### 2 HID 键盘
+
+HID 没有默认配置描述符，得自己写一份（这也是它比 CDC/MSC 麻烦的地方）。这里只给"描述符怎么来"与"报告怎么发"两段关键代码，完整的 `usb_descriptors.c` 以官方 `tusb_hid` 例程为底稿：
+
+```c
+#include "tusb.h"
+
+/* 用 TinyUSB 的模板生成报告描述符，避免手写字节能对不上 */
+static const uint8_t hid_report_desc[] = {
+    TUD_HID_REPORT_DESC_KEYBOARD()
+};
+
+/* 应用必须提供：把报告描述符交给协议栈 */
+uint8_t const *tud_hid_descriptor_report_cb(uint8_t instance)
+{
+    (void)instance;
+    return hid_report_desc;
+}
+
+/* 按一次 A 键：先发按下，再发松开 */
+void press_a(void)
+{
+    uint8_t keycode[6] = { HID_KEY_A };
+
+    if (!tud_hid_ready()) {
+        return;                     /* 上一个报告还没发完，这一帧跳过 */
+    }
+    tud_hid_keyboard_report(0, 0, keycode);
+
+    vTaskDelay(pdMS_TO_TICKS(20));
+
+    uint8_t release[6] = { 0 };     /* 全 0 = 松开，不发这一步主机会当成一直按住 */
+    tud_hid_keyboard_report(0, 0, release);
+}
+
+/* 主机下发的输出报告（比如 Caps Lock 灯）走这里 */
+void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id,
+                           hid_report_type_t report_type,
+                           uint8_t const *buffer, uint16_t bufsize)
+{
+    (void)instance; (void)report_id; (void)report_type;
+    if (bufsize > 0) {
+        /* buffer[0] 的 bit0..bit4 是 Num/Caps/Scroll/Compose/Kana 灯 */
+    }
+}
+```
+
+`tud_hid_keyboard_report(report_id, modifier, keycode[6])` 的第二个参数是**修饰键字节**，不是报告数组——它和 `keycode` 一起拼成 8 字节报告。键码用 `hid.h` 里的常量（`HID_KEY_A` = 0x04），别自己记数字。
+
+### 3 MSC 只读盘
+
+MSC 必须实现的那几个回调，签名照抄 `msc_device.h`，返回值语义全在这里：
+
+```c
+#include "tusb.h"
+
+#define BLOCK_SIZE  512
+#define BLOCK_COUNT 64
+static uint8_t disk[BLOCK_SIZE * BLOCK_COUNT];
+
+/* void 返回，直接写两个出参 */
+void tud_msc_capacity_cb(uint8_t lun, uint32_t *block_count, uint16_t *block_size)
+{
+    (void)lun;
+    *block_count = BLOCK_COUNT;
+    *block_size  = BLOCK_SIZE;
+}
+
+/* 返回 true 表示介质就绪；返回 false 主机会认为"没插盘" */
+bool tud_msc_test_unit_ready_cb(uint8_t lun)
+{
+    (void)lun;
+    return true;
+}
+
+/* 地址 = lba * BLOCK_SIZE + offset；返回实际搬运的字节数 */
+int32_t tud_msc_read10_cb(uint8_t lun, uint32_t lba, uint32_t offset,
+                          void *buffer, uint32_t bufsize)
+{
+    (void)lun;
+    uint32_t addr = lba * BLOCK_SIZE + offset;
+    if (addr + bufsize > sizeof(disk)) {
+        return TUD_MSC_RET_ERROR;          /* -1：越界，主机收到 STALL */
+    }
+    memcpy(buffer, disk + addr, bufsize);
+    return (int32_t)bufsize;
+}
+
+/* 只读盘：写一律拒绝，主机侧表现为"磁盘写保护" */
+int32_t tud_msc_write10_cb(uint8_t lun, uint32_t lba, uint32_t offset,
+                           uint8_t *buffer, uint32_t bufsize)
+{
+    (void)lun; (void)lba; (void)offset; (void)buffer; (void)bufsize;
+    return TUD_MSC_RET_ERROR;
+}
+
+/* 没被内置实现覆盖的 SCSI 命令落到这里；返回负值 = 不支持，协议栈会把端点 STALL */
+int32_t tud_msc_scsi_cb(uint8_t lun, uint8_t const scsi_cmd[16],
+                        void *buffer, uint16_t bufsize)
+{
+    (void)lun; (void)scsi_cmd; (void)buffer; (void)bufsize;
+    return -1;
+}
+```
+
+三个返回值的含义别混：`TUD_MSC_RET_BUSY`（0）表示"现在忙，稍后用同样参数再调我一次"，`TUD_MSC_RET_ERROR`（-1）表示"这条命令失败"，`TUD_MSC_RET_ASYNC`（-2）表示"我要后台慢慢搬，搬完自己调 `tud_msc_async_io_done()`"。用错 `BUSY` 和 `ERROR` 的典型症状是主机反复重试或直接判盘坏。
+
+真要落盘，`write10` 必须**在数据真正写到介质之后才返回成功**——TinyUSB 的文档明确说了：`write10_complete_cb()` 是在主机收到状态之后才跑的，在那个回调里刷缓存属于"尽力而为"，不能把已确认的写变成持久化保证。
+
+## 验证
+
+顺序是先看枚举成不成功，再看描述符自不自洽，最后逐个类验收。**下面这些是判据和命令，本页没有在实物上逐条跑过**；哪一步不对，去 [02 USB 排障](./02-usb-troubleshooting) 按现象查。
+
+### 枚举是否成功
+
+| 平台 | 命令 | 期望 |
+| --- | --- | --- |
+| Linux | `dmesg -w` 后插线 | 出现 `new full-speed USB device`，随后是 VID/PID |
+| Linux | `lsusb` | 能看到你写的 `ID xxxx:yyyy` |
+| Linux | `lsusb -v -d xxxx:yyyy` | 能打印出设备/配置/接口/端点四层，`wTotalLength` 与实际字节数一致 |
+| Linux | `ls /dev/ttyACM*` | CDC 成功时多出一个节点 |
+| Windows | 设备管理器 → 属性 → 详细信息 → 硬件 ID | 出现 `USB\Vid_xxxx&Pid_yyyy` 形式的硬件 ID |
+| Windows | 设备管理器 → 属性 → 事件 | 枚举失败时这里有具体阶段 |
+
+### 描述符自检清单
+
+`lsusb -v` 的输出对着这张表逐行看，比猜快得多：
+
+| 检查点 | 应该是 | 常见偏差 |
+| --- | --- | --- |
+| 设备描述符长度 | 18 | 17 或 19，多半是字段漏写/多写 |
+| `bMaxPacketSize0` | 8/16/32/64 之一 | 写成 512（那是高速批量端点的大小） |
+| `bNumConfigurations` | 与实际的配置描述符个数一致 | 写 1 但塞了 2 份配置 |
+| `wTotalLength` | 等于整棵配置子树的字节数 | 只算了 9 字节头 |
+| 每个接口的 `bNumEndpoints` | 等于其下端点描述符个数 | 复制粘贴后忘了改 |
+| 端点 `wMaxPacketSize` | 全速下不超过 64 | 照抄高速例程写了 512 |
+| `iProduct` 等索引 | 指向存在的字符串描述符 | 索引越界，设备名空白 |
+
+### 三个类各自的验收动作
+
+| 类 | 动作 | 通过的判据 |
+| --- | --- | --- |
+| CDC-ACM | `stty -F /dev/ttyACM0 raw` 后 `cat /dev/ttyACM0`，另一个终端 `echo hello > /dev/ttyACM0` | 回环代码下能原样看到 `hello`；连续发 1 KB 不丢字节 |
+| CDC-ACM | 拔掉终端再重连 | `connected`（DTR）状态跟着变，但没有死机或丢端点 |
+| HID | `evtest` 选到键盘设备后触发按键 | 能看到 `EV_KEY` 与对应键码，按下和松开各一条 |
+| HID | 按住不放再看 | 只报一次按下，不会变成连发（描述符与报告对齐时才是这个结果） |
+| MSC | `lsblk` / `blkid` | 出现一个新块设备，容量等于 `BLOCK_COUNT × BLOCK_SIZE` |
+| MSC | `dd if=/dev/zero of=/dev/sdX bs=512 count=1` | 只读盘必须报写保护/IO 错误，而不是"写成功但读回是旧数据" |
+| MSC | `dd if=/dev/sdX of=/tmp/a.bin bs=512 count=8` | 读出的内容与 `read10` 返回的缓冲一致 |
+
+### 反复插拔才算过
+
+一次枚举成功不代表稳定。至少做三轮：**插上→拔掉→立刻插上**，以及**插上→复位板子→再枚举**。重点看两个地方：`TINYUSB_EVENT_DETACHED` 之后应用状态有没有清干净，以及第二次枚举时端点是否还能正常打开。这两件事在只插一次时完全看不出来。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 插上完全没反应，`dmesg` 无输出 | 用了只能充电的线，或插在板子的 UART 口而不是 USB 口 | 换数据线，确认插的是 OTG 口 |
+| 跑起 TinyUSB 后日志全没了，USB 也不认 | USB-OTG 与 USB-Serial-JTAG 共用一个 PHY，只能有一个在跑 | 日志改走 UART0，引脚让给 USB 设备 |
+| 设备管理器报"设备描述符请求失败" | 设备描述符长度不对，或 `wTotalLength` 小于实际拼进去的字节数 | 先只保留一个接口一个端点跑通，再逐个加回去 |
+| 枚举成功但没有端口/盘符 | 接口的 `bInterfaceClass` 写错；复合设备缺 UFD 或 IAD | 对着 USB-IF 类代码表核对三元组；复合设备补 IAD 并把设备类设成 0xEF |
+| CDC 只收到第一包就没下文 | 只在回调里读了一次，没有在任务里持续轮询 | 在 `tud_task()` 之后循环读，或用回调+队列把数据搬走 |
+| 发送偶发丢数据 | 没检查 `write_queue` 的返回值，队列满时后面的字节被丢 | 保留未入队部分重试；发送前看 `write_available` |
+| 串口工具打开后设备像"卡住" | 终端没置 DTR，数据被当成无人接收 | 区分 `connected`（要 DTR）与 `ready`（端点都开），别用错判断 |
+| HID 设备在，但按键没反应 | 报告描述符声明的长度与实际发送的报告不一致；或用了 Report ID 却没把 ID 字节算进去 | 用官方模板生成描述符；`tud_hid_n_report()` 的 `len` 与描述符逐字节对齐 |
+| 按一下就变成连发 | 只发了按下报告，没发松开报告 | 按下后补一条全 0 报告，或按键释放时再发一次 |
+| U 盘出来了但容量为 0 | `capacity` 回调没被调用，或块大小/块数填了 0；也可能是 `test_unit_ready` 返回 false | 先在 `capacity` 里打日志确认被调用；`block_size` 用 512 这类真实值 |
+| MSC 写入极慢 | 缓冲小于一个块；或介质是内部 SPI Flash（写 Flash 时取指被挂起） | 把 `CONFIG_TINYUSB_MSC_BUFSIZE` 调到 8192；换 SD 卡 |
+| 定义 `tud_suspend_cb` 后链接报重复定义 | `esp_tinyusb` 内部已经实现了挂起/恢复回调，应用不能再定义 | 改用设备事件回调里的 `TINYUSB_EVENT_SUSPENDED` / `RESUMED` |
+| 装完 TinyUSB 就烧不进固件 | USB 口被设备栈占着 | 按住 BOOT 复位进 ROM 下载模式再烧 |
+
+## 下一步
+
+- 回到栏目首页，看三页怎么分工、按什么顺序读：[USB 设备与协议](./)
+- 照这一页写完代码还是不通，按现象走排查流程：[02 USB 排障](./02-usb-troubleshooting)
+- 先确认板子的 USB 口和引脚定义：[ESP32-S3 开发板](../boards/esp/esp32-s3)
+- 想看 HID 报告描述符的另一种讲法（键盘/鼠标/MIDI 一起）：[L6 USB 一课](../../course/l6-system/usb)
+- 换到 STM32 平台做同样的 CDC 虚拟串口：[STM32 的 USB CDC](../../chips/stm32/usb-cdc)
+
+## 参考资料
+
+1. [Espressif，ESP-USB Programming Guide：USB Device Stack（ESP32-S3）](https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_device.html) — 支撑：D+ 接 GPIO20、D- 接 GPIO19；只有 1 个全速外设；端点 0 加 6 个可配置端点、最多 5 个 IN 同时活动；USB-OTG 与 USB-Serial-JTAG 共用一个 PHY；自供电设备 VBUS 4.75 V/4.35 V 判据与 3 ms 内变低的要求；`tinyusb_driver_install()`、描述符配置字段、CDC-ACM 与 MSC 的初始化方式；默认序列号取自 eFuse MAC；MSC 性能表；挂起/恢复回调不可由应用重复定义。
+2. [Espressif Component Registry：espressif/esp_tinyusb](https://components.espressif.com/components/espressif/esp_tinyusb) — 支撑：`TINYUSB_DEFAULT_CONFIG()` 的用法与可改字段；设备事件 `TINYUSB_EVENT_ATTACHED/DETACHED/SUSPENDED/RESUMED`；任务参数配置；默认描述符只覆盖 CDC/MSC/NCM 这几类；`tinyusb_msc_new_storage_spiflash()` / `_sdmmc()` / `_blockdev()` 与 MSC 事件；`CONFIG_TINYUSB_MSC_BUFSIZE` 与 ESP32-S3 的读写速率参考值；MSC 异步 IO。
+3. [Espressif，esp_tinyusb 头文件 `tinyusb_cdc_acm.h`](https://github.com/espressif/esp-usb/blob/master/device/esp_tinyusb/include/tinyusb_cdc_acm.h) — 支撑：`tinyusb_cdcacm_init()` / `_deinit()` / `_register_callback()` / `_write_queue()` / `_write_queue_char()` / `_write_flush()` / `_read()` 的完整签名与返回值；`CDC_EVENT_RX` 等事件类型；`cdcacm_event_t` 的数据结构；"不要在 CDC 回调里用带超时的 flush"这条注意事项。
+4. [TinyUSB，USB Concepts](https://docs.tinyusb.org/en/latest/reference/usb_concepts.html) — 支撑：设备状态 Attached/Powered/Default/Address/Configured/Suspended；枚举七步；四种传输类型的特性与用途；全速下控制/批量/中断端点单包上限 64 字节、高速批量 512 字节；端点号 0～15 且端点 0 专用于控制传输。
+5. [TinyUSB，CDC Serial 类文档](https://docs.tinyusb.org/en/latest/reference/class/cdc.html) — 支撑：`tud_cdc_n_available/read/write/write_available/write_flush` 与 `tud_cdc_rx_cb` 等回调的语义；`connected`（需 DTR）与 `ready`（端点已开）的区别；"USB CDC 传字节、不传 UART 时序"；write 可能只接受部分字节，剩余必须重试。
+6. [TinyUSB，HID 类文档](https://docs.tinyusb.org/en/latest/reference/class/hid.html) — 支撑：`CFG_TUD_HID_EP_BUFSIZE` 默认 64 字节且每个 HID 实例占三份缓冲；使用 Report ID 时报告长度要把 ID 字节算进去；`tud_hid_descriptor_report_cb()` / `tud_hid_set_report_cb()` / `tud_hid_get_report_cb()` 的职责；`tud_hid_n_ready()` 与 `tud_hid_n_report()`；HID idle rate 以 4 ms 为单位；键盘必须同时发按下与松开报告。
+7. [TinyUSB，Mass Storage 类文档](https://docs.tinyusb.org/en/latest/reference/class/msc.html) — 支撑：实现的是 Bulk-Only Transport；`CFG_TUD_MSC_EP_BUFSIZE` 必须定义、至少 64 且小于 65535、必须是批量端点包大小的整数倍；必须实现的五个回调；`lba` 与 `offset` 的语义、READ10/WRITE10 会先按 `capacity` 校验范围；`TUD_MSC_RET_BUSY/ERROR/ASYNC` 的用法；写入必须在数据落到介质后才能报成功。
+8. [TinyUSB，`msc_device.h`](https://github.com/hathach/tinyusb/blob/master/src/class/msc/msc_device.h) — 支撑：`tud_msc_capacity_cb()`（void 返回、两个出参）、`tud_msc_read10_cb()` / `tud_msc_write10_cb()`（int32_t 返回字节数）、`tud_msc_scsi_cb()`、`tud_msc_test_unit_ready_cb()` 的精确签名；`TUD_MSC_RET_*` 的取值；地址公式 `lba * BLOCK_SIZE + offset`；`CFG_TUD_MSC_EP_BUFSIZE` 未定义时直接编译报错。
+9. [TinyUSB，`hid_device.h` 与 `hid.h`](https://github.com/hathach/tinyusb/blob/master/src/class/hid/hid_device.h) — 支撑：`TUD_HID_REPORT_DESC_KEYBOARD()` 等模板；`tud_hid_n_keyboard_report(instance, report_id, modifier, keycode[6])` 的签名；报告项编码规则 `(tag << 4) | (type << 2) | size` 与 0x05/0x09/0x15/0x25/0x19/0x29/0x75/0x95/0x81/0xA1/0xC0/0x85 各字节的含义；`HID_DESC_TYPE_HID = 0x21`、`HID_DESC_TYPE_REPORT = 0x22`；`hid_keyboard_report_t` 布局；`HID_KEY_A = 0x04` 等键码；`HID_USAGE_PAGE_DESKTOP = 0x01`、`HID_USAGE_DESKTOP_KEYBOARD = 0x06`。
+10. [USB-IF，Defined Class Codes](https://www.usb.org/defined-class-codes) — 支撑：Base Class 02h（设备或接口）、03h HID（仅接口）、08h Mass Storage（仅接口）、0Ah CDC-Data（仅接口）、00h（由接口决定）、EFh Miscellaneous；以及"类代码三元组只能写在设备描述符或接口描述符"这条规则。
+11. [Microsoft Learn，Standard USB descriptors](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/standard-usb-descriptors) — 支撑：主机通过端点 0 上的 Get Descriptor 标准控制请求取描述符；配置描述符只有开头 9 字节固定、其余取决于接口与端点数量，前两字节给出总长度；`MaxPower` 以 mA 为单位（示例 0xFA = 500 mA）；端点 `bEndpointAddress` 的低 4 位是端点号、bit 7 是方向。
+12. [Microsoft Learn，`USB_DEVICE_DESCRIPTOR`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_device_descriptor) — 支撑：设备描述符的 14 个字段与各自类型（据此相加为 18 字节）；`bMaxPacketSize0` 只能是 8/16/32/64；`iManufacturer`/`iProduct`/`iSerialNumber` 是字符串描述符索引。
+13. [Microsoft Learn，`USB_ENDPOINT_DESCRIPTOR`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor) — 支撑：`bmAttributes` 低两位表示端点类型；`bInterval` 只对中断/等时端点有效，全速下以 1 ms 帧计；端点描述符的 6 个字段（相加为 7 字节）。
+14. [Microsoft Learn，`USB_CONFIGURATION_DESCRIPTOR`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_configuration_descriptor) — 支撑：`wTotalLength` 包含随配置一起返回的所有接口、端点、类或厂商描述符；配置 `bmAttributes` 的 bit 5/6/7 分别表示远程唤醒、自供电、总线供电；`MaxPower` 以 2 mA 为单位且仅在 bit 7 置位时有效。
+15. [Microsoft Learn，Interface Collections 枚举（CDC 部分）](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/support-for-interface-collections) — 支撑：CDC 主接口 `bInterfaceClass = 0x02`、ACM 子类 0x02、数据接口 0x0A；AT 命令集协议值为 0x01；UFD 负责把主接口与数据接口绑成一个功能。

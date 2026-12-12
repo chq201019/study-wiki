@@ -48,7 +48,7 @@ sequenceDiagram
 
 定长的坑在于**没有自愈能力**：只要有一帧少读或多读一个字节，后面全部错位，而且错位后没有任何标记能让你重新对齐。要用于生产，至少再加一个帧头魔数做校验。
 
-分隔符方案的坑在于**转义**。文本协议里用户数据可能包含换行，你必须定义转义规则（或者干脆用 JSON 这类自带转义的编码），否则一条消息会被切成两条。HTTP 的头部用 CRLF 分隔、正文用长度定界，正是因为它既要可读又要能传二进制。
+分隔符方案的坑在于**转义**。文本协议里用户数据可能包含换行，你必须定义转义规则（或者干脆用 JSON 这类自带转义的编码），否则一条消息会被切成两条。HTTP/1.1 的头部用 CRLF 逐行分隔，正文则用 `Content-Length` 或 chunked 分块的长度来定界（兜底手段是关连接），正是因为它既要可读又要能传二进制。
 
 长度前缀是通用解，代价是把"信任"交给了一个 4 字节整数。下一节专门讲这个整数怎么处理。
 
@@ -76,7 +76,7 @@ sequenceDiagram
 | 1 字节 | 255 | 适合极小的命令帧，单帧不会超过一个 MSS |
 | 2 字节 | 65535 | 常见选择，覆盖绝大多数传感器帧 |
 | 4 字节 | 4294967295 | 通用，但**绝不能直接拿去分配内存** |
-| 变长整数 | 无固定上限 | protobuf 的 varint，小值只占 1 字节，解析稍复杂 |
+| 变长整数 | 由编码规则定 | 典型是 protobuf 的 varint，小值只占 1 字节，解析稍复杂 |
 
 :::danger[长度字段必须先校验再使用]
 ```c
@@ -121,7 +121,7 @@ flowchart TD
 
 TCP 的连接状态只在双方内核之间维护。对端断电、拔网线、NAT 表项过期，都不会有 FIN 发过来——连接在你的 `ss` 里可能还显示 `ESTAB`，实际已经死了。这种叫**半开连接**，只能靠超时发现。
 
-Linux 的 TCP keepalive 默认是空闲 7200 秒后才开始探测，再按 75 秒间隔探 9 次，发现断开要两个多小时。这个默认值对"设备掉线要在一分钟内知道"的业务没有意义，所以心跳必须做在应用层。
+Linux 的 TCP keepalive 默认是关闭的；即使显式用 `SO_KEEPALIVE` 打开，也要空闲 7200 秒才开始探测，再按 75 秒间隔探 9 次（对应 `tcp_keepalive_time`、`tcp_keepalive_intvl`、`tcp_keepalive_probes` 三个 `/proc` 参数），从最后一次收到数据算起，要两个多小时才能判定断开。这个默认值对"设备掉线要在一分钟内知道"的业务没有意义，所以心跳必须做在应用层。
 
 | 参数 | 示例值 | 作用 | 说明 |
 | --- | --- | --- | --- |
@@ -329,7 +329,7 @@ PY
 
 ## 验证
 
-1. **半包不产出帧**：跑上面的拆分脚本，服务端在收到前半段时应无输出，补齐后才输出一条完整回显。可以临时在 `frame_next` 里打印 `used`，观察它从 2 涨到 4 再到 11。
+1. **半包不产出帧**：跑上面的拆分脚本，服务端在收到前半段时应无输出，补齐后才输出一条完整回显。可以临时在 `frame_next` 里打印 `used`，观察它从 2 涨到 7 再到 17（4 字节长度头 + 13 字节载荷）。
 2. **粘包能拆两帧**：用 `framed_client.py` 一次 `sendall` 两帧，预期打印两行 `echo`。若只打印一行、第二行卡住，说明少了"取完一帧回到循环"的那条回边。
 3. **超长长度被拒**：手工发 `\xff\xff\xff\xff` 四个字节，预期服务端记录协议错误并关闭连接，进程内存不涨。可以用 `ulimit -v` 限制虚拟内存，确认没有发生大块分配。
 4. **回绕正确**：容量 65536 的环，先写 60000 字节、再读走 59000 字节，然后写 40000 字节（会跨过 `tail` 回到 0），解析出的帧内容必须与发送端一致。这是在测 `% RING_CAP` 的两处下标是否都写了。
@@ -363,7 +363,12 @@ PY
 
 ## 参考资料
 
-1. RFC 9293《Transmission Control Protocol（TCP）》，第 3.7 节讲数据传送与分段：https://www.rfc-editor.org/rfc/rfc9293.html
-2. `recv(2)` 手册（返回值语义、`MSG_WAITALL` 的行为与局限）：https://man7.org/linux/man-pages/man2/recv.2.html
-3. Protocol Buffers 编码指南（varint 长度前缀的实际工业用法）：https://protobuf.dev/programming-guides/encoding/
-4. Python 官方文档 `socket` 模块（`recv`、`sendall` 与超时异常）：https://docs.python.org/3/library/socket.html
+1. RFC 9293《Transmission Control Protocol（TCP）》：https://www.rfc-editor.org/rfc/rfc9293.html ——第 2.2 节（"reliable, in-order, byte-stream service"，且不内建 liveness 检测）、第 3.7 节（分段：TCP 段边界与应用 read/write 边界无对应关系）、第 3.7.4 节（Nagle 合并短段）、第 3.8.4 节（keep-alive 默认必须关闭，间隔默认不小于两小时）支撑本页"字节流没有消息边界"与心跳相关的论述。
+2. `tcp(7)` 手册：https://man7.org/linux/man-pages/man7/tcp.7.html ——"TCP does not preserve record boundaries"；`tcp_keepalive_time`=7200、`tcp_keepalive_intvl`=75、`tcp_keepalive_probes`=9 三个默认值，以及"空闲后约再 11 分钟判定断开"；`TCP_NODELAY` 关闭 Nagle 的行为。
+3. `recv(2)` 手册（返回值语义、`MSG_WAITALL` 的行为与局限，"normally return any data available ... rather than waiting for the full amount"）：https://man7.org/linux/man-pages/man2/recv.2.html
+4. Python 官方文档 `struct` 模块（`!` 表示 network = big-endian，`I` 的标准长度为 4 字节）：https://docs.python.org/3/library/struct.html
+5. Python 官方文档 `socket` 模块（`recv`、`sendall` 与超时异常）：https://docs.python.org/3/library/socket.html
+6. Java SE `java.io.DataOutput`：https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutput.html ——`writeInt` 的字节顺序为高位在前，即大端。
+7. POSIX `htonl(3p)`：https://man7.org/linux/man-pages/man3/htonl.3p.html ——`htonl`/`ntohl` 在主机序与网络序之间转换 32 位值。
+8. Protocol Buffers 编码指南（varint 与 LEN 长度前缀：小值占 1 字节，长度用 int32 varint 编码，序列化上限 2 GiB）：https://protobuf.dev/programming-guides/encoding/
+9. RFC 9112《HTTP/1.1》：https://www.rfc-editor.org/rfc/rfc9112.html ——第 2.1 节（start-line 与 header 字段均以 CRLF 结尾，空行结束头部）、第 2.2 / 6 节（正文按消息体长度读取）支撑"分隔符 + 长度定界混用"的举例。

@@ -303,6 +303,17 @@ const sidebars: SidebarsConfig = {
         'hardware/storage/02-powerloss-wear',
       ],
     },
+    {
+      type: 'category',
+      label: 'USB 设备与主机（2 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/usb/index'},
+      items: [
+        'hardware/usb/index',
+        'hardware/usb/01-usb-device',
+        'hardware/usb/02-usb-troubleshooting',
+      ],
+    },
   ],
 
   // ============================================================
