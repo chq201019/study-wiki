@@ -248,6 +248,17 @@ const sidebars: SidebarsConfig = {
         'hardware/manufacturing/04-aging-reliability',
       ],
     },
+    {
+      type: 'category',
+      label: '显示与人机交互（2 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/display/index'},
+      items: [
+        'hardware/display/index',
+        'hardware/display/01-lvgl-porting',
+        'hardware/display/02-lvgl-performance',
+      ],
+    },
   ],
 
   // ============================================================

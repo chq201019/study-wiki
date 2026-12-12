@@ -45,7 +45,7 @@ getconf LONG_BIT           # 64
 cat /proc/cpuinfo | grep -m1 'address sizes'
 ```
 
-`address sizes` 会告诉你物理地址和虚拟地址各多少位（x86 上有这一行，ARM 上不一定有）。x86_64 常见的 4 级页表是 48 位虚拟地址；启用 5 级页表后可以到 57 位，但普通发行版默认不开。
+`address sizes` 会告诉你物理地址和虚拟地址各多少位（x86 上有这一行，ARM 上不一定有）。x86_64 常见的 4 级页表是 48 位虚拟地址；启用 5 级页表后线性地址扩到 57 位，其中用户态实际可用的上界是 56 位，但普通发行版默认不开。
 
 ### 缺页的三种来源
 
@@ -60,7 +60,7 @@ cat /proc/cpuinfo | grep -m1 'address sizes'
 | 文件页不在缓存 | 读 `mmap` 的文件页，或 `read` 的文件页不在 page cache | 发起磁盘 IO，把页读进 page cache | 主要缺页 |
 | 换入 | 页被换到 swap，再次访问 | 从 swap 读回物理页 | 主要缺页 |
 
-"次要"和"主要"是内核的计数口径：`minor` 不需要磁盘 IO，`major` 需要。它们能在 `/proc/<pid>/stat` 的第 10、12 个字段看到，也能用 `getrusage()` 读到 `ru_minflt`、`ru_majflt`。**一次缺页的代价从几百纳秒到几毫秒不等，取决于是否需要 IO，别背单一数字。**
+"次要"和"主要"是内核的计数口径：`minor` 不需要磁盘 IO，`major` 需要。它们能在 `/proc/<pid>/stat` 的第 10、12 个字段看到，也能用 `getrusage()` 读到 `ru_minflt`、`ru_majflt`。**一次缺页的代价几乎全看要不要等 IO：不用 IO 的缺页只是内核里的一段路径，要 IO 时就被存储延迟主导，两者差几个数量级，别背单一数字。**
 
 ### mmap：把文件变成内存
 
@@ -73,7 +73,7 @@ cat /proc/cpuinfo | grep -m1 'address sizes'
 | `MAP_PRIVATE` | 私有映射 | 修改触发 COW，只对本进程可见 |
 | `MAP_ANONYMOUS` | 匿名映射 | 不对应文件，`fd` 传 -1，常用于大块内存 |
 | `MAP_POPULATE` | 预填充 | 建映射时就把页准备好，减少后续缺页 |
-| `MAP_LOCKED` | 锁定 | 尽量不让这些页被换出，需要权限 |
+| `MAP_LOCKED` | 锁定 | 尽量预填充并锁在内存里；失败也不会报错，语义弱于 `mlock(2)`，超出 `RLIMIT_MEMLOCK` 需要 `CAP_IPC_LOCK` |
 
 几条容易踩的硬规则：
 
@@ -98,7 +98,7 @@ cat /proc/cpuinfo | grep -m1 'address sizes'
 
 ### 嵌入式和数据库里怎么用
 
-**没有 MMU 的 MCU**（Cortex-M 一类）根本没有虚拟内存：链接脚本把代码和数据钉在固定地址，MPU 只能给若干区域设权限，防不住野指针跨区域写。这里的"内存映射"通常指外设寄存器映射到地址空间，靠 `volatile` 指针访问。链接脚本怎么摆，见 [链接脚本](../../chips/stm32/link-script)。
+**没有 MMU 的 MCU**（Cortex-M 一类）根本没有虚拟内存：链接脚本把代码和数据钉在固定地址，MPU 只能给有限的几块区域设访问权限，没有地址翻译，也没有可随进程切换的页表。这里的"内存映射"通常指外设寄存器映射到地址空间，靠 `volatile` 指针访问。链接脚本怎么摆，见 [链接脚本](../../chips/stm32/link-script)。
 
 **有 MMU 的 Linux 板子**上，用户态直接 `mmap("/dev/mem")` 访问寄存器越来越不可靠：`CONFIG_STRICT_DEVMEM` 会拦下大部分物理地址。正经做法是写内核驱动，或者用 UIO、VFIO、DMA-BUF 把一段内存暴露给用户态。屏幕 framebuffer 是少数仍然常见的用户态 `mmap` 场景：`/dev/fb0` 映射后直接写像素。
 
@@ -348,7 +348,8 @@ END {
 
 ## 参考资料
 
-- Linux man-pages：`mmap(2)`，参数、标志与错误码，https://man7.org/linux/man-pages/man2/mmap.2.html
-- Linux man-pages：`proc_pid_smaps(5)`，smaps 各字段的定义，https://man7.org/linux/man-pages/man5/proc_pid_smaps.5.html
+- Linux man-pages：`mmap(2)`，`prot`/`flags` 语义、`offset` 必须页对齐、`length` 为 0 返回 `EINVAL`、越界访问触发 `SIGBUS`、`MAP_POPULATE`/`MAP_LOCKED` 的确切行为，https://man7.org/linux/man-pages/man2/mmap.2.html
+- Linux man-pages：`proc_pid_maps(5)`（maps 行格式、路径为空即匿名映射）、`proc_pid_smaps(5)`（`Size`/`Rss`/`Pss`/`Shared_*`/`Private_Dirty`/`Anonymous`/`AnonHugePages`/`Swap` 字段）、`proc_pid_status(5)`（`VmSize`/`VmRSS`/`VmSwap`）、`proc_pid_stat(5)`（第 10 字段 `minflt`、第 12 字段 `majflt` 及 minor/major 的定义），https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html 、https://man7.org/linux/man-pages/man5/proc_pid_smaps.5.html 、https://man7.org/linux/man-pages/man5/proc_pid_status.5.html 、https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html
+- Linux 内核文档与源码：x86_64 内存布局（48 位与 57 位虚拟地址）、5 级页表（用户态 56 位），https://docs.kernel.org/arch/x86/x86_64/mm.html 、https://docs.kernel.org/arch/x86/x86_64/5level-paging.html ；`arch/x86/include/asm/pgtable_64_types.h` 里 `P4D_SHIFT` 39 / `PUD_SHIFT` 30 / `PMD_SHIFT` 21 与每级 512 项，对应每级 9 位索引、2 MiB PMD 与 1 GiB PUD 大页，https://github.com/torvalds/linux/blob/master/arch/x86/include/asm/pgtable_64_types.h
+- Linux 内核文档：Transparent Hugepage Support（`enabled` 的 `always`/`madvise`/`never`、khugepaged、`AnonHugePages` 只统计 PMD 级大页），https://docs.kernel.org/admin-guide/mm/transhuge.html ；HugeTLB Pages（`nr_hugepages`、`Hugepagesize`、x86 的 4K/2M/1G 页），https://docs.kernel.org/admin-guide/mm/hugetlbpage.html
 - OSTEP：Paging 一章，页表与地址翻译的教学推导，https://pages.cs.wisc.edu/%7Eremzi/OSTEP/vm-paging.pdf
-- Linux 内核文档：Transparent Hugepage Support，https://docs.kernel.org/admin-guide/mm/transhuge.html

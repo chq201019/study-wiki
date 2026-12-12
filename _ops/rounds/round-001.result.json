@@ -1,0 +1,232 @@
+{
+  "round": 1,
+  "tasks": [
+    {
+      "path": "docs/chips/stm32/adc-deep.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 366,
+      "title": "STM32 ADC 精度与高级模式",
+      "claims_checked": 14,
+      "fixes": [
+        "采样周期表按 DS5319 表 48 重写",
+        "VREFINT 范围改为 1.16/1.20/1.26V",
+        "注入通道行为按 RM0008 11.3.9 修正",
+        "删除无依据的 ENOB 位数与 9MHz 实测结论",
+        "补源阻抗充电公式与验证方法"
+      ],
+      "summary": "按 DS5319/RM0008/AN2834 核对 14 条断言，重写源阻抗-采样周期表，修正 VREFINT 范围、注入通道行为与封装差异，删除 4 处无依据说法。",
+      "sources": [
+        {"url": "https://www.st.com.cn/resource/en/datasheet/stm32f103c8.pdf", "title": "DS5319 STM32F103x8/xB 数据手册"},
+        {"url": "https://www.st.com.cn/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf", "title": "RM0008 参考手册"},
+        {"url": "https://www.st.com.cn/resource/en/application_note/an2834-how-to-get-the-best-adc-accuracy-in-stm32-microcontrollers-stmicroelectronics.pdf", "title": "AN2834 ADC 精度应用笔记"},
+        {"url": "https://raw.githubusercontent.com/STMicroelectronics/stm32f1xx_hal_driver/master/Inc/stm32f1xx_hal_adc.h", "title": "STM32F1 HAL ADC 头文件"}
+      ]
+    },
+    {
+      "path": "docs/hardware/power/02-battery-charging.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 353,
+      "title": "电池与充电",
+      "claims_checked": 16,
+      "fixes": [
+        "终止阈值改为相对设定电流的 1/10",
+        "补 TP4056 4.05V 复充阈值",
+        "保护板过充/过放动作点按 DW01A 修正",
+        "NTC B 值降级为按电芯规格书",
+        "新增 TP4056 与 BQ24075 对照表"
+      ],
+      "summary": "核对 16 条充电参数：修正终止阈值、保护板动作点与 NTC 推荐值，补 TP4056/BQ24075 对照表；删除无出处的容量阈值。",
+      "sources": [
+        {"url": "https://www.ti.com/lit/ds/symlink/bq24075.pdf", "title": "TI BQ2407x 数据手册"},
+        {"url": "http://toppwr.com/uploadfile/file/20230304/640301eae1260.pdf", "title": "TP4056 数据手册"},
+        {"url": "https://www.unikeyic.com/media/datasheet/16/49/89cc/164989cc4bff01804dee12d9dc45829d.pdf", "title": "DW01A 数据手册"},
+        {"url": "https://www.ti.com/lit/an/snva533/snva533.pdf", "title": "SNVA533 可充电电池特性"},
+        {"url": "https://www.ti.com.cn/cn/lit/eb/nesy068/nesy068.pdf", "title": "TI USB Type-C 与 PD 用例"}
+      ]
+    },
+    {
+      "path": "docs/software/systems/02-virtual-memory.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 355,
+      "title": "虚拟内存",
+      "claims_checked": 16,
+      "fixes": [
+        "MAP_LOCKED 语义按 mmap(2) 修正",
+        "删除无出处的缺页耗时数字",
+        "修正 MPU 能力描述",
+        "补 5 级页表用户态 56 位说明",
+        "参考资料改为 5 组并注明支撑范围"
+      ],
+      "summary": "按 man-pages、内核文档与源码核对 16 条断言，修正 MAP_LOCKED、缺页代价、MPU 描述与 57 位地址细节。",
+      "sources": [
+        {"url": "https://man7.org/linux/man-pages/man2/mmap.2.html", "title": "mmap(2)"},
+        {"url": "https://man7.org/linux/man-pages/man5/proc_pid_smaps.5.html", "title": "proc_pid_smaps(5)"},
+        {"url": "https://docs.kernel.org/arch/x86/x86_64/5level-paging.html", "title": "Linux 5-level paging"},
+        {"url": "https://github.com/torvalds/linux/blob/master/arch/x86/include/asm/pgtable_64_types.h", "title": "pgtable_64_types.h"},
+        {"url": "https://docs.kernel.org/admin-guide/mm/transhuge.html", "title": "Transparent Hugepage"}
+      ]
+    },
+    {
+      "path": "docs/software/python/concurrency-02.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 354,
+      "title": "02 竞态：GIL 不保护你的逻辑",
+      "claims_checked": 14,
+      "fixes": [
+        "原子操作清单按 FAQ 重写",
+        "补 sys.setswitchinterval 实测",
+        "修正 start method 默认值（3.14）",
+        "Pool 示例补 chunksize 说明",
+        "pickle 限制改为模块级函数可序列化",
+        "新增 free-threading 现状小节"
+      ],
+      "summary": "按 Python 官方文档、FAQ、PEP 703 与 CPython 源码核对 14 条断言，改正 6 处实质错误，新增切换间隔与 free-threading 两节。",
+      "sources": [
+        {"url": "https://docs.python.org/3/glossary.html#term-global-interpreter-lock", "title": "Python Glossary — GIL"},
+        {"url": "https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe", "title": "Library FAQ — thread safety"},
+        {"url": "https://peps.python.org/pep-0703/", "title": "PEP 703"},
+        {"url": "https://docs.python.org/3/library/multiprocessing.html#contexts-and-start-methods", "title": "multiprocessing start methods"},
+        {"url": "https://docs.python.org/3/howto/free-threading-python.html", "title": "Free-threading HOWTO"}
+      ]
+    },
+    {
+      "path": "docs/ai-coding/prompting.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 381,
+      "title": "提示词工程：任务书与技巧",
+      "claims_checked": 0,
+      "fixes": [
+        "补 id 与 description",
+        "重排为八段骨架",
+        "新增 mermaid 任务循环与 5 张表",
+        "新增提示注入与评测两节",
+        "新增两段可运行 Python 模板与 lint"
+      ],
+      "summary": "从 181 行扩到 381 非空行：补任务书模板、上下文分层、few-shot、输出格式、提示注入、回归评测与两段可运行代码。",
+      "sources": [
+        {"url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents", "title": "Anthropic — context engineering"},
+        {"url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering", "title": "Microsoft Learn — prompt engineering"},
+        {"url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html", "title": "OWASP — prompt injection"},
+        {"url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/", "title": "OWASP LLM01"}
+      ]
+    },
+    {
+      "path": "docs/hardware/i2c-addresses.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 351,
+      "title": "I2C 地址与总线冲突速查",
+      "claims_checked": 0,
+      "fixes": [
+        "补 id 与分工说明",
+        "新增 7/8 位换算与保留地址表",
+        "新增 TCA9548A 多路复用与解卡",
+        "新增 3 段扫描代码与验证",
+        "常见坑扩到 8 行"
+      ],
+      "summary": "从 65 行扩到 351 非空行：补地址语法、保留地址、冲突五形态、TCA9548A、总线恢复、扫描代码与 i2cdetect 验证。",
+      "sources": [
+        {"url": "https://www.i2c-bus.org/addressing/", "title": "i2c-bus.org — addressing"},
+        {"url": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf", "title": "TCA9548A 数据手册"},
+        {"url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf", "title": "NXP UM10204 I2C 规范"},
+        {"url": "https://manpages.debian.org/bookworm/i2c-tools/i2cdetect.8.en.html", "title": "i2cdetect(8)"},
+        {"url": "https://www.i2c-bus.org/i2c-primer/analysing-obscure-problems/blocked-bus/", "title": "i2c-bus.org — blocked bus"}
+      ]
+    },
+    {
+      "path": "docs/hardware/linux/sysprog-04.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 329,
+      "title": "系统编程 04 验证",
+      "claims_checked": 0,
+      "fixes": [
+        "补四个观测层原理与选层表",
+        "补 strace/ltrace/gdb/perf 操作步骤",
+        "新增 3 个可编译程序与 gdb 脚本",
+        "重写 4 个验证实验与判据",
+        "常见坑扩到 12 行"
+      ],
+      "summary": "从 63 行扩到 329 非空行：把验证页改成完整排障实验，含四个观测层、3 个可编译程序、4 个实验与预期输出。",
+      "sources": [
+        {"url": "https://man7.org/linux/man-pages/man1/strace.1.html", "title": "strace(1)"},
+        {"url": "https://man7.org/linux/man-pages/man1/perf-trace.1.html", "title": "perf-trace(1)"},
+        {"url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Set-Catchpoints.html", "title": "GDB catchpoints"},
+        {"url": "https://man7.org/linux/man-pages/man1/ltrace.1.html", "title": "ltrace(1)"},
+        {"url": "https://www.kernel.org/doc/html/latest/admin-guide/perf-security.html", "title": "perf security"}
+      ]
+    },
+    {
+      "path": "docs/hardware/display/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 106,
+      "title": "显示与人机交互",
+      "claims_checked": 0,
+      "fixes": [
+        "新建栏目首页",
+        "两条路线对比与带宽算例",
+        "两页阅读顺序与分工",
+        "与 sensors/power 的边界"
+      ],
+      "summary": "新建栏目首页 106 行：加屏判断信号、SPI+LVGL 与串口屏选型、带宽算例、两页阅读顺序与站内分工。",
+      "sources": [
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd/index.html", "title": "ESP-IDF esp_lcd"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html", "title": "ESP-IDF SPI Master"},
+        {"url": "https://lvgl.io/docs/open/main-modules/display/setup", "title": "LVGL display setup"},
+        {"url": "https://lvgl.io/docs/open/introduction/requirements", "title": "LVGL requirements"},
+        {"url": "https://nextion.tech/instruction-set/", "title": "Nextion 指令集"}
+      ]
+    },
+    {
+      "path": "docs/hardware/display/01-lvgl-porting.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 445,
+      "title": "LVGL 移植：从点亮屏幕到第一个界面",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 445 行移植正文",
+        "四接口与 flush 时序 mermaid",
+        "ESP32-S3 与 STM32 两条路线代码",
+        "缓冲与内存预算算式",
+        "常见坑 11 行"
+      ],
+      "summary": "新建 445 行：LVGL 9.x 四接口、flush 完成时机、三种渲染模式、缓冲/内存预算、ESP32-S3 与 STM32 代码与验证。",
+      "sources": [
+        {"url": "https://lvgl.io/docs/open/main-modules/display/setup", "title": "LVGL display setup"},
+        {"url": "https://lvgl.io/docs/open/integration/overview", "title": "LVGL integration"},
+        {"url": "https://lvgl.io/docs/open/main-modules/display/color_format", "title": "LVGL color format"},
+        {"url": "https://lvgl.io/docs/open/integration/chip_vendors/stm32/add_lvgl_to_your_stm32_project", "title": "LVGL STM32 集成"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd/spi_lcd.html", "title": "ESP-IDF SPI LCD"}
+      ]
+    },
+    {
+      "path": "docs/hardware/display/02-lvgl-performance.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 419,
+      "title": "LVGL 性能：刷新率、撕裂与内存",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 419 行性能正文",
+        "缓冲模式与带宽算例",
+        "DMA/flush_wait_cb 与 RGB 防撕裂",
+        "FPS 与内存探针代码",
+        "验证判据与常见坑 9 行"
+      ],
+      "summary": "新建 419 行：帧流水线、三种缓冲模式、SPI/RGB 带宽账、DMA 与防撕裂、FPS/内存探针、8 步调优与排坑表。",
+      "sources": [
+        {"url": "https://lvgl.io/docs/open/main-modules/display/refreshing", "title": "LVGL refreshing"},
+        {"url": "https://lvgl.io/docs/open/debugging/sysmon", "title": "LVGL sysmon"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd/rgb_lcd.html", "title": "ESP-IDF RGB LCD"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/external-ram.html", "title": "ESP-IDF external RAM"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,575 @@
+---
+id: 01-lvgl-porting
+title: "LVGL 移植：从点亮屏幕到第一个界面"
+sidebar_position: 1
+description: "把 LVGL 9 接到 SPI 屏上：flush 为什么要等 DMA 完成、tick 从哪来、缓冲给多大、颜色格式为什么花屏，以及 ESP32-S3 与 STM32 两条路线的可照抄代码。"
+---
+
+# LVGL 移植：从点亮屏幕到第一个界面
+
+**这页解决什么问题**：屏已经能整屏刷纯色了（也就是[栏目首页](./)里"阶段 1 点亮"那一步），接下来把 LVGL 9 接上去。缓冲给了、`flush_cb` 写了、`lv_timer_handler()` 也在循环里调了，但屏上要么一片白，要么第一屏之后再也不动，要么颜色像负片。
+
+移植失败几乎从来不是"LVGL 有问题"，而是四件事里漏了一件：**tick 没有来源、flush 没有在正确的时机报告完成、缓冲大小与渲染模式不匹配、颜色格式与屏的字节序不一致**。这四件事在 ESP32-S3（走 `esp_lcd`）和 STM32（裸 HAL SPI）上表现不同，排查顺序完全一样。
+
+**和站内其他页的分工**：这页只负责"从点亮到第一个能动的界面"，也就是**正确性**。帧率、DMA 双缓冲、脏区面积、字库占用属于[LVGL 性能](./02-lvgl-performance)。控件树、样式、事件模型的原理在[图形界面 LVGL](../../course/l6-system/gui-lvgl)，那页用 v8 的 API 讲原理，本文按 v9.x 写移植，**两套名字不同，不要混着抄**：v8 的 `lv_disp_drv_t`、`lv_disp_flush_ready` 在 v9 里已经变成 `lv_display_t` 和 `lv_display_flush_ready`。
+
+## 原理
+
+### 移植只要接好四个接口
+
+LVGL 不知道你的屏长什么样，它只要求你提供四件事，缺一件就停在"能编译、不显示"的状态：
+
+```mermaid
+flowchart TD
+  A["lv_init 初始化"] --> B["lv_tick_set_cb 提供毫秒时基"]
+  A --> C["lv_display_create 建显示对象"]
+  C --> D["lv_display_set_buffers 给绘制缓冲"]
+  C --> E["lv_display_set_flush_cb 给 flush 回调"]
+  E --> F["flush 回调把 px_map 推给屏"]
+  F --> G["传输真正完成后调 lv_display_flush_ready"]
+  H["lv_timer_handler 周期调用"] --> I["重画脏区 读输入 跑动画"]
+  B --> I
+  I --> F
+  J["lv_indev_create 加输入设备"] --> I
+```
+
+四个接口里，tick 与缓冲决定"多久画一次、一次画多大"，flush 与完成通知决定"什么时候允许再画"——**漏掉任何一个，现象都是"屏不更新"**，这也是移植问题看起来玄学的原因。
+
+### flush 回调是唯一的约定，也是最容易写错的一处
+
+LVGL 的渲染流程是：把脏区画进缓冲，调用你的 `flush_cb(disp, area, px_map)`，然后**等你调用 `lv_display_flush_ready(disp)`**，才认为这块缓冲可以复用。
+
+所以关键不在"怎么把数据发出去"，而在"什么时候允许 LVGL 再动这块内存"：
+
+```mermaid
+sequenceDiagram
+    participant L as LVGL 主循环
+    participant F as flush 回调
+    participant D as SPI DMA
+    participant P as 屏
+    L->>F: 传入 area 与 px_map
+    F->>D: 把传输排进队列 立即返回
+    D->>P: 像素数据按窗口写入
+    F-->>L: 此时不要调 flush_ready
+    D-->>L: 传输完成中断 调 flush_ready
+    L->>L: 下一块脏区可以复用这块缓冲
+```
+
+两种写法的差别是实质性的：
+
+- **阻塞发送**（STM32 上用 `HAL_SPI_Transmit`）：函数返回时数据已经在线上发完，紧接着调 `flush_ready` 是安全的。代价是 CPU 被占满整段传输时间。
+- **异步发送**（`esp_lcd_panel_draw_bitmap` 或 `HAL_SPI_Transmit_DMA`）：函数只是把事务排进队列就返回，DMA 还在读 `px_map`。这时候调 `flush_ready`，LVGL 会立刻往同一块内存里画下一帧，屏上出现的就是**撕裂和随机色块**——而且现象随机，最难查。
+
+ESP-IDF 的 `esp_lcd` 把"传输完成"做成了回调：`esp_lcd_panel_io_spi_config_t::on_color_trans_done`。这就是为什么 ESP32 路线的 `flush_ready` 必须写在那个回调里，而不是写在 `flush_cb` 末尾。
+
+:::warning[官方示例也有只适用于特定模式的地方]
+LVGL 的 STM32 SPI 示例在 `flush_cb` 里用 `lv_display_flush_is_last(disp)` 判断后才发数据，那是因为它举的是**单缓冲 + 整屏一次刷完**的场景。你用 `LV_DISPLAY_RENDER_MODE_PARTIAL` 时，一次刷新会被拆成多次 `flush_cb` 调用，**每一块都要发出去**，只在最后一块发，屏上就只有一条带子。
+:::
+
+### 三种渲染模式，决定缓冲要多大
+
+| 模式 | 缓冲大小要求 | flush 里要做什么 | 适合谁 |
+| --- | --- | --- | --- |
+| `LV_DISPLAY_RENDER_MODE_PARTIAL` | 可以小于整屏，官方建议不小于屏面积的 1/10 | 必须把这块区域写到屏上对应位置（要设窗口） | SPI 屏首选，RAM 省，脏区只重画局部 |
+| `LV_DISPLAY_RENDER_MODE_DIRECT` | 必须等于整屏大小 | 缓冲里已是整屏图像，通常只需切换地址 | 有显存或 RGB 接口的屏，配合双缓冲 |
+| `LV_DISPLAY_RENDER_MODE_FULL` | 必须等于整屏大小 | 每次都重画整屏，flush 只需更新地址 | 极少用，除非有特殊硬件 |
+
+官方两处文档的口径略有差别，取大的那个更稳：[显示设置](https://lvgl.io/docs/open/main-modules/display/setup)说 PARTIAL 模式缓冲"建议不小于屏面积的 1/10"，[Requirements](https://lvgl.io/docs/open/introduction/requirements)说显示缓冲"大于水平分辨率像素数，建议 10 倍水平分辨率"。对 320 宽的屏，后者是 3200 像素；前者是 320×240/10 = 7680 像素。**按 7680 像素（RGB565 就是 15,360 B）配，两边都满足。**
+
+### 颜色格式：花屏与负片的第一嫌疑
+
+v9 把颜色格式从"全局色彩深度"改成了**每个 display 各自的属性**，而且把字节序明确拆成两种：
+
+| 格式 | 每像素字节 | 说明 |
+| --- | --- | --- |
+| `LV_COLOR_FORMAT_RGB565` | 2 | 小端：低字节在前 |
+| `LV_COLOR_FORMAT_RGB565_SWAPPED` | 2 | 大端：高字节在前，屏要"高字节先发"时用它 |
+| `LV_COLOR_FORMAT_RGB888` | 3 | 24 位 |
+| `LV_COLOR_FORMAT_ARGB8888` | 4 | 带 alpha，做透明叠层才需要 |
+
+这里有两组**经常被混为一谈**的设置，症状完全不同：
+
+- **字节序**（`LV_COLOR_FORMAT_RGB565` 对 `_SWAPPED`，ESP-IDF 侧还有 `esp_lcd_panel_dev_config_t::data_endian`）：错一个字节，颜色会变成完全不相干的杂色，看起来像"随机噪点"或整体偏色到发紫。
+- **通道顺序**（`esp_lcd_panel_dev_config_t::rgb_ele_order` 的 RGB 与 BGR）：字节序对、只是红蓝互换，症状是"红色显示成蓝色"这种整齐的错误。
+
+换格式时要注意一个硬约束：`lv_display_set_color_format()` 只是给已有的缓冲**重新贴标签，不会重新分配内存**。把 RGB565 改成 RGB888 之前，缓冲必须先按 3 字节/像素重算，否则直接越界。
+
+### 内存预算：先算清楚，再动手
+
+LVGL 官方给的门槛是这套数字（来自 Requirements）：
+
+| 项目 | 底线 | 推荐 |
+| --- | --- | --- |
+| Flash | 大于 64 kB | 大于 180 kB |
+| 静态 RAM | 约 2 kB | 取决于开启了哪些控件 |
+| 任务栈 | 大于 2 kB | 大于 8 kB |
+| 堆（`LV_MEM_SIZE`） | 大于 2 kB | 大于 48 kB（控件多时） |
+| 显示缓冲 | 大于水平分辨率像素 | 10 倍水平分辨率像素 |
+
+以 320×240、RGB565 为例算一遍（**这是算式，不是你板子上的实测值**）：
+
+```text
+整屏            = 320 × 240 × 2 B          = 153,600 B
+1/10 屏缓冲     = 153,600 / 10             =  15,360 B
+双缓冲（两份）  = 15,360 × 2               =  30,720 B
+堆 LV_MEM_SIZE  = 48 kB                    =  49,152 B
+任务栈          = 8 kB                     =   8,192 B
+------------------------------------------------------------
+合计约 88 kB，还没算 LVGL 静态数据和字库
+```
+
+算完就知道两件事：第一，**片内 SRAM 够不够**（以你芯片数据手册的容量为准，不要凭印象）；第二，缓冲要不要放 PSRAM。放 PSRAM 时要小心：`esp_lcd` 的 SPI IO 有一个 `flags.psram_dma_direct` 选项，说明"缓冲在 PSRAM 时默认不是直接给 DMA 用的"，中间会过一层临时缓冲，多一次拷贝；打开它才能让 DMA 直接读 PSRAM，代价是速率受限。**结论：绘制缓冲优先放片内 RAM，PSRAM 留给图片和字库。**
+
+## 怎么做
+
+### 第 0 步：先不接 LVGL，把屏刷成纯色
+
+这一步不能跳。屏没点亮就接 LVGL，你会同时面对"屏的问题"和"LVGL 的问题"，而且两边的现象都是"黑的"。
+
+做法：用屏的初始化序列初始化后，向整屏写同一个 16 位颜色值，依次试红、绿、蓝、白。判据：
+
+- 三色都正确 → 接线、初始化、颜色格式基本对了，可以接 LVGL。
+- 颜色不对（红显示成蓝）→ 通道顺序（RGB 与 BGR）。
+- 颜色像负片 → 需要反相（`esp_lcd_panel_invert_color`，或初始化序列里的反相命令）。
+- 有偏移、边缘有一条花边 → 屏的可见区域与 GRAM 不一致，用 `esp_lcd_panel_set_gap`（ESP-IDF）或初始化序列里的偏移参数补。
+
+### 第 1 步：接线，只要六根
+
+| 信号 | 接到 | 说明 |
+| --- | --- | --- |
+| SCLK | SPI 时钟 | 频率上限看屏手册，别按 MCU 的上限填 |
+| MOSI | SPI 数据（只写） | 只写屏不需要 MISO |
+| CS | 片选 | 总线上只有这一颗屏时可以接固定电平或设成 -1 独占 |
+| DC（也叫 RS） | 普通 GPIO | 命令与数据的区分线，`esp_lcd` 用 `dc_gpio_num` 指定 |
+| RST | 普通 GPIO | 没有复位脚就设 -1，靠上电复位 |
+| BLK | 背光 | **`esp_lcd` 不管背光**，要自己用 GPIO 或 PWM 开 |
+
+背光这一步被官方文档明确划在 `esp_lcd` 之外：`esp_lcd_panel_disp_on_off()` 切断的是"帧缓冲到屏"的输出通路，**不是背光**。所以"屏亮了但全黑"和"屏根本不亮"是两类问题：前者查 flush 和缓冲，后者先查背光。
+
+### 第 2 步：把 LVGL 加进工程
+
+ESP-IDF 走组件管理器最省事，在 `main/idf_component.yml` 里声明依赖，构建时会自动拉取并在 menuconfig 里生成 `LV_*` 配置项：
+
+```yaml
+# main/idf_component.yml
+dependencies:
+  idf: ">=5.0"
+  lvgl/lvgl: "^9"
+```
+
+STM32 侧没有包管理器，直接把 LVGL 源码目录拷进工程，把 `lvgl` 目录加进 include path（STM32CubeIDE：右键目录 → Add/remove include path）。v9 的公共头文件在 `lvgl/include`，所以 `#include <lvgl/lvgl.h>` 在两种放法下都能用。
+
+配置只选一条路：**要么让组件管理器用 Kconfig 管 `LV_*`，要么自己写 `lv_conf.h`**。两条同时存在时，改了不生效的那个会让你怀疑人生。
+
+### 第 3 步：配 `lv_conf.h` 或 menuconfig 的四个关键项
+
+| 配置项 | 设成什么 | 为什么 |
+| --- | --- | --- |
+| `LV_COLOR_FORMAT_DEFAULT` | `LV_COLOR_FORMAT_RGB565` | 和屏的 16 位模式对齐；v9 里 `LV_COLOR_DEPTH` 是从它推导出来的，不要再手改 |
+| `LV_MEM_SIZE` | 至少 48 kB（控件多时） | LVGL 自己的堆，控件、样式、文本都从这里分配 |
+| `LV_USE_OS` | ESP-IDF 上设 `LV_OS_FREERTOS` | 打开后 `lv_sleep_ms` 走 `vTaskDelay`，还能用 `lv_lock` 与 `lv_unlock` |
+| `LV_FONT_MONTSERRAT_14` | 设 1 | 不开启字体，`lv_label` 什么都不显示 |
+
+### 第 4 步：给 tick，两种方式选一种
+
+LVGL 需要"上电以来的毫秒数"。官方给了两条路：
+
+- `lv_tick_set_cb(my_get_ms)`：注册一个返回毫秒的函数，LVGL 每次要用时自己问。**推荐**，没有累积漂移，也不用中断。
+- `lv_tick_inc(x)`：在定时器中断里每 x 毫秒调一次，告诉 LVGL"又过了 x 毫秒"。适合拿不到单调时钟的平台。
+
+现成函数大多数平台都有：STM32 用 `lv_tick_set_cb(HAL_GetTick)`，FreeRTOS 用 `xTaskGetTickCount`，ESP32 包一层 `esp_timer_get_time() / 1000`。
+
+### 第 5 步：建 display、给缓冲、接 flush
+
+顺序有讲究：**先建 display，再建 panel IO**，因为 `on_color_trans_done` 的 `user_ctx` 要拿到 display 指针，才能在里面调 `flush_ready`。
+
+### 第 6 步：接输入
+
+两种最常见的输入，选一个先跑通：
+
+- **触摸**：`LV_INDEV_TYPE_POINTER`，`read_cb` 里填 `data->point.x/y` 和 `data->state`。
+- **按键**：`LV_INDEV_TYPE_KEYPAD`，`read_cb` 里填 `data->key` 和 `data->state`。**按键必须配合 group**：只有加进 group 的控件才能被键盘选中，这是新手最容易漏的一步。
+
+`read_cb` 默认由 LVGL 的定时器周期性调用（周期是 `LV_DEF_REFR_PERIOD`，默认 33 ms），所以按键天然是"轮询采样"。按键抖动会表现为"按一次跳两格"，在 `read_cb` 里做几毫秒的软件消抖即可（具体时长按你的按键型号与手感定）。
+
+### 第 7 步：主循环与线程
+
+`lv_timer_handler()` 要周期调用。它返回"距离下一个定时器还有多少毫秒"，拿它当延时比固定 `delay(5)` 省电；没有定时器在跑时返回 `LV_NO_TIMER_READY`，此时按 `LV_DEF_REFR_PERIOD`（默认 33 ms）兜底。完整循环见下面代码里的 `lvgl_task`。
+
+**LVGL 不是线程安全的**。只要除 UI 任务之外还有任务会碰界面（传感器任务更新 label、通信任务改状态），就必须加锁；`LV_USE_OS` 打开时可以直接用 `lv_lock()` 与 `lv_unlock()`。例外是 `lv_tick_inc()` 和 `lv_display_flush_ready()`，官方说明这两个函数可以在任意线程调用。
+
+## 代码
+
+下面四段：Kconfig 引脚表、ESP32-S3 的移植层、第一个界面、STM32 的对应写法。引脚全部走 Kconfig，代码里不写死 GPIO 号——**引脚必须按你手上板子的原理图确认**。
+
+### 引脚与参数走 Kconfig
+
+```kconfig
+# main/Kconfig.projbuild —— 引脚只在这里出现一次，换板子只改这里
+menu "LCD panel"
+
+config LCD_PIN_SCLK
+    int "SCLK GPIO（按原理图填写）"
+    default -1
+
+config LCD_PIN_MOSI
+    int "MOSI GPIO"
+    default -1
+
+config LCD_PIN_CS
+    int "CS GPIO，-1 表示独占总线"
+    default -1
+
+config LCD_PIN_DC
+    int "DC (RS) GPIO"
+    default -1
+
+config LCD_PIN_RST
+    int "RST GPIO，-1 表示没有硬件复位"
+    default -1
+
+config LCD_PIN_BL
+    int "背光 GPIO，-1 表示常亮"
+    default -1
+
+config LCD_H_RES
+    int "水平分辨率"
+    default 320
+
+config LCD_V_RES
+    int "垂直分辨率"
+    default 240
+
+config LCD_PIXEL_CLOCK_HZ
+    int "SPI 像素时钟 Hz"
+    default 40000000
+
+config LCD_DRAW_LINES
+    int "绘制缓冲行数"
+    default 24
+
+endmenu
+```
+
+### ESP32-S3：esp_lcd 加 LVGL 显示
+
+```c
+/* lvgl_port.c —— ESP-IDF 5.x / ESP32-S3 / LVGL 9.x */
+#include <assert.h>
+#include <stdint.h>
+#include "lvgl.h"
+#include "esp_lcd_panel_io.h"
+#include "esp_lcd_panel_ops.h"
+#include "esp_lcd_panel_vendor.h"
+#include "esp_timer.h"
+#include "esp_heap_caps.h"
+#include "driver/spi_master.h"
+#include "driver/gpio.h"
+
+#define LCD_HOST        SPI2_HOST
+#define LCD_CMD_BITS    8
+#define LCD_PARAM_BITS  8
+#define BUF_BYTES       (CONFIG_LCD_H_RES * CONFIG_LCD_DRAW_LINES * (int)sizeof(uint16_t))
+
+#if CONFIG_LCD_PIN_SCLK < 0 || CONFIG_LCD_PIN_MOSI < 0 || CONFIG_LCD_PIN_DC < 0
+#error "先在 menuconfig 里填 LCD 的 SCLK/MOSI/DC 引脚，默认值 -1 不是有效引脚"
+#endif
+
+/* ① tick：返回上电以来的毫秒数。esp_timer_get_time() 的分辨率是 1 微秒 */
+static uint32_t tick_get_cb(void)
+{
+    return (uint32_t)(esp_timer_get_time() / 1000);
+}
+
+/* ② 这一次 color 传输真正结束（DMA 不再读 px_map）时才放开缓冲 */
+static bool on_color_trans_done(esp_lcd_panel_io_handle_t io,
+                                esp_lcd_panel_io_event_data_t *edata,
+                                void *user_ctx)
+{
+    lv_display_t *disp = (lv_display_t *)user_ctx;
+    lv_display_flush_ready(disp);
+    return false;   /* 没有更高优先级的任务需要立刻唤醒 */
+}
+
+/* ③ LVGL 把脏区渲染进缓冲后调用它 */
+static void flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map)
+{
+    esp_lcd_panel_handle_t panel =
+        (esp_lcd_panel_handle_t)lv_display_get_user_data(disp);
+
+    /* esp_lcd 的绘制窗口是左闭右开，LVGL 的 area 是闭区间，所以右下各 +1 */
+    ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel,
+                                              area->x1, area->y1,
+                                              area->x2 + 1, area->y2 + 1,
+                                              px_map));
+    /* 这里绝对不要调 lv_display_flush_ready()：
+     * draw_bitmap 只是把事务排进队列，DMA 还在读 px_map。 */
+}
+
+void lvgl_port_init(void)
+{
+    lv_init();
+    lv_tick_set_cb(tick_get_cb);
+
+    /* 1. display 先建好，后面的 panel IO 回调要用它做 user_ctx */
+    lv_display_t *disp = lv_display_create(CONFIG_LCD_H_RES, CONFIG_LCD_V_RES);
+    lv_display_set_color_format(disp, LV_COLOR_FORMAT_RGB565);
+
+    /* 2. 双缓冲，必须是 DMA 能访问的片内 RAM */
+    uint8_t *buf1 = heap_caps_malloc(BUF_BYTES, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
+    uint8_t *buf2 = heap_caps_malloc(BUF_BYTES, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
+    assert(buf1 != NULL && buf2 != NULL);
+    lv_display_set_buffers(disp, buf1, buf2, BUF_BYTES,
+                           LV_DISPLAY_RENDER_MODE_PARTIAL);
+    lv_display_set_flush_cb(disp, flush_cb);
+
+    /* 3. SPI 总线。max_transfer_sz 必须不小于一次 flush 的字节数 */
+    spi_bus_config_t bus_cfg = {
+        .sclk_io_num = CONFIG_LCD_PIN_SCLK,
+        .mosi_io_num = CONFIG_LCD_PIN_MOSI,
+        .miso_io_num = -1,
+        .quadwp_io_num = -1,
+        .quadhd_io_num = -1,
+        .max_transfer_sz = BUF_BYTES,
+    };
+    ESP_ERROR_CHECK(spi_bus_initialize(LCD_HOST, &bus_cfg, SPI_DMA_CH_AUTO));
+
+    /* 4. panel IO：DC 脚区分命令与数据，传输完成回调交给 LVGL */
+    esp_lcd_panel_io_handle_t io = NULL;
+    esp_lcd_panel_io_spi_config_t io_cfg = {
+        .dc_gpio_num = CONFIG_LCD_PIN_DC,
+        .cs_gpio_num = CONFIG_LCD_PIN_CS,
+        .pclk_hz = CONFIG_LCD_PIXEL_CLOCK_HZ,
+        .lcd_cmd_bits = LCD_CMD_BITS,
+        .lcd_param_bits = LCD_PARAM_BITS,
+        .spi_mode = 0,              /* 以屏手册为准 */
+        .trans_queue_depth = 10,
+        .on_color_trans_done = on_color_trans_done,
+        .user_ctx = disp,
+    };
+    ESP_ERROR_CHECK(esp_lcd_new_panel_io_spi((esp_lcd_spi_bus_handle_t)LCD_HOST,
+                                             &io_cfg, &io));
+
+    /* 5. 面板驱动。rgb_ele_order 错了是红蓝互换，不是字节序问题 */
+    esp_lcd_panel_handle_t panel = NULL;
+    esp_lcd_panel_dev_config_t panel_cfg = {
+        .reset_gpio_num = CONFIG_LCD_PIN_RST,
+        .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_RGB,
+        .bits_per_pixel = 16,
+    };
+    ESP_ERROR_CHECK(esp_lcd_new_panel_st7789(io, &panel_cfg, &panel));
+    ESP_ERROR_CHECK(esp_lcd_panel_reset(panel));
+    ESP_ERROR_CHECK(esp_lcd_panel_init(panel));
+    /* 方向不对时用 swap_xy 与 mirror 的组合调四个方向，别去改 flush */
+    ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel, true));
+
+    lv_display_set_user_data(disp, panel);
+
+    /* 6. 背光不在 esp_lcd 的管辖范围里，自己开 */
+#if CONFIG_LCD_PIN_BL >= 0
+    gpio_set_direction(CONFIG_LCD_PIN_BL, GPIO_MODE_OUTPUT);
+    gpio_set_level(CONFIG_LCD_PIN_BL, 1);
+#endif
+}
+```
+
+### 第一个界面：一个标签、一个进度条、一个按键
+
+```c
+/* ui.c —— 能验证"改了属性立刻可见"的最小界面 */
+#include "lvgl.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+static lv_obj_t *s_bar;
+static lv_obj_t *s_label;
+
+static void on_btn_clicked(lv_event_t *e)
+{
+    lv_obj_t *btn = (lv_obj_t *)lv_event_get_target(e);
+    lv_label_set_text(s_label, "已确认");
+    lv_obj_set_style_bg_color(btn, lv_color_hex(0x2E7D32), LV_PART_MAIN);
+}
+
+void ui_build(void)
+{
+    lv_obj_t *scr = lv_screen_active();
+    lv_obj_set_style_bg_color(scr, lv_color_hex(0x101418), LV_PART_MAIN);
+
+    s_label = lv_label_create(scr);
+    lv_label_set_text(s_label, "初始化");
+    lv_obj_align(s_label, LV_ALIGN_TOP_LEFT, 12, 12);
+
+    s_bar = lv_bar_create(scr);
+    lv_obj_set_size(s_bar, 200, 14);
+    lv_obj_align(s_bar, LV_ALIGN_TOP_LEFT, 12, 44);
+    lv_bar_set_range(s_bar, 0, 100);
+
+    lv_obj_t *btn = lv_obj_create(scr);
+    lv_obj_set_size(btn, 120, 44);
+    lv_obj_align(btn, LV_ALIGN_BOTTOM_MID, 0, -12);
+    lv_obj_add_event_cb(btn, on_btn_clicked, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *btn_label = lv_label_create(btn);
+    lv_label_set_text(btn_label, "确认");
+    lv_obj_center(btn_label);
+}
+
+/* 用定时器模拟"数据在变"，比接真实传感器先跑通链路 */
+static void ui_data_cb(lv_timer_t *t)
+{
+    static int32_t v = 0;
+    v = (v + 5) % 105;
+    lv_bar_set_value(s_bar, v, LV_ANIM_ON);
+    lv_label_set_text_fmt(s_label, "采样 %d", (int)v);
+}
+
+static void lvgl_task(void *arg)
+{
+    while (1) {
+        uint32_t wait = lv_timer_handler();
+        if (wait == LV_NO_TIMER_READY) {
+            wait = LV_DEF_REFR_PERIOD;      /* 没有定时器在跑时的兜底延时 */
+        }
+        TickType_t ticks = pdMS_TO_TICKS(wait);
+        vTaskDelay(ticks != 0 ? ticks : 1);
+    }
+}
+
+void app_main(void)
+{
+    lvgl_port_init();                       /* 上一段代码 */
+    ui_build();
+    lv_timer_create(ui_data_cb, 500, NULL); /* 每 500 ms 更新一次 */
+
+    xTaskCreatePinnedToCore(lvgl_task, "lvgl", 8 * 1024, NULL, 4, NULL, 1);
+}
+```
+
+### STM32：HAL SPI 加按键输入
+
+```c
+/* stm32_port.c —— STM32 HAL + LVGL 9.x，SPI 屏 + 3 个按键 */
+#include "lvgl.h"
+#include "main.h"
+
+extern SPI_HandleTypeDef hspi1;
+
+/* SPI 屏没有显存：每发一块像素前，必须先把地址窗口设成这块区域。
+ * 命令字与参数个数按你屏控制器的手册；多数屏的出厂初始化序列里已经有现成实现。 */
+static void lcd_set_window(int32_t x1, int32_t y1, int32_t x2, int32_t y2);
+
+static void stm32_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map)
+{
+    uint16_t bytes = (uint16_t)(lv_area_get_size(area) * 2);   /* RGB565 */
+
+    lcd_set_window(area->x1, area->y1, area->x2, area->y2);
+
+    HAL_GPIO_WritePin(LCD_CS_GPIO_Port, LCD_CS_Pin, GPIO_PIN_RESET);
+    HAL_SPI_Transmit(&hspi1, px_map, bytes, HAL_MAX_DELAY);    /* 阻塞式 */
+    HAL_GPIO_WritePin(LCD_CS_GPIO_Port, LCD_CS_Pin, GPIO_PIN_SET);
+
+    /* 阻塞发送已返回，数据确实出去了，这里放开缓冲是安全的 */
+    lv_display_flush_ready(disp);
+}
+
+/* 三个按键：上 / 下 / 确认 */
+static uint32_t key_scan(void)
+{
+    if (HAL_GPIO_ReadPin(KEY_UP_GPIO_Port, KEY_UP_Pin) == GPIO_PIN_RESET)   return LV_KEY_PREV;
+    if (HAL_GPIO_ReadPin(KEY_DOWN_GPIO_Port, KEY_DOWN_Pin) == GPIO_PIN_RESET) return LV_KEY_NEXT;
+    if (HAL_GPIO_ReadPin(KEY_OK_GPIO_Port, KEY_OK_Pin) == GPIO_PIN_RESET)   return LV_KEY_ENTER;
+    return 0;
+}
+
+static void keypad_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
+{
+    static uint32_t last = 0;
+    uint32_t act = key_scan();
+
+    if (act != 0) {
+        data->state = LV_INDEV_STATE_PRESSED;
+        last = act;
+    } else {
+        data->state = LV_INDEV_STATE_RELEASED;
+    }
+    data->key = last;   /* 松开时也要报上一次的键，否则 LVGL 收不到完整事件 */
+}
+
+void keys_indev_init(void)
+{
+    lv_group_t *g = lv_group_create();
+    lv_group_set_default(g);        /* 之后新建的控件默认进这个组 */
+
+    lv_indev_t *indev = lv_indev_create();
+    lv_indev_set_type(indev, LV_INDEV_TYPE_KEYPAD);
+    lv_indev_set_read_cb(indev, keypad_read_cb);
+    lv_indev_set_group(indev, g);   /* 漏了这一行，按键永远选不中控件 */
+}
+```
+
+STM32 侧的主循环与 tick 只有两行，但都很关键：`lv_tick_set_cb(HAL_GetTick);` 放在初始化里，主循环里 `lv_timer_handler();` 之后用 `HAL_Delay(2)`。官方特别提醒 **`HAL_Delay(1)` 实际只延时 0 到 1 ms**，按 1 ms 写会让 UI 任务的节拍不稳定，所以他们推荐 2。
+
+## 验证
+
+先看现象，再看数据。每一项都要有明确的"通过"判据，不要用"看起来还行"。
+
+| 验证项 | 方法 | 判据 |
+| --- | --- | --- |
+| tick 在走 | 每隔 1 s 打印 `lv_tick_get()` 的差值 | 差值在 1000 ms 附近，长时间运行不漂移到秒级 |
+| 缓冲够大 | 让界面铺满全屏（给根对象设背景色）后观察 | 全屏都被正确刷成同色，没有残留的旧内容 |
+| flush 完成时机对 | 拖动或让进度条连续动画 | 无撕裂、无随机色块；连续跑 10 分钟无 `assert` |
+| 输入通了 | 按上下键切焦点、按确认键触发按钮 | 焦点框在控件间移动；按钮变色且文本变成"已确认" |
+| 内存没有缓慢下降 | 初始化后与运行 10 分钟后各打印一次 `heap_caps_get_free_size(MALLOC_CAP_INTERNAL)` | 两次差值只有小幅波动，不呈单调下降 |
+| Flash 占用可接受 | `idf.py size-components`，看 lvgl 一行 | 与你的分区表剩余空间相比有余量 |
+
+常用命令：
+
+```bash
+idf.py set-target esp32s3
+idf.py menuconfig                 # 填 LCD 引脚、分辨率、缓冲行数
+idf.py -p /dev/ttyUSB0 flash monitor   # Windows 上端口是 COMx
+idf.py size-components            # 看 lvgl 组件占多少 Flash
+```
+
+**判断依据**：如果 tick 正常、全屏刷新正常，但按键无反应，问题一定在输入侧（group 或 `read_cb`），不要再去动 flush；反过来，如果按键有反应、界面也变，但屏上有一块区域始终不动，问题一定在 flush 的传输区域或窗口设置。**先把"哪一层坏了"定位清楚，比换配置项快得多。**
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 背光亮，但屏全黑 | 背光已开，`flush_cb` 没被调用或提前 return；或 `disp_on_off` 没开 | 在 `flush_cb` 里打一行日志确认它被调用了，再查 `esp_lcd_panel_disp_on_off` |
+| 屏完全不亮，背光也不亮 | 背光没开（`esp_lcd` 不管背光），或 RST 接错 | 先把 BLK 拉高，再用纯色测试确认屏能点亮 |
+| 颜色像负片 | 屏需要反相 | 用 `esp_lcd_panel_invert_color(panel, true)`，或改初始化序列里的反相命令 |
+| 红蓝互换 | 通道顺序错 | 把 `rgb_ele_order` 在 RGB 与 BGR 之间换 |
+| 颜色完全不相干、像随机噪点 | 字节序错 | RGB565 换 `LV_COLOR_FORMAT_RGB565_SWAPPED`；ESP-IDF 侧查 `data_endian` |
+| 只刷出第一块，之后界面不动 | 在 DMA 未完成时就调了 `flush_ready`，或根本没调 | 把 `flush_ready` 挪到 `on_color_trans_done` 里；确认每次都调到 |
+| 只有一条带子有内容 | 用 `flush_is_last` 过滤掉了中间的块 | PARTIAL 模式下每一块都要发，去掉这个判断 |
+| 图像斜切、右侧错位 | 一次传输超过 `max_transfer_sz`，或被拆成多段 | 让 `max_transfer_sz` 不小于一次 flush 的字节数 |
+| 动画瞬间跳完 / 界面停在第一帧 | 没给 tick，或 `lv_timer_handler` 没被周期调用 | 二选一接上 tick，并确认主循环真的在转 |
+| 运行几分钟后死机或断言 | 缓冲大于屏、`LV_MEM_SIZE` 太小、或跨线程调 LVGL | 核对缓冲尺寸与模式；跨线程访问加 `lv_lock` |
+| 中文全是方块 | 字库没裁中文 | 用字库转换工具按用到的字符生成字体，并在 `lv_conf.h` 里启用 |
+
+## 下一步
+
+- 先回到栏目首页确认路线选择：[显示与人机交互](./)
+- 画面对了，接着量帧率、换缓冲模式、把大资源挪出片内 RAM：[LVGL 性能：帧率、缓冲与带宽](./02-lvgl-performance)
+- 控件树、样式、事件模型的原理（v8 API，注意与本文的命名差异）：[图形界面 LVGL](../../course/l6-system/gui-lvgl)
+- SPI 的时序、DMA 与引脚约束：[SPI 总线](../esp-basics/13-spi)、[STM32 SPI](../stm-basics/16-spi)
+- STM32 上 DMA 传输的写法与陷阱：[DMA](../stm-basics/17-dma)
+- 背光电流与整机续航：[功耗预算](../power/03-power-budget)
+- 把传感器数值真正显示到屏上：[I2C 传感器实战](../sensors/02-i2c-sensors)
+- 板卡与 PSRAM 容量：[ESP32-S3](../boards/esp/esp32-s3)
+
+## 参考资料
+
+1. [LVGL: Setting Up Your Display(s)](https://lvgl.io/docs/open/main-modules/display/setup) —— 支撑本文的 display 创建流程、`lv_display_set_buffers` 参数顺序、PARTIAL/DIRECT/FULL 三种模式的缓冲要求与"建议不小于 1/10 屏"、单缓冲必须等 `lv_display_flush_ready`、双缓冲才能渲染与传输并行、`lv_display_flush_is_last` 与 flush-wait 回调。
+2. [LVGL: Color Format](https://lvgl.io/docs/open/main-modules/display/color_format) —— 支撑颜色格式表：`LV_COLOR_FORMAT_RGB565` 为小端、`LV_COLOR_FORMAT_RGB565_SWAPPED` 为大端；以及"`lv_display_set_color_format()` 只重贴标签、不重新分配缓冲"这条硬约束。
+3. [LVGL: Integration Overview](https://lvgl.io/docs/open/integration/overview) —— 支撑 tick 的两种方式（`lv_tick_inc` 与 `lv_tick_set_cb`）及各平台现成函数（STM32 用 `HAL_GetTick`、FreeRTOS 用 `xTaskGetTickCount`）、`lv_timer_handler` 的主循环与 `LV_NO_TIMER_READY` 处理、"LVGL 不是线程安全"与 `lv_lock`/`lv_unlock` 的例外清单。
+4. [LVGL: Requirements](https://lvgl.io/docs/open/introduction/requirements) —— 支撑内存预算表：Flash 64 kB 底线与 180 kB 推荐、静态 RAM 约 2 kB、栈 2 kB 底线与 8 kB 推荐、`LV_MEM_SIZE` 2 kB 底线与 48 kB 推荐、显示缓冲的建议尺寸。
+5. [LVGL: Input devices](https://lvgl.io/docs/open/main-modules/indev/overview) 与 [Keypad and Keyboard](https://lvgl.io/docs/open/main-modules/indev/keypad) —— 支撑 `lv_indev_create` 的三步、`read_cb` 的周期由 `LV_DEF_REFR_PERIOD` 决定、`data->continue_reading` 的用法、按键必须加入 group、`LV_KEY_NEXT/PREV/ENTER` 的语义与 `lv_indev_set_group`。
+6. [LVGL: Use LVGL in an STM32 HAL Project](https://lvgl.io/docs/open/integration/chip_vendors/stm32/add_lvgl_to_your_stm32_project) —— 支撑 STM32 侧 `lv_tick_set_cb(HAL_GetTick)`、主循环 `HAL_Delay(2)` 及"`HAL_Delay(1)` 实际只延时 0 到 1 ms"的理由、`LV_USE_OS` 的取值。
+7. [LVGL: SPI Display Driver Creation for STM32](https://lvgl.io/docs/open/integration/chip_vendors/stm32/lcd_stm32_guide) —— 支撑 `HAL_SPI_Transmit` 版的 flush 回调写法、`lv_area_get_size(area) * 2` 的字节数算法、`HAL_MAX_DELAY` 与 CS 的处理、以及触摸 `read_cb` 里 `data->point` 与 `data->state` 的填法。
+8. [ESP-IDF: LCD (esp_lcd)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd/index.html) —— 支撑控制面/数据面划分、`esp_lcd_panel_draw_bitmap()` 要求一维无 stride 缓冲、"背光不由 esp_lcd 管理"、`esp_lcd_panel_disp_on_off` 的作用范围。
+9. [ESP-IDF: SPI Interfaced LCD](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd/spi_lcd.html) —— 支撑 `esp_lcd_panel_io_spi_config_t` 与 `esp_lcd_panel_dev_config_t` 的字段含义（`dc_gpio_num`、`cs_gpio_num`、`pclk_hz`、`lcd_cmd_bits`、`trans_queue_depth`、`on_color_trans_done`、`rgb_ele_order`、`bits_per_pixel`、`data_endian`），以及 PSRAM 缓冲相关的 `psram_dma_direct` 说明。
+10. [ESP-IDF: ESP Timer](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/esp_timer.html) —— 支撑 tick 回调里 `esp_timer_get_time()` 返回"上电以来的微秒数"、分辨率为 1 μs、且可在任务与 ISR 中调用。

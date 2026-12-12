@@ -28,8 +28,8 @@ description: "拆开锂电充电的四个阶段，讲清充电 IC 的截止电�
 
 - **预充是保护，不是慢充**。电池被放得很空时，内阻和极化都很大，直接灌大电流会加速老化甚至析锂。预充电流通常只有恒流段的十分之一。
 - **恒压段的电流是指数衰减的**，不是一下子掉到零。所以"充满"从来不是一个瞬间，而是"电流小于某个阈值"这个判据。
-- **终止阈值常见是 0.05C～0.1C**。设得太大，电池实际只充到七八成；设得太小，充电时间拖得很长，还容易因为漏电流永远判不到终止。
-- **复充阈值通常比截止电压低 0.1～0.2V**。没有迟滞的话，电池刚充满、电压稍微回落，充电器就又启动，来回抖动。
+- **终止阈值是相对设定电流的，不是相对容量**。TP4056 和 BQ24075 的默认值都是设定充电电流的 1/10（C/10），按 0.5C 充电时正好对应 0.05C。设得太大，电池实际只充到七八成；设得太小，充电时间拖得很长，还容易因为漏电流永远判不到终止。
+- **复充阈值通常比截止电压低 0.1～0.2V**。TP4056 是 4.05V，比 4.2V 低 0.15V。没有迟滞的话，电池刚充满、电压稍微回落，充电器就又启动，来回抖动。
 
 :::danger[截止电压由电芯决定，不是由充电 IC 决定]
 同样是"锂电"，普通三元电芯是 4.2V，高压电芯可能是 4.35V 或 4.4V，磷酸铁锂是 3.65V 左右。拿 4.2V 的充电器去充 4.35V 的电芯，永远充不满；反过来拿 4.35V 的档位去充 4.2V 的电芯，就是过充。**先看电芯规格书的充电上限，再选充电 IC 的档位。**
@@ -41,7 +41,7 @@ description: "拆开锂电充电的四个阶段，讲清充电 IC 的截止电�
 
 | 参数 | 为什么重要 | 怎么确认 |
 | --- | --- | --- |
-| 截止电压 VREG | 直接决定是否过充，精度通常是 ±0.5%～±1% | 手册的电气特性表，注意测试条件 |
+| 截止电压 VREG | 直接决定是否过充，精度通常是 ±0.5%～±1%（TP4056 标称 ±1%） | 手册的电气特性表，注意测试条件 |
 | 充电电流 ICHG | 决定充电时间和发热，由外部电阻或寄存器设定 | 设定公式在手册的应用章节 |
 | 终止电流 | 决定实际充到多少容量 | 手册的 termination 章节，是否可调 |
 | 预充阈值与电流 | 深放电电池能不能安全救回来 | 手册的 preconditioning 章节 |
@@ -52,7 +52,22 @@ description: "拆开锂电充电的四个阶段，讲清充电 IC 的截止电�
 | 安全定时器 | 电池异常时强制停止充电 | 定时器时长与是否可关 |
 | 关断电流 | 不充电时从电池偷走多少电 | 手册的 standby / shutdown current |
 
-**NTC 是性价比最高的一个保护**。电芯在 0°C 以下充电会析锂，45°C 以上充电会加速老化，这两个边界靠充电 IC 自己是不知道的，只能靠贴在电芯上的热敏电阻。常见方案是 10kΩ、B 值 3435 的 NTC，具体阻值和 B 值必须和电芯规格书一致；充电 IC 通过给 NTC 注入电流、比较电压来判断温度区间，再按 JEITA 曲线降流或降截止电压。
+把两颗最常被拿来对比的芯片摆在一起，数据手册明确给出的项是这样：
+
+| 项目 | TP4056 | BQ24075 |
+| --- | --- | --- |
+| 拓扑 | 线性，无 power path | 线性，带 Power Path |
+| 电池稳压 | 4.2V，±1%（4.158～4.242V） | 4.2V，固定 |
+| 充电电流 | PROG 电阻设定，最高 1A | ISET 电阻设定，最高 1.5A |
+| 输入限流 | 无，超流只能靠前端 | EN1/EN2 选 100mA 或 500mA，也可用 ILIM 电阻设定 |
+| 终止 | 固定为设定值的 1/10 | 默认 1/10，ITERM 电阻可调 |
+| 预充 | 电芯低于 2.9V 时用约 1/10 电流 | 电芯低于 VLOWV（典型 2.9V）时预充 |
+| 温度 | TEMP 引脚接 NTC，超出窗口直接停充 | TS 引脚接 NTC，结温到 125°C 时热调节降流 |
+| 典型场景 | 低成本小板、单节小容量 | 边充边用、要从 USB 取电并限流 |
+
+这张表最能说明问题的一行是"输入限流"：TP4056 没有任何输入限流能力，插到一个只能给 500mA 的 USB 口上，它照样按设定值去拉电流，把端口电压拽下来，轻则充得慢，重则被主机切断。BQ24075 用 EN1/EN2 或 ILIM 把输入电流锁在上游能给的范围里，这才是"USB 合规充电"的含义。
+
+**NTC 是性价比最高的一个保护**。电芯在 0°C 以下充电会析锂，45°C 以上充电会加速老化，这两个边界靠充电 IC 自己是不知道的，只能靠贴在电芯上的热敏电阻。BQ24075 一类芯片的 TS 引脚按 10kΩ NTC 设计，具体阻值和 B 值必须和电芯规格书一致（B 值常见 3435，但不要拿"常见"当依据）；充电 IC 通过给 NTC 注入电流、比较电压来判断温度区间，再按 JEITA 曲线降流或降截止电压。
 
 :::warning[NTC 贴在 PCB 上等于没有]
 充电 IC 附近的 PCB 温度和电芯内部温度可以差十几度，尤其在大电流充电时。NTC 必须贴在电芯本体表面，用导热胶或铝箔胶带固定，引线尽量短。贴在板子上，你保护的是板子，不是电池。
@@ -82,14 +97,14 @@ description: "拆开锂电充电的四个阶段，讲清充电 IC 的截止电�
 
 | 保护项 | 典型动作点（不同板子差别很大） | 动作方式 |
 | --- | --- | --- |
-| 过充 | 4.25～4.30V | 关断充电 MOSFET |
-| 过放 | 2.4～3.0V | 关断放电 MOSFET |
+| 过充 | 4.25～4.35V（DW01A 方案典型 4.30V，释放 4.10V） | 关断充电 MOSFET |
+| 过放 | 2.30～3.0V（DW01A 检测 2.40V，释放 3.00V） | 关断放电 MOSFET |
 | 过流 | 数安，取决于检流电阻和 MOSFET | 延时后关断 |
 | 短路 | 电流远大于过流阈值 | 微秒到毫秒级关断 |
 
 **"带保护"不等于"安全"**，原因有五条：
 
-1. **它的动作点比充电 IC 高**。正常充电时充电 IC 在 4.2V 就转恒压了，保护板的 4.25V 过充点根本不会触发。它是给"充电 IC 失效"准备的，不是给日常充电用的。
+1. **它的动作点比充电 IC 高**。正常充电时充电 IC 在 4.2V 就转恒压了，保护板 4.25V 以上的过充点根本不会触发。它是给"充电 IC 失效"准备的，不是给日常充电用的。
 2. **它不限制充电电流**。充电电流是充电 IC 设的，保护板只在电流大到"过流"级别时才动作，而这个级别通常远大于电芯推荐的充电电流。
 3. **它不做均衡**。单节无所谓，多节串联时没有均衡，容量会越用越偏。
 4. **它管不了内部短路、机械损伤和高温**。这些是电芯层面的失效，保护板看不到。
@@ -130,7 +145,7 @@ SOC(t) = SOC(0) + (1 / Q_max) × ∫ I(t) dt
 
 USB-C 接口给电，和"给锂电池充电"是两件事。前者只保证 VBUS 上有 5V（或协商后的更高电压）和一定的电流能力；后者需要 CC-CV 的控制。
 
-**默认 5V 是怎么来的**：用电设备（sink）在两个 CC 引脚上各接一颗 5.1kΩ 下拉电阻到地，电源（source）检测到这个下拉后，在 VBUS 上输出 5V。电源能提供多大电流，由它在 CC 上的上拉能力表示，用电设备量一下 CC 电压就知道自己最多能取多少。USB 2.0 端口通常 500mA，USB 3.x 端口 900mA，专用充电口（DCP）可以到 1.5A。两个 CC 各接各的电阻，不能共用一颗。
+**默认 5V 是怎么来的**：用电设备（sink）在两个 CC 引脚上各接一颗 5.1kΩ 下拉电阻（Rd）到地，电源（source）检测到这个下拉后，在 VBUS 上输出 5V。电源能提供多大电流，由它在 CC 上的上拉能力表示，用电设备量一下 CC 电压就知道自己最多能取多少。USB 2.0 端口通常 500mA，USB 3.x 端口 900mA，按 BC 1.2 的专用充电口（DCP）可以到 1.5A。两个 CC 各接各的电阻，不能共用一颗。
 
 **PD 协商**是在 CC 上跑一套半双工协议，source 列出自己支持的电压电流组合（PDO），sink 选一个。常见的固定档是 5V、9V、12V、15V、20V，另外还有可调档（PPS）。超过 3A 的电流需要线缆里有 e-marker 芯片，普通线材不会让你跑到 5A。
 
@@ -171,7 +186,7 @@ flowchart LR
 
 ### 第 2 步：把电流换算成设定电阻
 
-多数线性充电 IC 用一个 PROG 引脚上的电阻设定电流，形式是 `ICHG = K / R_PROG`。K 是每个型号固定的系数，必须查手册，不能套用别的芯片。以本站 [供电、电池与低功耗](../power-battery) 里 TP4056 的经验式 `I(mA) = 1200 / R(kΩ)` 为例：
+多数线性充电 IC 用一个 PROG 引脚上的电阻设定电流，形式是 `ICHG = K / R_PROG`。K 是每个型号固定的系数，必须查手册，不能套用别的芯片。以本站 [供电、电池与低功耗](../power-battery) 里 TP4056 的经验式 `I(mA) = 1200 / R(kΩ)` 为例（手册原文是 `IBAT = (VPROG / RPROG) × 1200`，VPROG 典型 1V，所以 R 取 kΩ、电流就是 mA）：
 
 ```text
 目标 300mA -> R = 1200 / 300 = 4.0 kΩ
@@ -303,7 +318,7 @@ for cap, i in ((600, 300), (2000, 1000)):
 3. **终止电流**：恒压段观察电流衰减，记下充电 IC 判定终止时的电流值，和手册的终止阈值对比。如果电流还没降下来就跳绿灯，多半是负载在偷电。
 4. **温度**：热电偶贴电芯表面，全程记录。超过电芯规格书的上限就降流。用手摸只能判断"烫不烫"，判断不了 45°C 和 55°C 的区别。
 5. **保护板**：用限流电源配合假负载，缓慢升高电压，观察过充保护动作点；过放同理。**不要用短接的方式测短路保护**，瞬间电流可能损坏电源或板子。
-6. **容量**：以 0.2C 恒流放电到截止电压，记录放出的 mAh，和标称容量对比。新电芯应该在标称值的 90% 以上，低于 80% 说明来路不明或已经老化。
+6. **容量**：以 0.2C 恒流放电到截止电压，记录放出的 mAh，和标称容量对比。新电芯应该接近标称值，明显偏低说明来路不明或已经老化。
 7. **USB-C 取电**：量 VBUS 电压和 CC 上的电压，确认没有把 D+/D− 短接去骗充电器（那是不合规的老办法）。需要 PD 时，用 PD 分析仪或诱骗板读回报文，确认请求的档位和实际输出一致。
 
 ## 常见坑
@@ -328,7 +343,10 @@ for cap, i in ((600, 300), (2000, 1000)):
 
 ## 参考资料
 
-1. Battery University，《BU-409: Charging Lithium-ion》—— CC/CV 各阶段的电压电流曲线、终止判据与温度影响。[https://batteryuniversity.com/article/bu-409-charging-lithium-ion](https://batteryuniversity.com/article/bu-409-charging-lithium-ion)
-2. Chester Simpson，National Semiconductor（现属 Texas Instruments），《Characteristics of Rechargeable Batteries》（SNVA533）—— 锂电的容量、内阻、温度特性和循环寿命的基础数据。[https://www.ti.com/lit/an/snva533/snva533.pdf](https://www.ti.com/lit/an/snva533/snva533.pdf)
-3. Texas Instruments，《bq25750 数据手册》—— 一份完整的 CC/CV、预充、终止、JEITA 与安全定时器实现，用作对照阅读，具体参数以手册为准。[https://www.ti.com/lit/ds/symlink/bq25750.pdf](https://www.ti.com/lit/ds/symlink/bq25750.pdf)
-4. USB Implementers Forum，《USB Charger (USB Power Delivery)》—— PD 的官方入口，含规范下载与充电器测试要求。[https://www.usb.org/usb-charger-pd](https://www.usb.org/usb-charger-pd)
+1. Chester Simpson，National Semiconductor（现属 Texas Instruments），《Characteristics of Rechargeable Batteries》（SNVA533）—— CC/CV 各阶段的电压电流曲线、终止判据、温度影响与循环寿命的基础数据。[https://www.ti.com/lit/an/snva533/snva533.pdf](https://www.ti.com/lit/an/snva533/snva533.pdf)
+2. 南京拓品微电子（Top Power），《TP4056 1A 线性锂离子电池充电器数据手册》—— 电气特性表的 4.2V ±1%、2.9V 涓流阈值与 1/10 涓流电流、C/10 终止、4.05V 复充阈值，以及 `IBAT = (VPROG / RPROG) × 1200` 和 TEMP 引脚说明。[http://toppwr.com/uploadfile/file/20230304/640301eae1260.pdf](http://toppwr.com/uploadfile/file/20230304/640301eae1260.pdf)
+3. Texas Instruments，《BQ2407x Standalone 1-Cell 1.5-A Linear Battery Charger with PowerPath 数据手册（Rev. N）》—— 9.3 节的 ISET/ILIM 设定（K_ISET = 890、K_ILIM = 1550）、VLOWV 预充阈值 2.9V、默认 10% 终止、TS 引脚 10kΩ NTC、125°C 热调节，以及 EN1/EN2 的 100mA/500mA 输入限流。[https://www.ti.com/lit/ds/symlink/bq24075.pdf](https://www.ti.com/lit/ds/symlink/bq24075.pdf)
+4. Texas Instruments，《USB Type-C and USB Power Delivery Common Use Cases》（NESY068）—— USB 2.0 500mA、USB 3.x 900mA、USB-C 1.5A/3A 的供电能力表，Rd = 5.1kΩ 的下拉接法，以及超过 3A 需要 e-marker 的说明。[https://www.ti.com.cn/cn/lit/eb/nesy068/nesy068.pdf](https://www.ti.com.cn/cn/lit/eb/nesy068/nesy068.pdf)
+5. 《DW01A 单节锂离子/聚合物电池保护 IC 数据手册》—— 过充检测 4.30V（4.25～4.35V）与释放 4.10V、过放检测 2.40V（2.30～2.50V）与释放 3.00V，用于核对保护板那一节的典型动作点。[https://www.unikeyic.com/media/datasheet/16/49/89cc/164989cc4bff01804dee12d9dc45829d.pdf](https://www.unikeyic.com/media/datasheet/16/49/89cc/164989cc4bff01804dee12d9dc45829d.pdf)
+6. Texas Instruments，《bq25750 数据手册》—— 一份完整的 CC/CV、预充、终止、JEITA 与安全定时器实现，用作对照阅读，具体参数以手册为准。[https://www.ti.com/lit/ds/symlink/bq25750.pdf](https://www.ti.com/lit/ds/symlink/bq25750.pdf)
+7. USB Implementers Forum，《USB Charger (USB Power Delivery)》—— PD 的官方入口，含规范下载与充电器测试要求。[https://www.usb.org/usb-charger-pd](https://www.usb.org/usb-charger-pd)

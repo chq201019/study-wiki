@@ -1,0 +1,136 @@
+{
+  "round": 1,
+  "started_at": "2026-12-12T16:20:00+08:00",
+  "goal": "建立长期流水线；校验 4 页高风险事实；扩充 3 页存量；新开「显示与人机交互（LVGL）」栏目 3 页",
+  "tasks": [
+    {
+      "id": "V-adc",
+      "lane": "V",
+      "path": "docs/chips/stm32/adc-deep.mdx",
+      "title": "STM32 ADC 深度",
+      "strict": true,
+      "focus": "采样周期与源阻抗对应表、VREFINT 1.20V 的实际范围、12 位 ADC 的有效位数、F103 ADC 时钟上限 14MHz、注入通道行为",
+      "sources": [
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/application_note/an2834-how-to-get-the-best-adc-accuracy-in-stm32-microcontrollers-stmicroelectronics.pdf"
+      ]
+    },
+    {
+      "id": "V-battery",
+      "lane": "V",
+      "path": "docs/hardware/power/02-battery-charging.mdx",
+      "title": "电池与充电",
+      "strict": true,
+      "focus": "锂离子 4.2V 截止、CC/CV 流程、TP4056/BQ24075 等常见充电 IC 的电压电流、USB 供电限流、温度保护与过放保护数值",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/tp4056.pdf",
+        "https://www.ti.com/lit/ds/symlink/bq24075.pdf",
+        "https://batteryuniversity.com/article/bu-409-charging-lithium-ion"
+      ]
+    },
+    {
+      "id": "V-vm",
+      "lane": "V",
+      "path": "docs/software/systems/02-virtual-memory.mdx",
+      "title": "虚拟内存",
+      "strict": true,
+      "focus": "4KB 页、虚拟地址位数、TLB 层级、VSZ/RSS 含义、mmap 标志、缺页类型、OOM 行为",
+      "sources": [
+        "https://man7.org/linux/man-pages/man2/mmap.2.html",
+        "https://man7.org/linux/man-pages/man5/proc.5.html",
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+      ]
+    },
+    {
+      "id": "V-gil",
+      "lane": "V",
+      "path": "docs/software/python/concurrency-02.mdx",
+      "title": "Python 并发：GIL 与线程",
+      "strict": true,
+      "focus": "GIL 的作用与释放时机、sys.setswitchinterval 默认值、哪些操作原子、free-threading（PEP 703）现状、GIL 对 CPU/IO 任务的影响",
+      "sources": [
+        "https://docs.python.org/3/glossary.html#term-global-interpreter-lock",
+        "https://docs.python.org/3/library/sys.html#sys.setswitchinterval",
+        "https://peps.python.org/pep-0703/"
+      ]
+    },
+    {
+      "id": "E1-prompting",
+      "lane": "E1",
+      "path": "docs/ai-coding/prompting.mdx",
+      "title": "提示词工程：任务书与技巧",
+      "strict": true,
+      "focus": "从 119 行扩到 350 行左右：任务书五件套、验收标准、上下文组织、few-shot、输出格式、迭代与回退、提示注入、评测方法、嵌入式场景例子",
+      "sources": [
+        "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+        "https://platform.openai.com/docs/guides/prompt-engineering",
+        "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      ]
+    },
+    {
+      "id": "E1-i2c",
+      "lane": "E1",
+      "path": "docs/hardware/i2c-addresses.mdx",
+      "title": "I2C 地址与总线冲突速查",
+      "strict": true,
+      "focus": "从 42 行扩到 280 行左右：7 位/8 位地址、保留地址、冲突排查、TCA9548A 多路复用、总线恢复、上拉与电容、扫描代码、常见模块地址表",
+      "sources": [
+        "https://www.nxp.com/docs/en/user-guide/UM10204.pdf",
+        "https://www.ti.com/lit/ds/symlink/tca9548a.pdf",
+        "https://www.i2c-bus.org/"
+      ]
+    },
+    {
+      "id": "E1-sysprog",
+      "lane": "E1",
+      "path": "docs/hardware/linux/sysprog-04.mdx",
+      "title": "系统编程 04 验证",
+      "strict": true,
+      "focus": "从 63 行扩到 280 行左右：用 strace/ltrace/gdb catch syscall/perf trace/ proc 验证系统调用，4 个可复现实验、预期输出、失败对照与常见坑",
+      "sources": [
+        "https://man7.org/linux/man-pages/man1/strace.1.html",
+        "https://sourceware.org/gdb/current/onlinedocs/gdb.html/",
+        "https://man7.org/linux/man-pages/man1/perf-trace.1.html"
+      ]
+    },
+    {
+      "id": "E2-display-index",
+      "lane": "E2",
+      "path": "docs/hardware/display/index.mdx",
+      "title": "显示与人机交互",
+      "strict": false,
+      "focus": "栏目首页 100～150 行：为什么 MCU 项目需要显示、两条路线（SPI LCD + LVGL / 串口屏）、两页怎么读、与 sensors/power 的分工",
+      "sources": [
+        "https://docs.lvgl.io/master/",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd.html"
+      ]
+    },
+    {
+      "id": "E2-lvgl-porting",
+      "lane": "E2",
+      "path": "docs/hardware/display/01-lvgl-porting.mdx",
+      "title": "LVGL 移植：从点亮屏幕到第一个界面",
+      "strict": true,
+      "focus": "LVGL 9.x 在 ESP32-S3（ESP-IDF）和 STM32+SPI LCD 上的移植：display flush 回调、tick、输入、缓冲大小、颜色格式、内存预算、第一个界面",
+      "sources": [
+        "https://docs.lvgl.io/master/porting/display.html",
+        "https://docs.lvgl.io/master/porting/tick.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd.html"
+      ]
+    },
+    {
+      "id": "E2-lvgl-performance",
+      "lane": "E2",
+      "path": "docs/hardware/display/02-lvgl-performance.mdx",
+      "title": "LVGL 性能：刷新率、撕裂与内存",
+      "strict": true,
+      "focus": "局部刷新、双缓冲、DMA、PSRAM、RGB 接口与 SPI 的带宽账、FPS 测量、撕裂与闪烁、内存与碎片、性能排查表",
+      "sources": [
+        "https://docs.lvgl.io/master/porting/display.html",
+        "https://docs.lvgl.io/master/performance/index.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd.html"
+      ]
+    }
+  ]
+}

@@ -2,11 +2,11 @@
 id: concurrency-02
 title: "02 竞态：GIL 不保护你的逻辑"
 sidebar_position: 3
-description: "并发 第 2 部分：竞态：GIL 不保护你的逻辑"
+description: "用两段可复现的计数实验说明 GIL 为何保不住「读-改-写」，哪些操作才真的原子，以及 3.13+ free-threading 的现状与迁移代价。"
 ---
 
 # 02 竞态：GIL 不保护你的逻辑
-这一节用实测证明「GIL 保证线程安全」是错的。
+这一节用两段可复现的代码说明「GIL 保证线程安全」错在哪：GIL 只在**字节码之间**切换，一次「读-改-写」它管不了。GIL 是什么、什么时候释放，见 [01 并发](./concurrency-01)；这里只关心它对你自己那点共享数据意味着什么。
 
 ## 第一次实测：居然没出错？
 
@@ -35,7 +35,7 @@ counter = 800000 期望 800000
 
 **居然是对的！** 很多教程会告诉你这里一定出错，但 3.11 上它碰巧没出错。
 
-**为什么？** 看字节码就明白了：
+**为什么？** 看字节码就明白了（下面是 CPython 3.11.9 的 `dis.dis` 输出，略去开头的 `RESUME 0`；行号和偏移量随版本变，别照抄）：
 
 ```python
 import dis
@@ -64,7 +64,7 @@ dis.dis(bump)
              56 JUMP_BACKWARD           13 (to 32)
 ```
 
-CPython 3.11 只在**特定指令**上检查「要不要切换线程」（eval breaker）。这个循环里，切换点落在 `FOR_ITER` / `JUMP_BACKWARD` 上，**恰好不在 `LOAD_GLOBAL` 和 `STORE_GLOBAL` 之间**，所以一次「读-改-写」没被打断。
+文档口径只有一句：线程切换**只发生在字节码之间**，不会停在一条字节码中间（[Library FAQ](https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe)）。至于「到底在哪几条指令的边界上检查要不要切换」——CPython 里叫 eval breaker——属于实现细节。3.11 上这个循环的切换点落在 `FOR_ITER` / `JUMP_BACKWARD` 上，**恰好不在 `LOAD_GLOBAL` 和 `STORE_GLOBAL` 之间**，所以这一次「读-改-写」没被打断。这是 dis 输出加运行结果得出的观察，不是文档承诺的行为。
 
 :::danger[这是运气，不是保证]
 这依赖的是**当前 CPython 版本的实现细节**：
@@ -75,6 +75,26 @@ CPython 3.11 只在**特定指令**上检查「要不要切换线程」（eval b
 
 **绝不能依赖它。** 下面这个版本就能稳定复现竞态。
 :::
+
+## 切换间隔：sys.setswitchinterval
+
+时间片多长由解释器的「线程切换间隔」决定，可以读出来：CPython 3.11.9 上 `sys.getswitchinterval()` 返回 `0.005`（5 ms）。文档的措辞很保守——它是「分配给并发 Python 线程的**理想**时间片时长」，实际值可能更长，而且下一个该谁跑是**操作系统**的决定，解释器没有自己的调度器（[sys 文档](https://docs.python.org/3/library/sys.html#sys.setswitchinterval)）。
+
+```python
+import sys
+
+print("默认切换间隔:", sys.getswitchinterval(), "秒")   # 3.11.9 上输出 0.005
+sys.setswitchinterval(0.0001)                          # 改成 0.1 ms
+print("改后:", sys.getswitchinterval(), "秒")
+```
+
+:::warning[调小间隔并不能制造竞态]
+把间隔从 5 ms 压到 0.1 ms 甚至 10 µs，本节第一段代码**仍然输出 800000**（在 3.11.9 上验证过）。原因就是上一段说的：能不能切走还要看在指令边界上有没有检查 eval breaker，间隔只决定「最多等多久」，不保证「到点就切」。
+
+反过来也别因为「间隔 5 ms、我这个循环快得多」就认为安全：真正的切换点取决于你那几行代码编出来的字节码落在哪。
+:::
+
+选型上的结论不变：**纯 Python 的 CPU 密集任务，多线程不会变快**（同一解释器同一时刻只有一个线程执行字节码）；IO 密集的任务可以，因为「GIL 在做 IO 时总是被释放」（[glossary](https://docs.python.org/3/glossary.html#term-global-interpreter-lock)）。
 
 ## 稳定复现的版本
 
@@ -98,15 +118,15 @@ for t in threads: t.join()
 print(f"结果 {counter['n']}，期望 200000")
 ```
 
-三次运行的实测结果：
+在 Python 3.11.9 上跑三次，每次数值都不同（这本身就是竞态的特征）：
 
 ```text
-结果 50103，期望 200000
-结果 50165，期望 200000
+结果 50065，期望 200000
+结果 50115，期望 200000
 结果 50000，期望 200000
 ```
 
-**丢掉了约 75% 的增量。** 典型的「check-then-act」竞态：多个线程读到同一个旧值，各自加一后写回，后写的覆盖先写的。
+**丢掉了约 75% 的增量。** 稳定丢四分之三，不是"偶尔差一两个"——典型的「check-then-act」竞态：多个线程读到同一个旧值，各自加一后写回，后写的覆盖先写的。
 
 ```mermaid
 sequenceDiagram
@@ -172,50 +192,59 @@ print([n for n in ("Lock", "RLock", "Event", "Condition", "Semaphore", "Barrier"
 :::
 
 :::info[哪些操作实际上是原子的]
-CPython 里这些**单字节码**操作不会被切走，可以不加锁：
+判断依据是同一句话：切换只发生在字节码之间，所以**一条字节码，以及它直接调用的那段不释放 GIL 的 C 代码**，在 Python 层看起来是原子的。FAQ 里逐条列过哪些操作满足这个条件（前提是内置类型、键也是内置类型）：
 
-- `list.append(x)`、`list.pop()`
-- `dict[k] = v`、`dict.get(k)`
-- `x = d[k]`（简单赋值）
-- `collections.deque.append()` / `popleft()`
+- `L.append(x)`、`x = L.pop()`、`L1.extend(L2)`、`L.sort()`
+- `x = L[i]`、`D[x] = y`、`D1.update(D2)`、`D.keys()`
+- `x = y`、`x.field = y`
+- `collections.deque` 的 `append()` / `appendleft()` / `pop()` / `popleft()`——deque 文档直接写明这几个操作是 thread-safe 的
 
-但**复合操作一律不安全**：`counter += 1`、`if k in d: d[k] = v`、`d[k] = d.get(k, 0) + 1`。
+`d.get(k)`、`x = d[k]` 这类内置读操作同样按上面那条推（单条指令 + C 代码），只是 FAQ 没有逐条点名；不确定就加锁。
 
-**规则很简单**：只有一个字节码指令的操作才安全。你不确定就看 `dis.dis()`。
+**但这不是语言保证**：glossary 明确说"原子性只在明确文档化的地方成立"，而且上述操作一旦碰到你自定义对象的 `__hash__` / `__eq__` / `__del__`，执行的就是 Python 代码，随时可能被打断。
+
+复合操作一律不安全：`counter += 1`、`i = i + 1`、`L.append(L[-1])`、`L[i] = L[j]`、`d[k] = d.get(k, 0) + 1`。
+
+**实际规则**：别背指令表，只问一句"这段中间会不会跑到别的 Python 代码、或者让出 GIL"——会，就必须加锁。想知道某段代码到底由几条字节码组成，用 `dis.dis()` 看。
 :::
 
-## 5. multiprocessing：绕开 GIL
+## multiprocessing：绕开 GIL
 
 ```python
 import multiprocessing as mp
-import os
+import os, time
 
 def worker(n):
+    time.sleep(0.2)                        # 让两个 worker 都有活干
     return n * n, os.getpid()
 
 if __name__ == "__main__":                 # Windows 上必须有这行！
     with mp.Pool(2) as pool:
-        results = pool.map(worker, [1, 2, 3, 4])
+        results = pool.map(worker, [1, 2, 3, 4], chunksize=1)
     print(results)
     print("主进程 PID:", os.getpid())
     print("启动方式:", mp.get_start_method())
 ```
 
 ```text
-[(1, 12345), (4, 12346), (9, 12345), (16, 12346)]
-主进程 PID: 12344
+[(1, 20448), (4, 20300), (9, 20448), (16, 20300)]
+主进程 PID: 19984
 启动方式: spawn
 ```
 
-注意返回的结果里带**不同的 PID**——确实在不同进程里跑的。
+同一台机器上跑出来大致就是这个形状（PID 每次不同，是示意）：两个 worker 各领两个任务，返回的 PID 有两个不同的值，且都不等于主进程 PID——确实在别的进程里跑。
+
+:::warning[别用"PID 不一样"来证明多进程生效]
+如果任务很短、又没设 `chunksize=1`，很可能**一个 worker 把 4 个任务全接走**，这时你只看到一个 worker 的 PID（我在这台机器上第一次跑就是这样）。要确认并行，让任务慢一点、或按 PID 分组统计，别只看一眼列表。
+:::
 
 ### 三种启动方式
 
 | 方式 | 平台 | 行为 |
 | --- | --- | --- |
 | `spawn` | **Windows / macOS 默认** | 全新 Python 解释器，重新导入主模块 |
-| `fork` | Linux 默认（3.14 起改为 forkserver） | 复制父进程内存，快，但会继承锁状态 |
-| `forkserver` | 可选 | 预先 fork 一个干净进程，再从中 spawn |
+| `fork` | Linux 默认（3.13 及以前；3.14 起不再是任何平台的默认） | 复制父进程内存，快，但会继承锁状态 |
+| `forkserver` | 3.14 起 Linux 等 POSIX 平台的默认 | 预先起一个干净的服务进程，再从中 fork |
 
 :::danger[Windows 上必须写 `if __name__ == "__main__":`]
 `spawn` 会**重新导入你的主模块**来执行子进程。如果顶层就有创建进程的代码，子进程会再创建子进程，无限递归。
@@ -228,14 +257,14 @@ RuntimeError:
         current process has finished its bootstrapping phase.
 ```
 
-我在本机实测时（忘了加保护）还看到过一大片 `spawn_main` 的重复 traceback——那就是无限递归的表现。
+忘加保护时还会看到一大片重复的 `spawn_main` traceback——那就是无限递归的表现。
 
 **把创建进程的代码放进 `if __name__ == "__main__":` 里，这是硬性要求。**
 :::
 
 ### 进程间通信
 
-进程**不共享内存**，要传数据必须序列化：
+进程之间**默认不共享 Python 对象**，要传数据必须序列化（`Value` / `Array` 走共享内存，是例外）：
 
 ```python
 from multiprocessing import Queue, Value, Array
@@ -266,19 +295,59 @@ if __name__ == "__main__":
 | 方式 | 适用 | 说明 |
 | --- | --- | --- |
 | `Queue` | 任意 Python 对象 | 基于 pickle，最常用 |
-| `Pipe` | 两个进程点对点 | 比 Queue 快 |
+| `Pipe` | 两个进程点对点 | 少一层队列，通常更轻；只支持两端 |
 | `Value` / `Array` | 简单数值/数组 | **共享内存**，无序列化开销 |
 | `Manager` | 需要共享复杂状态 | 慢，但支持 dict/list |
 
 :::warning[传给进程的东西必须可 pickle]
-函数、lambda、局部类、打开的文件句柄、网络连接**都不能 pickle**。这是多进程最常见的报错来源：
+**模块级的普通函数可以 pickle**（按名字序列化，子进程 import 得到就行），这些不行：lambda、函数内部的局部函数/局部类、真实的文件对象、socket 连接。
+
+报错类型还不统一，实测（3.11.9）：
 
 ```text
-PicklingError: Can't pickle <function <lambda> at 0x...>
+PicklingError: Can't pickle <function <lambda> at 0x...>: attribute lookup <lambda> on __main__ failed
+AttributeError: Can't pickle local object 'outer.<locals>.inner'
+TypeError: cannot pickle 'socket' object
 ```
 
 解决办法：用模块级的普通函数，不要用 lambda；用 `pathos`/`dill` 库可以放宽限制，但优先改代码结构。
 :::
+
+## free-threading：GIL 可以关掉，但还不是默认
+
+PEP 703 已经在落地，所以「Python 有 GIL」这句话要带上版本：
+
+- **3.13**：可以编译出 free-threaded 版本（源码构建加 `--disable-gil`，官方 Windows/macOS 安装包里有可选项），GIL 能真的关掉，多个线程同时执行字节码。这种构建的 ABI 标签带 `t`（所以解释器常叫 `python3.13t`），内部把 pymalloc 换成 mimalloc、引用计数改成偏向引用计数——这些改动都是为了让「没有 GIL」不至于把解释器搞崩。
+- **3.14**：free-threaded 构建转为官方正式支持，但**仍然不是默认构建**，python.org 的默认下载照旧带 GIL（[Library FAQ](https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe)）。
+- 代价有三条：单线程变慢（文档给的 pyperformance 数据是平均 1%～8%，随平台和负载变）、内存占用更高、C 扩展要重新适配。所以这不是「改个开关就白拿多核」。
+
+最容易踩的一条：**导入一个没标记支持 free-threading 的 C 扩展时，运行时会把 GIL 自动重新打开**，并打印一条警告（[free-threading HOWTO](https://docs.python.org/3/howto/free-threading-python.html)）。也就是说你装了个老库，就可能悄悄退回带 GIL 的模式。
+
+判断手上的解释器到底什么状态，别猜，直接问它：
+
+```python
+import sys, sysconfig
+
+print(sys.version)                                        # free-threaded 构建会带 "free-threading build" 字样
+print("构建支持 free-threading:", sysconfig.get_config_var("Py_GIL_DISABLED"))  # 1 = 支持
+if hasattr(sys, "_is_gil_enabled"):                       # 3.13 起才有
+    print("当前进程 GIL 是否启用:", sys._is_gil_enabled())
+```
+
+:::tip[对你的代码意味着什么]
+在 free-threaded 构建上，`counter += 1` 这种竞态**更容易**出现（真的并行了），锁一行都不能省；内置容器内部有自己的锁，但文档仍然建议用 `threading.Lock` 而不是依赖它们。反过来说，你按本页写的锁在两种构建上都是对的——**先写对，再谈性能**。
+:::
+
+## 参考资料
+
+- [Python Glossary: global interpreter lock](https://docs.python.org/3/glossary.html#term-global-interpreter-lock) —— GIL 的定义（同一时刻只有一个线程执行字节码）、"GIL 在做 IO 时总是被释放"、3.13 起可用 `--disable-gil` 构建关闭它。本页「GIL 不保护你的逻辑」与 free-threading 两节依据此条。
+- [Python Glossary: atomic operation](https://docs.python.org/3/glossary.html#term-atomic-operation) —— `x += 1` 不是原子操作；"原子性只在明确文档化的地方成立"。
+- [Library FAQ: What kinds of global value mutation are thread-safe?](https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe) —— "线程只在字节码之间切换"、原子操作清单（`L.append(x)` / `D[x] = y` …）与反例（`i = i + 1` / `D[x] = D[x] + 1`）、free-threaded 构建自 3.14 起正式支持。本页「哪些操作实际上是原子的」逐条对照此表。
+- [sys — setswitchinterval / getswitchinterval](https://docs.python.org/3/library/sys.html#sys.setswitchinterval) —— 切换间隔的含义：理想时间片、实际可能更长、下一个线程由操作系统决定。本页「切换间隔」一节。
+- [PEP 703 – Making the Global Interpreter Lock Optional in CPython](https://peps.python.org/pep-0703/) —— `--disable-gil`、ABI 标签 `t`、mimalloc 与偏向引用计数、`Py_mod_gil` 槽位，以及"GIL 也不保证容器操作原子"。
+- [Python support for free threading (HOWTO)](https://docs.python.org/3/howto/free-threading-python.html) —— 用 `sys._is_gil_enabled()` / `sysconfig.get_config_var("Py_GIL_DISABLED")` 判断构建、导入未标记兼容的 C 扩展会自动重新启用 GIL、单线程开销 1%～8%（pyperformance）。本页 free-threading 一节依据此条。
+- [multiprocessing — Contexts and start methods](https://docs.python.org/3/library/multiprocessing.html#contexts-and-start-methods) —— `spawn` 在 Windows/macOS 是默认；`fork` 自 3.14 起不再是任何平台的默认；`forkserver` 自 3.14 起是 Linux 等 POSIX 平台的默认。本页启动方式那张表。
+- [collections — deque](https://docs.python.org/3/library/collections.html#collections.deque) —— "Deques support thread-safe ... appends and pops from either side"；本页原子操作清单里 deque 那条。
 
 ---
 

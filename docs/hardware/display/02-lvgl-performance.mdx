@@ -1,0 +1,553 @@
+---
+id: 02-lvgl-performance
+title: "LVGL 性能：刷新率、撕裂与内存"
+sidebar_position: 2
+description: "界面能显示但滑动拖影、切页闪一下、日志偶尔 malloc 失败。这页把一帧拆成渲染与传输两段，算清 SPI 与 RGB 的带宽账，给出双缓冲加 DMA 的接线方式、FPS 与总线占用率的测量方法，以及一张按现象定位瓶颈的排查表。"
+---
+
+# LVGL 性能：刷新率、撕裂与内存
+
+**这页解决什么问题**：320×240 的 SPI 屏，ESP32-S3 加 8 MB PSRAM，LVGL 9 已经跑起来了——界面能显示、按钮能点，但滑动列表像在拖影，切页时整屏白闪一下，串口日志里偶尔冒出 `lv_malloc: couldn't allocate memory`，把 SPI 时钟从 40 MHz 提到 80 MHz 之后反而开始花屏。你改了很多次 `lv_conf.h`，每次都觉得"好像好了一点"，但说不清到底好在哪里。
+
+**这页和 [LVGL 移植：从点亮到第一个界面](./01-lvgl-porting) 的分工**：那一页负责"画面是对的"——屏点亮、`esp_lcd` 建 panel、flush 接上、控件树跑起来；这页负责"画面是对的之后，为什么它还是慢"。**画面错的时候测出来的帧率没有意义**，所以先过第 1 页再来。
+
+本文按 LVGL 9.x 写，API 名称与 `docs.lvgl.io` 的 9.6 文档（新地址在 `lvgl.io/docs/open`）核对过；`esp_lcd` 一侧按 ESP-IDF v5 的 `esp_lcd` 组件写，字段名以你本地的 `esp_lcd_panel_rgb.h`、`esp_lcd_io_spi.h` 为准。
+
+## 原理
+
+### 一帧要走完哪几步
+
+LVGL 不是在"画屏"，它是在**维护一棵控件树，并且只在必要时把变化的部分重画到一块内存里**。真正把像素送到玻璃上的是你的 flush 回调加上 DMA。这两件事的耗时是分开的，性能问题九成出在"你以为它们在并行，其实在排队"。
+
+```mermaid
+flowchart TD
+  A["控件属性变化 例如 label 改文本"] --> B["invalidate 标记脏区 并入脏区链表"]
+  B --> C{"到了刷新周期吗"}
+  C -->|"没到"| D["lv_timer_handler 继续处理输入与动画"]
+  C -->|"到了"| E["按脏区把内容渲染进 draw buffer"]
+  E --> F["flush 回调 调 esp_lcd_panel_draw_bitmap"]
+  F --> G["SPI 或 RGB 的 DMA 搬运"]
+  G --> H["屏控制器 GRAM"]
+  H --> I["面板自己扫描上屏"]
+  F -.->|"双缓冲 第二块同时可渲染"| E
+  G -.-> J["on_color_trans_done 发出传输完成信号"]
+  J --> K["flush_wait_cb 放行 缓冲可复用"]
+```
+
+这张图里有三个可以独立优化的环节：
+
+| 环节 | 谁在干活 | 变慢的典型原因 |
+| --- | --- | --- |
+| 脏区计算与渲染 | CPU（LVGL 软件渲染） | 脏区太大、大面积透明叠加、阴影与圆角、字库太大导致 cache 不命中 |
+| 传输 | DMA + 总线 | 总线带宽不够、缓冲在 PSRAM 被多拷一次、单缓冲导致渲染必须等传输 |
+| 上屏 | 屏控制器自己扫描 | 撕裂、闪烁来自这里，跟你写代码快慢无关 |
+
+**先把"哪一段慢"分开，再谈优化。** 只看得见"卡"而没有分段数据，等于闭着眼睛调参数。
+
+### 三种缓冲模式：谁在等谁
+
+LVGL 9 用 `lv_display_set_buffers()` 一次决定缓冲策略，模式是第四个参数。三种模式的区别不是"大小不同"，而是**渲染语义不同**：
+
+| 模式 | 缓冲大小要求 | 每次重绘范围 | flush 回调要做什么 |
+| --- | --- | --- | --- |
+| `LV_DISPLAY_RENDER_MODE_PARTIAL` | 可以远小于整屏，官方建议不小于 1/10 屏 | 只重画脏区，脏区比缓冲大时分多次 flush | 把 `px_map` 指的那块矩形拷到屏上对应窗口 |
+| `LV_DISPLAY_RENDER_MODE_DIRECT` | 必须等于整屏 | 只重画脏区，但直接画在整屏缓冲的正确位置 | 双缓冲时通常只需切换前台缓冲地址 |
+| `LV_DISPLAY_RENDER_MODE_FULL` | 必须等于整屏 | **永远重画整屏**，哪怕只改了一个像素 | 同 DIRECT，整屏推过去 |
+
+"官方建议不小于 1/10 屏"这句话的出处是 LVGL 的 display setup 文档，不是经验值。原因很直接：缓冲越小，一次脏区要切成越多次 flush，每次 flush 都有固定开销（设置窗口、CS 拉低、命令字节），1/10 屏是这个开销开始变得可以忽略的量级。
+
+**单缓冲和双缓冲的区别是并行度，不是内存。** 只有一块缓冲时，LVGL 渲染完必须等你调 `lv_display_flush_ready()` 才能开始画下一帧——渲染和传输是串行的。两块缓冲时，一块在 DMA 上飞，另一块可以同时被渲染，理论上总时间从 `渲染 + 传输` 变成 `max(渲染, 传输)`。这也是"加了第二块缓冲，帧率几乎翻倍"的原因，而不是因为内存变多了。
+
+LVGL 9 还支持第三块缓冲（`lv_display_set_3rd_draw_buffer()`），用于"一块在渲染、一块在传输、第三块随时待命"，只有在传输时间明显长于渲染时间（SPI 屏就是这样）时才值得试。
+
+### 带宽账：先把上限算出来
+
+所有性能讨论都要落在一个数上：**把一帧像素推过去要多久**。这个数算不出来，后面全是猜。
+
+SPI 单线模式下，一个时钟周期传 1 bit，所以字节速率就是频率除以 8：
+
+```text
+字节速率 = SPI 频率 / 8
+一帧字节 = 宽 × 高 × 每像素字节数
+单帧传输时间 = 一帧字节 / 字节速率
+理论上限 fps = 1 / 单帧传输时间
+```
+
+RGB 并口不是按字节算，而是按像素时钟：面板每个 PCLK 吃一个像素，但一帧包含消隐区，所以
+
+```text
+一帧像素 = (h_res + hbp + hfp + hsync) × (v_res + vbp + vfp + vsync)
+理论 fps = pclk_hz / 一帧像素
+```
+
+把常见组合算一遍（320×240 与 800×480、RGB565 即每像素 2 字节）：
+
+| 接口 | 时钟 | 一帧数据量 | 单帧传输 | 理论上限 | 瓶颈在哪 |
+| --- | --- | --- | --- | --- | --- |
+| SPI 单线 | 40 MHz | 153,600 B | 30.7 ms | 约 32 fps | 总线带宽，一眼见底 |
+| SPI 单线 | 80 MHz | 153,600 B | 15.4 ms | 约 65 fps | 已接近多数屏的标称上限，走线开始挑刺 |
+| QSPI 四线 | 40 MHz | 153,600 B | 7.7 ms | 约 130 fps | 屏必须支持四线，命令开销另算 |
+| RGB 16 bit | 16 MHz pclk | 153,600 B | 6.0 ms | 约 166 fps | 带宽不缺，缺的是 PSRAM 与渲染 |
+| RGB 16 bit | 26 MHz pclk | 768,000 B | 16.3 ms | 约 61 fps | 800×480 想跑 60 fps，pclk 就得这个量级 |
+
+这张表能直接回答两个常见问题：
+
+1. **"320×240 的 SPI 屏能不能做全屏动画？"** 不能。40 MHz 下全屏刷一遍 30.7 ms，也就是 32 fps 的物理上限，还没算渲染。想要 60 fps 得换接口或换屏，改代码改不出来。
+2. **"800×480 的 RGB 屏是不是很轻松？"** 带宽上轻松，内存上不轻松。800×480 RGB565 一帧 768 kB，双缓冲就是 1.5 MB，只能放 PSRAM；而官方明确说明 DMA 访问外部 RAM 的带宽"非常有限"，且与 CPU **平分**。60 fps 意味着每秒 46 MB 的持续写带宽，这已经和八线 PSRAM 在 80 MHz 下的理论量级（8 bit × 80 MHz ÷ 8 = 80 MB/s，未计命令开销）挤在同一个区间了。
+
+:::tip[真正救命的是局部刷新]
+表格算的是"整屏刷一遍"的时间。界面静止时 LVGL 一帧都不发；按下一个按钮时脏区可能只有 100×40 像素＝8,000 B，40 MHz 下 1.6 ms 就传完。**局部刷新把"带宽够不够"从整屏问题变成了脏区面积问题**，这也是本栏首页说"SPI 屏上做全屏动画本来就不现实，是 partial 模式救了观感"的原因。
+:::
+
+### 撕裂与闪烁不是一回事
+
+两者的现象很像，机理完全不同，处理方向也相反。
+
+**撕裂（tearing）**：屏上同时出现两帧的内容，通常是一条水平分界线，线上是新画面、线下是旧画面。原因是显示设备正在"读"这块内存的时候，你正在"写"它。
+
+- RGB 屏没有 GRAM，DMA 一直在按扫描节奏往外送数据。如果只有一块帧缓冲，CPU 在扫描到第 100 行时改写了这一行之后的内容，屏幕上就会出现新旧交界。ESP-IDF 官方给的解法是**两块整屏帧缓冲**（`num_fbs = 2`），让 CPU 写的和 DMA 读的永远是两块不同的内存，驱动在当前帧传完后才切换。
+- SPI 屏通常有 GRAM，你写进去的是"下一帧的内容"，控制器自己扫描 GRAM 上屏。撕裂发生在你写到一半时控制器正好扫到那一行——所以**一次写入的面积越大、越接近整屏，越容易看见**。局部刷新天然缓解这个问题。
+
+**闪烁（flicker）**：整屏或大面积亮度/内容的一次性跳变。常见三个来源：背光 PWM 频率太低（属电源与背光设计，见 [功耗预算](../power/03-power-budget)）；你的代码每帧"先填背景色再画内容"，中间那一瞬被 flush 出去了；单缓冲下 DMA 还没传完缓冲就被改写，屏上出现随机的块状脏影。
+
+判断方法很简单：**撕裂是稳定的一条横线，闪烁是一次全局的亮暗跳变**。前者查双缓冲与同步，后者查刷新顺序与背光。
+
+### 刷新节奏：LVGL 的定时器与屏的扫描
+
+LVGL 内部有一个刷新定时器，每隔 `LV_DEF_REFR_PERIOD` 毫秒检查一次脏区并重绘。这个值和"屏的扫描帧率"没有关系——屏可能以 60 Hz 扫描 GRAM，而 LVGL 每 33 ms 才画一次。
+
+这带来两个后果：
+
+1. **`LV_DEF_REFR_PERIOD` 设得比屏的刷新周期还小没有意义**，多出来的刷新周期只会算一遍空脏区。
+2. 如果要让渲染和 VSYNC 对齐（RGB 屏消撕裂的常用手法），必须**把 LVGL 自带的刷新定时器删掉**，改成在 VSYNC 事件里手动触发一次刷新：`lv_display_delete_refr_timer()` 加 `lv_display_refr_timer(NULL)`。LVGL 文档把这个用法写在"Refreshing"页里，理由正是"与 VSYNC 或 TE 信号同步"。
+
+还有一个容易被忽略的细节：如果开了性能监视器，`LV_DEF_REFR_PERIOD` 必须和实际刷新周期一致，否则 FPS 统计是错的。**你看到的数字可能只是配置错的产物。**
+
+### 内存：三笔账和一种病
+
+LVGL 项目的 RAM 花在三个地方，必须分开算：
+
+| 账目 | 内容 | 放在哪 | 数量级参考（320×240 RGB565） |
+| --- | --- | --- | --- |
+| 绘制缓冲 | `lv_display_set_buffers()` 那几块 | SPI 屏可放片内；RGB 整屏缓冲只能放 PSRAM | 1/10 屏 partial＝15,360 B；整屏双缓冲＝307,200 B |
+| LVGL 堆 | 控件、样式、文本、动画对象 | 由 `LV_MEM_SIZE` 或 `LV_USE_STDLIB_MALLOC` 决定 | 随控件数量线性增长，必须先量再定 |
+| 字库与图片 | 字形点阵、图片数据 | 通常是 Flash（const），运行时只占少量缓存 | 字号每大一档，点阵面积按平方增长 |
+
+**一种病：碎片。** LVGL 的控件全部是堆上分配的。如果你在业务代码里反复 `lv_obj_create()` 再 `lv_obj_delete()`（切页面时最常见），堆里会出现大量不连续的小空洞。现象是：总空闲内存还有几十 KB，但一次要 4 KB 连续块时分配失败，日志里就是那句 `couldn't allocate memory`。
+
+`lv_mem_monitor()` 给的两个数正好对应这两种情况：`free_size` 是总空闲，`free_biggest_size` 是**最大连续块**。后者远小于前者就是碎片。LVGL 的 mem monitor 覆盖层还会直接显示 `18% frag.` 这样的百分比。
+
+:::warning[PSRAM 不是"更多 RAM"，是"更远的 RAM"]
+三条硬约束必须记住：闪存被写入时（OTA、NVS 提交、文件系统写）**cache 会关闭，PSRAM 同时不可访问**；DMA 描述符不能放 PSRAM；PSRAM 与 flash 共用一条 SPI 总线，带宽是抢的。所以中断处理、DMA 描述符、任务栈这些不要放 PSRAM，RGB 帧缓冲这种"大而顺序访问"的才适合放。
+:::
+
+## 怎么做
+
+### 第 1 步：记录基线，别急着改代码
+
+先把手上的数字写下来，否则后面每一次"优化"都无法判断是否有效：
+
+```text
+分辨率 / 色深：320x240 / RGB565
+接口与时钟：SPI 单线 40 MHz
+缓冲：PARTIAL，单缓冲，15,360 B，片内 RAM
+当前 FPS / CPU：屏上 sysmon 显示，或串口日志
+一帧数据量：153,600 B，单帧下限 30.7 ms
+```
+
+这份基线就是判断"瓶颈在带宽、渲染还是内存"的唯一依据。
+
+### 第 2 步：开 sysmon，先拿到数字
+
+不要自己写第一个统计工具，LVGL 自带 System Monitor。在 `lv_conf.h` 里打开（它依赖 `LV_USE_LABEL` 与 `LV_USE_OBSERVER`）：
+
+```c
+#define LV_USE_SYSMON                1
+#define LV_USE_PERF_MONITOR          1   /* CPU 占用与 FPS */
+#define LV_USE_MEM_MONITOR           1   /* 内存用量与碎片，需内置分配器 */
+#define LV_SYSMON_REFR_PERIOD_DEF    300 /* 统计更新周期，毫秒 */
+#define LV_USE_PERF_MONITOR_LOG_MODE 1   /* 打到串口，别盖在界面上挡住你要看的东西 */
+```
+
+然后用两行代码把它挂到默认显示上：
+
+```c
+lv_display_t *disp = lv_display_get_default();
+lv_sysmon_show_performance(disp);   /* 两行：FPS 与 CPU%、渲染与 flush 耗时 */
+lv_sysmon_show_memory(disp);        /* 两行：用量、峰值、碎片百分比 */
+```
+
+它的输出长这样（格式取自 LVGL sysmon 文档）：第一行 `32 FPS, 45% CPU`，第二行 `8 ms` 是渲染加传输的总时间；内存那两行是 `24.8 kB (76%)` 与 `32.4 kB max, 18% frag.`。
+
+**读这三个数就够了**：FPS 说明"多久画一次"，CPU% 说明"画一次要占多少 CPU"，那行毫秒数说明"一帧画多久"。如果 FPS 低但 CPU% 也低，说明时间花在等 DMA 上，是带宽问题；如果 FPS 低而 CPU% 接近满，是渲染问题。
+
+### 第 3 步：按界面形态选缓冲模式
+
+| 你的界面 | 选什么 | 理由 |
+| --- | --- | --- |
+| SPI 屏、数值与按钮为主 | PARTIAL，1/10 屏，**双缓冲** | 脏区小，缓冲放片内 RAM，DMA 直发，不用二次拷贝 |
+| SPI 屏、要滑动的列表 | PARTIAL，1/8 到 1/4 屏，双缓冲 | 滑动时脏区是整行带状，缓冲大一点能少切几次 flush |
+| RGB 屏、全屏切换多 | DIRECT，整屏双缓冲（复用驱动的两块 FB） | 只有整屏缓冲才能配 VSYNC 消撕裂 |
+| 任何屏、只在静态页面上改数字 | PARTIAL，1/10 屏，单缓冲也行 | 单缓冲的代价是渲染等传输，静态界面根本等不到 |
+
+判断依据不是"哪个快"，而是"脏区面积有多大"。**脏区面积小于缓冲面积时，PARTIAL 永远不亏。**
+
+### 第 4 步：决定缓冲放在哪块内存
+
+这是 SPI 屏最容易做错的一步。两条路：
+
+- **放片内 RAM**（`MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL`）：SPI 屏的 1/10 屏缓冲只有 15 KB 量级，片内完全放得下，DMA 直接发，没有额外拷贝。**320×240 的 SPI 屏默认就该这么做。**
+- **放 PSRAM**（`MALLOC_CAP_SPIRAM`）：只有整屏缓冲（RGB 屏、或非要 FULL 模式）才不得不这么干。注意 SPI 侧的代价：`esp_lcd_panel_io_spi_config_t` 里有一个 `psram_dma_direct` 标志，打开时驱动直接用 PSRAM 做 DMA 缓冲（省内存，但有速度上限），不开时驱动需要先用内部临时缓冲中转一次，**你就白付了一次内存拷贝**。
+
+### 第 5 步：接 DMA，并且不要忙等
+
+`esp_lcd` 的 SPI 发送是异步的：`esp_lcd_panel_draw_bitmap()` 只是把事务塞进队列，真正传输在后台由 DMA 加中断完成。所以 flush 回调**必须立刻返回**，完成信号由中断回调发出。
+
+接线两件事：
+
+1. 在 `esp_lcd_panel_io_spi_config_t` 里挂 `on_color_trans_done`，DMA 传完时它会被调用；
+2. 给 LVGL 设 `lv_display_set_flush_wait_cb()`，让"等缓冲"这件事变成阻塞在信号量上，而不是 LVGL 内部空转。
+
+这两步合起来，才让"渲染下一块"和"传输这一块"真正并行。第 5 步的代码在下面"代码"一节。
+
+:::tip[另一种等价写法]
+你也可以在 `on_color_trans_done` 里直接调 `lv_display_flush_ready(disp)`，这是 IDF 自带 LVGL 示例的写法，效果一样。两者的区别只在于"谁来清 `flushing` 标志"：用 `flush_wait_cb` 时由 LVGL 在回调返回后自己清，用 `flush_ready` 时由你清。**不要两种一起用**，否则缓冲会在 DMA 还在跑的时候被放行。
+:::
+
+### 第 6 步：RGB 屏的撕裂治理
+
+三步，顺序不能反：
+
+1. **配双帧缓冲**：`num_fbs = 2`，并且 `flags.fb_in_psram = true`（整屏缓冲片内放不下）。官方文档的措辞是"防止撕裂最简单的方法是使用两块整屏帧缓冲"，前提是这两块必须一块被 CPU 写、一块被 EDMA 读。
+2. **让 LVGL 用这两块缓冲**：用 `esp_lcd_rgb_panel_get_frame_buffer()` 取出驱动的两块 FB，直接交给 `lv_display_set_buffers()` 做 DIRECT 模式，避免"LVGL 一块、驱动一块"的两套双缓冲互相拷。
+3. **卡住 PCLK 与带宽**：16 bit 数据宽度时官方建议 PCLK 低于 40 MHz。带宽不够的后果不是掉帧，而是更难看的**整屏横向错位**——DMA 供不上数据时控制器会输出哑像素，一旦失步就永久偏移。对策是打开 `CONFIG_LCD_RGB_RESTART_IN_VSYNC`，让驱动在 VSYNC 里自动重启 DMA。
+
+如果要做到"渲染也跟 VSYNC 对齐"，用 `on_vsync` 回调：**回调在 ISR 上下文里跑，不能在里面调 LVGL**，正确做法是 `xSemaphoreGiveFromISR()` 唤醒 LVGL 任务，由任务调用 `lv_display_refr_timer(NULL)`。
+
+### 第 7 步：缩小脏区，比换硬件更有效
+
+按收益从大到小排：
+
+1. **不要整屏 invalidate**。`lv_obj_invalidate(lv_screen_active())` 一行就能让帧率掉一半，而它经常藏在"改了主题""改了整个容器的样式"里。
+2. **只更新变化的那一小块**。`lv_label_set_text()` 只让 label 自己的区域失效；但如果 label 宽度是 `LV_SIZE_CONTENT`，文本变长会让父容器重新布局，脏区跟着变大——固定宽度的数字显示，比"内容自适应"便宜得多。
+3. **少用大面积半透明**。阴影、模糊、圆角描边都是逐像素混合，成本与面积成正比，而且会破坏"不透明区域可以直接覆盖、不必先画背景"的优化。
+4. **动画限定在小控件上**。整屏滑动切页的代价是整屏重画，局部高亮脉冲的代价只有几十个像素。
+5. **不用的页面藏起来**。用 `lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN)` 或干脆 `lv_obj_delete()`，别让七八个屏叠在一起，每次刷新都参与脏区计算。
+
+### 第 8 步：把内存账算清
+
+顺序是：先量，再定 `LV_MEM_SIZE`，最后才谈优化。
+
+- 用第 2 步的 mem monitor 看稳态用量与峰值。**按峰值再留三成余量**，因为日志、弹窗、临时字符串都发生在你没测到的时刻。
+- 如果要让 LVGL 直接用系统的堆（从而统一由 `heap_caps` 管理，能放进 PSRAM），把 `LV_USE_STDLIB_MALLOC` 改成 `LV_STDLIB_CLIB`；代价是 **`lv_mem_monitor` 不可用**（它要求内置分配器），这时改看 `heap_caps_get_free_size()` 与 `heap_caps_get_largest_free_block()`。
+- 抗碎片最有效的办法是**不在运行期反复创建删除控件**：页面在启动时建好，切换时只改内容与可见性。字符串缓冲区用固定大小的静态数组，别每次 `lv_malloc` 一个。
+
+## 代码
+
+### SPI 屏：双缓冲 + DMA 异步 flush
+
+两段代码，第一段是 `esp_lcd` 侧的接线（挂 DMA 完成回调），第二段是 LVGL 侧的缓冲与 flush。拼起来就是第 5 步的完整做法。
+
+```c
+/* lcd_bus.c —— SPI 面板 IO：挂上传输完成回调，队列留够深度
+ * 引脚号与时钟必须以你的屏手册和原理图为准，示例里用宏名代替具体引脚
+ */
+#include "esp_lcd_panel_io.h"
+#include "esp_lcd_panel_ops.h"
+#include "driver/spi_master.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
+#include "lvgl.h"
+
+#define LCD_H_RES   320
+#define LCD_V_RES   240
+#define LCD_SPI_HZ  (40 * 1000 * 1000)   /* 多数 SPI 屏的标称上限在 40 MHz 量级 */
+
+/* 定义在这里，lvgl_port_spi.c 里用 extern 引用（同一工程的另一段代码） */
+SemaphoreHandle_t s_dma_done;
+
+/* DMA 把这一批像素发完了：只发信号，不碰 LVGL 的内部状态 */
+static bool on_color_trans_done(esp_lcd_panel_io_handle_t io,
+                                esp_lcd_panel_io_event_data_t *edata, void *user_ctx)
+{
+    BaseType_t woken = pdFALSE;
+    xSemaphoreGiveFromISR(s_dma_done, &woken);
+    return woken == pdTRUE;
+}
+
+esp_err_t lcd_bus_init(esp_lcd_panel_io_handle_t *ret_io)
+{
+    s_dma_done = xSemaphoreCreateBinary();
+    if (s_dma_done == NULL) {
+        return ESP_ERR_NO_MEM;
+    }
+
+    esp_lcd_panel_io_spi_config_t io_config = {
+        .cs_gpio_num         = 10,          /* 按原理图改 */
+        .dc_gpio_num         = 9,
+        .spi_mode            = 0,
+        .pclk_hz             = LCD_SPI_HZ,
+        .trans_queue_depth   = 10,          /* 越深越能吃突发，也更费内存 */
+        .lcd_cmd_bits        = 8,
+        .lcd_param_bits      = 8,
+        .on_color_trans_done = on_color_trans_done,
+        .user_ctx            = NULL,
+    };
+    /* 注意：spi_bus_config_t::max_transfer_sz 要不小于一次 flush 的字节数，
+     * 否则大块 flush 会被 SPI 驱动以参数错误拒绝 */
+    return esp_lcd_new_panel_io_spi((esp_lcd_spi_bus_handle_t)SPI2_HOST,
+                                    &io_config, ret_io);
+}
+```
+
+```c
+/* lvgl_port_spi.c —— 双缓冲 + PARTIAL 模式 + 用信号量等 DMA
+ * 依赖 ESP-IDF v5 的 esp_lcd 与 LVGL 9.x
+ */
+#include "esp_heap_caps.h"
+#include "esp_log.h"
+#include "esp_lcd_panel_ops.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
+#include "lvgl.h"
+
+/* 分辨率与 lcd_bus.c 用的是同一组板级宏，实际工程里放在板级头文件里 */
+#define LCD_H_RES  320
+#define LCD_V_RES  240
+#define BUF_LINES  (LCD_V_RES / 10)   /* 1/10 屏：LVGL 官方建议的下限 */
+
+static esp_lcd_panel_handle_t s_panel;
+
+/* 由 lcd_bus.c 创建，DMA 完成回调在那边 give */
+extern SemaphoreHandle_t s_dma_done;
+
+/* LVGL 下一次要往这块缓冲里画之前，会先问"上一块传完了吗" */
+static void flush_wait_cb(lv_display_t *disp)
+{
+    (void)disp;
+    /* 把 portMAX_DELAY 换成有限超时，可以顺带发现 DMA 卡死 */
+    xSemaphoreTake(s_dma_done, portMAX_DELAY);
+}
+
+/* flush：把脏区推给屏。esp_lcd 要求一维、行间无 stride 的缓冲 */
+static void flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map)
+{
+    esp_lcd_panel_draw_bitmap(s_panel,
+                              area->x1, area->y1,
+                              area->x2 + 1, area->y2 + 1, px_map);
+    /* 这里不要调 lv_display_flush_ready：传输是异步的，
+     * 完成信号由 on_color_trans_done 发出，再由 flush_wait_cb 消费 */
+}
+
+void lvgl_port_init(esp_lcd_panel_handle_t panel)
+{
+    s_panel = panel;
+
+    const size_t one_buf = (size_t)LCD_H_RES * BUF_LINES * sizeof(uint16_t);
+    /* SPI 屏的缓冲优先放片内：DMA 能直发，不用经 PSRAM 中转 */
+    uint8_t *buf1 = heap_caps_malloc(one_buf, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
+    uint8_t *buf2 = heap_caps_malloc(one_buf, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
+    if (buf1 == NULL || buf2 == NULL) {
+        ESP_LOGE("lvgl_port", "draw buffer 分配失败，检查片内 DMA 内存");
+        return;
+    }
+
+    lv_display_t *disp = lv_display_create(LCD_H_RES, LCD_V_RES);
+    lv_display_set_color_format(disp, LV_COLOR_FORMAT_RGB565);
+    lv_display_set_buffers(disp, buf1, buf2, one_buf,
+                           LV_DISPLAY_RENDER_MODE_PARTIAL);
+    lv_display_set_flush_cb(disp, flush_cb);
+    lv_display_set_flush_wait_cb(disp, flush_wait_cb);
+}
+```
+
+`lv_display_set_flush_wait_cb()` 是这段代码的关键。没有它，LVGL 会在内部空转等 `flushing` 标志，把 CPU 时间烧在等 DMA 上；有了它，等不到就阻塞，低优先级任务和 idle 任务能跑起来，CPU 占用率会明显下降，而帧率不变。
+
+### 自己算 FPS 与总线占用率
+
+sysmon 的 FPS 是"每秒画了几次"，它不告诉你**总线用了百分之多少**。后者的判断价值更大：占用率长期高于 90%，说明再怎么改代码也没用，只能减脏区或换接口。
+
+```c
+/* perf_probe.c —— 用 display 事件自己统计，不依赖屏上覆盖层 */
+#include <stdio.h>
+#include "esp_timer.h"
+#include "lvgl.h"
+
+#define LCD_SPI_HZ       (40 * 1000 * 1000)
+#define SPI_BYTES_PER_S  ((float)LCD_SPI_HZ / 8.0f)   /* 单线：一个时钟 1 bit */
+
+static uint32_t s_refr_cnt;    /* 刷新周期数 */
+static uint32_t s_px_bytes;    /* 已经推给屏的像素字节数 */
+static int64_t  s_last_us;
+
+/* 在 flush 回调里顺手累加：这里有 area，不用猜 LVGL 内部字段 */
+void probe_add_flush(const lv_area_t *area)
+{
+    s_px_bytes += (uint32_t)lv_area_get_width(area)
+                * (uint32_t)lv_area_get_height(area) * 2u;   /* RGB565 */
+}
+
+static void on_refr_ready(lv_event_t *e)
+{
+    (void)e;
+    s_refr_cnt++;
+}
+
+void probe_attach(lv_display_t *disp)
+{
+    lv_display_add_event_cb(disp, on_refr_ready, LV_EVENT_REFR_READY, NULL);
+    s_last_us = esp_timer_get_time();
+}
+
+/* 每 1000 ms 调一次，放在你自己的定时器或低优先级任务里 */
+void probe_report(void)
+{
+    int64_t now = esp_timer_get_time();
+    float dt = (float)(now - s_last_us) / 1000000.0f;
+    s_last_us = now;
+
+    float fps   = (float)s_refr_cnt / dt;
+    float bytes = (float)s_px_bytes / dt;
+    float util  = bytes / SPI_BYTES_PER_S * 100.0f;
+
+    printf("[perf] FPS=%u.%u  flush=%u B/s  bus=%u%%\n",
+           (unsigned)fps, (unsigned)((fps - (float)(unsigned)fps) * 10.0f),
+           (unsigned)bytes, (unsigned)util);
+    if (util > 90.0f) {
+        printf("[perf] 总线接近饱和：先缩脏区，再考虑提 SPI 频率\n");
+    }
+    s_refr_cnt = 0;
+    s_px_bytes = 0;
+}
+```
+
+两个读法上的坑：
+
+- **静止界面 FPS 会掉到 0 是正常的**，因为没东西要重画。所以这个数衡量的是"内容变化时能跑多快"。如果静止时它还在每秒往上涨，说明有控件在持续 invalidate（每帧改文本、动画没停），那本身就是浪费。
+- 上面用整数打印而不是 `%f`，是为了绕开 `CONFIG_NEWLIB_NANO_FORMAT` 下浮点格式化的坑。真要用 `%f`，先确认该选项关闭，否则串口打印可能异常。
+
+### 内存与碎片：两个监控口
+
+LVGL 的堆和系统的堆是两套账，要分开看。`lv_mem_monitor()` 只在 `LV_USE_STDLIB_MALLOC == LV_STDLIB_BUILTIN` 时可用。
+
+```c
+/* mem_probe.c —— 一个函数看两套堆 */
+#include <stdio.h>
+#include "esp_heap_caps.h"
+#include "lvgl.h"
+
+void mem_report(void)
+{
+#if LV_USE_STDLIB_MALLOC == LV_STDLIB_BUILTIN
+    lv_mem_monitor_t mon;
+    lv_mem_monitor(&mon);
+    /* free_biggest_size 远小于 free_size 就是碎片 */
+    printf("[lvgl] used=%u%% frag=%u%% free=%u B biggest=%u B\n",
+           (unsigned)mon.used_pct, (unsigned)mon.frag_pct,
+           (unsigned)mon.free_size, (unsigned)mon.free_biggest_size);
+#endif
+    printf("[heap] internal free=%u B largest=%u B\n",
+           (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+           (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL));
+    printf("[heap] psram    free=%u B largest=%u B\n",
+           (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM),
+           (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM));
+}
+```
+
+`largest` 这一列比 `free` 更有诊断价值：分配失败永远是"连续块不够"，而不是"总量不够"。
+
+### 配置项：sdkconfig 与 lv_conf
+
+```ini
+# sdkconfig.defaults —— PSRAM 与 RGB 带宽相关的几项
+# 以下菜单项名称在 idf.py menuconfig 里可搜索到，符号名以你本地 IDF 版本的
+# Kconfig 为准
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_USE_MALLOC=y            # PSRAM 进 malloc 与 heap_caps（默认选项）
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
+                                      # 小于等于该值的分配优先内部 RAM，按堆余量调
+CONFIG_LCD_RGB_RESTART_IN_VSYNC=y     # RGB 屏 DMA 失步时在 VSYNC 自动重启
+```
+
+```c
+/* lv_conf.h —— 只列与性能相关的项 */
+#define LV_COLOR_DEPTH               16   /* 与屏的 RGB565 对齐，别在 flush 里转格式 */
+#define LV_DEF_REFR_PERIOD           33   /* 毫秒；与屏的实际刷新周期对齐，统计才准 */
+#define LV_USE_SYSMON                 1
+#define LV_USE_PERF_MONITOR           1
+#define LV_USE_MEM_MONITOR            1
+#define LV_USE_PERF_MONITOR_LOG_MODE  1   /* 串口打印，不在屏上盖字 */
+```
+
+```cmake
+# 组件名以你工程里实际安装的为准：用组件管理器装 LVGL 时通常是 lvgl__lvgl
+idf_component_register(SRCS "main.c" "lvgl_port_spi.c" "perf_probe.c" "mem_probe.c"
+                       INCLUDE_DIRS "."
+                       REQUIRES esp_lcd esp_timer lvgl__lvgl)
+```
+
+## 验证
+
+先看数字，再看现象。下面每一条都能独立判定"过/不过"。
+
+| 验证项 | 方法 | 判据 |
+| --- | --- | --- |
+| 缓冲确实生效 | 串口打印刷新次数与 flush 字节数（`probe_report`） | 静止时每秒字节数接近 0；点一下按钮才出现一批 |
+| 双缓冲在并行 | 对比单/双缓冲下的 FPS 与 CPU% | FPS 明显上升、CPU% 变化不大，说明传输被藏到后台了 |
+| 总线是否饱和 | `bus=` 百分比 | 长期低于 70% 说明带宽不是瓶颈；高于 90% 就别再改代码了 |
+| 脏区是否失控 | 统计每次 flush 的宽度×高度 | 单次 flush 面积应远小于整屏，接近整屏说明有整屏 invalidate |
+| 撕裂 | 全屏切换时观察水平分界线 | 双缓冲加 VSYNC 后应消失；SPI 屏则应收敛到"只在大面积快变时偶发" |
+| 横移 | RGB 屏长时间运行 | 出现整屏偏移即为 DMA 失步，检查 PCLK 与 `CONFIG_LCD_RGB_RESTART_IN_VSYNC` |
+| 内存 | `mem_report()` 每 10 s 打印一次 | `free` 与 `largest` 在 30 分钟内不单调下降；`frag_pct` 稳定 |
+| 稳定性 | 连续操作 10 分钟 | FPS 波动小于两成，无花屏、无 flush 超时日志 |
+
+配套的命令行：
+
+```bash
+# 静态占用：看 DRAM 与 PSRAM 各被谁吃了，缓冲分配失败时先看这里
+idf.py size
+idf.py size-components
+
+# 运行时：sysmon 的日志模式会把 FPS/CPU 打到串口
+idf.py -p COM5 monitor
+```
+
+`idf.py size` 的输出按段统计，重点看 `.dram0.data` 与 `.bss`：绘制缓冲如果是静态数组，会直接体现在这里；如果是 `heap_caps_malloc` 分配的，不会出现，要去运行时打印里找。
+
+**判断依据总结成一句话**：FPS 低而 CPU% 低 → 等 DMA，是带宽问题；FPS 低而 CPU% 高 → 渲染问题；FPS 高但观感卡 → 脏区或输入延迟问题；跑一段时间后失败 → 内存与碎片问题。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 画面偶尔闪一下或出现块状脏影 | 单缓冲下 DMA 还没传完，缓冲就被改写 | 改双缓冲；用 `flush_wait_cb` 或 `on_color_trans_done` 保证顺序，别在 flush 回调里提前调 `lv_display_flush_ready` |
+| 屏上内容整屏横向错位一格，且不再恢复 | RGB 屏 DMA 供数不足失步，控制器输出了哑像素 | 降 PCLK、打开 `CONFIG_LCD_RGB_RESTART_IN_VSYNC`；缓冲在 PSRAM 时考虑加大 bounce buffer |
+| OTA 或写 NVS 时屏闪、花屏 | cache 关闭期间 PSRAM 帧缓冲不可访问 | 升级前用 `esp_lcd_rgb_panel_set_pclk()` 降频；或用 bounce buffer 模式并开 XiP；进度条资源放内部 RAM |
+| 提 SPI 频率后偶发花屏 | 超过屏或排线能支持的上限，边沿变差 | 退回上一档；查排线长度、地线回流、串联电阻，以屏手册标称与实测波形为准 |
+| FPS 上不去，但 CPU 占用也不高 | 带宽打满，时间都花在等 DMA | 先缩脏区（收益最大），再考虑 QSPI 或换 RGB 接口 |
+| FPS 显示很高，手指滑动仍然拖影 | 脏区接近整屏，加上输入读取周期长 | 缩小动画区域、关掉整屏半透明背景、把 `LV_DEF_REFR_PERIOD` 调小并确认输入设备读取频率 |
+| 界面越用越卡，重启就恢复 | 反复 `lv_obj_create` 与 `lv_obj_delete` 造成堆碎片 | 页面启动时建好，切换只改内容与可见性；`free_biggest_size` 持续下降就该动手了 |
+| 有几十 KB 空闲却分配失败 | 缺的是连续块，不是总量 | 大缓冲改启动时一次性分配；查 `frag_pct` 与 `largest` 差值 |
+| sysmon 的 FPS 明显偏低但操作很跟手 | `LV_DEF_REFR_PERIOD` 与实际刷新周期不一致，统计口径本身就是错的 | 让两者对齐，或删掉内置刷新定时器改成手动 `lv_display_refr_timer` 驱动 |
+
+## 下一步
+
+- 回到本栏首页看两条路线与学习路径 → [显示与人机交互](./)
+- 还没把 flush 接对、画面本身就有问题 → [LVGL 移植：从点亮到第一个界面](./01-lvgl-porting)
+- 弄清 SPI 的 DMA、时钟与引脚约束 → [SPI 总线](../esp-basics/13-spi)、[34 SPI 深入](../esp-basics/34-spi-deep)
+- PSRAM 与内部 RAM 的分配策略、`heap_caps` 用法 → [29 内存](../esp-basics/29-memory)
+- 选一块带宽够、PSRAM 够的板子 → [ESP32-S3 板卡](../boards/esp/esp32-s3)
+- LVGL 的控件树、样式与事件机制（v8 API 讲原理，注意版本差异） → [图形界面 LVGL](../../course/l6-system/gui-lvgl)
+- 背光电流与整机续航怎么算 → [功耗预算](../power/03-power-budget)
+
+## 参考资料
+
+1. [LVGL: Setting Up Your Display(s)](https://lvgl.io/docs/open/main-modules/display/setup) — 支撑本页的缓冲策略全部结论：PARTIAL/DIRECT/FULL 三种模式的语义、partial 缓冲"建议不小于 1/10 屏"、单缓冲必须等 `lv_display_flush_ready`、双缓冲才能让渲染与传输并行、第三块缓冲用 `lv_display_set_3rd_draw_buffer()`、以及 `lv_display_set_flush_wait_cb()` 的语义（回调返回后由 LVGL 清 `flushing`）。
+2. [LVGL: Refreshing](https://lvgl.io/docs/open/main-modules/display/refreshing) — 支撑"刷新节奏"一节：脏区每 `LV_DEF_REFR_PERIOD` 毫秒重绘一次、`lv_display_delete_refr_timer()` 加 `lv_display_refr_timer(NULL)` 用于与 VSYNC/TE 同步、`lv_refr_now()` 立即刷新，以及"开性能监视器时 `LV_DEF_REFR_PERIOD` 必须与实际刷新周期一致"。
+3. [LVGL: System Monitor (sysmon)](https://lvgl.io/docs/open/debugging/sysmon) — 支撑第 2 步的全部内容：`LV_USE_SYSMON`、`LV_USE_PERF_MONITOR`、`LV_USE_MEM_MONITOR`、`LV_SYSMON_REFR_PERIOD_DEF`、`LV_USE_PERF_MONITOR_LOG_MODE`、`lv_sysmon_show_performance()` 与 `lv_sysmon_show_memory()`，以及屏上输出的具体格式。
+4. [LVGL: lv_mem.h API](https://lvgl.io/docs/open/api/public/stdlib/lv_mem_h) — 支撑 `lv_mem_monitor()` 的签名与 `lv_mem_monitor_t` 的字段（`total_size`、`free_size`、`free_biggest_size`、`used_pct`、`frag_pct`），以及"碎片表现为最大连续块不足"这一判断方式。`LV_USE_MEM_MONITOR` 依赖内置分配器这一点见参考 3 的配置说明。
+5. [ESP-IDF: RGB Interfaced LCD](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd/rgb_lcd.html) — 支撑 RGB 一侧：`num_fbs = 2` 是"防止撕裂最简单的方法"、`fb_in_psram` 的代价（EDMA 与 CPU 平分带宽、与 flash 共用 SPI 总线）、bounce buffer 模式的 CPU 代价与"cache 关闭时不能工作"、以及数据宽度 16 bit 时 PCLK 建议低于 40 MHz。同页列出的 `peripherals/lcd/rgb_panel` 示例即官方 LVGL 移植参考。
+6. [ESP-IDF: SPI Interfaced LCD](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd/spi_lcd.html) — 支撑 SPI 一侧的配置事实：`trans_queue_depth` 的含义、`on_color_trans_done` 回调、`psram_dma_direct` 标志（打开时直接用 PSRAM 做 DMA 缓冲，省掉临时缓冲）、`max_transfer_sz` 需按一次传输的像素行数设置。
+7. [ESP-IDF: Support for External RAM](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/external-ram.html) — 支撑 PSRAM 的三条硬约束：flash 写入时外部 RAM 不可访问、DMA 访问外部 RAM 的带宽有限且与 CPU 竞争、`MALLOC_CAP_SPIRAM` 与 `CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL` 的分配策略、八线 PSRAM 可提频到 120 MHz。
+8. [esp_lcd_panel_rgb.h（ESP-IDF 源码）](https://github.com/espressif/esp-idf/blob/master/components/esp_lcd/rgb/include/esp_lcd_panel_rgb.h) — 支撑回调名与上下文约束：`on_color_trans_done`、`on_vsync`、`on_bounce_empty`、`on_frame_buf_complete` 的语义，以及"所有回调都在 ISR 上下文运行"（因此不能在 `on_vsync` 里直接调 LVGL）、`num_fbs` 最大 3、`refresh_on_demand` 与 `bounce_buffer_size_px` 字段。
