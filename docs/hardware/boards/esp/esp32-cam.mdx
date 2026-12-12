@@ -58,7 +58,7 @@ ESP32-CAM 是深圳安信可（AI-Thinker）推出的**集成摄像头模组**�
 ESP32-CAM 的原版板载外部 PSRAM，但不同批次、不同语言版本的规格书标注不一致（中文规格书写「外置 4M PSRAM」，英文资料标注 8MB，也有资料按 8Mbit 描述）。**这个容量数字不要照抄二手博客，上电后用代码实测**，判断方法见第二节。更要紧的是：**部分十几块钱的兼容板根本没焊这颗 PSRAM 芯片**，买回来摄像头初始化就失败，这是低价板第一号踩坑点。
 
 :::tip[本页数字的可信度说明]
-本页引脚表逐个核对了安信可 ESP32-CAM 规格书的「管脚定义」表、乐鑫 ESP-IDF v6.0 SDMMC 文档的 Slot 1 引脚映射，以及 espressif/esp32-camera 组件里 AI-Thinker 板级配置。电流值来自安信可规格书的功耗表；PSRAM 容量因批次口径不一，本页只给实测判断方法，不写死单一体积。
+本页引脚表逐个核对了安信可 ESP32-CAM 规格书的「管脚定义」表、乐鑫 ESP-IDF 编程指南「SDMMC Host Driver — ESP32」的 Slot 1 引脚映射，以及 arduino-esp32 示例里 `CAMERA_MODEL_AI_THINKER` 的板级引脚定义。电流值来自安信可规格书的功耗表；PSRAM 容量因批次口径不一，本页只给实测判断方法，不写死单一体积。
 
 凡是没能核实到确定值的地方，本页明确写 **「以数据手册为准」** 并给出章节号。**宁可少写一个数，也不给一个编出来的数。**
 :::
@@ -75,27 +75,31 @@ ESP32-CAM 的原版板载外部 PSRAM，但不同批次、不同语言版本的�
 | Flash | 默认 **32 Mbit（4 MB）** | 模组内 SPI Flash，见规格书「产品技术规格」表 |
 | PSRAM | 原版板载外部 PSRAM，容量批次不一 | **低价兼容板可能未焊接**；以运行时实测为准，见下方代码 |
 | 无线 | 2.4 GHz **WiFi 4**（802.11 b/g/n/e/i）+ **蓝牙 4.2 BR/EDR + BLE** | 经典蓝牙可用，不能连 BLE 5 外设的新特性 |
-| 摄像头接口 | DVP 8 位并口 + XCLK / PCLK / VSYNC / HREF + SCCB | 硬绑到第十五节那张引脚表，不能随意改 |
+| 摄像头接口 | DVP 8 位并口 + XCLK / PCLK / VSYNC / HREF + SCCB | 硬绑到第五节那张引脚表，不能随意改 |
 | 图像格式 | **JPEG（仅 OV2640 硬件编码）**、BMP、GRAYSCALE | 规格书「图像输出格式」表 |
 | 卡槽 | microSD，SDMMC Slot 1 | 数据线 D1 与闪光灯复用 GPIO4 |
 | 引出 IO | 规格书口径 **9 个 IO**（另含电源地） | 见第五节完整对照表 |
 | 串口速率 | 默认 **115200 bps** | 日志与烧录同口 |
 | 天线 | PCB 板载天线，**增益 2 dBi** | 发射功率与接收灵敏度见规格书射频表 |
 | 供电 | **5 V**（规格书「供电范围」） | 3V3 脚是稳压输出，不要从这里反灌供电 |
-| 工作温度 | **-20 ℃ ～ 85 ℃** | 存储 -40 ℃ ～ 90 ℃ |
+| 工作温度 | 以规格书标称范围为准 | 安信可规格书没在技术规格表里单列温度，户外长期部署自行留余量，高低温下的启动与降频按实测 |
 | 尺寸 | **27 × 40.5 × 4.5 mm**（±0.2） | DIP-16 封装 |
 | 参考价 | 裸板 **10～20 元**；带 USB 底板版 **20～30 元** | 站内口径，非官方报价，仅作量级参考 |
 
 ### 规格书里的帧率口径（OV2640，XCLK 20 MHz，WiFi 传到浏览器）
 
-| 分辨率 | JPEG 帧率 | BMP 帧率 | GRAYSCALE 帧率 |
-| --- | --- | --- | --- |
-| QQVGA（160×120） | 6 fps | 9 fps | 9 fps |
-| QVGA（320×240） | 7 fps | 9 fps | 8 fps |
-| VGA（640×480） | 7 fps | 不支持 | 不支持 |
-| SVGA（800×600） | 8 fps | 不支持 | 不支持 |
+| 分辨率 | JPEG 帧率（规格书口径） |
+| --- | --- |
+| QQVGA（160×120） | 6 fps |
+| QVGA（320×240） | 7 fps |
+| VGA（640×480） | 7 fps |
+| SVGA（800×600） | 8 fps |
 
-上表是安信可规格书给出的出厂测试口径，实际帧率受 WiFi 信号、JPEG 质量、缓冲数量影响，分辨率与内存的三角关系见 [摄像头专题](../../camera-esp32) 第三节。
+上表只保留安信可规格书（V1.0 第 3 页）明确给出的 JPEG 口径，别把它当性能上限：实际帧率受 WiFi 信号、JPEG 质量、缓冲数量影响，同一块板换个环境差两三倍很正常。
+
+BMP 与 GRAYSCALE 本页不给数字：BMP 是驱动把帧转出来的，规格书没有给转换后的帧率，GRAYSCALE 也没有单独的出厂口径。要这两个格式的帧率，只能自己按上面的方法测。
+
+分辨率与内存的三角关系见 [摄像头专题](../../camera-esp32) 第三节。
 
 ### 怎么判断手上这块板有没有 PSRAM、有多大
 
@@ -219,7 +223,7 @@ void app_main(void) {
 | IO15 | GPIO15 | SD CMD | 不用 SD 时可用 | strapping 脚 |
 | IO13 | GPIO13 | SD D3 | 不用 SD 时可用 | 摄像头启用、不插卡时最稳的通用脚之一 |
 | IO12 | GPIO12 | SD D2 | 不用 SD 时可用 | strapping 脚，与 Flash 电压采样有关 |
-| IO16 | GPIO16 | 板载 PSRAM 片选 | **否** | WROVER 型模组内部占用，接外设会打乱 PSRAM |
+| IO16 | GPIO16 | 板载 PSRAM 片选 | **否** | PSRAM 的 /CE 走 GPIO16、SCLK 走 GPIO17（本板没引出 GPIO17），接外设会打乱 PSRAM |
 
 ### 摄像头占用引脚（DVP 并口，硬绑定）
 
@@ -367,7 +371,7 @@ const char *WIFI_PASS = "你的WiFi密码";
 WebServer server(80);
 
 camera_config_t cameraConfig() {
-  camera_config_t config;
+  camera_config_t config = {};   // 必须清零：驱动会读 jpeg_buffer_size 等没显式赋值的字段
   config.ledc_channel = LEDC_CHANNEL_0;
   config.ledc_timer   = LEDC_TIMER_0;
   config.pin_d0 = Y2_GPIO_NUM;
@@ -382,8 +386,8 @@ camera_config_t cameraConfig() {
   config.pin_pclk = PCLK_GPIO_NUM;
   config.pin_vsync = VSYNC_GPIO_NUM;
   config.pin_href = HREF_GPIO_NUM;
-  config.pin_sscb_sda = SIOD_GPIO_NUM;
-  config.pin_sscb_scl = SIOC_GPIO_NUM;
+  config.pin_sccb_sda = SIOD_GPIO_NUM;
+  config.pin_sccb_scl = SIOC_GPIO_NUM;
   config.pin_pwdn = PWDN_GPIO_NUM;
   config.pin_reset = RESET_GPIO_NUM;
   config.xclk_freq_hz = 20000000;
@@ -506,8 +510,8 @@ static camera_config_t make_camera_config(void) {
     .pin_pclk = PCLK_GPIO_NUM,
     .pin_vsync = VSYNC_GPIO_NUM,
     .pin_href = HREF_GPIO_NUM,
-    .pin_sscb_sda = SIOD_GPIO_NUM,
-    .pin_sscb_scl = SIOC_GPIO_NUM,
+    .pin_sccb_sda = SIOD_GPIO_NUM,
+    .pin_sccb_scl = SIOC_GPIO_NUM,
     .pin_pwdn = PWDN_GPIO_NUM,
     .pin_reset = RESET_GPIO_NUM,
     .xclk_freq_hz = 20000000,
@@ -548,7 +552,7 @@ void app_main(void) {
 }
 ```
 
-**预期输出**：日志先打印 PSRAM 字节数，然后 `camera init OK`，再打印 `frame: 320x240, format=... , len=... bytes`（QVGA JPEG 几十 KB 量级），最后 `done`。`fb_get returned NULL` 时先降分辨率、检查 PSRAM 配置；不要忘记 `esp_camera_fb_return`。
+**预期输出**：日志先打印 PSRAM 字节数，然后 `camera init OK`，再打印 `frame: 320x240, format=... , len=... bytes`，最后 `done`。`len` 是这一帧 JPEG 的实际字节数，随画面内容和 `jpeg_quality` 变化，本页不给固定估值，直接读日志即可。`fb_get returned NULL` 时先降分辨率、检查 PSRAM 配置；不要忘记 `esp_camera_fb_return`。
 
 ### 代码三：Arduino 闪光灯控制 + microSD 存图
 
@@ -578,7 +582,7 @@ void app_main(void) {
 #define PCLK_GPIO_NUM     22
 
 bool initCamera() {
-  camera_config_t config;
+  camera_config_t config = {};   // 清零，避免未赋值的 jpeg_buffer_size 变成随机值
   config.ledc_channel = LEDC_CHANNEL_0;
   config.ledc_timer   = LEDC_TIMER_0;
   config.pin_d0 = Y2_GPIO_NUM;
@@ -593,8 +597,8 @@ bool initCamera() {
   config.pin_pclk = PCLK_GPIO_NUM;
   config.pin_vsync = VSYNC_GPIO_NUM;
   config.pin_href = HREF_GPIO_NUM;
-  config.pin_sscb_sda = SIOD_GPIO_NUM;
-  config.pin_sscb_scl = SIOC_GPIO_NUM;
+  config.pin_sccb_sda = SIOD_GPIO_NUM;
+  config.pin_sccb_scl = SIOC_GPIO_NUM;
   config.pin_pwdn = PWDN_GPIO_NUM;
   config.pin_reset = RESET_GPIO_NUM;
   config.xclk_freq_hz = 20000000;
@@ -774,7 +778,7 @@ WiFi 发射峰值与芯片具体批次、天线距离有关，**以 ESP32 数据
 :::
 
 :::warning[坑 2：GPIO0 一身二任，下载模式和摄像头时钟打架]
-GPIO0 既是摄像头 XCLK 输出脚，又是决定启动模式的 strapping 脚。上电瞬间它被拉低就进 ROM 下载模式，拉高才从 Flash 启动。摄像头模组内部对 XCLK 有上下拉，个别批次上电时序下会误进下载模式，表现为程序明明烧进去了却一上电没反应。
+GPIO0 既是摄像头 XCLK 输出脚，又是决定启动模式的 strapping 脚。上电瞬间它被拉低就进 ROM 下载模式，拉高才从 Flash 启动。XCLK 是主控输出给摄像头的时钟，正常运行由 ESP32 驱动，问题出在复位那一瞬：只要 GPIO0 上还挂着下载跳线、外接模块或飞线，把复位瞬间的电平拉低，芯片就直接进下载模式，表现为程序明明烧进去了却一上电没反应。
 
 规避方法：下载时手动接 GND，跑完断开；运行期不要在 GPIO0 上挂外设；误进下载模式时按一次 RST 复位即可。
 :::
@@ -886,15 +890,24 @@ GPIO0 既是摄像头 XCLK 输出脚，又是决定启动模式的 strapping 脚
 
 ---
 
-**外部资料来源**
+## 参考资料
 
 | 内容 | 来源 |
 | --- | --- |
-| 管脚定义（CAM / SD 引脚对照）、产品技术规格、功耗电流、天线增益、尺寸与工作温度 | 安信可 ESP32-CAM 模组规格书（LCSC 镜像 C277946），「产品技术规格」表、「管脚定义」表、「最小系统图」 |
+| 管脚定义（CAM / SD 引脚对照）、产品技术规格、功耗电流、天线增益、尺寸、9 个引出 IO | 安信可 ESP32-CAM 模组规格书 V1.0（LCSC 镜像 C277946）「产品技术规格」表、「管脚定义」表、「最小系统图」；同口径的商家页：https://www.waveshare.com/product/esp32-cam.htm |
+| 摄像头引脚（PWDN=32、XCLK=0、SIOD=26、SIOC=27、D0～D7、VSYNC=25、HREF=23、PCLK=22、RESET=-1）与闪光灯 LED=GPIO4 | espressif/arduino-esp32 的 `camera_pins.h`，`CAMERA_MODEL_AI_THINKER` 段：https://github.com/espressif/arduino-esp32/blob/master/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h |
+| `camera_config_t` 字段名（现名 `pin_sccb_sda` / `pin_sccb_scl`，`pin_sscb_*` 是废弃别名）、`fb_count` 与 `grab_mode` 语义 | espressif/esp32-camera 的 `esp_camera.h`：https://github.com/espressif/esp32-camera/blob/master/driver/include/esp_camera.h |
+| 无 PSRAM 时只能跑 CIF 及以下 JPEG；OV2640 上限 1600×1200 | espressif/esp32-camera README：https://github.com/espressif/esp32-camera |
+| SDMMC Slot 1 引脚映射（CMD=15、CLK=14、D0=2、D1=4、D2=12、D3=13） | ESP-IDF 编程指南「SDMMC Host Driver — ESP32」引脚映射表：https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/sdmmc_host.html |
+| 片内 520 KB SRAM（320 KB DRAM + 200 KB IRAM） | ESP-IDF 编程指南「Memory Types — ESP32」：https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/memory-types.html |
+| PSRAM 的 /CE 接 GPIO16、SCLK 接 GPIO17 | ESP-IDF 编程指南「Support for External RAM」Hardware 节（v4.2.4）：https://docs.espressif.com/projects/esp-idf/en/v4.2.4/esp32/api-guides/external-ram.html |
+| `esp_psram_get_size()` 语义（未初始化时返回 0） | ESP-IDF 的 `esp_psram.h`：https://github.com/espressif/esp-idf/blob/master/components/esp_psram/include/esp_psram.h |
 | Flash / PSRAM 配置、模组供电电流与最小供电能力 | 乐鑫 ESP32-WROVER 数据手册 Rev 2.5，Table 1 订货信息、Table 2 模组规格 |
-| SDMMC Slot 1 引脚映射（CMD=15、CLK=14、D0=2、D1=4、D2=12、D3=13） | 乐鑫 ESP-IDF v6.0 编程指南「SDMMC 主机驱动 — ESP32」引脚映射表 |
-| AI-Thinker 板级摄像头引脚（PWDN=32、XCLK=0、SIOD=26、SIOC=27、D0～D7、VSYNC=25、HREF=23、PCLK=22） | espressif/esp32-camera GitHub 组件板级配置 |
+| SD_MMC 1-bit / 4-bit 引脚与 `begin()` 签名（core 3.x） | arduino-esp32 `SD_MMC.h` v3.0.7：https://github.com/espressif/arduino-esp32/blob/3.0.7/libraries/SD_MMC/src/SD_MMC.h |
 | OV2640 分辨率上限、JPEG 硬件输出、XCLK 频率范围 | OmniVision OV2640 数据手册，具体章节以手册为准 |
-| SD_MMC 1-bit / 4-bit 总线配置与引脚 API | Arduino-ESP32 文档 SD_MMC API 页 |
 | 分辨率帧率内存口径、推流方案、fb_get / fb_return 纪律 | 站内 [ESP32 摄像头专题](../../camera-esp32) |
 | 价格区间 | 站内口径 10～30 元，非官方报价，仅作量级参考 |
+
+:::tip[数字口径说明]
+上表里带 URL 的条目是本轮逐条打开核对过的原文位置；标「以手册为准」的条目只用于定性判断（例如 OV2640 支持硬件 JPEG），本页不引用其具体电气参数。规格书、模块批次、驱动版本三者不一致时，以你手上模组的丝印和实际打印出来的 PSRAM / Flash 容量为准。
+:::

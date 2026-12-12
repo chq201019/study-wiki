@@ -2,60 +2,402 @@
 id: boot-03
 title: "03 验证"
 sidebar_position: 4
-description: "启动流程全链 第 3 部分：验证"
+description: "启动链验证的 6 个实验：用 /proc/cmdline、dmesg 时间戳、initcall_debug、systemd-analyze 与 emergency 模式，把启动慢和启动卡变成可测量的证据。"
 ---
 
 # 03 验证
-```bash
-# === 本机可做的（实测）===
 
-# 1. 看内核启动参数
-cat /proc/cmdline
-tr ' ' '\n' < /proc/cmdline
+串口有输出、最后进了登录界面，不等于启动链是"对"的。真正要回答的是三个可测的问题：内核拿到的参数是不是你以为的那一份、时间花在哪个阶段、卡住时最后还活着的是谁。
 
-# 2. 看 /boot 里有什么
-ls -lh /boot/vmlinuz-$(uname -r) /boot/initrd.img-$(uname -r)
-file /boot/vmlinuz-$(uname -r)
+这页把 [02 阶段四：内核启动](./boot-02) 讲的链路变成 6 个可复现实验，每个都给命令、预期输出和判据。链路本身怎么走、每一段在内核里做什么，不在这里重复。
 
-# 3. 看 initramfs 里有什么
-lsinitramfs /boot/initrd.img-$(uname -r) | head -20
+:::tip[这页的分工]
+01 讲链路有哪几段，02 讲每段在内核里干什么，03 只讲怎么证明它对或不对。命令都在目标板上以 root 执行；读不到 dmesg 时先看 `kernel.dmesg_restrict`。
+:::
 
-# 4. 启动耗时分析
-systemd-analyze
-systemd-analyze blame | head -10
+## 原理
 
-# 5. 内核启动里程碑
-dmesg | grep -iE "Kernel command line|Run .* as init|VFS: Mounted|EXT4-fs"
+### 三条时间基准，不要混用
 
-# 6. PID 1 是谁
-ps -p 1 -o pid,comm=
-readlink /proc/1/exe
+- **内核 printk 时钟**：从内核开始执行算起。`dmesg --time-format=raw` 打的就是"自启动以来的秒数"，这是 dmesg(1) 对 raw 格式的定义。
+- **挂钟时间**：`dmesg -T` 把它换算成日历时间。dmesg(1) 明确提醒：挂起/恢复之后这个时间不再准确，只有恢复后新打印的消息才对得上。
+- **systemd 的用户态时钟**：`systemd-analyze time` 把启动切成 kernel、initrd、userspace 三段，切点是 systemd 自己接管的时刻。
 
-# 7. 根文件系统怎么挂的
-findmnt -no SOURCE,FSTYPE,OPTIONS -T /
-cat /etc/fstab
+判据很直接：`systemd-analyze time` 报的 kernel 段，应当和 dmesg 里 PID 1 启动那一行的时间戳对得上（差的只是内核最后一点收尾时间）。对不上，先怀疑你手里不是同一份日志——比如从 journalctl 里捞的、或者跨了一次重启。
+
+### 观测手段各自覆盖哪一段
+
+| 手段 | 覆盖阶段 | 时间基准 | 局限 |
+| --- | --- | --- | --- |
+| `/proc/cmdline` | 全链路（参数是输入） | 无 | 只显示内核最终收到的，不显示是谁改的 |
+| `/proc/bootconfig` | 内核参数与 init 参数 | 无 | 内核没开 `CONFIG_BOOT_CONFIG` 或 cmdline 没带 `bootconfig` 时不存在 |
+| `dmesg` 时间戳 | 内核整个阶段 | 内核 printk 时钟 | 环形缓冲区小了会覆盖早期日志 |
+| `initcall_debug` | 内核初始化函数级 | 内核 printk 时钟 | 日志量暴涨，必须加大缓冲区 |
+| `systemd-analyze` | initrd 之后到 userspace | systemd 自己的时间戳 | 只测到"所有服务被拉起"，不等于初始化完成、磁盘空闲 |
+| `systemd-analyze plot` | 同上，逐 unit | 同上 | 只反映最近一次启动的 per-unit 计时 |
+
+### 六个实验在链路上的位置
+
+```mermaid
+flowchart TD
+    A["上电"] --> B["BootROM"]
+    B --> C["SPL 与 U-Boot"]
+    C --> D["内核解压与初始化"]
+    D --> E["initramfs 里的 /init"]
+    E --> F["真实根上的 PID 1"]
+    F --> G["target 达成 登录提示"]
+    C -.-> X1["实验 1 cmdline 与 bootconfig"]
+    D -.-> X2["实验 2 dmesg 时间戳"]
+    D -.-> X3["实验 3 initcall_debug"]
+    E -.-> X4["实验 4 systemd-analyze 三段耗时"]
+    F -.-> X5["实验 5 plot 时间线"]
+    F -.-> X6["实验 6 init 等于 bin/sh 与 emergency"]
 ```
 
-## 常见坑
+### 有 `init=` 和没有 `init=`，走的是两条路
 
-| 症状 | 病根 |
-| --- | --- |
-| 串口全是乱码 | **波特率错**。115200 最常见，但 RK/全志部分板子是 1500000 |
-| 串口完全无输出 | BootROM 前的问题：供电不足、TX/RX 没交叉、SD 卡没烧好、拨码开关错 |
-| `Unable to read file zImage` | boot 分区里没这个文件，或分区号写错（`mmc 0:1` vs `0:2`） |
-| `Wrong Image Format` | `bootm`/`bootz`/`booti` 用错，或镜像没用 `mkimage` 包装 |
-| `Starting kernel ...` 后死寂 | `console=` 参数错，或串口驱动没匹配（dtb 不对），加 `earlyprintk` |
-| `VFS: Unable to mount root fs` | `root=` 写错，或存储驱动没编进内核 |
-| 卡在 "Waiting for root device" | 存储驱动缺失（编成了模块），或没加 `rootwait` |
-| `No working init found` | rootfs 里没有 `/sbin/init`，或 BusyBox 没拷进去 |
-| 进了 shell 但 `ls` 等命令不存在 | BusyBox 没装全，或没建符号链接/硬链接 |
-| 改了 U-Boot 环境变量重启后丢失 | **忘了 `saveenv`** |
-| 内核起来了但 dtb 不对（外设不工作） | U-Boot 加载的 dtb 与板子不匹配；检查 `fdtfile` 变量 |
-| 启动特别慢 | 用 `systemd-analyze blame` 找慢服务；或内核驱动 probe 慢（`initcall_debug`） |
-| `quiet` 导致看不到内核日志 | 去掉 `quiet`，加 `ignore_loglevel` |
-| 加了 `rootwait` 还是挂载失败 | 可能是设备名不对（用 `PARTUUID` 或 `UUID` 更稳） |
-| NFS 根文件系统挂载失败 | 网卡驱动必须是**编进内核**（不能是模块）；检查 `ip=` 参数与 NFS 服务端 |
-| 内核 panic 后板子不重启 | 加 `panic=5` 参数让它 5 秒后自动重启 |
+后面实验 6 要在这三种模式之间切换，先把分叉画清楚：有没有 `init=` 决定了 PID 1 是谁；`systemd.unit=` 只在 systemd 真的当上 PID 1 之后才有意义。
+
+```mermaid
+flowchart TD
+    K["内核拿到 cmdline"] --> Q{"有 init= 吗"}
+    Q -->|"有"| A["直接执行指定程序<br/>PID 1 就是它 没有 systemd"]
+    Q -->|"没有"| B["依次尝试 sbin/init 等路径"]
+    B --> C{"systemd 当上 PID 1"}
+    C -->|"systemd.unit=emergency.target"| D["只拉 emergency.target 和一个 shell"]
+    C -->|"systemd.unit=rescue.target 或 1"| E["挂文件系统 起最基础的服务"]
+    C -->|"默认"| F["按 default.target 正常启动"]
+```
+
+### cmdline 和 bootconfig 不是一回事
+
+`/proc/cmdline` 是一条空格分隔的字符串，内核按位置解析；`/proc/bootconfig` 是按键值对展开的树，用 `.` 分层。两者会合并成一份最终命令行，内核文档给的顺序是：
+
+```text
+[bootconfig params][cmdline params] -- [bootconfig init params][cmdline init params]
+```
+
+后半段（`--` 之后）传给 PID 1。合并方向决定了**后面的覆盖前面的**，所以"我在 bootconfig 里改了却没生效"，最常见的原因是 cmdline 里又写了一遍同名参数。bootconfig 还有硬限制：整个文件最大 32KB，键节点最多 1024 个。
+
+判据：`/proc/cmdline` 里的出现顺序就是解析顺序，最后出现的那个值生效。查"参数到底进没进内核"，只看这一个文件，不要看你改的那个配置文件。
+
+### 本页会用到的参数速查
+
+| 参数 | 作用 | 用在哪 | 依据 |
+| --- | --- | --- | --- |
+| `init=` | 指定 PID 1 执行的程序 | 实验 6 | bootparam(7) |
+| `systemd.unit=` | 指定 systemd 启动到哪个 target | 实验 6 | kernel-command-line(7) |
+| `emergency` / `rescue` | `systemd.unit=` 的兼容缩写 | 实验 6 | kernel-command-line(7) |
+| `initcall_debug` | 打印每个 initcall 的调用与耗时 | 实验 3 | eLinux Initcall Debug |
+| `log_buf_len=` | 加大 printk 环形缓冲区 | 实验 3 | eLinux Initcall Debug 的 Notes |
+| `ignore_loglevel` | 忽略级别限制，全部打到控制台 | 实验 3 | 前面的 02 页 |
+| `bootconfig` | 让内核去 initrd 尾部找 bootconfig | 实验 1 | 内核 bootconfig 文档 |
+
+## 怎么做
+
+1. **固定变量**：一次只改一个参数，改完重启测一轮。同时改三个参数，出了问题不知道是谁的。
+2. **先落盘再分析**：串口抓全量日志，或者进系统后立刻用 `dmesg` 存文件。板上电到登录之间的日志，进系统后第一件事就存，晚了会被覆盖。
+3. **先跑基线**：不改任何参数跑一遍，把 `/proc/cmdline`、`dmesg`、`systemd-analyze` 的输出存到一个目录，作为对照。
+4. **记录版本**：`uname -r` 和 `systemd --version` 一起存。不同版本输出格式会变，跨机器对比时这是必需信息。
+5. **破坏性实验放最后**：`init=/bin/sh` 和 `emergency` 会让系统没有网络、没有服务，先确认手边有物理复位手段再做。
+
+顺序建议：实验 0、1、2、4、5 都是只读操作，随时可做；实验 3 要改 cmdline，会刷大量日志；实验 6 会打断正常启动，放最后。
+
+## 代码
+
+### 一键采集这轮启动的证据
+
+放在板上跑，产物是一个目录，方便和基线对比。
+
+```bash
+#!/bin/sh
+# 采集一轮启动的可对比证据
+set -u
+
+out="/tmp/boot-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$out"
+
+uname -a                                  > "$out/uname.txt"
+cat /proc/cmdline                         > "$out/cmdline.txt"
+if [ -r /proc/bootconfig ]; then
+    cat /proc/bootconfig                  > "$out/bootconfig.txt"
+fi
+
+# 自启动以来的秒数，不受挂起恢复影响
+dmesg --time-format=raw                   > "$out/dmesg.raw.txt" 2>/dev/null \
+    || dmesg                              > "$out/dmesg.raw.txt"
+
+systemd-analyze time                      > "$out/analyze-time.txt" 2>&1
+systemd-analyze blame | head -20          > "$out/blame.txt" 2>&1
+systemd-analyze critical-chain            > "$out/critical-chain.txt" 2>&1
+
+echo "wrote $out"
+```
+
+### 把 initcall 按耗时从大到小排
+
+`initcall_debug` 的每一行结尾是 `after N usecs`，把 N 提到行首再排序就行。
+
+```bash
+dmesg --time-format=raw \
+  | grep -E 'initcall .* returned .* after -?[0-9]+ usecs' \
+  | sed -E 's/.*after (-?[0-9]+) usecs.*/\1 &/' \
+  | sort -rn \
+  | head -20
+```
+
+### 找 dmesg 里最大的时间空档
+
+启动"卡住"在日志上的表现，往往是两行之间隔了很久。这个脚本只算相邻两行的间隔，不依赖 gawk 的扩展函数。
+
+```bash
+dmesg --time-format=raw | awk '
+  /^\[/ {
+    ts = $1
+    if (ts == "[") ts = $2
+    gsub(/[^0-9.]/, "", ts)
+    t = ts + 0
+    if (n++ > 0 && t - prev > max) { max = t - prev; at = t; line = $0 }
+    prev = t
+  }
+  END { printf("max gap = %.3f s, ends at t=%.3f s\n%s\n", max, at, line) }
+'
+```
+
+### 把三个里程碑压成一行，方便多轮对比
+
+改参数前后各跑一次，把两行并排看，比翻几千行 dmesg 快。
+
+```bash
+dmesg --time-format=raw | awk '
+  function ts() {
+    t = $1
+    if (t == "[") t = $2
+    gsub(/[^0-9.]/, "", t)
+    return t
+  }
+  /Kernel command line/         { k = ts() }
+  /Freeing unused kernel image/ { f = ts() }
+  /Run \/.* as init process/    { i = ts() }
+  END { printf "cmdline=%s free_initmem=%s init=%s\n", k, f, i }
+'
+```
+
+### 往内核命令行里加参数
+
+U-Boot 下改完必须 `saveenv`，否则复位就丢。
+
+```text
+setenv bootargs ${bootargs} ignore_loglevel log_buf_len=4M
+saveenv
+reset
+```
+
+GRUB 下是在菜单里按 `e`，在 `linux` 那行末尾追加，`Ctrl-x` 启动——只对这一次生效，适合做破坏性实验。
+
+## 验证
+
+| 实验 | 回答什么问题 | 要改 cmdline | 会不会打断启动 |
+| --- | --- | --- | --- |
+| 0 对齐两份日志 | 我看到的日志全不全 | 否 | 否 |
+| 1 cmdline | 内核收到的参数对不对 | 否 | 否 |
+| 2 dmesg 时间戳 | 时间花在哪一段 | 否 | 否 |
+| 3 initcall_debug | 哪个初始化函数慢或卡住 | 是 | 否 |
+| 4 systemd-analyze | 用户态哪一环在拖 | 否 | 否 |
+| 5 plot | 谁在等谁 | 否 | 否 |
+| 6 init 与 emergency | 最小系统能不能起来 | 是 | 是 |
+
+### 实验 0：先对齐两份日志
+
+**命令**
+
+```bash
+journalctl -k -b -o short-monotonic | head -20
+journalctl -b -o short-monotonic | grep -n 'Reached target' | head
+```
+
+**预期输出**
+
+内核消息前面是 monotonic 时间戳（与 dmesg raw 同一基准），用户态消息也带同一基准，两类消息能直接按时间轴对齐。`-b` 选第几次启动，`-b -1` 是上一次。
+
+**判据**
+
+- 同一次启动里，journalctl 的 monotonic 时间戳应当和 dmesg raw 基本一致；
+- journald 启动时会把 `/dev/kmsg` 当时还剩下的内容抄进 journal 并持续跟随。所以它的**起点**和直接 dmesg 差不多，但**已经落盘、不会被后续输出覆盖**——实验 3 那种刷屏场景，事后分析以 journal 为准；
+- 比 journald 更早的那一段，只有串口日志能救。板上电到 journald 启动之间如果出问题，别指望事后从系统里捞；
+- `journalctl -k` 只筛内核消息，和混在一起看相比更接近 dmesg 的视角。
+
+### 实验 1：`/proc/cmdline` 是内核真正收到的那份
+
+**命令**
+
+```bash
+cat /proc/cmdline
+tr ' ' '\n' < /proc/cmdline | nl
+cat /proc/bootconfig 2>/dev/null || echo "no bootconfig"
+```
+
+**预期输出**
+
+第一行是一条空格分隔的长字符串；拆行加序号后每个参数一行，便于逐条核对。第二个文件只有在内核开了 `CONFIG_BOOT_CONFIG`、且 cmdline 带 `bootconfig` 时才存在，内容是 `key = "value"` 形式，每行一个键值（内核文档 `/proc/bootconfig` 一节给了这个格式）。
+
+**判据**
+
+- `root=` 指向的设备（或 UUID/PARTUUID）与 `/etc/fstab` 里的 `/` 一致；
+- `console=` 的设备名和波特率与你实际接的串口一致；
+- 排查期间不应该出现 `quiet`；
+- 参数条数和顺序，与你在 U-Boot 里 `printenv bootargs` 看到的完全一致。不一致 → 你改的不是当前生效的那份，或者改完没 `saveenv`。
+
+### 实验 2：用 dmesg 时间戳切分阶段
+
+**命令**
+
+```bash
+dmesg --time-format=raw | head -5
+dmesg --time-format=raw \
+  | grep -nE 'Kernel command line|Freeing unused kernel image|Run /.* as init process'
+```
+
+**预期输出**
+
+每行形如 `[    0.000000] ...`，方括号里是自启动以来的秒数。`Kernel command line` 在最前面，`Run /init as init process` 是内核把控制权交给用户态的分界。注意这一行的路径会变：内核找不到 `init=` 指定的程序时，会依次尝试 `/sbin/init`、`/etc/init`、`/bin/init`、`/bin/sh`，全部失败才 panic（bootparam(7) 的 `init=` 一节）。
+
+**判据**
+
+- 三条里程碑的时间戳单调递增，且 `Run ... as init process` 的秒数与 `systemd-analyze time` 的 kernel 段数量级一致；
+- 有 `Run ...` 但之后再无任何输出 → PID 1 起来了却一个字都没写，查 init 程序的动态库和 console 设置；
+- 没有 `Run ...` 却出现 `Kernel panic` → 问题在内核或根文件系统，不在用户态；
+- 用 `-T` 换算出来的时间如果和实际对不上，先想这台机器有没有挂起恢复过（dmesg(1) 对 `-T` 的限制）；
+- 板上的 `dmesg` 如果是 BusyBox 精简版，可能不认 `--time-format` 和 `-T`。采集脚本里的 `|| dmesg` 就是为这种情况准备的，回退之后默认输出的仍然是自启动秒数。
+
+### 实验 3：`initcall_debug` 找慢的初始化和卡住的落点
+
+先用上一节的代码块加参数，重启之后再跑：
+
+```bash
+dmesg --time-format=raw | grep -c 'initcall .* returned'
+dmesg --time-format=raw | grep -E 'calling  |initcall .* returned' | head -20
+```
+
+**预期输出**
+
+初始化函数成对出现，形如 `calling  foo_init+0x0/0x100 @ 1` 和 `initcall foo_init+0x0/0x100 returned 0 after 5000 usecs`。这个形状来自 eLinux 的 Initcall Debug 页给出的样例；单位是微秒，返回非 0 的会带错误码。
+
+**判据**
+
+- 每个 `calling` 都该有配对的 `returned`。**只有 `calling` 没有 `returned` 的那一个，就是卡住或崩溃的位置**；
+- 排序后头部几项如果超过你给这块板定的启动预算，就是优化对象（改异步 probe、挪到模块、砍掉不用的驱动）；
+- 计数为 0 → 参数没生效，回实验 1 看 cmdline；
+- 日志里是裸地址而不是函数名 → 内核没开 `CONFIG_KALLSYMS`（eLinux 页的 Notes 提到这一点）；
+- 日志被截断 → 缓冲区不够，加 `log_buf_len`，这一项在实验 3 里是必须的。
+
+### 实验 4：`systemd-analyze` 三段耗时
+
+**命令**
+
+```bash
+systemd-analyze time
+systemd-analyze blame | head -20
+systemd-analyze critical-chain
+systemd-analyze critical-chain multi-user.target
+```
+
+**预期输出**
+
+`time` 给一行三段式汇总。systemd 文档里的示例是：
+
+```text
+Startup finished in 2.584s (kernel) + 19.176s (initrd) + 47.847s (userspace) = 1min 9.608s
+multi-user.target reached after 47.820s in userspace
+```
+
+这是文档示例，不是本机数据。没有 initrd 的嵌入式系统通常只有 kernel 和 userspace 两段——文档里容器场景就只报 userspace 一段。
+
+`critical-chain` 的格式是 `unit @时刻 +自身耗时`，文档示例：
+
+```text
+multi-user.target @47.820s
+└─pmie.service @35.968s +548ms
+  └─pmcd.service @33.715s +2.247s
+```
+
+**判据**
+
+- kernel 段与实验 2 的时间戳对得上；
+- `blame` 只统计 unit 处于 activating 的时间，**不含排队等待**，也**不显示 `Type=simple` 的服务**（文档明确写了这两条）。所以某个服务没出现在 blame 里，不代表它不慢；
+- `critical-chain` 里 `@` 是该 unit 变为 active 的时刻，`+` 是它自己启动花的时间。从 target 往下逐层看，`+` 突然变大的那一环就是关键路径上的开销；
+- 启动还没结束就执行会得到"启动尚未完成"之类的提示，先等 `systemctl is-system-running` 给出 `running` 或 `degraded`。
+
+### 实验 5：bootchart，把整条时间线画出来
+
+`systemd-analyze plot` 输出的就是 systemd 文档里称为 bootchart 的那张图，不用装额外工具。
+
+**命令**
+
+```bash
+systemd-analyze plot > /tmp/bootup.svg
+ls -l /tmp/bootup.svg
+```
+
+**预期输出**
+
+一个 SVG 文件，横轴是时间，每个 unit 一根横条，条的长度是它的启动耗时。文档 Example 5 的标题就是 Plot a bootchart。
+
+**判据**
+
+- 横条起点相同的一批 unit 是并行拉起的，首尾相接排成阶梯的就是依赖链——这张图回答的是"谁在等谁"，`blame` 回答不了；
+- 图里没有的 unit，要么没进这次 boot transaction，要么已经退出并被 systemd 卸载（文档提到这种 unit 不会出现在图里）；
+- 图用的是**最近一次**的 per-unit 计时，unit 被重启过就会覆盖掉第一次的数据，所以要开机后立刻抓；
+- 对比基线图和改参数后的图，条形的左边缘有没有整体左移，比看单个数字更直观。
+
+### 实验 6：`init=/bin/sh` 与 emergency，最小系统
+
+先做 `init=/bin/sh`。它让内核跳过整个用户态，直接执行你指定的程序。
+
+```text
+setenv bootargs ${bootargs} init=/bin/sh
+saveenv
+reset
+```
+
+进去之后：
+
+```bash
+ps -p 1 -o pid,comm=
+readlink /proc/1/exe
+mount | head -3
+mount -o remount,rw /
+```
+
+**预期输出**
+
+PID 1 是 `sh`（或 busybox 提供的 shell），没有 getty、没有 journald、没有 udev。根文件系统很可能还是只读，写入前要 `remount,rw`。
+
+**判据**
+
+- `ps -p 1 -o comm=` 输出 `sh` 而不是 `systemd` → 内核直接执行了你给的 init，成功绕过了用户态；
+- 此时能做的验证：`cat /etc/fstab`、`ls /lib/modules`、remount 后 `touch /tmp/x`。根分区的文件系统类型和驱动是否编进内核，在这一步就能确认；
+- **不要 `exit`**：PID 1 退出后内核会 panic，因为再没有别的进程可调度。验证完用 `exec /sbin/init` 交回去，或者直接复位。
+
+再做 emergency。
+
+```text
+setenv bootargs ${bootargs} systemd.unit=emergency.target
+saveenv
+reset
+```
+
+**预期输出**
+
+PID 1 仍然是 systemd，但只拉起 emergency.target 和一个 root shell，控制台会提示进入了 emergency mode；如果 root 设了密码，会先要求输入。
+
+**判据**
+
+- `ps -p 1 -o comm=` 还是 `systemd` → 这是 systemd 的受限模式，不是 `init=/bin/sh`；
+- `systemctl is-active emergency.target` 返回 `active`；
+- `systemctl list-units --type=target --state=active` 里只剩极少数 target；
+- 记住 emergency.target **不拉任何其他服务和挂载**（systemd.special 原文），所以根可能仍是只读，网络大概率不可用。想挂好文件系统、起最基础的服务，用 `rescue.target`（cmdline 里写 `systemd.unit=rescue.target`，或用别名 `1`），它是单用户模式的等价物；
+- systemd.special 也点明了 emergency 与 `init=/bin/sh` 的差别：前者保留了 systemd，可以按需 `systemctl start` 单个 unit 一步步把启动接下去；后者只有一个 shell。
 
 ## 自检清单
 
@@ -76,12 +418,48 @@ cat /etc/fstab
 - [ ] 说出排查启动卡住的"二分法"具体做法
 - [ ] 说出 `systemd-analyze blame` 的用途
 - [ ] 说出 `earlyprintk`、`ignore_loglevel`、`initcall_debug` 各自的用途
+- [ ] 能说出 dmesg 的 raw 时间戳与 `-T` 的区别，以及后者什么时候不可信
+- [ ] 能解释 `systemd-analyze time` 的三段分别对应链路哪一段
+- [ ] 能说清 `init=/bin/sh`、`emergency.target`、`rescue.target` 三者的区别
+- [ ] 能说出为什么 `blame` 里看不到某个慢服务
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| dmesg 只有开头几条，后面的初始化全没了 | 环形缓冲区太小，`initcall_debug` 一开就刷爆 | 加 `log_buf_len=4M`（还嫌少就继续加），或改 `CONFIG_LOG_BUF_SHIFT` |
+| 只有 `calling` 没有 `returned` | initcall 之后卡死或 panic，日志断在那里 | 最后一条 `calling` 就是嫌疑函数；配合 `earlyprintk`、`ignore_loglevel` 让它早点打出来 |
+| `initcall_debug` 加了但计数为 0 | 参数没进内核命令行 | 回实验 1，用 `/proc/cmdline` 确认；U-Boot 下改完记得 `saveenv` |
+| `blame` 里找不到某个明显很慢的服务 | 该 unit 是 `Type=simple`，systemd 认为它一启动就完成，测不到耗时 | 改用 `systemd-analyze plot` 看时间线，或看该服务自己的日志 |
+| `blame` 排序和实际感受不一致 | 它只统计 activating 时间，不含排队等待和硬件等待 | 用 `critical-chain` 看依赖链，用 `plot` 看并行关系 |
+| `systemd-analyze` 报启动尚未完成 | 启动事务还在跑 | 等 `systemctl is-system-running` 变成 `running` 或 `degraded` 再测 |
+| `dmesg -T` 的时间和挂钟差出好几秒 | 机器挂起恢复过，ctime 不会为挂起期间补时间 | 做相对比较时用 raw 时间戳，别拿 `-T` 当绝对时间用 |
+| `/proc/bootconfig` 不存在 | 内核没开 `CONFIG_BOOT_CONFIG`，或 cmdline 没带 `bootconfig` | 不是故障；参数核对看 `/proc/cmdline` 即可 |
+| bootconfig 里改了参数却没生效 | cmdline 里又写了一遍，后面的覆盖前面的 | 删掉 cmdline 里的同名参数，或直接改 cmdline |
+| `init=/bin/sh` 进去后写文件报只读 | 根仍是只读挂载 | `mount -o remount,rw /` 后再写 |
+| 进了 emergency 以为系统坏了 | 这个 target 本来就不拉服务和挂载 | 要基本服务用 `rescue.target`；要完整系统就正常启动 |
+| 串口日志里 initcall 行数比 dmesg 少 | 输出太快压垮串口，或流控没开 | 提高波特率、存文件后再分析，别只盯着串口刷屏 |
 
 ## 下一步
 
-- [根文件系统](./rootfs)——内核起来了要挂载的那个 rootfs 是怎么做出来的
-- [内核与驱动入门](./kernel)——内核启动后干了什么（驱动 probe）
+- [01 本页学什么 · 启动流程全链](./boot-01)——把六个实验对回链路的六个阶段
+- [02 阶段四：内核启动](./boot-02)——每个里程碑在内核里对应什么代码路径
+- [根文件系统](./rootfs)——内核交棒之后，rootfs 是怎么被做出来的
+- [systemd：单元与依赖](./systemd)——看懂 `critical-chain` 里的依赖关系
+- [日志与 journalctl](./tools-journal)——把内核日志和用户态日志按时间轴对齐
+- [系统故障排查](./troubleshoot)——验证失败之后的排查流程
+- [性能分析：perf 与火焰图](./performance)——启动优化进入用户态之后用得上
 
 ---
 
 **翻页**：[← 上一页](./boot-02) · [返回目录](./)
+
+## 参考资料
+
+- [Boot Configuration — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/bootconfig.html)：`/proc/bootconfig` 的键值格式、bootconfig 与 cmdline 的合并顺序、32KB 与 1024 节点上限。
+- [systemd-analyze(1)](https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html)：`time` 的三段含义、`blame` 只统计 activating 且不含 `Type=simple`、`critical-chain` 的 `@` 与 `+`、`plot` 生成 bootchart 的用法与"只反映最近一次"的限制。
+- [bootparam(7)](https://man7.org/linux/man-pages/man7/bootparam.7.html)：`init=` 的语义与内核找 init 的顺序、`root=`、`ro`/`rw`、`panic=`、`debug`。
+- [kernel-command-line(7)](https://man7.org/linux/man-pages/man7/kernel-command-line.7.html)：`/proc/cmdline` 作为命令行入口、`emergency`/`rescue`/`single` 与 `systemd.unit=` 的写法。
+- [systemd.special(7)](https://www.freedesktop.org/software/systemd/man/latest/systemd.special.html)：`emergency.target` 不拉服务与挂载、根可能只读、与 `init=/bin/sh` 及 `rescue.target` 的区别。
+- [dmesg(1)](https://man7.org/linux/man-pages/man1/dmesg.1.html)：raw/ctime/delta 时间格式的定义，以及 `-T` 在挂起恢复后不可信的说明。
+- [Initcall Debug — eLinux.org](https://elinux.org/Initcall_Debug)：`calling`/`returned ... after N usecs` 的输出形状、加 `log_buf_len` 的理由、需要 `CONFIG_KALLSYMS` 才有函数名。

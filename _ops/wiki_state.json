@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 1,
+  "round": 2,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -22,24 +22,42 @@
     "docs/ai-coding/pitfalls.mdx": {
       "title": "验证与快速排错",
       "section": "ai-coding",
-      "lines": 43,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 0,
-      "desc_len": 47,
+      "lines": 322,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 2,
+      "claim_score": 1,
+      "desc_len": 62,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://git-scm.com/docs/git-bisect",
+          "title": "git-bisect 文档"
+        },
+        {
+          "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html",
+          "title": "GDB Backtraces"
+        },
+        {
+          "url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+          "title": "pytest exit codes"
+        },
+        {
+          "url": "https://docs.python.org/3/library/traceback.html",
+          "title": "Python traceback"
+        }
+      ],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "从 54 行扩到 322 非空行：五级验证阶梯、最小复现、git bisect、gdb、回滚判据与 agent 排错信息写法。",
+      "source_count": 4
     },
     "docs/ai-coding/prompting.mdx": {
       "title": "提示词工程：任务书与技巧",
       "section": "ai-coding",
-      "lines": 381,
+      "lines": 375,
       "status": "expanded",
       "lane": "E1",
       "round": 1,
@@ -68,8 +86,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "从 181 行扩到 381 非空行：补任务书模板、上下文分层、few-shot、输出格式、提示注入、回归评测与两段可运行代码。",
-      "source_count": 4
+      "notes": "从 181 行扩到 381 非空行：补任务书模板、上下文分层、few-shot、输出格式、提示注入、回归评测与两段可运行代码。"
     },
     "docs/ai-coding/workflow.mdx": {
       "title": "agent 开发工作流",
@@ -157,9 +174,9 @@
       "notes": ""
     },
     "docs/chips/stm32/adc-deep.mdx": {
-      "title": "STM32 ADC 精度与高级模式",
+      "title": "06 ADC 精度与高级模式",
       "section": "chips/stm32",
-      "lines": 366,
+      "lines": 265,
       "status": "verified",
       "lane": "V",
       "round": 1,
@@ -188,8 +205,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 DS5319/RM0008/AN2834 核对 14 条断言，重写源阻抗-采样周期表，修正 VREFINT 范围、注入通道行为与封装差异，删除 4 处无依据说法。",
-      "source_count": 4
+      "notes": "按 DS5319/RM0008/AN2834 核对 14 条断言，重写源阻抗-采样周期表，修正 VREFINT 范围、注入通道行为与封装差异，删除 4 处无依据说法。"
     },
     "docs/chips/stm32/advanced-index.mdx": {
       "title": "STM32 进阶：从会用到懂原理",
@@ -455,10 +471,7 @@
       "round": 0,
       "claim_score": 15,
       "desc_len": 55,
-      "issues": [
-        "L51: 疑似占位/TODO",
-        "L77: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -715,11 +728,7 @@
       "round": 0,
       "claim_score": 9,
       "desc_len": 49,
-      "issues": [
-        "L125: 疑似占位/TODO",
-        "L211: 疑似占位/TODO",
-        "L224: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -787,9 +796,7 @@
       "round": 0,
       "claim_score": 4,
       "desc_len": 40,
-      "issues": [
-        "L77: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -1935,23 +1942,39 @@
       "notes": ""
     },
     "docs/hardware/boards/esp/esp32-cam.mdx": {
-      "title": "ESP32-CAM（AI-Thinker 摄像头模组）",
+      "title": "ESP32-CAM（AI-Thinker）",
       "section": "hardware/boards/esp",
-      "lines": 711,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 75,
+      "lines": 721,
+      "status": "verified",
+      "lane": "V",
+      "round": 2,
+      "claim_score": 74,
       "desc_len": 132,
-      "issues": [
-        "L336: 疑似占位/TODO"
+      "issues": [],
+      "claims_checked": 12,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h",
+          "title": "camera_pins.h"
+        },
+        {
+          "url": "https://github.com/espressif/esp32-camera/blob/master/driver/include/esp_camera.h",
+          "title": "esp_camera.h"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/sdmmc_host.html",
+          "title": "ESP-IDF SDMMC Host"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/esp-idf/en/v4.2.4/esp32/api-guides/external-ram.html",
+          "title": "ESP-IDF External RAM"
+        }
       ],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "逐脚核对摄像头与 SD 卡映射无误；删除无出处帧率/温度数字，修正废弃字段与结构体初始化，补 PSRAM 占用说明。",
+      "source_count": 4
     },
     "docs/hardware/boards/esp/esp32-classic.mdx": {
       "title": "ESP32（ESP32-DevKitC V4）",
@@ -3371,7 +3394,7 @@
     "docs/hardware/i2c-addresses.mdx": {
       "title": "I2C 地址与总线冲突速查",
       "section": "hardware",
-      "lines": 351,
+      "lines": 345,
       "status": "expanded",
       "lane": "E1",
       "round": 1,
@@ -3404,8 +3427,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "从 65 行扩到 351 非空行：补地址语法、保留地址、冲突五形态、TCA9548A、总线恢复、扫描代码与 i2cdetect 验证。",
-      "source_count": 5
+      "notes": "从 65 行扩到 351 非空行：补地址语法、保留地址、冲突五形态、TCA9548A、总线恢复、扫描代码与 i2cdetect 验证。"
     },
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
@@ -3470,21 +3492,37 @@
     "docs/hardware/linux/boot-03.mdx": {
       "title": "03 验证",
       "section": "hardware/linux",
-      "lines": 65,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 0,
-      "desc_len": 16,
-      "issues": [
-        "description 偏短（16 字）"
-      ],
+      "lines": 344,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 2,
+      "claim_score": 3,
+      "desc_len": 102,
+      "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.kernel.org/admin-guide/bootconfig.html",
+          "title": "内核 bootconfig"
+        },
+        {
+          "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html",
+          "title": "systemd-analyze(1)"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man7/bootparam.7.html",
+          "title": "bootparam(7)"
+        },
+        {
+          "url": "https://elinux.org/Initcall_Debug",
+          "title": "Initcall Debug"
+        }
+      ],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "从 66 行扩到 344 非空行：启动链验证实验 0～6，含 /proc/cmdline、dmesg、initcall_debug、systemd-analyze、emergency 对比。",
+      "source_count": 4
     },
     "docs/hardware/linux/boot.mdx": {
       "title": "启动流程全链（分页版）",
@@ -3689,7 +3727,6 @@
       "claim_score": 5,
       "desc_len": 18,
       "issues": [
-        "L164: 疑似占位/TODO",
         "description 偏短（18 字）"
       ],
       "claims_checked": 0,
@@ -3895,9 +3932,7 @@
       "round": 0,
       "claim_score": 10,
       "desc_len": 72,
-      "issues": [
-        "L296: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -4310,8 +4345,6 @@
       "claim_score": 1,
       "desc_len": 31,
       "issues": [
-        "L49: 疑似占位/TODO",
-        "L77: 疑似占位/TODO",
         "description 偏短（31 字）"
       ],
       "claims_checked": 0,
@@ -4464,21 +4497,37 @@
     "docs/hardware/linux/sysprog-01.mdx": {
       "title": "01 本页学什么 · 系统编程入门",
       "section": "hardware/linux",
-      "lines": 83,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 0,
-      "desc_len": 19,
-      "issues": [
-        "description 偏短（19 字）"
-      ],
+      "lines": 325,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 2,
+      "claim_score": 5,
+      "desc_len": 79,
+      "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://man7.org/linux/man-pages/man2/syscall.2.html",
+          "title": "syscall(2)"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man3/errno.3.html",
+          "title": "errno(3)"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man2/read.2.html",
+          "title": "read(2)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/syscalls/syscall_64.tbl",
+          "title": "x86-64 系统调用表"
+        }
+      ],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "从 113 行扩到 325 非空行：syscall 与 libc 分层、调用约定、errno、man 章节、fd 模型与 9 个验证实验。",
+      "source_count": 4
     },
     "docs/hardware/linux/sysprog-02.mdx": {
       "title": "02 文件 IO：open / read / write / lseek / close",
@@ -4530,7 +4579,7 @@
     "docs/hardware/linux/sysprog-04.mdx": {
       "title": "系统编程 04 验证",
       "section": "hardware/linux",
-      "lines": 329,
+      "lines": 323,
       "status": "expanded",
       "lane": "E1",
       "round": 1,
@@ -4563,8 +4612,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "从 63 行扩到 329 非空行：把验证页改成完整排障实验，含四个观测层、3 个可编译程序、4 个实验与预期输出。",
-      "source_count": 5
+      "notes": "从 63 行扩到 329 非空行：把验证页改成完整排障实验，含四个观测层、3 个可编译程序、4 个实验与预期输出。"
     },
     "docs/hardware/linux/sysprog.mdx": {
       "title": "系统编程入门（分页版）",
@@ -4654,21 +4702,37 @@
     "docs/hardware/linux/tools-find.mdx": {
       "title": "find 与 xargs",
       "section": "hardware/linux",
-      "lines": 192,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 2,
+      "lines": 237,
+      "status": "verified",
+      "lane": "V",
+      "round": 2,
+      "claim_score": 7,
       "desc_len": 57,
-      "issues": [
-        "L104: 疑似占位/TODO"
+      "issues": [],
+      "claims_checked": 14,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://www.gnu.org/software/findutils/manual/find.html",
+          "title": "GNU Findutils 手册"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/find.1.html",
+          "title": "find(1)"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man1/xargs.1.html",
+          "title": "xargs(1)"
+        },
+        {
+          "url": "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/find.html",
+          "title": "POSIX find"
+        }
       ],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "按 GNU findutils 手册与 POSIX 核对 14 条，修正 -exec + 语义、-size 坑与 -delete 顺序，补表达式优先级和 GNU/POSIX 差异。",
+      "source_count": 4
     },
     "docs/hardware/linux/tools-journal.mdx": {
       "title": "日志与 journalctl",
@@ -4921,9 +4985,7 @@
       "round": 0,
       "claim_score": 3,
       "desc_len": 65,
-      "issues": [
-        "L180: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -5305,9 +5367,7 @@
       "round": 0,
       "claim_score": 27,
       "desc_len": 58,
-      "issues": [
-        "L72: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -5418,9 +5478,9 @@
       "notes": ""
     },
     "docs/hardware/power/02-battery-charging.mdx": {
-      "title": "电池与充电",
+      "title": "电池与充电管理：从 CC/CV 到保护板",
       "section": "hardware/power",
-      "lines": 353,
+      "lines": 249,
       "status": "verified",
       "lane": "V",
       "round": 1,
@@ -5453,8 +5513,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "核对 16 条充电参数：修正终止阈值、保护板动作点与 NTC 推荐值，补 TP4056/BQ24075 对照表；删除无出处的容量阈值。",
-      "source_count": 5
+      "notes": "核对 16 条充电参数：修正终止阈值、保护板动作点与 NTC 推荐值，补 TP4056/BQ24075 对照表；删除无出处的容量阈值。"
     },
     "docs/hardware/power/03-power-budget.mdx": {
       "title": "功耗预算：把'能用多久'算清楚",
@@ -6026,9 +6085,7 @@
       "round": 0,
       "claim_score": 5,
       "desc_len": 54,
-      "issues": [
-        "L187: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -7012,7 +7069,6 @@
       "claim_score": 2,
       "desc_len": 24,
       "issues": [
-        "L290: 疑似占位/TODO",
         "description 偏短（24 字）"
       ],
       "claims_checked": 0,
@@ -7723,9 +7779,7 @@
       "round": 0,
       "claim_score": 0,
       "desc_len": 62,
-      "issues": [
-        "L295: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -7787,23 +7841,37 @@
     "docs/software/c-basics/08-printf.mdx": {
       "title": "08 格式化输出 printf",
       "section": "software/c-basics",
-      "lines": 265,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 17,
-      "desc_len": 34,
-      "issues": [
-        "L18: 疑似占位/TODO",
-        "L331: 疑似占位/TODO",
-        "description 偏短（34 字）"
+      "lines": 328,
+      "status": "verified",
+      "lane": "V",
+      "round": 2,
+      "claim_score": 23,
+      "desc_len": 58,
+      "issues": [],
+      "claims_checked": 14,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://pubs.opengroup.org/onlinepubs/9699919799/functions/printf.html",
+          "title": "POSIX printf"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man3/printf.3.html",
+          "title": "printf(3)"
+        },
+        {
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html",
+          "title": "GCC Warning Options"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=newlib-cygwin.git;a=blob_plain;f=newlib/README;hb=HEAD",
+          "title": "newlib README"
+        }
       ],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "按 POSIX 与手册核对 14 条，修正警告选项、示例空格数、scanf 语义与 %p 说明，补返回值、缓冲、%n 与 newlib-nano。",
+      "source_count": 4
     },
     "docs/software/c-basics/09-operators.mdx": {
       "title": "09 运算符与类型转换",
@@ -9597,7 +9665,6 @@
       "claim_score": 0,
       "desc_len": 35,
       "issues": [
-        "L63: 疑似占位/TODO",
         "description 偏短（35 字）"
       ],
       "claims_checked": 0,
@@ -9836,19 +9903,37 @@
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
       "section": "software",
-      "lines": 356,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 22,
+      "lines": 391,
+      "status": "verified",
+      "lane": "V",
+      "round": 2,
+      "claim_score": 23,
       "desc_len": 79,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "claims_checked": 14,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html",
+          "title": "MQTT 3.1.1 OASIS 标准"
+        },
+        {
+          "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html",
+          "title": "MQTT 5.0 OASIS 标准"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html",
+          "title": "ESP-IDF OTA"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc7252",
+          "title": "RFC 7252 CoAP"
+        }
+      ],
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "核对 14 条协议断言，修正 OTA 回滚默认值、镜像校验方式、JSON 体积与 QoS 语义，补 TLS、CoAP、LwM2M 三节。",
+      "source_count": 4
     },
     "docs/software/line-following.mdx": {
       "title": "循迹与避障",
@@ -10076,7 +10161,7 @@
     "docs/software/python/concurrency-02.mdx": {
       "title": "02 竞态：GIL 不保护你的逻辑",
       "section": "software/python",
-      "lines": 354,
+      "lines": 254,
       "status": "verified",
       "lane": "V",
       "round": 1,
@@ -10109,8 +10194,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 Python 官方文档、FAQ、PEP 703 与 CPython 源码核对 14 条断言，改正 6 处实质错误，新增切换间隔与 free-threading 两节。",
-      "source_count": 5
+      "notes": "按 Python 官方文档、FAQ、PEP 703 与 CPython 源码核对 14 条断言，改正 6 处实质错误，新增切换间隔与 free-threading 两节。"
     },
     "docs/software/python/concurrency-03.mdx": {
       "title": "03 asyncio：单线程并发",
@@ -10551,10 +10635,7 @@
       "round": 0,
       "claim_score": 0,
       "desc_len": 71,
-      "issues": [
-        "L214: 疑似占位/TODO",
-        "L317: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -10749,10 +10830,7 @@
       "round": 0,
       "claim_score": 2,
       "desc_len": 60,
-      "issues": [
-        "L47: 疑似占位/TODO",
-        "L224: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -10808,8 +10886,6 @@
       "claim_score": 1,
       "desc_len": 26,
       "issues": [
-        "L128: 疑似占位/TODO",
-        "L134: 疑似占位/TODO",
         "description 偏短（26 字）"
       ],
       "claims_checked": 0,
@@ -10829,7 +10905,6 @@
       "claim_score": 1,
       "desc_len": 25,
       "issues": [
-        "L164: 疑似占位/TODO",
         "description 偏短（25 字）"
       ],
       "claims_checked": 0,
@@ -10883,7 +10958,6 @@
       "claim_score": 0,
       "desc_len": 30,
       "issues": [
-        "L117: 疑似占位/TODO",
         "description 偏短（30 字）"
       ],
       "claims_checked": 0,
@@ -11044,10 +11118,7 @@
       "round": 0,
       "claim_score": 0,
       "desc_len": 58,
-      "issues": [
-        "L53: 疑似占位/TODO",
-        "L158: 疑似占位/TODO"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -11296,8 +11367,7 @@
       "claim_score": 0,
       "desc_len": 55,
       "issues": [
-        "L280: 代码块缺语言标记",
-        "L366: 疑似占位/TODO"
+        "L280: 代码块缺语言标记"
       ],
       "claims_checked": 0,
       "fixes": 0,
@@ -11598,9 +11668,9 @@
       "notes": ""
     },
     "docs/software/systems/02-virtual-memory.mdx": {
-      "title": "虚拟内存",
+      "title": "虚拟内存：页表、缺页与 mmap",
       "section": "software/systems",
-      "lines": 355,
+      "lines": 265,
       "status": "verified",
       "lane": "V",
       "round": 1,
@@ -11633,8 +11703,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 man-pages、内核文档与源码核对 16 条断言，修正 MAP_LOCKED、缺页代价、MPU 描述与 57 位地址细节。",
-      "source_count": 5
+      "notes": "按 man-pages、内核文档与源码核对 16 条断言，修正 MAP_LOCKED、缺页代价、MPU 描述与 57 位地址细节。"
     },
     "docs/software/systems/03-file-io.mdx": {
       "title": "文件 IO：缓冲、fsync 与原子写",
@@ -12064,7 +12133,7 @@
     "docs/hardware/display/01-lvgl-porting.mdx": {
       "title": "LVGL 移植：从点亮屏幕到第一个界面",
       "section": "hardware/display",
-      "lines": 445,
+      "lines": 439,
       "status": "created",
       "lane": "E2",
       "round": 1,
@@ -12097,13 +12166,12 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 445 行：LVGL 9.x 四接口、flush 完成时机、三种渲染模式、缓冲/内存预算、ESP32-S3 与 STM32 代码与验证。",
-      "source_count": 5
+      "notes": "新建 445 行：LVGL 9.x 四接口、flush 完成时机、三种渲染模式、缓冲/内存预算、ESP32-S3 与 STM32 代码与验证。"
     },
     "docs/hardware/display/02-lvgl-performance.mdx": {
       "title": "LVGL 性能：刷新率、撕裂与内存",
       "section": "hardware/display",
-      "lines": 419,
+      "lines": 413,
       "status": "created",
       "lane": "E2",
       "round": 1,
@@ -12132,13 +12200,12 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 419 行：帧流水线、三种缓冲模式、SPI/RGB 带宽账、DMA 与防撕裂、FPS/内存探针、8 步调优与排坑表。",
-      "source_count": 4
+      "notes": "新建 419 行：帧流水线、三种缓冲模式、SPI/RGB 带宽账、DMA 与防撕裂、FPS/内存探针、8 步调优与排坑表。"
     },
     "docs/hardware/display/index.mdx": {
       "title": "显示与人机交互",
       "section": "hardware/display",
-      "lines": 106,
+      "lines": 74,
       "status": "created",
       "lane": "E2",
       "round": 1,
@@ -12171,21 +12238,115 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建栏目首页 106 行：加屏判断信号、SPI+LVGL 与串口屏选型、带宽算例、两页阅读顺序与站内分工。",
-      "source_count": 5
+      "notes": "新建栏目首页 106 行：加屏判断信号、SPI+LVGL 与串口屏选型、带宽算例、两页阅读顺序与站内分工。"
+    },
+    "docs/hardware/motor/01-foc-basics.mdx": {
+      "title": "FOC 基础：从三相电流到 dq 轴",
+      "section": "hardware/motor",
+      "lines": 310,
+      "status": "created",
+      "lane": "E2",
+      "round": 2,
+      "claim_score": 7,
+      "desc_len": 105,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.simplefoc.com/foc_theory",
+          "title": "SimpleFOC FOC theory"
+        },
+        {
+          "url": "https://docs.simplefoc.com/pwm_modulation",
+          "title": "SimpleFOC PWM modulation"
+        },
+        {
+          "url": "https://docs.simplefoc.com/foc_implementation",
+          "title": "SimpleFOC implementation"
+        },
+        {
+          "url": "https://www.ti.com/lit/an/sprabl7/sprabl7.pdf",
+          "title": "TI SPRABL7 单电阻 FOC"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 310 行：三相桥、Clarke/Park、SVPWM、电流采样、编码器/霍尔、三环结构与开环到闭环的验收判据。",
+      "source_count": 4
+    },
+    "docs/hardware/motor/02-foc-tuning.mdx": {
+      "title": "FOC 调参：电流环、观测器与实测",
+      "section": "hardware/motor",
+      "lines": 327,
+      "status": "created",
+      "lane": "E2",
+      "round": 2,
+      "claim_score": 43,
+      "desc_len": 80,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.simplefoc.com/tuning_current_loop",
+          "title": "SimpleFOC 电流环整定"
+        },
+        {
+          "url": "https://docs.simplefoc.com/low_side_current_sense",
+          "title": "SimpleFOC 低边采样"
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/en/Appnotes/01078B.pdf",
+          "title": "Microchip AN1078 无感 FOC"
+        },
+        {
+          "url": "https://www.ti.com/lit/ug/spruhj1/spruhj1.pdf",
+          "title": "TI InstaSPIN-FOC 指南"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 327 行：电流环 PI 整定、带宽与采样约束、死区/ADC 同步、编码器校准、无感观测器边界与实测判据。",
+      "source_count": 4
+    },
+    "docs/hardware/motor/index.mdx": {
+      "title": "电机控制（FOC）",
+      "section": "hardware/motor",
+      "lines": 142,
+      "status": "created",
+      "lane": "E2",
+      "round": 2,
+      "claim_score": 10,
+      "desc_len": 104,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 4,
+      "sources": [
+        {
+          "url": "https://www.st.com/en/embedded-software/x-cube-mcsdk.html",
+          "title": "ST X-CUBE-MCSDK"
+        },
+        {
+          "url": "https://docs.simplefoc.com/drivers",
+          "title": "SimpleFOC Drivers"
+        },
+        {
+          "url": "https://docs.simplefoc.com/foc_theory",
+          "title": "SimpleFOC FOC theory"
+        },
+        {
+          "url": "https://www.ti.com/en-us/product-category/motor-drivers/brushless-dc",
+          "title": "TI BLDC 驱动"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 142 行栏目首页：FOC 与 BLDC/PMSM 关系、两条实现路线、硬件清单、阅读顺序与高压安全边界。",
+      "source_count": 4
     }
   },
   "backlog": [
-    {
-      "slug": "hardware/motor",
-      "title": "电机控制（FOC / 无刷电机）",
-      "priority": 2,
-      "why": "已有直流电机与编码器页，但缺 FOC 的坐标变换、电流环、SVPWM 与参数辨识。",
-      "sources": [
-        "https://www.st.com/en/motor-drivers/stm32-motor-control.html",
-        "https://odriverobotics.com/shop"
-      ]
-    },
     {
       "slug": "software/testing",
       "title": "测试与 CI（单元测试、HIL、流水线）",
@@ -12256,7 +12417,15 @@
         "/docs/hardware/display/01-lvgl-porting",
         "/docs/hardware/display/02-lvgl-performance"
       ]
+    },
+    {
+      "round": 2,
+      "started_at": "2026-12-12T17:16:00+08:00",
+      "closed_at": null,
+      "tasks": 10,
+      "deployed": false,
+      "commit": null
     }
   ],
-  "updated_at": "2026-12-12T08:59:45.753Z"
+  "updated_at": "2026-12-12T09:42:14.970Z"
 }

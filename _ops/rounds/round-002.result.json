@@ -1,0 +1,224 @@
+{
+  "round": 2,
+  "tasks": [
+    {
+      "path": "docs/software/iot-protocols.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 391,
+      "title": "物联网通信协议",
+      "claims_checked": 14,
+      "fixes": [
+        "OTA 回滚默认值改为未启用",
+        "镜像校验改为尾部 SHA256",
+        "JSON 体积按代码块重算",
+        "QoS 2 报文数改为 4 个",
+        "新增 TLS/CoAP/LwM2M 小节"
+      ],
+      "summary": "核对 14 条协议断言，修正 OTA 回滚默认值、镜像校验方式、JSON 体积与 QoS 语义，补 TLS、CoAP、LwM2M 三节。",
+      "sources": [
+        {"url": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html", "title": "MQTT 3.1.1 OASIS 标准"},
+        {"url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html", "title": "MQTT 5.0 OASIS 标准"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html", "title": "ESP-IDF OTA"},
+        {"url": "https://www.rfc-editor.org/rfc/rfc7252", "title": "RFC 7252 CoAP"}
+      ]
+    },
+    {
+      "path": "docs/hardware/boards/esp/esp32-cam.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 721,
+      "title": "ESP32-CAM（AI-Thinker）",
+      "claims_checked": 12,
+      "fixes": [
+        "补 GPIO17 也是 PSRAM 时钟",
+        "删除无出处的 BMP/GRAYSCALE 帧率",
+        "温度范围改为按规格书",
+        "pin_sscb_* 改为 pin_sccb_*",
+        "camera_config_t 初始化为空"
+      ],
+      "summary": "逐脚核对摄像头与 SD 卡映射无误；删除无出处帧率/温度数字，修正废弃字段与结构体初始化，补 PSRAM 占用说明。",
+      "sources": [
+        {"url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ESP32/examples/Camera/CameraWebServer/camera_pins.h", "title": "camera_pins.h"},
+        {"url": "https://github.com/espressif/esp32-camera/blob/master/driver/include/esp_camera.h", "title": "esp_camera.h"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/sdmmc_host.html", "title": "ESP-IDF SDMMC Host"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/v4.2.4/esp32/api-guides/external-ram.html", "title": "ESP-IDF External RAM"}
+      ]
+    },
+    {
+      "path": "docs/software/c-basics/08-printf.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 328,
+      "title": "08 格式化输出 printf",
+      "claims_checked": 14,
+      "fixes": [
+        "修正 -Wformat=2 的实际含义",
+        "重算表格示例输出字节数",
+        "scanf %f 改为未定义行为",
+        "%p 标注实现定义",
+        "新增返回值/缓冲/%n/newlib 小节"
+      ],
+      "summary": "按 POSIX 与手册核对 14 条，修正警告选项、示例空格数、scanf 语义与 %p 说明，补返回值、缓冲、%n 与 newlib-nano。",
+      "sources": [
+        {"url": "https://pubs.opengroup.org/onlinepubs/9699919799/functions/printf.html", "title": "POSIX printf"},
+        {"url": "https://man7.org/linux/man-pages/man3/printf.3.html", "title": "printf(3)"},
+        {"url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html", "title": "GCC Warning Options"},
+        {"url": "https://sourceware.org/git/?p=newlib-cygwin.git;a=blob_plain;f=newlib/README;hb=HEAD", "title": "newlib README"}
+      ]
+    },
+    {
+      "path": "docs/hardware/linux/tools-find.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 237,
+      "title": "find 与 xargs",
+      "claims_checked": 14,
+      "fixes": [
+        "-exec + 改为按 ARG_MAX 攒批",
+        "删除无出处性能数字",
+        "-size 坑改为空文件误匹配",
+        "补表达式优先级与短路",
+        "补 GNU/POSIX 差异表"
+      ],
+      "summary": "按 GNU findutils 手册与 POSIX 核对 14 条，修正 -exec + 语义、-size 坑与 -delete 顺序，补表达式优先级和 GNU/POSIX 差异。",
+      "sources": [
+        {"url": "https://www.gnu.org/software/findutils/manual/find.html", "title": "GNU Findutils 手册"},
+        {"url": "https://man7.org/linux/man-pages/man1/find.1.html", "title": "find(1)"},
+        {"url": "https://man7.org/linux/man-pages/man1/xargs.1.html", "title": "xargs(1)"},
+        {"url": "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/find.html", "title": "POSIX find"}
+      ]
+    },
+    {
+      "path": "docs/ai-coding/pitfalls.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 322,
+      "title": "验证与快速排错",
+      "claims_checked": 0,
+      "fixes": [
+        "补 id 与 description",
+        "重排八段骨架",
+        "新增验证阶梯与二分决策 mermaid",
+        "新增 5 段可运行代码",
+        "常见坑扩到 13 行"
+      ],
+      "summary": "从 54 行扩到 322 非空行：五级验证阶梯、最小复现、git bisect、gdb、回滚判据与 agent 排错信息写法。",
+      "sources": [
+        {"url": "https://git-scm.com/docs/git-bisect", "title": "git-bisect 文档"},
+        {"url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html", "title": "GDB Backtraces"},
+        {"url": "https://docs.pytest.org/en/stable/reference/exit-codes.html", "title": "pytest exit codes"},
+        {"url": "https://docs.python.org/3/library/traceback.html", "title": "Python traceback"}
+      ]
+    },
+    {
+      "path": "docs/hardware/linux/boot-03.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 344,
+      "title": "03 验证",
+      "claims_checked": 0,
+      "fixes": [
+        "补启动验证七实验",
+        "两条时间基准与观测手段对照",
+        "dmesg/initcall 脚本",
+        "systemd-analyze 三段读法",
+        "常见坑 12 行"
+      ],
+      "summary": "从 66 行扩到 344 非空行：启动链验证实验 0～6，含 /proc/cmdline、dmesg、initcall_debug、systemd-analyze、emergency 对比。",
+      "sources": [
+        {"url": "https://docs.kernel.org/admin-guide/bootconfig.html", "title": "内核 bootconfig"},
+        {"url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html", "title": "systemd-analyze(1)"},
+        {"url": "https://man7.org/linux/man-pages/man7/bootparam.7.html", "title": "bootparam(7)"},
+        {"url": "https://elinux.org/Initcall_Debug", "title": "Initcall Debug"}
+      ]
+    },
+    {
+      "path": "docs/hardware/linux/sysprog-01.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 325,
+      "title": "01 本页学什么 · 系统编程入门",
+      "claims_checked": 0,
+      "fixes": [
+        "补系统调用分层 mermaid",
+        "调用约定与编号按内核表重做",
+        "新增 errno 与 fd 模型",
+        "3 段可编译 C 代码",
+        "9 个验证实验"
+      ],
+      "summary": "从 113 行扩到 325 非空行：syscall 与 libc 分层、调用约定、errno、man 章节、fd 模型与 9 个验证实验。",
+      "sources": [
+        {"url": "https://man7.org/linux/man-pages/man2/syscall.2.html", "title": "syscall(2)"},
+        {"url": "https://man7.org/linux/man-pages/man3/errno.3.html", "title": "errno(3)"},
+        {"url": "https://man7.org/linux/man-pages/man2/read.2.html", "title": "read(2)"},
+        {"url": "https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/syscalls/syscall_64.tbl", "title": "x86-64 系统调用表"}
+      ]
+    },
+    {
+      "path": "docs/hardware/motor/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 142,
+      "title": "电机控制（FOC）",
+      "claims_checked": 0,
+      "fixes": [
+        "新建栏目首页",
+        "有刷/六步/FOC 对比",
+        "ST MCSDK 与 SimpleFOC 选型",
+        "硬件清单与安全边界"
+      ],
+      "summary": "新建 142 行栏目首页：FOC 与 BLDC/PMSM 关系、两条实现路线、硬件清单、阅读顺序与高压安全边界。",
+      "sources": [
+        {"url": "https://www.st.com/en/embedded-software/x-cube-mcsdk.html", "title": "ST X-CUBE-MCSDK"},
+        {"url": "https://docs.simplefoc.com/drivers", "title": "SimpleFOC Drivers"},
+        {"url": "https://docs.simplefoc.com/foc_theory", "title": "SimpleFOC FOC theory"},
+        {"url": "https://www.ti.com/en-us/product-category/motor-drivers/brushless-dc", "title": "TI BLDC 驱动"}
+      ]
+    },
+    {
+      "path": "docs/hardware/motor/01-foc-basics.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 310,
+      "title": "FOC 基础：从三相电流到 dq 轴",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 310 行原理页",
+        "Clarke/Park 与 SVPWM 推导",
+        "单双三电阻采样对比",
+        "三环结构与启动步骤",
+        "3 段代码含数值验算"
+      ],
+      "summary": "新建 310 行：三相桥、Clarke/Park、SVPWM、电流采样、编码器/霍尔、三环结构与开环到闭环的验收判据。",
+      "sources": [
+        {"url": "https://docs.simplefoc.com/foc_theory", "title": "SimpleFOC FOC theory"},
+        {"url": "https://docs.simplefoc.com/pwm_modulation", "title": "SimpleFOC PWM modulation"},
+        {"url": "https://docs.simplefoc.com/foc_implementation", "title": "SimpleFOC implementation"},
+        {"url": "https://www.ti.com/lit/an/sprabl7/sprabl7.pdf", "title": "TI SPRABL7 单电阻 FOC"}
+      ]
+    },
+    {
+      "path": "docs/hardware/motor/02-foc-tuning.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 327,
+      "title": "FOC 调参：电流环、观测器与实测",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 327 行调参页",
+        "PI 零点对消与带宽约束",
+        "死区与 ADC 采样窗口",
+        "无感观测器适用边界",
+        "阶跃指标与排坑表"
+      ],
+      "summary": "新建 327 行：电流环 PI 整定、带宽与采样约束、死区/ADC 同步、编码器校准、无感观测器边界与实测判据。",
+      "sources": [
+        {"url": "https://docs.simplefoc.com/tuning_current_loop", "title": "SimpleFOC 电流环整定"},
+        {"url": "https://docs.simplefoc.com/low_side_current_sense", "title": "SimpleFOC 低边采样"},
+        {"url": "https://ww1.microchip.com/downloads/en/Appnotes/01078B.pdf", "title": "Microchip AN1078 无感 FOC"},
+        {"url": "https://www.ti.com/lit/ug/spruhj1/spruhj1.pdf", "title": "TI InstaSPIN-FOC 指南"}
+      ]
+    }
+  ]
+}

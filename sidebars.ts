@@ -259,6 +259,17 @@ const sidebars: SidebarsConfig = {
         'hardware/display/02-lvgl-performance',
       ],
     },
+    {
+      type: 'category',
+      label: '电机控制（2 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/motor/index'},
+      items: [
+        'hardware/motor/index',
+        'hardware/motor/01-foc-basics',
+        'hardware/motor/02-foc-tuning',
+      ],
+    },
   ],
 
   // ============================================================

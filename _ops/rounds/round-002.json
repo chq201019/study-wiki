@@ -1,0 +1,137 @@
+{
+  "round": 2,
+  "started_at": "2026-12-12T17:16:00+08:00",
+  "goal": "第 2 轮：校验 4 页含 TODO 的高风险页；扩充 3 页存量入门页；新开「电机控制（FOC）」栏目 3 页",
+  "tasks": [
+    {
+      "id": "V-iot",
+      "lane": "V",
+      "path": "docs/software/iot-protocols.mdx",
+      "title": "物联网通信协议",
+      "strict": true,
+      "focus": "MQTT 3.1.1/5.0 的 QoS、keepalive、遗嘱、主题通配符与保留消息；CoAP 方法与观察；LwM2M 对象；TLS 端口与证书校验；正文第 288 行附近的占位内容",
+      "sources": [
+        "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html",
+        "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html",
+        "https://www.rfc-editor.org/rfc/rfc7252"
+      ]
+    },
+    {
+      "id": "V-cam",
+      "lane": "V",
+      "path": "docs/hardware/boards/esp/esp32-cam.mdx",
+      "title": "ESP32-CAM（AI-Thinker）",
+      "strict": true,
+      "focus": "OV2640 引脚与 ESP32 GPIO 映射、PSRAM 4MB、供电与烧录电路、GPIO0/16/32 复用、摄像头分辨率与帧率、天线与干扰；正文第 336 行附近的占位内容",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/camera.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+        "https://github.com/espressif/esp32-camera"
+      ]
+    },
+    {
+      "id": "V-printf",
+      "lane": "V",
+      "path": "docs/software/c-basics/08-printf.mdx",
+      "title": "08 格式化输出 printf",
+      "strict": true,
+      "focus": "转换说明与长度修饰符、返回值、%n 的风险、未定义行为、缓冲区与 fflush、嵌入式 newlib-nano 的浮点支持、格式化字符串漏洞",
+      "sources": [
+        "https://en.cppreference.com/w/c/io/fprintf",
+        "https://pubs.opengroup.org/onlinepubs/9699919799/functions/printf.html",
+        "https://sourceware.org/newlib/libc.html"
+      ]
+    },
+    {
+      "id": "V-find",
+      "lane": "V",
+      "path": "docs/hardware/linux/tools-find.mdx",
+      "title": "find 与 xargs",
+      "strict": true,
+      "focus": "find 表达式优先级、-exec 与 xargs 的差别、-print0/-0、文件名空格与换行、-mtime 的 24 小时语义、-delete 顺序、GNU 与 POSIX 差异",
+      "sources": [
+        "https://www.gnu.org/software/findutils/manual/html_mono/find.html",
+        "https://man7.org/linux/man-pages/man1/xargs.1.html",
+        "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/find.html"
+      ]
+    },
+    {
+      "id": "E1-pitfalls",
+      "lane": "E1",
+      "path": "docs/ai-coding/pitfalls.mdx",
+      "title": "验证与快速排错",
+      "strict": true,
+      "focus": "从 54 行扩到 320 行左右：AI 生成代码的失败类型、验证阶梯（编译/类型/单测/冒烟）、最小复现、二分定位、日志与断点、回滚与重写判据、把排错信息喂回 agent 的正确写法",
+      "sources": [
+        "https://git-scm.com/docs/git-bisect",
+        "https://sourceware.org/gdb/current/onlinedocs/gdb.html/",
+        "https://docs.python.org/3/library/traceback.html"
+      ]
+    },
+    {
+      "id": "E1-boot",
+      "lane": "E1",
+      "path": "docs/hardware/linux/boot-03.mdx",
+      "title": "03 验证",
+      "strict": true,
+      "focus": "从 66 行扩到 280 行左右：启动链验证实验（dmesg 时间戳、initcall_debug、systemd-analyze blame/critical-chain、bootchart、/proc/cmdline、init=/bin/sh 与 emergency），每个实验给命令、预期输出与判据",
+      "sources": [
+        "https://docs.kernel.org/admin-guide/bootconfig.html",
+        "https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html",
+        "https://man7.org/linux/man-pages/man7/bootparam.7.html"
+      ]
+    },
+    {
+      "id": "E1-sysprog",
+      "lane": "E1",
+      "path": "docs/hardware/linux/sysprog-01.mdx",
+      "title": "01 本页学什么 · 系统编程入门",
+      "strict": true,
+      "focus": "从 100 行扩到 300 行左右：系统调用与 libc 的分层、用户态/内核态边界、errno 与返回值、man 手册章节、第一个 strace、文件描述符模型、本系列四页的学习地图",
+      "sources": [
+        "https://man7.org/linux/man-pages/man2/syscall.2.html",
+        "https://man7.org/linux/man-pages/man3/errno.3.html",
+        "https://man7.org/linux/man-pages/man2/read.2.html"
+      ]
+    },
+    {
+      "id": "E2-motor-index",
+      "lane": "E2",
+      "path": "docs/hardware/motor/index.mdx",
+      "title": "电机控制（FOC）",
+      "strict": false,
+      "focus": "栏目首页 100～150 行：为什么直流有刷不够、BLDC/PMSM 与 FOC 的关系、两条实现路线（ST MCSDK / SimpleFOC）、硬件清单、两页阅读顺序、安全边界",
+      "sources": [
+        "https://www.st.com/en/embedded-software/x-cube-mcsdk.html",
+        "https://docs.simplefoc.com/",
+        "https://www.ti.com/motor-drivers/overview"
+      ]
+    },
+    {
+      "id": "E2-foc-basics",
+      "lane": "E2",
+      "path": "docs/hardware/motor/01-foc-basics.mdx",
+      "title": "FOC 基础：从三相电流到 dq 轴",
+      "strict": true,
+      "focus": "三相逆变桥、Clarke/Park 变换、SVPWM、电流采样（单/双/三电阻）、编码器与霍尔、开环到闭环、控制环结构；公式给适用条件，参数不编",
+      "sources": [
+        "https://www.st.com/resource/en/user_manual/um2392-stm32-motor-control-sdk-v5x-user-manual-stmicroelectronics.pdf",
+        "https://docs.simplefoc.com/foc_theory",
+        "https://www.ti.com/lit/an/sprabl7/sprabl7.pdf"
+      ]
+    },
+    {
+      "id": "E2-foc-tuning",
+      "lane": "E2",
+      "path": "docs/hardware/motor/02-foc-tuning.mdx",
+      "title": "FOC 调参：电流环、观测器与实测",
+      "strict": true,
+      "focus": "电流环 PI 整定步骤、带宽与采样/开关频率的关系、死区与 ADC 同步、编码器校准、无感观测器（反电势/滑模）的适用边界、启动与堵转保护、用示波器/串口看波形",
+      "sources": [
+        "https://www.st.com/resource/en/user_manual/um2392-stm32-motor-control-sdk-v5x-user-manual-stmicroelectronics.pdf",
+        "https://docs.simplefoc.com/pid_tuning",
+        "https://www.ti.com/lit/an/spract6/spract6.pdf"
+      ]
+    }
+  ]
+}

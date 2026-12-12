@@ -31,11 +31,11 @@ find . -perm -u+x                      # 有执行权限
 :::info[时间参数的 `+` / `-` 含义]
 | 写法 | 含义 |
 | --- | --- |
-| `-mtime -7` | **7 天内**（小于 7 天） |
-| `-mtime +7` | **7 天前**（大于 7 天） |
-| `-mtime 7` | 恰好第 7 天那一天 |
+| `-mtime -7` | **7 天内**（小于 7×24 小时） |
+| `-mtime +7` | **7 天前**（大于 7×24 小时） |
+| `-mtime 7` | 落在「168～192 小时前」这一档，不是日历上的第 7 天 |
 
-**`-mtime` 按 24 小时取整**，所以"今天"的范围并不精确。要精确到分钟用 `-mmin`。
+**`-mtime` 的算法是"（当前时间 − mtime）÷ 86400，余数丢掉"**，所以 `0` 表示 24 小时内、`1` 表示 24～48 小时前、`7` 表示 168～192 小时前。它按 24 小时整除，跟自然日无关，所以"今天"的范围并不精确：要按自然日算加 `-daystart`，要精确到分钟用 `-mmin`。
 :::
 
 :::warning[`-size` 的单位和取整]
@@ -66,6 +66,32 @@ find . ! -name '*.pyc'
 find . -type f \( -name '*.c' -o -name '*.h' \) ! -path './build/*'
 ```
 
+**优先级从高到低：`(` `)` → `!` → `-a`（默认）→ `-o`。** `-a` 比 `-o` 结合得紧，所以不带括号的"或"会把后面的动作一起吃掉：
+
+```bash
+# ❌ 只删了 *.h。它被解析成：-name '*.c' -o ( -name '*.h' -a -delete )
+find . -name '*.c' -o -name '*.h' -delete
+
+# ✅ 括号把"或"圈起来，-delete 才作用于两类
+find . \( -name '*.c' -o -name '*.h' \) -delete
+```
+
+求值方向是"从左到右 + 短路"：`find` 一旦能确定整个表达式的真假，右边就不再算。
+
+```mermaid
+flowchart TD
+    A["find 遍历到一个文件"] --> B["按优先级解析表达式"]
+    B --> C["括号最紧，其次非，再次与，最后或"]
+    C --> D{"左侧 test 为真"}
+    D -->|"否"| E["与运算短路，右边不求值"]
+    D -->|"是"| F["继续算右侧 test"]
+    F --> G{"整个表达式为真"}
+    G -->|"是"| H["执行动作 print、exec 或 delete"]
+    G -->|"否"| I["换下一个文件"]
+    E --> I
+    H --> I
+```
+
 :::danger[`\(` 和 `\)` 必须转义且有空格]
 ```bash
 find . \( -name '*.log' -o -name '*.tmp' \)     # ✅
@@ -84,15 +110,21 @@ find . -name '*.log' -exec wc -l {} \;           # 每个文件调一次
 find . -name '*.log' -exec wc -l {} +            # 尽量批量传参（快得多）
 ```
 
-:::danger[`\;` 与 `+` 的性能差异巨大]
+**默认的 `-print` 只在表达式里没有别的动作时才生效**：`-delete`、`-exec`、`-print0`、`-printf` 这些都会顶掉它，所以 `find . -name '*.tmp' -delete` 不会顺手打印。
+
+:::danger[`\;` 与 `+` 差的是一次次 fork/exec]
 ```bash
-find . -name '*.c' -exec grep TODO {} \;      # 每个文件启动一次 grep（几千个文件 = 几秒）
-find . -name '*.c' -exec grep TODO {} +       # 一次传一批（毫秒级）
+find . -name '*.c' -exec grep TODO {} \;      # 每个文件启动一次 grep
+find . -name '*.c' -exec grep TODO {} +       # 把文件名尽量拼进同一条命令行
 ```
 
-**`\;` 是"每个文件执行一次命令"，`+` 是"把所有文件作为参数传一次"。**
+**`\;` 是"每个文件执行一次命令"，`+` 是"把文件名尽量多地拼到命令行末尾一次传过去"。**
 
-**能写 `+` 就不要写 `\;`。**
+**`+` 也可能执行多次**：它像 `xargs` 一样攒到 `ARG_MAX` 附近就发一批，只是调用次数远少于文件数。所以别把它理解成"保证只执行一次"。
+
+**`+` 形式只允许一个 `{}`，且必须紧挨结尾的 `+`**；`\;` 形式的 `{}` 位置随意，出现几次都行。
+
+**能写 `+` 就不要写 `\;`**：省下的是每个文件一次 fork + exec，文件越多差得越明显。
 :::
 
 :::warning[`{}` 的位置不限于末尾]
@@ -100,6 +132,8 @@ find . -name '*.c' -exec grep TODO {} +       # 一次传一批（毫秒级）
 find . -name '*.c' -exec cp {} /backup/ \;
 find . -name '*.c' -exec sh -c 'echo "== $1"; cat "$1"' _ {} \;
 ```
+
+**这个自由只对 `\;` 成立**；`+` 形式正相反，`{}` 只能有一个、必须放在末尾紧挨 `+`。
 
 **用 `sh -c` 时注意 `$0` 是占位符**（上面那个 `_`），真正的参数从 `$1` 开始。
 :::
@@ -160,6 +194,12 @@ find . -name '*.tmp' -delete
 
 **`-delete` 不经过回收站，删错就没了。**
 
+**`-delete` 会自动打开 `-depth`**：先处理目录里的内容，再处理目录本身。所以预览时要显式加上 `-depth`，看到的顺序才跟真删一致：
+
+```bash
+find . -depth -name '*.tmp' -print   # 预览顺序与 -delete 相同
+```
+
 **更安全的做法：`-print` 和 `-delete` 写到一起，靠眼睛确认**：
 
 ```bash
@@ -190,11 +230,11 @@ find /var -type f -mtime -7 -size +50M -exec ls -lh {} + 2>/dev/null
 # 清理 30 天前的备份
 find /backup -name '*.tar.gz' -mtime +30 -print -delete
 
-# 找重复的空目录并删除
+# 删除空目录（-depth 由 -delete 自动打开，从最深层往上删）
 find . -type d -empty -delete
 
-# 找出没有对应 .c 的 .h（孤儿头文件）
-for h in $(find . -name '*.h'); do
+# 找出没有对应 .c 的 .h（孤儿头文件）；用 NUL 分隔，路径有空格也不拆
+find . -name '*.h' -print0 | while IFS= read -r -d '' h; do
   [ -f "${h%.h}.c" ] || echo "no impl: $h"
 done
 
@@ -215,6 +255,22 @@ find . -type f -printf '%s %p\n' | sort -rn | head -10      # 最大的 10 个�
 **`%s` 大小、`%p` 路径、`%f` 文件名、`%TY-%Tm-%Td` 修改日期**。
 :::
 
+## GNU 与 POSIX 的差别
+
+Linux 上跑的是 GNU findutils，下面这些都可用；换到 BSD / macOS，或者写 `#!/bin/sh` 的可移植脚本，就不能假设它们存在。
+
+| 写法 | GNU find | POSIX find（IEEE Std 1003.1-2017） |
+| --- | --- | --- |
+| `-print0`、`-printf`、`-delete`、`-empty` | 有 | 都没有 |
+| `-iname`、`-mmin`、`-newerXY` | 有 | 没有（大小写、分钟、`-newerXY` 都不在标准里） |
+| `-size +100M` 的 `M` / `k` 后缀 | 有（MiB / KiB） | 只定义 `c`，默认单位是 512 字节块 |
+| `-exec ... {} +` | 有 | 有（Issue 6 起） |
+| `-perm -u+x` | 有 | 有（`-mode` 表示"至少包含这些位"） |
+
+有一条容易记错：`-print0` 现在算标准了——POSIX Issue 8（IEEE Std 1003.1-2024）把它收了进去；但在 2017 版及更早的标准里它仍是 GNU 扩展。
+
+写可移植脚本时，`-exec ... {} +` 比 `find | xargs` 更稳：它不依赖 `-print0` / `-0` 这对组合。
+
 ## 常见坑
 
 | 现象 | 原因 | 解决 |
@@ -223,7 +279,7 @@ find . -type f -printf '%s %p\n' | sort -rn | head -10      # 最大的 10 个�
 | 括号条件语法错 | 没转义 | `\( ... \)` |
 | `-exec` 很慢 | 用了 `\;` | 改 `+` |
 | `-mtime -7` 结果不对 | 它按 24h 取整 | 要精确用 `-mmin` |
-| `-size +100M` 匹配到小文件 | 按块取整 | 加 `c` 用字节 |
+| `-size -1M` 只匹配空文件 | 大小向上取整到 1 MiB 一档 | 要字节精确写 `-size -1048576c` |
 | `-delete` 删错了 | 没先 `-print` | 先预览 |
 | macOS 上 `-printf` 报错 | GNU 扩展 | 用 `-exec stat` |
 | 符号链接被跟进去 | 默认不跟，`-L` 才跟 | 注意 `-L` |
@@ -249,7 +305,7 @@ find . -name 'nonexistent*' -print0 | xargs -0 -r rm
 - [ ] **知道 `-mtime -7` 是 7 天内，`+7` 是 7 天前**
 - [ ] 知道 `-mtime` 按 24h 取整，精确用 `-mmin`
 - [ ] **会用 `\( ... \)` 组合条件（必须转义且留空格）**
-- [ ] **知道 `-exec ... +` 比 `\;` 快一个数量级**
+- [ ] **知道 `-exec ... +` 一批传多个文件名，比 `\;` 少启动大量进程**
 - [ ] **知道文件名有空格/换行必须用 `-print0` + `xargs -0`**
 - [ ] 会用 `xargs -P` 并行、`-I{}` 指定替换位置
 - [ ] **知道删除前要先 `-print` 验证**
@@ -260,3 +316,10 @@ find . -name 'nonexistent*' -print0 | xargs -0 -r rm
 ## 下一步
 
 [进程与信号工具](./tools-process) 或 [文本处理三剑客](./tools-text)。
+
+## 参考资料
+
+- [GNU Findutils 4.11.0 手册 · Finding Files](https://www.gnu.org/software/findutils/manual/find.html)：支撑 2.5.1 Age Ranges 的 `-mtime` 定义（n×24 小时、向下取整、`-daystart`）与 2.6 Size 的单位表（默认 512 字节块、向上取整、`M` = 1048576 字节）。
+- [find(1) — Linux man-pages](https://man7.org/linux/man-pages/man1/find.1.html)：支撑 OPERATORS 段的 `-a` 高于 `-o`；`-exec ... {} +` 段"只有一个 `{}` 且必须紧挨 `+`"；`-delete` 段"隐含 `-depth`"；EXPRESSION 段列出抑制默认 `-print` 的动作清单。
+- [xargs(1) — Linux man-pages](https://man7.org/linux/man-pages/man1/xargs.1.html)：支撑默认命令为 `echo`、`-0` 与 `-print0` 配对、`-r` 的"空输入不执行"、`-P` 默认 1、`-I` 隐含 `-L 1`。
+- [POSIX.1-2017 · find](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/find.html)：支撑 `-mtime n` 的 86400 秒整除定义、`-size n[c]` 的 512 字节块、运算符优先级表（`!` → `-a` → `-o`）、`-exec ... {} +` 按集合聚合且受 `ARG_MAX` 限制。

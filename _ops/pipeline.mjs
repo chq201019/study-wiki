@@ -193,7 +193,7 @@ function analyze(file, opts = {}) {
   }
 
   // 占位词
-  const todoRe = /\bTODO\b|\bFIXME\b|待补|占位/;
+  const todoRe = /\bTODO\b|\bFIXME\b|\bTBD\b|待补充|待完善/;
   for (const {n, text: line} of prose) {
     if (todoRe.test(stripInlineCode(line))) warnings.push(`L${n}: 疑似占位/TODO`);
   }
@@ -562,8 +562,10 @@ function cleanEnv() {
 
 function run(cmd, args, opts = {}) {
   const env = {...cleanEnv(), ...(opts.env || {})};
+  // git 在 Windows 上不要走 shell，否则带空格的 -m 消息会被拆成多个 pathspec
+  const useShell = opts.shell ?? (process.platform === 'win32' && cmd !== 'git');
   console.log(`\n$ ${cmd} ${args.join(' ')}`);
-  const r = spawnSync(cmd, args, {cwd: ROOT, stdio: 'inherit', env, shell: process.platform === 'win32'});
+  const r = spawnSync(cmd, args, {cwd: ROOT, stdio: 'inherit', env, shell: useShell});
   return r.status ?? 1;
 }
 

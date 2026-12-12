@@ -2,7 +2,7 @@
 id: 08-printf
 title: 08 格式化输出 printf
 sidebar_position: 8
-description: 所有格式符、宽度精度对齐、长度修饰符，以及格式符写错导致的诡异后果。
+description: 转换说明与长度修饰符、宽度精度对齐、返回值和缓冲，以及 %n、格式化字符串漏洞和 newlib-nano 的浮点坑。
 ---
 
 # 08 格式化输出 printf
@@ -35,13 +35,15 @@ printf("我叫%s，今年%d岁\n", "小明", 18);
 | `%u` | `unsigned int` | `printf("%u", 42u)` | `42` |
 | `%c` | `char`（单个字符） | `printf("%c", 'A')` | `A` |
 | `%s` | 字符串（`char *`） | `printf("%s", "hi")` | `hi` |
-| `%f` | `double` / `float` | `printf("%f", 3.14)` | `3.140000` |
+| `%f` | `double`（`float` 自动提升） | `printf("%f", 3.14)` | `3.140000` |
 | `%e` | 科学计数法 | `printf("%e", 1234.5)` | `1.234500e+03` |
 | `%x` | 十六进制（小写） | `printf("%x", 255)` | `ff` |
 | `%X` | 十六进制（大写） | `printf("%X", 255)` | `FF` |
 | `%o` | 八进制 | `printf("%o", 255)` | `377` |
 | `%p` | 指针地址 | `printf("%p", &x)` | `0x7ffd...` |
 | `%%` | 一个百分号 | `printf("%%")` | `%` |
+
+`%p` 的具体格式是**实现定义**的：glibc 打印成 `0x` 开头的十六进制，别的 libc 不保证前缀和位数。别对 `%p` 的输出做字符串解析。
 
 :::danger[格式符和实际类型不匹配的后果]
 ```c
@@ -51,16 +53,13 @@ printf("%s\n", n);      /* 把整数当字符串指针用 */
 
 **轻则输出乱码，重则程序崩溃**（把 42 当地址去访问）。
 
-**好消息**：开了 `-Wall`（默认含 `-Wformat`）编译器会警告：
+**好消息**：开了 `-Wall`（GCC 的 `-Wall` 含 `-Wformat`）编译器会警告，措辞随编译器不同。例如 clang 的输出：
 
 ```text
 warning: format specifies type 'char *' but the argument has type 'int'
-printf("%s\n", n);
-        ~~     ^
-        %d
 ```
 
-**编译器甚至直接告诉你该用 `%d`。** 所以务必开警告。
+**clang 还会直接给出 `%d` 的修正提示。** 所以务必开警告。
 :::
 
 ## 长度修饰符：`d` 前面加字母
@@ -69,14 +68,16 @@ printf("%s\n", n);
 
 | 修饰符 | 对应类型 | 例子 |
 | --- | --- | --- |
-| `%hhd` | `signed char` | -128～127 |
-| `%hd` | `short` | -32768～32767 |
+| `%hhd` | `signed char` | -128～127（8 位 char） |
+| `%hd` | `short` | -32768～32767（16 位 short） |
 | `%d` | `int` | 默认 |
 | `%ld` | `long` | 平台相关 |
 | `%lld` | `long long` | 大整数 |
 | `%zu` | `size_t` | `sizeof` 的返回值 |
 
-本机实测：
+表里的范围按常见 8 位 `char`、16 位 `short` 的平台写；C 标准只规定最小位宽，换平台先查 `limits.h`。
+
+在 x86-64 上编译运行（clang 23，`char` 8 位、`short` 16 位、`int` 4 位）：
 
 ```c
 printf("%hhd\n", (signed char)200);     /* -56 */
@@ -86,14 +87,16 @@ printf("%lld\n", 1234567890123LL);      /* 1234567890123 */
 printf("%zu\n", sizeof(int));           /* 4 */
 ```
 
+`sizeof(int)` 等于 4 只是这台机器的结果，别当成标准。
+
 :::warning[为什么 `200` 打印成 `-56`]
-`signed char` 范围是 -128～127。`200` 超出了，按补码回绕：
+`signed char` 范围是 -128～127。`200` 超出范围，赋给 `signed char` 时结果由实现决定；gcc/clang 在常见平台上先按 8 位截断：
 
 `200 - 256 = -56`
 
-这不是 `printf` 的错，是**赋值时就溢出了**。同理 `(short)70000` 变成 `4464`。
+这不是 `printf` 的错，是**传参之前就越界了**。同理 `(short)70000` 截断成 `4464`。
 
-**这正好演示了上一课讲的整数回绕。**
+**这和上一课讲的补码表示是同一件事**：先截断，再按补码解释。
 :::
 
 :::danger[`%zu` 别写成 `%d`]
@@ -102,7 +105,7 @@ printf("%d\n", sizeof(int));    /* ❌ 未定义行为 */
 printf("%zu\n", sizeof(int));   /* ✅ */
 ```
 
-`sizeof` 返回 `size_t`（可能是 8 字节），用 `%d`（4 字节）会读错位置。
+`sizeof` 返回 `size_t`（可能是 8 字节）。`%d` 按 `int` 的宽度取参数，和 `size_t` 的实际宽度对不上。
 
 **在 64 位系统上这通常能"正常"打印小数字，但本质是未定义行为**——换成打印很大的值时就会错。
 :::
@@ -138,12 +141,12 @@ double pi = 3.14159265;
 
 printf("%f\n", pi);        /* 3.141593   默认 6 位 */
 printf("%.2f\n", pi);      /* 3.14       2 位小数 */
-printf("%.0f\n", pi);      /* 3          0 位（会四舍五入） */
+printf("%.0f\n", pi);      /* 3          0 位小数 */
 printf("%8.3f\n", pi);     /*    3.142   宽 8，3 位小数 */
 printf("%-8.3f\n", pi);    /* 3.142       左对齐 */
 ```
 
-本机实测：
+输出（末位小数的舍入方式由实现决定，这里是就近舍入）：
 
 ```text
 [   3.142]
@@ -185,6 +188,68 @@ printf("[%#o]\n", 255);     /* [0377] 加 0 前缀 */
 | `0` | 用 0 填充空白 |
 | `-` | 左对齐 |
 
+## 返回值：打印了几个字节
+
+`printf` 成功时返回**写出的字节数**，失败返回负数并置 `errno`（POSIX）。
+
+```c
+int n = printf("hello\n");
+if (n < 0) {
+    perror("printf");       /* 磁盘满、管道断开等 */
+}
+```
+
+- 返回的是字节数，不是参数个数；`"你好\n"` 在 UTF-8 下是 7 字节。
+- 输出先进入缓冲区，错误可能拖到 `fflush`/`fclose` 才出现。关键日志要查 `fflush(stdout)` 的返回值（成功 0，失败 `EOF`）。
+- `snprintf` 返回"缓冲区足够大时本该写多少字节"，可以先用它算长度再 `malloc`。
+
+## 缓冲区与 fflush
+
+`printf` 不直接写设备，而是先填 `FILE` 的缓冲区：
+
+```mermaid
+flowchart LR
+    A["printf 格式化到缓冲区"] --> B{"stdout 的缓冲模式"}
+    B -->|"行缓冲"| C["遇到换行或缓冲满时写出"]
+    B -->|"全缓冲"| D["缓冲满或 fflush 时写出"]
+    C --> E["write 或 _write"]
+    D --> E
+    E --> F["终端 文件 UART"]
+```
+
+glibc 的默认策略（`setbuf(3)`）：普通文件全缓冲；`stdout` 连终端时行缓冲；`stderr` 总是无缓冲。由此有两个经典现象：
+
+- 调试时 `printf("x=%d", x);` 不带 `\n`，又卡在死循环里，屏幕上一片空白——不是没执行，是没刷出来。
+- 程序正常 `exit` 或从 `main` 返回会刷新标准流；按复位键、看门狗重启不会。
+
+嵌入式上别猜默认值：`isatty()` 由你的移植层实现（newlib 文档给的最小实现直接 `return 1`），缓冲策略跟着变。调试串口建议显式设置：
+
+```c
+setvbuf(stdout, NULL, _IONBF, 0);   /* 必须在任何输出之前调用 */
+```
+
+`fflush(NULL)` 刷新所有输出流，`fflush(stdout)` 只刷标准输出。
+
+## `%n`：不输出，往回写
+
+`%n` 把"到目前为止写出的字节数"写进对应的 `int *`，本身不产生输出：
+
+```c
+int n = -1;
+printf("abc%n", &n);    /* 输出 abc；glibc 上 n 变成 3 */
+```
+
+单独用没危害，危险的是**格式串可控**：攻击者用 `%x` 读栈、用宽度控制写入值、用 `%n` 往目标地址写，一次 `printf(user_input)` 就能变成任意地址写。所以：
+
+```c
+printf(buf);            /* ❌ buf 里有 %n 就可能改写内存 */
+printf("%s", buf);      /* ✅ 用户内容永远当数据 */
+```
+
+- `%n` 带标志、宽度或精度是未定义行为（C 标准和 man7 都明确写了）。
+- 支持程度也不齐：man7 注明 Android 的 bionic 就不支持它。
+- `-Wformat-security`（含在 `-Wformat=2` 里）只对"格式串不是字面量且没有参数"的 `printf(foo)` 报警；格式串来自变量时，编译器救不了你。
+
 ## 实战：打印表格
 
 ```c
@@ -212,26 +277,26 @@ int main(void) {
 }
 ```
 
-输出：
+预期输出（按字节数补空格；终端把汉字显示成 2 列，看上去仍然对不齐）：
 
 ```text
-姓名            分数        比率
+姓名      分数    比率
 --------------------------------
-小明              95      95.0%
-张三丰           100     100.0%
-李四              78      78.0%
+小明          95     95.0%
+张三丰      100    100.0%
+李四          78     78.0%
 ```
 
 :::warning[中文字符宽度问题]
 中文字符在终端里通常占 **2 个字符宽度**，但 `printf` 按**字节数**算宽度。
 
-"小明"是 6 字节（UTF-8 每个汉字 3 字节），所以 `%-10s` 实际只补了 4 个空格，看起来不对齐。
+"小明"是 6 字节（UTF-8 里常用汉字 3 字节），所以 `%-10s` 实际只补了 4 个空格，看起来不对齐。
 
 **对策**：
 
 - 窄字符内容（纯英文数字）用 `printf` 宽度对齐
 - 含中文的表格，要么手动加空格，要么接受轻微不对齐
-- 追求完美对齐需要专门的库（如 `wcwidth`）
+- 追求完美对齐要用能算列宽的函数（POSIX 的 `wcwidth()`），不能数字节
 :::
 
 ## `scanf`：输入（配套使用）
@@ -269,11 +334,13 @@ scanf("%d", age);       /* ❌ 崩溃或写入随机内存 */
 :::warning[`double` 在 scanf 里必须用 `%lf`]
 ```c
 double d;
-scanf("%f", &d);       /* ❌ 只写了一半，会出错 */
+scanf("%f", &d);       /* ❌ 未定义行为：%f 要的是 float * */
 scanf("%lf", &d);      /* ✅ */
 ```
 
 而 `printf` 里 `%f` 就够了（`float` 会自动提升为 `double`）。
+
+把 `double *` 传给 `%f` 是未定义行为，别指望它"只错一点"。
 
 **记忆**：`scanf` 严格区分 `float`(%f) 和 `double`(%lf)；`printf` 不用区分。
 :::
@@ -315,8 +382,22 @@ if (fgets(line, sizeof(line), stdin)) {
 }
 ```
 
-第 25 课会详细讲。
+[第 25 课](./25-files) 会详细讲。
 :::
+
+## 嵌入式：newlib-nano 的 printf
+
+裸机上的 `printf` 多半来自 newlib。启用 nano 版（ARM GNU 工具链对应 `-specs=nano.specs`）后，newlib README 里有几条必须知道：
+
+- 非宽字符格式化 I/O **只保证 C89**。`--enable-newlib-io-c99-formats`、`--enable-newlib-io-long-long` 这些选项在 nano 下被忽略，所以 `%lld`、`%zu`、`%jd` 不要指望能用。
+- 浮点支持拆成弱符号 `_printf_float`，**默认不链接**。要用 `%f` 就在链接时加 `-u _printf_float` 强制解析；没链接却写了 `%f`，README 的原话是 "may result in undefined behavior"，别依赖某个固定现象。
+- nano 下 `iprintf`/`siprintf` 这些"整数版"只是普通版本的别名，换函数名省不了空间。
+
+```bash
+arm-none-eabi-gcc main.c -specs=nano.specs -u _printf_float -o main.elf
+```
+
+浮点版会明显增加 flash 占用，具体数值看你自己工程的 map 文件，别照抄别人的数字。另外 `printf` 最终走 `write`（裸机上通常是你自己实现的 `_write`；newlib 文档说 libc 的输出都走 `write`，包括 stdout），裸机没输出时先确认这个桩函数把字符送到了 UART。
 
 ## 常见错误
 
@@ -324,31 +405,34 @@ if (fgets(line, sizeof(line), stdin)) {
 | --- | --- | --- | --- |
 | `%d` 打印 `double` | 乱码/0 | 类型不匹配 | 用 `%f` |
 | `%s` 打印 `int` | 崩溃 | 把整数当地址 | 用 `%d` |
-| `%zu` 写成 `%d` | 大值时错 | size_t 是 8 字节 | 用 `%zu` |
+| `%zu` 写成 `%d` | 大值时错 | `size_t` 和 `int` 宽度不一定相同 | 用 `%zu` |
 | `scanf` 忘 `&` | 崩溃 | 需要地址 | 加 `&` |
-| `scanf` 读 double 用 `%f` | 值错 | 该用 `%lf` | 改 `%lf` |
+| `scanf` 读 double 用 `%f` | 值错或崩溃 | 未定义行为，该用 `%lf` | 改 `%lf` |
 | `%s` 无长度限制 | 缓冲区溢出 | 不检查边界 | `%9s` 或 `fgets` |
-| `printf("%d")` 少参数 | 打印垃圾 | 占位符比参数多 | 检查参数个数 |
-| 忘 `\n` | 输出粘连 | printf 不自动换行 | 加 `\n` |
+| `printf("%d")` 少参数 | 打印垃圾或崩溃 | 占位符比参数多，未定义行为 | 检查参数个数 |
+| 忘 `\n` | 输出粘连/没输出 | 不换行，行缓冲不刷出 | 加 `\n` 或 `fflush` |
+| 调试输出看不到 | 像卡死 | 缓冲区没刷 | `fflush(stdout)` 或 `_IONBF` |
+| 嵌入式打印 `%f` | 结果不可预期 | newlib-nano 默认没链接 `_printf_float` | 链接加 `-u _printf_float` |
+| 用户输入当格式串 | 可能被任意写内存 | `%n` 等转换符生效 | `printf("%s", buf)` |
 
 :::tip[编译器能帮你抓大部分错误]
 ```bash
 gcc -Wall -Wextra -Wformat=2 -c test.c
 ```
 
-`-Wformat=2` 会检查得更严格（包括 `%s` 长度等）。
+`-Wformat=2` 等价于 `-Wformat -Wformat-nonliteral -Wformat-security -Wformat-y2k`：额外检查"格式串不是字面量"和 `printf(foo)` 这类危险写法。它**不**检查目标缓冲区够不够大——那是 `-Wformat-overflow` / `-Wformat-truncation` 的活（GCC 的 `-Wall` 已包含，优化开启时更有效）。
 
-**养成开警告编译的习惯，能避免 80% 的格式符错误。**
+**养成开警告编译的习惯，能提前发现大部分格式符错误。**
 :::
 
 ## 本课自检
 
 - [ ] 记住 `%d %u %c %s %f %x %p %%` 分别对应什么
-- [ ] 知道长度修饰符 `%hd %ld %lld %zu`
-- [ ] 知道 `%zu` 用于 `sizeof`
+- [ ] 知道长度修饰符 `%hd %ld %lld %zu`，`%zu` 用于 `sizeof`
 - [ ] 会用宽度和精度控制对齐（`%5d`、`%.2f`、`%-10s`）
 - [ ] 知道 `%+d`、`%#x` 等标志
 - [ ] **知道格式符不匹配会崩溃或乱码**
+- [ ] 知道 `printf` 返回字节数、`%n` 的风险和 `fflush` 的作用
 - [ ] **知道 `scanf` 必须加 `&`**（字符串除外）
 - [ ] 知道 `scanf` 读 `double` 要用 `%lf`
 - [ ] 知道 `scanf("%s")` 有溢出风险，要限制长度
@@ -357,3 +441,11 @@ gcc -Wall -Wextra -Wformat=2 -c test.c
 ## 下一步
 
 [09 运算符与类型转换](./09-operators) —— 算数不只是加减乘除，还有个"隐式转换"的坑。
+
+## 参考资料
+
+- [POSIX.1-2017: printf, fprintf](https://pubs.opengroup.org/onlinepubs/9699919799/functions/printf.html)：转换说明与长度修饰符、`%n` 语义、`%p` 为实现定义、失败返回负值、参数类型不匹配为未定义行为；类型对照表与返回值部分据此。
+- [Linux man-pages: printf(3)](https://man7.org/linux/man-pages/man3/printf.3.html)：`%n` 带标志/宽度/精度为未定义行为、`printf(foo)` 与 `%n` 的安全问题、`%p` 按 `%#x` 输出。
+- [Linux man-pages: setbuf(3)](https://man7.org/linux/man-pages/man3/setbuf.3.html)、[fflush(3)](https://man7.org/linux/man-pages/man3/fflush.3.html)：行缓冲/全缓冲/无缓冲的默认策略与 `fflush(NULL)` 语义。
+- [GCC: Warning Options](https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html)：`-Wall` 含 `-Wformat`，`-Wformat=2` 的等价展开。
+- [newlib README](https://sourceware.org/git/?p=newlib-cygwin.git;a=blob_plain;f=newlib/README;hb=HEAD)、[newlib libc 手册 2.1 节](https://sourceware.org/newlib/libc.html#Stubs)：nano 格式化 I/O 仅 C89、`_printf_float` 弱符号与 `-u`、`iprintf` 别名、`write` 承担 stdout 输出、`isatty` 最小实现。

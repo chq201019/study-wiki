@@ -1,4 +1,5 @@
 ---
+id: iot-protocols
 title: 物联网通信协议
 description: HTTP/MQTT/WebSocket 选型对比、QoS 0/1/2 的真实代价、JSON 体积优化、断线重连与心跳、OTA 升级与回滚、以及五个真实踩过的坑
 sidebar_position: 99
@@ -14,12 +15,12 @@ sidebar_position: 99
 | --- | --- | --- | --- |
 | 模型 | 请求-响应 | 发布-订阅（经 Broker） | 全双工长连接 |
 | 传输层 | TCP（或 TLS） | TCP（或 TLS） | TCP（或 TLS） |
-| 最小报文 | 约 200 字节（含头部） | **2 字节** | 2～14 字节（帧头） |
+| 最小报文 | 数百字节（含请求头） | **2 字节** | 2～14 字节（帧头） |
 | 服务端主动推送 | 不能（要轮询） | 能 | 能 |
 | 连接开销 | 每次都要握手 | 一次连接长期复用 | 一次连接长期复用 |
 | 需要 Broker | 不需要 | **需要** | 不需要（但要自己管连接） |
 | 适合 | 上报数据、调 API、OTA 下载 | 设备-云双向、多设备联动 | 浏览器实时交互、低延迟遥控 |
-| ESP32 内存占用 | 低（短连接用完就放） | 中（约 30 KB 常驻） | 中（约 25 KB 常驻） |
+| ESP32 内存占用 | 低（短连接用完就放） | 中（收发缓冲 + outbox，随配置变化） | 中（收发缓冲 + 任务栈，随配置变化） |
 
 三条经验法则：
 
@@ -47,13 +48,40 @@ MQTT 的优势是**长连接 + 发布订阅**，不是速度快。
 跨公网 + 弱网 + 计费流量     → MQTT over TLS（8883）
 ```
 
+### 加密连接：端口与证书校验
+
+| 传输 | 默认端口 | 说明 |
+| --- | --- | --- |
+| MQTT over TCP | 1883 | 明文，只适合内网调试 |
+| MQTT over TLS | 8883 | IANA 注册名 secure-mqtt；esp-mqtt 的 `mqtts://` 即走 TLS |
+| CoAP over UDP | 5683 | RFC 7252 注册 |
+| CoAP over DTLS | 5684 | 同上，URI 前缀 `coaps://` |
+
+加密不等于认证。esp-mqtt 里不填 `broker.verification` 就**不校验 Broker 证书**，任何人都能做中间人；至少把 Broker 的 CA 证书填进 `broker.verification.certificate`（PEM 或 DER，用 DER 还要给 `certificate_len`）。头文件对 `skip_cert_common_name_check` 的注释写得很直白：跳过 CN 校验会削弱 TLS，使客户端**易受 MITM 攻击**。
+
+### 另外两条路线：CoAP 与 LwM2M
+
+MCU 只有几十 KB RAM、走 NB-IoT 或 LoRa、连 TCP 握手都嫌重时，看这两条：
+
+| 项 | CoAP | LwM2M |
+| --- | --- | --- |
+| 传输 | UDP（可选 DTLS），5683 / 5684 | 跑在 CoAP 之上，用 DTLS 或 OSCORE 保护 |
+| 方法 | GET / POST / PUT / DELETE，语义同 HTTP | 在 CoAP 上定义 Read / Write / Execute / Observe 等设备管理操作 |
+| 推送 | Observe 扩展（RFC 7641）：GET 带 `Observe: 0` 注册，之后服务器推 2.05 通知 | 用 Observe 上报资源变化 |
+| 数据模型 | 资源 + URI | 对象 / 对象实例 / 资源三层 |
+| 适合 | 电池供电、报文要小、能容忍丢包 | 表计、运营商类设备的远程管理（注册、参数下发、固件升级） |
+
+LwM2M 的「对象」是资源的编号容器，OMA 定义的核心对象是 0 Security、1 Server、3 Device、4 Connectivity Monitoring、5 Firmware Update（编号以 OMNA 注册表为准），资源路径写成 `/对象/实例/资源`，例如 `/3/0/0` 是 Device 对象的 Manufacturer。
+
+CoAP 的「观察」不是 MQTT 那种长连接：注册后每条通知带递增的 Observe 序号和 Max-Age，Max-Age 过期还没收到新通知，客户端就不能再把旧值当当前值用。
+
 ## 二、MQTT 的 QoS 0/1/2：真实代价
 
 | QoS | 语义 | 发送方行为 | 接收方可能收到 | 代价 |
 | --- | --- | --- | --- | --- |
 | **0** | 最多一次 | 发完就忘 | 0 或 1 次 | 最低，可能丢 |
 | **1** | 至少一次 | 等 PUBACK，超时重发 | **1 次或多次（重复）** | 中，可能重复 |
-| **2** | 恰好一次 | PUBREC / PUBREL / PUBCOMP 四步握手 | 恰好 1 次 | **最高，报文数翻 2.5 倍** |
+| **2** | 恰好一次 | PUBREC / PUBREL / PUBCOMP 四步握手 | 恰好 1 次 | **最高，1 次发布要 4 个控制报文** |
 
 ### QoS 0 的实际含义
 
@@ -63,7 +91,7 @@ MQTT 的优势是**长连接 + 发布订阅**，不是速度快。
 
 ### QoS 1 的实际含义：会重复
 
-发送方等 PUBACK，超时（通常 5～20 秒）就重发。如果 PUBACK 在网络里丢了，接收方会收到**两条一样的消息**。
+发送方等 PUBACK，超时就重发。重发间隔由实现决定：esp-mqtt 用 `session.message_retransmit_timeout` 控制（默认 1000 ms）；而 MQTT 3.1.1 规范只**强制**在 CleanSession=0 重连后重发未确认消息，在线重发是实现自由。如果 PUBACK 在网络里丢了，接收方会收到**两条一样的消息**。
 
 **这就是为什么设备端必须在 payload 里带消息 ID 或时间戳做幂等**：
 
@@ -82,12 +110,12 @@ MQTT 的优势是**长连接 + 发布订阅**，不是速度快。
        ← PUBCOMP
 ```
 
-报文数从 1 个变成 4 个，还要在两端存会话状态。**ESP32 上慎用**：每个 QoS 2 会话约占 2 KB 内存，同时开 10 个主题就吃掉 20 KB。
+报文数从 1 个变成 4 个，还要在两端存会话状态。**ESP32 上慎用**：每条在途的 QoS 1/2 消息都要在 outbox 里留一份，内存随「主题数 × 在途消息数」增长，量之前先看 `esp_mqtt_client_get_outbox_size()` 和 `esp_get_free_heap_size()`。
 
 :::danger[QoS 提高不能解决"设备离线"问题]
 QoS 只管「消息在链路上不丢」，不管「设备不在线」。
 
-设备离线时发 QoS 1 的消息，要么被丢弃（clean session = true），要么堆积在 Broker（clean session = false，但内存有上限，通常 1000 条或 1 MB）。
+设备离线时发 QoS 1 的消息，要么被丢弃（clean session = true），要么堆积在 Broker（clean session = false；堆积上限由 Broker 配置，Mosquitto 是 `max_queued_messages` / `max_queued_bytes`）。
 
 **要保证设备重连后收到指令 → 用 retained message（保留消息）或 clean session = false**，不是提高 QoS。
 :::
@@ -119,7 +147,7 @@ ESP32 上 JSON 的体积直接影响：内存峰值、WiFi 发送时长（越久
 }
 ```
 
-**168 字节**。
+**121 字节**（ASCII 内容，1 字符 1 字节，含换行）。
 
 优化后（短键名 + 去空格）：
 
@@ -127,7 +155,7 @@ ESP32 上 JSON 的体积直接影响：内存峰值、WiFi 发送时长（越久
 {"d":"e1","t":25.3,"h":61.2,"b":87,"ts":1723456789}
 ```
 
-**48 字节**，减少 71%。
+**51 字节**，减少约 58%。
 
 ### 三条具体规则
 
@@ -135,13 +163,13 @@ ESP32 上 JSON 的体积直接影响：内存峰值、WiFi 发送时长（越久
 
 | 长键名 | 短键名 | 每条省 |
 | --- | --- | --- |
-| temperature | t | 9 字节 |
-| humidity | h | 6 字节 |
-| batteryLevel | b | 10 字节 |
-| deviceId | d | 6 字节 |
-| timestamp | ts | 6 字节 |
+| temperature | t | 10 字节 |
+| humidity | h | 7 字节 |
+| batteryLevel | b | 11 字节 |
+| deviceId | d | 7 字节 |
+| timestamp | ts | 7 字节 |
 
-5 个字段就省 37 字节。一分钟发一次，一天省 53 KB/设备。
+5 个字段就省 42 字节。一分钟发一次，一天省约 59 KB/设备。
 
 **2. 去掉空格和换行**。序列化时不要 pretty print。
 
@@ -217,7 +245,7 @@ void mqtt_start(void) {
       .broker.address.uri = "mqtt://192.168.1.100:1883",
       .credentials.username = "device",
       .credentials.authentication.password = "secret",
-      .session.keepalive = 30,                  /* 心跳 30 秒 */
+      .session.keepalive = 30,                  /* keepalive 30 s；esp-mqtt 按一半间隔发 PINGREQ */
       .session.last_will = {
           .topic  = "status/e1",
           .msg    = "offline",
@@ -238,8 +266,8 @@ void mqtt_start(void) {
 
 | 参数 | 含义 | 典型值 | 设错的表现 |
 | --- | --- | --- | --- |
-| keepalive | 客户端多久发一次 PINGREQ | 30～60 s | 太小费电，太大被 Broker 判定掉线 |
-| Broker 的 keepalive 超时 | 通常 1.5 × keepalive | 45～90 s | — |
+| keepalive | 与 Broker 约定的最大静默时间（esp-mqtt 实际按一半间隔发 PINGREQ，默认值 120 s） | 30～60 s | 太小费电，太大被 Broker 判定掉线 |
+| Broker 的 keepalive 超时 | 规范要求 1.5 × keepalive（规范条目 MQTT-3.1.2-24） | 45～90 s | — |
 | reconnect_timeout_ms | 断线后多久重连一次 | 5 s | 太短会疯狂重连打爆 Broker |
 
 :::warning[keepalive 不能大于 NAT 超时]
@@ -296,12 +324,14 @@ app1,     app,  ota_1,   0x150000, 0x140000
 spiffs,   data, spiffs,  0x290000, 0x100000
 ```
 
+这张表就是 ESP-IDF `partitions_two_ota.csv` 的排法，几条硬约束：`otadata` 必须是 0x2000 字节（两个扇区，掉电时靠计数器判断哪份更新）；两个 app 槽等大、首尾相接（0x10000 + 0x140000 = 0x150000）；整表 0x390000 落在 4 MB flash 内。槽名可以自己起（这里叫 app0 / app1），但 SubType 必须写成 `ota_0` / `ota_1`——`esp_ota_get_next_update_partition()` 靠 SubType 找「另一个槽」，名字随意但 SubType 不能错。
+
 ### 升级流程（六步）
 
 ```text
 1. 检查新版本（HTTP GET /version 或 MQTT 下发版本号）
 2. 下载固件到 ota_1 分区（边下边写，不占内存）
-3. 校验（SHA256 或镜像头部的 MD5）
+3. 校验（镜像尾部追加的 SHA256 摘要，由 hash_appended 标志决定；esp_ota_end() 内部调 esp_image_verify() 完成校验）
 4. esp_ota_set_boot_partition(ota_1)   ← 只改 otadata，不重启
 5. 重启，从 ota_1 启动
 6. 新固件自检通过 → esp_ota_mark_app_valid_cancel_rollback()
@@ -350,7 +380,7 @@ esp_err_t do_ota(const char *url) {
 
 ### 回滚机制：靠"不确认"
 
-ESP-IDF 的 OTA 回滚**默认就是开着的**（CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y）。机制很简单：
+ESP-IDF 的 OTA 回滚**默认是关的**：`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` 的默认值是 n，得在 `idf.py menuconfig` 里手动打开。打开之后机制很简单：
 
 - 新固件第一次启动时处于 **PENDING_VERIFY** 状态
 - 固件调用了 esp_ota_mark_app_valid_cancel_rollback() 才变成 VALID
@@ -376,7 +406,7 @@ void app_main(void) {
 
 **这就是「写镜像」和「改启动分区」必须分成两步的原因**——断电最坏的结果是白下载一次，不会变砖。
 
-变砖只发生在一种情况：esp_ota_set_boot_partition() 已执行、otadata 已改，但镜像实际是坏的。所以 esp_ota_end() 的返回值**必须检查**，它会校验镜像合法性。
+变砖只发生在一种情况：otadata 指向的新镜像其实是坏的。所以两道校验都要查：`esp_ota_end()` 校验刚写完的镜像；`esp_ota_set_boot_partition()` 自己也会先做一次 `esp_image_verify()`，坏镜像会返回 `ESP_ERR_OTA_VALIDATE_FAILED`。两个返回值都不能忽略。
 :::
 
 ### 回滚的两个失效场景
@@ -464,7 +494,7 @@ MQTT 协议自带「剩余长度」字段，ESP-IDF 的 esp-mqtt 已经处理好
 ```text
 [ ] WiFi 连接带重试上限，失败后能进配网而不是卡死
 [ ] MQTT 有 last will，设备掉线 Broker 能发出 offline
-[ ] keepalive 设 30~60 秒（小于路由器 NAT 超时）
+[ ] keepalive 设 30～60 秒（小于路由器 NAT 超时）
 [ ] 所有 QoS 1 的消息 payload 带唯一 id 做幂等
 [ ] 主题命名有一套固定规则，且全小写
 [ ] JSON 用 PrintUnformatted，键名短
@@ -475,3 +505,22 @@ MQTT 协议自带「剩余长度」字段，ESP-IDF 的 esp-mqtt 已经处理好
 ```
 
 十条里前五条是现场事故的高发区，后五条是「不出事但会很难查」的隐形问题。
+
+## 下一步
+
+- 要在 ESP32 上把 MQTT 跑通、看本地 mosquitto 怎么配：[MQTT 上云](../hardware/esp-basics/16-mqtt)
+- 从零接一个公有云平台：[QS-10 MQTT 上云](../quickstart/mqtt)
+- 双分区、回滚、救砖的完整流程：[OTA 升级](../hardware/esp-basics/25-ota)
+- 裸 TCP 上自己做分帧：[TCP 粘包与协议设计](./systems/05-tcp-framing)
+
+## 参考资料
+
+- **[MQTT 3.1.1（OASIS Standard，2014-10-29）](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)**：QoS 0/1/2 的报文流程见 §4.3；Keep Alive 与 1.5 倍超时见 §3.1.2.10（规范条目 MQTT-3.1.2-24）；`+` 与 `#` 通配符见 §4.7.1；RETAIN 与保留消息见 PUBLISH 固定头的 §3.3.1.3。
+- **[MQTT 5.0（OASIS Standard，2019-03-07）](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)**：Keep Alive §3.1.2.10；遗嘱的 Will Flag / Will QoS / Will Retain 见 §3.1.2.5～§3.1.2.7；RETAIN §3.3.1.3；5.0 用 Clean Start + Session Expiry Interval（§3.1.2.11.2）取代了 3.1.1 的 Clean Session。
+- **[ESP-IDF v5.5 ESP-MQTT 文档](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/api-reference/protocols/mqtt.html)**：`session.keepalive` 默认 120 s 且客户端按一半间隔发包、`session.message_retransmit_timeout` 默认 1000 ms、`broker.verification` 与 `last_will` 的字段说明；`skip_cert_common_name_check` 的 MITM 警告与 `buffer.size` 默认 1024 见 [mqtt_client.h](https://github.com/espressif/esp-mqtt/blob/master/include/mqtt_client.h)。
+- **[ESP-IDF OTA 文档](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html)**：`ota_0` / `ota_1` 双槽 + OTA Data 分区、`otadata` 为 0x2000 字节（两个扇区）、`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` 默认未启用、`esp_ota_set_boot_partition()` 会先校验镜像。
+- **[ESP-IDF App Image Format](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/app_image_format.html)**：镜像尾部追加的是 SHA256（`hash_appended`，32 字节），不是 MD5。
+- **[RFC 7252（CoAP）](https://www.rfc-editor.org/rfc/rfc7252)**：§5.8 的四个方法、§4.2 / §4.3 的 CON 与 NON、§12.6 / §12.7 端口 5683 与 5684。
+- **[RFC 7641（CoAP Observe）](https://www.rfc-editor.org/rfc/rfc7641)**：Observe 选项号为 6，GET 带值 0 注册，通知带序号与 Max-Age。
+- **[OMA LwM2M Core 1.2.2](https://www.openmobilealliance.org/release/lightweightm2m/V1_2_2-20240613-A/HTML-Version/OMA-TS-LightweightM2M_Core-V1_2_2-20240613-A.html)**：§7 资源模型与标识符、附录 E 的 Security / Server / Device / Firmware Update 对象定义。
+- **[IANA 端口注册表](https://www.iana.org/assignments/service-names-port-numbers)**：mqtt 1883/tcp、secure-mqtt 8883/tcp、coap 5683/udp、coaps 5684/udp。
