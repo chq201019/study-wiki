@@ -2,7 +2,7 @@
 id: debug-03
 title: "03 系统卡死排查思路"
 sidebar_position: 4
-description: "调试与优化 第 3 部分：系统卡死排查思路"
+description: "把系统卡死分成三类，按 D 状态进程、wchan、内核 hung task、Magic SysRq、OOM 与硬件报错的顺序给出排查路径，并介绍用 Sanitizer 定位用户态内存与线程问题的方法。"
 ---
 
 # 03 系统卡死排查思路
@@ -109,7 +109,7 @@ $ cat /proc/sys/kernel/hung_task_timeout_secs
 
 **默认 120 秒**：如果一个任务在 D 状态超过 120 秒，内核会打印警告和堆栈：
 
-```
+```text
 INFO: task myapp:1234 blocked for more than 120 seconds.
       Tainted: G
 Call Trace:
@@ -183,7 +183,7 @@ dmesg | grep -i "killed process"
 
 **OOM killer 的输出会告诉你谁被杀了、当时内存状态如何**：
 
-```
+```text
 Out of memory: Killed process 1234 (myapp) total-vm:500000kB, anon-rss:480000kB
 ```
 

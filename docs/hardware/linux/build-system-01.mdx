@@ -2,7 +2,7 @@
 id: build-system-01
 title: "01 本页学什么 · 构建系统"
 sidebar_position: 2
-description: "构建系统 第 1 部分：本页学什么"
+description: "说明手工敲编译命令的三个致命问题与增量编译的判断依据，逐段讲解 Makefile 规则三段式，并用 make -n、依赖文件生成、增量编译和 clean 的实测输出演示完整构建流程。"
 ---
 
 # 01 本页学什么 · 构建系统
@@ -45,7 +45,7 @@ gcc -o app build/main.o build/util.o
 
 Make 的逻辑极其简单：
 
-```
+```text
 目标文件不存在       → 必须构建
 目标的任一依赖比目标新 → 必须重建
 否则                 → 跳过
@@ -71,7 +71,7 @@ Make 的逻辑极其简单：
 **铁律：命令行必须以 TAB 字符开头。**
 
 :::danger[最常见的 Makefile 错误]
-```
+```text
 Makefile:5: *** missing separator.  Stop.
 ```
 
@@ -90,7 +90,7 @@ Makefile:5: *** missing separator.  Stop.
 
 项目结构：
 
-```
+```text
 项目根/
 ├── Makefile
 ├── include/

@@ -68,6 +68,17 @@ const sidebars: SidebarsConfig = {
         'software/systems/12-cross-compile-deploy',
       ],
     },
+    {
+      type: 'category',
+      label: '测试与 CI（2 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'software/testing/index'},
+      items: [
+        'software/testing/index',
+        'software/testing/01-unit-test',
+        'software/testing/02-hil-ci',
+      ],
+    },
   ],
   hardwareSidebar: [
     'hardware/index',

@@ -1,0 +1,586 @@
+---
+id: 01-unit-test
+title: "单元测试：用 Unity 与 CMock 把硬件摘出去"
+sidebar_position: 1
+description: "把寄存器访问收进一层纯 C 接口，用 Unity 写断言、CMock 生成替身或手写 fake 驱动，在 PC 上把固件逻辑跑成普通可执行文件：CMake 与 Ceedling 两种工程组织、gcovr 覆盖率口径与边界用例。"
+---
+
+# 单元测试：用 Unity 与 CMock 把硬件摘出去
+
+## 这页解决什么问题
+
+一个电池监测模块 `batt_mon.c`，做的事不复杂：读一次 ADC、做一阶低通滤波、连续三次低于阈值才报"电量低"、读数越界就报故障。它的全部输入就是"一个毫伏值 + 一个毫秒计数"，全部输出就是一个状态枚举。
+
+但现在的验证方式是：编译、烧写、复位、等串口打印、肉眼比对。改一个滤波系数，这一套走一遍；同事把 `<=` 写成 `<`，没人发现，直到现场设备在 3.30 V 上反复横跳。**逻辑本身跟硬件没关系，验证方式却被硬件绑死了。**
+
+换成单元测试之后，同一份 `batt_mon.c` 在开发机上编成 x86 可执行文件，毫秒级跑完几十个用例，失败时直接给出行号和期望值，还能顺手产出覆盖率报告进 CI。
+
+这页讲的是**主机测试（host test）**这一层：怎么把硬件依赖抽成一层可以替换的接口，怎么用 Unity 写断言、用 CMock 生成替身，CMake 和 Ceedling 两种工程怎么组织，覆盖率看哪个口径，边界和故障用例从哪来。板上那层——烧写、真实采样时序、驱动寄存器——属于硬件在环，见 [硬件在环与 CI](./02-hil-ci)。
+
+:::danger[别把单元测试搬到板子上跑]
+Unity 官方入门文档给的理由很直接：板子上算力和内存都紧张、你没法完全控制寄存器、调试手段少，而且**单元测试不是系统测试，这两件事要分开**。在板上跑单元测试，等于用最贵的机器跑最不需要硬件的那部分验证。主机（native）或模拟器才是这一层该待的地方。
+:::
+
+## 原理
+
+### 主机测试的前提：被测代码不能直接摸寄存器
+
+要让 `batt_mon.c` 在 x86 上跑起来，它引用的每一个外部符号都得有人实现。如果它直接 `#include "stm32xxxx_hal.h"` 并读 `ADC1->DR`，那主机构建第一步就死在"这个头文件根本没有"上——就算你伪造一个头文件，读寄存器那行的语义也没人实现。
+
+所以顺序是反过来的：**先让代码不依赖硬件，再谈用哪个框架**。这一步在工程上叫"切缝"（seam）——找一个位置，改这一处就能把依赖换掉，而不用改被测逻辑。
+
+C 语言里最省事的那道缝就是**函数调用**。把硬件操作收进一个只有函数声明的头文件：
+
+```mermaid
+flowchart TD
+    APP["batt_mon.c<br/>滤波、去抖、状态机<br/>不 include 厂商头文件"] --> HAL["hal_adc.h<br/>纯 C 接口：读 mV、读毫秒"]
+    HAL --> DRV["hal_adc_stm32.c<br/>真实 ADC 与寄存器访问"]
+    HAL --> SUB["替身<br/>Mockhal_adc.c 或 hal_adc_fake.c"]
+    APP --> FW["固件 elf<br/>交叉编译，链真实驱动"]
+    DRV --> FW
+    APP --> HOST["测试可执行文件<br/>本机编译，链替身"]
+    SUB --> HOST
+```
+
+同一份 `batt_mon.c`，进两个构建：固件那边链真实驱动，测试这边链替身。**源码里一个 `#ifdef TEST` 都不需要**，测试代码也不会进固件。Unity 文档说测试是"把 unity、测试文件和被测 C 文件链在一起变成一个可执行文件，每个模块一个"，这套结构正好吃下这种组织方式。
+
+真正难的不是写接口，是**忍住不把硬件细节漏进接口**。三个可检查的判据：
+
+- 接口头只 `#include` 标准头（`stdint.h`、`stdbool.h`），不 include 任何厂商头；
+- 接口参数和返回值只用定长类型（`int32_t`、`uint16_t`），不用 `int`、`long`、裸指针传结构体；
+- 被测模块里出现寄存器宏、厂商 `HAL_` 前缀、"忙等标志位"的循环，都算漏了。
+
+最后一条最容易被忽略：`while (!(ADC1->SR & EOC)) {}` 这种"等硬件"的代码，在主机上跑就是一个永远不结束的循环。**等待本身也要变成接口**（`hal_now_ms()`、`hal_delay_ms()`），否则测试代码里没法把时间拨快，也没法模拟"硬件一直没响应"。
+
+### 替身不是一种东西：fake、stub、mock 分工不同
+
+中文里常把这几个词混着叫"打桩"，但它们在测试里的职责完全不同，混用会导致"测试写了很多，却什么都没验证"：
+
+| 替身 | 本质 | 谁来做 | 能验证什么 | 典型场景 |
+| --- | --- | --- | --- | --- |
+| fake | 一个有简化实现的真家伙（比如脚本化的 ADC 数据源） | 手写 | 顺序、状态、时序（它自己维护状态） | 需要连续多帧数据、需要"时间流逝" |
+| stub | 固定返回值的空壳，不关心被调几次 | CMock 的 `_IgnoreAndReturn` / `_Stub` | 几乎不验证，只为让代码跑下去 | 日志、无关的初始化 |
+| mock | 记录调用并按期望核对参数与次数 | CMock 的 `_Expect` 家族 | **交互**：调了几次、参数对不对、顺序对不对 | 验证"代码有没有按约定调用驱动" |
+| 真实现 | 真实驱动 | 固件构建 | 什么都不验证（在主机上根本跑不了） | 不属于这一层 |
+
+一个实用判据：**你要验证的是"结果对不对"还是"过程对不对"？** 结果对（状态机输出、滤波后的值）就用 fake 或直接喂参数；过程对（该调 HAL 的时候调了、参数没写错通道）才用 mock。绝大多数嵌入式模块两者都要，所以一个测试文件里既有 `_ExpectAndReturn`，也有手写 fake，很正常。
+
+### CMock 做的三件事
+
+CMock 是一个 Ruby 脚本：读你的头文件，按函数原型生成一对 mock 文件（默认前缀 `Mock`，所以 `hal_adc.h` 生成 `Mockhal_adc.c` 和 `Mockhal_adc.h`），再提供一套"设期望"的函数。对每个函数，它生成的接口家族是固定的：
+
+| 你想要的 | 生成的调用 | 语义 |
+| --- | --- | --- |
+| 检查参数并给返回值 | `hal_adc_read_mv_ExpectAndReturn(ch, mv)` | 必须按顺序被调一次，参数不符即失败 |
+| 只检查被调了，不管参数 | `hal_adc_read_mv_ExpectAnyArgsAndReturn(mv)` | 参数不比对，次数照算 |
+| 完全不关心 | `hal_adc_read_mv_IgnoreAndReturn(mv)` | 调多少次都行，一直返回最后一个值 |
+| 只忽略某个参数 | `hal_adc_read_mv_IgnoreArg_ch()` | 其余参数照查（配合 `_Expect` 用） |
+| 通过指针参数回填数据 | `hal_adc_read_mv_ReturnThruPtr_buf(v)` | 把值拷进被指向的内存 |
+| 要自己算返回值 | `hal_adc_read_mv_Stub(cb)` / `_AddCallback(cb)` | 前者跳过所有检查，后者先查参数再回调 |
+
+关键在**记账**：每次 `_Expect` 都是往队列里压一条期望，被调时消费一条，参数不符或队列空了都算失败。但队列里"多出来的期望"只有在调用 `Mockhal_adc_Verify()` 时才会被检查——**不调 Verify，少调用、没调用全都发现不了，测试永远是绿的**。这是这套工具最容易踩的坑，后面单独说。
+
+```mermaid
+sequenceDiagram
+    participant T as 测试用例
+    participant M as Mockhal_adc
+    participant U as batt_mon_poll
+    T->>M: hal_adc_read_mv_ExpectAndReturn(HAL_ADC_CH_BATT, 3300)
+    Note over M: 只入队，不执行任何硬件动作
+    T->>U: batt_mon_poll(&mon)
+    U->>M: hal_adc_read_mv(HAL_ADC_CH_BATT)
+    M-->>U: 3300，同时核对参数与顺序
+    U->>M: hal_now_ms()
+    M-->>U: 1000
+    T->>M: Mockhal_adc_Verify()
+    Note over M: 队列里还有没被消费的期望就报失败
+```
+
+用 Ceedling 或 Unity 自带的测试运行器生成脚本时，`_Init` 和 `_Verify` 会被自动插进 `setUp`/`tearDown`；自己写 `main()` 就得手动来，CMock 文档专门提醒过这一点：**`_Init` 在每个测试前调，`_Verify` 在每个测试后调，否则内部记账是错的**（有些错误因此抓不到）。
+
+### 覆盖率：口径比数字重要
+
+GCC 的 `--coverage` 是 `-fprofile-arcs -ftest-coverage` 的简写（链接时还带 `-lgcov`）：编译期在每个基本块插计数，运行期把计数写进 `.gcda`，配合 `.gcno` 里的行号映射，`gcov` 才能把计数还回到源码行上。gcovr 是 gcov 的前端，负责把这些数字汇总成文本、HTML、Cobertura 之类的报告。
+
+几个必须知道的口径差别：
+
+| 口径 | 回答的问题 | 什么时候看 | 常见假象 |
+| --- | --- | --- | --- |
+| 行覆盖 | 这一行执行过吗 | 快速找大片没跑过的代码 | 一个 `if` 只测了成立的一支，行覆盖照样很高 |
+| 分支覆盖 | 每个分支的两个方向都走过吗 | 判断边界和错误路径测没测 | 短路求值、`switch` 的默认分支容易被误读 |
+| 条件覆盖 | 复合条件里每个子条件都取过真和假吗 | 安全相关、要出审查材料时 | GCC 需要单独的 `-fcondition-coverage`，gcov 用 `--conditions` 读 |
+| 函数覆盖 | 哪些函数一次没进过 | 找完全没测的模块 | 进去了但一句断言都没有 |
+
+两条纪律。第一，**采集覆盖率的那次构建不要开优化**：GCC 文档明确说"不开优化时覆盖率数据与源码更贴合"，`-O2` 的内联和重排会让行号映射失真，你看到的红绿就不再对应你写的那几行。第二，**覆盖率只能证明"没执行过"，不能证明"执行对了"**——100% 行覆盖的模块照样可能在阈值上判反，这就是下面要用边界和故障注入去补的原因。
+
+### 边界与故障注入从哪来
+
+用例不是靠灵感想的，按四类系统地列，基本不会漏：
+
+1. **值域边界**：合法区间的两个端点、端点外一格、完全非法的值（负数、0、超出量程的大数）。滤波器和除法还要补 0 输入。
+2. **状态迁移边界**：从每个状态出发的每条边，尤其是"回差带内什么都不做"的分支——这条分支没测试，最容易在改阈值时被改坏。
+3. **依赖出错**：驱动返回错误码、返回 `-1`、返回未初始化值、指针参数传出 `NULL`。这类用例专门验证"代码有没有把错误当正常值处理"。
+4. **依赖不响应**：硬件一直忙、超时后还没好。主机上要能测这个，前提就是等待已经变成接口（否则测试直接卡死）。
+
+故障注入不是"再写一遍正常路径"，而是**在替身上制造一个现实中会发生、但实验室里懒得复现的条件**。它最大的价值是把"偶发问题"变成"必然复现的用例"。
+
+## 怎么做
+
+### 第一步：切缝，把硬件赶进一个头文件
+
+新建 `hal_adc.h`，只放声明和纯 C 类型。然后把模块里每一处寄存器访问、厂商 API 调用，替换成一次接口调用；把每一处忙等，替换成 `hal_now_ms()`。
+
+判据是一条 grep：`grep -nE "stm32|HAL_|GPIO|ADC1|__IO" src/batt_mon.c` 的结果应该只剩下注释。只要还有一行命中，主机构建就还不干净。
+
+### 第二步：一次把目录定好
+
+```text
+project/
+  src/         batt_mon.c、hal_adc.h（两边共用）、hal_adc_stm32.c（只进固件）
+  tests/       test_batt_mon.c、fake/hal_adc_fake.c、cmock_config.yml、CMakeLists.txt
+  ci/          run_host_tests.sh
+  third_party/CMock
+```
+
+一条纪律：**显式列出源文件，不要 `file(GLOB ...)` 把目录全收**。GLOB 会把 `hal_adc_stm32.c` 一起塞进主机构建，然后在"寄存器宏未定义"上报一堆错，看起来像 CMock 的问题，其实是构建把不该编的编了。
+
+### 第三步：选 CMake 还是 Ceedling
+
+| 维度 | CMake + FetchContent | Ceedling |
+| --- | --- | --- |
+| 上手成本 | 要自己写 mock 生成规则和链接列表 | `project.yml` 十几行，`ceedling test:all` 就跑 |
+| 与现有固件工程共存 | 天然：同一套 CMake，源文件列表共用 | 另建一套目录，源文件靠 `:paths` 收集 |
+| mock 生成 | 自己写 `add_custom_command` 调 `cmock.rb` | 自动，配置写在 `:cmock` 下 |
+| 覆盖率 | 自己加 `--coverage`，再用 gcovr 汇总 | `ceedling gcov:all`（内置插件） |
+| 依赖 | CMake + Ruby（用 CMock 就要 Ruby 3 以上） | Ruby（gem 里直接带 Unity、CMock、CException） |
+| 适合 | 已有固件工程，想把测试挂进现有构建 | 新项目，想少写构建脚本 |
+
+选型其实只有一句话：**固件已经是 CMake 工程，就别再引入第二套构建**（两套构建迟早不同步）；从零开始、测试为主，Ceedling 省下来的构建时间比学它的时间多。
+
+### 第四步：把 mock 生成接进构建
+
+CMock 是脚本不是库，所以它不参与编译，只需要一份 checkout 的路径。生成命令是 `ruby cmock.rb -o<配置文件> <头文件>`，输出目录由配置里的 `:mock_path` 决定，而且是**相对当前工作目录**的——这一条不搞清楚，你会得到"生成成功但 CMake 说找不到文件"。
+
+生成的 `.c` 直接列进 `add_executable`，CMake 会自动把产生它的 `add_custom_command` 挂上依赖：头文件改了，mock 重生成，再重新编译。
+
+### 第五步：一个测试文件一个可执行文件
+
+Unity 的做法是每个模块编一个独立可执行文件。好处很实在：一个用例把段错误搞崩了，只影响它自己那个可执行文件，其余模块的结果照样有效；`ctest` 能一条条报、也能并行跑。代价是要维护一长串 `add_executable`，这正好逼着你把模块边界保持清楚。
+
+### 第六步：覆盖率与 CI 收口
+
+CI 里就三件事：干净目录构建、跑测试、出覆盖率。三个细节决定这份报告可不可信：
+
+- **每次从空构建目录开始**。GCC 的 `.gcda` 是累加的，上一轮的计数会和这一轮合并，覆盖率越跑越高，最后连没测的代码都"绿"了。
+- **采集覆盖率的那次构建用 `-O0`**，另开一次 `-O2` 构建跑同样的测试（不采覆盖率），确认优化没改变行为。
+- **只统计 `src/`**。把 `tests/`、`mocks/`、`unity.c` 一起算进去，分母里全是必然 100% 的代码，数字好看但没有信息量。
+
+## 代码
+
+### 接口头：只允许出现定长类型
+
+```c
+/* hal_adc.h —— 硬件唯一的出口。目标工程由真实驱动实现，主机测试由替身实现。 */
+#ifndef HAL_ADC_H
+#define HAL_ADC_H
+
+#include <stdint.h>
+
+typedef enum { HAL_ADC_CH_BATT = 0, HAL_ADC_CH_VREF = 1 } hal_adc_ch_t;
+
+/* 返回该通道电压，单位 mV；通道非法或转换失败返回 -1（注意：不是 0） */
+int32_t hal_adc_read_mv(hal_adc_ch_t ch);
+
+/* 单调毫秒计数。业务代码不许直接调厂商的 HAL_GetTick() */
+uint32_t hal_now_ms(void);
+
+#endif
+```
+
+### 被测模块：阈值是策略，不是手册数字
+
+```c
+/* batt_mon.h */
+#ifndef BATT_MON_H
+#define BATT_MON_H
+
+#include <stdint.h>
+#include <stdbool.h>
+
+/* 以下全是示例策略值，来自"我们想怎么报警"，不是任何电芯手册上的数字。
+ * 换电芯、换分压电阻之后必须重新标定，别把这几行当成硬件事实。 */
+#define BATT_MV_VALID_MIN  2500
+#define BATT_MV_VALID_MAX  4400
+#define BATT_MV_LOW        3400
+#define BATT_MV_CRITICAL   3200
+#define BATT_MV_HYST        100   /* 从 LOW 回到 OK 要越过 LOW+HYST；CRITICAL 是严重度升级，单独处理 */
+#define BATT_LOW_DEBOUNCE     3   /* 连续 3 次低于 LOW 才确认 */
+
+typedef enum { BATT_OK = 0, BATT_LOW, BATT_CRITICAL, BATT_FAULT } batt_state_t;
+
+typedef struct {
+    batt_state_t state;
+    uint16_t     mv_filtered;
+    uint8_t      low_count;
+    uint32_t     last_ms;
+} batt_mon_t;
+
+void         batt_mon_init(batt_mon_t *self);
+bool         batt_mv_is_valid(int32_t mv);
+batt_state_t batt_mon_update(batt_mon_t *self, int32_t mv_raw);
+batt_state_t batt_mon_poll(batt_mon_t *self);
+
+#endif
+```
+
+```c
+/* batt_mon.c —— 一行硬件访问都没有，所以主机上能直接跑 */
+#include "batt_mon.h"
+#include "hal_adc.h"
+
+bool batt_mv_is_valid(int32_t mv)
+{ return (mv >= BATT_MV_VALID_MIN) && (mv <= BATT_MV_VALID_MAX); }
+
+void batt_mon_init(batt_mon_t *self)
+{ self->state = BATT_OK; self->mv_filtered = 0u; self->low_count = 0u; self->last_ms = 0u; }
+
+/* 一阶低通：首次采样直接当初值，之后新值占 1/4。整数运算，主机与目标结果一致。 */
+static uint16_t batt_filter(uint16_t prev, uint16_t sample)
+{
+    if (prev == 0u) {
+        return sample;
+    }
+    return (uint16_t)(((uint32_t)prev * 3u + (uint32_t)sample) / 4u);
+}
+
+batt_state_t batt_mon_update(batt_mon_t *self, int32_t mv_raw)
+{
+    if (!batt_mv_is_valid(mv_raw)) {
+        /* 读数越界按故障处理：它和"电量低"的处置完全不同，不能混 */
+        self->state = BATT_FAULT;
+        return self->state;
+    }
+
+    self->mv_filtered = batt_filter(self->mv_filtered, (uint16_t)mv_raw);
+
+    if (self->mv_filtered <= BATT_MV_CRITICAL) {
+        self->state = BATT_CRITICAL;      /* 严重欠压不等去抖 */
+        self->low_count = BATT_LOW_DEBOUNCE;
+    } else if (self->mv_filtered <= BATT_MV_LOW) {
+        if (self->low_count < BATT_LOW_DEBOUNCE) {
+            self->low_count++;
+        }
+        if (self->low_count >= BATT_LOW_DEBOUNCE) {
+            self->state = BATT_LOW;
+        }
+    } else if (self->mv_filtered >= (BATT_MV_LOW + BATT_MV_HYST)) {
+        self->low_count = 0u;
+        self->state = BATT_OK;
+    } else {
+        /* 回差带内：维持上一次的判定，避免在阈值附近反复横跳 */
+    }
+
+    return self->state;
+}
+
+batt_state_t batt_mon_poll(batt_mon_t *self)
+{
+    int32_t mv = hal_adc_read_mv(HAL_ADC_CH_BATT);
+    self->last_ms = hal_now_ms();
+    return batt_mon_update(self, mv);
+}
+```
+
+### 测试用例：CMock 版
+
+```c
+/* tests/test_batt_mon.c */
+#include "unity.h"
+#include "batt_mon.h"
+#include "Mockhal_adc.h"     /* 由 hal_adc.h 生成，前缀 Mock + 头文件基名 */
+
+static batt_mon_t mon;
+
+void setUp(void)
+{
+    Mockhal_adc_Init();      /* 每个用例前清空 mock 的记账 */
+    batt_mon_init(&mon);
+}
+
+void tearDown(void)
+{
+    /* Verify 失败会 longjmp，放进 TEST_PROTECT 才不会把清理打断在半路 */
+    if (TEST_PROTECT()) {
+        Mockhal_adc_Verify();
+    }
+    Mockhal_adc_Destroy();
+}
+
+/* 边界用例：故意写死数值而不用宏。用宏会跟着实现一起改，回归就抓不到了。 */
+void test_valid_range_boundaries(void)
+{
+    TEST_ASSERT_FALSE(batt_mv_is_valid(2499));
+    TEST_ASSERT_TRUE (batt_mv_is_valid(2500));
+    TEST_ASSERT_TRUE (batt_mv_is_valid(4400));
+    TEST_ASSERT_FALSE(batt_mv_is_valid(4401));
+    TEST_ASSERT_FALSE(batt_mv_is_valid(-1));
+}
+
+void test_three_low_samples_debounce_to_low(void)
+{
+    hal_adc_read_mv_ExpectAndReturn(HAL_ADC_CH_BATT, 3300);
+    hal_adc_read_mv_ExpectAndReturn(HAL_ADC_CH_BATT, 3300);
+    hal_adc_read_mv_ExpectAndReturn(HAL_ADC_CH_BATT, 3300);
+    hal_now_ms_IgnoreAndReturn(0u);
+
+    TEST_ASSERT_EQUAL(BATT_OK,  batt_mon_poll(&mon));   /* 计数 1 */
+    TEST_ASSERT_EQUAL(BATT_OK,  batt_mon_poll(&mon));   /* 计数 2 */
+    TEST_ASSERT_EQUAL(BATT_LOW, batt_mon_poll(&mon));   /* 计数 3，确认 */
+    TEST_ASSERT_EQUAL_UINT8(3u, mon.low_count);
+}
+
+/* 故障注入：单次掉到 3300 就被滤波吸收，不该报警 */
+void test_single_spike_is_absorbed(void)
+{
+    hal_adc_read_mv_ExpectAndReturn(HAL_ADC_CH_BATT, 3700);
+    hal_adc_read_mv_ExpectAndReturn(HAL_ADC_CH_BATT, 3300);
+    hal_adc_read_mv_ExpectAndReturn(HAL_ADC_CH_BATT, 3700);
+    hal_now_ms_IgnoreAndReturn(0u);
+
+    batt_mon_poll(&mon);
+    batt_mon_poll(&mon);
+    TEST_ASSERT_EQUAL(BATT_OK, batt_mon_poll(&mon));
+    TEST_ASSERT_EQUAL_UINT8(0u, mon.low_count);
+}
+
+/* 故障注入：转换失败返回 -1，必须是 FAULT，不能当成没电 */
+void test_out_of_range_is_fault_not_low(void)
+{
+    hal_adc_read_mv_ExpectAndReturn(HAL_ADC_CH_BATT, -1);
+    hal_now_ms_IgnoreAndReturn(0u);
+
+    TEST_ASSERT_EQUAL(BATT_FAULT, batt_mon_poll(&mon));
+}
+
+int main(void)
+{
+    UNITY_BEGIN();
+    RUN_TEST(test_valid_range_boundaries);
+    RUN_TEST(test_three_low_samples_debounce_to_low);
+    RUN_TEST(test_single_spike_is_absorbed);
+    RUN_TEST(test_out_of_range_is_fault_not_low);
+    return UNITY_END();
+}
+```
+
+### CMock 配置：把关键选项写明白
+
+```yaml
+# tests/cmock_config.yml
+:cmock:
+  :mock_path: mocks              # 相对 cmock.rb 的工作目录（构建目录），不是相对这个文件
+  :mock_prefix: Mock             # hal_adc.h -> Mockhal_adc.[ch]
+  :plugins:
+    - :ignore                    # _Ignore / _IgnoreAndReturn
+    - :callback                  # _Stub / _AddCallback
+    - :return_thru_ptr           # _ReturnThruPtr_xxx
+  :treat_externs: :include       # 头文件里写了 extern 的也要 mock（默认是 exclude）
+  :treat_as:
+    hal_adc_ch_t: INT            # 自定义枚举按整数比较，避免落到 memcmp 兜底
+  :fail_on_unexpected_calls: true   # 默认就是 true，写出来是为了提醒自己别关
+```
+
+### CMake 工程
+
+```cmake
+# tests/CMakeLists.txt
+cmake_minimum_required(VERSION 3.20)
+project(batt_mon_host_tests C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src")
+enable_testing()
+
+include(FetchContent)
+# 官方建议 GIT_TAG 用提交哈希而不是分支：分支会漂，CI 就不可复现
+FetchContent_Declare(unity
+  GIT_REPOSITORY https://github.com/ThrowTheSwitch/Unity.git
+  GIT_TAG        换成你固定的提交哈希
+)
+FetchContent_MakeAvailable(unity)
+
+# CMock 是 Ruby 脚本，不参与编译，指到一份 checkout 就够
+set(CMOCK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/CMock"
+    CACHE PATH "CMock 源码目录")
+
+set(MOCK_DIR "${CMAKE_CURRENT_BINARY_DIR}/mocks")
+file(MAKE_DIRECTORY "${MOCK_DIR}")
+
+# 官方用法：ruby cmock.rb -o<配置> a.h b.h
+add_custom_command(
+  OUTPUT  "${MOCK_DIR}/Mockhal_adc.c" "${MOCK_DIR}/Mockhal_adc.h"
+  COMMAND ruby "${CMOCK_DIR}/lib/cmock.rb"
+          -o"${CMAKE_CURRENT_SOURCE_DIR}/cmock_config.yml"
+          "${SRC_DIR}/hal_adc.h"
+  WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+  DEPENDS "${SRC_DIR}/hal_adc.h"
+          "${CMAKE_CURRENT_SOURCE_DIR}/cmock_config.yml"
+  COMMENT "CMock: hal_adc.h -> Mockhal_adc.[ch]"
+  VERBATIM
+)
+
+# 只列该编的源文件：显式列出，别用 GLOB 把目标专属的 .c 也收进来
+add_executable(test_batt_mon
+  test_batt_mon.c
+  "${SRC_DIR}/batt_mon.c"
+  "${unity_SOURCE_DIR}/src/unity.c"
+  "${MOCK_DIR}/Mockhal_adc.c"
+)
+
+target_include_directories(test_batt_mon PRIVATE
+  "${SRC_DIR}" "${unity_SOURCE_DIR}/src" "${MOCK_DIR}"
+)
+
+# -O0 采覆盖率：gcov 的行号映射在不开优化时最贴近源码。
+# 不加 -Werror：生成的 mock 不在你的控制范围内，它的一句警告不该让 CI 挂掉
+target_compile_options(test_batt_mon PRIVATE -Wall -Wextra -O0 --coverage)
+target_link_options(test_batt_mon PRIVATE --coverage)
+
+add_test(NAME batt_mon COMMAND test_batt_mon)
+```
+
+### 同等的 Ceedling 工程
+
+```yaml
+# project.yml —— 同样的事，Ceedling 里只需要路径和两行 cmock 配置
+:paths:
+  :source:  [src/**]
+  :include: [src/**]
+  :test:    [tests/**]
+:cmock:
+  :treat_externs: :include
+```
+
+之后 `ceedling test:all` 跑全部测试，`ceedling gcov:all` 出覆盖率；`ceedling new --local` 会把 Unity、CMock 一起装进项目的 `vendor/`，不再依赖全局 gem 版本。
+
+### 手写 fake：不想引 Ruby 时的替代路线
+
+```c
+/* tests/fake/hal_adc_fake.c —— 脚本化 ADC：按 push 的顺序吐值，数据用完了就当转换失败 */
+#include "hal_adc.h"
+
+#define FAKE_DEPTH 8u
+
+static int32_t  s_buf[FAKE_DEPTH];
+static unsigned s_len, s_pos, s_calls;
+
+void fake_adc_reset(void) { s_len = 0u; s_pos = 0u; s_calls = 0u; }
+
+void fake_adc_push(int32_t mv)
+{ if (s_len < FAKE_DEPTH) { s_buf[s_len++] = mv; } }   /* 满了就丢，别悄悄覆盖旧数据 */
+
+unsigned fake_adc_calls(void) { return s_calls; }
+
+int32_t hal_adc_read_mv(hal_adc_ch_t ch)
+{
+    (void)ch;
+    s_calls++;
+    if (s_pos >= s_len) {
+        return -1;                     /* 数据用完了：当转换失败，而不是返回 0 */
+    }
+    return s_buf[s_pos++];
+}
+
+uint32_t hal_now_ms(void) { return 0u; }   /* 这页不需要时间流逝；要测超时再换成可控变量 */
+```
+
+用例这边几乎不用改：把 `_ExpectAndReturn` 换成 `fake_adc_push(3300)`，`_Ignore` 那几行直接删掉（fake 的时间是常量），控制函数的声明放进 `tests/fake/hal_adc_fake.h` 就行。代价是**没有交互验证**——fake 不会告诉你"该调用的没调用"，只能自己补一句 `TEST_ASSERT_EQUAL_UINT(3u, fake_adc_calls())`。用 mock 的代价是要有 Ruby 和一套生成规则；两个混用也行，同一个测试文件里没有任何冲突。
+
+### CI 入口
+
+```sh
+#!/usr/bin/env bash
+# ci/run_host_tests.sh —— 主机测试 + 覆盖率，任一步失败即非零退出
+set -euo pipefail
+
+# 旧 .gcda 会和本轮计数合并，覆盖率越跑越高，所以每次都从空目录开始
+rm -rf build
+
+cmake -S tests -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+
+# 在构建目录里跑，.gcda 就在当前目录；--root 指回源码根，报告里才是相对路径
+cd build
+mkdir -p coverage
+gcovr --root .. --txt --html-details coverage/index.html
+```
+
+CI 平台只需要把这三条命令塞进一个 job，并且**确认 runner 上有 `gcc`、`cmake`、`ctest`、`ruby`、`gcovr` 这五个命令**（走 Ceedling 路线时是 `ruby` 和 `gcov`，Ceedling 由 gem 提供）。报告文件（`coverage/index.html`、`gcovr --cobertura` 生成的 XML）作为构建产物上传，失败时才有东西可看。
+
+想设覆盖率门槛，就在最后加一步：解析 `gcovr` 文本输出里的行/分支覆盖数字，低于阈值时 `exit 1`。阈值定多少没有普适答案，但**定之前先看一次真实的报告**——老代码一上线就有大片 0%，门槛一下子会把 CI 卡死，得不偿失。
+
+## 验证
+
+| 要确认的事 | 怎么做 | 通过的标准 |
+| --- | --- | --- |
+| 测试真的会红 | 把 `BATT_LOW_DEBOUNCE` 改成 1，或把 `<=` 改成 `<`，重跑 | 至少一条用例失败；改回来恢复绿 |
+| mock 真的在校验 | 注释掉一条 `_Expect` 再跑 | 出现 unexpected call 的失败，而不是静默通过 |
+| `_Verify` 真的被调用 | 额外写一个用例，只调被测函数、不设期望 | 报错信息点到那个"设了期望却没被调用"的函数名 |
+| 覆盖率是分支口径 | 看 `gcovr --txt` 里的 branch 列 | 行覆盖高、分支覆盖明显低，说明边界没测 |
+| 没有残留计数 | `rm -rf build` 前后各跑一次，对比数字 | 两次数字一致；之前更高说明 `.gcda` 被合并了 |
+| 主机和目标同一份源码 | 检查两边构建的源文件列表 | 没有 `#ifdef TEST`，没有第二份 `batt_mon.c` 副本 |
+| 可重复 | 连续跑 3 次 | 每次结果、顺序完全一致（没有随机、没有真实时间依赖） |
+| CI 会真的红 | 提一个断言改错的提交到分支 | job 失败，日志里能看到断言的文件名和行号 |
+| 故障注入有用例对应 | 把注入点列成清单 | 每个注入点都对应一个 `test_` 开头的函数名 |
+
+最值得做的一条是**变异检查的土办法**：找一处你觉得"不可能改错"的逻辑，故意改错（`>=` 改 `>`、`+` 改 `-`、删掉一次 `low_count++`），看测试是否失败。**如果改了还能绿，就说明这段代码其实没有被测到**，覆盖率报告上的绿色是假的。对关键模块，可以手工做上十几次，比盯着覆盖率数字有用得多。
+
+另外两点容易被忽略：
+
+- **`setUp` 里的状态复位要彻底**。`mon` 是文件级静态变量时，上一个用例留下的 `low_count` 会让下一个用例的期望次数对不上——而症状看起来像"CMock 抽风"。
+- **一次只改一个变量**。同一轮里既改了阈值又改了滤波系数，测试失败了也说不清是哪一处。先让用例适应新阈值，再单独改系数。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 测试全绿，但注入 bug 也全绿 | `tearDown` 里没调 `_Verify`，排队却没被消费的期望没人检查 | 每个 mock 都在 `tearDown` 里 Verify，并用 `TEST_PROTECT` 包住 |
+| 链接时报真实驱动的未定义符号 | 头文件里函数写成 `extern`，CMock 默认 `:treat_externs: :exclude` 不生成 | 改成 `:treat_externs: :include`，或去掉多余的 `extern` |
+| mock 生成或编译时报 `__attribute__` 相关错误 | 头文件带编译器扩展、`__weak`、section 属性 | 用 `:strippables`/`:attributes` 让 CMock 跳过，别把头文件堆满扩展 |
+| 找不到 `xxx_ExpectAndReturn` | 无返回值的函数只生成 `_Expect`；名字随返回值类型而变 | 按函数是否有返回值选接口；新版默认还会生成一个"调用即失败"的提示桩 |
+| 目标上能跑，主机上卡在某个循环里 | 业务代码里直接忙等硬件标志位 | 把等待抽成 `hal_now_ms()`/`hal_delay_ms()`，测试里用 Ignore 或 fake 时钟 |
+| 覆盖率虚高 | `tests/`、`mocks/`、`unity.c` 也被算进分母 | 用 gcovr 的过滤参数，只统计 `src/` |
+| 覆盖率第二次跑更高 | 旧 `.gcda` 与本次计数合并 | CI 每次从空构建目录开始 |
+| 主机过、目标行为不同 | 主机 64 位、目标 32 位，`long` 宽度和对齐不同；结构体填充不同 | 只用定长类型；可选加一个 `-m32` 构建（需 multilib）；布局用 `offsetof`/静态断言单独验证 |
+| 期望顺序对不上 | CMock 对同一函数强制顺序，跨函数默认不强制 | 按实际调用顺序排队；真需要全局顺序再开 `:enforce_strict_ordering` |
+| 主机测试里出现了真实硬件访问 | 构建用 GLOB 把目标专属 `.c` 也编进去了 | 显式列源文件，硬件实现只进固件构建 |
+| mock 文件明明生成了，CMake 说找不到 | `:mock_path` 是相对 `cmock.rb` 的工作目录，不是相对配置文件 | 固定 `WORKING_DIRECTORY`，`OUTPUT` 写成同一路径下的绝对路径 |
+
+## 下一步
+
+- [硬件在环与 CI](./02-hil-ci)：主机测试证明"逻辑对"，证明不了"ADC 采样时序对、驱动寄存器写对了、断电重启能恢复"。这些必须上板，而且要能自动跑。
+- [本栏目导读](./)：三页的分工、阅读顺序，以及这个栏目假设你已经会什么。
+- [CMake 工程化](../cpp-basics/25-cmake)：把主机构建和目标构建放进同一套 CMake 的写法，`FetchContent`、`add_custom_command` 的更多用法。
+
+## 参考资料
+
+1. [Unity README（断言总表）](https://github.com/ThrowTheSwitch/Unity)
+   支撑：本页用到的断言宏名与参数顺序（`TEST_ASSERT_EQUAL`、`TEST_ASSERT_EQUAL_UINT8`/`_UINT`、`TEST_ASSERT_TRUE`/`TEST_ASSERT_FALSE`）、完整断言清单里各变体（`_INT8`/`_HEX16`/`_ARRAY`/`_EACH_EQUAL`/`_MESSAGE`）的命名规则，以及"Unity 是三文件（一个 .c 加两个头）"这一结构。
+2. [Unity Getting Started Guide](https://github.com/ThrowTheSwitch/Unity/blob/master/docs/UnityGettingStartedGuide.md)
+   支撑：测试文件的标准结构（`setUp`/`tearDown`、`test_` 前缀、`UNITY_BEGIN`/`RUN_TEST`/`UNITY_END`）、`TEST_PROTECT` 的捕获语义（本页 `tearDown` 里包 `_Verify` 的依据）、"单元测试不要跑在目标板上"的四条理由、native 与模拟器两条路线、每个模块一个可执行文件的做法。
+3. [CMock: A Summary](https://github.com/ThrowTheSwitch/CMock/blob/master/docs/CMock_Summary.md)
+   支撑：生成函数的家族与语义（`_Expect`/`_ExpectAndReturn`/`_ExpectAnyArgs`/`_Ignore`/`_IgnoreArg_`/`_ReturnThruPtr_`/`_AddCallback`/`_Stub`）、`_Init` 与 `_Verify` 必须手动调用的要求、`mock_prefix` 默认 `Mock`、`:mock_path` 默认 `mocks`、`:treat_externs` 默认 exclude、`:treat_as` 的合并规则、`:plugins` 列表、`fail_on_unexpected_calls` 默认 true、命令行 `ruby cmock.rb -o<配置>` 的用法、CMock 需要 Ruby 3.0 以上。
+4. [Ceedling README](https://github.com/ThrowTheSwitch/Ceedling)
+   支撑：`project.yml` 的最小结构（`:project`/`:paths`/`:cmock`）、`ceedling test:all` 与 `ceedling gcov:all`、`ceedling new --local` 把 Unity/CMock 装进 `vendor/`、Ceedling 需要 Ruby 3 以上、内置覆盖率插件与 mock 自动生成。
+5. [GCC Instrumentation Options](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)
+   支撑：`--coverage` 等价于编译期 `-fprofile-arcs -ftest-coverage` 加链接期 `-lgcov`；`.gcno` 与 `.gcda` 的生成与命名；"不开优化时覆盖率数据与源码更贴合"这条；`.gcda` 在源码与编译选项不变时会合并；`-fcondition-coverage` 配合 `gcov --conditions` 做条件覆盖。
+6. [CMake FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html)
+   支撑：`FetchContent_Declare`/`FetchContent_MakeAvailable` 的用法与版本（3.11 引入、`MakeAvailable` 3.14 起）、`<name>_SOURCE_DIR` 变量的来源、"GIT_TAG 建议用提交哈希而不是分支"这条安全建议。
+7. [gcovr 文档](https://gcovr.com/en/stable/)
+   支撑：gcovr 作为 gcov 前端生成文本/HTML/Cobertura/LCOV 报告的选项（`--txt`、`--html-details`、`--cobertura`、`--lcov`）、过滤参数与 Cobertura 之类机器可读格式在 CI 里的用途。
+
+:::tip[最后一条自检]
+上机之前问自己一句：**把这段代码的某个判断改反，我能在几秒内看到红吗？** 答不出来，说明这页的事还没做完——不是测试框架没装好。
+:::

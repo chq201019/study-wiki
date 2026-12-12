@@ -2,7 +2,7 @@
 id: build-system-03
 title: "03 pkg-config"
 sidebar_position: 4
-description: "构建系统 第 3 部分：pkg-config"
+description: "讲清 pkg-config 如何替编译器查出正确的头文件与库路径，展示 .pc 文件的结构、在 Makefile 与 CMake 中的用法，以及交叉编译时 PKG_CONFIG_PATH 与 sysroot 的常见陷阱。"
 ---
 
 # 03 pkg-config
@@ -41,7 +41,7 @@ $ pkg-config --variable=pc_path pkg-config
 
 pkg-config 的信息来自 `.pc` 文件：
 
-```
+```ini
 prefix=/usr
 exec_prefix=${prefix}
 libdir=${exec_prefix}/lib
@@ -101,7 +101,7 @@ export PKG_CONFIG_SYSROOT_DIR=$SYSROOT
 :::danger[最常见的交叉编译事故]
 不设这些变量，pkg-config 会返回**宿主机**的路径：
 
-```
+```text
 -I/usr/include/foo -L/usr/lib -lfoo      ← 这是 x86 的！
 ```
 
@@ -182,7 +182,7 @@ echo "=== 完成，产物在 ${INSTALLDIR} ==="
 
 推荐布局：
 
-```
+```text
 project/
 ├── build-x86/          # 本机构建（用于单元测试、快速迭代）
 ├── build-aarch64/      # 交叉构建

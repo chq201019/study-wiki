@@ -2,7 +2,7 @@
 id: shell-02
 title: "02 权限位：文件与目录的语义完全不同"
 sidebar_position: 3
-description: "Shell 与命令行 第 2 部分：权限位：文件与目录的语义完全不同"
+description: "ls -l 权限位的读法、文件与目录 rwx 语义的差别、umask 影响新建文件权限、setuid/setgid/sticky 特殊位，以及内核判定权限的先后顺序。"
 ---
 
 # 02 权限位：文件与目录的语义完全不同
@@ -17,7 +17,7 @@ mode=640 type=regular empty file links=1 inode=31050 size=0
 
 拆解第一列 `-rw-r-----`（10 个字符）：
 
-```
+```text
 位置:  0        1 2 3        4 5 6        7 8 9
        -        r w -        r - -        - - -
        │        └─┬┘         └─┬┘         └─┬┘

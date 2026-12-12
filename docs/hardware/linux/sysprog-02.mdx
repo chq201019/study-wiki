@@ -2,7 +2,7 @@
 id: sysprog-02
 title: "02 文件 IO：open / read / write / lseek / close"
 sidebar_position: 3
-description: "系统编程入门 第 2 部分：文件 IO：open / read / write / lseek / close"
+description: "从文件描述符的本质讲起，梳理 open 的 flags 与 mode、errno 的正确用法、read/write 返回值陷阱和 lseek 定位，并解释标准 IO 三种缓冲模式与输出丢失的原因。"
 ---
 
 # 02 文件 IO：open / read / write / lseek / close
@@ -84,7 +84,7 @@ int fd = open(const char *pathname, int flags, mode_t mode);
 int fd = open("/tmp/labQ/created.txt", O_WRONLY|O_CREAT|O_EXCL, 0644);
 ```
 
-```
+```text
 O_CREAT|O_EXCL first: fd=3 errno=0
 O_CREAT|O_EXCL again: fd=-1 errno=17 (File exists)
 ```
@@ -111,7 +111,7 @@ if (fd < 0) {
 
 实测：
 
-```
+```text
 open failed: errno=2 (No such file or directory)
 ```
 
@@ -155,7 +155,7 @@ ssize_t n = read(fd, b, 10);   // 请求 10 字节，只有 3 字节
 n = read(fd, b, 10);           // 再次读
 ```
 
-```
+```text
 read -> 3 (bytes available)
 read at EOF -> 0 (0 means EOF)
 ```
@@ -206,7 +206,7 @@ write(fd, "ABCDEFGH", 8);
 // 写完后偏移量自动前进
 ```
 
-```
+```text
 after write  off=8
 read 4 -> ABCD off=4
 SEEK_END off=8
@@ -261,7 +261,7 @@ int main(void) {
 }
 ```
 
-```
+```text
 [unbuffered][line]
 [full-no-newline][full-flushed]
 ```

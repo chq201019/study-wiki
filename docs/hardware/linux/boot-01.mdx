@@ -2,7 +2,7 @@
 id: boot-01
 title: "01 本页学什么 · 启动流程全链"
 sidebar_position: 2
-description: "启动流程全链 第 1 部分：本页学什么"
+description: "按 BootROM、SPL、U-Boot、内核、init 的顺序串起完整启动链路，说明每层职责与启动介质的选择，重点解读 U-Boot 常用命令、关键环境变量、bootargs 参数与自动启动流程。"
 ---
 
 # 01 本页学什么 · 启动流程全链
@@ -194,7 +194,7 @@ quiet
 
 嵌入式板子上典型的 `bootargs`：
 
-```
+```text
 console=ttyS0,115200 root=/dev/mmcblk0p2 rootwait rw earlyprintk
 ```
 
@@ -244,7 +244,7 @@ graph TB
 
 一个典型的 `bootcmd`：
 
-```
+```text
 bootcmd=load mmc 0:1 ${kernel_addr_r} zImage;
         load mmc 0:1 ${fdt_addr_r} ${fdtfile};
         bootz ${kernel_addr_r} - ${fdt_addr_r}

@@ -2,7 +2,7 @@
 id: cross-compile-02
 title: "02 静态链接 vs 动态链接"
 sidebar_position: 3
-description: "交叉编译与工具链 第 2 部分：静态链接 vs 动态链接"
+description: "对比静态链接与动态链接在体积、依赖和部署上的差异，指出 glibc 静态链接的坑，按优先级列出动态库查找路径与 RPATH 规则，并给出找不到库时的六步排查流程。"
 ---
 
 # 02 静态链接 vs 动态链接
@@ -78,7 +78,7 @@ at runtime the shared libraries from the glibc version used for linking
 
 当程序启动时，内核先读 ELF 的 **INTERP** 段找到动态链接器（`ld.so`），然后由 `ld.so` 按以下顺序查找 `NEEDED` 里列出的库：
 
-```
+```text
 1. DT_RPATH（若存在）—— ELF 里硬编码的路径（已废弃，但优先级最高）
 2. LD_LIBRARY_PATH 环境变量      ← 调试时最常用的手段
 3. DT_RUNPATH（若存在）—— RPATH 的现代替代品
@@ -136,7 +136,7 @@ for GNU/Linux 3.2.0, stripped
 :::danger[这个路径不存在会导致什么]
 如果目标板上的 `ld.so` 路径与 ELF 里写的不一致，内核加载时会直接失败：
 
-```
+```bash
 $ ./app
 -bash: ./app: No such file or directory
 ```

@@ -11,7 +11,7 @@ description: "从 stdio 缓冲、页缓存与 writeback 讲到 fsync 的边界�
 
 设备跑了一个月，某次断电重启后，`config.json` 变成 0 字节；另一次是半截 JSON，解析直接失败。代码里明明"写完就关了文件"，为什么还会丢？
 
-因为 `write()` 返回只说明数据进了内核页缓存，`close()` 更不等于落盘。**这页把"一次写"拆成四层缓冲，讲清 `fsync` 到底等什么、`rename` 原子替换为什么必须配目录 `fsync`，最后给出 C 和 Python 的完整实现。**
+因为 `write()` 返回只说明数据进了内核页缓存，`close()` 更不等于落盘。**这页把"一次写"拆成四层缓冲，讲清 `fsync` 到底等什么、`rename` 原子替换为什么必须配目录 `fsync`，最后给出 C 和 Python 的完整实现。**顺带把 `read`/`write` 的短读短写、`O_DIRECT` 的对齐前提、稀疏文件，以及 `io_uring` 和 `epoll` 各自管哪一段讲清楚。
 
 和站内其他页的分工：[文件系统深潜](../../hardware/linux/filesystem-deep) 讲 inode、日志、ext4 的磁盘布局；[C 文件锁](../c/filelock) 讲多进程互斥。这页只关心**持久化的顺序与原子性**：怎么让读者永远看不到半截文件，怎么让掉电后还能回到一个合法状态。
 
@@ -37,6 +37,24 @@ flowchart TD
 
 所以"写完"至少有三种含义：写进用户缓冲、写进内核、写进介质。**只有最后一种能扛掉电**，而确认它需要 `fsync`（或 `O_SYNC` 一类的同步写）。
 
+### read/write 的返回值：短读、短写与 EOF
+
+`read()` 和 `write()` 都只承诺"这一次搬了多少字节"，不承诺"搬满你要的 `count`"。把返回值直接当成 `count` 用，是这类 bug 的源头。
+
+| 返回值 | `read()` 的含义 | `write()` 的含义 |
+| --- | --- | --- |
+| `> 0` | 实际读到的字节数，可能小于 `count` | 实际写下的字节数，可能小于 `count` |
+| `0` | 文件末尾（偏移已在或已过 EOF） | 只有 `count` 为 0 的普通文件写才可能 |
+| `-1` | 出错，看 `errno` | 出错，看 `errno` |
+
+- **短读是合法结果**，不是错误：接近文件末尾、管道或终端当前只有这么多数据、被信号打断，都会让 `read()` 返回小于 `count` 的值。要凑够长度就得循环读。
+- **短写同样合法**：介质空间不足、碰到 `RLIMIT_FSIZE`、信号处理函数在写了一部分后打断，都会让 `write()` 少写。剩下的字节必须再写。
+- `EINTR` 的边界要分清：一个字节都没搬就失败，返回 `-1` 并置 `EINTR`；已经搬了至少一个字节再被打断，调用**按成功返回**已搬的字节数。所以"重试 `EINTR`"和"补齐短写"是两件事，都得写。
+- 单次调用的上限：Linux 上 `read()`/`write()` 一次最多传 `0x7ffff000`（2,147,479,552）字节，32 位和 64 位系统都一样；超出的部分不会传，只能靠返回值判断究竟传了多少。
+- `count` 为 0 时 `read()` 返回 0 且没有其它副作用（除非它顺手报了个错）。
+
+后面 `write_all()` 的写法，就是同时兜住 `EINTR` 和短写的最小骨架。
+
 ### stdio 缓冲：`printf` 之后数据可能还没进内核
 
 C 标准库的 `FILE` 有三种缓冲模式：
@@ -56,14 +74,28 @@ Python 的 `open()` 默认也是带缓冲的：文本模式在缓冲区里攒着
 
 `write()` 把数据复制进 page cache，并把对应的页标记为脏。内核的 writeback 线程按策略把脏页写回磁盘：
 
-- `dirty_expire_centisecs`：脏页超过多久必须回写，单位 0.01 秒。
-- `dirty_writeback_centisecs`：回写线程多久醒一次。
-- `dirty_background_ratio`：后台回写启动阈值。
-- `dirty_ratio`：进程自己动手回写的阈值。
+- `dirty_expire_centisecs`：脏页"够老"的门槛，单位 0.01 秒；超过这个时间的脏页会在回写线程下一次醒来时被写出。
+- `dirty_writeback_centisecs`：回写线程多久醒一次，单位同样是 0.01 秒。
+- `dirty_background_ratio`：脏页占可用内存的比例达到多少时，后台回写线程开始干活。
+- `dirty_ratio`：达到这个比例时，正在写磁盘的进程自己就得动手回写（被限流），而不是全推给后台。
 
 这些值可以 `sysctl` 查，也可以直接读 `/proc/sys/vm/` 下的同名文件。**默认值不是"数据安全"的承诺**，只是吞吐和延迟的折中。
 
-`sync()` 刷所有文件系统，`syncfs()` 刷一个，`fsync()` 刷一个文件。`sync_file_range()` 只做回写提示，**不保证元数据落盘，不能当 fsync 用**。
+`sync()` 刷所有文件系统，`syncfs()` 刷一个，`fsync()` 刷一个文件。`sync_file_range()` 只发起或等待指定区间的回写，**既不刷元数据、也不 flush 设备写缓存**，不能当 fsync 用。
+
+### O_DIRECT：绕过页缓存，代价是地址和长度都要对齐
+
+`open(path, O_RDONLY | O_DIRECT)` 让数据尽量在用户缓冲和设备之间直接传，不经过页缓存。它默认关闭，属于性能选项，一般情况下反而更慢——只有应用自己做缓存（数据库、自研存储引擎）时才值得考虑。
+
+对齐远不是"512 字节"一句话能说死的：
+
+- **限制因文件系统、内核版本而异，也可能完全不存在**。不对齐时有两种下场：返回 `EINVAL`，或者悄悄退化成缓冲 IO。后者最坑——你以为绕过了页缓存，其实没有。
+- 历史沿革：Linux 2.4 时代，多数基于块设备的文件系统要求文件偏移、长度、以及每个 IO 段的缓冲区地址都是**文件系统块大小**的整数倍（通常 4096 字节）；Linux 2.6.0 放宽到**块设备的逻辑块大小**（通常 512 字节）。
+- 怎么查：Linux 6.1 起可以用 `statx()` 的 `STATX_DIOALIGN` 问内核这个文件到底要求什么对齐；老接口有文件系统私有的查询方式（如 XFS 的 `XFS_IOC_DIOINFO`）；两者都没有时，用 `blockdev --getss` 看设备逻辑块大小，按它对齐最保守。
+- `O_DIRECT` 单独用**不等于** `O_SYNC`：它只是"尽量同步地传输"，并不保证数据与必要元数据都已落盘。要同步语义必须 `O_DIRECT | O_SYNC`。
+- 同一个文件不要混用 `O_DIRECT` 和缓冲 IO 或 `mmap`，就算文件系统能处理一致性，吞吐也会掉。
+
+对嵌入式设备要说清楚：`O_DIRECT` 只解决"别让页缓存多拷一次"，**不解决**"卡内部 FTL 和 GC 掉电会坏映射表"——那是介质层的问题，仍然要靠 `fsync` 加设备掉电保护。
 
 ### fsync 与 fdatasync 的边界
 
@@ -72,15 +104,15 @@ Python 的 `open()` 默认也是带缓冲的：文本模式在缓冲区里攒着
 | `fsync(fd)` | 文件数据加全部元数据（大小、时间戳、块映射） | 需要完整持久化 |
 | `fdatasync(fd)` | 数据加"能取回数据所需"的元数据（主要是大小与块映射） | 频繁写、不在乎 mtime |
 | `O_SYNC` 打开 | 每次 `write` 都等数据和元数据落盘 | 极少数必须逐笔同步的场景 |
-| `O_DSYNC` 打开 | 每次 `write` 等数据落盘，元数据按需 | 日志类写入 |
+| `O_DSYNC` 打开 | 每次 `write` 等数据与"取回数据所需"的元数据落盘（等价于每次 write 后 `fdatasync`） | 日志类写入 |
 | `msync(MS_SYNC)` | 刷 `mmap` 的共享映射 | 文件映射写回 |
 
 几个容易忽略的点：
 
-- `fsync` 只作用于**这个 fd 对应的文件**。要保证目录项（新文件名）也落盘，得单独 `fsync` 目录 fd。
-- `fsync` 失败必须处理。返回 `EIO` 说明数据可能已经丢了；返回 `ENOSPC` 说明没空间。忽略返回值等于假装成功。
+- `fsync` 刷的是**这个文件**（inode 与数据），不是这个 fd。它**不**保证文件所在目录的目录项落盘——要让新文件名在掉电后仍然存在，得单独 `fsync` 目录 fd。
+- `fsync` 失败必须处理。返回 `EIO` 说明同步过程中出错，数据可能已经丢了（Linux 4.13 起，写回错误会报给所有可能写过这份数据的 fd）；返回 `ENOSPC` 说明同步时空间不够。忽略返回值等于假装成功。
 - 有些文件系统对目录 `fsync` 是空操作，做了不亏；但依赖它之前，先在目标文件系统上验证。
-- 管道、socket、终端不是普通文件，`fsync` 会失败，别对它们调用。
+- 管道、FIFO、socket 这类特殊文件不支持同步，`fsync` 会返回 `EINVAL`，别对它们调用。
 
 ### rename 原子替换：读者永远看不到半截文件
 
@@ -118,6 +150,30 @@ ext4 默认开启 `auto_da_alloc`：检测到"先写临时文件、再 rename �
 - 网络文件系统（NFS）上的追加语义依赖服务端实现，不能按本地文件系统的假设用。
 - 单次 `write` 仍可能短写，尤其数据量大、被信号打断、磁盘满的时候，必须循环写。
 
+### 稀疏文件：`ls -l` 的大小不是占用的空间
+
+- `lseek()` 允许把偏移设到文件末尾之外，这一步**不改变文件大小**；之后在那里写数据，中间那段"空洞"读出来全是 `\0`。
+- 于是 `st_size`（`ls -l` 看到的）可以远大于实际占用（`du` 看到的）。按 `st_size` 估算容量、或者整个文件读进内存，都会踩坑。
+- 想找洞的位置用 `SEEK_HOLE` / `SEEK_DATA`（Linux 3.1 起）。但**文件系统没有义务报告洞**：最省事的实现可以直接把整个文件都算成数据，所以这两个 whence 不能用来精确统计占用。
+- 明确支持 `SEEK_HOLE`/`SEEK_DATA` 的文件系统：Btrfs（3.1）、XFS（3.5）、ext4（3.8）、tmpfs（3.8）、NFS（3.18）、FUSE（4.5）。
+- 稀疏文件 + 崩溃顺序也要小心：先 `lseek` 到远处写一字节、再回头写前面，中间没写的部分掉电后仍然是洞；拷贝或备份工具如果不认洞，会把洞实体化成真正的 0 块，文件瞬间变大。
+
+### io_uring 与 epoll 的边界：一个等就绪，一个交任务
+
+两者常被当成"异步 IO 的两代方案"，其实不在同一层：
+
+| | epoll | io_uring |
+| --- | --- | --- |
+| 模型 | 就绪通知：告诉你"现在能读/能写" | 提交-完成：把 read/write/fsync 这些操作本身交给内核 |
+| 谁真正搬数据 | 你的代码接着调 `read()`/`write()` | 内核异步执行，结果放进完成队列 |
+| 完成信号 | `epoll_wait()` 返回就绪的 fd 个数 | 每条 CQE 的 `res` 就是等价系统调用的返回值，出错时是 `-errno` |
+| 普通文件 | 不支持：`epoll_ctl()` 失败 `EPERM` | 可以提交文件操作 |
+
+- `epoll` 监视的是"IO 是否可能"，它自己不搬数据。普通磁盘文件没有"数据还没到"这回事，永远算就绪；所以内核干脆不支持——把它塞进 `epoll` 会直接失败：`EPERM`，目标 fd 不支持 epoll。
+- 这就是为什么"用 epoll 做文件 IO"从来不是个方案：网络、管道、串口用 epoll；文件要么阻塞读写配线程池，要么上 `io_uring`。
+- `io_uring` 是 Linux 专有接口：提交队列（SQ）里放 SQE，内核处理完把 CQE 放进完成队列（CQ），`res` 对应系统调用的返回值，错误用 `-errno` 而不是 `errno`。用户态一般通过 liburing 使用。
+- 关键差别在顺序：`io_uring` 的请求可以乱序完成，需要严格顺序得自己用链接标志或串行化。**`fsync` 的语义也不会因为换了提交接口而变强**——它只是被提交的操作之一。
+
 ### 掉电丢数据的真实原因
 
 按出现频率排：
@@ -125,7 +181,7 @@ ext4 默认开启 `auto_da_alloc`：检测到"先写临时文件、再 rename �
 1. **只 `write` 没 `fsync`**：数据还在页缓存，内核没来得及回写。
 2. **`fsync` 了文件，没 `fsync` 目录**：新文件名可能没落盘，重启后回到旧文件，甚至看到旧文件和新文件都不在的瞬间状态。
 3. **rename 之前没 `fsync` 数据**：目录项先落盘，数据块还没分配，新文件变成 0 字节或半截。
-4. **磁盘或闪存控制器的写缓存**：`fsync` 发出了 flush，但设备忽略了，或者缓存没有掉电保护。机械盘可以用 `hdparm -W` 看写缓存状态，NVMe 可以查 `nvme id-ctrl` 的 VWC 字段。
+4. **磁盘或闪存控制器的写缓存**：`fsync` 发出了 flush，但设备忽略了，或者缓存本身没有掉电保护。机械盘可以用 `hdparm -W` 看写缓存状态；NVMe 可以看 `nvme id-ctrl` 输出里控制器自己声明的易失写缓存能力。
 5. **eMMC/SD 卡的 FTL 与垃圾回收**：卡内部做地址映射和 GC，掉电可能损坏映射表。工业级卡和普通卡在这一项上差别很大。
 6. **忽略了 `fsync` 的错误**：`ENOSPC`、`EIO` 被吞掉，程序以为写成功。
 7. **文件系统自身的提交间隔**：ext4 默认约 5 秒提交一次日志，`data=ordered` 只保证数据在元数据提交前写好，不等于每次写都持久。
@@ -165,6 +221,10 @@ static int write_all(int fd, const char *buf, size_t len) {
         ssize_t n = write(fd, buf, len);
         if (n < 0) {
             if (errno == EINTR) continue;
+            return -1;
+        }
+        if (n == 0) {            /* 普通文件不该返回 0，但不能在这里死循环 */
+            errno = EIO;
             return -1;
         }
         buf += (size_t)n;
@@ -292,8 +352,8 @@ def safe_write(path: str, text: str, mode: int = 0o644) -> None:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
             f.flush()
+            os.chmod(tmp, mode)   # 先改权限再 fsync，mode 才会一起落盘
             os.fsync(f.fileno())
-        os.chmod(tmp, mode)
         os.replace(tmp, path)
         tmp = None
         if os.name == "posix":
@@ -345,6 +405,8 @@ wc -l append.log
 | 挂载选项 | `findmnt -no OPTIONS /` | `data=ordered`、`barrier`、`commit` |
 | 磁盘写缓存 | `hdparm -W /dev/<disk>` | `write-caching` 是否开启 |
 | 文件映射到的块 | `filefrag -v app.conf` | 是否碎片化、是否落在预期位置 |
+| 大小与真实占用 | `ls -l app.conf; du -h app.conf` | 稀疏文件时两者差多少 |
+| 设备逻辑块大小 | `blockdev --getss /dev/<disk>` | `O_DIRECT` 对齐的保守粒度 |
 | 崩溃一致性 | 见下面的 kill 测试 | 文件是否始终可解析 |
 
 kill 测试只能证明进程崩溃时旧文件还在，**证明不了掉电**。想验证真正的掉电语义，需要在虚拟机里 `virsh destroy`，或者用 `dm-flakey` 模拟设备故障；生产上更实际的做法是把文件系统换成带日志和校验的，并给设备加掉电保护。
@@ -353,6 +415,7 @@ kill 测试只能证明进程崩溃时旧文件还在，**证明不了掉电**�
 
 ```bash
 printf '%s\n' '{"mode":"fast","retries":3}' > payload.json
+printf '%s\n' '{"mode":"slow","retries":1}' > app.conf   # 先放一份合法的旧内容
 for i in $(seq 1 50); do
     ./safe_write app.conf < payload.json &
     pid=$!
@@ -379,7 +442,10 @@ echo "测试结束"
 | 日志最后几行丢失 | stdio 全缓冲，进程被强杀 | 关键日志后 `fflush`，或用无缓冲/`O_SYNC` |
 | 多进程写同一日志互相覆盖 | 用了 `lseek` 加 `write` 而不是 `O_APPEND` | 用 `O_APPEND`，或外部加锁 |
 | `fsync` 成功但数据仍丢 | 设备写缓存没掉电保护，或忽略了 fsync 错误 | 查设备缓存策略，检查每个 `fsync` 返回值 |
-| 目录 `fsync` 返回 `EINVAL` | 目标不是目录，或文件系统不支持 | 确认 fd 来自 `open(dir, O_DIRECTORY)` |
+| `read`/`write` 少搬了字节 | 短读/短写被当成"已传完" | 循环到凑够长度或读到 EOF |
+| `O_DIRECT` 读写报 `EINVAL` | 缓冲区地址、长度或文件偏移没对齐 | 按 `blockdev --getss` 或 `STATX_DIOALIGN` 对齐 |
+| 文件很大但 `du` 很小 | 稀疏文件，洞没有分配真实块 | 正常现象；别按 `st_size` 估算占用 |
+| 目录 `fsync` 返回 `EINVAL` | fd 不是目录，或指向不支持同步的特殊文件 | 确认 fd 来自 `open(dir, O_DIRECTORY)` |
 
 ## 下一步
 
@@ -390,7 +456,17 @@ echo "测试结束"
 
 ## 参考资料
 
-- Linux man-pages：`write(2)`，短写、`O_APPEND` 与错误语义，https://man7.org/linux/man-pages/man2/write.2.html
-- Linux man-pages：`fsync(2)`，`fsync` 与 `fdatasync` 的差别及错误处理，https://man7.org/linux/man-pages/man2/fsync.2.html
-- Linux man-pages：`rename(2)`，原子替换与 `EXDEV`，https://man7.org/linux/man-pages/man2/rename.2.html
+- Linux man-pages：`read(2)`，返回值语义、短读、EOF 与单次传输上限 `0x7ffff000`，https://man7.org/linux/man-pages/man2/read.2.html —— 支撑"read/write 的返回值"一节。
+- Linux man-pages：`write(2)`，短写的原因、`EINTR` 边界、`O_APPEND` 的"定位加写入"原子性，https://man7.org/linux/man-pages/man2/write.2.html —— 支撑短写与追加原子性。
+- Linux man-pages：`fsync(2)`，`fsync` 与 `fdatasync` 的差别、目录项不随文件 `fsync` 落盘、`EIO`/`EINVAL` 语义，https://man7.org/linux/man-pages/man2/fsync.2.html —— 支撑"fsync 与 fdatasync 的边界"整节。
+- Linux man-pages：`open(2)`，`O_APPEND`、`O_SYNC`/`O_DSYNC`、`O_DIRECT` 的对齐限制与查询方式，https://man7.org/linux/man-pages/man2/open.2.html —— 支撑 `O_DIRECT` 与 `O_DSYNC` 的定义。
+- Linux man-pages：`rename(2)`，原子替换与 `EXDEV`，https://man7.org/linux/man-pages/man2/rename.2.html —— 支撑"rename 原子替换"一节。
+- Linux man-pages：`lseek(2)`，空洞语义、`SEEK_HOLE`/`SEEK_DATA` 及支持的文件系统，https://man7.org/linux/man-pages/man2/lseek.2.html —— 支撑稀疏文件一节。
+- Linux man-pages：`sync_file_range(2)`，不写元数据、不 flush 设备写缓存，https://man7.org/linux/man-pages/man2/sync_file_range.2.html —— 支撑"不能当 fsync 用"。
+- Linux man-pages：`epoll_ctl(2)`（普通文件或目录注册返回 `EPERM`），https://man7.org/linux/man-pages/man2/epoll_ctl.2.html；`epoll(7)`（就绪通知的定位），https://man7.org/linux/man-pages/man7/epoll.7.html —— 支撑 epoll 与 io_uring 的边界。
+- Linux man-pages：`io_uring(7)`，提交/完成队列模型与 `res` 用 `-errno` 表示错误，https://man7.org/linux/man-pages/man7/io_uring.7.html
+- Linux man-pages：`mkstemp(3)`，临时文件权限 0600，https://man7.org/linux/man-pages/man3/mkstemp.3.html —— 支撑"怎么做"里为什么必须 `fchmod`。
+- Linux 内核文档：`/proc/sys/vm/`，`dirty_expire_centisecs`、`dirty_writeback_centisecs`、`dirty_background_ratio`、`dirty_ratio` 的单位与含义，https://docs.kernel.org/admin-guide/sysctl/vm.html —— 支撑页缓存与 writeback 一节。
+- Linux 内核文档：ext4 挂载选项，`commit` 默认 5 秒、`auto_da_alloc` 的启发式、`data=ordered` 的顺序，https://docs.kernel.org/admin-guide/ext4.html —— 支撑 ext4 相关表述与 `auto_da_alloc` 提示框。
+- glibc 头文件 `libio/stdio.h`，`BUFSIZ` 定义为 8192，https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=libio/stdio.h;hb=HEAD —— 支撑 stdio 缓冲一节的数字。
 - OSTEP：File Systems 一章，页缓存与持久化的教学模型，https://pages.cs.wisc.edu/%7Eremzi/OSTEP/file-intro.pdf

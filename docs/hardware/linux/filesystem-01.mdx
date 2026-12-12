@@ -2,7 +2,7 @@
 id: filesystem-01
 title: "01 本页学什么 · 文件系统与存储"
 sidebar_position: 2
-description: "文件系统与存储 第 1 部分：本页学什么"
+description: "inode 与文件名为什么分开存、硬链接与软链接的本质差异、目录链接数为何是 2、删除后文件何时真正释放空间，以及 ext4/f2fs/squashfs/ubifs/tmpfs 的选型依据。"
 ---
 
 # 01 本页学什么 · 文件系统与存储
@@ -196,7 +196,7 @@ dir=/tmp/labC/d1 links=3 inode=31068
 - 第 2 个：该目录内部的 `.`（自己）
 - 每多一个子目录：子目录内部的 `..` 也指向它 → **+1**
 
-```
+```text
 /tmp/labC/d1              ← 链接 1（父目录的条目）
 /tmp/labC/d1/.            ← 链接 2（自己）
 /tmp/labC/d1/sub/..       ← 链接 3（子目录的 ..）

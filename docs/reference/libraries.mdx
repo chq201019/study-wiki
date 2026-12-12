@@ -2,7 +2,7 @@
 id: libraries
 title: 库与版本清单
 sidebar_position: 6
-description: 官方组件、常用 Arduino 库与版本锁定方法。
+description: ESP-IDF 5.5 与 arduino-esp32 3.3 的版本基线、官方与第三方组件清单、常用 Arduino 库、版本锁定与跨版本迁移要点，以及版本搭配和选库的判断标准。
 ---
 
 # 库与版本清单
@@ -131,7 +131,7 @@ idf.py fullclean          # 依赖变化后必须
 
 `platform.txt` 或开发板管理器里固定版本号。团队协作时在 `README` 里写清：
 
-```
+```text
 开发板：esp32:esp32:esp32s3
 核心版本：3.3.11
 分区方案：16MB with spiffs

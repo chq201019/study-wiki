@@ -2,7 +2,7 @@
 id: filesystem-02
 title: "02 挂载机制"
 sidebar_position: 3
-description: "文件系统与存储 第 2 部分：挂载机制"
+description: "挂载到底做了什么、为何挂载点原内容会被遮挡、fstab 六个字段与 ro/noatime 等嵌入式挂载选项的意义，以及 VFS 分层和按存储介质选文件系统的决策路径。"
 ---
 
 # 02 挂载机制
@@ -232,7 +232,7 @@ mount -o loop -t squashfs rootfs.squashfs /mnt
 
 ### 5.4 ubifs 与 UBI 的关系
 
-```
+```text
 硬件：Raw NAND
   ↑
 MTD 子系统        (/dev/mtd0, /dev/mtd1 ...)

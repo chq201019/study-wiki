@@ -2,7 +2,7 @@
 id: kernel-01
 title: "01 本页学什么 · 内核与驱动入门"
 sidebar_position: 2
-description: "内核与驱动入门 第 1 部分：本页学什么"
+description: "Linux 内核分层、设备树 .dts 语法与 compatible 匹配、字符设备驱动模型和能 insmod 的内核模块写法，并说明 x86 虚拟机没有设备树和内核头文件时哪些能实测。"
 ---
 
 # 01 本页学什么 · 内核与驱动入门
@@ -151,7 +151,7 @@ graph LR
 
 典型包含关系：
 
-```
+```text
 sun8i-h3.dtsi            ← SoC 级（全志 H3 的所有外设控制器）
     ↑ /include/
 sun8i-h3-nanopi-neo.dts  ← 板级（NanoPi NEO 用了哪些外设、GPIO 怎么接）

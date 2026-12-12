@@ -1,0 +1,150 @@
+{
+  "round": 3,
+  "tasks": [
+    {
+      "path": "docs/software/systems/03-file-io.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 472,
+      "title": "文件 IO",
+      "claims_checked": 16,
+      "fixes": [
+        "fsync 语义改为刷文件而非 fd",
+        "O_DSYNC 改为等价每次 fdatasync",
+        "Python 示例 chmod 移到 fsync 前",
+        "write_all 补 n==0 保护",
+        "补 O_DIRECT/稀疏文件/io_uring 边界"
+      ],
+      "summary": "按 man7 与内核文档核对 16 条，修正 fsync/O_DSYNC 语义与示例顺序，补短读短写、O_DIRECT、稀疏文件、io_uring 边界。",
+      "sources": [
+        {"url": "https://man7.org/linux/man-pages/man2/read.2.html", "title": "read(2)"},
+        {"url": "https://man7.org/linux/man-pages/man2/fsync.2.html", "title": "fsync(2)"},
+        {"url": "https://man7.org/linux/man-pages/man2/open.2.html", "title": "open(2)"},
+        {"url": "https://docs.kernel.org/admin-guide/ext4.html", "title": "ext4 文档"}
+      ]
+    },
+    {
+      "path": "docs/hardware/rf/01-antenna-basics.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 382,
+      "title": "天线基础",
+      "claims_checked": 12,
+      "fixes": [
+        "VSWR 2 与 -10dB 的对应改为严格表述",
+        "FR4 εr 改为微带 εeff 并补 λg 公式",
+        "补 15mm 净空与 IPEX 挖空要求",
+        "新增 dBm/EIRP/链路预算小节",
+        "IFA 增益补 +3.3dBi 参考"
+      ],
+      "summary": "重算全部数值并对照 TI AN058/DN007 与 ITU 建议，修正 VSWR/εeff 表述，补净空、dBm/EIRP 与链路预算。",
+      "sources": [
+        {"url": "https://www.ti.com/lit/an/swra161b/swra161b.pdf", "title": "TI AN058 天线选型"},
+        {"url": "https://www.ti.com/lit/an/swru120d/swru120d.pdf", "title": "TI DN007 IFA"},
+        {"url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html", "title": "ESP32-S3 PCB 布局指南"},
+        {"url": "https://www.itu.int/rec/R-REC-P.525", "title": "ITU-R P.525 自由空间衰减"}
+      ]
+    },
+    {
+      "path": "docs/software/testing/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 134,
+      "title": "测试与 CI",
+      "claims_checked": 0,
+      "fixes": [
+        "新建栏目首页",
+        "三层测试对比表",
+        "工具链全景",
+        "阅读顺序与课程页分工"
+      ],
+      "summary": "新建 134 行栏目首页：主机单元测试/目标板/HIL 三层对比、工具链、阅读顺序与学习路径。",
+      "sources": [
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/unit-tests.html", "title": "ESP-IDF 单元测试"},
+        {"url": "https://www.throwtheswitch.org/unity", "title": "Unity"},
+        {"url": "https://docs.zephyrproject.org/latest/develop/test/ztest.html", "title": "Zephyr ztest"},
+        {"url": "https://docs.espressif.com/projects/pytest-embedded/en/latest/", "title": "pytest-embedded"}
+      ]
+    },
+    {
+      "path": "docs/software/testing/01-unit-test.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 443,
+      "title": "MCU 单元测试：在主机上测固件逻辑",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 443 行单元测试页",
+        "切缝与替身策略",
+        "CMake 与 Ceedling 两种工程",
+        "CMock 用例与覆盖率",
+        "11 行常见坑"
+      ],
+      "summary": "新建 443 行：硬件依赖切缝、Unity/CMock、CMake 与 Ceedling、覆盖率口径、边界与故障注入。",
+      "sources": [
+        {"url": "https://github.com/ThrowTheSwitch/Unity", "title": "Unity"},
+        {"url": "https://github.com/ThrowTheSwitch/CMock/blob/master/docs/CMock_Summary.md", "title": "CMock 摘要"},
+        {"url": "https://github.com/ThrowTheSwitch/Ceedling", "title": "Ceedling"},
+        {"url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html", "title": "GCC 覆盖率选项"}
+      ]
+    },
+    {
+      "path": "docs/software/testing/02-hil-ci.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 333,
+      "title": "硬件在环与 CI：让流水线跑在真板上",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 333 行 HIL/CI 页",
+        "台架架构与串口协议",
+        "pytest/pyserial 用例",
+        "自托管 runner 与烧录",
+        "flaky 与门禁分级"
+      ],
+      "summary": "新建 333 行：HIL 台架、串口帧协议、pytest 用例、自托管 runner、烧录复位、日志产物与 flaky 处理。",
+      "sources": [
+        {"url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow", "title": "GitHub 自托管 runner"},
+        {"url": "https://docs.pytest.org/en/stable/how-to/fixtures.html", "title": "pytest fixtures"},
+        {"url": "https://pyserial.readthedocs.io/en/latest/pyserial_api.html", "title": "pySerial API"},
+        {"url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/basic-commands.html", "title": "esptool 命令"}
+      ]
+    },
+    {
+      "path": "batch",
+      "lane": "Q",
+      "status": "polished",
+      "summary": "13 个 Linux 页补 41 个代码围栏语言，重写 13 条 description。",
+      "fixes": [
+        "41 个空围栏补 text/ini/bash",
+        "13 条 description 扩到 81～110 字",
+        "未改代码内容与行数"
+      ],
+      "sources": []
+    },
+    {
+      "path": "batch",
+      "lane": "Q",
+      "status": "polished",
+      "summary": "12 个混合页面补 21 处围栏/描述。",
+      "fixes": [
+        "18 个空围栏补 text",
+        "3 条 description 扩写",
+        "围栏与行数校验通过"
+      ],
+      "sources": []
+    },
+    {
+      "path": "batch",
+      "lane": "Q",
+      "status": "polished",
+      "summary": "12 个其余页面补 12 个围栏语言与 6 条 description。",
+      "fixes": [
+        "12 个空围栏补 text",
+        "6 条 description 扩写",
+        "行数保持不变"
+      ],
+      "sources": []
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 id: process-02
 title: "02 fork / exec / wait 三部曲"
 sidebar_position: 3
-description: "进程与信号 第 2 部分：fork / exec / wait 三部曲"
+description: "拆解 shell 执行一条命令时的 fork、exec、wait 全过程，验证写时复制下父子进程地址与取值的差异，讲清退出状态解码以及僵尸进程、孤儿进程的成因和清理办法。"
 ---
 
 # 02 fork / exec / wait 三部曲
@@ -91,7 +91,7 @@ int main(void) {
 
 实测输出：
 
-```
+```text
 child  pid=696791 ppid=696790 shared=999 addr=0x7ffcd3280128
 parent pid=696790 child=696791 shared=100 addr=0x7ffcd3280128 exit=0
 ```
@@ -133,7 +133,7 @@ int main(void) {
 }
 ```
 
-```
+```text
 before exec: pid=696816
 AFTER exec: same pid, new program
 ```
@@ -159,7 +159,7 @@ AFTER exec: same pid, new program
 
 退出状态是一个 16 位整数，编码了"怎么死的"：
 
-```
+```text
 位 15......8 | 位 7 | 位 6.....0
   退出码     | core |  信号编号
 （正常退出时）      （被信号杀死时）
@@ -184,7 +184,7 @@ waitpid(p1, &st, 0);
 waitpid(p2, &st, 0);
 ```
 
-```
+```text
 exit(42):  WIFEXITED=1 WEXITSTATUS=42
 SIGKILL:   WIFSIGNALED=1 WTERMSIG=9
 ```
@@ -240,7 +240,7 @@ ps -eo pid,ppid,stat,comm | awk '$3 ~ /Z/'
 
 实测（父进程立即退出，子进程 sleep 2 秒看 ppid 变化）：
 
-```
+```text
 parent=696823 exiting immediately
 [before] child=696824 ppid=696823
 [after ] child=696824 ppid=1

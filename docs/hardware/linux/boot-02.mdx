@@ -2,7 +2,7 @@
 id: boot-02
 title: "02 阶段四：内核启动"
 sidebar_position: 3
-description: "启动流程全链 第 2 部分：阶段四：内核启动"
+description: "梳理内核启动的三个里程碑与 initramfs 的必要性，解读 dmesg 时间戳和 initcall_debug 等启动参数，并给出 init 交接过程、systemd 启动分析与启动失败的排查对照表。"
 ---
 
 # 02 阶段四：内核启动
@@ -40,7 +40,7 @@ ARM64 上用 `booti` 命令启动 `Image`，ARM32 上用 `bootz` 启动 `zImage`
 
 实测本机 dmesg 里的关键事件：
 
-```
+```text
 [    0.000000] Kernel command line: BOOT_IMAGE=/boot/vmlinuz-6.12.94+deb13-amd64 root=UUID=... ro quiet
 [    1.686094] Run /init as init process
 [    4.580146] EXT4-fs (sda1): mounted filesystem d45532a8-... ro with ordered data mode.
@@ -134,7 +134,7 @@ usr/lib/modules/6.12.94+deb13-amd64
 
 **`quiet` 会压低 console_loglevel，导致大量内核信息不显示**。在开发板上排查问题时，务必把它去掉，并加上：
 
-```
+```text
 earlyprintk          # 尽早输出（在串口初始化前用，排查早期崩溃）
 ignore_loglevel      # 忽略级别限制，全部输出
 initcall_debug       # 打印每个 initcall 的耗时（★★ 排查启动卡住的神器）
@@ -143,7 +143,7 @@ initcall_debug       # 打印每个 initcall 的耗时（★★ 排查启动卡�
 :::tip[initcall_debug 是排查启动卡住的终极武器]
 启动时加 `initcall_debug`，内核会打印**每一个子系统初始化函数的耗时**：
 
-```
+```text
 [    1.234567] calling  spi_init+0x0/0x100 @ 1
 [    1.240000] initcall spi_init+0x0/0x100 returned 0 after 5000 usecs
 ```

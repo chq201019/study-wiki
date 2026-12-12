@@ -1,0 +1,444 @@
+---
+id: 02-hil-ci
+title: "HIL 硬件在环：让 CI 在真实板子上跑用例"
+sidebar_position: 2
+description: "把固件烧进真板子、用 pytest 与 pyserial 跑串口用例、用自托管 runner 做门禁：台架结构、帧协议、复位与烧录、日志产物、flaky 处理的完整落地流程。"
+---
+
+# HIL 硬件在环：让 CI 在真实板子上跑用例
+
+**这页解决什么问题**：单元测试全绿，固件也能烧进去，可板子一到客户手上就复位；某个 bug 只在真机上出现，你只能在工位上手动敲串口命令复现，敲完还忘了当时发了什么。你想把"插上板子、烧固件、发命令、看应答、留日志"这套动作交给 CI，但一想到 USB 设备、驱动、复位时序就停在这里。
+
+分工先说清：宿主端纯逻辑与打桩在 [单元测试](./01-unit-test)；Unity 与 `idf.py` 那一套入门做法在 [测试](../../course/l7-engineering/testing)；产线单工位功能测试与不良品判定在 [功能测试](../../hardware/manufacturing/03-functional-test)。这页只做一件事——**让一条用例在真板子上可重复地跑起来，并且失败时留下能查的证据**。
+
+## 原理
+
+### HIL 补的是单测结构上抓不到的那一段
+
+单测把 HAL 打桩掉，证明"算法对"；HIL 拿**同一份烧进 flash 的二进制**当被测对象，证明"这份镜像、这块板子、这个电源、这条串口下，行为符合预期"。
+
+| 层级 | 被测物 | 抓得住什么 | 抓不住什么 |
+| --- | --- | --- | --- |
+| 宿主端单测 | 纯函数与状态机 | 换算、解析、边界条件 | 外设初始化、链接脚本、分区表 |
+| 驱动集成 | 单个驱动加真实器件 | 寄存器配置、总线时序 | 多外设互相干扰、复位后的状态 |
+| 台架 HIL | 整片固件加整块板 | 启动流程、看门狗、复位路径、端到端回路 | 批次差异、长期老化、机械寿命 |
+| 产线 FCT | 每块出厂板 | 焊接与错件、单板功能 | 长周期行为、跨设备交互 |
+
+这张表决定了 HIL 的定位：它不是"更多单测"，而是**把启动链路和真实时序纳入回归**。所以 HIL 用例的第一条永远是"板子能起来并自报版本"，而不是某个算法。
+
+### 台架的三段结构
+
+```mermaid
+flowchart TD
+    A["git push 或 pull request"] --> B["CI 调度 job"]
+    B --> C["自托管 runner 带治具标签"]
+    C --> D["pytest 收集 hil 标记的用例"]
+    D --> E["esptool 按偏移烧录固件"]
+    E --> F["复位并等待启动横幅"]
+    F --> G["按帧协议下发命令 解析应答"]
+    G --> H["断言 并把原始串口日志落盘"]
+    H --> I{"全部通过"}
+    I -->|"是"| J["上传 junit 与日志产物"]
+    I -->|"否"| K["保留现场 记入 flaky 看板"]
+```
+
+三个角色必须分清：CI 只负责调度和收产物；pytest 负责协议与断言；台架硬件负责供电、串口、复位。**测试代码里不该出现引脚号和设备路径**——它们属于 fixture 与环境变量，否则换一台治具就要改测试。这是 HIL 项目最常见的腐化方式：一开始图快，把 `COM5` 写进用例，第二台治具上线时全线返工。
+
+### 一条用例的完整时序
+
+```mermaid
+sequenceDiagram
+    participant T as pytest
+    participant S as 台架串口
+    participant D as 固件
+    T->>S: 打开端口 清空输入缓冲
+    T->>D: 触发复位
+    D-->>S: 启动横幅 ready
+    T->>S: 命令帧 含长度与校验
+    S->>D: 字节流
+    D-->>S: 应答帧
+    T->>T: 校验帧头 长度 校验和
+    T->>T: 断言并写日志
+```
+
+顺序有个容易踩反的地方：**先 open，再清输入缓冲，再复位，再等 ready**。反过来（先复位再 open）会丢掉启动横幅，表现就是"第一条用例必挂，后面都过"——因为后面几条的横幅是在端口已经打开之后才打出来的。
+
+### 串口协议：字节流要自己切帧
+
+固件的串口上通常同时有三种东西：启动日志、周期性的状态打印、命令应答。只用"读到换行就算一条"会有三个问题：
+
+1. 日志里出现一行长得像应答的文本，解析器会把它当数据。
+2. 噪声或热插拔会产生半截字节，没有长度字段就无法知道"这条到底收完没有"。
+3. 复位瞬间缓冲区里是上一轮的残留，第一条应答可能永远等不到。
+
+所以协议要自己定帧，字段职责分开：
+
+| 字段 | 宽度 | 职责 | 设计要点 |
+| --- | --- | --- | --- |
+| 帧头 | 2 字节 | 让接收端从噪声里对齐 | 避开 `0xff`：flash 擦除态是 `0xff`，上电早期容易读到一整片 |
+| 命令字 | 1 字节 | 区分请求与应答、区分功能 | 请求与应答用不同区段，别复用同一个值 |
+| 负载长度 | 2 字节 | 给出边界，接收端才知道收完没有 | 小端还是大端写进协议文档，两端必须一致 |
+| 负载 | 0 到上限 | 参数与返回值 | 定一个上限常量，固件与测试共用 |
+| 校验 | 4 字节 | 查传输错误 | 用 CRC-32；两端必须用同一套初值与位序 |
+
+校验这件事最容易"两边都觉得自己对"：Python 侧用 `zlib.crc32`，固件侧自己实现查表法，只要多项式、初值、输入输出反射有一处不同，校验就永远不过。写协议时把它写进文档，并在联调第一天用一组固定字节核对两边结果。
+
+超时语义要跟着 pyserial 的定义走：`timeout` 是秒，`timeout=0` 是非阻塞立即返回，`timeout=None` 会一直等到请求的字节数收满。**别用 `None`**：一条永远不回的应答会让整个 job 挂到 CI 的 job 超时，现场什么信息都没有。
+
+### 为什么必须自托管 runner
+
+GitHub 托管的 runner 是临时虚拟机，没有你的 USB 设备。板子插在谁的机器上，用例就得跑在谁的机器上——这就是自托管 runner 存在的理由。
+
+几条必须记住的规则：
+
+- runner 注册时会自动拿到 `self-hosted`、操作系统（`linux`）、架构（`x64`）这些默认标签，自定义标签用 `config.sh --labels` 在注册时加。
+- `runs-on` 的标签是**累积匹配**：`[self-hosted, linux, x64, hil-rig-01]` 要求四个全中，缺一个就永远排队，界面上只显示在等 runner，不会报错。
+- 已经注册的 runner **不能**再用 `config.sh` 加标签，要改只能走 REST API。标签名大小写不敏感，所以别靠大小写区分两台治具。
+- 标签一旦写错，最容易出现的现象不是报错，而是**永久排队**。上线前先在仓库的 Actions 页面确认 runner 的标签列表与 workflow 里的字符串逐字一致。
+
+自托管 runner 的代价是状态性：它没有"每个 job 一台干净 VM"的保证，工作目录、串口权限、上一次没退出的监视器都会留给下一个 job。所以工作区要每次清，同一台治具上的 job 要串行——用 workflow 级 `concurrency` 把组名设成治具号，保证同一组同时只有一个在跑。
+
+安全边界也要说清：自托管 runner 会被不可信代码持久污染（它不在临时 VM 里），公网仓库几乎不该用它跑 PR；私有仓库也要限制谁能开 PR。组织级 runner 会被多个仓库调度，用 runner group 收窄范围，或者用只能跑一个 job 的即时 runner。
+
+### 烧录与复位：谁按那个键
+
+进串口下载模式不是"打开端口"就能完成的事。Espressif 的文档写得很直接：芯片每次复位时决定启动模式，要进下载模式需要一次复位、正确的引脚状态，以及把对应的 strapping 引脚拉到指定电平。部分开发板（NodeMCU、WeMOS 一类）板载了自动复位电路，esptool 能自己完成这个动作；**自己画的板子和治具通常没有这套电路**，"开发机上好好的、治具上烧不进去"多半来自这里。
+
+两条可行路径：
+
+| 路径 | 怎么做 | 适用 |
+| --- | --- | --- |
+| 治具控制复位 | 用继电器或 MOS 管切芯片的复位脚，测试脚本调一个固定命令 | 长期运行的台架，推荐 |
+| esptool 自带流程 | 让 esptool 负责进入下载模式并复位 | 开发板、临时台架 |
+
+不要拿"打开串口"当复位手段。pyserial 的文档明确提示：某些操作系统或驱动在端口打开时会自动操作 RTS 和 DTR，若设置值与默认值不同，RTS 与 DTR 上可能出现毛刺。这个毛刺会让板子在你没准备好的时候复位，日志和用例状态全乱。要用 DTR 和 RTS 做复位，先按原理图确认这两根线接到哪，再用示波器或逻辑分析仪确认一次脉冲形状，别靠猜。
+
+## 怎么做
+
+### 第一步：把协议写成一张表
+
+一页纸，写清命令字、请求字段、应答字段、超时、错误码。然后固件与测试共用同一份定义：C 侧一个头文件，Python 侧一个模块，常量名一一对应。协议改了就两边一起改，别在测试里写魔法数。
+
+### 第二步：列台架清单
+
+| 设备 | 作用 | 坏了会怎样 |
+| --- | --- | --- |
+| 可切电源或继电器 | 上电、掉电、模拟客户拔插 | 用例偶发失败，且只在复位类用例里出现 |
+| USB 转串口 | 命令与日志通道 | 设备名漂移，用例报端口打不开 |
+| 复位线 | 确定性的复位 | 只能靠手动按键，HIL 无法无人值守 |
+| 治具编号贴纸 | 让日志能对上是哪台台架 | 失败无法归因到具体治具 |
+
+设备路径用 `/dev/serial/by-id/` 下的名字（Windows 上固定 COM 号），不要用 `ttyUSB0`：插拔顺序一变，编号就变。
+
+### 第三步：fixture 分层
+
+三层就够：session 级负责烧录（一次 job 烧一次），function 级负责复位与打开串口（每条用例一次），用例本身只写"发什么、期望什么"。这样一条用例失败时，你只需要判断是协议层、复位层还是断言层的问题。
+
+### 第四步：注册 runner 与打标签
+
+在仓库的 Actions 设置里新增 runner，按页面给的命令注册，注册时把治具号作为标签带上。注册完在 Actions 页面确认标签列表，再回去对一遍 workflow 里的 `runs-on`。
+
+### 第五步：日志与产物
+
+串口原始字节要**全量落盘**，不要只留 pytest 的断言信息：HIL 的失败常常是"应答慢了一拍"或"中间多了一行复位日志"，这些只在原始流里看得见。再配一份 JUnit XML 给 CI 展示用例级结果。
+
+产物上传有个安静的坑：`upload-artifact` 的 `if-no-files-found` 默认是 `warn`，路径写错时 job 依然是绿的，你只是"没有日志"。门禁里显式设成 `error`。另外 zip 上传会丢文件权限（目录 755、文件 644），需要可执行权限就先用 `tar` 打包再上传。
+
+### 第六步：门禁分级
+
+| 阶段 | 跑什么 | 失败怎么办 |
+| --- | --- | --- |
+| PR | smoke 子集：能启动、版本对、一条关键回路 | 阻断合并 |
+| 合入主干 | 全量 HIL | 阻断发布，并在看板上记一次 |
+| 发布前 | 复位路径、掉电路径、连续跑一段时间的稳定性 | 阻断发布，人工确认 |
+
+别把全量 HIL 放进每个 PR：一台治具的吞吐有限，PR 排队会让人开始绕过门禁——这比没有门禁更糟。
+
+## 代码
+
+### 1. 帧编解码，固件与测试共用一份
+
+```python
+# protocol.py —— 与固件里的 protocol.h 一一对应，改一边就必须改另一边
+import struct
+import zlib
+
+HEAD = b"\xa5\x5a"     # 帧头避开 0xff：flash 擦除态是 0xff，上电早期容易读到一整片
+MAX_PAYLOAD = 256      # 与固件的同名常量保持一致
+
+
+def crc32(data: bytes) -> int:
+    # zlib.crc32 返回无符号 32 位整数，用来查传输错误，不用于鉴权
+    return zlib.crc32(data) & 0xFFFFFFFF
+
+
+def encode(cmd: int, payload: bytes = b"") -> bytes:
+    if len(payload) > MAX_PAYLOAD:
+        raise ValueError(f"负载 {len(payload)} 字节超过 MAX_PAYLOAD")
+    body = struct.pack("<BH", cmd, len(payload)) + payload
+    return HEAD + body + struct.pack("<I", crc32(body))
+
+
+def decode(buf: bytes):
+    """从缓冲区里找一帧：不完整返回 None，由调用方继续读。"""
+    start = buf.find(HEAD)
+    if start < 0:
+        return None, b""
+    buf = buf[start:]
+    if len(buf) < 5:
+        return None, buf
+    cmd, length = struct.unpack("<BH", buf[2:5])
+    if length > MAX_PAYLOAD:
+        return None, buf[1:]        # 帧头是假的，丢一个字节重新对齐
+    end = 5 + length + 4
+    if len(buf) < end:
+        return None, buf            # 还没收全，等下一批字节
+    payload = buf[5:5 + length]
+    (got_crc,) = struct.unpack("<I", buf[5 + length:end])
+    if got_crc != crc32(buf[2:5 + length]):
+        return None, buf[1:]        # 校验错，按噪声处理
+    return {"cmd": cmd, "payload": payload}, buf[end:]
+```
+
+`decode` 的返回值是"帧加剩余缓冲"，调用方必须把剩余部分存回去。写成"读完一帧就清空缓冲"是丢帧的主要原因：一帧后面可能紧跟着下一帧的头部。
+
+### 2. pytest 台架 fixture
+
+```python
+# conftest.py —— 整套烧一次，每条用例复位一次，原始日志全程落盘
+import os
+import pathlib
+import subprocess
+import time
+
+import pytest
+import serial
+
+from protocol import decode, encode
+
+PORT = os.environ.get("HIL_PORT", "")                  # 例：/dev/serial/by-id/usb-...
+BAUD = int(os.environ.get("HIL_BAUD", "115200"))       # 与固件一致；本站入门线统一 9600
+FW = pathlib.Path(os.environ.get("HIL_FIRMWARE", "build/app.bin"))
+OFFSET = os.environ.get("HIL_FLASH_OFFSET", "")        # 从 build/flash_args 取，别抄别人的板子
+RESET = os.environ.get("HIL_RESET_CMD", "")            # 没有可控复位线就跳过，不要假装通过
+LOGDIR = pathlib.Path(os.environ.get("HIL_LOG_DIR", "artifacts/serial"))
+READY = b"ready"
+
+
+@pytest.fixture(scope="session", autouse=True)
+def flash_once():
+    if not PORT:
+        pytest.skip("未设置 HIL_PORT：这台机器上没有台架")
+    if not OFFSET:
+        pytest.skip("未设置 HIL_FLASH_OFFSET：偏移必须以 build/flash_args 为准")
+    # 超时按镜像大小和串口速率估，不要照搬别人的数字
+    timeout = float(os.environ.get("HIL_FLASH_TIMEOUT", "300"))
+    subprocess.run(["esptool", "--port", PORT, "write-flash", OFFSET, str(FW)],
+                   check=True, timeout=timeout)
+    return FW
+
+
+class Dut:
+    def __init__(self, ser, log_path):
+        self.ser = ser
+        self.log = open(log_path, "wb")
+        self.buf = b""
+
+    def _fill(self, deadline):
+        while time.monotonic() < deadline:
+            chunk = self.ser.read(self.ser.in_waiting or 1)
+            if chunk:
+                self.log.write(chunk)
+                self.log.flush()
+                self.buf += chunk
+                return True
+        return False
+
+    def reset_and_wait_ready(self, timeout=None):
+        timeout = float(os.environ.get("HIL_READY_TIMEOUT", "5")) if timeout is None else timeout
+        if not RESET:
+            pytest.skip("未配置 HIL_RESET_CMD：没有可控复位线时不要拿打开串口当复位")
+        self.ser.reset_input_buffer()
+        self.buf = b""
+        subprocess.run(RESET, shell=True, check=True)
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if READY in self.buf:
+                return
+            self._fill(deadline)
+        raise AssertionError(f"{timeout}s 内没等到启动横幅，原始日志见 {self.log.name}")
+
+    def cmd(self, code, payload=b"", timeout=None):
+        timeout = float(os.environ.get("HIL_CMD_TIMEOUT", "2")) if timeout is None else timeout
+        self.ser.write(encode(code, payload))
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            frame, self.buf = decode(self.buf)
+            if frame:
+                return frame
+            self._fill(deadline)
+        raise AssertionError(f"命令 0x{code:02x} 在 {timeout}s 内没有合法应答")
+
+    def close(self):
+        self.log.close()
+        self.ser.close()
+
+
+@pytest.fixture
+def dut(request):
+    LOGDIR.mkdir(parents=True, exist_ok=True)
+    # 参数化用例的名字里带方括号，落到文件名上要换掉
+    name = request.node.name.replace("[", "_").replace("]", "")
+    ser = serial.Serial(PORT, BAUD, timeout=0.1)
+    device = Dut(ser, LOGDIR / f"{name}.log")
+    device.reset_and_wait_ready()
+    yield device
+    device.close()
+```
+
+这里 `pytest.skip` 而不是 `assert` 是有意为之：没有台架的机器（比如同事的笔记本）应该跳过，而不是红一片。但要注意，**skip 在 CI 里也等于"没测"**，所以门禁脚本必须单独统计 skipped 的数量，否则"整套被跳过"和"全绿"在页面上长得一样。
+
+### 3. 用例只写意图
+
+```python
+# test_hil_rails.py —— 硬件细节留在 fixture，用例里只剩协议与断言
+import os
+
+import pytest
+
+# 限值只是形状示范：换成你规格书与试产统计里的数，不可照抄
+CASES = [
+    (0x10, "v33_mv", 3200, 3400),
+    (0x11, "i_idle_ma", 0, 60),
+]
+
+
+@pytest.mark.hil
+@pytest.mark.parametrize("code,field,lo,hi", CASES)
+def test_readback_in_range(dut, code, field, lo, hi):
+    frame = dut.cmd(code)
+    assert frame["cmd"] == code
+    value = int.from_bytes(frame["payload"][:2], "little", signed=False)
+    assert lo <= value <= hi, f"{field}={value} 超出 [{lo}, {hi}]，日志见 {dut.log.name}"
+
+
+@pytest.mark.hil
+def test_version_matches_build(dut):
+    frame = dut.cmd(0x01)                 # 固件把 git SHA 以 ASCII 回传
+    sha = frame["payload"].decode("ascii", "replace").strip()
+    expected = os.environ["GIT_SHA"]
+    assert sha == expected, f"板子上跑的是 {sha}，本次构建是 {expected}"
+```
+
+第二条用例值得单独写：HIL 最容易出的"假绿"就是**烧的是上一版固件**，一切断言都对，只是对的是旧代码。让固件把编译期注入的 SHA 回传，是最便宜的自证方式。
+
+### 4. workflow
+
+```yaml
+name: hil
+on:
+  pull_request:
+  schedule:
+    - cron: "0 18 * * *"        # UTC；按你的时区换算，别照抄这个时间
+
+concurrency:
+  group: hil-rig-01             # 组名就是治具号：同一台治具同时只跑一个
+  cancel-in-progress: false     # 别掐掉正在跑的那条，否则留下半套台架状态
+
+jobs:
+  hil:
+    runs-on: [self-hosted, linux, x64, hil-rig-01]   # 累积匹配，缺一个就永久排队
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 记录台架状态
+        run: |
+          uname -a
+          ls -l /dev/serial/by-id/
+      - name: 跑 HIL
+        env:
+          HIL_PORT: /dev/serial/by-id/usb-EXAMPLE-if00
+          HIL_BAUD: "115200"
+          HIL_FIRMWARE: build/app.bin
+          HIL_RESET_CMD: ./rig/reset.sh
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          set -o pipefail
+          # -x：第一条失败就停。台架出问题时后面全是噪声，先保住最早的现场
+          pytest -m hil -x --junit-xml=artifacts/hil.xml 2>&1 | tee artifacts/pytest.log
+      - name: 上传产物
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hil-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: error   # 默认是 warn：日志没传上去也显示绿
+```
+
+`if: always()` 不能省：用例失败时恰恰最需要日志，而上一步失败会跳过后面的普通 step。
+
+### 5. 台架上的烧录与归档
+
+```bash
+# 偏移与文件对从 ESP-IDF 的 build/flash_args 取，不要手抄别人板子的地址
+cd build
+esptool --chip esp32 merge-bin -o merged-flash.bin @flash_args
+esptool --port /dev/serial/by-id/usb-EXAMPLE-if00 write-flash 0x0 merged-flash.bin
+
+# 只有怀疑 flash 里有上一版残留配置时才整片擦除；启用了安全启动或加密的板子默认会被拒绝
+esptool --port /dev/serial/by-id/usb-EXAMPLE-if00 erase-flash
+```
+
+`merge-bin` 的价值是把若干偏移与文件对合成一个归档件：CI 里留一份"这次到底烧了什么"，比留一堆散文件可靠。`write-flash` 不写 `--chip` 时会自己识别芯片；但 `merge-bin` 一旦用上 `--flash-mode`、`--flash-size` 这类覆盖参数，就必须把 `--chip` 写上——可选值和引导区偏移都随芯片变。
+
+## 验证
+
+| 检查项 | 做法 | 通过标准 |
+| --- | --- | --- |
+| 串口枚举 | `ls -l /dev/serial/by-id/` | 出现与治具贴纸一致的设备名，插拔后不变 |
+| 烧录 | `esptool write-flash` 退出码 | 退出码 0，且随后版本命令返回的 SHA 等于本次构建 |
+| 用例收集 | `pytest -m hil --collect-only -q` | 收集到的 id 数量与用例表一致，不是 0 |
+| 全量 | `pytest -m hil --junit-xml=artifacts/hil.xml` | 退出码 0；XML 里 tests 大于 0、failures 为 0 |
+| 复位可控 | 手动执行一次 `HIL_RESET_CMD` | 日志里出现新的启动横幅，时间戳比上一条新 |
+| 串行 | 两个分支同时触发 | 同一 `concurrency` 组只有一个在跑，另一个排队 |
+| 产物 | 下载 artifact | 有 JUnit XML、pytest 日志、每条用例一份串口日志 |
+
+三条别忽略的判定细节：
+
+- **退出码 5 不是通过**。pytest 的退出码里，5 表示"一条用例都没收集到"，和 1（有用例失败）是两件事。门禁脚本要显式区分：5 要打印收集命令的输出并判失败，否则标记写错导致"一条没跑"会被读成"没问题"。
+- **JUnit XML 里 tests 为 0 也是没测**。只看红色和绿色不够，顺手断言 `tests` 字段大于 0。
+- **skip 要计数**。整套用例因为没配 `HIL_PORT` 被跳过时，退出码是 0。把 skipped 数写进 job summary，别让"跳过"混进"通过"。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 端口打不开，报 `SerialException` | 设备名漂移，或串口被别的进程占着 | 用 `/dev/serial/by-id/` 的稳定名字；检查上次的监视器有没有退出 |
+| 一开串口板子就复位 | 驱动在 open 时自动操作 RTS 与 DTR，设置值不同还会有毛刺 | 用治具复位命令或 esptool 的复位流程，别把 open 当复位 |
+| 第一条用例必挂、后面都过 | 先复位后开端口，启动横幅已经打完 | 顺序改成 open、清缓冲、复位、等 ready |
+| 拿到的是上一轮的应答 | 缓冲区里的残留没清 | 每次复位前 `reset_input_buffer()`，解析时先找帧头 |
+| 烧录失败但 job 是绿的 | 失败命令后面接了兜底语句，退出码没人检查 | `subprocess.run(..., check=True)`，shell 里别吞退出码 |
+| 产物缺失但 job 是绿的 | `if-no-files-found` 默认 `warn` | 显式设成 `error` |
+| 一条用例都没跑，页面却显示完成 | 标记拼错、`-m` 选不到，退出码 5 | 先 `--collect-only -q` 打印收集数，再判失败 |
+| 同一份代码两次结果不同 | 台架状态没重置：继电器、供电、上一条用例改过配置 | 每条用例前置复位，用例结束恢复现场；记入 flaky 看板 |
+| 自托管 runner 永久排队 | `runs-on` 里的标签与 runner 实际标签不匹配 | 去 Actions 页面核对标签，注意累积匹配且大小写不敏感 |
+| 让外部 PR 跑在自托管 runner 上 | runner 不在临时 VM 里，会被不可信代码持久污染 | 只对可信来源触发；用 runner group 收窄范围 |
+
+处理 flaky 的顺序很重要：先怀疑台架状态（复位、供电、上一次用例的残留），再怀疑协议（超时、帧边界），最后才怀疑固件。把顺序倒过来，你会花一整天在固件里找一个不存在的 bug。确实一时修不好的用例，用 `xfail` 标记隔离并写清原因和负责人，别把"重跑三次都过就算过"当策略：pytest 官方文档把重跑类插件定位成缓解手段，把隔离（quarantine）与修复当作正解，并提醒长期用 `xfail` 隔离本身也有风险。
+
+## 下一步
+
+先回 [本栏目导读](./) 看这三页的分工：宿主端纯逻辑和打桩在 [单元测试](./01-unit-test)，这一页管台架、协议与门禁。
+
+台架跑通以后，产物和日志的下一站是 [日志与可观测性](../systems/10-logging-observability)：把 HIL 的失败现场和设备的运行时日志对上时间戳，定位会快很多。要发布这一版固件，部署与回滚的流程在 [交叉编译与部署](../systems/12-cross-compile-deploy)。想把台架上的判定标准做成产线可复用的，看 [功能测试](../../hardware/manufacturing/03-functional-test)。
+
+## 参考资料
+
+1. pySerial API——`Serial` 的构造参数、`timeout` 三档语义（0、None、正数）、`reset_input_buffer()`、`read_until()`、打开端口时 RTS 与 DTR 可能出现的毛刺、`exclusive` 仅 POSIX 支持：https://pyserial.readthedocs.io/en/latest/pyserial_api.html
+2. pytest《How to use fixtures》——fixture 的五种 scope、`yield` 式清理、`conftest.py` 共享（支撑 fixture 分层那一节）：https://docs.pytest.org/en/stable/how-to/fixtures.html
+3. pytest《Flaky tests》——隔离与 `xfail` 的取舍、`PYTEST_CURRENT_TEST`、重跑类插件只算缓解（支撑 flaky 处理那一段）：https://docs.pytest.org/en/stable/explanation/flaky.html
+4. pytest 的行为文档——退出码 5 表示没收集到用例、`--cache-clear` 在 CI 上的建议、`--junit-xml` 的用法：https://docs.pytest.org/en/stable/reference/exit-codes.html 、https://docs.pytest.org/en/stable/how-to/cache.html 、https://docs.pytest.org/en/stable/how-to/output.html
+5. esptool《Basic Commands》与《Entering the Bootloader》——`write-flash` 的偏移加文件对、4096 字节擦除扇区、`erase-flash`、安全启动下引导区默认禁写、`merge-bin` 与 `@flash_args`，以及进下载模式要复位并拉对 strapping 引脚：https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/basic-commands.html 、https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/entering-bootloader.html
+6. GitHub 自托管 runner 文档——默认标签与 `runs-on` 的累积匹配、`config.sh --labels`、公网仓库的安全边界、`concurrency` 同组只跑一个：https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow 、https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels 、https://docs.github.com/en/actions/reference/security/secure-use 、https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+7. actions/upload-artifact 官方 README——`if-no-files-found` 默认 `warn`、`retention-days` 范围、zip 上传会丢文件权限（支撑日志与产物那一节）：https://github.com/actions/upload-artifact
+8. Python 标准库 `zlib`——`crc32()` 返回无符号 32 位整数，用于查错而非鉴权（支撑帧校验）：https://docs.python.org/3/library/zlib.html

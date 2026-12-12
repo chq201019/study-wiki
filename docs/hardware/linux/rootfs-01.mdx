@@ -2,7 +2,7 @@
 id: rootfs-01
 title: "01 本页学什么 · 根文件系统"
 sidebar_position: 2
-description: "根文件系统 第 1 部分：本页学什么"
+description: "说明根文件系统是什么、最小目录集合与启动必备项，讲透 BusyBox 靠 argv[0] 分发命令的原理及其与 coreutils 的差异，并给出库依赖查找与体积精简的实操方法。"
 ---
 
 # 01 本页学什么 · 根文件系统
@@ -70,13 +70,13 @@ $ ls -d /bin /sbin /etc /dev /proc /sys /tmp /lib /usr /var
 :::danger[缺 /dev/console 的典型症状]
 内核启动正常，但最后报：
 
-```
+```text
 Warning: unable to open an initial console.
 ```
 
 或者进 shell 后提示：
 
-```
+```text
 -/bin/sh: can't access tty; job control turned off
 ```
 

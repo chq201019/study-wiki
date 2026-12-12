@@ -2,7 +2,7 @@
 id: filesystem-03
 title: "03 分区：MBR vs GPT"
 sidebar_position: 4
-description: "文件系统与存储 第 3 部分：分区：MBR vs GPT"
+description: "MBR 与 GPT 在容量、分区数、容错上的差异，fdisk/parted/sgdisk 的只读查看与写操作风险，df 与 du 数字对不上的原因，以及 /dev 下主次设备号的含义。"
 ---
 
 # 03 分区：MBR vs GPT
@@ -21,7 +21,7 @@ description: "文件系统与存储 第 3 部分：分区：MBR vs GPT"
 :::tip[嵌入式板子的实际分区布局]
 SD 卡启动的板子常见布局（**注意第一个分区通常是 FAT，因为 BootROM 要读它**）：
 
-```
+```text
 /dev/mmcblk0p1  FAT32   128MB   ← boot 分区：内核 zImage/uImage、.dtb、boot.scr
 /dev/mmcblk0p2  ext4    剩余    ← rootfs：根文件系统
 ```

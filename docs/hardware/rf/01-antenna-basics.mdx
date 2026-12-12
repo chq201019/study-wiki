@@ -45,7 +45,13 @@ f = 2.4 × 10^9 Hz
 
 表中的振子长度已经乘了一个约 0.95 的**缩短系数**：导体末端有边缘电容，介质也会让波变慢，所以实际长度比理论值短一点。这个系数只是估算起点，**最终长度要靠 VNA 边剪边测**，不要按计算值一次剪死。
 
-同样的道理，PCB 上的天线比自由空间尺寸更短。FR4 的有效介电常数在 2.4 GHz 大约是 3～3.5，导波波长约为自由空间的 1/1.8，也就是 6.5～7 cm 量级。这就是为什么一颗 2.4 GHz 的 PCB 倒 F 天线可以做到 2～3 cm 长。
+同样的道理，PCB 上的天线比自由空间尺寸更短：FR4 和它下面的地平面会把导波波长压短。介质中的导波波长按下面这个关系估算，**εeff 是你的叠层和线宽决定的，必须自己算，不能照抄**：
+
+```text
+λg = λ0 / sqrt(εeff)
+```
+
+常见 2.4 GHz 50 Ω 微带线的 εeff 在 3～3.5，对应 λg ≈ 6.7～7.2 cm，约为自由空间的 1/1.7～1/1.9。这就是为什么一颗 2.4 GHz 的 PCB 倒 F 天线整体只要 2～3 cm：TI DN007 的参考设计是 25.7 × 7.5 mm（不含地平面）。
 
 ### 增益是把能量集中，不是把功率放大
 
@@ -69,8 +75,8 @@ dBi = dBd + 2.15
 | --- | --- | --- | --- | --- | --- |
 | 半波偶极子 | 约 6 cm | 2.15 dBi | 不需要大接地，但要平衡馈电 | 方向图稳定、好解释 | 体积大，通常要巴伦 |
 | 四分之一波长单极子 | 约 3 cm | 理想无限大地约 5.15 dBi | 需要足够大的地平面 | 结构简单、便宜 | 地一小效率就塌，方向图上翘 |
-| PCB 倒 F / 蛇形 | 约 2～3 cm | 0～3 dBi 量级 | 需要严格净空和参考地 | 印在板上，不占物料 | 带宽窄，怕外壳和电池 |
-| 陶瓷贴片 | 约 1～2 mm | -1～2 dBi 量级 | 对净空和地极敏感 | 体积极小 | 效率低、带宽窄，调试窗口小 |
+| PCB 倒 F / 蛇形 | 约 2～3 cm | 0～3 dBi 量级（TI DN007 参考板 +3.3 dBi） | 需要严格净空和参考地 | 印在板上，不占物料 | 带宽窄，怕外壳和电池 |
+| 陶瓷贴片 | 约 1～2 mm | -1～2 dBi 量级（按型号差异大） | 对净空和地极敏感 | 体积极小 | 效率低、带宽窄，调试窗口小 |
 | 外置胶棒 / 吸盘 | 几 cm 到十几 cm | 2～5 dBi 量级 | 依赖电缆和地 | 可以远离金属，可更换 | 有电缆损耗，体积大 |
 
 :::warning[“5 dBi 一定比 2 dBi 好”是错的前提]
@@ -78,6 +84,28 @@ dBi = dBd + 2.15
 
 看天线时至少同时看四个数：增益、效率、带宽、尺寸。只给一个 dBi 的 datasheet 基本没法选型。
 :::
+
+### dBm、EIRP 与链路预算
+
+天线前后的账都用 dBm 记。dBm 不是比值，是**相对于 1 mW 的绝对功率电平**（ITU-R V.574 把它写作 dB(mW)），所以 `0 dBm = 1 mW`：
+
+```text
+0 dBm  = 1 mW        10 dBm = 10 mW
+20 dBm = 100 mW      30 dBm = 1 W
++3 dB  = 功率翻倍     +10 dB = 功率 ×10
+```
+
+把发射功率、天线增益、馈线损耗合成一个数，就是 **EIRP（等效全向辐射功率）**：一个理论全向天线要发出同样的峰值功率密度，需要多少功率。链路预算就是把这个数一路减下去：
+
+```text
+EIRP(dBm)  = P_tx(dBm) + G_tx(dBi) - L_cable(dB)
+P_rx(dBm)  = EIRP(dBm) - FSPL(dB) + G_rx(dBi)
+链路闭合条件：P_rx >= 接收灵敏度(dBm)
+```
+
+代入一组常见值：20 dBm 输出、2 dBi 天线、1 dB 馈线，EIRP = 21 dBm；10 m 处 2.45 GHz 的 FSPL 约 60.2 dB，对端 0 dBi 天线收到约 -39 dBm。**增益加在左边，损耗减在右边，两头一比就是剩余的链路余量**——所谓“换个高增益天线能不能多跑 20 米”，算的就是这个。
+
+EIRP 是有法规上限的（各地、各频段不同），换高增益天线时要把馈线损耗和上限一起算，别只顾着加 dBi。认证侧的限值见 [认证与合规](./04-certification)。
 
 ### 驻波比与回波损耗：反射了多少
 
@@ -100,7 +128,9 @@ VSWR = (1 + |Γ|) / (1 - |Γ|)
 | 2.0 | 0.333 | 9.5 dB | 11.1% | 0.51 dB |
 | 3.0 | 0.500 | 6.0 dB | 25.0% | 1.25 dB |
 
-工程上常把 **VSWR ≤ 2（S11 ≤ -10 dB）** 当作“匹配及格线”，这不是法规限值，是几十年来形成的经验门槛。对 WiFi 这种带宽只有 80 MHz 左右的系统，真正要看的不是单点，而是**整个 2.400～2.4835 GHz 内 S11 都别高于 -6 dB**（也就是 VSWR 别超过 3）。
+工程上常把 **VSWR ≤ 2** 当作“匹配及格线”：TI 的 AN058 就是用 VSWR 2.0（回波损耗 9.5 dB）来判定天线带宽的。口语里常说的“S11 ≤ -10 dB”严格对应 VSWR 1.92，和 2.0 只差 0.5 dB 以内，日常混用问题不大，但写规格书时要说清用的是哪一个。这不是法规限值，是几十年形成的经验门槛。
+
+对 WiFi 这种带宽只有 80 MHz 左右的系统，真正要看的不是单点，而是**整个 2.400～2.4835 GHz 内 S11 都别高于 -6 dB**（也就是 VSWR 别超过 3）。
 
 还有一点容易误解：反射回来的功率不会凭空消失，它会回到功放，可能变成热。失配损耗只算了“没送出去”的那部分，功放额外承受的压力要另算。
 
@@ -132,6 +162,8 @@ flowchart LR
 **净空区（keep-out）是天线周围一块不允许有任何导体的三维区域**，包括铜箔、走线、过孔、地平面、电池、螺丝、屏蔽罩、石墨片、导电泡棉。注意“所有层”：只在顶层挖空、内层地还在，一样会把天线短路。
 
 尺寸不要自己发明。ESP32-S3-WROOM 系列模组的数据手册和乐鑫的硬件设计指南里有明确的 keep-out 图；用外置天线时，天线厂家也会给推荐净空。**没有图就照抄官方 evaluation board 或天线厂家的参考设计**，不要凭感觉画。
+
+能直接引用的数字有两个：乐鑫建议把模组的天线馈点尽量靠近底板边缘、让板载天线伸出板外；装进外壳之后，**天线周围各方向至少留 15 mm 净空**（ESP Hardware Design Guidelines — ESP32-S3，PCB Layout Design，“General Principles of PCB Layout for Modules”）。同一份文档还要求 IPEX 天线座下方所有层挖空，这正好印证前面的“所有层”原则。
 
 几条通用原则：
 
@@ -342,6 +374,9 @@ FSPL(dB) = 32.44 + 20 log10(f_MHz) + 20 log10(d_km)
 
 ## 参考资料
 
-1. Espressif, *ESP Hardware Design Guidelines — ESP32-S3*，PCB Layout Design 一章，含天线净空与 RF 走线要求：[https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html)
-2. Texas Instruments, *Antenna Selection Guide*，Application Note AN058（SWRA161B），天线形态取舍与匹配入门：[https://www.ti.com/lit/an/swra161b/swra161b.pdf](https://www.ti.com/lit/an/swra161b/swra161b.pdf)
-3. Texas Instruments, *2.4-GHz Inverted F Antenna*，Design Note DN007（SWRU120D），给出 25.7 × 7.5 mm 的 IFA 参考尺寸与净空做法：[https://www.ti.com/lit/an/swru120d/swru120d.pdf](https://www.ti.com/lit/an/swru120d/swru120d.pdf)
+1. Espressif, *ESP Hardware Design Guidelines — ESP32-S3*，PCB Layout Design 一章。支撑本文：天线周围各方向至少 15 mm 净空、IPEX 座下方所有层挖空、RF 走线 50 Ω 与 CLC 匹配、天线馈点靠板边：[https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html)
+2. Texas Instruments, *Antenna Selection Guide*，Application Note AN058（SWRA161B）。支撑本文：Table 1 各频段 λ 与 λ/4 数值、VSWR 表与“VSWR 2.0 / 回波损耗 9.5 dB 作为带宽判据”、dBd 与 dBi 相差 2.15 dB（原文写作 0 dBd = 2.14 dBi）、增益 = 效率 × 方向性、EIRP 与 Friis 链路公式：[https://www.ti.com/lit/an/swra161b/swra161b.pdf](https://www.ti.com/lit/an/swra161b/swra161b.pdf)
+3. Texas Instruments, *2.4-GHz Inverted F Antenna*，Design Note DN007（SWRU120D）。支撑本文：IFA 整体尺寸 25.7 × 7.5 mm（不含地平面）、参考板实测增益 +3.3 dBi、1 mm FR-4、馈点加 pi 匹配网络：[https://www.ti.com/lit/an/swru120d/swru120d.pdf](https://www.ti.com/lit/an/swru120d/swru120d.pdf)
+4. Texas Instruments, *Antenna Selection Quick Guide*，DN035 / SWRA351A。支撑本文：各形态天线的典型尺寸、效率与 VSWR 2:1 带宽对照（如 2.4 GHz IFA 26 × 8 mm、80% 效率、280 MHz 带宽）：[https://www.ti.com/lit/an/swra351a/swra351a.pdf](https://www.ti.com/lit/an/swra351a/swra351a.pdf)
+5. ITU-R, *Recommendation ITU-R P.525-5 (11/2024), Calculation of free-space attenuation*，§2.3 式(5)(6)。支撑本文：自由空间损耗 `Lbf = 20log10(4πd/λ) = 32.4 + 20log10 f(MHz) + 20log10 d(km)`，即 FSPL 公式与 32.4 常数：[https://www.itu.int/rec/R-REC-P.525](https://www.itu.int/rec/R-REC-P.525)
+6. ITU-R, *Recommendation ITU-R V.574-5 (09/2015), Use of the decibel and the neper in telecommunications*，§1、§4.2、§5.2。支撑本文：dB 的定义（功率比 10lg、场量比 20lg）、dBm 即 dB(mW)、天线增益以各向同性天线或半波振子为参考：[https://www.itu.int/rec/R-REC-V.574](https://www.itu.int/rec/R-REC-V.574)

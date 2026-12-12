@@ -1,0 +1,133 @@
+{
+  "round": 3,
+  "started_at": "2026-12-12T19:05:00+08:00",
+  "goal": "第 3 轮：新开「测试与 CI」栏目 3 页；校验 2 页高风险事实；批量补全 37 页的 72 个代码块语言标记与 37 条过短 description",
+  "tasks": [
+    {
+      "id": "V-fileio",
+      "lane": "V",
+      "path": "docs/software/systems/03-file-io.mdx",
+      "title": "文件 IO",
+      "strict": true,
+      "focus": "read/write 返回值与短读、O_DIRECT 对齐要求、fsync/fdatasync 语义、append 原子性、稀疏文件、页缓存与回写、io_uring 与 epoll 的边界",
+      "sources": [
+        "https://man7.org/linux/man-pages/man2/read.2.html",
+        "https://man7.org/linux/man-pages/man2/fsync.2.html",
+        "https://man7.org/linux/man-pages/man2/open.2.html"
+      ]
+    },
+    {
+      "id": "V-rf",
+      "lane": "V",
+      "path": "docs/hardware/rf/01-antenna-basics.mdx",
+      "title": "天线基础",
+      "strict": true,
+      "focus": "波长与频率换算、dBm/dBi 与链路预算、VSWR/回波损耗换算、2.4G 半波振子尺寸、地平面与净空、天线增益与方向图",
+      "sources": [
+        "https://www.ti.com/lit/an/swra351a/swra351a.pdf",
+        "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/rf-layout-design.html",
+        "https://www.itu.int/rec/R-REC-V.573"
+      ]
+    },
+    {
+      "id": "E2-testing-index",
+      "lane": "E2",
+      "path": "docs/software/testing/index.mdx",
+      "title": "测试与 CI",
+      "strict": false,
+      "focus": "栏目首页 100～150 行：为什么嵌入式也要测试、主机测试/目标测试/HIL 的分层、工具链全景、两页阅读顺序、与 course/l7-engineering/testing 的分工",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/unit-tests.html",
+        "https://www.throwtheswitch.org/unity",
+        "https://docs.github.com/en/actions"
+      ]
+    },
+    {
+      "id": "E2-unit-test",
+      "lane": "E2",
+      "path": "docs/software/testing/01-unit-test.mdx",
+      "title": "MCU 单元测试：在主机上测固件逻辑",
+      "strict": true,
+      "focus": "Unity + CMock 的主机测试：抽离硬件依赖、fake 驱动、CMake/Ceedling 工程、覆盖率、边界与故障注入、在 CI 里跑",
+      "sources": [
+        "https://github.com/ThrowTheSwitch/Unity",
+        "https://github.com/ThrowTheSwitch/CMock",
+        "https://www.throwtheswitch.org/ceedling"
+      ]
+    },
+    {
+      "id": "E2-hil-ci",
+      "lane": "E2",
+      "path": "docs/software/testing/02-hil-ci.mdx",
+      "title": "硬件在环与 CI：让流水线跑在真板上",
+      "strict": true,
+      "focus": "HIL 架构、串口协议与 pytest/pyserial 用例、自托管 runner、固件烧录与复位、日志与产物、flaky 处理、门禁与发布",
+      "sources": [
+        "https://docs.github.com/en/actions/hosting-your-own-runners",
+        "https://docs.pytest.org/en/stable/",
+        "https://pyserial.readthedocs.io/en/latest/"
+      ]
+    },
+    {
+      "id": "Q-fences-linux",
+      "lane": "Q",
+      "paths": [
+        "docs/hardware/linux/sysprog-03.mdx",
+        "docs/hardware/linux/process-02.mdx",
+        "docs/hardware/linux/sysprog-02.mdx",
+        "docs/hardware/linux/boot-02.mdx",
+        "docs/hardware/linux/build-system-01.mdx",
+        "docs/hardware/linux/build-system-03.mdx",
+        "docs/hardware/linux/cross-compile-01.mdx",
+        "docs/hardware/linux/rootfs-02.mdx",
+        "docs/hardware/linux/boot-01.mdx",
+        "docs/hardware/linux/cross-compile-02.mdx",
+        "docs/hardware/linux/debug-03.mdx",
+        "docs/hardware/linux/process-03.mdx",
+        "docs/hardware/linux/rootfs-01.mdx"
+      ],
+      "strict": false,
+      "focus": "批量补全：给 41 个无语言标记的代码围栏加上准确语言（bash/c/cpp/python/text/cmake/makefile），并把 13 条过短 description 扩到 40～120 字"
+    },
+    {
+      "id": "Q-fences-mixed",
+      "lane": "Q",
+      "paths": [
+        "docs/hardware/motor-4ch-encoder.mdx",
+        "docs/course/l3-arduino/02-library.mdx",
+        "docs/hardware/unihiker-m10.mdx",
+        "docs/course/l1-hardware/03-minimum-system.mdx",
+        "docs/course/l3-arduino/03-migrate.mdx",
+        "docs/course/l4-peripherals/touch-camera.mdx",
+        "docs/hardware/esp/index.mdx",
+        "docs/hardware/esp-basics/05-dev-options.mdx",
+        "docs/hardware/esp-basics/21-queue.mdx",
+        "docs/hardware/linux/filesystem-01.mdx",
+        "docs/hardware/linux/filesystem-02.mdx",
+        "docs/hardware/linux/filesystem-03.mdx"
+      ],
+      "strict": false,
+      "focus": "批量补全：给 19 个无语言标记的代码围栏加上准确语言，并把 12 条过短 description 扩到 40～120 字"
+    },
+    {
+      "id": "Q-fences-rest",
+      "lane": "Q",
+      "paths": [
+        "docs/hardware/linux/kernel-01.mdx",
+        "docs/hardware/linux/shell-02.mdx",
+        "docs/hardware/linux-basics/20-logs.mdx",
+        "docs/hardware/unihiker-k10.mdx",
+        "docs/quickstart/arduino-ide.mdx",
+        "docs/quickstart/pwm.mdx",
+        "docs/reference/libraries.mdx",
+        "docs/software/c-basics/02-install.mdx",
+        "docs/software/cpp-basics/30-next.mdx",
+        "docs/software/index.mdx",
+        "docs/software/python-basics/16-functions-advanced.mdx",
+        "docs/software/python-basics/20-exceptions.mdx"
+      ],
+      "strict": false,
+      "focus": "批量补全：给 12 个无语言标记的代码围栏加上准确语言，并把 12 条过短 description 扩到 40～120 字"
+    }
+  ]
+}

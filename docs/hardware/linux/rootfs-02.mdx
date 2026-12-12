@@ -2,7 +2,7 @@
 id: rootfs-02
 title: "02 init 系统对比"
 sidebar_position: 3
-description: "根文件系统 第 2 部分：init 系统对比"
+description: "对比 BusyBox init、systemd 与自写 init 的职责和适用场景，给出 inittab 与 service 单元的实际写法，并演示 ext4 等镜像的制作方法和整张 SD 卡的分区布局。"
 ---
 
 # 02 init 系统对比
@@ -37,13 +37,13 @@ PID 1 是**所有进程的祖先**，它要：
 
 BusyBox init 读 `/etc/inittab`，格式是：
 
-```
+```text
 <id>:<runlevels>:<action>:<process>
 ```
 
 典型内容：
 
-```
+```text
 ::sysinit:/etc/init.d/rcS
 ::respawn:/sbin/getty -L ttyS0 115200 vt100
 ::restart:/sbin/init
@@ -248,7 +248,7 @@ cd rootfs && find . | cpio -o -H newc | gzip > ../rootfs.cpio.gz
 
 一个可启动的 SD 卡镜像通常有**分区表 + 多个分区**：
 
-```
+```text
 偏移 0          : 分区表（MBR/GPT）
 偏移 8KB        : SPL + U-Boot（不在任何分区里，直接写在扇区上）
 分区 1 (FAT32)  : boot —— zImage / uImage、*.dtb、boot.scr、uEnv.txt

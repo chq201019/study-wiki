@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 2,
+  "round": 3,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -22,7 +22,7 @@
     "docs/ai-coding/pitfalls.mdx": {
       "title": "验证与快速排错",
       "section": "ai-coding",
-      "lines": 322,
+      "lines": 316,
       "status": "expanded",
       "lane": "E1",
       "round": 2,
@@ -51,8 +51,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "从 54 行扩到 322 非空行：五级验证阶梯、最小复现、git bisect、gdb、回滚判据与 agent 排错信息写法。",
-      "source_count": 4
+      "notes": "从 54 行扩到 322 非空行：五级验证阶梯、最小复现、git bisect、gdb、回滚判据与 agent 排错信息写法。"
     },
     "docs/ai-coding/prompting.mdx": {
       "title": "提示词工程：任务书与技巧",
@@ -984,20 +983,19 @@
       "title": "最小系统与复位电路",
       "section": "course/l1-hardware",
       "lines": 76,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 22,
       "desc_len": 58,
-      "issues": [
-        "L25: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l1-hardware/04-pcb-basics.mdx": {
       "title": "从面包板到 PCB",
@@ -1211,41 +1209,37 @@
       "title": "Arduino 库是怎么工作的",
       "section": "course/l3-arduino",
       "lines": 181,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 0,
       "desc_len": 76,
-      "issues": [
-        "L14: 代码块缺语言标记",
-        "L62: 代码块缺语言标记",
-        "L142: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l3-arduino/03-migrate.mdx": {
       "title": "从 Arduino 迁到 ESP-IDF",
       "section": "course/l3-arduino",
       "lines": 229,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 3,
       "desc_len": 57,
-      "issues": [
-        "L59: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l3-arduino/framework-nature.mdx": {
       "title": "框架本质与能力边界",
@@ -1406,20 +1400,19 @@
       "title": "触摸与摄像头",
       "section": "course/l4-peripherals",
       "lines": 122,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 18,
       "desc_len": 52,
-      "issues": [
-        "L18: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l5-wireless/ble.mdx": {
       "title": "BLE 深度",
@@ -1942,7 +1935,7 @@
       "notes": ""
     },
     "docs/hardware/boards/esp/esp32-cam.mdx": {
-      "title": "ESP32-CAM（AI-Thinker）",
+      "title": "ESP32-CAM（AI-Thinker 摄像头模组）",
       "section": "hardware/boards/esp",
       "lines": 721,
       "status": "verified",
@@ -1973,8 +1966,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "逐脚核对摄像头与 SD 卡映射无误；删除无出处帧率/温度数字，修正废弃字段与结构体初始化，补 PSRAM 占用说明。",
-      "source_count": 4
+      "notes": "逐脚核对摄像头与 SD 卡映射无误；删除无出处帧率/温度数字，修正废弃字段与结构体初始化，补 PSRAM 占用说明。"
     },
     "docs/hardware/boards/esp/esp32-classic.mdx": {
       "title": "ESP32（ESP32-DevKitC V4）",
@@ -2652,20 +2644,19 @@
       "title": "ESP 系列",
       "section": "hardware/esp",
       "lines": 64,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 4,
       "desc_len": 57,
-      "issues": [
-        "L41: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/esp-basics/01-what-is-esp32.mdx": {
       "title": "01 ESP32 是什么",
@@ -2739,20 +2730,19 @@
       "title": "05 三种开发方式怎么选",
       "section": "hardware/esp-basics",
       "lines": 180,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 2,
       "desc_len": 54,
-      "issues": [
-        "L149: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/esp-basics/06-first-blink.mdx": {
       "title": "06 第一个程序：点灯",
@@ -3015,20 +3005,19 @@
       "title": "21 队列与信号量",
       "section": "hardware/esp-basics",
       "lines": 232,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 5,
       "desc_len": 42,
-      "issues": [
-        "L144: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/esp-basics/22-nvs.mdx": {
       "title": "22 NVS 保存配置",
@@ -3450,49 +3439,42 @@
       "title": "01 本页学什么 · 启动流程全链",
       "section": "hardware/linux",
       "lines": 191,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 3,
-      "desc_len": 19,
-      "issues": [
-        "L197: 代码块缺语言标记",
-        "L247: 代码块缺语言标记",
-        "description 偏短（19 字）"
-      ],
+      "desc_len": 99,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-02.mdx": {
       "title": "02 阶段四：内核启动",
       "section": "hardware/linux",
       "lines": 212,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 1,
-      "desc_len": 22,
-      "issues": [
-        "L43: 代码块缺语言标记",
-        "L137: 代码块缺语言标记",
-        "L146: 代码块缺语言标记",
-        "description 偏短（22 字）"
-      ],
+      "desc_len": 102,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-03.mdx": {
       "title": "03 验证",
       "section": "hardware/linux",
-      "lines": 344,
+      "lines": 338,
       "status": "expanded",
       "lane": "E1",
       "round": 2,
@@ -3521,8 +3503,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "从 66 行扩到 344 非空行：启动链验证实验 0～6，含 /proc/cmdline、dmesg、initcall_debug、systemd-analyze、emergency 对比。",
-      "source_count": 4
+      "notes": "从 66 行扩到 344 非空行：启动链验证实验 0～6，含 /proc/cmdline、dmesg、initcall_debug、systemd-analyze、emergency 对比。"
     },
     "docs/hardware/linux/boot.mdx": {
       "title": "启动流程全链（分页版）",
@@ -3545,23 +3526,19 @@
       "title": "01 本页学什么 · 构建系统",
       "section": "hardware/linux",
       "lines": 166,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 0,
-      "desc_len": 17,
-      "issues": [
-        "L48: 代码块缺语言标记",
-        "L74: 代码块缺语言标记",
-        "L93: 代码块缺语言标记",
-        "description 偏短（17 字）"
-      ],
+      "desc_len": 91,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/build-system-02.mdx": {
       "title": "02 Makefile 变量与函数",
@@ -3586,23 +3563,19 @@
       "title": "03 pkg-config",
       "section": "hardware/linux",
       "lines": 217,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 0,
-      "desc_len": 22,
-      "issues": [
-        "L44: 代码块缺语言标记",
-        "L104: 代码块缺语言标记",
-        "L185: 代码块缺语言标记",
-        "description 偏短（22 字）"
-      ],
+      "desc_len": 110,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/build-system.mdx": {
       "title": "构建系统（分页版）",
@@ -3642,44 +3615,37 @@
       "title": "01 本页学什么 · 交叉编译与工具链",
       "section": "hardware/linux",
       "lines": 221,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 6,
-      "desc_len": 21,
-      "issues": [
-        "L80: 代码块缺语言标记",
-        "L155: 代码块缺语言标记",
-        "L239: 代码块缺语言标记",
-        "description 偏短（21 字）"
-      ],
+      "desc_len": 103,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/cross-compile-02.mdx": {
       "title": "02 静态链接 vs 动态链接",
       "section": "hardware/linux",
       "lines": 165,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 3,
-      "desc_len": 28,
-      "issues": [
-        "L81: 代码块缺语言标记",
-        "L139: 代码块缺语言标记",
-        "description 偏短（28 字）"
-      ],
+      "desc_len": 81,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/cross-compile-03.mdx": {
       "title": "03 第三方库交叉编译流程",
@@ -3759,22 +3725,19 @@
       "title": "03 系统卡死排查思路",
       "section": "hardware/linux",
       "lines": 190,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 2,
-      "desc_len": 21,
-      "issues": [
-        "L112: 代码块缺语言标记",
-        "L186: 代码块缺语言标记",
-        "description 偏短（21 字）"
-      ],
+      "desc_len": 100,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/debug-04.mdx": {
       "title": "04 本主线常见坑全集",
@@ -3833,61 +3796,55 @@
       "title": "01 本页学什么 · 文件系统与存储",
       "section": "hardware/linux",
       "lines": 182,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 4,
-      "desc_len": 20,
-      "issues": [
-        "L199: 代码块缺语言标记",
-        "description 偏短（20 字）"
-      ],
+      "desc_len": 95,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/filesystem-02.mdx": {
       "title": "02 挂载机制",
       "section": "hardware/linux",
       "lines": 221,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 5,
-      "desc_len": 19,
-      "issues": [
-        "L235: 代码块缺语言标记",
-        "description 偏短（19 字）"
-      ],
+      "desc_len": 83,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/filesystem-03.mdx": {
       "title": "03 分区：MBR vs GPT",
       "section": "hardware/linux",
       "lines": 157,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 5,
-      "desc_len": 28,
-      "issues": [
-        "L24: 代码块缺语言标记",
-        "description 偏短（28 字）"
-      ],
+      "desc_len": 92,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/filesystem-deep.mdx": {
       "title": "文件系统深入",
@@ -3961,21 +3918,19 @@
       "title": "01 本页学什么 · 内核与驱动入门",
       "section": "hardware/linux",
       "lines": 216,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 0,
-      "desc_len": 20,
-      "issues": [
-        "L154: 代码块缺语言标记",
-        "description 偏短（20 字）"
-      ],
+      "desc_len": 93,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/kernel-02.mdx": {
       "title": "02 Linux 设备的三类",
@@ -4125,46 +4080,37 @@
       "title": "02 fork / exec / wait 三部曲",
       "section": "hardware/linux",
       "lines": 211,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 6,
-      "desc_len": 35,
-      "issues": [
-        "L94: 代码块缺语言标记",
-        "L136: 代码块缺语言标记",
-        "L162: 代码块缺语言标记",
-        "L187: 代码块缺语言标记",
-        "L243: 代码块缺语言标记",
-        "description 偏短（35 字）"
-      ],
+      "desc_len": 85,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/process-03.mdx": {
       "title": "03 信号机制",
       "section": "hardware/linux",
       "lines": 227,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 2,
-      "desc_len": 17,
-      "issues": [
-        "L21: 代码块缺语言标记",
-        "L83: 代码块缺语言标记",
-        "description 偏短（17 字）"
-      ],
+      "desc_len": 95,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/process.mdx": {
       "title": "进程与信号（分页版）",
@@ -4187,44 +4133,37 @@
       "title": "01 本页学什么 · 根文件系统",
       "section": "hardware/linux",
       "lines": 228,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 12,
-      "desc_len": 18,
-      "issues": [
-        "L73: 代码块缺语言标记",
-        "L79: 代码块缺语言标记",
-        "description 偏短（18 字）"
-      ],
+      "desc_len": 89,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/rootfs-02.mdx": {
       "title": "02 init 系统对比",
       "section": "hardware/linux",
       "lines": 200,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 7,
-      "desc_len": 22,
-      "issues": [
-        "L40: 代码块缺语言标记",
-        "L46: 代码块缺语言标记",
-        "L251: 代码块缺语言标记",
-        "description 偏短（22 字）"
-      ],
+      "desc_len": 102,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/rootfs-03.mdx": {
       "title": "03 只读根文件系统 + overlayfs",
@@ -4319,21 +4258,19 @@
       "title": "02 权限位：文件与目录的语义完全不同",
       "section": "hardware/linux",
       "lines": 142,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 0,
-      "desc_len": 34,
-      "issues": [
-        "L20: 代码块缺语言标记",
-        "description 偏短（34 字）"
-      ],
+      "desc_len": 83,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/shell-03.mdx": {
       "title": "03 常用命令精讲：五把瑞士军刀",
@@ -4497,7 +4434,7 @@
     "docs/hardware/linux/sysprog-01.mdx": {
       "title": "01 本页学什么 · 系统编程入门",
       "section": "hardware/linux",
-      "lines": 325,
+      "lines": 319,
       "status": "expanded",
       "lane": "E1",
       "round": 2,
@@ -4526,55 +4463,43 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "从 113 行扩到 325 非空行：syscall 与 libc 分层、调用约定、errno、man 章节、fd 模型与 9 个验证实验。",
-      "source_count": 4
+      "notes": "从 113 行扩到 325 非空行：syscall 与 libc 分层、调用约定、errno、man 章节、fd 模型与 9 个验证实验。"
     },
     "docs/hardware/linux/sysprog-02.mdx": {
       "title": "02 文件 IO：open / read / write / lseek / close",
       "section": "hardware/linux",
       "lines": 231,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 5,
-      "desc_len": 55,
-      "issues": [
-        "L87: 代码块缺语言标记",
-        "L114: 代码块缺语言标记",
-        "L158: 代码块缺语言标记",
-        "L209: 代码块缺语言标记",
-        "L264: 代码块缺语言标记"
-      ],
+      "desc_len": 98,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/sysprog-03.mdx": {
       "title": "03 多路复用 IO：select / poll / epoll 的演进",
       "section": "hardware/linux",
       "lines": 215,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 11,
-      "desc_len": 47,
-      "issues": [
-        "L39: 代码块缺语言标记",
-        "L64: 代码块缺语言标记",
-        "L117: 代码块缺语言标记",
-        "L127: 代码块缺语言标记",
-        "L177: 代码块缺语言标记",
-        "L260: 代码块缺语言标记"
-      ],
+      "desc_len": 105,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/sysprog-04.mdx": {
       "title": "系统编程 04 验证",
@@ -4731,8 +4656,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 GNU findutils 手册与 POSIX 核对 14 条，修正 -exec + 语义、-size 坑与 -delete 顺序，补表达式优先级和 GNU/POSIX 差异。",
-      "source_count": 4
+      "notes": "按 GNU findutils 手册与 POSIX 核对 14 条，修正 -exec + 语义、-size 坑与 -delete 顺序，补表达式优先级和 GNU/POSIX 差异。"
     },
     "docs/hardware/linux/tools-journal.mdx": {
       "title": "日志与 journalctl",
@@ -5167,20 +5091,19 @@
       "title": "20 日志与排错",
       "section": "hardware/linux-basics",
       "lines": 210,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 1,
       "desc_len": 50,
-      "issues": [
-        "L155: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux-basics/21-next.mdx": {
       "title": "21 下一步",
@@ -5305,24 +5228,19 @@
       "title": "四路编码器电机驱动模块（松甲 V1.2）开发指南",
       "section": "hardware",
       "lines": 173,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 18,
       "desc_len": 82,
-      "issues": [
-        "L33: 代码块缺语言标记",
-        "L50: 代码块缺语言标记",
-        "L62: 代码块缺语言标记",
-        "L132: 代码块缺语言标记",
-        "L142: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/motor-driver.mdx": {
       "title": "电机驱动 L298N / TB6612 / DRV8833",
@@ -5635,21 +5553,39 @@
       "notes": ""
     },
     "docs/hardware/rf/01-antenna-basics.mdx": {
-      "title": "天线基础：波长、增益与驻波",
+      "title": "天线基础",
       "section": "hardware/rf",
-      "lines": 240,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 27,
+      "lines": 382,
+      "status": "verified",
+      "lane": "V",
+      "round": 3,
+      "claim_score": 36,
       "desc_len": 85,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "claims_checked": 12,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://www.ti.com/lit/an/swra161b/swra161b.pdf",
+          "title": "TI AN058 天线选型"
+        },
+        {
+          "url": "https://www.ti.com/lit/an/swru120d/swru120d.pdf",
+          "title": "TI DN007 IFA"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html",
+          "title": "ESP32-S3 PCB 布局指南"
+        },
+        {
+          "url": "https://www.itu.int/rec/R-REC-P.525",
+          "title": "ITU-R P.525 自由空间衰减"
+        }
+      ],
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "重算全部数值并对照 TI AN058/DN007 与 ITU 建议，修正 VSWR/εeff 表述，补净空、dBm/EIRP 与链路预算。",
+      "source_count": 4
     },
     "docs/hardware/rf/02-impedance-matching.mdx": {
       "title": "阻抗匹配：50 欧姆不是玄学",
@@ -6218,40 +6154,37 @@
       "title": "行空板 K10 开发指南（ESP32-S3 / MicroPython / Arduino）",
       "section": "hardware",
       "lines": 204,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 10,
       "desc_len": 104,
-      "issues": [
-        "L44: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/unihiker-m10.mdx": {
       "title": "行空板 M10 开发指南（RK3308 Linux / 完整 Python3）",
       "section": "hardware",
       "lines": 140,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 21,
       "desc_len": 97,
-      "issues": [
-        "L80: 代码块缺语言标记",
-        "L89: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/quickstart/adc-dac.mdx": {
       "title": "QS-6 ADC 与 DAC",
@@ -6295,21 +6228,19 @@
       "title": "QS-3 Arduino IDE（可选）",
       "section": "quickstart",
       "lines": 73,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 9,
-      "desc_len": 25,
-      "issues": [
-        "L42: 代码块缺语言标记",
-        "description 偏短（25 字）"
-      ],
+      "desc_len": 91,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/quickstart/board.mdx": {
       "title": "QS-0 开始前必须知道的几件事",
@@ -6457,21 +6388,19 @@
       "title": "QS-7 PWM 与执行器",
       "section": "quickstart",
       "lines": 161,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 30,
-      "desc_len": 39,
-      "issues": [
-        "L26: 代码块缺语言标记",
-        "description 偏短（39 字）"
-      ],
+      "desc_len": 70,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/quickstart/wifi.mdx": {
       "title": "QS-9 WiFi 联网与配网",
@@ -6572,21 +6501,19 @@
       "title": "库与版本清单",
       "section": "reference",
       "lines": 170,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 4,
-      "desc_len": 25,
-      "issues": [
-        "L134: 代码块缺语言标记",
-        "description 偏短（25 字）"
-      ],
+      "desc_len": 90,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/reference/module-wiring.mdx": {
       "title": "常用模块接线速查",
@@ -7738,20 +7665,19 @@
       "title": "02 安装编译器",
       "section": "software/c-basics",
       "lines": 184,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 1,
       "desc_len": 58,
-      "issues": [
-        "L211: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c-basics/03-compile.mdx": {
       "title": "03 编译与运行：四个阶段",
@@ -7870,8 +7796,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 POSIX 与手册核对 14 条，修正警告选项、示例空格数、scanf 语义与 %p 说明，补返回值、缓冲、%n 与 newlib-nano。",
-      "source_count": 4
+      "notes": "按 POSIX 与手册核对 14 条，修正警告选项、示例空格数、scanf 语义与 %p 说明，补返回值、缓冲、%n 与 newlib-nano。"
     },
     "docs/software/c-basics/09-operators.mdx": {
       "title": "09 运算符与类型转换",
@@ -9831,21 +9756,19 @@
       "title": "30 下一步：C++ 之后",
       "section": "software/cpp-basics",
       "lines": 175,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 1,
-      "desc_len": 35,
-      "issues": [
-        "L131: 代码块缺语言标记",
-        "description 偏短（35 字）"
-      ],
+      "desc_len": 66,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/cpp-basics/index.mdx": {
       "title": "C++ 零基础完整教程",
@@ -9885,20 +9808,19 @@
       "title": "软件编程",
       "section": "software",
       "lines": 74,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 0,
       "desc_len": 49,
-      "issues": [
-        "L74: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
@@ -9932,8 +9854,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "核对 14 条协议断言，修正 OTA 回滚默认值、镜像校验方式、JSON 体积与 QoS 语义，补 TLS、CoAP、LwM2M 三节。",
-      "source_count": 4
+      "notes": "核对 14 条协议断言，修正 OTA 回滚默认值、镜像校验方式、JSON 体积与 QoS 语义，补 TLS、CoAP、LwM2M 三节。"
     },
     "docs/software/line-following.mdx": {
       "title": "循迹与避障",
@@ -11361,20 +11282,19 @@
       "title": "16 函数进阶：参数与返回值",
       "section": "software/python-basics",
       "lines": 289,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 0,
       "desc_len": 55,
-      "issues": [
-        "L280: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/python-basics/17-scope.mdx": {
       "title": "17 作用域与全局变量",
@@ -11431,20 +11351,19 @@
       "title": "20 异常处理",
       "section": "software/python-basics",
       "lines": 325,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 3,
       "claim_score": 0,
       "desc_len": 65,
-      "issues": [
-        "L186: 代码块缺语言标记"
-      ],
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/python-basics/21-class.mdx": {
       "title": "21 面向对象：类与对象",
@@ -11706,21 +11625,39 @@
       "notes": "按 man-pages、内核文档与源码核对 16 条断言，修正 MAP_LOCKED、缺页代价、MPU 描述与 57 位地址细节。"
     },
     "docs/software/systems/03-file-io.mdx": {
-      "title": "文件 IO：缓冲、fsync 与原子写",
+      "title": "文件 IO",
       "section": "software/systems",
-      "lines": 307,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 3,
+      "lines": 472,
+      "status": "verified",
+      "lane": "V",
+      "round": 3,
+      "claim_score": 8,
       "desc_len": 73,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "claims_checked": 16,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://man7.org/linux/man-pages/man2/read.2.html",
+          "title": "read(2)"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man2/fsync.2.html",
+          "title": "fsync(2)"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man2/open.2.html",
+          "title": "open(2)"
+        },
+        {
+          "url": "https://docs.kernel.org/admin-guide/ext4.html",
+          "title": "ext4 文档"
+        }
+      ],
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "按 man7 与内核文档核对 16 条，修正 fsync/O_DSYNC 语义与示例顺序，补短读短写、O_DIRECT、稀疏文件、io_uring 边界。",
+      "source_count": 4
     },
     "docs/software/systems/04-socket-basics.mdx": {
       "title": "Socket 编程：从连接到关闭的完整生命周期",
@@ -12243,7 +12180,7 @@
     "docs/hardware/motor/01-foc-basics.mdx": {
       "title": "FOC 基础：从三相电流到 dq 轴",
       "section": "hardware/motor",
-      "lines": 310,
+      "lines": 304,
       "status": "created",
       "lane": "E2",
       "round": 2,
@@ -12272,13 +12209,12 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 310 行：三相桥、Clarke/Park、SVPWM、电流采样、编码器/霍尔、三环结构与开环到闭环的验收判据。",
-      "source_count": 4
+      "notes": "新建 310 行：三相桥、Clarke/Park、SVPWM、电流采样、编码器/霍尔、三环结构与开环到闭环的验收判据。"
     },
     "docs/hardware/motor/02-foc-tuning.mdx": {
       "title": "FOC 调参：电流环、观测器与实测",
       "section": "hardware/motor",
-      "lines": 327,
+      "lines": 321,
       "status": "created",
       "lane": "E2",
       "round": 2,
@@ -12307,13 +12243,12 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 327 行：电流环 PI 整定、带宽与采样约束、死区/ADC 同步、编码器校准、无感观测器边界与实测判据。",
-      "source_count": 4
+      "notes": "新建 327 行：电流环 PI 整定、带宽与采样约束、死区/ADC 同步、编码器校准、无感观测器边界与实测判据。"
     },
     "docs/hardware/motor/index.mdx": {
       "title": "电机控制（FOC）",
       "section": "hardware/motor",
-      "lines": 142,
+      "lines": 101,
       "status": "created",
       "lane": "E2",
       "round": 2,
@@ -12342,21 +12277,115 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 142 行栏目首页：FOC 与 BLDC/PMSM 关系、两条实现路线、硬件清单、阅读顺序与高压安全边界。",
+      "notes": "新建 142 行栏目首页：FOC 与 BLDC/PMSM 关系、两条实现路线、硬件清单、阅读顺序与高压安全边界。"
+    },
+    "docs/software/testing/01-unit-test.mdx": {
+      "title": "MCU 单元测试：在主机上测固件逻辑",
+      "section": "software/testing",
+      "lines": 443,
+      "status": "created",
+      "lane": "E2",
+      "round": 3,
+      "claim_score": 6,
+      "desc_len": 113,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://github.com/ThrowTheSwitch/Unity",
+          "title": "Unity"
+        },
+        {
+          "url": "https://github.com/ThrowTheSwitch/CMock/blob/master/docs/CMock_Summary.md",
+          "title": "CMock 摘要"
+        },
+        {
+          "url": "https://github.com/ThrowTheSwitch/Ceedling",
+          "title": "Ceedling"
+        },
+        {
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+          "title": "GCC 覆盖率选项"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 443 行：硬件依赖切缝、Unity/CMock、CMake 与 Ceedling、覆盖率口径、边界与故障注入。",
+      "source_count": 4
+    },
+    "docs/software/testing/02-hil-ci.mdx": {
+      "title": "硬件在环与 CI：让流水线跑在真板上",
+      "section": "software/testing",
+      "lines": 333,
+      "status": "created",
+      "lane": "E2",
+      "round": 3,
+      "claim_score": 7,
+      "desc_len": 87,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow",
+          "title": "GitHub 自托管 runner"
+        },
+        {
+          "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+          "title": "pytest fixtures"
+        },
+        {
+          "url": "https://pyserial.readthedocs.io/en/latest/pyserial_api.html",
+          "title": "pySerial API"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/basic-commands.html",
+          "title": "esptool 命令"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 333 行：HIL 台架、串口帧协议、pytest 用例、自托管 runner、烧录复位、日志产物与 flaky 处理。",
+      "source_count": 4
+    },
+    "docs/software/testing/index.mdx": {
+      "title": "测试与 CI",
+      "section": "software/testing",
+      "lines": 134,
+      "status": "created",
+      "lane": "E2",
+      "round": 3,
+      "claim_score": 4,
+      "desc_len": 84,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 4,
+      "sources": [
+        {
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/unit-tests.html",
+          "title": "ESP-IDF 单元测试"
+        },
+        {
+          "url": "https://www.throwtheswitch.org/unity",
+          "title": "Unity"
+        },
+        {
+          "url": "https://docs.zephyrproject.org/latest/develop/test/ztest.html",
+          "title": "Zephyr ztest"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/pytest-embedded/en/latest/",
+          "title": "pytest-embedded"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 134 行栏目首页：主机单元测试/目标板/HIL 三层对比、工具链、阅读顺序与学习路径。",
       "source_count": 4
     }
   },
   "backlog": [
-    {
-      "slug": "software/testing",
-      "title": "测试与 CI（单元测试、HIL、流水线）",
-      "priority": 3,
-      "why": "工程化板块缺「怎么证明代码是对的」：Unity/CMock、覆盖率、GitHub Actions、硬件在环。",
-      "sources": [
-        "https://throwtheswitch.org/unity",
-        "https://docs.github.com/actions"
-      ]
-    },
     {
       "slug": "hardware/storage",
       "title": "存储与文件系统（LittleFS / FAT / 磨损均衡）",
@@ -12437,7 +12466,15 @@
         "/docs/hardware/motor/01-foc-basics",
         "/docs/hardware/motor/02-foc-tuning"
       ]
+    },
+    {
+      "round": 3,
+      "started_at": "2026-12-12T19:05:00+08:00",
+      "closed_at": null,
+      "tasks": 42,
+      "deployed": false,
+      "commit": null
     }
   ],
-  "updated_at": "2026-12-12T09:52:30.086Z"
+  "updated_at": "2026-12-12T11:21:58.945Z"
 }

@@ -2,7 +2,7 @@
 id: process-03
 title: "03 信号机制"
 sidebar_position: 4
-description: "进程与信号 第 3 部分：信号机制"
+description: "讲解信号的含义与常见信号表，说明为什么该用 sigaction 而不是 signal、处理函数的异步信号安全限制，并覆盖前后台作业控制、进程组与会话、nohup 和 nice 优先级的用法。"
 ---
 
 # 03 信号机制
@@ -18,7 +18,7 @@ description: "进程与信号 第 3 部分：信号机制"
 
 实测的 `kill -l` 输出（x86_64 Linux）：
 
-```
+```text
  1) SIGHUP   2) SIGINT   3) SIGQUIT  4) SIGILL   5) SIGTRAP  6) SIGABRT  7) SIGBUS   8) SIGFPE
  9) SIGKILL 10) SIGUSR1 11) SIGSEGV 12) SIGUSR2 13) SIGPIPE 14) SIGALRM 15) SIGTERM 16) SIGSTKFLT
 17) SIGCHLD 18) SIGCONT 19) SIGSTOP 20) SIGTSTP 21) SIGTTIN 22) SIGTTOU 23) SIGURG  24) SIGXCPU
@@ -80,7 +80,7 @@ int main(void) {
 
 实测：
 
-```
+```text
 pid=694783 ready
 got SIGINT
 got SIGTERM

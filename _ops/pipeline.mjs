@@ -71,6 +71,12 @@ const DEFAULT_BACKLOG = [
 const rel = (p) => path.relative(ROOT, p).replace(/\\/g, '/');
 const abs = (p) => path.join(ROOT, p.replace(/\//g, path.sep));
 
+// 一个任务可以只改一页（path），也可以批量处理多页（paths）
+function taskPaths(t) {
+  const list = Array.isArray(t.paths) && t.paths.length ? t.paths : t.path ? [t.path] : [];
+  return list.filter((p) => typeof p === 'string' && p.endsWith('.mdx'));
+}
+
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
     const full = path.join(dir, entry.name);
@@ -441,7 +447,7 @@ function gateCmd(argv) {
   if (roundFile) {
     const round = loadRound(roundFile);
     tasks = round.tasks || [];
-    files = tasks.map((t) => t.path).filter((p) => p && p.endsWith('.mdx'));
+    files = tasks.flatMap(taskPaths);
     strict = true;
   }
   if (changed) files = changedDocs();
@@ -453,7 +459,12 @@ function gateCmd(argv) {
   let errs = 0;
   let warns = 0;
   for (const f of files) {
-    const task = tasks.find((t) => t.path === f);
+    if (!fs.existsSync(abs(f))) {
+      console.log(`\n${f}\n  ✗ 文件不存在`);
+      errs++;
+      continue;
+    }
+    const task = tasks.find((t) => taskPaths(t).includes(f));
     const a = analyze(abs(f), {strict: strict && (!task || task.strict !== false), lane: task?.lane || null});
     if (a.errors.length || a.warnings.length) {
       console.log(`\n${a.path}  (${a.stats.lines} 行)`);
@@ -482,7 +493,7 @@ async function sourcesCmd(argv) {
   }
   if (roundFile) {
     const round = loadRound(roundFile);
-    for (const t of round.tasks || []) if (t.path?.endsWith('.mdx')) pages.push(t.path);
+    for (const t of round.tasks || []) pages.push(...taskPaths(t));
   }
   const urls = new Set();
   for (const p of pages) {
@@ -587,7 +598,7 @@ function publishCmd(argv) {
     return 2;
   }
   const round = loadRound(roundFile);
-  const tasks = (round.tasks || []).filter((t) => t.path?.endsWith('.mdx'));
+  const tasks = (round.tasks || []).flatMap((t) => taskPaths(t).map((p) => ({...t, path: p})));
   console.log(`== 发布第 ${round.round} 轮：${tasks.length} 个页面 ==`);
 
   // 1) 严格门禁
@@ -635,7 +646,7 @@ function publishCmd(argv) {
   for (const t of tasks) {
     const p = state.pages[t.path];
     if (p) {
-      p.status = t.lane === 'V' ? 'verified' : t.lane === 'E1' ? 'expanded' : 'created';
+      p.status = t.lane === 'V' ? 'verified' : t.lane === 'E1' ? 'expanded' : t.lane === 'Q' ? 'polished' : 'created';
       p.lane = t.lane;
       p.round = round.round;
       p.last_edited = today();
@@ -694,34 +705,35 @@ function recordCmd(argv) {
   state.round = Math.max(state.round || 0, round.round);
   let updated = 0;
   for (const t of round.tasks || []) {
-    if (!t.path?.endsWith('.mdx')) continue;
-    const r = (result.tasks || []).find((x) => x.path === t.path) || {};
-    const p = state.pages[t.path];
-    if (!p) continue;
-    p.title = r.title || p.title;
-    p.lines = r.lines || p.lines;
-    p.lane = t.lane;
-    p.round = round.round;
-    p.status = r.status || (t.lane === 'V' ? 'verified' : t.lane === 'E1' ? 'expanded' : 'created');
-    p.claims_checked = (p.claims_checked || 0) + (r.claims_checked || 0);
-    p.fixes = (p.fixes || 0) + (Array.isArray(r.fixes) ? r.fixes.length : r.fixes || 0);
-    if (Array.isArray(r.sources) && r.sources.length) {
-      const seen = new Set((p.sources || []).map((s) => s.url));
-      for (const s of r.sources) if (s.url && !seen.has(s.url)) (p.sources ||= []).push(s);
+    for (const fp of taskPaths(t)) {
+      const r = (result.tasks || []).find((x) => x.path === fp) || {};
+      const p = state.pages[fp];
+      if (!p) continue;
+      p.title = r.title || p.title;
+      p.lines = r.lines || p.lines;
+      p.lane = t.lane;
+      p.round = round.round;
+      p.status = r.status || (t.lane === 'V' ? 'verified' : t.lane === 'E1' ? 'expanded' : t.lane === 'Q' ? 'polished' : 'created');
+      p.claims_checked = (p.claims_checked || 0) + (r.claims_checked || 0);
+      p.fixes = (p.fixes || 0) + (Array.isArray(r.fixes) ? r.fixes.length : r.fixes || 0);
+      if (Array.isArray(r.sources) && r.sources.length) {
+        const seen = new Set((p.sources || []).map((s) => s.url));
+        for (const s of r.sources) if (s.url && !seen.has(s.url)) (p.sources ||= []).push(s);
+      }
+      p.last_edited = today();
+      if (t.lane === 'V') p.last_verified = today();
+      p.issues = [];
+      if (r.summary) p.notes = r.summary;
+      p.source_count = (p.sources || []).length;
+      updated++;
     }
-    p.last_edited = today();
-    if (t.lane === 'V') p.last_verified = today();
-    p.issues = [];
-    if (r.summary) p.notes = r.summary;
-    p.source_count = (p.sources || []).length;
-    updated++;
   }
   if (!state.rounds.some((x) => x.round === round.round)) {
     state.rounds.push({
       round: round.round,
       started_at: round.started_at || null,
       closed_at: null,
-      tasks: (round.tasks || []).length,
+      tasks: (round.tasks || []).reduce((a, t) => a + taskPaths(t).length, 0),
       deployed: false,
       commit: null,
     });

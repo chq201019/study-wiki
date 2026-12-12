@@ -2,7 +2,7 @@
 id: sysprog-03
 title: "03 多路复用 IO：select / poll / epoll 的演进"
 sidebar_position: 4
-description: "系统编程入门 第 3 部分：多路复用 IO：select / poll / epoll 的演进"
+description: "对比 select、poll、epoll 的实现代价与限制，用实测数据说明 fd 集合大小、事件常量与 LT/ET 触发差异，并补充 ioctl、mmap、dlopen 与 ulimit 等常用系统调用的用法。"
 ---
 
 # 03 多路复用 IO：select / poll / epoll 的演进
@@ -36,7 +36,7 @@ if (FD_ISSET(fd1, &readfds)) { /* fd1 可读 */ }
 
 实测 `fd_set` 的大小：
 
-```
+```text
 sizeof(fd_set)=128 -> FD_SETSIZE=1024
 ```
 
@@ -61,7 +61,7 @@ if (fds[0].revents & POLLIN) { /* fd1 可读 */ }
 
 实测：
 
-```
+```text
 poll(1 fd)   -> 1 revents=0x1
 ```
 
@@ -114,7 +114,7 @@ graph TB
 
 实测三者对比：
 
-```
+```text
 select(1 fd) -> 1
 poll(1 fd)   -> 1 revents=0x1
 epoll fd=3 -> 0 events
@@ -124,7 +124,7 @@ sizeof(struct epoll_event)=12
 
 ## 4.5 epoll 事件常量（实测值）
 
-```
+```text
 EPOLLIN=0x1 EPOLLOUT=0x4 EPOLLERR=0x8 EPOLLHUP=0x10
 EPOLLET=0x80000000 EPOLLONESHOT=0x40000000 EPOLLRDHUP=0x2000
 EPOLL_CTL_ADD=1 DEL=2 MOD=3
@@ -174,7 +174,7 @@ static void run(int edge) {
 
 **实测输出**：
 
-```
+```text
 LT (level-triggered, 默认):
   round 1: epoll_wait -> 1, read 4 bytes: "0123"
   round 2: epoll_wait -> 1, read 4 bytes: "4567"
@@ -257,7 +257,7 @@ int (*add)(int, int) = dlsym(h, "add");
 printf("dlsym add -> %p, add(3,4)=%d\n", (void*)add, add(3,4));
 ```
 
-```
+```text
 dlsym add -> 0x7f0f319e70f9, add(3,4)=7
 ```
 
