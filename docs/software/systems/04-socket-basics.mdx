@@ -2,7 +2,7 @@
 id: 04-socket-basics
 title: "Socket 编程：从连接到关闭的完整生命周期"
 sidebar_position: 4
-description: "TCP 最小实现、字节序与地址结构、阻塞与非阻塞、SIGPIPE 与 EPIPE、TIME_WAIT 与 SO_REUSEADDR、close 与 shutdown 的区别，附 C 与 Python 互通的 echo 示例。"
+description: "TCP 最小实现、字节序与地址结构、阻塞与非阻塞、SIGPIPE 与 EPIPE、TIME_WAIT 与 SO_REUSEADDR、close 与 shutdown 的区别、TCP_NODELAY 与缓冲区背压，附 C 与 Python 互通的 echo 示例。"
 ---
 
 # Socket 编程：从连接到关闭的完整生命周期
@@ -117,6 +117,25 @@ fcntl(fd, F_SETFL, flags | O_NONBLOCK);
 
 非阻塞的 `connect()` 更绕：它通常返回 -1 且 `errno == EINPROGRESS`，意思是握手在进行，**不是失败**。之后用 `poll()` 等 `POLLOUT`，再用 `getsockopt(fd, SOL_SOCKET, SO_ERROR, ...)` 取真正的结果，为 0 才算连上。
 
+### Nagle、TCP_NODELAY 与缓冲区背压
+
+默认情况下 TCP 不是"应用 `write()` 多少就立刻发多少"。发送端先写入内核发送缓冲区；当还有未确认的数据时，Nagle 算法会把小的写攒起来：它推迟小段的发送，直到能凑出一个更大的段，或等到之前的段被确认，目的是减少小包数量、提高有效载荷占比。
+
+这对"一次写一大块"的程序是好事，对"一问一答"的程序却是延迟来源：一条几十字节的请求可能被压在缓冲区里，和延迟确认叠加时，交互会多出可感知的等待。`TCP_NODELAY` 用来关掉 Nagle：
+
+```c
+int on = 1;
+setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &on, sizeof on);   /* 需要 <netinet/tcp.h> */
+```
+
+- **该开**：请求-响应型协议、交互式登录、设备上报单条状态——每条消息都要马上走。
+- **不必开**：连续大批量写（文件传输、日志推送）。关掉 Nagle 只会让包变多、头部开销变大；这种场景更适合在应用层拼好一次写。
+- **想主动攒批**：Linux 的 `TCP_CORK` 可以"先不发出部分帧"，清掉选项时再一起发；内核最多 cork 200 ms。它和 `TCP_NODELAY` 是两套开关，别同时乱设。
+
+缓冲区还会带来**背压**：阻塞 `send()` 在发送缓冲区没空间时睡眠；非阻塞模式返回 -1、`errno == EAGAIN`。`send()` 返回的是被本地协议栈接受的字节数，**不代表对端应用已经处理**——要确认业务收到，只能靠应用层 ACK。接收侧同理：应用读得慢，接收缓冲区被填满，TCP 通告的窗口随之收缩，发送端最终发不动。正确做法是给应用层队列设上限：队列满时停止 `recv`（让窗口把压力传回对端）或断开慢客户端，而不是继续 `malloc` 把内存吃光。
+
+`SO_SNDBUF` / `SO_RCVBUF` 可以改内核缓冲区大小，但有两个容易忽略的点：内核会把设定值翻倍（记账开销），实际上限还受 `net.core.wmem_max` / `rmem_max` 约束；对 TCP，缓冲区大小要在 `listen()` / `connect()` 之前设才生效。
+
 ### 失败时 errno 在说什么
 
 `connect()`、`recv()`、`send()` 返回 -1 只说明"这次调用没成功"，真正的原因在 `errno`。下面这几个是排查时最常遇到的，区分它们能省掉大量瞎猜：
@@ -125,7 +144,7 @@ fcntl(fd, F_SETFL, flags | O_NONBLOCK);
 | --- | --- | --- | --- |
 | `ECONNREFUSED` | `connect` | 对方端口没有进程监听，回了 RST | 检查服务是否启动、端口是否写错 |
 | `ETIMEDOUT` | `connect` | 握手包没人回应（防火墙丢弃或主机不可达） | 查路由与防火墙，别只查服务 |
-| `ENETUNREACH` / `EHOSTUNREACH` | `connect` | 本机没有到该网段的路由 | 查 `ip route` |
+| `ENETUNREACH` / `EHOSTUNREACH` | `connect` | 本机没有路由，或中间设备回了不可达 | 查 `ip route` |
 | `EADDRINUSE` | `bind` | 端口被占或 TIME_WAIT 残留 | 设 `SO_REUSEADDR`，再确认没有别的进程 |
 | `EINTR` | 任意阻塞调用 | 被信号打断，**不是错误** | 直接重试 |
 | `EPIPE` | `write` / `send` | 对端已关闭（收到 RST） | 结束该连接，不要重试 |
@@ -147,9 +166,9 @@ Python 里更直接：`socket.create_connection(..., timeout=5)` 之后，这个
 
 ### SIGPIPE 与 EPIPE
 
-往一个已经被对端关闭的连接写数据，内核会给你发 `SIGPIPE`。这个信号的**默认动作是终止进程**，不是忽略。所以"客户端一断，服务端跟着死"不是玄学。处理方式二选一：`signal(SIGPIPE, SIG_IGN)` 全局忽略，或者每次 `send` 带 `MSG_NOSIGNAL`（Linux 专有）。
+往一个已经被对端关闭的连接写数据，内核会给你发 `SIGPIPE`。这个信号的**默认动作是终止进程**，不是忽略。所以"客户端一断，服务端跟着死"不是玄学。处理方式二选一：`signal(SIGPIPE, SIG_IGN)` 全局忽略，或者每次 `send` 带 `MSG_NOSIGNAL`（Linux 提供，POSIX.1-2008 已收录；跨平台代码要先确认目标系统是否定义了这个标志）。
 
-忽略之后，`write()` 会返回 -1、`errno == EPIPE`。注意时序：对端 `close()` 之后，你的**第一次**写往往还能成功（数据进了发送缓冲区）；对端内核收到这段数据后回 RST，**第二次**写才会拿到 `EPIPE`。所以不能靠单次写成功判断对端还在。
+忽略之后，`write()` 会返回 -1、`errno == EPIPE`。注意时序：对端 `close()` 之后，你的写**可能**先成功一次（数据只是进了本地发送缓冲区）；等 RST 回来，后续写才会拿到 `EPIPE`。所以不能靠单次写成功判断对端还在。
 
 | 现象 | 含义 | 处理 |
 | --- | --- | --- |
@@ -161,14 +180,14 @@ Python 里更直接：`socket.create_connection(..., timeout=5)` 之后，这个
 
 ### TIME_WAIT 与 SO_REUSEADDR
 
-主动关闭连接的一方会进入 `TIME_WAIT`，Linux 上持续 2MSL（默认 60 秒）。这期间四元组不能被新连接复用，所以**重启一个刚关闭过连接的服务器**时，`bind()` 会失败。
+主动关闭连接的一方会进入 `TIME_WAIT`，Linux 上内核把这段等待固定为 2MSL（`include/net/tcp.h` 里的 `TCP_TIMEWAIT_LEN` 是 60 秒）。这期间同一四元组按协议不能被新连接复用；Linux 的 `net.ipv4.tcp_tw_reuse` 是一个受控例外，实际取值用 `sysctl net.ipv4.tcp_tw_reuse` 查，不要把它当成常规优化手段。所以**重启一个刚关闭过连接的服务器**时，`bind()` 会失败。
 
 ```c
 int on = 1;
 setsockopt(lfd, SOL_SOCKET, SO_REUSEADDR, &on, sizeof on);   /* 必须在 bind 之前 */
 ```
 
-它解决的是"地址上还有 TIME_WAIT 残留"这个具体问题，不会让两个**正在监听**的进程绑同一端口——那是 `SO_REUSEPORT` 的行为。把 `SO_REUSEADDR` 当成"随便绑"的许可证，会在排查端口冲突时误导你。
+它解决的是"地址上还有 TIME_WAIT 残留"这个具体问题，不会让两个**正在监听**的进程绑同一端口——那是 `SO_REUSEPORT` 的行为。`SO_REUSEPORT`（Linux 3.9 起）允许同一地址和端口上绑定多个监听 socket，由内核在新连接之间做分配；每个 socket 都要在 `bind()` 之前设置该选项，且绑定进程需要相同的有效 UID。它适合"每个线程/进程一个 listener"的模型，但连接落到哪个 socket 由内核决定，排障时反而更绕。把 `SO_REUSEADDR` 当成"随便绑"的许可证，会在排查端口冲突时误导你。
 
 :::danger[不要靠缩短 TIME_WAIT 来"优化"]
 `TIME_WAIT` 存在有两个硬理由：保证最后一个 ACK 丢了还能重发；让旧连接的残留报文在网络里消亡，不串到复用同一四元组的新连接上。`tcp_fin_timeout` 管的是 `FIN_WAIT_2`，改不了 `TIME_WAIT` 的 2MSL。正确做法是减少短连接（连接池、长连接），而不是调参数。细节见 [TCP/IP 协议深入](../../hardware/linux/tcp-ip)。
@@ -282,7 +301,7 @@ int main(void)
             }
             if (n == 0) break;          /* 对端发了 FIN */
             if (write_all(cfd, buf, (size_t)n) < 0) {
-                if (errno != EPIPE) perror("write");
+                perror("write");        /* 对端已断时这里通常是 Broken pipe */
                 break;
             }
         }
@@ -393,7 +412,16 @@ ss -tanp 'sport = :9000 or dport = :9000'
 
 ## 参考资料
 
-1. RFC 9293《Transmission Control Protocol（TCP）》：https://www.rfc-editor.org/rfc/rfc9293.html
-2. `socket(7)` 手册（地址结构、`SO_REUSEADDR`、`SO_RCVTIMEO` 的语义）：https://man7.org/linux/man-pages/man7/socket.7.html
-3. `accept(2)` 手册（新 socket 不继承 `O_NONBLOCK` 的说明）：https://man7.org/linux/man-pages/man2/accept.2.html
-4. Python 官方文档 `socket` 模块（`sendall`、`shutdown`、`create_connection`）：https://docs.python.org/3/library/socket.html
+1. RFC 9293《Transmission Control Protocol（TCP）》（半关闭、TIME_WAIT、Nagle 的协议背景）：https://www.rfc-editor.org/rfc/rfc9293.html
+2. `socket(7)` 手册（`SO_REUSEADDR` 与 `SO_REUSEPORT` 的区别、`SO_RCVTIMEO`、`SO_SNDBUF` / `SO_RCVBUF`）：https://man7.org/linux/man-pages/man7/socket.7.html
+3. `accept(2)` 手册（accept 返回的新 socket 不继承 `O_NONBLOCK`）：https://man7.org/linux/man-pages/man2/accept.2.html
+4. Python 官方文档 `socket` 模块（`sendall`、`shutdown`、`create_connection`、`timeout`）：https://docs.python.org/3/library/socket.html
+5. `send(2)` 手册（返回值、发送缓冲区满时阻塞、非阻塞 `EAGAIN`、`MSG_NOSIGNAL`）：https://man7.org/linux/man-pages/man2/send.2.html
+6. `recv(2)` 手册（返回 0 表示对端半关闭、非阻塞/超时 `EAGAIN`、短读）：https://man7.org/linux/man-pages/man2/recv.2.html
+7. `shutdown(2)` 手册（`SHUT_WR` / `SHUT_RD` / `SHUT_RDWR` 的半关闭语义）：https://man7.org/linux/man-pages/man2/shutdown.2.html
+8. `tcp(7)` 手册（`TCP_NODELAY` / `TCP_CORK`、`tcp_fin_timeout` 与 `TCP_LINGER2`、TCP 缓冲区的设置时机）：https://man7.org/linux/man-pages/man7/tcp.7.html
+9. `connect(2)` 手册（非阻塞 connect 的 `EINPROGRESS` 与 `SO_ERROR` 用法）：https://man7.org/linux/man-pages/man2/connect.2.html
+10. `signal(7)` 手册（`SIGPIPE` 的默认动作是终止进程）：https://man7.org/linux/man-pages/man7/signal.7.html
+11. `listen(2)` 手册（backlog 与 `net.core.somaxconn` 的关系）：https://man7.org/linux/man-pages/man2/listen.2.html
+12. `sock_diag(7)` 手册（LISTEN 的 `idiag_rqueue` / `idiag_wqueue`，即 `ss` 队列列的内核来源）：https://man7.org/linux/man-pages/man7/sock_diag.7.html
+13. Linux 内核源码：`include/net/tcp.h` 的 `TCP_TIMEWAIT_LEN`（60 秒）与 `net/ipv4/tcp.c` 的 `tcp_close()`（接收缓冲有未读数据时发 RST）：https://github.com/torvalds/linux/blob/master/include/net/tcp.h 、https://github.com/torvalds/linux/blob/master/net/ipv4/tcp.c

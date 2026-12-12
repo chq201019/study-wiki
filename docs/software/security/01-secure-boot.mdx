@@ -1,0 +1,424 @@
+---
+id: 01-secure-boot
+title: "安全启动：信任根、签名块与不可逆的 eFuse"
+sidebar_position: 1
+description: "从信任根与启动链讲起：ESP32-S3 Secure Boot v2 的 RSA-3072 签名块与 eFuse 摘要、STM32 选项字节与 RDP 的真实边界、签名与验签流程、密钥轮换，以及量产烧录与回滚的边界。"
+---
+
+# 安全启动：信任根、签名块与不可逆的 eFuse
+
+## 问题场景：板子到手之后
+
+一块量产出货的设备，被客户退回来说"能开机，但功能和你们的不一样"。拆开一看：Flash 没加密，SWD 还通着，UART 下载模式也没关。三步就能把固件读出来、改两个字节、再写回去——板子还是那块板子，跑的是别人的逻辑。
+
+安全启动只解决这其中一个问题：**这块芯片会不会执行没有你签名的代码**。它不防读（那是 Flash 加密），也不防调试口被拿去做别的事（那是调试保护）。但三者里只有它能给出一个很强的结论：从复位后的第一条指令开始，每一段被执行的代码都是你允许过的。
+
+和站内其他页的分工：本栏 [导读](./) 讲三件套为什么必须组合、按什么顺序开；[Flash 加密与调试保护](./02-flash-encryption-debug) 讲读保护、调试口与首启加密；本页只讲**信任链怎么建立、签名块长什么样、哪些 eFuse 位烧了就没有第二次**。产线上的落地成本看 [量产与可靠性](../../hardware/manufacturing/)。
+
+### 先回答三个问题
+
+在选芯片、选算法之前，先把这三问答完，答案会直接决定后面烧什么：
+
+1. **防谁**：防顺手牵羊的拆机抄板，还是防有设备、有预算、会做故障注入的对手？前者 RDP1 + 安全启动就够；后者要 Level 2、关调试口，甚至防拆开关。
+2. **值多少**：一把签名私钥泄露，损失是"这一批货"还是"整条产品线"？如果是后者，私钥必须进 HSM，签名在离线环境完成。
+3. **能承受多少返修**：烧错 eFuse 的板子只能换芯片。产线良率、返修预算、备件库存，都是安全策略的一部分。
+
+这三问没有标准答案，但**答不出来就不要动 eFuse**。顺带一提：S3 只能选 RSA-3072，如果威胁模型要求短密钥（比如证书链里要塞公钥），那不是"配置问题"，是选型问题，得换 C6/H2/P4 这一代。
+
+## 原理
+
+### 信任根：不可改的那一小段代码
+
+任何安全启动都必须有一个"不需要验证、也无法被修改"的起点。ESP32-S3 的起点是一级引导（ROM）：它不在 Flash 里，改不了，所以官方文档明确说 ROM bootloader 不需要签名——它本身就是信任根。信任链因此只有两级：
+
+```mermaid
+flowchart TD
+    A["复位"] --> B["ROM 一级引导<br/>不可改、不参与签名"]
+    B -->|"验签通过"| C["二级 bootloader<br/>自带签名块"]
+    C -->|"验签通过"| D["应用镜像 app<br/>自带签名块"]
+    D --> E["业务代码"]
+    B -.->|"摘要不匹配"| F["启动中止"]
+    C -.->|"摘要或签名不匹配"| F
+```
+
+STM32 没有这种 ROM 验签。Cortex-M 复位后直接从 Flash 取向量表，第一条指令就是你的代码，所以它的"信任根"是**选项字节 + 你自己的 bootloader**：RDP 负责让别人读不走、改不了（物理访问控制），bootloader 负责判断应用区是不是你签过名的（逻辑完整性）。这两件事必须分开说——**RDP 是保密与访问控制，不是完整性校验**，混为一谈会写出"开了 RDP 就安全了"的固件。
+
+### ESP32-S3 Secure Boot v2：RSA-3072 与签名块
+
+先纠正一个常见误解：**S3 只有 RSA 方案**。ESP32-S3 的 Secure Boot v2 文档标题就写着 RSA-PSS，验签算法是 RSA-3072 + SHA-256 + PSS（salt 32 字节）；"RSA 或 ECDSA 二选一"是 C6、H2、P4 这一代才有的能力，C6 文档里有 Scheme Selection 一节。ECDSA 的优点是密钥短，代价是 ROM 验签慢：C6 文档给的数据是 RSA-3072 约 10.2 ms、ECDSA-P256 约 83.9 ms（40 MHz 的 ROM 频率下，只算验签一步，不含完整启动）。S3 上没得选，这两个数字也不用背。
+
+签名块（signature block）是理解 v2 的关键：它不是"附在文件尾部的签名文件"，而是**贴在镜像后面、独占一个 4 KB Flash 扇区、正文定长 1216 字节**的结构。还有一点最容易踩：**签名算的是加了 secure padding 之后的整个镜像**。padding 把镜像对齐到 Flash MMU 页大小（S3 默认 64 KB），保证映射进地址空间的每一页都是被签过的——未签名的尾部不会跟着最后一页一起被映射进来。
+
+签名块字段（按 S3 文档的表）：
+
+| 偏移 | 长度 | 内容 |
+| --- | --- | --- |
+| 0 | 1 | magic，有效值 `0xE7` |
+| 1 | 1 | 版本，v2 是 `0x02` |
+| 4 | 32 | 镜像内容的 SHA-256（不含签名块） |
+| 36 | 384 | RSA 公钥模数 n |
+| 420 | 4 | 公钥指数 e |
+| 424 | 384 | 预计算 R，供硬件 Montgomery 乘法 |
+| 808 | 4 | 预计算 M' |
+| 812 | 384 | RSA-PSS 签名（SHA-256、MGF1、salt 32） |
+| 1196 | 4 | 前 1196 字节的 CRC32 |
+
+注意 36～812 这 776 字节：它不是单纯的"公钥"，而是模数、指数、R、M' 拼起来的验证材料。**eFuse 里存的 32 字节摘要，就是这 776 字节的 SHA-256**。所以摘要和签名块是绑死的：改公钥一个字节，摘要立刻对不上。
+
+ECDSA 变体则是另一套布局：版本字节 `0x03`，偏移 36 是曲线 ID（`2` 表示 NIST256p），37～101 是 64 字节公钥（X 32 + Y 32），101～165 是 64 字节签名（R 32 + S 32），后面到 1196 是保留区；同样是 4 KB 扇区、1216 字节正文、CRC 在 1196。所以"换算法"在产线上不是改个配置项，而是换一套签名工具链和一段新的验签代码——这也是 S3 上根本不用纠结它的原因。
+
+eFuse 侧（S3 文档 eFuse Usage 一节）：
+
+- `SECURE_BOOT_EN`：启动时 ROM 检查这一位，决定走不走验签。
+- `BLOCK_KEYx` + `KEY_PURPOSE_x = SECURE_BOOT_DIGEST0/1/2`：最多 3 个槽位存摘要；必须写保护，**但不能读保护**——读保护后软件读到全 0，验签必然失败，启动直接中止。
+- `KEY_REVOKE0/1/2`：逐把吊销公钥；`SECURE_BOOT_AGGRESSIVE_REVOKE` 让 ROM 在验签失败时直接吊销该公钥。
+- 空槽必须在出厂前吊销。否则攻击者可以往空槽里烧自己的摘要，凭空得到一把"合法"钥匙。S3 文档把它写成硬性要求，app 启动时的 `esp_secure_boot_init_checks()` 会检查并补烧。
+
+验签分三步，顺序有含义（S3 文档 Verifying an Image）：
+
+1. 用签名块里的公钥算 SHA-256，与 eFuse 里任一未吊销摘要比对；不匹配即失败。
+2. 计算镜像摘要，与签名块偏移 4 的摘要比对。
+3. 用公钥验 RSA-PSS 签名。
+
+第 1 步把"这把公钥"锚定到芯片，第 2 步把"这段内容"锚定到签名块，第 3 步才做数学验证。少了第 1 步，攻击者可以自带一对公私钥重签整个镜像；少了第 2 步，签名块本身可以被换成另一份合法签名。
+
+还有两个容易忽略的细节。其一，bootloader 和 app 用的是**同一套镜像格式和验签方法**（S3 文档明确写了这一点），所以同一个签名流程要能处理两者。其二，bootloader 出厂烧写、不可 OTA 升级，而 app 每次 OTA 都要重新验签：当前 OTA 分区验不过时，bootloader 会去找另一个签名有效的 app 分区——这是"回滚"在硬件层的雏形，也是产线必须把 bootloader 一次签全的原因。
+
+:::warning[签名块不是加密]
+签名块里的公钥、镜像摘要、签名全是明文。安全启动不隐藏固件内容，只拒绝执行未签名内容。要防读必须另开 Flash 加密；官方也明确说单独用安全启动存在 TOCTOU——验签通过之后、执行之前，Flash 内容可以被换掉。
+:::
+
+### STM32：选项字节与 RDP 的真实边界
+
+STM32F4/L4 这一代的模型是**选项字节（option bytes）+ RDP 等级**：
+
+- **Level 0**：RDP 字节 `0xAA`、补码 `0x55`。全开，调试、从 RAM 启动、系统 bootloader 都能读 Flash，只适合开发。
+- **Level 1**：RDP 取 `0xAA`/`0xCC` 之外的任意值（ST 的 HAL 里定义成 `0x55`）。从 Flash 启动时用户代码可读可写可擦；但调试口、从 RAM 启动、从系统 bootloader 启动时，对主 Flash 的读、写、擦全部禁止，读请求产生总线错误。
+- **Level 2**：`0xCC`、补码 `0x33`。冻结 RDP 与大部分选项字节，关掉 JTAG、SWV、ETM、边界扫描，**不可逆**，降不回 Level 0 或 1。
+- **Level 0.5**：只有带 TrustZone 的型号（L5、U5 等）才有，把非安全区留给调试。
+
+降级（regression）的代价写得非常清楚（AN5156）：Level 1 → 0 会**整片擦除 Flash，并擦掉 SRAM2 与备份寄存器**；Level 0.5 → 0 同样整片擦除；Level 2 没有降级路径。所以 RDP1 不是"锁一下"，而是"一旦要回退，数据全没"——AN5156 把 RDP1 的风险直接写成"可能因整片擦除造成拒绝服务"。
+
+更要紧的是边界：**RDP 不校验代码完整性**。它挡的是从外部读写，不是"这段代码是不是你签的"。在 RDP1/2 下，内部应用仍然可以改 Flash（AN5156 把这种内部更新单列为 SFU/IAP），所以你必须在自己 bootloader 里做签名校验，否则 RDP 只提高了门槛，没有改变"能写就能改"的事实。
+
+另外，RDP 在新一代上已被"生命周期 / 产品状态"取代（H5、U5 等）：不再是选项字节里的一个值，而是 Open、Provisioning、Provisioned、Closed 这类状态机。本页只讲 F4/L4 这套；换芯片先读对应 RM 的 Life cycle management 章节，别把 F4 的经验直接套上去。
+
+所以 STM32 不能照抄 ESP32 的流程：
+
+- 没有 ROM 帮你验第一段代码，第一段 bootloader 本身只能靠 RDP 和写保护来保护。
+- 没有给 ROM 用的摘要槽，公钥（或公钥哈希）只能编进 bootloader，靠"bootloader 不可改"来锚定。
+- 没有硬件回滚计数器，"版本只增不减"要自己实现，也要自己防守。
+
+### 签名与验签：两条链的共同骨架
+
+不管哪家芯片，流程都是四步：**哈希 → 签名 → 分发（镜像 + 签名块 + 公钥摘要）→ 启动时验证**。差别只在"谁验"和"根锚在哪"。
+
+```mermaid
+flowchart LR
+    A["构建产物 bin"] --> B["secure padding<br/>对齐到 MMU 页"]
+    B --> C["SHA-256 摘要"]
+    C --> D["私钥签名<br/>RSA-PSS"]
+    D --> E["签名块 1216 B<br/>写入 4 KB 扇区"]
+    E --> F["烧录"]
+    F --> G{"公钥摘要<br/>对得上 eFuse？"}
+    G -->|"否"| H["中止启动"]
+    G -->|"是"| I{"镜像摘要与<br/>签名都对？"}
+    I -->|"否"| H
+    I -->|"是"| J["执行"]
+```
+
+- ESP32-S3：ROM 验 bootloader，bootloader 验 app；根锚在 eFuse 的 32 字节摘要。
+- STM32：没有 ROM 验签，根锚是"从 Flash 启动的第一条指令"+ RDP。你自己写一段 bootloader，用内置公钥（或公钥哈希）验应用区，验过才跳转。
+
+### 密钥轮换：三道门，只能向前
+
+S3 给了 3 个摘要槽，这就是"轮换"的全部物理空间。规则（S3 文档 Key Management 与 Key Revocation）：
+
+- 槽位按 #0、#1、#2 顺序使用；用了 #1 就必须先用 #0。这是 ROM 的线性查找顺序决定的。
+- **bootloader 出厂时要用将来可能用到的所有私钥各签一份**（最多 3 个签名块），因为它不可 OTA 升级；应用则只用一个密钥签，减少私钥暴露面。
+- 保守轮换：新私钥签的新 app 先 OTA 到备用分区 → 校验通过 → 切分区 → 重启 → 新 app 确认 bootloader 也能用新公钥验过 → 再吊销旧公钥（`esp_ota_revoke_secure_boot_public_key`）。吊销是烧 eFuse，不可逆。
+- 激进轮换：烧 `SECURE_BOOT_AGGRESSIVE_REVOKE`，验签失败即自动吊销该公钥。抗物理攻击强，但三把全吊销就是永久变砖。
+
+三个槽位建议这样分工，出厂前就把三份签名块都打进 bootloader：
+
+| 槽位 | 建议用途 | bootloader 是否签 | 平时是否使用 |
+| --- | --- | --- | --- |
+| #0 | 主密钥，日常签名 | 是 | 是 |
+| #1 | 备用密钥，轮换用 | 是 | 否，离线保管 |
+| #2 | 应急密钥，只在新私钥也泄露时启用 | 是 | 否，离线保管 |
+
+**安全启动没有"开发模式/发布模式"二选一。** 有模式之分的是 Flash 加密（Development / Release）和 UART 下载模式；`SECURE_BOOT_EN` 只有"烧"和"没烧"两种状态，烧了就是永久的。所以安全启动的开机时机只能靠流程控制——在台架上确认无误，再上量产线。
+
+三种"回不去"的操作，先记住再往下读：
+
+| 操作 | 后果 | 有没有第二次机会 |
+| --- | --- | --- |
+| 烧 `SECURE_BOOT_EN` | 只执行签名镜像，未签名镜像再也烧不进去 | 没有，只能换芯片 |
+| 吊销某个 `KEY_REVOKE` | 该公钥永久失效 | 没有 |
+| 烧 RDP Level 2 | 调试永久关闭、选项字节冻结 | 没有 |
+| 烧 RDP Level 1 | 调试读不了，回归即整片擦除 | 有，代价是全部数据 |
+
+## 怎么做
+
+分四段做，每段都有"可以停在这里"的检查点。**不要在量产板上试第一遍。**
+
+### 第 0 段：先写清楚不可逆清单
+
+动 eFuse 或选项字节之前，这几件事必须先完成：
+
+1. 私钥离线双备份，放在两个物理位置，并且真的用备份签一次、在报废板上启动成功。没演练过的备份等于没有备份。
+2. 导出当前 eFuse 摘要（`espefuse summary`）和选项字节状态，存档进资产台账。返修时你得能说清"这块板烧过没有"。
+3. 准备一块可以报废的板子，并明确"烧坏了换芯片"的预算。
+4. 确认顺序：**先 Flash 加密，再安全启动**。安全启动要求摘要保持可读，会提前写保护 `RD_DIS`；而 `RD_DIS` 一旦写保护，Flash 加密密钥就再也没法加读保护。ESP-IDF 的 enablement workflow 把这个冲突写得很直白，顺序反了不会报错，只会让你在开第二层时发现门已经关上。
+
+### 第 1 段：台架上跑通签名链路（不烧任何 eFuse）
+
+用 ESP-IDF 的"外部签名"工作流，先做到"签名、验签、算摘要"全通：
+
+1. menuconfig 里打开 Secure Boot，App Signing Scheme 选 RSA；关闭 "Sign binaries during build"，让构建只产出 secure-padded 的未签名镜像。
+2. 生成密钥：`idf.py secure-generate-signing-key --version 2 --scheme rsa3072 key.pem`，或 `openssl genrsa -out key.pem 3072`。私钥生成请在离线的、熵源可靠的机器上做。
+3. 签名：`idf.py secure-sign-data --keyfile key.pem --output app-signed.bin build/app.bin`。
+4. 校验：`idf.py secure-verify-signature --keyfile key.pem app-signed.bin`；再用 `espsecure signature-info-v2 app-signed.bin` 看签名块数量和 key。
+5. 算摘要：`espsecure digest-sbv2-public-key --keyfile key.pem --output digest.bin`，和本文 Python 脚本对 776 字节算出的摘要对照。
+
+这一段不烧任何东西，可以反复重来。签名块在不在、padding 有没有算进去、摘要对不对，全在这里暴露。
+
+### 第 2 段：烧摘要、开安全启动（不可逆）
+
+顺序按 ESP32-S3 的 enablement workflow：
+
+1. `espefuse --chip esp32s3 burn-key BLOCK_KEY0 digest.bin SECURE_BOOT_DIGEST0`（`BLOCK_KEY0` 必须是一个空闲 key block）。
+2. `espefuse --chip esp32s3 burn-efuse SECURE_BOOT_EN`。
+3. `espefuse --chip esp32s3 write-protect-efuse RD_DIS`，让摘要保持可读，也防止后续误加读保护。
+4. 吊销不用的槽位：`SECURE_BOOT_KEY_REVOKE0/1/2` 里对应空槽的位。
+5. 写保护相关 eFuse，并关闭 JTAG / UART 下载通道。
+
+第一次启动时二级 bootloader 会把安全启动真正打开。官方给的三个细节很容易漏：
+
+- **`idf.py flash` 不会烧 bootloader**（安全启动开启后）；bootloader 要用构建输出里给出的 `esptool write-flash` 命令单独烧。
+- 安全启动要等分区表和 app 都烧好才真正生效；中途掉电，下次启动会重来。
+- 开启后 ROM 里的 USB-OTG / DFU 通道失效；UART 下载模式还能不能用，取决于你选的 UART ROM download mode 设置。
+
+### 第 3 段：STM32 侧：先验签，再上 RDP
+
+顺序反过来会把自己锁死：
+
+1. 先实现并验证 bootloader 的签名校验：应用区哈希 + 公钥验签，确认"改一个字节就拒绝启动"。
+2. 再把 RDP 从 Level 0 升到 Level 1：解锁选项字节 → 填 `OptionType = OPTIONBYTE_RDP` 与 `RDPLevel` → `HAL_FLASHEx_OBProgram` → `HAL_FLASH_OB_Launch` 触发复位重载。
+3. 功能验证全部通过、并确认不需要再连调试器，才考虑 Level 2。
+4. **不要在产线上随手做 RDP 回归**：1→0 是整片擦除，校准参数、序列号、标定数据全没。
+
+STM32 没有硬件防回滚计数器，"防降级"要自己在 bootloader 里做：镜像头里放版本号，配一个只增不减的计数器，并且把计数器放在应用改不到的地方（RDP2 + 写保护，或备份寄存器 / OTP）。
+
+### 第 4 段：量产烧录与回滚边界
+
+产线工位上的顺序：离线或 HSM 签名 → 烧 bootloader（带全部签名块）→ 烧 app → 首件启动验证 → 记录 eFuse 摘要与序列号 → 出厂前收口（吊销空槽、关 JTAG/UART，`ENABLE_SECURITY_DOWNLOAD` 放在最后一步，因为烧了它 `espefuse` 就不能再烧任何 eFuse）。
+
+| 工位 | 动作 | 不可逆点 | 要记录什么 |
+| --- | --- | --- | --- |
+| 1 密钥 | 从 HSM 取签名服务，私钥不导出 | 无 | 签名请求日志、固件哈希 |
+| 2 烧录 | 烧 bootloader（全部签名块）、app、分区表 | 无 | 固件版本、签名块数量 |
+| 3 首件 | 上电启动，读启动日志，确认验签通过 | 无 | 启动日志、eFuse 摘要 |
+| 4 收口 | 吊销空槽、写保护、关调试口与下载模式 | 有，eFuse 永久 | 逐台 `espefuse summary` 存档 |
+| 5 抽检 | 抽 1% 尝试烧未签名镜像，必须失败 | 无（用报废板） | 抽检记录与结论 |
+
+第 4 工位是整条线唯一不可逆的地方，所以它必须由两个人复核：一个念 `espefuse summary` 的字段，一个对着工单勾。忙的时候最容易跳过这一步，而它恰好是唯一赔不起的一步。
+
+回滚边界决定售后策略：
+
+- **bootloader 不可 OTA 升级**：所以它必须在出厂时就用尽一生要用的密钥签好。签少了，将来换密钥只能返厂。
+- **app 可以回滚，但只在同一安全版本内**：ESP-IDF 的 rollback 机制在新 app 首次启动未确认时回退到上一个可用 app；anti-rollback 开启后，安全版本低于 eFuse 记录的镜像会被拒绝。两个开关配合使用，只开一个得不到想要的效果。
+- **STM32 的"回滚"通常等于返厂重烧**：没有 A/B 分区硬件支持，没有硬件版本计数器，RDP 回归又是整片擦除。要在现场回滚，得自己设计双区 + 版本策略，并接受"RDP1 下外部写不进去，只能靠内部 bootloader"。
+
+## 代码
+
+### 1. 生成、烧录、签名（ESP32-S3）
+
+以下命令全部来自 ESP-IDF 的 Secure Boot v2 与 enablement workflow 文档。**第 3、4 步写 eFuse，不可逆**，先在报废板上走一遍。`set -euo pipefail` 不是装饰：中间任何一步失败就该停，尤其别在"摘要没烧成功"的情况下继续烧 `SECURE_BOOT_EN`。
+
+```bash
+set -euo pipefail
+
+CHIP=esp32s3
+KEY=keys/secure_boot_signing_key.pem
+
+# 1) 生成 RSA-3072 私钥（离线机器、可靠熵源）
+espsecure generate-signing-key --version 2 --scheme rsa3072 "$KEY"
+
+# 2) 由私钥导出公钥摘要：进 eFuse 的是这 32 字节，不是私钥
+espsecure digest-sbv2-public-key --keyfile "$KEY" --output digest.bin
+
+# 3) 烧摘要并打开安全启动（BLOCK_KEY0 必须是空闲块）
+espefuse --chip "$CHIP" burn-key BLOCK_KEY0 digest.bin SECURE_BOOT_DIGEST0
+espefuse --chip "$CHIP" burn-efuse SECURE_BOOT_EN
+
+# 4) 保住摘要可读；吊销不用的槽位，防止别人加自己的公钥
+espefuse --chip "$CHIP" write-protect-efuse RD_DIS
+espefuse --chip "$CHIP" burn-efuse SECURE_BOOT_KEY_REVOKE1
+espefuse --chip "$CHIP" burn-efuse SECURE_BOOT_KEY_REVOKE2
+
+# 5) 签名与检查（不碰硬件，可反复执行）
+idf.py secure-sign-data --keyfile "$KEY" --output build/app-signed.bin build/app.bin
+idf.py secure-verify-signature --keyfile "$KEY" build/app-signed.bin
+espsecure signature-info-v2 build/app-signed.bin
+```
+
+### 2. 离线验签：不接板子也能判断签名块对不对
+
+下面这段按 S3 文档的签名块布局解析，校验 CRC、镜像摘要和 RSA-PSS 签名，并打印公钥摘要——可以直接和 `espefuse summary` 里的 32 字节对比。它是教学用的最小实现，不替代 `espsecure`。
+
+```python
+#!/usr/bin/env python3
+"""离线校验 ESP32-S3 Secure Boot v2 签名块（教学用）。"""
+import hashlib
+import struct
+import sys
+import zlib
+
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+
+SIG_SECTOR = 4096   # 签名块独占一个 4 KB 扇区，位于镜像末尾
+BLOCK_LEN = 1216    # 签名块正文长度
+
+
+def check(path: str) -> None:
+    data = open(path, "rb").read()
+    payload, sector = data[:-SIG_SECTOR], data[-SIG_SECTOR:]
+    block = sector[:BLOCK_LEN]
+
+    assert block[0] == 0xE7, "magic 不是 0xE7，这不是 v2 签名块"
+    assert block[1] == 0x02, f"版本字节 {block[1]:#x} 不是 v2"
+
+    stored_crc = struct.unpack(">I", block[1196:1200])[0]
+    assert stored_crc == zlib.crc32(block[:1196]) & 0xFFFFFFFF, "签名块 CRC 错"
+
+    n = int.from_bytes(block[36:420], "big")
+    e = int.from_bytes(block[420:424], "big")
+    sig = block[812:1196]
+    pub = rsa.RSAPublicNumbers(e, n).public_key()
+
+    print("镜像字节数:", len(payload))
+    print("镜像摘要一致:", hashlib.sha256(payload).digest() == block[4:36])
+    print("公钥摘要(SHA-256 36..812):", hashlib.sha256(block[36:812]).hexdigest())
+
+    pub.verify(
+        sig,
+        payload,
+        padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32),
+        hashes.SHA256(),
+    )
+    print("RSA-PSS 验签通过")
+
+
+if __name__ == "__main__":
+    check(sys.argv[1])
+```
+
+`pub.verify` 验不过会抛 `InvalidSignature`，不会打印"通过"。如果镜像摘要一致但签名验不过，先怀疑 padding：签名是对"填充后"的镜像算的，拿裁剪过的 bin 去验必然失败。
+
+### 3. STM32：读 RDP、升到 Level 1（HAL）
+
+用到的类型与常量（`FLASH_OBProgramInitTypeDef`、`OPTIONBYTE_RDP`、`OB_RDP_LEVEL_x`、`HAL_FLASHEx_OBProgram`、`HAL_FLASH_OB_Unlock/Launch`）都来自 ST 官方 HAL 头文件，`OB_RDP_LEVEL_1` 的值是 `0x55`。
+
+```c
+#include "stm32f4xx_hal.h"
+#include <stdio.h>
+
+static const char *rdp_name(uint32_t raw)
+{
+    switch (raw) {
+    case OB_RDP_LEVEL_0: return "level 0 (0xAA)";
+    case OB_RDP_LEVEL_1: return "level 1 (HAL 用 0x55 表示)";
+    case OB_RDP_LEVEL_2: return "level 2 (0xCC)";
+    default:             return "level 1 (其它非 0xAA/0xCC 值)";
+    }
+}
+
+void rdp_report(void)
+{
+    FLASH_OBProgramInitTypeDef ob = {0};
+    HAL_FLASHEx_OBGetConfig(&ob);
+    printf("RDP raw=0x%02lx %s\r\n",
+           (unsigned long)ob.RDPLevel, rdp_name(ob.RDPLevel));
+}
+
+/* 只在可报废板 + 完整备份之后调用；HAL_FLASH_OB_Launch 会触发复位 */
+HAL_StatusTypeDef rdp_set_level1(void)
+{
+    FLASH_OBProgramInitTypeDef ob = {0};
+    HAL_StatusTypeDef st;
+
+    if ((st = HAL_FLASH_OB_Unlock()) != HAL_OK) {
+        return st;
+    }
+    ob.OptionType = OPTIONBYTE_RDP;
+    ob.RDPLevel   = OB_RDP_LEVEL_1;
+    if ((st = HAL_FLASHEx_OBProgram(&ob)) != HAL_OK) {
+        HAL_FLASH_OB_Lock();
+        return st;
+    }
+    HAL_FLASH_OB_Lock();
+    return HAL_FLASH_OB_Launch();   /* 复位并重载选项字节，通常不返回 */
+}
+```
+
+`HAL_FLASH_OB_Launch()` 会重启芯片，所以别在中断里调用，也别指望它一定返回。RDP 从 1 回 0 的那次 `Launch` 会先整片擦除——这就是"回归即失数据"的代码形态。
+
+## 验证
+
+验安全启动，验的是四件事：**开关真的烧了、摘要真的匹配、签名块真的有效、未签名镜像真的进不来**。前三条可以离线做，第四条只在报废板上做。
+
+| 要确认的事 | 方法 | 看什么 |
+| --- | --- | --- |
+| 安全启动是否开启 | `espefuse --chip esp32s3 summary` | `SECURE_BOOT_EN` 为 1，`KEY_PURPOSE` 是 `SECURE_BOOT_DIGESTx` |
+| 摘要是否匹配私钥 | `espsecure digest-sbv2-public-key` 对比 `BLOCK_KEYx` | 32 字节完全一致 |
+| 空槽是否已吊销 | 同上，看 `KEY_REVOKE` | 未使用的槽位对应位为 1 |
+| 签名块是否有效 | `espsecure signature-info-v2 app-signed.bin` | magic 为 `0xE7`、CRC 正确、签名块数量符合预期 |
+| 镜像是否真被签过 | 给报废板烧未签名镜像 | 预期启动中止，而不是跑起来 |
+| STM32 当前 RDP 等级 | 调 `rdp_report()`，或 CubeProgrammer 读选项字节 | `0xAA` / `0x55` / `0xCC` |
+| STM32 调试口是否被挡 | RDP1 下 attach 后读 Flash | 预期读失败 / 总线错误，而不是读出内容 |
+| 防降级是否生效 | 给测试板烧一个低安全版本镜像 | 预期被拒绝，而不是回退成功 |
+
+判读规则：摘要对得上但启动失败，先查签名块是否被截断、padding 有没有算进签名；签名块有效但 ROM 不认，查 `KEY_PURPOSE` 有没有配对、写保护有没有设；STM32 能连上但读不了 Flash，这不是故障，是 RDP1 在正常工作。
+
+一次完整验收按这个顺序走，任何一步不过就停下来，别继续往下烧：
+
+1. 离线：Python 脚本验签名块，公钥摘要与 `espsecure digest-sbv2-public-key` 的输出逐字节一致。
+2. 台上：烧签名镜像，确认能启动；再给报废板烧未签名镜像，确认被拒。
+3. 收口：把 `espefuse summary` 存档，和首件记录逐字段核对。
+4. 抽检：从产线随机取一台，重复第 2 步里"拒绝未签名镜像"那一半。
+5. 归档：私钥指纹、eFuse 摘要、签名块哈希进同一份发布记录，售后才有得查。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 烧完 `SECURE_BOOT_EN` 后板子再也起不来 | 摘要没烧、烧错 block，或烧完又给摘要加了读保护 | eFuse 不可撤销，只能换芯片；烧之前逐条核对 block 与 purpose |
+| 摘要对，但 ROM 始终不认签名 | `KEY_PURPOSE` 与 `BLOCK_KEYx` 没配对，或该位没写保护 | 用 `espefuse summary` 核对 purpose；烧录顺序按 workflow 走 |
+| 空槽不用，不吊销行不行？ | 空槽未吊销，攻击者可烧入自己的公钥摘要 | 出厂前吊销所有未用槽位；`esp_secure_boot_init_checks` 只是兜底 |
+| 开启后 `idf.py flash` 更新不了 bootloader | 安全启动下 `idf.py flash` 不烧 bootloader | 用构建输出给出的 `esptool write-flash` 命令单独烧 |
+| 想先开安全启动再开 Flash 加密，发现开不了 | `RD_DIS` 已被写保护，FE 密钥无法再加读保护 | 顺序必须"先加密后安全启动"，反了只能换芯片 |
+| 烧了 aggressive revoke，一次验签失败就变砖 | 失败即吊销公钥，三把吊销完没有可用密钥 | 产线不要开；实验室评估清楚再烧 |
+| STM32 开了 RDP1，以为固件就不会被改 | RDP 只挡外部访问，内部 IAP/OTA 仍可写 Flash | bootloader 必须自己做签名校验 |
+| 签名私钥留在构建机或 CI 里 | 构建机被入侵等于全线失守，而私钥泄了收不回来 | 私钥进 HSM 或离线机，构建只调用签名服务；泄露就走轮换 + 吊销 |
+| 产线上做 RDP 回归"解锁"，回来发现标定数据没了 | 1→0 触发整片擦除，SRAM2 与备份寄存器也清 | 回归只在报废板上做；产线用换板而不是解锁 |
+
+## 下一步
+
+- [本栏导读](./)：三件套的组合顺序、密钥生命周期，以及为什么"先 Flash 加密再安全启动"是硬约束。
+- [Flash 加密与调试保护](./02-flash-encryption-debug)：安全启动只管"跑的是你的代码"，防读和防调试要看这一页。
+- [ESP32-S3 开发板](../../hardware/boards/esp/esp32-s3)：eFuse、Flash 容量与下载模式的板级细节。
+- [量产与可靠性](../../hardware/manufacturing/)：把这套流程搬上产线——治具、节拍、逐台密钥注入与追溯。
+- [OTA 升级](../../course/l5-wireless/ota)：签名在升级链路上的延续，以及回滚与安全版本怎么配合。
+
+## 参考资料
+
+- [ESP-IDF: Secure Boot v2 (ESP32-S3)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/secure-boot-v2.html) — 支撑「S3 为 RSA-PSS/RSA-3072」「签名块 1216 字节布局与偏移」「摘要为 36～812 的 776 字节 SHA-256」「最多 3 个摘要槽与 KEY_REVOKE」「验签三步」「secure padding 与 64 KB MMU 页」「bootloader 不可 OTA、`idf.py flash` 不烧 bootloader」「开启后 USB-OTG/DFU 失效」「保守/激进吊销与 `esp_ota_revoke_secure_boot_public_key`」。
+- [ESP-IDF: Security Features Enablement Workflows (ESP32-S3)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/security-features-enablement-workflows.html) — 支撑「先 Flash 加密后安全启动及 `RD_DIS` 冲突」「`espsecure generate-signing-key` / `digest-sbv2-public-key` / `sign-data` 命令」「`burn-key ... SECURE_BOOT_DIGEST0` 与 `burn-efuse SECURE_BOOT_EN`」「`write-protect-efuse RD_DIS`」「`ENABLE_SECURITY_DOWNLOAD` 必须最后烧」。
+- [ESP-IDF: Secure Boot v2 (ESP32-C6)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/security/secure-boot-v2.html) — 支撑「RSA 与 ECDSA 二选一、单芯片只能选一种」「RSA-3072 约 10.2 ms、ECDSA-P256 约 83.9 ms（40 MHz ROM 验签）」「ECDSA 签名块布局」，用来界定 S3 只支持 RSA 的边界。
+- [esptool: espefuse (ESP32-S3)](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/espefuse/index.html) — 支撑「eFuse 只能 0→1、烧写不可逆」「`burn-key`、`burn-efuse`、`write-protect-efuse` 的语义」「需稳定供电」。
+- [ST AN5156: Introduction to security for STM32 MCUs — Readout protection](https://www.st.com/content/st_com/en/technical-documents/an5156-introduction-to-security-for-stm32-mcus-stmicroelectronics_asset/chunk-006-topic-an5156-sec-feat-read-out-protection-rdp-.html) — 支撑「RDP 0/0.5/1/2 各级能力」「Level 2 冻结选项字节、关闭 JTAG/SWV/ETM/边界扫描且不可逆」「1→0 整片擦除 Flash、SRAM2、备份寄存器」「RDP1 的拒绝服务风险」「内部 IAP/SFU 仍可写」「新系列由生命周期状态取代 RDP」。
+- [ST HAL: stm32f4xx_hal_flash_ex.h](https://github.com/STMicroelectronics/stm32f4xx_hal_driver/blob/master/Inc/stm32f4xx_hal_flash_ex.h) — 支撑「`FLASH_OBProgramInitTypeDef` 字段」「`OPTIONBYTE_RDP`」「`OB_RDP_LEVEL_0/1/2` = 0xAA/0x55/0xCC」「`HAL_FLASHEx_OBProgram` 与 `HAL_FLASHEx_OBGetConfig` 签名」。
+- [ST HAL: stm32f4xx_hal_flash.h](https://github.com/STMicroelectronics/stm32f4xx_hal_driver/blob/master/Inc/stm32f4xx_hal_flash.h) — 支撑「`HAL_FLASH_OB_Unlock`、`HAL_FLASH_OB_Lock`、`HAL_FLASH_OB_Launch` 签名」。
+- [ESP-IDF Kconfig: anti-rollback](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/kconfig-reference.html#config-bootloader-app-anti-rollback) — 支撑「`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` 的回退行为」「`CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK` 拒绝低安全版本」「安全版本烧进 eFuse、只能增」。

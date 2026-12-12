@@ -1,0 +1,152 @@
+{
+  "round": 5,
+  "started_at": "2026-12-12T20:20:00+08:00",
+  "goal": "第 5 轮：新开「嵌入式安全」栏目 3 页；校验 socket 与功耗预算 2 页；清空剩余 64 条过短 description",
+  "tasks": [
+    {
+      "id": "V-socket",
+      "lane": "V",
+      "path": "docs/software/systems/04-socket-basics.mdx",
+      "title": "Socket 基础",
+      "strict": true,
+      "focus": "TCP_NODELAY 与 Nagle、SO_REUSEADDR/SO_REUSEPORT 区别、send/recv 返回值与短写、TIME_WAIT、半关闭 shutdown、缓冲区与背压、阻塞与非阻塞",
+      "sources": [
+        "https://man7.org/linux/man-pages/man7/socket.7.html",
+        "https://man7.org/linux/man-pages/man2/send.2.html",
+        "https://man7.org/linux/man-pages/man2/shutdown.2.html"
+      ]
+    },
+    {
+      "id": "V-power",
+      "lane": "V",
+      "path": "docs/hardware/power/03-power-budget.mdx",
+      "title": "功耗预算",
+      "strict": true,
+      "focus": "mAh 与平均电流/续航换算、占空比加权、DC-DC 与 LDO 效率、峰值电流与去耦、电池内阻压降、温度对容量的影响、预算表口径",
+      "sources": [
+        "https://www.ti.com/lit/an/slvaam4/slvaam4.pdf",
+        "https://www.ti.com/lit/an/snva533/snva533.pdf",
+        "https://batteryuniversity.com/article/bu-503-how-to-measure-state-of-charge"
+      ]
+    },
+    {
+      "id": "E2-sec-index",
+      "lane": "E2",
+      "path": "docs/software/security/index.mdx",
+      "title": "嵌入式安全",
+      "strict": false,
+      "focus": "栏目首页 100～150 行：量产设备的三条攻击面（固件、密钥、调试口）、安全启动/Flash 加密/调试保护的组合、密钥生命周期、成本与威胁模型、两页阅读顺序",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/index.html",
+        "https://www.st.com/en/embedded-software/stm32-security.html",
+        "https://www.nist.gov/cybersecurity"
+      ]
+    },
+    {
+      "id": "E2-secureboot",
+      "lane": "E2",
+      "path": "docs/software/security/01-secure-boot.mdx",
+      "title": "安全启动：从 eFuse 到签名镜像",
+      "strict": true,
+      "focus": "信任根与启动链、ESP32-S3 Secure Boot v2（RSA/ECDSA、签名块、eFuse 摘要）、STM32 选项字节与 RDP、签名与验签流程、密钥轮换、生产烧录与回滚边界",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/secure-boot-v2.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/efuse.html",
+        "https://www.st.com/resource/en/application_note/an5156-introduction-to-security-in-stm32-microcontrollers-stmicroelectronics.pdf"
+      ]
+    },
+    {
+      "id": "E2-flashenc",
+      "lane": "E2",
+      "path": "docs/software/security/02-flash-encryption-debug.mdx",
+      "title": "Flash 加密与调试口：把钥匙管住",
+      "strict": true,
+      "focus": "Flash 加密（AES-XTS、eFuse 密钥、加密分区）、首次启动自加密、调试口（JTAG/UART 下载）熔断与恢复、密钥生成与备份、产线 provisioning、常见砖机原因",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/flash-encryption.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/secure-boot-v2.html",
+        "https://www.st.com/resource/en/application_note/an5156-introduction-to-security-in-stm32-microcontrollers-stmicroelectronics.pdf"
+      ]
+    },
+    {
+      "id": "Q-desc-cpp",
+      "lane": "Q",
+      "paths": [
+        "docs/software/cpp/advanced-01.mdx",
+        "docs/software/cpp/advanced-02.mdx",
+        "docs/software/cpp/advanced-03.mdx",
+        "docs/software/cpp/advanced-04.mdx",
+        "docs/software/cpp/build-01.mdx",
+        "docs/software/cpp/build-02.mdx",
+        "docs/software/cpp/build-03.mdx",
+        "docs/software/cpp/classes-01.mdx",
+        "docs/software/cpp/classes-02.mdx",
+        "docs/software/cpp/classes-03.mdx",
+        "docs/software/cpp/embedded-cpp-01.mdx",
+        "docs/software/cpp/embedded-cpp-02.mdx",
+        "docs/software/cpp/move-semantics-01.mdx",
+        "docs/software/cpp/move-semantics-02.mdx",
+        "docs/software/cpp/move-semantics-03.mdx",
+        "docs/software/cpp/raii-smartptr-01.mdx",
+        "docs/software/cpp/raii-smartptr-02.mdx",
+        "docs/software/cpp/raii-smartptr-03.mdx",
+        "docs/software/cpp/stl-algorithms-01.mdx",
+        "docs/software/cpp/stl-algorithms-02.mdx",
+        "docs/software/cpp/stl-algorithms-03.mdx",
+        "docs/software/cpp/stl-algorithms-04.mdx",
+        "docs/software/cpp/stl-containers-01.mdx",
+        "docs/software/cpp/stl-containers-02.mdx",
+        "docs/software/cpp/stl-containers-03.mdx",
+        "docs/software/cpp/templates-01.mdx",
+        "docs/software/cpp/templates-02.mdx",
+        "docs/software/cpp/templates-03.mdx",
+        "docs/software/cpp/templates-04.mdx",
+        "docs/software/cpp/transition-01.mdx",
+        "docs/software/cpp/transition-02.mdx",
+        "docs/software/cpp/transition-03.mdx",
+        "docs/software/cpp/transition-04.mdx"
+      ],
+      "strict": false,
+      "focus": "33 条 description 改写"
+    },
+    {
+      "id": "Q-desc-python",
+      "lane": "Q",
+      "paths": [
+        "docs/software/cpp-basics/01-what-is-cpp.mdx",
+        "docs/software/cpp-basics/04-overload.mdx",
+        "docs/software/cpp-basics/20-templates.mdx",
+        "docs/software/python/concurrency-01.mdx",
+        "docs/software/python/concurrency-04.mdx",
+        "docs/software/python/datatypes-01.mdx",
+        "docs/software/python/datatypes-02.mdx",
+        "docs/software/python/datatypes-03.mdx",
+        "docs/software/python/engineering-01.mdx",
+        "docs/software/python/engineering-02.mdx",
+        "docs/software/python/engineering-03.mdx",
+        "docs/software/python/functions-01.mdx",
+        "docs/software/python/functions-02.mdx",
+        "docs/software/python/functions-03.mdx",
+        "docs/software/python/oop-01.mdx",
+        "docs/software/python/oop-02.mdx",
+        "docs/software/python/oop-03.mdx",
+        "docs/software/python/oop-04.mdx",
+        "docs/software/python/stdlib-01.mdx",
+        "docs/software/python/stdlib-02.mdx",
+        "docs/software/python/stdlib-03.mdx",
+        "docs/software/python/stdlib-04.mdx",
+        "docs/software/python/syntax-01.mdx",
+        "docs/software/python/syntax-02.mdx",
+        "docs/software/python/syntax-03.mdx",
+        "docs/software/python/syntax-04.mdx",
+        "docs/software/python-basics/03-terminal.mdx",
+        "docs/software/python-basics/05-variables.mdx",
+        "docs/software/python-basics/07-strings.mdx",
+        "docs/software/python-basics/11-list.mdx",
+        "docs/software/python-basics/13-tuple-set.mdx"
+      ],
+      "strict": false,
+      "focus": "31 条 description 改写"
+    }
+  ]
+}

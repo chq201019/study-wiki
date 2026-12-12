@@ -1,0 +1,129 @@
+{
+  "round": 5,
+  "tasks": [
+    {
+      "path": "docs/software/systems/04-socket-basics.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 427,
+      "title": "Socket 基础",
+      "claims_checked": 15,
+      "fixes": [
+        "TIME_WAIT 四元组复用改为协议默认并补 tcp_tw_reuse",
+        "MSG_NOSIGNAL 改为 POSIX.1-2008 收录",
+        "EPIPE 时序改为可能先成功一次",
+        "示例代码与验证步骤统一 perror",
+        "补 Nagle/TCP_NODELAY/缓冲区背压"
+      ],
+      "summary": "按 man7 与 RFC 9293 核对 15 条，修正 TIME_WAIT/MSG_NOSIGNAL/EPIPE 表述，补 Nagle、TCP_NODELAY、缓冲区与背压。",
+      "sources": [
+        {"url": "https://man7.org/linux/man-pages/man7/socket.7.html", "title": "socket(7)"},
+        {"url": "https://man7.org/linux/man-pages/man2/send.2.html", "title": "send(2)"},
+        {"url": "https://man7.org/linux/man-pages/man7/tcp.7.html", "title": "tcp(7)"},
+        {"url": "https://www.rfc-editor.org/rfc/rfc9293.html", "title": "RFC 9293 TCP"}
+      ]
+    },
+    {
+      "path": "docs/hardware/power/03-power-budget.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 357,
+      "title": "功耗预算",
+      "claims_checked": 12,
+      "fixes": [
+        "自放电改为 5%～10%/月并重算续航",
+        "温度折减按 SNVA533 修正",
+        "删除无出处的降额百分比",
+        "18650 内阻改为逐项查表方法",
+        "模式电流按 ESP32 数据手册修正"
+      ],
+      "summary": "按 TI SNVA533/INA219/ESP32 数据手册核对 12 条，修正自放电、温度折减、内阻与模式电流，补预算表口径。",
+      "sources": [
+        {"url": "https://www.ti.com/lit/an/snva533/snva533.pdf", "title": "TI SNVA533 电池特性"},
+        {"url": "https://www.ti.com/lit/ds/symlink/ina219.pdf", "title": "TI INA219 数据手册"},
+        {"url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf", "title": "ESP32 数据手册"},
+        {"url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html", "title": "ESP32-S3 原理图检查表"}
+      ]
+    },
+    {
+      "path": "docs/software/security/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 107,
+      "title": "嵌入式安全",
+      "claims_checked": 0,
+      "fixes": [
+        "新建栏目首页",
+        "三条攻击面与失效链",
+        "安全启动/Flash 加密/调试保护组合与顺序",
+        "密钥生命周期表"
+      ],
+      "summary": "新建 107 行栏目首页：固件/密钥/调试口三条攻击面、三件套组合与开启顺序、密钥生命周期与两页阅读顺序。",
+      "sources": [
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html", "title": "ESP-IDF Secure Boot v2"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/flash-encryption.html", "title": "ESP-IDF Flash Encryption"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/security-features-enablement-workflows.html", "title": "ESP-IDF 安全功能开启流程"}
+      ]
+    },
+    {
+      "path": "docs/software/security/01-secure-boot.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 301,
+      "title": "安全启动：从 eFuse 到签名镜像",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 301 行安全启动页",
+        "信任根与 ESP32-S3 签名块",
+        "STM32 选项字节与 RDP",
+        "签名/验签流程与密钥轮换",
+        "9 行常见坑"
+      ],
+      "summary": "新建 301 行：信任根、ESP32-S3 Secure Boot v2 签名块与 eFuse、STM32 RDP、签名验签与量产回滚边界。",
+      "sources": [
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/secure-boot-v2.html", "title": "ESP-IDF S3 Secure Boot v2"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/security-features-enablement-workflows.html", "title": "安全功能开启流程"},
+        {"url": "https://docs.espressif.com/projects/esptool/en/latest/esp32s3/espefuse/index.html", "title": "espefuse"},
+        {"url": "https://www.st.com/content/st_com/en/technical-documents/an5156-introduction-to-security-for-stm32-mcus-stmicroelectronics_asset/chunk-006-topic-an5156-sec-feat-read-out-protection-rdp-.html", "title": "ST AN5156 RDP"}
+      ]
+    },
+    {
+      "path": "docs/software/security/02-flash-encryption-debug.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 315,
+      "title": "Flash 加密与调试口：把钥匙管住",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 315 行 Flash 加密/调试口页",
+        "AES-XTS 与首启自加密时序",
+        "调试口熔断与救砖分档",
+        "产线 provisioning 八步",
+        "12 行常见坑"
+      ],
+      "summary": "新建 315 行：加密分区与 AES-XTS、eFuse 密钥、首启自加密、JTAG/UART 熔断顺序、产线 provisioning 与砖机分级。",
+      "sources": [
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/flash-encryption.html", "title": "ESP-IDF S3 Flash Encryption"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/security-features-enablement-workflows.html", "title": "安全功能开启流程"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/tips-and-quirks.html", "title": "JTAG 调试与熔断"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/hmac.html", "title": "ESP32-S3 HMAC"}
+      ]
+    },
+    {
+      "path": "batch",
+      "lane": "Q",
+      "status": "polished",
+      "summary": "33 条 C++ description 改写为 40～120 字。",
+      "fixes": ["33 条 description 从模板句改为具体内容", "只改 description 一行"],
+      "sources": []
+    },
+    {
+      "path": "batch",
+      "lane": "Q",
+      "status": "polished",
+      "summary": "31 条 C++/Python description 改写为 51～87 字。",
+      "fixes": ["31 条 description 改写", "行数与正文未变"],
+      "sources": []
+    }
+  ]
+}

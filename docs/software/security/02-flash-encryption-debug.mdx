@@ -1,0 +1,426 @@
+---
+id: 02-flash-encryption-debug
+title: "Flash 加密与调试口熔断：读不出来，还得能救回来"
+sidebar_position: 2
+description: "打开 flash encryption 后第二次烧写就 invalid header、JTAG 连不上。这页讲清 AES-XTS 与 eFuse 密钥、首启自加密时序、调试口熔断、密钥备份纪律、产线 provisioning 与砖机救回。"
+---
+
+# Flash 加密与调试口熔断：读不出来，还得能救回来
+
+**这页解决什么问题**：固件能被人用一根线读走，客户提了要求，你在菜单里勾上 flash encryption，第一次烧完板子还能跑，第二次烧完就 `invalid header: 0x…`，从此起不来。或者 JTAG 昨天还连着，今天 OpenOCD 报同步失败。再或者产线问："这条板子加密之后，返修怎么刷？"你答不上来，因为你也不确定哪些 eFuse 已经烧了、还能不能退。
+
+**分工先说清**：完整性（防改、防降级、签名校验）在 [安全启动：信任根、签名块与不可逆的 eFuse](./01-secure-boot)；这页只管两件事——**机密性**（把 flash 读出来也没用）和**调试口**（JTAG 与 UART 下载在什么时候、以什么顺序被永久关掉）。两页怎么选、先做哪一个，见[嵌入式安全](./)。
+
+**版本与范围**：以 ESP32-S3 + ESP-IDF v5.x 为主。ESP32（原版）的字段名不同，单独标注：S3 用 `SPI_BOOT_CRYPT_CNT`，ESP32 用 `FLASH_CRYPT_CNT`；两者位宽不同，能"反悔"的次数也不同。S2 / C3 / C6 的字段集合介于两者之间，**动手前一律用 `idf.py efuse-summary` 对字段名，不要照抄本页的字段清单**。
+
+命令、字段名与日志样例都取自 Espressif 官方文档，逐条列在文末参考资料里。**本页没有在真实硬件上跑过这些流程**，凡是"你应该看到"的地方都注明了出处，你在自己板子上核对时以实际输出为准。
+
+:::danger[三条不可逆，先读完这段再动手]
+1. **密钥烧进 key block 只有一次机会**。官方原文是 "This action can be done only once"，烧写工具不会给你第二次。
+2. **JTAG 硬禁用（`HARD_DIS_JTAG`）之后无法恢复**。官方原话是 "once JTAG is permanently disabled, it cannot be re-enabled for JTAG access"，不是"难恢复"，是不能。
+3. **烧了 `ENABLE_SECURITY_DOWNLOAD` 之后，`espefuse` 不能再烧任何 eFuse**。它是产线流程的最后一步，顺序错了就是把后路自己焊死。
+
+所以：**动手前先备份密钥文件、存档 `efuse-summary` 输出，并在一颗可以报废的片子上把整套流程走完。** 没有废片就先别碰 release 模式。
+:::
+
+## 原理
+
+### 加密覆盖哪些字节
+
+打开之后，下面这些**默认**就是密文（见 [ESP32-S3 Flash Encryption § Encrypted Partitions](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/flash-encryption.html)）：
+
+| 区域 | 默认加密 | 说明 |
+| --- | --- | --- |
+| 二级 bootloader | 是 | 位于 0x0 附近，ROM 一级引导读它时就按密文解 |
+| 分区表 | 是 | 分区表本身被加密，所以它不能被明文覆盖 |
+| `otadata` | 是 | OTA 的选点信息 |
+| `nvs_keys` 分区 | 是 | NVS 加密方案里放密钥的那个分区 |
+| 所有 `app` 分区 | 是 | 不用在分区表里标 `encrypted` |
+| 标了 `encrypted` 的数据分区 | 否，要显式标 | 私有数据、证书、标定参数属于这一类 |
+| `nvs` 分区 | **否** | NVS 库与 flash encryption 不直接兼容，只能靠 NVS Encryption 自己加密 |
+
+最后一行是最大的误解来源：**开了 flash encryption 不等于 NVS 里的 WiFi 密码是安全的**。NVS 的键值仍然以明文躺在 flash 里，谁把 flash 读走谁就能看。要让 NVS 也安全，得另外开 NVS Encryption：要么把 NVS 密钥放在 `nvs_keys` 分区里、由 flash encryption 保护，要么用 eFuse 里的 HMAC 密钥在运行时派生。
+
+### XTS 的 tweak：加密后还看得见什么
+
+ESP32-S3 用 XTS-AES，密钥 256 位（AES-128 的两份）或 512 位（AES-256 的两份）。XTS 的关键是**地址参与运算**：每 32 字节（两个连续的 16 字节 AES 块）用"密钥 + 该组在 flash 中的偏移"算出一个独立的 tweak，再加密。所以同一段明文烧到不同偏移，密文完全不同——这也是为什么**手动加密时偏移填错，解出来就是垃圾**（见下面「代码」一节）。
+
+XTS 不隐藏的东西，官方写得很清楚：
+
+- 相邻两个 16 字节块**内容相同**时，密文也相同。所以攻击者看得出"这两处一样"，能判断两台设备是不是跑同一版固件。
+- 想把一段 16 字节的秘密藏好，就别让它在 16 字节边界上重复。NVS Encryption 已经处理了这件事，所以需要保密的数据应该走 NVS Encryption，而不是自己拼一个裸分区。
+
+ESP32（原版）还有一个专属细节：`FLASH_CRYPT_CONFIG` 决定密钥里有多少位参与 tweak，首启时被设成最大值 `0xF`。**如果这个字段在值为 0 的时候被写保护，tweak 位数就永久是 0，算法退化成 AES-ECB**——官方在 [ESP32 Flash Encryption § Setting FLASH_CRYPT_CONFIG](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/security/flash-encryption.html) 里专门用 "strongly recommended" 警告过这件事。S3 没有这个字段，用 `KEY_PURPOSE` 的组合来决定密钥怎么用。
+
+### eFuse：加密的开关，也是钥匙
+
+| 字段（S3） | 作用 | 烧了之后 |
+| --- | --- | --- |
+| `BLOCK_KEY0`～`BLOCK_KEY5` | 存 XTS 密钥，一或两块 | 读保护后软件读不回来，且不可重写 |
+| `KEY_PURPOSE_N` | `4` 表示 `XTS_AES_128_KEY`；`2`、`3` 表示 256 位方案的两半 | 写保护后固定 |
+| `SPI_BOOT_CRYPT_CNT` | 3 位。**1 的个数为奇数**表示 flash 是密文 | 写保护后无法再关加密 |
+| `DIS_DOWNLOAD_MANUAL_ENCRYPT` | 下载模式下关掉加密引擎 | 预加密烧写这条路就废了 |
+| `DIS_DOWNLOAD_ICACHE` / `DIS_DOWNLOAD_DCACHE` | 下载模式下关 MMU flash 缓存 | 下载模式读不到映射区 |
+| `HARD_DIS_JTAG` / `DIS_USB_JTAG` | 硬禁 JTAG、禁 USB 切 JTAG | 永久，无恢复手段 |
+| `SOFT_DIS_JTAG` | 软禁 JTAG，可用 HMAC 令牌临时打开 | 可恢复，但需要提前埋好密钥 |
+| `DIS_DIRECT_BOOT` | 禁直接启动（旧名 `DIS_LEGACY_SPI_BOOT`） | 永久 |
+| `ENABLE_SECURITY_DOWNLOAD` | 下载模式切成"安全下载模式" | 命令被砍到只剩少数几条 |
+
+三条硬事实：eFuse 只能 **0 变 1**，写保护与读保护都是单向的；一把钥匙要占一个 256 位的 key block，256 位方案要占两块；**ESP32-S3 的 `BLOCK9`（即 `BLOCK_KEY5`）不能用来放 XTS 密钥**（见 [Security Features Enablement Workflows](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/security-features-enablement-workflows.html)）。
+
+ESP32（原版）的对应物：`flash_encryption` 存在 block1，开关是 7 位的 `FLASH_CRYPT_CNT`，下载模式的三兄弟叫 `DISABLE_DL_ENCRYPT`、`DISABLE_DL_DECRYPT`、`DISABLE_DL_CACHE`，密钥长度由 `CODING_SCHEME` 决定。**7 位比 3 位多的不只是位数**：ESP32 上"关掉加密"这一步官方说能做三次，S3 上只有一次。
+
+### 首次启动自加密的完整时序
+
+关键前提：**二级 bootloader 必须是按 flash encryption 支持编译出来的**（`CONFIG_SECURE_FLASH_ENC_ENABLED` 打开）。ROM 一级引导不认识这个选项，它只会照着 `SPI_BOOT_CRYPT_CNT` 决定"按密文读还是按明文读"。
+
+```mermaid
+sequenceDiagram
+    participant R as ROM 一级引导
+    participant B as 二级 bootloader
+    participant E as eFuse 控制器
+    participant F as 外部 flash
+    R->>F: 从 0x0 读二级 bootloader
+    Note over R,F: 首启时这里还是明文
+    R->>B: 跳转执行
+    B->>E: 读 SPI_BOOT_CRYPT_CNT
+    E-->>B: 0b000 偶数个 1 表示未加密
+    B->>E: 查 key block 里是否已有密钥
+    alt 已有密钥
+        E-->>B: 复用已烧的那把
+    else 没有密钥
+        B->>B: 用 RNG 生成 256 位或 512 位密钥
+        B->>E: 写 BLOCK_KEYN 加 KEY_PURPOSE_N
+        B->>E: 置读保护与写保护
+    end
+    B->>F: 原地加密 bootloader 分区表 app 与 encrypted 分区
+    Note over B,F: 大分区可能要一分钟 期间断电会写坏
+    B->>E: 置 SPI_BOOT_CRYPT_CNT 的第一个 1 变成奇数
+    B->>E: 烧 DIS_DOWNLOAD_ICACHE DCACHE HARD_DIS_JTAG DIS_DIRECT_BOOT
+    B->>E: release 模式再加 DIS_DOWNLOAD_MANUAL_ENCRYPT 并写保护开关位
+    B->>R: 复位
+    R->>F: 此后读路径由硬件透明解密
+```
+
+三个必须记住的点：
+
+- **这是一次不可中断的事务**。官方明确要求首启加密期间不能断电：断了 flash 内容会损坏，需要重新烧明文再走一遍（好在这次重烧不计入明文烧写次数）。但在 release 模式、UART 下载口已经封掉的板子上，"重新烧一遍"这个动作你已经做不了了——这就是最常见的砖机来源。
+- **首启只发生一次，而且依赖那次上电的完整性**。产线用 USB 供电、电脑休眠、治具接触不良，都算断电风险。这一步应当由夹具保证供电，不要靠手插。
+- **dev 与 release 的差别只在首启烧哪些位**：dev 保留 UART 下载能力、不写保护开关位；release 把 `DIS_DOWNLOAD_MANUAL_ENCRYPT` 也烧上、并写保护 `SPI_BOOT_CRYPT_CNT`。选错模式不会立刻报错，等你发现时已经回不去了。
+
+### 调试口的两条路，三种命运
+
+```mermaid
+flowchart TD
+    A["板子连不上调试器"] --> B{"efuse-summary 里 HARD_DIS_JTAG 是 1 吗"}
+    B -->|"是"| C["永久禁用 没有恢复手段 只能换芯片"]
+    B -->|"否"| D{"SOFT_DIS_JTAG 置位了吗"}
+    D -->|"否"| E["先查物理层 排线 供电 目标芯片型号 GPIO39-42 是否被复用"]
+    D -->|"是"| F{"eFuse 里有 purpose 为 5 或 6 的 HMAC 密钥吗"}
+    F -->|"没有"| C
+    F -->|"有"| G["固件用这把密钥算 HMAC 令牌 调 esp_hmac_jtag_enable"]
+    G --> H["本次上电可调试 复位后又关闭"]
+```
+
+**UART 下载模式**的命运分三档：dev 模式完整保留，可以继续烧明文让 bootloader 重新加密；release 模式首次启动后，默认把 ROM 下载模式切成 **Secure Download Mode**，只允许改 SPI 配置、改波特率、基本写 flash、以及用 `get-security-info` 报告当前开了哪些安全特性；再狠一档是 `CONFIG_SECURE_UART_ROM_DL_MODE` 选"Permanently disable ROM Download Mode"，或者运行时调 `esp_efuse_disable_rom_download_mode()`，之后连握手都不给。注意 ESP32 原版要 `CONFIG_ESP32_REV_MIN` 设成 3（V3 芯片）才有这个菜单项，早期芯片没有这个能力。
+
+**JTAG 的命运只有两种**。默认路径是首启就烧 `HARD_DIS_JTAG`（同时烧 `DIS_USB_JTAG`），一次到位、永久生效。想给自己留后路，就得在首启**之前**改成软禁用：先烧一把 purpose 为 6（`HMAC_DOWN_JTAG`）或 5（`HMAC_DOWN_ALL`）的 HMAC 密钥并置读保护，再烧 `SOFT_DIS_JTAG`。之后固件调 `esp_hmac_jtag_enable()` 时，传入"用那把密钥对 32 个 `0x00` 字节做 HMAC-SHA256"得到的令牌，就能把 JTAG 打开，复位后又关上（机制出自 [HMAC § HMAC for Enabling JTAG](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/hmac.html)）。
+
+顺带一个开发期的保命选项：`CONFIG_SECURE_BOOT_ALLOW_JTAG`。名字里带 Secure Boot，但官方注明"只开 flash encryption 时也适用"——它让 bootloader 在首启时**不**烧 JTAG 的禁用位，代价是物理接触 JTAG 的人可以随便调试你的板子，所以出货固件里必须关掉。
+
+## 怎么做
+
+### 0. 先定三件事，再碰 eFuse
+
+| 决策 | 选项 | 代价 |
+| --- | --- | --- |
+| 加密模式 | dev / release | dev 能关、能反复烧明文，但拿到 flash 的人可以间接还原明文固件；release 不可逆，且默认封掉下载口 |
+| 密钥谁生成 | 芯片首启自生成 / host 预生成 | 自生成最省事、密钥不出芯片，但产线要逐台等首启；预生成才能 host 并行预加密，代价是 `key.bin` 成了最高密级资产 |
+| 调试口 | 全保留 / 软禁用加 HMAC / 硬禁用 | 全保留等于没加密；软禁用可救，但要提前埋密钥；硬禁用最省心，此后调试只能靠日志 |
+
+官方对第二个决策的立场是明确的：host 预生成"不推荐用于生产，除非每台设备单独生成一把"。换句话说，**批量共用一把 key 是这套机制里最严重的错误**——读出一台，等于读出一批。
+
+### 0.5 代价也先算清，别只算安全收益
+
+| 代价 | 具体表现 | 缓解 |
+| --- | --- | --- |
+| bootloader 变大 | 开加密后二级 bootloader 体积上升，可能要改分区表偏移 | 提前留偏移余量，按官方 Bootloader Size 一节的建议调 |
+| 首启变慢 | 原地加密，大分区可能要一分钟 | 产线给夹具留够等待窗口，别在几秒后就判失败 |
+| 调试能力下降 | JTAG 默认被熔断，只剩串口日志与 core dump | 开发期用 dev 模式或 `CONFIG_SECURE_BOOT_ALLOW_JTAG`，出货再关 |
+| 返修门槛上升 | 没 key 只能换芯片，下载口还可能已封 | 密钥入库加 SN 映射，返修工位有独立的取用流程 |
+| 构建配置耦合 | OTA 镜像也必须带同样的安全配置，否则写进去是明文 | CI 里做成固定 profile，禁止人手勾选项 |
+| 产线节拍变慢 | 逐台首启、逐台烧 key、逐台等加密完成 | 改成 host 预加密，把等待从设备侧挪到工位侧 |
+
+最后一行是很多人忽略的账：**逐台首启加密会把产线节拍拖到分钟级**。真到了要出货的量，预加密不是"更安全的加分项"，而是产能的必需品。
+
+### 1. 开发阶段：先用 dev 模式把流程走通
+
+不要一上手就 release。dev 模式的价值是它**允许你后悔**：`SPI_BOOT_CRYPT_CNT` 没写保护，理论上还能烧位关掉加密（S3 一次，ESP32 三次）。
+
+1. `idf.py menuconfig` → Security features → 打开 `CONFIG_SECURE_FLASH_ENC_ENABLED`，模式保持 development，UART ROM download mode 保持 enabled。
+2. 选密钥长度（256 位或 512 位）。这一步改了要重新编译，`KEY_PURPOSE` 也跟着变。
+3. `idf.py flash monitor`，然后**只看日志**。首启会出现 `Generating new flash encryption key...`、`Writing EFUSE_BLK_KEY0 with purpose 4`、`bootloader encrypted successfully`、`Flash encryption completed`、`Resetting with flash encryption enabled...` 这一串。
+4. 断电重启，第二遍启动会出现 `flash encryption is enabled (N plaintext flashes left)` 与 `Flash encryption mode is DEVELOPMENT (not secure)`。
+5. 这时再烧一次明文，观察计数怎么变。**把这个数字记住**：它就是你还能"明文重烧"的余量，用完就得走 OTA 或预加密烧写。
+
+### 2. 用 efuse-summary 确认状态，别靠记忆
+
+`idf.py efuse-summary` 是唯一可靠的现状来源。要看的就几项：`SPI_BOOT_CRYPT_CNT`（奇数个 1 = 已加密）、`KEY_PURPOSE_0..5`（对应 key block 的用途）、各 key block 的读写保护位、`DIS_DOWNLOAD_MANUAL_ENCRYPT`、`HARD_DIS_JTAG` / `SOFT_DIS_JTAG`、`ENABLE_SECURITY_DOWNLOAD`。**每块板子出厂前把这份输出存档**，返修时它就是"这块板子到底被烧成了什么样"的唯一证据。
+
+### 3. 产线 provisioning：八个动作，顺序不能换
+
+下面这套流程来自官方的 [Security Features Enablement Workflows](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/security-features-enablement-workflows.html)，目的就是把"首启时由 bootloader 现场烧 eFuse"换成"由 host 分步完成"，好处是每步都能重试、出错范围小、还能并行。
+
+1. **整片擦除**：`esptool erase-flash`。前提是这颗片子还没开加密。
+2. **逐台生成密钥**：`espsecure generate-flash-encryption-key --keylen 512 key.bin`（256 位方案去掉 `--keylen`）。一台一份，绝不复用。
+3. **烧密钥**：`espefuse burn-key BLOCK_KEYn key.bin XTS_AES_256_KEY`（或 `XTS_AES_128_KEY`），同时定下 `KEY_PURPOSE`。`BLOCK_KEY5` 不能用。
+4. **烧开关**：`espefuse burn-efuse SPI_BOOT_CRYPT_CNT 7`（release，三位全置）。dev 模式用 `0x1`，留着以后能关。
+5. **烧安全位并写保护**：`DIS_DOWNLOAD_ICACHE`、`DIS_DOWNLOAD_DCACHE`、`HARD_DIS_JTAG`、`DIS_DIRECT_BOOT`、`DIS_USB_JTAG`、`DIS_DOWNLOAD_MANUAL_ENCRYPT`，然后 `espefuse write-protect-efuse DIS_ICACHE`。注意写保护是**成组生效**的，保护一个会连带保护一批，先想清楚再烧。
+6. **host 预加密再烧**：bootloader、分区表、app 各自的偏移不同，加密时偏移必须填对（下一节有命令）。
+7. **最后一步才是** `espefuse burn-efuse ENABLE_SECURITY_DOWNLOAD`。烧完这条，`espefuse` 再也不能烧 eFuse。
+8. **删掉 host 上的 `key.bin`**，把 `efuse-summary` 与镜像哈希入库。
+
+顺序里有一条铁律：**必须 flash encryption 先、secure boot 后**。原因在官方文档里写得很直白——开 secure boot v2 要写保护 `RD_DIS`，而一旦 `RD_DIS` 被写保护，加密密钥就再也没法置读保护了，密钥会变成可读。两件事的顺序反了，整套机密性就白做。
+
+### 3.5 试产：先演练一次"能救回来"
+
+eFuse 的一次性意味着**流程错误没有第二次机会**，所以量产前必须用废片把"出错之后怎么办"走一遍。这份清单的顺序就是风险从高到低的顺序：
+
+1. 拿一颗废片，在首启加密进行到一半时强行断电，确认板子还能重烧明文恢复，并记下这次的日志长什么样。
+2. 故意用一把错的 key 预加密 app 再烧，确认报错是 `invalid magic byte` 这类可以判读的信息，而不是一片空白——这是训练现场判读最便宜的方式。
+3. 先开 `CONFIG_SECURE_BOOT_ALLOW_JTAG` 跑一版，确认 JTAG 连得上；关掉再跑一版，确认连不上。两次都要截图存档。
+4. 用 `espsecure decrypt-flash-data` 回解一份预加密镜像，确认台账里记的偏移与 key 能对回去。
+5. 假设"这台板子的 key 丢了"，把返修流程写成文档，让第二个人照做一遍。写不出来的部分，就是量产当天会卡住的部分。
+
+第 5 条最容易被跳过，也最容易在三个月后救你一命：**流程只有被别人独立执行过一次，才算存在。**
+
+### 4. 密钥生成与备份：能备份什么，不能备份什么
+
+这一节值得单独看，因为"备份"这个词在这里最容易骗人。
+
+**能备份的**：
+
+- burn 之前的 `key.bin`，这是唯一一份原始材料；
+- `efuse-summary` 的输出（证明这块板子烧了什么）；
+- 每个偏移对应的镜像哈希，用来事后验证预加密没错位。
+
+**不能备份的**：
+
+- eFuse 里的密钥本身。置读保护之后软件读不回来，芯片也没有任何"导出"接口。所谓"备份 eFuse 密钥"这个说法，在物理上不成立。
+- 已经烧下去的 `SPI_BOOT_CRYPT_CNT` 与保护位状态。
+- "先解出来存一份明文"——那等于把加密的意义自己取消掉。
+
+纪律上要落到可执行的几条：
+
+- **一机一钥**，产线维护 `SN → key 文件路径 + SHA256` 的映射，和 MES 绑定；`key.bin` 只在烧写工位的临时目录里短暂存在。
+- **两份异地离线介质**，或者放 HSM。取用有登记，谁在什么时候取过哪一批，能查。
+- **不进 git、不进网盘、不进 CI 的变量、不做"方便复用"的共享目录**。这一条听起来像废话，但泄露事故基本都是"临时放一下"。
+- **烧完立刻删**。官方原文是 "the key must be deleted immediately"，理由是留在 host 上就能继续给同一台设备造密文镜像，等于把一次性的保护变成长期可复制的。
+- **接受丢 key 的后果**：这台设备以后不能用串口更新，只能 OTA（前提是签名密钥还在），否则换芯片或报废。产线要提前把这条写进返修判定里，别等出事才讨论。
+
+### 5. 救砖：按症状分档，先判再救
+
+| 症状 | 判定 | 能不能救 |
+| --- | --- | --- |
+| 首启日志停在生成密钥之后反复重启 | 首启加密过程被打断，flash 内容写坏了 | 能：重烧明文再走一遍，这次重烧不计入明文次数 |
+| `invalid header: 0x…` 反复打印 | 0x0 处的二级 bootloader 是明文 | dev：`idf.py flash` 让 bootloader 重新加密；release：用同一把 key 预加密后按偏移烧 |
+| `partition 0 invalid magic number` 加 `Failed to verify partition table` | 分区表被明文覆盖 | 同上，先修 bootloader 再按偏移补分区表 |
+| `image at 0x… has invalid magic byte` 加 `No bootable app partitions` | app 分区是明文 | dev：重烧；release：预加密 app 后烧 |
+| JTAG 完全连不上，`HARD_DIS_JTAG` 为 1 | 硬禁用 | 不能。换芯片，没有软件手段 |
+| `esptool` 大部分命令被拒，只回一小段能力信息 | 已经进了安全下载模式 | 基本不能：只剩改 SPI 配置、改波特率、基本写 flash |
+
+判据来自官方文档列出的三类 "Possible Failures" 与各自的日志样例。有一处必须记住：**同一个 `invalid header` 也可能是 flash 被擦除或彻底损坏**，官方专门注明了这一点，所以判断原因时要和 `efuse-summary` 一起看，别看到报错就认定是"又被写成明文了"。另外**看到一个错误别急着擦整片**：擦除会把你仅剩的诊断信息也擦掉，而 release 模式下你未必还能烧回去。
+
+## 代码
+
+### 1. 产线：生成密钥、烧写、预加密
+
+```bash
+# 一台一份，文件名带序列号；keylen 512 对应 XTS-AES-256 方案
+espsecure generate-flash-encryption-key --keylen 512 keys/SN12345678.bin
+
+# 烧进空闲 key block；KEYPURPOSE 决定这把钥匙怎么被用
+espefuse --port COM7 burn-key BLOCK_KEY1 keys/SN12345678.bin XTS_AES_256_KEY
+
+# release 模式：三位全置（dev 用 0x1，留着以后能关）
+espefuse --port COM7 burn-efuse SPI_BOOT_CRYPT_CNT 7
+
+# 安全位：下载缓存、硬禁 JTAG、禁直接启动、禁 USB JTAG、禁下载模式加密引擎
+espefuse --port COM7 burn-efuse \
+  DIS_DOWNLOAD_ICACHE 0x1 DIS_DOWNLOAD_DCACHE 0x1 \
+  HARD_DIS_JTAG 0x1 DIS_DIRECT_BOOT 0x1 DIS_USB_JTAG 0x1 \
+  DIS_DOWNLOAD_MANUAL_ENCRYPT 0x1
+espefuse --port COM7 write-protect-efuse DIS_ICACHE
+
+# 预加密：偏移必须与分区表一致，XTS 的 tweak 绑在偏移上
+espsecure encrypt-flash-data --aes-xts --keyfile keys/SN12345678.bin \
+  --address 0x0 --output out/bootloader-enc.bin build/bootloader/bootloader.bin
+espsecure encrypt-flash-data --aes-xts --keyfile keys/SN12345678.bin \
+  --address 0x8000 --output out/partition-table-enc.bin build/partition_table/partition-table.bin
+espsecure encrypt-flash-data --aes-xts --keyfile keys/SN12345678.bin \
+  --address 0x10000 --output out/app-enc.bin build/app.bin
+
+# 按偏移烧；偏移取自 idf.py partition-table 的输出，不要照抄这里的 0x10000
+esptool --port COM7 write-flash 0x0 out/bootloader-enc.bin
+esptool --port COM7 write-flash 0x8000 out/partition-table-enc.bin
+esptool --port COM7 write-flash 0x10000 out/app-enc.bin
+
+# 最后一步：烧完这条，espefuse 就不能再烧 eFuse 了
+espefuse --port COM7 burn-efuse ENABLE_SECURITY_DOWNLOAD
+
+# 存档，然后删密钥
+idf.py --port COM7 efuse-summary > logs/SN12345678-efuse.txt
+```
+
+命令形式与参数名来自 [ESP32-S3 Flash Encryption](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/flash-encryption.html) 与上面那份 enablement workflow 文档。`0x10000` 只是默认分区表里 app 的位置，**换成你 `idf.py partition-table` 打出来的偏移**。
+
+### 2. 台账：一台一条记录
+
+产线的可追溯性不是"存个表"，而是**出事时能回答三个问题**：这台设备烧的是哪把 key、烧进了哪些偏移、当时 eFuse 是什么状态。所以每台设备下工时落四个文件就够了。
+
+```bash
+# 工位从扫码枪或 MES 拿 SN，不要手抄，手抄是这类事故的头号来源
+SN=$(cat /tmp/workstation_sn)
+KEY="keys/$SN.bin"
+
+# 1 密钥指纹：只留哈希，不复制密钥本身
+sha256sum "$KEY" >> "records/keys.sha256"
+
+# 2 eFuse 全量快照：返修时先读这个，再决定要不要动 flash
+idf.py --port COM7 efuse-summary > "records/$SN-efuse.txt"
+
+# 3 三个偏移的密文哈希
+sha256sum out/bootloader-enc.bin out/partition-table-enc.bin out/app-enc.bin \
+  >> "records/$SN-images.sha256"
+
+# 4 需要复现时，用同一套输入重算并校验
+sha256sum -c "records/$SN-images.sha256"
+```
+
+`-c` 只能证明"这次重算的镜像和当初那份一致"，**不能证明烧进片子的就是这份**——后者要靠上文的回解命令。这两个证据要分开看，混在一起就会得出"镜像没变所以设备没问题"的错误结论。
+
+### 3. 固件：自检、迁移到 release、按 16 字节边界写加密分区
+
+```c
+#include "esp_flash_encrypt.h"
+#include "esp_efuse.h"
+#include "esp_partition.h"
+#include "esp_log.h"
+
+static const char *TAG = "sec";
+
+void security_selfcheck(void)
+{
+    /* 开关状态与模式：枚举定义在 esp_flash_encrypt.h，别硬编码数字比较 */
+    bool on = esp_efuse_is_flash_encryption_enabled();
+    int mode = (int)esp_get_flash_encryption_mode();
+    ESP_LOGI(TAG, "flash_enc=%d mode=%d", on, mode);
+
+    /* 已经跑在 dev 模式且验证过镜像时，可以在这里一次性迁到 release：
+       只烧 eFuse，不会重刷 flash；烧完不可逆，务必先用 efuse-summary 存档 */
+    if (on && !esp_flash_encryption_cfg_verify_release_mode()) {
+        ESP_LOGW(TAG, "transitioning to release mode, irreversible");
+        esp_flash_encryption_set_release_mode();
+    }
+}
+
+/* 往标了 encrypted 的分区写数据：只有 esp_partition_write 会按分区属性加密；
+   密文以 16 字节为单位，长度与偏移都必须对齐，短写会失败 */
+esp_err_t store_secret(const esp_partition_t *part, const void *buf, size_t len)
+{
+    if (len % 16 != 0) {
+        return ESP_ERR_INVALID_SIZE;
+    }
+    return esp_partition_write(part, 0, buf, len);
+}
+```
+
+三条约束都来自官方文档：`esp_efuse_is_flash_encryption_enabled()` 与 `esp_get_flash_encryption_mode()` 用来判状态；`esp_flash_encryption_set_release_mode()` 才是真正烧 release 相关 eFuse 的动作，**在 menuconfig 里选 release 只是改了编译配置，不烧 eFuse**；加密数据的最小写入单位与对齐都是 16 字节。
+
+### 4. 首启日志对照：dev 与 release 差在哪
+
+```text
+# 摘自官方文档的 ESP32-S3 dev 模式首启样例（截取关键行）
+I (179) flash_encrypt: Generating new flash encryption key...
+I (188) efuse: Writing EFUSE_BLK_KEY0 with purpose 4
+W (194) flash_encrypt: Not disabling UART bootloader encryption
+I (197) flash_encrypt: Disable UART bootloader cache...
+I (203) flash_encrypt: Disable JTAG...
+I (534) flash_encrypt: bootloader encrypted successfully
+I (578) flash_encrypt: partition table encrypted and loaded successfully
+I (11571) flash_encrypt: Done encrypting
+I (11618) flash_encrypt: Flash encryption completed
+I (11623) boot: Resetting with flash encryption enabled...
+
+# 第二遍启动
+I (183) flash_encrypt: flash encryption is enabled (1 plaintext flashes left)
+I (311) flash_encrypt: Flash encryption mode is DEVELOPMENT (not secure)
+```
+
+看三行就够定性：`Not disabling UART bootloader encryption` 说明这是 dev（release 不会打这句）；`Disable JTAG...` 说明 JTAG 已经在这一步被熔断；`(N plaintext flashes left)` 就是剩余余量。ESP32 原版的样例里这个数字是 3，S3 是 1——不是笔误，是 `FLASH_CRYPT_CNT` 有 7 位、`SPI_BOOT_CRYPT_CNT` 只有 3 位。
+
+## 验证
+
+| 检查项 | 做法 | 通过标准 |
+| --- | --- | --- |
+| 加密已开 | `idf.py efuse-summary` | `SPI_BOOT_CRYPT_CNT` 里 1 的个数为奇数（1 位或 3 位） |
+| 密钥在位、用途对 | 同上 | `KEY_PURPOSE_n` 是 4，或 2 与 3 成对出现 |
+| 密钥读不回来 | 同上 | 对应 key block 的读保护位已置位，字段读出来是 0 或直接报错 |
+| 下载口符合设计 | 同上 | `DIS_DOWNLOAD_MANUAL_ENCRYPT`、`ENABLE_SECURITY_DOWNLOAD` 与你的产线策略一致 |
+| 调试口符合设计 | 同上 | 要么 `HARD_DIS_JTAG` 为 1，要么 `SOFT_DIS_JTAG` 为 1 且 HMAC 密钥用途是 5 或 6 |
+| 启动日志 | `idf.py monitor` | 出现 `flash encryption is enabled (N plaintext flashes left)`，模式字样与预期一致 |
+| 密文真的随设备变 | 两台各 dump 同一偏移比对 | 两台不同；同一台两次相同 |
+| 密钥与镜像匹配 | 用 `key.bin` 回解后比哈希 | 解出来的 app 与 `build/app.bin` 哈希一致 |
+| 分区覆盖 | `idf.py partition-table` | 该标 `encrypted` 的数据分区都标了，`nvs` 走的是 NVS Encryption |
+
+回解验证的命令与"偏移必须一致"这条约束出自官方：
+
+```bash
+# 用同一把 key、同一个偏移解回来，再和构建产物比哈希
+espsecure decrypt-flash-data --aes-xts --keyfile keys/SN12345678.bin \
+  --address 0x10000 --output out/app-dec.bin out/app-enc.bin
+```
+
+三条容易误判的细节：
+
+- **"读出来是乱码"不能证明加密成功**。MMU 的 flash 缓存是**无条件**解密的：只要你通过映射读，哪怕那块区域本来是明文，也会被当成密文解一次，结果是随机垃圾。判断加密开没开只能看 eFuse 与裸 dump，不能看映射读到的内容。
+- **别指望用 `esptool` 把固件"读回来验证"**。官方明确说了 `esptool` 不支持读加密 flash。想验证密钥对不对，只能用 `espsecure decrypt-flash-data` 在 host 侧解，且偏移必须与原烧写一致。
+- **两台设备同一偏移的密文必须不同**。如果一样，要么用了同一把 key，要么根本没加密——两种情况都得停下来查产线。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 首启后第二次烧写就起不来，报 `invalid header` | 0x0 处的二级 bootloader 被写成了明文，ROM 按密文读 | 写 bootloader 分区尤其危险；release 下必须预加密后再烧，dev 下让 bootloader 重新加密 |
+| 烧了几次之后 `idf.py flash` 烧不进去 | 明文烧写次数耗尽（`SPI_BOOT_CRYPT_CNT` 只有 3 位，余量本来就小） | 改走 OTA，或在 host 上预加密后烧密文 |
+| 首启加密时断电，板子反复重启 | 原地加密被打断，flash 内容已损坏 | 重烧明文重走一遍（不计次数）；产线改用夹具供电，别靠手插 USB |
+| 开了 secure boot 之后再想开加密，密钥保护不了 | 先写了 `RD_DIS` 的写保护，导致密钥无法置读保护 | 顺序必须是 flash encryption 先、secure boot 后，反了只能换片 |
+| 固件读不出来，但 WiFi 密码泄了 | `nvs` 分区本来就不被 flash encryption 加密 | 开 NVS Encryption（`nvs_keys` 分区或 HMAC 方案），别把秘密裸放 NVS |
+| 数据分区明明是私有的，读出来却是明文 | 分区表里没标 `encrypted`，且不是 app 类型 | 在 flags 里加 `encrypted`；注意 `app` 分区不用标，标不标都加密 |
+| 预加密后的镜像烧上去就起不来 | 加密时 `--address` 与真实偏移不一致，XTS 的 tweak 对不上 | 偏移从 `idf.py partition-table` 取；改偏移就要重新加密 |
+| 写私有数据偶尔失败 | 长度或偏移不是 16 的整数倍 | 用 `esp_partition_write`，长度补齐到 16 字节的整数倍 |
+| menuconfig 选了 release，但芯片还是 dev | 选模式只改编译配置，不烧 eFuse | 调 `esp_flash_encryption_set_release_mode()`，或按 workflow 用 `espefuse` 烧 |
+| 加密后 JTAG 再也连不上 | 首启默认烧了 `HARD_DIS_JTAG` | 无解；下次在首启前规划 `SOFT_DIS_JTAG` 加 HMAC 密钥，或开发期开 `CONFIG_SECURE_BOOT_ALLOW_JTAG` |
+| 一批设备全部沦陷 | 产线共用了同一把 `key.bin` | 一机一钥；已发生的按批次召回，别只换外壳 |
+| OTA 推上去之后板子起不来 | OTA 镜像是在没开 `CONFIG_SECURE_FLASH_ENC_ENABLED` 的构建里出的，写进加密分区成了明文 | OTA 构建必须带同样的安全配置，且走 `esp_partition_write` |
+
+砖机的起因其实就四类：**首启被打断**、**明文写进了该是密文的位置**、**顺序错了导致保护位互相锁死**、**密钥丢了或没留调试后路**。前两类能救，第三类多半只能换片，第四类只能靠流程避免。所以真正省时间的做法不是"出事再查"，而是每块板子出厂前把 `efuse-summary` 存档——返修时先读它，再决定要不要动 flash。
+
+## 下一步
+
+- 两页的分工与选型顺序 → [嵌入式安全](./)
+- 完整性那一半：信任根、签名块、摘要槽与密钥吊销 → [安全启动：信任根、签名块与不可逆的 eFuse](./01-secure-boot)
+- `encrypted` 标志加在哪、偏移怎么算 → [分区表与 OTA](../../course/l2-programming-model/partition-ota)
+- NVS 的加密方案与 `nvs_keys` 分区 → [22 NVS 保存配置](../../hardware/esp-basics/22-nvs)、[Flash 存储与 NVS](../../hardware/flash-nvs)
+- 返修与产线的工位流程、治具供电怎么保证不断电 → [烧录治具](../../hardware/manufacturing/02-programming-fixture)
+- 加密设备上做 OTA 的构建要求 → [25 OTA 升级](../../hardware/esp-basics/25-ota)
+
+## 参考资料
+
+1. [ESP32-S3 Flash Encryption（ESP-IDF 官方）](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/flash-encryption.html) — 支撑本页大部分事实：加密分区清单、eFuse 字段表（`BLOCK_KEYN`、`KEY_PURPOSE_N`、`SPI_BOOT_CRYPT_CNT`、`DIS_DOWNLOAD_*`、`HARD_DIS_JTAG`）、首启自加密的八步流程与日志样例、dev 与 release 的差异、三类 `Possible Failures` 报错原文、16 字节最小写入与对齐、`esp_flash_encryption_set_release_mode()` 与 `esp_flash_encryption_cfg_verify_release_mode()` 的用法、"esptool 不支持读加密 flash"、以及首启断电的后果与"重烧不计次数"。
+2. [ESP32 Flash Encryption（ESP-IDF 官方，原版 ESP32）](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/security/flash-encryption.html) — 支撑 ESP32 侧的差异：7 位 `FLASH_CRYPT_CNT`、"three times per chip" 的关闭次数、`CODING_SCHEME` 与 `FLASH_CRYPT_CONFIG`、tweak 位数被写死为 0 时退化成 AES-ECB 的强警告、`DISABLE_DL_ENCRYPT` 与 `DISABLE_DL_DECRYPT` 与 `DISABLE_DL_CACHE` 三兄弟、以及 `(3 plaintext flashes left)` 的日志样例。
+3. [Security Features Enablement Workflows（ESP-IDF 官方）](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/security/security-features-enablement-workflows.html) — 支撑产线八个动作：`burn-key` 的一次性与 "cannot be reverted"、`BLOCK9 / BLOCK_KEY5` 不能放 XTS 密钥、`SPI_BOOT_CRYPT_CNT` 烧 7 与 dev 烧 0x1 的区别、写保护的成组生效、必须 flash encryption 先于 secure boot（`RD_DIS` 的冲突原因）、`ENABLE_SECURITY_DOWNLOAD` 必须最后一步且之后 `espefuse` 不能再用、"the key must be deleted immediately"。
+4. [JTAG Debugging: Tips and Quirks（ESP-IDF 官方）](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/jtag-debugging/tips-and-quirks.html) — 支撑调试口一节：开加密或 secure boot 时默认在首启烧位永久禁 JTAG、"once JTAG is permanently disabled, it cannot be re-enabled"、`CONFIG_SECURE_BOOT_ALLOW_JTAG` 在只开加密时同样生效、以及被调试时软件断点会破坏签名摘要。
+5. [HMAC（ESP-IDF 官方，ESP32-S3）](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/hmac.html) — 支撑软禁用与恢复：key purpose 表（5 为 `HMAC_DOWN_ALL`、6 为 `HMAC_DOWN_JTAG`）、`SOFT_DIS_JTAG` 的烧写方式、"令牌 = 对 32 个 `0x00` 字节做 HMAC-SHA256"、`esp_hmac_jtag_enable()` 与 `esp_hmac_jtag_disable()`，以及 `HARD_DIS_JTAG` 置位后软禁用机制失效这条前提。
+6. [espefuse 文档（esptool 官方）](https://docs.espressif.com/projects/esptool/en/latest/esp32/espefuse/index.html) — `burn-key`、`burn-efuse`、`write-protect-efuse`、`read-protect-efuse` 的完整参数与子命令参考；本页只用了其中与官方 IDF 文档一致的那几种写法。
+7. [ESP-IDF Kconfig 参考（ESP32-S3）](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/kconfig-reference.html) — 供核对配置项全名：`CONFIG_SECURE_FLASH_ENC_ENABLED`、`CONFIG_SECURE_FLASH_ENCRYPTION_MODE`、`CONFIG_SECURE_UART_ROM_DL_MODE`、`CONFIG_SECURE_BOOT_ALLOW_JTAG`、`CONFIG_NVS_ENCRYPTION`，以及密钥长度的选项。

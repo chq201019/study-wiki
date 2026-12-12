@@ -79,6 +79,17 @@ const sidebars: SidebarsConfig = {
         'software/testing/02-hil-ci',
       ],
     },
+    {
+      type: 'category',
+      label: '嵌入式安全（2 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'software/security/index'},
+      items: [
+        'software/security/index',
+        'software/security/01-secure-boot',
+        'software/security/02-flash-encryption-debug',
+      ],
+    },
   ],
   hardwareSidebar: [
     'hardware/index',
