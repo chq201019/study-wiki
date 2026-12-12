@@ -12768,11 +12768,19 @@
     {
       "round": 6,
       "started_at": "2026-12-12T20:52:00+08:00",
-      "closed_at": null,
+      "closed_at": "2026-12-12T13:25:57.336Z",
       "tasks": 6,
-      "deployed": false,
-      "commit": null
+      "deployed": true,
+      "commit": "42d87f2",
+      "live": [
+        "/docs/hardware/esp-basics/13-spi",
+        "/docs/software/systems/05-tcp-framing",
+        "/docs/software/python/concurrency-04",
+        "/docs/hardware/usb",
+        "/docs/hardware/usb/01-usb-device",
+        "/docs/hardware/usb/02-usb-troubleshooting"
+      ]
     }
   ],
-  "updated_at": "2026-12-12T13:16:24.933Z"
+  "updated_at": "2026-12-12T13:25:57.393Z"
 }
