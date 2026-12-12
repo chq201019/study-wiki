@@ -12243,7 +12243,7 @@
       "closed_at": "2026-12-12T08:59:45.699Z",
       "tasks": 10,
       "deployed": true,
-      "commit": "",
+      "commit": "7ef17df",
       "live": [
         "/docs/chips/stm32/adc-deep",
         "/docs/hardware/power/02-battery-charging",

@@ -531,10 +531,15 @@ async function checkUrl(url) {
 
 /* ------------------------------ 构建 / 发布 ------------------------------ */
 
-function run(cmd, args, opts = {}) {
-  const env = {...process.env, ...(opts.env || {})};
+function cleanEnv() {
+  const env = {...process.env};
   delete env.GIT_CONFIG_COUNT;
   delete env.GIT_CONFIG_VALUE_0;
+  return env;
+}
+
+function run(cmd, args, opts = {}) {
+  const env = {...cleanEnv(), ...(opts.env || {})};
   console.log(`\n$ ${cmd} ${args.join(' ')}`);
   const r = spawnSync(cmd, args, {cwd: ROOT, stdio: 'inherit', env, shell: process.platform === 'win32'});
   return r.status ?? 1;
@@ -580,7 +585,7 @@ function publishCmd(argv) {
   // 3) Git 提交与推送
   const add = run('git', ['add', 'docs', 'sidebars.ts', 'docusaurus.config.ts', 'src', 'static', 'i18n', '_ops', 'package.json', 'package-lock.json']);
   if (add) return add;
-  const status = spawnSync('git', ['status', '--porcelain'], {cwd: ROOT, encoding: 'utf8'});
+  const status = spawnSync('git', ['status', '--porcelain'], {cwd: ROOT, encoding: 'utf8', env: cleanEnv()});
   if (status.stdout.trim()) {
     const commitMsg = message || `第 ${round.round} 轮：扩充与校验`;
     rc = run('git', ['commit', '-m', commitMsg]);
@@ -619,7 +624,7 @@ function publishCmd(argv) {
     closed_at: new Date().toISOString(),
     tasks: tasks.length,
     deployed: true,
-    commit: spawnSync('git', ['rev-parse', '--short', 'HEAD'], {cwd: ROOT, encoding: 'utf8'}).stdout.trim(),
+    commit: spawnSync('git', ['rev-parse', '--short', 'HEAD'], {cwd: ROOT, encoding: 'utf8', env: cleanEnv()}).stdout.trim(),
     live: urls,
   };
   const existing = state.rounds.find((x) => x.round === round.round);
@@ -627,7 +632,7 @@ function publishCmd(argv) {
   else state.rounds.push(roundEntry);
   saveState(state);
   run('git', ['add', '_ops/wiki_state.json']);
-  if (spawnSync('git', ['status', '--porcelain'], {cwd: ROOT, encoding: 'utf8'}).stdout.trim()) {
+  if (spawnSync('git', ['status', '--porcelain'], {cwd: ROOT, encoding: 'utf8', env: cleanEnv()}).stdout.trim()) {
     run('git', ['commit', '-m', `台账：第 ${round.round} 轮发布记录`]);
     run('git', ['push', 'origin', 'main']);
   }

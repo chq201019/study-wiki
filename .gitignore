@@ -37,3 +37,15 @@ _deploy*.ps1
 # �Ӵ�����������ʱץȡ����
 _tmp_*
 ._tmp_*
+
+# 流水线：只跟踪文档、脚本与台账；凭据、日志、临时文件继续忽略
+!/_ops/
+_ops/*
+!/_ops/PIPELINE.md
+!/_ops/WRITING_SPEC.md
+!/_ops/pipeline.mjs
+!/_ops/wiki_state.json
+!/_ops/rounds/
+!/_ops/rounds/**
+_ops/rounds/*.log
+_ops/rounds/*.txt
