@@ -513,20 +513,42 @@ async function sourcesCmd(argv) {
 }
 
 async function checkUrl(url) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 15000);
-  const headers = {'user-agent': 'Mozilla/5.0 (study-wiki linkcheck)'};
-  try {
-    let r = await fetch(url, {method: 'HEAD', redirect: 'follow', signal: ctrl.signal, headers});
-    if ([403, 405, 501].includes(r.status)) {
-      r = await fetch(url, {method: 'GET', redirect: 'follow', signal: ctrl.signal, headers});
+  const headers = {
+    'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+    accept: 'text/html,application/xhtml+xml,application/pdf,*/*;q=0.8',
+  };
+  // 先 HEAD；失败或 4xx 再 GET。GitHub 等站点会拒绝 HEAD 或空 UA，属于误报。
+  for (const method of ['HEAD', 'GET']) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const r = await fetch(url, {method, redirect: 'follow', signal: ctrl.signal, headers});
+      if (method === 'HEAD' && (r.status === 403 || r.status === 405 || r.status === 501 || r.status < 400)) {
+        if (r.status < 400) return r.status;
+        continue;
+      }
+      if (method === 'HEAD' && r.status >= 400) continue;
+      if (method === 'GET' && r.status >= 400) return curlStatus(url);
+      return typeof r.status === 'number' ? r.status : 'ERR';
+    } catch {
+      if (method === 'GET') return curlStatus(url);
+    } finally {
+      clearTimeout(timer);
     }
-    return typeof r.status === 'number' ? r.status : 'ERR';
-  } catch {
-    return 'ERR';
-  } finally {
-    clearTimeout(timer);
   }
+  return curlStatus(url);
+}
+
+// Node 的 fetch 在部分网络环境下连 GitHub 会直接 reset（浏览器/curl 正常），
+// 用系统 curl 做最后兜底，避免把可达链接误报成失败。
+function curlStatus(url) {
+  const r = spawnSync(
+    'curl',
+    ['-L', '-s', '-o', process.platform === 'win32' ? 'NUL' : '/dev/null', '-w', '%{http_code}', '--max-time', '25', '-A', 'Mozilla/5.0', url],
+    {encoding: 'utf8'},
+  );
+  const code = Number.parseInt((r.stdout || '').trim(), 10);
+  return Number.isFinite(code) && code > 0 ? code : 'ERR';
 }
 
 /* ------------------------------ 构建 / 发布 ------------------------------ */
