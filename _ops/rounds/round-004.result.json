@@ -1,0 +1,138 @@
+{
+  "round": 4,
+  "tasks": [
+    {
+      "path": "docs/software/systems/07-io-multiplexing.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 430,
+      "title": "IO 多路复用",
+      "claims_checked": 18,
+      "fixes": [
+        "EPOLLEXCLUSIVE 改为唤醒一个或多个并补 EINVAL 边界",
+        "EPOLLONESHOT 从触发模式改为一次性修饰位",
+        "补 epoll_wait 返回值与 ET 饥饿",
+        "修正 epoll 红黑树为内核实现细节",
+        "补充 max_user_watches/ENOSPC 细节"
+      ],
+      "summary": "按 epoll(7)/epoll_ctl(2)/select(2) 与内核源码核对 18 条，修正 EPOLLEXCLUSIVE/ONESHOT 语义，补返回值、饥饿与惊群边界。",
+      "sources": [
+        {"url": "https://man7.org/linux/man-pages/man7/epoll.7.html", "title": "epoll(7)"},
+        {"url": "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html", "title": "epoll_ctl(2)"},
+        {"url": "https://man7.org/linux/man-pages/man2/epoll_wait.2.html", "title": "epoll_wait(2)"},
+        {"url": "https://man7.org/linux/man-pages/man2/select.2.html", "title": "select(2)"}
+      ]
+    },
+    {
+      "path": "docs/software/python/concurrency-03.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 425,
+      "title": "asyncio",
+      "claims_checked": 12,
+      "fixes": [
+        "to_thread 新增版本改为 3.9",
+        "补 asyncio.run 生命周期与弱引用陷阱",
+        "补取消/超时/uncancel/shield",
+        "修正阻塞 IO 绝对化表述",
+        "补参考资料"
+      ],
+      "summary": "按 asyncio 官方文档核对 12 条，修正 to_thread 版本与阻塞 IO 表述，补 run 生命周期、取消超时与 TaskGroup 语义。",
+      "sources": [
+        {"url": "https://docs.python.org/3/library/asyncio-task.html", "title": "asyncio tasks"},
+        {"url": "https://docs.python.org/3/library/asyncio-eventloop.html", "title": "asyncio event loop"},
+        {"url": "https://docs.python.org/3/library/asyncio-runner.html", "title": "asyncio runners"},
+        {"url": "https://docs.python.org/3/library/asyncio-exceptions.html", "title": "asyncio exceptions"}
+      ]
+    },
+    {
+      "path": "docs/hardware/storage/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 115,
+      "title": "存储与文件系统",
+      "claims_checked": 0,
+      "fixes": [
+        "新建栏目首页",
+        "NOR/NAND/eMMC/SD 介质对比",
+        "LittleFS/FAT/SPIFFS 选型",
+        "掉电与寿命两条主线"
+      ],
+      "summary": "新建 115 行栏目首页：介质对比、文件系统选型、掉电与寿命两条主线、两页阅读顺序与站内分工。",
+      "sources": [
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/index.html", "title": "ESP-IDF 存储 API"},
+        {"url": "https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md", "title": "littlefs DESIGN"},
+        {"url": "https://elm-chan.org/fsw/ff/doc/sync.html", "title": "FatFs f_sync"},
+        {"url": "https://www.sdcard.org/developers/sd-standard-overview/capacity-sd-sdhc-sdxc-sduc/", "title": "SD 容量档位"}
+      ]
+    },
+    {
+      "path": "docs/hardware/storage/01-filesystems.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 319,
+      "title": "文件系统：LittleFS、FAT 与 SPIFFS",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 319 行文件系统页",
+        "LittleFS metadata pair/CTZ 跳表",
+        "FAT 目录项与簇链",
+        "ESP-IDF 与 Zephyr 挂载代码",
+        "空间账与写放大"
+      ],
+      "summary": "新建 319 行：LittleFS 掉电安全机制、FAT/SPIFFS 结构差异、ESP-IDF/Zephyr 挂载、空间与写放大估算。",
+      "sources": [
+        {"url": "https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md", "title": "littlefs DESIGN"},
+        {"url": "https://github.com/littlefs-project/littlefs/blob/master/SPEC.md", "title": "littlefs SPEC"},
+        {"url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/fatfs.html", "title": "ESP-IDF FatFs"},
+        {"url": "https://docs.zephyrproject.org/latest/services/storage/file_system/index.html", "title": "Zephyr 文件系统"}
+      ]
+    },
+    {
+      "path": "docs/hardware/storage/02-powerloss-wear.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 397,
+      "title": "掉电一致性与磨损均衡：怎么测、怎么算",
+      "claims_checked": 0,
+      "fixes": [
+        "新建 397 行掉电/磨损页",
+        "四个掉电窗口与原子替换",
+        "A/B 槽与日志方案",
+        "寿命估算公式与算例",
+        "dm-flakey 故障注入"
+      ],
+      "summary": "新建 397 行：掉电窗口、原子替换、A/B 槽、磨损均衡、寿命估算、坏块降级与故障注入台架。",
+      "sources": [
+        {"url": "https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf", "title": "W25Q128JV 数据手册"},
+        {"url": "https://man7.org/linux/man-pages/man2/fsync.2.html", "title": "fsync(2)"},
+        {"url": "https://www.sqlite.org/atomiccommit.html", "title": "SQLite 原子提交"},
+        {"url": "https://docs.kernel.org/admin-guide/device-mapper/dm-flakey.html", "title": "dm-flakey"}
+      ]
+    },
+    {
+      "path": "batch",
+      "lane": "Q",
+      "status": "polished",
+      "summary": "19 条 description 改写为 45～73 字。",
+      "fixes": ["19 条 description 从 22～39 字扩到 45～73 字", "只改 description 一行"],
+      "sources": []
+    },
+    {
+      "path": "batch",
+      "lane": "Q",
+      "status": "polished",
+      "summary": "23 条 description 改写为 56～89 字。",
+      "fixes": ["23 条 description 扩写", "frontmatter 其余字段与正文未动"],
+      "sources": []
+    },
+    {
+      "path": "batch",
+      "lane": "Q",
+      "status": "polished",
+      "summary": "28 条 description 改写为 70～117 字。",
+      "fixes": ["28 条 description 扩写", "行数与正文未变"],
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "round": 4,
+  "started_at": "2026-12-12T19:46:00+08:00",
+  "goal": "第 4 轮：新开「存储与文件系统」栏目 3 页；校验 epoll 与 asyncio 2 页；批量补全 70 条过短 description",
+  "tasks": [
+    {
+      "id": "V-epoll",
+      "lane": "V",
+      "path": "docs/software/systems/07-io-multiplexing.mdx",
+      "title": "IO 多路复用",
+      "strict": true,
+      "focus": "select/poll/epoll 的复杂度与 fd 上限、LT 与 ET 的触发语义、EPOLLONESHOT/EPOLLEXCLUSIVE、epoll_wait 返回值、惊群与饥饿、epoll_ctl 对普通文件的行为",
+      "sources": [
+        "https://man7.org/linux/man-pages/man7/epoll.7.html",
+        "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html",
+        "https://man7.org/linux/man-pages/man2/select.2.html"
+      ]
+    },
+    {
+      "id": "V-asyncio",
+      "lane": "V",
+      "path": "docs/software/python/concurrency-03.mdx",
+      "title": "asyncio",
+      "strict": true,
+      "focus": "事件循环与协程调度、create_task/gather/TaskGroup 的异常语义、取消与超时、to_thread 与阻塞调用、asyncio.run 的生命周期、常见误用",
+      "sources": [
+        "https://docs.python.org/3/library/asyncio-task.html",
+        "https://docs.python.org/3/library/asyncio-eventloop.html",
+        "https://docs.python.org/3/library/asyncio-exceptions.html"
+      ]
+    },
+    {
+      "id": "E2-storage-index",
+      "lane": "E2",
+      "path": "docs/hardware/storage/index.mdx",
+      "title": "存储与文件系统",
+      "strict": false,
+      "focus": "栏目首页 100～150 行：为什么 MCU 的存储不是「挂个盘」、介质（NOR/NAND/eMMC/SD）、文件系统选项、掉电与寿命两条主线、两页阅读顺序、与 NVS/flash 页的分工",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/index.html",
+        "https://github.com/littlefs-project/littlefs",
+        "https://elm-chan.org/fsw/ff/"
+      ]
+    },
+    {
+      "id": "E2-filesystems",
+      "lane": "E2",
+      "path": "docs/hardware/storage/01-filesystems.mdx",
+      "title": "LittleFS、FAT 与 SPIFFS：怎么选、怎么用",
+      "strict": true,
+      "focus": "LittleFS 的 copy-on-write、metadata pair、CTZ 跳表；FAT 的目录项与簇链；SPIFFS 的局限；ESP-IDF/Zephyr 挂载与配置；性能与空间权衡；代码与验证",
+      "sources": [
+        "https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/littlefs.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/fatfs.html"
+      ]
+    },
+    {
+      "id": "E2-powerloss",
+      "lane": "E2",
+      "path": "docs/hardware/storage/02-powerloss-wear.mdx",
+      "title": "掉电一致性与磨损均衡：怎么测、怎么算",
+      "strict": true,
+      "focus": "掉电一致性测试台架与判据、原子替换/日志/双副本、CRC 与 fsync、磨损均衡策略、寿命估算公式、坏块与只读降级、故障注入代码",
+      "sources": [
+        "https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/wear-levelling.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/nvs.html"
+      ]
+    },
+    {
+      "id": "Q-desc-mixed",
+      "lane": "Q",
+      "paths": [
+        "docs/course/l0-basics/c-lang-01-run.mdx",
+        "docs/course/l0-basics/c-lang-08-bit.mdx",
+        "docs/course/l0-basics/practice.mdx",
+        "docs/course/l5-wireless/ota.mdx",
+        "docs/course/l7-engineering/capstones.mdx",
+        "docs/course/l7-engineering/testing.mdx",
+        "docs/hardware/esp-basics/09-gpio-input.mdx",
+        "docs/hardware/esp-basics/25-ota.mdx",
+        "docs/hardware/esp-basics/30-next.mdx",
+        "docs/hardware/stm-basics/20-next.mdx",
+        "docs/quickstart/adc-dac.mdx",
+        "docs/quickstart/arduino-basics.mdx",
+        "docs/quickstart/bus.mdx",
+        "docs/quickstart/debug.mdx",
+        "docs/quickstart/mixly.mdx",
+        "docs/quickstart/wifi.mdx",
+        "docs/reference/api-map.mdx",
+        "docs/reference/error-codes.mdx",
+        "docs/reference/examples.mdx"
+      ],
+      "strict": false,
+      "focus": "把 19 条过短 description 重写为 40～120 字，只改 description 一行"
+    },
+    {
+      "id": "Q-desc-linux",
+      "lane": "Q",
+      "paths": [
+        "docs/hardware/linux/build-system-02.mdx",
+        "docs/hardware/linux/cross-compile-03.mdx",
+        "docs/hardware/linux/debug-01.mdx",
+        "docs/hardware/linux/debug-02.mdx",
+        "docs/hardware/linux/debug-04.mdx",
+        "docs/hardware/linux/kernel-02.mdx",
+        "docs/hardware/linux/kernel-03.mdx",
+        "docs/hardware/linux/kernel-04.mdx",
+        "docs/hardware/linux/process-01.mdx",
+        "docs/hardware/linux/rootfs-03.mdx",
+        "docs/hardware/linux/shell-01.mdx",
+        "docs/hardware/linux/shell-03.mdx",
+        "docs/hardware/linux/shell-04.mdx",
+        "docs/hardware/linux/shell-05.mdx",
+        "docs/hardware/linux-basics/02-get-started.mdx",
+        "docs/hardware/linux-basics/03-terminal.mdx",
+        "docs/software/c-basics/01-what-is-c.mdx",
+        "docs/software/c-basics/09-operators.mdx",
+        "docs/software/c-basics/12-array.mdx",
+        "docs/software/c-basics/15-functions.mdx",
+        "docs/software/c-basics/22-struct-pointer.mdx",
+        "docs/software/c-basics/28-bitops.mdx",
+        "docs/software/c-basics/31-next.mdx"
+      ],
+      "strict": false,
+      "focus": "把 23 条过短 description 重写为 40～120 字，只改 description 一行"
+    },
+    {
+      "id": "Q-desc-c",
+      "lane": "Q",
+      "paths": [
+        "docs/software/c/aggregate-01.mdx",
+        "docs/software/c/aggregate-02.mdx",
+        "docs/software/c/aggregate-03.mdx",
+        "docs/software/c/bitops-01.mdx",
+        "docs/software/c/bitops-02.mdx",
+        "docs/software/c/bitops-03.mdx",
+        "docs/software/c/embedded-01.mdx",
+        "docs/software/c/embedded-02.mdx",
+        "docs/software/c/embedded-03.mdx",
+        "docs/software/c/functions-01.mdx",
+        "docs/software/c/functions-02.mdx",
+        "docs/software/c/memory-01.mdx",
+        "docs/software/c/memory-02.mdx",
+        "docs/software/c/memory-03.mdx",
+        "docs/software/c/pitfalls-01.mdx",
+        "docs/software/c/pitfalls-02.mdx",
+        "docs/software/c/pitfalls-03.mdx",
+        "docs/software/c/pointers-01.mdx",
+        "docs/software/c/pointers-02.mdx",
+        "docs/software/c/preprocessor-01.mdx",
+        "docs/software/c/preprocessor-02.mdx",
+        "docs/software/c/preprocessor-03.mdx",
+        "docs/software/c/syntax-01.mdx",
+        "docs/software/c/syntax-02.mdx",
+        "docs/software/c/syntax-03.mdx",
+        "docs/software/c/toolchain-01.mdx",
+        "docs/software/c/toolchain-02.mdx",
+        "docs/software/c/toolchain-03.mdx"
+      ],
+      "strict": false,
+      "focus": "把 28 条过短 description 重写为 40～120 字，只改 description 一行"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 id: memory-02
 title: "02 `malloc` / `free` 的实现原理"
 sidebar_position: 3
-description: "内存模型 第 2 部分：`malloc` / `free` 的实现原理"
+description: "标准只规定 malloc 的接口不规定实现：本页讲 glibc 如何用 brk 扩堆、用 mmap 处理大块分配，各种 bin 如何切分复用空闲块，以及 free 之后 RSS 为什么常常不下降。"
 ---
 
 # 02 `malloc` / `free` 的实现原理

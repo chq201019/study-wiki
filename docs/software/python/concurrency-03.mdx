@@ -2,7 +2,7 @@
 id: concurrency-03
 title: "03 asyncio：单线程并发"
 sidebar_position: 4
-description: "并发 第 3 部分：asyncio：单线程并发"
+description: "从事件循环到 TaskGroup：asyncio 的并发模型、gather 与 TaskGroup 的异常语义、取消与超时、to_thread 救急，以及 asyncio.run 的生命周期。"
 ---
 
 # 03 asyncio：单线程并发
@@ -23,7 +23,7 @@ flowchart TD
     G --> B
 ```
 
-**核心**：`await` 是**主动让出控制权**的点。只有遇到 `await`（且是真的在等 IO），别的协程才有机会运行。
+**核心**：`await` 是**主动让出控制权**的点。只有遇到会挂起的 `await`（等 IO、`await asyncio.sleep(...)`），别的协程才有机会运行；纯计算段不会让出。
 
 ## 协程不是线程
 
@@ -57,6 +57,19 @@ asyncio.run(main())
 
 **关键区别**：`await` 一个协程是「等它做完」；`gather` / `create_task` 才是「并发跑」。
 
+## `asyncio.run()` 的生命周期
+
+本页所有例子都用 `asyncio.run(main())` 收尾。它替你做的事情（官方文档 *Runners* 一节）：
+
+- 新建一个事件循环（默认走 `asyncio.new_event_loop()`），把 `main()` 包成 Task 跑完，返回它的结果；
+- 结束时**收尾异步生成器**、**关闭默认执行器**（3.9 起，最多等 5 分钟，超时会告警）、最后**关闭事件循环**；
+- 所以它适合在程序入口调用一次；**不能在已有事件循环运行的线程里再调**，否则抛 `RuntimeError`。
+
+推论（也是常见 bug）：
+
+- 用 `create_task()` 起的后台任务，`main()` 返回前没 await 完，就别指望 `run()` 帮你等——要等的显式 await，或用 `TaskGroup` 包起来。
+- `create_task()` 的返回值必须**存住引用**。文档明确警告：事件循环只持**弱引用**，没人引用的任务可能在跑完之前就被 GC 掉。要"发射后不管"就把任务放进集合，并在 `add_done_callback` 里移除。
+
 ## asyncio 不能加速 CPU 密集任务
 
 ```python
@@ -85,7 +98,7 @@ asyncio.run(main())
 两个 CPU 任务: 1.424s
 ```
 
-跟串行差不多——因为 `run_in_executor(None, ...)` 默认用**线程池**，仍然受 GIL 限制。
+跟串行差不多（本机输出，数字随机器波动；重点是两个任务并没有真的并行）——因为 `run_in_executor(None, ...)` 默认用**线程池**，仍然受 GIL 限制。
 
 **CPU 密集任务要用 `ProcessPoolExecutor`**：
 
@@ -99,12 +112,15 @@ async def main():
             loop.run_in_executor(pool, burn),
             loop.run_in_executor(pool, burn),
         )
+
+if __name__ == "__main__":     # 进程池必须有入口保护
+    asyncio.run(main())
 ```
 
 :::danger[事件循环最怕阻塞]
 一个协程里如果调用**同步阻塞**函数（`time.sleep`、`requests.get`、CPU 密集计算），**整个事件循环都会卡住**——所有其他协程一起停摆。
 
-实测：
+实测输出（本机 3.11 跑出 0.351s，数字随机器波动）：
 
 ```python
 async def blocker():
@@ -129,8 +145,30 @@ victim 醒了
 
 本来 0.05 秒就该醒的 `victim`，被拖到 0.3 秒后才执行——**因为 `time.sleep` 卡住了整个循环**。
 
-**规则**：asyncio 代码里**绝对不能**出现同步 IO 和 `time.sleep`。要慢就用 `await asyncio.sleep()`，要发 HTTP 就用 `aiohttp` 而不是 `requests`。
+**规则**：asyncio 代码里**不要直接**调用同步 IO 和 `time.sleep`。要慢就用 `await asyncio.sleep()`；要发 HTTP 就用异步客户端（`aiohttp`，或 `httpx` 的 async 接口）而不是 `requests`。实在躲不开的同步库，用下面的 `asyncio.to_thread()` 包一层。
 :::
+
+## 阻塞调用：`asyncio.to_thread()`
+
+碰到改不动的同步库（`requests`、文件读写、老 SDK），用 `asyncio.to_thread()`（**3.9+**）把函数丢到线程里执行，事件循环就不会被卡住：
+
+```python
+import asyncio
+import requests
+
+def fetch_sync(url: str) -> str:
+    return requests.get(url, timeout=5).text     # 同步阻塞
+
+async def main():
+    html = await asyncio.to_thread(fetch_sync, "https://example.com")
+    print(len(html))
+
+asyncio.run(main())
+```
+
+这段要跑通需要 `pip install requests` 且能联网；只想看效果，把 `fetch_sync` 里的请求换成 `time.sleep(1); return "x" * 100` 也一样。
+
+文档给的边界很清楚：因为 GIL，`to_thread()` **一般只能救 IO 密集**的同步函数；CPU 密集还是要进程池。另外它会传播 `contextvars` 上下文，并把 `*args/**kwargs` 原样传给函数。
 
 ## `TaskGroup`（3.11+）
 
@@ -160,7 +198,7 @@ asyncio.run(main())
 结果: 1 2
 ```
 
-错误传播的实测（配合第 7 页的 `except*`）：
+错误传播的示例（配合第 7 页的 `except*`）：
 
 ```python
 async def main():
@@ -191,9 +229,11 @@ asyncio.run(main())
 slow 的结局: 被取消了
 ```
 
-**`bad()` 一失败，`slow()` 就被取消了**——这正是 `gather` 做不到的（`gather` 默认会让其他任务继续跑）。这个「结构化并发」特性让资源不会泄漏。
+**`bad()` 一失败，`slow()` 就收到了取消（`CancelledError`）**——这正是 `gather` 做不到的（`gather` 默认不取消其他任务，它们会继续跑）。这个「结构化并发」特性让资源不会泄漏。
 
-3.11 还新增了：`asyncio.timeout()`（超时上下文）和 `asyncio.to_thread()`（把同步函数丢到线程）。
+但 `slow()` 里那句 `except CancelledError: return "被取消了"` 属于**吞掉取消**：任务会正常返回（`task.cancelled()` 是 `False`），取消状态也没清干净。文档明确说抑制取消是「不常见且被主动不推荐」的做法，确实要抑制时必须再调 `Task.uncancel()`。生产代码应当清理完资源后 `raise` 继续抛。
+
+3.11 同期新增的还有 `asyncio.timeout()`（超时上下文）。注意 `asyncio.to_thread()` **不是** 3.11 才有的，它从 **3.9** 就存在；所以 `hasattr` 探测在 3.10 上会得到 `timeout: False`、`to_thread: True`。
 
 ```python
 import asyncio
@@ -208,7 +248,59 @@ timeout: True
 to_thread: True
 ```
 
-## 7. 选型决策树
+## 取消与超时
+
+`Task.cancel()` 不是"杀线程"，而是**往协程里抛一个 `CancelledError`**，让它在下一个 `await` 处收到：
+
+```python
+import asyncio
+
+async def worker():
+    try:
+        await asyncio.sleep(3600)
+    except asyncio.CancelledError:
+        print("清理资源")
+        raise                 # 清理完必须继续抛
+    finally:
+        print("finally 一定执行")
+
+async def main():
+    t = asyncio.create_task(worker())
+    await asyncio.sleep(0.1)
+    t.cancel()
+    try:
+        await t
+    except asyncio.CancelledError:
+        print("已取消, cancelled =", t.cancelled())
+
+asyncio.run(main())
+```
+
+要点（对应官方 *Coroutines and tasks* / *Exceptions* 两节）：
+
+- `CancelledError` 从 3.8 起直接继承 `BaseException`，`except Exception` 抓不到它；
+- 文档要求：捕获后一般**必须重新抛出**；确实要抑制时，还要调 `Task.uncancel()` 才能清掉取消状态；
+- `cancel()` **不保证**任务真被取消——协程可以吞掉异常正常返回，此时 `cancelled()` 是 `False`（所以「主动吞取消」被文档明确不推荐）；
+- `gather` / `TaskGroup` / `timeout()` 内部都用取消实现，吞掉 `CancelledError` 会让它们行为异常。
+
+超时用 `asyncio.timeout()`（3.11+）：
+
+```python
+import asyncio
+
+async def main():
+    try:
+        async with asyncio.timeout(0.1):
+            await asyncio.sleep(5)
+    except TimeoutError:
+        print("超时了")
+
+asyncio.run(main())
+```
+
+`timeout()` 的做法是取消当前任务、再把 `CancelledError` 换成 `TimeoutError`，**所以 `TimeoutError` 只能在 `async with` 外面捕获**。老写法 `asyncio.wait_for(aw, timeout)` 语义类似：超时会取消 `aw` 并抛 `TimeoutError`；不想让它被取消，就用 `asyncio.shield()` 包一层。
+
+## 选型决策树
 
 ```mermaid
 flowchart TD
@@ -228,9 +320,9 @@ flowchart TD
 2. **IO 密集、量不大** → `ThreadPoolExecutor`，最简单，改几行就行
 3. **IO 密集、量大** → `asyncio`
 4. **CPU 密集** → `ProcessPoolExecutor`（记得 `if __name__ == "__main__"`）
-5. **CPU 密集且能向量化** → 先试 numpy，它释放 GIL，多线程就够
+5. **CPU 密集且能向量化** → 先试 numpy：向量化运算多数会释放 GIL，多线程就能吃到并行
 
-## 8. 一个完整例子：三种方式抓同一批 URL
+## 一个完整例子：三种方式抓同一批 URL
 
 用「模拟网络请求」演示三种并发模型（不依赖网络，本机可跑）：
 
@@ -319,6 +411,14 @@ CPU 密集（4 个计算任务）:
 ```
 
 **这就是本页的结论浓缩**：IO 密集时线程池和 asyncio 都快了近 8 倍（两者几乎打平）；CPU 密集时只有进程池有效，快约 1.4 倍（比理论值低是因为进程启动和序列化开销）。
+
+## 参考资料
+
+- [Coroutines and tasks — Python 文档](https://docs.python.org/3/library/asyncio-task.html)：协程/Task 调度、`create_task` 的弱引用警告、`gather` 不取消其他任务、`TaskGroup` 失败即取消其余任务与 `ExceptionGroup` 聚合、`CancelledError` 处理约定与 `uncancel()`、`timeout()` 把取消转成 `TimeoutError`、`to_thread()` 语义。
+- [Event loop — Python 文档](https://docs.python.org/3/library/asyncio-eventloop.html)：`run_in_executor(None, ...)` 的默认执行器是懒初始化的 `ThreadPoolExecutor`；CPU 密集建议进程池；`set_default_executor` 要求 `ThreadPoolExecutor`（3.11+）。
+- [Exceptions — Python 文档](https://docs.python.org/3/library/asyncio-exceptions.html)：`CancelledError` 自 3.8 起继承 `BaseException`、必须重新抛出；`asyncio.TimeoutError` 自 3.11 起是内置 `TimeoutError` 的别名。
+- [Runners — Python 文档](https://docs.python.org/3/library/asyncio-runner.html)：`asyncio.run()` 建循环/收尾异步生成器/关默认执行器（5 分钟上限）/关循环，不能嵌套调用；`Runner` 的 `close()` 行为。
+- [Coroutines and Tasks — Python 3.9 文档](https://docs.python.org/3.9/library/asyncio-task.html)：`to_thread()` 标注 "New in version 3.9" 及其 GIL 限制；`Task.cancel()` 不保证取消、`cancelled()` 的定义；`asyncio.run()` "always creates a new event loop and closes it at the end"。
 
 ---
 

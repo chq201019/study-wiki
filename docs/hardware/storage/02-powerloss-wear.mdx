@@ -1,0 +1,540 @@
+---
+id: 02-powerloss-wear
+title: "掉电与寿命：写坏与写穿"
+sidebar_position: 2
+description: "把掉电一致性当成可测的工程问题：用切电台架和 dm-flakey 注入故障，用 A/B 槽、日志和 CRC 守住提交点，再用擦除预算算出这颗 Flash 能写多久。"
+---
+
+# 掉电与寿命：写坏与写穿
+
+## 问题场景
+
+一台野外气象节点，太阳能板加 18650，每小时往 Flash 写一条记录，配置区占一个 4 KB 扇区。连续阴雨一周后，设备重启卡在 `mount failed`；现场人员按说明长按复位，配置被恢复成出厂值，标定参数全丢。
+
+把 Flash 拆下来读，能看到两个独立的故障叠在一起：
+
+- **写坏**：掉电发生在擦除或编程途中，扇区里留下半条记录，而上电恢复代码把“CRC 不对”当成“空分区”，顺手写入了默认值；
+- **写穿**：配置一直原地改同一个扇区，拆机时该扇区的擦除次数远高于日志区，已经接近器件标称上限。
+
+这两件事必须分开处理。前者是**掉电一致性**问题，靠提交顺序、冗余副本和校验解决；后者是**磨损**问题，靠轮换、日志结构和擦除预算解决。混在一起调，通常会把“数据丢了”误判成“Flash 坏了”。
+
+读完这一页，你应该能回答：
+
+- 掉电落在擦除、编程、提交、目录更新这四个窗口时，分别可能丢什么；
+- 为什么 `fsync` 了文件，`rename` 之后仍可能回到旧版本，目录也要 `fsync`；
+- A/B 双槽、顺序日志、回滚日志三种冗余各自的代价，什么时候选哪个；
+- CRC 和序号各自防什么，为什么两个都要；
+- 一颗标称 10 万次擦写的芯片，每分钟写一次能撑多久；
+- 坏块出现后，怎么退到只读而不是变砖。
+
+边界先说清楚：文件系统怎么选、怎么 mount、文件 API 怎么用，在 [文件系统：LittleFS、FAT 与 SPIFFS](./01-filesystems)；Wi-Fi 密码、校准值这类键值对怎么存，在 [NVS 保存配置](../esp-basics/22-nvs)。这一页只谈“写进去的东西在掉电后还算不算数”，以及“这颗芯片还能擦多少次”。
+
+## 原理
+
+### 一次写入要跨过四个窗口
+
+Flash 的写入不是“把字节放到地址上”这么一件事。以常见的 SPI NOR 为例，改一个字节至少要经历“擦除整个扇区 → 编程页 → 更新上层元数据”三步；每一步的耗时和掉电后果都不同。W25Q128JV 的数据手册给出 4 KB 扇区擦除时间 `tSE` 典型 45 ms、最大 400 ms，这个几十到几百毫秒的窗口，就是掉电测试最该瞄准的地方。
+
+| 窗口 | 硬件在做什么 | 掉电后可能的状态 | 有完整旧副本时 |
+| --- | --- | --- | --- |
+| 擦除中 | 整扇区回到全 1 | 该扇区内容未知，可能半擦 | 旧数据在另一槽，无损 |
+| 编程中 | 页内位从 1 变 0 | 半条记录，长度字段可能已更新 | CRC 失败，回退旧记录 |
+| 提交后、元数据前 | 文件已写，目录项未更新 | 数据在，名字还是旧的 | 回到旧版本，不出现“文件消失” |
+| 回收/搬移中 | 擦旧块、写新块 | 旧块已擦、新块未完成 | 日志或 COW 保证至少一份完整 |
+
+```mermaid
+flowchart TD
+  A["应用准备新数据"] --> B["擦除非活动槽 / 写临时文件"]
+  B --> C["编程数据"]
+  C --> D["读回比对 + CRC"]
+  D --> E["更新序号 / rename 提交"]
+  E --> F["fsync 目录 / 擦除旧槽"]
+  P1["切电①擦除中"] -.-> B
+  P2["切电②编程中"] -.-> C
+  P3["切电③写完未校验"] -.-> D
+  P4["切电④已提交未落目录"] -.-> E
+  B -.-> R1["旧数据仍完整"]
+  C -.-> R2["CRC 失败，回退旧数据"]
+  D -.-> R3["新数据有效，序号更大"]
+  E -.-> R4["可能回退到旧名字"]
+```
+
+四个窗口里，只有“编程完成且校验通过”才配叫提交。很多现场事故不是 Flash 丢数据，而是固件把“函数返回了”当成了“数据已经安全”。
+
+### 原子替换：`rename` 只保证不消失，不保证已落盘
+
+POSIX 对 `rename(2)` 的承诺很明确：如果 `newpath` 已存在，它会被**原子替换**，不存在另一个进程访问 `newpath` 时发现它消失的瞬间。这条保证让“临时文件 + 改名”成为替换配置文件的标准做法。
+
+但它保证的是**命名空间的原子性**，不是掉电后的持久性。`fsync(2)` 的文档写得很直白：`fsync()` 会把文件数据和元数据刷到设备，但**不保证包含该文件的目录项也到了磁盘**；要保证目录项落盘，必须再对目录的文件描述符调用一次 `fsync()`。
+
+所以一个真正能扛掉电的替换序列是：
+
+```text
+fd = open("config.tmp", O_WRONLY | O_CREAT | O_TRUNC)
+write(fd, buf, len)
+fsync(fd)                 // 数据 + 文件元数据落到设备
+close(fd)
+rename("config.tmp", "config")   // 原子替换名字
+dirfd = open(".", O_RDONLY)
+fsync(dirfd)              // 目录项落盘，提交点在这里
+close(dirfd)
+```
+
+少任何一步，掉电后的结果都不同：
+
+| 切电点 | 介质上可能的状态 | 应用下次看到 |
+| --- | --- | --- |
+| 写临时文件一半 | 临时文件残缺，旧文件完整 | 旧版本 |
+| 临时文件写完、未 `fsync` | 页缓存丢失，长度可能已变 | 旧版本，或残缺的临时文件 |
+| `fsync` 后、`rename` 前 | 临时文件完整，旧文件仍在 | 旧版本 |
+| `rename` 后、未 `fsync` 目录 | 在 ext4 这类日志文件系统上，可能旧名，也可能新名 | 两者之一，不会缺失 |
+| `fsync` 目录后 | 新文件 | 新版本 |
+
+ext4 有一个 `auto_da_alloc` 启发式：它会识别“打开、写入、关闭、`rename` 替换”这种模式，在日志提交前强制把延迟分配的数据块写盘，避免出现“新文件长度为 0”的经典事故。这能救一些忘记 `fsync` 的程序，但它是 ext4 的启发式，换文件系统、换内核版本都不保证，不能当成设计依据。
+
+### 三种冗余：双副本、日志、回滚日志
+
+掉电一致性的通用套路只有一句话：**在覆盖旧数据之前，先保证新数据有一份完整且可判定的副本**。区别在于副本放哪、怎么判定“新”，以及恢复时要扫多少东西。
+
+- **A/B 双槽（双副本）**：两个独立扇区，永远只擦非活动槽。写入新记录、读回校验通过、序号加一，才算提交；旧槽在新记录生效前一直保留。恢复时读两槽，选 CRC 正确且序号更大的那个。实现最简单，RAM 占用几乎为零，适合几十到几百字节的配置。
+- **顺序日志**：把更新追加到日志尾部，旧值只标记失效，写满一页再回收。ESP-IDF 的 NVS 就是这么做的：键值对按顺序追加，更新时在末尾写新条目、把旧条目标记为已擦除；页大小 4096 字节、条目 32 字节，一页 126 条，官方称对单条目类型可把擦除频率降低 126 倍。恢复时扫描页头和条目，靠 CRC32 判断完整性。
+- **回滚日志**：先把要被改掉的旧页写进日志并 `fsync`，再改主文件，最后删除日志。SQLite 的 rollback journal 是典型：日志里每页带 32 位校验和，提交点是日志删除；崩溃后如果日志存在就回滚，不存在就认为已提交。它的代价是提交路径上至少三次 `fsync`（日志内容、日志头、主文件各一次），但恢复逻辑成熟。
+
+| 方案 | 额外空间 | 每次更新的擦除 | 恢复逻辑 | 适用 |
+| --- | --- | --- | --- | --- |
+| A/B 双槽 | 2 倍记录区 | 1 次（摊到单槽 0.5 次） | 选 CRC 对且序号大 | 小配置、标定值、开机计数 |
+| 顺序日志 | 1 页起 | 约 1/126 次（每页） | 扫页找最新有效条目 | 事件记录、频繁更新的键值 |
+| 回滚日志 | 一份旧页 | 3 次写 + 至少 3 次 `fsync` | 有日志回滚，无日志提交 | 数据库、块设备 |
+| COW / 元数据对 | 2 块 | 中等 | 找 revision 最大且 CRC 对 | littlefs 这类 Flash 文件系统 |
+
+littlefs 的做法值得单独看一眼：它用**两个块组成的元数据对**，追加写、带 revision 计数和 32 位 CRC，只有 CRC 写入成功，这次提交才可读；块满时把有效条目搬到另一块再擦除旧块，掉电就回到上一份完整提交。它把“日志的原子性”和“COW 的低写放大”拼在一起，代价是需要额外的块和一次搬运。
+
+### CRC 与 fsync 各管一段
+
+这两个东西经常被当成同义词，其实职责完全不同。
+
+**CRC 管“读到的还是不是当初写的那份”**。它能发现半写、位翻转、读错页，但**不能纠错**，也不能阻止旧数据冒充新数据。所以记录里必须同时有：
+
+- `magic`：快速排除全 0 / 全 1 的空槽；
+- `seq` 或版本号：判断哪份更新，防止旧副本回滚；
+- `len`：限制有效载荷长度，CRC 只算有效字节；
+- `crc`：覆盖 magic、seq、len 和有效载荷，不覆盖结构体里未使用的填充字节。
+
+一个常见错误是直接对 `sizeof(struct)` 算 CRC，而结构体有填充或未初始化尾部，结果 CRC 永远对不上；正确做法是先清零，再只对“字段 + 有效长度”计算。
+
+**`fsync` 管“操作系统和设备缓存里的东西有没有按顺序落下去”**。它保证调用返回时数据已经写到设备，但不保证设备内部的写缓存、也不保证目录项。对裸 Flash 没有 `fsync`，等价物是两道自检：
+
+1. 擦除后读回，确认目标区全是 `0xFF`；
+2. 编程后读回，逐字节比对并重算 CRC。
+
+```mermaid
+flowchart LR
+  S0["上电"] --> S1["扫描两个槽"]
+  S1 --> S2{"CRC 正确?"}
+  S2 -->|"都错"| S3["告警 + 只读或初始化"]
+  S2 -->|"一个对"| S4["采用它"]
+  S2 -->|"两个都对"| S5["选 seq 大的"]
+  S4 --> S6["擦除非活动槽"]
+  S5 --> S6
+  S6 --> S7["写入新记录"]
+  S7 --> S8{"读回 CRC 与 seq 都对?"}
+  S8 -->|"是"| S9["提交生效"]
+  S8 -->|"否"| S10["保留旧槽并报错"]
+  S9 --> S6
+```
+
+| 手段 | 防什么 | 不防什么 |
+| --- | --- | --- |
+| CRC32 | 半写、位翻转、读错页 | 逻辑错误；旧数据冒充新数据 |
+| 序号 / 版本号 | 回滚到旧副本、ABA | 内容本身损坏 |
+| `fsync` | 页缓存丢失、写乱序 | 设备谎报、Flash 内部缓存 |
+| 读回比对 | 编程失败、坏块 | 擦除后的偶发位翻转 |
+| ECC | 少量位翻转 | 整页/整块丢失，需要坏块管理 |
+
+### 磨损：擦除次数才是寿命
+
+Flash 的编程只能把位从 1 写成 0，擦除才能把 0 变回 1，而擦除是整扇区的高压操作，也是唯一明显消耗寿命的操作。Linux 内核的 UBIFS 文档给了一个量级：擦除块在若干次擦除后磨损，**SLC NAND 与 NOR 大约 10 万到 10 亿次，MLC NAND 大约 1 千到 1 万次**；同一份文档也指出 NAND 的坏块需要软件自己处理，而 UBI 这一层负责卷管理、磨损均衡，并把坏块对上层隐藏起来。
+
+具体到你手上那颗芯片，只能查数据手册。W25Q128JV 的规格是**每扇区最少 100,000 次编程-擦除循环**、**超过 20 年数据保持**；这两个数都是“标称值”，测试条件、温度、写入模式都会影响实际值，不能拿它当保证。
+
+磨损均衡大致分三类：
+
+| 策略 | 怎么选块 | 优点 | 代价 |
+| --- | --- | --- | --- |
+| 动态均衡 | 只在需要换块时挑擦除次数少的空闲块 | 实现简单，冷数据不搬 | 长期不动的冷块磨损很低，热块仍集中 |
+| 静态均衡 | 定期把冷数据搬到高磨损块，逼所有块参与 | 全片磨损更均匀 | 额外搬移，写放大上升 |
+| 统计式 | 不记录次数，靠分配器均匀铺开（littlefs） | 不需要额外计数表 | 只是近似，依赖分配器质量 |
+
+日志结构本身就是一种磨损均衡：顺序追加让写指针在整片区域循环，擦除自然分散。NVS 的“126 条一页”就是这个思路的量化版本。
+
+### 寿命估算公式
+
+寿命不需要猜，三个量就够：器件标称的 P/E 次数（编程-擦除循环）、你每年写多少次、每次更新摊到每个扇区的擦除次数。
+
+```text
+摊到每个扇区的擦除/更新 = 1 / 参与轮换的扇区数
+每年擦除次数           = 年更新次数 × 摊到每个扇区的擦除/更新
+纸面寿命(年)           = P/E 标称次数 / 每年擦除次数
+
+通用式（有 FTL / 写放大时）：
+可写总量 = 裸容量 × P/E / WAF
+```
+
+把 W25Q128JV 的 100,000 次代进去，配置区两个 4 KB 槽轮流写，每条记录 80 字节：
+
+| 方案 | 摊到单扇区的擦除/更新 | 1 次/小时的纸面寿命 | 1 次/分钟的纸面寿命 |
+| --- | --- | --- | --- |
+| 原地重写同一个扇区 | 1 | 约 11.4 年 | 约 0.19 年 |
+| A/B 双槽 | 1/2 | 约 22.8 年 | 约 0.38 年 |
+| 126 条一页的顺序日志 | 1/126 | 约 1438 年 | 约 24.0 年 |
+
+这张表是**公式算出来的纸面值**，不是实测：它假设擦除均匀、忽略垃圾回收的额外搬移、忽略温度对保持时间的影响、也忽略读干扰。它的正确用法是比较方案量级，而不是拿“24 年”去写规格书。真实项目还要留余量，并把最坏的那次写入（比如一次 OTA 后重建索引）单独算一遍。
+
+还要注意：eMMC、SD 卡、SSD 内部有 FTL 和写放大，厂家通常直接给 TBW 或终身写入量，**不要拿裸 NAND 的 P/E 去反推**，因为你不知道它的 WAF 和预留空间。
+
+### 坏块与只读降级
+
+坏块的判定不能只看一次读失败。工程上至少要覆盖：
+
+- 擦除后读回不是全 `0xFF`；
+- 编程后读回与写入缓冲不一致；
+- 同一区域 CRC 连续多次失败；
+- ECC 报告不可纠正错误（NAND）。
+
+处理顺序是：**标记 → 迁走 → 记账 → 降级**。预留几个备用块，坏块表存两份并带 CRC，把坏块从分配器里摘掉；备用块低于阈值时，系统进入只读模式，而不是反复重启或自动格式化。
+
+只读不是“坏了”，而是一种可维护状态：数据还能读、能导出、能告警，维护人员到场后换片或刷写。ext4 用 `errors=remount-ro` 把文件系统错误转成只读挂载；NVS 支持只读打开分区；littlefs 的只读挂载可以完全忽略那套孤儿块链表。这些都是“先保住读能力”的同一思路。
+
+UBIFS 有一个容易踩的默认值：`no_chk_data_crc` 是默认选项，即读数据节点时**跳过 CRC 校验**以换性能；官方文档明确说，这会让文件内容损坏不被发现，只有在介质非常可靠时才建议这么用。掉电一致性要求高的产品，应显式改成 `chk_data_crc`，或者在应用层再包一层 CRC。
+
+## 怎么做
+
+### 第一步：先定义“提交点”和“可接受丢失”
+
+在写任何代码之前，用一句话写清楚：**哪个函数返回、哪条日志打印之后，这条数据就必须在下次上电时存在**。常见选择有三种：
+
+- `fsync()` 返回；
+- Flash 读回比对通过；
+- 设备通过串口发出 `ACK seq=N`。
+
+三者必须一一对应。测试脚本只有拿到这个定义，才能判断“丢了”是 bug 还是允许的 RPO（恢复点目标）。如果业务允许丢最后一条，就明确写“允许丢 1 条”；如果不允许，提交点必须更靠后。
+
+### 第二步：按数据形态选冗余方案
+
+| 数据形态 | 建议方案 | 理由 |
+| --- | --- | --- |
+| 几十到几百字节配置、标定值 | A/B 双槽 + 序号 + CRC | 代码最少，恢复最快，擦除可预算 |
+| 频繁追加的事件/日志 | 顺序日志 + 页回收 | 擦除被摊薄，追加比原地改安全 |
+| Linux 上的数据库 | 用 SQLite WAL 或现成事务 | 自己实现回滚日志的坑远多于收益 |
+| 需要原子替换的单个文件 | 临时文件 + `fsync` + `rename` + `fsync(dir)` | 利用 POSIX 的原子替换语义 |
+| 整片 Flash 的文件系统 | littlefs / UBIFS 等带掉电恢复的 FS | 不要自己在 FAT 上补日志 |
+
+### 第三步：搭硬件切电台架
+
+台架的目标不是“重启”，而是**在任意相位切断 VCC**。几个硬性要求：
+
+1. **切总电源**：用 MOSFET 或继电器断 VCC，不要用复位按键，也不要把 USB 串口的 3.3 V 留在板上；串口线会倒灌，切不干净。
+2. **放掉储能**：切断后等电容放电，确认 VCC 归零再上电，否则测的是 brownout，不是断电。
+3. **串口隔离**：用隔离串口或光耦，避免主机通过 TX/RX 给板子供电。
+4. **相位随机**：主机脚本在 0.2 到 2 秒之间随机延时后切电，让切电点落在擦除、编程、`fsync`、`rename` 的不同阶段；只切空闲期等于没测。
+5. **记录事实**：每次切电的时间、上电后的 `BOOT seq`、CRC 结果、恢复耗时都落盘，失败样本保留原始 Flash 镜像。
+
+### 第四步：软件注入补足覆盖率
+
+硬件切电最真实，但慢，而且很难精确落在某个系统调用上。Linux 目标可以用内核自带的 device-mapper 故障注入：
+
+- `dm-flakey`：周期性让设备“不可靠”。`drop_writes` 会**静默丢弃**写 I/O、读正常，适合模拟掉电时丢失页缓存；`error_writes` 让写返回错误；`corrupt_bio_byte` / `random_write_corrupt` 可以翻转指定字节，模拟位翻转。
+- `dm-dust`：模拟坏块。把指定块加入坏块表并 `enable` 后，读该块返回 `EIO`，写该块会把它从坏块表移除，模拟“重映射”。
+
+两者都作用在块设备层，适合验证 ext4/UBIFS 这类文件系统的降级路径；裸 Flash 的 MCU 目标还是以硬件切电为主。
+
+### 第五步：设计用例矩阵
+
+不要只测“写一条记录然后拔电”。至少覆盖：
+
+| 维度 | 取值 |
+| --- | --- |
+| 操作 | 擦除、编程、`fsync`、`rename`、垃圾回收、首次格式化 |
+| 相位 | 操作开始后 0%、25%、50%、75%、接近完成 |
+| 介质状态 | 空片、半满、接近写满、已有坏块 |
+| 重复次数 | 每个组合至少 100 次，总量不少于 1000 次，跑 3 轮 |
+
+“接近写满”必须单独测：日志和文件系统在空间紧张时触发垃圾回收，擦除次数和掉电窗口都会明显增加，这是现场最容易出问题、实验室最容易漏掉的场景。
+
+## 代码
+
+### 代码一：A/B 双槽提交（C，裸 Flash）
+
+下面这段代码假设两个槽分别位于分区基址 `0` 和 `SLOT_SIZE`，擦除与编程由板级函数提供。关键点不是 CRC 算法，而是**只擦非活动槽**，以及**读回比对通过才更新内存中的当前记录**。
+
+```c
+/* ab_slot.c — 双槽提交：写非活动槽，校验通过后才生效 */
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+
+#define SLOT_SIZE   4096u
+#define PAYLOAD_MAX 64u
+#define MAGIC       0x474F4C50u   /* "PLOG" */
+
+typedef struct {
+    uint32_t magic;
+    uint32_t seq;
+    uint16_t len;
+    uint16_t flags;
+    uint32_t crc;
+    uint8_t  payload[PAYLOAD_MAX];
+} record_t;
+
+_Static_assert(sizeof(record_t) == 80, "record_t 必须正好 80 字节");
+
+/* 由板级支持包实现；地址必须按 SLOT_SIZE 对齐 */
+int flash_erase(uint32_t addr, uint32_t len);
+int flash_program(uint32_t addr, const void *buf, uint32_t len);
+int flash_read(uint32_t addr, void *buf, uint32_t len);
+
+static uint32_t crc32_calc(const uint8_t *p, size_t n)
+{
+    uint32_t c = 0xFFFFFFFFu;
+    for (size_t i = 0; i < n; i++) {
+        c ^= p[i];
+        for (int k = 0; k < 8; k++)
+            c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u)));
+    }
+    return c ^ 0xFFFFFFFFu;
+}
+
+static uint32_t record_crc(const record_t *r)
+{
+    uint8_t buf[12 + PAYLOAD_MAX];
+    if (r->len > PAYLOAD_MAX) return 0;
+    memcpy(buf,      &r->magic, 4);
+    memcpy(buf + 4,  &r->seq,   4);
+    memcpy(buf + 8,  &r->len,   2);
+    memcpy(buf + 10, &r->flags, 2);
+    memcpy(buf + 12, r->payload, r->len);
+    return crc32_calc(buf, 12u + r->len);   /* 只算有效长度 */
+}
+
+static int record_valid(const record_t *r)
+{
+    return r->magic == MAGIC && r->len <= PAYLOAD_MAX &&
+           r->crc == record_crc(r);
+}
+
+static record_t g_last;
+static int      g_slot = -1;   /* 当前有效槽：0 或 1 */
+
+static void slot_recover(void)
+{
+    record_t a, b;
+    memset(&a, 0, sizeof a);
+    memset(&b, 0, sizeof b);
+    int ra = flash_read(0, &a, sizeof a);
+    int rb = flash_read(SLOT_SIZE, &b, sizeof b);
+
+    int va = (ra == 0) && record_valid(&a);
+    int vb = (rb == 0) && record_valid(&b);
+    if (va && (!vb || a.seq > b.seq)) {
+        g_last = a; g_slot = 0;
+    } else if (vb) {
+        g_last = b; g_slot = 1;
+    } else {
+        memset(&g_last, 0, sizeof g_last);  /* 两槽都无效：保留现场后再决定 */
+        g_slot = 1;                         /* 下一次写 0 号槽 */
+    }
+}
+
+int kv_commit(const void *data, uint16_t len)
+{
+    if (len > PAYLOAD_MAX) return -1;
+
+    record_t r;
+    memset(&r, 0, sizeof r);
+    r.magic = MAGIC;
+    r.seq   = g_last.seq + 1;
+    r.len   = len;
+    memcpy(r.payload, data, len);
+    r.crc   = record_crc(&r);
+
+    int target = (g_slot == 0) ? 1 : 0;
+    uint32_t addr = (uint32_t)target * SLOT_SIZE;
+
+    if (flash_erase(addr, SLOT_SIZE) != 0) return -2;
+    if (flash_program(addr, &r, sizeof r) != 0) return -3;
+
+    record_t v;
+    if (flash_read(addr, &v, sizeof v) != 0) return -4;
+    if (!record_valid(&v) || v.seq != r.seq || v.len != r.len ||
+        memcmp(v.payload, r.payload, len) != 0)
+        return -5;      /* 校验失败：旧槽仍然是最后一条有效记录 */
+
+    g_last = v;
+    g_slot = target;
+    return 0;
+}
+```
+
+这段代码的提交点是 `flash_program` 完成且读回校验通过。如果掉电发生在编程中，新槽 CRC 不对，下次 `slot_recover` 会选旧槽；如果掉电发生在读回之后、函数返回之前，新槽其实已经有效，下次会选序号更大的它——这属于“提交成功但没来得及回 ACK”，测试脚本要允许这种情况。序号是 32 位，约 43 亿次更新后回绕；按 1 分钟写一次也要八千多年，但超高写入频次的产品应改用 64 位或显式处理回绕。
+
+### 代码二：随机相位切电台架（Python 3 + pyserial）
+
+脚本的核心不是切电，而是**不变量检查**：设备发出的 `ACK seq=N` 表示“这条已提交”，下次上电的 `BOOT seq=M` 必须满足 `M >= N`；否则就是已提交数据丢失。`seq` 相等表示最后一次更新没落地，属于允许的 RPO。
+
+```python
+#!/usr/bin/env python3
+"""powercut.py — 随机相位切电，按 BOOT/ACK 判据检查一致性。需 pyserial。"""
+import random
+import re
+import subprocess
+import time
+
+import serial
+
+BOOT_RE = re.compile(r"BOOT seq=(\d+) crc=(OK|BAD)")
+ACK_RE = re.compile(r"ACK seq=(\d+)")
+
+def run(cmd: str) -> None:
+    subprocess.run(cmd, shell=True, check=True)
+
+def wait_match(ser: serial.Serial, pattern, timeout: float):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        line = ser.readline().decode("ascii", "replace").strip()
+        m = pattern.search(line)
+        if m:
+            return m
+    return None
+
+def main() -> None:
+    ser = serial.Serial("COM7", 115200, timeout=0.2)
+    acked = 0
+
+    for i in range(1000):
+        run("usbrelay 1=1")                 # 上电，换成你的继电器命令
+        t_end = time.time() + random.uniform(0.2, 2.0)
+        while time.time() < t_end:          # 运行期收集提交确认
+            m = wait_match(ser, ACK_RE, 0.05)
+            if m:
+                acked = max(acked, int(m.group(1)))
+
+        run("usbrelay 1=0")                 # 断电，相位由上面的随机时长决定
+        time.sleep(random.uniform(0.1, 0.5))
+        ser.reset_input_buffer()            # 先清残留，再上电等 BOOT
+        run("usbrelay 1=1")
+
+        m = wait_match(ser, BOOT_RE, 5.0)
+        assert m, f"第 {i} 次上电 5 s 内没有 BOOT"
+        seq, crc = int(m.group(1)), m.group(2)
+        assert crc == "OK", f"第 {i} 次上电 CRC 失败"
+        assert seq >= acked, f"已提交数据丢失：ack={acked}, boot={seq}"
+
+        acked = max(acked, seq)
+
+    print(f"PASS: 1000 次切电，最后确认 seq={acked}")
+
+if __name__ == "__main__":
+    main()
+```
+
+脚本没有在你的板子上跑过，`usbrelay` 也只是占位命令；把 `run()` 换成你的继电器、可编程电源或 GPIO 控制即可。真正要保留的是那三条断言，它们比“能启动”严格得多。
+
+### 代码三：dm-flakey / dm-dust 注入（bash，需 root）
+
+在 Linux 目标上，用 loop 设备模拟一块盘，先注入“写丢失”，再注入“坏块”。这些命令来自内核文档的示例，参数含义见 `Documentation/admin-guide/device-mapper/dm-flakey.rst` 与 `dm-dust.rst`。
+
+```bash
+#!/usr/bin/env bash
+# 需要 root、device-mapper、e2fsprogs；只用于测试机，别在生产机上跑。
+set -euo pipefail
+
+IMG=/tmp/flash.img
+dd if=/dev/zero of="$IMG" bs=1M count=32
+LOOP=$(losetup -f --show "$IMG")
+SECTORS=$(blockdev --getsz "$LOOP")
+
+# 1) 丢写：10 秒正常、2 秒内的写被静默丢弃，读仍然正常
+dmsetup create flaky --table "0 $SECTORS flakey $LOOP 0 10 2 1 drop_writes"
+mkfs.ext4 -q /dev/mapper/flaky
+mkdir -p /mnt/flaky
+mount /dev/mapper/flaky /mnt/flaky
+# 在这里跑你的写入程序；观察 fsync 返回后数据是否还在
+umount /mnt/flaky || true
+dmsetup remove flaky
+
+# 2) 坏块：把第 100 个 4 KB 块标坏，读返回 EIO，写会触发重映射
+dmsetup create dust --table "0 $SECTORS dust $LOOP 0 4096"
+dmsetup message dust 0 addbadblock 100
+dmsetup message dust 0 enable
+dd if=/dev/mapper/dust of=/dev/null bs=4096 count=1 skip=100 iflag=direct || true
+dmsetup remove dust
+
+losetup -d "$LOOP"
+```
+
+`dm-flakey` 的 up/down 是**周期性**的，不是随机相位；想覆盖更多时刻，就多建几次表、改 up/down 比例，或者用脚本在写入过程中反复 `dmsetup suspend/resume`。`dm-dust` 的坏块号以 `blksz` 为单位，`addbadblock 100` 指的是第 100 个 4 KB 块，不是字节偏移。
+
+## 验证
+
+### 判据表
+
+| 验证项 | 方法 | 通过判据 |
+| --- | --- | --- |
+| 已提交不丢 | 对比切电前最后的 `ACK` 与下次 `BOOT seq` | `boot_seq >= last_ack` |
+| 半写可检测 | 每次上电读回两槽 | CRC 错时回退旧记录，不把半条当有效 |
+| 文件系统可恢复 | `mount`、`fsck -fn` | 无需人工介入，无不可修复错误 |
+| 只读降级 | `dm-dust` 注入坏块，或强制擦除失败 | 进入只读，读仍可用，告警可见 |
+| 磨损符合预算 | 读自己的擦除计数表 | 与公式同量级，最热扇区不超预算 |
+| 可复现 | 3 轮 × 1000 次切电 | P0 级失败为 0 |
+
+### 分级，而不是一句“通过”
+
+建议在测试报告里分三级，避免“重启成功”掩盖数据问题：
+
+- **P0**：CRC 正确但内容错误、已提交数据丢失、文件系统无法挂载且需人工修复；
+- **P1**：最后一条未提交记录丢失、临时文件残留、需要一次自动恢复；
+- **P2**：恢复耗时超标、告警缺失、只读降级后无法导出数据。
+
+P0 必须为 0；P1 要逐条解释是否符合 RPO；P2 可以排期修。只统计“能不能启动”，会把 P0 漏成“偶发重启”。
+
+### 上电自检要打印事实
+
+每次上电至少输出：`last_seq`、`crc_errors`、`bad_blocks`、`erase_count_max`、`mode`（normal/readonly）。这些数字是台架判据的输入，也是现场排障的唯一线索。没有它们，返修机只能靠猜。
+
+### 验证顺序不要反
+
+先用 `strace -e trace=fsync,rename` 确认应用确实按“写、`fsync`、`rename`、`fsync` 目录”的顺序调用，再上台架。顺序都不对的程序，切一万次电也测不出正确结论。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 掉电后配置回到出厂值 | 恢复代码把“两槽都无效”当成首次启动，直接写默认值 | 先告警并保留现场，再决定是否初始化 |
+| `rename` 完成仍丢新文件 | 只 `fsync` 了文件，没 `fsync` 目录 | `fsync(file)` → `rename` → `fsync(dir)` |
+| CRC 偶尔对不上 | CRC 覆盖了结构体填充或未初始化尾部 | 结构体先清零，只对字段和有效长度计算 |
+| 两个槽一起坏 | 先擦后写，或两槽落在同一扇区 | 只擦非活动槽，两槽地址必须跨扇区 |
+| 擦除中掉电直接变砖 | 在活动槽上原地擦除 | A/B 双槽或日志，永远保留一份完整旧数据 |
+| 磨损集中在配置扇区 | 固定地址原地更新 | 轮换、追加日志，或交给带磨损均衡的文件系统 |
+| 坏块后无法启动 | 没有坏块表，也没有只读降级 | 预留块 + 双份坏块表 + 只读模式 |
+| 台架怎么测都过 | 只切空闲期，或只按复位键 | 随机相位切 VCC，覆盖擦除、编程、`fsync` |
+| 切电后串口还在供电 | USB 串口倒灌，VCC 没真正归零 | 隔离串口，切断总电源，测 VCC |
+| UBIFS 掉电后读到坏数据 | 默认 `no_chk_data_crc`，读时不校验 | 挂载加 `chk_data_crc`，或应用层再加 CRC |
+
+## 下一步
+
+先把“写得对”这层打通：[文件系统：LittleFS、FAT 与 SPIFFS](./01-filesystems) 讲分区、挂载和文件 API；回到栏目首页看介质怎么选：[存储与文件系统](./)。如果你在 Linux 板上做产品，接着看 [eMMC 与 SD 卡](../boards/linux/rk3568) 的寿命与坏块策略；键值对存储的实现细节在 [NVS 保存配置](../esp-basics/22-nvs)。
+
+这一页的方法可以压缩成一句：**先定义提交点，再用随机相位切电证明它，最后用擦除预算判断它能撑多久。**
+
+## 参考资料
+
+1. Winbond, *W25Q128JV 3V 128M-bit Serial Flash Memory with Dual/Quad SPI*，AC Characteristics 与 Features。支撑本文：4 KB 扇区擦除 `tSE` 典型 45 ms、最大 400 ms；每扇区最少 100,000 次编程-擦除循环；超过 20 年数据保持：[https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf](https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf)
+2. Linux 内核文档，*ext4 General Information*，Options 与 Data Mode 两节。支撑本文：`commit=5`（默认最多丢 5 秒元数据）、`barrier=1` 默认开启、`errors=remount-ro`、`auto_da_alloc` 对 rename 替换模式的保护：[https://docs.kernel.org/admin-guide/ext4.html](https://docs.kernel.org/admin-guide/ext4.html)
+3. Linux man-pages，*fsync(2)*。支撑本文：`fsync()` 刷文件数据与元数据并阻塞到设备确认；它不保证目录项落盘，目录需要单独 `fsync()`：[https://man7.org/linux/man-pages/man2/fsync.2.html](https://man7.org/linux/man-pages/man2/fsync.2.html)
+4. Linux man-pages，*rename(2)*。支撑本文：`newpath` 已存在时被原子替换，不存在访问者看到它消失的瞬间：[https://man7.org/linux/man-pages/man2/rename.2.html](https://man7.org/linux/man-pages/man2/rename.2.html)
+5. SQLite, *Atomic Commit In SQLite*。支撑本文：回滚日志的写-刷-改-删顺序、日志页 32 位校验和、提交点是日志删除，以及用改造过的 VFS 模拟半扇区写与乱序写的崩溃测试方法：[https://www.sqlite.org/atomiccommit.html](https://www.sqlite.org/atomiccommit.html)
+6. Espressif, *Non-Volatile Storage Library*（ESP-IDF Programming Guide）。支撑本文：NVS 在任意时刻掉电只可能丢正在写的那一条、日志式追加与旧条目失效、4096 字节页 / 32 字节条目 / 每页 126 条、页头与条目的 CRC32、擦除校验选项：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/nvs_flash.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/nvs_flash.html)
+7. littlefs, *The design of littlefs*（DESIGN.md）。支撑本文：两块元数据对 + revision + 32 位 CRC 的提交方式、掉电回退到上一份完整提交、统计式磨损均衡、坏块替换与孤儿块处理：[https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md](https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md)
+8. Linux 内核文档，*UBI File System*。支撑本文：SLC NAND/NOR 约 10 万到 10 亿次、MLC NAND 约 1 千到 1 万次擦除寿命；NAND 坏块由软件处理；UBI 负责卷管理与磨损均衡；UBIFS 可从掉电恢复；`no_chk_data_crc` 默认跳过数据 CRC：[https://docs.kernel.org/filesystems/ubifs.html](https://docs.kernel.org/filesystems/ubifs.html)
+9. Linux 内核文档，*dm-flakey*。支撑本文：`up/down` 周期、`drop_writes` 静默丢弃写而读正常、`error_writes`、`corrupt_bio_byte`、`random_write_corrupt` 的语义：[https://docs.kernel.org/admin-guide/device-mapper/dm-flakey.html](https://docs.kernel.org/admin-guide/device-mapper/dm-flakey.html)
+10. Linux 内核文档，*dm-dust*。支撑本文：坏块列表的 `addbadblock` / `enable` / `queryblock` 消息、坏块读返回 `EIO`、写坏块触发重映射：[https://docs.kernel.org/admin-guide/device-mapper/dm-dust.html](https://docs.kernel.org/admin-guide/device-mapper/dm-dust.html)

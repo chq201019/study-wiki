@@ -2,7 +2,7 @@
 id: embedded-02
 title: "02 中断服务程序（ISR）的约束"
 sidebar_position: 3
-description: "嵌入式 C 关键 第 2 部分：中断服务程序（ISR）的约束"
+description: "ISR 在任意时刻打断主程序，因此受几条硬约束：越短越好、不阻塞不 malloc、共享变量加 volatile、临界区保护、只清自己的中断标志，并给出上半部加任务下半部的拆分模式。"
 ---
 
 # 02 中断服务程序（ISR）的约束

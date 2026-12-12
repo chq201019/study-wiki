@@ -2,12 +2,12 @@
 id: 07-io-multiplexing
 title: "IO 多路复用：select、poll 与 epoll"
 sidebar_position: 7
-description: "C10K 为什么逼出多路复用：select 的 FD_SETSIZE 与整份拷贝、poll 的数组接口、epoll 的注册与就绪链表、水平触发与边缘触发的读法、EPOLLEXCLUSIVE 与惊群，附可编译的 C epoll echo 服务端和 Python selectors 对照。"
+description: "C10K 为什么逼出多路复用：select 的 FD_SETSIZE、poll 的数组接口、epoll 的注册与就绪链表、LT/ET 的读法、epoll_wait 返回值、EPOLLONESHOT/EXCLUSIVE、惊群与 ET 饥饿，附可编译的 C epoll echo 服务端。"
 ---
 
 # IO 多路复用：select、poll 与 epoll
 
-**这页解决什么问题**：一台 4 核小机器要同时扛几千条长连接，每条连接每秒只来几十字节。按"一连接一线程"写，线程栈和上下文切换先把内存和 CPU 吃光；想改成"一个线程盯住所有 fd"，又卡在"到底该怎么等"上。这页讲清 select、poll、epoll 三套接口各自在等什么、代价在哪，以及为什么现在的服务端几乎都用 epoll 的边缘触发。
+**这页解决什么问题**：一台 4 核小机器要同时扛几千条长连接，每条连接每秒只来几十字节。按"一连接一线程"写，线程栈和上下文切换先把内存和 CPU 吃光；想改成"一个线程盯住所有 fd"，又卡在"到底该怎么等"上。这页讲清 select、poll、epoll 三套接口各自在等什么、代价在哪，以及 epoll 的两种触发语义分别适合什么场景——LT 和 ET 在生产里都是可行选择，区别在于谁承担"读干净"的责任。
 
 这页和 [Socket 编程：从连接到关闭的完整生命周期](./04-socket-basics) 的分工：那一页讲**一条连接**从 `socket()` 到 `close()` 的语义，这页讲**一个线程怎么同时盯住几千条连接**。连接状态机、TIME_WAIT、SIGPIPE 都在那一页。
 
@@ -15,7 +15,7 @@ description: "C10K 为什么逼出多路复用：select 的 FD_SETSIZE 与整份
 
 ### C10K 的由来
 
-C10K 指"单机同时处理一万条连接"，这个词来自 Dan Kegel 1999 年整理的那篇综述（见参考资料）。当时的机器内存以百 MB 计、主频几百 MHz，"一连接一线程"在几千条连接时就撑不住：每条线程默认 8 MB 虚拟栈（`ulimit -s` 的默认值），一万条就是 80 GB 虚拟地址空间；更贵的是调度器要在上万个可运行实体之间切换，缓存全被打飞。
+C10K 指"单机同时处理一万条连接"，这个词来自 Dan Kegel 1999 年整理的那篇综述（见参考资料）。当时的机器内存以百 MB 计、主频几百 MHz，"一连接一线程"在几千条连接时就撑不住：NPTL 下每条线程的默认栈大小取自 `RLIMIT_STACK`（也就是 `ulimit -s`，默认 8192 KB，即 8 MB），一万条就是 80 GB 虚拟地址空间；更贵的是调度器要在上万个可运行实体之间切换，缓存全被打飞。
 
 硬件早就不是瓶颈了，**成本结构却没变**：连接数上千、且每条连接大部分时间在等数据，就该把"线程"换成"事件"。这也是为什么 nginx、Redis、Node.js 都长成同一个形状。
 
@@ -36,20 +36,30 @@ flowchart TD
 
 - **`select`**：传三张位图（读、写、异常），内核把它们从用户态整份拷进去，逐位扫描，返回时改写位图表示"哪个就绪"。调用者下一轮必须重新 `FD_ZERO` + `FD_SET`，因为位图被改了；Linux 还会把 `timeout` 改成剩余时间（POSIX 未规定，所以这段代码不可移植）。
 - **`poll`**：传 `struct pollfd` 数组，每项 `{fd, events, revents}`。没有位图，也就没有 1024 的限制；但整份数组照样每次拷贝、每次线性扫描，返回时只改 `revents`，`events` 不用重建。
-- **`epoll`**：把"注册"和"等待"拆成两个系统调用。`epoll_ctl` 往内核的 interest list（红黑树）里增删改**单个** fd，一次注册长期有效；`epoll_wait` 只把就绪链表里的条目拷出来。开销与**就绪数**成正比，而不是与**注册数**成正比。
+- **`epoll`**：把"注册"和"等待"拆成两个系统调用。`epoll_ctl` 往内核的 interest list 里增删改**单个** fd（内核实现里它是一棵红黑树，所以单次增删查是 `O(log n)`），一次注册长期有效；`epoll_wait` 只把 ready list 里的条目拷出来（ready list 是内核维护的链表）。开销与**就绪数**成正比，而不是与**注册数**成正比。
 
 | 维度 | `select` | `poll` | `epoll` |
 | --- | --- | --- | --- |
 | 数据传递 | 三张 `fd_set` 位图 | `pollfd` 数组 | 一次注册，内核持有 |
-| fd 上限 | glibc 的 `FD_SETSIZE` 默认 1024 | 受内存和 fd 上限约束 | 受 `max_user_watches` 约束 |
+| fd 上限 | glibc 的 `FD_SETSIZE` 默认 1024 | 受内存和 fd 上限约束 | 受 `max_user_watches`（按真实用户 ID 计）约束 |
 | 每次等待的拷贝 | 位图整份拷入、拷出 | 数组整份拷入 | 只拷就绪事件 |
 | 内核扫描 | 扫 0 到最大 fd | 扫整个数组 | 不用扫，就绪链表直接给 |
-| 触发模式 | 只有水平触发 | 只有水平触发 | 水平、边缘、`EPOLLONESHOT` |
+| 触发模式 | 只有水平触发 | 只有水平触发 | 水平、边缘（`EPOLLONESHOT` 是可叠加的一次性修饰位，见下文） |
 | 适合 | 老代码、几十个 fd | 中等数量、事件类型多 | 高并发长连接 |
 
 :::warning[`select` 的 1024 不是"可以改的常量"]
 glibc 的 `FD_SETSIZE` 在**编译期**决定 `fd_set` 的位图大小。改这个宏意味着所有用到 `fd_set` 的代码（包括 libc 内部）必须用同一个值重编，否则内存布局对不上。真实项目里不要走这条路，fd 数量不可控就直接上 `poll` 或 `epoll`。
 :::
+
+### `epoll_wait` 到底返回什么
+
+`epoll_wait(epfd, evs, maxevents, timeout)` 的返回值只有一个含义：**这次往 `evs[]` 里填了几个就绪 fd**。
+
+- `> 0`：就绪 fd 的个数。是"fd 个数"而不是"事件数"——同一个 fd 上同时可读可写只会占一条，不会因为 `EPOLLIN|EPOLLOUT` 多算一个。
+- `0`：`timeout` 毫秒内没有任何 fd 就绪。所以返回 `0` 永远不等于出错。
+- `-1`：出错，看 `errno`。`EINTR` 是被信号打断（事件循环里必须 `continue` 重试，否则任何一个装了 handler 的信号都能把等待打出去）；`EBADF` 是 `epfd` 无效；`EFAULT` 是 `evs` 不可写；`EINVAL` 是 `epfd` 不是 epoll fd，或 `maxevents <= 0`。
+
+两个参数细节也常被记错：`maxevents` **必须大于 0**（传 0 直接 `EINVAL`，不是"不返回事件"）；`timeout` 单位是**毫秒**，`-1` 表示永久阻塞、`0` 表示立即返回，计时基于 `CLOCK_MONOTONIC`。就绪数超过 `maxevents` 时多出来的不会丢，下次调用会轮转着返回（见下文"饥饿"）。
 
 ### 水平触发与边缘触发
 
@@ -82,16 +92,31 @@ for (;;) {
 | 写侧 | 可直接 `write` | 必须自己维护发送缓冲 |
 | 典型 bug | 忘读导致空转、CPU 100% | 少读一次导致连接假死 |
 
+### `EPOLLONESHOT`：一次性通知，不是第三种触发模式
+
+`EPOLLONESHOT`（Linux 2.6.2 起）经常和 LT/ET 并列写在表格里，但它不是触发模式，而是一个**可叠加的修饰位**：某个 fd 被 `epoll_wait` 报过一次之后，内核就在 interest list 里把它**禁用**，之后不再为该 fd 报任何事件，直到调用者用 `EPOLL_CTL_MOD` 重新 arm。
+
+它要解决的是多线程下"一个 fd 被两个 worker 同时处理"：ET 只保证"数据到达时通知一次"，但这条连接后续的数据仍会形成新的边沿，可能被另一个线程取走；`EPOLLONESHOT` 保证一个事件只交给一个线程，处理完由它自己 rearm。代价是每个事件多一次 `epoll_ctl`，而且**忘了 rearm 的连接会永久静默**——从外部看和"ET 少读一次"是同一种故障。
+
+### 饥饿：把 fd 读到 `EAGAIN` 也会饿死别人
+
+ET 要求读到 `EAGAIN`，但如果某条连接的数据源源不断（对端在灌大文件），这个"读到 `EAGAIN`"的循环可能长时间不返回，其它已经就绪的 fd 只能在就绪表里排队——`epoll(7)` 把这条明确列为 edge-triggered 的已知坑：**为了抽干一个 fd，别的 fd 得不到处理**。手册给的解法不是"少读一点"，而是**自己维护就绪表**：把就绪 fd 在应用层数据结构里标成 ready，处理时在就绪集合里轮转，而不是在一个 fd 上耗到底。
+
+另一个方向的饥饿由内核兜底：当就绪数超过 `epoll_wait` 的 `maxevents` 时，剩下的 fd 不会被丢掉，**后续调用会轮转着（round robin）返回**；手册说明这个行为正是为了避免"只盯着已经知道就绪的那几个 fd"而漏掉其它就绪项。
+
 ### 惊群与 EPOLLEXCLUSIVE
 
 主进程 `listen` 之后 `fork` 出多个 worker，共享同一个监听 fd，所有 worker 都阻塞在 `epoll_wait` 上。新连接一到，内核默认**唤醒全部等待者**，但只有一个能 `accept` 成功，其余白跑一趟——这就是惊群（thundering herd）。连接速率高时，这些无效唤醒会实打实吃掉 CPU。
 
-Linux 4.5 起，`epoll_ctl` 的 `EPOLL_CTL_ADD` 可以带 `EPOLLEXCLUSIVE`，语义是"同一个 fd 上的多个 epoll 实例，只唤醒其中一个"。注意它的边界：
+有一个容易漏掉的例外：如果这些等待者阻塞在**同一个** epoll 实例上，而监听 fd 是用 `EPOLLET` 注册的，内核本身就只唤醒其中一个等待者（`epoll(7)` 中明确写了这点），不需要任何额外标志。所以在 epoll 这套里，惊群来自两种配置：每个 worker 各有自己的 epoll 实例，或者同一个实例但用水平触发。
 
-- 只减少无效唤醒，**不保证负载均衡**——被唤醒的进程仍可能 `accept` 到 `EAGAIN`（连接被兄弟进程抢走），所以 accept 必须循环到 EAGAIN，这条和惊群无关，是必须的。
+Linux 4.5 起，`epoll_ctl` 的 `EPOLL_CTL_ADD` 可以带 `EPOLLEXCLUSIVE`，语义是"同一个 fd 挂在多个 epoll 实例上时，只挑一部分实例投递事件，而不是每个实例都收到"——手册原文是 **one or more**，不承诺恰好一个。注意它的边界：
+
+- 只减少无效唤醒，**不保证负载均衡**，也不保证只唤醒一个——被唤醒的进程仍可能 `accept` 到 `EAGAIN`（连接被兄弟进程抢走），所以 accept 必须循环到 EAGAIN，这条和惊群无关，是必须的。
 - 它解决的是"多个 epoll 实例等同一个 fd"，不能拿来替代 `SO_REUSEPORT`。
+- 只能出现在 `EPOLL_CTL_ADD` 里：对同一个 `epfd`/`fd` 组合先带 `EPOLLEXCLUSIVE` 注册、之后再 `EPOLL_CTL_MOD` 会直接 `EINVAL`；`events` 里也只允许再或上 `EPOLLIN`、`EPOLLOUT`、`EPOLLWAKEUP`、`EPOLLET`（`EPOLLHUP`/`EPOLLERR` 可选，它们本来就会报），其它位置位一律 `EINVAL`。
 
-另一条路是 `SO_REUSEPORT`：每个 worker 自己 `socket` + `bind` + `listen` 同一端口，内核按四元组哈希把连接分给其中一个，从源头上没有共享等待。代价是各 worker 的连接数可能不均，且监听 fd 不再唯一。
+另一条路是 `SO_REUSEPORT`（Linux 3.9 起）：每个 worker 自己 `socket` + `bind` + `listen` 同一端口，由内核在 reuseport 组里挑一个 socket 收这条连接（默认选择机制之外，还可以挂 `SO_ATTACH_REUSEPORT_EBPF` 自己决定分给谁），从源头上没有共享等待。代价是各 worker 的连接数可能不均，且监听 fd 不再唯一；另外 bind 同一地址的所有进程必须具有相同的有效 UID，这个选项本来是拿来防端口劫持的。
 
 ## 怎么做
 
@@ -257,7 +282,7 @@ int main(void)
 
 ### Python：`selectors` 对照
 
-`selectors` 是标准库对这几套接口的统一封装，`DefaultSelector` 在 Linux 上就是 `EpollSelector`，在 macOS 上是 `KqueueSelector`，Windows 上退回 `SelectSelector`（于是又有 `FD_SETSIZE` 的限制）。
+`selectors` 是标准库对这几套接口的统一封装。`DefaultSelector` 是"当前平台上最高效的实现"的别名，具体选择顺序写在 CPython 的 `Lib/selectors.py` 里：kqueue → epoll → devpoll → poll → select，取第一个能用得起来的，所以在 Linux 上就是 `EpollSelector`，macOS 上是 `KqueueSelector`，Windows 上一路退到 `SelectSelector`（于是又有 `FD_SETSIZE` 的限制）。
 
 ```python
 # selector_echo.py —— 结构与上面的 C 一一对应
@@ -308,7 +333,7 @@ while True:
         sel.modify(sock, events, data=out)
 ```
 
-`key.data` 里放 `bytearray` 是个小技巧：Python 的 `bytes` 不可变，而 `bytearray` 可以原地 `del out[:sent]`，正好对应 C 结构体里的 `out_off`。`select()` 的 `timeout` 单位是**秒**，`None` 表示永久等；C 里是毫秒，这个单位差是移植时最常见的错。
+`key.data` 里放 `bytearray` 是个小技巧：Python 的 `bytes` 不可变，而 `bytearray` 可以原地 `del out[:sent]`，正好对应 C 结构体里的 `out_off`。`Selector.select()` 的 `timeout` 单位是**秒**，`None` 表示永久等、`<= 0` 表示不阻塞；而 C 这边 `epoll_wait`/`poll` 用**毫秒**、`select` 用 `timeval`（秒 + 微秒），这个单位差是移植时最常见的错。
 
 ## 验证
 
@@ -364,8 +389,8 @@ print(f"{N} connections echoed ok")
 逐项确认：
 
 1. **`200 connections echoed ok`**：说明 200 条连接都被 `accept` 并正确回显，没出现漏读或串包。
-2. **第 4 步的 fd 数**：连接都还开着时，应接近"连接数 + 监听 fd + epoll fd + 标准输入输出"。跑完 `load.py` 客户端断开后，这个数字应回落到个位数——如果不回落，就是漏了 `close_conn`。`max_user_watches` 是 epoll 能同时监视的 fd 总量上限，容器里常被调小，连接数上不去时先看它。
-3. **第 5 步的系统调用分布**：空闲时 `epoll_wait` 应该几乎不返回（`timeout` 是 -1，没事件就一直睡）；有流量时次数随消息数增长，而 `read`/`write` 成对出现。
+2. **第 4 步的 fd 数**：连接都还开着时，应接近"连接数 + 监听 fd + epoll fd + 标准输入输出"。跑完 `load.py` 客户端断开后，这个数字应回落到个位数——如果不回落，就是漏了 `close_conn`。`max_user_watches` 是**每个真实用户 ID** 在所有 epoll 实例上能注册的 fd 总量上限（64 位内核上每个注册项约 160 字节，默认值按可用低内存的 1/25 折算），容器里可能被调小；真撞上上限时 `epoll_ctl` 报的是 `ENOSPC` 而不是 `EMFILE`。
+3. **第 5 步的系统调用分布**：空闲时 `epoll_wait` 会一直阻塞在 `timeout = -1` 上，采样窗口里几乎统计不到它"返回过"的调用，CPU 时间也不该归它；有流量时调用次数随消息数增长，`read`/`write` 成对出现，而 `epoll_ctl` 只在注册、改关注、摘除时出现。
 
 :::tip[不要用"空闲时的 CPU"比较 select 和 epoll]
 两者在没有事件时都不耗 CPU，这是接口设计的正常结果。真正要看的是**每次唤醒的固定成本**：`select` 在每次唤醒时都要把位图拷进内核并扫到最大 fd，连接数越大单次唤醒越贵；`epoll` 只处理就绪的那几条。所以对比实验必须固定"每秒消息数"和"连接数"，再看 `strace -c` 或 `perf stat` 里的 CPU 时间和系统调用次数，量级差别才有意义。
@@ -379,7 +404,7 @@ print(f"{N} connections echoed ok")
 | ET 模式下偶发丢数据 | 一次只 `read` 一次，没读到 `EAGAIN` | 循环读，直到 `EAGAIN` 或 `0` |
 | ET 模式下大响应被截断 | 写侧没缓冲，短写部分直接丢了 | 记 `out_off`/`out_len`，注册 `EPOLLOUT` |
 | 新连接上来后整个循环卡住 | `accept` 出的 fd 仍是阻塞的，`read` 卡死整条线程 | `accept4` 带 `SOCK_NONBLOCK`，或单独 `fcntl` |
-| `epoll_ctl` 返回 `EPERM` | 试图把普通文件加进 epoll | 普通文件永远"就绪"，用 `io_uring` 或线程池 |
+| `epoll_ctl` 返回 `EPERM` | 试图把普通文件（或目录）加进 epoll | 这类 fd 不支持 epoll；`poll` 对普通文件也只会立刻返回就绪，等于忙等。改用 `io_uring` 或线程池 |
 | 连接断了之后事件打到新连接上 | `close` 后 fd 号被复用，旧事件还挂在就绪链表里 | 先 `EPOLL_CTL_DEL` 再 `close`，上下文用指针不用 fd 下标 |
 | 多进程服务端 CPU 虚高 | 共享监听 fd，新连接唤醒全部 worker（惊群） | `EPOLLEXCLUSIVE`，或改用 `SO_REUSEPORT` |
 
@@ -391,7 +416,15 @@ print(f"{N} connections echoed ok")
 
 ## 参考资料
 
-1. `epoll(7)` 手册（三种接口的对比、LT/ET 语义、`EPOLLEXCLUSIVE` 的使用约束）：https://man7.org/linux/man-pages/man7/epoll.7.html
-2. `epoll_ctl(2)` 手册（`EPOLL_CTL_ADD/MOD/DEL`、`EPOLLONESHOT`、`EPOLLEXCLUSIVE` 的合法组合）：https://man7.org/linux/man-pages/man2/epoll_ctl.2.html
+1. `epoll(7)` 手册（interest list / ready list、LT/ET 的触发语义与"读到 `EAGAIN`"的建议、ET 下的饥饿问题、同一 epoll 实例上 `EPOLLET` 只唤醒一个等待者、`EPOLLEXCLUSIVE`、`max_user_watches` 的计费方式）：https://man7.org/linux/man-pages/man7/epoll.7.html
+2. `epoll_ctl(2)` 手册（`EPOLL_CTL_ADD/MOD/DEL`、`EPOLLONESHOT` 的一次性语义与 rearm 要求、`EPOLLEXCLUSIVE` 的合法组合与 `EINVAL`、`EPERM`（普通文件 / 目录）、`ENOSPC`（撞 `max_user_watches`））：https://man7.org/linux/man-pages/man2/epoll_ctl.2.html
 3. Dan Kegel, "The C10K problem"（术语来源与各类模型的取舍）：http://www.kegel.com/c10k.html
-4. Python 官方文档 `selectors` 模块（`DefaultSelector` 的平台差异、`EVENT_READ`/`EVENT_WRITE`）：https://docs.python.org/3/library/selectors.html
+4. Python 官方文档 `selectors` 模块（`Selector.select()` 的 `timeout` 以秒计、`EVENT_READ`/`EVENT_WRITE`、`key.data` 的用途）：https://docs.python.org/3/library/selectors.html
+5. `epoll_wait(2)` 手册（返回值就是就绪 fd 个数、`0` 表示超时、`maxevents` 必须大于 0、`timeout` 以毫秒计且 `-1` 为无限等、就绪数超过 `maxevents` 时按 round robin 返回）：https://man7.org/linux/man-pages/man2/epoll_wait.2.html
+6. `select(2)` 手册（`FD_SETSIZE` 为 1024 且 glibc 的 `fd_set` 定长、位图返回时被就地改写因此每轮都要重建、Linux 会改写 `timeout` 而 POSIX 允许两种行为）：https://man7.org/linux/man-pages/man2/select.2.html
+7. `poll(2)` 手册（`struct pollfd` 的 `events` 是入参、`revents` 是出参；普通文件与块设备"总是立刻就绪"）：https://man7.org/linux/man-pages/man2/poll.2.html
+8. `accept(2)` 手册（新 socket 不继承 `O_NONBLOCK`/`O_ASYNC`；`accept4` 的 `SOCK_NONBLOCK`、`SOCK_CLOEXEC`）：https://man7.org/linux/man-pages/man2/accept.2.html
+9. `socket(7)` 手册（`SO_REUSEPORT` 自 Linux 3.9 起、绑同一地址需相同有效 UID、可用 `SO_ATTACH_REUSEPORT_EBPF` 改写分流）：https://man7.org/linux/man-pages/man7/socket.7.html
+10. `pthread_create(3)` 手册（NPTL 下新线程默认栈取自 `RLIMIT_STACK`，示例中 `ulimit -s` 为 8192 即 8 MB）：https://man7.org/linux/man-pages/man3/pthread_create.3.html
+11. Linux 内核 `fs/eventpoll.c`（interest list 用红黑树 `rbr`、ready list 用链表 `rdllist`；这是实现细节，手册不记载）：https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/eventpoll.c
+12. CPython `Lib/selectors.py`（`DefaultSelector` 的选择顺序 kqueue → epoll → devpoll → poll → select）：https://github.com/python/cpython/blob/main/Lib/selectors.py

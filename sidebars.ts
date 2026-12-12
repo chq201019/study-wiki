@@ -281,6 +281,17 @@ const sidebars: SidebarsConfig = {
         'hardware/motor/02-foc-tuning',
       ],
     },
+    {
+      type: 'category',
+      label: '存储与文件系统（2 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/storage/index'},
+      items: [
+        'hardware/storage/index',
+        'hardware/storage/01-filesystems',
+        'hardware/storage/02-powerloss-wear',
+      ],
+    },
   ],
 
   // ============================================================

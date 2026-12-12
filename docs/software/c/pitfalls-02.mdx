@@ -2,7 +2,7 @@
 id: pitfalls-02
 title: "02 UB 4：序列点违规"
 sidebar_position: 3
-description: "未定义行为与经典陷阱 第 2 部分：UB 4：序列点违规"
+description: "两个序列点之间同一对象只能被修改一次：本页列出 i=i++、x++ + x++、a[i]=i++ 等违规写法，用 -Wunsequenced 实测警告说明它们为何是 UB，并给出拆成多步的改法。"
 ---
 
 # 02 UB 4：序列点违规

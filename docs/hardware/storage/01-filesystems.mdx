@@ -1,0 +1,433 @@
+---
+id: 01-filesystems
+title: "文件系统：LittleFS、FAT 与 SPIFFS"
+sidebar_position: 1
+description: "LittleFS 的 metadata pair、copy-on-bounded-writes 与 CTZ 跳表，FAT 的目录项与簇链，SPIFFS 的硬伤，以及 ESP-IDF 与 Zephyr 上怎么挂、空间与写放大怎么算。"
+---
+
+# 文件系统：LittleFS、FAT 与 SPIFFS
+
+**这页解决什么问题**（也就是本页的问题场景）：一块 SPI NOR 上要同时放配置快照、网页资源、离线日志和 OTA 下载缓存，而设备随时可能被拔电——现场是断路器一拉、电池一拔，没有"关机流程"。你从教程里抄了 SPIFFS 的代码，跑得通，但返修的机器里偶尔出现"文件打不开""必须格式化才能启动"；换成 FAT 之后文件能在电脑上看到了，可断几次电就开始出现目录项和簇链对不上；LittleFS 大家都说好，但它的空间开销、挂载参数、和 FAT 到底差在哪，很少有人讲清楚。
+
+这一页把三种文件系统在 Flash 上的落盘结构拆开，说明"断电之后数据为什么还在、为什么全没了"，然后给出 ESP-IDF 与 Zephyr 两套可照抄的挂载配置，最后算清空间与写放大的账。
+
+**和站内其他页的分工**：分区表怎么加、`fopen` 怎么用，在 [24 文件系统](../esp-basics/24-filesystem)；键值型的小配置在 [22 NVS](../esp-basics/22-nvs)。这页只讲结构决定的取舍和掉电行为；寿命估算、掉电注入测试、磨损均衡的量化留给下一篇 [02 掉电与磨损](./02-powerloss-wear)。
+
+**口径**：littlefs 的结构描述以 upstream 的 `DESIGN.md` 与 `SPEC.md`（on-disk version lfs2.1）为准；FAT 的数字以 ESP-IDF FatFs 文档为准；ESP32 上的 littlefs 参数来自 `joltwallet/littlefs` 组件与 `esp_littlefs.h`；Zephyr 侧以 `zephyr/fs/fs.h`、`littlefs.h` 和官方 littlefs sample 为准。版本之间字段会变，抄之前对一眼你本地的头文件。
+
+## 原理
+
+### Flash 只给两个操作，所有设计都从这儿长出来
+
+擦除后每位是 1；编程只能把 1 写成 0；要把 0 变回 1，必须按块擦除。littlefs 的 `DESIGN.md` 把这条列为整个设计的起点，并且明确说擦除是"昂贵且破坏性"的那一步。
+
+所以文件系统只有两条路：
+
+1. **原地改**（FAT）：简单、快，但改到一半断电就没有回滚点。
+2. **另找地方写新副本**（日志式、COW）：每次写都要额外空间，换来原子性。
+
+三种 FS 的差别，本质是"愿意为原子性付多少空间、多少写放大"。
+
+```mermaid
+flowchart TB
+  A["一次写文件：改长度 + 写数据"] --> B{"落在哪种结构上"}
+  B -->|FAT| C["原地改目录项与 FAT 表项"]
+  C --> D["断在中间：目录项已是新长度<br/>簇链还是旧的"]
+  B -->|SPIFFS| E["追加新页 + 更新索引"]
+  E --> F["断在中间：GC 正在搬页<br/>索引与页对不上"]
+  B -->|LittleFS| G["向 metadata pair 追加一个 commit"]
+  G --> H["CRC 写下去之前断电<br/>整个 commit 视为不存在"]
+```
+
+### FAT：目录项数组 + 簇链，原子性靠"两份表"
+
+FAT 把存储切成**簇**，簇是分配的最小单位；**FAT 表**每个表项记录这个簇的下一个簇是谁，一个文件就是一条簇链。ESP-IDF 的术语表把 FAT 定义为"记录每个簇的使用状态以及文件数据块之间链接关系"的表。
+
+FAT 的具体类型由**簇数**决定（ESP-IDF FatFs 文档）：簇数不超过 4085 是 FAT12，4085 到 65526 之间是 FAT16，不少于 65526 是 FAT32，表项分别占 12 / 16 / 32 位。分区越小越可能落进 FAT12/16，元数据占比反而更高——这是小分区用 FAT 不划算的第一个原因。
+
+目录是**定长目录项的数组，每项 32 字节**。ESP-IDF 的根目录扇区公式 `root_dir = ceil(root_dir_entries × 32 / logical_sector_size)` 说明的就是这件事。长文件名不塞进那 32 字节，而是占用额外的目录项槽位，所以把 `CONFIG_FATFS_MAX_LFN` 调小、或者干脆关掉 LFN 只留 8.3，是真的能省空间的。
+
+原子性方面：默认写**两份 FAT**，`use_one_fat` 可以只留一份，省空间但降低冗余，官方文档明说这会增加损坏风险。但双 FAT 不是日志——它让"表被写坏"有机会被另一份救回来，不能让"数据簇写了一半"变成合法状态。
+
+还有几处和 POSIX 不一样（ESP-IDF 文档明确列出）：`link()` 在 FAT 上是**复制文件内容**；对已打开的文件 `unlink()`，开了 `CONFIG_FATFS_FS_LOCK` 会返回 `EBUSY`，没开则是未定义行为、可能损坏文件系统；`.` 和 `..` 不能当路径用。
+
+```mermaid
+graph LR
+  D["目录项 32 字节<br/>起始簇 = 7"] --> F7["FAT 表项 7<br/>指向簇 8"]
+  F7 --> F8["FAT 表项 8<br/>指向簇 9"]
+  F8 --> F9["FAT 表项 9<br/>结束标记"]
+  F7 -.-> C7["簇 7 的数据"]
+  F8 -.-> C8["簇 8 的数据"]
+  F9 -.-> C9["簇 9 的数据"]
+```
+
+### LittleFS 之一：metadata pair 是一个两块的日志
+
+LittleFS 的骨架是 **metadata pair**：一对块，互为备份。每个块开头是 32 位 revision count，后面是一串 **commit**，每个 commit 是若干条目加一个 32 位 CRC。CRC-32 的多项式是 `0x04c11db7`，初值 `0xffffffff`（SPEC 原文）。目录不是"文件列表"，而是 metadata pair 组成的链表，条目按文件名排序。
+
+- **追加**：块内还有空间就往后追加 commit，不擦除，旧条目仍然在。
+- **压实（compaction）**：块满了，把每个 id 最新的条目搬进另一块，擦掉旧块，revision 加一。
+- **分裂（split）**：连垃圾都找不到了，就把一对拆成两对，用 tail 指针串起来。
+
+断电语义就来自这里：**CRC 没落下去，这个 commit 不算数**，读者看到的是上一个完整状态。这就是"要么旧、要么新"的出处，也是 LittleFS 敢在没有电池的设备上用的原因。
+
+根目录的 metadata pair 从块 0、1 开始，superblock 并不单独占一块，而是复制在这条 pair 链上（SPEC）。所以 Zephyr 在空分区上首次挂载时会打印 `Corrupted dir pair at 0 1`——那不是 bug，是空盘。
+
+```mermaid
+flowchart TD
+  W["要改文件大小"] --> A["在 metadata pair 末尾追加 commit"]
+  A --> B{"块内还有空间吗"}
+  B -->|有| C["追加条目 + CRC"]
+  B -->|没有| D["压实：把最新条目搬到另一块<br/>擦除旧块，revision + 1"]
+  D --> E{"另一块也放不下"}
+  E -->|放不下| F["分裂成两对，用 tail 指针串起来"]
+  C --> G{"CRC 写进 Flash 了吗"}
+  G -->|是| H["新状态生效"]
+  G -->|否| I["回落到上一个完整 commit"]
+```
+
+### LittleFS 之二：copy-on-bounded-writes，不是纯 COW
+
+纯 COW（btrfs / ZFS 那一类）改一个块就要复制它，再复制父节点，一路复制到根。原子性有了，但**磨损全压在根上**，根会先坏。
+
+littlefs 的做法在 `DESIGN.md` 里叫 **CObW（copy-on-bounded-writes）**：不是每次写都往上复制，而是攒够 n 次写才复制一次。只要 n 大于树的分支因子，磨损向上传播就被除以 n，根不再是热点。代价是空间：文档给的界是"**最坏情况下，小日志要花掉原始数据 4 倍的空间**"。
+
+这条直接决定选型：**文件很多、每个都很小、目录很大**时，LittleFS 的元数据开销会明显上去。它对此的补偿是 inline 文件。
+
+### LittleFS 之三：CTZ 跳表与 inline 文件
+
+大文件不放 metadata pair，而是 **CTZ 跳表**：文件按块串成一条倒着长的链，第 n 块在数据前面存若干指针，指向 `n - 2^x`（x 从 0 开始，直到除不尽）。块 n 有几个指针，取决于 n 的二进制末尾有几个 0。
+
+```mermaid
+graph RL
+  B5["块 5：1 个指针"] --> B4["块 4：3 个指针"]
+  B4 --> B3["块 3：1 个指针"]
+  B3 --> B2["块 2：2 个指针"]
+  B2 --> B1["块 1：1 个指针"]
+  B1 --> B0["块 0：没有指针"]
+```
+
+三个后果值得记住：
+
+- **追加便宜**：新块指回旧块，旧块不用动。
+- **随机读不用线性回退**：从 head（最后一块）出发按 2 的幂回跳，几次块读就能跨越大段距离。
+- **有下限**：SPEC 说 32 位文件大小意味着指针数量有上限，折算下来最小块大小是 104 字节。
+
+小文件走另一条路：**inline struct**，内容直接放进 metadata pair 的条目，不占数据块。上限受 `inline_max` 约束（必须不超过 `cache_size`、不超过 `attr_max`、不超过 `block_size/8`，见 `lfs.h`）。所以几百字节的配置文件在 LittleFS 上几乎不花额外块，这是它比 FAT 省的地方。
+
+### LittleFS 之四：rename 的原子性来自 global state
+
+`rename` 天然要动两个目录：源目录删一项、目标目录加一项。而 metadata pair 只能原子地提交**自己这一对**，跨目录没有原子操作可用。`DESIGN.md` 里的解法是 **global state**：把"正在搬某个文件"记成一小组状态，以 delta 的形式分散存在各 metadata pair 里，读取时把所有 delta 异或起来还原总状态。
+
+- 移动开始：目标目录加引用，同时把 global state 置成"moving"。
+- 移动结束：删源目录引用，global state 改回"no move"。
+- 中间断电：挂载时重建 global state 会发现未完成的 move，据此把重复的那一份删掉。
+
+对写法的直接影响：**"写临时文件再 rename"在 LittleFS 上是真原子的**，可以拿来做配置文件的安全更新。FAT 上的 `rename` 只是两次目录项修改，没有这层保护——这也是"FAT 断电后文件消失"那条坑的根因。代价是 global state 很贵（每个 pair 都要存一份 delta），所以它必须保持极小，这是设计上刻意做的取舍。
+
+### SPIFFS：日志式的老方案，问题在 GC 和容量
+
+ESP-IDF 文档列的限制都很硬，逐条抄下来就是选型结论：
+
+- **不支持目录**，扁平结构：挂到 `/spiffs` 后创建 `/spiffs/tmp/myfile.txt`，盘上文件名就是 `/tmp/myfile.txt`。
+- **不是实时栈**：一次写操作可能比另一次慢很多。
+- **不检测、不处理坏块**。
+- 只能可靠使用分区约 **75%** 的空间。
+- 空间紧张时 GC 会反复扫描整个文件系统，一次 write 可能卡住数秒；**每次 GC 迭代只回收一个逻辑块（4 KB）**。
+- 掉电可能损坏文件系统，可以用 `esp_spiffs_check` 尝试恢复。
+
+所以它适合"只读资源 + 小分区 + 旧项目维护"，不适合新设计。
+
+| 维度 | LittleFS | FAT | SPIFFS |
+| --- | --- | --- | --- |
+| 断电原子性 | commit + CRC，pair 双块互备 | 无日志，只有双 FAT 备份，弱 | 日志式，但 GC 期间脆弱 |
+| 目录 | 支持，metadata pair 链表 | 支持，32 字节定长目录项 | 不支持，扁平 |
+| 最小分配单位 | 1 块（ESP32 上 4 KB），小文件可 inline | 1 簇（`allocation_unit_size`） | 页 / 块 |
+| 空间效率 | 元数据随文件数增长，最坏 4 倍 | 簇尾浪费 + 双 FAT | 约 75% |
+| 随机写代价 | 追加 commit，压实有写放大 | 原地改，写放大最低 | GC 搬页，写放大最高 |
+| PC 直接可读 | 要专用工具 | 系统自带 | 要专用工具 |
+| 适合 | 掉电敏感的设备内部存储 | 与 PC / 相机交换、SD 卡 | 只读小分区、老项目 |
+
+```mermaid
+flowchart TD
+  Q1{"这块存储要和 PC 交换吗"} -->|要| FAT["FAT：双 FAT + 簇链<br/>接受掉电风险"]
+  Q1 -->|不要| Q2{"写操作频繁且怕掉电吗"}
+  Q2 -->|怕| LFS["LittleFS：commit + CRC<br/>元数据开销换原子性"]
+  Q2 -->|只读| Q3{"内容随固件一起发布吗"}
+  Q3 -->|是| EMB["EMBED_FILES 编进固件<br/>不占分区"]
+  Q3 -->|否| RO["只读 FAT / LittleFS 分区<br/>构建时生成镜像"]
+```
+
+## 怎么做
+
+### 第 1 步：先确定这盘要给谁看
+
+顺序反了会白折腾：先定"谁来读"，再定文件系统，最后才排分区。
+
+- 用户要插卡、插电脑拷日志 → **FAT**，这是唯一能被三大系统直接认的选项。
+- 只在设备内部用，且怕掉电 → **LittleFS**。
+- 只读资源（网页、字库、图标）→ 直接 `EMBED_FILES` 编进固件，或者烧一个只读 FAT / LittleFS 分区。
+
+### 第 2 步：在分区表里给它一块地
+
+ESP-IDF 用 `partitions.csv`。下面是一份 4 MB Flash 的示例，偏移是算出来的，换容量要重算整张表：
+
+```text
+# Name,   Type, SubType,  Offset,   Size
+nvs,      data, nvs,      0x9000,   0x6000
+otadata,  data, ota,      0xf000,   0x2000
+app0,     app,  ota_0,    0x11000,  0x1EF000
+storage,  data, littlefs, ,         0x200000
+```
+
+偏移得自己加一遍：`0x11000 + 0x1EF000 = 0x200000`，正好接上 storage 的起点，整张表到 `0x400000` 用完 4 MB。少算或多算 4 KB，`idf.py` 会直接报分区重叠。两点容易踩：
+
+- `SubType` 写 `littlefs` 更清楚，但 `esp_littlefs` 在 `partition_label` 为 NULL 时找的是"第一个 subtype 为 littlefs 的 data 分区"，标签和 subtype 别写岔。
+- 分区不要切得太小。ESP32 上 littlefs 的块是 **4096 字节**，组件 README 说**刚格式化的文件系统就占 2 个块**（看起来像用了 8 KB）；FAT 走磨损均衡时，`CONFIG_WL_SECTOR_SIZE=4096` 的最小分区是 **32 KB**，512 字节 WL 扇区时是 20 KB（性能模式）或 28 KB（安全模式），而且文档明确说小分区会显著削弱磨损均衡效果。
+
+### 第 3 步：ESP-IDF 上挂 LittleFS
+
+`esp_littlefs` 是托管组件，不在核心仓库里：
+
+```bash
+idf.py add-dependency "joltwallet/littlefs"
+```
+
+挂载参数里三个开关值得逐个想清楚：
+
+| 字段 | 作用 | 什么时候开 |
+| --- | --- | --- |
+| `format_if_mount_failed` | 挂载失败就格式化 | 只有"这块盘本来就是我的、格了不心疼"时开 |
+| `read_only` | 只读挂载 | 出厂资源分区，防误写 |
+| `grow_on_mount` | 按分区大小扩容 | 分区改大后要开；littlefs **只能长不能缩** |
+
+另外两条组件 README 的硬约束：不要用 VFS 和 raw API 同时挂**同一个**分区（VFS 的内部锁 raw API 不共享）；raw API 要显式开 `CONFIG_LITTLEFS_EXPOSE_RAW_API` 才能 `#include "lfs.h"`。
+
+建目录直接用 VFS 的 `mkdir()`，它依赖 `CONFIG_VFS_SUPPORT_DIR`；镜像里已经排好的目录结构不必在运行时再建一遍。
+
+### 第 4 步：ESP-IDF 上挂 FAT
+
+SPI Flash 上的 FAT 一定要套磨损均衡层，用 `esp_vfs_fat_spiflash_mount_rw_wl()`，卸载配 `esp_vfs_fat_spiflash_unmount_rw_wl()`。一致性相关的两个开关：
+
+- `CONFIG_FATFS_IMMEDIATE_FSYNC`：开了以后每次 `write()` 都自动 `f_sync()`，掉电更安全，吞吐下降。
+- `CONFIG_FATFS_PER_FILE_CACHE`：每个打开的文件一份缓存，吞吐好、RAM 多；关了共用一份。
+
+### 第 5 步：Zephyr 上挂 LittleFS
+
+Zephyr 的 littlefs 在树内，Kconfig 打开就行，分区用 devicetree 的 `storage` 标签（官方 sample 就是这么取的）：
+
+```ini
+# prj.conf
+CONFIG_FLASH=y
+CONFIG_FLASH_MAP=y
+CONFIG_FILE_SYSTEM=y
+CONFIG_FILE_SYSTEM_LITTLEFS=y
+CONFIG_MAIN_STACK_SIZE=4096
+```
+
+`CONFIG_MAIN_STACK_SIZE=4096` 不是随便写的，sample 的注释给的理由是 `fs_dirent` 结构体很大，默认栈放不下。
+
+容量相关的旋钮是 `CONFIG_FS_LITTLEFS_READ_SIZE`、`PROG_SIZE`、`CACHE_SIZE`、`LOOKAHEAD_SIZE`；`cache_size` 必须是 `block_size` 的因子（`lfs.h` 的要求），lookahead 是位图，**一个字节跟 8 个块**，它决定一次分配能扫到多少空闲块。
+
+### 第 6 步：空间账怎么估
+
+| 项目 | LittleFS | FAT |
+| --- | --- | --- |
+| 固定开销 | 每个目录一对块；根 pair 从块 0/1 起 | 保留扇区 + 两份 FAT + 根目录区 |
+| 每文件 | metadata 条目；非 inline 文件至少 1 块 | 至少 1 簇，簇尾空间浪费 |
+| 小文件 | inline 进 metadata，几乎不额外占块 | 一个文件吃掉一整个簇 |
+| 最坏情况 | 小日志最多到原始数据的 4 倍 | 文件越小浪费越大，平均每文件浪费半簇 |
+| 目录很多时 | 每层目录再加一对块 | 目录本身是目录项数组，按项增长 |
+
+### 第 7 步：把只读资源和可写数据分开放
+
+- 网页、字库、图标这类跟固件一起发布的资源：用 `EMBED_FILES` 编进固件，省一个分区，也没有磨损。
+- 必须放文件系统的大资源：单独切一个**只读**分区，构建时生成镜像再烧。
+- 用户数据、日志：独立可写分区，绝不和资源分区混用。
+
+理由很实际：`format_if_mount_failed` 的语义是"挂不上就格"，而"挂不上"最常见的原因是分区表或固件版本变更。资源分区按 `read_only` 挂载，既挡误写、也免磨损；真出事时一次格式化只损失数据，不会把界面资源一起抹掉。
+
+### 第 8 步：镜像在构建时生成，而不是首启写盘
+
+资源分区如果靠"第一次启动写一遍"，产线节拍、掉电风险、内容一致性全是问题。三个组件都能在构建时把主机目录打成镜像，跟固件一起烧：
+
+- LittleFS：`littlefs_create_partition_image(storage assets FLASH_IN_PROJECT)`，由 `esp_littlefs` 提供。
+- FAT：`fatfs_create_spiflash_image(storage assets FLASH_IN_PROJECT)`；不需要磨损均衡的只读镜像用 `fatfs_create_rawflash_image`。
+- SPIFFS：`spiffs_create_partition_image(storage assets FLASH_IN_PROJECT)`。
+
+不加 `FLASH_IN_PROJECT` 也会生成镜像，只是要自己用 `esptool` 烧。镜像方式还有一个附带好处：分区内容是可复现的，产线可以用同一个镜像做读出校验。
+
+## 代码
+
+第一段：ESP-IDF 上挂 LittleFS，写一个开机计数并读回容量。注意 `fflush()` 只把 stdio 缓冲交给 VFS，真正的提交发生在 close（littlefs 在 file close 时会先做一次 sync）。
+
+```c
+#include <stdio.h>
+#include "esp_littlefs.h"
+#include "esp_log.h"
+
+static const char *TAG = "lfs";
+
+void fs_boot(void)
+{
+    const esp_vfs_littlefs_conf_t conf = {
+        .base_path              = "/littlefs",
+        .partition_label        = "storage",
+        .format_if_mount_failed = true,   /* 空盘首次启动由它兜底 */
+        .read_only              = false,
+        .grow_on_mount          = true,   /* 分区改大后自动长，不能缩 */
+    };
+
+    esp_err_t err = esp_vfs_littlefs_register(&conf);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "mount failed: %s", esp_err_to_name(err));
+        return;
+    }
+
+    size_t total = 0, used = 0;
+    if (esp_littlefs_info("storage", &total, &used) == ESP_OK) {
+        ESP_LOGI(TAG, "total=%u used=%u", (unsigned)total, (unsigned)used);
+    }
+
+    FILE *f = fopen("/littlefs/boot.cnt", "r+b");
+    unsigned n = 0;
+    if (f == NULL) {
+        f = fopen("/littlefs/boot.cnt", "w+b");
+    } else {
+        fread(&n, sizeof(n), 1, f);
+    }
+    if (f != NULL) {
+        n++;
+        rewind(f);
+        fwrite(&n, sizeof(n), 1, f);
+        fclose(f);                        /* close 触发 littlefs 的提交 */
+    }
+}
+```
+
+第二段：ESP-IDF 上挂 FAT，保留两份 FAT，簇大小 4 KB。
+
+```c
+#include "esp_vfs_fat.h"
+#include "wear_levelling.h"
+
+static wl_handle_t s_wl = WL_INVALID_HANDLE;
+
+esp_err_t fat_boot(void)
+{
+    const esp_vfs_fat_mount_config_t cfg = {
+        .format_if_mount_failed = true,
+        .max_files              = 4,      /* 同时打开的文件数，直接吃 RAM */
+        .allocation_unit_size   = 4096,   /* 簇大小：大好吞吐，小省空间 */
+        .use_one_fat            = false,  /* 两份 FAT，拿空间换冗余 */
+    };
+
+    esp_err_t err = esp_vfs_fat_spiflash_mount_rw_wl("/fat", "storage", &cfg, &s_wl);
+    if (err != ESP_OK) {
+        return err;
+    }
+
+    /* 卸载：esp_vfs_fat_spiflash_unmount_rw_wl("/fat", s_wl); */
+    return ESP_OK;
+}
+```
+
+第三段：同一件事在 Zephyr 上。空分区第一次挂载会先报错再自动格式化，这不是故障。
+
+```c
+#include <zephyr/kernel.h>
+#include <zephyr/fs/fs.h>
+#include <zephyr/fs/littlefs.h>
+#include <zephyr/storage/flash_map.h>
+
+FS_LITTLEFS_DECLARE_DEFAULT_CONFIG(storage);
+
+static struct fs_mount_t lfs_mnt = {
+    .type        = FS_LITTLEFS,
+    .fs_data     = &storage,
+    .storage_dev = (void *)PARTITION_ID(storage_partition),
+    .mnt_point   = "/lfs",
+};
+
+int fs_boot(void)
+{
+    int rc = fs_mount(&lfs_mnt);          /* 空盘会先 LFS -84，然后自动格式化 */
+    if (rc < 0) {
+        printk("mount failed: %d\n", rc);
+        return rc;
+    }
+
+    struct fs_statvfs sbuf;
+    if (fs_statvfs("/lfs", &sbuf) == 0) {
+        printk("bsize=%lu blocks=%lu free=%lu\n",
+               sbuf.f_bsize, sbuf.f_blocks, sbuf.f_bfree);
+    }
+
+    struct fs_file_t f;
+    fs_file_t_init(&f);
+    if (fs_open(&f, "/lfs/boot.cnt", FS_O_CREATE | FS_O_RDWR) == 0) {
+        uint32_t n = 0;
+        fs_read(&f, &n, sizeof(n));
+        n++;
+        fs_seek(&f, 0, FS_SEEK_SET);
+        fs_write(&f, &n, sizeof(n));
+        fs_close(&f);
+    }
+    return 0;
+}
+```
+
+## 验证
+
+**1. 空盘首次挂载的日志要能对上。** Zephyr 官方 littlefs sample 的 README 直接给了这段输出，可以当"正常"的判据：
+
+```text
+[00:00:00.010,192] <inf> littlefs: LittleFS version 2.0, disk version 2.0
+[00:00:00.010,559] <err> littlefs: Corrupted dir pair at 0 1
+[00:00:00.010,559] <wrn> littlefs: can't mount (LFS -84); formatting
+```
+
+`-84` 是 `LFS_ERR_CORRUPT`（`lfs.h` 里的定义），含义是 0/1 两块上没有合法 commit。第二次启动不该再出现；如果每次都出现，说明格式化根本没落到 Flash 上，或者你在写保护的分区上挂载。
+
+**2. 容量要能对上账。** ESP-IDF 用 `esp_littlefs_info()` 取 `total/used`，Zephyr 用 `fs_statvfs()` 取 `f_blocks/f_bfree`。刚格式化时 `used` 应该在两个块左右（组件 README 的说法），写 N 个小文件后，增量主要来自 metadata commit，而不是每个文件一块——对不上就说明 inline 没生效（`inline_max` 被压小了），或者文件超过了一个块。
+
+**3. 挂载参数要单独验一遍。** 把 `format_if_mount_failed` 设成 `false`，再挂一个没格式化的分区，必须报错而不是静默格式化。这一步是在保护"用户数据盘"：默认值 `true` 一旦上到量产固件，一次误分区就会把数据抹干净。只读分区同理，`read_only = true` 后写入必须失败。
+
+**4. 掉电测试按"只出现旧值或新值"判定。** 循环写一个带序号和 CRC 的文件，每次写完随机延时后硬复位；重启后读回，序号必须是连续的旧值或新值，不允许出现长度对、内容半截的状态。具体注入方法和寿命计算在 [02 掉电与磨损](./02-powerloss-wear)。
+
+**5. 镜像拿到主机上交叉验证。** ESP-IDF 自带 `fatfsparse.py`，能把 FAT 镜像还原成目录树；littlefs 可以用主机端的 `lfs` 工具挂载（Zephyr sample 的 README 给了 `lfs --format` 的用法）。这一步能证明"文件系统本身是合法的"，把"挂载失败"和"数据没写进去"两类问题分开。
+
+**6. 写放大可以先用"used 增量 ÷ 逻辑写入量"粗看。** 顺序写一段固定大小的数据，记 `esp_littlefs_info()` 或 `fs_statvfs()` 前后的差值。littlefs 的压实、FAT 的 FAT 表与目录项更新都会让增量大于逻辑写入量；同一个文件反复改写时，这个比值通常会变差，说明碎片在积累。它只能用来横向比较"同一个负载下换文件系统、换参数"的差别，不能当成绝对指标。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 每次启动都报 `Corrupted dir pair` 或 `ESP_ERR_INVALID_STATE` | 空分区，或分区里残留别的文件系统 | 允许首次格式化；确认没有别的组件在同分区上挂过 |
+| 挂载成功但 `fopen` 全部失败 | `base_path` 和实际路径前缀不一致 | 所有路径必须以挂载点为前缀，不能只写 `/boot.cnt` |
+| 分区改大后容量没变 | `grow_on_mount` 默认关，且 littlefs 只能长不能缩 | 打开 `grow_on_mount`，或格式化重建 |
+| FAT 挂载返回 `FR_NO_FILESYSTEM` | 分区里没有 FAT，或漏了磨损均衡层 | 开 `format_if_mount_failed`，或主机生成镜像再烧 |
+| 断电后文件名变乱码、文件凭空消失 | FAT 无日志，目录项与簇链不一致 | 换 LittleFS；必须用 FAT 时写临时文件再 `rename` |
+| 删了文件空间不回来 | littlefs 的块要等压实才释放；SPIFFS 要 GC | 主动触发 GC（`lfs_fs_gc` / `fs_gc`），或接受延迟回收 |
+| 写日志偶尔卡住几秒 | SPIFFS 在空间紧张时反复全盘扫描 | 留足余量、批量写，或直接换 LittleFS |
+| raw API 和 VFS 同时挂同一分区 | VFS 的内部锁 raw API 不共享 | 只选一种方式；raw API 去挂另一个分区 |
+| Zephyr `fs_mount` 返回 `-EBUSY` | 同一个 `mnt_point` 已挂过，或 `fs_data` 被别的挂载点占用 | 每个挂载点独立的 `fs_data`，卸载后再重挂 |
+| FAT 里中文文件名乱码 | 代码页 / API 编码配置不匹配 | 对齐 `CONFIG_FATFS_API_ENCODING` 与 `CONFIG_FATFS_CHOOSE_CODEPAGE`，或文件名只用 ASCII |
+
+## 下一步
+
+- 回到栏目首页，看清三页的分工和选型顺序：[存储与文件系统](./)
+- 选完文件系统，算寿命、做掉电注入：[02 掉电与磨损](./02-powerloss-wear)
+- 分区表怎么写、`fopen` 怎么用：[24 文件系统](../esp-basics/24-filesystem)
+- 只是存几个配置项，别上文件系统：[22 NVS](../esp-basics/22-nvs)
+
+## 参考资料
+
+1. littlefs 项目，《DESIGN.md》—— metadata pair 的双块日志、压实的触发条件、CObW 与"每 n 次写才向上复制"、最坏 4 倍空间、global state 解决 move 问题。本文"原理"里 LittleFS 之一、之二两节全部据此。[https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md](https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md)
+2. littlefs 项目，《SPEC.md》—— commit 与 CRC-32（多项式 `0x04c11db7`、初值 `0xffffffff`）、revision count 的序列号比较、CTZ 跳表 `n-2^x` 的指针规则、最小块 104 字节、superblock 位于块 0/1 的 pair 链上。[https://github.com/littlefs-project/littlefs/blob/master/SPEC.md](https://github.com/littlefs-project/littlefs/blob/master/SPEC.md)
+3. littlefs 项目，《lfs.h》—— `LFS_ERR_CORRUPT = -84`、`lfs_config` 的字段约束（`cache_size` 必须是块大小的因子、`block_cycles` 建议 100～1000、`inline_max` 的三条上限）、文件 close 时先 sync 的语义。[https://github.com/littlefs-project/littlefs/blob/master/lfs.h](https://github.com/littlefs-project/littlefs/blob/master/lfs.h)
+4. Espressif，《FAT Filesystem Support》（ESP-IDF Programming Guide）—— FAT12/16/32 的簇数阈值与表项宽度、簇与 FAT 表的定义、根目录 32 字节目录项公式、双 FAT 与 `use_one_fat`、磨损均衡分区的最小尺寸（32 KB / 20 KB / 28 KB）、`CONFIG_FATFS_IMMEDIATE_FSYNC`、与 POSIX 的差异。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/fatfs.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/fatfs.html)
+5. Espressif，《SPIFFS Filesystem》（ESP-IDF Programming Guide）—— 扁平结构、不支持坏块、约 75% 可用空间、空间紧张时 GC 反复扫描导致写操作卡顿、每次 GC 只回收一个 4 KB 逻辑块、掉电损坏与 `esp_spiffs_check`。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/spiffs.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/spiffs.html)
+6. joltwallet，《littlefs》（ESP Component Registry 组件页）—— ESP32 上块大小 4096、格式化后占 2 个块、`grow_on_mount` 只能长不能缩、`littlefs_create_partition_image()`、raw API 与 VFS 不能同时挂同一分区。[https://components.espressif.com/components/joltwallet/littlefs](https://components.espressif.com/components/joltwallet/littlefs)
+7. joltwallet，《esp_littlefs.h》—— `esp_vfs_littlefs_conf_t` 的字段（`format_if_mount_failed`、`read_only`、`dont_mount`、`grow_on_mount`）与 `esp_vfs_littlefs_register()` 的返回码。[https://github.com/joltwallet/esp_littlefs/blob/master/include/esp_littlefs.h](https://github.com/joltwallet/esp_littlefs/blob/master/include/esp_littlefs.h)
+8. Zephyr Project，《File Systems》与《LittleFS filesystem》sample、`fs.h` API —— `fs_mount` / `fs_mkfs` / `fs_statvfs` 的签名、`CONFIG_FILE_SYSTEM_LITTLEFS`、`FS_LITTLEFS_DECLARE_DEFAULT_CONFIG`、空盘首次挂载的日志与 `LFS -84`、`CONFIG_FS_LITTLEFS_*` 缓存参数。[https://docs.zephyrproject.org/latest/services/storage/file_system/index.html](https://docs.zephyrproject.org/latest/services/storage/file_system/index.html) · [https://docs.zephyrproject.org/latest/samples/subsys/fs/littlefs/README.html](https://docs.zephyrproject.org/latest/samples/subsys/fs/littlefs/README.html) · [https://docs.zephyrproject.org/latest/doxygen/html/group__file__system__api.html](https://docs.zephyrproject.org/latest/doxygen/html/group__file__system__api.html)

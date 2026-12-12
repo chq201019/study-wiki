@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 3,
+  "round": 4,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -703,20 +703,19 @@
       "title": "01 跑起来并看懂第一段代码",
       "section": "course/l0-basics",
       "lines": 99,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 35,
-      "issues": [
-        "description 偏短（35 字）"
-      ],
+      "desc_len": 73,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l0-basics/c-lang-02-var.mdx": {
       "title": "02 变量与类型",
@@ -824,20 +823,19 @@
       "title": "08 位运算与函数指针",
       "section": "course/l0-basics",
       "lines": 100,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 25,
-      "desc_len": 36,
-      "issues": [
-        "description 偏短（36 字）"
-      ],
+      "desc_len": 54,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l0-basics/c-lang-09-ref.mdx": {
       "title": "09 头文件、宏与速查表",
@@ -930,20 +928,19 @@
       "title": "L0 练习册",
       "section": "course/l0-basics",
       "lines": 210,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 21,
-      "desc_len": 38,
-      "issues": [
-        "description 偏短（38 字）"
-      ],
+      "desc_len": 64,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l0-basics/what-is-computing.mdx": {
       "title": "程序和计算机到底是什么",
@@ -994,8 +991,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/course/l1-hardware/04-pcb-basics.mdx": {
       "title": "从面包板到 PCB",
@@ -1220,8 +1216,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/course/l3-arduino/03-migrate.mdx": {
       "title": "从 Arduino 迁到 ESP-IDF",
@@ -1238,8 +1233,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/course/l3-arduino/framework-nature.mdx": {
       "title": "框架本质与能力边界",
@@ -1411,8 +1405,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/course/l5-wireless/ble.mdx": {
       "title": "BLE 深度",
@@ -1486,20 +1479,19 @@
       "title": "OTA 升级",
       "section": "course/l5-wireless",
       "lines": 102,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 5,
-      "desc_len": 35,
-      "issues": [
-        "description 偏短（35 字）"
-      ],
+      "desc_len": 58,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l5-wireless/wifi.mdx": {
       "title": "WiFi 深度",
@@ -1660,20 +1652,19 @@
       "title": "毕业项目",
       "section": "course/l7-engineering",
       "lines": 97,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 3,
-      "desc_len": 36,
-      "issues": [
-        "description 偏短（36 字）"
-      ],
+      "desc_len": 63,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l7-engineering/index.mdx": {
       "title": "L7 工程化",
@@ -1834,20 +1825,19 @@
       "title": "测试",
       "section": "course/l7-engineering",
       "lines": 98,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 22,
-      "issues": [
-        "description 偏短（22 字）"
-      ],
+      "desc_len": 67,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/audio-i2s.mdx": {
       "title": "语音输入输出（I2S）",
@@ -2655,8 +2645,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/esp-basics/01-what-is-esp32.mdx": {
       "title": "01 ESP32 是什么",
@@ -2741,8 +2730,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/esp-basics/06-first-blink.mdx": {
       "title": "06 第一个程序：点灯",
@@ -2799,20 +2787,19 @@
       "title": "09 GPIO 输入与按键消抖",
       "section": "hardware/esp-basics",
       "lines": 210,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 18,
-      "desc_len": 38,
-      "issues": [
-        "description 偏短（38 字）"
-      ],
+      "desc_len": 53,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/esp-basics/10-adc.mdx": {
       "title": "10 ADC 读模拟量",
@@ -3016,8 +3003,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/esp-basics/22-nvs.mdx": {
       "title": "22 NVS 保存配置",
@@ -3074,20 +3060,19 @@
       "title": "25 OTA 升级",
       "section": "hardware/esp-basics",
       "lines": 234,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 9,
-      "desc_len": 38,
-      "issues": [
-        "description 偏短（38 字）"
-      ],
+      "desc_len": 67,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/esp-basics/26-project-sensor.mdx": {
       "title": "26 项目：温湿度上云",
@@ -3161,20 +3146,19 @@
       "title": "30 下一步：ESP32 之后",
       "section": "hardware/esp-basics",
       "lines": 162,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 6,
-      "desc_len": 36,
-      "issues": [
-        "description 偏短（36 字）"
-      ],
+      "desc_len": 61,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/esp-basics/31-lowpower.mdx": {
       "title": "31 低功耗与深度睡眠",
@@ -3450,8 +3434,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/boot-02.mdx": {
       "title": "02 阶段四：内核启动",
@@ -3468,8 +3451,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/boot-03.mdx": {
       "title": "03 验证",
@@ -3537,27 +3519,25 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/build-system-02.mdx": {
       "title": "02 Makefile 变量与函数",
       "section": "hardware/linux",
       "lines": 184,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 26,
-      "issues": [
-        "description 偏短（26 字）"
-      ],
+      "desc_len": 78,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/build-system-03.mdx": {
       "title": "03 pkg-config",
@@ -3574,8 +3554,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/build-system.mdx": {
       "title": "构建系统（分页版）",
@@ -3626,8 +3605,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/cross-compile-02.mdx": {
       "title": "02 静态链接 vs 动态链接",
@@ -3644,27 +3622,25 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/cross-compile-03.mdx": {
       "title": "03 第三方库交叉编译流程",
       "section": "hardware/linux",
       "lines": 143,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 26,
-      "issues": [
-        "description 偏短（26 字）"
-      ],
+      "desc_len": 85,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/cross-compile.mdx": {
       "title": "交叉编译与工具链（分页版）",
@@ -3687,39 +3663,37 @@
       "title": "01 本页学什么 · 调试与优化",
       "section": "hardware/linux",
       "lines": 210,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 5,
-      "desc_len": 18,
-      "issues": [
-        "description 偏短（18 字）"
-      ],
+      "desc_len": 82,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/debug-02.mdx": {
       "title": "02 性能工具：有什么用什么",
       "section": "hardware/linux",
       "lines": 93,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 3,
-      "desc_len": 24,
-      "issues": [
-        "description 偏短（24 字）"
-      ],
+      "desc_len": 89,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/debug-03.mdx": {
       "title": "03 系统卡死排查思路",
@@ -3736,27 +3710,25 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/debug-04.mdx": {
       "title": "04 本主线常见坑全集",
       "section": "hardware/linux",
       "lines": 147,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 2,
-      "desc_len": 21,
-      "issues": [
-        "description 偏短（21 字）"
-      ],
+      "desc_len": 66,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/debug.mdx": {
       "title": "调试与优化（分页版）",
@@ -3807,8 +3779,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/filesystem-02.mdx": {
       "title": "02 挂载机制",
@@ -3825,8 +3796,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/filesystem-03.mdx": {
       "title": "03 分区：MBR vs GPT",
@@ -3843,8 +3813,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/filesystem-deep.mdx": {
       "title": "文件系统深入",
@@ -3929,65 +3898,61 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/kernel-02.mdx": {
       "title": "02 Linux 设备的三类",
       "section": "hardware/linux",
       "lines": 72,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 26,
-      "issues": [
-        "description 偏短（26 字）"
-      ],
+      "desc_len": 68,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/kernel-03.mdx": {
       "title": "03 写一个完整的内核模块",
       "section": "hardware/linux",
       "lines": 209,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 25,
-      "issues": [
-        "description 偏短（25 字）"
-      ],
+      "desc_len": 89,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/kernel-04.mdx": {
       "title": "04 内核态编程的铁律",
       "section": "hardware/linux",
       "lines": 228,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 4,
-      "desc_len": 23,
-      "issues": [
-        "description 偏短（23 字）"
-      ],
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
+      "claim_score": 5,
+      "desc_len": 75,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/kernel.mdx": {
       "title": "内核与驱动入门（分页版）",
@@ -4061,20 +4026,19 @@
       "title": "01 本页学什么 · 进程与信号",
       "section": "hardware/linux",
       "lines": 122,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 3,
-      "desc_len": 18,
-      "issues": [
-        "description 偏短（18 字）"
-      ],
+      "desc_len": 89,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/process-02.mdx": {
       "title": "02 fork / exec / wait 三部曲",
@@ -4091,8 +4055,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/process-03.mdx": {
       "title": "03 信号机制",
@@ -4109,8 +4072,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/process.mdx": {
       "title": "进程与信号（分页版）",
@@ -4144,8 +4106,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/rootfs-02.mdx": {
       "title": "02 init 系统对比",
@@ -4162,27 +4123,25 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/rootfs-03.mdx": {
       "title": "03 只读根文件系统 + overlayfs",
       "section": "hardware/linux",
       "lines": 195,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 32,
-      "issues": [
-        "description 偏短（32 字）"
-      ],
+      "desc_len": 72,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/rootfs.mdx": {
       "title": "根文件系统（分页版）",
@@ -4239,20 +4198,19 @@
       "title": "01 本页学什么 · Shell 与命令行",
       "section": "hardware/linux",
       "lines": 117,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 4,
-      "desc_len": 23,
-      "issues": [
-        "description 偏短（23 字）"
-      ],
+      "desc_len": 79,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/shell-02.mdx": {
       "title": "02 权限位：文件与目录的语义完全不同",
@@ -4269,65 +4227,61 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/shell-03.mdx": {
       "title": "03 常用命令精讲：五把瑞士军刀",
       "section": "hardware/linux",
       "lines": 184,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 1,
-      "desc_len": 31,
-      "issues": [
-        "description 偏短（31 字）"
-      ],
+      "desc_len": 70,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/shell-04.mdx": {
       "title": "04 管道与重定向",
       "section": "hardware/linux",
       "lines": 193,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 24,
-      "issues": [
-        "description 偏短（24 字）"
-      ],
+      "desc_len": 78,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/shell-05.mdx": {
       "title": "05 验证：把这些连起来跑一遍",
       "section": "hardware/linux",
       "lines": 68,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 3,
-      "desc_len": 30,
-      "issues": [
-        "description 偏短（30 字）"
-      ],
+      "desc_len": 68,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux/shell-advanced.mdx": {
       "title": "Shell 脚本进阶",
@@ -4480,8 +4434,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/sysprog-03.mdx": {
       "title": "03 多路复用 IO：select / poll / epoll 的演进",
@@ -4498,8 +4451,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux/sysprog-04.mdx": {
       "title": "系统编程 04 验证",
@@ -4781,39 +4733,37 @@
       "title": "02 怎么开始用",
       "section": "hardware/linux-basics",
       "lines": 146,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 8,
-      "desc_len": 37,
-      "issues": [
-        "description 偏短（37 字）"
-      ],
+      "desc_len": 65,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux-basics/03-terminal.mdx": {
       "title": "03 终端与 Shell",
       "section": "hardware/linux-basics",
       "lines": 206,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 38,
-      "issues": [
-        "description 偏短（38 字）"
-      ],
+      "desc_len": 66,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/linux-basics/04-filesystem.mdx": {
       "title": "04 目录结构",
@@ -5102,8 +5052,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/linux-basics/21-next.mdx": {
       "title": "21 下一步",
@@ -5239,8 +5188,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/motor-driver.mdx": {
       "title": "电机驱动 L298N / TB6612 / DRV8833",
@@ -5553,9 +5501,9 @@
       "notes": ""
     },
     "docs/hardware/rf/01-antenna-basics.mdx": {
-      "title": "天线基础",
+      "title": "天线基础：波长、增益与驻波",
       "section": "hardware/rf",
-      "lines": 382,
+      "lines": 264,
       "status": "verified",
       "lane": "V",
       "round": 3,
@@ -5584,8 +5532,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "重算全部数值并对照 TI AN058/DN007 与 ITU 建议，修正 VSWR/εeff 表述，补净空、dBm/EIRP 与链路预算。",
-      "source_count": 4
+      "notes": "重算全部数值并对照 TI AN058/DN007 与 ITU 建议，修正 VSWR/εeff 表述，补净空、dBm/EIRP 与链路预算。"
     },
     "docs/hardware/rf/02-impedance-matching.mdx": {
       "title": "阻抗匹配：50 欧姆不是玄学",
@@ -6118,20 +6065,19 @@
       "title": "20 调试、排错与下一步",
       "section": "hardware/stm-basics",
       "lines": 175,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 37,
-      "issues": [
-        "description 偏短（37 字）"
-      ],
+      "desc_len": 65,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/stm-basics/index.mdx": {
       "title": "STM32 零基础完整教程",
@@ -6165,8 +6111,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/hardware/unihiker-m10.mdx": {
       "title": "行空板 M10 开发指南（RK3308 Linux / 完整 Python3）",
@@ -6183,46 +6128,43 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/quickstart/adc-dac.mdx": {
       "title": "QS-6 ADC 与 DAC",
       "section": "quickstart",
       "lines": 109,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 16,
-      "desc_len": 38,
-      "issues": [
-        "description 偏短（38 字）"
-      ],
+      "desc_len": 65,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/quickstart/arduino-basics.mdx": {
       "title": "QS-4 GPIO 与按键",
       "section": "quickstart",
       "lines": 71,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 3,
-      "desc_len": 39,
-      "issues": [
-        "description 偏短（39 字）"
-      ],
+      "desc_len": 48,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/quickstart/arduino-ide.mdx": {
       "title": "QS-3 Arduino IDE（可选）",
@@ -6239,8 +6181,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/quickstart/board.mdx": {
       "title": "QS-0 开始前必须知道的几件事",
@@ -6263,39 +6204,37 @@
       "title": "QS-8 总线：I2C / UART",
       "section": "quickstart",
       "lines": 59,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 4,
-      "desc_len": 36,
-      "issues": [
-        "description 偏短（36 字）"
-      ],
+      "desc_len": 56,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/quickstart/debug.mdx": {
       "title": "QS-5 串口与调试",
       "section": "quickstart",
       "lines": 59,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 1,
-      "desc_len": 27,
-      "issues": [
-        "description 偏短（27 字）"
-      ],
+      "desc_len": 45,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/quickstart/driver-setup.mdx": {
       "title": "QS-0.5 装驱动，让电脑认出板子",
@@ -6352,20 +6291,19 @@
       "title": "QS-2 米思齐入门：界面和常用积木",
       "section": "quickstart",
       "lines": 132,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 2,
-      "desc_len": 36,
-      "issues": [
-        "description 偏短（36 字）"
-      ],
+      "desc_len": 51,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/quickstart/mqtt.mdx": {
       "title": "QS-10 MQTT 上云",
@@ -6399,84 +6337,79 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/quickstart/wifi.mdx": {
       "title": "QS-9 WiFi 联网与配网",
       "section": "quickstart",
       "lines": 69,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 2,
-      "desc_len": 31,
-      "issues": [
-        "description 偏短（31 字）"
-      ],
+      "desc_len": 51,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/reference/api-map.mdx": {
       "title": "Arduino ↔ IDF API 对照",
       "section": "reference",
       "lines": 147,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 10,
-      "desc_len": 24,
-      "issues": [
-        "description 偏短（24 字）"
-      ],
+      "desc_len": 73,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/reference/error-codes.mdx": {
       "title": "错误码速查",
       "section": "reference",
       "lines": 193,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 10,
-      "desc_len": 35,
-      "issues": [
-        "description 偏短（35 字）"
-      ],
+      "desc_len": 68,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/reference/examples.mdx": {
       "title": "参考示例库",
       "section": "reference",
       "lines": 85,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 28,
-      "issues": [
-        "description 偏短（28 字）"
-      ],
+      "desc_len": 51,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/reference/index.mdx": {
       "title": "速查表",
@@ -6512,8 +6445,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/reference/module-wiring.mdx": {
       "title": "常用模块接线速查",
@@ -6791,58 +6723,55 @@
       "title": "01 复合类型",
       "section": "software/c",
       "lines": 231,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 14,
-      "desc_len": 16,
-      "issues": [
-        "description 偏短（16 字）"
-      ],
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
+      "claim_score": 15,
+      "desc_len": 103,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/aggregate-02.mdx": {
       "title": "02 位域（bit-field）",
       "section": "software/c",
       "lines": 210,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 13,
-      "desc_len": 25,
-      "issues": [
-        "description 偏短（25 字）"
-      ],
+      "desc_len": 88,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/aggregate-03.mdx": {
       "title": "03 结构体赋值与比较",
       "section": "software/c",
       "lines": 69,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 5,
-      "desc_len": 20,
-      "issues": [
-        "description 偏短（20 字）"
-      ],
+      "desc_len": 85,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/aggregate.mdx": {
       "title": "复合类型（分页版）",
@@ -6882,58 +6811,55 @@
       "title": "01 位运算与寄存器操作",
       "section": "software/c",
       "lines": 239,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 18,
-      "desc_len": 26,
-      "issues": [
-        "description 偏短（26 字）"
-      ],
+      "desc_len": 70,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/bitops-02.mdx": {
       "title": "02 位域 vs 位掩码",
       "section": "software/c",
       "lines": 194,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 6,
-      "desc_len": 26,
-      "issues": [
-        "description 偏短（26 字）"
-      ],
+      "desc_len": 80,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/bitops-03.mdx": {
       "title": "03 实战：对着手册写寄存器操作",
       "section": "software/c",
       "lines": 74,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 5,
-      "desc_len": 30,
-      "issues": [
-        "description 偏短（30 字）"
-      ],
+      "desc_len": 81,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/bitops.mdx": {
       "title": "位运算与寄存器操作（分页版）",
@@ -6990,58 +6916,55 @@
       "title": "01 嵌入式 C 关键",
       "section": "software/c",
       "lines": 226,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 2,
-      "desc_len": 24,
-      "issues": [
-        "description 偏短（24 字）"
-      ],
+      "desc_len": 95,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/embedded-02.mdx": {
       "title": "02 中断服务程序（ISR）的约束",
       "section": "software/c",
       "lines": 181,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 12,
-      "desc_len": 30,
-      "issues": [
-        "description 偏短（30 字）"
-      ],
+      "desc_len": 90,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/embedded-03.mdx": {
       "title": "03 启动文件与链接脚本",
       "section": "software/c",
       "lines": 109,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 25,
-      "issues": [
-        "description 偏短（25 字）"
-      ],
+      "desc_len": 92,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/embedded.mdx": {
       "title": "嵌入式 C 关键（分页版）",
@@ -7098,39 +7021,37 @@
       "title": "01 函数",
       "section": "software/c",
       "lines": 241,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 13,
-      "desc_len": 12,
-      "issues": [
-        "description 偏短（12 字）"
-      ],
+      "desc_len": 88,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/functions-02.mdx": {
       "title": "02 作用域",
       "section": "software/c",
       "lines": 235,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 13,
-      "issues": [
-        "description 偏短（13 字）"
-      ],
+      "desc_len": 90,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/functions.mdx": {
       "title": "函数（分页版）",
@@ -7204,58 +7125,55 @@
       "title": "01 内存模型",
       "section": "software/c",
       "lines": 154,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 16,
-      "issues": [
-        "description 偏短（16 字）"
-      ],
+      "desc_len": 101,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/memory-02.mdx": {
       "title": "02 `malloc` / `free` 的实现原理",
       "section": "software/c",
       "lines": 218,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 43,
-      "desc_len": 35,
-      "issues": [
-        "description 偏短（35 字）"
-      ],
+      "desc_len": 98,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/memory-03.mdx": {
       "title": "03 内存错误四大类与检测",
       "section": "software/c",
       "lines": 166,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 6,
-      "desc_len": 22,
-      "issues": [
-        "description 偏短（22 字）"
-      ],
+      "desc_len": 103,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/memory.mdx": {
       "title": "内存模型（分页版）",
@@ -7278,58 +7196,55 @@
       "title": "01 未定义行为与经典陷阱",
       "section": "software/c",
       "lines": 213,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 1,
-      "desc_len": 28,
-      "issues": [
-        "description 偏短（28 字）"
-      ],
+      "desc_len": 85,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/pitfalls-02.mdx": {
       "title": "02 UB 4：序列点违规",
       "section": "software/c",
       "lines": 225,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 2,
-      "desc_len": 28,
-      "issues": [
-        "description 偏短（28 字）"
-      ],
+      "desc_len": 97,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/pitfalls-03.mdx": {
       "title": "03 防御性编程清单",
       "section": "software/c",
       "lines": 74,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 25,
-      "issues": [
-        "description 偏短（25 字）"
-      ],
+      "desc_len": 90,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/pitfalls.mdx": {
       "title": "未定义行为与经典陷阱（分页版）",
@@ -7352,39 +7267,37 @@
       "title": "01 指针专章",
       "section": "software/c",
       "lines": 210,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 7,
-      "desc_len": 16,
-      "issues": [
-        "description 偏短（16 字）"
-      ],
+      "desc_len": 79,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/pointers-02.mdx": {
       "title": "02 函数指针",
       "section": "software/c",
       "lines": 227,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 8,
-      "desc_len": 16,
-      "issues": [
-        "description 偏短（16 字）"
-      ],
+      "desc_len": 95,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/pointers.mdx": {
       "title": "指针专章（分页版）",
@@ -7407,58 +7320,55 @@
       "title": "01 预处理器",
       "section": "software/c",
       "lines": 183,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 16,
-      "issues": [
-        "description 偏短（16 字）"
-      ],
+      "desc_len": 99,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/preprocessor-02.mdx": {
       "title": "02 可变参数宏（C99）",
       "section": "software/c",
       "lines": 168,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 22,
-      "issues": [
-        "description 偏短（22 字）"
-      ],
+      "desc_len": 100,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/preprocessor-03.mdx": {
       "title": "03 X-Macro：一份定义，多处生成",
       "section": "software/c",
       "lines": 127,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 29,
-      "issues": [
-        "description 偏短（29 字）"
-      ],
+      "desc_len": 85,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/preprocessor.mdx": {
       "title": "预处理器（分页版）",
@@ -7481,58 +7391,55 @@
       "title": "01 语法基础（C）",
       "section": "software/c",
       "lines": 196,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 24,
-      "desc_len": 29,
-      "issues": [
-        "description 偏短（29 字）"
-      ],
+      "desc_len": 84,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/syntax-02.mdx": {
       "title": "02 运算符（C）",
       "section": "software/c",
       "lines": 237,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 1,
-      "desc_len": 27,
-      "issues": [
-        "description 偏短（27 字）"
-      ],
+      "desc_len": 75,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/syntax-03.mdx": {
       "title": "03 `_Static_assert`：编译期断言",
       "section": "software/c",
       "lines": 77,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 2,
-      "desc_len": 34,
-      "issues": [
-        "description 偏短（34 字）"
-      ],
+      "desc_len": 96,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/syntax.mdx": {
       "title": "语法基础（分页版·C）",
@@ -7572,58 +7479,55 @@
       "title": "01 从源码到可执行文件",
       "section": "software/c",
       "lines": 212,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 6,
-      "desc_len": 26,
-      "issues": [
-        "description 偏短（26 字）"
-      ],
+      "desc_len": 117,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/toolchain-02.mdx": {
       "title": "02 `static` 与链接属性",
       "section": "software/c",
       "lines": 173,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 1,
-      "desc_len": 31,
-      "issues": [
-        "description 偏短（31 字）"
-      ],
+      "desc_len": 77,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/toolchain-03.mdx": {
       "title": "03 gcc 常用参数速查",
       "section": "software/c",
       "lines": 131,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 1,
-      "desc_len": 27,
-      "issues": [
-        "description 偏短（27 字）"
-      ],
+      "desc_len": 102,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c/toolchain.mdx": {
       "title": "从源码到可执行文件（分页版）",
@@ -7646,20 +7550,19 @@
       "title": "01 C 语言是什么",
       "section": "software/c-basics",
       "lines": 86,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 7,
-      "desc_len": 38,
-      "issues": [
-        "description 偏短（38 字）"
-      ],
+      "desc_len": 64,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c-basics/02-install.mdx": {
       "title": "02 安装编译器",
@@ -7676,8 +7579,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/c-basics/03-compile.mdx": {
       "title": "03 编译与运行：四个阶段",
@@ -7802,20 +7704,19 @@
       "title": "09 运算符与类型转换",
       "section": "software/c-basics",
       "lines": 309,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 1,
-      "desc_len": 39,
-      "issues": [
-        "description 偏短（39 字）"
-      ],
+      "desc_len": 61,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c-basics/10-if.mdx": {
       "title": "10 条件判断 if / switch",
@@ -7855,20 +7756,19 @@
       "title": "12 数组",
       "section": "software/c-basics",
       "lines": 285,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 2,
-      "desc_len": 34,
-      "issues": [
-        "description 偏短（34 字）"
-      ],
+      "desc_len": 60,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c-basics/13-string.mdx": {
       "title": "13 字符串",
@@ -7908,20 +7808,19 @@
       "title": "15 函数",
       "section": "software/c-basics",
       "lines": 294,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 39,
-      "issues": [
-        "description 偏短（39 字）"
-      ],
+      "desc_len": 67,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c-basics/16-scope.mdx": {
       "title": "16 作用域与存储期",
@@ -8029,20 +7928,19 @@
       "title": "22 结构体与指针",
       "section": "software/c-basics",
       "lines": 336,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 38,
-      "issues": [
-        "description 偏短（38 字）"
-      ],
+      "desc_len": 56,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c-basics/23-enum-union.mdx": {
       "title": "23 枚举、联合体、typedef",
@@ -8133,20 +8031,19 @@
       "title": "28 位运算",
       "section": "software/c-basics",
       "lines": 262,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 15,
-      "desc_len": 38,
-      "issues": [
-        "description 偏短（38 字）"
-      ],
+      "desc_len": 57,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c-basics/29-debug.mdx": {
       "title": "29 调试技巧与常见错误",
@@ -8186,20 +8083,19 @@
       "title": "31 下一步：走向嵌入式",
       "section": "software/c-basics",
       "lines": 175,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 4,
       "claim_score": 2,
-      "desc_len": 37,
-      "issues": [
-        "description 偏短（37 字）"
-      ],
+      "desc_len": 69,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-12",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/c-basics/index.mdx": {
       "title": "C 语言零基础完整教程",
@@ -9767,8 +9663,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/cpp-basics/index.mdx": {
       "title": "C++ 零基础完整教程",
@@ -9819,8 +9714,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
@@ -10118,23 +10012,39 @@
       "notes": "按 Python 官方文档、FAQ、PEP 703 与 CPython 源码核对 14 条断言，改正 6 处实质错误，新增切换间隔与 free-threading 两节。"
     },
     "docs/software/python/concurrency-03.mdx": {
-      "title": "03 asyncio：单线程并发",
+      "title": "asyncio",
       "section": "software/python",
-      "lines": 233,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 425,
+      "status": "verified",
+      "lane": "V",
+      "round": 4,
       "claim_score": 0,
-      "desc_len": 23,
-      "issues": [
-        "description 偏短（23 字）"
+      "desc_len": 96,
+      "issues": [],
+      "claims_checked": 12,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.python.org/3/library/asyncio-task.html",
+          "title": "asyncio tasks"
+        },
+        {
+          "url": "https://docs.python.org/3/library/asyncio-eventloop.html",
+          "title": "asyncio event loop"
+        },
+        {
+          "url": "https://docs.python.org/3/library/asyncio-runner.html",
+          "title": "asyncio runners"
+        },
+        {
+          "url": "https://docs.python.org/3/library/asyncio-exceptions.html",
+          "title": "asyncio exceptions"
+        }
       ],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "按 asyncio 官方文档核对 12 条，修正 to_thread 版本与阻塞 IO 表述，补 run 生命周期、取消超时与 TaskGroup 语义。",
+      "source_count": 4
     },
     "docs/software/python/concurrency-04.mdx": {
       "title": "04 验证：预测这些行为",
@@ -11293,8 +11203,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python-basics/17-scope.mdx": {
       "title": "17 作用域与全局变量",
@@ -11362,8 +11271,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "",
-      "source_count": 0
+      "notes": ""
     },
     "docs/software/python-basics/21-class.mdx": {
       "title": "21 面向对象：类与对象",
@@ -11625,9 +11533,9 @@
       "notes": "按 man-pages、内核文档与源码核对 16 条断言，修正 MAP_LOCKED、缺页代价、MPU 描述与 57 位地址细节。"
     },
     "docs/software/systems/03-file-io.mdx": {
-      "title": "文件 IO",
+      "title": "文件 IO：缓冲、fsync 与原子写",
       "section": "software/systems",
-      "lines": 472,
+      "lines": 367,
       "status": "verified",
       "lane": "V",
       "round": 3,
@@ -11656,8 +11564,7 @@
       ],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 man7 与内核文档核对 16 条，修正 fsync/O_DSYNC 语义与示例顺序，补短读短写、O_DIRECT、稀疏文件、io_uring 边界。",
-      "source_count": 4
+      "notes": "按 man7 与内核文档核对 16 条，修正 fsync/O_DSYNC 语义与示例顺序，补短读短写、O_DIRECT、稀疏文件、io_uring 边界。"
     },
     "docs/software/systems/04-socket-basics.mdx": {
       "title": "Socket 编程：从连接到关闭的完整生命周期",
@@ -11711,21 +11618,39 @@
       "notes": ""
     },
     "docs/software/systems/07-io-multiplexing.mdx": {
-      "title": "IO 多路复用：select、poll 与 epoll",
+      "title": "IO 多路复用",
       "section": "software/systems",
-      "lines": 314,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 4,
-      "desc_len": 143,
+      "lines": 430,
+      "status": "verified",
+      "lane": "V",
+      "round": 4,
+      "claim_score": 8,
+      "desc_len": 142,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "claims_checked": 18,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://man7.org/linux/man-pages/man7/epoll.7.html",
+          "title": "epoll(7)"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html",
+          "title": "epoll_ctl(2)"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man2/epoll_wait.2.html",
+          "title": "epoll_wait(2)"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man2/select.2.html",
+          "title": "select(2)"
+        }
+      ],
+      "last_verified": "2026-12-12",
+      "last_edited": "2026-12-12",
+      "notes": "按 epoll(7)/epoll_ctl(2)/select(2) 与内核源码核对 18 条，修正 EPOLLEXCLUSIVE/ONESHOT 语义，补返回值、饥饿与惊群边界。",
+      "source_count": 4
     },
     "docs/software/systems/08-timer-eventloop.mdx": {
       "title": "定时器与事件循环：把'到点做事'做准",
@@ -12280,7 +12205,7 @@
       "notes": "新建 142 行栏目首页：FOC 与 BLDC/PMSM 关系、两条实现路线、硬件清单、阅读顺序与高压安全边界。"
     },
     "docs/software/testing/01-unit-test.mdx": {
-      "title": "MCU 单元测试：在主机上测固件逻辑",
+      "title": "单元测试：用 Unity 与 CMock 把硬件摘出去",
       "section": "software/testing",
       "lines": 443,
       "status": "created",
@@ -12311,11 +12236,10 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 443 行：硬件依赖切缝、Unity/CMock、CMake 与 Ceedling、覆盖率口径、边界与故障注入。",
-      "source_count": 4
+      "notes": "新建 443 行：硬件依赖切缝、Unity/CMock、CMake 与 Ceedling、覆盖率口径、边界与故障注入。"
     },
     "docs/software/testing/02-hil-ci.mdx": {
-      "title": "硬件在环与 CI：让流水线跑在真板上",
+      "title": "HIL 硬件在环：让 CI 在真实板子上跑用例",
       "section": "software/testing",
       "lines": 333,
       "status": "created",
@@ -12346,13 +12270,12 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 333 行：HIL 台架、串口帧协议、pytest 用例、自托管 runner、烧录复位、日志产物与 flaky 处理。",
-      "source_count": 4
+      "notes": "新建 333 行：HIL 台架、串口帧协议、pytest 用例、自托管 runner、烧录复位、日志产物与 flaky 处理。"
     },
     "docs/software/testing/index.mdx": {
-      "title": "测试与 CI",
+      "title": "嵌入式测试",
       "section": "software/testing",
-      "lines": 134,
+      "lines": 95,
       "status": "created",
       "lane": "E2",
       "round": 3,
@@ -12381,21 +12304,115 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 134 行栏目首页：主机单元测试/目标板/HIL 三层对比、工具链、阅读顺序与学习路径。",
+      "notes": "新建 134 行栏目首页：主机单元测试/目标板/HIL 三层对比、工具链、阅读顺序与学习路径。"
+    },
+    "docs/hardware/storage/01-filesystems.mdx": {
+      "title": "文件系统：LittleFS、FAT 与 SPIFFS",
+      "section": "hardware/storage",
+      "lines": 319,
+      "status": "created",
+      "lane": "E2",
+      "round": 4,
+      "claim_score": 30,
+      "desc_len": 115,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md",
+          "title": "littlefs DESIGN"
+        },
+        {
+          "url": "https://github.com/littlefs-project/littlefs/blob/master/SPEC.md",
+          "title": "littlefs SPEC"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/fatfs.html",
+          "title": "ESP-IDF FatFs"
+        },
+        {
+          "url": "https://docs.zephyrproject.org/latest/services/storage/file_system/index.html",
+          "title": "Zephyr 文件系统"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 319 行：LittleFS 掉电安全机制、FAT/SPIFFS 结构差异、ESP-IDF/Zephyr 挂载、空间与写放大估算。",
+      "source_count": 4
+    },
+    "docs/hardware/storage/02-powerloss-wear.mdx": {
+      "title": "掉电一致性与磨损均衡：怎么测、怎么算",
+      "section": "hardware/storage",
+      "lines": 397,
+      "status": "created",
+      "lane": "E2",
+      "round": 4,
+      "claim_score": 30,
+      "desc_len": 82,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf",
+          "title": "W25Q128JV 数据手册"
+        },
+        {
+          "url": "https://man7.org/linux/man-pages/man2/fsync.2.html",
+          "title": "fsync(2)"
+        },
+        {
+          "url": "https://www.sqlite.org/atomiccommit.html",
+          "title": "SQLite 原子提交"
+        },
+        {
+          "url": "https://docs.kernel.org/admin-guide/device-mapper/dm-flakey.html",
+          "title": "dm-flakey"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 397 行：掉电窗口、原子替换、A/B 槽、磨损均衡、寿命估算、坏块降级与故障注入台架。",
+      "source_count": 4
+    },
+    "docs/hardware/storage/index.mdx": {
+      "title": "存储与文件系统",
+      "section": "hardware/storage",
+      "lines": 115,
+      "status": "created",
+      "lane": "E2",
+      "round": 4,
+      "claim_score": 8,
+      "desc_len": 107,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 4,
+      "sources": [
+        {
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/index.html",
+          "title": "ESP-IDF 存储 API"
+        },
+        {
+          "url": "https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md",
+          "title": "littlefs DESIGN"
+        },
+        {
+          "url": "https://elm-chan.org/fsw/ff/doc/sync.html",
+          "title": "FatFs f_sync"
+        },
+        {
+          "url": "https://www.sdcard.org/developers/sd-standard-overview/capacity-sd-sdhc-sdxc-sduc/",
+          "title": "SD 容量档位"
+        }
+      ],
+      "last_verified": null,
+      "last_edited": "2026-12-12",
+      "notes": "新建 115 行栏目首页：介质对比、文件系统选型、掉电与寿命两条主线、两页阅读顺序与站内分工。",
       "source_count": 4
     }
   },
   "backlog": [
-    {
-      "slug": "hardware/storage",
-      "title": "存储与文件系统（LittleFS / FAT / 磨损均衡）",
-      "priority": 4,
-      "why": "现有 storage 页偏概念，缺掉电一致性、磨损均衡、SPI Flash 实测方法。",
-      "sources": [
-        "https://github.com/littlefs-project/littlefs",
-        "https://elm-chan.org/fsw/ff/00index_e.html"
-      ]
-    },
     {
       "slug": "software/security",
       "title": "嵌入式安全（安全启动、Flash 加密、密钥）",
@@ -12518,7 +12535,15 @@
         "/docs/software/python-basics/16-functions-advanced",
         "/docs/software/python-basics/20-exceptions"
       ]
+    },
+    {
+      "round": 4,
+      "started_at": "2026-12-12T19:46:00+08:00",
+      "closed_at": null,
+      "tasks": 75,
+      "deployed": false,
+      "commit": null
     }
   ],
-  "updated_at": "2026-12-12T11:34:20.143Z"
+  "updated_at": "2026-12-12T12:02:37.735Z"
 }
