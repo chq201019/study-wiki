@@ -237,6 +237,7 @@ function analyze(file, opts = {}) {
   // 严格模式（新页/扩充页）
   if (strict) {
     const isNew = lane === 'E2';
+    if (isNew && !data.id) errors.push('新页 frontmatter 必须有显式 id（否则侧边栏可能解析不到）');
     const minLines = lane === 'E1' ? 200 : 250;
     if (lane === 'E1' || isNew) {
       if (stats.lines < minLines) errors.push(`篇幅不足：${stats.lines} 行（要求 ≥ ${minLines}）`);
