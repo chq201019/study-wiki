@@ -82,9 +82,9 @@ xTaskCreate(my_task, "t", 4096, NULL, 2, NULL);   /* 4096 字节 */
 
 | 任务内容 | 建议栈（字） | 约合字节 |
 | --- | --- | --- |
-| 只翻转 GPIO | 64 ~ 128 | 256 ~ 512 |
-| 一般逻辑 + 少量局部变量 | 128 ~ 256 | 512 ~ 1024 |
-| **用了 `printf` / `sprintf`** | **512 ~ 1024** | **2 ~ 4 KB** |
+| 只翻转 GPIO | 64 ～ 128 | 256 ～ 512 |
+| 一般逻辑 + 少量局部变量 | 128 ～ 256 | 512 ～ 1024 |
+| **用了 `printf` / `sprintf`** | **512 ～ 1024** | **2 ～ 4 KB** |
 | 有浮点运算 | 再加 256 | 加 1 KB |
 
 **`printf` 是栈杀手**（内部有较大的临时缓冲）。
@@ -120,7 +120,7 @@ void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)
 ## 五种内存方案
 
 :::info[FreeRTOS 的堆管理与标准 `malloc` 完全独立]
-它在 `heap_1.c` ~ `heap_5.c` 里各有一份实现，**编译时选一个**。
+它在 `heap_1.c` ～ `heap_5.c` 里各有一份实现，**编译时选一个**。
 :::
 
 | 方案 | 能否释放 | 碎片 | 适合 |
@@ -168,7 +168,7 @@ size_t min_ever = xPortGetMinimumEverFreeHeapSize();   /* 历史最低 */
 ③ 硬件自动保存/恢复 R0~R3、R12、LR、PC、xPSR
 ```
 
-**一次切换大约 100~200 个周期**（F103 @72MHz 约 **1.4~2.8 µs**）。
+**一次切换大约 100～200 个周期**（F103 @72MHz 约 **1.4～2.8 µs**）。
 :::
 
 :::danger[Tick 频率不能盲目调高]
@@ -178,7 +178,7 @@ size_t min_ever = xPortGetMinimumEverFreeHeapSize();   /* 历史最低 */
 
 **每秒 1000 次 SysTick 中断**，每次中断本身就有开销（即使不切换任务）。
 
-**调成 10000（100µs）时**：中断开销占 CPU 的比例上升，**可能吃掉 10~20% 的算力**。
+**调成 10000（100µs）时**：中断开销占 CPU 的比例上升，**可能吃掉 10～20% 的算力**。
 
 **除非需要 100µs 级的延时精度，否则 1000Hz 足够了。**
 :::
@@ -221,7 +221,7 @@ portYIELD_FROM_ISR(woken);        /* ← 不能漏 */
 #define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY   5
 ```
 
-**优先级比 5 更"高"（数字更小，即 0~4）的中断，不能调用任何 FreeRTOS API。**
+**优先级比 5 更"高"（数字更小，即 0～4）的中断，不能调用任何 FreeRTOS API。**
 
 **为什么**：这些中断不受内核临界区保护，调内核函数会破坏内部状态（表现是随机死机）。
 :::
@@ -260,13 +260,13 @@ void print_tasks(void)
 - [ ] **牢记任务优先级数字大 = 优先级高（与 NVIC 相反）**
 - [ ] **知道最高优先级任务不阻塞会让其他任务饿死**
 - [ ] **知道 `xTaskCreate` 栈单位是"字"（ESP-IDF 是字节）**
-- [ ] 知道 `printf` 要 512~1024 字的栈
+- [ ] 知道 `printf` 要 512～1024 字的栈
 - [ ] 会用 `uxTaskGetStackHighWaterMark` 查栈用量
 - [ ] **知道要开 `configCHECK_FOR_STACK_OVERFLOW`**
 - [ ] 能区分五种 heap 方案，知道 heap_4 最常用
 - [ ] **知道 `configTOTAL_HEAP_SIZE` 是静态数组占 RAM**
 - [ ] 知道用 `xPortGetMinimumEverFreeHeapSize` 监控余量
-- [ ] 知道一次上下文切换约 100~200 周期
+- [ ] 知道一次上下文切换约 100～200 周期
 - [ ] **知道 Tick 不是越高越好**
 - [ ] **知道中断里必须用 `FromISR` + `portYIELD_FROM_ISR`**
 - [ ] 知道优先级高于 `MAX_SYSCALL_INTERRUPT_PRIORITY` 的中断不能调 FreeRTOS API

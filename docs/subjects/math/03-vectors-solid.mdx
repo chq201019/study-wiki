@@ -1,0 +1,195 @@
+---
+id: 03-vectors-solid
+title: 向量与立体几何
+sidebar_position: 4
+description: 空间直角坐标系的建系规则、法向量求法、线面角与二面角的公式，以及"建系算不出来"的四个原因。
+---
+
+# 向量与立体几何
+
+立体几何第二问以前靠"看"，现在靠"算"。建系之后，几何题变成解方程——**只要坐标写对、法向量求对，答案就一定能算出来**，这是它比纯几何证明更值得练的原因。
+
+## 1. 考点地图
+
+| 题型 | 常见问法 | 得分关键 |
+| --- | --- | --- |
+| 证明平行 / 垂直 | 证线面平行、面面垂直 | 用向量共线或点积为零 |
+| 线面角 | 求直线与平面所成角 | $\sin\theta$ 用方向向量与法向量 |
+| 二面角 | 求两个半平面的夹角 | 两个法向量的夹角，注意锐钝 |
+| 距离 | 点到平面、异面直线距离 | 投影长度 |
+| 存在性 | 是否存在点满足条件 | 设参数 $\lambda$ 解方程 |
+
+## 2. 公式清单
+
+### 2.1 坐标运算
+
+设 $\vec a=(x_1,y_1,z_1)$，$\vec b=(x_2,y_2,z_2)$。
+
+| 运算 | 公式 |
+| --- | --- |
+| 向量 | $\overrightarrow{AB}=(x_2-x_1,\ y_2-y_1,\ z_2-z_1)$ |
+| 模 | $\lvert\vec a\rvert=\sqrt{x^{2}+y^{2}+z^{2}}$ |
+| 数量积 | $\vec a\cdot\vec b=x_1x_2+y_1y_2+z_1z_2$ |
+| 夹角余弦 | $\cos\langle\vec a,\vec b\rangle=\dfrac{\vec a\cdot\vec b}{\lvert\vec a\rvert\,\lvert\vec b\rvert}$ |
+| 垂直 | $\vec a\cdot\vec b=0$ |
+| 平行 | $\vec a=\lambda\vec b$（三个分量成比例） |
+
+### 2.2 法向量的求法
+
+设平面内两个不共线向量 $\vec u$、$\vec v$，法向量 $\vec n$ 满足
+
+$$
+\begin{cases}
+\vec n\cdot\vec u=0\\
+\vec n\cdot\vec v=0
+\end{cases}
+$$
+
+**操作步骤**：设 $\vec n=(x,y,z)$，把两个方程写出来，令其中一个未知数为 $1$（或任意非零数），解出另外两个。**法向量不唯一**，取任意一组都行，所以可以随便赋一个方便的值。
+
+### 2.3 三种角的公式
+
+| 角 | 公式 | 范围 |
+| --- | --- | --- |
+| 异面直线所成角 | $\cos\theta=\dfrac{\lvert\vec a\cdot\vec b\rvert}{\lvert\vec a\rvert\lvert\vec b\rvert}$ | $0^\circ\sim 90^\circ$ |
+| 线面角 | $\sin\theta=\dfrac{\lvert\vec a\cdot\vec n\rvert}{\lvert\vec a\rvert\lvert\vec n\rvert}$ | $0^\circ\sim 90^\circ$ |
+| 二面角 | $\cos\theta=\dfrac{\vec n_1\cdot\vec n_2}{\lvert\vec n_1\rvert\lvert\vec n_2\rvert}$ | $0^\circ\sim 180^\circ$，按图判锐钝 |
+
+**线面角用 $\sin$，不是 $\cos$**——这是最高频的错误。直线方向向量与法向量的夹角是 $90^\circ$ 减去线面角，所以余弦变成了正弦。
+
+### 2.4 距离
+
+点 $P$ 到平面（法向量 $\vec n$，面上一点 $A$）：
+
+$$
+d=\frac{\lvert\overrightarrow{AP}\cdot\vec n\rvert}{\lvert\vec n\rvert}
+$$
+
+点到直线（方向向量 $\vec a$）：$d=\dfrac{\lvert\overrightarrow{AP}\times\vec a\rvert}{\lvert\vec a\rvert}$（面积法）。
+
+## 3. 建系四步
+
+| 步骤 | 做什么 | 常见失误 |
+| --- | --- | --- |
+| 1 | 找三条两两垂直的线作为 $x/y/z$ 轴 | 随手定轴，导致坐标全是分数 |
+| 2 | 以交点为原点 | 原点偏移忘了同步改所有坐标 |
+| 3 | 写出所有关键点坐标 | 漏掉某个中点、三等分点 |
+| 4 | 求方向向量与法向量 | 法向量解错 |
+
+**选轴口诀**：正方体、长方体用顶点；底面是正多边形时用底面中心；有直棱柱时用侧棱方向做 $z$ 轴。
+
+## 4. 典型例题
+
+### 例 1（二面角）
+
+正方体 $ABCD\text{-}A_1B_1C_1D_1$ 棱长为 $2$，求平面 $A_1BD$ 与底面 $ABCD$ 所成二面角的余弦值。
+
+**解**：以 $D$ 为原点，$DA$ 为 $x$ 轴，$DC$ 为 $y$ 轴，$DD_1$ 为 $z$ 轴建系。
+
+| 点 | 坐标 |
+| --- | --- |
+| $D$ | $(0,0,0)$ |
+| $A$ | $(2,0,0)$ |
+| $B$ | $(2,2,0)$ |
+| $A_1$ | $(2,0,2)$ |
+
+底面法向量取 $\vec n_1=(0,0,1)$。求平面 $A_1BD$ 的法向量 $\vec n_2=(x,y,z)$：
+
+$$
+\overrightarrow{BD}=(-2,-2,0),\qquad \overrightarrow{BA_1}=(0,-2,2)
+$$
+
+列方程
+
+$$
+\begin{cases}
+-2x-2y=0&\Rightarrow x=-y\\
+-2y+2z=0&\Rightarrow z=y
+\end{cases}
+$$
+
+取 $y=1$，得 $\vec n_2=(-1,1,1)$。于是
+
+$$
+\cos\langle\vec n_1,\vec n_2\rangle
+=\frac{0\cdot(-1)+0\cdot 1+1\cdot 1}{1\times\sqrt{3}}
+=\frac{1}{\sqrt{3}}=\frac{\sqrt{3}}{3}
+$$
+
+由图知二面角为锐角，故余弦值为
+
+$$
+\boxed{\frac{\sqrt{3}}{3}}
+$$
+
+**检验**：正方体里这个角约 $54.7^\circ$，$\cos 54.7^\circ\approx 0.577$，与 $\frac{\sqrt{3}}{3}\approx 0.577$ 一致。
+
+### 例 2（线面角）
+
+上题条件下，求直线 $A_1C$ 与平面 $A_1BD$ 所成角的正弦值。
+
+**解**：
+
+$$
+\overrightarrow{A_1C}=(-2,2,-2),\qquad \lvert\overrightarrow{A_1C}\rvert=2\sqrt{3}
+$$
+
+$\vec n_2=(-1,1,1)$，$\lvert\vec n_2\rvert=\sqrt{3}$。
+
+$$
+\sin\theta=\frac{\lvert(-2)(-1)+2\cdot 1+(-2)\cdot 1\rvert}{2\sqrt{3}\times\sqrt{3}}
+=\frac{\lvert 2+2-2\rvert}{6}=\frac{1}{3}
+$$
+
+$$
+\boxed{\sin\theta=\frac{1}{3}}
+$$
+
+**附带检查**：若把直线换成 $A_1B$，$\overrightarrow{A_1B}=(0,2,-2)$，点积为 $0$，说明 $A_1B$ 就在该平面内——算出来是 0 时先看几何上是不是本来就成立。
+
+### 例 3（存在性）
+
+正方体棱长 $2$，问在棱 $BB_1$ 上是否存在点 $P$，使 $A_1P$ 垂直于平面 $ACD_1$？
+
+**思路**：设 $P=B+t\overrightarrow{BB_1}=(2,2,2t)$，$0\le t\le 1$。求平面 $ACD_1$ 的法向量，看 $\overrightarrow{A_1P}$ 是否与它共线。
+
+**解**：$A(2,0,0)$、$C(0,2,0)$、$D_1(0,0,2)$。
+
+$$
+\overrightarrow{AC}=(-2,2,0),\qquad \overrightarrow{AD_1}=(-2,0,2)
+$$
+
+由 $\vec n\cdot\overrightarrow{AC}=0$ 与 $\vec n\cdot\overrightarrow{AD_1}=0$ 得 $y=x$、$z=x$，取 $\vec n=(1,1,1)$。
+
+$$
+\overrightarrow{A_1P}=(0,\ 2,\ 2t-2)
+$$
+
+要与 $\vec n$ 共线必须有 $\dfrac{0}{1}=\dfrac{2}{1}$，不可能。
+
+**结论：不存在这样的点。**（$A_1P$ 在 $x$ 方向没有分量，而法向量有，二者永远不可能共线。）
+
+## 5. 易错点
+
+| 错误 | 后果 | 正确做法 |
+| --- | --- | --- |
+| 线面角用 $\cos$ | 答案必错 | 线面角一律用 $\sin$ |
+| 二面角不判断锐钝就取正值 | 余弦符号错 | 看图上开口方向，必要时取负 |
+| 法向量解出 $(0,0,0)$ | 后续全错 | 赋值时避开让所有分量同时为零的取法 |
+| 坐标漏负号 | 结果离谱 | 建系后画一张带坐标的草图核对 |
+| 取"平面内两向量"取到了平行向量 | 法向量解不出 | 必须取不共线的两条 |
+| 存在性问题不写参数范围 | 多出不合理的解 | 显式写 $0\le t\le 1$ |
+
+## 6. 自测清单
+
+- [ ] 能在 1 分钟内给正方体、正三棱柱、正四棱锥建好系
+- [ ] 能熟练求出任意三点确定平面的法向量
+- [ ] 记牢三种角分别用 $\sin$ 还是 $\cos$
+- [ ] 会算点到平面的距离 $d=\dfrac{\lvert\overrightarrow{AP}\cdot\vec n\rvert}{\lvert\vec n\rvert}$
+- [ ] 存在性问题会设参数并写范围
+
+## 下一步
+
+- [概率与统计](./04-probability)
+- [函数与导数](./01-functions)
+- 回[数学专区](./)

@@ -132,7 +132,7 @@ xtensa-esp32s3-elf-addr2line -pfiaC -e build/myapp.elf 0x4200a1b2
 | --- | --- | --- |
 | `malloc failed` / `no mem` | 堆耗尽 | 查泄漏、减小缓冲 |
 | 跑几小时后崩 | **内存泄漏** | 查漏掉的 `free`/`cJSON_Delete` |
-| HTTPS 请求失败 | 单个请求吃 40~60KB | 串行发、减少并发 |
+| HTTPS 请求失败 | 单个请求吃 40～60KB | 串行发、减少并发 |
 | `esp_wifi_init` 失败 | 内存不够 | 减少任务数/栈 |
 | 创建任务失败 | 堆或栈不够 | 减小栈、删无用任务 |
 

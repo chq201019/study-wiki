@@ -1,0 +1,392 @@
+---
+id: 08-timer-eventloop
+title: "定时器与事件循环：把'到点做事'做准"
+sidebar_position: 8
+description: "时间源该选 CLOCK_MONOTONIC 还是 REALTIME、最小堆与时间轮怎么管大量定时器、周期定时器为什么必然漂移、回调里阻塞一下会晚多少、signalfd 与 self-pipe 怎么把信号接进事件循环，附 C 最小堆实现与 asyncio 对照。"
+---
+
+# 定时器与事件循环：把'到点做事'做准
+
+**这页解决什么问题**：你写了个采样任务，`while (1) { sample(); sleep(0.01); }`，跑一小时发现时间戳整体往后挪了几百毫秒；或者你在事件循环里注册了 20 个定时器，其中某个回调里做了一次 200 ms 的数据库查询，结果所有定时器一起晚到，连 `epoll_wait` 收数据都变慢。这两件事一个属于**时间源与调度算法**，一个属于**事件循环的执行模型**。
+
+这页和 [IO 多路复用：select、poll 与 epoll](./07-io-multiplexing) 的分工：那一页讲"怎么等 IO"，这页讲"怎么等时间"——两者最后会合到同一个 `epoll_wait` 的 timeout 参数上。ESP32 侧的硬件定时器（`esp_timer`、硬件 timer group）在 [定时器与 PWM](../../hardware/esp-basics/11-timer) 里，这里是操作系统层面的软件定时器。
+
+## 原理
+
+### 先选对时间源
+
+Linux 上取时间用 `clock_gettime()`，第一个参数选哪个时钟，决定了你的定时器会不会被"改系统时间"影响：
+
+| 时钟 | 起点 | 会被改系统时间影响吗 | 用途 |
+| --- | --- | --- | --- |
+| `CLOCK_REALTIME` | 1970-01-01 | 会，NTP 可能跳变或缓慢调整 | 只用来生成给人看的时间戳 |
+| `CLOCK_MONOTONIC` | 开机 | 不会 | **测间隔、算超时、事件循环** |
+| `CLOCK_BOOTTIME` | 开机 | 不会，且包含 suspend 时间 | 需要跨休眠计时的场景 |
+| `CLOCK_MONOTONIC_RAW` | 开机 | 不会，也不受 NTP 频率校正 | 需要原始硬件计数的测量 |
+
+`clock_getres()` 返回的是**名义分辨率**（纳秒级），不等于实际精度——实际精度受调度延迟、timer slack 和事件循环阻塞影响，差好几个数量级是常态。
+
+:::danger[用 REALTIME 做超时，NTP 一跳就全乱]
+```c
+clock_gettime(CLOCK_REALTIME, &start);
+deadline = start + 100ms;
+/* 期间 NTP 把系统时间往前调了 2 秒 */
+clock_gettime(CLOCK_REALTIME, &now);   /* now 已经越过 deadline 20 次 */
+```
+表现是"定时器突然集体触发"或"该触发的永远不触发"。**测量间隔和判断超时一律用 `CLOCK_MONOTONIC`**；只有需要落盘、展示的时间戳才用 `CLOCK_REALTIME`，并且两者分开存。
+:::
+
+### 定时器怎么排队：最小堆与时间轮
+
+事件循环每轮都要回答一个问题："下一个到期的是谁，还有多久？"这决定了定时器的数据结构。
+
+| 结构 | 插入 | 取最近到期 | 删除任意一个 | 适合 |
+| --- | --- | --- | --- | --- |
+| 有序链表 | O(n) | O(1) | O(1)（已有指针） | 定时器很少、几乎不删 |
+| 最小堆 | O(log n) | O(1) | O(log n)，或懒删除 O(1) | 通用，asyncio/libuv 都用 |
+| 时间轮 | O(1) | O(1) 摊还 | O(1) | 数量极大、超时范围集中 |
+
+最小堆的取舍很清楚：**取堆顶是 O(1)**，而事件循环每轮只需要看堆顶，所以这个性质最值钱。取消定时器是弱项——如果结构体里存了堆内下标，删除是 O(log n)；如果不存，就用**懒删除**：只标记 `cancelled`，到期弹出时跳过。懒删除让取消变成 O(1)，代价是堆里会堆一些垃圾。
+
+时间轮把时间切成固定宽度的槽，定时器按到期时间挂到槽上，指针每 tick 走一格。插入删除都是 O(1)，但精度被槽宽锁死；超时范围跨度很大时要多级轮（Linux 内核的 timer wheel 就是这么做的）。用户态的 asyncio、libuv、Go runtime 都选了最小堆，因为定时器数量通常到不了需要时间轮的量级。
+
+### 事件循环怎么等
+
+```mermaid
+sequenceDiagram
+    participant APP as "事件循环"
+    participant HEAP as "定时器最小堆"
+    participant KERN as "epoll_wait"
+    APP->>HEAP: "看堆顶到期时刻"
+    APP->>KERN: "timeout 等于堆顶减现在"
+    KERN-->>APP: "就绪 fd 或超时返回"
+    APP->>APP: "处理 IO 回调"
+    APP->>HEAP: "弹出所有已到期的定时器"
+    APP->>APP: "执行回调并按 period 重排"
+```
+
+三个细节决定准不准：
+
+1. **timeout 必须向上取整**。`epoll_wait` 的超时单位是毫秒，且内核会把它向上取整到时钟粒度。`(delta + 999999) / 1000000` 这种写法保证只会早醒，不会晚睡；早醒了就再算一次，`epoll_wait` 返回 0 是无害的。
+2. **没有定时器时 timeout 传 -1**，不要传一个"随便的大数"，否则空转。
+3. **超时要封顶**。传入几小时的毫秒数既容易溢出，也会让"运行中新增了更早的定时器"这类情况无法及时生效。封顶到几十秒、醒来重新计算，是最省心的做法。
+
+### 单次与周期：漂移从哪来
+
+周期定时器有两种语义，实现时必须显式选一个：
+
+- **固定延迟（fixed-delay）**：下一次 = 本次回调**执行完**的时刻 + period。实现最简单（`sleep(period)` 循环），但第 k 次的实际时刻约等于 `t0 + k * period + 前面所有回调耗时之和`，**误差只增不减**。
+- **固定速率（fixed-rate）**：下一次 = 上一次的**计划时刻** + period。计划时刻是独立累加的，回调慢只会让这一次晚，不会把后面的都推后。
+
+```c
+/* 固定速率：计划时刻独立推进 */
+t->expire += t->period;          /* 不是 t->expire = now_ns() + t->period */
+
+/* 落后太多时的两种策略 */
+/* A. 跳过：保证频率，丢掉落后的拍 */
+do { t->expire += t->period; } while (t->expire <= now);
+/* B. 补跑：保证次数，但可能连续触发形成风暴 */
+```
+
+选哪种取决于业务：**采样要 A**（补跑没有意义，数据已经错过），**计数型任务要 B**（每次都必须执行）。混着写就会出现"设备休眠醒来后瞬间发 500 条上报"这类事故。
+
+### 回调里做阻塞操作
+
+事件循环是单线程的：一个回调占着 CPU，其他所有定时器、所有 IO 事件都只能等。量级关系很直接——**回调阻塞 T 毫秒，这一轮所有定时器的抖动下限就是 T 毫秒**，跟定时器本身的精度无关。
+
+常见的隐形阻塞：`printf` 到慢终端、同步写日志文件（fsync）、DNS 解析、`malloc` 撞上锁、读一个 NFS 上的配置文件。这些在开发机上都是微秒级，到了产线可能就是几十毫秒。
+
+处理原则只有一条：**回调里只做内存操作和状态推进，耗时的活丢给线程池或拆成多个小步骤**。asyncio 的 `to_thread`、libuv 的线程池都是干这个的。
+
+### 信号怎么进事件循环
+
+信号处理函数运行在**任意时刻**、可能打断主流程，能安全调用的函数只有一小撮（`write`、`_exit` 等，见 `signal-safety(7)`）。在 handler 里 `printf` 或 `malloc` 是经典死锁源：主流程正在 `malloc` 里持锁，信号打断后 handler 又调 `malloc`。
+
+| 方案 | 做法 | 优点 | 缺点 |
+| --- | --- | --- | --- |
+| 标志位 + 轮询 | handler 里只置 `volatile sig_atomic_t` | 最简单 | 事件循环阻塞在 `epoll_wait` 时收不到 |
+| self-pipe | handler 里 `write` 一个字节到 pipe，epoll 监听读端 | 可移植，POSIX 通用 | 多两个 fd，要处理管道满 |
+| `signalfd` | 先 `sigprocmask` 屏蔽，再 `signalfd` 取 fd 加进 epoll | 不用 handler，信号变成普通 fd | Linux 专有 |
+
+`self-pipe` 和 `signalfd` 的共同点是：**把异步的信号变成 fd 上的可读事件**，事件循环的处理方式和普通 IO 完全一致。这里有个顺序陷阱——用 `signalfd` 之前必须先把信号屏蔽掉，否则默认动作（比如 `SIGTERM` 直接退出）照样生效。
+
+## 怎么做
+
+1. **所有时间统一成 `uint64_t` 纳秒**，存**绝对时刻**而不是"还剩多久"。相对时间在传递过程中会被反复加减，误差越滚越大。
+2. **时钟选 `CLOCK_MONOTONIC`**，只在需要展示时另取 `CLOCK_REALTIME`。
+3. **定时器结构体里存堆内下标**，取消时能 O(log n) 精确删除；不想维护下标就用懒删除。
+4. **`timeout` 向上取整并封顶**，`epoll_wait` 返回 0 不算错误。
+5. **周期定时器在调用回调之前就重排**，避免回调里抛错或长阻塞导致这一拍彻底丢失。
+6. **回调里禁止阻塞**：日志用异步队列，文件 IO 和 DNS 走线程池。
+7. **信号统一走 `signalfd` 或 self-pipe**，handler 里只做 `write`。
+8. **记录每次的 late 值**（实际触发时刻减计划时刻），它是判断"定时器准不准"的唯一硬指标。
+
+## 代码
+
+### C：基于最小堆的定时器
+
+完整可编译，用 `clock_nanosleep` 驱动，直接能看到每次的 late 值。把它接进 epoll 只需要换掉主循环，函数都能复用。
+
+```c
+/* timer_heap.c —— 最小堆定时器 + 绝对时刻重排
+ * gcc -std=c11 -Wall -Wextra -O2 timer_heap.c -o timer_heap
+ */
+#define _POSIX_C_SOURCE 200809L
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+
+#define MAX_TIMERS 1024
+#define MS 1000000ull
+
+typedef void (*timer_cb)(void *arg);
+
+struct timer {
+    uint64_t expire;      /* 绝对到期时刻，单位 ns（CLOCK_MONOTONIC） */
+    uint64_t period;      /* 0 表示单次 */
+    timer_cb cb;
+    void    *arg;
+    int      heap_idx;    /* 堆内下标，-1 表示不在堆里 */
+};
+
+static struct timer *heap[MAX_TIMERS];
+static int heap_len;
+static int g_ticks;
+
+static uint64_t now_ns(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
+}
+
+static void swap(int i, int j)
+{
+    struct timer *t = heap[i];
+    heap[i] = heap[j];
+    heap[j] = t;
+    heap[i]->heap_idx = i;
+    heap[j]->heap_idx = j;
+}
+
+static void sift_up(int i)
+{
+    while (i > 0) {
+        int p = (i - 1) / 2;
+        if (heap[p]->expire <= heap[i]->expire) break;
+        swap(p, i);
+        i = p;
+    }
+}
+
+static void sift_down(int i)
+{
+    for (;;) {
+        int l = 2 * i + 1, r = l + 1, m = i;
+        if (l < heap_len && heap[l]->expire < heap[m]->expire) m = l;
+        if (r < heap_len && heap[r]->expire < heap[m]->expire) m = r;
+        if (m == i) return;
+        swap(i, m);
+        i = m;
+    }
+}
+
+static int heap_push(struct timer *t)
+{
+    if (heap_len >= MAX_TIMERS) return -1;
+    heap[heap_len] = t;
+    t->heap_idx = heap_len;
+    heap_len++;
+    sift_up(t->heap_idx);
+    return 0;
+}
+
+static struct timer *heap_pop(void)
+{
+    if (heap_len == 0) return NULL;
+    struct timer *top = heap[0];
+    heap_len--;
+    if (heap_len > 0) {
+        heap[0] = heap[heap_len];
+        heap[0]->heap_idx = 0;
+        sift_down(0);
+    }
+    top->heap_idx = -1;
+    return top;
+}
+
+/* 事件循环每轮调用：把到期的全跑掉，周期定时器按计划时刻重排 */
+static void run_expired(uint64_t now)
+{
+    while (heap_len > 0 && heap[0]->expire <= now) {
+        struct timer *t = heap_pop();
+        t->cb(t);
+        if (t->period > 0) {
+            do { t->expire += t->period; } while (t->expire <= now);  /* 落后就跳过 */
+            heap_push(t);
+        }
+    }
+}
+
+static void on_tick(void *arg)
+{
+    struct timer *t = arg;
+    g_ticks++;
+    printf("tick %2d  late %7.3f ms\n", g_ticks,
+           (double)(now_ns() - t->expire) / (double)MS);
+}
+
+int main(void)
+{
+    struct timer t = { .period = 100 * MS, .cb = on_tick, .heap_idx = -1 };
+    t.expire = now_ns() + t.period;
+    heap_push(&t);
+
+    while (g_ticks < 20) {
+        uint64_t now = now_ns();
+        if (heap_len > 0 && heap[0]->expire > now) {
+            uint64_t d = heap[0]->expire - now;
+            struct timespec ts = { (time_t)(d / 1000000000ull),
+                                   (long)(d % 1000000000ull) };
+            clock_nanosleep(CLOCK_MONOTONIC, 0, &ts, NULL);   /* 每轮重算 delta */
+            continue;
+        }
+        run_expired(now);
+    }
+    return 0;
+}
+```
+
+两个关键点在注释里：`run_expired` 用的是 `t->expire += t->period`（计划时刻独立累加，所以不会漂），而主循环每轮重新用 `now_ns()` 算 `delta`（所以不会因为上一轮睡过头而累积）。
+
+### C：接进 epoll 的主循环
+
+```c
+/* epoll_wait 的超时单位是毫秒，必须向上取整：宁可早醒，不能晚睡 */
+static int timeout_ms(void)
+{
+    if (heap_len == 0) return -1;                 /* 没有定时器就永久等 */
+    uint64_t now = now_ns(), top = heap[0]->expire;
+    if (top <= now) return 0;
+    uint64_t ms = (top - now + 999999ull) / 1000000ull;
+    return ms > 60000 ? 60000 : (int)ms;          /* 封顶，醒来再重算 */
+}
+
+for (;;) {
+    int n = epoll_wait(epfd, evs, MAX_EVENTS, timeout_ms());
+    if (n < 0) { if (errno == EINTR) continue; break; }
+    for (int i = 0; i < n; i++) handle_event(&evs[i]);   /* 读、写、accept */
+    run_expired(now_ns());                               /* 一次可能跑好几个 */
+}
+```
+
+### C：timerfd，把"到点"变成可读事件
+
+如果定时器只有一个固定周期，不必自己维护堆——`timerfd` 让内核帮你计时，到期就是 fd 可读，和 socket 一起进 epoll：
+
+```c
+int tfd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);
+struct itimerspec its;
+memset(&its, 0, sizeof its);
+its.it_interval.tv_nsec = 10 * 1000 * 1000;    /* 周期 10 ms（示例值） */
+its.it_value.tv_nsec    = 1;                   /* 立刻开始 */
+timerfd_settime(tfd, 0, &its, NULL);
+
+/* 加进 epoll 之后：可读表示"至少到期一次"，必须把计数器读掉。
+ * 这是水平触发，不读就会一直报，表现为 CPU 100%。 */
+uint64_t expirations;
+read(tfd, &expirations, sizeof expirations);
+```
+
+`TFD_TIMER_ABSTIME` 可以让 `it_value` 表示绝对时刻，配合 `CLOCK_REALTIME` 和 `TFD_TIMER_CANCEL_ON_SET` 还能在系统时间被跳变时收到通知。
+
+### Python：asyncio 的漂移对照
+
+`asyncio` 的 `loop.time()` 就是 `time.monotonic()`，`call_later(d, cb)` 等价于 `call_at(loop.time() + d, cb)`，内部同样是最小堆。所以"相对 sleep"和"绝对时刻"的差别在 Python 里一模一样：
+
+```python
+# drift.py —— 跑同样的次数，比较两种写法的累积偏差
+import asyncio
+import time
+
+PERIOD, N = 0.01, 500
+
+
+async def relative():
+    t0 = time.monotonic()
+    for _ in range(N):
+        await asyncio.sleep(PERIOD)          # 每次从"醒来之后"重新计时
+    return time.monotonic() - t0 - PERIOD * N
+
+
+async def absolute():
+    loop = asyncio.get_running_loop()
+    start = loop.time()
+    for k in range(1, N + 1):
+        delay = start + k * PERIOD - loop.time()   # 盯着截止时刻，不盯间隔
+        await asyncio.sleep(max(0.0, delay))
+    return loop.time() - start - PERIOD * N
+
+
+async def main():
+    for name, fn in (("relative", relative), ("absolute", absolute)):
+        drift = await fn()
+        print(f"{name:9s} drift = {drift * 1000:8.3f} ms")
+
+
+asyncio.run(main())
+```
+
+`relative()` 的漂移等于 500 次回调开销的总和，`absolute()` 的漂移只取决于最后一次的超调，不会随次数增长。`asyncio.sleep(0)` 只是让出一次控制权，不要拿它当"等一会儿"。
+
+## 验证
+
+```bash
+gcc -std=c11 -Wall -Wextra -O2 timer_heap.c -o timer_heap
+./timer_heap
+```
+
+预期现象：
+
+1. **每 100 ms 打印一行，共 20 行**，总耗时约 2 秒。
+2. **`late` 值全部为正**——只会晚、不会早，因为内核不能提前触发。
+3. **`late` 不会逐行变大**。如果第 10 行是 8 ms、第 20 行变成 15 ms，说明哪里还在用相对时间累加。
+4. 机器空闲时 `late` 通常在毫秒以下；跑一个 `yes` 之类的满载进程再试，`late` 会长出几十毫秒的长尾——**这就是调度延迟，不是定时器的 bug**。
+
+```bash
+python3 drift.py
+```
+
+预期现象：`relative` 的漂移为正，且随 `N` 增大而增大；`absolute` 的漂移在 0 附近抖动，量级不超过一次循环体的执行时间。
+
+:::tip[怎么量定时器抖动]
+收集每次的 `late`，看**分位数**（p50 / p99 / max）而不是平均值。平均值会把"99% 都很快、偶尔卡 50 ms"这种最要命的情况抹平。测量时固定 CPU 频率、绑核（`taskset -c 2`）、关掉后台负载，否则量到的是系统噪声。
+:::
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 周期任务越跑越偏 | 用相对 `sleep`，回调耗时被累加 | 改为绝对时刻 + `period` 推进 |
+| 改了系统时间后定时器乱套 | 用了 `CLOCK_REALTIME` | 超时判断统一换 `CLOCK_MONOTONIC` |
+| 定时器偶尔提前醒来 | `clock_nanosleep` 被信号打断（`EINTR`） | 循环重试，或用 `TIMER_ABSTIME` 再睡剩余时间 |
+| 事件循环空闲时 CPU 100% | `timeout` 被算成 0，或 timerfd 没读计数器 | 检查 `top <= now` 分支，读掉 timerfd 的 8 字节 |
+| 一个回调卡住所有定时器 | 回调里做同步 IO、DNS、`fsync` | 只做状态推进，耗时活丢线程池 |
+| 信号处理函数里死锁 | handler 调了 `printf`/`malloc` | 只调 `write`，走 self-pipe 或 `signalfd` |
+| 定时器删除后仍被回调 | 悬垂指针，或懒删除没判 `cancelled` | 引用计数，或弹出时检查标记 |
+| 休眠唤醒后瞬间爆发一批任务 | 周期定时器用了补跑策略 | 采样类任务用跳过，并显式记录丢了几拍 |
+
+## 下一步
+
+- [IO 多路复用：select、poll 与 epoll](./07-io-multiplexing)：`epoll_wait` 的超时参数就是这两页的交汇点。
+- [异步编程（asyncio）](../python/asyncio)：`await` 之下的定时器与事件循环，以及为什么阻塞调用会毁掉全部并发。
+- [定时器与 PWM](../../hardware/esp-basics/11-timer)：MCU 上的硬件定时器与这里讲的软件定时器不是一回事。
+- [序列化选型：JSON、CBOR 与 Protobuf](./09-serialization)：定时采样之后，数据总得编码发出去。
+
+## 参考资料
+
+1. `clock_gettime(2)` 手册（各时钟的语义、NTP 与 suspend 的影响）：https://man7.org/linux/man-pages/man2/clock_gettime.2.html
+2. `timerfd_create(2)` 手册（`TFD_TIMER_ABSTIME`、`TFD_TIMER_CANCEL_ON_SET` 与读取计数器）：https://man7.org/linux/man-pages/man2/timerfd_create.2.html
+3. `signalfd(2)` 手册（必须先屏蔽信号、与 epoll 配合的用法）：https://man7.org/linux/man-pages/man2/signalfd.2.html
+4. Python 官方文档 `asyncio` 事件循环（`loop.time`、`call_at`、`call_later` 的语义）：https://docs.python.org/3/library/asyncio-eventloop.html

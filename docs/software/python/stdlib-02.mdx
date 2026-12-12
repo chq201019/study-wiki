@@ -20,7 +20,7 @@ partial: 5
 
 `partial` 冻结部分参数，常用于回调和 `sorted(key=...)`。
 
-### `cached_property`：只算一次的属性
+## `cached_property`：只算一次的属性
 
 ```python
 class Data:
@@ -45,7 +45,7 @@ print("第二次:", d.parsed)      # 不再打印，直接返回缓存
 
 它把结果存进**实例 `__dict__`**，所以后续访问走普通属性查找，比 `property` 快。注意它要求类**有** `__dict__`（和 `__slots__` 冲突）。
 
-### `total_ordering`：只写两个比较方法
+## `total_ordering`：只写两个比较方法
 
 ```python
 @functools.total_ordering
@@ -66,7 +66,7 @@ True True
 
 只写了 `__eq__` 和 `__lt__`，`<=`、`>`、`>=` 自动补上。
 
-### `singledispatch`：按类型分派
+## `singledispatch`：按类型分派
 
 ```python
 @functools.singledispatch

@@ -1,0 +1,245 @@
+---
+id: 02-library
+title: Arduino 库是怎么工作的
+sidebar_position: 3
+description: 从目录结构、library.properties 到编译时的源码展开：搞懂 include 到底找到哪个文件、库冲突怎么排、为什么要改库和怎么改才不丢。
+---
+
+# Arduino 库是怎么工作的
+
+`.h` 找不到、库版本冲突、改了库换台电脑就没了——这些问题的根因都是不清楚"库"在 Arduino 里到底是什么。搞明白一次，以后就不用再猜。
+
+## 1. 一个库的最小结构
+
+```
+MySensor/
+├── library.properties      # 元信息，Arduino IDE 靠它识别
+├── src/
+│   ├── MySensor.h          # 对外接口
+│   └── MySensor.cpp        # 实现
+├── examples/
+│   └── ReadTemp/
+│       └── ReadTemp.ino    # 例程
+├── keywords.txt            # 语法高亮（可省）
+└── README.md
+```
+
+`library.properties` 关键字段：
+
+```ini
+name=MySensor
+version=1.2.0
+author=chennet
+architectures=esp32
+depends=Wire
+includes=MySensor.h
+```
+
+| 字段 | 作用 | 写错的后果 |
+| --- | --- | --- |
+| `name` | 库名 | 与目录名不一致时 IDE 可能识别失败 |
+| `architectures` | 支持的平台 | 写 `*` 全平台，写 `esp32` 则只在 ESP32 板出现 |
+| `depends` | 依赖库 | 漏写不会自动装依赖，编译报找不到头文件 |
+| `includes` | 主头文件 | 影响 IDE 的自动 `#include` |
+
+**注意**：`src/` 是"1.5 版库格式"的要求。老库把 `.h/.cpp` 直接放根目录也能用，但那时只支持一层，不能有子目录。
+
+## 2. `#include` 到底找到哪个文件
+
+编译时按这个顺序搜索：
+
+| 顺序 | 位置 | 说明 |
+| --- | --- | --- |
+| 1 | 当前 sketch 目录 | 自己写的同名头文件优先 |
+| 2 | 库目录（`libraries/`） | 多个库有同名头文件时**按字母序取第一个** |
+| 3 | 核心包目录 | `packages/esp32/hardware/esp32/x.x.x/` |
+| 4 | 工具链 include | 标准 C/C++ 头 |
+
+**所以两个库都提供 `config.h` 时会撞车**，且报错信息完全看不出原因。判断方法：编译时打开"显示详细输出"，看 `-I` 参数里的路径顺序。
+
+**ESP32 库目录位置**（Windows）：
+
+```
+C:\Users\<你>\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.0\
+C:\Users\<你>\Documents\Arduino\libraries\
+```
+
+## 3. 编译时发生了什么
+
+```mermaid
+flowchart LR
+  A[.ino 文件] --> B[自动生成函数声明]
+  B --> C[拼成 .cpp]
+  C --> D[预处理 #include 展开]
+  D --> E[编译成 .o]
+  E --> F[链接核心库 + 库 + sketch]
+  F --> G[生成 .bin 并烧录]
+```
+
+关键理解：
+
+| 事实 | 实践意义 |
+| --- | --- |
+| `.ino` 会被自动加函数原型 | 所以函数可以写在 `setup()` 后面 |
+| 所有 `.ino` 会合并成一个编译单元 | 多个 `.ino` 之间共享全局变量 |
+| 每个库单独编译成 `.o` | 改库要重新编译整个工程 |
+| 只用到的 `.cpp` 才会被链接 | 但头文件仍必须存在 |
+
+**`.ino` 合并的坑**：两个 `.ino` 里都定义同名全局变量会重复定义报错；而 `.cpp` 里想用 `.ino` 的变量，必须 `extern` 声明。
+
+## 4. 库与 ESP-IDF 组件的关系
+
+Arduino-ESP32 本质是"IDF 之上的一层封装"：
+
+| 层 | 你写的 | 底层 |
+| --- | --- | --- |
+| 应用 | `setup()` / `loop()` | FreeRTOS 任务 |
+| 库 | `Wire.h`、`SPI.h` | `driver/i2c`、`driver/spi_master` |
+| 核心 | `Arduino.h` | `esp_system`、`freertos` |
+| 系统 | — | ESP-IDF |
+
+所以**在 Arduino 里也能直接调 IDF 的 API**：
+
+```cpp
+#include <Arduino.h>
+#include "driver/ledc.h"
+#include "esp_timer.h"
+
+void setup() {
+  Serial.begin(115200);
+
+  // 直接使用 IDF 的高精度计时器
+  int64_t us = esp_timer_get_time();
+  Serial.printf("boot to here: %lld us\n", us);
+
+  // 直接用 IDF 的 LEDC 配置 PWM
+  ledc_timer_config_t t = {};
+  t.speed_mode = LEDC_LOW_SPEED_MODE;
+  t.timer_num = LEDC_TIMER_0;
+  t.duty_resolution = LEDC_TIMER_10_BIT;
+  t.freq_hz = 5000;
+  t.clk_cfg = LEDC_AUTO_CLK;
+  ledc_timer_config(&t);
+}
+
+void loop() {}
+```
+
+这条路径是"渐进式迁移"的关键：**先在 Arduino 里嵌 IDF 调用，再逐步把整块换成 IDF 工程**。
+
+## 5. 改库的正确姿势
+
+直接改 `libraries/` 里的文件，换电脑或重装就丢了。三种更稳的做法：
+
+| 做法 | 操作 | 适用 |
+| --- | --- | --- |
+| 复制到项目内 | 把库拷到 sketch 目录下 | 临时改动、单项目 |
+| fork 后本地安装 | 自己仓库改，`git clone` 到 libraries | 长期维护 |
+| 用 patch 文件 | 保留原库，编译前打补丁 | 团队协作、可复现 |
+
+**项目内库的目录约定**（Arduino IDE 1.8+）：
+
+```
+MyProject/
+├── MyProject.ino
+└── src/
+    └── MySensor/     ← 只对本项目生效
+        ├── MySensor.h
+        └── MySensor.cpp
+```
+
+这样 `#include <MySensor.h>` 会优先命中项目内的版本。
+
+## 6. 版本冲突怎么排
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `multiple definition of xxx` | 两个库定义了同名全局符号 | 只保留一个，或用命名空间 |
+| `undefined reference to xxx` | 头文件在但实现没编译 | 检查库是否在 `src/` 下，或漏了 `depends` |
+| 编译通过但运行崩 | 库用了不兼容的 IDF 版本 | 看库 README 的版本要求，降级核心包 |
+| 换板子类型就报错 | 库的 `architectures` 不含新平台 | 改 `library.properties` 或换库 |
+| 内存不够 | 库静态分配了大缓冲 | 找 `static` 大数组，改动态或减小 |
+
+**通用排查顺序**：清空编译缓存（`Ctrl+Shift+P` → 或删 `build` 临时目录）→ 看完整编译命令 → 定位 `-I` 顺序 → 找到真正被 include 的文件。
+
+## 7. 写一个自己的库（十分钟版）
+
+目标：把"读 DHT11 温湿度 + 打印"封装成库。
+
+`MyDHT.h`：
+
+```cpp
+#pragma once
+#include <Arduino.h>
+
+class MyDHT {
+public:
+  explicit MyDHT(uint8_t pin);
+  bool begin();
+  float temperature();
+  float humidity();
+private:
+  uint8_t _pin;
+  float _t = NAN, _h = NAN;
+  bool _read();
+};
+```
+
+`MyDHT.cpp`：
+
+```cpp
+#include "MyDHT.h"
+
+MyDHT::MyDHT(uint8_t pin) : _pin(pin) {}
+
+bool MyDHT::begin() {
+  pinMode(_pin, INPUT_PULLUP);
+  return _read();
+}
+
+bool MyDHT::_read() {
+  // 这里换成你的实际读取代码
+  _t = 25.0f;
+  _h = 60.0f;
+  return true;
+}
+
+float MyDHT::temperature() { _read(); return _t; }
+float MyDHT::humidity()    { _read(); return _h; }
+```
+
+`library.properties`：
+
+```ini
+name=MyDHT
+version=0.1.0
+author=you
+architectures=esp32
+includes=MyDHT.h
+```
+
+把整个文件夹放进 `Documents\Arduino\libraries\`，重启 IDE，就能 `#include <MyDHT.h>` 了。
+
+**写库的三条经验**：
+
+| 经验 | 原因 |
+| --- | --- |
+| 头文件用 `#pragma once` | 比 `ifndef` 更短，且不会写错宏名 |
+| 类成员变量统一加 `_` 前缀 | 避免与构造参数同名 |
+| 构造函数里不做事 | 全局对象构造时硬件还没初始化，放到 `begin()` |
+
+## 8. 常见坑
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| 库装了但 IDE 里看不到 | `library.properties` 的 `name` 与目录不符 | 改成一致，重启 IDE |
+| 例程能编译，自己工程不行 | 例程目录里有额外的 `src/` 副本 | 去掉重复副本 |
+| 改了 `.h` 没生效 | 缓存没清 | 清缓存重编 |
+| 两台电脑编译结果不同 | 库版本不同 | 记录版本，用 `library.properties` 锁 |
+| `Wire.h` 报重复定义 | 同时 include 了 `Wire.h` 与 IDF 的 `i2c.h` 冲突 | 只用一层，或改 `driver/i2c_master.h` |
+
+## 9. 下一步
+
+- 框架本质：[Arduino 框架的本质](./framework-nature)
+- 迁到 IDF：[从 Arduino 迁到 ESP-IDF](./03-migrate)
+- 常用库清单与版本矩阵：[库与版本](../../reference/libraries)

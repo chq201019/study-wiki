@@ -1,0 +1,228 @@
+---
+id: 03-mesh-sensors
+title: 项目三 · ESP-MESH 多点传感网络
+sidebar_position: 4
+description: 三块板加一个网关，自组网采集多处温湿度并统一上云，重点解决"根节点掉线怎么办"。
+---
+
+# 项目三 · ESP-MESH 多点传感网络
+
+一块板测一个房间不够用。三块板自组网、互相转发、只有一个出口上云——这就是 MESH。它比"三块板各连一次 WiFi"难的地方不在采集，在**拓扑会变**：某块板断电、某条链路变差，网络要自己修好。
+
+## 1. 需求与验收
+
+| 编号 | 需求 | 验收标准 |
+| --- | --- | --- |
+| R1 | 三个节点自组网，无需路由器 | 上电 30 秒内形成 1 根 + 2 子节点拓扑 |
+| R2 | 子节点数据经根节点上云 | MQTT 里能看到三个不同 `id` 的数据 |
+| R3 | 中间节点断电，末端能改道 | 拔掉节点 2，节点 3 在 60 秒内重新入网 |
+| R4 | 网关（根节点）重启后网络自愈 | 根节点重启，2 分钟内恢复全部数据 |
+| R5 | 端到端延迟小于 3 秒 | 打点对比采集时间与接收时间 |
+
+## 2. 器材清单
+
+| 物料 | 型号 | 数量 | 参考价 |
+| --- | --- | --- | --- |
+| 主控 | ESP32-S3-DevKitC-1 N16R8 | 3 | 135 元 |
+| 温湿度 | SHT30 | 3 | 36 元 |
+| 供电 | 5V 1A 电源 ×3 或充电宝 | 3 | 30 元 |
+| 外壳 | 任意 | 3 | — |
+
+**注意**：MESH 用的是 WiFi 射频，**所有节点必须在同一信道**，且 2.4 GHz 环境下才有效。
+
+## 3. 拓扑
+
+```mermaid
+flowchart TD
+  R[根节点 root<br/>兼网关] -->|WiFi| AP[路由器 / MQTT Broker]
+  R --- N1[节点 1<br/>客厅]
+  R --- N2[节点 2<br/>卧室]
+  N2 --- N3[节点 3<br/>阳台]
+```
+
+ESP-MESH 的树是自动形成的：谁能连上谁就连，**不需要你指定父子关系**。代码里只区分两种角色：根节点（有外网出口）和普通节点。
+
+## 4. 组网参数（三块板必须完全一致）
+
+| 参数 | 值 | 说明 |
+| --- | --- | --- |
+| MESH_SSID | `chennet-mesh` | 自建网络名，与家里 WiFi 无关 |
+| MESH_PASSWORD | 至少 8 位 | 太短会初始化失败 |
+| MESH_PORT | 5555 | TCP 端口，统一即可 |
+| MESH_CHANNEL | 6 | **必须显式指定**，否则各节点可能跳到不同信道 |
+| 协议 | painlessMesh 1.5.x | 封装了 IDF 的 `esp_mesh`，省掉大量样板 |
+
+:::caution[信道不一致是组网失败的头号原因]
+不指定 `MESH_CHANNEL` 时，节点会跟随扫描到的第一个 AP 的信道，三块板很可能选到不同信道，表现为"每块板都正常但互相看不见"。加上 `mesh.init(..., channel)` 参数并统一固定为 6 或 11。
+:::
+
+## 5. 完整代码
+
+### 5.1 公共部分（三块板共用）
+
+```cpp
+#include <painlessMesh.h>
+#include <Wire.h>
+#include <Adafruit_SHT31.h>
+#include <ArduinoJson.h>
+
+#define MESH_SSID     "chennet-mesh"
+#define MESH_PASSWORD "mesh12345"
+#define MESH_PORT     5555
+#define MESH_CHANNEL  6
+
+Scheduler userScheduler;
+painlessMesh mesh;
+Adafruit_SHT31 sht;
+
+// 每个节点烧录前只改这一行：1 / 2 / 3
+#define NODE_ID 1
+```
+
+### 5.2 采集与发送（所有节点都跑）
+
+```cpp
+Task taskSend(TASK_SECOND * 10, TASK_FOREVER, []() {
+  float t = sht.readTemperature();
+  float h = sht.readHumidity();
+  if (isnan(t) || isnan(h)) {
+    Serial.println("[sht] read fail");
+    return;
+  }
+
+  JsonDocument doc;
+  doc["id"]  = NODE_ID;
+  doc["t"]   = serialized(String(t, 2));
+  doc["h"]   = serialized(String(h, 1));
+  doc["ts"]  = (uint32_t)(millis() / 1000);
+  String out;
+  serializeJson(doc, out);
+
+  // 广播给全网：根节点收到后上云，其他节点忽略
+  mesh.sendBroadcast(out);
+  Serial.printf("[send] %s\n", out.c_str());
+});
+```
+
+### 5.3 根节点：收到数据就转 MQTT
+
+```cpp
+#include <WiFi.h>
+#include <PubSubClient.h>
+
+WiFiClient net;
+PubSubClient mqtt(net);
+bool isRoot = false;
+
+void callback(uint32_t from, String& msg) {
+  if (!isRoot) return;                       // 只有根节点负责上云
+  if (!mqtt.connected()) return;
+  Serial.printf("[recv] from=%u %s\n", from, msg.c_str());
+  mqtt.publish("home/mesh/state", msg.c_str());
+}
+
+void connectUpstream() {
+  WiFi.mode(WIFI_STA);
+  WiFi.begin("your-ssid", "your-pass");
+  for (int i = 0; i < 30 && WiFi.status() != WL_CONNECTED; i++) delay(500);
+  mqtt.setServer("192.168.1.10", 1883);
+  mqtt.setBufferSize(384);
+  mqtt.connect("mesh-root");
+}
+```
+
+### 5.4 角色切换与初始化
+
+```cpp
+void setup() {
+  Serial.begin(115200);
+  delay(300);
+
+  Wire.begin(8, 9);
+  sht.begin(0x44);
+
+  mesh.setDebugMsgTypes(ERROR | STARTUP);
+  // 第 5 个参数就是信道，写死避免漂移
+  mesh.init(MESH_SSID, MESH_PASSWORD, &userScheduler, MESH_PORT, WIFI_AP_STA, MESH_CHANNEL);
+  mesh.onReceive(&callback);
+
+  // 只有 NODE_ID == 1 的板子做根节点
+  if (NODE_ID == 1) {
+    mesh.setRoot(true);
+    mesh.setContainsRoot(true);
+    connectUpstream();
+    isRoot = true;
+  }
+
+  userScheduler.addTask(taskSend);
+  taskSend.enable();
+}
+
+void loop() {
+  mesh.update();
+  if (isRoot) {
+    if (!mqtt.connected()) { static uint32_t t = 0; if (millis() - t > 5000) { t = millis(); connectUpstream(); } }
+    mqtt.loop();
+  }
+}
+```
+
+### 5.5 怎么确认拓扑
+
+```cpp
+Task taskTopo(TASK_SECOND * 30, TASK_FOREVER, []() {
+  if (!isRoot) return;
+  Serial.printf("[topo] nodes=%u\n", mesh.getNodeList().size());
+  // 每 30 秒打印一次在线节点数：3 块板就是 3
+});
+```
+
+也可以直接访问 `http://根节点IP:5555/` 看 painlessMesh 自带的可视化拓扑页。
+
+## 6. 调试步骤
+
+| 步骤 | 做什么 | 通过标志 |
+| --- | --- | --- |
+| 1 | 单板跑起来，串口打印温湿度 | 数据合理 |
+| 2 | 两块板靠近，看 `nodes=` | 从 1 变 2 |
+| 3 | 第三块加入 | `nodes=3` |
+| 4 | 根节点连路由器 + MQTT | `mosquitto_sub` 收到 3 个 id |
+| 5 | 拔掉中间节点 | 30～60 秒内拓扑重排 |
+| 6 | 根节点重启 | 2 分钟内数据恢复 |
+
+## 7. 常见坑
+
+| 现象 | 原因 | 解决 |
+| --- | --- | --- |
+| 两块板都正常但 `nodes=1` | 信道不同 | 固定 `MESH_CHANNEL` |
+| 组网成功但数据传不到根 | 根节点没设 `setRoot(true)` | 在 `setup` 里显式设 |
+| 根节点一重启全网瘫 5 分钟 | 子节点还在等旧父节点 | 加 `mesh.setContainsRoot(true)`，并容忍短暂断连 |
+| MQTT 发不出去 | `setBufferSize` 默认 256 字节 | 调到 384 并检查返回值 |
+| 距离一远就掉 | 2.4G 穿墙差 | 每跳不超过 2 堵墙，或加节点中转 |
+| 手机连不上根节点热点 | `WIFI_AP_STA` 模式下热点名是 MESH_SSID | 用该名字 + 密码连 |
+
+## 8. 能力边界
+
+| 项 | 实际值 | 说明 |
+| --- | --- | --- |
+| 单网最大节点 | 约 1000（理论上限） | 家用 10 个以内足够 |
+| 单跳延迟 | 20～60 ms | 3 跳以内体验无感 |
+| 有效距离 | 室内 15～25 m/跳 | 穿一堵承重墙衰减一半 |
+| 单节点吞吐 | 几十 KB/s | 传图不行，传传感器数据绰绰有余 |
+| 功耗 | 常连约 80 mA | 电池供电需要优化，见下 |
+
+## 9. 扩展方向
+
+| 方向 | 做法 |
+| --- | --- |
+| 降低功耗 | 子节点用 `mesh.stop()` + 深睡眠定时唤醒，代价是拓扑频繁重排 |
+| 本地缓存 | 断网时数据存 LittleFS，恢复后补传 |
+| 数据看板 | 根节点转 MQTT → Node-RED 仪表盘 |
+| 双向控制 | 根节点下发命令，子节点订阅特定 topic |
+| 分区部署 | 用 `mesh.setHostname()` 标注位置，拓扑图直接显示"客厅/卧室" |
+
+## 下一步
+
+- ESP-MESH 与 ESP-NOW 的区别：[无线章节](../../l5-wireless/esp-mesh-now)
+- WiFi 底层：[WiFi 详解](../../l5-wireless/wifi)
+- 下一个项目：[PID 循迹小车](./04-line-car)

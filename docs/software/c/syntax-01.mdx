@@ -1,11 +1,11 @@
 ---
 id: syntax-01
-title: "01 语法基础"
+title: "01 语法基础（C）"
 sidebar_position: 2
-description: "语法基础 第 1 部分：语法基础"
+description: "C 语言语法基础 第 1 部分：类型系统、定宽类型与运算符"
 ---
 
-# 01 语法基础
+# 01 语法基础（C）
 **本页学什么**
 
 - C 的类型系统到底由什么决定——为什么 `int` 的大小"不一定"
@@ -129,7 +129,7 @@ ESP-IDF 源码里 `uint32_t`、`size_t`、`int` 占绝大多数，偶尔见 `uin
 
 这是最容易忽略的一条：**`char` 到底是有符号还是无符号，标准没规定**。
 
-- x86（gcc/clang/MSVC）：`char` **有符号**（范围 -128 ~ 127）
+- x86（gcc/clang/MSVC）：`char` **有符号**（范围 -128 ～ 127）
 - ARM：历史上**无符号**，但现代 ARM 编译器（armclang、arm-none-eabi-gcc）默认**有符号**
 - ESP32 (Xtensa gcc)：**有符号**
 

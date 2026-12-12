@@ -1,0 +1,362 @@
+---
+id: 01-complexity
+title: "复杂度与实测：O(n) 只是起点"
+sidebar_position: 1
+description: "为什么同样的 O(n) 能差几倍甚至几十倍；怎样用 clock_gettime、perf 和 time.perf_counter 做一次别人能复现的测量，以及摊还分析与嵌入式空间账怎么算。"
+---
+
+# 复杂度与实测：O(n) 只是起点
+
+**这页解决什么问题**：你把一段 O(n²) 的循环改成 O(n)，跑一遍却只快了 15%；或者评审时同事说"链表插入是 O(1)，肯定比数组快"，而你的 profile 显示数组版本快一个数量级。这类争论的根源是把**渐进复杂度**当成了**运行时间**。这页讲清楚两者之间隔着什么，并给出一套能落地的测量方法，让"我觉得更快"变成"这是数据，你可以复现"。
+
+这页和 [Python 性能剖析](../python/perf) 的分工：那页讲 `cProfile`、`timeit`、`py-spy` 这些工具怎么用，以及优化手段的收益排序；这页讲**复杂度模型和真实机器之间的缝**——常数因子、缓存、分支预测、摊还代价、空间账，以及"怎样测才算数"。工具的操作细节不在这里重复。
+
+## 原理
+
+### 大 O 只描述增长率，不描述时间
+
+形式化定义是：存在正常数 `C` 和 `n0`，使得当 `n > n0` 时 `f(n) ≤ C·g(n)`，才记作 `f(n) = O(g(n))`。注意 `C` 可以是 1000，`n0` 可以是 100 万。大 O 回答的是"数据量翻倍时，时间大致怎么变"，它**不回答**"这段代码要跑几毫秒"。
+
+| 被大 O 丢掉的因素 | 典型表现 | 什么时候它会主导结果 |
+| --- | --- | --- |
+| 常数因子 | 同样 O(n)，系数可以差 10 倍 | 数据量小（几千以内）时 |
+| 缓存局部性 | 顺序访问与随机访问差一个数量级 | 数据量超过末级缓存时 |
+| 分支预测 | 可预测的分支几乎免费，随机分支要冲刷流水线 | 数据分布随机、分支密集时 |
+| 内存分配 | 一次 `malloc` 可能比它保护的计算还贵 | 热路径里频繁分配/释放 |
+| 指令级并行 | 长依赖链的循环填不满流水线 | 累加、指针追逐、递归 |
+| 编译器优化 | 同一份源码加 `-O2` 可以差几倍 | 微基准没和发布配置一致时 |
+
+所以正确的用法是：**先用复杂度排除掉量级上不可接受的方案，再用测量在剩下的方案里选**。反过来（先微优化再想算法）通常白干；只算复杂度不做测量，又会在常数因子上翻车。
+
+| 数据规模 | 真正主导耗时的东西 | 该做什么 |
+| --- | --- | --- |
+| 几十到几百 | 函数调用、初始化、常数开销 | 别过度抽象，先保证逻辑正确 |
+| 几千到几十万 | 常数因子、内存分配、分支 | 减少分配、把热数据排紧凑 |
+| 百万以上 | 缓存 miss、内存带宽、算法阶 | 改访问顺序，必要时换算法 |
+
+这张表也解释了"为什么小数据集上冒泡排序有时赢过快排"：规模小到一定程度，复杂度还没开始起作用，常数和分支预测先决定了胜负。
+
+### 内存墙：O(n) 的循环为什么跑不满
+
+现代 CPU 的算力过剩，很多"计算密集"的循环其实卡在等内存。一次缓存命中可能只要几个周期，一次主存访问要几百个周期，差两个数量级；而硬件一次不只取一个变量，而是取一**整条缓存行**（cache line）。桌面 x86-64 通常是 64 字节，不少 MCU 的 D-Cache 是 32 字节，具体查你芯片的手册。
+
+```mermaid
+flowchart TD
+    A["数组：100 万个 int"] --> B{"访问顺序"}
+    B -->|"顺序"| C["第一次 miss 拉进整条缓存行<br/>后续十几个元素直接命中"]
+    B -->|"随机或大步长"| D["几乎每次访问都 miss<br/>只能等内存延迟"]
+    C --> E["有效吞吐接近内存带宽"]
+    D --> F["实际耗时由延迟决定"]
+    E --> G["同样是 O(n)<br/>差距来自访问模式"]
+    F --> G
+    G --> H["结论：复杂度相同<br/>不代表机器上的代价相同"]
+```
+
+这解释了两件常见的事：
+
+- 二维数组按行遍历比按列遍历快，因为 C 是行主序，按列走一步就跨一整行，每个元素都可能 miss（详见 [数组与字符串](./02-array-string)）。
+- 链表"插入 O(1)"没错，但**找到插入位置**要顺着指针走，每跳一次都可能 miss；数组的插入虽然要 `memmove`，但那是顺序带宽，常数小得多（详见 [链表](./03-linked-list)）。
+
+### 分支预测：同样的循环，数据分布不同
+
+一个 `if` 在数据随机时会有相当比例预测失败，失败要清空流水线重取指令，代价远高于一次正确的分支。经典实验是同一个条件累加循环，喂两份数据：一份先排序，一份保持随机。代码一模一样，排序后的版本通常快数倍——不是算法变了，是**分支的可预测性**变了。
+
+嵌入式上同理：Cortex-M 的某些型号有分支预测/预取单元，有些没有；同一段代码在 M0 和 M7 上的相对表现可能反过来。**不要跨芯片照搬"哪个写法更快"的结论。**
+
+### 摊还分析：`push` 为什么能叫 O(1)
+
+动态数组扩容时要把旧元素搬到新缓冲区，单次 `push` 最坏是 O(n)。但把 n 次 `push` 放在一起算，总代价是 O(n)，所以**均摊**到每次是 O(1)。这就是摊还分析（amortized analysis）：它描述的是一串操作的**平均代价**，不是某一次的上界。
+
+以"容量不够就翻倍"为例，n 次 push 触发的拷贝总数是 `1 + 2 + 4 + ... + n/2 < n`，加上 n 次写入，总量仍是 O(n)。
+
+| 扩容策略 | n 次 push 的总拷贝 | 单次最坏 | 空间浪费上界 |
+| --- | --- | --- | --- |
+| 每次 +1 | 约 n²/2 | O(n) | 0 |
+| 每次 ×1.5 | 不超过 2n | O(n) | 约 1/3 |
+| 每次 ×2 | 不超过 n | O(n) | 约 1/2 |
+
+一般地，增长因子为 `α` 时，总拷贝不超过 `n/(α-1)`，浪费不超过容量的 `1 - 1/α`。**α 越小越省内存、越费拷贝；越大越费内存、越省拷贝**，这是工程取舍，不是"越大越好"。
+
+CPython 的 `list` 用的不是严格翻倍：`list_resize` 里的公式大致是"新长度 + 新长度/8 + 6，再向下对齐到 4 的倍数"，所以小列表一次多要几个槽，大列表约按 1.125 倍增长。用 `sys.getsizeof` 能直接看到台阶（下面代码里有）。这样做的目的是减少"刚扩完又立刻缩"的抖动。
+
+:::warning[摊还 O(1) 不等于实时安全]
+均摊 O(1) 允许**偶发的一次 O(n)**。对硬实时任务（控制环、中断服务）来说，那一次拷贝可能正好错过 deadline。实时系统里的做法是启动时 `reserve` 够、运行期不再扩容，或者换成固定容量的环形缓冲。
+:::
+
+### 空间复杂度在嵌入式上的真实含义
+
+课本上的"空间复杂度 O(1)"意思是**额外空间不随 n 增长**，不是"占用很小"。一个 O(1) 的 4KB 栈上缓冲，放进只有 2KB 栈的任务里照样溢出。嵌入式的空间账要分三个区算：
+
+| 区域 | 谁分配 | 何时确定 | 怎么测 | 典型风险 |
+| --- | --- | --- | --- | --- |
+| 静态区 `.data`/`.bss` | 链接器 | 编译链接时 | `size` 命令、map 文件 | 全局大数组悄悄吃光 RAM |
+| 栈 | 编译器算上限，运行时浮动 | 编译时可知单帧，运行时看深度 | `-fstack-usage`、RTOS 的高水位接口 | 深递归、大局部数组、中断嵌套 |
+| 堆 | `malloc` / RTOS 堆管理器 | 运行时 | `heap_caps_get_free_size`、`xPortGetFreeHeapSize` | 碎片、分配失败、泄漏 |
+
+"空间复杂度 O(n)"在 MCU 上往往直接等于"不可行"：不是算法不好，是 RAM 只有那么多。所以嵌入式里常见的手法是**把 n 变成编译期常量**，用静态数组 + 长度字段，让链接器在编译期就把账算死。
+
+## 怎么做：一次可信测量的六个步骤
+
+1. **写清被测对象**：测的是"插入 1 万次"，不是"这个程序快不快"。固定输入规模、固定随机种子、固定数据分布。
+2. **固定环境**：绑核（`taskset`）、把 CPU 调频器设为 `performance`、插电、关掉其他负载；虚拟机里的绝对数字基本没有比较价值。
+3. **预热**：先空跑几轮丢掉。要预热的是页缓存、CPU 频率、分支预测器、内存分配器的空闲链表。
+4. **重复并取中位数**：至少 5 次，报中位数，同时报最小值和离散程度。中位数抗调度抖动，最小值代表"代码本身的最好情况"。
+5. **防优化**：把结果写进 `volatile` 变量、返回并打印，或者用空的内联汇编制造内存屏障。否则编译器有权把整个循环删掉——它没有可观察的副作用。
+6. **用 `perf` 看"为什么"**：光有时间不够，计数器能告诉你差异来自缓存、分支还是指令数。
+
+### 先选对时钟
+
+`clock_gettime` 的第一个参数决定了你测的是哪种时间，选错了会得到系统性偏差：
+
+| 时钟 | 测的是什么 | 适用场景 | 注意 |
+| --- | --- | --- | --- |
+| `CLOCK_MONOTONIC` | 单调递增的墙钟 | 绝大多数基准测试 | 不受系统校时影响，但包含被抢占的时间 |
+| `CLOCK_MONOTONIC_RAW` | 未经 NTP 调整的原始时钟 | 需要更稳定的长时间测量 | 与 `MONOTONIC` 有微小频差 |
+| `CLOCK_PROCESS_CPUTIME_ID` | 本进程消耗的 CPU 时间 | 想看"纯计算"成本 | 多线程时是各线程之和，可能超过墙钟 |
+| `CLOCK_THREAD_CPUTIME_ID` | 当前线程的 CPU 时间 | 单线程热点分析 | 同上，但只看一个线程 |
+
+做"这段代码快不快"的比较，用 `CLOCK_MONOTONIC` 最接近用户感受；做"算法本身要多少 CPU"，用 `CLOCK_PROCESS_CPUTIME_ID` 可以排除被调度出去的时间。两个都测一遍，差距大说明进程被干扰了。
+
+`perf stat` 里值得先看的计数器：
+
+| 计数器 | 含义 | 异常时说明什么 |
+| --- | --- | --- |
+| `cycles` | 核心时钟周期数 | 与 `task-clock` 一起看频率是否稳定 |
+| `instructions` | 退休指令数 | 与 cycles 的比值即 IPC |
+| `cache-references` / `cache-misses` | 末级缓存访问与未命中 | miss 率高通常是访问模式问题 |
+| `branch-misses` | 分支预测失败次数 | 高则考虑消除不可预测分支 |
+| `page-faults` | 缺页次数 | 第一次跑偏高，是没预热的典型信号 |
+
+```bash
+# 绑核 + 性能调频器（需要 root；没有权限就至少做到绑核）
+sudo cpupower frequency-set -g performance
+taskset -c 2 ./bench_push
+
+# 重复 5 次取统计，同时看关键计数器
+perf stat -r 5 -e cycles,instructions,cache-references,cache-misses,branch-misses ./bench_push
+
+# 想知道热点在哪一行/哪个函数
+perf record -g ./bench_push && perf report
+```
+
+`perf stat` 输出里几个比值比绝对值有用：
+
+- `instructions / cycles`（IPC）：明显低于 1 通常意味着在等内存或等依赖，而不是"指令太多"。
+- `cache-misses / cache-references`：miss 率突然升高，先怀疑访问模式，而不是算法。
+- `branch-misses`：占比高时，考虑把不可预测的分支改成无分支写法（查表、算术掩码）。
+
+:::tip[先问"测出来能不能指导决策"]
+一次测量至少要能回答"方案 A 是否稳定地快于 B"。如果两次运行的差异比 A/B 之间的差异还大，这组数据就不能用来选型——加重复次数、绑核、缩小测量范围，而不是盯着小数点后两位。
+:::
+
+## 代码
+
+### C：用 `clock_gettime` 测动态数组的两种 push
+
+环境：Linux/POSIX，`gcc -O2 -std=c11`。Windows 的 MSVC 没有 `clock_gettime`，把 `now_sec` 换成 `QueryPerformanceCounter` 即可，测量结构完全一样。
+
+```c
+/* bench_push.c */
+#define _POSIX_C_SOURCE 199309L
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define N     1000000
+#define REPS  7
+
+static volatile long sink;      /* 让结果被"使用"，防止循环被整体优化掉 */
+
+static double now_sec(void)
+{
+    struct timespec ts;
+    if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0) return -1.0;
+    return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
+}
+
+static int cmp(const void *a, const void *b)
+{
+    double x = *(const double *)a, y = *(const double *)b;
+    return (x > y) - (x < y);
+}
+
+static double median(double *v, int n)
+{
+    qsort(v, (size_t)n, sizeof v[0], cmp);
+    return v[n / 2];             /* 偶数个取上中位，样本少时无所谓 */
+}
+
+/* 翻倍扩容：均摊 O(1)，但单次可能 O(n) */
+static double run_grow(void)
+{
+    size_t cap = 0, len = 0;
+    int *a = NULL;
+    long sum = 0;
+
+    double t0 = now_sec();
+    for (size_t i = 0; i < N; i++) {
+        if (len == cap) {
+            size_t ncap = cap ? cap * 2 : 16;
+            int *tmp = realloc(a, ncap * sizeof *tmp);
+            if (!tmp) { free(a); return -1.0; }
+            a = tmp;
+            cap = ncap;
+        }
+        a[len++] = (int)i;
+    }
+    for (size_t i = 0; i < len; i++) sum += a[i];
+    double dt = now_sec() - t0;
+
+    sink = sum;                  /* 副作用：sum 不能被丢掉 */
+    free(a);
+    return dt;
+}
+
+/* 预分配：单次严格 O(1)，没有扩容拷贝 */
+static double run_prealloc(void)
+{
+    int *a = malloc((size_t)N * sizeof *a);
+    long sum = 0;
+    if (!a) return -1.0;
+
+    double t0 = now_sec();
+    for (size_t i = 0; i < N; i++) a[i] = (int)i;
+    for (size_t i = 0; i < N; i++) sum += a[i];
+    double dt = now_sec() - t0;
+
+    sink = sum;
+    free(a);
+    return dt;
+}
+
+int main(void)
+{
+    double g[REPS], p[REPS];
+
+    run_grow();                  /* 预热：分配器、页缓存、频率 */
+    run_prealloc();
+
+    for (int r = 0; r < REPS; r++) {
+        g[r] = run_grow();
+        p[r] = run_prealloc();
+    }
+
+    double mg = median(g, REPS), mp = median(p, REPS);
+    if (mg < 0 || mp < 0) { fputs("benchmark failed\n", stderr); return 1; }
+    printf("grow     %.3f ms  %.2f ns/op\n", mg * 1e3, mg * 1e9 / N);
+    printf("prealloc %.3f ms  %.2f ns/op\n", mp * 1e3, mp * 1e9 / N);
+    return 0;
+}
+```
+
+**预期现象**：`grow` 通常比 `prealloc` 慢，差距来自两部分——扩容时的 `realloc` 可能搬移并拷贝整块内存，以及每次 push 多一次容量判断。差距是几倍还是 20%，取决于分配器和机器，**这正是要自己测的原因**。如果两者几乎一样快，先检查 `sink` 是否真的阻止了优化。
+
+### Python：用 `time.perf_counter` 测同一件事
+
+环境：CPython 3.8+。`perf_counter` 是单调时钟，分辨率足够测毫秒级操作；不要用 `time.time()`，它会被系统校时影响。
+
+```python
+# bench.py
+import gc
+import statistics
+import time
+
+N = 200_000
+
+
+def bench(fn, repeat=7):
+    fn()                                  # 预热
+    samples = []
+    gc.disable()                          # 别让 GC 在某一轮里突然启动
+    try:
+        for _ in range(repeat):
+            t0 = time.perf_counter()
+            fn()
+            samples.append(time.perf_counter() - t0)
+    finally:
+        gc.enable()
+    return statistics.median(samples), min(samples)
+
+
+def grow():
+    out = []
+    for i in range(N):
+        out.append(i)
+    return out
+
+
+def prealloc():
+    out = [0] * N
+    for i in range(N):
+        out[i] = i
+    return out
+
+
+for name, fn in (("append  ", grow), ("prealloc", prealloc)):
+    med, best = bench(fn)
+    print(f"{name} median {med * 1e3:7.2f} ms   best {best * 1e3:7.2f} ms")
+```
+
+**预期现象**：两者在同一数量级，谁快取决于 CPython 版本、机器和 GC 状态；`best` 通常明显小于 `median`，差额就是环境噪声的下限。报告结果时至少给出中位数和重复次数，只给一个数没有说服力。
+
+`list` 的扩容台阶可以直接观察：
+
+```python
+import sys
+
+a = []
+base = sys.getsizeof([])          # 空 list 的头部开销
+last = base
+for i in range(40):
+    a.append(i)
+    cur = sys.getsizeof(a)
+    if cur != last:               # 容量变了
+        print(f"len={len(a):2d} capacity={(cur - base) // 8}")
+        last = cur
+```
+
+**预期输出**（64 位 CPython 3.11，指针 8 字节）：长度到 1、5、9、17 时容量跳到 4、8、16、24；之后每次大约多要 1/8 的槽（在小规模上表现为 +8 的台阶，规模越大越接近 1.125 倍）。其他版本/32 位上数字会变，规律不变。
+
+## 验证
+
+1. **编译无警告**：`gcc -O2 -std=c11 -Wall -Wextra bench_push.c -o bench_push`。有警告先修，尤其是"变量未使用"——那往往意味着某段被优化掉了。
+2. **连跑三次**：`for i in 1 2 3; do ./bench_push; done`。若中位数波动超过 10%，先绑核、关后台程序，再增加 `REPS`；不要用波动大的数据下结论。
+3. **`perf` 交叉验证**：`perf stat -r 5 ./bench_push` 里的 `task-clock` 应与 `clock_gettime` 的墙钟接近；差很多说明进程被抢占或换出，这组数据不可信。
+4. **验证摊还，而不是相信摊还**：在 `run_grow` 里记录每次扩容的 `cap` 和总拷贝元素数，确认总拷贝不超过 `2N`，且 `cap` 按预期倍数增长。如果总拷贝是 O(n²)，说明扩容策略写成了每次 +1。
+5. **验证防优化有效**：临时去掉 `sink` 赋值，重新编译运行。如果时间骤降到接近 0，说明原来的循环本来就会被优化掉，之前的数据全是假的。
+6. **Python 侧**：把 `bench` 的 `repeat` 从 7 改到 30，中位数应基本不变；若明显变化，说明样本不够。再用 `python -X importtime` 之类排除导入开销，确保计时区间里只有被测代码。
+
+:::tip[报告测量结果的模板]
+"在 `CPU 型号 / 核心数 / 内存`、`OS 与内核版本`、`编译器与优化选项`、`CPython 版本` 下，输入规模 `N`，重复 `k` 次，中位数 `x`，最小值 `y`，离散范围 `z`；同时给出 `perf` 的 IPC 与 cache-miss 率。"缺了任何一项，别人都无法复现。
+:::
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 优化后反而更慢 | 优化了非热点，或破坏了编译器原本的向量化 | 先测量再改；每次只改一处并复测 |
+| 计时结果接近 0 | 循环没有可观察副作用，被编译器删除 | 结果写入 `volatile`、打印或做内存屏障 |
+| 同一程序两次差很多 | 调频、调度、其他进程干扰 | 绑核、`performance` 调频器、增加重复次数 |
+| 只报平均值 | 平均值被偶发的调度抖动拉高 | 同时报中位数、最小值和样本数 |
+| 微基准快，真实程序没变快 | 微基准的缓存全命中，真实数据量大 | 用真实数据规模和真实调用路径复测 |
+| 换台机器结论反转 | 缓存大小、分支预测器、编译器不同 | 在目标硬件上测；结论注明环境 |
+| 把 O(1) 当"很快" | 忽略了常数与缓存 miss | 看每元素的实际开销，别只看阶 |
+| 嵌入式上栈溢出 | 只算了空间复杂度，没算单帧大小 | 用 `-fstack-usage` 或 RTOS 高水位接口核对 |
+
+:::danger["实测"三个字不能随便写]
+如果代码没在目标环境跑过，就写"预期现象"并说明推理依据；如果跑了，就写清版本、参数和样本数。把别人博客里的数字抄进自己的文章，是最容易被抓的一类错误。
+:::
+
+## 下一步
+
+- [数组与字符串：连续内存的代价与红利](./02-array-string)：把"缓存行"这件事落到具体的遍历和字符串处理上。
+- [链表：什么时候它真的比数组快](./03-linked-list)：用测量结果检验"链表插入 O(1)"这句话。
+- [Python 性能剖析](../python/perf)：`cProfile`、`timeit`、`py-spy` 的操作细节。
+- [内存错误四大类与检测](../c/memory-03)：测量之外，先保证程序没有越界和 UB。
+
+## 参考资料
+
+1. CPython 源码 `Objects/listobject.c`（`list_resize` 的扩容公式）：https://github.com/python/cpython/blob/main/Objects/listobject.c
+2. cppreference：`std::vector::push_back` 的摊还常数复杂度说明：https://en.cppreference.com/w/cpp/container/vector/push_back
+3. `clock_gettime(3)` 手册（`CLOCK_MONOTONIC` 的语义）：https://man7.org/linux/man-pages/man3/clock_gettime.3.html
+4. Python 文档：`time.perf_counter`：https://docs.python.org/3/library/time.html#time.perf_counter

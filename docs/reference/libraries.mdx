@@ -162,3 +162,61 @@ arduino-cli compile --fqbn esp32:esp32:esp32s3 --libraries . .
 | 分区表默认变化 | 检查 partitions.csv |
 
 **升级后第一件事**：跑一遍所有单元测试和外设自检，别直接上项目。
+
+## 7. 版本矩阵：哪个版本配哪个
+
+装库最常见的翻车不是库坏了，是**版本互相不认识**。下表是本站验证过能一起工作的组合。
+
+| 组合 | arduino-esp32 | ESP-IDF | 说明 |
+| --- | --- | --- | --- |
+| 主线（本站示例） | 3.3.x | 5.5.x | Arduino 3.x 底层就是 IDF 5.x，两者版本号绑定 |
+| 保守组合 | 3.0.x | 5.1.x | 老项目不想动，接口稳定 |
+| 老代码 | 2.0.x | 4.4.x | `ledcSetup` 时代，**与 3.x 不兼容** |
+| 尝鲜 | 3.1.x | 5.4.x | 新芯片 C6/H2 支持更全 |
+
+**三条硬约束**：
+
+1. **Arduino 核心 3.x 不能和 2.x 的库混用**。`ledcSetup()`/`ledcAttachPin()` 在 3.x 里被 `ledcAttach(pin, freq, res)` 取代，编译直接报错。
+2. **IDF 大版本之间 ABI 不兼容**，预编译的 `.a` 库（如部分摄像头、语音库）必须用对应 IDF 版本重新编译。
+3. **C6/H2 这类新芯片要求 IDF 5.1 以上**，Arduino 核心至少 3.0。
+
+### 常用库与版本对照
+
+| 库 | 适用核心 | 备注 |
+| --- | --- | --- |
+| `Adafruit SSD1306` 2.5.x | 2.x / 3.x | 3.x 下要显式 `Wire.begin(8, 9)` |
+| `Adafruit GFX` 1.11.x | 2.x / 3.x | 与 SSD1306 版本配套升级 |
+| `PubSubClient` 2.8 | 2.x / 3.x | MQTT 3.1.1，不支持 MQTT 5 |
+| `ArduinoJson` 7.x | 2.x / 3.x | 7.x 与 6.x API 有差异（`JsonDocument` 变动态） |
+| `DHT sensor library` 1.4.x | 2.x / 3.x | 3.x 下需要 `Adafruit Unified Sensor` |
+| `ESP32Servo` 3.0.x | 2.x / 3.x | 3.x 核心自带 `ESP32Servo`，不必额外装 |
+| `FastLED` 3.9.x | 2.x / 3.x | S3 需要 `FASTLED_ESP32_I2S` 或 RMT 后端 |
+| `esp32-camera` | IDF 组件 | 用 IDF 版本，别用 Arduino 的 fork |
+
+## 8. 查"我现在装的到底是哪个版本"
+
+```cpp
+// Arduino 里打印核心与 SDK 版本
+Serial.printf("core=%d.%d.%d idf=%s\n",
+              ESP_ARDUINO_VERSION_MAJOR,
+              ESP_ARDUINO_VERSION_MINOR,
+              ESP_ARDUINO_VERSION_PATCH,
+              esp_get_idf_version());
+```
+
+```bash
+# IDF 侧
+idf.py --version
+cat dependencies.lock | head -20
+```
+
+**出了问题先贴这段输出**，比描述"我用的最新版"有用一百倍。
+
+## 9. 选库的四个判断
+
+| 判断项 | 好信号 | 坏信号 |
+| --- | --- | --- |
+| 最近提交 | 半年内 | 三年没动 |
+| 依赖 | 只依赖官方组件 | 拖进来一堆别的库 |
+| 文档 | 有 `examples/` 能编译 | 只有 README 一段话 |
+| 许可证 | MIT / Apache-2.0 | 无 License 文件（默认保留所有权利） |

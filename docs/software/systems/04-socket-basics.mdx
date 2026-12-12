@@ -1,0 +1,399 @@
+---
+id: 04-socket-basics
+title: "Socket 编程：从连接到关闭的完整生命周期"
+sidebar_position: 4
+description: "TCP 最小实现、字节序与地址结构、阻塞与非阻塞、SIGPIPE 与 EPIPE、TIME_WAIT 与 SO_REUSEADDR、close 与 shutdown 的区别，附 C 与 Python 互通的 echo 示例。"
+---
+
+# Socket 编程：从连接到关闭的完整生命周期
+
+**这页解决什么问题**：你在设备上用 C 写了个 TCP 服务端，PC 上用 Python 脚本当客户端。连接建立了，`connect()` 也返回 0，可客户端 `recv()` 一直等不到数据；或者按 Ctrl-C 停掉客户端，服务端进程跟着莫名其妙地死了；再或者改完代码重启，`bind()` 报 `Address already in use`。这三件事分别对应三个不同层面的知识：协议里的连接状态、进程收到的信号、以及内核里的 TIME_WAIT。
+
+这页和 [Socket 编程陷阱](../../hardware/linux/sockets) 的分工：那一页是按"坑"组织的速查表，适合写完代码对照检查；这一页按**一条连接的生命周期**组织，从 `socket()` 一直到 `close()`，把每一步的语义和失败路径讲清楚，最后给你一份 C 与 Python 都能跑的 echo 程序。TCP 状态机本身的细节在 [TCP/IP 协议深入](../../hardware/linux/tcp-ip)。
+
+## 原理
+
+### 一次连接里每个调用在做什么
+
+服务端不是"一个 socket 管所有客户端"。它有一个**监听 socket**（只负责收新连接），每个连进来的客户端对应一个**连接 socket**（`accept()` 的返回值）。两者的 fd 不同，生命周期也不同：监听 fd 一直活到进程退出，连接 fd 在这一次会话结束时关掉。
+
+| 调用 | 服务端 | 客户端 | 典型失败 |
+| --- | --- | --- | --- |
+| `socket()` | 建监听 fd | 建连接 fd | fd 耗尽（`EMFILE`） |
+| `bind()` | 绑定本机地址与端口 | 通常不调用 | 端口被占（`EADDRINUSE`） |
+| `listen()` | 进入 `LISTEN`，维护两个队列 | 不调用 | backlog 溢出时静默丢弃 |
+| `accept()` | 取出一个已完成握手的连接 | 不调用 | 阻塞、`EINTR`、`EAGAIN` |
+| `connect()` | 不调用 | 发起三次握手 | `ECONNREFUSED`、`ETIMEDOUT` |
+| `recv()` / `send()` | 读写连接 fd | 读写连接 fd | `EINTR`、`EAGAIN`、`EPIPE` |
+| `close()` | 关连接 fd | 关连接 fd | 漏关导致 `CLOSE_WAIT` 堆积 |
+
+```mermaid
+sequenceDiagram
+    participant S as "服务端进程"
+    participant SK as "服务端内核"
+    participant CK as "客户端内核"
+    participant C as "客户端进程"
+    S->>SK: "socket + bind + listen 进入 LISTEN"
+    C->>CK: "socket + connect"
+    CK->>SK: "SYN"
+    SK->>CK: "SYN + ACK"
+    CK->>SK: "ACK"
+    SK->>S: "accept 返回一个新的 fd"
+    C->>CK: "send hello"
+    CK->>SK: "数据段"
+    SK->>S: "recv 返回"
+    S->>SK: "send hello"
+    SK->>CK: "数据段"
+    CK->>C: "recv 返回"
+    C->>CK: "shutdown SHUT_WR"
+    CK->>SK: "FIN"
+    SK->>S: "recv 返回 0"
+    S->>SK: "close 连接 fd"
+    SK->>CK: "FIN"
+```
+
+看图注意两点：`accept()` 发生在握手**之后**，它不参与握手；`recv()` 返回 0 是**对端发了 FIN**，不是"暂时没数据"——暂时没数据在阻塞模式下表现为继续阻塞。
+
+### 字节序与地址结构
+
+网络协议规定多字节整数用**大端**（big-endian，网络序）。x86 和多数 ARM 是小端，所以端口和 IPv4 地址在写进 `sockaddr_in` 之前必须转换。
+
+| 转换 | 用在什么上 | 忘记会怎样 |
+| --- | --- | --- |
+| `htons()` / `ntohs()` | 16 位端口 | 9000 变成 0x2823，连到错误端口 |
+| `htonl()` / `ntohl()` | 32 位整数 | 协议里的长度字段全错 |
+| `inet_pton()` | 文本 IP 转二进制，**结果已是网络序** | 再套一层 `htonl` 又转回来 |
+| `inet_ntop()` | 二进制转文本，用于日志 | — |
+
+```c
+struct sockaddr_in addr;
+memset(&addr, 0, sizeof addr);          /* sin_zero 必须清零 */
+addr.sin_family = AF_INET;
+addr.sin_port = htons(9000);            /* 端口要转，示例值 */
+addr.sin_addr.s_addr = htonl(INADDR_ANY);
+/* 指定地址时用 inet_pton，它写进去的已经是网络序：
+ * inet_pton(AF_INET, "192.168.1.10", &addr.sin_addr);
+ */
+bind(lfd, (struct sockaddr *)&addr, sizeof addr);
+```
+
+下面是同一份地址在内存里的样子，能解释为什么错一位就全错：
+
+```text
+struct sockaddr_in（Linux，16 字节）
+偏移 0   sa_family_t sin_family   2 字节   AF_INET = 2（主机序）
+偏移 2   in_port_t   sin_port     2 字节   网络序
+偏移 4   struct in_addr sin_addr  4 字节   网络序
+偏移 8   char sin_zero[8]         8 字节   填充，必须为 0
+```
+
+`bind()`、`connect()` 的形参是 `struct sockaddr *`，所以必须强转。双栈程序用 `struct sockaddr_storage` 接收地址（足够大），再按 `sa_family` 判断是 v4 还是 v6。要同时支持 v4/v6 又不想手写这些分支，就用 `getaddrinfo()` 拿一份链表逐个尝试。
+
+### 阻塞与非阻塞
+
+`socket()` 默认创建**阻塞** fd：`accept()` 没有新连接就睡，`recv()` 没有数据就睡。这对"一个连接一个线程"的模型没问题，对单线程事件循环是致命的。
+
+| 模式 | 怎么设 | 没数据时 | 适合 |
+| --- | --- | --- | --- |
+| 阻塞 | 默认 | 调用挂起，直到有数据或对端关闭 | 简单服务、每连接一线程 |
+| 超时 | `SO_RCVTIMEO` / `SO_SNDTIMEO` | 到点返回 -1，`errno` 为 `EAGAIN` | 客户端防永久卡死 |
+| 非阻塞 | `fcntl(fd, F_SETFL, O_NONBLOCK)` | 立刻返回 -1，`errno` 为 `EAGAIN` | `select`/`poll`/`epoll` |
+
+```c
+int flags = fcntl(fd, F_GETFL, 0);
+fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+```
+
+非阻塞下有四个返回值必须分清，混在一起写就会出现"看起来在跑、其实数据全丢"的 bug：
+
+- `n > 0`：读到了 `n` 字节，**不保证是完整消息**。
+- `n == 0`：对端关闭（收到 FIN）。
+- `n < 0` 且 `errno == EAGAIN`（等于 `EWOULDBLOCK`）：现在没数据，不是错误，等下次可读。
+- `n < 0` 且 `errno == EINTR`：被信号打断，重试。
+
+:::warning[accept 出来的新 fd 默认仍是阻塞的]
+在 Linux 上，`accept()` 返回的新 socket **不继承**监听 fd 的 `O_NONBLOCK`。所以事件循环里必须对每个新连接单独设一次非阻塞，否则一个慢客户端会把整个循环卡住。这一条在 [Socket 编程陷阱](../../hardware/linux/sockets) 里也强调过，因为它是 epoll 服务端最高频的 bug。
+:::
+
+非阻塞的 `connect()` 更绕：它通常返回 -1 且 `errno == EINPROGRESS`，意思是握手在进行，**不是失败**。之后用 `poll()` 等 `POLLOUT`，再用 `getsockopt(fd, SOL_SOCKET, SO_ERROR, ...)` 取真正的结果，为 0 才算连上。
+
+### 失败时 errno 在说什么
+
+`connect()`、`recv()`、`send()` 返回 -1 只说明"这次调用没成功"，真正的原因在 `errno`。下面这几个是排查时最常遇到的，区分它们能省掉大量瞎猜：
+
+| errno | 出现在 | 含义 | 下一步 |
+| --- | --- | --- | --- |
+| `ECONNREFUSED` | `connect` | 对方端口没有进程监听，回了 RST | 检查服务是否启动、端口是否写错 |
+| `ETIMEDOUT` | `connect` | 握手包没人回应（防火墙丢弃或主机不可达） | 查路由与防火墙，别只查服务 |
+| `ENETUNREACH` / `EHOSTUNREACH` | `connect` | 本机没有到该网段的路由 | 查 `ip route` |
+| `EADDRINUSE` | `bind` | 端口被占或 TIME_WAIT 残留 | 设 `SO_REUSEADDR`，再确认没有别的进程 |
+| `EINTR` | 任意阻塞调用 | 被信号打断，**不是错误** | 直接重试 |
+| `EPIPE` | `write` / `send` | 对端已关闭（收到 RST） | 结束该连接，不要重试 |
+| `ECONNRESET` | `recv` / `write` | 连接被重置 | 按断开处理，重连由上层决定 |
+
+:::tip[先分清"连不上"和"连上了但不回数据"]
+`connect()` 成功只证明三次握手完成，**不证明对方应用在工作**。监听队列由内核维护，进程卡死时握手照样能成。所以客户端必须有读超时，否则会一直等一个永远不会来的响应。
+:::
+
+C 里设读超时不用改阻塞模式：
+
+```c
+struct timeval tv = { .tv_sec = 5, .tv_usec = 0 };   /* 示例值 */
+setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+/* 之后 recv 超时返回 -1，errno 为 EAGAIN 或 EWOULDBLOCK */
+```
+
+Python 里更直接：`socket.create_connection(..., timeout=5)` 之后，这个 socket 的所有阻塞操作都带同一个超时，超时抛 `socket.timeout`（3.10 起是 `TimeoutError` 的别名）。
+
+### SIGPIPE 与 EPIPE
+
+往一个已经被对端关闭的连接写数据，内核会给你发 `SIGPIPE`。这个信号的**默认动作是终止进程**，不是忽略。所以"客户端一断，服务端跟着死"不是玄学。处理方式二选一：`signal(SIGPIPE, SIG_IGN)` 全局忽略，或者每次 `send` 带 `MSG_NOSIGNAL`（Linux 专有）。
+
+忽略之后，`write()` 会返回 -1、`errno == EPIPE`。注意时序：对端 `close()` 之后，你的**第一次**写往往还能成功（数据进了发送缓冲区）；对端内核收到这段数据后回 RST，**第二次**写才会拿到 `EPIPE`。所以不能靠单次写成功判断对端还在。
+
+| 现象 | 含义 | 处理 |
+| --- | --- | --- |
+| 进程收到 `SIGPIPE` 直接退出 | 默认动作是终止 | 启动时 `signal(SIGPIPE, SIG_IGN)` |
+| `write` 返回 -1 / `EPIPE` | 对端已关闭且回了 RST | 停止发送，关闭连接，清理会话 |
+| `write` 返回 -1 / `ECONNRESET` | 连接被重置（对端异常退出） | 同上，按断开处理 |
+
+`EPIPE` 不是"重试就能好"的错误。任何一次写拿到它，这条连接就已经废了。
+
+### TIME_WAIT 与 SO_REUSEADDR
+
+主动关闭连接的一方会进入 `TIME_WAIT`，Linux 上持续 2MSL（默认 60 秒）。这期间四元组不能被新连接复用，所以**重启一个刚关闭过连接的服务器**时，`bind()` 会失败。
+
+```c
+int on = 1;
+setsockopt(lfd, SOL_SOCKET, SO_REUSEADDR, &on, sizeof on);   /* 必须在 bind 之前 */
+```
+
+它解决的是"地址上还有 TIME_WAIT 残留"这个具体问题，不会让两个**正在监听**的进程绑同一端口——那是 `SO_REUSEPORT` 的行为。把 `SO_REUSEADDR` 当成"随便绑"的许可证，会在排查端口冲突时误导你。
+
+:::danger[不要靠缩短 TIME_WAIT 来"优化"]
+`TIME_WAIT` 存在有两个硬理由：保证最后一个 ACK 丢了还能重发；让旧连接的残留报文在网络里消亡，不串到复用同一四元组的新连接上。`tcp_fin_timeout` 管的是 `FIN_WAIT_2`，改不了 `TIME_WAIT` 的 2MSL。正确做法是减少短连接（连接池、长连接），而不是调参数。细节见 [TCP/IP 协议深入](../../hardware/linux/tcp-ip)。
+:::
+
+### close 与 shutdown 的区别
+
+这两个函数经常被当成同义词，实际语义差得很远。
+
+| 维度 | `close(fd)` | `shutdown(fd, how)` |
+| --- | --- | --- |
+| 作用对象 | fd 引用计数 | 连接本身 |
+| 发 FIN 的时机 | 最后一个引用关闭时 | 调用时立刻（`SHUT_WR`） |
+| 还能不能读 | 不能，fd 已失效 | `SHUT_WR` 后仍可读 |
+| 接收缓冲有未读数据 | Linux 会回 RST | 不影响 |
+| 能否只关一半 | 不能 | 能（`SHUT_WR` / `SHUT_RD`） |
+| 何时用 | 会话彻底结束 | 告诉对端"我不再发了" |
+
+`shutdown(SHUT_WR)` 只发 FIN，读方向还开着，这叫**半关闭**。协议里"请求发完了，等响应"就该用它：客户端发完请求后半关闭，服务端 `recv` 到 0 就知道请求结束，处理完再回响应，最后各自 `close`。
+
+反过来，如果 `close()` 时接收缓冲区里还有没读的数据，Linux 会发 RST 而不是 FIN，对端可能连已经发出的响应都收不到。所以"读干净再关"不是讲究，是正确性。
+
+## 怎么做
+
+按这个顺序写服务端，每一步的失败都要处理：
+
+1. **`signal(SIGPIPE, SIG_IGN)`**：放在 `main` 开头，早于任何 socket 操作。
+2. **`socket(AF_INET, SOCK_STREAM, 0)`**：失败说明 fd 耗尽或协议栈不可用。
+3. **`setsockopt(SO_REUSEADDR)` 后 `bind`**：端口用 `htons`；只想本机访问就绑 `INADDR_LOOPBACK`。
+4. **`listen(lfd, backlog)`**：backlog 是示例值，真实上限受 `net.core.somaxconn` 约束。
+5. **循环 `accept`，每个新 fd 单独决定阻塞模式**：处理 `EINTR`。
+6. **读写循环后 `close(cfd)`**：`recv` 返回 0 就结束；`write_all` 处理短写；`close` 放在所有退出路径上。
+
+## 代码
+
+### C 服务端：单连接阻塞 echo
+
+```c
+/* echo_server.c
+ * gcc -std=c11 -Wall -Wextra -O2 echo_server.c -o echo_server
+ */
+#include <arpa/inet.h>
+#include <errno.h>
+#include <netinet/in.h>
+#include <signal.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
+#define PORT     9000      /* 示例端口 */
+#define BACKLOG  16        /* 示例值，不是"最优值" */
+
+static ssize_t write_all(int fd, const void *buf, size_t len)
+{
+    const char *p = buf;
+    size_t left = len;
+    while (left > 0) {
+        ssize_t n = write(fd, p, left);
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            return -1;
+        }
+        p += n;
+        left -= (size_t)n;
+    }
+    return (ssize_t)len;
+}
+
+int main(void)
+{
+    signal(SIGPIPE, SIG_IGN);
+
+    int lfd = socket(AF_INET, SOCK_STREAM, 0);
+    if (lfd < 0) { perror("socket"); return 1; }
+
+    int on = 1;
+    if (setsockopt(lfd, SOL_SOCKET, SO_REUSEADDR, &on, sizeof on) < 0)
+        perror("setsockopt");           /* 失败不致命，但重启时会疼 */
+
+    struct sockaddr_in addr;
+    memset(&addr, 0, sizeof addr);
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(PORT);
+    addr.sin_addr.s_addr = htonl(INADDR_ANY);
+
+    if (bind(lfd, (struct sockaddr *)&addr, sizeof addr) < 0) { perror("bind"); return 1; }
+    if (listen(lfd, BACKLOG) < 0) { perror("listen"); return 1; }
+    printf("listening on 0.0.0.0:%d\n", PORT);
+
+    for (;;) {
+        struct sockaddr_in peer;
+        socklen_t plen = sizeof peer;
+        int cfd = accept(lfd, (struct sockaddr *)&peer, &plen);
+        if (cfd < 0) {
+            if (errno == EINTR) continue;
+            perror("accept");
+            break;
+        }
+
+        char ip[INET_ADDRSTRLEN] = "?";
+        inet_ntop(AF_INET, &peer.sin_addr, ip, sizeof ip);
+
+        char buf[4096];                 /* 示例缓冲区 */
+        for (;;) {
+            ssize_t n = recv(cfd, buf, sizeof buf, 0);
+            if (n < 0) {
+                if (errno == EINTR) continue;
+                perror("recv");
+                break;
+            }
+            if (n == 0) break;          /* 对端发了 FIN */
+            if (write_all(cfd, buf, (size_t)n) < 0) {
+                if (errno != EPIPE) perror("write");
+                break;
+            }
+        }
+        close(cfd);
+        printf("connection from %s closed\n", ip);
+    }
+    close(lfd);
+    return 0;
+}
+```
+
+### Python 客户端：与上面的 C 服务端互通
+
+```python
+# echo_client.py
+import socket
+
+HOST, PORT = "127.0.0.1", 9000
+MSG = b"hello from python\n"
+
+with socket.create_connection((HOST, PORT), timeout=5) as s:
+    s.sendall(MSG)
+
+    got = bytearray()
+    while len(got) < len(MSG):           # 短读：凑够一整个回显
+        chunk = s.recv(4096)
+        if not chunk:
+            break
+        got += chunk
+    print("echo:", got.decode(), "bytes:", len(got))
+
+    s.shutdown(socket.SHUT_WR)           # 半关闭：不发数据了，但还能读
+    print("after shutdown, recv:", s.recv(4096))
+```
+
+### Python 服务端：反过来让 C 当客户端
+
+```python
+# echo_server.py
+import socket
+
+srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+srv.bind(("127.0.0.1", 9000))
+srv.listen(16)
+
+while True:
+    conn, peer = srv.accept()
+    with conn:                            # 退出 with 时一定 close
+        while True:
+            data = conn.recv(4096)
+            if not data:
+                break
+            conn.sendall(data)
+    print("closed", peer)
+```
+
+两边用的是同一套语义：`sendall` 对应"写循环"，`with conn` 对应"所有路径都 `close`"。把 C 客户端的地址改成 `127.0.0.1:9000` 就能和这份 Python 服务端对接，报文里没有任何语言相关的约定。
+
+## 验证
+
+```bash
+# 1. 编译并启动服务端
+gcc -std=c11 -Wall -Wextra -O2 echo_server.c -o echo_server
+./echo_server
+
+# 2. 另开一个终端：确认监听状态
+ss -tlnp 'sport = :9000'
+
+# 3. 跑客户端，预期输出两行
+python3 echo_client.py
+# echo: hello from python
+#  bytes: 18
+# after shutdown, recv: b''
+
+# 4. 看连接状态变化（客户端还连着时执行）
+ss -tanp 'sport = :9000 or dport = :9000'
+```
+
+逐项确认：
+
+1. **回显字节数对得上**：`bytes: 18` 是 `hello from python\n` 的长度，少一个字节说明循环条件写错。
+2. **半关闭后 `recv` 返回 `b""`**：服务端读到 0 字节后 `close`，客户端才收到 FIN。
+3. **进程不再被 SIGPIPE 杀死**：把 `signal(SIGPIPE, SIG_IGN)` 注释掉重新编译，客户端在收到回显前强行断开，再让服务端写一次。预期是服务端进程直接退出（默认动作），加上这一行后只打印 `write: Broken pipe` 并继续服务。
+4. **TIME_WAIT 与重启**：服务端被 Ctrl-C 后立刻重启。如果服务端曾主动关闭过连接，去掉 `SO_REUSEADDR` 时 `bind` 报 `EADDRINUSE`；加上后能立刻绑上。`ss -tan state time-wait` 能看到残留条目。
+5. **端口确实在监听**：`ss -tlnp` 的 Local Address 应是 `0.0.0.0:9000`，State 是 `LISTEN`。
+
+`ss` 的输出值得逐列读：LISTEN 行的 `Recv-Q` 是已完成握手但还没被 `accept` 取走的连接数，接近 `Send-Q`（backlog）说明应用 accept 太慢；ESTAB 行的 `Recv-Q` 是内核接收缓冲里还没被应用读走的字节数，持续增长说明应用读得比网络慢。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 客户端连上但收不到数据 | 服务端 `accept` 后没读写；或端口没 `htons` 连错地方 | 在 `accept` 后打印对端地址，确认握手成功 |
+| 重启报 `Address already in use` | 上个连接在 TIME_WAIT，没设 `SO_REUSEADDR` | `bind` 前设 `SO_REUSEADDR` |
+| 客户端断开后服务端进程消失 | `SIGPIPE` 默认动作是终止进程 | 启动时 `signal(SIGPIPE, SIG_IGN)` |
+| 只收到一部分数据 | `recv` 返回小于请求量；`write` 短写没循环 | 读写都写循环，按返回值推进指针 |
+| 大量连接停在 `CLOSE_WAIT` | 代码漏了 `close()`，TCP 不会自己关 | 所有退出路径统一 `close`，或用 `with` / RAII |
+| epoll 服务端偶尔整体卡住 | `accept` 出的新 fd 默认仍是阻塞的 | 每个新连接单独设 `O_NONBLOCK` |
+| 客户端收到 RST 而不是 FIN | `close` 时接收缓冲还有未读数据 | 先读到 0 再 `close`，或先 `shutdown(SHUT_WR)` |
+
+## 下一步
+
+- [TCP 粘包与协议设计](./05-tcp-framing)：连接通了之后，下一个问题就是"一次 `recv` 到底是一条消息还是半条"。
+- [HTTP 服务：从手写报文到反向代理](./06-http-server)：把这里的读写循环套上应用层协议。
+- [Socket 编程陷阱](../../hardware/linux/sockets)：按坑速查的版本，写完代码回来对照一遍。
+- [TCP/IP 协议深入](../../hardware/linux/tcp-ip)：状态机、TIME_WAIT、Nagle 与延迟确认的完整解释。
+
+## 参考资料
+
+1. RFC 9293《Transmission Control Protocol（TCP）》：https://www.rfc-editor.org/rfc/rfc9293.html
+2. `socket(7)` 手册（地址结构、`SO_REUSEADDR`、`SO_RCVTIMEO` 的语义）：https://man7.org/linux/man-pages/man7/socket.7.html
+3. `accept(2)` 手册（新 socket 不继承 `O_NONBLOCK` 的说明）：https://man7.org/linux/man-pages/man2/accept.2.html
+4. Python 官方文档 `socket` 模块（`sendall`、`shutdown`、`create_connection`）：https://docs.python.org/3/library/socket.html

@@ -122,3 +122,99 @@ esptool.py --chip esp32s3 --port COM5 flash_id
 ```
 
 **模块型号命名规则**：`ESP32-S3-WROOM-1-N16R8` = N16R8 表示 16MB Flash + 8MB PSRAM。
+
+## ADC 与触摸通道全表
+
+ESP32-S3 有两组 ADC、14 路电容触摸，**通道号和 GPIO 号不是一回事**，写代码时用的是通道号。
+
+| GPIO | ADC1 | ADC2 | 触摸 | 备注 |
+| --- | --- | --- | --- | --- |
+| GPIO1 | CH0 | — | TOUCH1 | |
+| GPIO2 | CH1 | — | TOUCH2 | |
+| GPIO3 | CH2 | — | TOUCH3 | strapping，慎用 |
+| GPIO4 | CH3 | — | TOUCH4 | |
+| GPIO5 | CH4 | — | TOUCH5 | |
+| GPIO6 | CH5 | — | TOUCH6 | |
+| GPIO7 | CH6 | — | TOUCH7 | |
+| GPIO8 | CH7 | — | TOUCH8 | 默认 I2C SDA |
+| GPIO9 | CH8 | — | TOUCH9 | 默认 I2C SCL |
+| GPIO10 | CH9 | — | TOUCH10 | 默认 SPI SS |
+| GPIO11 | — | CH0 | TOUCH11 | 默认 SPI MOSI |
+| GPIO12 | — | CH1 | TOUCH12 | 默认 SPI SCK |
+| GPIO13 | — | CH2 | TOUCH13 | 默认 SPI MISO |
+| GPIO14 | — | CH3 | TOUCH14 | |
+| GPIO15 | — | CH4 | — | |
+| GPIO16 | — | CH5 | — | |
+| GPIO17 | — | CH6 | — | |
+| GPIO18 | — | CH7 | — | |
+| GPIO19 | — | CH8 | — | USB D- |
+| GPIO20 | — | CH9 | — | USB D+ |
+
+**两条铁律**：
+
+1. **WiFi / BLE 开启时 ADC2 不可用**（射频占用），读出来全是 4095 或直接报错。要联网又要采模拟量，只能全排到 ADC1（GPIO1～10）。
+2. **S3 没有 DAC**。老 ESP32 教程里的 GPIO25/26 输出模拟电压在 S3 上不存在，替代方案是 LEDC 做 PWM 再 RC 滤波，或用外部 I2S DAC。
+
+:::warning[S3 上不存在的 GPIO]
+ESP32-S3 的 GPIO 编号只有 **0～21 与 26～48**。GPIO22～25 在 S3 上根本不存在，网上抄来的代码如果用了 22/23/24/25，编译能过但引脚无响应——因为那是老 ESP32 的编号。
+:::
+
+## Strapping 脚：复位瞬间被采样
+
+这四个脚在上电/复位的一瞬间会被芯片读取电平，**决定启动方式**。外设如果把它们拉错电平，板子会表现为"烧录失败"或"程序不跑"。
+
+| GPIO | 作用 | 电平含义 | 接线建议 |
+| --- | --- | --- | --- |
+| GPIO0 | 启动模式选择 | 1 = 正常 Flash 启动；0 = 下载模式 | 板载 BOOT 键，别外接下拉 |
+| GPIO3 | JTAG 信号源 | 0 = USB-JTAG；1 = 排针 JTAG | 别在复位时被拉低 |
+| GPIO45 | VDD_SPI 电压 | 0 = 3.3V；1 = 1.8V | 拉错会开不了机，接了外设务必确认 |
+| GPIO46 | ROM 日志打印 | 0 = 打印；1 = 关闭 | 一般悬空 |
+
+**排查口诀**：板子插上就进下载模式（串口一直等 `....`）→ 先怀疑 GPIO0 被外设拉低；烧录完不运行 → 怀疑 GPIO45/46。
+
+## JTAG 调试脚
+
+| 信号 | GPIO | 说明 |
+| --- | --- | --- |
+| MTCK | GPIO39 | JTAG 时钟 |
+| MTDO | GPIO40 | JTAG 数据输出 |
+| MTDI | GPIO41 | JTAG 数据输入 |
+| MTMS | GPIO42 | JTAG 模式选择 |
+
+DevKitC-1 上这四个脚已经引到排针，可以直接接 ESP-Prog 或用 OpenOCD 的 `esp_usb_jtag`（走 USB 口，不占排针）。**占了这四个脚就失去硬件断点能力**，调试期建议留空。
+
+## 外设默认脚（Arduino-ESP32 约定）
+
+S3 有 GPIO 交换矩阵（GPIO Matrix），理论上绝大多数外设可以路由到任意引脚；下表只是"库默认值"，改 `begin()` 参数就能换。
+
+| 外设 | 默认脚 | 可改吗 |
+| --- | --- | --- |
+| I2C | SDA=8, SCL=9 | 可，`Wire.begin(sda, scl)` |
+| SPI（FSPI） | SCK=12, MISO=13, MOSI=11, SS=10 | 可，`SPI.begin(sck, miso, mosi, ss)` |
+| UART0（日志） | TX=43, RX=44 | 不建议改 |
+| USB CDC | D-=19, D+=20 | 不可改 |
+| LED | 48（v1.0）/ 38（v1.1） | — |
+| ADC | 见上表 | 通道固定，脚不可换 |
+
+## 供电与电流
+
+| 项 | 数值 | 说明 |
+| --- | --- | --- |
+| 板载 3V3 输出能力 | 约 600 mA | 由 USB 5V 经 LDO 变换，扣除芯片自身约 100 mA 后的余量 |
+| 单个 GPIO 拉/灌电流 | 建议 ≤ 20 mA，极限 40 mA | 直驱 LED 要串 220Ω～1kΩ |
+| 所有 GPIO 电流总和 | 建议 ≤ 200 mA | 超了会掉压复位 |
+| WiFi 发射瞬时电流 | 峰值约 350 mA | 供电不足的典型现象是"一联网就重启" |
+| 5V 引脚 | 直通 USB | 可给舵机、灯带取电，但**必须共地** |
+
+:::caution[大电流外设必须独立供电]
+舵机、直流电机、WS2812 灯带、继电器不要从板载 3V3 取电。正确做法：外设用独立 5V 电源，**GND 与开发板 GND 连在一起**，信号线照常接 GPIO。共地这一步漏了，表现为"信号乱跳"或"完全不动"。
+:::
+
+## 按用途选脚的四条原则
+
+1. **能不用 strapping 脚就不用**（0/3/45/46），省掉一类玄学故障。
+2. **模拟量只排 ADC1**（1～10），除非确定永远不联网。
+3. **要中断的输入脚避开 39～42**，留作 JTAG 调试。
+4. **RGB 灯、USB、UART0 三组脚先固定下来**，剩下的再分给外设。
+
+排完脚建议直接画一张自己的接线表贴在工作台，比记住 40 多个编号靠谱。

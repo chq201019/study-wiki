@@ -1,0 +1,44 @@
+---
+title: 系统与网络编程
+sidebar_position: 0
+description: 十二页讲清进程线程、虚拟内存、文件 IO、Socket、协议分帧、HTTP、epoll、定时器、序列化、日志、性能剖析与交叉编译部署——从写得出到跑得稳。
+---
+
+# 系统与网络编程
+
+**这一栏解决什么问题**：程序在本机能跑，放到板子上就崩；服务端一连多就卡死；配置文件写一半掉电，重启读不出来；日志打了几个 G 却找不到出问题那一行。这些问题不属于某门语言，属于**操作系统与网络的基本功**。
+
+## 怎么读
+
+前六页是「单机底座」，后六页是「联网与运维」。按顺序读最稳：
+
+| # | 页面 | 解决什么 |
+| --- | --- | --- |
+| 1 | [进程与线程：隔离与共享的代价](./01-process-thread) | 地址空间、fork/exec、上下文切换、GIL、怎么选 |
+| 2 | [虚拟内存：页表、缺页与 mmap](./02-virtual-memory) | 地址翻译、三类缺页、mmap、怎么读内存映射 |
+| 3 | [文件 IO：缓冲、fsync 与原子写](./03-file-io) | 四层缓冲、fsync 边界、rename 原子替换 |
+| 4 | [Socket 编程：从连接到关闭的完整生命周期](./04-socket-basics) | bind/listen/accept、字节序、TIME_WAIT、close 语义 |
+| 5 | [TCP 粘包与协议设计：消息边界到底该谁定](./05-tcp-framing) | 三种分帧、长度前缀、半包处理、心跳重连 |
+| 6 | [HTTP 服务：从手写报文到反向代理](./06-http-server) | 报文解析、chunked、keep-alive、为什么放在 nginx 后 |
+| 7 | [IO 多路复用：select、poll 与 epoll](./07-io-multiplexing) | LT/ET、事件循环骨架、惊群与 EPOLLEXCLUSIVE |
+| 8 | [定时器与事件循环：把「到点做事」做准](./08-timer-eventloop) | 单调时钟、最小堆/时间轮、漂移补偿、信号处理 |
+| 9 | [序列化选型：JSON、CBOR 与 Protobuf](./09-serialization) | 精度坑、紧凑编码、schema 演进、TLV |
+| 10 | [日志与可观测性：出事时你希望当初记了什么](./10-logging-observability) | 结构化日志、采样限流、上下文、轮转保留 |
+| 11 | [性能剖析：从计数器到火焰图](./11-profiling) | perf、火焰图、py-spy、GPIO 打点、观察者效应 |
+| 12 | [交叉编译与部署：让二进制在目标板上跑起来](./12-cross-compile-deploy) | 工具链三元组、sysroot、glibc/musl、systemd 与回滚 |
+
+:::warning[别跳过第 3 页]
+「写文件」看起来最简单，但掉电丢配置、日志写一半、并发写互相覆盖，全都出在这一页。先把原子写做对，再写业务。
+:::
+
+## 和其他板块的关系
+
+- C 与 Python 的语法、内存模型分别在 [C 主线](../c/) 与 [Python 主线](../python/)。
+- 嵌入式侧的进程、网络与外设在 [Linux 嵌入式](../../hardware/linux/) 与 [ESP32 无线](../../hardware/esp-basics/) 里。
+- 数据结构（环形缓冲、最小堆、哈希）在 [算法与数据结构](../algorithms/)。
+
+## 下一步
+
+- 补语言基础 → [C 语言主线](../c/) · [Python 主线](../python/)
+- 上板子做联网设备 → [硬件开发](../../hardware/)
+- 查 API 与错误码 → [速查表](../../reference/)

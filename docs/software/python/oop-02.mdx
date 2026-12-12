@@ -72,7 +72,7 @@ bool   : True | bool(Vec(0,0)): False
 跨类型 : False
 ```
 
-### 常用魔术方法速查
+## 常用魔术方法速查
 
 | 类别 | 方法 | 触发 |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ bool   : True | bool(Vec(0,0)): False
 | 上下文 | `__enter__` / `__exit__` | `with` |
 | 属性 | `__getattr__` `__getattribute__` `__setattr__` | 属性访问（第 7 页） |
 
-### `__repr__` vs `__str__`
+## `__repr__` vs `__str__`
 
 ```python
 import datetime
@@ -110,7 +110,7 @@ str : 2024-01-01
 
 没定义 `__str__` 时，`str()` 会退回用 `__repr__`。**写类时至少定义 `__repr__`**，调试时收益巨大。
 
-### `NotImplemented`：比较的正确写法
+## `NotImplemented`：比较的正确写法
 
 ```python
 class N:

@@ -1,0 +1,355 @@
+---
+id: 02-array-string
+title: "数组与字符串：连续内存的代价与红利"
+sidebar_position: 2
+description: "二维数组为什么换一种遍历顺序就慢一个数量级、越界为什么调试时看不出来、C 字符串与 Python str 的长度语义差在哪，以及嵌入式里用定长缓冲替代 strlen 的写法。"
+---
+
+# 数组与字符串：连续内存的代价与红利
+
+**这页解决什么问题**：你在 MCU 上解析一帧串口数据，循环里写 `for (i = 0; i < strlen(buf); i++)`，帧长 200 字节时看不出问题，帧长 2KB 时 CPU 占用突然上去了；或者你写 `a[n] = x` 越界了一个元素，程序没有立刻崩，而是另一个变量莫名其妙变了。数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容。
+
+这页和 [字符串基础](../c-basics/13-string) 的分工：那页讲 C 字符串的语法和常用库函数，这页讲**连续内存的物理代价**——行主序、缓存行、越界与 UB、长度语义，以及工程上怎么把它写对。Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 [Python 数据类型](../python/datatypes-01)。
+
+## 原理
+
+### 数组是"首地址 + 下标乘元素大小"
+
+C 的数组在内存里是一块连续区域，`a[i]` 在语义上等价于 `*(a + i)`，地址是 `首地址 + i * sizeof(元素)`。这个乘法就是数组随机访问 O(1) 的全部秘密，也是它所有限制的来源：
+
+- **元素类型必须一致**，否则没法用固定步长跳。
+- **长度不随数据走**，`int a[10]` 传给函数后就退化成 `int *`，函数里再 `sizeof` 只能得到指针大小。
+- **不做边界检查**，下标是否合法由程序员保证（下一节讲越界）。
+
+```c
+int a[5];
+int *p = a;          /* 数组名退化为指向首元素的指针 */
+/* a[2] == *(a + 2) == *(p + 2) == p[2] */
+```
+
+### 行主序与缓存行
+
+C 的二维数组是**行主序**：`a[i][j]` 的地址是 `base + (i * COLS + j) * sizeof(T)`。也就是说，同一行的元素在内存里挨着，换行要跨过整行的长度。
+
+```mermaid
+flowchart TD
+    M1["内存顺序：a[0][0] 到 a[0][3]"] --> M2["接着 a[1][0] 到 a[1][3]"]
+    M2 --> M3["最后 a[2][0] 到 a[2][3]"]
+    M1 --> ROW["按行遍历：i 在外 j 在内<br/>每一步挨着上一个元素"]
+    M2 --> COL["按列遍历：j 在外 i 在内<br/>每一步跨过一整行"]
+    ROW --> FAST["顺序访问<br/>预取器友好"]
+    COL --> SLOW["每次都可能 miss<br/>有效带宽降一个量级"]
+```
+
+CPU 取数据以**缓存行**为单位，x86-64 常见 64 字节，很多 MCU 的 D-Cache 是 32 字节（查你芯片手册）。一行 64 字节能装 16 个 `int`。按行遍历时，一次 miss 之后的十几个元素都命中；按列遍历时，每取一个元素就跳到下一行，缓存行里剩下的数据在下次循环里早被挤掉了。
+
+这也解释了为什么"把二维数组当一维用"往往更快：`for (i = 0; i < ROWS * COLS; i++) sum += flat[i];` 的访问模式和内存布局完全一致，编译器也更容易向量化。
+
+:::tip[判断一段代码是否缓存友好，只问一句]
+**下一次访问的地址，是不是紧挨着上一次？** 是，硬件预取和缓存行都在帮你；不是，再低的复杂度也要为每次 miss 付延迟。
+:::
+
+### 越界与未定义行为
+
+C 标准不要求检查下标。`a[n]`（n 等于长度）是**未定义行为**（undefined behavior，UB），意思是标准不规定会发生什么：可能读到相邻变量、可能写到返回地址、可能什么都不发生，也可能在换一台机器/换一个优化等级后崩溃。
+
+UB 最麻烦的地方不是"崩溃"，而是**编译器可以假设它不会发生**，并据此做优化。比如编译器可能认为"既然你写了 `a[i]`，那 `i` 一定在范围内"，从而删掉你后面写的边界判断。这类 bug 在 `-O0` 下正常、`-O2` 下出错，是嵌入式调试里最耗时间的一类。
+
+- **越界读**通常无声无息，读到的是栈上/堆上的残留数据，表现为"偶尔算出离谱的值"。
+- **越界写**可能改掉相邻变量、结构体里的长度字段、甚至栈上的返回地址；改到返回地址时表现为"函数返回时跑飞"。
+- **检测手段**：桌面/服务器上用 AddressSanitizer（`-fsanitize=address`）和 UBSan；MCU 上没有 ASan，只能靠 MPU、栈哨兵（canary）、静态分析和你自己的边界检查。
+
+### C 字符串、Python `str`、`bytes` 的语义差异
+
+C 的字符串是"以 `\0` 结尾的 `char` 数组"，**长度是数出来的**；Python 的 `str` 是 Unicode 码点序列，**长度是存起来的**；`bytes` 是字节序列，长度同样存起来。三者的差别不只是语法：
+
+| 维度 | C `char *` / `char[]` | Python `str` | Python `bytes` |
+| --- | --- | --- | --- |
+| 长度获取 | `strlen` 逐字节数，O(n) | `len()` 直接读头部，O(1) | `len()` 直接读头部，O(1) |
+| 终止符 | 必须有 `\0` 才算字符串 | 没有，可以包含 `\0` | 没有，可以包含 `\0` |
+| 可变性 | 数组可改，字面量不可改 | 不可变，所有"修改"都产生新对象 | 不可变 |
+| 内容单位 | 字节 | Unicode 码点 | 字节 |
+| 编码 | 约定（通常是 UTF-8） | 已解码的文本 | 原始字节，需 `decode` |
+| 切片/截取 | 指针运算，O(1)，但不产生新串 | 产生新对象，O(n) 拷贝 | 产生新对象，O(n) 拷贝 |
+| 越界 | UB，不检查 | 抛 `IndexError` | 抛 `IndexError` |
+| 内存开销 | 每字节 1 字节 + 结尾 1 字节 `\0` | 有对象头，按最大码位选 1/2/4 字节表示 | 有对象头 + 每字节 1 字节 |
+
+几个容易踩的点：
+
+- **`strlen` 是 O(n)**。写在循环条件里就变成 O(n²)：每轮都从头数一遍。
+- **`sizeof` 不是 `strlen`**。`char buf[32]` 的 `sizeof` 是 32，不管里面装了几个字符；`char *p` 的 `sizeof` 是指针大小。
+- **`char` 的符号性由实现决定**。比较字节值时用 `unsigned char` 或 `uint8_t`，别用裸 `char`。
+- **Python 的 `len(str)` 是码点数，不是字节数，也不是"用户看到的字符数"**。`len("é")` 是 1（预组合），`len("e\u0301")` 是 2（组合字符）；`len("中文")` 是 2，UTF-8 编码后是 6 字节。
+- **`str` 与 `bytes` 的边界必须显式跨过**：文件、socket、串口读进来的是 `bytes`，要 `decode` 才能当文本处理；写出去要 `encode`。混用会直接抛 `TypeError`，这是好事，比 C 里静默地按字节处理安全。
+
+### 定长缓冲 + 长度字段：嵌入式为什么常这么做
+
+协议解析、命令行、日志行这类场景，长度是有上限的。与其用 `malloc` 加 `strlen`，不如把"容量"和"当前长度"一起放进结构体：
+
+```c
+struct frame {
+    char data[64];
+    uint16_t len;      /* 不变式：len <= sizeof(data) - 1 */
+};
+```
+
+好处是：
+
+1. **长度已知**，追加、比较、切分都是 O(1) 取长度 + O(k) 拷贝，不再反复 `strlen`。
+2. **内存可预算**，`sizeof(struct frame)` 在编译期确定，链接器能算进 `.bss`，不会运行时分配失败。
+3. **能装二进制**，中间可以有 `\0`；只有需要当 C 字符串用时才维护结尾的 `\0`。
+4. **边界检查只写一处**，所有写入走同一个 `append` 函数，溢出返回错误码而不是踩内存。
+
+代价是**容量固定**：超长帧必须截断或分片，且结构体本身要占满 `sizeof`（64 字节缓冲就是 64 字节，不管这帧只有 3 字节）。在 RAM 紧张的 MCU 上，这个代价通常比堆碎片和运行时失败更可控。
+
+## 怎么做
+
+### 遍历：让访问顺序等于内存顺序
+
+1. 找出最内层循环访问的那个维度，把它放在**内存连续**的方向上。C 的二维数组要把列下标放内层。
+2. 能用一维数组就别用二维：`flat[i * COLS + j]` 和 `a[i][j]` 生成同样的地址，但前者传参不退化、`sizeof` 还能用。
+3. 循环里别调用 `strlen`、别做 `strchr` 之类的全串扫描；长度在进入循环前算一次。
+4. 需要按列处理时，考虑**分块**（一次处理若干行，把块内的列访问集中起来），或者干脆转置一份。
+
+### 反转：双指针，别申请新数组
+
+1. 两个下标 `i = 0`、`j = len - 1`。
+2. 交换 `s[i]` 与 `s[j]`，`i++`、`j--`，直到 `i >= j`。
+3. 空串和单字符要能直接返回；长度用 `size_t` 时注意 `j = len - 1` 在 `len == 0` 时会下溢。
+
+时间复杂度 O(n)，额外空间 O(1)。Python 里 `s[::-1]` 更短，但它**产生新字符串**，长字符串上是 O(n) 额外内存。
+
+### 有序数组去重：读写双指针
+
+1. 数组已排序（没排序先去重再排序，或改用哈希）。
+2. `w` 指向下一个要写的位置，`r` 从 1 扫到 n-1。
+3. 当 `a[r] != a[w - 1]` 时写 `a[w++] = a[r]`。
+4. 返回 `w`，调用方只使用前 `w` 个元素。
+
+这是"原地删除"的通用模板：**读指针永远跑在前面，写指针只在前方出现新值时前进**。不要在循环里 `memmove` 删除元素，那是 O(n²)。
+
+### 切分：先明确空字段的语义
+
+`"a,,b"` 用逗号切分，应该得到 3 个字段还是 2 个？C 的 `strtok` 会**跳过连续分隔符**，Python 的 `str.split(",")` 会**保留空字段**。协议解析里这决定了你会不会错位。
+
+- C：`strtok` 会修改原串、不可重入、跳过连续分隔符；多线程/嵌套解析用 POSIX 的 `strtok_r`，或者自己写一个"扫描到分隔符、返回长度"的函数。
+- Python：`split(sep)` 保留空字段，`split()`（不带参数）按任意空白切分并丢弃空串，`partition(sep)` 只切第一个并保留分隔符。
+
+### 用定长缓冲替代裸 `char *`
+
+1. 定义结构体，容量用宏或 `sizeof` 推导，长度字段选足够宽的类型（`uint16_t` 对 64KB 以内的帧够用）。
+2. 所有写入走 `frame_append`：先算 `strlen(src)`（或由调用方传长度），检查 `len + n` 是否超过 `容量 - 1`。
+3. 成功才 `memcpy`、更新 `len`、补 `\0`；失败返回错误码，**不改变原内容**。
+4. 所有读取用 `len`，不要对 `data` 调 `strlen`；需要传给只认 C 字符串的库时，临时保证 `data[len] == '\0'`。
+5. 初始化时 `len = 0; data[0] = '\0';`，让空帧也是合法 C 字符串。
+
+## 代码
+
+### C：布局、原地反转、去重、定长缓冲
+
+环境：`gcc -std=c11 -O2 -Wall -Wextra`，Windows（MinGW/UCRT）与 Linux 均可编译运行。
+
+```c
+/* arrstr.c */
+#include <stddef.h>
+#include <stdio.h>
+#include <string.h>
+
+#define ROWS 3
+#define COLS 4
+
+static void reverse(char *s)
+{
+    if (s == NULL) return;
+    size_t i = 0, j = strlen(s);
+    if (j == 0) return;             /* 空串：j - 1 会下溢 */
+    for (j--; i < j; i++, j--) {
+        char t = s[i];
+        s[i] = s[j];
+        s[j] = t;
+    }
+}
+
+/* 有序数组原地去重，返回新长度 */
+static size_t dedupe(int *a, size_t n)
+{
+    if (n == 0) return 0;
+    size_t w = 1;                    /* w：下一个写入位置 */
+    for (size_t r = 1; r < n; r++) {
+        if (a[r] != a[w - 1]) a[w++] = a[r];
+    }
+    return w;
+}
+
+struct frame {
+    char data[16];
+    unsigned len;
+};
+
+static void frame_init(struct frame *f)
+{
+    f->len = 0;
+    f->data[0] = '\0';
+}
+
+/* 成功返回 0；放不下返回 -1，且不改动原有内容 */
+static int frame_append(struct frame *f, const char *s)
+{
+    size_t n = strlen(s);
+    if (n > sizeof f->data - 1 - f->len) return -1;
+    memcpy(f->data + f->len, s, n);
+    f->len += (unsigned)n;
+    f->data[f->len] = '\0';
+    return 0;
+}
+
+int main(void)
+{
+    int a[ROWS][COLS];
+
+    /* 行主序：同一行相邻，换行跨过一整行 */
+    printf("int=%zu row=%zu whole=%zu\n", sizeof(int), sizeof a[0], sizeof a);
+    printf("row step=%td col step=%td\n",
+           (char *)&a[1][0] - (char *)&a[0][0],
+           (char *)&a[0][1] - (char *)&a[0][0]);
+    printf("offset a[1][2]-a[0][0]=%td\n",
+           (char *)&a[1][2] - (char *)&a[0][0]);
+
+    char s[] = "hello";
+    reverse(s);
+    printf("reverse=%s\n", s);
+
+    int v[] = {1, 1, 2, 2, 3};
+    size_t m = dedupe(v, sizeof v / sizeof v[0]);
+    printf("dedupe n=%zu:", m);
+    for (size_t i = 0; i < m; i++) printf(" %d", v[i]);
+    printf("\n");
+
+    struct frame f;
+    frame_init(&f);
+    int rc = frame_append(&f, "AT+");
+    printf("append AT+ rc=%d len=%u\n", rc, f.len);
+    rc = frame_append(&f, "+OK");
+    printf("append +OK rc=%d len=%u\n", rc, f.len);
+    rc = frame_append(&f, "0123456789ABC");
+    printf("append 13 bytes rc=%d len=%u text=%s\n", rc, f.len, f.data);
+    printf("frame=%s sizeof=%zu\n", f.data, sizeof f);
+    return 0;
+}
+```
+
+**输出**（上面这段代码在本机跑过，整数宽度为 4 字节时）：
+
+```text
+int=4 row=16 whole=48
+row step=16 col step=4
+offset a[1][2]-a[0][0]=24
+reverse=olleh
+dedupe n=3: 1 2 3
+append AT+ rc=0 len=3
+append +OK rc=0 len=6
+append 13 bytes rc=-1 len=6 text=AT++OK
+frame=AT++OK sizeof=20
+```
+
+最后一行 `sizeof=20` 说明：16 字节缓冲 + 4 字节 `unsigned`，没有填充。定长缓冲的容量是"编译期就付掉"的，`frame` 只有 6 个字符时也占 20 字节。
+
+### Python：长度语义、切分、去重
+
+环境：CPython 3.8+。
+
+```python
+# str_vs_bytes.py
+s = "héllo"
+print(len(s), len(s.encode("utf-8")))      # 码点数 5，UTF-8 字节数 6
+print("e\u0301" == "é", len("e\u0301"))     # 组合字符：相等为 False，长度 2
+
+raw = "AT+OK,12,34,,"
+print(raw.split(","))        # 保留空字段：最后两个是空串
+print(raw.split(",", 2))     # 最多切 2 次，剩下的整体保留
+print(raw.partition(","))    # 只切第一个，分隔符保留在结果里
+
+data = b"AT+OK\x00tail"
+print(len(data), data.split(b"\x00"))       # bytes 可以包含 \0
+
+# 原地去重的 Python 版：语义与 C 版一致，但这里返回新列表
+def dedupe(items):
+    if not items:
+        return []
+    out = [items[0]]
+    for x in items[1:]:
+        if x != out[-1]:
+            out.append(x)
+    return out
+
+print(dedupe([1, 1, 2, 2, 3]))
+print(list("hello")[::-1])   # Python 的反转是切片拷贝，不是原地交换
+```
+
+**预期输出**：
+
+```text
+5 6
+False 2
+['AT+OK', '12', '34', '', '']
+['AT+OK', '12', '34,,']
+('AT+OK', ',', '12,34,,')
+10 [b'AT+OK', b'tail']
+[1, 2, 3]
+['o', 'l', 'l', 'e', 'h']
+```
+
+注意 `raw.split(",", 2)` 的结果里第三段是 `'34,,'`——**只切 2 次，后面的逗号原样保留**。这和 C 里自己扫描时"切到第几个分隔符就停"是同一个语义，写解析器时先想清楚要哪一种。
+
+### 验证越界：让 sanitizer 替你守边界
+
+```bash
+# 编译时打开地址与未定义行为检查（Linux/macOS；MSVC 用 /fsanitize=address）
+gcc -std=c11 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer arrstr.c -o arrstr_asan
+./arrstr_asan
+
+# 打开栈保护时，越界写返回地址通常会被 canary 抓到
+gcc -std=c11 -O2 -fstack-protector-strong arrstr.c -o arrstr_sp
+```
+
+## 验证
+
+1. **布局数字对得上**：`int=4 row=16 whole=48`、`row step=16`、`col step=4`、`a[1][2]` 偏移 24。换成 8 字节的元素类型（如 `long long`）或换行列数，这些数应随之变化，公式是 `COLS * sizeof(T)`。
+2. **反转的边界**：空串 `""`、单字符 `"a"`、全同字符 `"aaaa"`、偶数长度 `"ab"` 都要试；空串不崩说明 `len == 0` 的分支写对了。
+3. **去重的边界**：空数组、全相同、全不同、只有一个元素；返回的新长度必须等于"不同值的个数"，且前 `n` 个元素有序无重复。
+4. **定长缓冲的溢出路径**：连续追加到刚好满、再多 1 字节。预期是返回 -1 且 `len` 不变、`data` 内容不变——**失败不能留下半截数据**。
+5. **sanitizer 全绿**：`-fsanitize=address,undefined` 下运行没有报错。再故意访问一次 `a[ROWS][COLS]`（越界），确认 ASan 能报出来——先确认工具有效，再相信它的沉默。
+6. **Python 语义**：`len("中文".encode("utf-8"))` 应为 6；`"a,b".split(",")` 与 `"a,b".split(",", 1)` 的结果不同；`bytes` 与 `str` 混用应抛 `TypeError`。
+7. **真实帧长复测**：把 `strlen` 放在循环条件里的版本和"先算长度"的版本，各自解析 1000 帧，比较总耗时。预期差距随帧长增大而扩大（O(n²) 对 O(n)），这才是"该不该改"的依据。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 帧越长越慢，呈平方增长 | `for (i = 0; i < strlen(buf); i++)` 每轮重数一遍 | 循环前 `size_t n = strlen(buf);` |
+| 结构体里另一个字段莫名被改 | 数组越界写，踩到相邻成员 | 所有写入走带长度检查的函数；ASan 复现 |
+| `-O0` 正常，`-O2` 跑飞 | 越界触发 UB，编译器按"不会发生"优化 | 修越界；不要靠降优化等级掩盖 |
+| `sizeof(buf)` 在函数里变成 8 | 数组参数退化成指针 | 传长度，或用 `sizeof` 在数组所在的作用域里算 |
+| `strncpy` 后字符串没有结尾 | 源串长度不小于 n 时不会补 `\0` | 手动 `dst[n-1] = '\0'`，或改用 `snprintf` |
+| `strtok` 解析嵌套协议错乱 | 内部保存静态状态，不可重入且跳过连续分隔符 | 用 `strtok_r`，或自己写扫描函数 |
+| 中文按字符处理时错位 | C 里 `strlen` 是字节数，UTF-8 一个汉字 3 字节 | 按字节处理；需要码点时用专门的 UTF-8 库 |
+| Python 切片反转后内存翻倍 | `s[::-1]` 复制整串 | 大字符串用 `bytearray.reverse()` 或流式处理 |
+| 二维数组传参编译报错 | 形参必须给出除第一维外的长度 | `void f(int a[][COLS])` 或传一维指针 + 行列数 |
+
+:::danger[不要用"能跑"证明数组没越界]
+越界读经常返回一个看起来合理的值，越界写经常只破坏一个暂时没用的变量。**沉默不等于正确**。凡是手写下标的地方，都要能说清上界是怎么保证的；说不清就加断言，并在测试里打开 sanitizer。
+:::
+
+## 下一步
+
+- [链表：什么时候它真的比数组快](./03-linked-list)：连续内存的反面，看看指针追逐的代价。
+- [C 指针（下）](../c/pointers-02)：数组退化、指针算术、`const` 与传参的细节。
+- [内存错误四大类与检测](../c/memory-03)：越界、use-after-free、泄漏的系统性排查。
+- [嵌入式 C 关键](../c/embedded)：把定长缓冲放进真实的 MCU 工程时还要注意什么。
+
+## 参考资料
+
+1. `strlen(3)` 手册（返回值是字节数，不含结尾 `\0`）：https://man7.org/linux/man-pages/man3/strlen.3.html
+2. `strtok(3)` 手册（修改原串、不可重入、跳过连续分隔符）：https://man7.org/linux/man-pages/man3/strtok.3.html
+3. Python 文档：文本序列类型 `str`（不可变、长度按码点）：https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str
+4. PEP 393：Flexible String Representation（按最大码位选择 1/2/4 字节的紧凑表示）：https://peps.python.org/pep-0393/

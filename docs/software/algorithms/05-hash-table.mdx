@@ -1,0 +1,446 @@
+---
+id: 05-hash-table
+title: "哈希表：冲突处理决定一切"
+sidebar_position: 5
+description: "哈希函数只负责把键摊开，真正决定性能与实现复杂度的是冲突处理。对比链地址与开放寻址，讲透墓碑与装载因子，并给出一个零 malloc 的定长 C 实现。"
+---
+
+# 哈希表：冲突处理决定一切
+
+30 条串口命令，用 `if-else` 链平均要做 15 次字符串比较；换成一张 64 槽的哈希表，一次哈希加平均一两次比较就能定位。看起来是白捡的便宜，但真正让哈希表在 MCU 上难用的是另外两件事：**删除**，和**没有 malloc**。
+
+分工：[dict：哈希表](../python/datatypes-02) 讲 Python `dict` 的用法、键规则与 `1`/`1.0`/`True` 这类坑；[STL 容器 02](../cpp/stl-containers-02) 讲 `std::map` 与 `unordered_map` 的工程取舍。这页讲数据结构本身：哈希函数、冲突处理、墓碑，以及定长内存上怎么落地。
+
+## 原理
+
+### 哈希函数只做一件事
+
+把任意 key 压成 `[0, N)` 的整数下标。三个要求：**确定性**（同一个键永远同一个值）、**算得快**、**分布均匀**。
+
+字符串最常用 FNV-1a：初始值 `2166136261`，逐字节做 `h ^= byte; h *= 16777619`，32 位自然溢出——不需要除法，也不需要查表，几行就能写完。
+
+取下标有三种方式，取舍在指令层面：
+
+| 方式 | 写法 | 代价 | 问题 |
+| --- | --- | --- | --- |
+| 掩码 | `h & (N - 1)` | 一条 AND | 只用到低位，低位质量差就全撞一起 |
+| 取模 | `h % N` | M0/M0+ 无除法指令，走库函数 | 慢，但 N 可以取质数、混合所有位 |
+| 乘法取高位 | `(h * 2654435761u) >> (32 - k)` | 一次乘法加移位 | 需要 N 是 2 的幂 |
+
+最后一种（Knuth 乘法哈希）是"既要 2 的幂的掩码速度、又不想被低位坑"的折中：常数取 2 的 32 次方除以黄金比例的近似值，乘法把低位的影响进到高位，再取高 `k` 位。
+
+一句话记住这页的主线：**哈希函数决定平均水平，冲突处理决定最坏情况**。哈希函数再漂亮，表里塞满元素之后照样退化。
+
+### 装载因子
+
+装载因子 α = 已用槽数 / 总槽数。开放寻址必须让 α 严格小于 1——没有空槽，查找就永远停不下来，只能走满一圈才敢说"没有"；链地址的 α 可以大于 1，代价是链表变长。
+
+Sedgewick 在《Algorithms》3.4 节给出均匀哈希假设下线性探测的平均探测次数（Proposition M）：
+
+- 命中：约 `1/2 * (1 + 1/(1-α))`
+- 未命中或插入：约 `1/2 * (1 + 1/(1-α)^2)`
+
+把 α 代进去看趋势：
+
+| α | 命中平均探测 | 未命中平均探测 |
+| --- | --- | --- |
+| 0.50 | 1.5 | 2.5 |
+| 0.75 | 2.5 | 8.5 |
+| 0.90 | 5.5 | 50.5 |
+
+（以上是按公式代入算出来的，不是实测；公式前提是均匀哈希，你的键分布未必满足。）这张表说明一件反直觉的事：α 从 0.5 涨到 0.9，**命中**只贵了三倍多，**未命中**却贵了二十倍。而插入前必须先查重，查一个不存在的键也是一次未命中——所以工程上把 α 压在 0.5～0.75，不是为了查得快，是为了**插得快**。
+
+### 链地址 vs 开放寻址
+
+```mermaid
+flowchart LR
+    subgraph CH["链地址：桶加节点"]
+        B0["bucket 0"] --> N1["12"] --> N2["28"]
+        B1["bucket 1"] --> N3["5"]
+    end
+    subgraph OA["开放寻址：元素都在表里"]
+        S0["slot 0：12"] --- S1["slot 1：28"] --- S2["slot 2：5"] --- S3["slot 3：空"]
+    end
+```
+
+| 维度 | 链地址 | 开放寻址（线性探测） |
+| --- | --- | --- |
+| 额外内存 | 每个元素一个节点（指针开销） | 无，元素全在表内 |
+| 装载因子 | 可大于 1 | 必须小于 1 |
+| 删除 | 直接摘链，干净 | 必须留墓碑 |
+| 缓存局部性 | 差，节点分散在堆上 | 好，连续数组，探测就是顺序扫 |
+| 最坏查找 | O(n)，全撞一条链 | O(n)，全表走一圈 |
+| 扩容 | 逐桶迁移 | 整表重建，需要第二块内存 |
+| 需要 malloc | 通常需要（或节点池） | 不需要 |
+
+**Robin Hood 哈希**是线性探测的改良：插入时若当前槽里元素的"探测距离"比新元素小，就把位置让给新元素、自己继续往后找——距离大的留下，距离小的继续走。效果是探测距离的方差变小、长尾被削平；查找时还能"遇到探测距离更小的元素就提前放弃"。删除依然要墓碑，或者用 backward-shift（把后面连续的一段往前挪一格）。
+
+### 删除：为什么必须留墓碑
+
+这是开放寻址最容易写错的地方。假设 `hash(A) = 5`、`hash(B) = 5`：A 占了 5，B 只能落到 6。
+
+```mermaid
+flowchart LR
+    Q["查 B，hash 得 5"] --> S5["slot 5：删除 A 时置为空"]
+    S5 -->|"空槽 = 没找到"| MISS["返回不存在<br/>但 B 明明在 slot 6"]
+    Q -.->|"若改成墓碑"| T5["slot 5：墓碑，继续探测"]
+    T5 --> S6["slot 6：B"]
+    S6 --> HIT["返回 B"]
+```
+
+把 5 置成"空"，B 的探测链就断了。所以删除必须写一个**墓碑**（tombstone，也叫 dummy）：查找遇到墓碑继续走，遇到真空槽才停；插入可以把墓碑复用。
+
+代价是墓碑**照样占着装载因子的份额**。一张反复增删的表会变成"一半是墓碑"，`used` 很小但查找要扫一大片。定长表必须准备重建机制：预留一块同样大的表做双缓冲（RAM 翻倍）、每次插入搬迁几个槽的渐进式 rehash（实现复杂）、干脆限制删除，或者改用链地址。
+
+### Python 的 dict 怎么做到既要哈希又要顺序
+
+CPython 3.6 起用紧凑表示（compact dict）：**索引数组**稀疏、按 hash 定位、里面存"条目下标"；**条目数组**紧凑、按插入顺序追加，存 hash、key、value。删除时条目位置留一个 dummy，扩容时统一压实。所以遍历顺序 = 条目数组顺序 = 插入顺序——3.6 是 CPython 实现细节，3.7 起写进语言规范。
+
+还有两个和 C 实现不同的点：**字符串哈希默认随机化**（`PYTHONHASHSEED`），同一批字符串在不同进程里槽位不同，攻击者没法预先构造大量同槽键把 dict 打成链表，但对外遍历顺序仍是插入序；**扩容阈值约 2/3**，写在 CPython 源码的 `USABLE_FRACTION` 里，比 0.75 低一点是为了兼顾内存。
+
+## 怎么做
+
+### 定容量、选策略
+
+```text
+N ≥ 预期最大条目数 / 目标装载因子，向上取到 2 的幂
+```
+
+例：最多 100 条命令、α 目标 0.7：`100 / 0.7 ≈ 143`，取 256。多出来的槽是拿 RAM 换探测长度，通常划算——一个槽才几十字节。
+
+| 条件 | 选择 |
+| --- | --- |
+| 有节点池或 malloc，删除频繁，条目大小不一 | 链地址 |
+| 无 malloc，条目定长，要求最坏情况可预测 | 开放寻址 |
+| 删除极少（命令表、配置表） | 开放寻址，连墓碑逻辑都不用写 |
+| 键是字符串且数量不定 | 链地址 + 节点池 |
+
+### 定 key 的存法
+
+MCU 上不要存 `char *`：指向的缓冲区可能被复用，字符串可能来自栈上临时变量，指针本身还要占 4 字节。直接把键拷进槽里，用定长的 `char key[16]`——拷贝语义，无生命周期问题，可以 `memcmp`。代价是每条固定 16 字节，放不下就把上限调大，或者改用整数键（命令字 ID）而不是字符串。
+
+## 代码
+
+### C：定长开放寻址表（零 malloc）
+
+```c
+/* hash_fixed.c —— 定长开放寻址哈希表：无 malloc、线性探测、墓碑删除 */
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+#define HT_CAP 16u /* 必须是 2 的幂 */
+#define HT_KEY 16u
+
+typedef enum { SLOT_EMPTY = 0, SLOT_USED, SLOT_TOMB } slot_state_t;
+
+typedef struct {
+    char         key[HT_KEY];
+    int32_t      val;
+    slot_state_t state;
+} slot_t;
+
+typedef struct {
+    slot_t   slots[HT_CAP];
+    uint32_t used;      /* 有效条目 */
+    uint32_t tomb;      /* 墓碑数 */
+    uint32_t max_probe; /* 见过的最长探测长度（访问的槽数） */
+} htable_t;
+
+static uint32_t fnv1a(const char *s)
+{
+#ifdef HT_DEGENERATE
+    (void)s;
+    return 0; /* 故意让所有键落到 0 号槽，只为演示退化 */
+#else
+    uint32_t h = 2166136261u; /* FNV offset basis */
+    while (*s) {
+        h ^= (uint8_t)*s++;
+        h *= 16777619u; /* FNV prime */
+    }
+    return h;
+#endif
+}
+
+static inline uint32_t slot_of(const char *key)
+{
+    return fnv1a(key) & (HT_CAP - 1u);
+}
+
+void ht_init(htable_t *t)
+{
+    memset(t, 0, sizeof(*t)); /* 全 0 = SLOT_EMPTY */
+}
+
+/* 找到返回槽指针，否则 NULL。probe 回传访问了几个槽，用来观测退化。 */
+static slot_t *ht_find(htable_t *t, const char *key, uint32_t *probe)
+{
+    uint32_t i = slot_of(key);
+    for (uint32_t n = 0; n < HT_CAP; n++) {
+        slot_t *s = &t->slots[i];
+        if (s->state == SLOT_EMPTY) { /* 空槽 = 查找终止 */
+            if (probe) *probe = n + 1u;
+            return NULL;
+        }
+        if (s->state == SLOT_USED && strcmp(s->key, key) == 0) {
+            if (probe) *probe = n + 1u;
+            return s;
+        }
+        i = (i + 1u) & (HT_CAP - 1u); /* 线性探测 */
+    }
+    if (probe) *probe = HT_CAP;
+    return NULL; /* 一圈都是 USED/TOMB */
+}
+
+bool ht_put(htable_t *t, const char *key, int32_t val)
+{
+    if (strlen(key) >= HT_KEY) return false; /* 键太长：拒绝，绝不截断 */
+
+    uint32_t i = slot_of(key);
+    uint32_t first_tomb = HT_CAP;
+
+    for (uint32_t n = 0; n < HT_CAP; n++) {
+        slot_t *s = &t->slots[i];
+
+        if (s->state == SLOT_USED && strcmp(s->key, key) == 0) {
+            s->val = val; /* 已存在：更新，不新建 */
+            if (n + 1u > t->max_probe) t->max_probe = n + 1u;
+            return true;
+        }
+        if (s->state == SLOT_TOMB && first_tomb == HT_CAP) first_tomb = i;
+        if (s->state == SLOT_EMPTY) {
+            uint32_t dst = (first_tomb != HT_CAP) ? first_tomb : i;
+            if (first_tomb != HT_CAP) t->tomb--; /* 复用墓碑，墓碑数减少 */
+            slot_t *d = &t->slots[dst];
+            strcpy(d->key, key);
+            d->val   = val;
+            d->state = SLOT_USED;
+            t->used++;
+            if (n + 1u > t->max_probe) t->max_probe = n + 1u;
+            return true;
+        }
+        i = (i + 1u) & (HT_CAP - 1u);
+    }
+
+    if (first_tomb == HT_CAP) return false; /* 一个空槽都没有：真满了 */
+
+    /* 整张表都是 USED/TOMB，只剩墓碑可复用 */
+    slot_t *d = &t->slots[first_tomb];
+    strcpy(d->key, key);
+    d->val   = val;
+    d->state = SLOT_USED;
+    t->tomb--;
+    t->used++;
+    return true;
+}
+
+bool ht_del(htable_t *t, const char *key)
+{
+    slot_t *s = ht_find(t, key, NULL);
+    if (!s) return false;
+    s->state = SLOT_TOMB; /* 不能置 EMPTY：会截断别人的探测链 */
+    t->used--;
+    t->tomb++;
+    return true;
+}
+```
+
+`main` 依次做四件事：插 10 个键并打直方图、删除再查、填满看边界、删一半看墓碑的代价。
+
+```c
+int main(void)
+{
+    htable_t t;
+    ht_init(&t);
+
+    for (int i = 0; i < 10; i++) {
+        char k[8];
+        snprintf(k, sizeof k, "k%d", i);
+        ht_put(&t, k, i * 10);
+    }
+    printf("used=%u tomb=%u 装载率=%u%% max_probe=%u\n",
+           t.used, t.tomb, (t.used + t.tomb) * 100u / HT_CAP, t.max_probe);
+
+    /* 探测长度直方图：比"平均 O(1)"更能说明当前状态 */
+    uint32_t hist[HT_CAP + 1] = {0};
+    for (int i = 0; i < 10; i++) {
+        char k[8];
+        uint32_t q = 0;
+        snprintf(k, sizeof k, "k%d", i);
+        if (ht_find(&t, k, &q)) hist[q]++;
+    }
+    printf("命中探测长度: ");
+    for (uint32_t n = 1; n <= HT_CAP; n++)
+        if (hist[n]) printf("%u槽x%u ", n, hist[n]);
+    printf("\n");
+
+    uint32_t p = 0;
+    slot_t *s = ht_find(&t, "k5", &p);
+    printf("find k5 -> %d (probe=%u)\n", s ? s->val : -1, p);
+
+    ht_del(&t, "k5");
+    s = ht_find(&t, "k5", &p);
+    printf("del k5 后 find -> %s (probe=%u) tomb=%u\n",
+           s ? "找到" : "未找到", p, t.tomb);
+
+    ht_put(&t, "k5", 555); /* 复用墓碑槽 */
+    s = ht_find(&t, "k5", &p);
+    printf("重插 k5 -> %d (probe=%u) used=%u tomb=%u\n",
+           s ? s->val : -1, p, t.used, t.tomb);
+
+    int fail_at = -1;
+    for (int i = 0; i < 20; i++) {
+        char k[8];
+        snprintf(k, sizeof k, "x%d", i);
+        if (!ht_put(&t, k, i)) {
+            fail_at = i;
+            break;
+        }
+    }
+    printf("x%d 被拒绝  used=%u tomb=%u max_probe=%u\n",
+           fail_at, t.used, t.tomb, t.max_probe);
+
+    /* 墓碑的代价：删掉一半条目，表里却没有一个空槽可停 */
+    for (int i = 0; i < 8; i++) {
+        char k[8];
+        snprintf(k, sizeof k, "x%d", i);
+        ht_del(&t, k);
+    }
+    uint32_t q = 0;
+    ht_find(&t, "nope", &q);
+    printf("删 8 条后 used=%u tomb=%u 装载率=%u%% 查不存在的键探测=%u 槽\n",
+           t.used, t.tomb, (t.used + t.tomb) * 100u / HT_CAP, q);
+    return 0;
+}
+```
+
+**输出**（clang 23.1.1，`-std=c11 -Wall -Wextra -Wpedantic` 零警告）：
+
+```text
+used=10 tomb=0 装载率=62% max_probe=1
+命中探测长度: 1槽x10
+find k5 -> 50 (probe=1)
+del k5 后 find -> 未找到 (probe=3) tomb=1
+重插 k5 -> 555 (probe=1) used=10 tomb=0
+x6 被拒绝  used=16 tomb=0 max_probe=14
+删 8 条后 used=10 tomb=6 装载率=100% 查不存在的键探测=16 槽
+```
+
+四行输出对应四个事实：
+
+1. 62% 装载率下，10 个键**全部一次命中**——这组键的低 4 位刚好不冲突，属于运气好，不代表通用。
+2. 删掉 `k5` 之后查 `k5`，探测了 3 个槽才敢说"没有"（墓碑、`k0`、空槽）——**墓碑让未命中变贵了**。
+3. 表塞到 `used=16`（α = 1）时，插入一个新键要绕 14 个槽，第 17 个直接被拒；而删掉 8 条后只剩 10 个有效条目，却**一个空槽都没有**，查一个不存在的键要扫完 16 个槽。这就是"越删越慢"。
+
+### 换掉哈希函数，同一张表立刻退化
+
+把 `fnv1a` 换成"永远返回 0"，就是最坏情况：
+
+```bash
+cc -std=c11 -DHT_DEGENERATE hash_fixed.c -o hash_deg && ./hash_deg
+```
+
+```text
+used=10 tomb=0 装载率=62% max_probe=10
+命中探测长度: 1槽x1 2槽x1 3槽x1 4槽x1 5槽x1 6槽x1 7槽x1 8槽x1 9槽x1 10槽x1
+find k5 -> 50 (probe=6)
+del k5 后 find -> 未找到 (probe=11) tomb=1
+```
+
+同一批键、同一张表、62% 的装载率，最长探测从 1 变成 10，平均从 1 变成 5.5（`(1+2+...+10)/10`）。**这就是"最坏 O(n)"的具体形状**：所有键挤成一条链，哈希表退化成数组线性扫描。
+
+### Python：顺序与坏哈希
+
+```python
+"""dict_hash.py —— 插入序与坏哈希的代价"""
+d = {"a": 1, "b": 2, "c": 3}
+del d["b"]
+d["d"] = 4
+print("删除后仍按插入序:", list(d))   # ['a', 'c', 'd']，空位不会被后面的补上
+
+eq_calls = 0
+
+
+class BadKey:
+    __slots__ = ("k",)
+
+    def __init__(self, k):
+        self.k = k
+
+    def __hash__(self):
+        return 0                      # 所有键同槽：最坏情况
+
+    def __eq__(self, other):
+        global eq_calls
+        eq_calls += 1
+        return self.k == other.k
+
+
+table = {BadKey(i): i for i in range(200)}
+eq_calls = 0
+table[BadKey(199)]
+print("200 个同哈希键，查一次末位的 __eq__ 次数:", eq_calls)
+```
+
+**输出**（CPython 3.11.9）：
+
+```text
+删除后仍按插入序: ['a', 'c', 'd']
+200 个同哈希键，查一次末位的 __eq__ 次数: 200
+```
+
+最后一行是"最坏 O(n)"在 Python 里的可见形态：200 个键哈希全相同，查末位要调用 200 次 `__eq__`。`__eq__` 的次数是确定量，比计时更可靠；具体数字随 CPython 版本变化，只用来观察**增长趋势**。
+
+## 验证
+
+**不变式**，写成断言：
+
+```c
+assert(t.used + t.tomb <= HT_CAP);                  /* 槽位不会超卖 */
+assert(t.used == 0 || ht_find(&t, some_key, NULL)); /* 有效条目一定查得到 */
+```
+
+**墓碑专项用例**——这是唯一能抓出"删除置空"这类 bug 的测试，必须单独写：
+
+1. 插入 `A`、`B`，让二者哈希到同一个槽（或把 `HT_CAP` 调小制造碰撞）
+2. 删除 `A`
+3. 查 `B`，**必须命中**；查 `A`，必须未命中
+4. 重新插入 `A`，再查 `B`，仍然必须命中
+
+**影子表对拍**：用一个线性数组同步记录 key→val，随机做一万次 `put` / `del` / `find`，每次和哈希表比对。开放寻址的 bug 几乎都藏在"删除之后"和"表快满时"，随机压测能在几秒内覆盖到。
+
+**内存检查**：
+
+```bash
+cc -std=c11 -g -fsanitize=address,undefined hash_fixed.c -o hash_asan && ./hash_asan
+```
+
+键长检查必须靠 sanitizer 才容易发现：`strcpy` 不检查目标大小，`strlen(key) >= HT_KEY` 这一句漏了就会写穿相邻槽。
+
+**要评估够不够用，别看平均，看尾部**：把装载率从 0.5 逐步压到 0.9，每次打印 `max_probe` 和直方图。如果尾部突然从个位数跳到几十，说明该扩容或该换哈希函数了——这比拿秒表测平均耗时有用得多。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 删除后别的键查不到 | 删除置了 `EMPTY`，截断了探测链 | 改置墓碑，且查找遇墓碑继续走 |
+| 表越跑越慢，`used` 却很小 | 墓碑计入装载率，空槽被吃光 | 定期重建，或限制删除 |
+| 插入莫名失败 | `used + tomb == HT_CAP`，没有空槽 | 返回 false 并上报，或先重建 |
+| 相邻内存被写坏 | 键长度超过 `key[]`，`strcpy` 溢出 | 插入前检查 `strlen`，或用 `snprintf` |
+| 所有键挤在少数槽 | 容量是 2 的幂，但哈希只用了低位 | 换乘法取高位，或容量取质数用 `%` |
+| 跨进程行为不一致 | 字符串哈希随机化，或哈希里用了指针地址 | 哈希只依赖内容，不依赖地址 |
+| Python 里遍历时删除报错 | `dictionary changed size during iteration` | 先收集键再删，或遍历副本 |
+
+## 下一步
+
+- 哈希表不保序，需要按序遍历时换树：[二叉树：遍历、平衡与嵌入式里的替代方案](./06-tree)
+- 哈希之前的数据从哪来：[栈与队列](./04-stack-queue)
+- Python `dict` 的用法与键规则：[dict：哈希表](../python/datatypes-02)
+- C++ 侧的哈希容器取舍：[STL 容器 02](../cpp/stl-containers-02)
+
+## 参考资料
+
+1. Robert Sedgewick, Kevin Wayne，《Algorithms》第 4 版，3.4 节 "Hash Tables"（分离链接、线性探测、Proposition M 的平均探测公式、Robin Hood 练习）：[algs4 3.4 Hash Tables](https://algs4.cs.princeton.edu/34hash/)
+2. Python 官方文档，What's New in Python 3.6，"New dict implementation"（compact dict 的来源、内存收益，以及"插入序当时只是实现细节"的说明）：[docs.python.org whatsnew 3.6](https://docs.python.org/3/whatsnew/3.6.html#whatsnew36-compactdict)
+3. Python 官方文档，内置类型 `dict`（映射类型的方法与语义）：[docs.python.org dict](https://docs.python.org/3/library/stdtypes.html#typesmapping)

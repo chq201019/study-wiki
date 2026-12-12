@@ -71,7 +71,31 @@ L0 预备 → L1 硬件与工程 → L2 编程模型（FreeRTOS / 组件 / 分�
 
 ### 速查表
 
-引脚映射 · Arduino↔IDF API 对照 · 错误码 · 参考示例库 · 库与版本清单
+引脚映射 · 常用模块接线 · Arduino↔IDF API 对照 · 错误码 · 参考示例库 · 库与版本清单 · 跨型号移植
+
+### 硬件 / 软件教程的加厚点（2026-12）
+
+| 章节 | 新增页 | 讲清什么 |
+| --- | --- | --- |
+| L1 硬件与最小系统 | 电源与电源树 · 最小系统与复位电路 · 从面包板到 PCB · 焊接与返修 | 从"接对线"到"画得出一块能用的板子" |
+| L2 编程模型 | 状态机 | 把 loop 里的 if 拆成可枚举状态，非阻塞 + 超时 |
+| L2 编程模型 | 环形缓冲 | 单生产单消费的无锁 FIFO（acquire/release 语义）/ 临界区版（含 ISR 变体）/ DMA 事件队列，容量估算与粘包拆包 |
+| L3 Arduino 快速通道 | 库是怎么工作的 · 迁到 ESP-IDF | 库机制与版本冲突、逐层迁移路线 |
+| L4 外设深度 | 总线时序：用逻辑分析仪抓波形 | 采样率怎么算、四种坏波形、SPI 四模式、波特率反推 |
+
+公式统一用 KaTeX（`remark-math` + `rehype-katex`，字体自托管），学科页面的公式都是真 LaTeX。
+
+### 实战项目（L7 配套，5 个）
+
+环境监测终端 · 摄像头抓拍与预览 · ESP-MESH 多点传感 · PID 循迹小车 · 离线语音控制灯
+
+每个项目统一给：需求与验收标准 → 器材清单（含价格）→ 逐根线接线表 → 系统结构 → 完整代码 → 调试步骤 → 常见坑 → 扩展方向。
+
+### 学科专区（`docs/subjects/`）
+
+高中数学（函数与导数 / 数列 / 向量与立体几何 / 概率统计）、物理（力学 / 电场与磁场 / 恒定电流与实验）、化学（物质结构 / 化学反应原理 / 有机基础）。
+
+每页统一结构：考点地图 → 公式清单（标适用条件）→ 典型例题（给完整思路）→ 易错点 → 自测清单。公式与教程页一致：`$...$` / `$$...$$` 写真 LaTeX，由 KaTeX 渲染（配置见第 3 节末尾）。
 
 ## 4. 赛事内容已移除
 
@@ -197,26 +221,28 @@ ESP 与 STM32 的内容**物理位置未迁移**（仍在 `course/` 与 `chips/s
 
 ## 站点现状（自动统计）
 
+> 数据由脚本统计于 2026-12-08：617 篇 `.mdx` 页面、167,037 行正文，`static/img` 下 98 个图文件。
+
 | 指标 | 数值 |
 | --- | --- |
-| 总页数 | **530** |
-| 总行数 | 128079 |
-| 示意图 | **69 张** |
+| 总页数 | **617** |
+| 总行数 | 167037 |
+| 示意图与图片 | **98 张** |
 
 ### 六条课程线
 
 | 课程线 | 零基础 | 进阶 |
 | --- | --- | --- |
-| Python | 31 课 | 62 页 |
-| C | 31 课 | 47 页 |
-| C++ | 30 课 | 57 页 |
-| Linux | 21 课 | 71 页 |
-| ESP32 | 38 课 | 52 页 |
-| STM32 | 20 课 | 29 页 |
+| Python | 32 页 | 62 页 |
+| C | 32 页 | 47 页 |
+| C++ | 31 页 | 57 页 |
+| Linux | 22 页 | 71 页 |
+| ESP32 | 39 页 | — |
+| STM32 | 21 页 | — |
 
 ## 质量校验脚本
 
-每次提交前固定跑这五个检查（各几秒，能拦下绝大多数构建失败）：
+每次提交前固定跑这六个检查（各几秒，能拦下绝大多数构建失败）：
 
 ```bash
 node scripts/check_sidebar.js            # sidebars.ts 语法（TypeScript 编译验证）
@@ -224,72 +250,10 @@ python scripts/check_docid.py            # mdx 的 id 与文件名一致
 python scripts/check_jsx_safe.py         # 正文裸 < 会被当 JSX
 python scripts/check_links.py            # 相对链接是否指向真实页面
 python scripts/check_mdx_all.py          # admonition ::: 配对
-python scripts/check_frontmatter.py      # frontmatter 合法性
+python scripts/check_frontmatter.py      # frontmatter（title/description/sidebar_position）合法性
 ```
 
-构建在服务器上执行（本地 Windows 构建慢一个数量级）：
-
-```bash
-npm run build          # 产出 build/，整个目录就是静态站点
-```
-
-**解包前必须先 `rm -rf docs src static`** —— tar 只覆盖不删除，旧文件残留会导致断链。
-## 六条课程线
-
-| 课程线 | 零基础 | 进阶 |
-| --- | --- | --- |
-| Python | 31 课 | 62 页 |
-| C | 31 课 | 47 页 |
-| C++ | 30 课 | 57 页 |
-| Linux | 21 课 | 71 页 |
-| ESP32 | 38 课 | 52 页 |
-| STM32 | 20 课 | 29 页 |
-
-## 质量校验脚本
-
-每次提交前固定跑这五个检查（各几秒，能拦下绝大多数构建失败）：
-
-```bash
-node scripts/check_sidebar.js            # sidebars.ts 语法（TypeScript 编译验证）
-python scripts/check_docid.py            # mdx 的 id 与文件名一致
-python scripts/check_jsx_safe.py         # 正文裸 < 会被当 JSX
-python scripts/check_links.py            # 相对链接是否指向真实页面
-python scripts/check_mdx_all.py          # admonition ::: 配对
-python scripts/check_frontmatter.py      # frontmatter 合法性
-```
-
-构建在服务器上执行（本地 Windows 构建慢一个数量级）：
-
-```bash
-npm run build          # 产出 build/，整个目录就是静态站点
-```
-
-**解包前必须先 `rm -rf docs src static`** —— tar 只覆盖不删除，旧文件残留会导致断链。
-## 六条课程线
-
-| 课程线 | 零基础 | 进阶 |
-| --- | --- | --- |
-| Python | 31 课 | 62 页 |
-| C | 31 课 | 47 页 |
-| C++ | 30 课 | 57 页 |
-| Linux | 21 课 | 71 页 |
-| ESP32 | 38 课 | 52 页 |
-| STM32 | 20 课 | 29 页 |
-
-## 质量校验脚本
-
-每次提交前固定跑这五个检查（各几秒，能拦下绝大多数构建失败）：
-
-```bash
-node scripts/check_sidebar.js            # sidebars.ts 语法（TypeScript 编译验证）
-python scripts/check_docid.py            # mdx 的 id 与文件名一致
-python scripts/check_jsx_safe.py         # 正文裸 < 会被当 JSX
-python scripts/check_links.py            # 相对链接是否指向真实页面
-python scripts/check_mdx_all.py          # admonition ::: 配对
-python scripts/check_frontmatter.py      # frontmatter 合法性
-```
-
-构建在服务器上执行（本地 Windows 构建慢一个数量级）：
+构建：
 
 ```bash
 npm run build          # 产出 build/，整个目录就是静态站点

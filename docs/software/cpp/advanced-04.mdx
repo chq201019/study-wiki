@@ -79,7 +79,7 @@ poly / direct ratio  : 7.7x
 真正该关心虚函数的场景是嵌入式：**每个对象多 8 字节 vptr、每张 vtable 占 flash、且 `-fno-rtti` 下部分功能受限**。见 [嵌入式 C++](./embedded-cpp)。
 :::
 
-### final 与去虚拟化
+## final 与去虚拟化
 
 ```cpp
 struct A { virtual void f(); };

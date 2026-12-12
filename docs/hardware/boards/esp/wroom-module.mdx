@@ -94,7 +94,7 @@ sidebar_position: 4
 | --- | --- | --- |
 | `ESP32-S3` | 芯片系列 | 双核 Xtensa LX7，细节见 [芯片页](./esp32-s3) |
 | `WROOM-1` | 模组系列 | **PCB 板载天线**。带 `U` 的 `WROOM-1U` 是外接天线座版本 |
-| `N` 或 `H` | 温度等级 | `N` = 常规，−40 ~ 85 °C；`H` = 高温，−40 ~ 105 °C |
+| `N` 或 `H` | 温度等级 | `N` = 常规，−40 ～ 85 °C；`H` = 高温，−40 ～ 105 °C |
 | `16` | **Flash 容量，单位 MB** | 16 MB Quad SPI Flash |
 | `R8` | **PSRAM 容量，单位 MB** | 8 MB Octal（八线）SPI PSRAM |
 | 没有 `R` | 就是**没有 PSRAM** | 比如 `N16`，只有 16 MB Flash |
@@ -106,22 +106,22 @@ sidebar_position: 4
 
 | 型号 | Flash | PSRAM | 工作温度 | 可用 GPIO |
 | --- | --- | --- | --- | --- |
-| `ESP32-S3-WROOM-1-N4` | 4 MB Quad SPI | 无 | −40 ~ 85 °C | 36 |
-| `ESP32-S3-WROOM-1-N8` | 8 MB Quad SPI | 无 | −40 ~ 85 °C | 36 |
-| `ESP32-S3-WROOM-1-N16` | 16 MB Quad SPI | 无 | −40 ~ 85 °C | 36 |
-| `ESP32-S3-WROOM-1-H4` | 4 MB Quad SPI | 无 | −40 ~ 105 °C | 36 |
-| `ESP32-S3-WROOM-1-N4R2` | 4 MB Quad SPI | 2 MB Quad SPI | −40 ~ 85 °C | 36 |
-| `ESP32-S3-WROOM-1-N8R2` | 8 MB Quad SPI | 2 MB Quad SPI | −40 ~ 85 °C | 36 |
-| `ESP32-S3-WROOM-1-N16R2` | 16 MB Quad SPI | 2 MB Quad SPI | −40 ~ 85 °C | 36 |
-| `ESP32-S3-WROOM-1-N4R8` | 4 MB Quad SPI | 8 MB Octal SPI | **−40 ~ 65 °C** | **33** |
-| `ESP32-S3-WROOM-1-N8R8` | 8 MB Quad SPI | 8 MB Octal SPI | **−40 ~ 65 °C** | **33** |
-| `ESP32-S3-WROOM-1-N16R8` | 16 MB Quad SPI | 8 MB Octal SPI | **−40 ~ 65 °C** | **33** |
-| `ESP32-S3-WROOM-1-N16R16VA` | 16 MB Quad SPI | 16 MB Octal SPI | **−40 ~ 65 °C** | **33** |
+| `ESP32-S3-WROOM-1-N4` | 4 MB Quad SPI | 无 | −40 ～ 85 °C | 36 |
+| `ESP32-S3-WROOM-1-N8` | 8 MB Quad SPI | 无 | −40 ～ 85 °C | 36 |
+| `ESP32-S3-WROOM-1-N16` | 16 MB Quad SPI | 无 | −40 ～ 85 °C | 36 |
+| `ESP32-S3-WROOM-1-H4` | 4 MB Quad SPI | 无 | −40 ～ 105 °C | 36 |
+| `ESP32-S3-WROOM-1-N4R2` | 4 MB Quad SPI | 2 MB Quad SPI | −40 ～ 85 °C | 36 |
+| `ESP32-S3-WROOM-1-N8R2` | 8 MB Quad SPI | 2 MB Quad SPI | −40 ～ 85 °C | 36 |
+| `ESP32-S3-WROOM-1-N16R2` | 16 MB Quad SPI | 2 MB Quad SPI | −40 ～ 85 °C | 36 |
+| `ESP32-S3-WROOM-1-N4R8` | 4 MB Quad SPI | 8 MB Octal SPI | **−40 ～ 65 °C** | **33** |
+| `ESP32-S3-WROOM-1-N8R8` | 8 MB Quad SPI | 8 MB Octal SPI | **−40 ～ 65 °C** | **33** |
+| `ESP32-S3-WROOM-1-N16R8` | 16 MB Quad SPI | 8 MB Octal SPI | **−40 ～ 65 °C** | **33** |
+| `ESP32-S3-WROOM-1-N16R16VA` | 16 MB Quad SPI | 16 MB Octal SPI | **−40 ～ 65 °C** | **33** |
 
 （`ESP32-S3-WROOM-1U` 系列与上表一一对应，只是天线改成外接，尺寸从 18.0 × 25.5 × 3.1 mm 变成 18.0 × 19.2 × 3.2 mm。数据来自数据手册 v1.8 的 Table 1-1 与 Table 1-2。）
 
 :::warning[买 R8 之前必须知道的两件事]
-**第一，温度上限只有 65 °C。** 带 8 MB 或 16 MB PSRAM 的型号（`R8`、`R16V`）工作环境温度是 −40 ~ 65 °C，比不带 PSRAM 的 85 °C 矮了一大截。**塞进密闭外壳、旁边还烤着电源的地方，65 °C 会到。**
+**第一，温度上限只有 65 °C。** 带 8 MB 或 16 MB PSRAM 的型号（`R8`、`R16V`）工作环境温度是 −40 ～ 65 °C，比不带 PSRAM 的 85 °C 矮了一大截。**塞进密闭外壳、旁边还烤着电源的地方，65 °C 会到。**
 
 **第二，可用 GPIO 从 36 掉到 33。** 八线 PSRAM 要占用 IO35、IO36、IO37，数据手册原文写明这三个脚"不可用于其他用途"。
 
@@ -185,7 +185,7 @@ PSRAM 有没有、有多大，`flash_id` 读不出来，得烧第五节那段自
 
 | 缺什么 | 为什么必须有 | 少了会怎样 |
 | --- | --- | --- |
-| **3.3 V 稳压（LDO 或 DC-DC）** | 模组只要 3.0 ~ 3.6 V，且要求外部电源**至少能给 0.5 A** | 电压不对直接烧不了机或起不来 |
+| **3.3 V 稳压（LDO 或 DC-DC）** | 模组只要 3.0 ～ 3.6 V，且要求外部电源**至少能给 0.5 A** | 电压不对直接烧不了机或起不来 |
 | **EN 脚的 RC 复位电路** | 数据手册明确要求，推荐 R = 10 kΩ、C = 1 μF | 上电时序不满足，芯片起不来或反复重启 |
 | **BOOT 与 RST 按键** | 手动进下载模式 | 没有自动下载电路时，**没有这两个键就烧不进程序** |
 | **USB 座与走线** | 供电 + 烧录 + 看日志 | 只能用外部电源 + 手动接线烧录 |
@@ -254,14 +254,14 @@ ESP32-S3 内置 **USB Serial/JTAG 控制器**，和 USB-OTG 共用 GPIO19 / GPIO
 | **40** | 两条长边上的半孔数量（每边 20 个），焊盘节距 **1.27 mm** |
 | **36** | 其中真正是 GPIO 的个数。八线 PSRAM 型号（`R8` / `R16V`）上只剩 **33** 个可用 |
 
-ESP32-S3 芯片一共 45 个 GPIO，**GPIO26 ~ GPIO34 这 9 个在模组内部就被 Flash 总线占用了，模组上根本没有对应的焊盘。**
+ESP32-S3 芯片一共 45 个 GPIO，**GPIO26 ～ GPIO34 这 9 个在模组内部就被 Flash 总线占用了，模组上根本没有对应的焊盘。**
 
-### 完整引脚表（第 1 ~ 41 脚）
+### 完整引脚表（第 1 ～ 41 脚）
 
 | 脚号 | 丝印名 | 对应 GPIO | 复用与备注 |
 | --- | --- | --- | --- |
 | 1 | `GND` | — | 地 |
-| 2 | `3V3` | — | **电源输入 3.0 ~ 3.6 V，全模组只有这一个电源脚** |
+| 2 | `3V3` | — | **电源输入 3.0 ～ 3.6 V，全模组只有这一个电源脚** |
 | 3 | `EN` | — | 复位/使能，高电平工作。**数据手册注明：不可悬空** |
 | 4 | `IO4` | GPIO4 | RTC_GPIO4, TOUCH4, ADC1_CH3 |
 | 5 | `IO5` | GPIO5 | RTC_GPIO5, TOUCH5, ADC1_CH4 |
@@ -327,7 +327,7 @@ ESP32-S3 芯片一共 45 个 GPIO，**GPIO26 ~ GPIO34 这 9 个在模组内部�
 
 | 引脚 | 是什么 | 能做什么 | 不能做什么 |
 | --- | --- | --- | --- |
-| `3V3`（第 2 脚） | 模组**唯一**的电源输入 | 接 3.0 ~ 3.6 V 稳压电源，就近放 10 μF + 0.1 μF | 别接 5 V；别接未经稳压的电池 |
+| `3V3`（第 2 脚） | 模组**唯一**的电源输入 | 接 3.0 ～ 3.6 V 稳压电源，就近放 10 μF + 0.1 μF | 别接 5 V；别接未经稳压的电池 |
 | `GND`（第 1、40 脚 + EPAD） | 地 | 所有地都要接 | 只接一两个地，射频会变差 |
 
 **模组内部所有电源域都已经并联好了**，你不需要、也没法在外面分别给 VDD3P3、VDD3P3_RTC 供电。这是模组相对裸芯片最大的便利之一。
@@ -493,8 +493,8 @@ esptool.py --chip esp32s3 --port COM5 erase_flash
 
 | 参数 | 数值 | 出处 |
 | --- | --- | --- |
-| 推荐工作电压 | **3.0 ~ 3.6 V**，典型 3.3 V | 数据手册 Table 6-2 |
-| 绝对最大电源电压 | −0.3 ~ 3.6 V | 数据手册 Table 6-1 |
+| 推荐工作电压 | **3.0 ～ 3.6 V**，典型 3.3 V | 数据手册 Table 6-2 |
+| 绝对最大电源电压 | −0.3 ～ 3.6 V | 数据手册 Table 6-1 |
 | 外部电源需提供的电流 | **最小 0.5 A** | 数据手册 Table 6-2 |
 | 上电稳定时间 tSTBL | 最小 50 μs（电源轨稳定后才拉高 EN） | 数据手册 Table 4-6 |
 | EN 复位拉低时间 tRST | 最小 50 μs | 数据手册 Table 4-6 |
@@ -517,7 +517,7 @@ esptool.py --chip esp32s3 --port COM5 erase_flash
 | EN 拉低（关机） | 典型 1 µA | Table 6-7 |
 
 :::warning[低功耗项目和"平均值"是两回事]
-表里的 deep-sleep 是 **7 ~ 8 µA**，看着很美。但**带 PSRAM 的型号要另外加上 PSRAM 的静态电流**——数据手册脚注给的例子是 8 MB 八线 PSRAM（3.3 V）约 140 µA、2 MB 四线 PSRAM 约 40 µA。
+表里的 deep-sleep 是 **7 ～ 8 µA**，看着很美。但**带 PSRAM 的型号要另外加上 PSRAM 的静态电流**——数据手册脚注给的例子是 8 MB 八线 PSRAM（3.3 V）约 140 µA、2 MB 四线 PSRAM 约 40 µA。
 
 也就是说：`N16R8` 的 deep-sleep 不是 8 µA，而是 8 µA 加 140 µA 量级。**要真的做低功耗产品，先算清楚这一笔。**
 :::
@@ -539,13 +539,13 @@ esptool.py --chip esp32s3 --port COM5 erase_flash
 | 配件 | 必买？ | 说明 | 价格量级 |
 | --- | --- | --- | --- |
 | **底板或转接板** | **必买** | 模组独自跑不起来。要么自己画，要么买邮票孔转 2.54 mm 的转接板 | 转接板几元；自制板另算 |
-| **3.3 V LDO 模块 / 稳压板** | **必买** | 手工搭电路时最省事的供电方案 | 5 ~ 15 元 |
-| **USB 转 TTL 模块（3.3 V 电平）** | **必买** | 没有桥接芯片的底板全靠它烧录 | 5 ~ 20 元 |
-| **外接天线（仅 `WROOM-1U`）** | **1U 必买** | 出厂不含天线；选 2.4 GHz、50 Ω | 5 ~ 30 元 |
+| **3.3 V LDO 模块 / 稳压板** | **必买** | 手工搭电路时最省事的供电方案 | 5 ～ 15 元 |
+| **USB 转 TTL 模块（3.3 V 电平）** | **必买** | 没有桥接芯片的底板全靠它烧录 | 5 ～ 20 元 |
+| **外接天线（仅 `WROOM-1U`）** | **1U 必买** | 出厂不含天线；选 2.4 GHz、50 Ω | 5 ～ 30 元 |
 | **32.768 kHz 晶振（可选）** | 要做精准 RTC 才买 | 模组出厂不贴，需自己焊到 IO15 / IO16 | 几元 |
-| 热风枪 / 加热台 | 手工焊必买 | 1.27 mm 节距，烙铁很难拖焊 | 100 ~ 300 元 |
-| 放大镜 / 显微镜 | 强烈建议 | 检查连锡 | 30 ~ 200 元 |
-| 万用表 | 强烈建议 | 上电前必量 3V3 | 30 ~ 100 元 |
+| 热风枪 / 加热台 | 手工焊必买 | 1.27 mm 节距，烙铁很难拖焊 | 100 ～ 300 元 |
+| 放大镜 / 显微镜 | 强烈建议 | 检查连锡 | 30 ～ 200 元 |
+| 万用表 | 强烈建议 | 上电前必量 3V3 | 30 ～ 100 元 |
 
 ### 采购渠道、认证与包装形态
 
@@ -614,7 +614,7 @@ esptool.py --chip esp32s3 --port COM5 erase_flash
 
 ### 一句话总结
 
-**ESP32-S3-WROOM-1 = 把芯片、Flash、PSRAM、40 MHz 晶振和 PCB 天线封进 18.0 × 25.5 × 3.1 mm 的邮票孔模组：41 个脚（40 个半孔 + 1 个 EPAD）、36 个 GPIO（带八线 PSRAM 的型号只剩 33 个）、唯一电源脚 3V3 要 3.0 ~ 3.6 V 且外部电源至少能给 0.5 A。它是元器件，不是板子——LDO、EN 的 RC 复位电路、BOOT / RST 按键、USB 座、天线净空，全部要你自己补。**
+**ESP32-S3-WROOM-1 = 把芯片、Flash、PSRAM、40 MHz 晶振和 PCB 天线封进 18.0 × 25.5 × 3.1 mm 的邮票孔模组：41 个脚（40 个半孔 + 1 个 EPAD）、36 个 GPIO（带八线 PSRAM 的型号只剩 33 个）、唯一电源脚 3V3 要 3.0 ～ 3.6 V 且外部电源至少能给 0.5 A。它是元器件，不是板子——LDO、EN 的 RC 复位电路、BOOT / RST 按键、USB 座、天线净空，全部要你自己补。**
 
 拿到手先做三件事：**目视核对完整型号、量一遍底板 3V3、焊好后串口里看到 `ESP-ROM:` 那几行。** 这三件过了，剩下都是软件问题。
 
@@ -628,7 +628,7 @@ esptool.py --chip esp32s3 --port COM5 erase_flash
 | 41 个引脚的定义、类型与复用功能；"模组共有 41 个引脚"；IO35 / IO36 / IO37 在八线 PSRAM 型号上不可用于其他用途；`R16V` 上 IO47 / IO48 为 1.8 V | 同上，第 3 章 Pin Definitions，Table 3-1 及其脚注 |
 | Strapping 脚默认电平（IO0 弱上拉、IO3 悬空、IO45 弱下拉、IO46 弱下拉）、启动模式表（IO0 / IO46）、strapping 保持时间 tH 最小 3 ms | 同上，第 4 章 Boot Configurations，Table 4-1 / 4-2 / 4-3 |
 | 上电稳定时间 tSTBL 最小 50 μs、复位拉低时间 tRST 最小 50 μs | 同上，Table 4-6 |
-| 工作电压 3.0 ~ 3.6 V、外部电源最小 0.5 A、绝对最大 −0.3 ~ 3.6 V | 同上，Table 6-1 / Table 6-2 |
+| 工作电压 3.0 ～ 3.6 V、外部电源最小 0.5 A、绝对最大 −0.3 ～ 3.6 V | 同上，Table 6-1 / Table 6-2 |
 | Wi-Fi 与 BLE 峰值电流、Modem-sleep / Light-sleep / Deep-sleep 电流、PSRAM 静态电流脚注 | 同上，Table 6-4 / 6-5 / 6-6 / 6-7 |
 | EN 脚 RC 延迟电路推荐 R = 10 kΩ、C = 1 μF；EPAD 焊接说明（非必须、焊膏过量会导致其他脚虚焊） | 同上，第 9 章 Module Schematics 的图注 |
 | 焊盘节距 1.27 mm、焊盘尺寸、推荐 land pattern 与源文件、STEP 3D 模型 | 同上，第 10 章 Physical Dimensions（Figure 10-1）、第 11 章 PCB Layout Recommendations |
@@ -640,6 +640,6 @@ esptool.py --chip esp32s3 --port COM5 erase_flash
 | `ESP.getChipModel()`、`ESP.getChipRevision()`、`ESP.getChipCores()`、`ESP.getCpuFreqMHz()`、`ESP.getFlashChipSize()`、`ESP.getPsramSize()`、`ESP.getFreeHeap()`、`ESP.getEfuseMac()` | arduino-esp32 源码 `cores/esp32/Esp.h` |
 | `idf.py set-target` / `flash monitor` 用法、退出监视器 `Ctrl + ]` | ESP-IDF 官方文档（快速入门） |
 | esptool 命令行入口由 `esptool.py` 改为 `esptool` | esptool 官方文档 |
-| 45 个 GPIO 的编号分布、GPIO26 ~ GPIO34 被模组 Flash 总线占用 | 站内 [ESP32-S3 芯片系列页](./esp32-s3) |
+| 45 个 GPIO 的编号分布、GPIO26 ～ GPIO34 被模组 Flash 总线占用 | 站内 [ESP32-S3 芯片系列页](./esp32-s3) |
 | 官方开发板上的 LDO 型号与散热推演、两个 USB 口的分工 | 站内 [ESP32-S3-DevKitC-1](./devkitc-1) |
 | 价格量级 | 站内口径，非官方报价，仅作量级参考 |

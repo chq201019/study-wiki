@@ -188,10 +188,10 @@ allocated by thread T0 here:
 
 | 工具 | 抓什么 | 开销 |
 | --- | --- | --- |
-| **AddressSanitizer** (`-fsanitize=address`) | 越界、UAF、双重释放、泄漏 | 2~3 倍 |
+| **AddressSanitizer** (`-fsanitize=address`) | 越界、UAF、双重释放、泄漏 | 2～3 倍 |
 | **UndefinedBehaviorSanitizer** (`-fsanitize=undefined`) | 有符号溢出、空指针、非对齐 | 小 |
-| Valgrind（memcheck） | 内存错误（无需重编译） | **10~30 倍** |
-| `-fsanitize=thread` | 数据竞争 | 5~15 倍 |
+| Valgrind（memcheck） | 内存错误（无需重编译） | **10～30 倍** |
+| `-fsanitize=thread` | 数据竞争 | 5～15 倍 |
 
 ```bash
 # 组合使用
@@ -296,7 +296,7 @@ CHECK(fabs(x - 0.3) < 1e-9);        /* ✅ */
 - [ ] 理解 C 里"链接时替换"来做 mock
 - [ ] **知道全局替换 `fopen` 会干扰 libc，应走自己的平台层**
 - [ ] **知道 AddressSanitizer 能报"多少字节区域之后越界"**
-- [ ] 知道 ASan 的开销是 2~3 倍，Valgrind 是 10~30 倍
+- [ ] 知道 ASan 的开销是 2～3 倍，Valgrind 是 10～30 倍
 - [ ] 知道 `-fsanitize=address,undefined` 可以组合
 - [ ] 能说出 C 项目最该测的四类
 - [ ] **知道浮点比较要用误差而非 `==`**

@@ -1,0 +1,369 @@
+---
+id: 05-tcp-framing
+title: "TCP 粘包与协议设计：消息边界到底该谁定"
+sidebar_position: 5
+description: "TCP 只交付字节流，消息边界必须由应用层协议定义。讲清定长、分隔符、长度前缀三种分帧的取舍，长度校验与半包处理，环形缓冲与可恢复的解析状态机，以及心跳、超时与重连的工程写法。"
+---
+
+# TCP 粘包与协议设计：消息边界到底该谁定
+
+**这页解决什么问题**：设备每 100 ms 往网关发一条 JSON，网关按"一次 `recv` 就是一条消息"来写。大部分时候没问题，压测一开始就出两种错：有时 `json.loads` 抛异常，因为收到了半条；有时解析出一条超长记录，因为两条粘在了一起。更糟的是，你在实验室用 `nc` 手动测永远复现不了——人手打字的速度刚好一帧一段。
+
+"粘包"这个词容易误导：TCP 没有把消息粘起来，它**从来没有消息这个概念**。这页讲的是怎么在你自己的协议里把边界定义出来，以及怎么写出一个不会因为半包就错位、不会因为一个超长长度字段就吃掉几 GB 内存的解析器。
+
+这页和 [Socket 编程陷阱](../../hardware/linux/sockets) 的分工：那一页用一小节提醒"要处理粘包、要校验长度"；这一页把分帧方案、缓冲区管理和连接保活完整展开。[Socket 编程：从连接到关闭的完整生命周期](./04-socket-basics) 讲连接本身，这页讲连接建立之后的数据。
+
+## 原理
+
+### TCP 交付的是有序字节流
+
+应用层 `write()` 三次，接收方可能一次 `read()` 全拿到，也可能分五次拿到；一次 `write()` 的内容也可能被拆到两个 TCP 段里。原因都在两端的内核里：
+
+- **发送侧**：数据先进入发送缓冲区，TCP 按 MSS 分段，Nagle 还可能把小的写合并。
+- **接收侧**：数据进入接收缓冲区，`read()` 只负责按你给的缓冲区大小拷走，剩多少不管。
+- **网络侧**：分段、重组、重传都不改变字节顺序，但会改变"一次能读到多少"。
+
+```mermaid
+sequenceDiagram
+    participant A as "发送方应用"
+    participant B as "接收方应用"
+    A->>B: "write 帧1，12 字节"
+    A->>B: "write 帧2，30 字节"
+    Note over B: "第一次 recv 只拿到帧1 的前 5 字节"
+    B->>B: "缓存 5 字节，继续等"
+    A->>B: "帧1 剩余 7 字节 + 帧2 全部，同一次到达"
+    Note over B: "一次 recv 拿到 37 字节：补完帧1，还带了完整帧2"
+    B->>B: "解析出 2 帧，缓冲区清空"
+```
+
+所以协议设计的第一句话必须是"一帧从哪开始、到哪结束"。这句话不是 TCP 能回答的，只能写进你的协议文档，并在两端用同一份规则实现。
+
+### 三种分帧方式
+
+| 方式 | 边界怎么定 | 优点 | 代价 | 适合 |
+| --- | --- | --- | --- | --- |
+| 定长 | 每帧固定 N 字节 | 解析最简单，无状态 | 载荷必须凑长度，升级要改 N；一旦错位无法自愈 | 固定格式的遥测、寄存器快照 |
+| 分隔符 | 用 `\n`、`\0` 或自定义字节分隔 | 文本可读，`nc` 就能手测 | 载荷里出现分隔符要转义；要逐字节扫描 | 行协议：SMTP、IRC、syslog |
+| 长度前缀 | 头部先给载荷字节数 | 二进制高效，可跳过不认识的帧 | 长度字段必须严格校验，否则是远程崩溃漏洞 | 绝大多数二进制协议 |
+
+定长的坑在于**没有自愈能力**：只要有一帧少读或多读一个字节，后面全部错位，而且错位后没有任何标记能让你重新对齐。要用于生产，至少再加一个帧头魔数做校验。
+
+分隔符方案的坑在于**转义**。文本协议里用户数据可能包含换行，你必须定义转义规则（或者干脆用 JSON 这类自带转义的编码），否则一条消息会被切成两条。HTTP 的头部用 CRLF 分隔、正文用长度定界，正是因为它既要可读又要能传二进制。
+
+长度前缀是通用解，代价是把"信任"交给了一个 4 字节整数。下一节专门讲这个整数怎么处理。
+
+### 长度前缀的编码规则
+
+示例协议长这样，字段宽度都是示例值，真实项目按需改，但**两端必须一字不差**：
+
+```text
++--------+--------+--------+--------+------------------+
+| len[0] | len[1] | len[2] | len[3] | payload ...      |
++--------+--------+--------+--------+------------------+
+ 4 字节，大端无符号整数，值 = payload 的字节数（不含头部）
+```
+
+三个必须写进文档的约定：
+
+1. **字节序**：大端（网络序）。C 用 `htonl` / `ntohl`，Python 用 `struct.pack("!I", n)`，Java 的 `DataOutputStream` 默认也是大端。
+2. **长度含不含头部**：只算载荷，头部固定 4 字节。混着来是联调时最常见的扯皮点。
+3. **上限**：示例取 32 KiB。上限决定了两端缓冲区大小，也决定了攻击者能让你分配多少内存。
+
+长度字段宽度的取舍很直接：
+
+| 宽度 | 能表示的最大值 | 说明 |
+| --- | --- | --- |
+| 1 字节 | 255 | 适合极小的命令帧，单帧不会超过一个 MSS |
+| 2 字节 | 65535 | 常见选择，覆盖绝大多数传感器帧 |
+| 4 字节 | 4294967295 | 通用，但**绝不能直接拿去分配内存** |
+| 变长整数 | 无固定上限 | protobuf 的 varint，小值只占 1 字节，解析稍复杂 |
+
+:::danger[长度字段必须先校验再使用]
+```c
+uint32_t len = ntohl(hdr);
+uint8_t *p = malloc(len);        /* len 可以是 4 GiB，malloc 直接失败 */
+recv_all(fd, p, len);            /* p 是 NULL，段错误 */
+```
+
+攻击者发一个 `0xFFFFFFFF` 就能让服务端崩，成本是一次 `send`。规矩只有一条：**长度先和协议上限比，通过之后才允许分配或拷贝**。上限是常量，不是"看情况"。
+:::
+
+### 半包、粘包与环形缓冲
+
+一次 `recv` 之后，缓冲区里可能出现四种状态：
+
+- **刚好一帧**：最理想，但别把它当成常态。
+- **半帧**：长度头都没收全，或者头全了但载荷不够。解析器必须能"记住进度"。
+- **一帧半**：第一帧完整，第二帧只有开头。取走第一帧，剩下的留在缓冲区。
+- **多帧**：一次读到好几帧，必须循环取，直到取不出完整帧为止。
+
+最朴素的写法是 `recv` 到临时数组，解析不完就 `memmove` 把剩余字节挪到前面。数据量小的时候没问题，帧长 4 KB、每秒几百帧时，`memmove` 的拷贝量会随缓冲区里的残留数据线性增长，变成隐形 CPU 消耗。
+
+环形缓冲（ring buffer）把"挪数据"变成"移动下标"：固定容量，`head` 指向最老的字节，`tail` 指向下一个空位，`used` 记录有效字节数。容量取 2 的幂时，取模可以写成 `& (cap - 1)`，在 MCU 上省掉一次除法。
+
+```mermaid
+flowchart TD
+    R["recv 返回 n 字节"] --> W["ring_write 写入缓冲区"]
+    W --> H{"已缓存 ≥ 4 字节"}
+    H -->|"否"| WAIT["返回，等下一次 recv"]
+    H -->|"是"| L["读 4 字节大端长度"]
+    L --> V{"长度 ≤ 协议上限"}
+    V -->|"否"| ERR["协议错误：记录并关闭连接"]
+    V -->|"是"| F{"已缓存 ≥ 4 + len"}
+    F -->|"否"| WAIT
+    F -->|"是"| D["取出一帧，交给业务"]
+    D --> H
+```
+
+注意图中 `D` 回到 `H` 的箭头：一帧交付之后要回到"看看还有没有下一帧"，而不是直接返回去 `recv`。少了这条回边，一次读到两帧时第二帧会一直等到下一次网络事件，表现为"偶发延迟"。
+
+### 心跳、超时与重连
+
+TCP 的连接状态只在双方内核之间维护。对端断电、拔网线、NAT 表项过期，都不会有 FIN 发过来——连接在你的 `ss` 里可能还显示 `ESTAB`，实际已经死了。这种叫**半开连接**，只能靠超时发现。
+
+Linux 的 TCP keepalive 默认是空闲 7200 秒后才开始探测，再按 75 秒间隔探 9 次，发现断开要两个多小时。这个默认值对"设备掉线要在一分钟内知道"的业务没有意义，所以心跳必须做在应用层。
+
+| 参数 | 示例值 | 作用 | 说明 |
+| --- | --- | --- | --- |
+| 心跳间隔 | 15 s | 空闲时定期发 PING | 有业务数据时可跳过，省流量 |
+| 判定断开 | 连续 3 次无任何帧 | 45 s 未收到数据即断开 | 收到 PONG 或任何业务帧都算活着 |
+| 读超时 | 心跳间隔 × 1.5 | 防止 `recv` 永久阻塞 | 超时后进重连流程 |
+| 重连退避 | 1、2、4、8 … 上限 30 s | 避免服务端刚恢复就被打满 | 加 0～30% 随机抖动，错开重连时刻 |
+| 单次连接尝试超时 | 5 s | `connect` 卡在 `SYN_SENT` 时放弃 | 别让一个尝试占住整个重连循环 |
+
+心跳包本身也是一帧，用长度前缀 + 一个类型字段最省事，比如 `type=0` 表示 PING、`type=1` 表示数据。没有类型字段的协议，通常约定长度为 0 的帧就是心跳。
+
+:::warning[心跳不能替代业务层的确认]
+心跳证明"链路和对方进程还活着"，不证明"你上一条命令被处理了"。要求可靠投递的指令，必须在协议里带序号和 ACK，收到的 ACK 才叫确认。把 PONG 当成业务成功，是设备端最常见的逻辑错误之一。
+:::
+
+## 怎么做
+
+1. **先写协议文档**：画出帧格式，写死字节序、长度含义、上限、心跳帧、未知类型怎么处理。哪怕只有半页。
+2. **两端共用同一份常量**：`FRAME_MAX`、头部长度、心跳间隔，最好由代码生成或放在共享头文件里。手抄两份迟早不一致。
+3. **接收路径只做三件事**：`recv` 入环、循环取完整帧、把帧交给业务。解析器不阻塞、不分配、不抛异常。
+4. **错误一律关连接**：长度越界、长度头永远收不齐、帧内校验失败，都说明双方已经不同步，继续读只会拿到更多垃圾。
+5. **发送路径加锁**：多线程共用一个 socket 时，一次 `sendall` 必须原子，否则两帧的字节会交错。简单做法是每个连接一把发送锁。
+6. **加可观测性**：记录收到的帧数、字节数、长度分布、最后一次收到数据的时间。掉线时这些数字比日志有用。
+
+### 给协议加一个最小的头部
+
+只有长度前缀时，你没法区分"心跳"和"业务数据"，也没法在协议升级时判断版本。加两个字节就能解决大部分问题，代价是每帧多 2 字节：
+
+```text
+类型 1 字节 | 标志 1 字节 | 长度 4 字节（大端） | 载荷
+类型：0=PING 1=PONG 2=数据 3=关闭
+标志：bit0 表示载荷经过压缩，其余保留必须为 0
+```
+
+解析器遇到不认识类型时，靠长度字段跳过这一帧即可，不会破坏流。这就是自描述头部的价值：**未知字段可以被安全跳过**，协议才能演进。
+
+## 代码
+
+### C：环形缓冲 + 长度前缀解析器
+
+```c
+/* frame_parser.c —— 4 字节大端长度 + 载荷
+ * gcc -std=c11 -Wall -Wextra -O2 -c frame_parser.c
+ */
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+
+#define FRAME_MAX   32768u         /* 协议上限，示例值 */
+#define RING_CAP    65536u         /* 必须 ≥ FRAME_MAX + 4，示例值 */
+
+typedef struct {
+    uint8_t buf[RING_CAP];
+    size_t  head;                  /* 读位置 */
+    size_t  tail;                  /* 写位置 */
+    size_t  used;                  /* 有效字节数 */
+} ring_t;
+
+size_t ring_space(const ring_t *r) { return RING_CAP - r->used; }
+
+/* 生产者：放入 n 字节，返回实际放入量（放不下就截断，由调用方决定怎么办） */
+size_t ring_write(ring_t *r, const uint8_t *src, size_t n)
+{
+    if (n > ring_space(r)) n = ring_space(r);
+    for (size_t i = 0; i < n; i++) {
+        r->buf[r->tail] = src[i];
+        r->tail = (r->tail + 1u) % RING_CAP;
+    }
+    r->used += n;
+    return n;
+}
+
+/* 消费者：从 head 拷走 n 字节，不搬移剩余数据 */
+static size_t ring_read(ring_t *r, uint8_t *dst, size_t n)
+{
+    if (n > r->used) n = r->used;
+    for (size_t i = 0; i < n; i++) {
+        dst[i] = r->buf[r->head];
+        r->head = (r->head + 1u) % RING_CAP;
+    }
+    r->used -= n;
+    return n;
+}
+
+/* 窥视第 i 个字节，不消费 */
+static uint8_t ring_peek(const ring_t *r, size_t i)
+{
+    return r->buf[(r->head + i) % RING_CAP];
+}
+
+static uint32_t be32(const uint8_t *p)
+{
+    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) |
+           ((uint32_t)p[2] << 8)  | (uint32_t)p[3];
+}
+
+/* 返回 1 = 取到一帧，0 = 数据不够，-1 = 长度越界（协议错误） */
+int frame_next(ring_t *r, uint8_t *out, size_t out_cap, size_t *out_len)
+{
+    if (r->used < 4u) return 0;                /* 长度头都不全，半包 */
+
+    uint8_t hdr[4];
+    for (size_t i = 0; i < 4u; i++) hdr[i] = ring_peek(r, i);
+    uint32_t len = be32(hdr);
+
+    if (len > FRAME_MAX || (size_t)len > out_cap)
+        return -1;                             /* 先校验，再谈拷贝 */
+
+    if (r->used < 4u + (size_t)len) return 0;  /* 载荷不全，继续等 */
+
+    uint8_t discard[4];
+    ring_read(r, discard, 4u);                 /* 消费长度头 */
+    *out_len = ring_read(r, out, (size_t)len);
+    return 1;
+}
+```
+
+接收循环这样用，注意"能取多少取多少"：
+
+```c
+/* 使用示例（片段）：ring 建议 static，避免 64 KiB 压在栈上 */
+static ring_t ring;
+uint8_t payload[FRAME_MAX];
+uint8_t net[2048];
+
+for (;;) {
+    ssize_t n = recv(cfd, net, sizeof net, 0);
+    if (n < 0) { if (errno == EINTR) continue; break; }
+    if (n == 0) break;                          /* 对端关闭 */
+
+    if (ring_write(&ring, net, (size_t)n) < (size_t)n) {
+        /* 环满：说明业务处理速度跟不上，或对端在灌数据。断开比丢中间字节安全 */
+        break;
+    }
+
+    size_t len = 0;
+    int rc;
+    while ((rc = frame_next(&ring, payload, sizeof payload, &len)) == 1) {
+        handle_frame(payload, len);             /* 业务处理 */
+    }
+    if (rc < 0) break;                          /* 长度越界：关连接，别继续读 */
+}
+```
+
+### Python：客户端，一次发出两帧
+
+```python
+# framed_client.py —— 与上面的 C 服务端互通
+import socket
+import struct
+
+HOST, PORT = "127.0.0.1", 9000
+FRAME_MAX = 32 * 1024
+
+
+def frame(payload: bytes) -> bytes:
+    if len(payload) > FRAME_MAX:
+        raise ValueError(f"payload too large: {len(payload)}")
+    return struct.pack("!I", len(payload)) + payload
+
+
+def recv_exact(sock: socket.socket, n: int) -> bytes:
+    buf = bytearray()
+    while len(buf) < n:
+        chunk = sock.recv(n - len(buf))
+        if not chunk:
+            raise ConnectionError("peer closed before frame complete")
+        buf += chunk
+    return bytes(buf)
+
+
+def recv_frame(sock: socket.socket) -> bytes:
+    (length,) = struct.unpack("!I", recv_exact(sock, 4))
+    if length > FRAME_MAX:                     # 对方发来的长度同样不可信
+        raise ValueError(f"bad frame length: {length}")
+    return recv_exact(sock, length)
+
+
+with socket.create_connection((HOST, PORT), timeout=5) as s:
+    blob = frame(b'{"t":1}') + frame(b'{"t":2}')
+    s.sendall(blob)                            # 一次 write 里两帧，制造粘包
+    print("sent", len(blob), "bytes in one sendall")
+    for _ in range(2):
+        print("echo:", recv_frame(s).decode())
+```
+
+### 用脚本制造半包与粘包
+
+```bash
+# 半包：把长度头拆成两次发，中间隔 0.5 秒
+python3 - <<'PY'
+import socket, struct, time
+s = socket.create_connection(("127.0.0.1", 9000))
+payload = b"hello framing"
+hdr = struct.pack("!I", len(payload))
+s.sendall(hdr[:2]); time.sleep(0.5)
+s.sendall(hdr[2:] + payload[:3]); time.sleep(0.2)
+s.sendall(payload[3:])
+print("split frame sent, expect one echo of", len(payload), "bytes")
+s.close()
+PY
+```
+
+服务端如果正确，回显的字节数应等于 `len(payload)`，且只出现一次；如果按"一次 `recv` 一条消息"实现，这里会回显两次或直接解析失败。
+
+## 验证
+
+1. **半包不产出帧**：跑上面的拆分脚本，服务端在收到前半段时应无输出，补齐后才输出一条完整回显。可以临时在 `frame_next` 里打印 `used`，观察它从 2 涨到 4 再到 11。
+2. **粘包能拆两帧**：用 `framed_client.py` 一次 `sendall` 两帧，预期打印两行 `echo`。若只打印一行、第二行卡住，说明少了"取完一帧回到循环"的那条回边。
+3. **超长长度被拒**：手工发 `\xff\xff\xff\xff` 四个字节，预期服务端记录协议错误并关闭连接，进程内存不涨。可以用 `ulimit -v` 限制虚拟内存，确认没有发生大块分配。
+4. **回绕正确**：容量 65536 的环，先写 60000 字节、再读走 59000 字节，然后写 40000 字节（会跨过 `tail` 回到 0），解析出的帧内容必须与发送端一致。这是在测 `% RING_CAP` 的两处下标是否都写了。
+5. **心跳生效**：`kill -STOP` 暂停客户端进程（模拟卡死但连接不断），预期服务端在约 3 个心跳周期后判定超时并关闭连接，`ss` 里该连接消失。
+6. **压测下的字节守恒**：发送端统计发出的总字节数，接收端统计解析出的帧数与每帧长度之和，两个数字必须相等。不等就是有帧被跳过或被重复消费。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 偶发 JSON 解析失败 | 把一次 `recv` 当成一条消息，读到半条 | 用长度前缀 + 状态机缓冲 |
+| 一条消息被处理两次 | 缓冲区没消费掉，下一轮又解析一遍 | 取帧成功后才推进 `head` |
+| 第二条消息延迟到超时 | 取完一帧就回去 `recv`，没循环取剩余帧 | 解析循环直到返回"数据不够" |
+| 服务端被一个长度字段打崩 | 没校验就直接 `malloc` / `read` | 长度先与 `FRAME_MAX` 比较 |
+| 协议升级后旧设备解析错乱 | 头部没有类型/版本字段，只能靠猜 | 加类型字节，未知类型按长度跳过 |
+| 设备掉线半小时才发现 | 依赖 TCP keepalive 的默认 7200 s | 应用层心跳 + 读超时 |
+| 断电后重连风暴打满服务端 | 所有设备固定间隔重试 | 指数退避 + 随机抖动 |
+| 多线程发送时帧内容交错 | 两个线程同时 `sendall` 同一连接 | 每连接一把发送锁，或单写线程 |
+| `memmove` 越用越慢 | 每轮都搬移残留数据 | 环形缓冲，只移下标 |
+
+:::tip[判断你的解析器是否合格，只问三个问题]
+一帧被拆成任意多段到达，能否正确还原？一次到达任意多帧，能否全部取出？长度字段撒谎时，能否在不分配大内存的情况下拒绝？三个都能回答"是"，分帧这层就过关了。
+:::
+
+## 下一步
+
+- [Socket 编程：从连接到关闭的完整生命周期](./04-socket-basics)：连接怎么建、怎么关，以及 `SIGPIPE`、`TIME_WAIT` 这些底层问题。
+- [HTTP 服务：从手写报文到反向代理](./06-http-server)：HTTP 是"分隔符 + 长度前缀"混用的工业级案例，看标准怎么定边界。
+- [lwIP 与网络栈](../../course/l5-wireless/lwip)：在 MCU 上做同样的事，内存预算和超时该怎么算。
+- [栈与队列](../algorithms/04-stack-queue)：环形缓冲是队列的定长实现，那页讲了满/空判定和丢弃策略。
+
+## 参考资料
+
+1. RFC 9293《Transmission Control Protocol（TCP）》，第 3.7 节讲数据传送与分段：https://www.rfc-editor.org/rfc/rfc9293.html
+2. `recv(2)` 手册（返回值语义、`MSG_WAITALL` 的行为与局限）：https://man7.org/linux/man-pages/man2/recv.2.html
+3. Protocol Buffers 编码指南（varint 长度前缀的实际工业用法）：https://protobuf.dev/programming-guides/encoding/
+4. Python 官方文档 `socket` 模块（`recv`、`sendall` 与超时异常）：https://docs.python.org/3/library/socket.html

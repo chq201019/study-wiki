@@ -1,0 +1,429 @@
+---
+id: 08-graph
+title: "图：从邻接表到最短路"
+sidebar_position: 8
+description: "邻接矩阵与邻接表的内存取舍、BFS/DFS 的遍历骨架、Dijkstra 不能有负权的原因、拓扑排序与 MCU 上的规模上限，附 C 邻接表 BFS 与 Python Dijkstra。"
+---
+
+# 图：从邻接表到最短路
+
+网关要回答"从卧室的温湿度计到客厅路由，最少几跳"；构建系统要回答"这 40 个目标按什么顺序编译"。两个问题长得完全不一样，底层却是同一件事：一堆对象和它们之间的有向关系。
+
+在 PC 上你随手 `import networkx`；在 MCU 上，一张 64 个节点的图只有 4 KB 预算，连 `malloc` 都未必敢用。这页讲怎么用最少的字节把图放进去、BFS/DFS 怎么写出不会漏节点的版本、Dijkstra 为什么一遇到负权就错，以及 MCU 上到底能跑到多大规模。
+
+这页接着 [堆与优先队列](./07-heap)：Dijkstra 里那个"每次取当前最近的节点"的容器就是最小堆。内存组织方式请看 [C 内存管理](../c/memory)，这里只讨论"同样的字节怎么表示一张图"。
+
+## 原理
+
+### 两种存法：矩阵与邻接表
+
+图有两种基本表示，选错的那个会让 RAM 直接见底。
+
+- **邻接矩阵**：`V × V` 的二维数组，`m[u][v]` 存边的权重，没边存 0 或无穷大。
+- **邻接表**：每个顶点挂一条链表（或一个动态数组），只存真实存在的边。
+
+| 指标 | 邻接矩阵 | 邻接表 |
+| --- | --- | --- |
+| 内存 | `O(V²)` | `O(V + E)` |
+| 判断 `u → v` 是否有边 | `O(1)` | `O(deg(u))` |
+| 遍历 `u` 的全部邻居 | `O(V)` | `O(deg(u))` |
+| 加一条边 | `O(1)` | `O(1)`（头插） |
+| 删一条边 | `O(1)` | `O(deg(u))` |
+| 适合 | 稠密图、`V` 很小 | 稀疏图、`V` 大 |
+
+关键在密度。一个 64 节点的图，边最多 64 × 63 = 4032 条，但实际可能只有 100 条。矩阵不管有没有边都占满 4096 字节（`uint8` 每格）；邻接表只花 `V` 个头指针加每条边两个整数。
+
+| 规模 | 邻接矩阵 `uint8` | 邻接矩阵位图 | 静态邻接表 |
+| --- | --- | --- | --- |
+| V=32, E=64 | 1024 B | 128 B | 约 0.3 KB |
+| V=64, E=256 | 4096 B | 512 B | 1152 B |
+| V=128, E=512 | 16384 B | 2048 B | 2304 B |
+
+静态邻接表的账：`head` 每个顶点 2 字节（`int16_t` 下标），每条边 `to` 2 字节 + "同起点的下一条边"的下标 2 字节。V=64、E=256 时是 128 + 512 + 512 = 1152 字节。同样的图用 `uint8` 矩阵要 4096 字节，用位图只要 512 字节——但位图只能回答"通不通"，存不下权重。
+
+:::tip[什么时候矩阵反而更好]
+`V ≤ 32` 且需要频繁判断"这两点之间有没有边"（比如状态机、布尔关系闭包）时，矩阵的 `O(1)` 查询和连续内存比邻接表更划算。V=32 的位图矩阵只有 128 字节，比任何链表结构都省。
+:::
+
+### BFS：一层一层扩散
+
+BFS 的骨架是三样东西：**队列、访问标记、距离数组**。起点距离 0 入队；每次取出队头，把它所有"没访问过"的邻居标成 `dist[u] + 1` 再入队。
+
+```mermaid
+flowchart TD
+    Q["起点入队，dist = 0"] --> P["取出队头 u"]
+    P --> E{"还有未遍历的邻居 v?"}
+    E -- "有" --> C{"v 已访问?"}
+    C -- "否" --> S["dist[v] = dist[u] + 1，v 入队"]
+    C -- "是" --> E
+    S --> E
+    E -- "没有" --> Q
+```
+
+访问标记必须在**入队时**打，不能等出队时再打。否则同一个节点会被多个邻居重复入队，在稠密图上队列可能膨胀到 `O(E)`，在 MCU 的定长队列里就是直接溢出。这是 BFS 最经典的实现错误。
+
+BFS 的正确性来自"按距离分层"：队列里的距离值永远单调不减，所以一个节点第一次被访问时，拿到的一定是最少边数。这也说明了它的局限——**BFS 只在"每条边代价相同"时才是最短路**。边有权重时，跳数最少不等于总代价最小。
+
+### DFS：一条路走到黑
+
+DFS 用栈代替队列，其它骨架一样。递归写法最简，但**递归深度等于路径长度**，MCU 上默认栈往往只有几 KB，深图会直接踩穿栈。
+
+DFS 的两个真正用途不在"遍历"，而在：
+
+1. **连通分量**：外层对每个未访问节点调用一次 DFS，调用次数就是分量个数。
+2. **有向无环图的后序**：DFS 完成顺序的逆序就是拓扑序（下一节）。
+
+### Dijkstra：为什么不能有负权
+
+Dijkstra 的流程每个人都背过：维护 `dist[]`，每次从未确定的节点里取 `dist` 最小的那个，标记为已确定，然后用它松弛所有邻居。
+
+它成立的核心是一句话：**当一个节点被取出时，它的 `dist` 已经是最终答案**。理由是所有边权非负——剩下那些还没确定的节点，`dist` 都不小于当前这个，从它们绕路过去只会更长，不可能更短。
+
+负权一出现，这句话立刻失效。看个三节点的例子：
+
+- `0 → 1`，权重 2
+- `0 → 2`，权重 5
+- `2 → 1`，权重 -4
+
+真实最短路是 `0 → 2 → 1`，代价 1。但 Dijkstra 先取出 `dist[1] = 2` 并宣布它已确定，之后再也不看它，于是返回 2。错得很安静，没有任何报错。
+
+| 算法 | 负权 | 负环 | 复杂度 | 适用 |
+| --- | --- | --- | --- | --- |
+| BFS | — | — | `O(V + E)` | 等权最短路 |
+| Dijkstra | **不允许** | 不允许 | `O((V + E) log V)` | 非负权单源最短路 |
+| Bellman-Ford | 允许 | 能检测 | `O(V · E)` | 有负权、需要判负环 |
+| Floyd-Warshall | 允许 | 能检测 | `O(V³)` | 全源最短路，`V` 很小 |
+
+### 拓扑排序：任务依赖与构建顺序
+
+拓扑排序把有向无环图排成一条线，保证每条边 `u → v` 里 `u` 都在 `v` 前面。两种写法：
+
+- **Kahn 算法**：统计每个点的入度，入度为 0 的入队；出队时把它所有邻居的入度减一，减到 0 就入队。最后如果排出来的点数少于 `V`，说明**有环**。
+- **DFS 后序**：DFS 完成一个节点就把它压栈，最后整体反转。检测环要靠三色标记（白/灰/黑），灰色表示还在当前递归栈上。
+
+Kahn 更适合工程代码：不用递归，天然带环检测，队列用定长数组就能跑在 MCU 上。
+
+### MCU 上的规模上限
+
+限制来自三处，按出现频率排序：
+
+1. **RAM**：矩阵是 `O(V²)`，邻接表是 `O(V + E)`。64 节点的 `uint8` 矩阵 4 KB，128 节点 16 KB——很多 MCU 的全部 RAM 也就 20 KB。
+2. **时间**：`O(V²)` 的 Dijkstra 在 `V=100` 时是一万次量级的基本操作，`V=1000` 是一百万次。先在自己的板子上量出"单次调用多少微秒"，再乘上调用频率，别用"应该够快"下结论。
+3. **栈**：递归 DFS 深度可到 `V`，`V=500` 时每层几十字节就能吃掉十几 KB。
+
+几个具体做法：
+
+- 顶点数 `≤ 255` 用 `uint8_t` 存下标，`≤ 65535` 用 `uint16_t`，别一律 `int`；
+- 访问标记用位图，`V` 个 bit 只要 `V / 8` 字节，`V=64` 时是 8 字节；
+- 距离数组用 `uint32_t` 或 `int32_t`，别用 `uint8_t` 存权重累加值，几步就溢出；
+- 边用 CSR（压缩稀疏行）或"`head` + `to` + `next`"三条平行数组，一次分配、零碎片；
+- 队列/栈用定长数组，容量取 `V`（BFS 每个点最多入队一次，定长 `V` 就够）。
+
+要确认"这张图到底占多少 RAM、跑多少时间"，别估算，做两件事：
+
+- **RAM**：编译后跑 `arm-none-eabi-size -A firmware.elf`，看 `.bss` + `.data` 的增量。把图的三条数组放在静态存储区，增量就是真实占用，不是猜的。
+- **时间**：在测点前后读 Cortex-M3/M4/M7 的 `DWT->CYCCNT`（先置位 `DWT->CTRL` 的 `CYCCNTENA`），把 `V` 从 8 倍增到 128，记录周期数。增长曲线接近 `V + E` 说明瓶颈在遍历，接近 `V²` 说明用的是矩阵或数组版 Dijkstra。
+
+## 怎么做
+
+1. **给顶点连续编号**，从 0 开始，和数组下标对齐。外部 ID（MAC、设备号）做一张映射表，别让算法层看到它们。
+2. **数清 `V` 和 `E`**。`E` 远小于 `V²` 就用邻接表；稠密且 `V` 小才用矩阵。
+3. **选队列还是栈**。要最短跳数用 BFS；要连通分量、拓扑序、环检测用 DFS 或 Kahn。
+4. **先写建图函数，再写遍历**。建图只做一件事：往 `head`/`to`/`next_edge` 里填，遍历代码不碰存储细节。
+5. **带权图先确认没有负权**。数据来自传感器、链路质量这类物理量时天然非负；一旦有"收益/惩罚"语义，就得换 Bellman-Ford。
+6. **写一个暴力对照**。小规模下用 `O(V³)` 的 Floyd 或手算结果对拍，比盯输出可靠得多。
+
+## 代码
+
+### C：静态邻接表 + BFS
+
+```c
+/* graph_bfs.c — 有向图，静态邻接表，全程不调用 malloc
+ * 编译：gcc -std=c11 -Wall -Wextra -O2 graph_bfs.c -o graph_bfs
+ */
+#include <stdio.h>
+
+#define MAXV 16
+#define MAXE 64
+
+static int head[MAXV];       /* head[u]：u 的第一条边下标，-1 表示没有 */
+static int to[MAXE];         /* to[e]：第 e 条边指向谁 */
+static int next_edge[MAXE];  /* next_edge[e]：同起点的下一条边 */
+static int edge_cnt;
+
+static void graph_init(int v)
+{
+    for (int i = 0; i < v; i++) {
+        head[i] = -1;
+    }
+    edge_cnt = 0;
+}
+
+static void add_edge(int u, int v)
+{
+    to[edge_cnt] = v;
+    next_edge[edge_cnt] = head[u];
+    head[u] = edge_cnt;      /* 头插：新边成为该起点的第一条 */
+    edge_cnt++;
+}
+
+/* 返回 src 到 dst 的最少边数；不可达返回 -1 */
+static int bfs_distance(int v, int src, int dst)
+{
+    int dist[MAXV];
+    int queue[MAXV];
+    int qh = 0;
+    int qt = 0;
+
+    for (int i = 0; i < v; i++) {
+        dist[i] = -1;        /* -1 同时表示"未访问" */
+    }
+    dist[src] = 0;
+    queue[qt++] = src;       /* 入队时就打标记 */
+
+    while (qh < qt) {
+        int u = queue[qh++];
+        if (u == dst) {
+            return dist[u];
+        }
+        for (int e = head[u]; e != -1; e = next_edge[e]) {
+            int w = to[e];
+            if (dist[w] != -1) {
+                continue;
+            }
+            dist[w] = dist[u] + 1;
+            queue[qt++] = w;
+        }
+    }
+    return -1;
+}
+
+int main(void)
+{
+    graph_init(5);
+    add_edge(0, 1);
+    add_edge(0, 2);
+    add_edge(1, 3);
+    add_edge(2, 3);
+    add_edge(3, 4);
+
+    printf("0 -> 4 : %d\n", bfs_distance(5, 0, 4));
+    printf("0 -> 3 : %d\n", bfs_distance(5, 0, 3));
+    printf("4 -> 0 : %d\n", bfs_distance(5, 4, 0));
+    return 0;
+}
+```
+
+```bash
+gcc -std=c11 -Wall -Wextra -Werror -O2 graph_bfs.c -o graph_bfs
+./graph_bfs
+```
+
+输出（图是有向的，所以反向不可达）：
+
+```text
+0 -> 4 : 3
+0 -> 3 : 2
+4 -> 0 : -1
+```
+
+要建无向图，对每条无向边调用两次：`add_edge(u, v)` 和 `add_edge(v, u)`。`MAXE` 要按两倍边数留。
+
+### Python：Dijkstra
+
+```python
+# dijkstra.py — 邻接表用 list of list，权重必须非负
+import heapq
+
+def dijkstra(adj, src):
+    """adj[u] = [(v, w), ...]；返回 dist 列表，不可达为 inf"""
+    n = len(adj)
+    INF = float("inf")
+    dist = [INF] * n
+    dist[src] = 0
+    pq = [(0, src)]                     # (当前最短距离, 顶点)
+
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist[u]:
+            continue                    # 惰性删除：这是被更优值取代的旧条目
+        for v, w in adj[u]:
+            nd = d + w
+            if nd < dist[v]:
+                dist[v] = nd
+                heapq.heappush(pq, (nd, v))
+    return dist
+
+# 0 --4--> 1, 0 --1--> 2, 2 --2--> 1, 1 --1--> 3, 2 --5--> 3, 3 --3--> 4
+adj = [
+    [(1, 4), (2, 1)],
+    [(3, 1)],
+    [(1, 2), (3, 5)],
+    [(4, 3)],
+    [],
+]
+print(dijkstra(adj, 0))    # [0, 3, 1, 4, 7]
+```
+
+`dist[1]` 是 3 而不是 4：走 `0 → 2 → 1` 代价 `1 + 2 = 3`。`dist[3]` 同样是 4，不是 `1 + 5 = 6`。
+
+:::warning[`d > dist[u]` 这一行不能省]
+Python 的 `heapq` 没有 decrease-key。同一顶点可能有多条不同距离的记录同时在堆里，旧记录出堆时必须跳过。省掉这一行的后果不是崩溃：旧条目出堆时顶多白遍历一遍它的邻居，结果通常还是对的，只是白烧 CPU——所以最容易在 code review 里被漏掉。
+:::
+
+### Python：拓扑排序（Kahn）
+
+```python
+from collections import deque
+
+def topo_order(n, deps):
+    """deps 里的 (u, v) 表示 u 必须在 v 之前；有环返回 None"""
+    adj = [[] for _ in range(n)]
+    indeg = [0] * n
+    for u, v in deps:
+        adj[u].append(v)
+        indeg[v] += 1
+
+    q = deque(i for i in range(n) if indeg[i] == 0)
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    return order if len(order) == n else None
+
+print(topo_order(4, [(0, 1), (0, 2), (1, 3), (2, 3)]))  # [0, 1, 2, 3]
+print(topo_order(2, [(0, 1), (1, 0)]))                  # None：成环
+```
+
+拓扑序一般不唯一，`[0, 2, 1, 3]` 同样合法。工程上如果要求"同层按编号顺序"，把 `deque` 换成最小堆即可——这正好用上 [07 页](./07-heap)的堆。
+
+### C：位图访问标记
+
+`V` 较大时，`bool visited[MAXV]` 每个点占一字节，位图只要八分之一：
+
+```c
+#include <stdbool.h>
+#include <stdint.h>
+
+#define MAXV 256
+
+static uint8_t visited_bits[MAXV / 8];
+
+static bool visited_get(int v)
+{
+    return (visited_bits[v / 8] >> (v % 8)) & 1u;
+}
+
+static void visited_set(int v)
+{
+    visited_bits[v / 8] |= (uint8_t)(1u << (v % 8));
+}
+
+static void visited_clear_all(void)
+{
+    for (int i = 0; i < MAXV / 8; i++) {
+        visited_bits[i] = 0;
+    }
+}
+```
+
+256 个顶点只占 32 字节。代价是每次查询多两条指令，在 BFS 的内层循环里可以忽略。
+
+## 验证
+
+### 1. 手算小图对照
+
+上面 `main` 里的图，手推一遍：0 的邻居是 1、2（距离 1），1 和 2 的邻居都是 3（距离 2），3 的邻居 4（距离 3）。跑出来的 `3 / 2 / -1` 必须和手算一致，包括那个不可达的 `-1`。
+
+### 2. 与暴力算法对拍
+
+小规模下最可靠的验证是换个算法算同一件事。带权图用 Floyd 对 Dijkstra：
+
+```python
+import random
+from dijkstra import dijkstra      # 上面那段
+
+def floyd(n, adj):
+    INF = float("inf")
+    d = [[INF] * n for _ in range(n)]
+    for i in range(n):
+        d[i][i] = 0
+    for u in range(n):
+        for v, w in adj[u]:
+            d[u][v] = min(d[u][v], w)
+    for k in range(n):
+        for i in range(n):
+            for j in range(n):
+                if d[i][k] + d[k][j] < d[i][j]:
+                    d[i][j] = d[i][k] + d[k][j]
+    return d
+
+random.seed(1)
+for _ in range(200):
+    n = random.randint(2, 7)
+    adj = [[] for _ in range(n)]
+    for u in range(n):
+        for v in range(n):
+            if u != v and random.random() < 0.3:
+                adj[u].append((v, random.randint(0, 9)))
+    f = floyd(n, adj)
+    for s in range(n):
+        got = dijkstra(adj, s)
+        assert got == f[s], (s, got, f[s])
+print("ok")
+```
+
+200 组随机图全过，才有底气说"这个 Dijkstra 是对的"。BFS 同理，用无权图的 Floyd 结果对拍。
+
+### 3. 拓扑序的合法性检查
+
+不要只看输出"像有序"。写一条断言：对每条边 `(u, v)`，`pos[u]` 必须小于 `pos[v]`。
+
+```python
+def check_topo(order, deps):
+    pos = {u: i for i, u in enumerate(order)}
+    return all(pos[u] < pos[v] for u, v in deps)
+```
+
+### 4. 内存与越界
+
+```bash
+gcc -std=c11 -g -fsanitize=address,undefined -O1 graph_bfs.c -o graph_bfs_san
+./graph_bfs_san
+```
+
+ASan 能抓出队列写越界和 `head`/`to` 数组越界。静态数组的越界在没开 ASan 时经常"跑得好好的"，直到换了编译器或优化级别才炸。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| BFS 距离偏大 | 出队时才打访问标记，同点重复入队 | 入队时就标记 |
+| BFS 求出的"最短路"不是最小代价 | 边有不同权重，BFS 只数跳数 | 带权图改用 Dijkstra |
+| Dijkstra 结果偏大或偏小 | 漏了 `d > dist[u]` 的旧条目判断 | 出堆先比较再扩展 |
+| 有向图当成无向图 | `add_edge` 只加了一个方向 | 无向图两个方向都加，`MAXE` 翻倍 |
+| 拓扑排序少几个点 | 图里有环，`order` 长度不足 `V` | 检查 `len(order) == n` |
+| MCU 上跑 DFS 直接复位 | 递归深度等于路径长度，栈溢出 | 改显式栈或 BFS |
+| 邻接矩阵吃光 RAM | `O(V²)`，V=128 就要 16 KB | 换邻接表或位图 |
+| 权重累加后变负数 | 距离用 `uint8_t` 存，几步就溢出 | 距离用 `uint32_t`/`int32_t` |
+| 同一张图两次 BFS 结果不同 | 访问数组没清零 | 每次遍历前 memset 或重新初始化 |
+
+:::danger[负权边不是"优化"，是换算法]
+只要图里出现一条负权边，Dijkstra 的正确性证明就整体失效，而且**错误是静默的**：它照样返回一个数，只是不是最短路。链路质量、传感器读数、收益这类数据天然非负；一旦出现"惩罚/折扣"语义，先停下来确认算法选型。
+:::
+
+## 下一步
+
+- [排序：什么时候不该自己写](./09-sorting)——拓扑序要"同层按编号"时，把队列换成堆；堆排和 `qsort` 的取舍在那一页。
+- 回看 [堆与优先队列](./07-heap)，把 Dijkstra 的优先队列换成自己写的固定容量堆。
+- 位图、掩码的更多用法见 [C 位运算](../c/bit-manipulation)。
+
+## 参考资料
+
+1. Thomas H. Cormen 等，《Introduction to Algorithms》第 3 版，第 22 章 "Elementary Graph Algorithms" 与第 24 章 "Single-Source Shortest Paths"：[MIT Press](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+2. E. W. Dijkstra, "A note on two problems in connexion with graphs", Numerische Mathematik 1, 1959, 269–271：[doi.org/10.1007/BF01386390](https://doi.org/10.1007/BF01386390)
+3. Python 官方文档，`heapq` 一节给出的 Dijkstra 示例（惰性删除写法）：[docs.python.org/3/library/heapq.html](https://docs.python.org/3/library/heapq.html)

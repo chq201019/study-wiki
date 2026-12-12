@@ -90,7 +90,7 @@ CubeMX 里填 128  →  实际 128 × 4 = 512 字节
 
 **所以 CubeMX 里填 128 的栈其实只有 512 字节，很容易不够。**
 
-**建议起步填 256~512**（即 1~2 KB）。
+**建议起步填 256～512**（即 1～2 KB）。
 :::
 
 ## 最简单的例子
@@ -205,21 +205,23 @@ if (osMessageQueueGet(myQueueHandle, &got, NULL, osWaitForever) == osOK) {
 | 任务类型 | 建议栈（字） |
 | --- | --- |
 | 只操作 GPIO | 128 |
-| 带 `printf` | **256~512** |
-| 串口/网络处理 | 512~1024 |
+| 带 `printf` | **256～512** |
+| 串口/网络处理 | 512～1024 |
 
 **栈溢出表现**：随机崩溃、HardFault、`vApplicationStackOverflowHook` 被调用。
 :::
 
-:::danger[坑二：在中断里用非 FromISR 版本]
+:::danger[坑二：在中断里调用会阻塞的 API]
 ```c
 /* 在中断回调里 */
-osMessageQueuePut(q, &v, 0, 0);        /* ⚠️ 可能破坏内核状态 */
+osMessageQueuePut(q, &v, 0, 0);        /* ✅ 合法：timeout 必须为 0 */
+osMessageQueuePut(q, &v, 0, 10);       /* ❌ 非 0 timeout：返回 osErrorParameter，不可用 */
+osMutexAcquire(mtx, 0);                /* ❌ 互斥量不能在 ISR 里拿 */
 ```
 
-**正解**：用 `osMessageQueuePut` 的中断安全形式，或底层 `xQueueSendFromISR`。
+**规则**：CMSIS-RTOS2 明确允许 `osMessageQueuePut` / `osMessageQueueGet` 等函数在中断服务程序里调用，**前提是 `timeout` 传 0**（try 语义，立刻返回）。传非 0 会直接返回 `osErrorParameter`；而互斥量、线程创建这类会阻塞或涉及调度的 API 在 ISR 里完全不能用。
 
-（CMSIS-RTOS2 的 `osMessageQueuePut` 实际上内部会检测上下文，但**最好还是用明确的 FromISR 版本**。）
+**正解**：中断里就用 `osMessageQueuePut(q, &v, 0, 0)`，用返回值判断是否入队成功；如果你需要 ISR 之后立刻触发一次调度，再配合 `osThreadYield()` 或移植层的 `portYIELD_FROM_ISR()`。想更贴近底层，也可以直接用 `xQueueSendFromISR`。
 :::
 
 :::danger[坑三：任务里死循环不让出 CPU]

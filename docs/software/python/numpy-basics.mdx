@@ -18,7 +18,7 @@ description: ndarray 与 list 的本质区别、广播规则、视图与副本�
 | 运算 | 走 Python 解释器逐元素 | **C 层循环 + SIMD** |
 | 类型 | 混合 | **必须同类型**（dtype） |
 
-:::info[这就是 10~100 倍差距的来源]
+:::info[这就是 10～100 倍差距的来源]
 ```python
 # list：每个 int 都是独立 PyObject，循环在解释器里跑
 total = sum(x * 2 for x in data)
@@ -229,7 +229,7 @@ np.nanmean(a)       # 2.0  ✅
 ## 本课自检
 
 - [ ] **理解 ndarray 是连续内存、list 是指针数组**
-- [ ] **知道 10~100 倍差距来自"C 层循环 + SIMD"**
+- [ ] **知道 10～100 倍差距来自"C 层循环 + SIMD"**
 - [ ] 会显式指定 dtype，知道整型溢出是静默的
 - [ ] **知道切片返回视图，要副本必须 `.copy()`**
 - [ ] 会用 `.base` / `.flags.owndata` 判断视图

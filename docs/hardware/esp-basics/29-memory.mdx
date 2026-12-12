@@ -19,15 +19,15 @@ description: ESP32 的内存地图、堆和栈的区别、栈溢出怎么查、P
 | **IRAM** | 约 200 KB | 代码（部分）、中断处理函数 |
 | **DRAM** | 约 300 KB | 全局变量、堆 |
 | **RTC 内存** | 约 8 KB | 深睡保留的数据 |
-| **PSRAM**（外挂） | 2~8 MB | 大缓冲、图像 |
-| **Flash** | 4~16 MB | 固件、文件系统、NVS |
+| **PSRAM**（外挂） | 2～8 MB | 大缓冲、图像 |
+| **Flash** | 4～16 MB | 固件、文件系统、NVS |
 
-:::warning[可用堆通常只有 200~300 KB]
+:::warning[可用堆通常只有 200～300 KB]
 ```c
 ESP_LOGI(TAG, "空闲堆: %d 字节", esp_get_free_heap_size());
 ```
 
-**实际能 `malloc` 的总量大概 200~300 KB**——WiFi 启动后会更少。
+**实际能 `malloc` 的总量大概 200～300 KB**——WiFi 启动后会更少。
 
 **在电脑上随手 `new` 一个 10 MB 数组，在这里直接失败。**
 :::
@@ -37,7 +37,7 @@ ESP_LOGI(TAG, "空闲堆: %d 字节", esp_get_free_heap_size());
 | | 堆（heap） | 栈（stack） |
 | --- | --- | --- |
 | 分配方式 | `malloc` / `new` | 函数调用自动 |
-| 大小 | 全局共享（约 300 KB） | **每个任务独立**（2~8 KB） |
+| 大小 | 全局共享（约 300 KB） | **每个任务独立**（2～8 KB） |
 | 速度 | 慢 | 快 |
 | 溢出后果 | `malloc` 返回 NULL | **崩溃** |
 | 谁管理 | 你 | 编译器 |
@@ -76,7 +76,7 @@ ESP_LOGI(TAG, "剩余栈 %d 字节", left * sizeof(StackType_t));
 **返回"历史最小剩余量"**：
 
 - 剩 > 50% → 安全
-- 剩 25~50% → 留意
+- 剩 25～50% → 留意
 - **剩 < 25% → 该加大了**
 :::
 
@@ -85,13 +85,13 @@ ESP_LOGI(TAG, "剩余栈 %d 字节", left * sizeof(StackType_t));
 :::danger[这些数字要记住]
 | 限制 | 数值 |
 | --- | --- |
-| 单个任务栈 | 建议 2~8 KB |
-| 可用总堆 | 约 200~300 KB |
-| **单次 `malloc` 上限** | **约 100~160 KB**（连续内存块） |
+| 单个任务栈 | 建议 2～8 KB |
+| 可用总堆 | 约 200～300 KB |
+| **单次 `malloc` 上限** | **约 100～160 KB**（连续内存块） |
 | 同时任务数 | 十几到几十个（受内存限制） |
-| HTTPS 请求 | 40~60 KB |
-| WiFi 启动后 | 堆减少约 50~80 KB |
-| BLE 协议栈 | 约 50~70 KB |
+| HTTPS 请求 | 40～60 KB |
+| WiFi 启动后 | 堆减少约 50～80 KB |
+| BLE 协议栈 | 约 50～70 KB |
 :::
 
 :::warning[`malloc` 大块会失败但小块可以]
@@ -106,7 +106,7 @@ void *p = malloc(150 * 1024);      /* 可能失败 */
 **解决**：大缓冲用**静态分配**或 PSRAM，避免运行时大块 `malloc`。
 :::
 
-![内存预算：可用堆约 200~300KB，WiFi 启动吃掉 50~80KB、BLE 协议栈约 50~70KB、一次 HTTPS 请求 40~60KB，单次连续 malloc 上限约 100~160KB——所以 malloc(150KB) 会失败](/img/diagrams/esp32-memory-budget.svg)
+![内存预算：可用堆约 200～300KB，WiFi 启动吃掉 50～80KB、BLE 协议栈约 50～70KB、一次 HTTPS 请求 40～60KB，单次连续 malloc 上限约 100～160KB——所以 malloc(150KB) 会失败](/img/diagrams/esp32-memory-budget.svg)
 
 ## 内存泄漏怎么查
 
@@ -184,7 +184,7 @@ ESP_LOGI(TAG, "PSRAM: %d 字节", heap_caps_get_total_size(MALLOC_CAP_SPIRAM));
 void *p = heap_caps_malloc(100 * 1024, MALLOC_CAP_SPIRAM);
 ```
 
-**注意：PSRAM 通过 SPI 访问，比内部 RAM 慢 3~10 倍。**
+**注意：PSRAM 通过 SPI 访问，比内部 RAM 慢 3～10 倍。**
 :::
 
 ## 性能优化：先测量再优化
@@ -302,7 +302,7 @@ free=180000  largest=2000       ← 总量够但都是碎片！大块 malloc 会
 ## 本课自检
 
 - [ ] 知道 IRAM/DRAM/PSRAM/Flash 各自存什么
-- [ ] **知道可用总堆约 200~300 KB**
+- [ ] **知道可用总堆约 200～300 KB**
 - [ ] **知道任务栈是独立的，默认只有几 KB**
 - [ ] **知道"栈溢出"是随机崩溃的常见原因**
 - [ ] 会用 `uxTaskGetStackHighWaterMark` 查剩余栈

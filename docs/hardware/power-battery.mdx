@@ -139,7 +139,7 @@ default: break;
 | 定时器（RTC） | esp_sleep_enable_timer_wakeup | 极低（µA） | 精度 ±5%，随温度漂移 |
 | 外部引脚 ext0 | esp_sleep_enable_ext0_wakeup | 低 | **只能用 1 个** RTC GPIO |
 | 外部引脚 ext1 | esp_sleep_enable_ext1_wakeup | 低 | 多个 RTC GPIO，但只能统一 ALL/ANY 同一电平 |
-| 触摸 | esp_sleep_enable_touchpad_wakeup | 需 RTC 外设供电（~50µA） | 仅特定 GPIO |
+| 触摸 | esp_sleep_enable_touchpad_wakeup | 需 RTC 外设供电（～50µA） | 仅特定 GPIO |
 | UART | esp_sleep_enable_uart_wakeup | 中 | 需要连续 3 个上升沿 |
 
 RTC GPIO 只有这些：**0, 2, 4, 12–15, 25–27, 32–39**。

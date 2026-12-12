@@ -1,0 +1,375 @@
+---
+id: 10-logging-observability
+title: "日志与可观测性：出事时你希望当初记了什么"
+sidebar_position: 10
+description: "从一次现场故障复盘讲起：级别怎么定、JSON lines 结构化日志怎么写、采样与限流怎么防止日志打满磁盘、请求 ID 与设备 ID 怎么贯穿、轮转与保留策略，以及串口带宽和掉电保留约束下的嵌入式日志设计。"
+---
+
+# 日志与可观测性：出事时你希望当初记了什么
+
+**这页解决什么问题**：设备在现场跑了三个月，客户说"昨天下午数据断了两个小时"。你登上网关，`/var/log/app.log` 里是 200 MB 的 `INFO tick`，最后一行 `ERROR: failed`——没有时区、没有设备 ID、没有固件版本、没有当时队列有多深。你想知道的每一件事都没记，只能让客户"再复现一次"。
+
+这页和 [logging 模块](../python/logging) 的分工：那一页讲 Python `logging` 的 API、handler 与配置模板；这一页不绑定语言，讲**一条日志从产生到被删掉的全过程**，以及板子上只有几十 KB RAM、串口只有 115200 时该怎么取舍。ESP32 上 `ESP_LOG` 与 panic backtrace 的具体用法在 [日志与崩溃定位](../../course/l2-programming-model/logging-backtrace)。
+
+## 原理
+
+### 日志的读者不是你
+
+写日志时最容易犯的错，是把它当成"给自己看的 printf"。真正的读者有三个：
+
+| 读者 | 什么时候看 | 需要什么 |
+| --- | --- | --- |
+| 凌晨被叫起来的人 | 故障当下 | 时间、设备、错误码、能不能自愈 |
+| 三个月后复盘的人 | 写报告、改设计 | 版本、配置、当时的负载 |
+| 机器 | 聚合、告警、画图 | 固定字段名、可解析、可分组 |
+
+三个读者的共同点是：**他们都不在场**。所以日志里不能有"看上下文就知道"的省略，也不能有只能靠人眼从一段散文里抠出来的信息。
+
+### 级别按"要不要叫醒人"来定
+
+RFC 5424 把 syslog 严重程度定为 0～7 共八级。工程上没必要全用，但定级的依据要统一：**这个级别对应的动作是谁做、多快做**。
+
+| 级别 | 含义 | 现场动作 | 生产默认 |
+| --- | --- | --- | --- |
+| `fatal` / `crit` | 进程无法继续 | 立即重启、告警 | 开 |
+| `error` | 一次操作失败，服务还在 | 看是否自愈，超阈值告警 | 开 |
+| `warn` | 兜住了，但不应长期存在 | 排进迭代，没人看就降级 | 开 |
+| `info` | 状态变更：启动、连上、配置生效 | 只做审计，不告警 | 开 |
+| `debug` | 排障细节 | 临时打开 | 关 |
+| `trace` | 每条数据、每次循环 | 只在实验室 | 关 |
+
+两条纪律比级别表更重要：
+
+1. **同一件事只记一次**。底层函数 `error` 一次、调用方 `error` 一次、最外层再 `error` 一次，现场就会出现三条一样的日志，反而看不出是三个独立故障还是一个故障传播了三层。规则是：**在"处理边界"记录**（请求入口、任务入口、对外调用返回处），内部只返回错误码。
+2. **`warn` 不能是噪音**。如果 `warn` 每天出现几千条而没人处理，它就已经退化成 `info` 了，应该降级或修掉。
+
+### 结构化：一行一个 JSON 对象
+
+文本日志的格式是给人看的，机器要解析就得写正则；正则一改，仪表盘全崩。JSON lines（每行一个完整 JSON 对象，也叫 NDJSON）解决了这个问题，同时保留了"追加写"的简单性：
+
+```text
+{"ts":"2026-05-01T12:00:00.123+08:00","level":"error","event":"mqtt.connect_failed","device_id":"gw-0417","attempt":3,"err":"ECONNREFUSED","dur_ms":5012}
+```
+
+它的三个好处都有实际意义：
+
+- **崩溃只丢最后一行**。多行格式（比如 pretty-print 的 JSON）遇到掉电，最后一条会残缺，解析器可能把整个文件判为损坏。
+- **`grep` 和 `jq` 都能用**。找某台设备：`jq 'select(.device_id=="gw-0417")'`。
+- **加字段不破坏旧解析**。新字段对旧消费者是透明的。
+
+代价是体积：一行 200 B 的 JSON，同样的信息用紧凑文本可能只要 80 B。板子上要算这笔账。
+
+:::warning[不要用字符串拼 JSON]
+```c
+/* ❌ msg 里有一个引号或换行，整行就非法 */
+snprintf(buf, cap, "{\"msg\":\"%s\"}", msg);
+```
+
+字符串字段必须转义（`"`、`\`、换行、控制字符），或者用现成的 JSON 库。手写拼接只允许出现在**字段值是受控常量**的场合。
+:::
+
+### 一条日志的旅程
+
+```mermaid
+flowchart TD
+    A["调用点 log level event 键值"] --> B["级别过滤：低于阈值直接返回"]
+    B --> C["补上下文：ts device_id boot_id trace_id"]
+    C --> D["编码成一行 JSON"]
+    D --> E{"限流：令牌桶 / 每 N 条抽样"}
+    E -->|"放行"| F["本地队列：RAM 环形缓冲"]
+    E -->|"丢弃"| G["dropped 计数加一"]
+    F --> H{"队列满了吗"}
+    H -->|"满了"| I["丢最旧的一条并计数"]
+    H -->|"没满"| J["批量写：文件 / journald / 串口"]
+    J --> K["轮转：按大小或时间切分"]
+    K --> L["保留：超过天数或总量删除"]
+    G --> M["定期汇总成 dropped 指标"]
+    I --> M
+```
+
+这张图里有三个容易漏掉的点：**过滤要放在最前面**（不然格式化开销白花）、**丢弃必须计数**（不然限流就变成了静默丢数据）、**队列满时丢最旧而不是丢最新**（最新的一条往往是故障线索，但"最旧"意味着你保留的是最近的历史窗口——两种策略都有人用，关键是明确选择并写进文档）。
+
+### 采样与限流：先保命，再保细节
+
+算一笔账：一条日志 200 B，每秒 1000 条，一天就是 `200 × 1000 × 86400 ≈ 17 GB`。板子的 eMMC 或 SD 卡撑不过一天，而且写满之后**整个系统都会出问题**（数据库写不进去、tmpfs 也满）。
+
+| 手段 | 做法 | 适合 | 代价 |
+| --- | --- | --- | --- |
+| 采样 | 每 N 条留 1 条，日志里带 `sample_rate: N` | 高频、同质的事件（每帧解析、每次轮询） | 丢掉了个体，但比例可还原 |
+| 限流 | 令牌桶，按 `event` 或级别分桶 | 突发错误风暴（断网后重连日志刷屏） | 超限部分丢失，必须记 `dropped` |
+| 聚合 | 相同事件只计数，定时输出一条汇总 | 循环里的重复告警 | 丢失时间点细节 |
+
+三条经验：
+
+- **错误不要按条数采样，要按种类聚合**。错误本身频率低，采样会把唯一一次关键错误采掉；但同一种错误刷 10 万条也没用，应该聚合成 `{"event":"mqtt.connect_failed","count":98234,"first":"...","last":"..."}`。
+- **限流要分层**。给 `error` 单独一个桶，别让 `debug` 的洪水把错误的配额吃光。
+- **对外暴露 dropped**。日志系统自己丢了多少条，必须是一个指标；否则你会对着残缺的日志得出错误结论。
+
+systemd 对 unit 的日志也有内置限流（`RateLimitIntervalSec=` / `RateLimitBurst=`），超限后该 unit 的输出会被丢弃，journal 里会留下一条"suppressed"记录。这是最后一道保险，不能当成主要手段。
+
+### 指标与追踪：日志回答不了的问题
+
+三种信号分工明确，缺一个就会在某个时刻卡住：
+
+| 信号 | 回答的问题 | 成本 | 典型形态 |
+| --- | --- | --- | --- |
+| 日志 | 那一刻**发生了什么** | 高（每条都写） | JSON 行 |
+| 指标 | **有多少、多快、多满** | 低（聚合后上报） | 计数器、直方图 |
+| 追踪 | 一次请求**慢在哪一段** | 中（按采样率） | span 树 |
+
+**指标的最小集合**（服务端，按 RED 方法）：请求速率、错误率、延迟分位数（p50/p95/p99，不要只留平均值）、以及饱和度（队列深度、连接数、CPU）。**嵌入式再加**：`uptime`、`reset_reason`、`free_heap_min`（历史最低，不是当前值）、任务栈高水位、`uart_dropped`、`flash_write_count`、`last_crash_pc`。
+
+**追踪的最小集合**：每个外部请求一个 span；只打三个时间点——收到、开始处理、发出响应；把 `trace_id` 塞进日志。跨设备时（网关转发到云端），用 W3C Trace Context 的 `traceparent` 头传递，格式是 `00-<32 位 trace_id>-<16 位 span_id>-<flags>`，日志里记前两段即可。不要给每个函数都加 span，那只是把调用栈抄了一遍。
+
+## 怎么做
+
+### 第一步：先定字段契约
+
+字段名一旦上线就很难改，因为所有查询和仪表盘都绑在上面。开工前把这张表写进仓库的 `docs/logging.md`：
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `ts` | string | 是 | RFC 3339，**必须带时区偏移**，如 `2026-05-01T12:00:00.123+08:00` |
+| `level` | string | 是 | `debug`/`info`/`warn`/`error`/`fatal`，小写 |
+| `event` | string | 是 | 点分命名，如 `mqtt.connect_failed`，**稳定不变**，用于聚合 |
+| `msg` | string | 否 | 人类可读的补充，**不要**把变量拼进来 |
+| `service` | string | 是 | 服务名 |
+| `version` | string | 是 | 固件/镜像版本或 git 短 SHA |
+| `device_id` | string | 是 | 部署时写入的唯一标识 |
+| `boot_id` | string | 是 | 每次启动随机生成，区分重启前后 |
+| `seq` | number | 是 | 单调递增，用来发现丢行 |
+| `trace_id` / `span_id` | string | 否 | 有跨服务调用时必填 |
+| `err_code` / `err_msg` | string | 否 | 机器可判定的错误码优先于文本 |
+| `dur_ms` | number | 否 | 耗时，统一毫秒 |
+| `dropped` | number | 否 | 本条是汇总时，表示被丢弃的条数 |
+
+几个决定值得单独说明：
+
+- **`device_id` 不要用 MAC**。MAC 可以被改、会在换网卡时变、也涉及隐私。用出厂写入的序列号或部署时生成的 UUID。
+- **`boot_id` 比时间戳可靠**。设备没有 RTC、断网没拿到 NTP 时，时间会跳；`boot_id` 至少能让你确定"这条日志来自哪一次上电"。
+- **`seq` 是免费的丢行检测**。现场发现 `seq` 跳号，就知道中间丢了日志，而不是"没发生"。
+
+### 第二步：把上下文带下去
+
+请求 ID / 设备 ID 这类上下文，传法有三种：
+
+| 方式 | 写法 | 优点 | 缺点 |
+| --- | --- | --- | --- |
+| 显式参数 | `log.info(..., req_id=rid)` | 明确、可测 | 每个函数都要加参数 |
+| 协程/线程局部 | Python `contextvars`、C++ `thread_local` | 调用点干净 | 跨线程/跨协程要手动复制 |
+| 全局变量 | 一个 `g_req_id` | 最省事 | 并发时串号，**不要用** |
+
+原则：**上下文在边界注入，在内部只读**。HTTP 入口生成 `req_id`，之后所有日志自动带上；不要在每个函数里重新生成。
+
+### 第三步：轮转与保留
+
+轮转解决"单个文件无限增长"，保留解决"总量无限增长"。两个都要有，只做前者磁盘照样会满。
+
+```ini
+# /etc/logrotate.d/gateway
+/var/log/gateway/app.log {
+    size 10M
+    rotate 5
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
+```
+
+`size 10M` + `rotate 5` 把上限钉在约 50 MB。`copytruncate` 适用于"程序自己不开文件、一直持有句柄"的情况：它先拷贝再清空原文件，代价是拷贝瞬间可能丢几行。如果程序支持 `SIGHUP` 重开日志，用 `create` 模式更干净。
+
+用 journald 的话，限制在 `/etc/systemd/journald.conf`：
+
+```ini
+[Journal]
+SystemMaxUse=200M
+SystemKeepFree=1G
+MaxRetentionSec=14day
+```
+
+改完 `systemctl restart systemd-journald`，再用 `journalctl --disk-usage` 确认。注意 `SystemMaxUse` 是上限不是预分配，实际占用要看 `--disk-usage`。
+
+### 第四步：嵌入式要额外算三笔账
+
+**串口带宽**。115200 8N1 每字节 10 bit（1 起始 + 8 数据 + 1 停止），理论上限 `115200 / 10 = 11520 B/s`。一条 120 B 的日志占 `120 / 11520 ≈ 10.4 ms`。如果日志是在任务里同步 `printf` 出去的，这 10 ms 就是**实打实的阻塞**——高优先级任务会被拖住，看门狗可能因此复位。每秒 20 条日志就吃掉了 20% 的串口时间。
+
+**环形缓冲容量**。容量 = 产生速率 × 想保留的时间窗口。20 条/秒 × 120 B × 60 秒 ≈ 1.4 KB，加上头部开销留 2～4 KB 就够。RAM 紧张时优先保"最近 30 秒"，因为现场复现往往只需要看复位前那一小段。
+
+**掉电保留**。RAM 里的环形缓冲一断电就没了，而**最需要日志的恰恰是掉电/复位前**。可行的落点按代价排序：RTC 后备寄存器（几十字节，写一次几个周期）、备份 SRAM（KB 级，需要保持供电）、专用日志分区（MB 级，但有擦写寿命和写入放大）。策略是**只把 `error` 和状态变更写进非易失区域**，不要每条都写 Flash。
+
+## 代码
+
+### C：受限环境下的 JSON 行日志
+
+没有 malloc、没有 JSON 库时，用固定缓冲 + 手写转义。注意 `snprintf` 的返回值是"本该写入的长度"，大于等于容量就说明被截断了。
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+#include <stddef.h>
+
+static uint32_t s_seq;
+
+/* 平台提供：从 RTC 或 SNTP 取 RFC 3339 时间；没有时钟时返回启动毫秒数 */
+const char *now_iso8601(void);
+
+/* 只做最小转义：引号、反斜杠、换行、回车，其余控制字符替换成 '?' */
+static void json_escape(char *dst, size_t cap, const char *src)
+{
+    size_t n = 0;
+    for (; *src != '\0' && n + 2 < cap; src++) {
+        unsigned char c = (unsigned char)*src;
+        if (c == '"' || c == '\\') { dst[n++] = '\\'; dst[n++] = (char)c; }
+        else if (c == '\n')        { dst[n++] = '\\'; dst[n++] = 'n'; }
+        else if (c == '\r')        { dst[n++] = '\\'; dst[n++] = 'r'; }
+        else if (c < 0x20)         { dst[n++] = '?'; }
+        else                       { dst[n++] = (char)c; }
+    }
+    dst[n] = '\0';
+}
+
+/* 成功返回写入字节数；返回 -1 表示缓冲不够，调用方应丢弃这条 */
+int log_json(char *buf, size_t cap, const char *level, const char *event,
+             const char *msg, const char *device_id)
+{
+    char esc[192];
+    json_escape(esc, sizeof esc, msg);
+    int n = snprintf(buf, cap,
+        "{\"ts\":\"%s\",\"level\":\"%s\",\"event\":\"%s\",\"msg\":\"%s\","
+        "\"device_id\":\"%s\",\"seq\":%lu}\n",
+        now_iso8601(), level, event, esc, device_id,
+        (unsigned long)++s_seq);
+    return (n > 0 && (size_t)n < cap) ? n : -1;
+}
+```
+
+调用方只管把结果塞进环形缓冲，发送由低优先级任务做：
+
+```c
+char line[256];
+int n = log_json(line, sizeof line, "warn", "uart.rx_overflow", "drop", "gw-0417");
+if (n > 0) {
+    ringbuf_push(&log_rb, line, (size_t)n);   /* 满了就丢最旧，并累加 dropped */
+}
+```
+
+### Python：JSON formatter + contextvars + 令牌桶
+
+```python
+import contextvars
+import datetime
+import json
+import logging
+import time
+
+req_id = contextvars.ContextVar("req_id", default="-")
+DEVICE_ID = "gw-0417"
+
+
+class JsonFormatter(logging.Formatter):
+    def format(self, record):
+        # ISO 8601 / RFC 3339，带本地时区偏移（+08:00 这种带冒号的形式）
+        ts = datetime.datetime.fromtimestamp(record.created).astimezone()
+        doc = {
+            "ts": ts.isoformat(timespec="milliseconds"),
+            "level": record.levelname.lower(),
+            "event": getattr(record, "event", record.getMessage()),
+            "logger": record.name,
+            "device_id": DEVICE_ID,
+            "req_id": req_id.get(),
+        }
+        if record.exc_info:
+            doc["exc"] = self.formatException(record.exc_info)
+        return json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+
+
+class TokenBucket(logging.Filter):
+    """每秒最多放行 rate 条；超出的丢弃并计数，计数要单独上报。"""
+
+    def __init__(self, rate, burst=None):
+        super().__init__()
+        self.rate = float(rate)
+        self.burst = float(burst or rate)
+        self.tokens = self.burst
+        self.last = time.monotonic()
+        self.dropped = 0
+
+    def filter(self, record):
+        now = time.monotonic()
+        self.tokens = min(self.burst, self.tokens + (now - self.last) * self.rate)
+        self.last = now
+        if self.tokens >= 1.0:
+            self.tokens -= 1.0
+            return True
+        self.dropped += 1
+        return False
+
+
+handler = logging.StreamHandler()
+handler.setFormatter(JsonFormatter())
+bucket = TokenBucket(rate=200, burst=400)
+handler.addFilter(bucket)
+
+log = logging.getLogger("gateway")
+log.setLevel(logging.INFO)
+log.addHandler(handler)
+log.info("mqtt connected", extra={"event": "mqtt.connected"})
+```
+
+`bucket.dropped` 要定期导出成指标（Prometheus 计数器或一条汇总日志），否则限流就是不可见的。
+
+### bash：轮转与字段校验
+
+```bash
+# 强制轮转一次，验证配置语法与效果
+sudo logrotate -f /etc/logrotate.d/gateway
+ls -l /var/log/gateway/            # 应看到 app.log 与 app.log.1.gz
+
+# 每行必须是合法 JSON，遇到坏行 jq 会返回非 0
+tail -n 1000 /var/log/gateway/app.log | jq -c . > /dev/null && echo "json ok"
+
+# 必填字段完整率（输出应等于总行数）
+total=$(tail -n 1000 /var/log/gateway/app.log | wc -l)
+good=$(tail -n 1000 /var/log/gateway/app.log \
+       | jq -c 'select(.ts and .level and .event and .device_id and .seq)' | wc -l)
+echo "$good / $total"
+```
+
+## 验证
+
+上线前按顺序过一遍，每条都能给出可观察的结果：
+
+1. **格式合法**：`jq -c .` 对最近 1000 行全部通过，没有一行报错。
+2. **字段齐全**：必填字段完整率 100%；`seq` 从 1 开始连续，跳号数为 0（除非触发过限流）。
+3. **限流生效**：压测灌 10 万条，确认 `dropped` 计数增长、磁盘增量被钉在预算内，且**错误日志没有被误伤**。
+4. **轮转生效**：`logrotate -f` 后写入不中断（`copytruncate` 下可能丢几行，属预期），压缩包能解开，保留份数符合配置。
+5. **掉电保留**：拔电 10 次，每次上电后检查最后一条日志的 `boot_id` 与 `seq`，确认非易失区域里的记录没有残缺。
+6. **时钟异常**：断网启动（拿不到 NTP），确认 `ts` 仍然带时区且单调，或者明确退化成"启动毫秒数"而不是伪造一个错误日期。
+
+判断标准不是"有日志"，而是"**只凭日志能回答：什么时候、哪台设备、哪个版本、发生了什么、之前发生了什么**"。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 磁盘被日志打满，服务一起挂 | `debug` 没关 + 没有轮转/保留 | 级别默认 `info`，`size` + `rotate` 双限制 |
+| 一条错误出现三次 | 每层 `catch` 都记一遍 | 只在处理边界记录，内部返回错误码 |
+| 时间戳对不上 | 本地时间没带时区，或没 RTC | 统一 RFC 3339 带偏移；无时钟就记启动毫秒 |
+| 串口日志导致看门狗复位 | 同步 `printf` 阻塞几十毫秒 | 环形缓冲 + 低优先级发送任务，超时丢弃 |
+| 掉电后最后几条日志消失 | 还在页缓存/环形缓冲里 | 关键事件写后备寄存器或专用分区并落盘 |
+| 日志里出现密码/token | 直接把结构体或请求头打印出来 | 白名单字段，敏感值只打长度或哈希前缀 |
+| 限流后无法还原真实频率 | 采样率没记进日志 | 每条带 `sample_rate`，汇总带 `dropped` |
+| 中文被截成半个字 | 按字节截断多字节字符 | 检查 `snprintf` 返回值，截断整条丢弃 |
+| `jq` 解析失败但人眼看没问题 | 字符串里有未转义的引号/换行 | 统一走转义函数或 JSON 库 |
+
+## 下一步
+
+[性能剖析：从计数器到火焰图](./11-profiling) 讲另一条腿——日志告诉你"发生了什么"，剖析告诉你"时间花在哪"。[交叉编译与部署](./12-cross-compile-deploy) 讲这些日志文件最终落在板子的哪个目录、由谁负责轮转。想回看 Python 侧的配置细节，去 [logging 模块](../python/logging)。
+
+## 参考资料
+
+1. RFC 5424《The Syslog Protocol》——severity 0～7 的定义与 syslog 消息格式：https://www.rfc-editor.org/rfc/rfc5424.html
+2. systemd.exec 手册——`RateLimitIntervalSec=` / `RateLimitBurst=` 的语义与超限行为：https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+3. W3C Trace Context——`traceparent` 头的字段格式与传播规则：https://www.w3.org/TR/trace-context/
+4. JSON Lines 格式说明——一行一个 JSON 值的约定与适用场景：https://jsonlines.org/

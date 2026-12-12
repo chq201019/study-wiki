@@ -10,7 +10,7 @@ description: "预处理器 第 3 部分：X-Macro：一份定义，多处生成"
 
 **X-Macro 解法**：把数据只写一次，用不同的 `X` 宏展开成不同结构。
 
-### 实测代码
+## 实测代码
 
 ```c
 #include <stdio.h>
@@ -50,7 +50,7 @@ int main(void) {
 }
 ```
 
-### 实测输出
+## 实测输出
 
 ```bash
 gcc -std=c17 -Wall xmacro.c -o xmacro.exe && ./xmacro.exe
@@ -68,7 +68,7 @@ REG_UART0=0 REG_SPI0=2
   I2C0   -> 0x40003000
 ```
 
-### 工作原理
+## 工作原理
 
 ```mermaid
 flowchart TD
@@ -86,7 +86,7 @@ flowchart TD
 2. 每次使用前 `#define X(...)` 成不同形式，用完 `#undef X`
 3. 数据只写一处，所有派生结构**必然同步**
 
-### X-Macro 的优缺点
+## X-Macro 的优缺点
 
 :::info[优点]
 - 消除重复数据，杜绝"枚举和表不同步"

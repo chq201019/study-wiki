@@ -31,7 +31,7 @@ gpio::set_level(2, 1);
 gpio::config c{};
 ```
 
-### 嵌套、别名、inline 命名空间
+## 嵌套、别名、inline 命名空间
 
 ```cpp
 // ns.cpp
@@ -87,7 +87,7 @@ inside read(7)     = 21
 在函数内部、或者 `.cpp` 文件顶部（所有 include 之后）写，是可以接受的。**头文件里一律写全名 `std::xxx`。**
 :::
 
-### 匿名命名空间：替代 C 的 `static`
+## 匿名命名空间：替代 C 的 `static`
 
 C 里把函数/变量限制在本文件用 `static`。C++ 推荐用匿名命名空间：
 

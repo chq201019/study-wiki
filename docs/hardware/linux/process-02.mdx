@@ -6,7 +6,7 @@ description: "进程与信号 第 2 部分：fork / exec / wait 三部曲"
 ---
 
 # 02 fork / exec / wait 三部曲
-### 3.1 shell 是怎么运行一条命令的
+## 3.1 shell 是怎么运行一条命令的
 
 你在 shell 里敲 `ls -l`，背后发生的是：
 
@@ -45,7 +45,7 @@ if (pid == 0) {
 
 **shell 的 `>` 重定向、管道、后台运行，全都是靠"fork 之后、exec 之前"这个窗口实现的**。这是 Unix 设计的精髓。
 
-### 3.2 fork 与写时复制 COW
+## 3.2 fork 与写时复制 COW
 
 ![fork 与写时复制：fork 后父子指向同一物理页，子进程写入时才真正复制该页](/img/diagrams/linux-fork-cow.svg)
 
@@ -62,7 +62,7 @@ Linux 用的是 **COW（Copy-On-Write，写时复制）**：
 
 结果是：**只读的部分始终共享，只有被写的页才会真正复制**。而 fork 之后绝大多数情况立刻 exec，所以几乎不产生拷贝。
 
-#### 实测：同一个虚拟地址，两个不同的值
+### 实测：同一个虚拟地址，两个不同的值
 
 ```c
 #include <stdio.h>
@@ -112,7 +112,7 @@ parent pid=696790 child=696791 shared=100 addr=0x7ffcd3280128 exit=0
 **规则：fork 后的子进程分支里用 `_exit()`，正常程序结尾用 `exit()`。**
 :::
 
-### 3.3 exec：替换地址空间
+## 3.3 exec：替换地址空间
 
 `execve()` 做的事：
 
@@ -150,7 +150,7 @@ AFTER exec: same pid, new program
 
 命名助记：`l`=list、`v`=vector、`p`=PATH、`e`=environment。
 
-### 3.4 wait：收尸与拿退出状态
+## 3.4 wait：收尸与拿退出状态
 
 父进程必须调用 `wait()` / `waitpid()` 来：
 
@@ -190,7 +190,7 @@ SIGKILL:   WIFSIGNALED=1 WTERMSIG=9
 ```
 
 :::warning[退出码只有 8 位]
-`exit(300)` 实际拿到的是 `300 & 0xFF = 44`。**退出码范围是 0~255**，超过会回绕。这是 shell 里 `$?` 常见困惑的来源。
+`exit(300)` 实际拿到的是 `300 & 0xFF = 44`。**退出码范围是 0～255**，超过会回绕。这是 shell 里 `$?` 常见困惑的来源。
 :::
 
 ## 4. 僵尸进程与孤儿进程

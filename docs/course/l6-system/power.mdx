@@ -72,8 +72,8 @@ description: 电池预算算术、esp_pm 自动省电、三种睡眠模式、唤
 | 模式 | 电流 | 唤醒时间 | 内存保留 | 唤醒源 |
 | --- | --- | --- | --- | --- |
 | Modem Sleep | mA 级 | 快 | 全保留 | WiFi 活动 |
-| Light Sleep | ~100µA | 1ms 以内 | 全保留 | GPIO、UART、定时器 |
-| Deep Sleep | ~10µA | ~250ms（唤醒后要重跑初始化） | **只剩 RTC 域** | GPIO（限 RTC 脚）、定时器、触摸 |
+| Light Sleep | ～100µA | 1ms 以内 | 全保留 | GPIO、UART、定时器 |
+| Deep Sleep | ～10µA | ～250ms（唤醒后要重跑初始化） | **只剩 RTC 域** | GPIO（限 RTC 脚）、定时器、触摸 |
 
 **Deep Sleep 的机理**：断掉 CPU、内存、绝大多数外设的电源，只留"RTC 域"（一个小的常电区）维持定时器和少量记忆——相当于设备"假死"，醒来等于重新上电、从头跑 app_main。
 

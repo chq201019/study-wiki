@@ -6,7 +6,7 @@ description: "构建与工具链 第 2 部分：CMake 从入门到工程化"
 ---
 
 # 02 CMake 从入门到工程化
-### 为什么需要 CMake
+## 为什么需要 CMake
 
 `g++ a.cpp b.cpp -o app` 在 3 个文件时就不好用了。CMake 解决：
 
@@ -15,7 +15,7 @@ description: "构建与工具链 第 2 部分：CMake 从入门到工程化"
 - 编译选项、标准版本统一管理
 - 与 IDE 集成
 
-### 最小 CMakeLists.txt
+## 最小 CMakeLists.txt
 
 ```cmake
 cmake_minimum_required(VERSION 3.16)
@@ -36,7 +36,7 @@ cmake --build build
 ./build/my_app
 ```
 
-### 工程化：库 + 目标
+## 工程化：库 + 目标
 
 ```cmake
 cmake_minimum_required(VERSION 3.16)
@@ -88,7 +88,7 @@ target_compile_options(mylib PRIVATE -Wall)
 老式命令是**全局**的，会影响之后定义的所有目标，且顺序敏感。现代命令绑定到具体目标，依赖关系清晰。
 :::
 
-### 编译选项：Debug / Release
+## 编译选项：Debug / Release
 
 ```cmake
 # 设置默认构建类型
@@ -111,7 +111,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
 endif()
 ```
 
-### 一个完整的多目录工程结构
+## 一个完整的多目录工程结构
 
 ```text
 my_project/

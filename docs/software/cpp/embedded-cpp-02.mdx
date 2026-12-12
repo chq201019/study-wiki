@@ -8,7 +8,7 @@ description: "嵌入式 C++ 实战 第 2 部分：constexpr 编译期计算"
 # 02 constexpr 编译期计算
 这是 C++ 在嵌入式上**相对 C 最大的优势**——把计算从运行时移到编译时，结果是 `flash` 里的常量，不占 RAM、不耗 CPU。
 
-### 计算查找表
+## 计算查找表
 
 ```cpp
 // crc_table.cpp
@@ -79,7 +79,7 @@ grep -c 'mov' crc.s
 
 或者更直接：把 `constexpr` 去掉，看会不会变成运行时初始化（会有静态初始化函数）。
 
-### 编译期单位换算
+## 编译期单位换算
 
 ```cpp
 // units.cpp

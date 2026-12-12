@@ -204,8 +204,8 @@ G431 和 G474 引脚可以兼容到同一封装，但 **HRTIM、第 3～5 个 AD
 
 | 板卡 | 官方渠道预算价 | 国内常见量级 | 说明 |
 | --- | --- | --- | --- |
-| NUCLEO-G431RB | ST 官网商店标价 $19.90 量级 | 约 ¥120～180 | 经销商随汇率与库存波动 |
-| NUCLEO-G474RE | ST 官网商店标价 $19.90 量级 | 约 ¥120～180 | 同上 |
+| NUCLEO-G431RB | ST 官网商店标价 \$19.90 量级 | 约 ¥120～180 | 经销商随汇率与库存波动 |
+| NUCLEO-G474RE | ST 官网商店标价 \$19.90 量级 | 约 ¥120～180 | 同上 |
 | B-G431B-ESC1 | 官方套件定位高于普通 NUCLEO | 以经销商报价为准 | 带功率级，不属于学习板价位 |
 | 国产 G431/G474 核心板 | — | 约 ¥30～70 量级 | 注意核对丝印型号与 Flash/RAM 代码，别买到打磨兼容片 |
 
@@ -985,6 +985,6 @@ G474 的 32 KB CCM、G431 的 10 KB CCM 都在 `0x1000 0000` 地址段，CPU 取
 | 时钟配置：HSI16 → PLLM /4、PLLN 85、PLLR /2 → 170 MHz，`PWR_REGULATOR_VOLTAGE_SCALE1_BOOST`，`FLASH_LATENCY_4` | CubeG4 官方例程 `Projects/NUCLEO-G474RE/Examples/GPIO/GPIO_IOToggle` 与 `Examples/UART/UART_Printf` 的 `SystemClock_Config` / MSP 代码 |
 | CORDIC Q1.31 归一化、函数选择（SINE/COSINE/MODULUS/PHASE）、DMA 读写流程 | **ST 应用笔记 AN5325**（Getting started with the CORDIC accelerator using STM32CubeG4）；RM0440 CORDIC 章节 |
 | CoreMark 口径 550（ST 数字电源演讲材料）/ 569（ST 现行产品列表页）；动态功耗约 163 µA/MHz | ST 官网 STM32 MCU 产品列表页与 ST G4 数字电源演讲材料；具体跑分条件以 ST 官网最新页面为准 |
-| NUCLEO-G431RB / G474RE 官方预算价 $19.90 量级 | ST 在线商店产品页预算价；国内板卡与国产核心板价格为站内口径，非官方报价，仅作量级参考 |
+| NUCLEO-G431RB / G474RE 官方预算价 \$19.90 量级 | ST 在线商店产品页预算价；国内板卡与国产核心板价格为站内口径，非官方报价，仅作量级参考 |
 | Run/Sleep/Stop/Standby 具体电流值、ADC 精度（INL/DNL/失调）、I/O 交流特性、ESD 等级、通信接口时序、热阻 | **DS12589 / DS12288** 对应电气特性 Table 与章节，本页未逐项给数，**以数据手册为准** |
 | 型号定位与选型口径 | 站内 [03 型号怎么选](../../stm-basics/03-choose-board)、[图鉴总览](../) |

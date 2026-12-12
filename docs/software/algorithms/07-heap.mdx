@@ -1,0 +1,447 @@
+---
+id: 07-heap
+title: "堆与优先队列：只维护'最值'的性价比"
+sidebar_position: 7
+description: "二叉堆的数组表示与上浮下沉、建堆 O(n) 的推导、堆排序、Top-K 与嵌入式定时器超时队列，以及 Python heapq 取负与元组比较的坑。"
+---
+
+# 堆与优先队列：只维护'最值'的性价比
+
+一块 32 位 MCU 上挂着 8 个软件定时器：有的 10 ms 后重传，有的 5 s 后发心跳。每次 tick 中断，代码都要回答同一个问题——"下一个到期的是谁"。把定时器塞进数组、每次线性扫一遍，8 个无所谓；当设备接了 200 个连接、每个连接两个超时，同样的扫描就变成每个 tick 都在白白烧 CPU。
+
+堆就是为这类问题存在的：它**不维护全序**，只保证"根是最小值"，插入和取最小都是 `O(log n)`。这页讲清它的数组表示、建堆为什么能到 `O(n)`，以及 Python 里用 `heapq` 最常踩的三个坑。
+
+这页和 [C 内存管理](../c/memory) 的分工：那边讲一块内存从哪来、什么时候还；这页讲同一块内存怎么组织成"随时能拿到最值"的形状，不涉及分配器本身。
+
+## 原理
+
+### 数组就是一棵树
+
+二叉堆是一棵**完全二叉树**：除最后一层外每层都填满，最后一层从左往右填。这个形状约束带来一个直接后果——它不需要指针，下标算术就能在父子之间跳。
+
+| 关系 | 0 基下标（C 常用） | 1 基下标（CLRS 伪代码） |
+| --- | --- | --- |
+| 父节点 | `(i - 1) / 2` | `i / 2` |
+| 左孩子 | `2 * i + 1` | `2 * i` |
+| 右孩子 | `2 * i + 2` | `2 * i + 1` |
+| 第一个叶子 | `n / 2` | `n / 2 + 1` |
+
+```mermaid
+flowchart TD
+    A["a[0] = 1"] --> B["a[1] = 3"]
+    A --> C["a[2] = 2"]
+    B --> D["a[3] = 7"]
+    B --> E["a[4] = 4"]
+    C --> F["a[5] = 9"]
+    C --> G["a[6] = 5"]
+```
+
+同一棵树在内存里就是 `[1, 3, 2, 7, 4, 9, 5]` 这七个连续整数。没有节点对象、没有 `left`/`right` 指针、没有额外分配——在一台 RAM 以 KB 计的 MCU 上，这一点比 `O(log n)` 更值钱。
+
+:::warning[0 基与 1 基不能混用]
+`(i - 1) / 2` 和 `i / 2` 只差一个常数，但混用时**不会报错，只会算错父子关系**，表现为"大部分数据有序、个别位置乱"。选一种写到底，在注释里写明数组是 0 基还是 1 基。
+:::
+
+### 上浮与下沉
+
+堆只有两个原子动作，所有操作都由它们组合出来：
+
+- **上浮（sift-up）**：新元素放到数组末尾，然后不断和父节点比较，比父小就交换，直到不比父小或到根。用于插入。
+- **下沉（sift-down）**：把某个元素和它的两个孩子中较小的那个比较，比孩子大就交换，直到比两个孩子都小或变成叶子。用于弹出堆顶、建堆。
+
+```mermaid
+flowchart TD
+    S["把末尾元素放到 a[0]"] --> L["取左右孩子中较小者"]
+    L --> C{"a[0] 比它大?"}
+    C -- "是" --> W["交换，继续往下"]
+    W --> L
+    C -- "否" --> D["结束，堆序恢复"]
+```
+
+两者都沿着树的一条路径走，路径长度等于树高，所以是 `O(log n)`。注意下沉时**必须和较小的孩子交换**——和较大的孩子换会把更小的元素顶到下面，堆序立刻被破坏。
+
+### 建堆为什么是 O(n)
+
+把 n 个元素逐个 `push` 是 `O(n log n)`，但 `heapify` 可以从后往前对每个非叶节点做一次下沉，总代价是 `O(n)`。原因不在"下沉更快"，而在**大多数节点根本沉不了几层**。
+
+n = 15 时按高度分层数一下：
+
+| 高度 h | 该层节点数 | 每个节点最多下沉 h 层 | 该层总代价 |
+| --- | --- | --- | --- |
+| 3 | 1 | 3 | 3 |
+| 2 | 2 | 2 | 4 |
+| 1 | 4 | 1 | 4 |
+| 0 | 8 | 0 | 0 |
+| 合计 | 15 | — | 11 |
+
+总代价 11，比 `n log n = 15 × 4 = 60` 小得多，也小于 `2n = 30`。一般地，高度 h 的节点最多有 `n / 2^(h+1)` 个，总代价不超过：
+
+`Σ (h / 2^(h+1)) · n < n · Σ (h / 2^h) = 2n`
+
+最后一步用了 `Σ h/2^h = 2`（h 从 1 开始）。所以建堆是 `O(n)`，CLRS 第 6.3 节给的是同一个上界。直观解释：**一半节点是叶子，代价 0；四分之一只可能沉一层；真正昂贵的只有根附近那一个。**
+
+### 堆排序
+
+堆排序把上面的性质用满：先 `O(n)` 建堆，再连续 n 次弹出堆顶，每次 `O(log n)`，总计 `O(n log n)`，且**原地**（除数组本身外只要常数空间）。
+
+要升序排列，得建**大顶堆**：每次把堆顶（当前最大值）交换到数组末尾，然后把堆的规模减一，对新根下沉。这样最大值一个个被放到最终位置，堆区从右往左收缩。
+
+代价是缓存不友好：下沉要跳着访问 `2i+1`、`2i+2`，和快排的顺序扫描比，实际跑起来常数大不少。所以标准库的排序通常是内省排序（快排 + 堆排兜底 + 小数组插入排序），堆排只在快排最坏情况要失控时出场。
+
+### 只维护 K 个：Top-K
+
+要找 n 个数里最大的 K 个，不需要排序全部。维护一个**大小为 K 的小顶堆**：
+
+1. 前 K 个元素直接入堆；
+2. 之后每个元素和堆顶比：比堆顶小就丢掉，比堆顶大就替换堆顶并下沉。
+
+堆顶是"当前第 K 名"，堆里始终是"目前为止最大的 K 个"。总时间 `O(n log K)`，额外空间 `O(K)`。n = 100 万、K = 10 时，`log K` 约等于 3.3，和排序的 20 次比较量级差着一个数量级。
+
+### 定时器超时队列
+
+嵌入式里的最小堆十有八九是用来管超时的。核心约定只有一条：**堆里存的是绝对到期 tick，不是相对延时**。
+
+- 插入：`deadline = now + timeout`，入堆；
+- tick 中断里：`while (堆非空 && !tick_before(now, 堆顶)) 弹出并执行回调`，即"当前时刻已经不在到期时刻之前"；
+- 取消：堆不支持按下标删除，用"惰性删除"——把定时器标记为已取消，弹出时跳过。
+
+```mermaid
+flowchart TD
+    T["tick 中断"] --> C{"堆非空且堆顶已到期"}
+    C -- "是" --> P["弹出堆顶并执行回调"]
+    P --> C
+    C -- "否" --> R["返回，等下一个 tick"]
+```
+
+32 位 tick 计数器会回绕（约 49.7 天 @ 1 kHz），所以**不能用 `<` 直接比两个 tick**。标准写法是先减再当有符号数看：
+
+```c
+#include <stdbool.h>
+#include <stdint.h>
+
+/* 当 a 严格早于 b 时返回 true。
+ * 前提：两者相差小于 2^31 个 tick（1 kHz 下约 24.8 天）。 */
+static bool tick_before(uint32_t a, uint32_t b)
+{
+    return (int32_t)(a - b) < 0;
+}
+```
+
+`a - b` 按无符号回绕，强转成 `int32_t` 后，只要真实差值在半个量程内，符号位就是正确的先后关系。严格说，"无符号转有符号且值越界"在 C 标准里是**实现定义**行为，但 GCC、Clang、ARMCC 在二进制补码目标上都是按位重解释，Linux 内核的 `time_before()` 就依赖这一点。换编译器或换架构时，这条假设要写进移植检查清单。
+
+## 怎么做
+
+1. **先决定要不要堆**。只需要偶尔取一次最小值、元素又少，线性扫描更简单；需要反复插入 + 反复取最值，才上堆。
+2. **选容量**。嵌入式里用固定数组 + `size`/`capacity`，满了一律返回失败，绝不覆盖已有元素。
+3. **定比较键**。定时器用绝对 deadline；任务调度用 `(优先级, 入队序号)`，序号用来打破平局，避免比较不可比较的负载。
+4. **先写 `sift_up`/`sift_down` 两个函数**，再用它们拼 `push`/`pop`/`build`。不要在每个操作里重写一遍循环。
+5. **写一个不变量检查函数**（见「验证」），每次改动后跑一遍，比盯输出可靠。
+6. **测量**。元素规模决定建堆和逐个插入的差距是否值得关心，用真实数据量测，不要凭感觉。
+
+## 代码
+
+### C：固定容量最小堆
+
+```c
+/* heap.c — 最小二叉堆，全部静态分配，不调用 malloc
+ * 编译：gcc -std=c11 -Wall -Wextra -O2 heap.c -o heap
+ */
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+
+#define HEAP_CAP 64              /* 同时在线的最多元素个数 */
+
+typedef struct {
+    int32_t  key[HEAP_CAP];      /* 定时器场景里放"到期 tick" */
+    uint16_t size;
+} min_heap;
+
+/* 上浮：新元素已经在 i 位置，一路和父节点换 */
+static void sift_up(min_heap *h, int i)
+{
+    while (i > 0) {
+        int parent = (i - 1) / 2;
+        if (h->key[parent] <= h->key[i]) {
+            break;
+        }
+        int32_t tmp = h->key[parent];
+        h->key[parent] = h->key[i];
+        h->key[i] = tmp;
+        i = parent;
+    }
+}
+
+/* 下沉：把 i 位置的元素往下换，直到比两个孩子都小 */
+static void sift_down(min_heap *h, int i)
+{
+    for (;;) {
+        int l = 2 * i + 1;
+        int r = l + 1;
+        int smallest = i;
+
+        if (l < h->size && h->key[l] < h->key[smallest]) {
+            smallest = l;
+        }
+        if (r < h->size && h->key[r] < h->key[smallest]) {
+            smallest = r;
+        }
+        if (smallest == i) {
+            return;
+        }
+        int32_t tmp = h->key[i];
+        h->key[i] = h->key[smallest];
+        h->key[smallest] = tmp;
+        i = smallest;
+    }
+}
+
+bool heap_push(min_heap *h, int32_t key)
+{
+    if (h->size >= HEAP_CAP) {
+        return false;            /* 满了就拒绝，不覆盖旧数据 */
+    }
+    h->key[h->size] = key;
+    sift_up(h, h->size);
+    h->size++;
+    return true;
+}
+
+bool heap_pop(min_heap *h, int32_t *out)
+{
+    if (h->size == 0) {
+        return false;
+    }
+    *out = h->key[0];
+    h->size--;
+    if (h->size > 0) {
+        h->key[0] = h->key[h->size];   /* 末尾元素搬到根，再下沉 */
+        sift_down(h, 0);
+    }
+    return true;
+}
+
+/* O(n) 建堆：从最后一个非叶节点往前，每个节点只下沉一次 */
+void heap_build(min_heap *h)
+{
+    for (int i = (int)h->size / 2 - 1; i >= 0; i--) {
+        sift_down(h, i);
+    }
+}
+
+int main(void)
+{
+    min_heap h = { .size = 0 };
+    const int32_t data[] = { 5, 3, 8, 1, 9, 2 };
+    const size_t n = sizeof data / sizeof data[0];
+
+    for (size_t i = 0; i < n; i++) {
+        if (!heap_push(&h, data[i])) {
+            printf("heap full at %zu\n", i);
+            return 1;
+        }
+    }
+    printf("size = %u, min = %d\n", (unsigned)h.size, h.key[0]);
+
+    int32_t v;
+    while (heap_pop(&h, &v)) {
+        printf("%d", v);
+        if (h.size > 0) {
+            printf(" ");
+        }
+    }
+    printf("\n");
+    return 0;
+}
+```
+
+```bash
+gcc -std=c11 -Wall -Wextra -Werror -O2 heap.c -o heap
+./heap
+```
+
+输出（数据固定，结果是确定的）：
+
+```text
+size = 6, min = 1
+1 2 3 5 8 9
+```
+
+### Python：heapq 对照
+
+`heapq` 只做最小堆，且所有函数都**直接操作你传进去的 list**，没有堆对象。
+
+```python
+import heapq
+
+# 1) 最小堆：heapify 原地整理，返回 None
+h = [5, 3, 8, 1]
+heapq.heapify(h)                 # O(n)，之后 h 满足堆序
+print(h[0])                      # 1：堆顶永远是最小值
+heapq.heappush(h, 0)
+print(heapq.heappop(h))          # 0
+
+# 2) 最大堆：标准库没有，只能全部取负
+m = []
+for x in (5, 3, 8):
+    heapq.heappush(m, -x)
+print(-heapq.heappop(m))         # 8
+```
+
+:::danger[最大堆的负号要加在所有地方]
+`heapq` 里没有 `heappop_max`。取负只在"存"和"取"两处对称地加才成立；一旦某处漏了负号，堆序还成立，但语义全错，而且不会报错。封装成两个函数（`push_max` / `pop_max`）比在业务代码里到处写 `-x` 安全。
+:::
+
+### Python：Top-K
+
+```python
+import heapq
+
+def top_k(stream, k):
+    """返回流中最大的 k 个；时间 O(n log k)，内存 O(k)"""
+    if k <= 0:
+        return []
+    h = []                       # 小顶堆，堆顶是"当前第 k 名"
+    for x in stream:
+        if len(h) < k:
+            heapq.heappush(h, x)
+        elif x > h[0]:
+            heapq.heapreplace(h, x)   # 弹顶 + 压入，只下沉一次
+    return sorted(h, reverse=True)
+
+print(top_k(iter([9, 1, 7, 3, 5, 8]), 3))   # [9, 8, 7]
+print(heapq.nlargest(3, [9, 1, 7, 3, 5, 8]))  # 同样的结果，C 实现更快
+```
+
+`heapq.nlargest` / `nsmallest` 内部就是这个循环（`nlargest` 在 k 接近 n 时会退化成 `sorted`）。
+
+### Python：元组比较的坑
+
+```python
+import heapq
+import itertools
+
+seq = itertools.count()          # 单调递增，专治"负载不可比较"
+q = []
+
+# 错误写法：优先级相同时，heapq 会继续比较第二个元素
+# heapq.heappush(q, (5, {"name": "uart"}))    # TypeError: dict 之间不能比大小
+
+# 正确写法：第二关键字放序号，第三关键字放负载
+heapq.heappush(q, (5, next(seq), "uart"))
+heapq.heappush(q, (5, next(seq), "i2c"))
+print(heapq.heappop(q)[2])       # uart：同优先级按入队顺序出队
+```
+
+把序号作为第二关键字，顺手解决了 `heapq` **不稳定**的问题：同优先级的元素按入队顺序出堆，行为可复现。
+
+### Python：测量建堆与逐个插入
+
+```python
+# bench_heap.py — 只给方法，数值随机器变化
+import heapq
+import random
+import time
+
+def bench(fn, repeat=5):
+    best = float("inf")
+    for _ in range(repeat):
+        t = time.perf_counter()
+        fn()
+        best = min(best, time.perf_counter() - t)
+    return best
+
+random.seed(0)
+data = [random.randrange(1_000_000) for _ in range(100_000)]
+
+def with_heapify():
+    h = list(data)
+    heapq.heapify(h)
+
+def with_pushes():
+    h = []
+    push = heapq.heappush
+    for x in data:
+        push(h, x)
+
+print(f"heapify  : {bench(with_heapify) * 1e3:.2f} ms")
+print(f"n x push : {bench(with_pushes) * 1e3:.2f} ms")
+```
+
+这段能看出两件事：`heapify` 比逐个 push 快一个明显的档次（C 实现 + `O(n)` vs `O(n log n)`），而且**两者比值随 n 增大而拉大**。如果你在自己的数据规模上看到比值接近 1，说明 n 太小，`O(n)` 和 `O(n log n)` 的差别被常数淹没了——这时更该关心代码清晰度。
+
+## 验证
+
+### 1. 堆序不变量
+
+不要只盯输出顺序。加一个检查函数，每次 `push`/`pop` 之后跑一遍：
+
+```c
+#include <stdbool.h>
+
+static bool heap_ok(const min_heap *h)
+{
+    for (int i = 1; i < (int)h->size; i++) {
+        if (h->key[(i - 1) / 2] > h->key[i]) {
+            return false;        /* 父大于子，堆序已坏 */
+        }
+    }
+    return true;
+}
+```
+
+这个检查是 `O(n)`，只在测试里用，不要留在中断路径上。
+
+### 2. 边界与随机对照
+
+| 用例 | 预期 |
+| --- | --- |
+| 空堆 `pop` | 返回 `false`，`out` 不被写 |
+| 单个元素 push 再 pop | 原样返回，`size` 回到 0 |
+| 容量塞满后再 push | 返回 `false`，已有元素不变 |
+| 全部相同 key | 仍满足 `parent <= child`，pop 次数正确 |
+| 递增序列入堆 | 每次 push 都上浮到底，仍正确（慢但不错） |
+| 随机序列 | 与"先排序再逐个输出"的结果逐个比对 |
+
+最后一条最值得写：随机生成 1000 组数据，排序后作为期望值，和堆的输出逐项比较。这比手写几个用例更能抓到下标算术错误。
+
+### 3. 越界与溢出
+
+```bash
+gcc -std=c11 -g -fsanitize=address,undefined -O1 heap.c -o heap_san
+./heap_san
+```
+
+ASan 会抓数组越界（`sift_down` 里 `l`/`r` 忘判 `h->size` 是典型错误），UBSan 会抓有符号溢出。两个都开，一条命令就能覆盖。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 弹出顺序大体对、偶尔错 | `sift_down` 和较大的孩子交换了 | 必须和两个孩子中**较小**的换 |
+| 建堆后大部分数据不对 | 0 基下标用了 1 基公式 | 统一 `(i-1)/2`、`2i+1`、`2i+2` |
+| Python 最大堆取出负数 | 只在一处取了负 | 存和取对称取负，或封装函数 |
+| `heapq` 抛 `TypeError` | 元组第一项相等，去比了不可比较的负载 | 第二关键字放 `itertools.count()` |
+| 改了优先级但顺序没变 | `heapq` 没有 decrease-key | 重新 push 新条目，旧条目出堆时丢弃 |
+| 定时器提前触发 | tick 回绕，直接用 `<` 比较 | 先减再转 `int32_t` 判符号 |
+| 堆满后数据被覆盖 | `push` 没检查 `size` | 返回失败，由调用方决定丢谁 |
+| 直接改 list 元素后行为诡异 | 破坏了堆序不变量 | 只能通过 `heappush`/`heapreplace` 修改 |
+
+:::tip[`heapq` 三条使用纪律]
+1. 不按下标改元素——堆序会坏，且没有任何报错。
+2. 要"改优先级"就 push 新条目，出堆时用 `if d > dist[u]: continue` 跳过旧条目（Dijkstra 就这么写）。
+3. 多线程共享一个堆要自己加锁，`heapq` 不保证原子性。
+:::
+
+## 下一步
+
+- [图：从邻接表到最短路](./08-graph)——Dijkstra 的优先队列就是这页的堆，那里讲怎么用它松弛边。
+- [排序：什么时候不该自己写](./09-sorting)——堆排序的适用面，以及 `qsort` 的比较函数怎么写才不溢出。
+- 想补 C 侧的内存布局，回看 [C 内存管理](../c/memory)。
+
+## 参考资料
+
+1. Thomas H. Cormen 等，《Introduction to Algorithms》第 3 版，第 6 章 "Heapsort"（含 6.3 节建堆 `O(n)` 的证明）：[MIT Press](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+2. Python 官方文档，`heapq`——堆队列算法，含 `heapify`、`heappushpop`、`nlargest` 的复杂度说明：[docs.python.org/3/library/heapq.html](https://docs.python.org/3/library/heapq.html)
+3. cppreference，`std::priority_queue`（C++ 侧的默认大顶堆与自定义比较器）：[en.cppreference.com/w/cpp/container/priority_queue](https://en.cppreference.com/w/cpp/container/priority_queue)

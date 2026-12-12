@@ -6,7 +6,7 @@ description: "从 C 到 C++ 第 4 部分：其它必须知道的小改动"
 ---
 
 # 04 其它必须知道的小改动
-### 布尔类型
+## 布尔类型
 
 ```cpp
 bool flag = true;    // C++ 内建类型，不是 C99 的 _Bool/stdbool.h
@@ -19,7 +19,7 @@ std::printf("sizeof(bool)=%zu\n", sizeof(bool));
 sizeof(bool)=1
 ```
 
-### 强类型枚举 `enum class`（C++11）
+## 强类型枚举 `enum class`（C++11）
 
 ```cpp
 // enum_class.cpp
@@ -52,7 +52,7 @@ o=1 sizeof(OldColor)=4
 2. **不会隐式转 int**（消灭 `if (status == 1)` 这种类型混乱）
 3. **能指定底层类型**（嵌入式里传协议、写寄存器时非常有用，`sizeof` 从 4 变 1）
 
-### 统一初始化 `{}`（C++11）
+## 统一初始化 `{}`（C++11）
 
 ```cpp
 int a{5};                    // 等价于 int a = 5;
@@ -95,7 +95,7 @@ d{10,7} size=2 [0]=10
 ```
 :::
 
-### 函数返回类型后置（C++11）
+## 函数返回类型后置（C++11）
 
 ```cpp
 auto add(int a, int b) -> int { return a + b; }

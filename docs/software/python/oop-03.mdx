@@ -35,7 +35,7 @@ replace: Point(x=1.0, y=9, tags=[])
 fields : [('x', 0.0, ...), ('y', 0.0, ...), ('tags', ...)]
 ```
 
-### 参数对照
+## 参数对照
 
 | 参数 | 默认 | 效果 |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ print(b)               # Box(items=[1, 2])
 ```
 :::
 
-### `field` 与 `default_factory`
+## `field` 与 `default_factory`
 
 ```python
 from dataclasses import dataclass, field
@@ -116,7 +116,7 @@ ValueError: mutable default <class 'list'> for field values is not allowed
 
 dataclass 主动拦住了第 5 页那个坑——这是它比手写类更好的地方之一。
 
-### `__post_init__`：生成后的钩子
+## `__post_init__`：生成后的钩子
 
 ```python
 from dataclasses import dataclass
@@ -142,7 +142,7 @@ except ValueError as e:
 
 `__post_init__` 在生成的 `__init__` 末尾被调用，适合放校验和派生字段。
 
-### `InitVar`：只在初始化时用的参数
+## `InitVar`：只在初始化时用的参数
 
 ```python
 from dataclasses import dataclass, InitVar, fields

@@ -1,0 +1,354 @@
+---
+id: 02-virtual-memory
+title: "虚拟内存：页表、缺页与 mmap"
+sidebar_position: 2
+description: "讲清虚拟地址到物理地址的翻译过程、三类缺页的来源、mmap 文件映射与匿名映射的用法，以及如何用 maps 和 smaps 判断进程内存到底花在哪。"
+---
+
+# 虚拟内存：页表、缺页与 mmap
+
+## 这页解决什么问题
+
+一个日志服务读 2 GB 的索引文件做查询。`ps` 显示 RSS 只有 300 MB，但跑一段时间后 RSS 一路涨到 2 GB 多；把文件换成 `mmap` 之后，RSS 涨得更快。这到底是内存泄漏，还是页缓存？
+
+要回答这个问题，得先知道 `RSS` 里到底装了什么、缺页是谁触发的、`mmap` 映射的页算在谁头上。**这页从地址翻译讲到 `smaps` 判读**，最后落到嵌入式和数据库里两种典型用法。
+
+和站内其他页的分工：[Linux 内存深潜](../../hardware/linux/memory-deep) 讲分配器、OOM、回收策略；[Linux 进程与信号](../../hardware/linux/process-01) 讲进程地址空间的整体布局。这页只钻一个点：**虚拟地址是怎么变成物理页的，以及这个过程的成本怎么观测**。
+
+## 原理
+
+### 一次访问要过几道关
+
+CPU 执行 `mov` 时用的是虚拟地址。以 x86_64 的四级页表为例，48 位虚拟地址被拆成：9 位页表根索引、9 位下一级索引、9 位再下一级索引、9 位末级索引、12 位页内偏移。末级页表项指向一个 4 KiB 物理页。
+
+每次访问都走一遍四级页表太慢，所以有 **TLB**（Translation Lookaside Buffer）缓存最近的翻译结果。TLB 命中就一步到位；不命中才做页表遍历，遍历结果再填回 TLB。进程切换时页表根变了，旧进程的 TLB 条目失效（PCID 可以打标签缓解，但不能完全避免）。
+
+```mermaid
+flowchart TD
+    A["CPU 访问虚拟地址"] --> B{"TLB 命中?"}
+    B -->|"是"| C["直接访问物理页"]
+    B -->|"否"| D["遍历页表"]
+    D --> E{"页表项存在且权限允许?"}
+    E -->|"是"| F["填入 TLB 并访问"]
+    E -->|"否"| G["触发缺页异常"]
+    G --> H{"地址落在有效 VMA 内?"}
+    H -->|"否"| I["SIGSEGV"]
+    H -->|"是"| J["分配页 或 读入 或 复制"]
+    J --> F
+```
+
+几个常量先确认，不同架构不一样：
+
+```bash
+getconf PAGE_SIZE          # 常见 4096
+getconf LONG_BIT           # 64
+cat /proc/cpuinfo | grep -m1 'address sizes'
+```
+
+`address sizes` 会告诉你物理地址和虚拟地址各多少位（x86 上有这一行，ARM 上不一定有）。x86_64 常见的 4 级页表是 48 位虚拟地址；启用 5 级页表后可以到 57 位，但普通发行版默认不开。
+
+### 缺页的三种来源
+
+缺页异常（page fault）不等于出错。内核收到缺页后先查这个地址属于哪个 `vm_area_struct`（VMA），也就是 `maps` 里的一行；地址不在任何 VMA 里，或者权限不符，才发 SIGSEGV。
+
+合法的缺页主要三类：
+
+| 来源 | 触发场景 | 内核做什么 | 统计上算 |
+| --- | --- | --- | --- |
+| 首次访问 | `malloc` 拿到地址但还没写；`mmap` 匿名映射第一次读 | 分配一个清零的物理页，建立映射 | 次要缺页 |
+| 写时复制 | `fork` 后父子任一方写共享的私有页 | 复制该页，两边各拿一份可写映射 | 次要缺页 |
+| 文件页不在缓存 | 读 `mmap` 的文件页，或 `read` 的文件页不在 page cache | 发起磁盘 IO，把页读进 page cache | 主要缺页 |
+| 换入 | 页被换到 swap，再次访问 | 从 swap 读回物理页 | 主要缺页 |
+
+"次要"和"主要"是内核的计数口径：`minor` 不需要磁盘 IO，`major` 需要。它们能在 `/proc/<pid>/stat` 的第 10、12 个字段看到，也能用 `getrusage()` 读到 `ru_minflt`、`ru_majflt`。**一次缺页的代价从几百纳秒到几毫秒不等，取决于是否需要 IO，别背单一数字。**
+
+### mmap：把文件变成内存
+
+`mmap()` 在进程地址空间里建一段映射，让访问这段地址等价于访问文件（或匿名内存）。关键参数只有几个：
+
+| 参数 | 取值 | 含义 |
+| --- | --- | --- |
+| `prot` | `PROT_READ`、`PROT_WRITE`、`PROT_EXEC` | 页权限，越权访问触发 SIGSEGV |
+| `MAP_SHARED` | 共享映射 | 修改会写回文件，其他映射者可见 |
+| `MAP_PRIVATE` | 私有映射 | 修改触发 COW，只对本进程可见 |
+| `MAP_ANONYMOUS` | 匿名映射 | 不对应文件，`fd` 传 -1，常用于大块内存 |
+| `MAP_POPULATE` | 预填充 | 建映射时就把页准备好，减少后续缺页 |
+| `MAP_LOCKED` | 锁定 | 尽量不让这些页被换出，需要权限 |
+
+几条容易踩的硬规则：
+
+- `offset` 必须是页大小的整数倍，否则 `EINVAL`。
+- `length` 为 0 会失败；映射整个文件时用 `fstat` 拿大小。
+- 文件映射访问到 EOF 之后会收到 **SIGBUS**，尤其是文件被另一个进程 `truncate` 之后。`SIGBUS` 不能靠检查返回值发现，只能装信号处理函数或保证文件不被截断。
+- `MAP_SHARED` 的修改不保证立刻落盘，要 `msync(addr, len, MS_SYNC)`；`MAP_PRIVATE` 的修改永远不回写。
+- `mmap` 不会改变文件大小。要写超出当前文件长度的内容，先 `ftruncate`。
+
+`mmap` 和 `read` 的核心差别是**拷贝次数**：`read` 把 page cache 里的数据复制到用户缓冲区；`mmap` 把同一批物理页直接映射进用户地址空间，省掉这次复制。代价是缺页更分散、错误处理更隐晦（SIGBUS）、IO 调度不可控。
+
+### 大页：让一个 TLB 项覆盖更多内存
+
+4 KiB 页意味着 1 GiB 内存需要约 26 万个页表项，TLB 根本装不下，缺页和遍历都变多。大页把映射粒度变大：x86_64 支持 2 MiB 的 PMD 大页和 1 GiB 的 PUD 大页；ARM64 的块大小随页粒度变化，4 KiB 基页时同样是 2 MiB 与 1 GiB，换 64 KiB 基页后大页尺寸也不同，具体看架构手册。
+
+两种用法：
+
+- **透明大页（THP）**：内核自动把连续的小页合并成大页。开关在 `/sys/kernel/mm/transparent_hugepage/enabled`，取值 `always`、`madvise`、`never`。`madvise` 模式下只有显式 `madvise(MADV_HUGEPAGE)` 的区域才用大页。
+- **hugetlbfs**：预留一批固定大小的大页，挂载后从里面 `mmap`。`/proc/sys/vm/nr_hugepages` 控制数量，`/proc/meminfo` 里的 `Hugepagesize` 给出大小。适合数据库、DPDK 这类要求确定性延迟的场景。
+
+收益是 TLB 覆盖范围变大、页表变短、缺页变少；代价是**单次缺页要清零或读入更大的一块**，尾延迟会变差，小对象还会浪费内存。THP 的 `khugepaged` 后台合并也会带来不可预测的抖动，延迟敏感的服务常把它设成 `madvise`。
+
+### 嵌入式和数据库里怎么用
+
+**没有 MMU 的 MCU**（Cortex-M 一类）根本没有虚拟内存：链接脚本把代码和数据钉在固定地址，MPU 只能给若干区域设权限，防不住野指针跨区域写。这里的"内存映射"通常指外设寄存器映射到地址空间，靠 `volatile` 指针访问。链接脚本怎么摆，见 [链接脚本](../../chips/stm32/link-script)。
+
+**有 MMU 的 Linux 板子**上，用户态直接 `mmap("/dev/mem")` 访问寄存器越来越不可靠：`CONFIG_STRICT_DEVMEM` 会拦下大部分物理地址。正经做法是写内核驱动，或者用 UIO、VFIO、DMA-BUF 把一段内存暴露给用户态。屏幕 framebuffer 是少数仍然常见的用户态 `mmap` 场景：`/dev/fb0` 映射后直接写像素。
+
+**数据库**用 `mmap` 主要是为了省掉"内核缓存到用户缓冲"的复制，并让只读索引常驻。SQLite 有 `PRAGMA mmap_size`，LMDB 整个设计就建立在 mmap 的写时复制 B+ 树上；PostgreSQL 则主要走 `shared_buffers` 加 `pread`，并不依赖 mmap。选哪条路取决于你要不要自己控制缓存淘汰和 IO 顺序——`mmap` 把这两件事交给了内核。
+
+### 怎么看 maps 和 smaps
+
+`/proc/<pid>/maps` 每行一个 VMA，格式固定：
+
+```text
+55f0c8a4c000-55f0c8a4e000 r--p 00000000 08:02 1234567 /usr/bin/cat
+55f0c8a4e000-55f0c8a50000 r-xp 00002000 08:02 1234567 /usr/bin/cat
+7ffd3a2b1000-7ffd3a2d2000 rw-p 00000000 00:00 0       [stack]
+```
+
+依次是：起止地址、权限（`r` 读、`w` 写、`x` 执行、`p` 私有、`s` 共享）、文件内偏移、设备号、inode、路径。路径为空的是匿名映射，`[heap]`、`[stack]`、`[vdso]` 是内核给的标签。
+
+`smaps` 每行 VMA 后面跟一串统计，判读内存主要看这几个：
+
+| 字段 | 含义 | 用途 |
+| --- | --- | --- |
+| `Size` | 映射的虚拟大小 | 看地址空间占用，不等于物理内存 |
+| `Rss` | 常驻物理页总量 | 包含共享页，会重复计算 |
+| `Pss` | 按共享者数量平摊后的常驻 | 把各进程 Pss 相加才是真实占用 |
+| `Shared_Clean`、`Shared_Dirty` | 与其他进程共享的干净页、脏页 | 判断是不是库或文件映射 |
+| `Private_Dirty` | 本进程独占的脏页 | 泄漏排查重点 |
+| `Anonymous` | 匿名页大小 | 堆、栈、匿名 mmap |
+| `AnonHugePages` | 其中用了透明大页的部分 | 判断 THP 是否生效 |
+| `Swap` | 被换出的部分 | 判断是否已经压到 swap |
+
+`/proc/<pid>/smaps_rollup` 是整进程的汇总，不用逐 VMA 累加，排查时先看它。
+
+## 怎么做
+
+排查内存问题按这个顺序走，不要一上来就猜泄漏：
+
+1. **看虚拟大小和常驻大小**：`/proc/<pid>/status` 里的 `VmSize`、`VmRSS`、`VmSwap`。`VmSize` 很大但 `VmRSS` 很小，通常只是预留了地址空间。
+2. **看 Pss 而不是 Rss**：RSS 把共享库和文件页重复计给每个进程。`smaps_rollup` 里的 `Pss` 才是分摊后的真实占用。
+3. **区分匿名页和文件页**：`Anonymous` 涨，是堆、栈或匿名映射；`Shared_Clean` 涨，多半是 `mmap` 了文件或共享库。
+4. **看缺页类型**：主要是 minor，说明在分配或 COW；major 多，说明在真的读盘，考虑预读或 `MAP_POPULATE`。
+5. **确认大页**：`AnonHugePages` 为 0 而 THP 是 `always`，可能是映射不连续或对齐不够。
+
+`mmap` 的使用顺序：
+
+1. `open` 文件，`fstat` 拿长度；空文件不要 `mmap`。
+2. 检查 `offset` 页对齐，`length` 覆盖到最后一个字节。
+3. 映射后立即检查 `MAP_FAILED`，不要假设成功。
+4. 只读场景用 `PROT_READ` 加 `MAP_PRIVATE`；要回写用 `MAP_SHARED`，并在合适时机 `msync`。
+5. 用完 `munmap`，同时关闭 `fd`（映射本身会持有文件引用，但不该留着 fd）。
+6. 顺序访问加 `madvise(MADV_SEQUENTIAL)`，随机访问加 `MADV_RANDOM`，一次性大读加 `MADV_WILLNEED`。
+
+## 代码
+
+### C：只读映射一个文件
+
+```c
+#define _GNU_SOURCE
+#include <fcntl.h>
+#include <stdio.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        fprintf(stderr, "用法: %s 文件\n", argv[0]);
+        return 2;
+    }
+
+    int fd = open(argv[1], O_RDONLY | O_CLOEXEC);
+    if (fd < 0) {
+        perror("open");
+        return 1;
+    }
+
+    struct stat st;
+    if (fstat(fd, &st) < 0) {
+        perror("fstat");
+        close(fd);
+        return 1;
+    }
+    if (st.st_size == 0) {
+        puts("空文件，跳过 mmap");
+        close(fd);
+        return 0;
+    }
+
+    size_t len = (size_t)st.st_size;
+    char *p = mmap(NULL, len, PROT_READ, MAP_PRIVATE, fd, 0);
+    if (p == MAP_FAILED) {
+        perror("mmap");
+        close(fd);
+        return 1;
+    }
+
+    size_t printable = 0;
+    for (size_t i = 0; i < len; i++) {
+        if (p[i] >= 32 && p[i] < 127) {
+            printable++;
+        }
+    }
+    printf("大小=%zu 字节，可打印字符=%zu，首字节=%d\n",
+           len, printable, (unsigned char)p[0]);
+
+    if (munmap(p, len) < 0) {
+        perror("munmap");
+        close(fd);
+        return 1;
+    }
+    close(fd);
+    return 0;
+}
+```
+
+```bash
+gcc -O2 -Wall -Wextra -o mmap_read mmap_read.c
+./mmap_read /etc/hostname
+```
+
+预期现象：打印文件大小、可打印字符数和首字节的数值。这两项统计只依赖文件内容，可用来确认映射范围正确。
+
+### C：匿名映射与缺页计数
+
+```c
+#define _GNU_SOURCE
+#include <stdio.h>
+#include <sys/mman.h>
+#include <sys/resource.h>
+#include <unistd.h>
+
+int main(void) {
+    const size_t len = 16UL * 1024 * 1024;
+    long page = sysconf(_SC_PAGESIZE);
+    if (page <= 0) {
+        perror("sysconf");
+        return 1;
+    }
+
+    struct rusage before, after;
+    getrusage(RUSAGE_SELF, &before);
+
+    char *p = mmap(NULL, len, PROT_READ | PROT_WRITE,
+                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (p == MAP_FAILED) {
+        perror("mmap");
+        return 1;
+    }
+
+    /* 每页只写一个字节，强制触发一次缺页 */
+    for (size_t off = 0; off < len; off += (size_t)page) {
+        p[off] = (char)(off / (size_t)page);
+    }
+
+    getrusage(RUSAGE_SELF, &after);
+    printf("页大小=%ld，映射页数=%zu，次要缺页增量=%ld\n",
+           page, len / (size_t)page,
+           after.ru_minflt - before.ru_minflt);
+
+    munmap(p, len);
+    return 0;
+}
+```
+
+预期现象：页数固定为 `16 MiB / 页大小`。次要缺页增量通常接近页数；如果 THP 生效，一个大页覆盖 2 MiB，增量会明显变小。这个差值就是观察 THP 是否真的省了缺页的入口。
+
+### Python：文件映射与 `madvise`
+
+```python
+import mmap
+import os
+import tempfile
+
+with tempfile.NamedTemporaryFile(delete=False) as f:
+    path = f.name
+    f.write(b"hello mmap\n" * 100)
+
+try:
+    with open(path, "r+b") as f:
+        mm = mmap.mmap(f.fileno(), 0)          # 长度 0 表示映射整个文件
+        print("长度:", len(mm))
+        print("首行:", mm.readline().decode().strip())
+        mm[0:5] = b"HELLO"
+        if hasattr(mm, "madvise"):             # 仅 POSIX 有
+            mm.madvise(mmap.MADV_SEQUENTIAL)
+        mm.flush()
+        mm.close()
+
+    with open(path, "rb") as f:
+        print("改后:", f.readline().decode().strip())
+finally:
+    os.unlink(path)
+```
+
+预期现象：打印 `hello mmap`，改后打印 `HELLO mmap`。`mm[0:5]` 的修改落在页缓存里，`flush()` 之后其他读者可见；要扛掉电还要 `os.fsync(mm.fileno())` 或 `msync`。
+
+### shell：按映射聚合 Pss
+
+```bash
+awk '
+/^[0-9a-f]+-[0-9a-f]+/ { name = $6; if (name == "") name = "[anon]" }
+/^Rss:/  { rss[name] += $2 }
+/^Pss:/  { pss[name] += $2 }
+END {
+    for (n in rss) {
+        printf "%10d kB Rss %10d kB Pss  %s\n", rss[n], pss[n], n
+    }
+}
+' /proc/self/smaps | sort -rn | head -15
+```
+
+预期现象：列出当前进程占用最大的 15 个映射，按 Rss 降序。共享库的 Rss 很小但 Pss 更小，说明页被多个进程分摊；某个匿名映射的 `Private_Dirty` 一直涨，才是泄漏的嫌疑对象。
+
+## 验证
+
+| 要确认的事 | 命令 | 看什么 |
+| --- | --- | --- |
+| 系统页大小 | `getconf PAGE_SIZE` | 一般是 4096 |
+| 进程内存总览 | `grep -e VmSize -e VmRSS -e VmSwap /proc/<pid>/status` | 虚拟大小与常驻大小 |
+| 整进程 Pss | `cat /proc/<pid>/smaps_rollup` | `Rss`、`Pss`、`Anonymous`、`Swap` |
+| 缺页类型 | `/usr/bin/time -v ./mmap_read big.bin` | Minor 与 Major page faults |
+| 按映射拆分 | `pmap -x <pid>` 或上面的 awk | 每个 VMA 的 Rss、Dirty |
+| THP 是否生效 | `cat /sys/kernel/mm/transparent_hugepage/enabled` | 当前模式 |
+| 大页使用 | `grep -e AnonHugePages -e Hugepagesize /proc/meminfo` | 是否真的有 2 MiB 页 |
+
+想制造主要缺页，可以先 `echo 3 | sudo tee /proc/sys/vm/drop_caches` 清掉页缓存，再跑一次 `mmap_read`，对比 `time -v` 里 Major 计数的变化。注意这会清掉整机缓存，生产机器上别随手做。
+
+判断"RSS 涨是不是泄漏"的方法：连续两次采样 `smaps_rollup`，看 `Anonymous` 与 `Private_Dirty` 是否单调上涨。文件映射导致的 `Shared_Clean` 上涨会随着内存压力被回收，通常不算泄漏。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `mmap` 返回 `MAP_FAILED`，`errno` 是 EINVAL | `length` 为 0，或 `offset` 不是页对齐 | 用 `fstat` 拿长度，`offset` 取页的整数倍 |
+| 访问映射区收到 SIGBUS | 访问位置超过文件末尾，或文件被截断 | 保证映射范围不超过文件大小，处理 SIGBUS |
+| 改了映射但文件没变 | 用了 `MAP_PRIVATE`，或 `MAP_SHARED` 但没 `msync` | 需要回写就用 `MAP_SHARED` 并 `msync(MS_SYNC)` |
+| RSS 很高但没泄漏 | 文件页缓存计入 RSS，且被重复计数 | 看 `smaps_rollup` 的 Pss 与 `Shared_Clean` |
+| `AnonHugePages` 一直是 0 | THP 被设为 `never`，或区域不满足对齐与连续性 | 检查开关，必要时 `madvise(MADV_HUGEPAGE)` |
+| 32 位程序映射大文件失败 | 虚拟地址空间只有 3 GB 左右 | 分段映射，或换 64 位程序 |
+| `/dev/mem` 打不开 | 内核开了 `CONFIG_STRICT_DEVMEM` | 写驱动，或用 UIO、VFIO |
+
+## 下一步
+
+- [进程与线程：隔离与共享的代价](./01-process-thread)：页表是进程隔离的基础，COW 是 fork 便宜的原因。
+- [文件 IO：缓冲、fsync 与原子写](./03-file-io)：`mmap` 省掉的拷贝，最终仍要经过页缓存和 writeback。
+- [Linux 内存深潜](../../hardware/linux/memory-deep)：分配器、OOM killer、内存回收的完整链路。
+- [C 内存管理](../c/memory-01)：`malloc` 拿到的地址在页表层面是怎么落到物理页的。
+
+## 参考资料
+
+- Linux man-pages：`mmap(2)`，参数、标志与错误码，https://man7.org/linux/man-pages/man2/mmap.2.html
+- Linux man-pages：`proc_pid_smaps(5)`，smaps 各字段的定义，https://man7.org/linux/man-pages/man5/proc_pid_smaps.5.html
+- OSTEP：Paging 一章，页表与地址翻译的教学推导，https://pages.cs.wisc.edu/%7Eremzi/OSTEP/vm-paging.pdf
+- Linux 内核文档：Transparent Hugepage Support，https://docs.kernel.org/admin-guide/mm/transhuge.html

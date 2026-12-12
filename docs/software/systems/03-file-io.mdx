@@ -1,0 +1,396 @@
+---
+id: 03-file-io
+title: "文件 IO：缓冲、fsync 与原子写"
+sidebar_position: 3
+description: "从 stdio 缓冲、页缓存与 writeback 讲到 fsync 的边界和 rename 原子替换，给出能扛住掉电的安全写配置实现与验证方法。"
+---
+
+# 文件 IO：缓冲、fsync 与原子写
+
+## 这页解决什么问题
+
+设备跑了一个月，某次断电重启后，`config.json` 变成 0 字节；另一次是半截 JSON，解析直接失败。代码里明明"写完就关了文件"，为什么还会丢？
+
+因为 `write()` 返回只说明数据进了内核页缓存，`close()` 更不等于落盘。**这页把"一次写"拆成四层缓冲，讲清 `fsync` 到底等什么、`rename` 原子替换为什么必须配目录 `fsync`，最后给出 C 和 Python 的完整实现。**
+
+和站内其他页的分工：[文件系统深潜](../../hardware/linux/filesystem-deep) 讲 inode、日志、ext4 的磁盘布局；[C 文件锁](../c/filelock) 讲多进程互斥。这页只关心**持久化的顺序与原子性**：怎么让读者永远看不到半截文件，怎么让掉电后还能回到一个合法状态。
+
+## 原理
+
+### 一次写入要穿过四层缓冲
+
+```mermaid
+flowchart TD
+    A["应用调用 write"] --> B["内核 page cache 脏页"]
+    B -->|"writeback 延迟"| C["块层 IO 调度"]
+    C --> D["磁盘或闪存控制器缓存"]
+    D --> E["持久介质"]
+    F["应用调用 fsync"] -->|"等待回写与 flush"| B
+```
+
+| 层 | 谁持有 | `write` 返回时数据在哪 | 掉电会丢吗 |
+| --- | --- | --- | --- |
+| 用户态缓冲 | stdio、Python 文件对象 | 可能还在进程堆里 | 会，进程崩溃就丢 |
+| 页缓存 | 内核 | 已复制进内核内存 | 会，还没回写 |
+| 控制器缓存 | 磁盘、eMMC、SD 卡 | 可能在设备内存里 | 可能，取决于缓存策略 |
+| 持久介质 | 闪存或磁介质 | 只有真正写入后才在 | 不会 |
+
+所以"写完"至少有三种含义：写进用户缓冲、写进内核、写进介质。**只有最后一种能扛掉电**，而确认它需要 `fsync`（或 `O_SYNC` 一类的同步写）。
+
+### stdio 缓冲：`printf` 之后数据可能还没进内核
+
+C 标准库的 `FILE` 有三种缓冲模式：
+
+- **全缓冲**：默认用于普通文件，缓冲区满、`fflush`、`fclose`、`exit` 时才写。缓冲区大小通常是 `BUFSIZ` 或 `st_blksize`，glibc 上 `BUFSIZ` 是 8192。
+- **行缓冲**：默认用于终端，遇到换行就写。
+- **无缓冲**：`stderr` 默认无缓冲。
+
+由此产生两个经典事故：
+
+1. 日志写到管道或文件，进程被 `SIGKILL` 或被 `_exit()` 结束，用户态缓冲里的内容直接消失。调试时"最后一行日志没打出来"，多半是这个原因。
+2. `fork()` 之后父子进程各有一份 stdio 缓冲，两边退出时各刷一次，日志重复。
+
+Python 的 `open()` 默认也是带缓冲的：文本模式在缓冲区里攒着，`flush()` 才进内核，`os.fsync()` 才谈落盘。`print()` 在终端是行缓冲，重定向到文件就变成块缓冲。
+
+### 页缓存与 writeback：内核替你攒了一批脏页
+
+`write()` 把数据复制进 page cache，并把对应的页标记为脏。内核的 writeback 线程按策略把脏页写回磁盘：
+
+- `dirty_expire_centisecs`：脏页超过多久必须回写，单位 0.01 秒。
+- `dirty_writeback_centisecs`：回写线程多久醒一次。
+- `dirty_background_ratio`：后台回写启动阈值。
+- `dirty_ratio`：进程自己动手回写的阈值。
+
+这些值可以 `sysctl` 查，也可以直接读 `/proc/sys/vm/` 下的同名文件。**默认值不是"数据安全"的承诺**，只是吞吐和延迟的折中。
+
+`sync()` 刷所有文件系统，`syncfs()` 刷一个，`fsync()` 刷一个文件。`sync_file_range()` 只做回写提示，**不保证元数据落盘，不能当 fsync 用**。
+
+### fsync 与 fdatasync 的边界
+
+| 调用 | 刷什么 | 适用 |
+| --- | --- | --- |
+| `fsync(fd)` | 文件数据加全部元数据（大小、时间戳、块映射） | 需要完整持久化 |
+| `fdatasync(fd)` | 数据加"能取回数据所需"的元数据（主要是大小与块映射） | 频繁写、不在乎 mtime |
+| `O_SYNC` 打开 | 每次 `write` 都等数据和元数据落盘 | 极少数必须逐笔同步的场景 |
+| `O_DSYNC` 打开 | 每次 `write` 等数据落盘，元数据按需 | 日志类写入 |
+| `msync(MS_SYNC)` | 刷 `mmap` 的共享映射 | 文件映射写回 |
+
+几个容易忽略的点：
+
+- `fsync` 只作用于**这个 fd 对应的文件**。要保证目录项（新文件名）也落盘，得单独 `fsync` 目录 fd。
+- `fsync` 失败必须处理。返回 `EIO` 说明数据可能已经丢了；返回 `ENOSPC` 说明没空间。忽略返回值等于假装成功。
+- 有些文件系统对目录 `fsync` 是空操作，做了不亏；但依赖它之前，先在目标文件系统上验证。
+- 管道、socket、终端不是普通文件，`fsync` 会失败，别对它们调用。
+
+### rename 原子替换：读者永远看不到半截文件
+
+POSIX 保证：同一文件系统内，`rename(old, new)` 把 `new` 原子地替换成 `old`。打开着旧文件的进程继续读旧 inode，新打开的人看到新文件，中间没有"文件不存在"或"内容混合"的状态。
+
+这正好解决"覆盖写"的窗口问题：如果直接 `open(path, O_TRUNC)` 再写，写一半崩溃，文件就是半截。正确姿势是**写临时文件，再 rename 覆盖**。
+
+但原子性不等于持久性。rename 只是改了目录项，目录项本身也在页缓存里。要让"新名字"在掉电后仍然存在，必须 `fsync` 目录。
+
+| 崩溃时机 | 掉电后的结果 |
+| --- | --- |
+| 正在写临时文件 | 目标文件还是旧的，临时文件残留 |
+| 临时文件写完但没 `fsync` | 目标文件还是旧的，临时文件可能为空或不完整 |
+| `fsync` 临时文件后、rename 前 | 目标文件还是旧的，临时文件完整 |
+| rename 后、`fsync` 目录前 | 可能是旧文件，也可能是新文件，取决于文件系统日志 |
+| `fsync` 目录后 | 新文件，内容完整 |
+
+两条硬要求：**临时文件必须和目标文件在同一个目录（同一文件系统）**，否则 `rename` 返回 `EXDEV`，跨文件系统的替换不是原子的；**rename 之前必须 `fsync` 临时文件**，否则新文件可能指向还没写下去的数据块。
+
+:::warning[ext4 的 auto_da_alloc 不是保险]
+ext4 默认开启 `auto_da_alloc`：检测到"先写临时文件、再 rename 覆盖已有文件"的模式时，会尽量在提交 rename 前把数据写下去，缓解"新文件是 0 字节"的经典问题。
+
+它是启发式优化，不是 POSIX 保证，换个文件系统或换种写法就可能失效。**该调的 `fsync` 一个都不能省。**
+:::
+
+### O_APPEND：追加写的原子性来自哪里
+
+`open(path, O_WRONLY | O_CREAT | O_APPEND)` 之后，每次 `write` 都由内核把文件偏移设到末尾再写，**定位和写入是一个原子动作**。多个进程同时追加，不会互相覆盖。
+
+对比之下，`lseek(fd, 0, SEEK_END)` 再 `write(fd, ...)` 是两步：两个进程可能都定位到同一个末尾，后写的覆盖先写的。
+
+边界也要清楚：
+
+- `O_APPEND` 只保证"偏移更新加写入"原子，不保证一次 `write` 的全部字节一定连续落盘，也不等于 `O_SYNC`。
+- 网络文件系统（NFS）上的追加语义依赖服务端实现，不能按本地文件系统的假设用。
+- 单次 `write` 仍可能短写，尤其数据量大、被信号打断、磁盘满的时候，必须循环写。
+
+### 掉电丢数据的真实原因
+
+按出现频率排：
+
+1. **只 `write` 没 `fsync`**：数据还在页缓存，内核没来得及回写。
+2. **`fsync` 了文件，没 `fsync` 目录**：新文件名可能没落盘，重启后回到旧文件，甚至看到旧文件和新文件都不在的瞬间状态。
+3. **rename 之前没 `fsync` 数据**：目录项先落盘，数据块还没分配，新文件变成 0 字节或半截。
+4. **磁盘或闪存控制器的写缓存**：`fsync` 发出了 flush，但设备忽略了，或者缓存没有掉电保护。机械盘可以用 `hdparm -W` 看写缓存状态，NVMe 可以查 `nvme id-ctrl` 的 VWC 字段。
+5. **eMMC/SD 卡的 FTL 与垃圾回收**：卡内部做地址映射和 GC，掉电可能损坏映射表。工业级卡和普通卡在这一项上差别很大。
+6. **忽略了 `fsync` 的错误**：`ENOSPC`、`EIO` 被吞掉，程序以为写成功。
+7. **文件系统自身的提交间隔**：ext4 默认约 5 秒提交一次日志，`data=ordered` 只保证数据在元数据提交前写好，不等于每次写都持久。
+
+## 怎么做
+
+安全写一个配置文件的步骤，顺序不能换：
+
+1. 在目标文件所在目录创建临时文件（`mkstemp`，模式 0600）。
+2. 循环写满所有字节，处理 `EINTR` 和短写。
+3. `fchmod` 设成目标权限（`mkstemp` 默认 0600，直接 rename 会让配置文件变成只有属主可读）。
+4. `fsync` 临时文件，检查返回值。
+5. `close`，再检查返回值。
+6. `rename(tmp, target)`。
+7. `open` 目录并 `fsync`，保证目录项落盘。
+8. 任一步失败：rename 之前就删掉临时文件；rename 之后失败无法回滚，只能报错并让上层决定是否重试。
+
+启动时清理残留临时文件要小心：不能无脑删除所有匹配前缀的文件，可能误删另一个正在运行的写者。稳妥做法是临时文件名带 PID，清理前检查该 PID 是否还活着；或者只在启动阶段清理超过一定时间的残留。
+
+## 代码
+
+### C：完整的原子写实现
+
+```c
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+/* 写满 len 字节，处理 EINTR 与短写 */
+static int write_all(int fd, const char *buf, size_t len) {
+    while (len > 0) {
+        ssize_t n = write(fd, buf, len);
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            return -1;
+        }
+        buf += (size_t)n;
+        len -= (size_t)n;
+    }
+    return 0;
+}
+
+/* 对文件所在目录 fsync，让 rename 产生的目录项落盘 */
+static int fsync_parent_dir(const char *path) {
+    char *copy = strdup(path);
+    if (copy == NULL) return -1;
+
+    char *slash = strrchr(copy, '/');
+    const char *dir = ".";
+    if (slash != NULL) {
+        if (slash == copy) {
+            dir = "/";
+        } else {
+            *slash = '\0';
+            dir = copy;
+        }
+    }
+
+    int fd = open(dir, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    int saved = errno;
+    if (fd < 0) {
+        free(copy);
+        errno = saved;
+        return -1;
+    }
+
+    int rc = fsync(fd);
+    saved = errno;
+    close(fd);
+    free(copy);
+    errno = saved;
+    return rc;
+}
+
+/*
+ * 原子替换：临时文件 -> 写满 -> fsync -> rename -> fsync 目录
+ * 返回 0 成功，-1 失败且 errno 有效。
+ * 注意：rename 成功后若目录 fsync 失败，目标已是新内容，只是未确认落盘。
+ */
+static int safe_write_file(const char *path, const char *data,
+                           size_t len, mode_t mode) {
+    char tmp[4096];
+    int n = snprintf(tmp, sizeof(tmp), "%s.tmp.XXXXXX", path);
+    if (n < 0 || (size_t)n >= sizeof(tmp)) {
+        errno = ENAMETOOLONG;
+        return -1;
+    }
+
+    int fd = mkstemp(tmp);
+    if (fd < 0) return -1;
+
+    if (write_all(fd, data, len) < 0) goto fail;
+    if (fchmod(fd, mode) < 0) goto fail;
+    if (fsync(fd) < 0) goto fail;
+    if (close(fd) < 0) {
+        fd = -1;                 /* close 失败也不要再关一次 */
+        goto fail;
+    }
+    fd = -1;
+
+    if (rename(tmp, path) < 0) goto fail;
+    return fsync_parent_dir(path);
+
+fail:
+    {
+        int saved = errno;
+        if (fd >= 0) close(fd);
+        unlink(tmp);
+        errno = saved;
+        return -1;
+    }
+}
+
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        fprintf(stderr, "用法: %s 目标文件 < 新内容\n", argv[0]);
+        return 2;
+    }
+
+    static char buf[65536];
+    size_t len = fread(buf, 1, sizeof(buf), stdin);
+    if (ferror(stdin)) {
+        perror("读取标准输入");
+        return 1;
+    }
+    if (len == sizeof(buf) && fgetc(stdin) != EOF) {
+        fprintf(stderr, "输入超过 %zu 字节，示例不处理\n", sizeof(buf));
+        return 1;
+    }
+
+    if (safe_write_file(argv[1], buf, len, 0644) < 0) {
+        fprintf(stderr, "原子写失败: %s\n", strerror(errno));
+        return 1;
+    }
+    printf("已写入 %s（%zu 字节）\n", argv[1], len);
+    return 0;
+}
+```
+
+```bash
+gcc -O2 -Wall -Wextra -o safe_write safe_write.c
+printf 'mode=fast\nretries=3\n' | ./safe_write app.conf
+cat app.conf
+```
+
+预期现象：打印写入字节数，`cat` 看到完整内容；目录里不残留 `.tmp` 文件。用 `strace -e trace=openat,write,fsync,rename` 能看到"临时文件、写、fsync、rename、目录 fsync"的顺序。
+
+### Python：同样语义的安全写
+
+```python
+import os
+import tempfile
+
+def safe_write(path: str, text: str, mode: int = 0o644) -> None:
+    """同目录临时文件 -> fsync -> os.replace -> fsync 目录。"""
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp = tempfile.mkstemp(prefix=".tmp-", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(tmp, mode)
+        os.replace(tmp, path)
+        tmp = None
+        if os.name == "posix":
+            dfd = os.open(directory, os.O_RDONLY)
+            try:
+                os.fsync(dfd)
+            finally:
+                os.close(dfd)
+    finally:
+        if tmp is not None:
+            try:
+                os.unlink(tmp)
+            except FileNotFoundError:
+                pass
+
+if __name__ == "__main__":
+    target = "app.conf"
+    safe_write(target, "mode=fast\nretries=3\n")
+    with open(target, encoding="utf-8") as f:
+        print(f.read(), end="")
+```
+
+`os.replace` 在 POSIX 上就是 `rename`，在 Windows 上会覆盖已存在的目标；Windows 上目录不能 `open`，所以目录 `fsync` 用 `os.name == "posix"` 隔开。这个版本可以跨平台跑，但只有 POSIX 版本包含目录同步。
+
+### shell：验证 O_APPEND 的原子追加
+
+```bash
+rm -f append.log
+for i in 1 2 3 4; do
+    (
+        for j in $(seq 1 500); do
+            printf '%s\n' "worker-$i-$j" >> append.log
+        done
+    ) &
+done
+wait
+wc -l append.log
+```
+
+预期现象：4 个后台进程各追加 500 行，最终 `wc -l` 正好 2000。每行都完整，没有出现两个进程的字节交错——这是 `O_APPEND` 在本地文件系统上的效果。把 `>>` 换成 `lseek` 加 `write` 的写法，就有概率丢行。
+
+## 验证
+
+| 要确认的事 | 命令 | 看什么 |
+| --- | --- | --- |
+| 调用顺序 | `strace -e trace=openat,write,fsync,rename,renameat2 ./safe_write app.conf` | 临时文件、fsync、rename、目录 fsync 的顺序 |
+| fsync 花了多久 | `strace -T -e trace=fsync ./safe_write app.conf` | 每个 fsync 的耗时，判断是否真的等到了设备 |
+| 脏页规模 | `grep -e Dirty -e Writeback /proc/meminfo` | 回写压力 |
+| 挂载选项 | `findmnt -no OPTIONS /` | `data=ordered`、`barrier`、`commit` |
+| 磁盘写缓存 | `hdparm -W /dev/<disk>` | `write-caching` 是否开启 |
+| 文件映射到的块 | `filefrag -v app.conf` | 是否碎片化、是否落在预期位置 |
+| 崩溃一致性 | 见下面的 kill 测试 | 文件是否始终可解析 |
+
+kill 测试只能证明进程崩溃时旧文件还在，**证明不了掉电**。想验证真正的掉电语义，需要在虚拟机里 `virsh destroy`，或者用 `dm-flakey` 模拟设备故障；生产上更实际的做法是把文件系统换成带日志和校验的，并给设备加掉电保护。
+
+一个简单的进程崩溃测试：
+
+```bash
+printf '%s\n' '{"mode":"fast","retries":3}' > payload.json
+for i in $(seq 1 50); do
+    ./safe_write app.conf < payload.json &
+    pid=$!
+    sleep 0.0$((RANDOM % 9 + 1))
+    kill -9 "$pid" 2>/dev/null
+    wait "$pid" 2>/dev/null
+    python3 -c 'import json,sys; json.load(open(sys.argv[1]))' app.conf || {
+        echo "第 $i 次后文件损坏"; break;
+    }
+done
+echo "测试结束"
+```
+
+预期现象：无论在哪一刻被杀，`app.conf` 要么是旧内容，要么是完整的新内容，`json.load` 不报错。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 重启后文件变空或半截 | 只 `write` 没 `fsync`，或 rename 前没同步数据 | 临时文件加 `fsync`，rename 后同步目录 |
+| 新文件名消失，回到旧文件 | rename 后没 `fsync` 目录 | `open` 目录并 `fsync` |
+| `rename` 返回 `EXDEV` | 临时文件和目标不在同一文件系统 | 临时文件放进目标目录 |
+| 配置文件权限变成 0600 | `mkstemp` 默认 0600，没 `fchmod` | rename 前设好权限 |
+| 日志最后几行丢失 | stdio 全缓冲，进程被强杀 | 关键日志后 `fflush`，或用无缓冲/`O_SYNC` |
+| 多进程写同一日志互相覆盖 | 用了 `lseek` 加 `write` 而不是 `O_APPEND` | 用 `O_APPEND`，或外部加锁 |
+| `fsync` 成功但数据仍丢 | 设备写缓存没掉电保护，或忽略了 fsync 错误 | 查设备缓存策略，检查每个 `fsync` 返回值 |
+| 目录 `fsync` 返回 `EINVAL` | 目标不是目录，或文件系统不支持 | 确认 fd 来自 `open(dir, O_DIRECTORY)` |
+
+## 下一步
+
+- [虚拟内存：页表、缺页与 mmap](./02-virtual-memory)：页缓存、`mmap` 写回和 `msync` 都在这一层。
+- [进程与线程：隔离与共享的代价](./01-process-thread)：多进程同时写文件时，锁和隔离怎么选。
+- [Linux 文件系统深潜](../../hardware/linux/filesystem-deep)：inode、日志与 ext4 的提交过程。
+- [C 文件锁](../c/filelock)：多个进程写同一份数据时，怎么避免互相踩。
+
+## 参考资料
+
+- Linux man-pages：`write(2)`，短写、`O_APPEND` 与错误语义，https://man7.org/linux/man-pages/man2/write.2.html
+- Linux man-pages：`fsync(2)`，`fsync` 与 `fdatasync` 的差别及错误处理，https://man7.org/linux/man-pages/man2/fsync.2.html
+- Linux man-pages：`rename(2)`，原子替换与 `EXDEV`，https://man7.org/linux/man-pages/man2/rename.2.html
+- OSTEP：File Systems 一章，页缓存与持久化的教学模型，https://pages.cs.wisc.edu/%7Eremzi/OSTEP/file-intro.pdf

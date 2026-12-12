@@ -273,7 +273,7 @@ set_pin_atomic_pseudo(7, 0x000000F0u);
 after masked write : 0x00000080
 ```
 
-注意 `~0x000000F0u` = `0xFFFFFF0F`，清掉了 bit4~7，然后 `((1u<<7) & 0xF0)` = `0x80` 填进去。
+注意 `~0x000000F0u` = `0xFFFFFF0F`，清掉了 bit4～7，然后 `((1u<<7) & 0xF0)` = `0x80` 填进去。
 
 ### 常用位技巧
 

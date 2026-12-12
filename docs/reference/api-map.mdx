@@ -98,3 +98,98 @@ description: 迁移时需要的 API 逐条对照，含调用顺序差异。
 3. **每个 `esp_err_t` 都检查**
 
 完整说明见 [L2 编程模型](../course/l2-programming-model/)。
+
+## 10. 定时器与 PWM
+
+Arduino 那边 PWM 只有一套 `ledc*`；IDF 侧区分 **LEDC（给灯/舵机）** 与 **GPTimer（精确计时）**，两套互不相干。
+
+| 用途 | Arduino | ESP-IDF |
+| --- | --- | --- |
+| PWM 初始化 | `ledcSetup(ch, 5000, 8)` | `ledc_timer_config(&timer_cfg)` |
+| PWM 绑定引脚 | `ledcAttachPin(pin, ch)` | `ledc_channel_config(&ch_cfg)` |
+| 改占空比 | `ledcWrite(ch, duty)` | `ledc_set_duty()` + `ledc_update_duty()` |
+| 读占空比 | `ledcRead(ch)` | `ledc_get_duty(mode, ch)` |
+| 硬件定时器 | `hw_timer_t` + `timerAlarmWrite()` | `gptimer_new_timer(&cfg)` |
+| 定时回调 | `timerAttachInterrupt()` | `gptimer_register_event_callbacks()` |
+| 微秒延时 | `delayMicroseconds(us)` | `esp_rom_delay_us(us)` |
+| 毫秒延时 | `delay(ms)` | `vTaskDelay(pdMS_TO_TICKS(ms))` |
+
+:::tip[PWM 分辨率与频率是互斥的]
+`freq × 2^bits ≤ 80 MHz`（S3 的 LEDC 时钟上限）。要 5 kHz 就只能用 13 位以内；想要 16 位分辨率，频率必须降到 1.2 kHz 以下。舵机用 50 Hz + 14 位；灯调用 5 kHz + 8 位就够。
+:::
+
+## 11. 中断与 GPIO 事件
+
+| Arduino | ESP-IDF |
+| --- | --- |
+| `attachInterrupt(pin, fn, RISING)` | `gpio_install_isr_service(0)` + `gpio_isr_handler_add()` |
+| `detachInterrupt(pin)` | `gpio_isr_handler_remove()` |
+| `digitalPinToInterrupt(pin)` | 无对应，直接写 GPIO 号 |
+| `noInterrupts()` | `portDISABLE_INTERRUPTS()`（慎用，会关整个核） |
+| `interrupts()` | `portENABLE_INTERRUPTS()` |
+
+**关键差别**：Arduino 的 `attachInterrupt` 自动帮你装了 ISR 服务；IDF 里必须先 `gpio_install_isr_service()` 才能 `gpio_isr_handler_add()`，否则返回 `ESP_ERR_INVALID_STATE`。
+
+## 12. FreeRTOS 与并发
+
+| 需求 | Arduino | ESP-IDF |
+| --- | --- | --- |
+| 建任务 | `xTaskCreate()`（loop 之外） | `xTaskCreatePinnedToCore()` |
+| 删任务 | `vTaskDelete(NULL)` | 同左 |
+| 互斥锁 | `xSemaphoreCreateMutex()` | 同左 |
+| 临界区 | `portENTER_CRITICAL(&mux)` | 同左 |
+| 队列 | `xQueueCreate(len, size)` | 同左 |
+| 看门狗喂狗 | 隐式（loopTask 自动） | `esp_task_wdt_reset()`，需先 `esp_task_wdt_add(NULL)` |
+
+Arduino 的 `loop()` 本身就跑在一个 FreeRTOS 任务里（`loopTask`，栈 8 KB，优先级 1，绑核 1）。**在 `loop()` 里写死循环会让看门狗重启板子**。
+
+## 13. NVS 与文件系统
+
+| 需求 | Arduino | ESP-IDF |
+| --- | --- | --- |
+| 存一个整数 | `preferences.putInt("k", v)` | `nvs_set_i32()` + `nvs_commit()` |
+| 读一个整数 | `preferences.getInt("k", 0)` | `nvs_get_i32()` |
+| 提交写入 | `preferences.end()` 时自动 | 必须显式 `nvs_commit()` |
+| SPIFFS 挂载 | `SPIFFS.begin(true)` | `esp_vfs_spiffs_register(&cfg)` |
+| LittleFS 挂载 | `LittleFS.begin(true)` | `esp_vfs_littlefs_register(&cfg)` |
+| 剩余空间 | `LittleFS.totalBytes() - usedBytes()` | `esp_littlefs_info()` |
+
+`begin(true)` 那个 `true` 是"挂载失败就格式化"，IDF 里对应 `cfg.format_if_mount_failed = true`。**生产固件别开这个开关**，否则文件系统一损坏就把用户数据全抹了。
+
+## 14. 无线
+
+| 需求 | Arduino | ESP-IDF |
+| --- | --- | --- |
+| 连 WiFi | `WiFi.begin(ssid, pass)` | `esp_wifi_set_config()` + `esp_wifi_connect()` |
+| 等连上 | `while (WiFi.status() != WL_CONNECTED)` | 事件回调 `WIFI_EVENT_STA_CONNECTED` + `IP_EVENT_STA_GOT_IP` |
+| 拿 IP | `WiFi.localIP()` | `esp_netif_get_ip_info()` |
+| 扫描 | `WiFi.scanNetworks()` | `esp_wifi_scan_start()` + `esp_wifi_scan_get_ap_records()` |
+| BLE 广播 | `BLEDevice::init()` + `BLEServer` | `esp_bt_controller_enable()` + NimBLE GAP |
+| 省电 | `WiFi.setSleep(true)` | `esp_wifi_set_ps(WIFI_PS_MIN_MODEM)` |
+
+**最大的写法差异**：Arduino 让你轮询 `WiFi.status()`，IDF 让你**等事件**。IDF 里在 `app_main` 用 `while` 轮询 IP 会阻塞整个初始化流程，正确做法是注册事件回调或者用 `xEventGroupWaitBits()` 等。
+
+## 15. 日志
+
+| Arduino | ESP-IDF |
+| --- | --- |
+| `Serial.printf("x=%d", x)` | `ESP_LOGI(TAG, "x=%d", x)` |
+| `Serial.println()` | `ESP_LOGI(TAG, "msg")` |
+| 无分级 | `ESP_LOGE/W/I/D/V` 五级 |
+| 无时间戳 | 自动带时间戳、标签、函数名 |
+| 串口波特率 | `menuconfig` 里 `CONFIG_ESP_CONSOLE_UART_BAUDRATE`（默认 115200） |
+
+日志等级可以在运行时调：`esp_log_level_set("wifi", ESP_LOG_WARN)`，调试时把某个模块单独开到 DEBUG，不用重编。
+
+## 16. 一张表记住调用顺序
+
+| 外设 | Arduino 顺序 | IDF 顺序 |
+| --- | --- | --- |
+| I2C | `Wire.begin()` | `i2c_param_config()` → `i2c_driver_install()` |
+| SPI | `SPI.begin()` | `spi_bus_initialize()` → `spi_bus_add_device()` |
+| UART | `Serial.begin()` | `uart_param_config()` → `uart_set_pin()` → `uart_driver_install()` |
+| ADC | `analogRead()` | `adc_oneshot_unit_init()` → `adc_oneshot_config_channel()` → `adc_oneshot_read()` |
+| LEDC | `ledcSetup()` → `ledcAttachPin()` | `ledc_timer_config()` → `ledc_channel_config()` |
+| GPIO | `pinMode()` | `gpio_config(&cfg)`（一次配一组） |
+
+IDF 的规律很统一：**先配参数结构体 → 再装驱动 → 最后用**。Arduino 把这三步包成了一个 `begin()`，所以看起来简单。

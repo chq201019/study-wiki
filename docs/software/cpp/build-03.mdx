@@ -6,7 +6,7 @@ description: "构建与工具链 第 3 部分：让工具帮你找 bug"
 ---
 
 # 03 让工具帮你找 bug
-### 编译警告：最低配置
+## 编译警告：最低配置
 
 ```bash
 g++ -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror
@@ -28,7 +28,7 @@ g++ -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror
 **新项目从第一天就开 `-Werror`。** 老项目可以先开部分警告，逐步收紧。
 :::
 
-### Sanitizer：运行时的 bug 检测器
+## Sanitizer：运行时的 bug 检测器
 
 这是**性价比最高**的调试工具——编译时插桩，运行时检测。
 
@@ -92,7 +92,7 @@ SUMMARY: AddressSanitizer: heap-buffer-overflow ...
 **只用于 Debug/测试，不要用于生产构建。**
 :::
 
-### 静态分析
+## 静态分析
 
 | 工具 | 类型 | 用法 |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ WarningsAsErrors: ''
 HeaderFilterRegex: 'src/.*'
 ```
 
-### 编译缓存：ccache
+## 编译缓存：ccache
 
 ```bash
 ccache --max-size=5G

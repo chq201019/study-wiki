@@ -21,12 +21,12 @@ idf.py size-files                # 按源文件分解
 
 | 组件 | 典型大小 | 能不能减 |
 | --- | --- | --- |
-| WiFi | ~200KB | 不能整体关，可关某些功能 |
-| mbedTLS | ~90KB | 可按需裁剪算法（menuconfig 里只留你用的） |
-| BLE（Bluedroid） | ~700KB | **换 NimBLE 能省 400KB+**（L5 讲过） |
-| 摄像头 | ~150KB | 需要就留着 |
-| LVGL | ~100KB | 可按需裁剪控件 |
-| debug 日志字符串 | ~30KB | Release 版关闭 D/V |
+| WiFi | ～200KB | 不能整体关，可关某些功能 |
+| mbedTLS | ～90KB | 可按需裁剪算法（menuconfig 里只留你用的） |
+| BLE（Bluedroid） | ～700KB | **换 NimBLE 能省 400KB+**（L5 讲过） |
+| 摄像头 | ～150KB | 需要就留着 |
+| LVGL | ～100KB | 可按需裁剪控件 |
+| debug 日志字符串 | ～30KB | Release 版关闭 D/V |
 
 **固件超分区了的处理顺序**：先 `size-components` 找大户 → 换轻量替代（Bluedroid→NimBLE）→ 裁剪不用功能（menuconfig 里关掉）→ 最后才考虑改分区表。
 

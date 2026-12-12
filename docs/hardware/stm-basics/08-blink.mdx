@@ -28,7 +28,7 @@ HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
 ```
 
 :::tip[为什么不像 ESP32 那样只给一个编号]
-**因为 STM32 引脚多**（48~144 个），16 个一组便于管理和内部布线。
+**因为 STM32 引脚多**（48～144 个），16 个一组便于管理和内部布线。
 
 **`PA5` = 端口 A 的第 5 脚**，代码写 `GPIOA, GPIO_PIN_5`。
 
@@ -264,7 +264,7 @@ HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);  /* ✅ */
 
 ## 本课自检
 
-- [ ] 知道端口（GPIOA~）和引脚（GPIO_PIN_x）的关系
+- [ ] 知道端口（GPIOA～）和引脚（GPIO_PIN_x）的关系
 - [ ] 会用 `WritePin` / `ReadPin` / `TogglePin`
 - [ ] **知道 `GPIO_PIN_13` 是位掩码不是数字 13**
 - [ ] **知道蓝板 PC13 是低电平点亮**

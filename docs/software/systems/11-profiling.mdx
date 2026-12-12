@@ -1,0 +1,316 @@
+---
+id: 11-profiling
+title: "性能剖析：从计数器到火焰图"
+sidebar_position: 11
+description: "先量化再定位：延迟、吞吐与资源该测哪个，采样剖析和插桩剖析各自的盲区，perf 采集到火焰图的完整流程，cProfile 与 py-spy 的分工，Cortex-M 上用 DWT 周期计数器和 GPIO 打点，以及怎么避免剖析器把被测问题改没了。"
+---
+
+# 性能剖析：从计数器到火焰图
+
+**这页解决什么问题**：一个采集服务 CPU 从 30% 涨到 90%，重启能好两天，然后继续涨。你先怀疑内存泄漏，加了打印，现象没了；去掉打印，又回来了。折腾一下午才想到：打印本身让循环变慢，把某个竞态的时间窗口撑开了。**测量动作改变了被测对象**，这是性能排查里最常见的自伤。
+
+这页和 [性能分析：perf 与火焰图](../../hardware/linux/performance) 的分工：那一页是 Linux 上的命令速查和火焰图读法；这一页讲方法论——**先测什么、用什么工具、结果不可信时怎么判断**，并把同样的思路搬到没有 `perf` 的板子上。Python 侧的 `cProfile` 细节在 [Python 性能剖析与优化](../python/perf)，MCU 上的打点技巧在 [嵌入式性能剖析](../../chips/stm32/profiling-embedded)。
+
+## 原理
+
+### 先定义"慢"，再谈优化
+
+"慢"不是一种指标，至少是三种，测错了就会优化错地方：
+
+| 维度 | 具体指标 | 怎么测 | 常见误读 |
+| --- | --- | --- | --- |
+| 延迟 | p50 / p95 / p99 / max，按时段分 | 直方图，不要只留平均 | 平均值好看，长尾已经超时 |
+| 吞吐 | 每秒请求数、帧率、采样率 | 计数器除以时间 | 吞吐高但延迟爆炸（排队） |
+| 资源 | CPU、内存、IO、功耗、总线占用 | `perf stat`、`/proc`、电流表 | CPU 不满就等于没问题 |
+
+平均值是最危险的指标。100 次请求里 99 次 1 ms、1 次 1 s，平均 10.99 ms，看起来完全正常，但那 1 次已经让看门狗复位了。**先画分布，再谈优化**。
+
+延迟和吞吐不是独立的：Little 定律给出 `L = λW`（系统中平均请求数 = 到达速率 × 平均停留时间）。吞吐上不去时，先看是"处理不过来"（CPU 满）还是"排队等"（并发数涨、延迟涨），这两者的解法相反。
+
+### 计时源：你用的钟准不准
+
+测出来的数不对，有一半原因在计时源上。不同时钟的分辨率、单调性和受校时影响的程度都不一样：
+
+| 计时源 | 分辨率 | 受校时/调频影响 | 适合测什么 |
+| --- | --- | --- | --- |
+| `CLOCK_MONOTONIC` | 纳秒级 | 不受 `settimeofday` 影响 | 一段代码的耗时 |
+| `CLOCK_REALTIME` | 纳秒级 | 会被 NTP 前后调整 | 日志时间戳，不要用来算耗时 |
+| x86 TSC | 约 1 ns | 跨核迁移、调频会漂移 | 短区间，需 `constant_tsc`/`nonstop_tsc` |
+| `perf` 硬件计数器 | 单周期 | 与频率绑定 | 微架构层面的周期数、缓存、分支 |
+| SysTick / DWT | 单周期或 1 ms | 低功耗模式可能停走 | 嵌入式，需按主频换算 |
+
+两条纪律：**算耗时只用单调时钟**（`CLOCK_MONOTONIC`、`time.perf_counter`、`steady_clock`），因为系统校时会把墙上时钟往回拨，算出负的耗时；**跨设备比时间只用带时区的墙上时钟**，因为单调时钟的起点各不相同。把这两者混用，就会得到"耗时 -3 秒"这种结果。
+
+### 工具地图：按环境和问题选
+
+| 环境 | 计数器 | 采样 | 插桩 |
+| --- | --- | --- | --- |
+| Linux 用户态 | `perf stat` | `perf record -g`、`py-spy` | `cProfile`、手写计时 |
+| Linux 内核态 | `/proc`、`/sys` | `perf top`、`bpftrace` | kprobe（有侵入） |
+| Python | `time.perf_counter` | `py-spy record` | `cProfile`、`line_profiler` |
+| Cortex-M | DWT `CYCCNT`、SysTick | 基本没有（需 ETM/ETB 硬件） | GPIO 打点、软件计数器 |
+
+板子上没有采样剖析，不代表只能猜：**GPIO 打点相当于手工采样**，只是采样点由你决定、每次都要改代码。
+
+### 采样剖析与插桩剖析
+
+| 维度 | 采样剖析 | 插桩剖析 |
+| --- | --- | --- |
+| 原理 | 定时中断，记录当前调用栈 | 在每个函数入口/出口埋钩子，累加时间 |
+| 开销 | 低，通常 1～5% | 高，函数越短相对开销越大 |
+| 精度 | 统计意义，短函数可能一次都没采到 | 精确到每次调用 |
+| 盲区 | 内联函数、缺符号、采样漂移 | 改变时序、放大缓存效应、可能引入死锁 |
+| 代表 | `perf record`、`py-spy` | `cProfile`、`-finstrument-functions`、手写计时 |
+
+正确的顺序是**先用便宜的计数确认量级，再用采样找位置，最后用插桩验证局部**。反过来（一上来就全量插桩）通常会得到一个变慢 3 倍、热点分布完全不同的程序。
+
+:::warning[插桩会改变"谁快谁慢"]
+一个每毫秒调用 10 万次的短函数，加上计时后单次开销从 20 ns 变成 200 ns，它会立刻从"无关紧要"变成"头号热点"。你在剖析结果里看到的，是**加了探针之后的程序**。
+:::
+
+### 采样为什么会偏
+
+采样剖析的前提是"中断落在某段代码上的概率，正比于它占用的时间"。这个前提有几个漏洞：
+
+- **采样漂移（skid）**：中断从触发到真正记录指令指针之间有延迟，热点边界会模糊几个到几十条指令。
+- **被内联的函数没有独立栈帧**，符号会归到调用者头上；`-O2` 下这非常常见。
+- **缺少符号**：strip 过的二进制、没有 debug info 的库，只能看到 `[unknown]`。
+- **CPU 频率变化**：周期数不等于时间，调频会让"占比"随频率漂移。
+- **样本太少**：`-F 99` 采 10 秒只有不到 1000 个样本，占比 1% 的函数可能只出现 5 次，排序没有意义。
+
+所以看火焰图的第一句话应该是"**样本量够不够**"，第二句才是"哪个块最宽"。
+
+### 火焰图：宽度是占比，不是时间轴
+
+火焰图的横轴是把所有采样**聚合后**按字母序排列的栈，宽度等于该栈出现的样本比例；纵轴是调用深度，下面是调用者，上面是被调用者。三个直接后果：
+
+1. **看塔顶的宽块**。一个函数自己宽、下面没有更宽的子调用，说明时间花在它内部；如果它宽但子调用更宽，应该往下钻。
+2. **看不到时间顺序**。所有时段被叠在一起，一次 200 ms 的卡顿会被平均掉。查抖动要分段采样，或者用差分火焰图对比两个版本。
+3. **`[unknown]` 不是 bug**。先补符号（保留未 strip 的二进制、装 debuginfo 包），再谈优化。
+
+### 从现象到定位的决策树
+
+```mermaid
+flowchart TD
+    A["现象：变慢 / 卡顿 / 掉帧"] --> B{"有可复现的延迟数字吗"}
+    B -->|"没有"| B1["先加计时与计数，建立基线"]
+    B1 --> B
+    B -->|"有"| C{"CPU 占用高吗"}
+    C -->|"高"| D{"用户态还是内核态"}
+    D -->|"用户态"| D1["perf record -g 采样，生成火焰图"]
+    D -->|"内核态"| D2["perf top 看系统调用、锁、中断"]
+    C -->|"不高"| E{"进程在等什么"}
+    E -->|"IO 或网络"| E1["iostat / ss / tcpdump 看队列与重传"]
+    E -->|"锁或睡眠"| E2["off-CPU 分析：perf sched 或用户态计时"]
+    E -->|"都不是"| E3["查定时器抖动、GC、日志阻塞"]
+    D1 --> F["定位到函数：看塔顶宽块"]
+    D2 --> F
+    F --> G["只改一处，同样负载复测"]
+    G --> H{"指标回到基线吗"}
+    H -->|"否"| B
+    H -->|"是"| I["固化成基准测试，防止回归"]
+```
+
+这张图的关键分叉是"CPU 高不高"。**CPU 不高但响应慢**的情况，用 `perf record` 采 CPU 只会得到一堆"空闲"，必须换成 off-CPU 视角（等锁、等 IO、等定时器）。
+
+### 嵌入式：没有 perf 时用什么
+
+板子上通常没有 MMU、没有 perf 子系统、甚至没有文件系统，但有三样东西可用：
+
+| 手段 | 测什么 | 精度 | 代价 |
+| --- | --- | --- | --- |
+| 周期计数器（DWT） | 一段代码的 CPU 周期数 | 单周期 | 需要内核支持，32 位会溢出 |
+| GPIO 翻转 + 逻辑分析仪 | 中断延迟、ISR 时长、任务切换 | 微秒级 | 占一个引脚，翻转本身有开销 |
+| 软件计数器 | 调用次数、队列深度、丢包数 | 精确 | 需要防止被编译器优化掉 |
+
+Cortex-M3/M4/M7/M33 的 DWT 有一个 32 位自由运行的 `CYCCNT`，地址和使能位由 ARMv7-M 架构定义：`DWT->CYCCNT` 在 `0xE0001004`，使能位是 `DWT_CTRL`（`0xE0001000`）的 bit 0，另外要先置 `DEMCR`（`0xE000EDFC`）的 bit 24（TRCENA）。注意 **Cortex-M0/M0+ 没有 DWT**，这两颗核只能用 GPIO 或 SysTick。
+
+32 位计数器在 168 MHz 下约 25.6 秒溢出一次（`2^32 / 168e6`）。做无符号减法 `now - start` 时，即使中间溢出一次，结果仍然正确——这是补码运算的性质，但**只能容忍一次溢出**，超过就必须用软件扩展高位。
+
+## 怎么做
+
+### 第一步：建立基线，把"感觉"变成数字
+
+优化前先记录一组数：同一份负载、同一编译选项、同一 CPU 频率、同一环境温度（嵌入式尤其重要）。基线要包括延迟分布、吞吐、峰值内存、CPU 占用，最好还有一个可重复的压测脚本。没有基线的"优化"无法判断是否真的变快。
+
+### 第二步：先看计数器，判断瓶颈类型
+
+```bash
+# 整体：IPC 低说明在等内存，cache-misses 高说明局部性差
+perf stat -e cycles,instructions,cache-references,cache-misses,branch-misses ./app
+
+# 重复 5 次取离散度，避免单次抖动误导
+perf stat -r 5 -e cycles,instructions ./app
+```
+
+`IPC = instructions / cycles`。IPC 明显低于该微架构的常见水平，通常意味着访存停顿或分支预测失败，而不是"指令太多"。
+
+### 第三步：采样并生成火焰图
+
+```bash
+# 1. 采样：99 Hz 避开 100 Hz 整数倍，-g 采集调用图
+sudo perf record -F 99 -g -p "$(pgrep -n gateway)" -- sleep 30
+
+# 2. 文本报告：先看样本量与顶层符号
+sudo perf report --stdio --no-children --sort dso,symbol | head -30
+
+# 3. 折叠栈 + 生成 SVG（需要 FlameGraph 仓库里的两个脚本）
+sudo perf script | stackcollapse-perf.pl | \
+    flamegraph.pl --title "gateway CPU" > gateway.svg
+```
+
+`perf script` 输出的是每个样本一行或多行，样本总数应与 `99 × 30 ≈ 2970` 同量级；差太多说明采样被丢弃或进程没跑满。
+
+### 第四步：Python 用 cProfile 和 py-spy 分工
+
+`cProfile` 是插桩式，精确但会放大函数调用开销，适合"我已经知道大概是哪段代码"；`py-spy` 是采样式，可以附加到已经在跑的进程，适合"线上已经卡了，不能重启"。
+
+```bash
+# cProfile：按自身耗时排序，先看 tottime 而不是 cumtime
+python -m cProfile -o prof.out -m gateway
+python -c "import pstats; pstats.Stats('prof.out').sort_stats('tottime').print_stats(20)"
+
+# py-spy：不重启进程，采 30 秒生成火焰图
+sudo py-spy record -o profile.svg --pid "$(pgrep -n gateway)" --duration 30 --rate 100
+
+# 实时看哪个函数在占 CPU（类似 top）
+sudo py-spy top --pid "$(pgrep -n gateway)"
+```
+
+`py-spy` 依赖 `ptrace`，普通用户附加别人的进程需要 root 或 `CAP_SYS_PTRACE`；`--native` 可以把 C 扩展的栈也带上，但需要符号。
+
+### 第五步：嵌入式打点
+
+周期计数适合"这段代码多少周期"，GPIO 适合"这件事什么时候开始、持续多久"，两者都不要放进每秒执行几万次的路径里。
+
+### 第六步：把结论固化下来
+
+一次剖析的产出不应该只是"我知道哪里慢了"，而应该是一条能重复执行的检查：
+
+- **压测脚本进仓库**，参数固定（并发、时长、数据规模），别人一条命令能复现。
+- **基准数字写进提交说明**：改前 p95 多少、改后多少、在什么机器上测的。
+- **CI 里设门限**，超过就失败；没有门限的性能优化，三个月后会被下一次重构悄悄还回去。
+- **保留原始数据**：`perf.data`、`prof.out`、火焰图 SVG 一起归档，下次出现同类问题可以直接对比。
+
+## 代码
+
+### C：DWT 周期计数器
+
+```c
+#include <stdint.h>
+
+/* ARMv7-M 架构定义的地址，不是某颗芯片的私有外设 */
+#define DEMCR      (*(volatile uint32_t *)0xE000EDFCu)
+#define DWT_CTRL   (*(volatile uint32_t *)0xE0001000u)
+#define DWT_CYCCNT (*(volatile uint32_t *)0xE0001004u)
+
+static inline void dwt_init(void)
+{
+    DEMCR      |= (1u << 24);   /* TRCENA：使能调试与跟踪单元 */
+    DWT_CYCCNT  = 0;
+    DWT_CTRL   |= (1u << 0);    /* CYCCNTENA：启动周期计数器 */
+}
+
+static inline uint32_t dwt_now(void)
+{
+    return DWT_CYCCNT;
+}
+
+/* 用法：无符号减法，单次 32 位溢出内结果仍正确 */
+void measure_once(void)
+{
+    uint32_t t0 = dwt_now();
+    do_work();
+    uint32_t cycles = dwt_now() - t0;
+    report_cycles(cycles);      /* 除以主频得到秒数 */
+}
+```
+
+主频 168 MHz 时，约 25.6 秒溢出一次。如果被测代码可能跑更久，要么在中间读一次做差，要么用定时器中断把高 16 位扩展到 48 位。
+
+### C：GPIO 打点测中断时长
+
+```c
+/* 用逻辑分析仪或示波器读这个引脚的脉宽，不要用 printf */
+void EXTI0_IRQHandler(void)
+{
+    gpio_set(PROBE_PIN, 1);     /* 进入中断拉高 */
+    handle_exti();
+    gpio_set(PROBE_PIN, 0);     /* 退出中断拉低 */
+}
+```
+
+翻转一次 GPIO 的开销取决于总线和主频，通常在几十纳秒量级；测 10 µs 以上的 ISR 时可以忽略，测 1 µs 以下的事件就必须先量一下翻转本身占多少。
+
+### Python：用 `time.perf_counter` 做分段计时
+
+```python
+import time
+from contextlib import contextmanager
+
+MARKS = {}
+
+@contextmanager
+def span(name):
+    t0 = time.perf_counter()
+    try:
+        yield
+    finally:
+        dt = (time.perf_counter() - t0) * 1000.0
+        MARKS.setdefault(name, []).append(dt)
+
+# 用法：只包住真正可疑的几段，不要包满全流程
+with span("parse"):
+    frame = parse(buf)
+with span("db"):
+    save(frame)
+
+# 汇总：看分段占比与长尾，而不是只看总量
+for name, xs in MARKS.items():
+    xs.sort()
+    p95 = xs[int(len(xs) * 0.95) - 1]
+    print(f"{name}: n={len(xs)} p95={p95:.2f}ms max={xs[-1]:.2f}ms")
+```
+
+分段计时的开销约是两次 `perf_counter` 调用，放在每秒几百次的路径上没问题，放在热循环里就会明显改变行为。
+
+## 验证
+
+- **样本量**：`perf script | wc -l` 与 `-F × 秒数` 同量级；少于一半就说明丢样本，结论不可用。
+- **符号完整**：火焰图里 `[unknown]` 的比例应接近 0；否则先补 debuginfo 或保留未 strip 的二进制。
+- **可重复**：同一负载跑 5 次，热点的前 3 名一致；每次都不一样说明采样不足或负载不稳定。
+- **改动有效**：同一压测脚本、同一机器，p95 与吞吐同时改善才算数；只改善一个指标往往是把问题挪到了别处。
+- **打点开销**：把打点全部关掉再测一次，结果差异应小于你要找的差异；否则测的是探针不是程序。
+- **嵌入式**：周期数除以主频，与 GPIO 脉宽、示波器读数三者能对上（允许几十 ns 的翻转误差）。
+
+做对照实验时，一次只改一个变量：编译选项、输入数据、并发数、CPU 频率，任意一项不同，"变快了"就可能只是环境变了。如果条件允许，把改前的二进制留一份，用同一个脚本交替跑 A/B，比隔一天再测可靠得多。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 火焰图全是 `[unknown]` | 二进制被 strip、缺 debuginfo | 保留符号表，装 `-dbgsym` 包 |
+| 热点函数看不见 | 被内联、或采样不足 | 降低优化级别对照，提高采样频率/时长 |
+| 加了打印问题就消失 | 打印改变了时序，掩盖了竞态 | 用计数器代替打印，或先复现再插桩 |
+| `perf record` 报权限错误 | `perf_event_paranoid` 限制 | `sysctl kernel.perf_event_paranoid=1`（临时） |
+| 火焰图看不出卡顿 | 聚合视图丢失时间信息 | 分段采样，或做两个版本的差分火焰图 |
+| CPU 不高但延迟高 | 在等锁、IO 或定时器 | 换 off-CPU 视角，别继续采 CPU |
+| 插桩后程序变慢 3 倍 | 每函数钩子的开销 | 只插可疑路径，或改用采样 |
+| DWT 读数不变 | 没使能 TRCENA/CYCCNTENA，或核不支持 | 查对应内核手册；M0/M0+ 改用 GPIO |
+| 周期数换算出的时间偏大 | 主频不是标称值（调频、低功耗模式） | 用示波器或 MCO 输出实测主频 |
+| py-spy 附加失败 | `ptrace_scope` 限制或权限不足 | 用 root，或临时调 `/proc/sys/kernel/yama/ptrace_scope` |
+| 测出的耗时是负数 | 用了墙上时钟，被校时回拨 | 改用 `CLOCK_MONOTONIC` / `perf_counter` |
+| 每次跑热点都不一样 | 采样不足，或负载本身不稳定 | 延长采样、固定输入与并发 |
+| 空载测很快，现场仍卡 | 只测了空载 | 用真实数据规模和并发复测 |
+| 最宽的块是 `memcpy`/`memset` | 确实在拷贝，或符号被归并 | 看它的调用者，从数据结构上减少拷贝 |
+
+## 下一步
+
+定位到热点之后，下一步通常是改数据结构或换算法，改完要能部署到板子上验证——见 [交叉编译与部署](./12-cross-compile-deploy)。日志侧的分工见 [日志与可观测性](./10-logging-observability)：指标告诉你"变慢了"，剖析才告诉你"慢在哪"。Linux 上的命令细节回看 [性能分析：perf 与火焰图](../../hardware/linux/performance)。
+
+## 参考资料
+
+1. perf wiki（内核官方）——`perf record` / `perf stat` / `perf script` 的参数与事件列表：https://perf.wiki.kernel.org/index.php/Main_Page
+2. Brendan Gregg《Flame Graphs》——火焰图的读法、差分火焰图与 off-CPU 变体：https://www.brendangregg.com/flamegraphs.html
+3. py-spy 仓库——采样式 Python 剖析器的用法、权限要求与 `--native` 选项：https://github.com/benfred/py-spy
+4. Python 官方文档 `cProfile` 与 `pstats`——`tottime` / `cumtime` 的定义与排序方法：https://docs.python.org/3/library/profile.html

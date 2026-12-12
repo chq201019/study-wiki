@@ -6,7 +6,7 @@ description: "交叉编译与工具链 第 2 部分：静态链接 vs 动态链�
 ---
 
 # 02 静态链接 vs 动态链接
-### 5.1 实测对比
+## 5.1 实测对比
 
 ```bash
 $ gcc -o hello_dyn hello.c
@@ -29,7 +29,7 @@ $ file hello_static
 hello_static: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, ...
 ```
 
-### 5.2 对比表
+## 5.2 对比表
 
 | 维度 | 静态链接 | 动态链接 |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ hello_static: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statical
 - **程序多、存储一般** → 动态链接，因为共享库省空间
 - **单一用途的固件** → 静态链接最省心（不用担心缺库）
 
-### 5.3 glibc 静态链接的陷阱（实测警告原文）
+## 5.3 glibc 静态链接的陷阱（实测警告原文）
 
 **这是静态链接最著名的坑**。当静态链接的程序用到 **NSS（Name Service Switch，用户/主机名解析）** 相关的函数（如 `getpwnam`、`gethostbyname`）时，链接器会警告：
 

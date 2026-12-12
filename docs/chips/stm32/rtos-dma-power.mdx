@@ -85,9 +85,9 @@ ESP32 的深睡眠模型（RTC 域守着定时器/触摸唤醒，见 [L6 功耗�
 
 | 模式 | 关了什么 | 电流典型值（F103） | 唤醒源 | RAM/寄存器 |
 | --- | --- | --- | --- | --- |
-| **Sleep** | 只停 CPU 内核 | ~几 mA | 任意中断 | 全保留 |
-| **Stop** | 停 1.8V 域所有时钟（HSI/HSE/PLL 全关） | ~十几 μA | **EXTI 线**（引脚）、RTC | SRAM 保留，时钟配置重配 |
-| **Standby** | 连 SRAM 供电都断 | ~几 μA | WKUP 引脚(PA0)、RTC 闹钟、IWDG 复位 | **SRAM 不保留**，唤醒=复位重启 |
+| **Sleep** | 只停 CPU 内核 | ～几 mA | 任意中断 | 全保留 |
+| **Stop** | 停 1.8V 域所有时钟（HSI/HSE/PLL 全关） | ～十几 μA | **EXTI 线**（引脚）、RTC | SRAM 保留，时钟配置重配 |
+| **Standby** | 连 SRAM 供电都断 | ～几 μA | WKUP 引脚(PA0)、RTC 闹钟、IWDG 复位 | **SRAM 不保留**，唤醒=复位重启 |
 
 ```c
 // Stop 模式示例：进睡前配好 EXTI 唤醒

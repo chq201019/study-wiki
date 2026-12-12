@@ -1,0 +1,449 @@
+---
+id: 06-tree
+title: "二叉树：遍历、平衡与嵌入式里的替代方案"
+sidebar_position: 6
+description: "遍历顺序决定你能做什么，树形决定你要付多少代价。讲清四种遍历、BST 的增删查、递归的栈风险，以及在 MCU 上用数组和排序数组替掉指针树的办法。"
+---
+
+# 二叉树：遍历、平衡与嵌入式里的替代方案
+
+有一张按量程分段的传感器校准表，500 条记录。线性扫描太慢，哈希表又做不了"查 10.0～20.0 之间的所有点"——于是想到树。但 MCU 上没有 malloc，链接脚本给的栈只有几 KB，树一旦长成一条链，递归遍历就会把栈打穿。
+
+这页讲三件事：怎样遍历一棵树、BST 为什么会退化、以及**什么时候根本不该用指针树**。显式栈本身在[栈与队列](./04-stack-queue)里讲过，这里只把它当工具用；哈希表作为"无序但更快"的对手在[哈希表](./05-hash-table)。
+
+## 原理
+
+### 形状决定代价
+
+先把术语钉死：**高度**是节点层数（根为 1，空树为 0），**深度**是从根到该节点经过的边数。**满二叉树**指每个节点要么有两个子节点、要么是叶子；**完全二叉树**指除最后一层外都填满、最后一层从左往右连续。
+
+查找、插入、删除的代价都是 O(h)，h 是树高；而 h 取决于**形状**，形状又取决于**插入顺序**——把 1 到 8 按顺序插进 BST，得到的是一条向右的链，h = 8，查找退化成线性扫描；同样 8 个键，换成 `50 30 70 20 40 60 80 35` 的顺序，h = 4。
+
+"平衡"要解决的就是这件事：让 h 稳定在 log₂n 附近，而不是被插入顺序左右。
+
+### 四种遍历
+
+```mermaid
+flowchart TD
+    A["50"] --> B["30"]
+    A --> C["70"]
+    B --> D["20"]
+    B --> E["40"]
+    C --> F["60"]
+    C --> G["80"]
+    E --> H["35"]
+```
+
+| 遍历 | 顺序 | 这棵树的结果 | 典型用途 |
+| --- | --- | --- | --- |
+| 前序 | 根 → 左 → 右 | 50 30 20 40 35 70 60 80 | 复制树、序列化、打印结构 |
+| 中序 | 左 → 根 → 右 | 20 30 35 40 50 60 70 80 | BST 的有序输出、校验 |
+| 后序 | 左 → 右 → 根 | 20 35 40 30 60 80 70 50 | 释放节点、自底向上算高度 |
+| 层序 | 一层一层 | 50 30 70 20 40 60 80 35 | 按层打印、找最短路径 |
+
+**递归写法**只有四行，靠系统调用栈完成回溯；**显式栈写法**自己维护那个栈，好处是深度可控、不会在某个深分支上突然爆栈。层序**无法用递归表达**——它要的是队列：出队一个节点，把它的子节点入队。
+
+对 BST 来说，中序序列必须**严格递增**，这是最好用的不变式：任何插入/删除之后跑一遍中序，就能判断树有没有坏。
+
+### BST 的三条操作
+
+**查找**：从根开始，比当前节点小就往左、大就往右，走到空就是没有。
+
+**插入**：按查找的路径走到底，把新节点挂在空位上。相等键直接返回，**不要**在相等时继续往左或往右走，否则会破坏"中序唯一"。
+
+**删除**分三种情况，第三种是唯一容易写错的：
+
+| 情况 | 做法 | 注意 |
+| --- | --- | --- |
+| 叶子 | 父节点对应指针置空 | 删的是根时，`root` 也要改 |
+| 只有一个子节点 | 用那个子节点顶替 | 同上 |
+| 有两个子节点 | 用中序后继（右子树最左）顶替，再删掉后继 | 后继一定没有左子节点，删它退化成前两种情况 |
+
+### 平衡树为什么在 MCU 上很少用
+
+红黑树、AVL 都是"用额外的旋转/染色换最坏情况保证"。在 MCU 上不流行，原因不在算法难，而在工程账算不过来：
+
+- **代码量**：旋转加颜色/高度维护，实现与调试成本明显高于普通 BST，而固件往往要长期维护、要过评审
+- **每节点开销**：多一个颜色位或高度字段，节点池的 RAM 直接变大
+- **收益有条件**：O(log n) 的保证只在"插入顺序很坏"时才兑现；启动时按顺序灌进去的表，排一次序就够了
+- **数据量小**：几十条记录时，排序数组上二分的十几次比较和红黑树的十几次比较没有本质区别，但前者没有指针追逐、没有分配、cache 友好
+
+所以 MCU 上的常见取舍是：**静态数据 → 排序数组 + 二分**；**少量动态插入 → 普通 BST + 固定节点池**；平衡树留给"数据量大且增删频繁"的场合——而那种需求通常意味着该换平台了。
+
+### 用数组存完全二叉树
+
+完全二叉树有一个性质：**层序编号可以当数组下标**，父子关系用算术算出来，不需要任何指针。
+
+| 关系 | 下标从 0 开始 | 下标从 1 开始 |
+| --- | --- | --- |
+| 左子节点 | `2i + 1` | `2i` |
+| 右子节点 | `2i + 2` | `2i + 1` |
+| 父节点 | `(i - 1) / 2` | `i / 2` |
+| 最后一个非叶节点 | `n / 2 - 1` | `n / 2` |
+
+这就是**二叉堆**的存储方式：整棵树就是一段连续数组，`sizeof` 就是 `n * sizeof(T)`，没有指针、没有 malloc、访问顺序连续。代价是它只维护**偏序**（小顶堆里父 ≤ 子），中序遍历没有意义，也不能按 key 查找——换来的是 O(log n) 取最小值和插入。
+
+:::warning[两套下标公式不能混用]
+`2i+1` / `2i+2` 是 0 起，`2i` / `2i+1` 是 1 起。混用不会报编译错误，只会**静默算错父子关系**：树看起来还能跑，堆序已经悄悄坏了。选定一套，在结构体注释里写死。
+:::
+
+## 怎么做
+
+先问需求，再选结构：
+
+| 需求 | 选择 | 理由 |
+| --- | --- | --- |
+| 只按键精确查找 | 哈希表 | 平均 O(1)，但不保序 |
+| 有序遍历 / 范围查询，数据静态 | 排序数组 + 二分 | 无指针、无分配、cache 友好 |
+| 有序 + 频繁增删，节点数在几十个量级 | BST + 固定节点池 | 代码短，最坏情况可估算 |
+| 只要最大/最小/优先出队 | 数组堆 | 无指针，O(log n) |
+| 节点数上千且频繁增删 | 重新评估平台 | MCU 的 RAM 和栈通常撑不住 |
+
+两条预算必须先算：**节点池**大小 = 同时存在的最大节点数，删除的节点要还给空闲链表，否则池会被"删了但没复用"慢慢耗尽；**栈**用量 = 树高 × 每层字节数，递归版的每帧大小用 `-fstack-usage` 编译一次就能看到。
+
+## 代码
+
+### C：固定节点池 + 显式栈迭代中序
+
+```c
+/* bst_iter.c —— 无 malloc 的 BST：节点池 + 显式栈迭代中序遍历 */
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+
+#define BST_MAX_NODES 32
+#define BST_STACK_MAX 32 /* 显式栈容量 = 允许的最大树高 */
+
+typedef struct {
+    int32_t key;
+    int16_t left;  /* 空闲时被借用为"下一个空闲下标" */
+    int16_t right;
+} node_t;
+
+typedef struct {
+    node_t  nodes[BST_MAX_NODES];
+    int16_t root;
+    int16_t free_head;
+    uint32_t used;
+} btree_t;
+
+void bst_init(btree_t *t)
+{
+    t->root = -1;
+    t->free_head = 0;
+    t->used = 0;
+    for (int16_t i = 0; i < BST_MAX_NODES; i++) {
+        t->nodes[i].left  = (int16_t)((i + 1 < BST_MAX_NODES) ? i + 1 : -1);
+        t->nodes[i].right = -1;
+        t->nodes[i].key   = 0;
+    }
+}
+
+static int16_t bst_alloc(btree_t *t)
+{
+    if (t->free_head == -1) return -1;       /* 池耗尽 */
+    int16_t n = t->free_head;
+    t->free_head = t->nodes[n].left;         /* 空闲链：left 当下一个 */
+    t->nodes[n].left  = -1;
+    t->nodes[n].right = -1;
+    t->used++;
+    return n;
+}
+
+static void bst_release(btree_t *t, int16_t n)
+{
+    t->nodes[n].left = t->free_head;
+    t->free_head = n;
+    t->used--;
+}
+
+bool bst_insert(btree_t *t, int32_t key)
+{
+    if (t->root == -1) {
+        int16_t n = bst_alloc(t);
+        if (n < 0) return false;
+        t->nodes[n].key = key;
+        t->root = n;
+        return true;
+    }
+    int16_t cur = t->root;
+    for (;;) {
+        if (key == t->nodes[cur].key) return true;      /* 已存在：不重复插 */
+        int16_t *slot = (key < t->nodes[cur].key) ? &t->nodes[cur].left
+                                                  : &t->nodes[cur].right;
+        if (*slot == -1) {
+            int16_t n = bst_alloc(t);
+            if (n < 0) return false;                     /* 池满：调用者要处理 */
+            t->nodes[n].key = key;
+            *slot = n;
+            return true;
+        }
+        cur = *slot;
+    }
+}
+
+int16_t bst_find(const btree_t *t, int32_t key)
+{
+    int16_t cur = t->root;
+    while (cur != -1) {
+        if (key == t->nodes[cur].key) return cur;
+        cur = (key < t->nodes[cur].key) ? t->nodes[cur].left : t->nodes[cur].right;
+    }
+    return -1;
+}
+
+void bst_del(btree_t *t, int32_t key)
+{
+    int16_t parent = -1, cur = t->root;
+    while (cur != -1 && t->nodes[cur].key != key) {
+        parent = cur;
+        cur = (key < t->nodes[cur].key) ? t->nodes[cur].left : t->nodes[cur].right;
+    }
+    if (cur == -1) return;                              /* 没这个键 */
+
+    if (t->nodes[cur].left == -1 || t->nodes[cur].right == -1) {
+        int16_t child = (t->nodes[cur].left != -1) ? t->nodes[cur].left
+                                                   : t->nodes[cur].right;
+        if (parent == -1)      t->root = child;
+        else if (t->nodes[parent].left == cur) t->nodes[parent].left = child;
+        else                    t->nodes[parent].right = child;
+    } else {
+        /* 两个子节点：取中序后继（右子树最左），把 key 拷上来再摘掉后继 */
+        int16_t sp = cur, s = t->nodes[cur].right;
+        while (t->nodes[s].left != -1) { sp = s; s = t->nodes[s].left; }
+        t->nodes[cur].key = t->nodes[s].key;
+        if (t->nodes[sp].left == s) t->nodes[sp].left = t->nodes[s].right;
+        else                        t->nodes[sp].right = t->nodes[s].right;
+        cur = s;
+    }
+    bst_release(t, cur);
+}
+
+/* 迭代中序：显式栈里压的是一条左链，栈深不超过树高 */
+uint32_t bst_inorder(btree_t *t, int32_t *out, uint32_t cap, uint32_t *peak)
+{
+    int16_t stack[BST_STACK_MAX];
+    uint32_t sp = 0, n = 0;
+    *peak = 0;
+    int16_t cur = t->root;
+
+    while (cur != -1 || sp > 0) {
+        while (cur != -1) {
+            if (sp == BST_STACK_MAX) {                  /* 必须有这一句 */
+                printf("栈满：树高超过 %d，拒绝继续\n", BST_STACK_MAX);
+                return n;
+            }
+            stack[sp++] = cur;
+            if (sp > *peak) *peak = sp;
+            cur = t->nodes[cur].left;                   /* 一路向左 */
+        }
+        cur = stack[--sp];                              /* 弹栈 = 访问 */
+        if (n < cap) out[n] = t->nodes[cur].key;
+        n++;
+        cur = t->nodes[cur].right;                      /* 转向右子树 */
+    }
+    return n;
+}
+
+static void show(const char *tag, btree_t *t)
+{
+    int32_t buf[BST_MAX_NODES];
+    uint32_t peak = 0;
+    uint32_t n = bst_inorder(t, buf, BST_MAX_NODES, &peak);
+    bool ok = true;
+    for (uint32_t i = 1; i < n; i++)
+        if (buf[i - 1] >= buf[i]) ok = false;
+
+    printf("%-8s 中序:", tag);
+    for (uint32_t i = 0; i < n; i++) printf(" %d", buf[i]);
+    printf("   栈峰值=%u 节点=%u %s\n", peak, t->used, ok ? "有序" : "乱序");
+}
+
+int main(void)
+{
+    btree_t t;
+    bst_init(&t);
+
+    int32_t keys[] = {50, 30, 70, 20, 40, 60, 80, 35};
+    for (unsigned i = 0; i < sizeof keys / sizeof keys[0]; i++)
+        bst_insert(&t, keys[i]);
+    show("初始", &t);
+
+    printf("find 40 -> %s   find 45 -> %s\n",
+           bst_find(&t, 40) != -1 ? "命中" : "未命中",
+           bst_find(&t, 45) != -1 ? "命中" : "未命中");
+
+    bst_del(&t, 30); /* 两个子节点：后继 35 顶替 */
+    show("删 30", &t);
+
+    bst_del(&t, 50); /* 根，两个子节点：后继 60 顶替 */
+    show("删 50", &t);
+    return 0;
+}
+```
+
+**输出**（clang 23.1.1，`-std=c11 -Wall -Wextra -Wpedantic`）：
+
+```text
+初始     中序: 20 30 35 40 50 60 70 80   栈峰值=3 节点=8 有序
+find 40 -> 命中   find 45 -> 未命中
+删 30    中序: 20 35 40 50 60 70 80   栈峰值=3 节点=7 有序
+删 50    中序: 20 35 40 60 70 80   栈峰值=3 节点=6 有序
+```
+
+`栈峰值=3` 而树高是 4：栈里只压"还没访问完的左链"，节点 30 在访问 35 之前就已经弹掉了。**能保证的是峰值不超过树高**，所以预算要按树高算，按峰值算会低估。两次删除都覆盖了双子树（用后继顶替）这个最容易错的形态，`show` 每次顺手校验中序严格递增，所以"有序"两个字本身就是断言结果。
+
+### C：完全二叉树用数组存（小顶堆）
+
+```c
+/* heap.c —— 完全二叉树用数组存：小顶堆 sift_down，无指针无 malloc */
+#include <stdint.h>
+#include <stdio.h>
+
+static void sift_down(int32_t *a, uint32_t n, uint32_t i)
+{
+    for (;;) {
+        uint32_t l = 2 * i + 1, r = l + 1, m = i; /* 0 起：左 2i+1，右 2i+2 */
+        if (l < n && a[l] < a[m]) m = l;
+        if (r < n && a[r] < a[m]) m = r;
+        if (m == i) return;
+        int32_t tmp = a[i];
+        a[i] = a[m];
+        a[m] = tmp;
+        i = m;
+    }
+}
+
+int main(void)
+{
+    int32_t h[] = {9, 4, 7, 1, 3, 6, 2}; /* 按层序摆进数组的完全二叉树 */
+    uint32_t n = sizeof h / sizeof h[0];
+
+    for (uint32_t i = n / 2; i-- > 0;) sift_down(h, n, i); /* 自底向上建堆 */
+
+    for (uint32_t i = 0; i < n; i++) printf("%d ", h[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+**输出**：`1 3 2 4 9 6 7`。同一个 `9,4,7,1,3,6,2`，指针树要分配 7 个节点、每条边存一个指针；数组版就是这 7 个 `int32_t`，`sift_down` 用下标走父子关系，一个指针都没有。
+
+### Python：递归版遍历，以及它的边界
+
+```python
+"""tree_recursive.py —— 递归遍历，以及递归的边界"""
+import sys
+
+
+class Node:
+    __slots__ = ("key", "left", "right")
+
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+
+def insert(root, key):
+    """迭代插入：建链状树也不会爆栈"""
+    if root is None:
+        return Node(key)
+    cur = root
+    while True:
+        if key == cur.key:
+            return root
+        side = "left" if key < cur.key else "right"
+        nxt = getattr(cur, side)
+        if nxt is None:
+            setattr(cur, side, Node(key))
+            return root
+        cur = nxt
+
+
+def walk(node, out, order="in"):
+    """前/中/后序只差 append 的位置：递归之前、之间、之后"""
+    if node is None:
+        return
+    if order == "pre":
+        out.append(node.key)
+    walk(node.left, out, order)
+    if order == "in":
+        out.append(node.key)
+    walk(node.right, out, order)
+    if order == "post":
+        out.append(node.key)
+
+
+root = None
+for k in [50, 30, 70, 20, 40, 60, 80, 35]:
+    root = insert(root, k)
+
+for name, order in (("前序", "pre"), ("中序", "in"), ("后序", "post")):
+    out = []
+    walk(root, out, order)
+    print(f"{name}: {out}")
+
+# 链状树：迭代插入不出事，递归遍历会撞上解释器的递归上限
+skewed = None
+for k in range(2000):
+    skewed = insert(skewed, k)
+print("递归上限:", sys.getrecursionlimit())
+try:
+    walk(skewed, [], "in")
+except RecursionError as e:
+    print("递归中序 2000 层链状树 ->", type(e).__name__, ":", e)
+```
+
+**输出**（CPython 3.11.9）：
+
+```text
+前序: [50, 30, 20, 40, 35, 70, 60, 80]
+中序: [20, 30, 35, 40, 50, 60, 70, 80]
+后序: [20, 35, 40, 30, 60, 80, 70, 50]
+递归上限: 1000
+递归中序 2000 层链状树 -> RecursionError : maximum recursion depth exceeded
+```
+
+最后两行是这页最该记住的事实：**同样的树，迭代插入没事，递归遍历炸了**。Python 默认递归上限是 1000 层，链状树到 2000 层就超了；C 里没有这种检查，只会安静地覆盖栈上的其它变量。层序遍历这里没写——它要的是队列而不是栈，实现见[栈与队列](./04-stack-queue)的 BFS 一节。
+
+:::danger[不要靠 `sys.setrecursionlimit` 硬顶]
+调大上限只是骗过解释器，真正的限制是进程的 C 栈：递归太深会直接段错误而不是抛异常，比 `RecursionError` 难查得多。正确做法是改成显式栈（C 版就是这么写的），或者把树平衡掉，让高度回到 log 级别。
+:::
+
+## 验证
+
+**不变式**：中序必须严格递增。这个检查可以塞进每次遍历里（上面的 `show` 就顺手做了），成本是一次比较，收益是任何结构错误都会立刻暴露。
+
+**遍历对拍**：递归版和显式栈版对同一棵树输出必须完全一致；层序长度必须等于节点数。测试数据至少包含空树、单节点、只有左子、只有右子、完全树、链状树。
+
+**删除三连测**：叶子、单子、双子各删一次，每次删完都校验中序。双子那一步要专门确认"后继被正确摘掉"——写错的话通常表现为节点数变多或出现环，遍历会死循环。
+
+**栈预算**：用 `cc -std=c11 -fstack-usage -c bst_iter.c` 编译，生成的 `.su` 文件逐函数给出栈帧字节数；把每帧大小乘上它的最坏嵌套深度，就是最坏栈用量。递归版代入"深度 = 树高"，显式栈版直接是 `BST_STACK_MAX` 乘以下标宽度。
+
+**Python 侧**：用 `sys.getrecursionlimit()` 确认上限，用链状树跑一次遍历看会不会抛 `RecursionError`。两步就能回答"这份数据会不会把递归打穿"。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 中序输出不是升序 | 插入时比较写反，或相等键也往下走 | 小往左、大往右，相等直接返回 |
+| 删除后节点丢失或成环 | 双子节点直接摘掉，没用后继顶替 | 先拷贝后继的 key，再删后继 |
+| 递归遍历偶发崩溃 | 链状树，深度超过栈 | 改显式栈，或限制树高 |
+| 显式栈越界 | 栈容量按"节点数"估得太小 | 容量 = 允许的最大树高，并在 push 前检查 |
+| 堆的父子关系算错 | 0 起和 1 起公式混用 | 全篇统一，注释写死 |
+| 池耗尽后插入被忽略 | `bst_alloc` 返回 -1，调用方没检查 | 返回 `bool`，失败上报或扩容池 |
+| 以为中序能遍历出堆的有序序列 | 堆只有偏序 | 要排序就用排序数组，别用堆 |
+
+## 下一步
+
+- 显式栈怎么写、循环队列怎么配合层序遍历：[栈与队列](./04-stack-queue)
+- 不需要顺序、只要快：[哈希表](./05-hash-table)
+- 堆的完整用法（建堆、Top-K、定时器超时队列）：[堆与优先队列](./07-heap)
+- 节点池与 malloc 的取舍：[动态内存管理](../c/dynamic-memory)
+
+## 参考资料
+
+1. Robert Sedgewick, Kevin Wayne，《Algorithms》第 4 版，3.2 节 "Binary Search Trees"（BST 的增删查实现、删除双子节点的后继替换法）：[algs4 3.2 BST](https://algs4.cs.princeton.edu/32bst/)
+2. 同书 3.3 节 "Balanced Search Trees"（2-3 树到红黑树的推导，说明"平衡"到底买到了什么）：[algs4 3.3 Balanced Search Trees](https://algs4.cs.princeton.edu/33balanced/)
+3. Python 官方文档，`sys.setrecursionlimit`（默认上限，以及"调得太高可能崩溃"的官方说明）：[docs.python.org sys.setrecursionlimit](https://docs.python.org/3/library/sys.html#sys.setrecursionlimit)

@@ -6,7 +6,7 @@ description: "嵌入式 C++ 实战 第 3 部分：与 ESP-IDF / Arduino 混编"
 ---
 
 # 03 与 ESP-IDF / Arduino 混编
-### 情况一：C++ 调用 C 的 API（最常见）
+## 情况一：C++ 调用 C 的 API（最常见）
 
 ESP-IDF 是 C 写的，你在 `.cpp` 里 include 它的头文件。**IDF 的头文件已经带了 `extern "C"` 保护**，所以直接 include 就行：
 
@@ -64,7 +64,7 @@ g++ -c main.cpp -o main.o && nm main.o | grep app_main
 ```
 :::
 
-### 情况二：C 调用 C++ 的函数
+## 情况二：C 调用 C++ 的函数
 
 需要你自己写 `extern "C"` 包装层：
 
@@ -100,7 +100,7 @@ void processor_destroy(void* h) { delete static_cast<Processor*>(h); }
 
 `extern "C"` 块里的函数**不能重载**（C 没有名字改编机制）。
 
-### 情况三：给 C++ 回调给 C API
+## 情况三：给 C++ 回调给 C API
 
 ESP-IDF 的回调通常是 C 函数指针。C++ 的 lambda **只有无捕获的**能转成函数指针：
 
@@ -127,7 +127,7 @@ CallbackContext ctx{2};
 some_c_api_register(my_callback, &ctx);   // 把上下文当 user_data 传进去
 ```
 
-### ESP-IDF 的 C++ 配置
+## ESP-IDF 的 C++ 配置
 
 ```cmake
 # main/CMakeLists.txt
@@ -162,7 +162,7 @@ idf.py build --verbose 2>&1 | grep -o '\-fno-exceptions\|-fno-rtti' | sort -u
 ```
 :::
 
-### Arduino 框架
+## Arduino 框架
 
 Arduino-ESP32 的核心**本身就是 C++**（`HardwareSerial`、`WiFiClient` 都是类）。所以：
 

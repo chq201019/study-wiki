@@ -6,7 +6,7 @@ description: "移动语义与完美转发 第 2 部分：std::forward 与完美�
 ---
 
 # 02 std::forward 与完美转发
-### 问题：转发时丢掉了值类别
+## 问题：转发时丢掉了值类别
 
 ```cpp
 template<typename T>
@@ -19,7 +19,7 @@ void wrapper(T&& arg) {
 
 **原因**：`arg` 有名字 → 是 lvalue → 重载决议选左值版本。**右值性在传递过程中丢失了。**
 
-### 解法：std::forward
+## 解法：std::forward
 
 ```cpp
 template<typename T>
@@ -47,7 +47,7 @@ constexpr T&& forward(remove_reference_t<T>&& t) noexcept {
 - 若 `T = int&`（原实参是左值）→ `static_cast<int& &&>` → 折叠成 `int&` → **左值引用**，不变
 - 若 `T = int`（原实参是右值）→ `static_cast<int&&>` → **右值引用**，恢复右值性
 
-### 实测：完美转发
+## 实测：完美转发
 
 ```cpp
 // perfect_forward.cpp
@@ -106,7 +106,7 @@ flowchart TD
   B -->|"int<br/>（传入右值）"| D["std::forward&lt;int&gt;<br/>→ int&&<br/>恢复右值"]
 ```
 
-### 完美转发的典型应用：工厂函数
+## 完美转发的典型应用：工厂函数
 
 ```cpp
 template<typename T, typename... Args>

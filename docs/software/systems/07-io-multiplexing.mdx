@@ -1,0 +1,397 @@
+---
+id: 07-io-multiplexing
+title: "IO 多路复用：select、poll 与 epoll"
+sidebar_position: 7
+description: "C10K 为什么逼出多路复用：select 的 FD_SETSIZE 与整份拷贝、poll 的数组接口、epoll 的注册与就绪链表、水平触发与边缘触发的读法、EPOLLEXCLUSIVE 与惊群，附可编译的 C epoll echo 服务端和 Python selectors 对照。"
+---
+
+# IO 多路复用：select、poll 与 epoll
+
+**这页解决什么问题**：一台 4 核小机器要同时扛几千条长连接，每条连接每秒只来几十字节。按"一连接一线程"写，线程栈和上下文切换先把内存和 CPU 吃光；想改成"一个线程盯住所有 fd"，又卡在"到底该怎么等"上。这页讲清 select、poll、epoll 三套接口各自在等什么、代价在哪，以及为什么现在的服务端几乎都用 epoll 的边缘触发。
+
+这页和 [Socket 编程：从连接到关闭的完整生命周期](./04-socket-basics) 的分工：那一页讲**一条连接**从 `socket()` 到 `close()` 的语义，这页讲**一个线程怎么同时盯住几千条连接**。连接状态机、TIME_WAIT、SIGPIPE 都在那一页。
+
+## 原理
+
+### C10K 的由来
+
+C10K 指"单机同时处理一万条连接"，这个词来自 Dan Kegel 1999 年整理的那篇综述（见参考资料）。当时的机器内存以百 MB 计、主频几百 MHz，"一连接一线程"在几千条连接时就撑不住：每条线程默认 8 MB 虚拟栈（`ulimit -s` 的默认值），一万条就是 80 GB 虚拟地址空间；更贵的是调度器要在上万个可运行实体之间切换，缓存全被打飞。
+
+硬件早就不是瓶颈了，**成本结构却没变**：连接数上千、且每条连接大部分时间在等数据，就该把"线程"换成"事件"。这也是为什么 nginx、Redis、Node.js 都长成同一个形状。
+
+```mermaid
+flowchart TD
+    A["1 万条空闲连接"] --> B["一连接一线程"]
+    A --> C["单线程事件循环"]
+    B --> B1["1 万个线程栈"]
+    B --> B2["调度与上下文切换"]
+    B1 --> B3["内存和缓存被吃光"]
+    B2 --> B3
+    C --> C1["epoll 只返回就绪的 fd"]
+    C1 --> C2["处理完继续等"]
+    C2 --> C1
+```
+
+### 三种接口在等什么
+
+- **`select`**：传三张位图（读、写、异常），内核把它们从用户态整份拷进去，逐位扫描，返回时改写位图表示"哪个就绪"。调用者下一轮必须重新 `FD_ZERO` + `FD_SET`，因为位图被改了；Linux 还会把 `timeout` 改成剩余时间（POSIX 未规定，所以这段代码不可移植）。
+- **`poll`**：传 `struct pollfd` 数组，每项 `{fd, events, revents}`。没有位图，也就没有 1024 的限制；但整份数组照样每次拷贝、每次线性扫描，返回时只改 `revents`，`events` 不用重建。
+- **`epoll`**：把"注册"和"等待"拆成两个系统调用。`epoll_ctl` 往内核的 interest list（红黑树）里增删改**单个** fd，一次注册长期有效；`epoll_wait` 只把就绪链表里的条目拷出来。开销与**就绪数**成正比，而不是与**注册数**成正比。
+
+| 维度 | `select` | `poll` | `epoll` |
+| --- | --- | --- | --- |
+| 数据传递 | 三张 `fd_set` 位图 | `pollfd` 数组 | 一次注册，内核持有 |
+| fd 上限 | glibc 的 `FD_SETSIZE` 默认 1024 | 受内存和 fd 上限约束 | 受 `max_user_watches` 约束 |
+| 每次等待的拷贝 | 位图整份拷入、拷出 | 数组整份拷入 | 只拷就绪事件 |
+| 内核扫描 | 扫 0 到最大 fd | 扫整个数组 | 不用扫，就绪链表直接给 |
+| 触发模式 | 只有水平触发 | 只有水平触发 | 水平、边缘、`EPOLLONESHOT` |
+| 适合 | 老代码、几十个 fd | 中等数量、事件类型多 | 高并发长连接 |
+
+:::warning[`select` 的 1024 不是"可以改的常量"]
+glibc 的 `FD_SETSIZE` 在**编译期**决定 `fd_set` 的位图大小。改这个宏意味着所有用到 `fd_set` 的代码（包括 libc 内部）必须用同一个值重编，否则内存布局对不上。真实项目里不要走这条路，fd 数量不可控就直接上 `poll` 或 `epoll`。
+:::
+
+### 水平触发与边缘触发
+
+这是 epoll 最容易用错的地方，两个概念只差一个词：
+
+- **水平触发（LT，默认）**：只要 fd 还"可读"（接收缓冲里有数据），每次 `epoll_wait` 都会报。你少读了一点，下次还报。
+- **边缘触发（ET，`EPOLLET`）**：只在状态**变化**的那一瞬间报一次——从"没数据"变成"有数据"。你这次没读完，剩下的数据就再也不会有新通知，直到对端再发一包。
+
+所以 ET 有一条铁律：**必须配合非阻塞 fd，把这一轮数据读到 `EAGAIN` 为止**。
+
+```c
+/* ET 的读法：处理完所有"已经到达"的字节，读到 EAGAIN 才算干净 */
+for (;;) {
+    ssize_t n = read(fd, buf, sizeof buf);
+    if (n > 0) { consume(buf, (size_t)n); continue; }
+    if (n == 0) break;                        /* 对端发 FIN：这也是一次边沿 */
+    if (errno == EINTR) continue;
+    if (errno == EAGAIN || errno == EWOULDBLOCK) break;   /* 读干净了 */
+    break;                                    /* 真错误，关掉这条连接 */
+}
+```
+
+写方向同理：`EPOLLOUT` 在 ET 下只会在"发送缓冲从满变空"时报一次，所以写不完的部分必须自己缓冲，不能指望下次再收到通知。
+
+| 对比项 | 水平触发 LT | 边缘触发 ET |
+| --- | --- | --- |
+| 通知条件 | fd 仍可读就报 | 只在状态变化时报 |
+| 是否必须读干净 | 不必，但会反复通知 | **必须**，否则数据滞留 |
+| fd 阻塞模式 | 阻塞也行 | **必须非阻塞** |
+| 写侧 | 可直接 `write` | 必须自己维护发送缓冲 |
+| 典型 bug | 忘读导致空转、CPU 100% | 少读一次导致连接假死 |
+
+### 惊群与 EPOLLEXCLUSIVE
+
+主进程 `listen` 之后 `fork` 出多个 worker，共享同一个监听 fd，所有 worker 都阻塞在 `epoll_wait` 上。新连接一到，内核默认**唤醒全部等待者**，但只有一个能 `accept` 成功，其余白跑一趟——这就是惊群（thundering herd）。连接速率高时，这些无效唤醒会实打实吃掉 CPU。
+
+Linux 4.5 起，`epoll_ctl` 的 `EPOLL_CTL_ADD` 可以带 `EPOLLEXCLUSIVE`，语义是"同一个 fd 上的多个 epoll 实例，只唤醒其中一个"。注意它的边界：
+
+- 只减少无效唤醒，**不保证负载均衡**——被唤醒的进程仍可能 `accept` 到 `EAGAIN`（连接被兄弟进程抢走），所以 accept 必须循环到 EAGAIN，这条和惊群无关，是必须的。
+- 它解决的是"多个 epoll 实例等同一个 fd"，不能拿来替代 `SO_REUSEPORT`。
+
+另一条路是 `SO_REUSEPORT`：每个 worker 自己 `socket` + `bind` + `listen` 同一端口，内核按四元组哈希把连接分给其中一个，从源头上没有共享等待。代价是各 worker 的连接数可能不均，且监听 fd 不再唯一。
+
+## 怎么做
+
+按这个顺序落地，每一步都有对应的失败模式：
+
+1. **监听 fd 设非阻塞，并循环 `accept` 到 `EAGAIN`**：否则一次只能取一条连接，LT 下高并发时队列越积越长。
+2. **建 epoll 实例**：`epoll_create1(EPOLL_CLOEXEC)`，别用老的 `epoll_create`。
+3. **注册监听 fd**：`data.ptr` 存一个能区分"监听"与"连接"的标记，示例里用 `NULL` 表示监听。
+4. **每个连接单独设非阻塞**：`accept` 出的新 fd 不继承监听 fd 的 `O_NONBLOCK`（`accept4` 的 `SOCK_NONBLOCK` 可以一步到位）。
+5. **用 `data.ptr` 挂连接上下文**：不要用 fd 当下标去查全局数组，fd 会被复用，出错时极难查。
+6. **读侧缓冲、写侧留残留**：发送缓冲满时把没写完的部分存起来，改成只关注 `EPOLLOUT`。
+7. **退出路径统一 `EPOLL_CTL_DEL` + `close` + `free`，`epoll_wait` 遇 `EINTR` 重试**：先摘事件再关 fd，避免 fd 号被复用后旧事件打到新连接上。
+
+## 代码
+
+### C：epoll echo 服务端（水平触发）
+
+```c
+/* epoll_echo.c —— 水平触发（LT）的 echo 服务端
+ * gcc -std=c11 -Wall -Wextra -O2 epoll_echo.c -o epoll_echo
+ */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <netinet/in.h>
+#include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/epoll.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
+#define PORT       9000      /* 示例端口 */
+#define BACKLOG    128       /* 示例值，实际上限受 somaxconn 约束 */
+#define MAX_EVENTS 64
+#define BUF_SIZE   4096
+
+struct conn {
+    int    fd;
+    size_t out_off;          /* 已写出的字节数 */
+    size_t out_len;          /* 待写出的字节数 */
+    char   out[BUF_SIZE];
+};
+
+/* 返回 0：写完或暂时写不动；-1：这条连接已经废了 */
+static int flush_out(struct conn *c)
+{
+    while (c->out_off < c->out_len) {
+        ssize_t n = write(c->fd, c->out + c->out_off, c->out_len - c->out_off);
+        if (n > 0) { c->out_off += (size_t)n; continue; }
+        if (n < 0 && errno == EINTR) continue;
+        if (n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) return 0;
+        return -1;
+    }
+    c->out_off = c->out_len = 0;
+    return 0;
+}
+
+static void close_conn(int epfd, struct conn *c)
+{
+    epoll_ctl(epfd, EPOLL_CTL_DEL, c->fd, NULL);   /* 先摘事件，再 close，防 fd 复用串事件 */
+    close(c->fd);
+    free(c);
+}
+
+/* 有残留数据时只关注 EPOLLOUT：LT 下 EPOLLIN 会一直报，容易变成忙等 */
+static void rearm(int epfd, struct conn *c)
+{
+    struct epoll_event ev;
+    memset(&ev, 0, sizeof ev);
+    ev.events = (c->out_off < c->out_len) ? EPOLLOUT : EPOLLIN;
+    ev.data.ptr = c;
+    if (epoll_ctl(epfd, EPOLL_CTL_MOD, c->fd, &ev) < 0) perror("epoll_ctl MOD");
+}
+
+static void handle_conn(int epfd, struct conn *c, uint32_t events)
+{
+    if (events & (EPOLLERR | EPOLLHUP)) { close_conn(epfd, c); return; }
+
+    if (events & EPOLLOUT) {
+        if (flush_out(c) < 0) { close_conn(epfd, c); return; }
+        if (c->out_off < c->out_len) return;       /* 没写完，等下一次 EPOLLOUT */
+    }
+
+    if ((events & EPOLLIN) && c->out_off == c->out_len) {
+        ssize_t n = read(c->fd, c->out, sizeof c->out);
+        if (n == 0) { close_conn(epfd, c); return; }          /* 对端 FIN */
+        if (n < 0) {
+            if (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK) return;
+            close_conn(epfd, c);
+            return;
+        }
+        c->out_len = (size_t)n;
+        c->out_off = 0;
+        if (flush_out(c) < 0) { close_conn(epfd, c); return; }
+    }
+    rearm(epfd, c);
+}
+
+int main(void)
+{
+    signal(SIGPIPE, SIG_IGN);      /* 对端断开后 write 返回 EPIPE，而不是杀掉进程 */
+
+    int lfd = socket(AF_INET, SOCK_STREAM, 0);
+    if (lfd < 0) { perror("socket"); return 1; }
+
+    int on = 1;
+    setsockopt(lfd, SOL_SOCKET, SO_REUSEADDR, &on, sizeof on);
+
+    struct sockaddr_in addr = { .sin_family = AF_INET, .sin_port = htons(PORT),
+                                .sin_addr.s_addr = htonl(INADDR_ANY) };
+    if (bind(lfd, (struct sockaddr *)&addr, sizeof addr) < 0) { perror("bind"); return 1; }
+    if (listen(lfd, BACKLOG) < 0) { perror("listen"); return 1; }
+
+    int flags = fcntl(lfd, F_GETFL, 0);        /* 监听 fd 必须非阻塞 */
+    fcntl(lfd, F_SETFL, flags | O_NONBLOCK);
+
+    int epfd = epoll_create1(EPOLL_CLOEXEC);
+    if (epfd < 0) { perror("epoll_create1"); return 1; }
+
+    struct epoll_event ev = { .events = EPOLLIN, .data.ptr = NULL };
+    if (epoll_ctl(epfd, EPOLL_CTL_ADD, lfd, &ev) < 0) { perror("epoll_ctl ADD"); return 1; }
+
+    struct epoll_event evs[MAX_EVENTS];
+    for (;;) {
+        int n = epoll_wait(epfd, evs, MAX_EVENTS, -1);
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            perror("epoll_wait");
+            break;
+        }
+        for (int i = 0; i < n; i++) {
+            if (evs[i].data.ptr == NULL) {
+                for (;;) {                    /* 一次取完，取到 EAGAIN 为止 */
+                    int cfd = accept4(lfd, NULL, NULL, SOCK_NONBLOCK | SOCK_CLOEXEC);
+                    if (cfd < 0) {
+                        if (errno == EINTR) continue;
+                        if (errno == EAGAIN || errno == EWOULDBLOCK) break;
+                        perror("accept4");
+                        break;
+                    }
+                    struct conn *c = calloc(1, sizeof *c);
+                    if (c == NULL) { close(cfd); continue; }
+                    c->fd = cfd;
+                    /* 这里没有 EPOLLET，所以是水平触发 */
+                    struct epoll_event cev = { .events = EPOLLIN, .data.ptr = c };
+                    if (epoll_ctl(epfd, EPOLL_CTL_ADD, cfd, &cev) < 0) {
+                        perror("epoll_ctl ADD"); close(cfd); free(c);
+                    }
+                }
+            } else {
+                handle_conn(epfd, evs[i].data.ptr, evs[i].events);
+            }
+        }
+    }
+    return 0;
+}
+```
+
+这份代码刻意写成 LT：逻辑短、不会因为漏读而假死。要改成 ET，只需在注册时加上 `EPOLLET`，并把读分支换成前面那段"读到 EAGAIN"的循环——但写侧必须同时补上发送缓冲，否则短写会静默丢数据。
+
+### Python：`selectors` 对照
+
+`selectors` 是标准库对这几套接口的统一封装，`DefaultSelector` 在 Linux 上就是 `EpollSelector`，在 macOS 上是 `KqueueSelector`，Windows 上退回 `SelectSelector`（于是又有 `FD_SETSIZE` 的限制）。
+
+```python
+# selector_echo.py —— 结构与上面的 C 一一对应
+import selectors
+import socket
+
+sel = selectors.DefaultSelector()          # Linux 上就是 EpollSelector
+
+def flush(sock, out):
+    try:
+        while out:
+            sent = sock.send(out)
+            del out[:sent]
+    except BlockingIOError:
+        pass                               # 发送缓冲满，等下一次 EVENT_WRITE
+
+srv = socket.socket()
+srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+srv.bind(("127.0.0.1", 9000))
+srv.listen(128)
+srv.setblocking(False)
+sel.register(srv, selectors.EVENT_READ, data=None)   # data 等于 C 里的 data.ptr
+
+while True:
+    for key, mask in sel.select(timeout=None):
+        sock, out = key.fileobj, key.data
+        if out is None:                                # 监听 socket
+            conn, _ = sock.accept()
+            conn.setblocking(False)                    # accept 不继承非阻塞
+            sel.register(conn, selectors.EVENT_READ, data=bytearray())
+            continue
+
+        if mask & selectors.EVENT_WRITE:
+            flush(sock, out)
+        if (mask & selectors.EVENT_READ) and not out:
+            try:
+                chunk = sock.recv(4096)
+            except (BlockingIOError, InterruptedError):
+                continue
+            if not chunk:
+                sel.unregister(sock)
+                sock.close()
+                continue
+            out += chunk
+            flush(sock, out)
+
+        events = selectors.EVENT_READ if not out else selectors.EVENT_WRITE
+        sel.modify(sock, events, data=out)
+```
+
+`key.data` 里放 `bytearray` 是个小技巧：Python 的 `bytes` 不可变，而 `bytearray` 可以原地 `del out[:sent]`，正好对应 C 结构体里的 `out_off`。`select()` 的 `timeout` 单位是**秒**，`None` 表示永久等；C 里是毫秒，这个单位差是移植时最常见的错。
+
+## 验证
+
+```bash
+# 1. 编译。有警告就不要往下走
+gcc -std=c11 -Wall -Wextra -O2 epoll_echo.c -o epoll_echo
+# 2. 启动，确认在监听
+./epoll_echo &
+ss -tlnp 'sport = :9000'
+# 3. 开 200 条连接，每条发一条再收回
+python3 load.py 200
+# 4. 看进程实际持有的 fd 数量和 epoll 注册上限
+ls /proc/$(pgrep -n epoll_echo)/fd | wc -l
+cat /proc/sys/fs/epoll/max_user_watches
+# 5. 有流量时看系统调用的分布（各 1 秒窗口）
+strace -c -f -p $(pgrep -n epoll_echo) -e trace=epoll_wait,epoll_ctl,accept4,read,write
+```
+`load.py` 用最朴素的方式压连接，注意 `recv` 要循环凑够字节，不能假设一次读完：
+
+```python
+# load.py —— 顺序建连接再收，避免测试脚本自己成为瓶颈
+import socket
+import sys
+
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 200
+
+
+def read_exact(s, n):
+    buf = b""
+    while len(buf) < n:
+        chunk = s.recv(n - len(buf))
+        if not chunk:
+            raise EOFError(f"只收到 {len(buf)} 字节")
+        buf += chunk
+    return buf
+
+
+conns = []
+for _ in range(N):
+    conns.append(socket.create_connection(("127.0.0.1", 9000), timeout=5))
+
+for i, s in enumerate(conns):
+    msg = f"ping-{i}\n".encode()
+    s.sendall(msg)
+    assert read_exact(s, len(msg)) == msg
+
+for s in conns:
+    s.close()
+
+print(f"{N} connections echoed ok")
+```
+
+逐项确认：
+
+1. **`200 connections echoed ok`**：说明 200 条连接都被 `accept` 并正确回显，没出现漏读或串包。
+2. **第 4 步的 fd 数**：连接都还开着时，应接近"连接数 + 监听 fd + epoll fd + 标准输入输出"。跑完 `load.py` 客户端断开后，这个数字应回落到个位数——如果不回落，就是漏了 `close_conn`。`max_user_watches` 是 epoll 能同时监视的 fd 总量上限，容器里常被调小，连接数上不去时先看它。
+3. **第 5 步的系统调用分布**：空闲时 `epoll_wait` 应该几乎不返回（`timeout` 是 -1，没事件就一直睡）；有流量时次数随消息数增长，而 `read`/`write` 成对出现。
+
+:::tip[不要用"空闲时的 CPU"比较 select 和 epoll]
+两者在没有事件时都不耗 CPU，这是接口设计的正常结果。真正要看的是**每次唤醒的固定成本**：`select` 在每次唤醒时都要把位图拷进内核并扫到最大 fd，连接数越大单次唤醒越贵；`epoll` 只处理就绪的那几条。所以对比实验必须固定"每秒消息数"和"连接数"，再看 `strace -c` 或 `perf stat` 里的 CPU 时间和系统调用次数，量级差别才有意义。
+:::
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| CPU 100%，但没流量 | LT 下 fd 一直可读却没被读走，`epoll_wait` 立刻返回 | 读到 `EAGAIN`，或读空后 `EPOLL_CTL_MOD` 去掉 `EPOLLIN` |
+| ET 模式下偶发丢数据 | 一次只 `read` 一次，没读到 `EAGAIN` | 循环读，直到 `EAGAIN` 或 `0` |
+| ET 模式下大响应被截断 | 写侧没缓冲，短写部分直接丢了 | 记 `out_off`/`out_len`，注册 `EPOLLOUT` |
+| 新连接上来后整个循环卡住 | `accept` 出的 fd 仍是阻塞的，`read` 卡死整条线程 | `accept4` 带 `SOCK_NONBLOCK`，或单独 `fcntl` |
+| `epoll_ctl` 返回 `EPERM` | 试图把普通文件加进 epoll | 普通文件永远"就绪"，用 `io_uring` 或线程池 |
+| 连接断了之后事件打到新连接上 | `close` 后 fd 号被复用，旧事件还挂在就绪链表里 | 先 `EPOLL_CTL_DEL` 再 `close`，上下文用指针不用 fd 下标 |
+| 多进程服务端 CPU 虚高 | 共享监听 fd，新连接唤醒全部 worker（惊群） | `EPOLLEXCLUSIVE`，或改用 `SO_REUSEPORT` |
+
+## 下一步
+
+- [定时器与事件循环：把'到点做事'做准](./08-timer-eventloop)：`epoll_wait` 的最后那个参数就是超时时间，事件循环的定时器精度全靠它。
+- [序列化选型：JSON、CBOR 与 Protobuf](./09-serialization)：连接建立后传什么格式，是下一个绕不开的选择。
+- [Socket 编程：从连接到关闭的完整生命周期](./04-socket-basics)：`EAGAIN`、`EINTR`、`EPIPE` 这些返回值的完整语义。
+
+## 参考资料
+
+1. `epoll(7)` 手册（三种接口的对比、LT/ET 语义、`EPOLLEXCLUSIVE` 的使用约束）：https://man7.org/linux/man-pages/man7/epoll.7.html
+2. `epoll_ctl(2)` 手册（`EPOLL_CTL_ADD/MOD/DEL`、`EPOLLONESHOT`、`EPOLLEXCLUSIVE` 的合法组合）：https://man7.org/linux/man-pages/man2/epoll_ctl.2.html
+3. Dan Kegel, "The C10K problem"（术语来源与各类模型的取舍）：http://www.kegel.com/c10k.html
+4. Python 官方文档 `selectors` 模块（`DefaultSelector` 的平台差异、`EVENT_READ`/`EVENT_WRITE`）：https://docs.python.org/3/library/selectors.html

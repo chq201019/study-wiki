@@ -8,7 +8,7 @@ description: "根文件系统 第 3 部分：只读根文件系统 + overlayfs"
 # 03 只读根文件系统 + overlayfs
 **这是产品级设备的标准做法**（路由器、IoT 设备都这么干）。
 
-### 6.1 为什么
+## 6.1 为什么
 
 | 问题 | 只读根的解法 |
 | --- | --- |
@@ -19,7 +19,7 @@ description: "根文件系统 第 3 部分：只读根文件系统 + overlayfs"
 
 **但程序需要写文件怎么办**（日志、配置、临时数据）？→ **overlayfs** 提供一个可写层。
 
-### 6.2 overlayfs 原理
+## 6.2 overlayfs 原理
 
 **overlayfs 把两个目录"叠加"成一个视图**：
 
@@ -53,7 +53,7 @@ graph TB
 **写入规则**：**永远写入 upperdir**（copy-up：如果要改 lower 的文件，先复制到 upper 再改）。
 **删除规则**：在 upperdir 创建 **whiteout** 文件（一个特殊字符设备）来"遮住" lower 的文件。
 
-### 6.3 实测：overlayfs 完整演示
+## 6.3 实测：overlayfs 完整演示
 
 ```bash
 $ mkdir -p /tmp/ovl/{lower,upper,work,merged}
@@ -114,7 +114,7 @@ c--------- 2 root root 0, 0 Oct 18 01:09 from_lower.txt      ← whiteout
 这就是为什么你的路由器"恢复出厂设置"后系统完好如初。
 :::
 
-### 6.4 内核必须支持
+## 6.4 内核必须支持
 
 ```bash
 $ grep overlay /proc/filesystems
@@ -123,7 +123,7 @@ nodev	overlay
 
 若没有输出，说明内核没编 overlayfs（`CONFIG_OVERLAY_FS`）。
 
-### 6.5 典型挂载方案
+## 6.5 典型挂载方案
 
 ```bash
 # 固件（只读）

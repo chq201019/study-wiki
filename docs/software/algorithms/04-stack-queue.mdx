@@ -1,0 +1,446 @@
+---
+id: 04-stack-queue
+title: "栈与队列：用两种受限结构解决大部分调度问题"
+sidebar_position: 4
+description: "栈和队列只差一端，却分别决定深度优先与广度优先。用 C 写出能进中断的循环队列，讲清判空判满、掩码取模与溢出策略，并用 deque 与 C 版逐条对照。"
+---
+
+# 栈与队列：用两种受限结构解决大部分调度问题
+
+串口一次来了 9 个字节、接收缓冲只有 8 格，第 9 个字节去哪了？BFS 找最短路，为什么把队列换成栈，答案就从"最短"变成"能到就行"？
+
+两个问题看着无关，其实是同一个决定：**数据从哪一端进出**。这页讲这两种受限线性表本身——判定条件、容量、溢出策略，以及它们为什么能撑起调用栈、括号匹配、表达式求值、BFS 和中断收数这些场景。
+
+分工说明：[环形缓冲](../../course/l2-programming-model/ring-buffer) 那页讲的是工程细节（内存序、双核可见性、DMA、粘包），这页讲结构本身与调度语义；Python 侧 `deque` 的完整工具箱在 [collections 容器工具箱](../python/collections)，这里只取队列相关部分做对照。
+
+## 原理
+
+### 栈：只在一端进出
+
+栈只允许在**栈顶**压入和弹出。这条限制换来一个性质：最后进来的最先出去，所以"最近发生的事"永远在栈顶，弹一次就回到上一层。
+
+| 用法 | 栈里存什么 | 什么时候弹 |
+| --- | --- | --- |
+| 函数调用 | 返回地址、参数、局部变量 | 函数返回时 |
+| 括号匹配 | 还没闭合的左括号 | 遇到对应的右括号 |
+| 表达式求值 | 操作数 / 运算符 | 由优先级决定 |
+
+**调用栈**：每次调用压一个栈帧，返回时弹掉。递归深度直接等于栈帧数量：一千层递归大约几十 KB 栈空间，PC 上无所谓，MCU 上却可能是全部栈——而 MCU 的栈大小是链接脚本里写死的，**超出不会报错，只会覆盖到堆或全局变量**。中断嵌套用的是同一个栈：主程序、中断、中断里的中断，全叠在一起。栈够不够，看 map 文件里的栈段大小加上最坏调用链，不要凭感觉。
+
+**括号匹配**：遇左括号压栈；遇右括号时，栈空或栈顶不配对就是错；扫完栈必须为空。规则三句话、实现十几行，是检验一个解析器有没有认真处理状态的最短测试。
+
+**表达式求值**：中缀表达式 `3 + 4 * 2` 不能从左往右算，因为优先级。标准解法是双栈（Dijkstra 的调度场算法）：
+
+1. 数字直接进**操作数栈**
+2. 运算符进**运算符栈**之前，先把栈顶优先级不低于它的运算符弹出并计算
+3. 遇左括号直接压栈，遇右括号一直弹到左括号为止
+4. 扫完把运算符栈弹空
+
+中缀转后缀（逆波兰）用同一套规则，只是把"计算"换成"输出"。后缀表达式求值只要一个栈：遇数字压栈，遇运算符弹两个、算完压回。
+
+### 队列：两端分工
+
+队列一端进、另一端出，先进先出。它保存的不是"最近"，而是"**还没处理、按到达顺序排好的**"。
+
+```mermaid
+flowchart TD
+    L["线性表"] --> S["只允许一端进出<br/>后进先出 LIFO"]
+    L --> Q["两端分工<br/>先进先出 FIFO"]
+    S --> S1["函数调用栈"]
+    S --> S2["括号匹配"]
+    S --> S3["表达式求值"]
+    Q --> Q1["BFS 逐层扩展"]
+    Q --> Q2["生产者消费者缓冲"]
+    Q --> Q3["中断收数、主循环处理"]
+    S1 --> R1["风险：深度不可控时爆栈"]
+    Q2 --> R2["风险：满了以后丢谁"]
+```
+
+**BFS**：起点入队，循环"出队一个、把它所有没访问过的邻居入队"。队列里始终是"距离起点 d 的全部节点"，所以第一次访问到某节点时的层数就是最短距离（无权图）。把队列换成栈，得到的是 DFS——路径不再最短，只是"能到"。这是"换个容器结果就错"的典型。
+
+**生产者消费者**：生产者只管放，消费者只管取，中间的队列吸收两者速率差。它必须回答三个问题，答不上来就会在压力下丢数据：
+
+- **满了怎么办**：丢新、丢旧、还是让生产者等
+- **空了怎么办**：忙等、睡眠、还是返回 false 让上层下一轮再来
+- **谁改哪个索引**：单生产者还是多生产者，决定要不要加锁
+
+| 维度 | 栈 | 队列 |
+| --- | --- | --- |
+| 进出端 | 同一端 | 两端 |
+| 顺序 | 后进先出 | 先进先出 |
+| 典型场景 | 调用栈、括号、表达式、DFS | BFS、缓冲、任务队列 |
+| 需要保存的量 | 一条路径 | 一整层 / 一段积压 |
+| 满的后果 | 爆栈，通常是崩溃 | 丢数据，通常很安静 |
+
+## 怎么做
+
+### 先定容量，再写代码
+
+容量不是拍脑袋定的，按最坏情况算：
+
+```text
+容量 ≥ 峰值到达速率 × 消费者最长被阻塞时间
+```
+
+串口 115200 bps（约 11.5 KB/s）、消费者最坏 50 ms 拿不到 CPU，就需要约 576 B，取 1024 B。**如果算出来要几十 KB，问题不在队列，在消费者被阻塞太久**——先改架构。推导过程见[环形缓冲](../../course/l2-programming-model/ring-buffer)的容量一节。
+
+### 判空判满：三种方案
+
+`head == tail` 既可能是空也可能是满，必须选一种方式区分：
+
+| 方案 | 空 | 满 | 可用容量 | 代价 |
+| --- | --- | --- | --- | --- |
+| 留一格 | `head == tail` | `(head + 1) % N == tail` | `N - 1` | 浪费一格，逻辑最简单 |
+| 单独计数 | `count == 0` | `count == N` | `N` | 多一个变量，读写它要跟索引一起保护 |
+| 单调计数器 | `head == tail` | `head - tail == N` | `N` | 索引一直递增不回绕，取址时才掩码 |
+
+第三种值得多说一句：`head`、`tail` 用 `uint32_t` 一直加，永远不取模，只在访问数组时 `& (N - 1)`。好处是 `count = head - tail` 直接相减、无符号回绕天然正确，也不会出现"回绕瞬间判断错"的 bug。代价是计数器大约 40 亿次操作后才会回绕，对 8 位、32 位计数器要按最坏速率估算回绕周期。
+
+### 用掩码代替取模
+
+`% N` 在 Cortex-M3/M4/M7 上有硬件除法指令，代价尚可；在 **Cortex-M0/M0+ 上没有除法指令**，编译器会插入一段除法子程序，几十条指令。若 `N` 是 2 的幂：
+
+```c
+i = (i + 1) & (N - 1);   /* 一条 AND，不用除法子程序 */
+```
+
+`N` 不是 2 的幂时这个式子会算错（比如 `N = 10` 时 `& 9` 只会在 0 和 8 之间跳）。要么把容量取成 2 的幂，要么老老实实写 `%`。位运算的其它用法见[位操作实战](../c/bit-manipulation)。
+
+### 溢出时丢谁
+
+| 策略 | 行为 | 适合 |
+| --- | --- | --- |
+| 丢新 | 满了拒绝写入并计数 | 命令流、必须保序的协议帧 |
+| 丢旧 | 覆盖最老的一条 | 日志、最新采样值、状态快照 |
+| 反压 | 生产者阻塞等待 | 有调度器、能安全阻塞的任务上下文 |
+| 扩容 | 换更大缓冲 | 有堆、且能接受搬移成本 |
+
+**中断里只能用"丢新"或"丢旧"**：不能阻塞，不能分配。丢的时候一定要计数——静默丢弃是嵌入式最难查的一类 bug。
+
+## 代码
+
+### C：定长循环队列（留一格判满）
+
+```c
+/* cqueue.c —— 定长循环队列：留一格判满 + 掩码取模 + 溢出计数 */
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+
+#define CQ_CAP 8u /* 必须是 2 的幂，才能用 & 代替 % */
+
+typedef struct {
+    uint8_t  buf[CQ_CAP];
+    uint32_t head;     /* 下一个写入槽 */
+    uint32_t tail;     /* 最老的元素 */
+    uint32_t dropped;  /* 因满丢弃的条数 */
+    uint32_t max_used; /* 历史最高水位，用来反推容量 */
+} cqueue_t;
+
+static inline uint32_t cq_mask(uint32_t i) { return i & (CQ_CAP - 1u); }
+
+void cq_init(cqueue_t *q)
+{
+    q->head = q->tail = 0;
+    q->dropped = q->max_used = 0;
+}
+
+static inline uint32_t cq_count(const cqueue_t *q)
+{
+    return cq_mask(q->head - q->tail); /* 无符号减法天然回绕 */
+}
+
+static inline bool cq_is_empty(const cqueue_t *q) { return q->head == q->tail; }
+
+static inline bool cq_is_full(const cqueue_t *q)
+{
+    return cq_mask(q->head + 1u) == q->tail;
+}
+
+bool cq_push(cqueue_t *q, uint8_t v)
+{
+    if (cq_is_full(q)) {
+        q->dropped++; /* 溢出策略：丢弃新数据并计数，绝不阻塞 */
+        return false;
+    }
+    q->buf[q->head] = v;
+    q->head = cq_mask(q->head + 1u);
+    uint32_t n = cq_count(q);
+    if (n > q->max_used) q->max_used = n;
+    return true;
+}
+
+bool cq_pop(cqueue_t *q, uint8_t *out)
+{
+    if (cq_is_empty(q)) return false;
+    *out = q->buf[q->tail];
+    q->tail = cq_mask(q->tail + 1u);
+    return true;
+}
+
+bool cq_peek(const cqueue_t *q, uint8_t *out)
+{
+    if (cq_is_empty(q)) return false;
+    *out = q->buf[q->tail];
+    return true;
+}
+```
+
+`main` 只做两件事：灌到溢出，看计数对不对；跨过数组末尾，看回绕后索引对不对。
+
+```c
+int main(void)
+{
+    cqueue_t q;
+    cq_init(&q);
+    printf("容量=%u 可存=%u\n", CQ_CAP, CQ_CAP - 1);
+
+    for (int i = 0; i < 10; i++) {
+        bool ok = cq_push(&q, (uint8_t)i);
+        printf("push %2d -> %s  count=%u\n", i, ok ? "ok" : "FULL", cq_count(&q));
+    }
+    printf("dropped=%u max_used=%u full=%d\n", q.dropped, q.max_used, cq_is_full(&q));
+
+    uint8_t v;
+    printf("pop: ");
+    while (cq_pop(&q, &v)) printf("%u ", v);
+    printf("\n空? %d  count=%u\n", cq_is_empty(&q), cq_count(&q));
+
+    /* 回绕：head/tail 越过数组末尾后仍然正确 */
+    for (int i = 100; i < 105; i++) cq_push(&q, (uint8_t)i);
+    for (int i = 0; i < 3; i++) cq_pop(&q, &v);
+    for (int i = 200; i < 204; i++) cq_push(&q, (uint8_t)i);
+    printf("回绕后 count=%u  head=%u tail=%u\n", cq_count(&q), q.head, q.tail);
+    printf("pop: ");
+    while (cq_pop(&q, &v)) printf("%u ", v);
+    printf("\n");
+
+    cq_push(&q, 42);
+    cq_peek(&q, &v);
+    printf("peek=%u count=%u\n", v, cq_count(&q));
+    return 0;
+}
+```
+
+**输出**（clang 23.1.1，Windows，`-std=c11 -Wall -Wextra -Wpedantic`）：
+
+```text
+容量=8 可存=7
+push  0 -> ok  count=1
+push  1 -> ok  count=2
+push  2 -> ok  count=3
+push  3 -> ok  count=4
+push  4 -> ok  count=5
+push  5 -> ok  count=6
+push  6 -> ok  count=7
+push  7 -> FULL  count=7
+push  8 -> FULL  count=7
+push  9 -> FULL  count=7
+dropped=3 max_used=7 full=1
+pop: 0 1 2 3 4 5 6
+空? 1  count=0
+回绕后 count=6  head=0 tail=2
+pop: 103 104 200 201 202 203
+peek=42 count=1
+```
+
+注意 `head=0 tail=2`：真实计数是 `head=16`、`tail=10`，打印的是掩码后的数组下标。这正是"逻辑位置"和"物理下标"要分开想的地方。
+
+### Python：`deque` 逐条对照
+
+`collections.deque` 就是双端队列，`append` / `popleft` 都是 O(1)；`list.pop(0)` 要把后面所有元素前移，是 O(n)，放在循环里就是 O(n²)。用它写同样的队列语义：
+
+```python
+"""deque_compare.py —— deque 与 C 循环队列的语义对照"""
+from collections import deque
+
+GRID = [
+    [0, 0, 0, 0],
+    [1, 1, 0, 1],
+    [0, 0, 0, 0],
+    [0, 1, 1, 0],
+]
+STEPS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+def bfs(grid, start, goal):
+    """BFS 的队列必须两端 O(1)：list.pop(0) 会把整条队列搬一遍"""
+    h, w = len(grid), len(grid[0])
+    q = deque([(start, 0)])
+    seen = {start}
+    while q:
+        (r, c), d = q.popleft()
+        if (r, c) == goal:
+            return d
+        for dr, dc in STEPS:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < h and 0 <= nc < w and grid[nr][nc] == 0 and (nr, nc) not in seen:
+                seen.add((nr, nc))
+                q.append(((nr, nc), d + 1))
+    return -1
+
+
+print("BFS 最短步数 (0,0)->(3,3):", bfs(GRID, (0, 0), (3, 3)))
+
+CAP = 4
+# 策略一：deque(maxlen) 满了自动丢最旧，等价于"环形覆盖写"
+recent = deque(maxlen=CAP)
+for i in range(6):
+    recent.append(i)
+print("maxlen 丢最旧:", list(recent))
+
+# 策略二：与 C 版一致，满了丢弃新数据并计数
+q = deque()
+dropped = 0
+for i in range(6):
+    if len(q) == CAP:
+        dropped += 1
+        continue
+    q.append(i)
+print("手工丢最新:", list(q), "dropped =", dropped)
+```
+
+**输出**（CPython 3.11.9）：
+
+```text
+BFS 最短步数 (0,0)->(3,3): 6
+maxlen 丢最旧: [2, 3, 4, 5]
+手工丢最新: [0, 1, 2, 3] dropped = 2
+```
+
+`deque(maxlen=N)` 的覆盖写和 C 版的"丢旧"是同一件事，只是它不给你计数；`popleft` 空队列抛 `IndexError`，而 C 版返回 `false`——**接口契约不同，移植时最容易漏的就是这个**。
+
+### 中断 push、主循环 pop
+
+单生产者单消费者（SPSC）是最常见的形态：一个 UART 中断只写 `head`，主循环只写 `tail`。因为两个索引各只有一个写者，所以不需要关中断、不需要锁。
+
+```c
+/* spsc_queue.c —— ISR 只 push、主循环只 pop；单调计数器判满 */
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+
+#define RX_CAP 8u
+#define RX_MASK(i) ((i) & (RX_CAP - 1u))
+
+typedef struct {
+    uint8_t           buf[RX_CAP];
+    volatile uint32_t head;    /* 只由生产者写 */
+    volatile uint32_t tail;    /* 只由消费者写 */
+    volatile uint32_t dropped; /* 只在生产者侧自增 */
+} spsc_t;
+
+static spsc_t g_rx;
+
+static inline uint32_t spsc_count(const spsc_t *q) { return q->head - q->tail; }
+
+/* 生产者：中断上下文。不阻塞、不分配、不打印。 */
+static inline bool spsc_push(spsc_t *q, uint8_t v)
+{
+    uint32_t h = q->head, t = q->tail;
+    if (h - t >= RX_CAP) {  /* 满：8 个槽全可用，不必留一格 */
+        q->dropped++;
+        return false;
+    }
+    q->buf[RX_MASK(h)] = v; /* 先写数据 */
+    q->head = h + 1u;       /* 再发布索引 */
+    return true;
+}
+
+/* 消费者：主循环上下文 */
+static inline bool spsc_pop(spsc_t *q, uint8_t *out)
+{
+    uint32_t t = q->tail, h = q->head;
+    if (t == h) return false;
+    *out = q->buf[RX_MASK(t)];
+    q->tail = t + 1u;
+    return true;
+}
+
+/* PC 上模拟"中断喂字节"；真实固件里换成 UART ISR 里读 DR 再 push */
+void uart_rx_isr(uint8_t b) { (void)spsc_push(&g_rx, b); }
+
+static const char DEMO[] = "hello-mcu"; /* 9 字节，故意比 8 个槽多 1 */
+
+int main(void)
+{
+    for (size_t i = 0; i < sizeof DEMO - 1; i++) uart_rx_isr((uint8_t)DEMO[i]);
+    printf("produced=%u dropped=%u count=%u\n",
+           (unsigned)(sizeof DEMO - 1), g_rx.dropped, spsc_count(&g_rx));
+
+    uint8_t b;
+    while (spsc_pop(&g_rx, &b)) putchar(b); /* 一次抽干，批量处理 */
+    printf("\nconsumed: count=%u head=%u tail=%u\n", spsc_count(&g_rx), g_rx.head, g_rx.tail);
+    return 0;
+}
+```
+
+**输出**：
+
+```text
+produced=9 dropped=1 count=8
+hello-mc
+consumed: count=0 head=8 tail=8
+```
+
+9 个字节进来、8 格缓冲，"hello-mcu" 的最后一个 `u` 掉了。真实协议里掉的可能正好是帧尾 `\n`，上层就会一直等一个不会到来的定界符——**所以 `dropped` 必须上报，不能只自增**。
+
+:::warning[这段能无锁，靠的是三条约定]
+① 只有一个写者改 `head`，只有一个写者改 `tail`；② `head` 只在数据写完之后才更新；③ 读写的是同一个核。
+
+三条里破一条就不成立：多个中断源都 push，必须加临界区；双核（ESP32）共享队列，光靠 `volatile` 不够，需要 acquire/release 语义；在 8 位 MCU 上 `uint32_t` 的读写在汇编层面不是原子的，会被中断撕成两半。完整讨论与 C11 原子版本见[环形缓冲](../../course/l2-programming-model/ring-buffer)。
+:::
+
+## 验证
+
+**先证明没写崩**，再谈性能。循环队列有四条不变式，写成断言能在几秒内抓到大半错误：
+
+```c
+/* 不变式：任何时刻都该成立 */
+assert(cq_count(&q) <= CQ_CAP - 1);
+assert(cq_is_full(&q) == (cq_count(&q) == CQ_CAP - 1));
+assert(cq_is_empty(&q) == (cq_count(&q) == 0));
+/* push 成功后 count 加一；pop 成功后 count 减一；pop 出来的值等于 queue[tail] */
+```
+
+再跑一轮随机压测：随机 `push` / `pop` 各一万次，拿一个"影子数组"同步记录内容，每次 `pop` 都和影子数组的头部比对。这类测试不需要硬件，在 PC 上就能跑，能覆盖回绕、空、满三种边界。
+
+编译与静态检查（把上面两段存成同一个 `cqueue.c`）：
+
+```bash
+cc -std=c11 -Wall -Wextra -Wpedantic cqueue.c -o cqueue && ./cqueue
+cc -std=c11 -g -fsanitize=address,undefined cqueue.c -o cqueue_asan && ./cqueue_asan
+```
+
+预期：`-Wall -Wextra -Wpedantic` 零警告；sanitizer 版没有任何输出（有越界或未定义行为会直接报错并打印调用栈）。
+
+**要量性能，给方法而不是数字**：
+
+- **C**：在带 DWT 周期计数器的内核（Cortex-M3/M4/M7）上，读 `DWT->CYCCNT` 前后做差；没有 DWT 就在 `push` 前后翻转一个 GPIO，用示波器看脉宽。两者都要在 `-O2` 下测，并且把中断关掉，否则测到的是中断抖动。
+- **Python**：`python -m timeit -s "from collections import deque; q = deque(range(1000))" "q.popleft()"`，再换成 `list.pop(0)` 对比，量级差异会非常明显。绝对值取决于机器，只比较同一台机器上的两个实现。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 队列永远只能存 N-1 个 | 用了留一格方案却按 N 算容量 | 容量按 `N-1` 算，或改成计数器方案 |
+| 索引乱跳、读到旧数据 | 容量不是 2 的幂却用了 `& (N-1)` | 容量取 2 的幂，或改回 `%` |
+| 偶发丢最后一个字节 | 满时静默丢弃，没人看 `dropped` | 计数上报，或改成丢旧策略 |
+| 多路中断同时收数时数据错位 | 多生产者共用一个 `head` | 加临界区，或每路一个队列再合并 |
+| 双核上偶发读到半条数据 | 只有 `volatile`，没有 acquire/release | 用 C11 原子或 RTOS 队列 |
+| Python 里队列越跑越慢 | 用 `list.pop(0)` 当出队 | 换 `deque.popleft()` |
+| 多线程用 `deque` 丢元素 | `deque` 不是线程安全的 | 用 `queue.Queue` |
+| 中断里 push 之后系统卡死 | push 路径里有锁、`printf` 或 `malloc` | 中断路径只做拷贝和索引更新 |
+
+## 下一步
+
+- 用哈希表把"按 key 找"从 O(n) 降到平均 O(1)：[哈希表：冲突处理决定一切](./05-hash-table)
+- 队列撑起层序遍历，栈撑起深度遍历：[二叉树：遍历、平衡与嵌入式里的替代方案](./06-tree)
+- 队列的内存序与 DMA 细节：[环形缓冲](../../course/l2-programming-model/ring-buffer)
+- Python 侧的容器全景：[collections 容器工具箱](../python/collections)
+
+## 参考资料
+
+1. Robert Sedgewick, Kevin Wayne，《Algorithms》第 4 版，1.3 节 "Stacks and Queues"（定长数组实现、链表实现，以及 `Queue` 的可变长数组实现与扩容策略）：[algs4 1.3 Stacks and Queues](https://algs4.cs.princeton.edu/13stacks/)
+2. Python 官方文档，`collections.deque`（`maxlen`、`append`、`popleft` 的确切语义，以及线程安全说明）：[docs.python.org collections.deque](https://docs.python.org/3/library/collections.html#collections.deque)
+3. cppreference，`std::deque`（C++ 侧分段连续实现的对照，含迭代器失效规则）：[cppreference std::deque](https://en.cppreference.com/w/cpp/container/deque)

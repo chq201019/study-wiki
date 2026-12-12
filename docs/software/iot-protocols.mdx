@@ -14,7 +14,7 @@ sidebar_position: 99
 | --- | --- | --- | --- |
 | 模型 | 请求-响应 | 发布-订阅（经 Broker） | 全双工长连接 |
 | 传输层 | TCP（或 TLS） | TCP（或 TLS） | TCP（或 TLS） |
-| 最小报文 | 约 200 字节（含头部） | **2 字节** | 2~14 字节（帧头） |
+| 最小报文 | 约 200 字节（含头部） | **2 字节** | 2～14 字节（帧头） |
 | 服务端主动推送 | 不能（要轮询） | 能 | 能 |
 | 连接开销 | 每次都要握手 | 一次连接长期复用 | 一次连接长期复用 |
 | 需要 Broker | 不需要 | **需要** | 不需要（但要自己管连接） |
@@ -63,7 +63,7 @@ MQTT 的优势是**长连接 + 发布订阅**，不是速度快。
 
 ### QoS 1 的实际含义：会重复
 
-发送方等 PUBACK，超时（通常 5~20 秒）就重发。如果 PUBACK 在网络里丢了，接收方会收到**两条一样的消息**。
+发送方等 PUBACK，超时（通常 5～20 秒）就重发。如果 PUBACK 在网络里丢了，接收方会收到**两条一样的消息**。
 
 **这就是为什么设备端必须在 payload 里带消息 ID 或时间戳做幂等**：
 
@@ -175,7 +175,7 @@ char *build_payload(float t, float h, int batt, uint32_t ts) {
 ```
 
 :::danger[cJSON_Print 会带换行和缩进]
-cJSON_Print() 输出带缩进的多行 JSON，比 Unformatted 版本大 30~50%。
+cJSON_Print() 输出带缩进的多行 JSON，比 Unformatted 版本大 30～50%。
 
 一定要用 cJSON_PrintUnformatted()。这一步在 ESP32 上能省下几百字节的堆内存峰值。
 :::
@@ -238,14 +238,14 @@ void mqtt_start(void) {
 
 | 参数 | 含义 | 典型值 | 设错的表现 |
 | --- | --- | --- | --- |
-| keepalive | 客户端多久发一次 PINGREQ | 30~60 s | 太小费电，太大被 Broker 判定掉线 |
-| Broker 的 keepalive 超时 | 通常 1.5 × keepalive | 45~90 s | — |
+| keepalive | 客户端多久发一次 PINGREQ | 30～60 s | 太小费电，太大被 Broker 判定掉线 |
+| Broker 的 keepalive 超时 | 通常 1.5 × keepalive | 45～90 s | — |
 | reconnect_timeout_ms | 断线后多久重连一次 | 5 s | 太短会疯狂重连打爆 Broker |
 
 :::warning[keepalive 不能大于 NAT 超时]
 家用路由器的 NAT 表项通常 120 秒超时。keepalive 设成 300 秒的话，连接会被路由器悄悄回收，而双方都以为还连着——表现是「发出去的消息没反应，30 秒后才报错」。
 
-keepalive 设 30~60 秒，比 NAT 超时短得多才安全。
+keepalive 设 30～60 秒，比 NAT 超时短得多才安全。
 :::
 
 ### WiFi 连接失败要重试，不能死等

@@ -6,7 +6,7 @@ description: "并发 第 3 部分：asyncio：单线程并发"
 ---
 
 # 03 asyncio：单线程并发
-### 原理
+## 原理
 
 asyncio 用**一个线程 + 一个事件循环**实现并发。它不做并行，做的是「**在等待的时候去干别的**」。
 
@@ -25,7 +25,7 @@ flowchart TD
 
 **核心**：`await` 是**主动让出控制权**的点。只有遇到 `await`（且是真的在等 IO），别的协程才有机会运行。
 
-### 协程不是线程
+## 协程不是线程
 
 ```python
 import asyncio, time
@@ -57,7 +57,7 @@ asyncio.run(main())
 
 **关键区别**：`await` 一个协程是「等它做完」；`gather` / `create_task` 才是「并发跑」。
 
-### asyncio 不能加速 CPU 密集任务
+## asyncio 不能加速 CPU 密集任务
 
 ```python
 import asyncio, time
@@ -132,7 +132,7 @@ victim 醒了
 **规则**：asyncio 代码里**绝对不能**出现同步 IO 和 `time.sleep`。要慢就用 `await asyncio.sleep()`，要发 HTTP 就用 `aiohttp` 而不是 `requests`。
 :::
 
-### `TaskGroup`（3.11+）
+## `TaskGroup`（3.11+）
 
 比 `gather` 更安全的写法——**任一任务失败会自动取消其他任务**：
 

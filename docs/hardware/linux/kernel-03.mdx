@@ -135,7 +135,7 @@ MODULE_AUTHOR("your name");
 MODULE_DESCRIPTION("A minimal echo character device");
 ```
 
-### 5.1 关键 API 说明
+## 5.1 关键 API 说明
 
 | API | 作用 |
 | --- | --- |
@@ -165,7 +165,7 @@ copy_from_user(kernel_buf, user_ptr, count);
 `copy_*_user` 会做地址合法性检查，失败返回**未拷贝的字节数**（非 0 就返回 `-EFAULT`）。
 :::
 
-### 5.2 模块的 Makefile
+## 5.2 模块的 Makefile
 
 ```makefile
 # 在内核源码树外编译模块的标准写法
@@ -191,7 +191,7 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- \
 
 **关键**：`KDIR` 必须使用**与目标板运行的内核完全相同的、已编译过的内核源码树**。版本不匹配会报 `Invalid module format`。
 
-### 5.3 加载与卸载
+## 5.3 加载与卸载
 
 ```bash
 insmod mydev.ko              # 加载（不处理依赖）
@@ -205,7 +205,7 @@ dmesg | tail                 # 看 printk 输出
 mknod /dev/mydev c <major> 0
 ```
 
-### 5.4 实测：系统里的模块与依赖关系
+## 5.4 实测：系统里的模块与依赖关系
 
 ```bash
 $ lsmod | head -6

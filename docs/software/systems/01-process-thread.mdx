@@ -1,0 +1,314 @@
+---
+id: 01-process-thread
+title: "进程与线程：隔离与共享的代价"
+sidebar_position: 1
+description: "从地址空间隔离、fork 的写时复制、线程栈和上下文切换讲清进程与线程各自的开销，给出进程、线程、协程的选型判据和可运行的 C、Python 示例。"
+---
+
+# 进程与线程：隔离与共享的代价
+
+## 这页解决什么问题
+
+一块 Linux 采集板要同时做三件事：从串口读传感器、每 100 ms 把数据落盘、响应 HTTP 查询。写成单线程轮询后，只要 SD 卡写入卡住，HTTP 就跟着超时。
+
+直觉是"多开几个线程"，但线程共享地址空间，一个野指针就能让整个采集进程消失；换成多进程，又要在进程之间搬数据。**这页算的就是这笔账**：隔离买到什么、共享省下什么、fork 和线程创建到底贵在哪。
+
+和站内其他页的分工：[Linux 进程与信号](../../hardware/linux/process-01) 讲内核如何描述进程、fork/exec/信号的表层行为；[并发 01](../python/concurrency-01) 用实测数据讲 GIL 对 IO 和 CPU 两类负载的影响。这页讲**机制背后的成本**，以及怎么按判据选型。
+
+## 原理
+
+### 隔离：每个进程一套虚拟地址
+
+内核为每个进程维护一个 `mm_struct`，里面挂着页表。同一个虚拟地址 `0x7f0000000000` 在进程 A 和 B 里对应不同的物理页——这是 MMU 加页表实现的，不是软件约定。
+
+```mermaid
+flowchart TD
+    A["进程 A 的虚拟地址 0x7f00"] --> B["进程 A 页表"]
+    B --> C["物理页 0x1a000"]
+    D["进程 B 的虚拟地址 0x7f00"] --> E["进程 B 页表"]
+    E --> F["物理页 0x2b000"]
+    G["线程 A2 的虚拟地址 0x7f00"] --> B
+```
+
+收益和代价都很直接：
+
+- 收益：A 段错误不会写坏 B；权限按页设置；换出、共享、按需分配都靠这层间接。
+- 代价：跨进程传数据要经过内核（pipe、socket、共享内存映射），指针不能直接传；切换进程要换页表，TLB 受影响。
+- 线程是"共享同一套页表"的 task。共享让传指针成为可能，也让数据竞争成为默认状态。
+
+### fork/exec：写时复制省掉了什么
+
+`fork()` 的朴素实现要复制整个地址空间，在几十 MB 的程序上不可接受。Linux 的做法：
+
+1. 复制**页表**（不是物理页），父子进程的私有可写映射先标成只读。
+2. 任一方写某页时触发保护性缺页，内核复制这一页，恢复可写。
+3. 只读页（代码段、只读数据、文件映射）始终共享，永远不复制。
+
+所以 `fork()` 的成本近似于"页表项数量 + 后续实际写入的页数"，而不是"进程内存大小"。真正的复制发生在写的时候，这就是 **COW（Copy-On-Write，写时复制）**。
+
+`execve()` 则直接丢弃旧地址空间，重新加载 ELF。**fork 之后马上 exec 的程序，COW 几乎没有意义**——所以有 `posix_spawn()`、`vfork()` 这类优化路径。能用 `posix_spawn()` 就别手写 fork+exec。
+
+:::warning[多线程进程里 fork 是陷阱]
+`fork()` 只复制调用它的那个线程，其他线程在子进程里**不存在**。如果它们被复制时正持有 `malloc` 的锁或你自己的互斥锁，子进程里这把锁永远解不开。
+
+POSIX 的规定是：fork 之后、exec 之前，子进程只能调用 async-signal-safe 函数（`write`、`_exit`、`execve` 等）。要在子进程里做别的事，就先 exec。
+:::
+
+### 线程栈：不是"共享内存"的全部
+
+线程共享堆、全局变量、文件描述符表、当前目录、信号处理函数；不共享的有：
+
+| 资源 | 进程内线程 | 说明 |
+| --- | --- | --- |
+| 用户栈 | 每个线程独立 | 默认取 `RLIMIT_STACK`，常见 8 MiB |
+| 内核栈 | 每个线程独立 | x86_64 上通常 16 KiB，不能随意调大 |
+| 寄存器上下文 | 每个线程独立 | 切换时保存与恢复 |
+| TLS | 每个线程独立 | `__thread`、`threading.local` 的底层 |
+| 堆 | 共享 | 所以 `malloc` 本身要加锁 |
+| 文件描述符 | 共享 | 一个线程 `close`，其他线程全受影响 |
+
+"8 MiB 栈"是**虚拟地址预留**，不是一创建线程就占 8 MiB 物理内存；只有踩到的页才分配。但线程多了，虚拟地址空间和内核 task 结构仍然要占资源，别指望开几万个。
+
+栈溢出会踩到相邻映射（通常是 guard page），表现为 SIGSEGV，而不是"栈不够用"的友好错误。递归深、`alloca` 大、栈上放大数组，都是常见触发方式。用 `pthread_attr_setstacksize()` 把栈调小之前，先确认递归深度和最大的栈上对象。
+
+### 上下文切换：贵，但没有统一数字
+
+一次切换至少包括：陷入内核、保存当前 task 的寄存器与栈指针、调度器选下一个 task、恢复寄存器、返回用户态。同进程线程切换不换页表；跨进程切换还要换页表根，TLB 里旧进程的条目失效（PCID 能缓解，但不能全免）。
+
+**具体多少纳秒或微秒，取决于 CPU、内核版本、是否跨核、缓存是否被污染，不能背数字。** 该测的时候测：
+
+```bash
+# 5 秒内该进程的上下文切换、CPU 迁移与缺页次数
+perf stat -e context-switches,cpu-migrations,page-faults -p <pid> -- sleep 5
+
+# 系统级每秒切换次数
+vmstat 1 5
+
+# 单次切换延迟（lmbench 的 lat_ctx，需要单独安装）
+lat_ctx -s 0 2 4 8 16
+```
+
+判断"切换是不是瓶颈"的方法：`pidstat -w 1` 看 `cswch/s` 与 `nvcswch/s`。如果 CPU 利用率不高但吞吐上不去，且自愿切换（等 IO）占绝大多数，瓶颈是 IO 而不是切换；非自愿切换高，才说明 CPU 抢不过来。
+
+### Python：GIL 把"线程"变成"并发但不并行"
+
+CPython 的 GIL 保证同一时刻只有一个线程执行字节码。IO、`time.sleep()`、部分 C 扩展（numpy、hashlib、zlib）会主动释放 GIL；纯 Python 计算不会。于是：
+
+- IO 密集：线程有效，等待期间 GIL 是空闲的。
+- 纯 Python CPU 密集：线程只增加切换开销，要用 `multiprocessing` 或 `ProcessPoolExecutor` 绕过 GIL。
+- 想真正多线程并行：等 free-threaded 构建（PEP 703，3.13 起实验性），或把热点下沉到会释放 GIL 的 C 扩展。
+
+多进程不是免费的：每个进程有自己的解释器和堆，启动要重新 import，参数和返回值要 pickle。**任务粒度太小，进程池会比串行还慢**——这一点必须用测量确认，不能凭感觉。
+
+## 怎么做
+
+选型不要从"我喜欢线程"出发，从三个问题出发：
+
+1. **瓶颈是 CPU 还是等待？** `pidstat`、`perf top`、`/proc/<pid>/status` 里的 `voluntary_ctxt_switches` 能回答。
+2. **需要共享多少可变状态？** 共享一个 100 MB 的只读索引，线程和协程都行；每个任务都要写同一份哈希表，就要锁，或者改成消息传递。
+3. **一个任务崩了能不能拖垮全局？** 不能，就放进独立进程。
+
+判据表：
+
+| 场景 | 首选 | 理由 | 不要做 |
+| --- | --- | --- | --- |
+| 串口、传感器采集加定期落盘 | 线程加队列 | 大量阻塞 IO，状态要共享 | 每个传感器一个进程，IPC 比采集还贵 |
+| 图像、信号处理吃满多核 | 进程池 | 纯计算，绕开 GIL，崩溃隔离 | 用 Python 线程做纯计算 |
+| 上千路 socket 长连接 | 协程（asyncio） | 每连接内存小，切换在用户态 | 一连接一线程 |
+| 加载第三方不可信插件 | 独立进程 | 地址空间隔离，可限权 | 同进程 `dlopen` |
+| 多个 worker 共享只读大表 | 线程或多进程加共享映射 | 只读映射零拷贝 | 每个进程复制一份 |
+| 毫秒级短任务 | 线程池或协程 | 创建进程的成本远大于任务本身 | 每任务 fork |
+
+落地顺序：
+
+1. 先写单线程版本并测出基线（吞吐、P99 延迟、CPU 占用）。
+2. 只在**已证实**的瓶颈处加并发，不要全局铺开。
+3. 共享状态用 `queue.Queue`（Python）或"每线程独立缓冲、最后合并"（C），锁的范围尽量小。
+4. 进程间传大数据用共享内存或 `mmap`，不要反复 pickle。
+5. 给线程和进程起名字，`ps -L`、`top -H` 里能认出来。
+
+## 代码
+
+### C：fork 之后变量为什么"分家"
+
+```c
+#define _GNU_SOURCE
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+int main(void) {
+    int value = 100;
+    pid_t pid = fork();
+    if (pid < 0) {
+        perror("fork");
+        return 1;
+    }
+
+    if (pid == 0) {                 /* 子进程 */
+        value = 200;
+        printf("child : pid=%ld value=%d addr=%p\n",
+               (long)getpid(), value, (void *)&value);
+        fflush(stdout);             /* _exit 不刷新 stdio 缓冲，先自己刷 */
+        _exit(0);                   /* 避免 exit() 重复刷新继承来的缓冲 */
+    }
+
+    int status = 0;
+    if (waitpid(pid, &status, 0) < 0) {
+        perror("waitpid");
+        return 1;
+    }
+    printf("parent: pid=%ld value=%d addr=%p child=%ld\n",
+           (long)getpid(), value, (void *)&value, (long)pid);
+    return 0;
+}
+```
+
+```bash
+gcc -O2 -Wall -Wextra -o cow cow.c
+./cow
+```
+
+预期现象：两行输出的 `addr` 相同（同一个虚拟地址），`value` 一个是 100、一个是 200（COW 让它们落在不同物理页）。两行先后顺序不保证。
+
+### C：pthread 的创建、join 与 detach
+
+```c
+#define _GNU_SOURCE
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+
+static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t done = PTHREAD_COND_INITIALIZER;
+static int detached_done = 0;
+
+static void *joined_worker(void *arg) {
+    intptr_t n = (intptr_t)arg;
+    printf("joined_worker: n=%ld\n", (long)n);
+    return (void *)(n * 2);
+}
+
+static void *detached_worker(void *arg) {
+    (void)arg;
+    printf("detached_worker: 运行中\n");
+    pthread_mutex_lock(&lock);
+    detached_done = 1;
+    pthread_cond_signal(&done);
+    pthread_mutex_unlock(&lock);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t t1, t2;
+    void *ret = NULL;
+
+    if (pthread_create(&t1, NULL, joined_worker, (void *)(intptr_t)21) != 0) {
+        perror("pthread_create");
+        return 1;
+    }
+    if (pthread_join(t1, &ret) != 0) {
+        perror("pthread_join");
+        return 1;
+    }
+    printf("join 返回: %ld\n", (long)(intptr_t)ret);
+
+    if (pthread_create(&t2, NULL, detached_worker, NULL) != 0) {
+        perror("pthread_create");
+        return 1;
+    }
+    if (pthread_detach(t2) != 0) {
+        perror("pthread_detach");
+        return 1;
+    }
+
+    pthread_mutex_lock(&lock);
+    while (!detached_done) {
+        pthread_cond_wait(&done, &lock);
+    }
+    pthread_mutex_unlock(&lock);
+    puts("detach 线程结束，资源由线程库回收");
+    return 0;
+}
+```
+
+```bash
+gcc -O2 -Wall -Wextra -pthread -o pt pt.c
+./pt
+```
+
+预期现象：四行，顺序是 `joined_worker`、`join 返回: 42`、`detached_worker`、`detach 线程结束`。最后一行必须等 detach 线程真的结束再打印——detach 只是"退出后自动回收"，不代表主线程可以不打招呼就 `return`。
+
+### Python：同一份负载，线程池与进程池
+
+```python
+import multiprocessing as mp
+import time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+
+N = 3_000_000
+TASKS = 4
+
+def burn(n: int) -> int:
+    total = 0
+    for i in range(n):
+        total += i * i
+    return total
+
+def timed(label: str, fn) -> None:
+    start = time.perf_counter()
+    fn()
+    print(f"{label:8s} {time.perf_counter() - start:.3f}s")
+
+if __name__ == "__main__":
+    print("start method:", mp.get_start_method())
+    timed("串行", lambda: [burn(N) for _ in range(TASKS)])
+    with ThreadPoolExecutor(max_workers=TASKS) as ex:
+        timed("线程池", lambda: list(ex.map(burn, [N] * TASKS)))
+    with ProcessPoolExecutor(max_workers=TASKS) as ex:
+        timed("进程池", lambda: list(ex.map(burn, [N] * TASKS)))
+```
+
+预期现象：纯 Python 计算下，**线程池耗时接近串行，甚至更慢；进程池明显更短**。具体秒数随机器变化，不要抄——把 `N` 改成 100000 再跑，通常会看到进程池因为启动和序列化成本反而输给串行。
+
+`mp.get_start_method()` 在 Linux 上常见 `fork`，Windows 和 macOS 上是 `spawn`。默认值随 Python 版本变化，写跨平台代码时用 `if __name__ == "__main__"` 保护入口，别依赖某个平台的默认值。
+
+## 验证
+
+| 要确认的事 | 命令 | 看什么 |
+| --- | --- | --- |
+| 进程里有几个线程 | `ps -o pid,nlwp,comm -p <pid>` | `NLWP` 列 |
+| 每个线程的 TID | `ps -eLf` 或 `top -H -p <pid>` | 同 PID 下多行 LWP |
+| 线程切换频率 | `pidstat -w 1` | `cswch/s`、`nvcswch/s` |
+| 系统调用与 clone | `strace -f -c -e trace=clone,clone3,execve ./app` | 调用次数与耗时占比 |
+| CPU 时间与墙钟的差 | `/usr/bin/time -v ./app` | User time 加 System time 对比 Elapsed |
+| 缺页与切换计数 | `perf stat -e context-switches,page-faults -p <pid> -- sleep 5` | 是否随并发线性增长 |
+
+判读规则：**墙钟远大于 CPU 时间**说明在等（IO、锁、网络）；**CPU 时间接近墙钟但吞吐不涨**说明并行度没上去（GIL、锁竞争、单核瓶颈）。别只看 `top` 的 CPU 百分比，它会把多核加起来。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| fork 后子进程卡死 | 多线程进程 fork，其他线程持有 malloc 或业务锁 | fork 后只调用 async-signal-safe 函数并尽快 exec，或直接用 `posix_spawn` |
+| 线程一多内存暴涨 | 每个线程预留默认栈（常见 8 MiB 虚拟地址） | `pthread_attr_setstacksize` 设成实际需要的大小 |
+| `pthread_join` 返回 EINVAL | 线程已 detach，或已经 join 过 | 一个线程只 join 一次；detach 与 join 二选一 |
+| 进程池比串行还慢 | 任务太小，启动加 pickle 占了主导 | 增大任务粒度，或批量提交 |
+| 共享计数器偶尔少加 | `i += 1` 不是原子操作 | 互斥锁或 C11 原子类型 |
+| 协程里一个阻塞调用卡住全部 | 在事件循环里调用了阻塞 IO 或长计算 | 放到 `asyncio.to_thread` 或独立进程 |
+| `pthread_create` 返回 EAGAIN | 线程数或内存超限 | 降并发，查 `RLIMIT_NPROC` 与 `/proc/sys/kernel/threads-max` |
+
+## 下一步
+
+- [虚拟内存：页表、缺页与 mmap](./02-virtual-memory)：线程共享的那套页表怎么工作，COW 在页表层面长什么样。
+- [文件 IO：缓冲、fsync 与原子写](./03-file-io)：采集程序落盘时，`write` 返回不等于数据已经在卡上。
+- [Linux 进程与信号](../../hardware/linux/process-01)：进程状态、僵尸进程、信号处理的底层细节。
+- [Python 并发 01](../python/concurrency-01)：GIL 的实测数据与 `threading`、`asyncio` 的具体用法。
+
+## 参考资料
+
+- Linux man-pages：`fork(2)`，写时复制与父子进程关系，https://man7.org/linux/man-pages/man2/fork.2.html
+- Linux man-pages：`pthread_create(3)`，属性、栈大小与 detach 语义，https://man7.org/linux/man-pages/man3/pthread_create.3.html
+- CPython 文档：Thread State and the Global Interpreter Lock，https://docs.python.org/3/c-api/init.html#thread-state-and-the-global-interpreter-lock
+- OSTEP：Processes 一章，https://pages.cs.wisc.edu/%7Eremzi/OSTEP/cpu-intro.pdf

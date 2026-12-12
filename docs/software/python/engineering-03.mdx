@@ -8,7 +8,7 @@ description: "工程化 第 3 部分：完整例子：从零建一个项目"
 # 03 完整例子：从零建一个项目
 把这一页全部串起来。用一个真实可跑的小项目演示。
 
-### 目录结构
+## 目录结构
 
 ```text
 calc/
@@ -21,7 +21,7 @@ calc/
     └── test_core.py
 ```
 
-### `src/calc/core.py`
+## `src/calc/core.py`
 
 ```python
 """一个简单的表达式计算器，演示工程化实践。"""
@@ -71,7 +71,7 @@ def evaluate(tokens: list[str]) -> float:
     return result
 ```
 
-### `tests/test_core.py`
+## `tests/test_core.py`
 
 ```python
 import pytest
@@ -113,7 +113,7 @@ def test_evaluate_bad_tokens():
 
 注意 `test_evaluate_chain` 断言的是 **9.0 而不是 7.0**——因为 `evaluate` 是从左到右依次计算（`(1+2)*3`），**没有**实现乘除优先。这个测试把「当前行为」固定下来，防止以后有人改动时意外破坏。
 
-### `pyproject.toml`
+## `pyproject.toml`
 
 ```toml
 [project]
@@ -141,7 +141,7 @@ strict = true
 select = ["E", "F", "I", "B", "UP"]
 ```
 
-### 跑一遍
+## 跑一遍
 
 ```bash
 python -m venv .venv

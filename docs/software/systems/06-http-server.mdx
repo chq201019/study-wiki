@@ -1,0 +1,399 @@
+---
+id: 06-http-server
+title: "HTTP 服务：从手写报文到反向代理"
+sidebar_position: 6
+description: "请求行与头部解析、Content-Length 与 chunked 的定界差异、keep-alive 的前提、状态码用法、Python http.server 与 C 手写响应对照，以及为什么要放在 nginx 之后。"
+---
+
+# HTTP 服务：从手写报文到反向代理
+
+**这页解决什么问题**：你用 Python 的 `http.server` 起了个接口，浏览器打开一直转圈，`curl` 也卡到超时才返回；或者你用 C 手写了一个返回 JSON 的服务，响应头看着齐全，浏览器却报 `ERR_INCOMPLETE_CHUNKED_ENCODING`；再或者接口把"用户不存在"返回成 `200 OK` 加一段错误 JSON，前端和监控都以为一切正常。
+
+根源是同一件事：HTTP 的**报文边界**与**语义**。TCP 那层只保证字节有序（见 [TCP 粘包与协议设计](./05-tcp-framing)），HTTP 自己定义了怎么在这条字节流上切出请求和响应，以及每个状态码承诺了什么。这页讲报文格式、两份能跑的最小服务端，以及它们为什么只该监听 `127.0.0.1`；和 [物联网通信协议](../iot-protocols) 的分工是：那边讲设备端怎么发请求，这边讲服务端怎么收、怎么回。
+
+## 原理
+
+### 一条请求由三段组成
+
+```text
+GET /api/health HTTP/1.1\r\n     ← 请求行：方法 SP 目标 SP 版本
+Host: example.com\r\n             ← 头部字段：名字 ":" 值
+Accept: */*\r\n
+\r\n                              ← 空行，头部结束
+（请求体，长度由头部决定）
+```
+
+解析要点，每一条都对应过真实故障：
+
+- **请求行按单个空格切三段**。目标可以带查询串（`/a?x=1`），但不能有空格；多一个空格就回 400，不要猜。
+- **行尾是 CRLF**。宽容实现可以接受裸 `\n`，但自己发出去的响应必须带 `\r`。
+- **头部名大小写不敏感**，值两端的空白要裁掉；同名头部可能重复，`Content-Length` 重复且值不同是攻击特征。
+- **废弃的折行（obs-fold）不要支持**，那是请求走私的入口。
+- **HEAD 与 GET 的响应头必须一致**，只是不发 body。
+
+长度限制必须是硬编码常量。示例值：请求行 8 KiB、头部总大小 16 KiB、字段个数 100、请求体 1 MiB——分别对应 414、431、431、413。没有这些限制，一个只发头不结束的连接就能占住一个线程，几十个就能拖死服务——这就是 slowloris。
+
+### Content-Length 与 chunked
+
+请求体（和响应体）的结束位置只有三种定法，选错一种就会出现"客户端一直等"。
+
+| 定界方式 | 结束标志 | 适用 | 风险 |
+| --- | --- | --- | --- |
+| `Content-Length: N` | 读满 N 字节 | 长度已知 | 声明与实际不符：少了挂起，多了被当成下一条请求 |
+| `Transfer-Encoding: chunked` | 长度为 0 的块 + 空行 | 边生成边发送 | 解析错一个 CRLF 就错位；HTTP/1.0 不支持 |
+| 都不带 | 连接关闭 | 只能用于响应，且必须 `Connection: close` | 连接无法复用，分不清正常结束与断线 |
+
+chunked 的格式是"十六进制长度 + CRLF + 数据 + CRLF"，重复到长度为 0：
+
+```text
+HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n
+5\r\nhello\r\n
+6\r\n world\r\n
+0\r\n\r\n
+```
+
+两条硬规则：
+
+1. **`Content-Length` 与 `Transfer-Encoding` 不能同时出现**。两者优先级在不同实现里不一致，这正是请求走私（request smuggling）的成因，收到就回 400。
+2. **chunked 的长度是十六进制**，`;` 后可以带扩展参数；响应既没有 `Content-Length` 也没有 chunked 时，必须关连接，否则客户端不知道 body 到哪结束。
+
+### keep-alive 的前提是每个响应都能定界
+
+HTTP/1.1 默认复用连接：一条 TCP 连接上依次发多个请求，服务端按顺序回多个响应。省掉握手和 TLS 开销，代价是**任何一个响应定界错误都会污染后续所有请求**。
+
+```mermaid
+sequenceDiagram
+    participant C as "浏览器"
+    participant N as "nginx"
+    participant A as "你的服务 127.0.0.1:8080"
+    C->>N: "GET /api/health HTTP/1.1"
+    N->>A: "转发（复用 upstream 连接）"
+    A->>N: "200 + Content-Length: 12"
+    N->>C: "200 + Content-Length: 12"
+    C->>N: "GET /api/users（同一条连接）"
+    N->>A: "转发（同一条 upstream 连接）"
+    A->>N: "200 + chunked"
+    N->>C: "缓冲完，改写为 Content-Length"
+```
+
+要让复用成立，服务端必须做到：
+
+- 每个响应都有明确定界：`Content-Length` 或 chunked，二选一。
+- `Connection: close` 时真的关闭，且这是最后一个响应。
+- 设空闲超时与单连接最大请求数；错误响应也要完整——回 400 后直接 `close` 不发响应，客户端看到的是"连接被重置"。
+
+:::warning[keep-alive 有一个消不掉的竞态]
+服务端空闲超时与客户端发新请求可能同时发生：服务端刚决定关连接，请求正好在路上。客户端看到连接关闭，正确做法是**对幂等方法重试一次**（GET、HEAD、PUT、DELETE），非幂等的 POST 不要随便重试。
+:::
+
+### 状态码是契约，不是装饰
+
+状态码决定客户端、缓存、监控、负载均衡各自怎么反应。用错不会立刻报错，但会在半年后以"监控全绿、用户全崩"的形式爆发。
+
+| 码 | 什么时候用 | 常见误用 |
+| --- | --- | --- |
+| `200` | 成功且**有**响应体 | 用 200 返回错误 JSON，监控看不出失败 |
+| `201` / `301` / `308` | 创建成功 / 永久重定向（308 保留方法） | 创建成功回 200；用 302 做永久跳转，缓存不可控 |
+| `204` / `304` | 204 成功无内容，304 缓存命中；两者都**没有**响应体 | 给 204 加 body 或 `Content-Length`；给 304 写 body |
+| `400` / `413` / `431` | 报文语法错 / 体太大 / 头太大 | 一律回 400，客户端无法针对性处理 |
+| `401` / `403` | 未认证 / 已认证但无权限 | 两者混用，前端不知道该跳登录还是提示无权限 |
+| `404` / `405` | 资源不存在 / 方法不允许 | 405 不返回 `Allow` 头 |
+| `500` / `502` / `503` / `504` | 自身异常 / 上游坏响应 / 暂时过载 / 上游超时 | 上游超时回 500，掩盖真正的瓶颈 |
+
+`405` 必须带 `Allow` 说明支持哪些方法；`204` 和 `304` 不得包含响应体，`204` 还不能带 `Content-Length`（RFC 9110）；`414` 用于 URI 过长。监控按状态码分类告警，业务失败该用 4xx/5xx。
+
+## 怎么做
+
+### 手写服务端的解析顺序
+
+1. **限长读头部**，读到 `\r\n\r\n` 为止；超过上限立刻回 431 并关连接。
+2. **切请求行**，校验方法、目标、版本；版本不是 `HTTP/1.x` 回 505。
+3. **逐行解析头部**：名字转小写存表；`Content-Length` 重复且值不一致、或与 `Transfer-Encoding` 并存，都回 400。
+4. **按定界方式读 body**：有 CL 读满 N 字节，chunked 按块读，都没有就当无 body。
+5. **路由并生成响应**：方法不匹配回 405 带 `Allow`，路径不匹配回 404；状态行、`Content-Type`、`Content-Length`（或 chunked）、`Connection`，最后是 body。
+6. **所有路径都写响应再关**，包括异常路径；只 `close` 不回复，客户端只能看到重置。
+
+:::danger[不要把请求体读一半就复用连接]
+响应是 413 或 400 而请求体还有几百 KB 没读时，这些字节会留在接收缓冲区，接着被当成下一条请求的开头——这是请求走私在应用层的翻版。**要么读完丢弃，要么在响应里写 `Connection: close` 并真的关闭。**
+:::
+
+### 为什么生产环境要放在 nginx 之后
+
+自己写的 HTTP 服务适合做业务逻辑，不适合直接面对公网。这不是性能问题，是**边界问题**：下面每一件都做对才有资格暴露端口，而 nginx 已经做对了。
+
+| 威胁/需求 | 裸服务的处境 | nginx 的做法 |
+| --- | --- | --- |
+| 慢速攻击（slowloris） | 一个连接占一个线程，几十个就拖死 | `client_header_timeout` 按秒掐断 |
+| 大请求体耗尽内存 | 只能自己边读边限制 | `client_max_body_size` 直接回 413 |
+| TLS 证书轮换、会话复用 | 自己接 OpenSSL，还要处理 ALPN | 终止 TLS，上游走明文 HTTP |
+| 慢客户端拖住上游 | 上游写一半卡住，连接一直占着 | `proxy_buffering` 先收完再慢发 |
+| 上游无响应 | 客户端等到超时 | `proxy_read_timeout` 到点回 504 |
+| 每请求新建 upstream 连接 | 三次握手 + TIME_WAIT | `upstream keepalive` 连接池 |
+| 限流、日志、压缩 | 全部自己写 | 现成模块 |
+
+```nginx
+# /etc/nginx/conf.d/app.conf —— 示例值，按机器和业务改
+upstream app {
+    server 127.0.0.1:8080;
+    keepalive 32;                       # 到上游的空闲连接池
+}
+
+server {
+    listen 443 ssl;
+    server_name example.com;
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+    client_header_timeout 10s;          # 头部不许磨蹭
+    client_max_body_size  1m;           # 超过直接 413，不转给上游
+    keepalive_timeout     60s;
+
+    location /api/ {
+        proxy_pass http://app;
+        proxy_http_version 1.1;         # 1.0 不支持 keepalive
+        proxy_set_header Connection ""; # 清掉 close 才能复用上游连接
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering on;             # 快收慢发，上游写完即释放
+        proxy_read_timeout 30s;
+    }
+}
+```
+
+配套纪律：**上游只监听 `127.0.0.1`**（或容器内网地址），防火墙不放行它的端口。这样即使 nginx 配错，服务也不会直接暴露。
+
+## 代码
+
+### Python：`http.server` 的正确姿势
+
+`BaseHTTPRequestHandler` 默认 `protocol_version = "HTTP/1.0"`，每个响应后关连接，这就是"能用但很慢"的来源。改成 1.1 之后，**每个响应都必须有精确的 `Content-Length`**，否则浏览器一直等。
+
+```python
+# http_py.py —— python3 http_py.py，监听 127.0.0.1:8080
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+MAX_BODY = 64 * 1024                      # 示例值
+ROUTES = {"/api/health": b'{"ok":true}\n'}
+
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"         # 默认 1.0，会逐条关连接
+
+    def _send(self, code, body=b"", headers=None, with_body=True):
+        self.send_response(code)          # 自动加 Server 与 Date
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        for key, value in (headers or {}).items():
+            self.send_header(key, value)
+        self.end_headers()
+        if with_body and body:
+            self.wfile.write(body)
+
+    def do_GET(self):
+        body = ROUTES.get(self.path)
+        if body is None:
+            self._send(404, b'{"error":"not found"}')
+        else:
+            self._send(200, body)
+
+    def do_HEAD(self):
+        body = ROUTES.get(self.path) or b'{"error":"not found"}'
+        self._send(200 if self.path in ROUTES else 404, body, with_body=False)
+
+    def do_POST(self):
+        if self.headers.get("Transfer-Encoding", "").lower() == "chunked":
+            # 标准库不解析 chunked 请求体，明确拒绝，别当成 0 字节
+            self.close_connection = True
+            self._send(501, b'{"error":"chunked not supported"}',
+                       headers={"Connection": "close"})
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 0:
+                raise ValueError
+        except ValueError:
+            self.close_connection = True
+            self._send(400, b'{"error":"bad content-length"}',
+                       headers={"Connection": "close"})
+            return
+        if length > MAX_BODY:
+            self.close_connection = True      # 没读的 body 不能留在连接里
+            self._send(413, b'{"error":"too large"}',
+                       headers={"Connection": "close"})
+            return
+        data = self.rfile.read(length)
+        self._send(200, b'{"got":%d}' % len(data))
+
+    def do_PUT(self):
+        self._send(405, b'{"error":"method not allowed"}',
+                   headers={"Allow": "GET, HEAD, POST"})
+
+
+ThreadingHTTPServer(("127.0.0.1", 8080), Handler).serve_forever()
+```
+
+### C：手写最小响应
+
+只解析请求行、按路径回固定 JSON、然后关连接。它故意不支持 keep-alive：把定界与复用同时做对是另一个量级的复杂度，而生产环境前面有 nginx，短连接完全够用。
+
+```c
+/* http_min.c
+ * gcc -std=c11 -Wall -Wextra -O2 http_min.c -o http_min
+ */
+#include <arpa/inet.h>
+#include <errno.h>
+#include <signal.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
+#define PORT    8080
+#define REQ_MAX 8192          /* 请求头上限，示例值 */
+
+static const char JSON[] = "{\"ok\":true}\n";
+
+static ssize_t write_all(int fd, const void *buf, size_t len)
+{
+    const char *p = buf;
+    size_t left = len;
+    while (left > 0) {
+        ssize_t n = write(fd, p, left);
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            return -1;
+        }
+        p += n;
+        left -= (size_t)n;
+    }
+    return (ssize_t)len;
+}
+
+/* 读到空行为止；返回已读长度，-1 表示超限或对端关闭 */
+static int read_headers(int fd, char *buf, size_t cap)
+{
+    size_t used = 0;
+    while (used + 1 < cap) {
+        ssize_t n = recv(fd, buf + used, cap - 1 - used, 0);
+        if (n < 0) { if (errno == EINTR) continue; return -1; }
+        if (n == 0) return -1;
+        used += (size_t)n;
+        buf[used] = '\0';
+        if (strstr(buf, "\r\n\r\n") != NULL) return (int)used;
+    }
+    return -1;
+}
+
+int main(void)
+{
+    signal(SIGPIPE, SIG_IGN);
+
+    int lfd = socket(AF_INET, SOCK_STREAM, 0);
+    if (lfd < 0) { perror("socket"); return 1; }
+
+    int on = 1;
+    setsockopt(lfd, SOL_SOCKET, SO_REUSEADDR, &on, sizeof on);
+
+    struct sockaddr_in a;
+    memset(&a, 0, sizeof a);
+    a.sin_family = AF_INET;
+    a.sin_port = htons(PORT);
+    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);   /* 只监听本机 */
+    if (bind(lfd, (struct sockaddr *)&a, sizeof a) < 0) { perror("bind"); return 1; }
+    if (listen(lfd, 32) < 0) { perror("listen"); return 1; }
+
+    for (;;) {
+        int cfd = accept(lfd, NULL, NULL);
+        if (cfd < 0) { if (errno == EINTR) continue; break; }
+
+        char req[REQ_MAX + 1];
+        int status = 400;
+        const char *reason = "Bad Request";
+        const char *extra = "";
+
+        if (read_headers(cfd, req, sizeof req) > 0) {
+            char method[8] = {0}, target[256] = {0}, version[16] = {0};
+            if (sscanf(req, "%7s %255s %15s", method, target, version) == 3) {
+                if (strcmp(version, "HTTP/1.1") != 0) {
+                    status = 400;
+                } else if (strcmp(method, "GET") != 0) {
+                    status = 405; reason = "Method Not Allowed";
+                    extra = "Allow: GET\r\n";
+                } else if (strcmp(target, "/api/health") != 0) {
+                    status = 404; reason = "Not Found";
+                } else {
+                    status = 200; reason = "OK";
+                }
+            }
+        }
+
+        size_t blen = (status == 200) ? sizeof JSON - 1 : 0;
+        char head[288];
+        int hlen = snprintf(head, sizeof head,
+            "HTTP/1.1 %d %s\r\n"
+            "Content-Type: application/json\r\n"
+            "Content-Length: %zu\r\n"
+            "Connection: close\r\n"
+            "%s"
+            "\r\n",
+            status, reason, blen, extra);
+
+        if (hlen > 0) write_all(cfd, head, (size_t)hlen);
+        if (blen > 0) write_all(cfd, JSON, blen);
+        close(cfd);                                  /* 所有路径都关 */
+    }
+    close(lfd);
+    return 0;
+}
+```
+
+这份 C 代码没有检查 `Host` 头的存在，也没查 CL 与 TE 同时出现——真实实现必须补上（Python 版演示了位置）。但只要它只做短连接、响应完整、长度受 `REQ_MAX` 限制，就不会被一个请求打挂。
+
+## 验证
+
+```bash
+python3 http_py.py &                        # 或 ./http_min &
+
+curl -sv http://127.0.0.1:8080/api/health   # 状态行、Date、Content-Length 都应在
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/nope            # 404
+curl -si -X PUT http://127.0.0.1:8080/api/health | grep -i '^allow'            # Allow: GET
+curl -s -o /dev/null -w '%{http_code}\n' -X POST --data-binary @big.bin \
+     http://127.0.0.1:8080/api/health                                          # 413（big.bin 需大于 64 KiB）
+
+# 响应头应是 CRLF；两条请求应复用连接（连接编号都是 #0，而不是 #0、#1）
+printf 'GET /api/health HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n' \
+  | nc 127.0.0.1 8080 | od -c | head
+curl -sv -o /dev/null http://127.0.0.1:8080/api/health http://127.0.0.1:8080/api/health 2>&1 \
+  | grep 'Connection #0'
+```
+
+逐项确认：
+
+1. **`curl -v` 不挂起**：`< HTTP/1.1 200 OK` 之后紧接 `Content-Length: 12`，然后 body。卡住说明既没 CL 也没关连接。
+2. **405 带 `Allow`**，404 的 body 是 JSON；`od -c` 里能看到 `\r \n`，不是裸 `\n`。
+3. **C 版每条请求都新建连接**（响应里是 `Connection: close`），这是设计选择，不是 bug。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 浏览器一直转圈，`curl` 超时 | 没 `Content-Length` 也没关连接 | 加 CL、改 chunked，或 `Connection: close` + 关闭 |
+| `ERR_INCOMPLETE_CHUNKED_ENCODING` | 块长度或结尾 CRLF 写错 | 每块后必须跟 CRLF，最后 `0\r\n\r\n` |
+| 第二条请求解析错乱 | 上一条的请求体没读完就复用连接 | 读完丢弃，或响应里声明 `Connection: close` |
+| 响应头被注入换行 | 用户输入直接写进头值 | 头值禁止 CR/LF，做白名单校验 |
+| `http.server` 并发上不去 | 默认单线程 + `HTTP/1.0` | `ThreadingHTTPServer` + `protocol_version = "HTTP/1.1"` |
+| nginx 502 但手动直连能通 | `proxy_pass` 端口不一致，或上游只监听 `127.0.0.1` | 核对配置与 `ss -tlnp` |
+| nginx 504 而服务日志显示已处理完 | 上游超过 `proxy_read_timeout` | 调大超时或改异步任务，别改客户端超时糊弄 |
+
+## 下一步
+
+- [TCP 粘包与协议设计](./05-tcp-framing)：HTTP 的分帧就是"分隔符 + 长度前缀"，看懂那页再看 chunked 会轻松很多。
+- [Socket 编程：从连接到关闭的完整生命周期](./04-socket-basics)：`write_all`、`SIGPIPE`、`TIME_WAIT` 这些底层细节。
+- [物联网通信协议](../iot-protocols)：设备端怎么发 HTTP/MQTT，以及很多场景为什么不该用 HTTP。
+
+## 参考资料
+
+1. RFC 9112《HTTP/1.1》（报文格式、`Content-Length` 与 `Transfer-Encoding` 的优先级、连接管理）：https://www.rfc-editor.org/rfc/rfc9112.html
+2. RFC 9110《HTTP Semantics》（状态码语义，204/304 不得带 body 等规定）：https://www.rfc-editor.org/rfc/rfc9110.html
+3. MDN `Content-Length` 头（与实际长度不符时的行为说明）：https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Length
+4. nginx 文档 `ngx_http_proxy_module`（`proxy_buffering`、`proxy_read_timeout`、upstream keepalive）：https://nginx.org/en/docs/http/ngx_http_proxy_module.html

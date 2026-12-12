@@ -81,7 +81,7 @@ sidebar_position: 3
 | GPU | Mali-400 MP2 @600 MHz | Mali-450 MP6（2 几何 + 4 像素） | Mali-T720 MP2 | Mali-G31 MP2 | Mali-G31 MP2 |
 | GPU 图形标准 | OpenGL ES 2.0 | OpenGL ES 2.0 / OpenVG 1.1 | OpenGL ES 3.1 | OpenGL ES 3.2 / OpenCL 2.0 | OpenGL ES 3.2 / OpenCL 2.0 / Vulkan 1.1 |
 | 内存类型 | DDR3 / DDR3L / LPDDR2 / LPDDR3 | DDR3 / DDR3L | DDR3 / DDR3L / LPDDR3 / DDR4 | DDR3 / DDR3L / LPDDR3 / DDR4 / LPDDR4 | DDR3 / DDR3L / LPDDR3 / DDR4 / LPDDR4 |
-| 内存容量档位 | 板卡常见 256 MB ~ 1 GB | 板卡常见 512 MB ~ 2 GB | 板卡常见 1 ~ 3 GB | 板卡常见 512 MB ~ 2 GB | 板卡常见 1 ~ 4 GB |
+| 内存容量档位 | 板卡常见 256 MB ～ 1 GB | 板卡常见 512 MB ～ 2 GB | 板卡常见 1 ～ 3 GB | 板卡常见 512 MB ～ 2 GB | 板卡常见 1 ～ 4 GB |
 | 典型视频解码 | H.265 4K@30，多格式 1080p@60 | H.265/H.264 4K@30，1080p@60 | H.265 4K@60（10 bit），VP9 4K@30 | H.265 4K@60 或 6K@30，VP9 4K@60 | H.265 8K@24，H.264/VP9/AVS2 4K@30 |
 | 显示输出 | HDMI 1.4 + CVBS | HDMI + CVBS | HDMI 2.0a + CVBS，可双显 | HDMI 2.0a 4K@60 + CVBS | HDMI 4K@60 + CVBS |
 | 以太网 | 板卡多为百兆 PHY | 板卡有千兆也有百兆 | GMAC，板卡 PHY 看设计 | GMAC，板卡 PHY 看设计 | GMAC，板卡 PHY 看设计 |
@@ -115,7 +115,7 @@ sidebar_position: 3
 | 项目 | 常见情况 | 备注 |
 | --- | --- | --- |
 | 有线网口 | H3 板多为 10/100M；H5 之后部分板卡上千兆；**标称三档速率不等于实际 PHY 速率** | 下单前查板卡 wiki 的 PHY 型号或实测带宽 |
-| USB 主机口 | 多为 USB 2.0 Host，常见 1~3 个；H6 方案可带 USB 3.0 | 接 U 盘、键盘、网卡、摄像头 |
+| USB 主机口 | 多为 USB 2.0 Host，常见 1～3 个；H6 方案可带 USB 3.0 | 接 U 盘、键盘、网卡、摄像头 |
 | USB OTG 口 | 1 个，可连电脑烧录或做 USB 设备；**很多小板子这个口同时是供电口** | 见第五节与第十一节 |
 | WiFi | SoC 本身不带无线，由外挂 SDIO/USB 芯片提供；常见 XR819、AP6212、8723BS、AW859A、20U5622 等 | 芯片型号不同，驱动和固件不同 |
 | 蓝牙 | 随无线芯片附带，常见 BT4.0 / BT5.0；部分芯片只有 WiFi 没有蓝牙 | 以板卡 wiki 的无线条目为准 |
@@ -166,12 +166,12 @@ sidebar_position: 3
 
 | 板卡 | SoC | 内存 | 有线网口 | 无线 | 存储 | 供电 | 参考价（站内口径） |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Orange Pi PC | H3 | 1 GB DDR3 | 10/100M | 无 | microSD | DC 5V/2A 起步；Micro-USB OTG 口不能供电 | 二手 / 库存约 50~100 元 |
-| Orange Pi PC2 | H5 | 1 GB DDR3 | 10/100/1000M | 无 | microSD + eMMC 座 + 2 MB NOR | DC 供电；OTG 口不供电 | 约 100~150 元 |
-| Orange Pi Prime | H5 | 2 GB DDR3 | 千兆 | 8723BS，b/g/n + BT4.0 | microSD | DC 供电 | 约 100~150 元 |
-| Orange Pi Zero 2 | H616 | 512 MB / 1 GB DDR3 | 官方标称三档，实际 PHY 以 wiki 为准（小板常见百兆） | AW859A，ac + BT5.0 | microSD + 2 MB SPI Flash | USB Type-C | 约 80~130 元 |
-| Orange Pi Zero 3 | H618 | 1 / 1.5 / 2 / 4 GB LPDDR4 | 官方标称三档，实际 PHY 以 wiki 为准 | AW859A / 5622，WiFi5 + BT5.0 | microSD + 16 MB SPI Flash | Type-C 5V/3A | 约 100~200 元（按内存档位） |
-| Orange Pi Zero 2W | H618 | 1 / 1.5 / 2 / 4 GB LPDDR4 | 百兆（经 24-pin 扩展板引出） | 20U5622，ac + BT5.0 | microSD + 16 MB SPI Flash | Type-C 5V/2A | 约 100~200 元（按内存档位） |
+| Orange Pi PC | H3 | 1 GB DDR3 | 10/100M | 无 | microSD | DC 5V/2A 起步；Micro-USB OTG 口不能供电 | 二手 / 库存约 50～100 元 |
+| Orange Pi PC2 | H5 | 1 GB DDR3 | 10/100/1000M | 无 | microSD + eMMC 座 + 2 MB NOR | DC 供电；OTG 口不供电 | 约 100～150 元 |
+| Orange Pi Prime | H5 | 2 GB DDR3 | 千兆 | 8723BS，b/g/n + BT4.0 | microSD | DC 供电 | 约 100～150 元 |
+| Orange Pi Zero 2 | H616 | 512 MB / 1 GB DDR3 | 官方标称三档，实际 PHY 以 wiki 为准（小板常见百兆） | AW859A，ac + BT5.0 | microSD + 2 MB SPI Flash | USB Type-C | 约 80～130 元 |
+| Orange Pi Zero 3 | H618 | 1 / 1.5 / 2 / 4 GB LPDDR4 | 官方标称三档，实际 PHY 以 wiki 为准 | AW859A / 5622，WiFi5 + BT5.0 | microSD + 16 MB SPI Flash | Type-C 5V/3A | 约 100～200 元（按内存档位） |
+| Orange Pi Zero 2W | H618 | 1 / 1.5 / 2 / 4 GB LPDDR4 | 百兆（经 24-pin 扩展板引出） | 20U5622，ac + BT5.0 | microSD + 16 MB SPI Flash | Type-C 5V/2A | 约 100～200 元（按内存档位） |
 | NanoPi K1 Plus | H5 | 2 GB DDR3 | 千兆（RTL8211E） | SDIO WiFi 模组 | microSD + eMMC 座 | DC 5V/2A | 二手约 100 元上下 |
 
 :::tip[价格口径说明]
@@ -551,7 +551,7 @@ thermal_zone0: 45 °C
 | I2C | 排针复用 | OLED、温湿度传感器、EEPROM |
 | SPI | 排针复用 | SPI 屏幕、ADC、Flash |
 | PWM | 部分脚复用 | 舵机、LED 调光；可用脚以板卡 wiki 为准 |
-| USB 2.0 Host | 1~3 个 | U 盘、键盘、USB 网卡、摄像头 |
+| USB 2.0 Host | 1～3 个 | U 盘、键盘、USB 网卡、摄像头 |
 | CSI / DVP | 部分板卡带排座 | 并口摄像头，模组兼容性看 wiki |
 | HDMI | 板载 | 显示器、电视 |
 | 音频 | HDMI 音频 / 3.5 mm / I2S | 耳机、功放；I2S 外接 DAC |

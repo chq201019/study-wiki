@@ -6,7 +6,7 @@ description: "构建系统 第 2 部分：Makefile 变量与函数"
 ---
 
 # 02 Makefile 变量与函数
-### 3.1 两种赋值：`:=` 与 `=`（重点）
+## 3.1 两种赋值：`:=` 与 `=`（重点）
 
 | 写法 | 名称 | 何时求值 | 特点 |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ CFLAGS := $(CFLAGS) -O2     # 先取旧值再追加，安全
 - `CFLAGS ?= -O2` 让使用者可以从命令行覆盖：`make CFLAGS="-O0 -g"`
 :::
 
-### 3.2 自动变量（必须记住）
+## 3.2 自动变量（必须记住）
 
 | 变量 | 含义 |
 | --- | --- |
@@ -61,7 +61,7 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
 #                            src/main.c  build/main.o
 ```
 
-### 3.3 常用内置函数
+## 3.3 常用内置函数
 
 | 函数 | 作用 | 例子 |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
 
 **变量替换的简写**：`$(OBJS:.o=.d)` 等价于 `$(patsubst %.o,%.d,$(OBJS))`。
 
-### 3.4 模式规则与 Order-only 前置条件
+## 3.4 模式规则与 Order-only 前置条件
 
 ```makefile
 $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
@@ -92,7 +92,7 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
 
 为什么 `build/` 目录需要 order-only？因为**目录的 mtime 会在每次往里放文件时变化**。如果用普通依赖，每次编译后 `build/` 变新，会导致下一轮所有 `.o` 都被误判为"过时"。
 
-### 3.5 .PHONY：伪目标
+## 3.5 .PHONY：伪目标
 
 ```makefile
 .PHONY: all clean install
@@ -111,7 +111,7 @@ make: 'clean' is up to date.      # 什么都不做！
 
 **规则：所有不产生同名文件的目标都要加 `.PHONY`**。
 
-### 3.6 依赖文件的引入
+## 3.6 依赖文件的引入
 
 ```makefile
 -include $(DEPS)
@@ -121,7 +121,7 @@ make: 'clean' is up to date.      # 什么都不做！
 
 `include` 的语义是"把那个文件的内容插到这里"，所以 `.d` 里写的 `build/main.o: src/main.c include/util.h` 就变成了 Makefile 的一部分。
 
-### 3.7 实测：查看 make 的内置变量
+## 3.7 实测：查看 make 的内置变量
 
 ```bash
 $ make -p 2>/dev/null | grep -E '^(CC|RM|MAKE|CXX)\s*='

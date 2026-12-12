@@ -6,7 +6,7 @@ description: "系统编程入门 第 2 部分：文件 IO：open / read / write 
 ---
 
 # 02 文件 IO：open / read / write / lseek / close
-### 2.1 文件描述符 fd 的本质
+## 2.1 文件描述符 fd 的本质
 
 ![文件描述符的三层结构：进程 fd 表 → 系统打开文件表（offset）→ inode，以及 dup2 如何实现 shell 重定向](/img/diagrams/linux-fd-table.svg)
 
@@ -52,7 +52,7 @@ lr-x------ 1 root root 64 Oct 18 00:34 7 -> /etc/hostname
 
 `exec 7<file` 是 shell 里手动打开 fd 的语法——**这证明 fd 就是个下标，你可以直接指定编号**。
 
-### 2.2 open：flags 与 mode
+## 2.2 open：flags 与 mode
 
 ```c
 #include <fcntl.h>
@@ -97,7 +97,7 @@ O_CREAT|O_EXCL again: fd=-1 errno=17 (File exists)
 **正确的判错写法是 `if (fd < 0)`，不是 `if (fd == 0)` 也不是 `if (!fd)`**。
 :::
 
-### 2.3 errno：错误码的正确用法
+## 2.3 errno：错误码的正确用法
 
 ```c
 #include <errno.h>       // errno 变量
@@ -132,7 +132,7 @@ open failed: errno=2 (No such file or directory)
 | `EEXIST` | 17 | 文件已存在 |
 | `EINVAL` | 22 | 无效参数 |
 
-### 2.4 read / write 的返回值陷阱
+## 2.4 read / write 的返回值陷阱
 
 ```c
 ssize_t read(int fd, void *buf, size_t count);
@@ -186,7 +186,7 @@ ssize_t read_full(int fd, void *buf, size_t count) {
 ```
 :::
 
-### 2.5 lseek：移动文件偏移量
+## 2.5 lseek：移动文件偏移量
 
 ```c
 off_t lseek(int fd, off_t offset, int whence);

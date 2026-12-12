@@ -1,0 +1,383 @@
+---
+id: 02-programming-fixture
+title: "烧录与测试治具：产线节拍怎么定"
+sidebar_position: 2
+description: "从单台插调试器点到产线批量烧录：时间被哪几步吃掉、四条烧录通路各自的瓶颈、治具的探针与压合怎么定、一键脚本怎么写序列号与防错、治具靠什么点检才不会偶发失败。"
+---
+
+# 烧录与测试治具：产线节拍怎么定
+
+第一批 500 台，你的做法是：拿 ST-Link 插上、打开 CubeProgrammer、点 Connect、选文件、点 Download、拔线、换下一块。**一块 4 分钟，一天下来 100 块**，手还算稳。
+
+于是你做了一套治具：板子放上去、压一下、脚本自动跑完，40 秒一块。做到第 200 块时开始出现"偶发烧录失败"——重新压一次就好，再压一次又失败。产线把这叫"玄学"，实际上它是**接触电阻、探针行程和地线数量**三件事的合力。
+
+这页讲的就是这条线：**怎么把"一块一块烧"变成"有节拍、有防错、有记录"的工序。**
+
+分工：[装工具链](../stm-basics/05-toolchain) 和 [硬件准备与 ST-Link](../stm-basics/04-hardware) 讲的是单台怎么把程序烧进去、连不上怎么排；这一页假设你已经能烧成功，讲**批量时的时间、结构和错误**。芯片启动模式与 bootloader 的细节在 [bootloader 专题](../../chips/stm32/bootloader)。
+
+## 原理
+
+### 单台时间被哪几步吃掉
+
+把一次烧录拆开，你会发现"写 Flash"往往不是瓶颈：
+
+| 环节 | 受什么影响 | 能不能压缩 |
+| --- | --- | --- |
+| 上下料与对位 | 治具结构、是否需要拧螺丝、是否要插排线 | **能**：定位销 + 一次压合 |
+| 接触建立与上电 | 探针行程、压合力、电源建立时间 | 能：固定压合行程、加限位 |
+| 调试器握手与读 ID | SWD 时钟、线长、目标是否已上电 | 能：降低时钟换稳定性，缩短线束 |
+| **擦除** | 整片擦除还是按扇区擦；Flash 大小 | **能**：量产用整片擦除反而更快；只改一段时用扇区擦 |
+| 写入 | Flash 编程算法、页大小、时钟频率 | 有限：换更快的调试器收益明显 |
+| **校验** | 全片校验还是只校验写入区 | **能**：校验范围按需缩小 |
+| 序列号与校准参数 | 是否每台都要单独写、写在哪 | 能：与固件合并成一次写入 |
+| 复位与自检 | 固件启动时间、自检项多少 | 能：量产固件裁剪自检 |
+| 记录与上传 | 本地写文件还是实时传数据库 | 能：异步上传，不阻塞节拍 |
+
+:::tip[瓶颈通常在两头，不在中间]
+小批量时瓶颈是**人工上下料**；上了治具之后瓶颈常常变成**擦除 + 全片校验**。写入本身反而是最快的一段。所以优化顺序应该是：先砍人工动作，再砍擦除与校验范围，最后才考虑换更快的调试器。
+:::
+
+### 四条烧录通路，各自的瓶颈不一样
+
+| 通路 | 接线 | 前提 | 速度瓶颈 | 能调试吗 | 适合 |
+| --- | --- | --- | --- | --- | --- |
+| **SWD** | SWDIO / SWCLK / GND，可选 RST 与目标供电 | 调试口没被固件占用 | SWD 时钟与线长；整片擦除 | **能** | 研发与量产主力 |
+| **UART ISP** | TX / RX / GND，BOOT0 拉高后复位 | 芯片 bootloader 支持该串口，且 BOOT0 可控 | 波特率与 bootloader 握手 | 不能 | 没有调试器、或 SWD 被锁死时 |
+| **USB DFU** | USB D+ / D− | **只有部分型号的出厂 bootloader 支持**，且要满足启动条件 | USB 枚举与协议开销 | 不能 | 现场升级、无调试器的成品 |
+| **脱机量产烧录器** | 按烧录器定义的接口 | 烧录器里预存镜像，可离线跑 | 烧录器自身的编程算法 | 不能 | 多工位、无 PC 的产线 |
+
+三条判断：
+
+- **能走 SWD 就走 SWD。** 它是唯一"烧录 + 调试 + 读内存"三合一的通路，出问题时你能看到芯片里到底有什么。
+- **不要假设你的芯片支持 USB DFU。** F103 中容量器件的出厂 bootloader 只支持 USART，插上 USB 也不会出现可烧录设备——这一条在 [STM32 最小系统板](../boards/stm/stm32-minimum-board) 一类的板子上已经被反复验证过。**以你所用型号的 bootloader 应用笔记为准**。
+- **量产烧录器的价值不是快，是"不依赖 PC"。** 它把镜像和流程固化在硬件里，工位不需要装驱动、不需要人点鼠标，换班也不会点错文件。
+
+### 节拍是算出来的，不是感觉出来的
+
+```mermaid
+sequenceDiagram
+  participant PC as 上位机脚本
+  participant PROBE as 调试器
+  participant DUT as 目标板
+  participant LOG as 本地记录
+  PC->>PROBE: 连接并读芯片型号
+  PROBE->>DUT: SWD 握手
+  DUT-->>PROBE: IDCODE
+  PROBE-->>PC: 返回型号字符串
+  PC->>PC: 型号在白名单内吗
+  PC->>PROBE: 整片擦除并写入固件
+  PROBE->>DUT: Flash 编程
+  PC->>PROBE: 写入序列号段
+  PC->>PROBE: 读回校验
+  PROBE-->>PC: 校验结果
+  PC->>LOG: 追加一条记录
+  PC->>PROBE: 复位并释放
+```
+
+节拍（takt time）的定义只有一个：**可用工作时间 ÷ 需求数量**。算完再和单站时间比：
+
+| 量 | 怎么得到 | 用在哪 |
+| --- | --- | --- |
+| 需求节拍 | 可用工时 ÷ 当日需求台数 | 决定要几个工位 |
+| 单站时间（P50） | 连续 50 台的实测中位数 | 工位数 = 单站时间 ÷ 节拍，向上取整 |
+| 单站时间（P95） | 同一批数据的 95 分位 | 决定缓冲；P95 远大于 P50 说明流程里有不稳定环节 |
+| 人工干预率 | 需要人手二次操作的比例 | 高于 5% 就别谈节拍了，先修治具 |
+
+**P50 和 P95 的差距是治具健康度的指标。** 中位数 38 秒、95 分位 95 秒，说明有 5% 的板子在反复重试——那不是"慢"，那是接触不良在报警。
+
+## 怎么做
+
+### 一、治具结构：四件事定生死
+
+| 部件 | 作用 | 常见失效 | 怎么查 |
+| --- | --- | --- | --- |
+| **探针（弹簧针）** | 把信号从针板引到测试点 | 针尖氧化、弹簧疲劳、行程不够压不到盘 | 压合后测接触电阻；用金板做每日首件 |
+| **定位** | 让板子每次落在同一位置 | 定位销磨损、只有两个销导致可反装 | 用不对称销做防呆；定期量销径 |
+| **压合** | 提供稳定接触压力 | 手动夹钳力度不一致、气动压力漂移 | 加限位块，让行程固定；气压表进点检 |
+| **走线** | 把 SWD、电源、地引到调试器 | 线太长、地线太少、没有屏蔽 | 缩短线束；**每路信号配一根地**；必要时降 SWD 时钟 |
+
+三条经验：
+
+- **地针永远不够多。** SWD 的 SWCLK 是高速边沿，回流路径全靠地针。地针少，表现为"读 ID 偶尔失败、校验偶尔不过"——这就是产线口中的"玄学"。
+- **压合力要能被结构限制住，而不是靠人手感。** 手动治具常见的错误是没有限位，操作员怕接触不良就越压越狠，最后压裂板子或压塌器件。
+- **防呆靠机械，不靠标签。** 不对称定位销、反装挡块、连接器键位，比"请注意方向"的贴纸可靠一个数量级。
+
+### 二、一键烧录脚本的骨架
+
+脚本要做的不只是"调一条命令"，而是把**判定、记录、失败处理**都包进去：
+
+1. 读芯片型号，和 BOM 里的型号比对；
+2. 整片擦除（量产没有必要保留旧内容）；
+3. 写固件并校验；
+4. 写序列号段；
+5. 读回关键区域做二次校验；
+6. 复位，等固件自检通过；
+7. 追加一条记录（成功或失败都记）。
+
+失败时的三个原则：
+
+- **失败的板子不留半成品状态**：记录里标 `FAIL`，并且**不占用序列号**（或者把该号标记作废），否则数据库里会出现"已用但无成品"的号。
+- **重试要有上限**：连续两次失败就停机报警，别让脚本自己重试十次——那通常意味着探针或板子有问题，重试只会掩盖它。
+- **一个工位一个进程**：两个脚本同时连同一个调试器，报错信息会非常难懂。
+
+### 三、序列号写在哪儿
+
+| 方案 | 做法 | 优点 | 代价 |
+| --- | --- | --- | --- |
+| **烧录时写固定 Flash 地址** | 链接脚本预留一段，脚本把 SN 生成小 bin 单独写入 | 出厂即带号，产线可追溯 | 需要预留区域，且固件要知道去哪读 |
+| **固件首次启动生成** | 从芯片唯一 ID 派生，或从外部 EEPROM 读 | 烧录流程最简单，镜像完全一致 | 首次启动后才有效，产线要等启动 |
+| **烧录器变量** | 部分量产烧录器支持按台递增的序列号变量 | 不依赖 PC 脚本 | 依赖烧录器型号与授权 |
+
+:::warning[不要用"时间戳"当唯一序列号]
+两台设备在同一秒启动、或产线重烧同一块板，都会撞号。序列号要么来自**中心分配的号段**，要么来自**芯片唯一 ID 加派生规则**，并且写入前查一次唯一性。
+:::
+
+### 四、防错：四道闸门
+
+| 闸门 | 检查什么 | 手段 | 不通过时 |
+| --- | --- | --- | --- |
+| **型号** | 这颗芯片是不是该烧这个固件 | 读 IDCODE / 工具返回的型号字符串，比白名单 | 拒绝烧录，提示换板 |
+| **版本** | 烧进去的是不是当前发布版本 | 固件里放版本结构体，烧后读回比对 | 拒绝放行，检查镜像来源 |
+| **唯一性** | 序列号有没有重复 | 本地数据库或中心号段，写入前查 | 拒绝并报警 |
+| **计数** | 这一批烧了多少、失败多少 | 每次执行追加记录，按批次汇总 | 数量对不上就停线核对 |
+
+### 五、治具维护与校准
+
+治具是会老化的设备。**它不需要"坏了大修"，它需要"按周期点检"**：
+
+| 项目 | 周期 | 判据 | 记录 |
+| --- | --- | --- | --- |
+| 金板首件 | 每班开机 | 一次通过，且各项读数在历史区间内 | 首件记录表 |
+| 接触电阻 | 每周 | 与初始值相比明显上升就换针（阈值按探针规格自定） | 点检表 |
+| 探针外观 | 每周 | 针尖无氧化、无偏斜、行程回弹正常 | 点检表 |
+| 压合行程与压力 | 每月 | 与设定值一致 | 点检表 |
+| 线束与接头 | 每月 | 无破损、无松动、地线导通 | 点检表 |
+| 探针更换 | 达到厂商标称机械寿命的一定比例时预防性更换 | 按探针 datasheet 的寿命参数 | 更换记录 |
+
+**探针的机械寿命是厂商给的参数，不是经验值。** 到寿命前就要预防性更换——因为探针失效的表现是"偶发失败"，而偶发失败在产线上最难查、最容易被归因成"板子的问题"。
+
+## 代码
+
+### 1. 一键烧录 + 序列号 + 记录
+
+```python
+# burn.py —— 单工位一键烧录（Python 3.9+，需已安装 STM32CubeProgrammer 并加入 PATH）
+# 用法：python burn.py COM3            # COM3 是治具上读序列号/日志用的串口，可省略
+# 退出码：0 成功，1 烧录失败，2 型号或版本不符，3 序列号冲突
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+CLI = "STM32_Programmer_CLI"                  # 或写绝对路径
+HEX = "build/app.hex"                         # 固件
+SN_BIN = "build/_sn.bin"                      # 临时文件，每次生成
+SN_ADDR = "0x0800F800"                        # 必须与链接脚本预留区一致
+ALLOWED = ("STM32F103C8", "STM32F103CB")      # 型号白名单，按实际芯片改
+EXPECT_VER = "v1.4.2"                         # 与固件内版本结构体一致
+DB = "burn_records.jsonl"                     # 一行一条记录
+
+
+def run(args, timeout=60):
+    try:
+        p = subprocess.run([CLI, *args], capture_output=True, text=True, timeout=timeout)
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except FileNotFoundError:
+        return 127, f"找不到 {CLI}：先装 STM32CubeProgrammer 并把它加进 PATH"
+    except subprocess.TimeoutExpired:
+        return 124, "命令超时：先查探针接触与线束，不要盲目重试"
+
+
+def read_device():
+    rc, out = run(["-c", "port=SWD", "freq=4000"])
+    if rc != 0:
+        return None
+    for line in out.splitlines():
+        if "Device name" in line:
+            return line.split(":")[-1].strip()
+    return None
+
+
+def make_sn(seq):
+    # 号段由中心分配：前缀 + 批次 + 序号；这里只演示拼装规则
+    return f"HW24A{seq:05d}"
+
+
+def sn_already_used(sn):
+    if not os.path.exists(DB):
+        return False
+    with open(DB, encoding="utf-8") as f:
+        return any(json.loads(line).get("sn") == sn for line in f if line.strip())
+
+
+def write_sn(sn):
+    # 16 字节定长，尾部补 0；固件按同样格式解析
+    with open(SN_BIN, "wb") as f:
+        f.write(sn.encode("ascii").ljust(16, b"\x00"))
+    rc, out = run(["-c", "port=SWD", "freq=4000", "-d", SN_BIN, SN_ADDR, "-v"])
+    return rc == 0, out
+
+
+def log(**kw):
+    rec = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), **kw}
+    with open(DB, "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def main():
+    seq = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    sn = make_sn(seq)
+    t0 = time.time()
+
+    if shutil.which(CLI) is None:          # 先做环境预检，别让它在半路失败
+        print(f"找不到 {CLI}：先装 STM32CubeProgrammer 并把它加进 PATH")
+        return 127
+
+    if sn_already_used(sn):
+        print(f"序列号 {sn} 已存在")
+        log(sn=sn, result="SN_CONFLICT")
+        return 3
+
+    dev = read_device()
+    if dev is None or not dev.upper().startswith(ALLOWED):
+        print(f"型号不符或连接失败：{dev}")
+        log(sn=sn, result="DEVICE_MISMATCH", device=dev)
+        return 2
+
+    rc, out = run(["-c", "port=SWD", "freq=4000", "-e", "all"])
+    if rc != 0:
+        log(sn=sn, result="ERASE_FAIL", detail=out[-400:])
+        return 1
+
+    rc, out = run(["-c", "port=SWD", "freq=4000", "-d", HEX, "-v"])
+    if rc != 0:
+        log(sn=sn, result="FLASH_FAIL", device=dev, detail=out[-400:])
+        return 1
+
+    ok, out = write_sn(sn)
+    if not ok:
+        log(sn=sn, result="SN_FAIL", device=dev, detail=out[-400:])
+        return 1
+
+    # 复位后由固件自检；这里只保证板子回到运行态
+    run(["-c", "port=SWD", "freq=4000", "-rst"])
+
+    dt = round(time.time() - t0, 1)
+    print(f"OK {dev} sn={sn} {dt}s")
+    log(sn=sn, result="PASS", device=dev, version=EXPECT_VER, seconds=dt,
+        station=os.environ.get("STATION", "FCT-01"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+**预期现象**：一次成功会在 `burn_records.jsonl` 里留下一条 `result: PASS` 的记录，含序列号、型号、耗时、工位；型号不对的板子会被拦在擦除之前，**不会留下被擦掉一半的芯片**；工具不在 PATH 里时退出码是 127 并给出提示，不会抛一堆看不懂的异常。
+
+:::tip[版本闸门为什么没写进这段脚本]
+脚本里只落了型号与唯一性两道闸门。版本校验要做对，必须先有**固件里的版本块**（下一段的结构体）和它被固定在哪个地址，然后按地址读回比对——**地址没定死就写比对，比的是随机内存**。等你的链接脚本把版本块位置定下来，再加这十几行。
+:::
+
+### 2. 固件侧的版本结构体（供上位机读回校验）
+
+```c
+/*
+ * 版本信息块：链接脚本必须用 KEEP(*(.verinfo)) 把它固定在某个地址，
+ * 上位机按这个地址读回，就能确认"烧进去的确实是这一版"。
+ * 环境：arm-none-eabi-gcc + STM32 HAL；GNU ld 链接脚本
+ */
+#include <stdint.h>
+
+#define VERINFO_MAGIC 0x48575645u   /* "HWVE" */
+
+typedef struct {
+    uint32_t magic;          /* 固定魔数，防止读到空白 Flash 也当成有效 */
+    uint16_t ver_major;
+    uint16_t ver_minor;
+    uint16_t ver_patch;
+    uint16_t build_id;       /* 构建流水号，CI 每次加一 */
+    uint32_t git_hash;       /* 取短哈希，便于反查提交 */
+    uint32_t image_crc;      /* 镜像 CRC，与烧录文件一起生成 */
+} verinfo_t;
+
+/* 放在自定义段里，加 used 防止被优化掉 */
+__attribute__((used, section(".verinfo")))
+const verinfo_t g_verinfo = {
+    .magic     = VERINFO_MAGIC,
+    .ver_major = 1,
+    .ver_minor = 4,
+    .ver_patch = 2,
+    .build_id  = 0,
+    .git_hash  = 0,
+    .image_crc = 0,
+};
+
+/* 自检命令里回读：magic 不对就说明这段没被正确烧入 */
+int verinfo_is_valid(void)
+{
+    return g_verinfo.magic == VERINFO_MAGIC && g_verinfo.ver_major == 1;
+}
+```
+
+配套的链接脚本片段（放在 `.text` 之前，地址与 `SN_ADDR` 错开）：
+
+```ld
+.verinfo : ALIGN(4)
+{
+  KEEP(*(.verinfo))
+} > FLASH
+```
+
+## 验证
+
+| 验证项 | 怎么做 | 通过判据 |
+| --- | --- | --- |
+| **节拍** | 连续跑 50 台，从日志算 P50 与 P95 | P50 达到设计节拍；P95 不超过 P50 的 1.5 倍 |
+| **无人干预** | 50 台里人为插手几次 | 0 次；有插手就说明流程里还有人工判断 |
+| **防错真的会拦** | 故意放一块型号不同的板、烧一份旧固件、重复用一个序列号 | 三种情况分别返回 2 / 2 / 3，且板子没被擦除 |
+| **接触稳定性** | 空压 200 次后再烧 20 台 | 失败率没有上升；接触电阻无明显变化 |
+| **记录可追溯** | 随手抽 3 台成品，按 SN 反查 | 能查到时间、型号、固件版本、工位、操作员 |
+| **型号校验不是摆设** | 把白名单改成不含当前芯片，再烧一次 | 脚本拒绝，退出码 2 |
+
+:::tip[验证防错要用"故意犯错"的方式]
+防错最怕的不是"没写"，而是"写了但从来没触发过"。**每一条闸门都要有一次被触发的记录**，否则你不知道它是真在拦，还是永远返回真。
+:::
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| **偶发烧录失败，重压就好** | 探针接触不良：针尖氧化、行程不足、地针太少 | 换针；加限位让压合行程固定；每路信号配地；SWD 时钟先降到 4000 kHz 以下试 |
+| **同一条命令在工位 1 好、工位 2 失败** | 线束长度差太多，或工位 USB 供电不稳 | 统一线束长度；带独立供电的 USB HUB；比较两台的 SWD 时钟设置 |
+| **读 ID 时好时坏，写入几乎不成功** | 地线数量不足，回流失效 | 增加地针，缩短线束；把调试器的地与治具的地单点连接 |
+| **板子压上去就花屏/不启动，松开正常** | 压合力过大，板子变形或压到器件 | 加限位块，把压力限制在探针额定范围；检查探针是否正对焊盘中心 |
+| **序列号重复** | 号段分配靠人工、或脚本没查唯一性 | 号段由中心发放；写入前查库；数据库加唯一约束 |
+| **烧完不跑，灯不亮** | 烧录成功后没复位，或复位进了 bootloader（BOOT0 还在高） | 脚本末尾显式复位；治具上把 BOOT0 固定为 0 |
+| **两块板同时烧，报错看不懂** | 两个进程抢同一个调试器 | 一工位一进程；用调试器序列号区分多台 |
+| **换班后批量烧错版本** | 镜像文件放在本机，换人换目录 | 镜像从服务器拉取并校验哈希；版本不符直接拒绝 |
+| **治具用了半年，不良率突然上升** | 探针接近机械寿命，弹簧疲劳 | 按厂商寿命参数预防性更换，不要等坏 |
+
+## 下一步
+
+- 单台怎么把工具装好、连上：[装工具链](../stm-basics/05-toolchain)
+- SWD 接线与连不上怎么排：[硬件准备与 ST-Link](../stm-basics/04-hardware)
+- 烧完之后怎么测：[产线功能测试](./03-functional-test)
+- 板子怎么设计才好下探针：[可制造性设计](./01-dfm)
+- bootloader 与启动模式：[bootloader 专题](../../chips/stm32/bootloader)
+- 串口日志本身的用法：[09 串口](../stm-basics/09-uart)
+
+## 参考资料
+
+| 内容 | 来源 |
+| --- | --- |
+| `STM32_Programmer_CLI` 的连接、擦除、下载、校验、复位参数含义（本页脚本调用的命令） | ST《UM2237 STM32CubeProgrammer user manual》：https://www.st.com/resource/en/user_manual/um2237-stm32cubeprogrammer-toolset-for-stm32-products-stmicroelectronics.pdf |
+| J-Link 的下载速度、目标接口速率、VCOM 等规格（换调试器时用来估算收益） | SEGGER J-Link 产品页：https://www.segger.com/products/debug-probes/j-link/ |
+| J-Link Commander 的批量烧录命令与脚本模式（`si`、`speed`、`connect`、`loadfile`、`r`、`q`） | SEGGER《UM08001 J-Link / J-Trace User Guide》：https://kb.segger.com/UM08001_J-Link_/_J-Trace_User_Guide |
+
+:::warning[关于本页的参数]
+`freq=4000`、`SN_ADDR`、探针寿命、节拍目标都是**示例值**，必须换成你手上芯片、治具和订单的实际值。工具参数名以 `STM32_Programmer_CLI -h` 的输出为准，探针寿命以探针厂商 datasheet 为准。
+:::

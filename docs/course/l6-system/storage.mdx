@@ -28,12 +28,12 @@ flowchart TD
   F -->|是| G[SD 卡 + FAT32]
 ```
 
-| 方案 | 位置 | 掉电安全 | 适用 |
+| 方案 | 位置 | 掉电行为 | 适用 |
 | --- | --- | --- | --- |
-| NVS | 专用分区 | ✅ 写时双份备份 | 配置、少量键值 |
-| **LittleFS** | 分区 | ⚠️ 一般 | 小型文件系统，新项目默认 |
-| **SPIFFS** | 分区 | ⚠️ 一般 | 只为兼容老项目 |
-| **FATFS** | SD 卡/分区 | ✅ | 大容量、要与 PC 互通 |
+| NVS | 专用分区 | ✅ 追加写 + 旧值作废，断电最多丢正在写的那一条 | 配置、少量键值 |
+| **LittleFS** | 分区 | ✅ 元数据 copy-on-write，断电回退到上一个一致状态；**未 sync 的文件内容会丢** | 小型文件系统，新项目默认 |
+| **SPIFFS** | 分区 | ⚠️ 弱，掉电容易整卷损坏 | 只为兼容老项目 |
+| **FATFS** | SD 卡/分区 | ⚠️ **无事务**，FAT 表和目录区写到一半断电就会损坏 | 大容量、要与 PC 互通 |
 
 ## 2. NVS：必用的基础
 
@@ -95,7 +95,7 @@ esp_vfs_littlefs_conf_t fs_conf = {
     .base_path = "/data",               // 挂载后文件都出现在 /data/ 目录下
     .partition_label = "storage",       // 用分区表里哪个分区（见分区表章节）
     .max_files = 4,                     // 同时最多打开几个文件
-    .format_if_mount_failed = true,     // ★ 挂载失败就格式化，省去手工处理
+    .format_if_mount_failed = false,   // ★ 生产环境保持 false：挂载失败只报错，绝不清数据
 };
 ESP_ERROR_CHECK(esp_vfs_littlefs_register(&fs_conf));
 
@@ -103,7 +103,7 @@ ESP_ERROR_CHECK(esp_vfs_littlefs_register(&fs_conf));
 FILE *f = fopen("/data/log.txt", "w");
 if (f) {
     fprintf(f, "hello %d\n", 42);
-    fclose(f);                         // ★ 不 fclose 数据不会落盘
+    fclose(f);                         // ★ 关闭时 LittleFS 才提交文件改动；不 close 等于没写完
 }
 
 char buf[64];
@@ -118,7 +118,7 @@ LittleFS vs SPIFFS：
 
 | | LittleFS | SPIFFS |
 | --- | --- | --- |
-| 掉电恢复 | 更好（有块校验） | 较差 |
+| 掉电恢复 | 元数据 COW，断电回退到上一个一致状态 | 较差，掉电容易整卷损坏 |
 | 目录支持 | 完整 | 有限（平铺） |
 | 大文件 | 好 | **单文件不能超 1/2 分区大小** |
 | 速度 | 快 | 慢 |
@@ -126,40 +126,53 @@ LittleFS vs SPIFFS：
 
 ## 4. 掉电安全的写入
 
-**文件系统在写过程中断电 = 该文件损坏**（LittleFS 只保证"文件系统不瘫"，不保证"每个文件都完好"）。日志类应用要这样做：
+LittleFS 的保证要分清两层：
+
+- **文件系统不坏**：元数据用 copy-on-write，rename/remove 都是原子的，断电只会回退到上一个一致状态
+- **文件内容不丢**：文件改动在 `sync()`/`close()` 之前**没有提交**，这期间断电，文件会回退到上次提交的内容
+
+日志类应用要这样做：
 
 ```c
-// 追加写 + 每条落盘
+// 追加写 + 每条提交
 FILE *f = fopen("/data/log.txt", "a");   // "a" = 追加模式
 if (f) {
     fprintf(f, "%.3f,%u\n", ts, value);
-    fflush(f);          // 刷缓冲到 Flash
-    fclose(f);          // 关闭才算真正写完
+    fsync(fileno(f));   // ★ 把 stdio 缓冲交给 VFS 并提交到介质，断电后这条还在
+    fclose(f);
 }
 ```
 
+`fflush()` 只是把 stdio 的用户态缓冲交给 VFS，**不等于写进 Flash**；要保证落盘必须 `fsync(fileno(f))`（VFS 层会调用底层 `fsync`）或 `f_sync()`（FatFs 原生 API）。
+
 更稳的做法（重要日志）：
 
-- **写新文件 → 成功后改名为正式名**（"原子替换"：rename 在 LittleFS 上是原子的）。断电要么是旧文件要么是旧文件+完整的新文件，不会出现半个
+- **写新文件 → 成功后改名为正式名**（"原子替换"：rename 在 LittleFS 上是原子的）。断电要么是旧文件，要么是完整的新文件，不会出现半个
 - 日志按天/按大小滚动分文件，单个文件坏了损失有限
 
 ## 5. 磨损均衡（Flash 寿命的算术）
 
 Flash 有个物理极限：**每个块的擦写寿命约 10 万次**——超过后块开始出错。磨损均衡（Wear Levelling）就是"把擦写均匀摊到所有块上"，避免某一块被写死。
 
-**算一笔账**（这是嵌入式工程师的基本功）：
+**算账的正确姿势**：一块存储能承受的写入总量 ≈ 擦写寿命 × 分区容量；再除以每天实际写入量，才是寿命。
 
 ```text
-NVS 分区 24KB，每写一条配置触发约 4KB 擦写：
-10 万次 × 4KB = 400MB 总写入量
+【NVS】分区 24KB、耐久 10 万次 → 可写入总量 ≈ 10 万 × 24KB = 2.4GB
+NVS 是追加写：每次 set+commit 只追加一条约 32B 的条目，一页 4KB 能放 126 条，写满才擦一次
+每天改 100 次配置 ≈ 3.2KB/天
+2.4GB ÷ 3.2KB/天 ≈ 75 万天 —— 寿命瓶颈不在擦写次数，而在分区够不够大
 
-每天写 100 条配置 → 400MB ÷ (100 × 4KB) ≈ 1000 天 ≈ 2.7 年 ✓ 够用
-
-如果每秒写一条日志到 1MB 文件分区：
-1MB × 10 万次 ÷ 1MB/秒 = 10 万秒 ≈ 1.2 天 ✗ 一天多就写死了！
+【文件日志】寿命天数 ≈ 10 万 × 分区容量 ÷ 每天写入量
+每秒 1KB 日志 = 84MB/天，1MB 分区
+10 万 × 1MB ÷ 84MB/天 ≈ 1200 天 ≈ 3 年   ← 不是"一天写死"
+1MB 分区撑 3 年，换成 8MB 分区就是 24 年
 ```
 
-**结论：高频写的数据要有专门的策略**——攒一批再写（内存里缓冲 60 秒的量一次落盘）、只写变化的字段、或者牺牲"立刻持久"改用 NVS 的键覆盖。`idf.py menuconfig` 里 FATFS 的 Wear Levelling 选项就是干这个的。
+**结论：真正写死 Flash 的是"写入量 ÷ 分区容量"这个比值**。降低手段：
+- 攒一批再写（内存缓冲 30～60 秒一次落盘），把写入量直接降一到两个数量级
+- 只写变化的字段，别整包重写
+- 日志分区给足容量，别用 1MB 分区存每秒一条的日志
+- 频繁追加的小数据先考虑 NVS（追加写 + 页内回收），而不是每毫秒 fwrite 一次
 
 ## 6. SD 卡
 
@@ -170,13 +183,19 @@ NVS 分区 24KB，每写一条配置触发约 4KB 擦写：
 sdmmc_host_t host = SDMMC_HOST_DEFAULT();
 sdmmc_slot_config_t slot = SDMMC_SLOT_CONFIG_DEFAULT();
 esp_vfs_fat_sdmmc_mount_config_t mount = {
-    .format_if_mount_failed = true,
+    .format_if_mount_failed = false,   // ★ 别开！否则卡读不出来时会被直接格式化，整卡数据没了
     .max_files = 8,
 };
 sdmmc_card_t *card;
 ESP_ERROR_CHECK(esp_vfs_fat_sdmmc_mount("/sdcard", &host, &slot, &mount, &card));
 // 之后 /sdcard/ 下就是标准文件操作
 ```
+
+:::danger[`format_if_mount_failed` 会清空整张卡]
+这个开关的语义是"**挂载失败就格式化整块介质**"，失败原因包括卡松动、接触不良、文件系统轻微损坏——都是可以救回来的情况。生产固件里长期开着它，等于给用户数据装了一个"随机格式化"开关。
+
+只有**首次初始化一张确认是空白的新卡**时，才临时置 `true`，初始化完立刻改回 `false` 并重新编译。
+:::
 
 （SPI 模式接 SD 卡用 `esp_vfs_fat_sdspi_mount`，引脚更省但慢。）
 
@@ -192,9 +211,9 @@ SD 卡必配（和快速上手里说的一样，在 IDF 里同样适用）：
 | 现象 | 原因 |
 | --- | --- |
 | `nvs_flash_init` 报 no free pages | 分区损坏，erase 重来（代码里的标准分支就是干这个的） |
-| 挂载失败 | 分区不存在或 subtype/label 写错；`format_if_mount_failed` 没开 |
-| 文件写进去是空的 | 忘了 `fclose`/`fflush` |
-| 写到一半断电文件损坏 | 没做"写新文件+改名"的原子替换 |
+| 挂载失败 | 分区不存在、subtype/label 写错，或卡接触不良；先查 label 和硬件，**不要**为了"自动恢复"去开 `format_if_mount_failed` |
+| 文件写进去是空的 | 忘了 `fclose()`，或写了但没 `fsync()` 就断电 |
+| 写到一半断电文件回退/损坏 | 没做"写新文件+改名"的原子替换，或没在关键点 `fsync()` |
 | 长时间后写入变慢/失败 | 磨损均衡没开，或超出 Flash 寿命（算上面的账） |
 | SPIFFS 单文件写不进去 | 超过分区一半大小，换 LittleFS |
 | NVS 写了重启就丢 | 忘了 `nvs_commit()` |

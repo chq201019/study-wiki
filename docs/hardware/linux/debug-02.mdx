@@ -6,7 +6,7 @@ description: "调试与优化 第 2 部分：性能工具：有什么用什么"
 ---
 
 # 02 性能工具：有什么用什么
-### 5.1 实测工具可用性
+## 5.1 实测工具可用性
 
 ```bash
 $ for t in top htop iostat vmstat mpstat sar perf strace ltrace tcpdump slabtop; do ... done
@@ -39,7 +39,7 @@ slabtop   OK
 apt install sysstat strace tcpdump linux-perf    # Debian/Ubuntu 包名可能随版本变化
 ```
 
-### 5.2 没有工具时的替代方案
+## 5.2 没有工具时的替代方案
 
 **这是本页最实用的一节**——板子上往往什么都没装。
 
@@ -57,7 +57,7 @@ apt install sysstat strace tcpdump linux-perf    # Debian/Ubuntu 包名可能随
 | **内核内存** | `cat /proc/slabinfo`；`cat /proc/meminfo` 的 `Slab` 项 |
 | **中断** | `cat /proc/interrupts`；`cat /proc/softirqs` |
 
-### 5.3 实测：/proc 提供的性能数据
+## 5.3 实测：/proc 提供的性能数据
 
 ```bash
 $ cat /proc/loadavg
@@ -97,7 +97,7 @@ b=$(awk '/^cpu /{print $2+$3+$4+$5+$6+$7+$8, $5}' /proc/stat)
 # 计算 1 - idle差/总差
 ```
 
-### 5.4 实测：进程状态与排序
+## 5.4 实测：进程状态与排序
 
 ```bash
 $ ps -eo pid,ppid,stat,ni,pri,%cpu,%mem,etime,comm --sort=-%cpu --no-headers | head -5

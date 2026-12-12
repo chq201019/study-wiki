@@ -1,0 +1,448 @@
+---
+id: 03-linked-list
+title: "链表：什么时候它真的比数组快"
+sidebar_position: 3
+description: "链表插入 O(1) 的前提条件、哨兵节点怎样消掉边界分支、快慢指针判环的证明思路、LRU 的哈希加链表组合，以及 MCU 上为什么常把链表改成数组加索引池。"
+---
+
+# 链表：什么时候它真的比数组快
+
+**这页解决什么问题**：面试和评审里最常见的断言是"链表插入删除 O(1)，所以比数组快"。可你把手写链表换进热路径后，程序反而慢了；或者你在 MCU 上为 1000 个传感器节点逐个 `malloc`，跑了两天开始随机死机，查到最后不是泄漏，是碎片。链表的价值不在复杂度表上，而在**它允许你在不搬移其它元素的前提下改结构**——这个前提成不成立，决定了它到底快不快。
+
+这页和 [STL 容器选型](../cpp/container-choice) 的分工：那页从 C++ 标准库的角度比较 `vector`/`list`/`deque` 的实际表现；这页讲链表的**指针操作本身**、判环与 LRU 这类组合结构，以及嵌入式里"用数组模拟链表"的工程做法。C 代码不依赖任何库。
+
+## 原理
+
+### 节点、头指针、哨兵
+
+单链表每个节点只存"下一个是谁"：`struct node { int value; struct node *next; };`。这个结构决定了它的能力边界：头插和在已知节点后插入都是 O(1)，只改一两个指针；删除已知节点需要前驱，单链表要么从头找（O(n)），要么用"把后继的值抄过来再删后继"的取巧写法；随机访问只能一步一步走，是 O(n)。
+
+**哨兵节点**（sentinel，也叫哑节点/dummy）是一个不存数据的节点，挂在链表头部（双向链表可以头尾各一个）。它的作用不是省时间，而是**消掉边界分支**：有了哨兵，每个真实节点都有一个前驱，"在头部插入"和"在中间插入"变成同一段代码，"删除第一个节点"也不再是特例。代价是多一个节点的内存，和一个必须始终维护的约定：**哨兵不参与业务数据**。
+
+```mermaid
+flowchart LR
+    subgraph MAP["哈希表：key 直接定位节点"]
+        K1["key=A"] --> P1["节点引用"]
+        K2["key=B"] --> P2["节点引用"]
+    end
+    subgraph LIST["双向链表：头部是最近使用"]
+        H["哨兵 head"] --> A["节点 A"]
+        A --> B["节点 B"]
+        B --> T["哨兵 tail"]
+    end
+    P1 -.-> A
+    P2 -.-> B
+```
+
+上图就是 LRU 的核心：**哈希表负责 O(1) 找到节点，链表负责 O(1) 调整顺序**。缺任何一半都不成立——只用链表找 key 是 O(n)，只用哈希表没法知道"谁最久没被用"。
+
+### 什么时候链表真的更快
+
+先把复杂度表和真实代价放一起看：
+
+| 操作 | 数组 | 单链表 | 真实情况 |
+| --- | --- | --- | --- |
+| 随机访问 `a[i]` | O(1) | O(n) | 数组完胜 |
+| 头部插入 | O(n) 搬移 | O(1) | 搬移是 `memmove`，顺序带宽，n 不大时极快 |
+| 已知节点后插入 | O(n) 搬移 | O(1) | 链表赢，前提是"节点已经在手" |
+| 删除已知节点 | O(n) 搬移 | O(1)（双向） | 单链表还要找前驱 |
+| 按值查找 | O(n) 顺序扫 | O(n) 指针跳 | 数组通常更快，缓存友好 |
+| 尾部追加 | 摊还 O(1) | O(1)（有 tail） | 平手 |
+| 每元素额外开销 | 0 | 1～2 个指针 | 链表更费内存 |
+| 缓存局部性 | 好 | 差 | 链表每个节点可能一次 miss |
+
+结论可以压缩成三句话：
+
+1. **链表赢在"节点已经在手"的插入删除**。比如内核里的设备链表、订阅者回调、LRU 节点提升——调用方持有节点指针，改指针就完事，不碰其它元素。
+2. **链表输在遍历和查找**。每跳一次都是一次潜在 cache miss，而数组的扫描能触发预取、能向量化。
+3. **n 很小时数组几乎总赢**。搬移几个元素比一次指针追逐还便宜，还省掉节点开销；反过来，元素很大且不能搬移时（比如 4KB 的结构体），链表只改两个指针的优势才明显。
+
+### 快慢指针：判环与找入口
+
+Floyd 判环：慢指针一次走一步，快指针一次走两步。如果链表有环，两者最终一定在环上相遇；如果无环，快指针先碰到 `NULL`。为什么一定相遇：进入环后，快指针相对慢指针每轮靠近一步，环长有限，追上的那一步必然发生。
+
+找**环入口**的做法是：相遇后把慢指针放回 head，两个指针都改成一次走一步，再次相遇的位置就是入口。证明如下（设 head 到入口距离 `a`，入口到相遇点距离 `b`，相遇点回到入口距离 `c`，环长 `L = b + c`）：
+
+- 相遇时慢指针走了 `a + b`，快指针走了 `a + b + kL`；
+- 快指针速度是两倍：`2(a + b) = a + b + kL`，即 `a + b = kL`；
+- 所以 `a = kL - b = (k - 1)L + c`，也就是"从 head 走到入口"和"从相遇点走到入口"距离模 `L` 同余；
+- 两个指针同速走，必然在入口相遇。
+
+### MCU 上链表节点的真实开销
+
+在 64 位宿主上，`struct node { int value; struct node *next; }` 是 16 字节（4 字节 `int` + 4 字节填充 + 8 字节指针）；在 32 位 MCU 上是 8 字节（4 + 4）。注意**载荷只有 4 字节，剩下一半以上是链接开销**。
+
+比节点本身更麻烦的是分配：
+
+- 每个 `malloc` 的块还有分配器头部和对齐填充，实际占用比 `sizeof(node)` 大（具体多少取决于堆实现）。
+- 节点分散在堆里，遍历时每个节点都可能触发一次 cache miss；Cortex-M7 这类带 D-Cache 的芯片上，这个差距很明显。
+- 长时间运行、频繁分配释放不同大小的块，会产生**外部碎片**：总空闲够，但没有一块连续的够大。嵌入式设备"跑几天就死"经常是这个原因，而不是泄漏。
+- 没有 MMU、没有压缩，碎片一旦形成就无法整理。
+
+| 方案 | 每节点开销（32 位 MCU） | 容量 | 碎片风险 | 失败时的表现 |
+| --- | --- | --- | --- | --- |
+| 每节点 `malloc`（32 位载荷） | 8 字节 + 分配器头与对齐 | 受剩余堆限制 | 有，随时间累积 | 运行期返回 `NULL` |
+| 静态池 + 16 位索引（16 位载荷） | 4 字节，无分配器头 | 编译期固定 | 无 | 池空返回 `NIL`，可预期 |
+| 静态池 + 指针（32 位载荷） | 8 字节，无分配器头 | 编译期固定 | 无 | 同上，但索引不省内存 |
+
+### 数组模拟链表：索引池
+
+把节点放进一个固定数组，`next` 不再是地址而是**数组下标**，再空出一个 `NIL` 表示"没有下一个"。所有空闲槽串成一条 **free list**：分配就是从头部摘一个，释放就是把它塞回头部，都是 O(1)。
+
+这样做的好处：
+
+1. **内存固定且可检查**：`sizeof(pool)` 在编译期确定，链接器把它放进 `.bss`，运行期不会分配失败；`i < CAP` 还能挡掉野索引，池也能整体 `memcpy` 或写进 Flash。
+2. **不会碎片化，缓存更友好**：槽大小一致，释放的槽马上能被同类型请求复用；节点在数组里按分配顺序大致连续，遍历时 miss 更少。
+3. **索引比指针省**：16 位索引能表示 65535 个节点（`0xFFFF` 留给 `NIL`）；在 32 位 MCU 上索引比指针窄 2 字节，载荷较小时才真正省下来。
+
+代价：
+
+- **容量固定**，池空就是池空，必须有降级策略（丢最旧、返回错误、扩容另一个池）。
+- **索引需要转换**，调试器里看到的是下标不是地址。
+- **ABA 问题**：同一个索引被释放再分配后，旧代码手里的索引会指向新节点。需要版本号/代数（generation）时，索引要加上一个计数器。
+
+## 怎么做
+
+1. **先定所有权**：节点由谁分配、谁释放、生命周期多长。嵌入式优先用池，桌面/服务端可以用 `malloc`，但要在文档里写清"调用方负责释放"。
+2. **加哨兵**：单链表加一个 dummy head；双向链表加 head 和 tail 两个哨兵，并让它们互相指向，形成空环。这样插入删除都不需要判空。
+3. **改指针的顺序**：先让新节点接上后继，再让前驱指向新节点（`n->next = p->next; p->next = n;`）。反过来会丢掉后半条链。
+4. **删除前先保存后继**：`next = p->next;` 再改链接，最后才释放 `p`；释放后不要再读 `p->next`。
+5. **遍历加保护**：外部数据构造的链表可能带环，遍历时加步数上限（超过节点总数就报错），或者先跑一次判环。
+6. **LRU 的更新顺序**：命中时先从链表摘下来、再挂到头部，同时哈希表**不需要**改（key 到节点的映射没变）；淘汰时先拿到尾节点的 key，从哈希表删掉，再摘链、还池。
+
+## 代码
+
+### C：哨兵单链表、反转、判环
+
+环境：`gcc -std=c11 -O2 -Wall -Wextra`，节点用静态数组提供，不依赖 `malloc`，便于在 MCU 上照搬。
+
+```c
+/* list_ops.c */
+#include <stddef.h>
+#include <stdio.h>
+
+struct node {
+    int value;
+    struct node *next;
+};
+
+static void insert_after(struct node *pos, struct node *n)
+{
+    n->next = pos->next;
+    pos->next = n;
+}
+
+/* 有哨兵：删除首节点和删除中间节点是同一段代码 */
+static int remove_value(struct node *sentinel, int value)
+{
+    struct node *prev = sentinel;
+    while (prev->next != NULL) {
+        if (prev->next->value == value) {
+            struct node *dead = prev->next;
+            prev->next = dead->next;
+            return 1;
+        }
+        prev = prev->next;
+    }
+    return 0;
+}
+
+static void reverse_after(struct node *sentinel)
+{
+    struct node *prev = NULL;
+    struct node *cur = sentinel->next;
+    while (cur != NULL) {
+        struct node *next = cur->next;   /* 先存后继，否则丢链 */
+        cur->next = prev;
+        prev = cur;
+        cur = next;
+    }
+    sentinel->next = prev;
+}
+
+/* 有环返回入口节点，无环返回 NULL */
+static struct node *cycle_entry(struct node *head)
+{
+    struct node *slow = head, *fast = head;
+    while (fast != NULL && fast->next != NULL) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) {
+            slow = head;
+            while (slow != fast) {
+                slow = slow->next;
+                fast = fast->next;
+            }
+            return slow;
+        }
+    }
+    return NULL;
+}
+
+static void print_list(const char *tag, const struct node *head)
+{
+    printf("%s:", tag);
+    for (const struct node *p = head; p != NULL; p = p->next) {
+        printf(" %d", p->value);
+    }
+    printf("\n");
+}
+
+int main(void)
+{
+    struct node pool[5];
+    struct node sentinel = {0, NULL};
+
+    for (int i = 0; i < 5; i++) {
+        pool[i].value = i + 1;
+        pool[i].next = NULL;
+        insert_after(&sentinel, &pool[i]);   /* 头插：最终是 5 4 3 2 1 */
+    }
+    print_list("built ", sentinel.next);
+
+    remove_value(&sentinel, 3);
+    print_list("del 3 ", sentinel.next);
+
+    reverse_after(&sentinel);
+    print_list("rev   ", sentinel.next);
+
+    pool[4].next = &pool[1];                 /* 5 指回 2，制造环 */
+    struct node *entry = cycle_entry(sentinel.next);
+    printf("cycle entry=%d\n", entry ? entry->value : -1);
+    pool[4].next = NULL;                     /* 拆环 */
+
+    printf("sizeof(node)=%zu\n", sizeof(struct node));
+    return 0;
+}
+```
+
+**输出**（本机 64 位；32 位 MCU 上最后一行是 `sizeof(node)=8`）：
+
+```text
+built : 5 4 3 2 1
+del 3 : 5 4 2 1
+rev   : 1 2 4 5
+cycle entry=2
+sizeof(node)=16
+```
+
+注意 `del 3` 之后链表是 `5 4 2 1`，反转后是 `1 2 4 5`，不是 `1 2 3 4 5`——**删除已经改变了数据**，这类"看起来差不多"的结果正是链表调试时最容易看漏的地方。
+
+### C：用数组和索引池模拟链表
+
+环境同上。槽是 4 字节（`uint16_t` 值 + `uint16_t` next），空闲槽串成 free list；`NIL` 用 `0xFFFF` 表示。
+
+```c
+/* pool_list.c */
+#include <stdint.h>
+#include <stdio.h>
+
+#define CAP 8
+#define NIL 0xFFFFu
+
+struct slot {
+    uint16_t value;
+    uint16_t next;
+};
+
+static struct slot pool[CAP];
+static uint16_t free_head;   /* 空闲链头 */
+static uint16_t list_head;   /* 数据链头 */
+
+static void pool_init(void)
+{
+    for (uint16_t i = 0; i < CAP; i++) {
+        pool[i].value = 0;
+        pool[i].next = (uint16_t)((i + 1 < CAP) ? i + 1 : NIL);
+    }
+    free_head = 0;
+    list_head = NIL;
+}
+
+static uint16_t pool_alloc(void)
+{
+    uint16_t i = free_head;
+    if (i == NIL) return NIL;
+    free_head = pool[i].next;
+    pool[i].next = NIL;
+    return i;
+}
+
+static void pool_free(uint16_t i)
+{
+    pool[i].next = free_head;
+    free_head = i;
+}
+
+static void push_front(uint16_t i, uint16_t value)
+{
+    pool[i].value = value;
+    pool[i].next = list_head;
+    list_head = i;
+}
+
+int main(void)
+{
+    pool_init();
+
+    for (uint16_t v = 1; v <= 3; v++) {
+        uint16_t i = pool_alloc();
+        if (i == NIL) return 1;
+        push_front(i, v);
+    }
+
+    printf("list:");
+    for (uint16_t i = list_head; i != NIL; i = pool[i].next) {
+        printf(" %u", pool[i].value);
+    }
+    printf("\n");
+
+    /* free list 的 LIFO 行为：释放后马上分配，拿回同一个槽 */
+    uint16_t t = pool_alloc();
+    pool_free(t);
+    uint16_t u = pool_alloc();
+    printf("reuse same slot=%d\n", t == u);
+    pool_free(u);                        /* 还回去，保持池的状态干净 */
+
+    /* 把池用满：再要一个应该拿到 NIL */
+    int extra = 0;
+    while (pool_alloc() != NIL) extra++;
+    printf("extra=%d full_alloc=%u\n", extra, (unsigned)pool_alloc());
+    printf("slot=%zu total=%zu\n", sizeof pool[0], sizeof pool);
+    return 0;
+}
+```
+
+**输出**：
+
+```text
+list: 3 2 1
+reuse same slot=1
+extra=5 full_alloc=65535
+slot=4 total=32
+```
+
+8 个槽共 32 字节，每个槽 4 字节（16 位载荷 + 16 位索引）。注意：如果载荷是 32 位 `int`，4 字节载荷 + 2 字节索引对齐后通常仍是 8 字节——索引池省下的是**分配器头部和碎片**，以及索引比指针窄的那 2 字节，并不保证把节点大小减半。
+
+### Python：哈希表 + 双向链表实现 LRU
+
+环境：CPython 3.8+。用两个哨兵（head/tail）夹住真实节点，命中后把节点摘下来挂到 head 后面。
+
+```python
+# lru.py
+class Node:
+    __slots__ = ("key", "val", "prev", "next")
+
+    def __init__(self, key=None, val=None):
+        self.key = key
+        self.val = val
+        self.prev = self.next = None
+
+
+class LRU:
+    def __init__(self, cap):
+        self.cap = cap
+        self.map = {}                 # key -> Node
+        self.head = Node()            # 哨兵
+        self.tail = Node()            # 哨兵
+        self.head.next = self.tail
+        self.tail.prev = self.head
+
+    def _unlink(self, n):
+        n.prev.next = n.next
+        n.next.prev = n.prev
+
+    def _push_front(self, n):
+        n.next = self.head.next
+        n.prev = self.head
+        self.head.next.prev = n
+        self.head.next = n
+
+    def get(self, key):
+        n = self.map.get(key)
+        if n is None:
+            return None
+        self._unlink(n)
+        self._push_front(n)
+        return n.val
+
+    def put(self, key, val):
+        n = self.map.get(key)
+        if n is not None:
+            n.val = val
+            self._unlink(n)
+            self._push_front(n)
+            return
+        if len(self.map) >= self.cap:
+            last = self.tail.prev          # 最久未使用
+            self._unlink(last)
+            del self.map[last.key]         # 两处都要删，少一处就是泄漏
+        n = Node(key, val)
+        self.map[key] = n
+        self._push_front(n)
+
+
+lru = LRU(2)
+lru.put(1, "a")
+lru.put(2, "b")
+print("get 1 ->", lru.get(1))          # 1 变成最近使用
+lru.put(3, "c")                        # 容量满，应淘汰 2 而不是 1
+print("get 2 ->", lru.get(2))
+print("get 1 ->", lru.get(1))
+print("get 3 ->", lru.get(3))
+```
+
+**输出**：
+
+```text
+get 1 -> a
+get 2 -> None
+get 1 -> a
+get 3 -> c
+```
+
+`get(2)` 返回 `None`、而 `get(1)` 仍然命中，说明淘汰的是最久未使用的 2，而不是刚被 `get` 过的 1。
+
+真实项目里 Python 直接用 `functools.lru_cache` 或 `OrderedDict.move_to_end` 就够了；手写这一版的意义是**看清"哈希 + 链表"各自负责什么**，以及移植到 C 时哪些指针必须同步更新。
+
+## 验证
+
+1. **输出与预期逐行对齐**：`built`、`del 3`、`rev`、`cycle entry` 四行必须完全一致；特别是删除后再反转，结果不是原始序列。
+2. **反转两次等于原链表**：在代码里连续调用 `reverse_after` 两次，再和备份比较。这是最省事的指针改写自检。
+3. **无环也要返回 `NULL`**：拆掉环后调用 `cycle_entry`，预期返回 `NULL`；如果返回了非空，说明判环循环写错了。
+4. **池的容量边界**：池满时 `pool_alloc` 必须返回 `NIL`；`pool_free` 之后必须能立刻再分配。把 `CAP` 改成 1、2、3 各跑一遍，边界最容易在这里暴露。
+5. **sanitizer / valgrind**：把节点改成 `malloc` 分配时，用 `-fsanitize=address,undefined` 或 `valgrind --leak-check=full` 跑一遍；特别关注"删除后继续读 `p->next`"和"free 了还在链表里"。
+6. **LRU 的淘汰顺序**：容量 2 时依次 `put(1)`、`put(2)`、`get(1)`、`put(3)`，被淘汰的必须是 2；再 `get(2)` 应返回 `None`。若淘汰了 1，说明命中没有移到头部；若 2 还在，说明淘汰没有取尾部。
+7. **MCU 上量一下**：分配 1000 个节点前后各读一次堆剩余（如 `xPortGetFreeHeapSize`），差值除以 1000 就是每个节点的真实开销；再跑 24 小时压力测试，看剩余堆是否持续下降（泄漏）或分配失败（碎片）。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 反转后只剩一个节点 | 改 `cur->next` 前没保存后继 | 先 `next = cur->next`，再改指针 |
+| 删除后程序随机崩 | 释放了节点，但链表里还留着它的地址 | 先摘链、再释放；释放后把指针置 `NULL` |
+| 判环时崩溃 | `fast->next` 为空还继续取 `fast->next->next` | 循环条件写 `fast && fast->next` |
+| 有环时遍历卡死 | 业务遍历没做环检测 | 加步数上限，或先跑一次 `cycle_entry` |
+| 哨兵被当成数据 | 遍历从哨兵开始，或把哨兵算进长度 | 遍历从 `sentinel.next` 开始，计数不含哨兵 |
+| 池里的索引指向新节点 | 槽被释放后复用，旧索引变成别名（ABA） | 索引配 generation，或明确所有权 |
+| LRU 内存持续上涨 | 淘汰时只摘链、没删哈希表 | 两处同时删，写成一个 `_remove` 函数 |
+| 链表比数组慢很多 | 遍历时每个节点一次 cache miss | 数据量小或需要遍历时改用数组；节点按分配顺序集中 |
+| MCU 跑几天后 `malloc` 失败 | 长期分配释放导致外部碎片 | 改用固定大小池，或启动时一次性分配 |
+
+:::danger[链表不是"更高级的数组"]
+它解决的是"在不搬移其它元素的前提下改结构"，不是"更快的容器"。如果你的操作主要是遍历、查找、尾部追加，数组几乎总是更好的选择；只有当调用方手里已经握着节点、或者元素大到不能搬时，链表的结构优势才兑现成性能优势。
+:::
+
+## 下一步
+
+- [数组与字符串](./02-array-string)：先看连续内存的红利，再决定要不要放弃它。
+- [STL 容器选型实战](../cpp/container-choice)：`vector` 与 `list` 的实测对比和选型表。
+- [动态内存](../c/dynamic-memory)：`malloc` 的实现、碎片与内存池。
+- [collections 模块](../python/collections)：`deque`、`OrderedDict` 与 `Counter` 的适用场景。
+
+## 参考资料
+
+1. cppreference：`std::list`（双向链表，插入删除不影响其它元素的迭代器）：https://en.cppreference.com/w/cpp/container/list
+2. Linux 内核 `include/linux/list.h`（侵入式双向循环链表，哨兵的工业级用法）：https://github.com/torvalds/linux/blob/master/include/linux/list.h
+3. Python 文档：`collections`（`OrderedDict` 与 `deque`）：https://docs.python.org/3/library/collections.html
+4. FreeRTOS 内存管理（`heap_1` 到 `heap_5` 的取舍与碎片）：https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/01-Memory-management

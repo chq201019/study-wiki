@@ -90,7 +90,7 @@ STM32 的 TIM（Timer）相当于 ESP32 里"定时器 + LEDC + MCPWM"三样合�
 | 类型 | 代表 | 干什么 |
 | --- | --- | --- |
 | 高级定时器 | TIM1/TIM8 | 三相互补 PWM + 死区（电机驱动核心） |
-| 通用定时器 | TIM2~TIM5 | 定时中断、PWM、输入捕获、编码器接口 |
+| 通用定时器 | TIM2～TIM5 | 定时中断、PWM、输入捕获、编码器接口 |
 | 基本定时器 | TIM6/TIM7 | 只能定时触发（常给 ADC 打拍子） |
 | SysTick | 内核级 | HAL_Delay 的心跳，别拿去做别的 |
 
@@ -120,7 +120,7 @@ HAL_I2C_Mem_Write(&hi2c1, 0x68 << 1, 0x6B, I2C_MEMADD_SIZE_8BIT, &data[1], 1, 10
 2. **`Mem_Write/Read` 是"带寄存器地址"的变体**：传感器几乎都是"先写寄存器号再读写数据"，用 `Mem_` 系列一步到位；裸的 `Master_Transmit/Receive` 相当于手动两段
 3. **F1 硬件 I2C 有历史遗留怪癖**（总线易卡死），大量老教程直接软件模拟 I2C。学习期用硬件 I2C + 遇到卡死就复位外设即可，见常见坑
 
-### SPI（默认 PA4~PA7：NSS/SCK/MISO/MOSI）
+### SPI（默认 PA4～PA7：NSS/SCK/MISO/MOSI）
 
 ```c
 HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_RESET);   // 片选拉低

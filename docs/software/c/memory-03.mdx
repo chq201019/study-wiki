@@ -6,7 +6,7 @@ description: "内存模型 第 3 部分：内存错误四大类与检测"
 ---
 
 # 03 内存错误四大类与检测
-### 1. 内存泄漏（memory leak）
+## 1. 内存泄漏（memory leak）
 
 分配了不释放，可用内存越来越少。
 
@@ -45,7 +45,7 @@ leaked ptr=00001197F41A0040 a[0]=1
 
 对嵌入式来说**最简单有效的办法是：干脆不在运行期 `malloc`**。启动时分配完，之后不再分配——这样就没有泄漏也没有碎片。
 
-### 2. 重复释放（double free）
+## 2. 重复释放（double free）
 
 ```c
 int *p = (int *)malloc(16);
@@ -72,7 +72,7 @@ ASan 不仅报出第二次 `free`，还**指出了第一次释放的位置**（`
 
 **没有 ASan 时**：double free 会破坏堆的空闲链表，表现为"在某个完全无关的地方崩溃"，极难排查。
 
-### 3. 使用已释放内存（use-after-free）
+## 3. 使用已释放内存（use-after-free）
 
 ```c
 int *p = (int *)malloc(4 * sizeof(int));
@@ -94,7 +94,7 @@ freed by thread T0 here:
 
 注意它区分了 **READ/WRITE**、给出了地址所属区域的边界。
 
-### 4. 越界访问（out-of-bounds）
+## 4. 越界访问（out-of-bounds）
 
 ```c
 int *p = malloc(4);
@@ -112,7 +112,7 @@ WRITE of size 4 at 0x12751d5a0044 thread T0
 
 **"located 16 bytes after 4-byte region"** —— 精确量化了越界距离。
 
-### ASan 的用法与局限
+## ASan 的用法与局限
 
 ```bash
 # 编译
@@ -137,7 +137,7 @@ MCU 上跑不了 ASan，但**可以在 PC 上测**：
 ESP-IDF 支持在 Linux 上用 CMock/Unity 跑组件测试，就是这个思路。
 :::
 
-### 栈溢出
+## 栈溢出
 
 递归太深或局部数组太大：
 

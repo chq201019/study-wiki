@@ -1,0 +1,348 @@
+---
+id: 09-serialization
+title: "序列化选型：JSON、CBOR 与 Protobuf"
+sidebar_position: 9
+description: "文本与二进制的取舍在哪、JSON 的 2^53 精度与 NaN 坑、CBOR 的紧凑编码怎么读、Protobuf 的字段号与兼容演进规则、嵌入式为什么偏爱 TLV，并给出一份可跑的体积与解析耗时对照脚本。"
+---
+
+# 序列化选型：JSON、CBOR 与 Protobuf
+
+**这页解决什么问题**：设备每秒上报一条记录，调试阶段用 JSON 最舒服，`curl` 一下就能看懂；换成 4G 按流量计费后，同一份数据 JSON 的体积是二进制格式的两三倍；再后来前端同学说设备 ID 末位不对——那是 64 位整数在 JavaScript 里被 double 截断了。三件事分别对应**体积、解析成本、数值精度**，它们不是同一个问题，选型时必须分开看。
+
+这页和 [JSON 处理](../python/json) 的分工：那一页讲 Python `json` 模块的 `dumps`/`loads`/`object_hook` 怎么用，这页讲**格式之间怎么选、选错的代价是什么**。编码后的字节怎么在链路上切分，见 [TCP 粘包与协议设计](./05-tcp-framing)。
+
+## 原理
+
+### 文本与二进制的取舍
+
+| 维度 | 文本格式（JSON） | 二进制格式（CBOR / Protobuf） |
+| --- | --- | --- |
+| 可读性 | 人眼直接看，抓包就能读 | 要工具或 schema 才能解读 |
+| 体积 | 字段名重复、十进制数字、base64 | 类型标签加变长整数，通常更小 |
+| 编解码成本 | 词法 + 语法分析 + 字符串转数字 | 按标签取值，多数是移位和 `memcpy` |
+| 自描述 | 是，字段名就在报文里 | CBOR 是，Protobuf 不是 |
+| 演进 | 加字段天然兼容 | 靠字段号 + 规则约束 |
+| 调试 | `curl` / `jq` 就够 | 需要 `protoc --decode` 或脚本 |
+
+文本的体积膨胀有三个来源，和"文本"本身无关：**字段名每条都重复**（`"temperature_centi"` 20 字节，二进制里一个字段号就够）、**数字用十进制字符**（`1234567` 是 7 字节，varint 只要 3 字节）、**二进制数据要 base64**（体积乘 4/3）。
+
+:::tip[别把"文本解析慢"当成定理]
+解析成本取决于实现。SIMD 优化的 JSON 解析器（simdjson 一类）能到 GB/s 量级，而一个手写的、每读一个字段就查一次字符串表的 Protobuf 解析器并不快。选型时该量的是**你的解析器在你平台上的耗时**，不是格式的名字。
+:::
+
+### JSON 的数值与浮点坑
+
+RFC 8259 只规定了数字的**十进制文本形式**，没有区分整数和浮点；同一份规范在第 6 节明确说，互操作性上限是 IEEE 754 双精度。这就带来两个必踩的坑：
+
+- **超过 2^53 的整数会丢精度**。double 能精确表示的连续整数到 2^53 为止，`9007199254740993` 会被舍入成 `9007199254740992`。64 位设备 ID、雪花 ID、纳秒时间戳都在这个范围外。
+- **`NaN` 和 `Infinity` 不是合法 JSON**。Python 的 `json.dumps` 默认会把它们写成 `NaN`/`Infinity`，自己的 `json.loads` 读得回来，别人的解析器直接报错。
+
+```python
+import json
+
+print(json.loads("9007199254740993"))        # 9007199254740993，Python 的 int 保住了精度
+print(json.loads("1e400"))                   # inf，超出 double 范围就变无穷
+print(json.dumps(float("nan")))              # NaN —— 不是合法 JSON
+print(json.dumps({"id": 9007199254740993}))  # 文本是全的，但 JS 的 JSON.parse 出来会变
+```
+
+Python 的 `int` 是任意精度，所以**服务端自测时看不出问题**；一旦数据经过浏览器或任何用 double 的解析器，末位就变了。稳妥做法：大整数一律用字符串传，金额、温度这类需要精确的小数用**定点整数**（比如"摄氏度乘 100"）传，别传浮点。
+
+### CBOR 的紧凑表示
+
+CBOR（RFC 8949）是二进制格式里"自描述"那一派：不需要 schema，字段名和类型都在报文里，但用紧凑的二进制表示。首字节高 3 位是主类型，低 5 位是附加信息：
+
+| 主类型 | 含义 | 例子 |
+| --- | --- | --- |
+| 0 | 无符号整数 | `0x15` 就是 21 |
+| 1 | 负整数，值为 -1 减 n | `0x20` 是 -1 |
+| 2 | 字节串 | `0x43 0x01 0x02 0x03` 是 3 字节 |
+| 3 | 文本串（UTF-8） | `0x62 0x68 0x69` 是 "hi" |
+| 4 | 数组 | `0x83` 开头表示 3 个元素 |
+| 5 | map | `0xa1` 开头表示 1 组键值 |
+| 6 | 标签（语义标注） | 标签 1 表示 epoch 时间戳 |
+| 7 | 简单值 / 浮点 | `0xf5` 是 true，`0xf6` 是 null |
+
+附加信息 0～23 直接就是值本身，24/25/26/27 表示后面跟 1/2/4/8 字节。所以小整数、短字符串都只占 1 字节头。`{"t":21}` 编码成 `a1 61 74 15`，5 字节；同样的 JSON 文本是 7 字节。字段名长、嵌套深的时候差距会拉大，全是大整数和小数组时 CBOR 反而可能比 JSON 大——**它是紧凑，不是压缩**。
+
+CBOR 还有一个 JSON 没有的能力：**确定性编码**（RFC 8949 第 4.2 节）。规定 map 键的排序、最短形式的整数、禁止不定长编码之后，同一份数据只有唯一一种字节表示，才能用来做签名和哈希。不指定确定性编码，两次编码的字节可能不同，签名就对不上。
+
+### Protobuf 的 wire format 与演进
+
+Protobuf 走的是另一条路：**没有 schema 就无法解析**。`.proto` 编译成代码，字段名在运行时根本不存在，报文里只有字段号和值。
+
+每个字段的标签是一个 varint：`(字段号 << 3) | wire_type`。wire type 只有几种：
+
+| wire type | 含义 | 用于 |
+| --- | --- | --- |
+| 0 | varint | `int32`/`int64`/`uint32`/`uint64`/`bool`/`enum` |
+| 1 | 64 位定长 | `fixed64`/`sfixed64`/`double` |
+| 2 | 长度前缀 | `string`/`bytes`/嵌套消息/`repeated` 打包 |
+| 5 | 32 位定长 | `fixed32`/`sfixed32`/`float` |
+
+几个能直接看出来的性质：
+
+- **字段号 1 的 varint 字段，标签字节是 `0x08`**（1 左移 3 位）；字段号 2 的字符串是 `0x12`。字段号越小，标签越省字节。
+- **varint 每字节 7 位**，300 编码成 `AC 02`，两个字节。
+- **负数用 `int32` 会编码成 10 字节**（符号扩展到 64 位再 varint）。有负数的字段用 `sint32`，它走 zigzag，-1 变成 1，1 字节。
+- 字段号上限是 2^29 - 1，其中 19000～19999 被 protobuf 实现保留，不要用。
+
+演进规则是 Protobuf 最值钱的部分，也是最容易搞坏的部分：
+
+| 改动 | 兼容性 | 说明 |
+| --- | --- | --- |
+| 新增字段 | 兼容 | 老解析器跳过不认识的字段号 |
+| 删除字段 | 必须 `reserved` | 字段号被后续版本复用，旧数据会被错误解析 |
+| 改字段号 | **不兼容** | 等同于删一个再加一个 |
+| `int32` ↔ `int64` ↔ `uint32` ↔ `uint64` ↔ `bool` | 兼容 | 都是 varint，但负数场景注意截断 |
+| `sint32` ↔ `sint64` | 兼容 | zigzag 家族只和彼此兼容 |
+| `string` ↔ `bytes` | 条件兼容 | 内容必须是合法 UTF-8 |
+| 改 `repeated` 的 packed 属性 | 一般兼容 | 解析器通常两种都收，但别依赖 |
+
+Proto3 还有一个和 JSON 相反的坑：**标量字段等于默认值时不序列化**。所以 `temperature_centi = 0` 和"根本没设置这个字段"在线上字节里完全一样，接收端分不清。要区分就加 `optional`（有 `has_` 方法）或用 `oneof`。
+
+### 单字段开销速算
+
+选型前先按字段清单估一遍，比"感觉二进制更小"靠谱。下面按 1 字节标签算（字段号不超过 15）：
+
+| 字段示例 | JSON | CBOR | Protobuf | 说明 |
+| --- | --- | --- | --- | --- |
+| 整数 21 | 2 B | 1 B | 2 B | PB 是 1 字节标签 + 1 字节 varint |
+| 整数 1234567 | 7 B | 5 B | 4 B | varint 3 字节，CBOR 用 4 字节定长 |
+| 字符串 "sensor01" | 10 B | 9 B | 10 B | 三种格式都省不掉这 8 个字符 |
+| 布尔 true | 4 B | 1 B | 2 B | 文本的 `true` 是 4 字节 |
+| 16 字节二进制 | 26 B | 17 B | 18 B | JSON 必须 base64，体积乘 4/3 |
+
+结论很直接：**省下来的是"结构"（字段名、十进制数字、base64），不是"数据"**。一条报文里字段名占比越高，二进制越划算；一条报文里全是一个大字符串，换格式几乎没用。
+
+### 嵌入式为什么常用 TLV
+
+TLV 就是 `type | length | value` 三段的朴素拼接。它在 MCU 上流行不是因为它先进，而是因为**解析器可以只有几十行**：不需要代码生成、不需要动态内存、不需要解析语法。
+
+| 优点 | 代价 |
+| --- | --- |
+| 无 schema，加字段不改老固件 | 每个字段至少 2 字节头 |
+| 未知 type 可按长度跳过，天然向前兼容 | 没有类型系统，全靠约定 |
+| 解析不需要递归下降，栈占用可预测 | 多字节数值的字节序必须自己定死 |
+| 一个字段坏了能跳到下一个 | 没有压缩，重复字段名照样占空间 |
+
+CBOR 和 Protobuf 本质上都是 TLV 的进化版：CBOR 把 type 压进首字节的高 3 位，Protobuf 把字段号和 wire type 打包进一个 varint 标签。理解了 TLV，这两个格式就没有神秘感了。
+
+## 怎么做
+
+先按这张决策树过一遍，剩下的都是细节：
+
+```mermaid
+flowchart TD
+    A["同一份数据要选格式"] --> B{"两端都能改代码并维护 schema"}
+    B -- "能" --> C["Protobuf"]
+    B -- "不能" --> D{"带宽或 flash 很紧"}
+    D -- "紧" --> E["CBOR"]
+    D -- "不紧" --> F["JSON"]
+    C --> G["字段号只增不改，删除必须 reserved"]
+    E --> H["要签名就固定确定性编码"]
+    F --> I["大整数转字符串，禁用 NaN"]
+```
+
+1. **先定约束**：链路带宽、单条报文上限、MCU 的 flash 和 RAM、是否要人能直接读日志。
+2. **大整数一律不当数字传**：JSON 里用字符串，二进制里用 `uint64`/`fixed64`。
+3. **需要精确的小数用定点整数**，单位写进字段名（`temperature_centi`），别传浮点。
+4. **Protobuf 先画字段号分配表**，把 1～15 留给最高频的字段（标签只占 1 字节），删字段必须 `reserved`。
+5. **CBOR 要签名就开确定性编码**，并在协议文档里写明按哪个 profile。
+6. **自定义 TLV 先定字节序和长度上限**，解析时对长度做越界检查。
+7. **同一份真实数据跑三种格式的对照**，比体积也比编解码耗时，别凭感觉。
+
+## 代码
+
+### Protobuf：一份带演进约束的 schema
+
+```protobuf
+syntax = "proto3";
+
+message Sample {
+  uint32 device_id = 1;            // 字段号发布后只增不改
+  sint32 temperature_centi = 2;    // 有负数用 sint，走 zigzag
+  uint64 timestamp_ms = 3;
+  string label = 4;
+  repeated float adc = 5;          // proto3 的标量 repeated 默认 packed
+  reserved 6 to 10;                // 删掉的字段号必须占位，不能复用
+  reserved "old_label";
+}
+
+message Batch {
+  repeated Sample samples = 1;
+}
+```
+
+### Python：三种格式的体积与解析耗时对照
+
+```python
+# measure.py —— 同一份数据，比体积和解码耗时
+# 依赖：pip install cbor2 protobuf，并先跑 protoc --python_out=. sample.proto
+import json
+import statistics
+import time
+
+import cbor2
+import sample_pb2
+
+N = 200
+ROUNDS = 2000
+
+data = [
+    {"device_id": 1000 + i,
+     "temperature_centi": -1500 + i,
+     "timestamp_ms": 1735689600000 + i,
+     "label": f"sensor-{i:03d}",
+     "adc": [0.5, 1.0, 1.5]}
+    for i in range(N)
+]
+
+msg = sample_pb2.Batch()
+for d in data:
+    s = msg.samples.add()
+    s.device_id = d["device_id"]
+    s.temperature_centi = d["temperature_centi"]
+    s.timestamp_ms = d["timestamp_ms"]
+    s.label = d["label"]
+    s.adc.extend(d["adc"])
+
+payload = {
+    "json": json.dumps(data, separators=(",", ":"), ensure_ascii=False).encode(),
+    "cbor": cbor2.dumps(data),
+    "protobuf": msg.SerializeToString(),
+}
+
+
+def median_us(fn):
+    fn()                                  # 预热一次，别把首次分配算进去
+    samples = []
+    for _ in range(ROUNDS):
+        t0 = time.perf_counter()
+        fn()
+        samples.append((time.perf_counter() - t0) * 1e6)
+    return statistics.median(samples)
+
+
+def dec_json():
+    return json.loads(payload["json"])
+
+
+def dec_cbor():
+    return cbor2.loads(payload["cbor"])
+
+
+def dec_pb():
+    m = sample_pb2.Batch()
+    m.ParseFromString(payload["protobuf"])
+    return m
+
+
+print(f"{'format':9s} {'bytes':>8s} {'B/record':>9s} {'decode_us':>10s}")
+for name, dec in (("json", dec_json), ("cbor", dec_cbor), ("protobuf", dec_pb)):
+    size = len(payload[name])
+    print(f"{name:9s} {size:8d} {size / N:9.1f} {median_us(dec):10.1f}")
+```
+
+### C：最小 TLV 编解码
+
+```c
+/* tlv.c —— type(1B) | len(1B) | value，单字段最长 255 字节
+ * 多字节数值的字节序由协议约定，这里统一按大端写
+ */
+#include <stdint.h>
+#include <string.h>
+
+static size_t tlv_put(uint8_t *out, uint8_t type, const void *val, uint8_t len)
+{
+    out[0] = type;
+    out[1] = len;
+    memcpy(out + 2, val, len);
+    return (size_t)len + 2;
+}
+
+/* 解析一条，返回下一条的偏移；0 表示数据不完整或长度越界 */
+static size_t tlv_next(const uint8_t *buf, size_t total, size_t off,
+                       uint8_t *type, const uint8_t **val, uint8_t *vlen)
+{
+    if (off + 2 > total) return 0;
+    uint8_t len = buf[off + 1];
+    if (off + 2 + len > total) return 0;      /* 越界必须报错，不能硬读 */
+    *type = buf[off];
+    *val  = buf + off + 2;
+    *vlen = len;
+    return off + 2 + len;
+}
+
+/* 未知 type 直接按长度跳过：这就是 TLV 能向前兼容的原因 */
+static void walk(const uint8_t *buf, size_t total)
+{
+    size_t off = 0;
+    while (off < total) {
+        uint8_t type, len;
+        const uint8_t *val;
+        size_t next = tlv_next(buf, total, off, &type, &val, &len);
+        if (next == 0) break;
+        switch (type) {
+        case 0x01: break;                     /* 温度，2 字节大端 */
+        case 0x02: break;                     /* 电压，2 字节大端 */
+        default:   break;                     /* 新固件加的字段，老固件忽略 */
+        }
+        (void)val;
+        (void)len;
+        off = next;
+    }
+}
+```
+
+## 验证
+
+```bash
+# 1. 生成 protobuf 的 Python 代码，再跑对照
+protoc --python_out=. sample.proto
+python3 measure.py
+```
+
+预期现象（表的形状，不是具体数值）：
+
+1. **`B/record` 一列**：Protobuf 与 CBOR 明显小于 JSON，因为这份数据里有大量重复的字段名。**如果字段几乎全是长字符串，三者的差距会缩小**——二进制格式省不掉字符串本身的字节。
+2. **`decode_us` 一列**：Protobuf 的 C 扩展后端通常最快，CBOR 次之，JSON 受数字解析拖累。纯 Python 实现的 protobuf 会慢一个量级，所以对照时必须固定后端（`PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION` 环境变量）。
+3. **体积不是唯一指标**：把 `label` 换成 200 字节的文本，再跑一次，你会看到三种格式的体积排名不变但差距被稀释——这说明**收益来自"重复的结构化字段"，不是"二进制"这三个字**。
+
+保证对照公平的几条：
+
+- 三种格式编码**同一份语义的数据**，字段顺序、小数精度一致。
+- 测量前预热一次，取**中位数**而不是平均值。
+- 编码和解码分开计时，不要把网络传输或 `print` 算进去。
+- 记录 Python / protobuf / cbor2 的版本，否则数字无法复现。
+
+:::warning[别在 x86 的 Python 上替 MCU 做决定]
+Python 解析器的开销结构和 MCU 上完全不同：PC 上 JSON 慢主要是字符串和数字解析，MCU 上更可能是**代码体积**和**动态内存分配**。在目标板上用同一份报文跑一次 `sizeof` 统计和 `clock_gettime` 计时，才算数。
+:::
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 设备 ID 末位变了 | 超过 2^53，被 double 截断 | JSON 里用字符串，二进制用 `uint64` |
+| 对方解析 JSON 直接报错 | 输出了 `NaN`/`Infinity` | `json.dumps(..., allow_nan=False)`，用 `null` 或字符串代替 |
+| 温度传过去差 0.01 | 浮点十进制往返精度 | 用定点整数，单位写进字段名 |
+| 旧固件解析新报文错位 | Protobuf 字段号被复用 | 删除字段必须 `reserved`，永不复用字段号 |
+| 分不清"没传"和"传了 0" | proto3 默认值不序列化 | 加 `optional` 或 `oneof` |
+| CBOR 签名两次结果不同 | 没开确定性编码，map 顺序不定 | 按 RFC 8949 第 4.2 节固定编码 |
+| TLV 解析读到越界 | 长度字段没做上界校验 | 每次 `off + 2 + len` 都与总长比较 |
+| JSON 报文突然大了一截 | 二进制走了 base64，或 `ensure_ascii` 把中文转义 | 二进制字段用 CBOR `bytes`，或接受这 33% 的开销 |
+
+## 下一步
+
+- [IO 多路复用：select、poll 与 epoll](./07-io-multiplexing)：编码好的字节最终要写进非阻塞 socket，短写和缓冲在那里。
+- [定时器与事件循环：把'到点做事'做准](./08-timer-eventloop)：周期性采样怎么不漂移，采样数据就是这里编码的内容。
+- [JSON 处理](../python/json)：`json` 模块的细节用法。
+- [结构体与指针](../c-basics/22-struct-pointer)：手写 TLV 时绕不开的结构体布局与字节序。
+
+## 参考资料
+
+1. RFC 8259《The JavaScript Object Notation (JSON) Data Interchange Format》（第 6 节数值互操作性）：https://www.rfc-editor.org/rfc/rfc8259.html
+2. RFC 8949《Concise Binary Object Representation (CBOR)》（主类型、确定性编码第 4.2 节）：https://www.rfc-editor.org/rfc/rfc8949.html
+3. Protocol Buffers 编码指南（wire type、varint、字段号上限）：https://protobuf.dev/programming-guides/encoding/
+4. Protocol Buffers 最佳实践（字段号分配、`reserved`、兼容性规则）：https://protobuf.dev/best-practices/dos-donts/

@@ -8,7 +8,7 @@ description: "调试与优化 第 4 部分：本主线常见坑全集"
 # 04 本主线常见坑全集
 把 11 页里最容易踩的坑汇总在这里。
 
-### 8.1 环境与命令
+## 8.1 环境与命令
 
 | 症状 | 病根 | 详见 |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ description: "调试与优化 第 4 部分：本主线常见坑全集"
 | `2>&1 > file` stderr 仍在屏幕 | 顺序反了 | [shell](./shell) |
 | 变量被拆成两个参数 | 没加双引号 | [shell](./shell) |
 
-### 8.2 进程
+## 8.2 进程
 
 | 症状 | 病根 | 详见 |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ description: "调试与优化 第 4 部分：本主线常见坑全集"
 | 退出码不对 | 退出码只有 8 位 | [process](./process) |
 | 后台程序串口断开后死了 | 收到 SIGHUP，用 `nohup` | [process](./process) |
 
-### 8.3 文件系统
+## 8.3 文件系统
 
 | 症状 | 病根 | 详见 |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ description: "调试与优化 第 4 部分：本主线常见坑全集"
 | Raw NAND 用 ext4 几个月变砖 | 必须 UBIFS | [filesystem](./filesystem) |
 | `mount` 报 device is busy | 有进程在用 | [filesystem](./filesystem) |
 
-### 8.4 编程与构建
+## 8.4 编程与构建
 
 | 症状 | 病根 | 详见 |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ description: "调试与优化 第 4 部分：本主线常见坑全集"
 | printf 输出在崩溃时丢失 | 全缓冲未 flush | [sysprog](./sysprog) |
 | ET 模式数据读不全 | 必须循环读到 `EAGAIN` | [sysprog](./sysprog) |
 
-### 8.5 交叉编译
+## 8.5 交叉编译
 
 | 症状 | 病根 | 详见 |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ description: "调试与优化 第 4 部分：本主线常见坑全集"
 | 浮点结果错但不报错 | `gnueabi`/`gnueabihf` 混用 | [cross-compile](./cross-compile) |
 | `LD_LIBRARY_PATH` 无效 | 程序用的是 RPATH | [cross-compile](./cross-compile) |
 
-### 8.6 内核与启动
+## 8.6 内核与启动
 
 | 症状 | 病根 | 详见 |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ description: "调试与优化 第 4 部分：本主线常见坑全集"
 | `Starting kernel...` 后死寂 | `console=` 错，加 `earlyprintk` | [boot](./boot) |
 | 改了 U-Boot 变量重启丢失 | 忘了 `saveenv` | [boot](./boot) |
 
-### 8.7 rootfs
+## 8.7 rootfs
 
 | 症状 | 病根 | 详见 |
 | --- | --- | --- |

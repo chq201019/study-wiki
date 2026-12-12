@@ -193,7 +193,7 @@ while (1) {
 
 | 总线 | 外设 |
 | --- | --- |
-| **APB1**（36MHz） | TIM2~TIM7、USART2/3、I2C1/2、SPI2、CAN |
+| **APB1**（36MHz） | TIM2～TIM7、USART2/3、I2C1/2、SPI2、CAN |
 | **APB2**（72MHz） | TIM1、USART1、SPI1、ADC1/2、GPIO |
 
 :::tip[为什么 USART1 比 USART2 快]
@@ -245,8 +245,8 @@ void SystemClock_Config(void)
 | CPU 频率 | Flash 等待周期 |
 | --- | --- |
 | ≤ 24 MHz | 0 |
-| 24~48 MHz | 1 |
-| **48~72 MHz** | **2** |
+| 24～48 MHz | 1 |
+| **48～72 MHz** | **2** |
 
 **这个值配错了会跑飞**（读到错误的指令）。
 

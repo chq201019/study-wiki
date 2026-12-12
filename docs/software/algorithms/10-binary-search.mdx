@@ -1,0 +1,391 @@
+---
+id: 10-binary-search
+title: "二分与双指针：难点永远在边界"
+sidebar_position: 10
+description: "闭区间、半开区间、谓词二分三种写法为什么总有一个会写错；死循环与漏元素的成因；lower_bound/upper_bound 的语义与返回值；二分答案的可行性单调；双指针与滑动窗口的排除法证明。"
+---
+
+# 二分与双指针：难点永远在边界
+
+一条 4096 点的温度标定表放在 Flash 里，查表函数用二分找最近的标定点。上线两周后现场反馈：某些温度下读数卡住，看门狗复位。日志里没有异常，只有一条线索——出问题的温度都落在标定表的两端。
+
+打开代码，`while (lo < hi)` 配着 `hi = n - 1`，最后一个标定点永远没被比较过；另一处 `lo = mid` 配着向下取整的 `mid`，区间只剩两个元素时 `lo` 不再前进。**二分的十行代码里，九个 bug 出在边界约定上，不是出在思路上。**
+
+这页和 [复杂度与实测](./01-complexity) 的分工：那页讲 `O(log n)` 值不值、怎么测出来；这页讲这十行代码怎么才能一次写对。和 [排序](./09-sorting) 的分工：那页讲怎么把数据排好，这页讲排好之后怎么在里边查。
+
+## 原理
+
+### 真正的前提是"单调"，不是"有序"
+
+教科书说"二分要求数组有序"，这句话把条件说窄了。二分真正需要的是：**存在一个谓词 `check(x)`，它在答案空间上只翻转一次真假**——前面全假、后面全真（或者反过来）。有序数组只是"`a[i] >= target` 这个谓词单调"的特例。
+
+查值、找边界、二分答案，三者是同一段代码，区别只在谓词写什么。所以先问"我的 `check` 是什么"，再问"用哪个模板"。
+
+```mermaid
+flowchart TD
+    A["先把问题写成一个判断函数"] --> B{"check 随 x 增大只翻转一次?"}
+    B -- "不单调" --> X["二分不适用：先排序或换思路"]
+    B -- "单调" --> C{"要第一个真还是最后一个真"}
+    C -- "第一个真" --> D["半开区间 lo..hi<br/>真时 hi = mid<br/>假时 lo = mid + 1"]
+    C -- "最后一个真" --> E["闭区间 lo..hi<br/>真时 lo = mid + 1<br/>假时 hi = mid - 1<br/>返回 hi"]
+    D --> F["返回值都落在 0..n 内<br/>n 表示无解"]
+    E --> F
+```
+
+### 三种写法，只能选一种
+
+| 写法 | 区间 | 循环条件 | 收缩 | 循环结束时 | 典型用途 |
+| --- | --- | --- | --- | --- | --- |
+| 闭区间 | `[lo, hi]`，`hi` 可取到 | `lo <= hi` | `lo = mid + 1` / `hi = mid - 1` | `lo == hi + 1` | 查精确值、找最后一个满足 |
+| 半开区间 | `[lo, hi)`，`hi` 不可取 | `lo < hi` | `lo = mid + 1` / `hi = mid` | `lo == hi` | 找插入位置、找第一个满足 |
+| 谓词二分 | 答案域 `[lo, hi]`，`hi` 是哨兵 | `lo < hi` | 同上，方向由 `check` 决定 | `lo` 是第一个真 | 二分答案 |
+
+三种写法都对，**混着写才错**。工程上更省事的做法是只保留半开区间一种：它的 `hi` 是"不可能的下标"，天然容得下"无解返回 n"，也不用处理 `n == 0` 时 `n - 1` 的下溢。
+
+### 死循环：区间没有真的变小
+
+死循环只有一个成因——某次迭代后区间和上一次完全一样。两种情况：
+
+1. **`lo = mid` 配向下取整的 `mid`。** 当区间只剩 `lo` 和 `lo + 1` 两个元素，`mid = lo + (hi - lo) / 2 = lo`，赋值 `lo = mid` 等于没动，永远出不来。修法二选一：写成 `lo = mid + 1`（配 `hi = mid`，半开区间），或者把 `mid` 改成向上取整 `lo + (hi - lo + 1) / 2`（配闭区间）。
+2. **`while (lo <= hi)` 配无符号下标和 `hi = mid - 1`。** `mid == 0` 时 `mid - 1` 回绕成 `SIZE_MAX`，循环条件反而成立，接着访问 `a[SIZE_MAX]`。这就是页面开头那个现场故障的近亲。
+
+### 漏元素：边界被排除了两次
+
+- 闭区间 `[lo, hi]` 里写 `hi = mid - 1` 是对的，但循环条件写成 `lo < hi`，`hi` 位置就再也没被检查过——表尾那个标定点永远不参与比较。
+- 半开区间 `[lo, hi)` 里写 `hi = mid - 1` 就错了：`mid` 本身可能就是答案，却被排除掉了。
+
+记法一句话：**半开区间只写 `hi = mid`，闭区间只写 `hi = mid - 1`。** 看别人代码时先找这两行，比看循环条件更快定位问题。另外两处：`mid = (lo + hi) / 2` 在 `lo`、`hi` 都大时会溢出，写 `lo + (hi - lo) / 2`；`n == 0` 时 `hi = n - 1` 会下溢，要么提前 `return`，要么用半开区间。
+
+### `lower_bound` / `upper_bound` 的语义
+
+这两个名字比"二分查找"重要得多，因为它们的返回值有确切含义，能直接当答案用：
+
+| 调用 | 含义 | 返回值范围 | 例：`a = [1, 2, 2, 2, 5]` |
+| --- | --- | --- | --- |
+| `lower_bound(a, x)` | 第一个 `>= x` 的位置 | `0..n` | `x = 2` → `1` |
+| `upper_bound(a, x)` | 第一个 `> x` 的位置 | `0..n` | `x = 2` → `4` |
+| 两者相减 | 等于 `x` 的元素个数 | `0..n` | `3` |
+| 返回 `n` | 没有任何元素满足 | — | `x = 9` → `5` |
+
+三个容易踩的语义细节：
+
+- 返回的是**插入位置**，不是"找到的下标"。没找到时返回 `n`（或 C++ 的 `end()`），**不是 `-1`**。想判断"存在"要自己比较 `a[ret] == x`，而 `ret == n` 时不能解引用。
+- 要找"最后一个 `<= x`"，用 `upper_bound(x) - 1`，并先判 `upper_bound(x) != 0`。
+- C 标准库的 `bsearch` 只回答"在不在"，返回哪个相等元素由实现决定，**拿不到边界**。要找第一个/最后一个，只能自己写。
+
+C++ 的 `std::lower_bound` 返回迭代器，`it - v.begin()` 才是下标，`*it` 前必须判 `it != v.end()`；Python 的 `bisect_left` / `bisect_right` 直接返回下标，`bisect` 是 `bisect_right` 的别名——这个别名是很多人"明明用了 bisect 却插到重复元素后面"的原因。
+
+### 二分答案：把优化问题变成判定问题
+
+求"最大的可行值"这类问题（切多长的料、限速多少能在时限内送达、最少需要多大容量），直接求很难，但**给定一个候选值，判断它可行不可行**往往是一次线性扫描。只要可行性随候选值单调（比如长度越小越容易切够段数），就能二分。
+
+三个前提，缺一不可：
+
+1. 答案落在一个有序的候选集合里（整数区间、或者可以离散化的实数）；
+2. `check(x)` 是单调的：`x` 可行则更小的 `x` 也可行（或反过来）；
+3. `check(x)` 本身能在可接受的时间里跑完。`O(n log V)` 里的 `V` 是答案范围，**不是**数据规模。
+
+第三点最容易被忽略：答案范围是 `[1, 10^9]` 时，二分要做 30 轮，每轮 `O(n)`，总代价是 `30n`；如果 `check` 自己就是 `O(n log n)`，那实际是 `30 n log n`，在 MCU 上未必跑得动。
+
+### 双指针：靠"排除法"而不是"看起来对"
+
+双指针的每一类用法，正确性都能用一句话证明——**当前这对指针不可能是答案，所以可以安全移动一个**。写不出这句话，就说明你是在猜。
+
+| 类型 | 指针怎么动 | 正确性依据 | 典型问题 |
+| --- | --- | --- | --- |
+| 对撞 | `i++` 或 `j--` | 有序时，`a[i] + a[j]` 太小则 `a[i]` 和任何更小的右端都不行 | 有序两数之和、回文判定 |
+| 快慢 | 读指针走一步，写指针按条件走 | 写指针之前的元素已经是最终结果 | 原地去重、原地删除元素 |
+| 同向滑窗 | 右端扩张，左端按条件收缩 | 条件对窗口长度单调，收缩后不会再需要回退 | 最长无重复子串、和不超过 limit 的最长段 |
+
+滑窗的单调性是最容易破的一条：**数组里有负数时，"和"对窗口长度不再单调**——加进一个负数会让和变小，"和 ≥ target 的最短窗口"就不能靠收缩左端来修。这时正确做法是前缀和 + `lower_bound`（转成"找第一个前缀和 ≥ 某个值"），正好回到这页上半部分的工具。
+
+滑窗的形状只有三步：右端进一格、`while` 条件不满足就左端进一格、每次移动后尝试更新答案。**左右指针都只前进**，所以总移动次数不超过 `2n`。
+
+## 怎么做：写二分的五步
+
+1. **先写 `check(x)`**，只关心真假，不管边界。这一步错了，后面全错。
+2. **决定要"第一个真"还是"最后一个真"**。写成注释贴在函数上方，别靠记忆。
+3. **只选一种区间写法**，并在注释里写明"半开"还是"闭"。同一个文件里两种混用，是这个 bug 最主要的来源。
+4. **用四个用例自检**：`n = 0`、`n = 1`、全部不满足、全部满足。这四个覆盖了 `hi` 下溢、`mid` 不前进、返回值越界三类问题。
+5. **写不变量断言**（见「验证」），然后拿随机数据跟线性扫描对拍。二分错的时候往往只在特定长度上错，手工用例很难覆盖。
+
+:::tip[先想清楚"无解"怎么表示]
+半开区间用 `n` 表示无解，闭区间用 `lo == n` 或 `hi == -1` 表示无解。这个约定要在函数注释里写死，调用方才知道怎么判。返回 `-1` 而调用方用 `size_t` 接，是最常见的二次事故。
+:::
+
+## 代码
+
+### C：三种写法对照
+
+环境：`gcc -std=c11 -O2 -Wall -Wextra -Werror`（本文用 clang 23.1.1 的 mingw-w64 目标编译通过，输出为实际运行结果）。
+
+```c
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+
+/* 写法 A：半开区间 [lo, hi)，返回第一个 >= x 的下标，可能等于 n */
+static size_t lower_bound(const int *a, size_t n, int x)
+{
+    size_t lo = 0, hi = n;
+    while (lo < hi) {
+        size_t mid = lo + (hi - lo) / 2;
+        if (a[mid] < x) {
+            lo = mid + 1;
+        } else {
+            hi = mid;               /* mid 可能就是答案，不能减一 */
+        }
+    }
+    return lo;
+}
+
+/* 写法 A 的孪生：第一个 > x 的下标 */
+static size_t upper_bound(const int *a, size_t n, int x)
+{
+    size_t lo = 0, hi = n;
+    while (lo < hi) {
+        size_t mid = lo + (hi - lo) / 2;
+        if (a[mid] <= x) {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    return lo;
+}
+
+/* 写法 B：闭区间 [lo, hi]，返回第一个满足 a[i] >= x 的下标。
+ * mid == 0 必须提前返回，否则 hi = mid - 1 会下溢成 SIZE_MAX。 */
+static size_t first_true(const int *a, size_t n, int x)
+{
+    if (n == 0) return 0;
+    size_t lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        size_t mid = lo + (hi - lo) / 2;
+        if (a[mid] >= x) {              /* 谓词：x 越大越容易为真 */
+            if (mid == 0) return 0;
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return lo;                          /* 全不满足时 lo == n */
+}
+
+/* 写法 C：二分答案。len 越小越容易凑够 need，可行性对 len 单调递减。
+ * 找"最后一个可行值"，闭区间写法返回 hi。 */
+static bool can_cut(const int *len, size_t n, long need, long piece)
+{
+    long got = 0;
+    for (size_t i = 0; i < n; i++) {
+        got += len[i] / piece;
+        if (got >= need) return true;      /* 早停，顺便防 got 溢出 */
+    }
+    return false;
+}
+
+static long max_piece(const int *len, size_t n, long need)
+{
+    long lo = 1, hi = 0;
+    for (size_t i = 0; i < n; i++) {
+        if (len[i] > hi) hi = len[i];
+    }
+    if (hi < 1 || need <= 0) return 0;
+    while (lo <= hi) {
+        long mid = lo + (hi - lo) / 2;
+        if (can_cut(len, n, need, mid)) {
+            lo = mid + 1;                  /* mid 可行，记下 hi 再往大试 */
+        } else {
+            hi = mid - 1;
+        }
+    }
+    return hi;                             /* 循环结束时 hi 是最后一个可行值 */
+}
+
+int main(void)
+{
+    const int a[] = { 1, 2, 2, 2, 5, 7, 7, 9 };
+    const size_t n = sizeof a / sizeof a[0];
+    const int probes[] = { 0, 2, 3, 7, 10 };
+
+    for (size_t i = 0; i < sizeof probes / sizeof probes[0]; i++) {
+        int x = probes[i];
+        printf("x=%2d  lower=%zu  upper=%zu\n",
+               x, lower_bound(a, n, x), upper_bound(a, n, x));
+    }
+
+    printf("first_true(>=7) = %zu\n", first_true(a, n, 7));
+    printf("first_true(>=100) = %zu\n", first_true(a, n, 100));
+
+    const int rods[] = { 802, 743, 457, 539 };
+    printf("max_piece(k=7) = %ld\n",
+           max_piece(rods, sizeof rods / sizeof rods[0], 7));
+    return 0;
+}
+```
+
+输出（数据固定，结果确定）：
+
+```text
+x= 0  lower=0  upper=0
+x= 2  lower=1  upper=4
+x= 3  lower=4  upper=4
+x= 7  lower=5  upper=7
+x=10  lower=8  upper=8
+first_true(>=7) = 5
+first_true(>=100) = 8
+max_piece(k=7) = 269
+```
+
+`x = 3` 那行值得看：`a` 里没有 3，`lower` 和 `upper` 都等于 4，说明"插入位置"这个概念在没有匹配值时依然成立。
+
+### C：双指针与滑动窗口
+
+```c
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+
+/* 有序数组两数之和：O(n)。i 和 j 各自只朝一个方向走 */
+static bool two_sum(const int *a, size_t n, int target, size_t *oi, size_t *oj)
+{
+    size_t i = 0, j = n - 1;
+    while (i < j) {
+        long s = (long)a[i] + a[j];        /* 用 long 承接，避免 int 相加溢出 */
+        if (s == target) { *oi = i; *oj = j; return true; }
+        if (s < target) {
+            i++;                           /* 和太小：a[i] 配任何右端都不够 */
+        } else {
+            j--;                           /* 和太大：a[j] 配任何左端都超了 */
+        }
+    }
+    return false;
+}
+
+/* 有序数组原地去重，返回新长度，结果在 a[0..ret) 里 */
+static size_t dedupe(int *a, size_t n)
+{
+    if (n == 0) return 0;
+    size_t w = 1;                          /* w 是下一个可写位置 */
+    for (size_t r = 1; r < n; r++) {
+        if (a[r] != a[w - 1]) {            /* 和"已保留的最后一个"比 */
+            a[w++] = a[r];
+        }
+    }
+    return w;
+}
+
+int main(void)
+{
+    const int a[] = { 1, 2, 4, 7, 11, 15 };
+    size_t i = 0, j = 0;
+    if (two_sum(a, sizeof a / sizeof a[0], 13, &i, &j)) {
+        printf("two_sum(13) = (%zu, %zu)  %d + %d\n", i, j, a[i], a[j]);
+    }
+
+    int b[] = { 1, 1, 2, 2, 2, 3, 5, 5 };
+    size_t m = dedupe(b, sizeof b / sizeof b[0]);
+    printf("dedupe -> len=%zu :", m);
+    for (size_t k = 0; k < m; k++) printf(" %d", b[k]);
+    printf("\n");
+    return 0;
+}
+```
+
+```text
+two_sum(13) = (1, 4)  2 + 11
+dedupe -> len=4 : 1 2 3 5
+```
+
+`two_sum` 里那句 `long s` 不是多余的：两个接近 `INT_MAX` 的元素相加会溢出，而溢出是未定义行为，编译器有权假设它不发生，于是 `s < target` 的判断可能被优化成任何东西。
+
+### Python：`bisect` 与滑窗
+
+环境：CPython 3.8+。`bisect` 是 C 实现，比手写循环快，但语义和上面完全一样。
+
+```python
+import bisect
+
+
+def lower_bound(a, x):
+    """半开区间写法，返回第一个 >= x 的下标"""
+    lo, hi = 0, len(a)
+    while lo < hi:
+        mid = lo + (hi - lo) // 2     # 等价于 (lo + hi) // 2，但不会溢出
+        if a[mid] < x:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+
+
+def longest_unique(s):
+    """无重复字符的最长子串长度，滑动窗口 O(n)"""
+    last = {}
+    left = best = 0
+    for right, ch in enumerate(s):
+        if ch in last and last[ch] >= left:
+            left = last[ch] + 1       # 左边界只能右移，不能回退
+        last[ch] = right
+        best = max(best, right - left + 1)
+    return best
+
+
+a = [1, 1, 2, 4, 4, 4, 9]
+print(lower_bound(a, 4), bisect.bisect_left(a, 4))           # 3 3
+print(bisect.bisect_right(a, 4) - bisect.bisect_left(a, 4))  # 3：4 出现三次
+print(bisect.bisect_left(a, 5), lower_bound(a, 5))           # 6 6：插在 9 之前
+print(lower_bound(a, 100), len(a))                           # 7 7：无解返回 n
+print(longest_unique("abcabcbb"), longest_unique("bbbbb"), longest_unique(""))
+```
+
+空串返回 0，不需要特判——`left` 和 `best` 的初值都是 0，不进循环就返回 0。
+
+## 验证
+
+### 1. 不变量断言（最有效的一条）
+
+"第一个满足条件的位置"这个定义本身就是两条断言：`ret == n || a[ret] >= 7`，以及 `ret == 0 || a[ret - 1] < 7`。前者保证没漏元素，后者保证没多走一步。把它们放进测试里随机跑几万组数据：二分写错时至少挂一条，而且挂哪条就直接指出了错的方向。
+
+### 2. 与线性扫描对拍
+
+```python
+import bisect, random
+
+random.seed(1)
+for n in range(0, 60):
+    a = sorted(random.randrange(0, 10) for _ in range(n))
+    for x in range(-1, 12):
+        assert bisect.bisect_left(a, x) == sum(1 for v in a if v < x)
+        assert bisect.bisect_right(a, x) == sum(1 for v in a if v <= x)
+print("ok")
+```
+
+`n` 从 0 开始、连续取值很重要：很多边界错误只在 `n = 0`、`n = 1`、`n = 2` 上出现，随机大数组反而测不出来。另外两条自查：循环里计数，迭代次数应当接近 `floor(log2(n)) + 1`；`ret` 必须满足 `ret <= n`，越界就是 `mid - 1` 回绕了。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 程序卡死、看门狗复位 | `lo = mid` 配向下取整的 `mid`，区间不缩小 | 改 `lo = mid + 1`，或 `mid` 向上取整 |
+| 最后一个元素永远查不到 | `while (lo < hi)` 配 `hi = n - 1` | 统一半开区间：`hi = n` |
+| 偶尔读到野地址 | `mid == 0` 时 `hi = mid - 1` 在无符号下回绕 | `mid == 0` 提前返回，或用有符号下标 |
+| 明明存在却返回"没找到" | 把 `lower_bound` 的返回值当"找到的下标"用 | 先判 `ret < n`，再比较 `a[ret] == x` |
+| 插入位置插到了重复元素后面 | 用了 `bisect`（等于 `bisect_right`） | 要插在前面用 `bisect_left` |
+| 二分答案比暴力还慢 | 答案范围太大，`log(V)` 轮乘以昂贵的 `check` | 缩小答案范围，或换更好的 `check` |
+| 含负数的数组滑窗结果错 | 窗口和不再随长度单调 | 改前缀和 + `lower_bound` |
+| 大数组上 `mid` 变负数 | `(lo + hi) / 2` 溢出 | 写 `lo + (hi - lo) / 2` |
+
+## 下一步
+
+- [动态规划：从递归到状态转移](./11-dp)：LIS 的 `O(n log n)` 版本就是在这页的 `lower_bound` 上搭出来的。
+- [排序：什么时候不该自己写](./09-sorting)：二分之前得先有有序数据，那页讲怎么把它排对、排稳。
+- [嵌入式算法取舍：定点、环形缓冲与滑动窗口](./12-embedded-algorithms)：同一套滑窗，放到中断里跑要算周期和内存。
+- 想用现成的：C++ 的 `std::lower_bound` 见 [STL 算法](../cpp/stl-algorithms)。
+
+## 参考资料
+
+1. cppreference，`std::lower_bound`（返回值语义与"第一个不小于 value 的元素"的精确定义）：https://en.cppreference.com/w/cpp/algorithm/lower_bound
+2. Python 官方文档，`bisect`——数组二分查找算法（含 `bisect_left` 与 `bisect_right` 的区别）：https://docs.python.org/3/library/bisect.html
+3. Thomas H. Cormen 等，《Introduction to Algorithms》第 3 版，第 2 章 2.3 节与习题 2.3-5（二分查找的循环不变式证明）：[MIT Press](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+4. `bsearch(3)` 手册（返回值"指向任一匹配元素"的说明）：https://man7.org/linux/man-pages/man3/bsearch.3.html

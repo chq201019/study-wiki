@@ -15,7 +15,7 @@ description: 两体系的概念对账表——时钟、引脚复用、内存模�
 | 内核 | Xtensa LX7（私有指令集）+ RISC-V 协核 | Arm Cortex-M（行业标准指令集） | STM32——Cortex 生态（CMSIS）跨厂通用 |
 | 主频来源 | 固件启动时配 PLL（menuconfig 配好） | **你的代码**跑 `SystemClock_Config` 现场倍频 | STM32——时钟树是必修课 |
 | 程序放哪 | 外挂 QSPI Flash，经 cache 执行 | **片内 Flash 原地执行**（零等待） | 各有取舍（见下） |
-| RAM | 512KB 片内 + 8MB 外挂 PSRAM | 20~192KB 片内，无 PSRAM（H7 有大 RAM 变体） | —— |
+| RAM | 512KB 片内 + 8MB 外挂 PSRAM | 20～192KB 片内，无 PSRAM（H7 有大 RAM 变体） | —— |
 | 外设到引脚 | GPIO 矩阵，**几乎任意映射** | 复用表（AF 表），每信号固定候选集 | ESP32 自由得多 |
 | 外设时钟 | 默认开，驱动按需门控 | **默认关**，用前必须 `__HAL_RCC_XXX_CLK_ENABLE` | STM32 显式 |
 | 中断控制器 | INTC（乐鑫自研） | NVIC（Arm 内核件，全行业一致） | Cortex 通用知识 |

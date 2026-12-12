@@ -1,0 +1,336 @@
+---
+id: 12-cross-compile-deploy
+title: "交叉编译与部署：让二进制在目标板上跑起来"
+sidebar_position: 12
+description: "从工具链三元组与 sysroot 讲起，说清动态链接与静态链接（glibc/musl）在部署上的差别、ARM 浮点 ABI 不一致为什么不报错、怎么用 ldd/readelf 检查库依赖，再给出 CMake 工具链文件、release 目录与符号链接回滚、systemd 看门狗的完整落地流程。"
+---
+
+# 交叉编译与部署：让二进制在目标板上跑起来
+
+**这页解决什么问题**：你在 x86 上交叉编译出 `gateway`，`scp` 到板子上，`./gateway` 报 `No such file or directory`——文件明明就在那里。换了个工具链，报 `GLIBC_2.34 not found`。好不容易跑起来，浮点计算结果全错，还不报错。上线靠手动覆盖文件，回滚靠"我记得上一版叫什么"。
+
+这页和 [交叉编译与工具链](../../hardware/linux/cross-compile-01) 的分工：那一页把三元组、sysroot、`ld.so` 查找顺序的原理讲透了，这一页只做一件事——**把产物可靠地送上板子、跑起来、出问题时退得回去**。静态链接与 glibc NSS 的细节在 [静态链接 vs 动态链接](../../hardware/linux/cross-compile-02)，CMake 基础在 [CMake 构建](../cpp-basics/25-cmake)。
+
+## 原理
+
+### 三元组与 sysroot：编译器去哪找库
+
+三元组（`arch-os-abi`）决定"给谁编"，sysroot 决定"去哪找头文件和库"。两者错一个，产物都跑不起来。
+
+| 三元组 | 目标 | C 库 | 典型场景 |
+| --- | --- | --- | --- |
+| `x86_64-linux-gnu` | x86_64 Linux | glibc | 本机、服务器 |
+| `aarch64-linux-gnu` | ARMv8-A 64 位 | glibc | 树莓派 64 位、RK3568 |
+| `arm-linux-gnueabihf` | ARMv7-A 32 位 | glibc，硬浮点 | 老款 ARM 板、Debian armhf |
+| `x86_64-linux-musl` | x86_64 Linux | musl | Alpine、静态小工具 |
+| `riscv64-linux-gnu` | RISC-V 64 位 | glibc | 新芯片、部分开发板 |
+| `arm-none-eabi` | 裸机 ARM | newlib | STM32 等 MCU，**不是这页的对象** |
+
+`aarch64-linux-gnu-gcc --sysroot=/opt/sysroot/aarch64` 的效果是：头文件去 `<sysroot>/usr/include` 找，库去 `<sysroot>/usr/lib` 找，**不会**去宿主机的 `/usr/include`。sysroot 必须来自目标板的 rootfs（或厂商 SDK 里与 rootfs 同源的那份），不能拿宿主机的目录凑。
+
+:::warning[sysroot 与工具链必须同源]
+工具链的 glibc 版本**高于** rootfs 里的 glibc，编出来的程序在板子上会报 `version 'GLIBC_x.y' not found`。glibc 向后兼容，不向前兼容。用 Buildroot/Yocto 的产品，直接用它们生成的工具链，别混用发行版的 `gcc-aarch64-linux-gnu`。
+:::
+
+### 动态链接：省空间，把依赖留给部署
+
+动态链接的程序里不包含 libc，只有一个 `NEEDED` 列表和一段 `INTERP`（解释器路径）。加载时内核按 `INTERP` 找 `ld.so`，再由它去解析 `NEEDED`。
+
+| 目标 | 解释器路径（写死在 ELF 里） |
+| --- | --- |
+| aarch64 + glibc | `/lib/ld-linux-aarch64.so.1` |
+| armhf + glibc | `/lib/ld-linux-armhf.so.3` |
+| aarch64 + musl | `/lib/ld-musl-aarch64.so.1` |
+
+这个路径不存在时，内核报的错是 `No such file or directory`，**指向的是解释器而不是你的程序**——这就是开头那个迷惑现象的来源。
+
+### 静态链接：单文件，但有代价
+
+| 维度 | 动态链接 | 静态链接（glibc） | 静态链接（musl） |
+| --- | --- | --- | --- |
+| 体积 | 小 | 大（整个 libc 进来） | 中等，明显小于 glibc |
+| 部署 | 必须带齐 `.so` | 单文件 | 单文件 |
+| 升级库 | 换 `.so` 即可 | 重新编译 | 重新编译 |
+| 名字解析 | NSS 插件动态加载，正常 | 需要目标板有同版本 NSS 插件 | 内置实现，无此问题 |
+| 许可证 | 常规 | LGPL 静态链接有额外义务 | MIT，宽松 |
+
+"NSS 插件"指 `getpwnam`、`getaddrinfo` 这类函数依赖的 `libnss_*.so`。glibc 静态链接时链接器会给警告，运行时仍然可能去文件系统找这些 `.so`，所以"静态"并不完全自包含。**要真正单文件，用 musl 静态链接**；只在存储极度紧张、程序数量少时选静态，其余情况用动态链接更省空间。
+
+### ABI 与浮点 ABI
+
+ABI 是"函数怎么传参、结构体怎么排布、浮点放哪个寄存器"的约定。ARM 32 位有两套浮点约定，混用会**静默算错**：
+
+| 编译选项 | ABI 标记 | 浮点参数走哪 | 后果 |
+| --- | --- | --- | --- |
+| `-mfloat-abi=hard` | `gnueabihf` | VFP 寄存器（s0～s15/d0～d7） | 与 softfp 库混用则数值错乱 |
+| `-mfloat-abi=softfp` | `gnueabi` | 整数寄存器传递，内部可用 FPU | 与 hard 库混用同样错乱 |
+| `-mfloat-abi=soft` | `gnueabi` | 整数寄存器，完全软件模拟 | 慢，但不依赖 FPU |
+
+检查一个 `.so` 或可执行文件用的是哪套：
+
+```bash
+readelf -A libfoo.so | grep -i vfp
+# Tag_ABI_VFP_args: VFP registers      ← hard
+# Tag_ABI_VFP_args: compatible with base AAPCS   ← softfp/soft
+```
+
+aarch64 没有这个分歧：AAPCS64 规定浮点参数走 `v0`～`v7`，不存在 `hf` 后缀。所以 `aarch64-linux-gnu` 不会踩这个坑，`arm-linux-gnueabi` 和 `arm-linux-gnueabihf` 才会。
+
+### 部署单元：release 目录 + 符号链接
+
+手动 `scp` 覆盖正在运行的程序有三个问题：覆盖瞬间二进制可能被写坏、没有历史版本、回滚只能靠记忆。标准做法是**每次部署一个新目录，用符号链接切换**：
+
+```mermaid
+flowchart LR
+    A["CI 构建 aarch64 产物"] --> B["打包 tar + sha256"]
+    B --> C["上传到 /opt/gateway/releases/VERSION"]
+    C --> D["校验和解压"]
+    D --> E["ln -sfn 切换 current 链接"]
+    E --> F["systemctl restart gateway"]
+    F --> G{"健康检查通过"}
+    G -->|"是"| H["保留旧版本，清理更早的"]
+    G -->|"否"| I["链接切回 previous，再次 restart"]
+```
+
+关键点：`releases/` 下的目录**只增不改**，`current` 是一个符号链接，systemd 的 `ExecStart` 指向 `/opt/gateway/current/bin/gateway`。回滚不需要重新编译，只需要把链接指回去再重启。
+
+### systemd 看门狗：进程活着不等于服务活着
+
+服务卡在死循环、死锁、或者某个 `read` 永远不返回时，进程还在，`systemctl status` 显示 active，但业务已经停了。`Restart=on-failure` 对这种情况无能为力，因为它只处理"进程退出"。
+
+`WatchdogSec=` 解决这个问题：服务必须周期性调用 `sd_notify(0, "WATCHDOG=1")` 表示"我还活着"；超过 `WatchdogSec` 没收到，systemd 会杀掉进程（SIGABRT）并按 `Restart=` 策略重启。前提是 `Type=notify`（或显式 `NotifyAccess=`），否则 systemd 根本不听这个 socket。
+
+## 怎么做
+
+### 第一步：准备 sysroot
+
+从板子上拷（保留符号链接）或从构建系统的产物目录取：
+
+```bash
+rsync -a root@192.168.1.50:/lib /opt/sysroot/aarch64/
+rsync -a root@192.168.1.50:/usr/include /opt/sysroot/aarch64/usr/
+rsync -a root@192.168.1.50:/usr/lib /opt/sysroot/aarch64/usr/
+```
+
+`-a` 不能省：sysroot 里 `libc.so` 是指向 `libc.so.6` 的符号链接，拷成实体文件会让链接行为异常。拷完确认 `ls -l /opt/sysroot/aarch64/lib/libc.so` 仍是链接。
+
+### 第二步：写 CMake 工具链文件
+
+工具链文件必须在 `project()` 之前生效，用 `-DCMAKE_TOOLCHAIN_FILE=` 传，不要写进 `CMakeLists.txt` 里 `set`——那时候编译器已经检测完了。
+
+### 第三步：构建并检查产物
+
+```bash
+cmake -S . -B build-arm64 \
+      -DCMAKE_TOOLCHAIN_FILE=cmake/aarch64-linux-gnu.cmake \
+      -DCMAKE_BUILD_TYPE=Release
+cmake --build build-arm64 -j
+```
+
+构建完先别急着上传，在主机上做三项检查：架构对不对、解释器路径是什么、依赖哪些库。
+
+### 第四步：打包、上传、切换
+
+用 `tar` 而不是直接 `scp` 单个文件，是为了保留权限位和目录结构；带 `sha256` 是为了区分"传坏了"和"程序本身有问题"。
+
+### 第五步：配置 systemd 与看门狗
+
+单元文件放 `/etc/systemd/system/gateway.service`，改完 `systemctl daemon-reload`。第一次上线前用 `systemd-analyze verify` 检查语法，能提前发现拼错的指令名。
+
+### 第六步：回滚演练
+
+上线流程里必须包含一次**真实的回滚演练**：切到上一版、重启、确认健康检查通过，再切回来。没演练过的回滚方案等于没有方案。
+
+## 代码
+
+### CMake 工具链文件
+
+```cmake
+# cmake/aarch64-linux-gnu.cmake
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR aarch64)
+
+set(TOOLCHAIN_PREFIX aarch64-linux-gnu)
+set(CMAKE_C_COMPILER   ${TOOLCHAIN_PREFIX}-gcc)
+set(CMAKE_CXX_COMPILER ${TOOLCHAIN_PREFIX}-g++)
+
+# sysroot 必须指向目标板 rootfs 的拷贝
+set(CMAKE_SYSROOT /opt/sysroot/aarch64)
+set(CMAKE_FIND_ROOT_PATH ${CMAKE_SYSROOT})
+
+# 程序（如 protoc）在宿主机找，库和头文件只在 sysroot 找
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+
+# 保留帧指针，方便在板子上用 gdb / perf 看栈
+set(CMAKE_C_FLAGS_INIT   "-O2 -g -fno-omit-frame-pointer")
+set(CMAKE_CXX_FLAGS_INIT "-O2 -g -fno-omit-frame-pointer")
+
+# 用 RUNPATH 而不是 RPATH，便于用 LD_LIBRARY_PATH 覆盖排查
+set(CMAKE_EXE_LINKER_FLAGS_INIT "-Wl,--enable-new-dtags")
+```
+
+用法固定为 `cmake -S . -B build-arm64 -DCMAKE_TOOLCHAIN_FILE=cmake/aarch64-linux-gnu.cmake`。不要用环境变量 `CC` 代替工具链文件——`CMAKE_SYSTEM_NAME` 没设，CMake 不会进入交叉编译模式，`try_compile` 和 `find_package` 的行为都会错。
+
+### 产物检查命令
+
+```bash
+APP=build-arm64/gateway
+
+# 架构与位宽：应为 AArch64、ELF 64-bit
+file "$APP"
+readelf -h "$APP" | grep -E 'Class|Machine|Type'
+
+# 解释器路径：必须与目标板上的 ld.so 一致
+readelf -l "$APP" | grep -i interpreter
+
+# 依赖哪些动态库
+readelf -d "$APP" | grep NEEDED
+
+# 依赖的 glibc 版本符号：不能高于板子上的 glibc
+readelf --version-info "$APP" | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -5
+
+# 浮点 ABI（仅 32 位 ARM 需要）
+readelf -A "$APP" | grep -i vfp
+```
+
+:::warning[不要在主机上对交叉产物跑 `ldd`]
+`ldd` 不是分析工具，它本质上是**调用目标程序的动态链接器去加载**。主机上没有 aarch64 的 `ld.so`，结果通常是 `not a dynamic executable` 或 `Exec format error`，容易被误读成"没有依赖"。主机上只用 `readelf -d`；真正要看解析结果，到板子上跑 `ldd ./gateway`。
+:::
+
+### systemd 单元与看门狗
+
+```ini
+# /etc/systemd/system/gateway.service
+[Unit]
+Description=Gateway acquisition service
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/opt/gateway/current/bin/gateway --config /etc/gateway/config.toml
+Restart=on-failure
+RestartSec=2
+WatchdogSec=30
+TimeoutStopSec=10
+StateDirectory=gateway
+Environment=GATEWAY_LOG=info
+ProtectSystem=strict
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`Type=notify` 要求程序启动完成后发 `READY=1`，否则 systemd 会等到 `TimeoutStartSec` 才判定失败。看门狗的心跳要**在能证明业务还活着的那个循环里发**，不能放在单独的心跳线程——那个线程活着不代表采集线程没卡死。
+
+```c
+#include <stdint.h>
+#include <systemd/sd-daemon.h>
+
+int main(void)
+{
+    uint64_t usec = 0;
+
+    /* systemd 通过 WATCHDOG_USEC 告知超时；建议按 1/3 超时喂狗 */
+    if (sd_watchdog_enabled(0, &usec) > 0) {
+        /* 可按 usec 调整主循环节奏，这里只演示接口 */
+    }
+
+    init_app();
+    sd_notify(0, "READY=1");            /* Type=notify 必须发 */
+
+    for (;;) {
+        do_work();                      /* 卡在这里就不会喂狗 */
+        sd_notify(0, "WATCHDOG=1");
+    }
+}
+```
+
+编译时链接 `libsystemd`：`pkg-config --cflags --libs libsystemd`。如果用 musl 静态构建、不想引入这个依赖，`sd_notify` 的本质是往 `$NOTIFY_SOCKET` 这个 Unix 数据报 socket 写一行 `WATCHDOG=1`，可以自己实现，但要注意 socket 路径长度限制和 `abstract` 命名空间前缀。
+
+### 部署与回滚脚本
+
+```bash
+#!/bin/sh
+set -eu
+
+VERSION="${1:?用法: deploy.sh <version>}"
+APP=build-arm64/gateway
+BOARD="${BOARD:-root@192.168.1.50}"
+REMOTE=/opt/gateway
+
+# 1. 本机检查：架构不对就别传了
+readelf -h "$APP" | grep -q 'AArch64' || { echo "架构不是 AArch64"; exit 1; }
+
+# 2. 打包并生成校验和
+tar -C "$(dirname "$APP")" -czf "/tmp/gateway-$VERSION.tar.gz" "$(basename "$APP")"
+( cd /tmp && sha256sum "gateway-$VERSION.tar.gz" > "gateway-$VERSION.sha256" )
+
+# 3. 上传、校验、解压到版本目录
+scp "/tmp/gateway-$VERSION.tar.gz" "/tmp/gateway-$VERSION.sha256" "$BOARD:/tmp/"
+ssh "$BOARD" "
+  set -eu
+  cd /tmp && sha256sum -c gateway-$VERSION.sha256
+  mkdir -p $REMOTE/releases/$VERSION
+  tar -xzf gateway-$VERSION.tar.gz -C $REMOTE/releases/$VERSION
+"
+
+# 4. 切换链接并重启
+ssh "$BOARD" "
+  set -eu
+  ln -sfn $REMOTE/releases/$VERSION $REMOTE/current
+  systemctl restart gateway.service
+  sleep 2
+  systemctl is-active --quiet gateway.service
+"
+```
+
+回滚就是把 `ln -sfn` 的目标换成上一个版本目录再 `systemctl restart`。如果板子上是 BusyBox 的 `ln`，先确认 `-sfn` 的行为是"替换链接本身"而不是"在目标目录里再建一个链接"——两者的结果差别很大。
+
+## 验证
+
+| 检查项 | 命令 | 通过标准 |
+| --- | --- | --- |
+| 架构 | `readelf -h app` | `Machine: AArch64` |
+| 解释器 | `readelf -l app`，看 `INTERP` 段 | 与板上 `ls /lib/ld-*` 一致 |
+| 依赖 | 板上 `ldd ./gateway` | 没有 `not found` |
+| glibc 版本 | `readelf --version-info app` | 最高版本号不高于板上 `ldd --version` |
+| 启动 | `systemctl status gateway` | `active (running)`，无 restart 循环 |
+| 看门狗 | `kill -STOP $(pidof gateway)` | 30 秒左右被重启，`NRestarts` 加一 |
+| 版本 | `curl -fsS 127.0.0.1:8080/healthz` | 返回的 git SHA 与本次发布一致 |
+| 回滚 | 切链接 + restart | 服务恢复，健康检查返回上一版 SHA |
+
+看门狗那条要小心：`SIGSTOP` 之后进程无法喂狗，systemd 超时后会先发 `SIGABRT`，再用 `Restart=` 重启。如果没重启，先查 `Type=` 是不是 `notify`、程序有没有真的调用 `sd_notify`。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `No such file or directory`，文件明明在 | ELF 里的解释器路径在板上不存在 | `readelf -l` 看 `INTERP`，补齐 `ld.so` 或换工具链 |
+| `GLIBC_2.34 not found` | 工具链 glibc 高于 rootfs | 用与 rootfs 同源的工具链重新编译 |
+| 浮点结果全错但不报错 | armhf 与 armel 的库混用 | `readelf -A` 对齐 VFP 标记，统一 `-mfloat-abi` |
+| `ldd` 说依赖都在，板上仍缺库 | 在主机上跑了 `ldd` | 到板上跑 `ldd`，或看 `readelf -d` 的 `NEEDED` |
+| 静态链接后 `getaddrinfo` 失败 | glibc NSS 插件是动态加载的 | 改 musl 静态链接，或保证板上 NSS 插件版本一致 |
+| 服务起来又立刻退出 | 前台/守护进程模式不对、路径或权限错 | `journalctl -u gateway -b -e` 看第一条错误 |
+| 看门狗从不触发 | `Type=` 不是 `notify`，或没调 `sd_notify` | 改 `Type=notify`，确认 `READY=1` 发出 |
+| 回滚后仍跑旧逻辑 | 链接切了但没重启，进程还在用旧 inode | 切换后必须 `systemctl restart` |
+| 部署后配置丢失 | 版本目录里带了 `config.toml` 并覆盖了 `/etc` | 配置放 `/etc`，发布包只放二进制与静态资源 |
+
+## 下一步
+
+部署完成、服务跑起来之后，现场出问题要靠日志定位，见 [日志与可观测性](./10-logging-observability)；怀疑性能问题时看 [性能剖析：从计数器到火焰图](./11-profiling)。想补齐 `ld.so` 查找顺序和 RPATH/RUNPATH 的细节，回看 [静态链接 vs 动态链接](../../hardware/linux/cross-compile-02)；systemd 单元的更多写法在 [systemd 实战](../../hardware/linux/systemd)。
+
+## 参考资料
+
+1. CMake 官方手册《Cross Compiling》——工具链文件、`CMAKE_SYSROOT` 与 `CMAKE_FIND_ROOT_PATH_MODE_*` 的语义：https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html
+2. musl libc 官网——设计目标、静态链接友好性与支持的架构：https://musl.libc.org/
+3. glibc 手册《Versioning》——符号版本机制与 `GLIBC_x.y` 的兼容规则：https://www.gnu.org/software/libc/manual/html_node/Versioning.html
+4. systemd.service 手册——`Type=notify`、`WatchdogSec=`、`Restart=` 的行为定义：https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html

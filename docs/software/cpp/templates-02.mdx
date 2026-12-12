@@ -6,7 +6,7 @@ description: "模板 第 2 部分：模板特化"
 ---
 
 # 02 模板特化
-### 全特化（full specialization）
+## 全特化（full specialization）
 
 为某个**具体类型**提供完全不同的实现：
 
@@ -44,7 +44,7 @@ bool   -> bool
 float  -> unknown
 ```
 
-### 偏特化（partial specialization）
+## 偏特化（partial specialization）
 
 为**一类**类型提供特化（只对类模板有效，**函数模板不能偏特化**）：
 
@@ -90,7 +90,7 @@ template<typename T> void f(T*);         // 指针版本（用重载，不是偏
 更现代的做法：用 `if constexpr`（C++17）在函数内部做编译期分支。
 :::
 
-### C++17 的 if constexpr：特化的替代者
+## C++17 的 if constexpr：特化的替代者
 
 ```cpp
 // if_constexpr.cpp

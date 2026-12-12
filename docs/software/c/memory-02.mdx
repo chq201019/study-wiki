@@ -6,13 +6,13 @@ description: "内存模型 第 2 部分：`malloc` / `free` 的实现原理"
 ---
 
 # 02 `malloc` / `free` 的实现原理
-### 标准只规定接口，不规定实现
+## 标准只规定接口，不规定实现
 
 C 标准只说：`malloc(n)` 返回至少 `n` 字节**对齐到任何基础类型**的空间，失败返回 `NULL`；`free` 归还它。**内部怎么做完全是实现的事**。
 
 下面讲 glibc 的做法（Linux 事实标准），Windows 的 CRT 堆原理类似但实现不同。
 
-### 两个系统调用：`brk` 和 `mmap`
+## 两个系统调用：`brk` 和 `mmap`
 
 glibc 的 `malloc` 从操作系统要内存有两条路：
 
@@ -33,7 +33,7 @@ flowchart TD
 `MMAP_THRESHOLD` 默认 128KB，且是**动态调整**的：一旦有一块 mmap 来的内存被 free，阈值会调到那块的大小（上限 32MB）。
 :::
 
-### 实测：大块分配的地址行为
+## 实测：大块分配的地址行为
 
 ```c
 void *a = malloc(64);
@@ -70,7 +70,7 @@ big2-big1=1134592
 在 **ESP32 上情况又不同**：ESP-IDF 有自己的 heap 实现（`heap_caps_malloc`），区分 DRAM/IRAM/PSRAM，没有操作系统提供 `brk`，而是启动时把一段静态划定的内存交给 heap 管理。详见 [嵌入式 C](./embedded)。
 :::
 
-### `malloc` 返回的比你请求的多
+## `malloc` 返回的比你请求的多
 
 实测（Windows CRT）：
 
@@ -97,7 +97,7 @@ void *p = malloc(1);
 **嵌入式准则**：能用静态数组或内存池就不用 `malloc`；必须用时，尽量**少量、大块、长期**分配，避免频繁的小块分配释放（会碎片化）。
 :::
 
-### 内存碎片
+## 内存碎片
 
 ```mermaid
 flowchart LR
@@ -120,7 +120,7 @@ flowchart LR
 - 避免在长时间运行的代码路径上反复分配释放
 - 启动时一次性分配好，运行期不再分配
 
-### 实测：`malloc(0)` 和 `realloc(NULL, n)`
+## 实测：`malloc(0)` 和 `realloc(NULL, n)`
 
 ```text
 malloc(0) = 000002638AFD1350
@@ -135,7 +135,7 @@ realloc(NULL,32) = 000002638AFD42C0
 `realloc(NULL, n)` 是标准明确保证的：**等价于 `malloc(n)`**。实测确认返回了有效指针。
 :::
 
-### `calloc` vs `malloc`
+## `calloc` vs `malloc`
 
 实测：
 
@@ -161,7 +161,7 @@ calloc[0..3]: 0 0 0 0
 `calloc(n, size)` 还有一个额外好处：它会检查 `n * size` 是否溢出（很多实现会），比手写 `malloc(n * size)` 安全。
 :::
 
-### 实测：`realloc` 的行为
+## 实测：`realloc` 的行为
 
 ```c
 int *r = (int *)malloc(2 * sizeof(int));

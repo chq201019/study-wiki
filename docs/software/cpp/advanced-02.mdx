@@ -6,7 +6,7 @@ description: "进阶特性 第 2 部分：constexpr：编译期计算"
 ---
 
 # 02 constexpr：编译期计算
-### 演进
+## 演进
 
 | 版本 | 能力 |
 | --- | --- |
@@ -16,7 +16,7 @@ description: "进阶特性 第 2 部分：constexpr：编译期计算"
 | **C++20** | `consteval`（强制编译期）、`constinit`（强制编译期初始化）、`constexpr` 容器（vector/string）、虚函数调用、`try-catch` |
 | **C++23** | 进一步放宽（如 `constexpr` 里的静态变量） |
 
-### 基本用法
+## 基本用法
 
 ```cpp
 // constexpr_demo.cpp
@@ -74,7 +74,7 @@ array size    = 120
 static_assert passed
 ```
 
-### 证明它真的是编译期算的
+## 证明它真的是编译期算的
 
 最硬的证据：**看汇编里有没有这个函数调用**。
 
@@ -112,7 +112,7 @@ fib(runtime) = 55
 
 **同一个 `fib` 函数，既能编译期求值也能运行时求值**——取决于上下文是否需要常量。这是 `constexpr` 的关键特性。
 
-### C++20 的 consteval 与 constinit
+## C++20 的 consteval 与 constinit
 
 ```cpp
 // eval_init.cpp

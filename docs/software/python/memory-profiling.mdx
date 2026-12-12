@@ -64,7 +64,7 @@ for stat in snap2.compare_to(snap1, "lineno")[:10]:
 :::
 
 :::warning[`tracemalloc` 有明显开销]
-**它会记录每次分配的调用栈** —— 大约 2~4 倍慢、额外内存占用。
+**它会记录每次分配的调用栈** —— 大约 2～4 倍慢、额外内存占用。
 
 **只在排查时开**：
 
@@ -224,7 +224,7 @@ def diagnose(workload, rounds=5):
 | RSS 涨但 tracemalloc 看不到 | 是 C 扩展分配的内存 | 用 `malloc_stats` / valgrind |
 | 快照里全是自己写的大对象 | 只看单次快照 | 用 `compare_to` 看 diff |
 | `gc.get_objects()` 直接 OOM | 对象太多 | 改用 `objgraph.show_growth` |
-| 开 tracemalloc 后超时 | 开销 2~4 倍 | 缩短采样窗口 |
+| 开 tracemalloc 后超时 | 开销 2～4 倍 | 缩短采样窗口 |
 | `del` 后对象还在 | 循环引用或有其他强引用 | `weakref` 验证 + 找 backref |
 | 内存不降但没泄漏 | glibc arena 不归还 | 看长期趋势，或调 `MALLOC_TRIM_THRESHOLD_` |
 
@@ -244,7 +244,7 @@ def diagnose(workload, rounds=5):
 - [ ] **知道内存涨有三种非泄漏情况（预热/分配器/缓存）**
 - [ ] 会用"负载归零"判断是不是真泄漏
 - [ ] 会用 `tracemalloc` 并知道要看 `compare_to` 的 diff
-- [ ] **知道 `tracemalloc` 有 2~4 倍开销**
+- [ ] **知道 `tracemalloc` 有 2～4 倍开销**
 - [ ] 会用 `gc.get_objects` + `Counter` 按类型统计
 - [ ] **知道 `gc.get_objects()` 本身可能 OOM**
 - [ ] 会用 `objgraph.show_growth` 找增长最快的类型

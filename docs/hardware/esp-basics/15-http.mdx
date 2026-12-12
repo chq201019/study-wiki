@@ -305,7 +305,7 @@ esp_http_client_config_t cfg = {
 :::tip[HTTPS 通常能直接用]
 ESP-IDF 内置 mbedTLS，**`https://` 的 url 一般直接能跑**（默认不校验证书）。
 
-代价：**TLS 握手要 3~10 秒，且占约 40 KB 内存**。
+代价：**TLS 握手要 3～10 秒，且占约 40 KB 内存**。
 :::
 
 :::danger[默认不校验证书 = 不防中间人]
@@ -331,7 +331,7 @@ ESP-IDF 内置 mbedTLS，**`https://` 的 url 一般直接能跑**（默认不�
 | 没等 IP 就请求 | 必定失败 | 网络没就绪 | 等 GOT_IP |
 
 :::danger[内存是大问题]
-一次 HTTPS 请求可能占 **40~60 KB** 堆内存。
+一次 HTTPS 请求可能占 **40～60 KB** 堆内存。
 
 ESP32 总共只有约 300 KB 可用堆。**同时开多个请求很容易 OOM。**
 
