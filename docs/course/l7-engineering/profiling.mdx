@@ -2,168 +2,434 @@
 id: profiling
 title: 性能剖析
 sidebar_position: 4
-description: Flash 占用分析、堆内存与碎片化追踪、任务栈与 CPU 占用统计、热点定位与基线管理。
+description: 四类瓶颈的归类、采样与插桩的边界、DWT 与 perf 的用法、测量误差与可复现的前后对比、优化顺序。
 ---
 
 # 性能剖析
 
-"程序慢""内存不够""固件太大"——这些抱怨没有可执行的价值。性能剖析就是**把模糊的抱怨变成具体的数字**：哪个组件吃掉了 Flash、哪个任务在偷 CPU、哪块内存被谁占了。**先测量，再优化**——这一页全是在教"测量"。
+"程序慢""内存不够""固件太大"——这些抱怨没有可执行的价值。性能剖析就是**把模糊的抱怨变成具体的数字**：哪个函数吃掉 CPU、哪个任务在偷时间、哪块内存被谁占了、哪一个外设事务把实时性拖垮了。
 
-## 1. Flash 占用：固件为什么这么大
+这一页不教"怎么优化"，只教**怎么测**。原因很简单：没有测量就优化，等于在黑暗里换零件——你会改掉三个不慢的地方，然后相信问题解决了。
 
-```bash
-idf.py size                      # 总览
-idf.py size-components           # 按组件分解 ← 最常用
-idf.py size-files                # 按源文件分解
-```
+## 1. 目标：把"慢"变成可复现的数字
 
-`size-components` 的输出直接告诉你谁是大户：
+一次合格的测量要同时满足三条，缺一条结论就不成立：
 
-| 组件 | 典型大小 | 能不能减 |
+- **可复现**：同样的输入、同样的负载、同样的编译选项，重复跑结果落在同一区间。
+- **可比较**：有一份事先记录的基线，否则"变慢"只是记忆。
+- **可归因**：数字能落到某个函数、某条语句、某个外设操作上，而不是"整体感觉"。
+
+先把抱怨翻译成指标，再选工具：
+
+| 抱怨 | 该测的量 | 常用工具 |
 | --- | --- | --- |
-| WiFi | ～200KB | 不能整体关，可关某些功能 |
-| mbedTLS | ～90KB | 可按需裁剪算法（menuconfig 里只留你用的） |
-| BLE（Bluedroid） | ～700KB | **换 NimBLE 能省 400KB+**（L5 讲过） |
-| 摄像头 | ～150KB | 需要就留着 |
-| LVGL | ～100KB | 可按需裁剪控件 |
-| debug 日志字符串 | ～30KB | Release 版关闭 D/V |
+| "启动慢" | 上电到第一个业务报文发出的时间；各初始化阶段耗时 | GPIO 打点 + 示波器、`esp_timer_get_time()`、启动日志时间戳 |
+| "运行卡顿" | 最长阻塞时间、最大调度延迟、任务切换次数 | FreeRTOS 运行统计、perf sched、逻辑分析仪 |
+| "内存不够" | 最低剩余量、最大连续块、每个任务栈水位 | 堆快照 API、栈高水位 |
+| "固件太大" | 各段（IRAM/DRAM/Flash）与各组件的大小 | `idf.py size-components`、`arm-none-eabi-size` |
+| "算得太慢" | 单个函数的周期数、每帧耗时、IPC | DWT 周期计数、`perf stat` |
+| "网口/USB 吞吐低" | 中断频率、每次事务的字节数与间隔 | 逻辑分析仪、`/proc/interrupts`、perf |
 
-**固件超分区了的处理顺序**：先 `size-components` 找大户 → 换轻量替代（Bluedroid→NimBLE）→ 裁剪不用功能（menuconfig 里关掉）→ 最后才考虑改分区表。
+**先归类，再取数。** 一上来就 `perf record` 或者打开 `-O3`，通常只是把噪声换个地方。
+
+## 2. 四类瓶颈：决定用哪把尺子
+
+| 类别 | 典型症状 | 关键判据 | 首选工具 |
+| --- | --- | --- | --- |
+| CPU 算力 | 忙等、帧率上不去、风扇转 | CPU 占用接近 100%，IDLE 占比低 | perf、DWT、运行统计 |
+| 内存与缓存 | 数据量一大就慢，改布局就快 | cache-misses 高、IPC 低、最大连续块碎 | `perf stat -d`、堆统计 |
+| IO 与总线 | 等外设、等 Flash、等网络 | 任务在阻塞态，CPU 反而不忙 | 打点、`strace`、总线分析仪 |
+| 调度与中断延迟 | 偶发超时、抖动大 | 最长关中断时间、优先级反转 | 运行统计、逻辑分析仪、perf sched |
+
+判断顺序可以固定成下面这条流程，避免"拿着锤子找钉子"：
+
+```mermaid
+flowchart TD
+    A[现象：慢 / 卡 / 抖] --> B{CPU 是否长期接近满载}
+    B -- 是 --> C{IPC 是否明显偏低}
+    C -- 是 --> D[内存与缓存：查 cache-misses、数据布局]
+    C -- 否 --> E[算力：查热点函数与算法复杂度]
+    B -- 否 --> F{任务是否长期处于阻塞态}
+    F -- 是 --> G[IO 与总线：查等外设、等锁、等网络]
+    F -- 否 --> H[调度与中断：查关中断时长、优先级、tick]
+    D --> I[定点优化并用同一套基线复测]
+    E --> I
+    G --> I
+    H --> I
+```
+
+注意最后一步：**所有路径都回到"同一套基线复测"**。没有复测，前面的定位只是一份猜想。
+
+## 3. 采样与插桩：两种完全不同的证据
+
+采样是"定时打断，看程序在哪"；插桩是"在代码里埋点，进出时记账"。它们的误差模型完全不同，混着用会得出互相矛盾的结论。
+
+| 方式 | 机制 | 开销 | 能回答 | 盲区 |
+| --- | --- | --- | --- | --- |
+| 采样（perf、gprof 的时间列） | 周期性取 PC / 调用栈 | 低，可长期开 | 时间花在哪 | 短函数可能一次都没被采到；看不到调用次数 |
+| 编译插桩（`-pg`、`-finstrument-functions`） | 每个函数入口调用记账函数 | 中到高，改变时序 | 谁调用了谁、调用多少次 | 内联后函数消失；计时被插桩本身污染 |
+| 应用级追踪（apptrace） | 代码显式写缓冲区，主机侧收 | 取决于写入频率 | 自定义事件、日志、时序点 | 需要主机工具配合；缓冲区会覆盖旧数据 |
+| 硬件计数器（perf stat） | 直接读 PMU 计数 | 极低 | 指令数、周期数、缓存未命中 | 不告诉你"哪一行" |
+| GPIO 打点 | 翻转引脚，示波器量 | 极低（纳秒级） | 精确的时序与抖动 | 引脚数量有限，只有几个观测点 |
+
+### 3.1 gprof：先把前提做对
+
+`gprof` 的用法只有一条铁律：**`-pg` 必须同时出现在编译和链接选项里**。只加在编译上，运行时不会产生调用图数据，`gprof` 会直接报错：
+
+```text
+gprof: gmon.out file is missing call-graph data
+```
+
+正确的两步（GNU gprof 手册 §2）：
 
 ```bash
-idf.py menuconfig
-# Component config → mbedTLS → 关闭不用的算法/协议
-# Component config → Compiler optimization → -Os（体积优先，默认就是）
+cc -g -c myprog.c utils.c -pg
+cc -o myprog myprog.o utils.o -pg
 ```
 
-## 2. 堆内存：剩余量、水位与碎片
+跑完之后程序会在当前目录留下 `gmon.out`，再用 `gprof ./myprog gmon.out` 读。输出分两部分：**flat profile**（每个函数自己花了多少时间、被调用多少次）和 **call graph**（谁调用了谁，时间怎么分摊）。
+
+读 flat profile 时先看它开头那行采样周期。手册给的经验法则是：**只有远大于采样周期的耗时数字才可信**。误差可以估算：采样 n 次的期望误差是 √n 次。手册里的两个例子：
+
+- 采样周期 0.01 秒，某函数跑了 1 秒 → n = 100 次采样，误差约 √100 = 10 次采样 = 0.1 秒，即观测值的 10%。
+- 同一采样周期，某函数跑了 100 秒 → n = 10000 次，误差约 100 次 = 1 秒，即 1%。
+
+所以"某个函数只占 0.3%"这种结论，在 0.01 秒采样周期下几乎等于噪声。要更准，跑更久，或者用 `gprof -s` 把多次运行的 `gmon.out` 合并成 `gmon.sum` 再看累计结果（手册 §6.1）。
+
+还有一个前提容易被忽略：`gprof` 的时间来自采样，调用次数来自插桩。**只有被 `-pg` 编译过的模块才有调用次数**；链接进来的第三方静态库没编译过，调用次数是空的，调用图的价值会大打折扣。
+
+### 3.2 ESP-IDF 的应用级追踪：把日志搬到主机
+
+在 ESP32 上，最容易被低估的开销是"串口打印"。`ESP_LOGI` 要在目标上做格式解析、数字转字符串、再按波特率发出去；日志一多，程序的行为就被改变了——原本能复现的 bug 消失了。
+
+ESP-IDF 的 apptrace 换了个思路：目标端只把**格式串地址和参数**塞进缓冲区，格式化交给主机。用法（ESP-IDF 编程指南「Application Level Tracing Transport」）：
 
 ```c
-#include "esp_heap_caps.h"
+#include "esp_app_trace.h"
 
-// 全局快照
-printf("内部剩余 %u\n", heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
-printf("PSRAM 剩余 %u\n", heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
-printf("历史最低剩余 %u\n", heap_caps_get_minimum_free_size(MALLOC_CAP_DEFAULT));
-printf("最大连续块 %u\n", heap_caps_get_largest_free_block(MALLOC_CAP_DEFAULT));
-```
+// 把日志重定向到追踪通道，而不是 UART
+esp_log_set_vprintf(esp_apptrace_vprintf);
 
-四个数字各有含义：
-
-- **剩余**：现在还有多少
-- **历史最低**：运行以来最低到过多少——**判断"会不会耗尽"的关键**（离 0 多远）
-- **最大连续块**：虽然剩 100KB，但最大一块只有 20KB → 想申请 50KB 就失败——这就是碎片化
-
-**碎片化是真问题**：剩余总量够，但最大连续块不够，新的大 buffer 就分配失败。症状是"运行几天后某功能开始失败"——泄漏和碎片都会这样，区分方法：**"剩余量持续下降" = 泄漏；"剩余量稳定但最大块变小" = 碎片化**。
-
-**内存泄漏的抓法**：在可疑操作前后各打一次剩余量——
-
-```c
-size_t before = heap_caps_get_free_size(MALLOC_CAP_DEFAULT);
-do_suspicious_operation();
-size_t after = heap_caps_get_free_size(MALLOC_CAP_DEFAULT);
-printf("净变化 %d 字节\n", (int)(before - after));   // 正数且不回来 = 泄漏
-```
-
-## 3. 任务级检查：栈与 CPU
-
-**栈水位**（L2 讲过，这里是系统化用法）：
-
-```c
-// 每个任务的栈剩余：用 uxTaskGetSystemState 一次拿全部任务的信息
-void print_task_stats(void) {
-    UBaseType_t count = uxTaskGetNumberOfTasks();
-    TaskStatus_t *stats = pvPortMalloc(count * sizeof(TaskStatus_t));
-    if (stats == NULL) return;
-
-    count = uxTaskGetSystemState(stats, count, NULL);
-    for (UBaseType_t i = 0; i < count; i++) {
-        ESP_LOGI(TAG, "%-12s 栈剩余 %u 字节",
-                 stats[i].pcTaskName, stats[i].usStackHighWaterMark);
-    }
-    vPortFree(stats);
+// 或者直接写自定义数据（memcpy 进内部缓冲区）
+char buf[] = "frame=42";
+esp_err_t err = esp_apptrace_write(buf, strlen(buf), ESP_APPTRACE_TMO_INFINITE);
+if (err != ESP_OK) {
+    ESP_LOGE(TAG, "写入追踪缓冲区失败");
 }
 ```
 
-**栈剩余持续下降到 0 = 迟早会崩。** 上线前跑一轮长测（把所有功能都触发），把栈调到"历史最低剩余 1KB 以上"。
-
-**CPU 使用率**（FreeRTOS runtime stats，menuconfig 先开）：
-
-```bash
-idf.py menuconfig
-# Component config → FreeRTOS → Generate run-time stats → ENABLE
-```
-
-```c
-char buf[1024];
-vTaskGetRunTimeStats(buf);            // 输出每个任务的 CPU 占用百分比表
-ESP_LOGI(TAG, "\n%s", buf);
-```
-
-输出类似：
+主机侧用 OpenOCD 的 telnet 口（默认 4444）收数据。手册给的例子是收集 2048 字节到 `trace.log`，5 秒没有新数据就停：
 
 ```text
-Task            Abs Time      %Time
-IDLE0           452300        45%
-wifi            210000        21%
-main_task       150000        15%
-IDLE1           120000        12%
-...
+esp apptrace start file://trace.log 1 2048 5 0 0
 ```
 
-**读法**：IDLE 占比越高越好（CPU 在睡觉）；你自己的任务占多少；有没有"不认识的任务"占着 CPU。**WiFi 占 20%+ 是常态**，你的业务任务占 50%+ 就该想想优化了。
+日志收下来之后，用 `$IDF_PATH/tools/esp_app_trace/logtrace_proc.py trace.log build/app.elf` 还原成人能读的文本。
 
-## 4. CPU 热点定位：哪段代码慢
+这套机制有几个必须知道的边界（同一页文档的 Limitations）：
 
-**逐段测时**是最朴素也最有效的办法：
+- 只支持 `.rodata` 段里的格式串，动态拼出来的格式串不行。
+- 单个参数不超过 4 字节，`double` 和 `uint64_t` 打不出来。
+- `ESP_EARLY_LOGx` 系列不走这条路。
+- 参数个数上限 256。
+- JTAG 模式下数据按 **16 KB 块**交给主机，post-mortem 模式会覆盖旧块；如果你的关键数据在崩溃前不足一块，可能刚好被丢掉。
+
+## 4. MCU 上：周期、时间与打点
+
+MCU 上没有 `perf`，取而代之的是三种尺子：周期计数器、微秒时间戳、引脚电平。
+
+### 4.1 Cortex-M：DWT 周期计数器
+
+ARMv7-M 的 DWT（Data Watchpoint and Trace）里有一个 32 位自由运行的周期计数器 `CYCCNT`。CMSIS 的 `core_cm4.h` 给出的定义是：`DWT_BASE = 0xE0001000`，`CTRL` 在偏移 `0x000`，`CYCCNT` 在偏移 `0x004`，使能位是 `DWT_CTRL_CYCCNTENA_Msk`（bit 0）；此外还要先打开 `CoreDebug->DEMCR` 的 `TRCENA`（bit 24）。
 
 ```c
+#include "stm32f4xx.h"      /* 换成你的器件头文件 */
+
+static void dwt_init(void)
+{
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;  /* 打开跟踪单元时钟 */
+    DWT->CYCCNT = 0;                                  /* 先清零，避免读到上电后的随机值 */
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;              /* 启动周期计数 */
+}
+
+static inline uint32_t cycles_now(void)
+{
+    return DWT->CYCCNT;
+}
+
+/* 用法：先量一次空函数，把这个固定开销减掉 */
+uint32_t t0 = cycles_now();
+do_heavy_work();
+uint32_t cycles = cycles_now() - t0;   /* 无符号减法，回绕也正确 */
+```
+
+三个容易踩的点：
+
+- **32 位会回绕**。按本机复算：72 MHz 下 2^32 / 72 000 000 ≈ 59.65 秒；168 MHz 下 ≈ 25.57 秒。被测代码一次跑超过这个时间，差值就不可信了。
+- **中断也被算进去**。CYCCNT 数的是核心周期，中途来一个中断，它的处理时间会加进你的测量值。要求干净的数，就在测量窗口里关中断，或者多测几次取最小值。
+- **读取本身有开销**。一次 `DWT->CYCCNT` 读是几个周期，被测代码只有几十个周期时，这个开销不能忽略。先测一个空函数作为本底，再从结果里减掉。
+
+### 4.2 ESP32：没有 DWT，但有等价的计数器
+
+Xtensa 和 RISC-V 核没有 ARM 的 DWT。ESP-IDF 提供了一层统一接口 `esp_cpu_get_cycle_count()`，返回 `uint32_t` 的周期计数；它的头文件 `esp_cpu.h` 明确写了"每个核维护一个每个 CPU 时钟周期加一的计数器，不支持时返回 0"。
+
+```c
+#include "esp_cpu.h"
 #include "esp_timer.h"
 
-uint64_t t0 = esp_timer_get_time();       // 微秒时间戳
-do_heavy_work();
-uint64_t t1 = esp_timer_get_time();
-printf("耗时 %.2f ms\n", (t1 - t0) / 1000.0);
+/* 周期级：适合几十到几百万周期的短片段 */
+uint32_t c0 = esp_cpu_get_cycle_count();
+work();
+uint32_t dc = esp_cpu_get_cycle_count() - c0;
+
+/* 毫秒级：适合跨任务、跨睡眠的长片段 */
+uint64_t us0 = esp_timer_get_time();
+work();
+uint64_t dus = esp_timer_get_time() - us0;
+
+ESP_LOGI(TAG, "cycles=%u, us=%llu", dc, dus);
 ```
 
-把"感觉慢"的路径切成几段，每段掐表——**两次测量就能把"慢"锁定到一段代码**。再往细里二分。
+选哪个：`esp_timer_get_time()` 是微秒分辨率，跨任务、跨睡眠都可靠，适合"这一帧多久""联网花了多久"；`esp_cpu_get_cycle_count()` 是周期分辨率，但同样受 32 位回绕限制，只适合短片段，而且不同型号的主频不同，**跨型号比较绝对值没有意义，只能比同一块板上的前后差异**。
 
-更高阶的工具：
+### 4.3 GPIO 翻转：最诚实的时序尺子
 
-| 工具 | 用途 |
-| --- | --- |
-| GDB 采样 | attach 后反复中断，看 PC 落在哪个函数——出现最多的就是热点 |
-| 逻辑分析仪 + GPIO 打点 | 关键路径开头结尾翻转 GPIO，量精确时序 |
-| perf 硬件计数器 | 统计缓存未命中、指令数（进阶） |
+要证明"这段代码真的在 12 微秒内完成"，最硬的证据是引脚电平。示波器不会因为编译器优化而说谎。
 
-**优化的正确顺序**：测量 → 找到占 80% 时间的那 20% 代码 → 只优化它。没有测量就优化 = 猜谜。
+```c
+#include "driver/gpio.h"
 
-## 5. 优化清单（对症下药）
+#define PROBE_GPIO  GPIO_NUM_4
 
-| 症状 | 优化方向 |
-| --- | --- |
-| 启动慢 | 关掉不必要的初始化；WiFi 用固定 BSSID；静态 IP（L5） |
-| 运行卡顿 | 找长时间阻塞（delay、同步 IO）；改异步；降日志频率 |
-| 内存不够 | 大数组进 PSRAM；释放不用的 buffer；静态分配替代 malloc |
-| 碎片化 | 减少动态分配；用 pool 分配固定大小的块 |
-| WiFi 传输慢 | 加大 TCP 窗口；减少请求次数；批量上报 |
-| 刷屏慢 | 提高 SPI 频率、DMA、只刷变化区域（L6） |
+/* 初始化时把探针脚配成输出 */
+static void probe_init(void)
+{
+    gpio_config_t io = {
+        .pin_bit_mask = 1ULL << PROBE_GPIO,
+        .mode = GPIO_MODE_OUTPUT,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE,
+    };
+    gpio_config(&io);
+}
 
-## 6. 建立基线：没有基线就没有"变慢"
+void measured_path(void)
+{
+    gpio_set_level(PROBE_GPIO, 1);
+    do_heavy_work();
+    gpio_set_level(PROBE_GPIO, 0);
+}
+```
 
-项目初期记录一组数据，作为后续优化的参照：
+配套的读法：
+
+- 先用一个已知延时（比如 `vTaskDelay(1)` 加循环）标定，确认示波器时基与探头补偿没问题。
+- 把 `gpio_set_level` 本身的开销算进去：它是一次函数调用加寄存器写，几十纳秒量级；被测片段只有几微秒时，最好用直接写寄存器（`GPIO.out_w1ts` / `GPIO.out_w1tc` 一类）替代。
+- 每次翻转都在示波器上留一个沿，**边沿数量就是你调用了几次**——顺手能验证循环次数对不对。
+- 引脚有限，把最重要的 2～4 个点留出来：任务入口、等锁前后、发报文前后。
+
+### 4.4 FreeRTOS 运行统计：谁在偷 CPU
+
+前面三种尺子测"一段代码"，运行统计测"整个系统的时间分配"。ESP-IDF 里要先把统计打开：`idf.py menuconfig` → `Component config` → `FreeRTOS` → 勾选 **Enable FreeRTOS to collect run time stats**，并在同一菜单选 **Choose the clock source for run time stats**（默认 `esp_timer`）。时钟源决定统计的时间单位与分辨率。
+
+```c
+char *buf = malloc(1024);
+if (buf) {
+    vTaskGetRunTimeStats(buf);      /* 输出每个任务的运行时间与占比 */
+    ESP_LOGI(TAG, "\n%s", buf);
+    free(buf);
+}
+```
+
+读这张表的方法：
+
+- **IDLE 占比高是好事**，说明 CPU 在休息；IDLE 接近 0 说明系统已经满载，任何新增任务都会挤掉别人。
+- 你自己的任务占比要能和"它该干的活"对上。一个每 100 ms 跑一次、每次 2 ms 的任务，理论上占 2%，实际显示 20% 就说明它要么跑久了，要么被别的东西拖着。
+- 表里出现不认识的任务名，先查清楚是谁建的（WiFi、BLE、定时器服务都会建自己的任务）。
+
+有一个官方示例专门讲这件事：`examples/system/freertos/real_time_stats`。它指出 `vTaskGetRunTimeStats()` 有两个限制——统计的是**从启动到现在**的累计值，而且**只在计时器没有溢出时有效**。示例的做法是在两个时间点各取一次，用差值算"最近这段时间"的占用，避免累计值把早期的启动开销一直带在身上。
+
+## 5. Linux 上：perf 与火焰图
+
+Linux 用户态与内核态都在同一套 `perf` 之下，这是它比 MCU 工具强的地方。
+
+### 5.1 perf stat：先看总量
 
 ```bash
-idf.py size | tee baseline_size.txt
-# 真机跑 10 分钟，记录：
-#   启动到联网成功的耗时
-#   稳态内部 RAM / PSRAM 剩余
-#   各任务栈剩余
-#   平均/峰值 CPU
+# 跑一次，看周期、指令、IPC、分支预测、上下文切换
+perf stat -e cycles,instructions,branches,branch-misses,cache-misses ./app
+
+# 更细：-d 可叠加三次，逐层加 L1/LLC、TLB、预取事件
+perf stat -d -d ./app
+
+# 重复 5 次，输出平均值与标准差（上限 100 次）
+perf stat -r 5 ./app
 ```
 
-之后每次觉得"好像变慢了"，跑同样的测量和基线对比——**"变慢了还是我记错了"就不再是玄学**。基线文件提交进 git。
+读法：
+
+- **IPC = instructions / cycles**。明显低于 1 通常意味着在等内存或在等分支；数值本身要和同型号的基线比，跨架构比没有意义。
+- **branch-misses 占比**高，先怀疑数据相关的分支和过大的循环体。
+- **cache-misses** 要与 `-d` 一起看层级，只看总数容易误判。
+- **context-switches / cpu-migrations** 高，说明瓶颈可能不在代码，而在调度或绑核。
+
+`perf stat -r` 的价值在于它直接给你标准差：两次测量的差异如果落在标准差之内，就不是优化，是噪声。
+
+### 5.2 perf record：再看热点
+
+```bash
+# 以 999 Hz 采样，记录调用栈
+perf record -F 999 -g -- ./app
+
+# 生成报告，按开销排序，回车可以逐层展开调用栈
+perf report
+```
+
+`-F` 是采样频率（`perf-record` 手册：`-F/--freq` 按该频率采样，`max` 表示用系统允许的上限）。频率越高越细，但开销也越大；999 Hz 是常用折中，避开 1000 Hz 以免和内核定时器同频产生系统性偏差。
+
+`-g` 的默认展开方式是帧指针（`--call-graph` 的默认值是 `fp`）。手册明确警告：**如果程序用 `-fomit-frame-pointer` 编译，`fp` 方式会生成错误的调用栈**，这时要改用 `--call-graph dwarf`（需要 perf 链接了 libunwind 或 libdw）。
+
+### 5.3 火焰图：把采样变成一张图
+
+火焰图不是新数据，只是把 `perf script` 的采样按调用栈聚合成矩形，宽度等于占比。Brendan Gregg 的 FlameGraph 工具链是标准做法：
+
+```bash
+perf script > out.perf
+stackcollapse-perf.pl out.perf > out.folded
+flamegraph.pl out.folded > out.svg
+```
+
+看图的三条规矩：
+
+- **看宽度，不看高度**。宽度是时间占比，高度只是调用深度。
+- **从最宽的塔顶往下找**，最上面那层就是真正花时间的函数。
+- **颜色没有含义**，只是区分不同的栈。
+
+### 5.4 strace：把"等系统调用"找出来
+
+CPU 不忙但程序慢，八成在等系统调用。`strace -c` 按调用聚合计时，`-f` 跟随子进程：
+
+```bash
+strace -c -f ./app
+```
+
+输出里 `% time` 高的那几行就是嫌疑：`read`、`poll`、`futex`、`nanosleep` 各不相同，分别指向 IO、事件等待、锁竞争和主动睡眠。**先分清"在等"和"在算"，再决定优化方向**——等的东西优化代码是没用的。
+
+## 6. 误差与前后对比：让结论站得住
+
+测量误差有五个常见来源，每一个都能让"优化了 5%"变成幻觉：
+
+| 来源 | 表现 | 对策 |
+| --- | --- | --- |
+| 采样统计误差 | 同一程序两次结果差几个百分点 | 加长采样时间、合并多次运行、用 `perf stat -r` 看标准差 |
+| 测量开销 | 插桩后程序变慢，热点顺序都变了 | 用采样而非插桩定位，插桩只用于确认次数 |
+| 缓存与预热 | 第一次跑明显更慢 | 丢弃第一次结果，或先跑一遍预热 |
+| CPU 频率与温度 | 前后两次跑在不同频率档 | 固定 governor（如 `performance`），同负载、同散热条件 |
+| 编译器差异 | 改了代码也改了内联决策 | 前后用同一套编译选项与同一版本工具链 |
+
+一个可以直接照抄的对比流程：
+
+1. 固定编译选项、固定输入、固定 governor，跑 **5 次**。
+2. 丢掉第 1 次（冷缓存），剩下 4 次取**中位数**，同时记录最小值和最大值。
+3. 用同样的方式测改动后的版本。
+4. 只有当中位数差异**大于两倍的波动范围**（最大值减最小值）时，才承认"变快了"。
+
+这个流程朴素，但它能挡掉绝大多数自欺欺人的优化。下面的 C 片段是一个最小可用的测量骨架，在主机和 MCU 上都能编译：
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+#include <time.h>
+
+static uint64_t now_ns(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000ULL + (uint64_t)ts.tv_nsec;
+}
+
+int main(void)
+{
+    const int runs = 5;
+    uint64_t best = UINT64_MAX, worst = 0, sum = 0;
+
+    for (int i = 0; i < runs; i++) {
+        uint64_t t0 = now_ns();
+        do_heavy_work();
+        uint64_t dt = now_ns() - t0;
+
+        if (i == 0) continue;              /* 丢掉冷缓存那一次 */
+        if (dt < best) best = dt;
+        if (dt > worst) worst = dt;
+        sum += dt;
+    }
+    printf("best=%llu ns worst=%llu ns avg=%llu ns\n",
+           (unsigned long long)best, (unsigned long long)worst,
+           (unsigned long long)(sum / (runs - 1)));
+    return 0;
+}
+```
+
+在 MCU 上把 `now_ns()` 换成 `esp_timer_get_time() * 1000` 或 DWT 周期换算即可，其余逻辑不变。
+
+## 7. 优化顺序：从收益最大、风险最小的地方开始
+
+| 顺序 | 动作 | 典型收益 | 风险 |
+| --- | --- | --- | --- |
+| 1 | 换算法或数据结构（O(n²) 改 O(n log n)、查表替代实时计算） | 数量级 | 低，但要想清楚边界条件 |
+| 2 | 减少工作量（降采样率、合并请求、只处理变化的数据） | 数倍 | 低 |
+| 3 | 改内存访问（连续访问、对齐、避免伪共享、把热数据放进快速 RAM） | 几十个百分点 | 中，可读性下降 |
+| 4 | 用专用硬件（DMA、硬件 CRC、SIMD/向量指令、硬件浮点） | 数倍 | 中，平台绑定 |
+| 5 | 编译器选项（`-O2`/`-Os`、`-ffast-math` 慎用） | 几个到几十个百分点 | 中，可能改变浮点语义 |
+| 6 | 手写汇编或 intrinsics | 通常最后 5%～20% | 高，难维护、难移植 |
+
+这张表的用法是**从上往下走，每一步都复测**。直接跳到第 6 步的人，往往在第 1 步就能拿到十倍。
+
+## 8. 验证：把基线变成项目的一部分
+
+基线不是一次性动作，而是一份要进版本库的文件。建议至少记录这些字段：
+
+| 字段 | 为什么记 |
+| --- | --- |
+| 固件版本 + commit | 没有版本号的基线无法复现 |
+| 编译选项（优化级别、`-Werror`、IDF 版本） | 换个编译器结果就不可比 |
+| 启动到首个业务事件的时间 | 启动类问题的唯一判据 |
+| 稳态内部 RAM / PSRAM 的最低剩余 | 判断泄漏与碎片 |
+| 每个任务的栈高水位 | 上线前的安全余量 |
+| 关键路径的周期数或耗时（中位数） | 优化前后的对照 |
+| 测量方法（工具、采样频率、次数） | 别人要能重复你的测量 |
+
+之后每次改动，跑同一套测量并与基线对比。**差异超过阈值就当作回归处理**，而不是等用户反馈"好像变慢了"。纯计算类的函数可以在主机 CI 上跑（`perf stat` 或自带的计时骨架），涉及时序与外设的必须在目标板上跑，两者不能互相替代。
+
+## 9. 常见坑
+
+| 现象 | 病根 | 处理 |
+| --- | --- | --- |
+| `gprof` 报缺少调用图数据 | `-pg` 只加在编译或只加在链接 | 两边都加 |
+| 插桩后 bug 消失 | 日志/插桩改变了时序，把竞态挤掉了 | 改用 apptrace 或 GPIO 打点，减少目标端开销 |
+| DWT 读数为 0 | 没开 `TRCENA`，或该型号不支持 | 先开 `CoreDebug->DEMCR` 的 `TRCENA`，再使能 `CYCCNT` |
+| 周期数偶尔大得离谱 | 测量期间进了中断或被调度走 | 关中断测、取最小值、或改用示波器 |
+| `perf report` 调用栈是乱的 | 程序用 `-fomit-frame-pointer` 编译，却用 `fp` 展开 | 改用 `--call-graph dwarf` |
+| 运行统计全是 0 | 没开 FreeRTOS 运行统计，或时钟源没选 | 在 menuconfig 打开并选 `esp_timer` |
+| 优化后测不出差别 | 差异小于噪声，或测的不是真正的热点 | 先按第 6 节做统计，再决定是否接受 |
+| 火焰图看不出热点 | 采样频率太低，或栈被截断 | 提高 `-F`，检查栈深度设置 |
 
 ## 下一步
 
-[毕业项目](./capstones)
+- [项目模板与规范](./project-template)——把基线与测量脚本固化进工程
+- [测试](./testing)——把性能回归变成可自动执行的用例
+- [日志与回溯](../l2-programming-model/logging-backtrace)——不打断时序的观测手段
+- [毕业项目](./capstones)——在完整项目里跑一遍这套方法
+
+## 参考资料
+
+- GNU gprof 手册（编译与链接、flat profile、采样误差与 `-s` 合并）：[sourceware.org/binutils/docs/gprof](https://sourceware.org/binutils/docs/gprof/)
+- Linux 内核 `perf stat` 手册页（`-e`、`-d`、`-r` 的语义与输出字段）：[perf-stat.txt](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/tools/perf/Documentation/perf-stat.txt)
+- Linux 内核 `perf record` 手册页（`-F/--freq`、`-g`、`--call-graph` 与帧指针注意事项）：[perf-record.txt](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/tools/perf/Documentation/perf-record.txt)
+- ESP-IDF 编程指南「Application Level Tracing Transport (apptrace)」：`esp_apptrace_write`、OpenOCD `esp apptrace` 命令、4 字节块头与 16 KB 块、日志重定向的限制：[transports.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tracing/transports.html)
+- ESP-IDF 编程指南「FreeRTOS Overview」与官方示例 `system/freertos/real_time_stats`：运行统计的开关与累计值/溢出的限制：[freertos.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/freertos.html)、[real_time_stats README](https://github.com/espressif/esp-idf/blob/v6.1.1/examples/system/freertos/real_time_stats/README.md)
+- Arm CMSIS Core 头文件 `core_cm4.h`（`DWT_BASE`、`DWT->CYCCNT`、`DWT_CTRL_CYCCNTENA_Msk`、`CoreDebug_DEMCR_TRCENA_Msk`）：[core_cm4.h](https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/Core/Include/core_cm4.h)
+- ESP-IDF 头文件 `esp_cpu.h`（`esp_cpu_get_cycle_count()` 的语义与返回值）：[esp_cpu.h](https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_hw_support/include/esp_cpu.h)
+- Brendan Gregg 的 FlameGraph 工具链（`stackcollapse-perf.pl`、`flamegraph.pl`）：[FlameGraph](https://github.com/brendangregg/FlameGraph)
+- strace 手册页（`-c` 汇总、`-f` 跟随子进程）：[strace(1)](https://man7.org/linux/man-pages/man1/strace.1.html)

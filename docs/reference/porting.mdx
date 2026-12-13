@@ -1,161 +1,381 @@
 ---
 title: 跨型号移植指南
 sidebar_position: 6
-description: 本教程基于 ESP32-S3——换到经典 ESP32、C3、C6 等型号时哪些会变、哪些不变，以及怎么写一次写对、全家族可跑的代码。
+description: 四种移植粒度的判断、七项差异清单、STM32 与 ESP32 家族的具体对照、八步移植顺序与验证回退办法。
 ---
 
 # 跨型号移植指南
 
-本教程全程基于 **ESP32-S3-WROOM-1**。但乐鑫是个家族——经典 ESP32、C3、C6、S2、H2、P4 各有各的脾气。这一页回答两个问题：
+本教程全程基于 **ESP32-S3**，但真实项目里换芯片是常事：缺货、降本、客户指定、性能不够。换型号时最危险的不是"不会写新外设"，而是**以为自己会**——把旧代码原样搬过去，编译能过，运行到某个边界才炸。
 
-1. **换型号时，教程里的代码哪些照跑、哪些会翻车？**（差异地图）
-2. **怎么写代码，让它在整个家族上都活得舒服？**（可移植性实践）
+这一页给一套可执行的方法：先判断属于哪种移植，再逐项过差异清单，按固定顺序推进，每一步都有验收信号。
 
-先安心：**你在本教程学的 90% 内容是全家族通用的**——C 语言、FreeRTOS 的任务/队列/信号量、esp_err_t 错误约定、NVS、分区表与 OTA、WiFi/BLE 协议栈用法、lwIP、HTTP/MQTT/JSON、功耗模型、日志与崩溃定位……这些 API 和思路一模一样。会变的集中在**引脚约束和外设数量**上。
+## 1. 先判断粒度：四种移植，四种工作量
 
-## 1. 家族速览：每个型号一句话
-
-| 型号 | 内核 | 无线 | 一句话定位 |
+| 粒度 | 例子 | 主要改动 | 风险 |
 | --- | --- | --- | --- |
-| 经典 ESP32 | 双核 LX7 前身 LX6 @240MHz | WiFi + **经典蓝牙** + BLE | 老兵，生态最大，带 DAC |
-| ESP32-S2 | 单核 @240MHz | **只有 WiFi，没有蓝牙** | 带原生 USB 的低成本 WiFi 芯片 |
-| **ESP32-S3** | 双核 @240MHz + 向量指令 | WiFi + BLE（无经典蓝牙） | 本教程主角：AI/音频/视觉全能 |
-| ESP32-C3 | 单核 RISC-V @160MHz | WiFi + BLE | 便宜小杯，引脚少 |
-| ESP32-C6 | 单核 RISC-V @160MHz | WiFi 6 + BLE + **802.15.4**（Zigbee/Thread） | 新一代低功耗 IoT |
-| ESP32-H2 | 单核 RISC-V @96MHz | **没有 WiFi**，BLE + 802.15.4 | Zigbee/Thread 专用 |
-| ESP32-P4 | 双核 RISC-V @400MHz | **没有无线**（配伴侣芯片才有） | 高性能显示/AI，MIPI 接口 |
+| 同系列换封装/容量 | STM32F103C8 → F103RB；ESP32-S3 N8R2 → N16R8 | 引脚数、Flash/PSRAM 大小、链接脚本 | 低，但引脚重映射容易漏 |
+| 同厂换系列 | F1 → F4/G4/L4；ESP32 → S3/C3 | 时钟树、外设寄存器、DMA 结构、中断向量 | 中高，几乎每个外设都要重配 |
+| 跨厂换架构 | ESP32 → STM32；STM32 → nRF52 | 工具链、构建系统、RTOS 集成、生态 | 高，等于重写 |
+| 换内核 | Cortex-M4 → M33/RISC-V；Xtensa → RISC-V | 启动流程、异常模型、内存模型、调试手段 | 最高，汇编与启动代码要重做 |
 
-（[L1 的选型对照](../course/l1-hardware/)有更细的对比。以下差异地图以最常用的"经典 / C3 / S3"三角为主，其他型号拿到手先查各自数据手册。）
-
-## 2. 差异地图：三大常用品类的逐项对照
-
-### 2.1 引脚约束（移植翻车重灾区）
-
-| 约束 | 经典 ESP32 | ESP32-C3 | ESP32-S3（本教程） |
-| --- | --- | --- | --- |
-| strapping 启动采样脚 | GPIO0 / 2 / 5 / 12 / 15 | GPIO2 / 8 / 9 | GPIO0 / 3 / 45 / 46 |
-| 仅输入脚 | **GPIO34～39**（连输出都不行） | 无 | 无（S3 全是双向脚） |
-| Flash/PSRAM 占用 | 视模组（WROVER 占部分脚） | 视型号 | GPIO35～37（Octal PSRAM） |
-| 深睡眠可唤醒脚（RTC 域） | GPIO0/2/4/12-15/25-27/32-39 | GPIO0～5 | GPIO0～21 |
-
-经典 ESP32 的 strapping 脚比 S3 **多两个**（GPIO12 还决定 Flash 电压），老项目"接了 MISO 就启动不了"多半是它。C3 总共只有 22 个 GPIO，规划前先数引脚预算。
-
-### 2.2 模拟外设：ADC / DAC / 触摸
-
-| | 经典 ESP32 | ESP32-C3 | ESP32-S3 |
-| --- | --- | --- | --- |
-| ADC 通道 | ADC1（GPIO32～39）+ ADC2（部分） | ADC1（GPIO0～4）+ ADC2（GPIO5） | ADC1（GPIO1～10）+ ADC2（GPIO11～20） |
-| ADC2 与 WiFi 冲突 | 有 | 有 | 有 |
-| **DAC** | **有 2 路（GPIO25/26）** | 无 | **无** |
-| **触摸传感器** | 10 路 | **无** | 14 路（GPIO1～14） |
-| I2S 控制器 | 2 | 1 | 2 |
-| 原生 USB | 无 | USB-Serial-JTAG（无 OTG） | USB-Serial-JTAG + USB OTG |
-
-移植提示：**`dacWrite` 在 C3/S3 上不存在**（教程 ADC 章给过替代方案）；**touch API 只有经典/S2/S3 有**，C3 项目里删掉触摸相关代码。
-
-### 2.3 PWM / 定时资源
-
-| | 经典 ESP32 | ESP32-C3 | ESP32-S3 |
-| --- | --- | --- | --- |
-| LEDC 通道数 | **16**（8 高速 + 8 低速） | 6（全低速） | 8（全低速） |
-| MCPWM | 有 | 无 | 有 |
-
-经典 ESP32 有"高速模式"概念，S3/C3 只有低速模式——`LEDC_HIGH_SPEED_MODE` 在 S3 上编译不过。**通道数别写死**，用能力宏查（第 3 节）。
-
-### 2.4 内存与资源
-
-| | 经典 ESP32 | ESP32-C3 | ESP32-S3 |
-| --- | --- | --- | --- |
-| 片内 RAM | 520KB | 400KB | 512KB |
-| PSRAM | WROVER 模组带（Quad） | 无 | N16R8 带 8MB（Octal） |
-| BLE 协议栈 | Bluedroid（经典+BLE） | NimBLE 为主 | NimBLE 优先 |
-
-**C3 的 400KB 内存 + 无 PSRAM** 意味着：教程里"大数组进 PSRAM""音频/AI 缓冲"的方案在 C3 上要重新掂量——C3 跑不动摄像头和音频流，选型时就该避开。
-
-## 3. 怎么写"全家族可跑"的代码
-
-### 3.1 引脚号永远配置化
-
-把所有引脚号收进一个头文件或 Kconfig，**代码里零魔数**：
-
-```kconfig
-config APP_LED_PIN
-    int "LED GPIO number"
-    default 4
+```mermaid
+flowchart TD
+    A[要换芯片] --> B{还是同一颗芯片吗}
+    B -- 同系列不同封装/容量 --> C[只改引脚表、链接脚本、分区]
+    B -- 否 --> D{同一厂商同一内核吗}
+    D -- 是，同内核换系列 --> E[重配时钟/外设/DMA，重跑全部驱动用例]
+    D -- 否 --> F{工具链与 RTOS 能复用吗}
+    F -- 能 --> G[跨厂同架构：重写底层，保留应用层]
+    F -- 不能 --> H[换内核：先做最小可启动工程，再逐步搬]
 ```
+
+判断粒度决定了"能复用多少"。**同系列换封装时，90% 的代码不用动，但那 10% 往往藏在引脚表和链接脚本里；同厂换系列时，应用层能留、驱动层几乎全换；换内核时，连启动文件和调试脚本都要重写。**
+
+动手之前先做一次减法：把"这次不打算搬的功能"列出来。删掉不需要的外设，等于把差异清单砍掉一半，也把第一次上电的风险砍掉一半。等最小系统跑通，再逐个把功能加回来——**加回来的过程本身就是最好的回归测试**。
+
+## 2. 差异清单：每次移植必须过的七项
+
+不管换什么，这七项都要逐条确认。漏一项，症状通常在两周后出现。
+
+| 项目 | 会变的东西 | 怎么查 | 漏了会怎样 |
+| --- | --- | --- | --- |
+| 引脚复用与约束 | 复用功能编号、仅输入脚、strapping 脚、上电默认电平 | 数据手册的引脚定义表 + 参考手册的 AF 表 | 外设配不通，或上电进不了正常启动 |
+| 时钟树 | PLL 分频/倍频、总线分频、外设时钟源 | 参考手册的 RCC 章节与时钟树图 | 波特率整体偏，或外设超频不工作 |
+| DMA 映射 | 通道/流编号、请求线、是否有复用器 | 参考手册的 DMA 请求映射表 | 数据搬错位置，或根本没有触发 |
+| 中断向量 | 中断号、优先级位宽、默认分组 | 启动文件与器件头文件的 `IRQn` 枚举 | 中断进错函数，或优先级反转 |
+| Flash 等待周期与缓存 | 等待周期分档、预取/缓存开关 | 参考手册的 FLASH 章节 | 高频下随机取指错误，难复现 |
+| 模拟外设 | ADC 通道映射、参考电压、采样时间 | 数据手册的引脚表 + ADC 章节 | 读数系统性偏移 |
+| 低功耗域与唤醒源 | 哪些脚在 RTC/低功耗域、能唤醒什么 | 参考手册的低功耗章节 | 睡眠后唤不醒，或唤醒后外设丢配置 |
+
+这张表建议直接抄进项目的移植记录：**每项后面写"已确认/不适用/待查"，比凭记忆可靠。**
+
+三类的优先级不同：
+
+- **引脚、时钟、DMA** 是硬约束，配错就不工作，必须逐条查表。
+- **中断向量、Flash 等待周期** 是"能跑但会偶发崩溃"的类型，最容易被漏。
+- **模拟外设、低功耗** 影响精度与功耗指标，前期不查，后期只能用实测数据反推，代价最高。
+
+## 3. STM32：从 F1 到 F4 / G4 / L4
+
+F1 到 F4 是最常见的一次跨越：Cortex-M3 到 M4F，GPIO 与时钟寄存器整体重排。下面这张表是"改代码时最先撞到"的部分，行号都能在对应参考手册里查到。
+
+| 项目 | STM32F1 | STM32F4 | STM32G4 | STM32L4 | 依据 |
+| --- | --- | --- | --- | --- | --- |
+| GPIO 模式寄存器 | `GPIOx_CRL` / `CRH`，每脚 4 位 | `MODER` / `OTYPER` / `OSPEEDR` / `PUPDR` | 同 F4 | 同 F4 | RM0008 §9.2；RM0090 §8.4；RM0440 §9.4；RM0394 §8.5 |
+| GPIO 挂在哪条总线 | APB2 | AHB1 | AHB2 | AHB2 | 各自 RCC 章节的 `APB2ENR` / `AHB1ENR` / `AHB2ENR` |
+| 时钟使能寄存器 | `RCC_APB2ENR`（`IOPxEN`） | `RCC_AHB1ENR`（`GPIOxEN`） | `RCC_AHB2ENR` | `RCC_AHB2ENR` | 同上 |
+| PLL 配置 | `RCC_CFGR` 的 `PLLMUL`/`PLLSRC`/`PLLXTPRE` | `RCC_PLLCFGR` 的 `PLLM`/`PLLN`/`PLLP`/`PLLQ` | `RCC_PLLCFGR` 的 `PLLM`/`PLLN`/`PLLR` | `RCC_PLLCFGR` 的 `PLLM`/`PLLN`/`PLLR` | RM0008 §7.3.2；RM0090 §6.3.2；RM0440 第 7 章；RM0394 第 6 章 |
+| Flash 等待周期 | `FLASH_ACR` 的 `LATENCY` | `FLASH_ACR` 的 `LATENCY` | `FLASH_ACR` 的 `LATENCY` | `FLASH_ACR` 的 `LATENCY` | RM0008 §3.3.3；RM0090 §3.9.1；RM0440 §3.7.1；RM0394 第 3 章 |
+| DMA 结构 | 通道 + 固定请求映射 | 流 + 通道 + 请求映射 | 通道 + `DMAMUX` 自由映射 | 通道 + `CSELR` 选择请求 | RM0008 §13.3.7；RM0090 第 10 章；RM0440 §12、§13；RM0394 表 44～46 |
+
+**Flash 等待周期这一段在 F1 上有明确分档**：RM0008 §3.3.3 写的是 SYSCLK 不超过 24 MHz 时 0 个等待周期，24～48 MHz 时 1 个，48～72 MHz 时 2 个。所以 F103 跑满 72 MHz 时 `LATENCY` 必须置 2——**忘了改这一位，板子会在高频下随机跑飞**，而低频调试时一切正常，极难定位。
+
+### 3.1 时钟配置：同一个 8 MHz 晶振，三种写法
+
+以最常见的"8 MHz 外部晶振"为例，三条路的算术完全不同：
 
 ```c
-#define LED_PIN  CONFIG_APP_LED_PIN     // 移植时只改配置，不改代码
+/* F1：8 MHz HSE × 9 = 72 MHz（RM0008 §7.3.2） */
+RCC->CFGR |= RCC_CFGR_PLLSRC | RCC_CFGR_PLLMULL9;
+RCC->CFGR |= RCC_CFGR_PPRE1_DIV2;        /* APB1 最高 36 MHz */
+
+/* F4：8 MHz / PLLM=8 × PLLN=336 / PLLP=2 = 168 MHz（RM0090 §6.3.2） */
+RCC->PLLCFGR = (8U   << RCC_PLLCFGR_PLLM_Pos)
+             | (336U << RCC_PLLCFGR_PLLN_Pos)
+             | (0U   << RCC_PLLCFGR_PLLP_Pos)   /* 00 表示 PLLP=2 */
+             | RCC_PLLCFGR_PLLSRC_HSE;
+
+/* L4：16 MHz HSI / PLLM=4 × PLLN=40 / PLLR=2 = 80 MHz（RM0394 第 6 章） */
+RCC->PLLCFGR = (4U  << RCC_PLLCFGR_PLLM_Pos)
+             | (40U << RCC_PLLCFGR_PLLN_Pos)
+             | (0U  << RCC_PLLCFGR_PLLR_Pos);   /* 00 表示 PLLR=2 */
 ```
 
-散落在代码各处的 `GPIO_NUM_4` 是移植的头号敌人。
+三行代码背后的差异不只是宏名：
 
-### 3.2 用 SOC 能力宏问"有没有"，而不是靠记忆
+- **F1 是"倍频"思路**，`PLLMUL` 直接乘；F4 之后是"先分频、再倍频、再分频"，多了一个 VCO 频率的约束区间，`PLLN` 的选择必须让 VCO 落在手册规定范围内。
+- **F1 的 APB1 有 36 MHz 上限**（RM0008 第 7 章的时钟树说明），所以 72 MHz 主频下必须二分频；漏了它，挂在 APB1 上的串口、I2C 全会异常。
+- **L4/G4 用 `PLLR` 而不是 `PLLP` 作为系统时钟输出**，而且 L4 还有 `PLLSAI1` 这类给特定外设用的第二套 PLL。
 
-IDF 为每个型号生成了一张"能力清单"（`soc/soc_caps.h`），代码里直接查：
+移植时不要照抄别人的魔法数字：**先按目标型号的时钟树把"晶振 → VCO → 系统时钟 → 总线时钟"四步算一遍，再写寄存器。**
+
+### 3.2 GPIO：从 4 位一体到四个寄存器
+
+F1 的每个引脚用 `CRL`/`CRH` 里的 4 个位同时描述"模式 + 配置"，F4 之后拆成四个独立寄存器。同一个"PA5 推挽输出、50 MHz"的操作：
+
+```c
+/* F1：低 8 脚在 CRL，每脚 4 位，MODE=11 输出 50 MHz，CNF=00 推挽 */
+GPIOA->CRL = (GPIOA->CRL & ~(0xFU << (4 * 5))) | (0x3U << (4 * 5));
+
+/* F4/G4/L4：模式、输出类型、速度、上下拉分开配 */
+GPIOA->MODER   = (GPIOA->MODER   & ~(0x3U << (2 * 5))) | (0x1U << (2 * 5));  /* 01 通用输出 */
+GPIOA->OTYPER  =  GPIOA->OTYPER  & ~(0x1U << 5);                            /* 0 推挽 */
+GPIOA->OSPEEDR = (GPIOA->OSPEEDR & ~(0x3U << (2 * 5))) | (0x2U << (2 * 5)); /* 10 高速 */
+GPIOA->PUPDR   =  GPIOA->PUPDR   & ~(0x3U << (2 * 5));                       /* 00 无上下拉 */
+```
+
+两个连锁变化：
+
+- **复用功能不再靠"重映射"**。F1 用 AFIO 的 `MAPR` 寄存器做整组重映射，F4 之后每个引脚用 `AFRL`/`AFRH` 单独选 AF0～AF15。同一个外设在不同引脚上的 AF 编号不同，**必须查数据手册的复用表，不能沿用 F1 的编号**。
+- **时钟使能的宏也换了**。F1 是 `__HAL_RCC_GPIOA_CLK_ENABLE()` 底层写 `APB2ENR`，F4 写 `AHB1ENR`，L4/G4 写 `AHB2ENR`。HAL 帮你隐藏了差异，但寄存器级代码必须自己改。
+
+### 3.3 链接脚本：容量与地址
+
+换容量时，最先要改的是链接脚本。以 F103C8 为例，数据手册给的是 64 KB Flash 与 20 KB SRAM：
+
+```ld
+/* STM32F103C8：64 KB Flash / 20 KB SRAM（DS5319 特性表） */
+MEMORY
+{
+  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 64K
+  RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 20K
+}
+
+/* 换成 F407（容量更大、还有 CCM RAM）时，LENGTH 与附加段都要改；
+   具体数值查该型号数据手册的存储器表，不要照抄上面这组。 */
+```
+
+链接脚本的细节（段摆放、堆栈位置、向量表复制）在 [链接脚本](../chips/stm32/link-script) 一页展开，这里只强调一点：**换容量时 `LENGTH` 必须与实物一致**。写大了，链接通过、运行崩在越界访问；写小了，白白浪费一半空间。
+
+### 3.4 一个外设的迁移实例：UART 的波特率寄存器
+
+UART 是最好的练手对象：它只有一个关键参数（波特率），却能立刻暴露"时钟算错"和"寄存器换名"两类问题。
+
+F1 的 `USART_BRR` 里放的是 `USARTDIV × 16`，而 `USARTDIV = fCK / (16 × 波特率)`，两式合并就是 **`BRR = fCK / 波特率`**。F103 的 USART1 挂在 APB2（72 MHz），115200 波特率下：
+
+```c
+/* F1：72 MHz / 115200 = 625 = 0x271（RM0008 第 11 章 USART 的 BRR 说明） */
+USART1->BRR = (72u * 1000u * 1000u) / 115200u;   /* 625 */
+```
+
+换成 F407，USART1 仍在 APB2，但 APB2 的时钟变成 84 MHz（168 MHz 二分频）：
+
+```c
+/* F4：84 MHz / 115200 = 729.17，取整 729 = 0x2D9（RM0090 第 30 章 USART） */
+USART1->BRR = (84u * 1000u * 1000u) / 115200u;   /* 729 */
+```
+
+两行代码几乎一样，但**数字必须跟着时钟重新算**。直接把 625 抄到 F4 上，波特率会偏低约 14%，串口助手收到的全是乱码——这是移植时最常见的"看起来只是通信不稳"。
+
+用 HAL 时省掉算术，但别省掉理解：
+
+```c
+/* HAL 会按当前 APB 时钟自动算 BRR，前提是时钟树已经配对 */
+huart1.Instance = USART1;
+huart1.Init.BaudRate = 115200;
+huart1.Init.WordLength = UART_WORDLENGTH_8B;
+huart1.Init.StopBits = UART_STOPBITS_1;
+huart1.Init.Parity = UART_PARITY_NONE;
+huart1.Init.Mode = UART_MODE_TX_RX;
+HAL_UART_Init(&huart1);     /* 内部读 PCLK2 计算 BRR */
+```
+
+**HAL 只保证"按你以为的时钟算对"**。如果 `SystemClock_Config()` 还是旧型号的版本，HAL 会用一个错误的 PCLK2 算出"正确的错误波特率"，而且不会报错。所以第 4 步（时钟校准）必须在这之前完成。
+
+## 4. ESP32 家族：从 S3 到经典 / C3
+
+乐鑫家族的差异不在寄存器层（应用代码基本不碰寄存器），而在**引脚资源与外设数量**。下表的数字来自各自的数据手册；想按"要什么外设、要多少引脚"来选，[L1 的选型对照](../course/l1-hardware/)有更完整的比较。
+
+| 项目 | 经典 ESP32 | ESP32-S3 | ESP32-C3 |
+| --- | --- | --- | --- |
+| 可编程 GPIO | 34 | 45 | 22 |
+| 12 位 SAR ADC 通道 | 最多 18 | 最多 20 | 最多 6 |
+| strapping 脚 | GPIO0/2/5/12/15 | GPIO0/3/45/46 | GPIO2/8/9 |
+| 模组内 Flash/PSRAM 占用 | 视模组而定 | 6 个（单 Flash 或单 PSRAM）或 7 个（两者都有） | 6 个（片内 Flash） |
+| 原生 USB | 无 | USB-Serial-JTAG + USB OTG | USB-Serial-JTAG |
+| 无线 | Wi-Fi + 经典蓝牙 + BLE | Wi-Fi + BLE | Wi-Fi + BLE |
+
+三个结构性差异，比数字本身更重要：
+
+1. **引脚编号不连续**。ESP32 没有 GPIO22～25 之外的某些编号，S3 的 45/46 是 strapping 脚且只能输入输出受限。移植时不要写"从 0 到 N 遍历所有引脚"的代码。
+2. **strapping 脚完全不同**。同一块底板，插经典 ESP32 能启动，换 C3 可能进下载模式——因为 C3 的 GPIO9 是启动模式选择脚。
+3. **外设数量不同**。I2S、LEDC 通道、ADC 通道数都随型号变，写死数量的代码会在换型号后越界。
+
+正确的写法是**问能力，而不是背型号**（[跨型号移植的宏清单](./pinout) 里有引脚级对照）：
 
 ```c
 #include "soc/soc_caps.h"
 
-#if SOC_TOUCH_SENSOR_SUPPORTED        // 这颗芯片有触摸吗？
-    // 触摸相关代码
+#if SOC_ADC_CHANNEL_NUM(ADC_UNIT_1) >= 8
+    /* 这个型号 ADC1 至少 8 个通道，才能用 8 路扫描 */
+#else
+    #error "ADC 通道不足，改用外部多路复用器"
 #endif
 
-#if SOC_LEDC_CHANNEL_NUM >= 8         // LEDC 通道够吗？
-    // 需要 8 路 PWM 的逻辑
+#if SOC_USB_OTG_SUPPORTED
+    usb_device_init();
 #endif
 ```
 
-常用宏：`SOC_DAC_SUPPORTED`、`SOC_TOUCH_SENSOR_SUPPORTED`、`SOC_USB_OTG_SUPPORTED`、`SOC_BLE_SUPPORTED`、`SOC_I2S_NUM`、`SOC_LEDC_CHANNEL_NUM`……**判断"某功能这型号有没有"，先 grep soc_caps，别背表格**。
+换型号时的固定动作：
 
-### 3.3 按型号条件编译
+```bash
+idf.py set-target esp32c3     # 换目标
+idf.py fullclean              # 必须全量，旧目标的产物不能复用
+idf.py build                  # 让编译器把"这型号没有的东西"全揪出来
+```
+
+`set-target` 会重写 `sdkconfig` 里的目标配置，所以**换目标前先备份 `sdkconfig.defaults`**，否则团队共享的配置初值可能被覆盖。
+
+## 5. 跨厂换架构：概念对照
+
+从 ESP32 换到 STM32（或反过来）不是"改几个函数名"，而是换一整套世界观。下表是两边最常用的概念对应，用来判断"这段代码能不能整体搬"。
+
+| 概念 | ESP-IDF（ESP32 系列） | STM32 HAL | 能否直接搬 |
+| --- | --- | --- | --- |
+| 错误码 | `esp_err_t` + `ESP_OK` | `HAL_StatusTypeDef` + `HAL_OK` | 不能，但模式相同 |
+| GPIO 写 | `gpio_set_level(pin, level)` | `HAL_GPIO_WritePin(port, pin, state)` | 不能，需要薄封装 |
+| GPIO 配置 | `gpio_config_t` 结构体 | `GPIO_InitTypeDef` 结构体 | 不能，字段不同 |
+| 延时 | `vTaskDelay(pdMS_TO_TICKS(ms))` | `HAL_Delay(ms)` 或 `osDelay(ms)` | 语义不同，前者让出 CPU |
+| 串口发送 | `uart_write_bytes()` | `HAL_UART_Transmit()`（阻塞） | 不能，阻塞语义不同 |
+| 中断注册 | `gpio_install_isr_service()` + 回调 | `HAL_NVIC_SetPriority()` + `HAL_NVIC_EnableIRQ()` | 不能 |
+| RTOS | FreeRTOS（IDF 定制版） | FreeRTOS / ThreadX（Cube 可选） | 应用层可搬 |
+| 构建 | CMake + `idf_component_register` | CMake + Makefile（CubeMX 生成） | 结构相似，命令不同 |
+
+结论：**应用层（协议、状态机、算法）能搬，驱动层和 RTOS 集成层必须重写。** 想降低重写成本，在应用层和驱动层之间加一层自己的薄接口：
 
 ```c
-#if CONFIG_IDF_TARGET_ESP32S3
-    // S3 特有：向量指令、Octal PSRAM
-#elif CONFIG_IDF_TARGET_ESP32C3
-    // C3 替代路径：功能裁剪
-#else
-    // 通用实现
-#endif
+/* hal_board.h：只暴露业务需要的最小接口，两边各写一份实现 */
+typedef enum { BOARD_OK = 0, BOARD_ERR, BOARD_TIMEOUT } board_err_t;
+
+board_err_t board_gpio_write(int pin, int level);
+board_err_t board_uart_write(const void *buf, unsigned len);
+void        board_delay_ms(unsigned ms);
+uint32_t    board_millis(void);
 ```
 
-官方示例里大量这种写法——**每换一个型号，`idf.py set-target esp32c3 && idf.py build` 全量编译一次**，编译器会把"这型号没有的东西"全部揪出来（不存在的宏、超界的引脚、缺失的头文件），比上机踩坑便宜一百倍。
+有了这层接口，换厂时业务代码一行不改，只替换 `hal_board_esp32.c` / `hal_board_stm32.c`。这也是很多产品能同时卖两个硬件版本的原因。
 
-### 3.4 别在固件里写死"家族常识"
+## 6. 移植顺序：八步，每步都有验收信号
 
-教程里反复强调的几个"硬事实"——strapping 脚、Flash 占用脚、深睡眠唤醒脚——**全是型号相关的**。写代码时的正确姿势是查当前型号的约束表（数据手册或 soc_caps），把结论做成注释或静态断言：
+顺序不是随便排的：每一步都建立在前一步"确定能工作"的基础上。跳过前面几步直接调后面的外设，出问题时你无法判断是新外设错了，还是时钟本来就错。
 
-```c
-#if CONFIG_IDF_TARGET_ESP32S3
-    #define PIN_VSLEEP_WAKE_MAX 21      // S3 的 RTC 域到 GPIO21
-#else
-    #error "换型号了？重新核对深睡眠唤醒脚范围（见参考-跨型号移植指南）"
-#endif
+```mermaid
+flowchart LR
+    S1[1 最小启动] --> S2[2 点灯]
+    S2 --> S3[3 串口]
+    S3 --> S4[4 时钟校准]
+    S4 --> S5[5 定时器与中断]
+    S5 --> S6[6 DMA]
+    S6 --> S7[7 RTOS]
+    S7 --> S8[8 低功耗]
+    S4 -.->|主频没校准，后面全白测| S6
 ```
 
-## 4. 移植翻车清单（换型号后最常撞的墙）
+三条铁律：
 
-| 症状 | 病根 |
-| --- | --- |
-| `LEDC_HIGH_SPEED_MODE` 编译不过 | 经典 ESP32 专有，S3/C3 只有低速模式 |
-| `dacWrite` / dac API 不存在 | C3/S3 没有 DAC |
-| 触摸代码编译失败 | C3/C6/H2 没有触摸外设 |
-| 换 C3 后 PSRAM 相关 API 全失败 | C3 没有 PSRAM，menuconfig 里相关项是灰的 |
-| 烧录后设备不启动、进下载模式 | 新型号的 strapping 脚被外设拉错电平（对照 2.1 表） |
-| 深睡眠怎么都唤不醒 | 唤醒脚不在该型号的 RTC 域范围 |
-| BLE 初始化内存不足 | C3 内存小，Bluedroid 直接 OOM——NimBLE + 精简配置 |
-| 经典蓝牙教程跑不了 | 只有经典 ESP32 支持 BR/EDR |
+- **每一步只引入一个新变量**。同时换时钟和外设，出问题时无法二分。
+- **每一步都要留下证据**：波形截图、日志片段、测试脚本输出。口头"试过了"不算。
+- **上一步没通过，不准往下走**。尤其第 4 步，它决定了后面所有时序类测试是否有意义。
 
-## 5. 给本站教程读者的建议
+| 步骤 | 做什么 | 通过信号 |
+| --- | --- | --- |
+| 1 | 最小可启动工程：启动文件、链接脚本、时钟初始化 | 调试器能停在 `main`，全局变量初值正确 |
+| 2 | 点灯：一个 GPIO 推挽输出 | 示波器/肉眼看到预期频率翻转 |
+| 3 | 串口：一个 UART 收发 | 115200 连续打印不丢字节、不粘包 |
+| 4 | 时钟校准：用 MCO 或定时器输出验证主频 | 频率计读数与设计值误差在晶振精度内 |
+| 5 | 定时器与中断：一个周期性中断 | 中断周期稳定，嵌套优先级符合预期 |
+| 6 | DMA：一次内存到外设的搬运 | 传输完成标志置位，数据逐字节正确 |
+| 7 | RTOS：任务、队列、tick | 任务切换正常，运行统计里 IDLE 占比合理 |
+| 8 | 低功耗：进入并退出低功耗模式 | 电流降到手册典型值，唤醒源能唤醒 |
 
-1. **先在 S3 上把教程走完**——它资源最多、外设最全，学起来没有掣肘
-2. **第二块板子建议买 C3**（十几块钱）：把教程里两三个项目移植过去，**移植是最好的复习**——你会被迫把"哪些是通用套路、哪些是 S3 特供"真正分清
-3. 移植时的固定动作：`set-target` 换芯片 → 全量编译 → 对照本文第 4 节清单修 → 上机
+**第 4 步最容易被跳过，也最值得做。** 主频错了，串口波特率、定时器周期、ADC 采样率会一起错，但每一处都"看起来只是有点偏"，最后变成一堆互相矛盾的 bug。
+
+## 7. 验证清单与回退策略
+
+移植完成的判定不是"功能都跑通了"，而是下面这张表全部通过：
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 主频 | MCO 输出或定时器翻转，频率计量 | 与设计值误差在晶振精度内 |
+| 全部 GPIO | 逐个引脚翻转，记录现象 | 没有"配了但不动"或"影响别的脚"的引脚 |
+| 中断 | 人为制造高频中断，观察主循环 | 不丢中断，优先级符合设计 |
+| DMA | 大小、边界、非对齐地址各测一次 | 无越界写，错误标志能正确上报 |
+| 低功耗 | 电流表测各模式 | 与手册典型值同量级，唤醒可靠 |
+| 通信 | 满负载跑 24 小时 | 无丢包、无句柄泄漏 |
+| 复位与看门狗 | 手动复位、看门狗复位各 10 次 | 每次都回到已知状态 |
+
+回退策略要在动手前就定好：
+
+- **打标签**：移植前给当前可用版本打 `git tag`，任何时刻能回到"确定能跑"的状态。
+- **留旧板**：旧型号的板子不要拆，它是唯一的对照物。
+- **双固件**：同一份代码用条件编译产出两个目标，而不是拉一条永久分支——分支迟早会分叉到无法合并。
+- **灰度**：先小批量烧新硬件，确认稳定再放量。
+
+### 7.1 移植记录模板
+
+每一次移植都值得留一份记录，否则半年后没人说得清"当时为什么选了这颗料"。可以直接抄这个格式：
+
+```markdown
+# 移植记录：<旧型号> → <新型号>
+
+- 日期 / 负责人：
+- 原因：缺货 / 降本 / 客户指定 / 性能不足
+- 目标板：<型号 + 封装 + 容量>
+- 工具链与版本：
+- 旧版本 git tag：
+
+## 差异确认（七项）
+| 项目 | 结论 | 依据（手册 + 章节/表号） |
+| --- | --- | --- |
+| 引脚复用 |  |  |
+| 时钟树 |  |  |
+| DMA 映射 |  |  |
+| 中断向量 |  |  |
+| Flash 等待周期 |  |  |
+| 模拟外设 |  |  |
+| 低功耗与唤醒 |  |  |
+
+## 八步验收
+| 步骤 | 通过时间 | 证据（波形/日志/截图路径） |
+| --- | --- | --- |
+| 最小启动 |  |  |
+| 点灯 |  |  |
+| 串口 |  |  |
+| 时钟校准 |  |  |
+| 定时器与中断 |  |  |
+| DMA |  |  |
+| RTOS |  |  |
+| 低功耗 |  |  |
+
+## 遗留问题
+- 
+```
+
+这份记录的价值在于**"依据"那一列**：写不出型号、文档和章节，就说明这个结论是猜的。
+
+## 8. 常见坑
+
+| 现象 | 病根 | 处理 |
+| --- | --- | --- |
+| 编译过、运行随机跑飞 | Flash 等待周期没按主频改 | 对照 FLASH 章节的分档表设置 `LATENCY` |
+| 串口全是乱码 | APB 分频算错，或时钟源选错 | 用 MCO 输出实测主频，再倒推波特率 |
+| GPIO 配了不动 | 时钟没使能，或使能错了总线 | 查该型号 GPIO 挂在 APB2/AHB1/AHB2 哪条总线 |
+| 外设完全没反应 | 复用功能编号沿用了旧型号 | 查数据手册的 AF 映射表重新选编号 |
+| DMA 搬的数据错位 | 通道/流与请求线映射不同 | 对照 DMA 请求映射表重新分配 |
+| 换 C3 后进不了应用 | 新 strapping 脚被外设拉错电平 | 对照新型号数据手册的 strapping 表 |
+| 中断进错函数 | 启动文件还是旧型号的 | 换用目标型号的启动文件与 `IRQn` 枚举 |
+| 睡眠后唤不醒 | 唤醒脚不在该型号的低功耗域 | 查低功耗章节的唤醒源列表 |
 
 ## 下一步
 
 - [引脚映射速查](./pinout)——S3 的完整引脚能力表
-- [库与版本对照](./libraries)
-- [其他芯片专栏](../chips/)——换的不是型号而是厂商（STM32 等）时看这里
+- [库与版本对照](./libraries)——组件版本与型号的对应关系
+- [STM32 链接脚本](../chips/stm32/link-script)——容量、段摆放与向量表
+- [STM32 时钟树](../chips/stm32/clock-deep)——PLL 与总线分频的完整算法
+- [其他芯片专栏](../chips/)——换的不是型号而是厂商时看这里
 - 回 [完整教程](../course/)
+
+## 参考资料
+
+- ST RM0008（STM32F101/102/103/105/107 参考手册）：§3.3.3 Flash 与 `FLASH_ACR` 的 `LATENCY` 分档、§7.3.2 `RCC_CFGR`、§7.3.7 `RCC_APB2ENR`、§9.2 GPIO 寄存器、§13 DMA 请求映射：[RM0008](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- ST RM0090（STM32F405/407/415/417/427/437/429/439 参考手册）：§3.5.1 Flash 等待周期与主频的关系、§6.3.2 `RCC_PLLCFGR`、§8.4 GPIO 寄存器、第 10 章 DMA 控制器：[RM0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- ST RM0440（STM32G4 系列参考手册）：第 7 章 RCC、§9.4 GPIO 寄存器、§12 DMA、§13 DMAMUX、§3.7.1 `FLASH_ACR`：[RM0440](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- ST RM0394（STM32L41x/42x/43x/44x/45x/46x 参考手册）：第 6 章 RCC、§8.5 GPIO 寄存器、表 44～46 DMA 实现与请求映射、§3.3.4 ART 加速器：[RM0394](https://www.st.com/resource/en/reference_manual/rm0394-stm32l41xxx42xxx43xxx44xxx45xxx46xxx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- ST DS5319（STM32F103x8/xB 数据手册）：64 KB Flash、20 KB SRAM 与引脚定义：[DS5319](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf)
+- ST CMSIS 器件头文件（`GPIOA_BASE`、`RCC_AHB2ENR` 的偏移、`IRQn_Type` 枚举）：[cmsis-device-l4](https://github.com/STMicroelectronics/cmsis-device-l4)、[cmsis-device-g4](https://github.com/STMicroelectronics/cmsis-device-g4)
+- Espressif ESP32 数据手册（34 个可编程 GPIO、最多 18 通道 12 位 SAR ADC、strapping 脚）：[ESP32 datasheet](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf)
+- Espressif ESP32-S3 数据手册（45 个 GPIO、4 个 strapping、片内 Flash/PSRAM 占用 6 或 7 个 GPIO、最多 20 通道 ADC）：[ESP32-S3 datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)
+- Espressif ESP32-C3 数据手册（22 个 GPIO、3 个 strapping、片内 Flash 占用 6 个 GPIO、最多 6 通道 ADC）：[ESP32-C3 datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf)
+- ESP-IDF SoC 能力宏（`soc_caps.h` 中的 `SOC_ADC_CHANNEL_NUM`、`SOC_USB_OTG_SUPPORTED` 等）：[soc_caps.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/soc_caps.html)
