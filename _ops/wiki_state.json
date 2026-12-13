@@ -311,12 +311,12 @@
     "docs/chips/stm32/ecosystem.mdx": {
       "title": "STM32 开发生态",
       "section": "chips/stm32",
-      "lines": 96,
+      "lines": 317,
       "status": "expanded",
       "lane": "E1",
       "round": 15,
-      "claim_score": 7,
-      "desc_len": 76,
+      "claim_score": 10,
+      "desc_len": 83,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1136,8 +1136,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 ESP32-S3 DS v2.2、LM1117 SNOS412Q、TPS543x、SPRA953C、Schematic Checklist 与 USB 2.0 §7.2.1 核对 38 条：正确 34、已改正 2、无法核实并降级 2。五封装 θJA、压差/Iq、睡眠电流、500 mA、去耦分工全部对得上；续航数字与 VBUS 口径已改，自放电区间撤回。",
-      "source_count": 8
+      "notes": "对 ESP32-S3 DS v2.2、LM1117 SNOS412Q、TPS543x、SPRA953C、Schematic Checklist 与 USB 2.0 §7.2.1 核对 38 条：正确 34、已改正 2、无法核实并降级 2。五封装 θJA、压差/Iq、睡眠电流、500 mA、去耦分工全部对得上；续航数字与 VBUS 口径已改，自放电区间撤回。"
     },
     "docs/course/l1-hardware/03-minimum-system.mdx": {
       "title": "最小系统与复位电路",
@@ -1726,8 +1725,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 100 行补到 340 行：ESP-NOW 帧结构与 250 B/peer/信道/LMK/PMK、重发与广播、WiFi 共存；ESP-MESH 树形/自组网/路由/OTA、对等与多跳的吞吐延迟；≥3 段代码、拓扑 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "从 100 行补到 340 行：ESP-NOW 帧结构与 250 B/peer/信道/LMK/PMK、重发与广播、WiFi 共存；ESP-MESH 树形/自组网/路由/OTA、对等与多跳的吞吐延迟；≥3 段代码、拓扑 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l5-wireless/index.mdx": {
       "title": "L5 无线与网络",
@@ -1879,8 +1877,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 111 行补到 340 行：lv_conf.h 关键项、flush 回调与双缓冲/DMA、flush_ready 时机、触摸/按键 read 与校准、tick/handler 周期与线程安全、内存/图片/帧率、RTOS 约束、常见故障；≥3 段代码、渲染链路 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "从 111 行补到 340 行：lv_conf.h 关键项、flush 回调与双缓冲/DMA、flush_ready 时机、触摸/按键 read 与校准、tick/handler 周期与线程安全、内存/图片/帧率、RTOS 约束、常见故障；≥3 段代码、渲染链路 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l6-system/index.mdx": {
       "title": "L6 系统能力",
@@ -2772,11 +2769,11 @@
     "docs/hardware/boards/linux/rpi-4-5.mdx": {
       "title": "树莓派 4B / 5（实物板卡页）",
       "section": "hardware/boards/linux",
-      "lines": 417,
+      "lines": 416,
       "status": "verified",
       "lane": "V",
       "round": 15,
-      "claim_score": 125,
+      "claim_score": 139,
       "desc_len": 144,
       "issues": [],
       "claims_checked": 0,
@@ -2861,8 +2858,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 Arduino 官方 UNO R3 页/排针图/Rev3e 原理图、AVR core 的 pins_arduino.h/boards.txt、ATmega328P DS、NCP1117/LP2985 核对 35 条：正确 25、已改正 7、无法核实并降级 3。排针分组、GND 数、AREF 脚号、NCP1117 1.0 A、PTC 口径、Nano 波特率已改；新增 10 条参考资料并把 description 压到 100 字。",
-      "source_count": 10
+      "notes": "对 Arduino 官方 UNO R3 页/排针图/Rev3e 原理图、AVR core 的 pins_arduino.h/boards.txt、ATmega328P DS、NCP1117/LP2985 核对 35 条：正确 25、已改正 7、无法核实并降级 3。排针分组、GND 数、AREF 脚号、NCP1117 1.0 A、PTC 口径、Nano 波特率已改；新增 10 条参考资料并把 description 压到 100 字。"
     },
     "docs/hardware/boards/mcu/atmega328p.mdx": {
       "title": "ATmega328P（Arduino Uno R3）",
@@ -3146,15 +3142,13 @@
     "docs/hardware/boards/stm/blue-pill.mdx": {
       "title": "STM32F103C8T6 蓝板（Blue Pill）",
       "section": "hardware/boards/stm",
-      "lines": 444,
+      "lines": 442,
       "status": "verified",
       "lane": "V",
       "round": 15,
-      "claim_score": 149,
-      "desc_len": 163,
-      "issues": [
-        "description 偏长（163 字）"
-      ],
+      "claim_score": 147,
+      "desc_len": 88,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -3468,12 +3462,12 @@
     "docs/hardware/esp-basics/01-what-is-esp32.mdx": {
       "title": "01 ESP32 是什么",
       "section": "hardware/esp-basics",
-      "lines": 104,
+      "lines": 290,
       "status": "expanded",
       "lane": "E1",
       "round": 15,
-      "claim_score": 26,
-      "desc_len": 46,
+      "claim_score": 94,
+      "desc_len": 67,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -3485,12 +3479,12 @@
     "docs/hardware/esp-basics/02-choose-board.mdx": {
       "title": "02 型号怎么选",
       "section": "hardware/esp-basics",
-      "lines": 119,
+      "lines": 286,
       "status": "expanded",
       "lane": "E1",
       "round": 15,
-      "claim_score": 18,
-      "desc_len": 61,
+      "claim_score": 98,
+      "desc_len": 53,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -4291,8 +4285,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「九个」改为「十个」，并在专题表尾补「CAN 上层协议」入口，指向 ./canopen-lin/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「九个」改为「十个」，并在专题表尾补「CAN 上层协议」入口，指向 ./canopen-lin/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -5239,8 +5232,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 127 行补到 340 行：socket 生命周期与 TIME_WAIT/CLOSE_WAIT、SO_REUSEADDR/REUSEPORT、短读短写与 EINTR、阻塞/非阻塞/超时、epoll LT/ET、TCP_NODELAY/KEEPALIVE、shutdown vs close、错误码、三种分帧；≥3 段代码、状态 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "从 127 行补到 340 行：socket 生命周期与 TIME_WAIT/CLOSE_WAIT、SO_REUSEADDR/REUSEPORT、短读短写与 EINTR、阻塞/非阻塞/超时、epoll LT/ET、TCP_NODELAY/KEEPALIVE、shutdown vs close、错误码、三种分帧；≥3 段代码、状态 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/linux/ssh.mdx": {
       "title": "SSH 深入",
@@ -6082,11 +6074,11 @@
     "docs/hardware/motor-driver.mdx": {
       "title": "电机驱动 L298N / TB6612 / DRV8833",
       "section": "hardware",
-      "lines": 348,
+      "lines": 356,
       "status": "verified",
       "lane": "V",
       "round": 15,
-      "claim_score": 118,
+      "claim_score": 167,
       "desc_len": 81,
       "issues": [],
       "claims_checked": 0,
@@ -6218,11 +6210,11 @@
     "docs/hardware/power/01-topology.mdx": {
       "title": "电源拓扑：LDO 与 DCDC 怎么选",
       "section": "hardware/power",
-      "lines": 253,
+      "lines": 256,
       "status": "verified",
       "lane": "V",
       "round": 15,
-      "claim_score": 133,
+      "claim_score": 152,
       "desc_len": 97,
       "issues": [],
       "claims_checked": 0,
@@ -10522,7 +10514,7 @@
     "docs/software/index.mdx": {
       "title": "软件编程",
       "section": "software",
-      "lines": 79,
+      "lines": 83,
       "status": "polished",
       "lane": "Q",
       "round": 15,
@@ -14010,8 +14002,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 BQ2970 SLUSBU9I、DW01x Rev 1.7、UMW 8205A、BQ76952 SLUSE13B 与 BQ25895 SLUSC88C 核对 39 条：正确 33、已改正 6。阈值、延时、Rds(on)、四格保护电流、热算例与 FET 选型均可复算；延时列归属、数量级、OCD/SCD 范围与两个章节号已改。",
-      "source_count": 6
+      "notes": "对 BQ2970 SLUSBU9I、DW01x Rev 1.7、UMW 8205A、BQ76952 SLUSE13B 与 BQ25895 SLUSC88C 核对 39 条：正确 33、已改正 6。阈值、延时、Rds(on)、四格保护电流、热算例与 FET 选型均可复算；延时列归属、数量级、OCD/SCD 范围与两个章节号已改。"
     },
     "docs/hardware/bms/02-fuel-gauge-balancing.mdx": {
       "title": "电量计与均衡：SOC 估算与串联一致性",
@@ -14049,8 +14040,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 BQ34Z100-G1 SLUSBZ5D、SLUA450A、SLUAA81A、SDAA096 与 BQ76952 核对 37 条：正确 27、已改正 8、无法核实并降级 2。SOC 误差算术、Update Status、学习条件、均衡电流全部可复算；4 V/s→4 µV/s、三个章节号、功耗归属、单字节 SOC、电流方向已改。",
-      "source_count": 5
+      "notes": "对 BQ34Z100-G1 SLUSBZ5D、SLUA450A、SLUAA81A、SDAA096 与 BQ76952 核对 37 条：正确 27、已改正 8、无法核实并降级 2。SOC 误差算术、Update Status、学习条件、均衡电流全部可复算；4 V/s→4 µV/s、三个章节号、功耗归属、单字节 SOC、电流方向已改。"
     },
     "docs/hardware/bms/index.mdx": {
       "title": "电池管理与 BMS：保护、计量与均衡",
@@ -14121,8 +14111,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新页 320 行（id 01-canopen）：对象字典与 EDS、PDO/SDO、NMT 状态机、SYNC/EMCY/心跳、COB-ID 与优先级、波特率与终端、伺服/电机对接；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 9
+      "notes": "新页 320 行（id 01-canopen）：对象字典与 EDS、PDO/SDO、NMT 状态机、SYNC/EMCY/心跳、COB-ID 与优先级、波特率与终端、伺服/电机对接；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/canopen-lin/02-lin.mdx": {
       "title": "LIN：单线主从总线与调度表",
@@ -14168,8 +14157,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新页 303 行（id 02-lin）：单线 12 V 主从、帧结构与 PID/校验、调度表与时隙、休眠/唤醒、LIN 2.x 与 SAE J2602、节点设计；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "新页 303 行（id 02-lin）：单线 12 V 主从、帧结构与 PID/校验、调度表与时隙、休眠/唤醒、LIN 2.x 与 SAE J2602、节点设计；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/canopen-lin/index.mdx": {
       "title": "CAN 上层协议：CANopen 与 LIN",
@@ -14186,8 +14174,58 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 50 行（不写 id、sidebar_position 0）：这一栏解决什么问题、CANopen 与 LIN 的分工、两页顺序、与 CAN 基础/现场总线/电机页的互链、车用与伺服场景的安全边界。",
-      "source_count": 0
+      "notes": "新栏目首页 50 行（不写 id、sidebar_position 0）：这一栏解决什么问题、CANopen 与 LIN 的分工、两页顺序、与 CAN 基础/现场总线/电机页的互链、车用与伺服场景的安全边界。"
+    },
+    "docs/software/mcu-dsp/01-filters.mdx": {
+      "title": "FIR 与 IIR：把滤波器放到单片机上",
+      "section": "software/mcu-dsp",
+      "lines": 315,
+      "status": "created",
+      "lane": "E2",
+      "round": 15,
+      "claim_score": 72,
+      "desc_len": 66,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/software/mcu-dsp/02-fft.mdx": {
+      "title": "FFT 实战：窗函数、分辨率与频谱读数",
+      "section": "software/mcu-dsp",
+      "lines": 323,
+      "status": "created",
+      "lane": "E2",
+      "round": 15,
+      "claim_score": 59,
+      "desc_len": 78,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/software/mcu-dsp/index.mdx": {
+      "title": "MCU 上的数字信号处理",
+      "section": "software/mcu-dsp",
+      "lines": 58,
+      "status": "created",
+      "lane": "E2",
+      "round": 15,
+      "claim_score": 2,
+      "desc_len": 63,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -14670,5 +14708,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T19:19:35.874Z"
+  "updated_at": "2026-12-13T19:20:04.524Z"
 }
