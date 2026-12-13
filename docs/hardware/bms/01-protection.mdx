@@ -38,7 +38,7 @@ BQ2970 数据手册 §9.1 对这一段的描述是：器件驱动**两颗低边 
 
 保护不是"到点就断"，而是"越界并持续一段时间才断"。延时太短会被瞬态误触发，太长则器件先坏。
 
-| 保护项 | 看什么 | BQ2970 系列（表 8-1） | DW01A-G（Rev 1.7） | 典型延时 |
+| 保护项 | 看什么 | BQ2970 系列（表 8-1） | DW01A-G（Rev 1.7） | BQ2970 延时（表 8-1） |
 | --- | --- | --- | --- | --- |
 | 过充 OVP | 电芯电压高于阈值 | 3.85～4.60 V，50 mV 步进 | 4.300 ± 0.050 V，释放 4.100 ± 0.05 V | 0.25 / 1 / 1.25 / 4.5 s |
 | 过放 UVP | 电芯电压低于阈值 | 2.00～2.80 V，50 mV 步进 | 2.40 ± 0.10 V，释放 3.00 ± 0.10 V | 20 / 96 / 125 / 144 ms |
@@ -46,7 +46,7 @@ BQ2970 数据手册 §9.1 对这一段的描述是：器件驱动**两颗低边 
 | 放电过流 OCD | P- 与 B- 之间的正压差 | 90～200 mV，5 mV 步进 | 150 ± 30 mV | 8 / 16 / 20 / 48 ms |
 | 短路 SCD | 压差远大于 OCD 阈值 | 300 / 400 / 500 / 600 mV | 1.35 V（1.00～1.70 V） | 250 µs 固定 |
 
-这张表最容易被误读的一列是"延时"：**过充的延时是秒级，短路的延时是微秒级**，两者差四个数量级。原因很直接——过充是缓慢累积的过程，短路是能量瞬间释放，等一秒钟电芯就烧了。
+这张表最容易被误读的一列是"延时"：**BQ2970 的过充延时是秒级（最长 4.5 s），短路延时是 250 µs 固定，两者差四个数量级**。DW01A 的延时出厂固定、没有档位可选（TD 脚只在测试时用来缩短延时）：过充 TOC 典型 80 ms（最大 200 ms）、过放 TOD 典型 40 ms（最大 100 ms）、过流 TOI1 典型 10 ms、短路 TOI2 典型 5 µs（Rev 1.7 第 10 节），过充对短路也差三到四个数量级。原因很直接——过充是缓慢累积的过程，短路是能量瞬间释放，等一秒钟电芯就烧了。
 
 :::warning[阈值是"电芯电压"，不是"PACK 电压"]
 保护 IC 的 VDD/GND 接在电芯两端，它测的是电芯电压。如果电池包里有连接片、保险丝、MOS，PACK 端电压会比电芯电压低（放电时）或高（充电时）。拿 PACK 端电压去对阈值，会系统性偏差几十毫伏，在 4.2 V 附近就是几个百分点的容量。
@@ -109,11 +109,11 @@ DW01 数据手册第 8 节给出的典型应用只有四个外围元件：
 
 | 能力 | 参数 | 出处 |
 | --- | --- | --- |
-| 节数 | 3～16 串，堆叠电压 5～80 V | §1、§16.1 |
+| 节数 | 3～16 串，堆叠电压 5～80 V（BAT 引脚工作范围 4.7～80 V） | §16.1、§7.3 |
 | 过压保护 | 1.012～5.566 V，50.6 mV 步进，25 ℃ 精度 ±10 mV（3.036～5.06 V 区间） | §7.26 |
 | 欠压保护 | 1.012～4.048 V，50.6 mV 步进，25 ℃ 精度 ±10 mV（1.518～3.542 V 区间） | §7.26 |
-| 充电/放电过流 | OCC 4～124 mV、OCD 4～200 mV（检流电阻上的压差） | §7.26 |
-| 短路 | 10～200 mV，延时 15～450 µs | §7.26 |
+| 充电/放电过流 | OCC 4～124 mV、OCD −4～−200 mV（VSRP−VSRN，2 mV 步进） | §7.26 |
+| 短路 | SCD −10～−500 mV（16 档），延时 15～450 µs（15 µs 步进） | §7.26 |
 | FET 驱动 | 高边 NFET，栅极高于 BAT 约 11 V（高压档） | §7.25 |
 | 均衡 | 内部被动均衡，单节内部电阻 15/28/46 Ω（最小/典型/最大） | §7.20 |
 | 通信 | 400 kHz I2C、SPI、HDQ | §1 |
@@ -405,7 +405,7 @@ void protection_recover(void)
 
 1. Texas Instruments，*BQ2970/BQ2971/BQ2972/BQ2973 Cost-Effective Voltage and Current Protection IC for Single-Cell Li-Ion and Li-Polymer Batteries*，SLUSBU9I（2024-08 修订）—— 阈值范围见表 8-1，延时范围见 §6.7，双低边 NMOS 拓扑见 §9.1，FET 选型算例见 §9.2.2，0V 充电见 §8.4.6。[bq2970.pdf](https://www.ti.com/lit/ds/symlink/bq2970.pdf)
 2. Texas Instruments，*BQ76952 3-Series to 16-Series High Accuracy Battery Monitor and Protector*，SLUSE13B（2021-11 修订）—— 保护阈值与精度见 §7.26，高边 NFET 驱动见 §7.25，内部均衡电阻见 §7.20，应用范围见 §16.1。[bq76952.pdf](https://www.ti.com/lit/ds/symlink/bq76952.pdf)
-3. Texas Instruments，*BQ25895 I2C Controlled Single Cell 5-A Fast Charger*，SLUSC88C（2022-10 修订）—— 充电电压范围与精度见 §6.5 电池充电器表，终止与复充见 §8.2.7.3，默认参数与 12 小时安全定时器见表 8-4，NTC 窗口见 §8.2.7.5。[bq25895.pdf](https://www.ti.com/lit/ds/symlink/bq25895.pdf)
-4. Fortune Semiconductor，*DW01x One Cell Lithium-ion/Polymer Battery Protection IC*，Rev 1.7（2014-05）—— DW01A-G 的 4.300 V / 4.100 V / 2.40 V / 3.00 V / 150 mV 阈值见第 5 节产品列表，延时与 CS 检测见第 9 节电气特性，典型应用元件值见第 8 节。[DW01x-DS-17_EN](http://www.ic-fortune.com/upload/Download/DW01x-DS-17_EN_53550.pdf)
+3. Texas Instruments，*BQ25895 I2C Controlled Single Cell 5-A Fast Charger*，SLUSC88C（2022-10 修订）—— 充电电压范围与精度见 §7.5 电气特性（BATTERY CHARGER 表），终止与复充见 §8.2.7.3，默认参数与 12 小时安全定时器见表 8-4，NTC 窗口见 §8.2.7.5。[bq25895.pdf](https://www.ti.com/lit/ds/symlink/bq25895.pdf)
+4. Fortune Semiconductor，*DW01x One Cell Lithium-ion/Polymer Battery Protection IC*，Rev 1.7（2014-05）—— DW01A-G 的 4.300 V / 4.100 V / 2.40 V / 3.00 V / 150 mV 阈值见第 5 节产品列表，延时（TOC/TOD/TOI1/TOI2）与 CS 检测见第 10 节电气特性，典型应用元件值见第 8 节。[DW01x-DS-17_EN](http://www.ic-fortune.com/upload/Download/DW01x-DS-17_EN_53550.pdf)
 5. UMW（UTD Semiconductor），*8205A Dual 20V N-Channel MOSFET*，2024-11 —— Vdss 20 V、Rds(on) 27 mΩ @4.5 V / 36 mΩ @2.5 V、Id 5 A、Pd 0.83 W、RθJA 150 ℃/W 见第 4、5 节。[UMW 8205A](https://www.umw-ic.com/static/pdf/5d0439f5fadb37df345eaeff8cdab35a.pdf)
 6. IEC，*IEC 62133-2:2017+AMD1:2021 Secondary cells and batteries containing alkaline or other non-acid electrolytes — Safety requirements for portable sealed secondary cells, and for batteries made from them, for use in portable applications — Part 2: Lithium systems* —— 便携式锂电芯与电池的安全要求与试验范围（整包认证依据，不能由器件选型推导）。[IEC 62133-2](https://webstore.iec.ch/en/publication/32662)
