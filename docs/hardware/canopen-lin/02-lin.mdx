@@ -46,17 +46,17 @@ flowchart LR
 ```
 
 - **主节点**必须外接 1 kΩ 上拉电阻串一个二极管到 VSUP，这是 LIN 规范规定的端接；
-- **从节点**靠收发器内部上拉，规范值是 30 kΩ 量级，现代收发器（如 TLIN1029-Q1 内部 45 kΩ 级）已经集成，不用外接；
+- **从节点**靠收发器内部上拉，规范值是 30 kΩ 量级（LIN 1.3 规范：主节点 1 kΩ、从节点 30 kΩ）；TJA1021 就把这个 30 kΩ 端接做在片内，不用外接。TLIN1029-Q1 也集成从节点端接，具体阻值以它的手册为准；
 - 所有节点必须共地。地偏移超过收发器的共模范围，LIN 线会通过内部二极管找地，烧收发器。
 
 | 收发器 | 速率 | 上拉 | 备注 |
 | --- | --- | --- | --- |
-| TI TLIN1029-Q1 | 2.4～20 kbit/s | 内部 45 kΩ 级，主机外接 1 kΩ + 二极管 | 4～36 V，集成唤醒与保护 |
+| TI TLIN1029-Q1 | 最高 20 kbit/s | 内部集成从节点端接，主机外接 1 kΩ + 二极管 | 4～36 V，集成唤醒与保护 |
 | NXP TJA1021 一类 | 1～20 kbit/s | 内部从节点端接，主机外接 1 kΩ | 车规单线收发器 |
 
 ## 位时序与波特率
 
-LIN 没有独立的时钟线，从节点靠 sync 字节 0x55 的方波边沿测出位宽，所以**同一集群里所有节点的波特率必须一致**，误差通常要求不超过 ±2%，具体以所用 LIN 版本的物理层规范为准。
+LIN 没有独立的时钟线，从节点靠 sync 字节 0x55 的方波边沿测出位宽，所以**同一集群里所有节点的波特率必须一致**。LIN 1.3 规范表 8.2 给出的要求是：任意两个节点的波特率之差不得超过 **2%**（同步后从节点时钟相对主节点 < ±2%）；具体数值仍以所用 LIN 版本的物理层规范为准。
 
 | 波特率 | 1 位时间 | 0x55 的 8 个数据位 | 典型用途 |
 | --- | --- | --- | --- |
@@ -73,10 +73,10 @@ LIN 没有独立的时钟线，从节点靠 sync 字节 0x55 的方波边沿测�
 
 | 版本 | 校验和 | 诊断帧 | 备注 |
 | --- | --- | --- | --- |
-| LIN 1.3 | 只有 classic | 没有标准的 0x3C/0x3D | 老执行器，别按 2.x 的 LDF 配 |
+| LIN 1.3 | 只有 classic | 已保留 0x3C/0x3D（命令帧 / 扩展帧），但诊断传输格式与 2.x 的 NAD+PCI 不同 | 老执行器，别按 2.x 的 LDF 配 |
 | LIN 2.0 | 普通帧 enhanced，诊断帧 classic | 0x3C/0x3D | 引入节点配置与诊断 |
 | LIN 2.1 | 同 2.0 | 同 2.0 | 细化了容差与一致性测试 |
-| LIN 2.2A | 同 2.0 | 同 2.0 | 修正了唤醒信号的定义 |
+| LIN 2.2A | 同 2.0 | 同 2.0 | 对唤醒与一致性测试做了修订（以规范勘误表为准） |
 
 混用版本最常见的后果是「数据都对，校验和总差一个值」：1.3 的从节点按 classic 算，2.x 的主节点按 enhanced 算。先确认校验和类型，再查 LDF。
 
@@ -248,7 +248,7 @@ void lin_wakeup(void)
 
 普通信号帧和诊断帧不要混在同一张调度表里：诊断时隙通常单独一张表，由主节点在需要时切换。
 
-节点身份用 5 字节 product identification：前 2 字节是 LIN Supplier ID（由 CiA 代 ISO 分配），后面是功能 ID 和变体号，用于诊断时确认「这是哪家的哪个零件」。
+节点身份用 5 字节 product identification：前 2 字节是 LIN Supplier ID（由 LIN 规范维护方 CiA 分配），后面是功能 ID 和变体号，用于诊断时确认「这是哪家的哪个零件」。
 
 ## 怎么做：从零起一个 LIN 节点
 
@@ -403,3 +403,5 @@ LIN 的毛病大多能在示波器上看出来，按顺序做三步：
 - NI，*NI-XNET User Manual: LIN Sleep and Wakeup*：0x3C 睡眠命令的字节格式、4 s 静默超时与唤醒时间。[https://docs-be.ni.com/bundle/ni-xnet/page/lin-sleep-and-wakeup.html](https://docs-be.ni.com/bundle/ni-xnet/page/lin-sleep-and-wakeup.html)
 - CiA / LIN，*LIN standards and specifications*：LIN 2.2A 与 ISO 17987 系列、SAE J2602 的关系。[https://www.lin-cia.org/standards/](https://www.lin-cia.org/standards/)
 - ST，*RM0008 Reference manual*：USART 的 LIN 模式、LINEN/SBK/LBD/LBDL 位与 break 检测。[https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- TI，*TJA1021 ISO 17987/LIN 2.x/SAE J2602 transceiver*：1～20 kBd、片内 30 kΩ LIN 端接、睡眠/待机/正常模式与 INH 行为。[https://cache.nxp.com/docs/en/data-sheet/TJA1021.pdf](https://cache.nxp.com/docs/en/data-sheet/TJA1021.pdf)
+- LIN Consortium，*LIN Protocol Specification Revision 1.3*（大学镜像的规范原文）：§3.2 保留标识符 0x3C/0x3D、§8 Table 8.2 任意两节点波特率差 ≤2%、§10.4 总线长度 ≤40 m。[https://lniv.fe.uni-lj.si/courses/ndes/LIN_Spec_1_3.pdf](https://lniv.fe.uni-lj.si/courses/ndes/LIN_Spec_1_3.pdf)

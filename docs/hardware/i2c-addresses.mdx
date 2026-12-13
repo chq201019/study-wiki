@@ -158,6 +158,8 @@ TI 数据手册给出的关键约束，接线前必须知道：
 
 表里全部是 7 位地址。兼容模块被厂家改了地址脚默认电平是常事，所以**这张表只用来做预算，最终以扫描结果为准**。
 
+核对情况：BH1750（Linux `bh1750` 驱动注释引用 ROHM 手册：0x23 / 0x5C）、BMP280（Bosch 手册：SDO 接 GND = 0x76、接 VDDIO = 0x77）、DS3231（ADI 手册：1101000 = 0x68）、PCF8574 / PCF8574A（TI 手册：0100xxx = 0x20～0x27、0111xxx = 0x38～0x3F）已对原厂手册逐条核过；**MPU6050（0x68 / 0x69）、SSD1306 / SH1106（0x3C / 0x3D）、24C32 在 DS3231 模块上的 0x57、两代 HuskyLens（0x32 / 0x50）本次没有取到可公开访问的原厂手册原文，按"以模块手册与扫描结果为准"处理**，不要当成已核实数字。
+
 > **两代 HuskyLens 地址不同，这点最容易踩**：一代 0x32、二代 0x50。
 > 把一代代码改个类名去跑二代，会因为地址写死而完全无数据。
 > 二代地址来自官方库 `DFRobot_HuskylensV2/ProtocolV2.h` 的 `const uint8_t addr = 0x50;`。
@@ -333,7 +335,7 @@ void scanAllChannels(void) {
 }
 ```
 
-一次只开一个通道是硬要求。两个通道同时打开、两边又挂了同地址设备，冲突会原样出现在下游，扫描结果看起来"两个通道都正常"，实际数据来自哪一路完全不可控。
+扫描和排障时**一次只开一个通道**。芯片本身允许任意组合（控制字节写多个 bit 就是多路同时导通），但两个通道同时打开、两边又挂了同地址设备时，冲突会原样出现在下游，扫描结果看起来"两个通道都正常"，实际数据来自哪一路完全不可控。
 
 ### 3. 解卡：9 个时钟 + STOP
 
@@ -464,12 +466,15 @@ sudo i2cget -y 1 0x68 0x00            # 直接读一个寄存器，0x00 换成�
 
 ## 参考资料
 
-1. [NXP《UM10204 I2C-bus specification》](https://www.nxp.com/docs/en/user-guide/UM10204.pdf) —— 7 位地址空间与保留地址的原始定义、上升时间上限、Bus clear（至少 9 个时钟）的规范依据。本页的时序与地址数值经 i2c-bus.org 对应页面逐条核对；PDF 直读不便时以该站转述为准，最终以规范原文为准。
+1. [NXP《UM10204 I2C-bus specification and user manual》](https://cache.nxp.com/docs/en/user-guide/UM10204.pdf) —— 7 位地址空间与保留地址（§3.1.12 Table 4）、10 位寻址（§3.1.11）、Bus clear（§3.1.16：SDA 被拉死时控制器发 9 个时钟）的规范依据。本页地址与解卡时序已按 PDF 原文核对。
 2. [i2c-bus.org：Addressing](https://www.i2c-bus.org/addressing/) —— 支撑"7 位地址 + 方向位"的首字节结构、`0000XXX` 与 `1111XXX` 两段保留地址的完整表、128 个地址只剩 112 个可用、以及手册 7 位／8 位写法不一致（0x50 写作 0xA0）的说明。
 3. [i2c-bus.org：Calculating Pull-up Resistors](https://www.i2c-bus.org/termination/pull-up-resistors/) —— 支撑上拉取值范围、标准模式 1000 ns／快速模式 300 ns 上升时间上限、总线电容与上拉并联的影响。
 4. [i2c-bus.org：Blocked I2C Bus](https://www.i2c-bus.org/i2c-primer/analysing-obscure-problems/blocked-bus/) —— 支撑"从机是状态机、主控复位后可能卡在半个字节"的成因，以及 9 个时钟、实践中用 16 个脉冲的解卡做法。
-5. [TI TCA9548A 产品页](https://www.ti.com/product/TCA9548A) 与 [数据手册 SCPS207H](https://www.ti.com/lit/ds/symlink/tca9548a.pdf) —— 支撑 8 通道、1.65～5.5 V、最高 400 kHz、3 个地址脚最多 8 片、上电后通道全断开、RESET 低有效、无内置上拉（每段需外部上拉并可做电平转换）；控制寄存器"每 bit 对应一个通道、写 1 选中"的定义见手册 §7.5.4 与 Table 2，地址脚定义见 §7.5.2。
+5. [TI TCA9548A 产品页](https://www.ti.com/product/TCA9548A) 与 [数据手册 SCPS207H](https://www.ti.com/lit/ds/symlink/tca9548a.pdf) —— 支撑 8 通道、1.65～5.5 V、最高 400 kHz、3 个地址脚最多 8 片、上电后通道全断开、RESET 低有效、无内置上拉（每段需外部上拉并可做电平转换）；控制寄存器"每 bit 对应一个通道、写 1 选中"的定义见手册 §7.5.4 与 Table 7-2，地址脚定义见 §7.5.2；"写通道后必须产生 STOP"见 §7.5.3.1。
 6. [Adafruit TCA9548A 模块指南](https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/overview) —— 用于核对具体地址数值：0x70 起始、可调到 0x70～0x77、写一个字节选择通道。模块厂商文档，芯片细节仍以 TI 数据手册为准。
 7. [Debian manpage：i2cdetect(8)](https://manpages.debian.org/bookworm/i2c-tools/i2cdetect.8.en.html) —— 支撑默认扫描范围 0x08～0x77、`--`／`UU`／十六进制数字三种单元格的含义，以及"可能搞乱总线"的告警。
 8. [ArduinoCore-avr `twi.c`](https://github.com/arduino/ArduinoCore-avr/blob/master/libraries/Wire/src/utility/twi.c) 与 [`Wire.h`](https://github.com/arduino/ArduinoCore-avr/blob/master/libraries/Wire/src/Wire.h) —— 支撑 `endTransmission()` 返回码 0～5 的定义、AVR 发送缓冲 32 字节。ESP32 侧缓冲默认 128 字节、`setTimeOut()` 默认 50 ms 见 [arduino-esp32 `Wire.h`](https://github.com/espressif/arduino-esp32/blob/master/libraries/Wire/src/Wire.h)。
 9. [Linux 内核 i2c-mux-pca954x 绑定文档](https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/i2c/i2c-mux-pca954x.yaml) —— 支撑"PCA954x 系列用 SMBus Send Byte 单字节切换通道"以及 `i2c-mux-idle-disconnect`（多片复用器挂同地址设备时必须断开空闲通道）的用法。
+10. [Arduino `Wire.endTransmission()` 语言参考](https://docs.arduino.cc/language-reference/en/functions/communication/wire/endTransmission/) —— 返回码 0～5 的官方说明（0 成功、1 数据过长、2 地址 NACK、3 数据 NACK、4 其他错误、5 超时）。
+11. [Linux 内核 `drivers/iio/light/bh1750.c`](https://github.com/torvalds/linux/blob/master/drivers/iio/light/bh1750.c) 与 [Bosch BMP280 数据手册](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf) —— BH1750 的 0x23 / 0x5C（驱动注释引 ROHM 手册）与 BMP280 的 0x76 / 0x77（手册 §5.3.1）。
+12. [ADI DS3231 数据手册](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf) 与 [TI PCF8574 数据手册](https://www.ti.com/lit/ds/symlink/pcf8574.pdf) —— 0x68 固定地址、PCF8574 / PCF8574A 的 0x20～0x27 / 0x38～0x3F 地址段。
