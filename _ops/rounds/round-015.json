@@ -94,7 +94,46 @@
         "https://www.ti.com/lit/ds/symlink/lm1117.pdf",
         "https://www.ti.com/lit/ds/symlink/tps5430.pdf",
         "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
-      ]
+      ],
+      "verify": {
+        "claims": 38,
+        "correct": 31,
+        "fixed": 4,
+        "downgraded": 3,
+        "summary": "对 SLVA079 第 4 节、AN-140、LM1117 SNOS412Q §7.4/§7.5、TPS7A02 SBVS178 §6.4、SPRA953C §1 逐条核对：效率公式、压差、热阻、噪声与 PSRR 的定义全部对得上；改正 4 处（噪声量级、PSRR 20dB、噪声带宽、100% 以上），降级 3 条（开关电源效率区间、轻载 50%、纹波量级）。C 与 Python 代码均编译/运行，输出与正文一致。",
+        "fixes": [
+          "输出噪声由「微伏级」改为「几十到几百微伏」，并给出 LM1117 的 0.003%×Vout（10Hz～10kHz）",
+          "删除「几兆赫兹只剩 20dB」这一没有频点依据的具体值，改为随频率下降、看器件曲线；保留 LM1117 120Hz 75dB",
+          "噪声测试带宽由「常见 10Hz～100kHz」改为分器件写：LM1117 是 10Hz～10kHz，很多器件才是 10Hz～100kHz",
+          "1S 电池效率由「升到 100% 以上」改为「3.3/3.0≈110%，但该区间无法稳压、不存在」"
+        ],
+        "sources": [
+          {
+            "url": "https://www.ti.com/lit/an/slva079/slva079.pdf",
+            "note": "SLVA079：第 4 节式 (3) 的 LDO 效率公式；第 1 节压差定义"
+          },
+          {
+            "url": "https://www.analog.com/en/resources/app-notes/an-140.html",
+            "note": "AN-140：线性稳压器损耗 (VIN−VO)·IO；同步 buck >90% 算例；轻载效率低于满载"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf",
+            "note": "LM1117 SNOS412Q：§7.4 SOT-223 61.6°C/W；§7.5 800mA 时 1.2V 压差、120Hz 75dB PSRR、10Hz～10kHz 噪声 0.003%"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
+            "note": "TPS7A02 SBVS178：§6.4 SOT-23-5 201.1°C/W，用于 SOT-23 与 SOT-223 的 3.3 倍热阻差"
+          },
+          {
+            "url": "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+            "note": "SPRA953C：§1 JEDEC 板测量 RθJA，约 70%～95% 热量从测试板导出，RθJA 不是常数"
+          },
+          {
+            "url": "https://documentation.espressif.com/esp32_datasheet_cn.html",
+            "note": "ESP32 数据手册：射频发射电流与推荐工作条件，用于负载剖面"
+          }
+        ]
+      }
     },
     {
       "id": "V-rpi-4-5",
@@ -108,7 +147,65 @@
         "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
         "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf",
         "https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf"
-      ]
+      ],
+      "verify": {
+        "claims": 42,
+        "correct": 33,
+        "fixed": 7,
+        "downgraded": 2,
+        "summary": "对 Pi 5/4B Product Brief、官方 Power/USB/GPIO/Frequency/Revision/Camera/PCIe/RTC 文档、HAT+ 规范、RP-008298-DS、官方 pinout 图逐条核对：板级接口、电源档位、40 针映射、修订码全部对得上；改正 7 处（Pi 5 电源写法、PCIe FFC、SPI0/SPI1 两组、HAT 上拉、3.3V 轨 50mA、Zero 2 W 2A），降级 2 条（4B PoE 针座、rev 1.1 USB-C 缺陷）。",
+        "fixes": [
+          "Pi 5 供电由「5V/5A（27W）」改为「官方 27W 电源（5.1V/5A）；板子按 5V/5A 档识别」",
+          "PCIe 由「16-pin FPC」改为「16-pin FFC（0.5mm 间距）」，依据 RP-008298-DS 第 1 章",
+          "40 针 19/21/23 的复用由「SPI1」改为「SPI0」",
+          "40 针 35/38/40 的复用由「SPI0」改为「SPI1」",
+          "GPIO0/1 由「板上有 1.8k 上拉」改为「HAT 规范要求 HAT 侧 3.9k 上拉」",
+          "3.3V 轨「约 50mA 余量」改为「3.3V 针无官方单独上限；50mA 是 GPIO 合计、16mA 是单脚」",
+          "Zero 2 W 由 5V/2.5A 改为 5V/2A"
+        ],
+        "sources": [
+          {
+            "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
+            "note": "Pi 5 Product Brief：BCM2712、2×USB3 5Gbps、2×4-lane MIPI、PCIe 2.0×1、5V/5A、RTC、电源键"
+          },
+          {
+            "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf",
+            "note": "Pi 4B Product Brief：BCM2711、5V/3A、2×micro-HDMI、2-lane CSI/DSI、3.5mm AV"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+            "note": "官方 Power supply：4B 3A、Pi 5 27W、USB 1.6A/600mA、GPIO 16mA/50mA"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/usb-bus-on-raspberry-pi.adoc",
+            "note": "官方 USB：Pi 5 3A 电源 600mA、5A 电源 1.6A；Pi 4 合计 1.2A"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc",
+            "note": "官方 GPIO：40 针、GPIO0/1 保留、GPIO2/3 1.8k、16mA/50mA、无 5V 容忍"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/accessories/camera/install.adoc",
+            "note": "官方 Camera：4B 及更早 15-pin，Pi 5/Zero/CM IO 22-pin mini"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/pcie.adoc",
+            "note": "官方 PCIe：Gen2 默认、Gen3 非保证、BOOT_ORDER/NVMe"
+          },
+          {
+            "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+            "note": "HAT+ 规范：ID_SC/ID_SD 只允许 ID EEPROM + 3.9k 上拉"
+          },
+          {
+            "url": "https://pip.raspberrypi.com/documents/RP-008298-DS",
+            "note": "Raspberry Pi Connector for PCIe：第 1 章 16-pin、0.5mm 间距 FFC"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/revision-codes.adoc",
+            "note": "官方 revision codes：4B 1.1/1.2/1.4/1.5"
+          }
+        ]
+      }
     },
     {
       "id": "V-motor-driver",
@@ -121,7 +218,48 @@
       "sources": [
         "https://www.st.com/resource/en/datasheet/l298.pdf",
         "https://www.ti.com/lit/ds/symlink/drv8833.pdf"
-      ]
+      ],
+      "verify": {
+        "claims": 40,
+        "correct": 26,
+        "fixed": 10,
+        "downgraded": 4,
+        "summary": "对 ST L298 DS0218 Rev 5、Toshiba TB6612FNG 数据手册、TI DRV8833 SLVSAR1E、ESP32 DS v5.3、Arduino-ESP32 LEDC API 逐条核对：三款驱动的电压/电流/压降/使能门限、ESP32 驱动能力、PWM 频率全部有原文；改正 10 处（L298 电压/电流/压降/电流检测/功耗、TB6612 峰值条件与 STBY 门限、DRV8833 PWM 上限、ESP32 40mA、堵转倍数），降级 4 条（L298 模块 78M05、效率粗估、TT 马达电流、死区经验值）。",
+        "fixes": [
+          "L298N VM 由 5～35V 改为 5～46V，并注明常见模块的 35V 电解电容",
+          "L298N 单通道 2A 由「连续」改为「绝对最大值，持续要降额」",
+          "L298N 压降由「单管 1.4V、总 2.8V 起」改为「1A 时源 1.35V/漏 1.2V，总 1.8～3.2V」",
+          "L298N 电流检测由「无」改为「芯片有 SENSE A/B，需外接检流电阻，常见模块未引出」",
+          "L298N 2A 功耗由 5.6W 改为 5.1W（2.55V）并注明按 4V 曲线约 8W",
+          "TB6612 3.2A 补「10ms 单脉冲」条件",
+          "TB6612 STBY / DRV8833 nSLEEP 的「>2.0V」改为 VCC×0.7 / 2.5V",
+          "DRV8833 外部 PWM 上限由 100kHz 改为「手册只给内部 50kHz，未给外部上限」",
+          "ESP32「单脚绝对最大 40mA」改为「无单脚绝对最大值；所有 IO 合计 1200mA；驱动强度 10/20/40mA，默认 20mA」",
+          "堵转由「额定 3～5 倍」改为「常见 5～10 倍甚至更多」"
+        ],
+        "sources": [
+          {
+            "url": "https://www.st.com/resource/en/datasheet/l298.pdf",
+            "note": "ST L298 DS0218 Rev 5：§2 绝对最大 2A/3A(100ms)、§4 1A 时 1.35/1.2V、总 1.8～3.2V、46V、SENSE A/B"
+          },
+          {
+            "url": "https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf",
+            "note": "Toshiba TB6612FNG 数据手册（SparkFun 镜像）：1.2A/3.2A(10ms)、0.5Ω、VM 2.5～13.5V、fPWM 100kHz、STBY 200k 下拉、VIH=VCC×0.7"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/drv8833.pdf",
+            "note": "TI DRV8833 SLVSAR1E：1.5A RMS/2A peak、2.7～10.8V、360mΩ、nSLEEP 2.5V、OCP 2～3.3A、内部 PWM 50kHz"
+          },
+          {
+            "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+            "note": "ESP32 DS v5.3：Table 5-1 所有 IO 合计 1200mA；§4.8.1 驱动强度 10/20/40mA 默认 20mA；MTDI/GPIO12 strapping"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html",
+            "note": "Arduino-ESP32 LEDC API：ledcAttach(pin,freq,res) 与 ledcWrite(pin,duty)"
+          }
+        ]
+      }
     },
     {
       "id": "V-blue-pill",
@@ -135,7 +273,40 @@
         "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
         "https://www.st.com/resource/en/application_note/an2586-stm32f10xxx-hardware-development-stmicroelectronics.pdf",
         "https://www.st.com/resource/en/application_note/cd00167594-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf"
-      ]
+      ],
+      "verify": {
+        "claims": 32,
+        "correct": 24,
+        "fixed": 2,
+        "downgraded": 6,
+        "summary": "对 ST DS5319 Rev 20、AN2586、AN2606 Rev 71、RM0008 Rev 21 逐条核对：48/37/32、64KB Flash/20KB SRAM、PC13 ±3mA、JTAG/SWD 复用、ADC 10 通道、Device ID 0x410、bootloader USART1 8E1 与 2KB @0x1FFFF000、三种启动模式全部对得上；改正 2 处（PC13 只能灌 3mA、AN2606 假引文），降级 6 条板级数据（尺寸、LSE、LDO、5V 直连、Micro-USB 只供电、D+ 上拉）。",
+        "fixes": [
+          "PC13 由「只能灌 3mA」改为「灌/拉都限 ±3mA，且不能当电流源」",
+          "删除 AN2606 的假引文（Rev 71 中不存在该句），改为按 §21.1 Table 46 陈述，章节号由 2.1/Table 3 改为 21.1/Table 46",
+          "Device ID 0x410 的出处由 DS5319 改为 RM0008 §31.6.1",
+          "板载资源补 SRAM 20KB 一行",
+          "板级数据（针序、尺寸、LDO、5V 直连、D+ 上拉、LSE）统一改为「以实物为准」，不再把 stm32-base 当权威来源",
+          "description 由 163 字压到约 80 字，消掉 gate 告警"
+        ],
+        "sources": [
+          {
+            "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+            "note": "DS5319 Rev 20：LQFP48、37 GPIO、64KB Flash、20KB SRAM、2.0～3.6V、PC13～PC15 ±3mA、ADC 10 通道"
+          },
+          {
+            "url": "https://www.st.com/resource/en/application_note/an2586-stm32f10xxx-hardware-development-stmicroelectronics.pdf",
+            "note": "AN2586：电源、复位、晶振、去耦与 BOOT0 的硬件设计建议"
+          },
+          {
+            "url": "https://www.st.com/resource/en/application_note/cd00167594-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf",
+            "note": "AN2606 Rev 71：§21.1 Table 46 中容量只列 USART1、PA9/PA10、8E1、2KB @0x1FFFF000"
+          },
+          {
+            "url": "https://www.st.com/resource/en/reference_manual/cd00171190-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf",
+            "note": "RM0008 Rev 21：§31.6.1 DBGMCU_IDCODE 中容量 0x410；boot modes 与引脚复用"
+          }
+        ]
+      }
     },
     {
       "id": "E1-what-is-esp32",
@@ -254,6 +425,7 @@
     "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
   },
   "notes": [
+    "校验线 V 完成：4 页 152 条断言，正确 114 / 已改正 23 / 无法核实并降级 15；逐条证据在 _ops/rounds/round-015-verify.md。三个最有价值的改正：树莓派 40 针 19/21/23 与 35/38/40 的 SPI0/SPI1 整组标反；树莓派 3.3V 轨 50mA 与 GPIO 合计 50mA 混为一谈；L298N 的 5～35V、连续 2A、无电流检测三处与 ST 数据手册不符。TB6612 用 Toshiba 数据手册的 SparkFun 镜像核过，不再降级。",
     "本轮只选页、不改正文：除新建 _ops/rounds/round-015.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 已空，本轮不新增条目）。",
     "backlog 已空，按 handover 要求先提 4 个候选主题：本轮选 MCU DSP；EMC 测试因 pcb/05 与 rf/04 已覆盖原理与认证、只剩预兼容实操而排后；结构与防护（IP 等级）缺可访问的权威源（IEC 60529 付费、厂商站点 403）；连接器与线束同理（JST/Molex/TE 全 403）。handover 建议的 Linux 驱动/设备树（kernel-01～04，设备树 39 处）、量产测试（4 页）、电机 FOC（304+321 行）都已覆盖，不重复做。",
     "V 四页：power/01-topology（133）、rpi-4-5（125）、motor-driver（118）从未过 V；blue-pill（149）从未过 V，但板级数据源有限，范围限定为「芯片级用 ST 手册核，板级差异降级为以实物为准」。l4 已核过、stm32-minimum-board 数据源不在红线、nrf52（Nordic 403）与 esp32-cam/allwinner（无官方手册）、servo（无厂商手册）均跳过。",
