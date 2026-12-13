@@ -255,6 +255,8 @@
     "sidebars.ts 仍只由复核步骤统一改：插入位置与完整代码块写在 sidebar_notes（softwareSidebar 的「边缘 AI」之后）。",
     "环境事实（本步实测）：① 跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；② www.st.com 用 curl 返回 567（反爬），带浏览器 UA 的 fetch 才 200；③ www.raspberrypi.com 的文档页对本机 403（换 UA 也 403），用 datasheets.raspberrypi.com 的 rpi5/rpi4 product brief 与 bcm2711-peripherals.pdf（都 200）；④ Zero 2 W 的 product brief 路径 404，写 Zero 2 W 规格时改用 Pi 4/5 同源资料或官方产品页可访问的 PDF；⑤ www.silabs.com 的 CP2102 数据手册 403，最小系统页的自动下载电路改引 WCH CH340 数据手册（200）与 Espressif 文档；⑥ www.tek.com 文档页 403、download.tek.com PDF 200（上轮的已知项）。",
     "本步没有新增 backlog 条目；队列还有 thermal / bms / canopen-lin 三条 + 374 个短页 + 442 页无 mermaid，不存在「无可做任务」。",
-    "本步用与 pipeline 相同的浏览器 UA 把任务单里的 31 个来源 URL 逐条实测了一遍：1 个 403（raspberrypi.com/documentation/microcontrollers/pico-series.html）已换成 datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf，其余 30 个全部 2xx。`pipeline sources --round` 只抽查页面正文里已有的 URL（新页还没创建，所以它只报了现有 22 个），任务单 sources 的核验用的是这份独立清单。"
+    "本步用与 pipeline 相同的浏览器 UA 把任务单里的 31 个来源 URL 逐条实测了一遍：1 个 403（raspberrypi.com/documentation/microcontrollers/pico-series.html）已换成 datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf，其余 30 个全部 2xx。`pipeline sources --round` 只抽查页面正文里已有的 URL（新页还没创建，所以它只报了现有 22 个），任务单 sources 的核验用的是这份独立清单。",
+    "handover 里的 V 待办「esp-basics 13 位 ADC 旧口径」本步已复核：全站 mdx 里已没有 ADC 13 位/8191 的断言（第 9 轮修 esp32-s2 时一并清掉），唯一出现 8191 的是 reference/api-map 讲 LEDC 位宽的句子；所以 V 不再重复查这一条，改为按 claim_score 取 rp2040 / 树莓派 / WROOM-1 / C3 四页。",
+    "发布提醒（给第 7～8 步）：主工作区 docs/ 下还有 5 个未跟踪的导出文件（测试文档与选页文档），发布时只 git add 本轮任务涉及的具体文件，不要 `git add docs` 整目录；本步提交只含 _ops/rounds/round-011.json。"
   ]
 }
