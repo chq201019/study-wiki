@@ -1,0 +1,472 @@
+---
+id: 01-swd-jtag
+title: "SWD 与 JTAG：从接线到断点"
+sidebar_position: 1
+description: "把调试链路接对：SWD 与 JTAG 的引脚和时序差别、共地与复位、ST-Link/J-Link/DAPLink 的取舍、OpenOCD 与 GDB 的分工、传输速率、硬件断点与观察点的数量限制、flash 断点、SWO 与 RTT。"
+---
+
+# SWD 与 JTAG：从接线到断点
+
+调试器连不上，九成不是「调试器坏了」，而是**链路里某一层没对上**：线接错、没共地、目标没供电、复位方式不对、SWD 引脚被固件改成了普通 GPIO、或者把 JTAG 的 TDI/TDO 当成了 SWD 的 SWDIO/SWCLK。这一页按「链路分层 → 协议差别 → 接线与复位 → 调试器与工具分工 → 速率 → 断点资源 → 打印通道 → 故障表」的顺序讲完，目标是让你看到报错时知道该查哪一层。
+
+## 1. 一条调试链路分四层
+
+```mermaid
+flowchart LR
+  A["IDE / 编辑器"] -->|"点“调试”"| B["GDB<br/>源码级调试器"]
+  B -->|"remote 协议<br/>localhost:3333"| C["OpenOCD<br/>GDB server + 目标配置"]
+  C -->|"USB"| D["调试探针<br/>ST-Link / J-Link / DAPLink"]
+  D -->|"SWD：SWDIO + SWCLK<br/>JTAG：TCK/TMS/TDI/TDO"| E["目标芯片<br/>SWJ-DP / DAP"]
+  E --> F["Cortex-M 内核<br/>FPB、DWT、ITM"]
+```
+
+| 层 | 负责什么 | 出错时的典型表现 |
+| --- | --- | --- |
+| **IDE / 编辑器** | 下断点、显示源码、传 GDB 命令 | 按钮点了没反应，或断点位置漂移 |
+| **GDB** | 断点、单步、读写变量与内存 | `Cannot access memory`、断点打不上 |
+| **OpenOCD** | 把 GDB 的请求翻译成 SWD/JTAG 时序，管烧录与断点资源 | `no target`、`target not halted`、`Error: checksum mismatch` |
+| **探针** | USB 转 SWD/JTAG 的电平与时序 | 时好时坏、换根线就正常、读 ID 偶发失败 |
+| **目标芯片** | 调试端口、内核调试逻辑 | 读得到 ID、读不到 Flash（读保护） |
+
+**分层排查的原则**：先用探针厂商的工具（STM32CubeProgrammer、J-Link Commander）确认「供电 + 接线 + 芯片」这三件事通，再换 OpenOCD/GDB。如果厂商工具也连不上，问题一定在电气层，继续调 GDB 是浪费时间。
+
+## 2. SWD 与 JTAG：差的不只是线数
+
+| 项 | SWD | JTAG |
+| --- | --- | --- |
+| **信号线** | SWDIO（双向数据）、SWCLK（时钟） | TCK、TMS、TDI、TDO，可选 TRST |
+| **典型引脚数** | 2 根信号 + GND（+ 可选 NRST、VREF） | 4 根信号 + GND（+ 可选 TRST、NRST、VREF） |
+| **拓扑** | 一个 DAP；SWD 多 drop 需要 SWD-DP v2 与探针支持 | 一条 TAP 链，可串多个器件 |
+| **边界扫描** | 不支持 | 支持，可做 PCB 连通性测试 |
+| **多器件调试** | 支持有限，要看探针与 DAP 版本 | 天然支持菊花链 |
+| **常见用途** | Cortex-M 日常烧录与调试 | 多芯片板、FPGA/CPU 混合链、边界扫描 |
+
+OpenOCD 手册对两者的定位说得很直接：**SWD 面向调试，不支持边界扫描；JTAG 支持调试也支持边界扫描**。SWD 用更少的线换来更小的排针，代价是失去多器件菊花链与板级测试能力（OpenOCD 用户指南 §8.3.1～8.3.2）。
+
+### 2.1 SWD 协议到底在线上传什么
+
+SWD 不是「两根线随便发字节」，它有固定的包结构。以 STM32F10x 的 SW-DP 为例（RM0008 §31.8）：
+
+- **包请求 8 位**：起始位、APnDP、RnW、地址 A[3:2]、奇偶校验、停止位、Park 位；
+- **应答 3 位**：`001` FAULT、`010` WAIT、`100` OK；
+- **数据 33 位**：32 位数据 + 1 位奇偶校验；
+- 数据按 **LSB first** 传输；每次方向切换插入一个 **turnaround**，默认 1 个 bit time。
+
+还有一个容易忽略的电气要求：**SWDIO 在板子上要有上拉**，RM0008 原文是「ARM 建议 100 kΩ」。STM32F10x 内部已经给了弱上拉，所以多数最小系统板不加外部电阻也能用；但排线长、探针驱动弱时，外部 100 kΩ 上拉能让波形干净很多。
+
+**SWD 的状态机还有一个坑**：上电或从 JTAG 切到 SWD 后，SW-DP 处于 RESET 状态；主机必须先把 SWCLK 拉低至少两个周期进入 IDLE，再读一次 DP-SW IDCODE，否则后续事务可能回 FAULT（RM0008 §31.8.3～31.8.4）。这就是为什么有些工具在「复位瞬间抢连」时，第一步总是读 ID。
+
+把一次 SWD 事务拆开，能看清它为什么对时序敏感（RM0008 §31.8.1 Table 223～225）：
+
+| 阶段 | 位数 | 谁发 | 内容 |
+| --- | --- | --- | --- |
+| **包请求** | 8 | 主机 | 起始 1、APnDP、RnW、A[3:2]、奇偶、停止 0、Park 1 |
+| **应答** | 3 | 目标 | FAULT `001`、WAIT `010`、OK `100` |
+| **数据** | 33 | 读时目标、写时主机 | 32 位数据 + 1 位奇偶 |
+
+| 包请求位 | 名称 | 含义 |
+| --- | --- | --- |
+| bit 0 | Start | 必须为 1 |
+| bit 1 | APnDP | 0 访问 DP，1 访问 AP |
+| bit 2 | RnW | 0 写，1 读 |
+| bit 4:3 | A[3:2] | DP/AP 寄存器地址的低两位 |
+| bit 5 | Parity | 前 6 位的奇偶校验 |
+| bit 6 | Stop | 必须为 0 |
+| bit 7 | Park | 主机不驱动，目标靠上拉读成 1 |
+
+**这解释了三个常见现象**：
+
+1. 为什么 SWDIO 必须有上拉——Park 位靠上拉读 1，上拉丢了，包就被判错；
+2. 为什么方向切换要留 turnaround——主机与目标不能同时驱动 SWDIO；
+3. 为什么「读 ID 失败但写能成功」这种怪事会发生——读事务在 ACK 之后还要再转一次方向，时序余量更小。
+
+### 2.2 JTAG 是另一套状态机
+
+JTAG 的核心是 TAP 状态机：TCK 上升沿采样 TMS 决定下一个状态，TDI/TDO 在移位状态进出数据。它天生支持**一条链上挂多个 TAP**，所以多芯片板、FPGA 与 MCU 混布的板子更愿意留 JTAG。代价是引脚多、时序要求高，而且 TDI/TDO 的方向与 SWD 的 SWDIO 完全不同，**不能把 JTAG 的 TDI 当 SWDIO 接**。
+
+| TAP 状态 | 作用 | 调试时什么时候会经过 |
+| --- | --- | --- |
+| **Test-Logic-Reset** | 复位整条 TAP 链 | 上电、`TRST` 拉低、或 TMS 连续拉高 5 个 TCK |
+| **Run-Test/Idle** | 空闲，指令生效 | 两次扫描之间 |
+| **Capture-DR / Shift-DR** | 把数据寄存器装进移位链并逐位移出 | 读写内存、读 IDCODE |
+| **Update-DR** | 把移位结果锁进数据寄存器 | 一次 DR 扫描结束 |
+| **Capture-IR / Shift-IR / Update-IR** | 选择要访问的寄存器 | 每次切换调试寄存器 |
+
+对日常调试来说，**不需要背状态机**；但看到 `JTAG tap: ... expected idcode ...` 这类报错时，要知道它说明「TAP 链上的器件数量/顺序与配置文件不一致」，而不是「芯片坏了」。多器件板要在 OpenOCD 里按实际链序声明每个 TAP，少一个或多一个都会导致 IDCODE 对不上。
+
+### 2.3 STM32F103 上这几个脚在哪
+
+| 信号 | STM32F103 引脚 | 复用功能 | 备注 |
+| --- | --- | --- | --- |
+| **SWDIO** | PA13 | JTMS / SWDIO | 内部上拉；被配成普通 GPIO 后调试器连不上 |
+| **SWCLK** | PA14 | JTCK / SWCLK | 内部下拉 |
+| **JTDI** | PA15 | JTDI | 关掉 JTAG 后可当 GPIO |
+| **JTDO / SWO** | PB3 | JTDO / TRACESWO | 关掉 JTAG 后可当 GPIO；SWO 输出也在这个脚 |
+| **NJTRST** | PB4 | NJTRST | 关掉 JTAG 后可当 GPIO |
+
+上表来自 STM32F103C8 数据手册的引脚定义与复用功能表（DS5319 Table 5），RM0008 §31.4.3 补充了内部上拉/下拉：**NJTRST、JTDI、JTMS/SWDIO 内部上拉，TCK/SWCLK 内部下拉**，所以正常情况不需要外加上下拉。
+
+如果想把 PA15、PB3、PB4 释放成普通 GPIO，同时保留 SWD，做法是把 `SWJ_CFG` 设成 `010`（RM0008 §31.4.4）；**不要设成关掉 SWD 的模式**，否则 PA13/PA14 也失去调试功能，下一次只能靠「复位瞬间抢连」或 BOOT0 救砖。
+
+:::warning[4 针 SWD 排针的顺序不是标准]
+同样是 4 根线，有的板子印 `3V3 / SWDIO / SWCLK / GND`，有的印 `GND / SWCLK / SWDIO / 3V3`。**接线前看丝印，不要照抄网图**。接反通常不会烧，但会一直 `no target`，很容易误判成芯片坏了。[STM32 最小系统板](../boards/stm/stm32-minimum-board) 里列了几种常见板子的实际顺序。
+:::
+
+## 3. 接线、共地与复位
+
+### 3.1 最少要接哪几根
+
+| 线 | 方向 | 能不能省 | 说明 |
+| --- | --- | --- | --- |
+| **SWDIO** | 双向 | 不能 | 数据线，必须有上拉（芯片内部或外部） |
+| **SWCLK** | 主机到目标 | 不能 | 时钟线，芯片内部下拉 |
+| **GND** | —— | 不能 | **不共地是 `no target` 的第一大原因** |
+| **VREF / 3V3** | 目标到探针 | 看探针 | 只做电平参考，不要用它给整块板供电 |
+| **NRST** | 探针到目标 | 可省 | 需要 Connect under Reset 时必须接 |
+| **SWO** | 目标到探针 | 可省 | 只在用 SWO 打印时需要 |
+
+**供电只留一边**：如果目标板已经用 USB 供电，探针的 3.3 V 就只做参考或不接；两边同时供电会互相灌电流，轻则连不上，重则烧稳压器。这是最小系统板上最常见的错误之一。
+
+接线顺序也有讲究，按「先地、后信号、最后复位」来：
+
+1. **先接 GND**。探针与目标共地之后，两边的电平才有共同参考；不共地时用示波器看 SWCLK，会看到一条漂移的波形。
+2. **接 SWDIO 与 SWCLK**。只接这两根就能读 ID；先别接 NRST，避免复位电路干扰判断。
+3. **接 VREF**。如果探针需要参考电压（ST-Link 的 3.3 V 脚、J-Link 的 VTref），把它接到目标的 3.3 V 轨；**不要用它给目标供电**。
+4. **最后接 NRST**。需要 Connect under Reset 或硬件复位时再接；接上之后先确认复位按键仍能正常工作。
+
+电平也要对：3.3 V 目标用 3.3 V 探针，1.8 V 目标要选支持 1.8 V 的探针或加电平转换。**把 5 V 探针直接怼到 3.3 V 的 SWD 口，可能当场打坏 PA13/PA14。**
+
+### 3.2 复位方式决定「能不能抢在固件前面」
+
+| 方式 | 怎么触发 | 什么时候用 | 注意 |
+| --- | --- | --- | --- |
+| **硬件复位** | 拉低 NRST | 普通下载、程序跑飞 | 需要 NRST 线；复位电路有电容时要注意延时 |
+| **软件复位** | 内核 `SYSRESETREQ` / `VECTRESET` | 不接 NRST 的板子 | Cortex-M0/M0+/M1 不支持 `VECTRESET`，只能用 `SYSRESETREQ`（OpenOCD 手册 §16.6.5） |
+| **Connect under Reset** | 复位保持期间连 SWD，再释放 | 固件把 SWD 脚复用成 GPIO、或一上电就进低功耗 | 需要 NRST；OpenOCD 用 `connect_assert_srst` |
+
+OpenOCD 的 `reset_config` 就是描述这块板子到底接了哪些复位信号：`srst_only`、`trst_only`、`srst_and_trst`，以及 `connect_assert_srst`（连接前先拉低 SRST）。手册明确说 `connect_assert_srst` **只有部分目标支持，STM32 与 STR9 是例子**；所以「Connect under Reset」不是万能钥匙，但 STM32 上通常可用（OpenOCD 用户指南 §9.3）。
+
+:::tip[救砖的顺序]
+1. 先试普通连接；2. 不行就加 NRST，用 Connect under Reset；3. 还不行就把 BOOT0 拉高，让芯片从系统存储器启动，此时 SWD 通常可用，再全片擦除；4. 最后才考虑读保护/选项字节。具体到 STM32F103 的 BOOT0 与串口 ISP，见 [bootloader 专题](../../chips/stm32/bootloader)。
+:::
+
+## 4. 调试器家族：探针只负责「翻译电平」
+
+| 探针 | 谁家的 | 优点 | 限制 |
+| --- | --- | --- | --- |
+| **ST-Link V2 / V3** | ST | 便宜、CubeIDE/CubeProgrammer 原生支持、STM32 上最省事 | 主要面向 STM32；克隆版固件差异大 |
+| **J-Link** | SEGGER | 支持芯片多、速度快、RTT 与无限 flash 断点 | 正版价格高；克隆版会被固件检测 |
+| **DAPLink / CMSIS-DAP** | ARM 生态 | 开源固件、免驱（HID）、可自己刷 | 不同实现速度差异大；高级功能少 |
+| **ESP-Prog** | Espressif | ESP32 专用，带自动下载电路 | 只适用于 ESP 系列 |
+
+OpenOCD 对 CMSIS-DAP 的支持写得很清楚：**v1 走 USB HID，v2 走 USB bulk 或 TCP/IP**；`cmsis-dap backend` 可以强制选择。ST-Link 则走 `st-link` 或 `hla` 驱动，J-Link 走 `jlink` 驱动（OpenOCD 用户指南 §8.2）。**探针本身不决定你能不能用 GDB**，它只是把 USB 包翻译成 SWD/JTAG 波形；真正决定「断点怎么打、Flash 怎么烧」的是 OpenOCD 的目标配置。
+
+### 4.1 OpenOCD 与 GDB 的分工
+
+- **GDB** 说「源码级」的话：在第 42 行下断点、单步、打印 `counter`、查看调用栈。
+- **OpenOCD** 说「芯片级」的话：目标是什么型号、Flash 多大、断点资源有几个、复位怎么拉、SWD 时钟多快。
+- 两者之间是 **GDB remote 协议**，默认端口 **3333**；OpenOCD 的 telnet 控制台默认 **4444**，可以直接敲 `reset halt`、`flash banks`、`mdw` 一类命令（OpenOCD 用户指南 §20.1；ESP-IDF JTAG 文档也用 4444）。
+
+所以看到 `monitor reset halt` 这种写法不要奇怪：`monitor` 后面的命令是发给 OpenOCD 的，不是 GDB 自己的。
+
+### 4.2 OpenOCD 的配置从哪来
+
+OpenOCD 启动时要回答三个问题：**用哪个探针、走哪种传输、目标是什么芯片**。这三个答案分别对应 `interface/`、`transport select`、`target/` 三段配置：
+
+| 配置 | 作用 | 去哪里找 |
+| --- | --- | --- |
+| `interface/stlink.cfg` | 选探针驱动（ST-Link） | OpenOCD 安装目录的 `scripts/interface/` |
+| `interface/cmsis-dap.cfg` | 选 CMSIS-DAP 探针 | 同上；v1/v2 可用 `cmsis-dap backend` 强制 |
+| `transport select swd` | 选 SWD 传输 | 必须在 `target/` 之前设置 |
+| `target/stm32f1x.cfg` | 目标芯片的 Flash、内存、断点资源 | `scripts/target/` |
+| `board/stm32f4discovery.cfg` | 板级配置，内部会 source 上面两类 | `scripts/board/` |
+
+一个常见的误区是**把 `-f` 的顺序写反**：先 source `target/` 再 `transport select swd`，OpenOCD 会按默认的 JTAG 去连，结果就是 `no target`。正确顺序是「interface → transport → target」，或者直接用 `board/` 配置一次搞定。
+
+版本差异也要注意：OpenOCD 0.12 以后常见的是 `interface/stlink.cfg`，老版本可能是 `interface/stlink-v2.cfg`；`target/stm32f1x.cfg` 这个名字多年没变，但不同版本里对 Flash 大小的探测方式可能不同。**配置文件名以你本机 `scripts/` 目录为准，不要照抄博客里的路径。**
+
+## 5. 速率：先连上，再提速
+
+OpenOCD 用 `adapter speed` 设置 SWD/JTAG 时钟，单位是 **kHz**：`adapter speed 1000` 就是 1 MHz。手册的原话是「实际使用的速度不会超过你设定的值」，而且芯片数据手册一般会给一个调试时钟上限，PCB 走线与排线还会再把它拉低（OpenOCD 用户指南 §8.4）。
+
+| 场景 | 建议起点 | 往上加的条件 |
+| --- | --- | --- |
+| 第一次连一块新板 | 1 MHz 或更低 | 能稳定读到 ID、能 halt |
+| 杜邦线、排线较长 | 1 MHz 到 2 MHz | 换短线、加地线后再试 |
+| 板载探针、走线短 | 4 MHz 起 | 烧录与单步都稳定 |
+| ESP32 | 20 MHz（CPU 80 MHz）或 26 MHz（CPU 160/240 MHz） | 出现 DSR/DIR 错误就降频（ESP-IDF Tips） |
+
+ESP-IDF 文档给了明确的 ESP32 上限与排查方法：**JTAG 时钟上限是 20 MHz（CPU 80 MHz）或 26 MHz（CPU 160/240 MHz），线长与探针会让它更低；出现 DSR/DIR 错误先降频**。STM32 没有统一的「最大 SWD 频率」表，正确做法是看具体型号的数据手册，并以 OpenOCD 连接日志为准。
+
+:::warning[速度不是越高越好]
+SWD 的时序余量很小。频率过高时，典型表现不是「完全连不上」，而是**读 ID 偶发失败、单步时好时坏、烧录校验随机出错**。这类问题最容易误判成芯片不稳定。先把速度降到 1 MHz，如果一切正常，再逐档往上加。
+:::
+
+一个可复现的降速流程：
+
+1. 用 **1 MHz** 连接，确认能读 ID、能 `halt`、能读内存；
+2. 升到 **2 MHz**，重复上面三步；
+3. 升到 **4 MHz**，连续烧录三次，看校验是否稳定；
+4. 如果出现任何一次失败，**退回上一档**，并把「稳定速度」写进项目笔记；
+5. 换线、换板、换探针后，重新从 1 MHz 开始验证，不要假设上次的速度仍然成立。
+
+**速度不是唯一变量**：SWD 的稳定性还取决于地线数量、排线长度、目标板去耦、以及探针的驱动能力。两根杜邦线里只有一根地线时，把地线加到两根往往比降频更有效。
+
+## 6. 断点、观察点与 flash 断点
+
+### 6.1 硬件断点靠 FPB，观察点靠 DWT
+
+Cortex-M3/M4 的断点单元是 **FPB**（Flash Patch and Breakpoint），观察点单元是 **DWT**（Data Watchpoint and Trace）。它们都是内核里的硬件资源，数量固定：
+
+| 资源 | 谁提供 | 数量（典型） | 能干什么 | 限制 |
+| --- | --- | --- | --- | --- |
+| **硬件断点** | FPB | Cortex-M3/M4 常见 6 个 | 在指令地址上停住，不修改代码 | 数量固定；用完就只能靠软件断点 |
+| **观察点** | DWT | 4 个（DWT COMP0～COMP3） | 在变量被读/写时停住 | 数量固定；比较器宽度与掩码有限 |
+| **软件断点（RAM）** | GDB/OpenOCD | 取决于 RAM 与调试器 | 改写指令为断点指令 | 只能放在可写内存 |
+| **软件断点（Flash）** | 调试器模拟 | 取决于调试器 | 在 Flash 上「假装」断点 | GDB 自己不能写 Flash，要靠 OpenOCD/J-Link 代劳 |
+
+OpenOCD 手册给了一个非常实用的判据：连接时它会打印
+
+```text
+Info : stm32f1x.cpu: hardware has 6 breakpoints, 4 watchpoints
+```
+
+这就是这颗芯片实际给你的资源。GDB 需要知道这个数，才能正确分配断点：
+
+```bash
+# 在 GDB 里按连接日志设置，数字以你自己的板子为准
+set remote hardware-breakpoint-limit 6
+set remote hardware-watchpoint-limit 4
+```
+
+CMSIS-Core 的寄存器映射也印证了 DWT 的 4 个比较器：`DWT->COMP0..3`、`DWT->MASK0..3`、`DWT->FUNCTION0..3`，而 Cortex-M0/M0+ 一列是「-」，说明 M0/M0+ 没有这套 DWT/ITM（CMSIS-Core Register Mapping）。
+
+### 6.2 Flash 断点为什么是另一回事
+
+在 RAM 里下断点，调试器只要把那条指令临时替换成断点指令；在 Flash 里不能这么干，因为**写 Flash 需要擦除整页，而且 GDB 默认不会为了一个断点去擦你的代码**。于是有了两种补法：
+
+- **硬件断点**：直接用 FPB，不碰 Flash，但只有 6 个（M3/M4）。
+- **Flash 断点**：调试器在后台把目标地址的指令替换成断点，命中后再恢复。J-Link 把它叫 **Unlimited Flash Breakpoints**：硬件断点用完后自动切到 flash 断点，内部与外部 Flash 都支持（SEGGER）。OpenOCD 在 ESP32 上则是用「最多 32 个 flash 软件断点 + 32 个 IRAM 软件断点」来模拟，因为 GDB 不能直接写 Flash（ESP-IDF Tips）。
+
+| 调试器/目标 | 硬件断点 | Flash 断点 | 观察点 |
+| --- | --- | --- | --- |
+| STM32F103 + ST-Link | 6（以连接日志为准） | 由 OpenOCD/调试器按目标能力处理，多数情况仍用 FPB | 4 |
+| STM32F103 + J-Link | 6 | 无限（J-Link 功能） | 4 |
+| ESP32 + OpenOCD | 2 | 32 个 flash + 32 个 IRAM | 2 |
+
+**数量不够时的典型症状**：单步时 `next` 突然变成「进入函数」、断点莫名其妙跳到别的位置、删除一个断点后另一个才生效。ESP-IDF 文档专门解释了 `next` 的原理：GDB 会在后面临时放一个断点来跳过子函数，**两个硬件断点都用完时，`next` 就只能退化成 `step`**。
+
+### 6.3 条件断点、观察点与 vector catch
+
+断点不是只有「停在这一行」一种。把条件加上，可以让断点在「第 100 次经过」「变量等于某个值」时才触发，避免手动 `continue` 一百次：
+
+| 写法 | 类型 | 什么时候用 | 代价 |
+| --- | --- | --- | --- |
+| `break foo` | 普通断点 | 第一次进 `foo` 就停 | 可能用软件断点，Flash 上要靠调试器补 |
+| `hbreak foo` | 硬件断点 | 代码在 Flash、或软件断点不可用 | 占用 FPB 资源 |
+| `break foo if count == 100` | 条件断点 | 偶发问题、循环里的特定一轮 | 每次命中都要回主机判断，慢 |
+| `ignore 1 99` | 忽略前 99 次 | 第 100 次才停，条件简单 | 只适合固定次数 |
+| `watch var` | 写观察点 | 变量被谁改 | 占 DWT 比较器 |
+| `rwatch var` | 读观察点 | 变量被谁读 | 占 DWT 比较器 |
+| `awatch var` | 读写观察点 | 读写都想抓 | 占 DWT 比较器 |
+
+还有一类「不用下断点」的停法：**vector catch**。OpenOCD 的 `cortex_m vector_catch` 可以让内核在 HardFault、MemManage、BusFault、UsageFault、复位等异常向量上直接停住，不需要你在异常处理函数里手动加断点：
+
+```text
+(gdb) monitor cortex_m vector_catch hard_err
+(gdb) monitor cortex_m vector_catch
+```
+
+这对「程序跑飞后只剩一个死循环」特别有用：先把 `hard_err` 打开，再让程序跑，停下来时就是第一次 HardFault 的现场，而不是被后续代码覆盖过的现场（OpenOCD 用户指南 §16.6.5）。HardFault 的栈回溯方法见 [调试进阶](../../chips/stm32/debug-advanced)。
+
+### 6.4 GDB 命令速查
+
+| 命令 | 作用 | 备注 |
+| --- | --- | --- |
+| `target extended-remote :3333` | 连 OpenOCD | 比 `target remote` 功能多 |
+| `monitor reset halt` | 复位并停住 | `monitor` 后面是 OpenOCD 命令 |
+| `monitor reset init` | 复位并跑初始化脚本 | 初始化时钟、Flash 等待周期 |
+| `load` | 烧录 ELF | 需要 OpenOCD 已配置 Flash |
+| `continue` / `c` | 继续运行 | —— |
+| `step` / `s` | 单步进入 | 会进入函数 |
+| `next` / `n` | 单步跳过 | 依赖临时断点，断点用完会退化 |
+| `finish` | 运行到当前函数返回 | —— |
+| `bt` / `where` | 调用栈 | HardFault 现场先看它 |
+| `info registers` | 寄存器 | 看 PC/LR/SP 最快的方式 |
+| `x/16wx 0x20000000` | 读内存 | 16 个字，十六进制 |
+| `p counter` | 打印变量 | 优化后可能显示 `<optimized out>` |
+| `info breakpoints` | 断点列表 | 看命中次数与类型 |
+| `delete 2` | 删除 2 号断点 | 断点不够时先删再建 |
+| `disable 2` | 暂时禁用 | 保留配置 |
+| `thread apply all bt` | 所有任务/核的栈 | RTOS 或多核时用 |
+| `set print pretty on` | 结构体换行显示 | 看外设寄存器结构体时舒服 |
+| `dump memory dump.bin 0x08000000 0x08010000` | 导出内存 | 事后分析 Flash/RAM |
+
+RTOS 支持要额外打开：OpenOCD 的 `-rtos` 参数默认关闭，`$_TARGETNAME configure -rtos auto` 可以自动识别 FreeRTOS、ThreadX、Zephyr 等；识别成功后 GDB 的 `info threads` 才能看到任务（OpenOCD 用户指南 §20.6）。ESP32 的 FreeRTOS 支持由 Espressif 的 OpenOCD 分支提供，`idf.py gdb` 会自动加载对应的 Python 扩展。
+
+### 6.5 观察点适合抓「谁改了这个变量」
+
+观察点不是「每行都停」，而是「这个地址被读/写时停」。它特别适合：
+
+- 一个全局变量被多个任务/中断改，想知道是谁改的；
+- 栈溢出时，在栈末尾放一个哨兵值，观察点命中就是溢出；
+- 某个外设寄存器被意外写，观察点可以直接抓到写入的指令。
+
+代价是数量少（通常 4 个），而且比较器只能覆盖有限地址范围；变量被编译器优化进寄存器时，观察点也抓不到。**调试期先把优化关掉（`-O0` 或 `-Og`），否则你看到的变量值可能和源码对不上。**
+
+## 7. SWO、RTT 与半主机：不占串口的打印
+
+| 方式 | 需要几根线 | 谁输出 | 速度 | 没接调试器时 | 典型用途 |
+| --- | --- | --- | --- | --- | --- |
+| **UART printf** | TX/RX | 目标 UART | 取决于波特率 | 正常工作 | 产品日志、现场调试 |
+| **SWO / ITM** | SWO 一根 | 内核 ITM | 受 TPIU 与 SWO 引脚限制 | 通常没有输出 | 开发期低频日志、事件 |
+| **RTT** | 不增加线 | 目标内存环形缓冲 | 高（J-Link 常规 1.1 MB/s） | 非阻塞模式可继续跑 | 高频日志、二进制数据 |
+| **半主机** | 复用调试口 | 调试器代理 | 低 | **可能停住** | 临时 printf、文件 I/O |
+
+### 7.1 SWO 是「单线 UART」，不是万能的 trace
+
+SWO 是 TPIU 的异步输出模式：ITM 把软件写进 stimulus port 的数据打包，经 TPIU 以 UART 帧从 SWO 引脚发出去。OpenOCD 配置 TPIU 时要给两个关键参数：
+
+- `-traceclk`：TPIU 的输入时钟，Cortex-M3/M4 上通常就是 HCLK；
+- `-pin-freq`：SWO 引脚上的目标波特率，省略时由探针驱动选它支持的最大值。
+
+OpenOCD 手册给了一个完整例子：STM32L152、HCLK 24 MHz、SWO 12 MHz，用 `stm32l1.tpiu configure -protocol uart -traceclk 24000000 -pin-freq 12000000`，再 `tpiu enable`。ITM 的 stimulus port 0 在目标创建时**自动打开**，其它 port 用 `itm port N on` 打开（OpenOCD 手册 §16.6.3～16.6.4）。
+
+**SWO 的带宽远低于 RTT**：它是一根线的异步串行，频率受引脚与探针限制；日志一多就会丢包。所以 SWO 适合「低频、关键事件」，不适合把整个 `printf` 流都灌进去。
+
+### 7.2 RTT 用内存换引脚
+
+SEGGER RTT 的做法完全不同：目标在 RAM 里放一个控制块和环形缓冲，J-Link 通过调试口直接读写这块内存，**不需要额外引脚**。官方给的数字：
+
+- 512 字节的目标缓冲，在高接口速度下可达 **3.5 MB/s**，普通 J-Link 约 **1.1 MB/s**；
+- 代码约 **500 字节 ROM**，控制块固定 **24 字节**，每个通道再加 **24 字节 + 缓冲大小**；
+- 默认**非阻塞**：缓冲满就丢弃，不会卡住程序，所以没接调试器也能继续跑。
+
+```c
+#include "SEGGER_RTT.h"
+
+void log_init(void)
+{
+    SEGGER_RTT_Init();                 /* RAM-only 工程需要；普通工程可省略 */
+    SEGGER_RTT_WriteString(0, "boot\r\n");
+}
+
+void log_tick(uint32_t tick)
+{
+    /* 通道 0 是终端；缓冲满时按配置阻塞或丢弃 */
+    SEGGER_RTT_printf(0, "tick=%u\r\n", (unsigned)tick);
+}
+```
+
+RTT 的代价是**依赖调试器**：J-Link 要在后台扫描 RAM 找控制块，找不到就查 `SetRTTSearchRanges`/`SetRTTAddr`（SEGGER FAQ）。如果你用的是 ST-Link，OpenOCD 新版本也有 RTT 支持，但功能与稳定性不如 J-Link 原生方案。
+
+### 7.3 半主机是「最方便也最危险」的 printf
+
+半主机让目标把 I/O 请求交给调试器代理，Cortex-M 上通常是一条 `BKPT 0xAB` 指令。OpenOCD 用 `arm semihosting enable` 打开；目标程序必须链接支持半主机的库（newlib 的 `_write` 等）。
+
+**危险在于**：没接调试器时，这条断点指令可能让程序停住或进 HardFault。所以半主机只适合开发期临时用，**量产固件必须关掉**。同理，SWO/RTT 的日志代码也要能被编译宏整体裁掉。
+
+### 7.4 四种打印方式怎么选
+
+| 方式 | 要改硬件吗 | 速度 | 没接调试器时 | 适合放什么 |
+| --- | --- | --- | --- | --- |
+| **UART** | 要，占一个串口与两个脚 | 中，取决于波特率 | 正常工作 | 产品日志、现场问题 |
+| **SWO / ITM** | 要，SWO 脚必须引出 | 低到中，受引脚限制 | 通常无输出 | 开发期关键事件、低频日志 |
+| **RTT** | 不要，复用调试口 | 高，J-Link 常规 1.1 MB/s | 非阻塞模式可继续跑 | 高频日志、二进制波形 |
+| **半主机** | 不要，复用调试口 | 低 | **可能停住或 HardFault** | 临时 printf，绝不能进量产 |
+
+选择顺序可以很简单：
+
+1. **产品要有日志** → UART，别依赖调试器；
+2. **开发期想少占一个串口** → SWO（板子引出了 SWO）或 RTT（手上有 J-Link）；
+3. **日志量很大、又不想改变时序** → RTT，并给缓冲留够空间；
+4. **只想临时打印一行** → 半主机，用完就删。
+
+无论用哪种，**不要在中断里做格式化**：`printf` 的格式化本身耗时，放在 ISR 里会拉长中断响应。正确做法是中断里只把事件 ID 和时间戳写进环形缓冲，主循环再格式化输出。
+
+## 8. 两段可以直接抄的配置
+
+### 8.1 OpenOCD 配置
+
+```tcl
+# openocd.cfg：ST-Link + STM32F103，SWD，1 MHz 起步
+source [find interface/stlink.cfg]
+transport select swd
+source [find target/stm32f1x.cfg]
+
+adapter speed 1000
+
+# 板子只引出了 NRST，没有 TRST；连接时先拉低复位，适合固件占用 SWD 脚的情况
+reset_config srst_only srst_nogate connect_assert_srst
+
+# 需要 SWO 时再打开（名字先用 tpiu names 查）
+# stm32f1x.tpiu configure -protocol uart -traceclk 72000000 -pin-freq 2000000
+# stm32f1x.tpiu enable
+# itm port 0 on
+```
+
+不同 OpenOCD 版本的接口文件名可能是 `stlink.cfg` 或 `stlink-v2.cfg`，以你安装目录下的 `scripts/interface/` 为准。`reset_config` 的 `connect_assert_srst` 只对支持的目标有效，STM32 是 OpenOCD 手册点名的例子。
+
+### 8.2 GDB 会话
+
+```bash
+arm-none-eabi-gdb build/app.elf
+
+(gdb) target extended-remote :3333
+(gdb) monitor reset halt
+(gdb) load
+(gdb) monitor reset init
+(gdb) break main
+(gdb) continue
+(gdb) info registers
+(gdb) x/16wx 0x20000000
+(gdb) watch *(uint32_t *)0x20000000
+(gdb) bt
+```
+
+几个习惯值得一开始就养成：
+
+- **`monitor reset halt` 后再 `load`**：让芯片在已知状态停下，避免在跑飞的程序上烧录；
+- **`monitor reset init` 再 `continue`**：`reset init` 会跑目标配置里的初始化脚本（时钟、Flash 等待周期等）；
+- **看变量前先确认优化等级**：`-O2` 下变量可能被优化掉，GDB 显示 `<optimized out>` 不是调试器坏了；
+- **断点打不上时先看连接日志的断点数量**，再决定是不是该删掉几个。
+
+## 9. 连不上时按这张表查
+
+| 现象 | 先查什么 | 处理 |
+| --- | --- | --- |
+| `no target` / 读不到 ID | GND 有没有共、目标有没有供电、SWDIO/SWCLK 有没有接反 | 先接三根线（SWDIO/SWCLK/GND），用万用表量目标 3.3 V |
+| 时好时坏、偶发读 ID 失败 | SWD 时钟太快、排线太长、没有上拉 | 降到 1 MHz、换短线、SWDIO 加 100 kΩ 上拉 |
+| 能读 ID，但一 halt 就报错 | 固件把 SWD 脚复用成 GPIO，或一上电就进低功耗 | Connect under Reset；检查 `SWJ_CFG` 与低功耗配置 |
+| 烧录报读保护 | 芯片开了读保护 | 先解除读保护（会全片擦除），再烧 |
+| `target not halted` | 目标在跑、复位没接、或调试器没抢到 | `monitor reset halt`；接 NRST；降低速度 |
+| 断点数量不够 | 硬件断点用完了 | 删掉不必要的断点；用观察点代替；换 J-Link 的 flash 断点 |
+| 断点打上了但不停 | 代码在 Flash 里、断点类型不对 | 用 `hbreak` 试硬件断点；确认 OpenOCD 的 flash 配置正确 |
+| 单步时 `next` 进入子函数 | 硬件断点被用完 | 删一个断点再试（ESP-IDF 文档明确解释了这个现象） |
+| SWO 没有输出 | SWO 脚没接、TPIU 没使能、ITM port 没开 | 查 PB3 是否引出、`tpiu enable`、`itm port 0 on` |
+| 低功耗模式下连不上 | 调试逻辑被关掉 | 在 DBGMCU 里保持调试时钟/停核；或先唤醒再连 |
+| ESP32 接 JTAG 后连不上或报 DSR/DIR 错误 | GPIO12～GPIO15 被 AT 固件当 SPI 从机占用，或应用把 JTAG 脚改了 | 重刷不用这四个脚的固件（ESP-IDF 文档专门列了这条） |
+| ESP32 开了 Secure Boot 后 JTAG 失效 | eFuse 烧断了 JTAG | 量产前确认；开发板不要随便开安全启动 |
+
+## 10. 自检
+
+1. SWD 的包请求、应答、数据三个阶段各多少位？为什么方向切换要插入 turnaround？
+2. STM32F103 上 SWDIO/SWCLK 分别是哪两个脚？内部上拉/下拉是怎么配置的？
+3. 什么情况下必须用 Connect under Reset？它和普通复位差在哪？
+4. 硬件断点、观察点、flash 断点分别由谁提供，数量大概是多少？
+5. SWO 与 RTT 各需要什么硬件条件？为什么 RTT 更快？
+6. 半主机为什么不能留在量产固件里？
+
+## 参考资料
+
+1. [OpenOCD User's Guide：Debug Adapter Configuration](https://openocd.org/doc/html/Debug-Adapter-Configuration.html) — §8.2 接口驱动（ST-Link、J-Link、CMSIS-DAP v1/v2）、§8.3 SWD/JTAG 传输、§8.4 `adapter speed` 与 JTAG 时钟限制。
+2. [OpenOCD User's Guide：Reset Configuration](https://openocd.org/doc/html/Reset-Configuration.html) — §9.1 复位类型、§9.3 `reset_config`、`connect_assert_srst` 与 STM32 的支持说明。
+3. [OpenOCD User's Guide：GDB and OpenOCD](https://openocd.org/doc/html/GDB-and-OpenOCD.html) — GDB remote 端口 3333、Cortex-M3 的 6 个硬件断点与 4 个观察点、`set remote hardware-breakpoint-limit`。
+4. [OpenOCD User's Guide：Architecture and Core Commands](https://openocd.org/doc/html/Architecture-and-Core-Commands.html) — `itm port`、`tpiu configure`、`cortex_m reset_config`、`cortex_m vector_catch`。
+5. [STMicroelectronics RM0008（STM32F10xxx 参考手册）](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) — §31.4.3 JTAG 引脚内部上拉/下拉、§31.4.4 `SWJ_CFG` 释放调试脚、§31.8 SWD 协议（包结构、IDCODE、状态机）、§31.6 读保护与锁定。
+6. [STMicroelectronics DS5319（STM32F103x8/xB 数据手册）](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf) — Table 5 引脚定义与复用功能（PA13/PA14/PA15/PB3/PB4）。
+7. [CMSIS-Core（Cortex-M）Register Mapping](https://arm-software.github.io/CMSIS_5/latest/Core/html/regMap_pg.html) — DWT 的 COMP0～3/MASK0～3/FUNCTION0～3，以及 Cortex-M0/M0+ 没有 DWT/ITM 的说明。
+8. [SEGGER：J-Link RTT](https://www.segger.com/products/debug-probes/j-link/technology/about-real-time-transfer/) — RTT 不需要额外引脚、1.1 MB/s 与 3.5 MB/s、500 字节 ROM、24 字节控制块、阻塞/非阻塞模式。
+9. [SEGGER：Unlimited Flash Breakpoints](https://www.segger.com/products/debug-probes/j-link/technology/flash-breakpoints/) — 硬件断点用完后自动切换 flash 断点。
+10. [ESP-IDF：JTAG Debugging](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html) — ESP32 JTAG 引脚、OpenOCD 配置、GDB 启动、Secure Boot 对 JTAG 的影响。
+11. [ESP-IDF：Tips and Quirks](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/tips-and-quirks.html) — 2 个硬件断点/2 个观察点、32 flash + 32 IRAM 软件断点、JTAG 20/26 MHz 上限、`next` 退化为 `step`。

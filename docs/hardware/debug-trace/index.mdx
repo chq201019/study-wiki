@@ -1,0 +1,95 @@
+---
+title: "调试与追踪：SWD/JTAG、CoreSight 与 trace"
+sidebar_position: 0
+description: "从连不上目标到看清程序跑了哪条路：SWD/JTAG 怎么接、调试器与 OpenOCD 怎么分工、断点为什么不够用、CoreSight 的 ETM/ETB/ITM/DWT 与 SWO/RTT 各自能回答什么问题。"
+---
+
+# 调试与追踪：SWD/JTAG、CoreSight 与 trace
+
+**这一栏解决什么问题**：代码能烧进去，不代表你能看见它在干什么。连不上目标、断点打了不生效、程序跑飞后只剩一个 HardFault、加了 printf 时序就变了——这些问题靠「再读一遍代码」解决不了，得让调试器把芯片内部的状态拿出来。这一栏讲两件事：**怎么把调试链路接对**（SWD/JTAG、探针、OpenOCD 与 GDB），以及**断点不够用时怎么拿到执行流**（CoreSight 的 ETM/ETB/ITM/DWT、SWO 与 RTT）。
+
+```mermaid
+flowchart LR
+  A["IDE / 编辑器"] --> B["GDB<br/>断点、单步、看变量"]
+  B -->|"remote 协议<br/>localhost:3333"| C["OpenOCD<br/>配置目标、烧录、管断点"]
+  C -->|"USB"| D["调试探针<br/>ST-Link / J-Link / DAPLink"]
+  D -->|"SWD 两线<br/>或 JTAG 四线"| E["目标芯片 DAP"]
+  E --> F["Cortex-M 内核<br/>FPB / DWT / ITM / ETM"]
+  F -->|"ATB"| G["ETB 片上缓冲<br/>或 TPIU / SWO 引脚"]
+  G --> D
+```
+
+## 先看症状，再决定读哪一页
+
+| 症状 | 多半卡在哪一层 | 读哪一页 |
+| --- | --- | --- |
+| 工具提示 `no target`、`target not halted` | 接线、共地、供电、复位、SWD 引脚被复用 | [01 SWD 与 JTAG](./01-swd-jtag) |
+| 能连上，但断点一打程序就乱、或断点数量不够 | 硬件断点、flash 断点、watchpoint 的资源限制 | [01 SWD 与 JTAG](./01-swd-jtag) |
+| 程序跑飞，想知道死机前最后执行了哪几条指令 | 只有断点不够，需要指令 trace 或 ETB | [02 CoreSight 与 trace](./02-trace) |
+| 中断太频繁、任务切换看不清，printf 又会改变时序 | ITM/SWO、RTT、SystemView 一类事件 trace | [02 CoreSight 与 trace](./02-trace) |
+| 想知道时间花在哪个函数，但不想逐行单步 | 周期计数器、PC 采样、采样剖析 | [02 CoreSight 与 trace](./02-trace) |
+
+## 硬件调试与 trace 不是一回事
+
+| 能力 | 硬件调试（SWD/JTAG） | trace（ETM/ETB/ITM/DWT） |
+| --- | --- | --- |
+| 做什么 | 暂停内核、读写内存与外设、单步、断点 | 不暂停程序，记录执行路径或事件 |
+| 能看到什么 | 停下这一刻的状态 | 一段时间内的变化过程 |
+| 典型问题 | 「这个变量现在是多少」 | 「它是怎么变成这个值的」 |
+| 代价 | 会打断实时性，断点数量有限 | 需要额外硬件或片上缓冲，数据量大 |
+| 本站入口 | [01 SWD 与 JTAG](./01-swd-jtag) | [02 CoreSight 与 trace](./02-trace) |
+
+一句话：**断点回答「现在是什么」，trace 回答「刚才发生了什么」**。绝大多数问题用前者就够；只有当时序、死机现场、偶发中断这类「错过就没了」的问题，才值得上 trace。
+
+## 两页的阅读顺序
+
+1. 先读 [01 SWD 与 JTAG](./01-swd-jtag)：把线接对、把 OpenOCD 与 GDB 跑起来，知道断点、观察点、flash 断点的数量限制。这一页解决九成的「连不上」和「断点不生效」。
+2. 再读 [02 CoreSight 与 trace](./02-trace)：认清 ETM、ETB、TPIU、ITM、DWT 各自管什么，知道什么时候用 SWO、什么时候用 RTT、什么时候值得上 ETM。
+
+还没有板子、或者想先确认手上这块板子的调试排针长什么样，看 [STM32 最小系统板](../boards/stm/stm32-minimum-board)；HardFault 的现场分析在 [调试进阶](../../chips/stm32/debug-advanced)；工具链安装与第一条烧录命令在 [05 装工具链](../stm-basics/05-toolchain)。
+
+## 和站内其他页的分工
+
+- **板卡页**讲排针位置、丝印顺序与这块板子的坑，不重复讲协议；例如 [STM32 最小系统板](../boards/stm/stm32-minimum-board) 的 4 针 SWD 顺序。
+- **IDE 与工具链页**讲按钮和安装，本栏讲按钮背后发生了什么；例如 [05 装工具链](../stm-basics/05-toolchain)。
+- **日志与 backtrace** 讲软件侧的事后取证，本栏讲硬件侧的现场取证，两者互补：[日志与 backtrace](../../course/l2-programming-model/logging-backtrace)。
+- **性能剖析**讲上层方法，本栏讲周期计数器与 trace 的硬件底座：[性能剖析](../../course/l7-engineering/profiling)。
+- **示波器与逻辑分析仪**讲怎么量 SWO 波形与时钟质量：[示波器](../measurement/01-oscilloscope)。
+
+## 动手前的三条安全边界
+
+1. **读保护会让调试器「看得见 ID、读不到 Flash」**。STM32F10x 的读保护机制在 RM0008 第 31 章有专门说明；量产片如果开了读保护，先确认能不能解除，别把唯一一片样板锁死。
+2. **调试口可以被永久关闭**。STM32 的选项字节、ESP32 的 Secure Boot/Flash Encryption 都能在首次启动时烧断 JTAG；ESP-IDF 文档明确说默认会禁用 JTAG，只有 `CONFIG_SECURE_BOOT_ALLOW_JTAG` 才保留。**量产固件不要保留调试口和半主机**。
+3. **调试器会改变低功耗与实时性**。SWD 连接本身会让芯片保持一部分调试逻辑供电，低功耗测量必须拔掉调试器；这一点在 [低功耗深入](../../chips/stm32/lowpower-deep) 里有具体数据。
+
+先确认工具链能连上，再谈 trace：
+
+```bash
+openocd --version
+openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
+# 另开一个终端
+arm-none-eabi-gdb build/app.elf -ex "target extended-remote :3333"
+```
+
+```text
+Info : stm32f1x.cpu: hardware has 6 breakpoints, 4 watchpoints
+```
+
+第二行是判断「这颗芯片到底给了我多少调试资源」的最快方式：**连接日志里打印的断点与观察点数量，比任何型号对照表都准**。
+
+## 下一步
+
+- 要接线、选调试器、把断点打对 → [01 SWD 与 JTAG](./01-swd-jtag)
+- 要看执行流、抓死机现场、比较 SWO 与 RTT → [02 CoreSight 与 trace](./02-trace)
+- 连 HardFault 都还没定位 → [调试进阶](../../chips/stm32/debug-advanced)
+
+---
+
+**参考资料**
+
+1. [OpenOCD User's Guide：Debug Adapter Configuration](https://openocd.org/doc/html/Debug-Adapter-Configuration.html) — SWD/JTAG 传输、`adapter speed`、CMSIS-DAP 与 ST-Link 驱动、GDB server 3333。
+2. [OpenOCD User's Guide：GDB and OpenOCD](https://openocd.org/doc/html/GDB-and-OpenOCD.html) — GDB 连接方式、Cortex-M3 的 6 个硬件断点与 4 个观察点、`set remote hardware-breakpoint-limit`。
+3. [CMSIS-Core（Cortex-M）文档](https://arm-software.github.io/CMSIS_5/latest/Core/html/index.html) — DWT、ITM、TPIU 寄存器映射与 Cortex-M0/M0+ 的差异。
+4. [SEGGER：J-Link RTT](https://www.segger.com/products/debug-probes/j-link/technology/about-real-time-transfer/) — RTT 不需要额外引脚、阻塞/非阻塞模式、传输速度与内存占用。
+5. [ESP-IDF：JTAG Debugging](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html) — ESP32 的 JTAG 引脚、OpenOCD 配置、GDB 启动命令与安全启动对调试口的影响。
+6. [Linux Kernel：CoreSight](https://docs.kernel.org/trace/coresight/coresight.html) — CoreSight 的 source/link/sink 分类与 ETM/ETB/ITM/TPIU 的职责。

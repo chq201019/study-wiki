@@ -260,5 +260,84 @@
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200（本轮 UM1718/DS5319 已实测）；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；Nordic/silabs/JEDEC 403；u-blox 正确路径不带括号。",
     "来源实测与坑：任务单 19 个 URL 逐条实测全部 2xx。developer.arm.com 的文档页（CoreSight 规范 ihi0029、GNU Arm 下载页）对本机 fetch 一律 403（curl 200），改用 CMSIS-Core 文档（DWT/ITM/CoreDebug 寄存器定义）与 gcc.gnu.org/onlinedocs；launchpad.net 的 gcc-arm-embedded 页同样 403。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-018.json。"
-  ]
+  ],
+  "e2_result": {
+    "step": "第 4 步：开新内容 E2（含 Q-hardware-index）",
+    "branch": "kettu/session-c92b70-expand-new-10",
+    "pages": [
+      {
+        "path": "docs/hardware/debug-trace/index.mdx",
+        "role": "栏目首页（无 id，sidebar_position: 0）",
+        "lines": 66,
+        "mermaid": 1,
+        "tables": 2,
+        "code_langs": 3,
+        "refs": 6,
+        "description": 105
+      },
+      {
+        "path": "docs/hardware/debug-trace/01-swd-jtag.mdx",
+        "id": "01-swd-jtag",
+        "lines": 341,
+        "mermaid": 1,
+        "tables": 18,
+        "code_langs": 7,
+        "refs": 11,
+        "description": 117
+      },
+      {
+        "path": "docs/hardware/debug-trace/02-trace.mdx",
+        "id": "02-trace",
+        "lines": 348,
+        "mermaid": 2,
+        "tables": 17,
+        "code_langs": 10,
+        "refs": 12,
+        "description": 111
+      }
+    ],
+    "q_task": {
+      "path": "docs/hardware/index.mdx",
+      "changes": [
+        "第 50 行「## 十二个横向专题」改为「## 十三个横向专题」",
+        "第 52 行「下面十二个专题」改为「下面十三个专题」",
+        "专题表尾（定位与 GNSS 行之后）新增「调试与追踪 ./debug-trace/」一行",
+        "第 71 行「这十二个专题」改为「这十三个专题」"
+      ],
+      "lines": 88,
+      "tables": 5,
+      "mermaid": 1
+    },
+    "sidebar_notes": [
+      "hardwareSidebar 在「定位与 GNSS（3 篇）」分类之后、「传感器与执行器（4 篇）」之前插入「调试与追踪（3 篇）」，link 指向 hardware/debug-trace/index，items 依次为 index、01-swd-jtag、02-trace；完整代码块见 round-018.json 的 sidebar_notes[0]。sidebars.ts 本步未改，由复核步骤统一改。"
+    ],
+    "sources": [
+      "https://openocd.org/doc/html/Debug-Adapter-Configuration.html",
+      "https://openocd.org/doc/html/Reset-Configuration.html",
+      "https://openocd.org/doc/html/GDB-and-OpenOCD.html",
+      "https://openocd.org/doc/html/Architecture-and-Core-Commands.html",
+      "https://openocd.org/doc/html/TAP-Declaration.html",
+      "https://arm-software.github.io/CMSIS_5/latest/Core/html/index.html",
+      "https://arm-software.github.io/CMSIS_5/latest/Core/html/regMap_pg.html",
+      "https://arm-software.github.io/CMSIS_5/latest/Core/html/structDWT__Type.html",
+      "https://www.segger.com/products/debug-probes/j-link/technology/about-real-time-transfer/",
+      "https://www.segger.com/products/debug-probes/j-link/technology/flash-breakpoints/",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/tips-and-quirks.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tracing/index.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tracing/transports.html",
+      "https://docs.kernel.org/trace/coresight/coresight.html",
+      "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+      "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+      "https://www.st.com/resource/en/datasheet/stm32f405rg.pdf",
+      "https://www.st.com/resource/en/datasheet/stm32h743bi.pdf"
+    ],
+    "verification": {
+      "gate": "只含本轮 E2/Q 四个任务的临时 round 跑 gate --strict：4 页，错误 0，告警 0，exit 0；整轮 gate 因 V/E1 分支尚未合入，仅 3 个 E1 页报 8 个错（129/126/161 行、缺 mermaid、缺来源），与本线无关。",
+      "sources": "sources --round 临时 round：19 个 URL，失败 0/19（全部 200）。",
+      "checks": "check_sidebar.js（sidebars.ts OK）、check_docid.py（全部一致）、check_jsx_safe.py（全仓 0 处）、check_links.py（全部有效）、check_mdx_all.py（724 文件 0 问题）、check_frontmatter.py（724 文件 0 处）全部 exit 0。",
+      "mdx": "@mdx-js/mdx 3.1.1 + remark-gfm/math/directive/frontmatter + rehype-katex 编译 4 个改动文件：4/4 OK。",
+      "build": "本 worktree 无 node_modules，npm run build 留给复核步骤；docs 721→724 页，构建产物基线应 ≥726。"
+    }
+  }
 }
