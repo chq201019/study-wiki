@@ -1,0 +1,232 @@
+{
+  "round": 14,
+  "started_at": "2026-12-14T01:00:00+08:00",
+  "goal": "第 14 轮：校验 4 页（电源课 / BMS 保护 / BMS 电量计 / Arduino UNO）；把 ESP-MESH 与 ESP-NOW、LVGL、Linux socket 三课补成 280 行以上的完整一课；从 backlog 最后一条开「CAN 上层协议」栏目（CANopen 与 LIN，3 页）；同步硬件板块首页的专题入口",
+  "state_before": {
+    "pages": 709,
+    "status": {"baseline": 426, "expanded": 22, "verified": 39, "polished": 189, "created": 33},
+    "backlog_before": 1,
+    "last_commit": "5bdbbeb",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 13 轮已上线并回写台账（709 页，TODO/占位 0，backlog 1）。本轮选走最后一条 canopen-lin，建完后 backlog 清空；第 15 轮起按 handover 要求改为「按真实缺口提新主题 + 存量扩充」。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 5",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V（12 条断言），之后只改过 description"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "handover 明确：板级数据源是 stm32-base 社区记录，不在资料红线，只在有实物核对时做"},
+      {"path": "docs/course/l1-hardware/02-power.mdx", "assertion_density": 163, "picked": true, "note": "第 10 轮 E1 重写、从未过 V"},
+      {"path": "docs/hardware/bms/01-protection.mdx", "assertion_density": 159, "picked": true, "note": "第 13 轮新建、从未过 V"},
+      {"path": "docs/hardware/boards/stm/blue-pill.mdx", "assertion_density": 149, "picked": false, "reason": "板卡页以社区板级信息为主，留后"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "舵机参数多来自零售页，权威数据手册少"},
+      {"path": "docs/hardware/boards/mcu/arduino-uno.mdx", "assertion_density": 138, "picked": true},
+      {"path": "docs/hardware/boards/esp/esp32-cam-board.mdx", "assertion_density": 134, "picked": false, "reason": "安信可裸板没有官方数据手册，板级细节大量无法核实"},
+      {"path": "docs/hardware/boards/linux/allwinner.mdx", "assertion_density": 133, "picked": false, "reason": "全志资料以 linux-sunxi 社区为主，不在红线"},
+      {"path": "docs/hardware/power/01-topology.mdx", "assertion_density": 133, "picked": false, "reason": "本轮 V 已选 02-power 同一主题，下轮再补电源栏目"},
+      {"path": "docs/hardware/bms/02-fuel-gauge-balancing.mdx", "assertion_density": 131, "picked": true, "note": "第 13 轮新建、从未过 V"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/course/l5-wireless/esp-mesh-now.mdx", "lines": 100, "picked": true},
+      {"path": "docs/course/l6-system/gui-lvgl.mdx", "lines": 111, "picked": true},
+      {"path": "docs/hardware/linux/sockets.mdx", "lines": 127, "picked": true},
+      {"path": "docs/course/l6-system/security.mdx", "lines": 100, "picked": false, "reason": "与 software/security 的 secure-boot / flash-encryption 两页重叠，扩写容易重复"},
+      {"path": "docs/chips/stm32/ecosystem.mdx", "lines": 96, "picked": false, "reason": "与第 11 轮 first-project 的「工程目录与产物」附录重叠"}
+    ],
+    "e1_rationale": "handover 要求本轮「抽 2～3 页短课补到 280+」。ESP-MESH/ESP-NOW（100）与 LVGL（111）是 L5/L6 里最短的两课，Linux socket（127）是 Linux 进阶里唯一没有错误码/选项细节的网络课；三页都有官方文档可引（ESP-IDF、LVGL、man7），且不与本轮 V/E2 重叠。",
+    "e2_candidates": [
+      {"slug": "hardware/canopen-lin", "priority": 5, "picked": true, "why_verified": "全站 CANopen 与 LIN 关键词都只在 chips/stm32/can 一页顺带提过；该页只讲 STM32 bxCAN 外设（位时序、过滤器、收发），没有对象字典、PDO/SDO/NMT，也没有单线 LIN 的主从调度、帧类型与休眠唤醒。CAN 的物理层与仲裁已在 can.mdx 讲透，本栏只做上层，不重复。"},
+      {"slug": "(none)", "priority": 0, "picked": false, "reason": "backlog 只剩这一条；第 15 轮起按 handover 要求先提新主题（写清缺什么、权威资料在哪）再选"}
+    ]
+  },
+  "tasks": [
+    {
+      "id": "V-02-power",
+      "lane": "V",
+      "path": "docs/course/l1-hardware/02-power.mdx",
+      "title": "电源与电源树",
+      "strict": true,
+      "lines_before": 294,
+      "focus": "第 10 轮 E1 重写后首次 V，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 第 48～78 行电流预算表与峰值/平均值口径；② 第 79～105 行 LDO/DC-DC 选型（输入范围、压差、效率、静态电流）；③ 第 106～154 行发热：P=(Vin−Vout)·I+V·Iq、Tj=Ta+P·θJA，LM1117 SOT-223 θJA 61.6、TO-252 45.1、TO-263 41.3、WSON 39.3、TO-220 23.8 ℃/W、Tj max 125 ℃、Iq 5 mA，逐项对 TI LM1117 数据手册 7.3/7.4 节；④ 第 156～181 行 python 算例（0.51 W→56.4 ℃、600 mA 接近 90 ℃、5 mA 静态只剩一年）复算；⑤ 第 183～203 行去耦分工（10 µF/0.1 µF/1 nF 与频段）与 power/05 的口径是否一致；⑥ 第 204～244 行上电时序与欠压复位（tSTBL、EN RC 10 kΩ+1 µF）；⑦ 第 245～320 行电池算例（2000 mAh、DC-DC 效率、自放电、ADC 分压测电压）；⑧ 第 321～345 行 USB 500 mA / 未枚举 100 mA 与 PD；⑨ 第 336～356 行保护与「测量四动作」；⑩ 第 399 行起参考资料逐条验证（LM1117、TPS5430、SPRA953C、Espressif 检查单、USB 2.0 规范）。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/lm1117.pdf",
+        "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+        "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+        "https://usb.org/document-library/usb-20-specification"
+      ]
+    },
+    {
+      "id": "V-bms-protection",
+      "lane": "V",
+      "path": "docs/hardware/bms/01-protection.mdx",
+      "title": "保护与 MOS：过充、过放、过流与短路",
+      "strict": true,
+      "lines_before": 303,
+      "focus": "第 13 轮新建、首次 V，逐条核对（每条给结论）：① 第 41～47 行阈值表：BQ2970 表 8-1（OVP 3.85～4.60 V/50 mV 步进、UVP 2.00～2.80 V、OCC −45～−155 mV、OCD 90～200 mV、SCD 300/400/500/600 mV、延时四档）与 DW01A-G Rev 1.7（4.300±0.050/4.100±0.05、2.40±0.10/3.00±0.10、150±30 mV、1.35 V）；② 第 55～71 行 I_trip=V_th/(Rds(on)_CHG+Rds(on)_DSG) 与 8205A 在 Vgs 4.5 V/2.5 V 的 27/36 mΩ、100/150 mV 四格（1.85/2.78、1.39/2.08 A）复算；③ 第 73～89 行背靠背 MOS 体二极管方向与「BQ2970 §8.4.2 过充未释放前 OCD/SCD 不工作」；④ 第 91～104 行 DW01A 外围 R1 470 Ω/C1 0.1 µF/R2 1k～2k、8205A 参数（Vdss 20 V、Vgs ±12 V、5 A/20 A、0.83 W、RθJA 150 ℃/W、Vgs(th) 0.5～1.2 V、Ciss 630 pF）与 2 A 损耗 0.216 W→32 K 温升；⑤ 第 106～121 行 BQ76952（SLUSE13B）：3～16 串/5～80 V、OVP 1.012～5.566 V、UVP 1.012～4.048 V、OCC 4～124 mV、OCD 4～200 mV、SCD 10～200 mV/15～450 µs、栅极高于 BAT 11 V、均衡 15/28/46 Ω、400 kHz I2C/SPI/HDQ；⑥ 第 137～169 行温度保护与 PACK− 的三条纪律；⑦ 第 232～380 行 python/c 代码与验证波形；⑧ 第 404 行起参考资料逐条验证（BQ2970、BQ76952、BQ25895、DW01A、8205A UMW）——DW01A 与 8205A 的厂商 PDF 若不可访问，对应数字降级为「以板上器件手册为准」。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
+        "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
+        "https://www.ti.com/lit/ds/symlink/bq25895.pdf"
+      ]
+    },
+    {
+      "id": "V-bms-gauge",
+      "lane": "V",
+      "path": "docs/hardware/bms/02-fuel-gauge-balancing.mdx",
+      "title": "电量计与均衡：SOC 估算与串联一致性",
+      "strict": true,
+      "lines_before": 300,
+      "focus": "第 13 轮新建、首次 V，逐条核对（每条给结论）：① 第 18～107 行 SOC 是电流积分、误差来源（初始 SOC、电流误差累积、温度、老化、自放电）、电压法（OCV 需静置）、库仑计漂移、上报口径（百分比/剩余时间/低电量）、多节包 SOC 由哪一节决定；② 第 108～159 行 BQ34Z100-G1 的 Impedance Track（电压+电流+阻抗模型）、Qmax 更新、学习循环与 Update Status 的触发条件；③ 第 160～207 行被动均衡（电阻放电、发热与电流上限）、主动均衡（电感/电容/变压器）、串联不一致来源、SOH；④ 第 211～279 行七步流程：精度目标、检流电阻与开尔文、初始 SOC、学习循环、均衡策略、充电末段、验证；⑤ 第 282～380 行 python 库仑计+OCV 校正对照、c 读 BQ34Z100-G1 的 SOC/电压/电流（I2C 地址、寄存器、单位要能指到数据手册）；⑥ 第 393～424 行记录模板与常见坑；⑦ 第 425 行起参考资料逐条验证（BQ34Z100-G1、BQ76952、BQ25895、产品页）。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf",
+        "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
+        "https://www.ti.com/product/BQ34Z100-G1"
+      ]
+    },
+    {
+      "id": "V-arduino-uno",
+      "lane": "V",
+      "path": "docs/hardware/boards/mcu/arduino-uno.mdx",
+      "title": "Arduino UNO R3（板卡页）",
+      "strict": true,
+      "lines_before": 341,
+      "focus": "逐条核对（每条给结论）：① 第 53～104 行实物辨认：NCP1117（SOT-223）、LP2985（SOT-23-5）、PTC 自恢复保险丝、ATmega16U2、方形 Type-B；② 第 77～88 行正品/克隆/假货表（A000066、16U2 vs CH340、两颗 16 MHz 晶振、NCP1117+LP2985、PTC）；③ 第 90～104 行验货五步（`Device signature = 0x1e950f`、5 V 4.8～5.1 V、3V3 3.2～3.4 V）；④ 第 106～208 行 32 针排针分组、D0～D13/A0～A5 与芯片引脚号对应、被板载器件占用的脚、电源引出点；⑤ 第 255～324 行 bootloader 上传与 ICSP 补烧；⑥ 第 325～365 行三条供电路径（USB/VIN/DC）、5 V 与 3.3 V 的电流上限（NCP1117、LP2985、PTC 的实际规格）、配件清单；⑦ 第 366～396 行坑表。来源：Arduino UNO R3 官方硬件页、ATmega328P 数据手册、NCP1117 与 LP2985 数据手册（onsemi/TI）。",
+      "sources": [
+        "https://docs.arduino.cc/hardware/uno-rev3/",
+        "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+        "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf"
+      ]
+    },
+    {
+      "id": "E1-esp-mesh-now",
+      "lane": "E1",
+      "path": "docs/course/l5-wireless/esp-mesh-now.mdx",
+      "title": "ESP-MESH 与 ESP-NOW",
+      "strict": true,
+      "lines_before": 100,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留两者的区别、ESP-NOW 要点、ESP-MESH、选型建议）：① ESP-NOW 的帧结构与应用层约束（单包 250 字节、peer 表、信道一致、加密 LMK/PMK、回调与发送队列）；② ESP-NOW 的可靠性与重发、广播/单播、与 WiFi 共存时的信道问题；③ ESP-MESH 的树形结构（root/节点/层数上限、容量）、自组网与自愈、路由与转发、OTA 在 mesh 里的传播；④ 吞吐与延迟：ESP-NOW 对等 vs mesh 多跳的量级对比；⑤ 代码 ≥3 段（ESP-NOW 初始化+发送/接收回调、mesh 初始化与事件、python 侧若需要）；⑥ mermaid：mesh 拓扑与数据路径；⑦ 表格 ≥3 张（两种协议对比、限制、选型）；⑧ `## 参考资料` ≥3 条（ESP-IDF ESP-NOW、ESP-WIFI-MESH 指南、ESP32 数据手册射频章节或 WiFi 文档）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-wifi-mesh.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html"
+      ]
+    },
+    {
+      "id": "E1-gui-lvgl",
+      "lane": "E1",
+      "path": "docs/course/l6-system/gui-lvgl.mdx",
+      "title": "图形界面 LVGL",
+      "strict": true,
+      "lines_before": 111,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留分层、对象树、缓冲模式、内存规划、flush、性能、任务协作、故障）：① LVGL 的版本与配置（lv_conf.h 关键项：颜色深度、LV_MEM_SIZE、DPI、字体）；② 显示驱动：`lv_disp_drv_t` 的 flush 回调、双缓冲/DMA、`lv_disp_flush_ready` 的时机、部分刷新；③ 输入设备：触摸/按键的 read 回调与校准；④ tick 与任务：`lv_tick_inc`、`lv_timer_handler` 的周期与线程安全；⑤ 内存与性能：对象数量、样式、图片（存 Flash vs PSRAM）、帧率测量；⑥ 与 RTOS 协作：UI 只在单任务里操作、跨任务用消息/队列；⑦ 常见故障（花屏、撕裂、触摸偏移、内存不足）；⑧ 代码 ≥3 段（flush 回调、tick+handler 任务、触摸 read）；⑨ mermaid：渲染链路；⑩ 表格 ≥3 张；⑪ `## 参考资料` ≥3 条（LVGL 官方文档、LVGL 移植指南、ESP-IDF/Espressif LVGL 组件文档）。",
+      "sources": [
+        "https://lvgl.io/docs/open/",
+        "https://lvgl.io/docs/open/integration",
+        "https://lvgl.io/docs/open/main-modules/display",
+        "https://lvgl.io/docs/open/main-modules/indev"
+      ]
+    },
+    {
+      "id": "E1-linux-sockets",
+      "lane": "E1",
+      "path": "docs/hardware/linux/sockets.mdx",
+      "title": "Socket 编程陷阱",
+      "strict": true,
+      "lines_before": 127,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留 SO_REUSEADDR、短读短写、TCP 粘包、EAGAIN、epoll 陷阱、常见坑）：① socket 生命周期与状态（bind/listen/accept/connect、TIME_WAIT、CLOSE_WAIT）；② SO_REUSEADDR/SO_REUSEPORT 的真实语义与常见误用；③ 短读短写与缓冲区：read/write 返回值、EINTR、MSG_WAITALL 的边界；④ 阻塞/非阻塞/超时（SO_RCVTIMEO、poll/epoll 的 LT/ET）；⑤ TCP_NODELAY、SO_KEEPALIVE、SO_RCVBUF/SO_SNDBUF 的取舍；⑥ shutdown 与 close 的区别、错误码（EAGAIN/EWOULDBLOCK/EINTR/ECONNRESET/EPIPE）；⑦ 粘包与分帧的三种方案（长度前缀、分隔符、定长）；⑧ 代码 ≥3 段（C 的非阻塞 accept/read 循环、python 的最小客户端/服务端、epoll 或 setsockopt 片段）；⑨ mermaid：连接状态或读循环；⑩ 表格 ≥3 张；⑪ `## 参考资料` ≥3 条（man7 socket(7)/tcp(7)/epoll(7)、Linux 内核文档 networking）。",
+      "sources": [
+        "https://man7.org/linux/man-pages/man7/socket.7.html",
+        "https://man7.org/linux/man-pages/man7/tcp.7.html",
+        "https://man7.org/linux/man-pages/man7/epoll.7.html"
+      ]
+    },
+    {
+      "id": "E2-canopenlin-index",
+      "lane": "E2",
+      "path": "docs/hardware/canopen-lin/index.mdx",
+      "title": "CAN 上层协议：CANopen 与 LIN",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（CAN 只解决「怎么把帧可靠发出去」，伺服/电机/电池包/车用设备上面还跑着 CANopen 或 LIN）；② 与 [CAN 总线](../../chips/stm32/can) 的分工：那边讲位时序、仲裁、过滤器，本栏讲对象字典、PDO/SDO/NMT 与 LIN 调度；③ CANopen vs LIN 的分工表（速率、线数、拓扑、典型设备、成本）；④ 本栏两页目录与阅读顺序；⑤ 与站内其他页的关系（fieldbus 的 RS-485/Modbus、can.mdx、boards/stm 的 CAN 引脚）；⑥ 安全边界（终端电阻、共地、LIN 的 12 V 与主节点上拉）。",
+      "sources": [
+        "https://www.can-cia.org/can-knowledge/canopen/",
+        "https://developerhelp.microchip.com/xwiki/bin/download/applications/lin/data-link-layer/WebHome/LIN-Spec_2.2_Rev_A.PDF?rev=1.1"
+      ],
+      "links_required": ["docs/hardware/canopen-lin/01-canopen.mdx", "docs/hardware/canopen-lin/02-lin.mdx"]
+    },
+    {
+      "id": "E2-canopen",
+      "lane": "E2",
+      "path": "docs/hardware/canopen-lin/01-canopen.mdx",
+      "title": "CANopen：对象字典、PDO/SDO 与 NMT",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-canopen）：① CANopen 在 CAN 之上的位置：11 位 ID 的功能划分（NMT/SYNC/EMCY/PDO/SDO/心跳），预定义连接集与 COB-ID 计算；② 对象字典：索引/子索引、数据类型、EDS/DCF、CiA 301 的通信区（0x1000～0x1FFF）与厂商区；③ SDO： expedited/segmented、上传/下载、abort code；④ PDO：TPDO/RPDO、映射（0x1600/0x1A00）、传输类型（同步/事件/定时）、PDO 长度；⑤ NMT 状态机（Initialisation/Pre-operational/Operational/Stopped）与心跳/节点守护；⑥ SYNC 与 EMCY；⑦ CiA 402（伺服）与 CiA 401（I/O）的典型对象；⑧ 主站/从站实现要点与常见调试（EDS 不匹配、PDO 映射长度、心跳超时）；⑨ mermaid：NMT 状态机或 PDO 交换；⑩ 代码 ≥2 段（CAN 帧收发、SDO 读写的帧构造）；⑪ 表格 ≥3 张；⑫ `## 参考资料` ≥3 条（CiA CANopen 知识库、RM0008 的 bxCAN 章节、CAN 收发器数据手册）。",
+      "sources": [
+        "https://www.can-cia.org/can-knowledge/canopen/",
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.nxp.com/docs/en/data-sheet/TJA1051.pdf"
+      ],
+      "links_required": ["docs/hardware/canopen-lin/index.mdx", "docs/hardware/canopen-lin/02-lin.mdx", "docs/chips/stm32/can.mdx"]
+    },
+    {
+      "id": "E2-lin",
+      "lane": "E2",
+      "path": "docs/hardware/canopen-lin/02-lin.mdx",
+      "title": "LIN：单线主从总线与调度表",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-lin）：① LIN 的物理层：单线 12 V、显性/隐性、主节点 1 kΩ 上拉 + 从节点 30 kΩ、收发器（TJA1021 一类）与地偏移；② 帧结构：break（≥13 位）、sync 0x55、PID（6 位 ID + 2 位奇偶）、数据 0～8 字节、checksum（classic/enhanced）；③ 调度表：主节点按表发 header、从节点回应、时隙与抖动；④ 帧类型：无条件/事件触发/偶发/诊断；⑤ 睡眠与唤醒（go-to-sleep 命令、wakeup 脉冲）；⑥ LDF 与节点配置、诊断（0x3C/0x3D）；⑦ 与 CAN 的取舍；⑧ 代码 ≥2 段（主节点调度表循环、LIN 帧收发或 python 解析）；⑨ mermaid：一帧的时序或调度表；⑩ 表格 ≥3 张（PID/帧类型/物理层参数）；⑪ `## 参考资料` ≥3 条（Microchip 托管的 LIN 2.2A 规范原文、NXP AN3756、TJA1021 数据手册、RM0008 的 USART LIN 模式）。",
+      "sources": [
+        "https://developerhelp.microchip.com/xwiki/bin/download/applications/lin/data-link-layer/WebHome/LIN-Spec_2.2_Rev_A.PDF?rev=1.1",
+        "https://www.nxp.com/docs/en/application-note/AN3756.pdf",
+        "https://www.nxp.com/docs/en/data-sheet/TJA1021.pdf",
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+      ],
+      "links_required": ["docs/hardware/canopen-lin/index.mdx", "docs/hardware/canopen-lin/01-canopen.mdx", "docs/hardware/fieldbus/02-modbus.mdx"]
+    },
+    {
+      "id": "Q-hardware-index",
+      "lane": "Q",
+      "path": "docs/hardware/index.mdx",
+      "title": "硬件开发（板块首页）",
+      "strict": false,
+      "lines_before": 84,
+      "focus": "① 第 50 行标题「九个横向专题」→「十个横向专题」；② 第 52 行「下面九个专题」与第 65 行「这九个专题」同步改成十；③ 专题表尾（BMS 行之后）加一行：| [**CAN 上层协议**](./canopen-lin/) | CANopen 的对象字典与 PDO/SDO/NMT、LIN 的主从调度与帧、伺服/电机/车用设备对接 | 接伺服、电机、电池包或车用设备时 |。其余段落不动。"
+    }
+  ],
+  "sidebar_notes": [
+    "hardwareSidebar 在「工业现场总线（3 篇）」分类之后、「传感器与执行器（4 篇）」之前插入 CAN 上层协议分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: 'CAN 上层协议（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'hardware/canopen-lin/index'},\n  items: [\n    'hardware/canopen-lin/index',\n    'hardware/canopen-lin/01-canopen',\n    'hardware/canopen-lin/02-lin',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-014.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-014.json 无 4xx/5xx；ST 要带浏览器 UA；CiA 301 的深层链接 404，只引 can-knowledge 入口",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 709 → 712 页，build/**/index.html ≥ 714",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-014.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 第 13 轮收到 1 条）。",
+    "E2 把 backlog 最后一条 canopen-lin 做成新栏目（index + 01-canopen + 02-lin）：CAN 的物理层/仲裁/过滤器已在 chips/stm32/can 讲透，本栏只做上层，不重复。建完后 backlog 清空；第 15 轮起按 handover 要求先提新主题（写清缺什么、权威资料在哪）或转存量扩充。",
+    "V 本轮 4 页全部是「从未过 V」：02-power（第 10 轮 E1 重写）、bms 两页（第 13 轮新建）、arduino-uno（老页从未校验）。l4 已核过、stm32-minimum-board 与 esp32-cam-board / allwinner 数据源不在红线，均跳过。",
+    "E1 选 ESP-MESH/ESP-NOW（100）、LVGL（111）、Linux socket（127）：三页都有官方文档可引，且不与本轮 V/E2 重叠；security 与 software/security 重叠、ecosystem 与第 11 轮附录重叠，均跳过。",
+    "Q 只有一条：hardware/index.mdx 九→十 + CAN 上层协议专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（工业现场总线之后）。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 全站 PDF 404 但数据手册页可访问；Nordic/silabs 403；JEDEC 403。",
+    "来源实测补充：LVGL 文档已迁到 lvgl.io/docs/open/（旧 docs.lvgl.io/master/porting/* 全部 404），本任务单已改用新站 integration / main-modules/display / main-modules/indev；LIN 官网 lin-subbus.org 在本机 node fetch 下 TLS 失败（curl 200），改用 Microchip 托管的 LIN 2.2A 规范原文（fetch 200）与 NXP AN3756，避免 sources 门禁误报。",
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-014.json。"
+  ]
+}
