@@ -1715,8 +1715,8 @@
       "claim_score": 85,
       "desc_len": 65,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 44,
+      "fixes": 4,
       "sources": [
         {
           "title": "Espressif, ESP-IDF Programming Guide — Bluetooth LE Overview（两个主机栈的差异、S3 支持矩阵）",
@@ -1745,11 +1745,16 @@
         {
           "title": "Espressif, ESP32-S3 Series Datasheet v2.2（Table 5-8 BLE 发射/接收电流、特性表 Deep-sleep 7 µA、BLE 5 特性）",
           "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Bluetooth SIG, Core Specification 6.0 — Vol 6 Part B",
+          "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/link-layer-specification.html"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 167 行补到 285 行：广播包布局、连接参数取舍、GATT 与 MTU、配对绑定与隐私、NimBLE/Bluedroid、功耗预算、手机调试；≥3 段代码、连接状态 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 ESP-IDF BLE 文档、NimBLE API 与 Core Spec 核对 44 条：正确 43、已改正 1。广播 31/254/1650、间隔 20 ms～10.24 s、连接 7.5 ms～4 s、延迟 0～499、监督超时、MTU 23/247、S3 176/93/7 µA 全部对上；1 s 连接功耗按公式改为 157 µA。",
+      "source_count": 8
     },
     "docs/course/l5-wireless/esp-mesh-now.mdx": {
       "title": "ESP-MESH 与 ESP-NOW",
@@ -1820,8 +1825,8 @@
       "claim_score": 10,
       "desc_len": 83,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 55,
+      "fixes": 5,
       "sources": [
         {
           "title": "Espressif, ESP-IDF Programming Guide — lwIP（Supported APIs、Netconn API、Limitations、Performance Optimization、…",
@@ -1846,11 +1851,24 @@
         {
           "title": "Espressif, Wi-Fi Performance and Power Save — Wi-Fi Buffer Usage（TCP 窗口与 WiFi 动态缓冲的匹配关系）",
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html"
+        },
+        {
+          "title": "Espressif, ESP-IDF v6.0 Migration Guide — Protocols（ESP-MQTT 从 IDF 移出，改为托管组件 `espressif/mqtt`）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/migration-guides/release-6.x/6.0/protocols.html"
+        },
+        {
+          "title": "Espressif, esp-lwip `opt.h`（`IP_SOF_BROADCAST` 默认为 0）与 ESP-IDF `lwipopts.h`（未覆盖该宏）",
+          "url": "https://github.com/espressif/esp-lwip/blob/master/src/include/lwip/opt.h"
+        },
+        {
+          "title": "Espressif, esp-lwip `opt.h`（`IP_SOF_BROADCAST` 默认为 0）与 ESP-IDF `lwipopts.h`（未覆盖该宏）",
+          "url": "https://github.com/espressif/esp-idf/blob/v6.1.1/components/lwip/port/include/lwipopts.h"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 150 行补到 372 行：lwIP 在 ESP-IDF 的位置与两套 API、TCP/UDP 骨架、HTTP/TLS 边界、内存与连接数估算、MQTT 与重连、故障表；≥3 段代码、数据路径 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 ESP-IDF v6.1.1 lwIP 指南/Kconfig、HTTP/TLS/MQTT 文档与 Wi-Fi 性能页核对 55 条：正确 53、已改正 2。广播 EACCES 的 ESP-IDF/Linux 差异已改，Kconfig 默认值、优先级 18、Netconn/Raw API、HTTP/TLS/MQTT 默认值全部对上。",
+      "source_count": 9
     },
     "docs/course/l5-wireless/ota.mdx": {
       "title": "OTA 升级",
@@ -4717,11 +4735,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 9,
+      "fixes": 10,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「十一个」改为「十二个」，并在专题表尾补「定位与 GNSS」入口，指向 ./gnss/；其余段落未动。"
+      "notes": "硬件板块首页把横向专题数从「十二个」改为「十三个」，并在专题表尾补「调试与追踪」入口，指向 ./debug-trace/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -7150,11 +7169,53 @@
       "desc_len": 66,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "STMicroelectronics，STM32F103x8/xB 数据手册，DS5319 Rev 20（2025-07）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "STMicroelectronics，RM0008 参考手册 Rev 21（STM32F101/102/103/105/107）",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32F401xD/xE 数据手册，DS10086 Rev 5",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f401re.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32F411xC/xE 数据手册，DS10314 Rev 8",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f411re.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32H742/743 数据手册，DS12110 Rev 11",
+          "url": "https://www.st.com/resource/en/datasheet/stm32h743zi.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32U575 数据手册，DS13737 Rev 10",
+          "url": "https://www.st.com/resource/en/datasheet/stm32u575zi.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32L051x6/x8 数据手册，DS10184 Rev 10",
+          "url": "https://www.st.com/resource/en/datasheet/stm32l051c8.pdf"
+        },
+        {
+          "title": "Arduino，UNO R3 产品数据手册（ATmega328P，16 MHz、32 KB Flash、2 KB SRAM）",
+          "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3（双核 240 MHz、520 KB SRAM、448 KB ROM）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "PlatformIO，ST STM32 平台文档",
+          "url": "https://docs.platformio.org/en/latest/platforms/ststm32.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 129 行补到 287 行：家族与命名规则、Cortex-M0+/M3/M4/M7/M33 差别、从芯片到最小系统、与 AVR/ESP32/树莓派对比、开发方式与学习路径、选型误区；家族/选型 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 10
     },
     "docs/hardware/stm-basics/02-vs-esp32.mdx": {
       "title": "02 和 ESP32 的关键区别",
@@ -7184,11 +7245,57 @@
       "desc_len": 48,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "STMicroelectronics，STM32F103x8/xB 数据手册，DS5319 Rev 20（§2.2 家族兼容性、§7 订购信息、表 2/62）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32F401xD/xE 数据手册，DS10086 Rev 5",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f401re.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32F411xC/xE 数据手册，DS10314 Rev 8",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f411re.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32G431x6/x8/xB 数据手册，DS12589 Rev 6",
+          "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32L431xx 数据手册，DS11453 Rev 3",
+          "url": "https://www.st.com/resource/en/datasheet/stm32l431cc.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32H742/743 数据手册，DS12110 Rev 11",
+          "url": "https://www.st.com/resource/en/datasheet/stm32h743zi.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32U575xx 数据手册，DS13737 Rev 10",
+          "url": "https://www.st.com/resource/en/datasheet/stm32u575zi.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32L051x6/x8 数据手册，DS10184 Rev 10",
+          "url": "https://www.st.com/resource/en/datasheet/stm32l051c8.pdf"
+        },
+        {
+          "title": "STMicroelectronics，UM1724 STM32 Nucleo-64 板用户手册 Rev 17（板载 ST-LINK/V2-1、虚拟串口）",
+          "url": "https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32 32 位 MCU 产品页（产品状态查询入口）",
+          "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html"
+        },
+        {
+          "title": "OpenOCD User's Guide，General Commands（`mdh`/`mdw`/`shutdown`）",
+          "url": "https://openocd.org/doc/html/General-Commands.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 126 行补到 283 行：选型决策树、主流系列对照表、型号逐段拆解、开发板形态、Pin-to-pin 与国产替代边界、采购与价格口径；决策树 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 11
     },
     "docs/hardware/stm-basics/04-hardware.mdx": {
       "title": "04 硬件准备与 ST-Link",
@@ -7218,11 +7325,53 @@
       "desc_len": 102,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "STMicroelectronics，UM1718 STM32CubeMX 用户手册 Rev 51（CubeMX 功能、支持的工具链、命令行）",
+          "url": "https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，UM2609 STM32CubeIDE 用户手册 Rev 18（GCC/LLVM、GDB、OpenOCD GDB Server、SWV/ITM）",
+          "url": "https://www.st.com/resource/en/user_manual/um2609-stm32cubeide-user-guide-stmicroelectronics.pdf"
+        },
+        {
+          "title": "GNU GCC 文档，ARM Options（`-mcpu`、`-mthumb`、`-mfpu`、`-mfloat-abi`）",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html"
+        },
+        {
+          "title": "GNU binutils 文档，objcopy（`-O ihex`、`-O binary`）",
+          "url": "https://sourceware.org/binutils/docs/binutils/objcopy.html"
+        },
+        {
+          "title": "GNU binutils 文档，size（text/data/bss 的定义）",
+          "url": "https://sourceware.org/binutils/docs/binutils/size.html"
+        },
+        {
+          "title": "OpenOCD 文档，Debug Adapter Configuration（`transport select`、`adapter speed`）",
+          "url": "https://openocd.org/doc/html/Debug-Adapter-Configuration.html"
+        },
+        {
+          "title": "OpenOCD 文档，Flash Commands（`program filename [preverify] [verify] [reset] [exit] [offset]`）",
+          "url": "https://openocd.org/doc/html/Flash-Commands.html"
+        },
+        {
+          "title": "OpenOCD 0.12.0 的 STM32F1 目标配置（`tcl/target/stm32f1x.cfg`）",
+          "url": "https://raw.githubusercontent.com/openocd-org/openocd/v0.12.0/tcl/target/stm32f1x.cfg"
+        },
+        {
+          "title": "CMake 文档，cmake(1)（`-S`、`-B`、`-G`）",
+          "url": "https://cmake.org/cmake/help/latest/manual/cmake.1.html"
+        },
+        {
+          "title": "GNU GDB 文档",
+          "url": "https://sourceware.org/gdb/documentation/"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 161 行补到 282 行：工具链四件套与版本、三平台安装与环境变量、CMake + Ninja + OpenOCD CLI 流程、elf/hex/bin/map 与 size、烧录调试第一条命令、常见环境错误表；≥3 段命令、≥3 张表、≥3 条来源。",
+      "source_count": 10
     },
     "docs/hardware/stm-basics/06-first-project.mdx": {
       "title": "06 第一个工程：CubeMX 生成",
@@ -14936,8 +15085,8 @@
       "claim_score": 86,
       "desc_len": 114,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 67,
+      "fixes": 2,
       "sources": [
         {
           "title": "u-blox NEO-M8 数据手册（UBX-15031086 R14） — §1.2 特性表、§1.3 Table 1 性能、§1.6 A-GNSS、§1.14 EXTINT、§1.15 TIMEPULSE、§1.…",
@@ -14958,7 +15107,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 313 行（id 01-module-antenna）：GNSS 星座与频点、模块选型（单模/多模、更新率）、有源天线与馈电、冷/温/热启动与 TTFF、灵敏度与遮挡、PCB 天线与接地、功耗与备份电池。"
+      "notes": "对 NEO-M8 DS/Protocol Spec/Product Summary 与 MAX-M10S DS 核对 67 条：正确 65、已改正 1、无法核实并降级 1。变体/供电/备份/接口/SPI 时序/天线/PSM 全部对上；M10S 更新率按 GPS+Galileo 与默认 B1I 组合改正，AssistNow Online「数小时」降级。",
+      "source_count": 4
     },
     "docs/hardware/gnss/02-nmea-ubx.mdx": {
       "title": "NMEA 与 UBX：把定位数据读出来",
@@ -14970,8 +15120,8 @@
       "claim_score": 23,
       "desc_len": 83,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 59,
+      "fixes": 2,
       "sources": [
         {
           "title": "u-blox 8 / M8 接收机描述与协议规范（UBX-13003221 R28） — §8.4 Static Hold、§8.5 航向冻结、§8.6 降级导航、§8.7 坐标框架、§9.6 UTC 表示、§9.7…",
@@ -14992,7 +15142,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 322 行（id 02-nmea-ubx）：NMEA 0183 语句（GGA/RMC/GSA/GSV/VTG）逐字段、校验和、UBX 二进制帧与配置、PPS 授时与漂移、解析代码与常见错误、多系统与坐标转换。"
+      "notes": "对 u-blox 8/M8 协议规范与 NEO-M8 数据手册核对 59 条：正确 57、已改正 2。GGA/RMC/GSA/GSV/VTG 字段、NAV-PVT 偏移、CFG-MSG/PRT/RATE/GNSS、nano 与闰秒、PPS 建议全部对上；CFG-NAV5 字段名与 WGS84 出处已改。",
+      "source_count": 4
     },
     "docs/hardware/gnss/index.mdx": {
       "title": "定位与 GNSS：模块、天线与 NMEA 解析",
@@ -15023,10 +15174,56 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "OpenOCD User's Guide",
+          "url": "https://openocd.org/doc/html/Debug-Adapter-Configuration.html"
+        },
+        {
+          "title": "OpenOCD User's Guide",
+          "url": "https://openocd.org/doc/html/Reset-Configuration.html"
+        },
+        {
+          "title": "OpenOCD User's Guide",
+          "url": "https://openocd.org/doc/html/GDB-and-OpenOCD.html"
+        },
+        {
+          "title": "OpenOCD User's Guide",
+          "url": "https://openocd.org/doc/html/Architecture-and-Core-Commands.html"
+        },
+        {
+          "title": "STMicroelectronics RM0008（STM32F10xxx 参考手册） — §31.4.3 JTAG 引脚内部上拉/下拉、§31.4.4 `SWJ_CFG` 释放调试脚、§31.8 SWD 协议（包结…",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics DS5319（STM32F103x8/xB 数据手册） — Table 5 引脚定义与复用功能（PA13/PA14/PA15/PB3/PB4）。",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "CMSIS-Core（Cortex-M）Register Mapping — DWT 的 COMP0～3/MASK0～3/FUNCTION0～3，以及 Cortex-M0/M0+ 没有 DWT/ITM 的说明。",
+          "url": "https://arm-software.github.io/CMSIS_5/latest/Core/html/regMap_pg.html"
+        },
+        {
+          "title": "SEGGER：J-Link RTT — RTT 不需要额外引脚、1.1 MB/s 与 3.5 MB/s、500 字节 ROM、24 字节控制块、阻塞/非阻塞模式。",
+          "url": "https://www.segger.com/products/debug-probes/j-link/technology/about-real-time-transfer/"
+        },
+        {
+          "title": "SEGGER：Unlimited Flash Breakpoints — 硬件断点用完后自动切换 flash 断点。",
+          "url": "https://www.segger.com/products/debug-probes/j-link/technology/flash-breakpoints/"
+        },
+        {
+          "title": "ESP-IDF：JTAG Debugging — ESP32 JTAG 引脚、OpenOCD 配置、GDB 启动、Secure Boot 对 JTAG 的影响。",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html"
+        },
+        {
+          "title": "ESP-IDF：Tips and Quirks — 2 个硬件断点/2 个观察点、32 flash + 32 IRAM 软件断点、JTAG 20/26 MHz 上限、`next` 退化为 `step`。",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/tips-and-quirks.html"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 341 行（id 01-swd-jtag）：SWD/JTAG 引脚与接线、SWD 协议与 DP/AP、调试器（ST-LINK/J-Link/DAPLink）与 OpenOCD 分工、断点/watchpoint、连接失败排查、目标电压与复位方式。",
+      "source_count": 11
     },
     "docs/hardware/debug-trace/02-trace.mdx": {
       "title": "CoreSight 与 trace：看程序到底跑了哪条路",
@@ -15040,10 +15237,60 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Linux Kernel",
+          "url": "https://docs.kernel.org/trace/coresight/coresight.html"
+        },
+        {
+          "title": "OpenOCD User's Guide",
+          "url": "https://openocd.org/doc/html/Architecture-and-Core-Commands.html"
+        },
+        {
+          "title": "OpenOCD User's Guide",
+          "url": "https://openocd.org/doc/html/TAP-Declaration.html"
+        },
+        {
+          "title": "CMSIS-Core（Cortex-M）Register Mapping — DWT 的 COMP0～3/MASK0～3/FUNCTION0～3、CYCCNT、PCSR、ITM 的 PORT/TER/TCR、TPIU…",
+          "url": "https://arm-software.github.io/CMSIS_5/latest/Core/html/regMap_pg.html"
+        },
+        {
+          "title": "CMSIS-Core",
+          "url": "https://arm-software.github.io/CMSIS_5/latest/Core/html/structDWT__Type.html"
+        },
+        {
+          "title": "SEGGER：J-Link RTT — RTT 的 1.1 MB/s 与 3.5 MB/s、500 字节 ROM、24 字节控制块、阻塞/非阻塞模式。",
+          "url": "https://www.segger.com/products/debug-probes/j-link/technology/about-real-time-transfer/"
+        },
+        {
+          "title": "ESP-IDF：Tracing — esp_trace 体系、SystemView、apptrace、Gcov、函数 trace 的分工。",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tracing/index.html"
+        },
+        {
+          "title": "ESP-IDF：Application Level Tracing Transport（apptrace） — post-mortem/streaming 两种模式、16 KB 块、4 字节块头、OpenOCD `e…",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tracing/transports.html"
+        },
+        {
+          "title": "STMicroelectronics RM0008（STM32F10xxx 参考手册） — §31.1 Cortex-M3 调试组件、§31.15 ETM、§31.17 TPIU。",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics DS8626（STM32F405/407 数据手册） — §3.39 Embedded Trace Macrocell。",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f405rg.pdf"
+        },
+        {
+          "title": "STMicroelectronics DS12110（STM32H743 数据手册） — §3.43 Debug infrastructure、4 KB embedded trace buffer、ETM/TPIU。",
+          "url": "https://www.st.com/resource/en/datasheet/stm32h743bi.pdf"
+        },
+        {
+          "title": "ESP-IDF：JTAG Debugging — ESP32 的 JTAG 引脚、不支持 SWD、OpenOCD 与 GDB 的启动方式。",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 348 行（id 02-trace）：CoreSight 组成（ETM/ETB/ETM4/ITM/TPIU）、SWO 与 RTT 的区别、trace 抓取与分析、指令/数据 trace、时间戳与覆盖、带宽与引脚、常见问题。",
+      "source_count": 12
     },
     "docs/hardware/debug-trace/index.mdx": {
       "title": "调试与追踪：SWD/JTAG、CoreSight 与 trace",
@@ -15059,8 +15306,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新栏目首页 66 行（不写 id、sidebar_position 0）：为什么需要调试与追踪、SWD/JTAG 与 CoreSight/trace 两页分工、两页顺序、与 STM32/ESP32 板卡页和 IDE 文档的关系、接线与目标电压的安全边界。",
+      "source_count": 0
     }
   },
   "backlog": [],
@@ -15606,5 +15854,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T21:55:25.287Z"
+  "updated_at": "2026-12-13T21:57:20.929Z"
 }
