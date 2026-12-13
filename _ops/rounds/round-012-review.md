@@ -88,3 +88,55 @@ docs 下 .mdx = 706（703 → 706）
 - E2 三页非空行 309 / 309，index 60，符合 new_pages 口径。
 - 本轮 diff 只含 11 个任务页 + `_ops/rounds` 文件；无删页改名；`scripts/` 无改动。
 - **流程问题（第四次出现）**：Q 线在第 9、10、11、12 四轮都没有在写作阶段被执行，每轮都靠集中修复补一次。建议在选页步骤就把 Q 任务明确派给 E2 分支（同属站点导航与口径一致性），或给 Q 单列一个执行步骤；否则每轮固定多一个「复核 → 不通过 → 修复」来回。
+
+---
+
+# 第 12 轮复检（第 2 次，集中修复后）
+
+- 复检时间：2026-12-13
+- 复检对象：`7873995`（集中修复，第 1 次不通过后的修复提交）
+- 结论：**通过**
+
+## R1. 唯一未通过项核销
+
+| 位置 | 修复内容 | 核销 |
+| --- | --- | --- |
+| `docs/hardware/index.mdx:50` | 「## 七个横向专题」→「## 八个横向专题」 | 是 |
+| `docs/hardware/index.mdx:52` | 「下面七个专题…」→「下面八个专题…」 | 是 |
+| `docs/hardware/index.mdx:63` | 专题表尾新增「热设计与散热 `./thermal/`」一行 | 是 |
+| `docs/hardware/index.mdx:66` | 「这七个专题…」→「这八个专题…」 | 是 |
+
+结构化核对：横向专题行 8 个（电源与功耗、PCB 与 EMC、射频与天线、传感器与执行器、量产与可靠性、工业现场总线、测量与仪器、热设计与散热），加 3 个芯片系列行共 11 行；全文「六个」0 处、「七个」0 处、「八个」3 处。
+
+改动面：`git show 7873995 --name-status` 只含 `docs/hardware/index.mdx`（+4/−3）、`_ops/rounds/round-012-fix.md`、`_ops/rounds/round-012.json`；未碰 `sidebars.ts` 与热设计三页；`scripts/` 无改动。
+
+## R2. 门禁、来源与六项检查（全部 exit 0）
+
+```
+gate --round round-012.json --strict → 11 页，错误 0，告警 0
+sources --round round-012.json       → 37 个 URL，失败 0 / 37
+check_sidebar.js  → sidebars.ts OK
+check_docid.py    → 706 文件 id 与文件名一致
+check_jsx_safe.py → 无参 20 文件 OK
+check_links.py    → 所有相对链接有效（新增 ./thermal/ 通过）
+check_mdx_all.py  → 706 文件 0 问题
+check_frontmatter.py → 706 文件 0 问题
+```
+
+## R3. 构建
+
+```
+npm run build → [SUCCESS]，exit 0，postbuild OK
+build/**/index.html = 708（与第 1 次复核持平，未回退）
+```
+
+产物直读 `build/docs/hardware/index.html`：`href=/docs/hardware/thermal/` 2 处（正文表格 + 侧边栏）、「八个横向专题」7 处、「这八个专题」1 处、「七个横向专题」0 处、「热设计与散热」3 处；热设计三页产物 3/3 存在。
+
+## R4. 复检结论
+
+第 1 次不通过的唯一原因（Q-hardware-index 未执行）已消除：板块首页标题、两处正文与专题表都改到「八」，热设计栏目在板块首页与侧边栏都有入口。门禁 0 错 0 警、来源 37/37、六项检查全过、构建 708 页未回退，抽查三页结论沿用第 1 次复核（本轮修复未触碰这三页），**通过**，可进入发布上线。
+
+## R5. 遗留流程建议（不阻断）
+
+Q 线连续四轮无人认领的问题本轮仍靠集中修复补。下轮选页时建议把 Q 任务并入 E2 分支或单列步骤。
+
