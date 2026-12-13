@@ -2,218 +2,500 @@
 id: 32-i2c-deep
 title: 32 I2C 深入
 sidebar_position: 32
-description: I2C 的电气特性与上拉电阻计算、时钟延展、总线死锁的成因与解卡、7 位地址的两种写法、以及调试手段。
+description: I2C 的开漏电气与上拉电阻算例、时钟延展与死锁解卡、7 位地址的两种写法、多主仲裁，以及 ESP-IDF 新旧两代驱动的差异与完整代码。
 ---
 
 # 32 I2C 深入
 
-**本课目标**：能算出正确的上拉电阻，能解开死锁的总线。
+**本课目标**：能把上拉电阻算出范围、能判断一次失败卡在哪一层、能把死锁的总线救回来，并能用 ESP-IDF 新驱动写出一段带超时和错误处理的读写代码。
 
-## 电气基础
+这一课假设你已经会用 I2C 接一个 OLED 或传感器。如果还没接过，先看 [12 I2C 接 OLED](./12-i2c)，那一课讲的是"怎么接上、怎么扫到地址"；这一课讲"接上之后为什么不稳、怎么算、怎么救"。
 
-:::info[I2C 是"开漏 + 上拉"]
+## 先定位：I2C 出问题只有四类
+
+| 现象 | 大概率在哪一层 | 先看哪一节 |
+| --- | --- | --- |
+| 扫描不到任何设备，或时有时无 | 电气层：上拉、共地、供电 | 第 1～2 节 |
+| 单个设备正常，挂第 3 个开始出错 | 电气层：总线电容与上升时间 | 第 2 节 |
+| 偶发 NAK、读回 0xFF、读回 0x00 | 协议层：地址、时钟延展、从机没准备好 | 第 4～5 节 |
+| 总线彻底不动，SCL 或 SDA 一直是低 | 死锁：从机拉着线等时钟 | 第 6 节 |
+| 多主系统偶发丢包 | 仲裁：两个主机同时发 | 第 7 节 |
+| 换到 ESP-IDF v6 后编译告警或行为变了 | 软件层：新旧驱动 API | 第 8 节 |
+
+:::tip[排查顺序不要反]
+先量电平（两条线空闲是否都是高）、再量波形（上升沿是否够快）、最后才怀疑地址和代码。九成的"地址不对"其实是上拉或接线问题。
+:::
+
+## 1. 电气层：开漏、线与、阈值
+
+### 1.1 开漏决定了"高电平不是推出来的"
+
+I2C 的 SDA 和 SCL 都是开漏（open-drain）：每个设备只能把线拉到地，不能主动把线推到 VDD。线回到高电平，全靠上拉电阻。
+
+这带来两个后果：
+
+1. **线与**：只要有一个设备拉低，整条线就是低。多主仲裁和"从机拉住 SCL"都建立在这个物理事实上。
+2. **上升沿是 RC 充电**：从低到高的速度由上拉电阻和总线电容决定。电阻越大越省电，但边沿越慢。
+
+推挽输出不能直接并联在 I2C 总线上：一个想输出高、一个想输出低，就是电源对地短路。这也是为什么 I2C 器件手册里 SDA/SCL 一定标"open-drain"。
+
+### 1.2 阈值不是"3.3 V 就是高"
+
+I2C 规范把高、低电平定义成 VDD 的比例，而不是固定电压。接收方在 0.3 VDD 以下认低、0.7 VDD 以上认高，中间是不确定区（UM10204 Rev 7.0 表 11 的 VIH/VIL）。ESP32 的 GPIO 阈值比这个更严：
+
+| 参数 | I2C 规范（UM10204 表 11） | ESP32 数据手册（表 5-3） | 设计时怎么用 |
+| --- | --- | --- | --- |
+| VIL（认低上限） | 0.3 × VDD | 0.25 × VDD | 取更严的 0.25 VDD |
+| VIH（认高下限） | 0.7 × VDD | 0.75 × VDD | 取更严的 0.75 VDD |
+| VOL（输出低） | 0.4 V @ 3 mA 灌电流 | 0.1 × VDD（最大驱动） | 按 0.4 V 算上拉下限 |
+| 引脚电容 CIN | 10 pF（规范上限） | 2 pF（典型） | 估算总线电容时按实际器件累加 |
+| 内部上拉 | 不规定 | 45 kΩ（典型） | 不能当 I2C 上拉用 |
+
+最后一行是两个容易混的量：ESP32 数据手册里 RPU = 45 kΩ 是"内部弱上拉"，只适合按键之类的静态电平；I2C 的上升时间要求它远远不够（第 2.5 节算给你看）。STM32F103 的内部上拉是 30～50 kΩ（DS5319 Rev 20 表 36），同样不能当 I2C 上拉。
+
+### 1.3 上升时间就是 RC 充电
+
+把总线看成一个 RC 回路：上拉电阻 R 给总线电容 C 充电。从 0.3 VDD 充到 0.7 VDD 的时间是：
+
 ```text
-每个设备只能把线拉低（开漏），不能主动拉高。
-高电平完全靠上拉电阻。
+t_r = 0.8473 × R × C_bus
 ```
 
-**这带来两个重要结论**：
+0.8473 不是经验系数，而是从 RC 充电公式解出来的：t = -RC × ln(1 - V/VDD)，代入 0.3 和 0.7 两个点相减，得到 ln(0.7/0.3) ≈ 0.8473。TI 的 SLVA689 第 2 节把它写成式 (5)，并给出下面的规范表（Table 2-1）：
 
-1. **任何设备拉低，总线就是低** —— 这实现了"线与"，也是仲裁和多主的基础
-2. **上升沿是 RC 充电** —— 上升时间由 R x C 决定，**电阻太大边沿就变慢**
-:::
+| 模式 | 最高速率 | t_r 上限 | 单条线电容 C_b 上限 | 低电平灌电流 |
+| --- | --- | --- | --- | --- |
+| 标准模式（Sm） | 100 kbit/s | 1000 ns | 400 pF | 3 mA @ VOL 0.4 V |
+| 快速模式（Fm） | 400 kbit/s | 300 ns | 400 pF | 3 mA @ VOL 0.4 V |
+| 快速模式+（Fm+） | 1 Mbit/s | 120 ns | 550 pF | 20 mA @ VOL 0.4 V |
+| 高速模式（Hs） | 3.4 Mbit/s | 见规范 §6.2 的 Hs 时序表 | 100～400 pF | 3 mA |
+| 超快模式（UFm） | 5 Mbit/s | 推挽，不适用 | 不适用 | 推挽输出 |
 
-## 上拉电阻怎么算
+Fm+ 的数字来自 I2C 官方站点的 Fast Mode Plus 页；Sm/Fm 的数字在 UM10204 表 11 和 TI SLVA689 表 2-1 里一致。注意 Fm+ 的 20 mA 是"器件要能灌 20 mA"，不是"你可以随便把电阻降到 100 Ω"：电阻太小，低电平会被抬高，VOL 反而超标。
 
-:::danger[两个约束把它夹在中间]
-**下限（不能太小）**：低电平时灌电流不能超过器件能力
+## 2. 上拉电阻：两条约束把它夹在中间
 
-```text
-R_min = (VDD - VOL) / IOL_max
+### 2.1 下限：低电平时不能灌爆
 
-典型：VOL = 0.4V，IOL_max = 3mA，VDD = 3.3V
-R_min = (3.3 - 0.4) / 0.003 = 970 欧
-```
-
-**上限（不能太大）**：上升时间必须满足规范
+线被拉低时，电流从 VDD 经上拉电阻灌进器件的开漏管。灌电流不能超过器件在 VOL 下保证的能力：
 
 ```text
-t_r = 0.847 x R x C_bus     （从 30% 到 70%，近似）
-标准模式（100kHz）：t_r <= 1000 ns
-快速模式（400kHz）：t_r <= 300 ns
+R_min = (VDD - VOL_max) / IOL
 ```
-:::
 
-**举例**：总线电容 100pF，快速模式要求 t_r 不大于 300ns
+3.3 V、VOL 0.4 V、IOL 3 mA 时：
 
 ```text
-300ns = 0.847 x R x 100pF
-R = 3540 欧
-故选 2.2k 或 3.3k，留余量
+R_min = (3.3 - 0.4) / 0.003 = 966.7 Ω
 ```
 
-:::warning[为什么开发板上常见 4.7k]
-**因为大多数小板子总线电容很小（小于 50pF），4.7k 就够。**
+所以 3.3 V 系统里 1 kΩ 是下限附近，不能再小。5 V 系统按 5 V 算，同样是 1.5 kΩ 左右，不要拿 3.3 V 的结论直接套。
 
-**但设备多、线长时 4.7k 会导致边沿太慢，通信失败。**
+### 2.2 上限：上升沿不能太慢
 
-**症状**："单独接一个设备正常，接三四个就出错"。
-:::
+把 1.3 节的公式反解：
 
-:::danger[**不要用芯片内部弱上拉**]
-**STM32 的内部上拉约 30～50k** —— 对 I2C 来说太大，边沿极慢。
-
-**必须外接 2.2k～10k 的电阻。**
-:::
-
-## 7 位地址的两种写法
-
-:::danger[这是 I2C 最经典的混乱来源]
 ```text
-器件手册写的 0x68（7 位）
-实际总线上发送的字节：
-  写 = 0x68 << 1 | 0 = 0xD0
-  读 = 0x68 << 1 | 1 = 0xD1
+R_max = t_r / (0.8473 × C_bus)
 ```
 
-**不同代码库的要求不同**：
+C_bus 是整条线的电容：主机引脚 + 每个从机引脚（按手册的 CIN，没有就按 10 pF 估）+ PCB 走线 + 排线 + 连接器。器件越多、线越长，C_bus 越大，R_max 越小。
 
-| 平台 | 传什么 |
-| --- | --- |
-| **STM32 HAL** | **7 位地址左移一位后的值**（即 0xD0） |
-| Linux i2c-dev | 7 位原值（0x68） |
-| Python smbus2 | 7 位原值（0x68） |
-| 部分 Arduino 库 | 7 位原值 |
-:::
+### 2.3 四组算例（3.3 V，IOL 3 mA）
 
-**扫描法判断**：用"扫 0x00～0x7F"和"扫 0x00～0xFF"各试一次，看哪个能扫到设备。
+| C_bus | 100 kHz 时 R_max | 400 kHz 时 R_max | R_min | 可选的 R | 选完后的 t_r（400 kHz） |
+| --- | --- | --- | --- | --- | --- |
+| 50 pF | 23.6 kΩ | 7.08 kΩ | 967 Ω | 4.7 kΩ | 199 ns |
+| 100 pF | 11.8 kΩ | 3.54 kΩ | 967 Ω | 2.2 kΩ | 186 ns |
+| 200 pF | 5.90 kΩ | 1.77 kΩ | 967 Ω | 1.5 kΩ | 254 ns |
+| 400 pF | 2.95 kΩ | 885 Ω | 967 Ω | **无解** | 见 2.4 节 |
 
-## 时钟延展（Clock Stretching）
+前两行是开发板最常见的情况：一条短线、一两个器件，2.2 kΩ 或 4.7 kΩ 都能跑 400 kHz。第三行已经接近上限，1.5 kΩ 只剩 46 ns 余量；如果再用 ESP32 自己的 0.75/0.25 阈值复核，1.5 kΩ 在 200 pF 下需要 1.0986 × 1500 × 200 pF ≈ 330 ns，超过 300 ns，这时应该降到 1.2 kΩ（264 ns）或减少总线电容。
 
-:::info[从机可以拉住 SCL 让主机等]
-**从机来不及处理时，把 SCL 保持低** —— 主机发下一个时钟脉冲时发现 SCL 没释放，就等着。
+### 2.4 400 pF 时为什么"算不出来"
 
-**用途**：ADC 转换、EEPROM 写周期。
-:::
+400 pF、400 kHz：R_max = 300 ns / (0.8473 × 400 pF) = 885 Ω，而 R_min = 967 Ω。上限比下限还小，说明在"3 mA 灌电流、VOL 0.4 V"的普通器件上，400 pF 跑满 400 kHz 已经没有任何合规的电阻值。
 
-:::warning[不是所有主机都支持]
-**很多硬件 I2C 外设（包括某些 STM32 型号）不支持时钟延展** —— 会导致数据错乱。
+这不是公式错了，而是 400 pF 本来就是规范允许的极限，极限处没有余量。实际做法只有三条：
 
-**症状**：某些器件（尤其慢速 ADC/EEPROM）偶发读错。
+1. **减小 C_bus**：缩短线、去掉转接板、减少挂在总线上的器件。
+2. **降速**：400 pF 跑 100 kHz 时 R_max = 2.95 kΩ，1.5～2.2 kΩ 完全够。
+3. **换更强的驱动**：Fm+ 器件允许 20 mA 灌电流，R_min 降到约 145 Ω，才可能在 550 pF 下跑 1 Mbit/s；但这要求总线上每个器件都支持 Fm+，不能只换主机。
 
-**对策**：降速（100kHz 甚至 50kHz）、或改用软件 I2C。
-:::
+### 2.5 为什么内部 45 kΩ 上拉不行
 
-## 总线死锁与解卡
+ESP32 内部上拉典型 45 kΩ（数据手册表 5-3）。假设总线只有 100 pF：
 
-:::danger[死锁是怎么发生的]
 ```text
-1. 主机读数据，从机正在输出 0（把 SDA 拉低）
-2. 主机中途复位或异常，停止发时钟
-3. 从机还在等下一个时钟，继续拉低 SDA
-4. 主机重新初始化，想发 START —— 但 SDA 被拉低，START 条件发不出来
-导致永久死锁
+t_r = 0.8473 × 45 kΩ × 100 pF ≈ 3.81 μs
 ```
-:::
 
-**解卡的标准手法：手动补 9 个时钟**
+这是 400 kHz 允许值（300 ns）的 12 倍多，连 100 kHz（1000 ns）都过不了。所以 `enable_internal_pullup` 只能在"临时扫个地址、线很短、速率很低"时救急，正式产品必须外接上拉。ESP-IDF 文档也明确写了内部上拉"not strong enough to pullup buses under high-speed frequency"。
+
+### 2.6 上拉接到哪个电源
+
+上拉电阻接 **3.3 V**，不要接 5 V。原因不是"5 V 会烧 ESP32"这么简单：I2C 的高电平由总线电源决定，接 5 V 时 SDA/SCL 空闲就是 5 V，而 ESP32 的 GPIO 不是 5 V 容忍的（数据手册绝对最大额定值里 VDD+0.3 V 就是上限）。
+
+如果总线上有必须 5 V 的器件，正确做法是电平转换器或 I2C 隔离/缓冲器，不是"把上拉接到 5 V 再串个电阻碰运气"。
+
+## 3. 一次读写长什么样
+
+以"读 WHO_AM_I 寄存器（0x75）"为例，一次典型的寄存器读是"写寄存器地址 + 重复 START + 读数据"：
+
+```mermaid
+sequenceDiagram
+    participant M as ESP32（主机）
+    participant S as 从机（地址 0x68）
+    M->>S: START
+    M->>S: 0xD0（7 位地址 0x68 左移 + 写）
+    S-->>M: ACK
+    M->>S: 0x75（寄存器地址）
+    S-->>M: ACK
+    M->>S: 重复 START
+    M->>S: 0xD1（地址左移 + 读）
+    S-->>M: ACK
+    S-->>M: 数据字节
+    M-->>S: NACK（最后一个字节，告诉从机别再发）
+    M->>S: STOP
+```
+
+| 操作 | 总线上的字节序列（7 位地址 0x68） | 谁驱动 SDA |
+| --- | --- | --- |
+| 写一个寄存器 | START、0xD0、ACK、寄存器地址、ACK、数据、ACK、STOP | 主机 |
+| 读一个寄存器 | START、0xD0、ACK、寄存器地址、ACK、重复 START、0xD1、ACK、数据、NACK、STOP | 主机发地址，从机发数据 |
+| 只写不读 | START、0xD0、ACK、数据、ACK、STOP | 主机 |
+| 连续读 | 读地址之后每字节由主机 ACK，最后一字节 NACK | 从机发数据，主机回 ACK/NACK |
+
+几个容易被忽略的点：
+
+- **ACK 是接收方拉低 SDA**，不是发送方。主机读最后一个字节时必须回 NACK，否则从机会继续发，收尾就乱了。
+- **重复 START 不是 STOP + START**。重复 START 期间总线不释放，多主系统里不会丢掉总线控制权。
+- **数据在 SCL 高电平期间必须稳定**，变化只发生在 SCL 低电平期间。示波器上看到 SCL 高时 SDA 跳变，就是时序或代码有问题。
+
+## 4. 地址：7 位、8 位与扫描
+
+### 4.1 同一颗芯片，几种写法
+
+器件手册写"地址 0x68"，指的是 7 位地址。总线上实际发送的第一个字节是"7 位地址左移一位，最低位放 R/W"：
+
+```text
+写：0x68 << 1 | 0 = 0xD0
+读：0x68 << 1 | 1 = 0xD1
+```
+
+| 平台或库 | 传给它什么 | 依据 |
+| --- | --- | --- |
+| ESP-IDF 新驱动 `i2c_master_bus_add_device` | **7 位原值 0x68** | ESP-IDF 文档明确写"use the 7-bit address instead of an 8-bit address" |
+| Linux `i2c-dev` | 7 位原值 0x68 | `I2C_SLAVE` ioctl 用 7 位地址 |
+| Python `smbus2` | 7 位原值 0x68 | 同上 |
+| STM32 HAL `HAL_I2C_Master_Transmit` | **左移后的 8 位值 0xD0** | HAL 的参数是含 R/W 位的地址，具体以你手上的 HAL 版本注释为准 |
+| 部分 Arduino 库 | 7 位原值 | 库内部自己左移 |
+
+最稳的判断方法不是背表，而是**两种都试一次**：先传 0x68，再传 0xD0，看哪个能 ACK。能 ACK 的那个就是这颗库要的写法。
+
+### 4.2 扫描：先确认设备在，再写业务
+
+ESP-IDF 新驱动有 `i2c_master_probe()`，专门用来探测某个地址上有没有设备。它只发地址、看有没有 ACK，不读写寄存器：
 
 ```c
-/* 在初始化 I2C 之前调用 */
-void i2c_bus_recover(void)
+#include "driver/i2c_master.h"
+#include "esp_log.h"
+
+static const char *TAG = "i2cscan";
+
+void i2c_scan(i2c_master_bus_handle_t bus)
 {
-    /* 把引脚切成 GPIO 开漏输出 */
-    gpio_set_mode_open_drain(SCL_PIN);
-    gpio_set_mode_open_drain(SDA_PIN);
-
-    gpio_write(SCL_PIN, 1);
-    gpio_write(SDA_PIN, 1);
-    delay_us(10);
-
-    /* 补最多 9 个时钟 */
-    for (int i = 0; i < 9; i++) {
-        if (gpio_read(SDA_PIN)) break;      /* SDA 已经释放 */
-        gpio_write(SCL_PIN, 0); delay_us(5);
-        gpio_write(SCL_PIN, 1); delay_us(5);
+    for (uint8_t addr = 0x08; addr <= 0x77; addr++) {
+        esp_err_t err = i2c_master_probe(bus, addr, 20);   /* 20 ms 超时 */
+        if (err == ESP_OK) {
+            ESP_LOGI(TAG, "found 0x%02X", addr);
+        } else if (err != ESP_ERR_NOT_FOUND) {
+            ESP_LOGW(TAG, "probe 0x%02X: %s", addr, esp_err_to_name(err));
+        }
     }
-
-    /* 补一个 STOP 条件：SCL 高时 SDA 由低变高 */
-    gpio_write(SCL_PIN, 0); delay_us(5);
-    gpio_write(SDA_PIN, 0); delay_us(5);
-    gpio_write(SCL_PIN, 1); delay_us(5);
-    gpio_write(SDA_PIN, 1); delay_us(5);
 }
 ```
 
-:::tip[为什么是 9 个时钟]
-**一个字节 8 位 + 1 个 ACK 位 = 9 个时钟。**
+扫描范围为什么是 0x08～0x77：0x00～0x07 和 0x78～0x7F 这两段被保留给通用呼叫、START 字节、10 位地址前缀等特殊用途（UM10204 Rev 7.0 §3.2.9 与表 8）。把它们也扫进去，轻则误报，重则触发器件的特殊行为。
 
-**补够 9 个，任何"半途卡住的字节传输"都能被推完**，从机释放 SDA。
+:::warning[扫描失败不一定是没接设备]
+`i2c_master_probe` 返回 `ESP_ERR_TIMEOUT`，先查上拉和共地；返回 `ESP_ERR_NOT_FOUND`，才是这个地址上没人应答。ESP-IDF 文档特意提醒：probe 之前 SDA/SCL 必须有上拉，否则超时是必然的。
 :::
 
-:::warning[预防比解卡更重要]
-- **加上拉电阻**（很多人省掉，导致边沿异常）
-- **通信失败时先发 STOP 再重试**
-- **超时要短**（别在死锁时无限等）
-- **复位后先做总线恢复**
-:::
+### 4.3 10 位地址
 
-## 调试手段
+10 位地址用两个字节：第一个字节的高 5 位固定 11110，后两位是地址的高 2 位，最低位是 R/W；第二个字节是地址的低 8 位。日常传感器几乎都是 7 位，遇到 10 位器件时把 `dev_addr_length` 设成 `I2C_ADDR_BIT_LEN_10`，地址仍传原值，不要自己拼字节。
 
-| 手段 | 能看到什么 |
-| --- | --- |
-| **逻辑分析仪** | 完整时序、地址、ACK/NAK |
-| 万用表 | 只有静态电平（**看不到通信**） |
-| 示波器 | 边沿质量、上升时间、毛刺 |
-| 软件扫描 | 哪些地址有响应 |
+## 5. 时钟延展：从机可以让主机等
+
+### 5.1 机制
+
+I2C 规范允许从机在忙不过来时把 SCL 拉住不放（UM10204 §3.1.9）。主机发下一个时钟时发现 SCL 没有按预期变高，就必须等，直到从机释放。典型场景是 ADC 转换、EEPROM 写周期、传感器做内部计算。
+
+规范同时说明：时钟延展是**可选**的，很多从机根本没有 SCL 驱动器，也就不会延展。所以"从机不延展"不是错误，只是主机不能假设它一定快。
+
+### 5.2 ESP32 的两个边界
+
+- **ESP32 作从机时不支持时钟延展**（ESP-IDF I2C 文档明确写了这一点）。如果主机比 ESP32 从机快，只能靠应用层校验、GPIO 握手或降速来同步。
+- **ESP32 作主机时**，`i2c_device_config_t::scl_wait_us` 决定等多久。ESP-IDF 文档提醒：从机可能延展很长时间，"甚至 12 ms"，这个值不要设得太小；设 0 表示用寄存器默认值。
 
 ```c
-/* 地址扫描 */
-for (uint8_t addr = 0x08; addr < 0x78; addr++) {
-    if (i2c_ping(addr << 1) == 0) {
-        printf("found 0x%02X\n", addr);
+i2c_device_config_t dev_cfg = {
+    .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+    .device_address  = 0x48,       /* ADS1115，7 位原值 */
+    .scl_speed_hz    = 100000,     /* 慢器件先降到 100 kHz */
+    .scl_wait_us     = 2000,       /* 给时钟延展留 2 ms */
+};
+```
+
+### 5.3 症状与对策
+
+| 症状 | 可能原因 | 对策 |
+| --- | --- | --- |
+| 读 EEPROM 刚写完立刻读，偶发 NAK | 写周期内从机不响应 | 等写周期（查手册的 tWR）再读，或轮询 ACK |
+| 慢速 ADC 偶发读错 | 主机没等够时钟延展 | 增大 `scl_wait_us`、降速 |
+| 换一块板就正常，换回来又错 | 那块板的从机延展更长 | 不要用"这块板能跑"当结论 |
+| ESP32 作从机，主机读不到 | 从机不支持延展 | 降主机速率或加握手信号 |
+
+## 6. 死锁与解卡
+
+### 6.1 死锁是怎么发生的
+
+最典型的一种：主机正在读，从机把 SDA 拉低表示某一位是 0；主机这时复位、重启或任务被删，不再发时钟；从机还在等下一个时钟，于是继续拉着 SDA。主机重新初始化后想发 START，但 START 的定义是"SCL 高时 SDA 由高变低"，SDA 本来就是低，START 发不出来，总线永久卡住。
+
+```mermaid
+flowchart LR
+    A[主机读数据<br/>从机输出 0] --> B[主机异常复位<br/>停止发时钟]
+    B --> C[从机继续拉低 SDA<br/>等下一个时钟]
+    C --> D[主机重新初始化<br/>想发 START]
+    D --> E{SDA 是否为高?}
+    E -- 否 --> F[START 发不出<br/>总线死锁]
+    E -- 是 --> G[正常通信]
+    F --> H[补 9 个时钟<br/>再发 STOP]
+    H --> G
+```
+
+### 6.2 为什么是 9 个时钟
+
+一个字节 8 位，加 1 个 ACK 位，正好 9 个时钟。从机如果是"发到一半被卡住"，补够 9 个时钟就能把它正在发的这个字节推完，从机释放 SDA。UM10204 §3.1.16 的原文就是"controller should send nine clock pulses"。
+
+补完 9 个时钟后还要补一个 STOP：SCL 低时把 SDA 拉低，SCL 拉高，再把 SDA 拉高。这样总线回到空闲状态，后续的 START 才合法。
+
+### 6.3 软件解卡代码（ESP-IDF）
+
+关键点：先把 I2C 外设释放掉（`i2c_del_master_bus`），否则引脚还挂在 I2C 控制器上，你手动拉电平没有效果。
+
+```c
+#include "driver/gpio.h"
+#include "esp_rom_sys.h"
+
+/* 在 i2c_del_master_bus() 之后调用；scl/sda 是 GPIO 编号 */
+void i2c_bus_recover(gpio_num_t scl, gpio_num_t sda)
+{
+    gpio_set_direction(scl, GPIO_MODE_INPUT_OUTPUT_OD);
+    gpio_set_direction(sda, GPIO_MODE_INPUT_OUTPUT_OD);
+    gpio_set_level(scl, 1);
+    gpio_set_level(sda, 1);
+    esp_rom_delay_us(10);
+
+    /* 补最多 9 个时钟，SDA 一旦被释放就停 */
+    for (int i = 0; i < 9 && gpio_get_level(sda) == 0; i++) {
+        gpio_set_level(scl, 0);
+        esp_rom_delay_us(5);
+        gpio_set_level(scl, 1);
+        esp_rom_delay_us(5);
     }
+
+    /* 补一个 STOP：SCL 高时 SDA 由低变高 */
+    gpio_set_level(scl, 0);
+    esp_rom_delay_us(5);
+    gpio_set_level(sda, 0);
+    esp_rom_delay_us(5);
+    gpio_set_level(scl, 1);
+    esp_rom_delay_us(5);
+    gpio_set_level(sda, 1);
+    esp_rom_delay_us(5);
 }
 ```
 
-:::danger[万用表看不出 I2C 是否在工作]
-**I2C 空闲时 SDA/SCL 都是高电平** —— 用万用表量永远是 3.3V，看不出任何信息。
+### 6.4 驱动层还有一条路
 
-**必须用逻辑分析仪或示波器。**
+ESP-IDF 新驱动提供 `i2c_master_bus_reset()`，重置整个总线。它适合"外设状态机卡住"的情况，但**不能替代上面的 GPIO 解卡**：如果从机真的把 SDA 拉死，复位主机外设并不会让从机松手。
+
+```c
+/* 先试驱动复位；仍失败再做 GPIO 9 时钟恢复 */
+esp_err_t err = i2c_master_bus_reset(bus);
+if (err != ESP_OK) {
+    ESP_LOGW(TAG, "bus reset failed: %s", esp_err_to_name(err));
+}
+```
+
+### 6.5 预防比解卡更重要
+
+- 上拉电阻不要省，边沿太慢会制造各种"偶发"。
+- 每次事务都给超时，不要用 `-1`（永远等）当默认值；`i2c_master_transmit()` 的 `xfer_timeout_ms` 传 -1 时，总线卡住就是任务永久阻塞。
+- 读操作失败时先发 STOP 再重试，不要在半个事务上继续。
+- 复位或深睡唤醒后，先做一次总线恢复，再初始化 I2C。
+- 从机有复位脚时，优先用硬件复位；UM10204 §3.1.16 也是这个顺序：先硬件复位/断电，再考虑 9 个时钟。
+
+## 7. 多主仲裁：线与带来的免费功能
+
+多主系统里，两个主机可能同时发 START。仲裁逐位进行：每个主机发一位的同时读回总线，如果自己发 1 却读到 0，说明另一个主机发了 0，自己立刻退出，转为从机模式，等总线空闲再重试。因为 0 会"赢"，所以仲裁不会破坏正在传输的数据。
+
+ESP32 的 I2C 控制器支持多主多从（ESP32 TRM §21.2）。但实际项目里很少用多主，原因不是硬件不行，而是**应用层没有统一的调度**：两个主机都觉得自己应该发，就会不停冲突重试，吞吐反而下降。多主系统要设计好谁在什么时间发，或者干脆用一根 GPIO 做"总线忙"握手。
+
+对绝大多数项目，真正要关心的是**地址冲突**，不是仲裁：同一总线上两个 0x68，扫描能扫到，但读谁的数据取决于谁先应答，表现为"数据偶尔变成另一个传感器的"。
+
+## 8. ESP-IDF 两代 API：旧驱动已经 EOL
+
+### 8.1 两代模型
+
+| 维度 | 旧驱动（`driver/i2c.h`） | 新驱动（`driver/i2c_master.h`） |
+| --- | --- | --- |
+| 初始化 | `i2c_param_config()` + `i2c_driver_install()` | `i2c_new_master_bus()` 建总线，`i2c_master_bus_add_device()` 挂设备 |
+| 一次事务 | `i2c_cmd_link_create()` 组命令链，`i2c_master_cmd_begin()` 执行 | 直接调用 `i2c_master_transmit()` / `i2c_master_receive()` / `i2c_master_transmit_receive()` |
+| 地址 | 8 位（含 R/W） | 7 位原值 |
+| 超时 | 命令链里带 tick 超时 | 每个函数带 `xfer_timeout_ms` |
+| 多设备 | 自己管总线锁 | 总线-设备模型，驱动内部加锁 |
+| 状态 | v6.0 起 EOL，计划 v7.0 移除 | 当前推荐 |
+
+ESP-IDF v6.0 迁移指南写得很明确：旧 I2C 驱动（`driver/i2c.h`）在 v6.0 被标记为 End-of-Life，计划在 v7.0 彻底移除，不再提供更新、修 bug 和安全补丁。新项目没有理由再用旧驱动；老项目要么迁，要么在 `menuconfig` 里临时压掉弃用告警，但这只是拖时间。
+
+### 8.2 一个行为变化：NACK 的错误码
+
+v6.0 起，`i2c_master_transmit()`、`i2c_master_transmit_receive()` 等函数在总线上收到 NACK 时返回 `ESP_ERR_INVALID_RESPONSE`，不再是 `ESP_ERR_INVALID_STATE`。如果你按旧错误码写了重试逻辑，升级后会"重试不触发"，这是实际会踩的坑。
+
+### 8.3 新驱动的完整初始化
+
+```c
+#include "driver/i2c_master.h"
+#include "esp_log.h"
+
+static const char *TAG = "i2c";
+static i2c_master_bus_handle_t s_bus;
+static i2c_master_dev_handle_t s_dev;
+
+esp_err_t i2c_init(void)
+{
+    i2c_master_bus_config_t bus_cfg = {
+        .i2c_port = I2C_NUM_0,
+        .sda_io_num = GPIO_NUM_21,
+        .scl_io_num = GPIO_NUM_22,
+        .clk_source = I2C_CLK_SRC_DEFAULT,
+        .glitch_ignore_cnt = 7,          /* 小于 7 个模块时钟的毛刺被滤掉 */
+        .flags.enable_internal_pullup = false,  /* 正式板必须外接上拉 */
+    };
+    esp_err_t err = i2c_new_master_bus(&bus_cfg, &s_bus);
+    if (err != ESP_OK) return err;
+
+    i2c_device_config_t dev_cfg = {
+        .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+        .device_address  = 0x68,         /* 7 位原值 */
+        .scl_speed_hz    = 400000,
+        .scl_wait_us     = 1000,         /* 给时钟延展留 1 ms */
+    };
+    return i2c_master_bus_add_device(s_bus, &dev_cfg, &s_dev);
+}
+```
+
+:::danger[ESP32 的 I2C 速率上限以驱动为准]
+ESP32 数据手册写 I2C "up to 5 MHz, yet constrained by SDA pull-up strength"，但 ESP-IDF 的 I2C 文档明确警告：主机模式 SCL 不应大于 400 kHz。5 MHz 是外设能力的上限，不是驱动和普通开漏总线能稳定跑的频率。要跑 1 MHz 以上，先确认从机支持 Fm+/Hs，再按第 2 节重算上拉和电容，不能只看主机。
 :::
 
-## 常见坑
+## 9. 一次带错误处理的寄存器读
+
+把上面的东西拼起来，读一个 8 位寄存器：
+
+```c
+esp_err_t i2c_read_reg(uint8_t reg, uint8_t *val)
+{
+    esp_err_t err = i2c_master_transmit_receive(
+        s_dev, &reg, 1, val, 1, 100);    /* 100 ms 超时 */
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "read 0x%02X failed: %s", reg, esp_err_to_name(err));
+        /* NACK 在 v6.0 是 ESP_ERR_INVALID_RESPONSE；超时是 ESP_ERR_TIMEOUT */
+        if (err == ESP_ERR_TIMEOUT) {
+            i2c_master_bus_reset(s_bus);  /* 先救总线，再让上层重试 */
+        }
+    }
+    return err;
+}
+```
+
+这段代码里三个细节值得记住：
+
+1. **`reg` 是"要读的寄存器地址"，不是设备地址**。设备地址已经在 `s_dev` 里了。
+2. **超时不要省**。没有超时的 I2C 调用在从机掉电时会卡死整个任务。
+3. **超时后先复位总线再重试**。连续重试一个已经卡住的总线，通常只会继续超时。
+
+## 10. 调试：用什么工具看什么
+
+| 工具 | 能看到 | 看不到 |
+| --- | --- | --- |
+| 万用表 | 空闲电平、供电、共地 | 通信过程、ACK、上升沿 |
+| 示波器 | 上升时间、毛刺、SCL 频率、SCL 被拉低的时长 | 地址和数据的"含义"（要自己对照协议） |
+| 逻辑分析仪 | 完整帧、地址、ACK/NACK、重复 START | 模拟细节（边沿形状、过冲） |
+| 软件 probe | 哪些地址有 ACK | 为什么 NAK、时序是否合规 |
+
+用示波器查 I2C，按这个顺序看：
+
+1. 空闲时 SDA、SCL 是否都被上拉到 3.3 V。不是，先查上拉和供电。
+2. 有没有 9 个一组的时钟。没有，主机根本没发。
+3. 第 9 个时钟期间 SDA 是否被拉低。没有，是从机没应答（地址错、器件没上电、从机忙）。
+4. 上升沿从 0.3 VDD 到 0.7 VDD 的时间。超过 300 ns（400 kHz）就是上拉太大或电容太大。
+5. SCL 是否被从机长时间拉低。是，时钟延展；如果一直不释放，就是死锁。
+
+:::warning[万用表量不出 I2C 在工作]
+I2C 空闲时两条线都是高电平，通信时高低变化很快，万用表只会显示一个平均电压或稳定高电平。看到 3.3 V 不代表总线正常，看到 0 V 才说明有东西一直拉着。
+:::
+
+## 11. 常见坑
 
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
-| 扫不到设备 | 地址没左移 / 上拉缺失 | 两种地址都试、加上拉 |
-| 接一个设备正常，多个出错 | 上拉太大、电容太大 | 减小电阻到 2.2k |
-| 偶发 NAK | 时钟延展不支持 | 降速 |
-| 总线卡死 | 从机拉住 SDA | 补 9 个时钟 + STOP |
-| 读到全 0xFF | SDA 一直高（没接上拉） | 加上拉 |
-| 读到全 0x00 | SDA 一直被拉低 | 解卡 |
-| 长距离失败 | 电容过大 | 降速或用 I2C 缓冲器 |
-| 多主冲突 | 仲裁失败处理缺失 | 检查 START 重发逻辑 |
+| 扫不到设备 | 没接上拉、没共地、地址写法错 | 先量空闲电平，再两种地址各试一次 |
+| 接一个正常，接三个出错 | 总线电容大、上拉太大 | 按第 2.3 节重算，降到 2.2 kΩ 或 1.5 kΩ |
+| 读回全 0xFF | SDA 一直是高，从机没驱动 | 查地址、查从机供电、查地址脚/使能脚 |
+| 读回全 0x00 | SDA 被拉死 | 断电或 9 时钟解卡 |
+| EEPROM 写完立刻读失败 | 写周期内从机不响应 | 等写周期（查手册的 tWR）再读，或轮询 ACK |
+| 偶发 NAK | 时钟延展没等够 | 增大 `scl_wait_us`、降速 |
+| 升级 ESP-IDF v6 后重试失效 | NACK 错误码变了 | 判断 `ESP_ERR_INVALID_RESPONSE` |
+| 多主系统偶发丢包 | 仲裁冲突后没有重发 | 应用层重试，或改单主 |
+| 长线不稳定 | 电容大、干扰 | 降速、加缓冲器、改差分总线 |
+| 上拉接 5 V 后 GPIO 异常 | 超过 ESP32 输入上限 | 上拉接 3.3 V，必要时加电平转换 |
 
-:::warning[I2C 不适合长距离]
-**标准规定总线电容上限 400pF** —— 大约对应 1～2 米普通线缆。
-
-**要长距离**：降速、用 I2C 缓冲器（PCA9515）、或改用 RS485/CAN。
+:::danger[I2C 不适合长距离]
+规范给的单线电容上限是 400 pF（Fm+ 550 pF），普通排线几米就可能超。要长距离，降速只是缓解，正确做法是 I2C 缓冲器/中继器，或者换 RS-485/CAN。不要用"加粗地线、加大上拉"硬撑。
 :::
 
-## 本课自检
+## 12. 本课自检
 
-- [ ] **理解 I2C 是开漏 + 上拉，高电平靠电阻**
-- [ ] **会算上拉下限（灌电流）与上限（上升时间）**
-- [ ] **知道内部弱上拉（30～50k）不能用**
-- [ ] **知道 7 位地址在不同库里有"左移"与"不左移"两种要求**
-- [ ] 理解时钟延展与它导致的兼容性问题
-- [ ] **知道总线死锁的成因**
-- [ ] **会写"补 9 个时钟 + STOP"的解卡代码**
-- [ ] 知道 9 个时钟的由来（8 数据 + 1 ACK）
-- [ ] 知道万用表看不出 I2C 通信
-- [ ] 知道总线电容上限 400pF，不适合长距离
+- [ ] 能说出开漏为什么只能拉低、高电平靠什么。
+- [ ] 能写出 R_min 和 R_max 两个公式，并说清各自的约束来自哪里。
+- [ ] 给定 C_bus 和速率，能算出上拉范围并选一个值。
+- [ ] 能解释 400 pF、400 kHz 为什么可能"无解"。
+- [ ] 知道 ESP32 内部 45 kΩ 上拉为什么不能当 I2C 上拉。
+- [ ] 知道 7 位地址在 ESP-IDF、Linux、STM32 HAL 里分别怎么传。
+- [ ] 能说出时钟延展的机制和 ESP32 作从机时的限制。
+- [ ] 能写出 9 时钟 + STOP 的解卡代码，并知道先释放 I2C 外设。
+- [ ] 知道 ESP-IDF v6 旧驱动 EOL、NACK 错误码变化。
+- [ ] 能用示波器按"空闲电平 → 时钟 → ACK → 上升沿"的顺序排查。
 
-## 下一步
+## 13. 下一步
 
-回到 [ESP32 零基础导读](../esp-basics/)。
+- 想先把基础接线和扫描做熟：[12 I2C 接 OLED](./12-i2c)。
+- 想看另一种总线的时序与片选：[13 SPI 与总线概念](./13-spi)、[34 SPI 深入](./34-spi-deep)。
+- 串口这边的问题（乱码、丢字节）：[33 UART 深入](./33-uart-deep)。
+- 回到总目录：[ESP32 零基础导读](../esp-basics/)。
+
+## 参考资料
+
+- Espressif，ESP-IDF Programming Guide v6.1，I2C 章节（总线-设备模型、`scl_wait_us`、`i2c_master_probe`、400 kHz 上限）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2c.html
+- Espressif，ESP-IDF v6.0 迁移指南，外设章节（旧 I2C 驱动 EOL、NACK 错误码变化）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/migration-guides/release-6.x/6.0/peripherals.html
+- Texas Instruments，SLVA689A《I2C Bus Pullup Resistor Calculation》，第 2 节式 (1)～(6)、表 2-1、第 4 节算例：https://www.ti.com/lit/an/slva689/slva689.pdf
+- Texas Instruments，SLVA704A《Understanding the I2C Bus》，第 1～3 节（开漏、START/STOP、ACK/NACK、读写格式）：https://www.ti.com/lit/an/slva704/slva704.pdf
+- I2C-bus.org（NXP 维护的官方 I2C 站点）的规范页，对应 NXP UM10204《I2C-bus specification and user manual》Rev 7.0（§3.1.9 时钟延展、§3.1.16 总线清除、§3.2.9 表 8 保留地址、表 11 电气特性）：https://www.i2c-bus.org/specification/
+- I2C-bus.org（NXP 维护的官方 I2C 站点），Fast Mode Plus 页（1 Mbit/s、20 mA、550 pF、120 ns）：https://www.i2c-bus.org/fast-mode-plus/
+- Espressif，ESP32 Series Datasheet v5.3，§4.8.4 I2C、§5.3 表 5-3 DC 特性（VIH/VIL、RPU 45 kΩ、CIN 2 pF）：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+- Espressif，ESP32 Technical Reference Manual v5.9，第 21 章 I2C Controller（§21.2 特性、§21.3.3 总线时序、SCL 频率公式）：https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf
+- STMicroelectronics，DS5319 Rev 20（STM32F103x8/xB 数据手册），表 36 I/O 静态特性（RPU 30～50 kΩ、CIO 5 pF）：https://www.st.com/resource/en/datasheet/stm32f103c8.pdf

@@ -2,219 +2,492 @@
 id: 33-uart-deep
 title: 33 UART 深入
 sidebar_position: 33
-description: 波特率误差怎么算、9 位数据的用途、流控与半双工、DMA 收发的中断设计、以及帧错误的排查。
+description: 异步帧与三取二采样、波特率误差的来源与容限、9 位多机的真实限制、RTS/CTS 流控、环形缓冲与空闲中断，以及帧错误与 RS-485 边界。
 ---
 
 # 33 UART 深入
 
-**本课目标**：知道为什么串口会乱码，会用 DMA 收发不丢数据。
+**本课目标**：看到"乱码、丢字节、只收一帧"时，能判断是时钟误差、格式错配、流控缺失还是缓冲设计问题；能写出一个不丢数据的接收任务。
 
-## 波特率误差：乱码的头号原因
+这一课假设你已经能用串口打印日志。如果还没有，先看 [07 串口：板子的嘴和耳朵](./07-serial)。这一课不再讲"怎么打开串口监视器"，而是讲"为什么它会错"。
 
-:::danger[UART 是异步的，靠双方时钟对齐]
-**一帧 10 位（1 起始 + 8 数据 + 1 停止），接收方在第 1.5 位采样**。
+## 先定位：串口问题只有五类
 
-**误差累积到半个位宽就采错** —— 所以总误差要控制在 **2% 以内**（经验值，10 位帧）。
-:::
-
-```text
-实际波特率 = 外设时钟 / (16 x USARTDIV)   （STM32 有 16 倍过采样）
-
-误差 = (实际 - 目标) / 目标 x 100%
-```
-
-:::warning[有些波特率天生算不准]
-**经典问题**：72MHz 时钟下要 115200
-
-```text
-72,000,000 / (16 x 115200) = 39.0625
-39.0625 不是整数，必须取整，误差约 0.16%
-```
-
-**0.16% 可以接受。但某些组合误差会超过 2%。**
-
-**排查方法**：用 CubeMX 看它算出的实际波特率，或用示波器量一位的宽度。
-:::
-
-```text
-校验：量一个位宽
-115200 bps，一位 = 8.68 us
-示波器上量到 8.9 us，误差 2.5%，会偶发乱码
-```
-
-:::tip[外部晶振 vs 内部 RC]
-| 时钟源 | 精度 | 适合串口 |
+| 现象 | 大概率原因 | 先看哪一节 |
 | --- | --- | --- |
-| **外部晶振（HSE）** | +-20～50 ppm | **必须用** |
-| 内部 RC（HSI） | **+-1%（随温度漂）** | 容易乱码 |
+| 全乱码，一个字节都不对 | 波特率或数据格式不一致 | 第 2～3 节 |
+| 大部分对，偶发错字节 | 时钟误差累积、干扰 | 第 2、8 节 |
+| 只收到第一帧，后面没有 | DMA 传完没重启，或事件没清 | 第 6～7 节 |
+| 高速时成片丢 | 没流控、消费太慢、FIFO 溢出 | 第 5～6 节 |
+| 收到自己的数据 | TX/RX 接成直连 | 第 9 节 |
 
-**内部 RC 的 +-1% 已经吃掉一半的误差预算** —— 两端都用 HSI 时很容易失败。
+:::tip[先确认"两边说的是不是同一种语言"]
+串口没有协商机制：没有握手、没有速率自动识别（ESP32 有输入波特率检测，但那是特殊功能，不是默认行为）。两端必须事先约定波特率、数据位、校验、停止位，错一项就全错。
 :::
 
-## 数据格式
+## 1. 一帧到底长什么样
+
+UART 是异步的：没有时钟线，接收方靠起始位的下降沿同步，然后按约定好的位时间逐位采样。一帧的组成是：
+
+```mermaid
+flowchart LR
+    IDLE[空闲<br/>高电平] --> S[起始位<br/>低 1 位]
+    S --> D0[D0]
+    D0 --> D1[D1]
+    D1 --> D2[...]
+    D2 --> D7[D7]
+    D7 --> P{有校验?}
+    P -- 有 --> PAR[校验位]
+    P -- 无 --> ST[停止位<br/>高 1 或 2 位]
+    PAR --> ST
+    ST --> IDLE
+```
+
+| 字段 | 位数 | 极性或电平 | 作用 |
+| --- | --- | --- | --- |
+| 起始位 | 1 | 低 | 告诉接收方"新的一帧开始"，同时给出位边界 |
+| 数据位 | 5/6/7/8（ESP32）、8/9（STM32F1 的 M 位） | LSB 先发 | 有效数据 |
+| 校验位 | 0 或 1 | 偶/奇 | 只查一位错，不能纠错 |
+| 停止位 | 1/1.5/2 | 高 | 帧结束，也给接收方一点恢复时间 |
+
+ESP32 的 UART 支持 5/6/7/8 位数据、1/1.5/2 位停止位、奇偶校验（ESP32 TRM §19.2）；STM32F103 的 USART 支持 8 或 9 位数据（由 USART_CR1 的 M 位决定），停止位 0.5/1/1.5/2（RM0008 第 27 章）。两边的"9 位"不是同一件事，第 4 节专门讲。
+
+### 1.1 接收方怎么"对准"每一位
+
+STM32 用 16 倍过采样：每个位时间内采样 16 次。起始位不是"看到下降沿就算数"，而是要求两次三取二：
+
+- 先在 3、5、7 号采样点取三个值，全为 0 才继续；
+- 再在 8、9、10 号采样点取三个值，全为 0 才确认起始位。
+
+数据位和校验位在 8、9、10 号采样点三取二，两个 1 一个 0 也算 1（RM0008 §27.3.3，表 191 是噪声检测的判决表）。这样做的目的不是"更准"，而是"在两位交界附近有噪声时不要立刻判错"。
+
+ESP32 不走这条路：它把 APB 80 MHz 直接分频成位时钟（20 位整数 + 4 位小数），起始位由 Start_Detect 识别（ESP32 TRM §19.3.2），没有 STM32 那种 3/5/7 两次三取二。所以下面算误差时，两家的公式不一样，不能把 STM32 的 USARTDIV 套到 ESP32 上。
+
+### 1.2 位宽与波特率的换算
+
+波特率就是每秒的位数。一位的时间是：
+
+```text
+1 位时间 = 1 / 波特率
+115200 bps → 8.6806 μs
+9600 bps   → 104.17 μs
+```
+
+示波器上量到一位是 8.9 μs，实际波特率就是 1 / 8.9 μs ≈ 112.4 kbps，相对 115200 低了约 2.5%。这个数字已经吃掉了接收容限的一大半，偶发乱码就不奇怪了。
+
+## 2. 波特率误差：乱码的头号原因
+
+### 2.1 误差从哪来
+
+一帧 10 位（1 起始 + 8 数据 + 1 停止）里，接收方只在起始位同步一次。如果接收方的位时间比发送方长或短，误差会从起始位开始逐位累积，到第 10 位时累积到 9 个位时间的偏差。偏差超过半个位宽，采样点就落进相邻位，开始错。
+
+这就是为什么"误差 1%"在 8 位数据上可能还能忍，在 9 位数据加校验时就容易错：位数越多，累积越长。
+
+### 2.2 STM32：USARTDIV 是 12 位整数 + 4 位小数
+
+STM32F103 的波特率公式（RM0008 §27.3.4）：
+
+```text
+波特率 = f_CK / (16 × USARTDIV)
+USARTDIV = DIV_Mantissa + DIV_Fraction / 16
+```
+
+f_CK 是 USART 的时钟：USART1 挂 PCLK2（最高 72 MHz），USART2/3 挂 PCLK1（最高 36 MHz）。因为小数只有 4 位，USARTDIV 只能表示 1/16 的步进，某些波特率天生除不尽。
+
+RM0008 表 192 给了现成的例子：
+
+| 目标波特率 | f_CK = 36 MHz 的实际值 | 误差 | f_CK = 72 MHz 的实际值 | 误差 |
+| --- | --- | --- | --- | --- |
+| 9600 | 9600 | 0% | 9600 | 0% |
+| 19200 | 19200 | 0% | 19200 | 0% |
+| 57600 | 57600 | 0% | 57600 | 0% |
+| 115200 | 115384 | 0.15% | 115200 | 0% |
+| 230400 | 230769 | 0.16% | 230769 | 0.16% |
+| 921600 | 923076 | 0.16% | 923076 | 0.16% |
+
+72 MHz 下 115200 能整除（USARTDIV = 39.0625），所以误差是 0；36 MHz 下 115200 只能取 19.5，得到 115384，误差 0.15%。同样是 115200，换一个外设时钟，误差就变了。
+
+### 2.3 ESP32：20 位整数 + 4 位小数，直接分频
+
+ESP32 的 UART 时钟来自 APB（通常 80 MHz），分频器是 `UART_CLKDIV`（20 位整数）+ `UART_CLKDIV_FRAG`（4 位小数）：
+
+```text
+波特率 = 80 MHz / (UART_CLKDIV + UART_CLKDIV_FRAG / 16)
+```
+
+以 115200 为例：
+
+```text
+80,000,000 / 115,200 = 694.444…
+取整数 694，小数 0.444 × 16 = 7.1，取 7
+实际分频 = 694 + 7/16 = 694.4375
+实际波特率 = 80,000,000 / 694.4375 ≈ 115,201
+误差 ≈ +0.001%
+```
+
+再用 Python 把几个常用速率算一遍，能直观看到"分频数越小，量化误差越大"：
+
+```python
+APB = 80_000_000
+
+def esp32_baud(target):
+    div = APB / target
+    integer = int(div)
+    frag = round((div - integer) * 16)
+    if frag == 16:          # 小数进位
+        integer += 1
+        frag = 0
+    actual = APB / (integer + frag / 16)
+    return actual, (actual - target) / target * 100
+
+for b in (9600, 115200, 921600, 2_000_000, 5_000_000):
+    actual, err = esp32_baud(b)
+    print(f"{b:>8}: 实际 {actual:10.1f}  误差 {err:+.4f}%")
+```
+
+| 目标波特率 | 分频值 | 实际波特率 | 误差 |
+| --- | --- | --- | --- |
+| 9600 | 8333.3125 | 9600.0 | ≈0% |
+| 115200 | 694.4375 | 115201 | +0.001% |
+| 921600 | 86.8125 | 921526 | -0.008% |
+| 2000000 | 40 | 2000000 | 0% |
+| 5000000 | 16 | 5000000 | 0% |
+
+注意最后一行：5 Mbaud 时分频只有 16，小数一位就是 1/16 的 6.25%，量化误差的理论上限约 0.2%。高波特率不是"数字越大越准"，恰恰相反，分频数越小越粗。ESP32 数据手册给的 UART 上限是 5 MBaud，但能不能稳定跑要看线、看对方、看时钟源。
+
+### 2.4 误差预算：不要只算自己
+
+RM0008 §27.3.5 把总偏差拆成四项：
+
+```text
+D_TRA（发送方误差，含发送方晶振）
++ D_QUANT（接收方波特率量化误差）
++ D_REC（接收方晶振误差）
++ D_TCL（线路不对称，收发器造成）
+< 接收方容限
+```
+
+STM32F103 给的接收容限（RM0008 表 193、表 194）：
+
+| 条件 | M=0（8 位数据） | M=1（9 位数据） |
+| --- | --- | --- |
+| DIV_Fraction = 0，NF 算错误 | 3.75% | 3.41% |
+| DIV_Fraction = 0，NF 不算错误 | 4.375% | 3.97% |
+| DIV_Fraction ≠ 0，NF 算错误 | 3.33% | 3.03% |
+| DIV_Fraction ≠ 0，NF 不算错误 | 3.88% | 3.53% |
+
+这些数字说明两件事：
+
+1. **"总误差 2% 以内"不是规范值，而是工程余量。** 规范允许的上限是 3.03%～4.375%，但那是"刚好能收"的边界，不是"稳定能收"的推荐值。
+2. **两端都用内部 RC 时非常危险。** STM32F103 的 HSI 出厂校准在 25 ℃ 是 -1.1%～+1.8%，全温范围是 -2%～+2.5%（DS5319 Rev 20 表 24）。两端各偏 2%，加起来就 4%，已经超过 9 位数据的 3.03% 容限，偶发帧错误是必然的。
+
+所以：**要跑串口，尤其是高波特率或长帧，用外部晶振**。晶振的精度是 ppm 级，和 HSI 的百分比级差很远；具体 ppm 看晶振规格，不要假设"板子上有晶振就一定准"。
+
+:::warning[换板子之后先复算误差]
+同一份代码在 72 MHz 的板子上 115200 误差 0%，换到 36 MHz 的板子上就是 0.15%。如果对方也在用 RC，叠加起来就可能过线。不要用"这块板能通"推断"所有板都能通"。
+:::
+
+## 3. 数据格式：8N1 不是唯一选项
+
+`8N1` 是"8 数据位、无校验（None）、1 停止位"的简写。它最常见，因为大多数协议和 USB 转串口芯片默认就是它。但格式必须两端完全一致：
+
+| 配置 | 什么时候用 | 代价 |
+| --- | --- | --- |
+| 8N1 | 默认选择，绝大多数调试口 | 无 |
+| 8E1 / 8O1 | 线路有干扰，想查一位错 | 多一位，吞吐略降；校验错只能发现不能纠正 |
+| 7E1 | 老式 ASCII 设备、部分电表 | 第 8 位被校验占用，非 ASCII 数据发不了 |
+| 8N2 | 对方要求，或线路恢复时间不够 | 每帧多一位 |
+| 9 位 | STM32 多机通信的地址标记 | ESP32 不支持，见第 4 节 |
+
+格式错配的典型症状：
+
+- **一端 8N1、一端 8E1**：8E1 比 8N1 多一个校验位。8N1 的接收方会把校验位当成停止位：校验位为低就报帧错误（FE），为高则"看起来正常"，但下一帧的起始位会顶到本该是停止位的位置，长帧连续发时开始偶发错。
+- **一端 1 停止位、一端 2 停止位**：接收方按 2 个停止位收，却只来了 1 个，第二个停止位的位置上是下一帧的起始位（低电平），于是报帧错误。
+- **一端 115200、一端 9600**：收到的是某个固定乱码字节，因为采样点完全错位。
+
+:::danger[先核对格式，再怀疑代码]
+串口调试助手、逻辑分析仪、示波器三者的"波特率"设置要一致。很多人改代码改了半天，最后发现是串口助手还停在 9600。
+:::
+
+## 4. 9 位多机：STM32 有，ESP32 没有
+
+### 4.1 STM32 的 9 位多机通信
+
+STM32F103 的 USART 在 M=1 时发 9 位数据。多机模式（RM0008 §27.3.6）把第 9 位当成"地址标记"：
+
+- 第 9 位 = 1：这一帧是地址帧；
+- 第 9 位 = 0：这一帧是数据帧；
+- 从机可以进入 mute 模式，只在不匹配时被硬件过滤，减少 CPU 中断。
+
+地址比较用的是 USART_CR2 里的 ADD[3:0]，只有 4 位，所以硬件能直接识别的地址只有 16 个。节点更多时，要么用软件解析，要么把地址放到数据字节里。这一点和很多人的印象不同：STM32 的"9 位多机"不是"9 位全是地址"，而是"1 位标记 + 8 位数据/地址"，硬件只比较低 4 位。
+
+### 4.2 ESP32 没有 9 位数据
+
+ESP32 的 UART 只支持 5/6/7/8 位数据（TRM §19.2），没有第 9 位，也就没有 STM32 那种硬件地址标记。想在 ESP32 上做多机，只有三条路：
+
+1. **首字节当地址**：一帧的第一个字节是地址，所有节点都收，软件判断"是不是给我的"。Modbus RTU 就是这么做的。
+2. **RS-485 半双工 + DE 控制**：用 RTS 控制收发器的 DE/RE，同一时刻只有一个节点驱动总线。
+3. **换总线**：节点多、距离远、要仲裁，直接用 CAN 或 RS-485 上的 Modbus，不要用 UART 点对点硬扩。
+
+:::tip[为什么很多 51/STM32 教程爱讲 9 位]
+因为 9 位多机是 8051 时代留下来的硬件特性：第 9 位当地址/数据标志，从机硬件过滤，CPU 负担小。ESP32 的设计目标不是这个场景，它没有这位硬件，照抄 51 的代码是跑不起来的。
+:::
+
+## 5. 流控：UART 没有重传，丢了就是丢了
+
+UART 协议本身没有 ACK、没有序号、没有重传。接收方来不及读，数据就永久丢失。流控是唯一的"刹车"。
+
+| 类型 | 线 | 怎么工作 | 适合 |
+| --- | --- | --- | --- |
+| 硬件 RTS/CTS | 2 根 | 接收方缓冲快满时拉高 RTS，发送方看到 CTS 无效就暂停 | 高速、长突发、可靠链路 |
+| 软件 XON/XOFF | 0 根 | 用 0x11（XON）和 0x13（XOFF）两个控制字符 | 低速、文本协议、对方支持 |
+| 无流控 + 大缓冲 | 0 根 | 靠内存和调度硬扛 | 短帧、低速、偶发通信 |
+
+ESP32 的硬件流控由 `uart_config_t::rx_flow_ctrl_thresh` 决定：RX FIFO 收到超过这个字节数就拉 RTS。ESP-IDF 的示例用 122（FIFO 是 128 字节），留几个字节给正在接收的当前字节。阈值设得太高（比如 127），对端可能来不及停；设得太低，吞吐会被打断。
+
+软件流控的坑：如果数据里本来就会出现 0x11/0x13，必须转义，否则会被当成控制字符。二进制协议一般不用 XON/XOFF。
+
+## 6. 接收架构：环形缓冲才是主角
+
+### 6.1 ESP32 的硬件 FIFO 与驱动环形缓冲
+
+ESP32 三个 UART 共享 1024 × 8 位 RAM 作为 TX/RX FIFO（TRM §19.2），每个 UART 的 FIFO 默认 128 字节（可用 UARTn_TX_SIZE/UARTn_RX_SIZE 调整，见 TRM §19.3.3）。128 字节在 115200 下只有约 11 ms 的余量，在 5 Mbaud 下只有约 0.26 ms，所以不能靠 FIFO 硬扛。
+
+ESP-IDF 的 UART 驱动在 FIFO 和应用程序之间加了一层环形缓冲：
+
+```mermaid
+flowchart LR
+    WIRE[RX 线] --> FIFO[硬件 FIFO<br/>128 字节]
+    FIFO -->|RXFIFO_FULL / TOUT 中断| ISR[驱动 ISR]
+    ISR --> RING[RX 环形缓冲<br/>uart_driver_install 指定]
+    RING --> TASK[应用任务<br/>uart_read_bytes]
+    ISR --> EVT[事件队列<br/>UART_DATA / FIFO_OVF / FRAME_ERR]
+    EVT --> TASK
+```
+
+关键参数是 `uart_driver_install()` 的 RX 缓冲大小和事件队列长度。缓冲越大，能容忍的调度延迟越长；但缓冲不是无限大，任务长期不读，最终还是会 `UART_BUFFER_FULL` 或 `UART_FIFO_OVF`。
+
+### 6.2 四种"帧结束"的判断方式
+
+UART 没有帧边界，只有位边界。要知道"一帧收完了"，必须额外约定：
+
+| 方式 | 原理 | 适合 | 缺点 |
+| --- | --- | --- | --- |
+| 定长 | 收满 N 字节就算一帧 | 固定长度协议 | 长度一变就失效 |
+| 空闲超时 | 线路空闲超过若干位时间 | 变长帧、人发命令 | 高波特率下超时很短，调度抖动会误判 |
+| 分隔符/模式检测 | 特定字符或字符序列 | 文本协议、AT 命令 | 数据里不能出现分隔符，或要转义 |
+| 长度字段 | 帧头里写长度 | 二进制协议 | 需要先收帧头，逻辑复杂但最稳 |
+
+ESP32 的 UART 支持 `UART_PATTERN_DET` 事件，可以检测"连续 N 个相同字符"作为帧尾；也支持 RX timeout 中断（线路空闲一段时间后触发）。这两个都比"自己定时器轮询"可靠。
+
+### 6.3 STM32 的 IDLE + DMA
+
+STM32 上的经典方案是"DMA 收 + 空闲中断"：DMA 把数据搬进缓冲区，线路空闲时触发 IDLE 中断，此时读 DMA 剩余计数，反推收到多少字节。
 
 ```c
-/* 常见配置：115200 8N1 = 8 数据位、无校验、1 停止位 */
-huart.Init.BaudRate = 115200;
-huart.Init.WordLength = UART_WORDLENGTH_8B;
-huart.Init.StopBits   = UART_STOPBITS_1;
-huart.Init.Parity     = UART_PARITY_NONE;
-```
+/* STM32F1 + HAL：DMA 接收 + IDLE 中断 */
+#define RX_SIZE 256
+static uint8_t rx_buf[RX_SIZE];
 
-:::danger[两端格式必须完全一致]
-**不一致的症状**：能收到数据但全是乱码，或只能收到第一个字节。
+void uart_start_rx(void)
+{
+    HAL_UART_Receive_DMA(&huart1, rx_buf, RX_SIZE);
+    __HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
+}
 
-**最常见的错配**：
-
-- 一端 8N1，另一端 8E1（有校验）
-- 一端 115200，另一端 9600
-- 一端 1 停止位，另一端 2 停止位
-:::
-
-## 9 位数据：多机通信的老办法
-
-:::info[用第 9 位区分地址帧和数据帧]
-```text
-第 9 位 = 1，地址帧（唤醒所有从机）
-第 9 位 = 0，数据帧（只有被寻址的从机处理）
-```
-
-**这是 RS485 多机通信的经典方案**（也叫 Multi-Processor Communication）。
-
-**现代替代**：用 Modbus RTU（也有地址字段，但走软件解析）。
-:::
-
-## 流控
-
-| 类型 | 线 | 作用 |
-| --- | --- | --- |
-| **硬件（RTS/CTS）** | 2 根 | 对方缓冲满时拉高 RTS 让我暂停 |
-| 软件（XON/XOFF） | 0 根 | 用特殊字符控制（0x11/0x13） |
-
-:::warning[不接流控时高速传输会丢数据]
-**接收方来不及处理时，数据就丢了** —— UART 没有重传机制。
-
-**三种对策**：
-
-1. **降速**（最简单）
-2. **接硬件流控**（可靠但要 2 根线）
-3. **用 DMA + 大缓冲**（嵌入式常用，见下）
-:::
-
-## DMA 收发的中断设计
-
-:::danger[接收是最麻烦的部分]
-**你不知道对方什么时候发、发多长** —— 所以收到完整一帧需要额外机制。
-:::
-
-**方案一：空闲中断（IDLE）+ DMA（推荐）**
-
-```c
-/* 启动 DMA 接收，长度设成最大 */
-HAL_UART_Receive_DMA(&huart1, rxbuf, sizeof(rxbuf));
-__HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
-
-/* 空闲中断：一帧结束（线路空闲超过 1 个字符时间） */
 void USART1_IRQHandler(void)
 {
     if (__HAL_UART_GET_FLAG(&huart1, UART_FLAG_IDLE)) {
         __HAL_UART_CLEAR_IDLEFLAG(&huart1);
 
-        /* 读剩余计数，反推收到多少字节 */
         uint16_t remain = __HAL_DMA_GET_COUNTER(&hdma_usart1_rx);
-        uint16_t len = sizeof(rxbuf) - remain;
+        uint16_t len = RX_SIZE - remain;
 
-        /* 交给主循环处理 */
-        on_frame(rxbuf, len);
+        if (len > 0) {
+            on_frame(rx_buf, len);       /* 交给协议层，尽快返回 */
+        }
 
-        /* 重新启动接收 */
+        /* Normal 模式 DMA 传完就停，必须重启 */
         HAL_UART_AbortReceive(&huart1);
-        HAL_UART_Receive_DMA(&huart1, rxbuf, sizeof(rxbuf));
+        HAL_UART_Receive_DMA(&huart1, rx_buf, RX_SIZE);
     }
 }
 ```
 
-:::tip[为什么空闲中断是最优解]
-**它利用帧之间必有空闲这个物理事实** —— 不需要知道帧长度、不需要超时定时器。
+这段代码有三个容易漏的点：
 
-**代价**：要求协议里帧之间有间隔（绝大多数协议满足）。
+1. **`HAL_UART_AbortReceive` 不能省**。DMA 还在跑的时候直接重新 `Receive_DMA`，HAL 会返回 `HAL_BUSY`，然后你就只收到第一帧。
+2. **`on_frame` 里不要做耗时操作**。中断里解析协议、打印日志，会拖长下一次接收的响应时间，进而丢数据。正确做法是拷贝到队列，交给任务处理。
+3. **IDLE 中断标志要清**。F1 的 IDLE 标志清除方式是"先读 SR 再读 DR"，HAL 的 `__HAL_UART_CLEAR_IDLEFLAG` 已经封装；自己写寄存器时要按手册的顺序。
+
+:::danger[ESP32 没有"IDLE + DMA"这套 HAL 接口]
+不要把 STM32 的代码直接搬到 ESP32。ESP-IDF 的通用 UART 驱动走的是"中断 + 环形缓冲 + 事件队列"，你在应用层看到的是 `uart_read_bytes()`；芯片手册里虽然列了 UART DMA 能力，但通用驱动不把它暴露给应用。两条平台的接收模型不同，照抄一定出问题。
 :::
 
-**方案二：定长 + 传输完成中断**
+## 7. 一个不丢数据的 ESP-IDF 接收任务
+
+下面这段代码把初始化、事件处理、读取三件事分开，是实际项目里比较稳的结构：
 
 ```c
-/* 适合长度固定的协议 */
-void HAL_UART_RxCpltCallback(UART_HandleTypeDef *h)
+#include "driver/uart.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+#define UART_PORT   UART_NUM_1
+#define UART_TX     17
+#define UART_RX     16
+#define RX_BUF      2048
+
+static QueueHandle_t s_uart_evt;
+
+void uart_init(void)
 {
-    on_frame(rxbuf, sizeof(rxbuf));
-    HAL_UART_Receive_DMA(h, rxbuf, sizeof(rxbuf));     /* 必须重启 */
+    uart_config_t cfg = {
+        .baud_rate  = 115200,
+        .data_bits  = UART_DATA_8_BITS,
+        .parity     = UART_PARITY_DISABLE,
+        .stop_bits  = UART_STOP_BITS_1,
+        .flow_ctrl  = UART_HW_FLOWCTRL_DISABLE,
+        .source_clk = UART_SCLK_DEFAULT,
+    };
+    ESP_ERROR_CHECK(uart_driver_install(UART_PORT, RX_BUF, 0, 20, &s_uart_evt, 0));
+    ESP_ERROR_CHECK(uart_param_config(UART_PORT, &cfg));
+    ESP_ERROR_CHECK(uart_set_pin(UART_PORT, UART_TX, UART_RX,
+                                 UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
+}
+
+void uart_rx_task(void *arg)
+{
+    uart_event_t evt;
+    uint8_t buf[128];
+
+    for (;;) {
+        if (xQueueReceive(s_uart_evt, &evt, portMAX_DELAY) != pdTRUE) continue;
+
+        switch (evt.type) {
+        case UART_DATA: {
+            /* evt.size 可能大于 buf，必须按 buf 的大小分批读 */
+            int remaining = evt.size;
+            while (remaining > 0) {
+                size_t chunk = remaining > (int)sizeof(buf) ? sizeof(buf) : remaining;
+                int n = uart_read_bytes(UART_PORT, buf, chunk, pdMS_TO_TICKS(20));
+                if (n <= 0) break;
+                on_frame(buf, n);              /* 交给协议层 */
+                remaining -= n;
+            }
+            break;
+        }
+        case UART_FIFO_OVF:                    /* 硬件 FIFO 溢出，等价于 ORE */
+            ESP_LOGW("uart", "FIFO overflow");
+            uart_flush_input(UART_PORT);
+            xQueueReset(s_uart_evt);
+            break;
+        case UART_FRAME_ERR:
+            ESP_LOGW("uart", "frame error");   /* 停止位不对，先查波特率 */
+            break;
+        case UART_PARITY_ERR:
+            ESP_LOGW("uart", "parity error");
+            break;
+        case UART_BUFFER_FULL:
+            ESP_LOGW("uart", "ring buffer full");  /* 任务读得太慢 */
+            uart_flush_input(UART_PORT);
+            xQueueReset(s_uart_evt);
+            break;
+        default:
+            break;
+        }
+    }
 }
 ```
 
-:::danger[忘记重启接收，只收到第一帧]
-**Normal 模式的 DMA 传完就停** —— 必须在回调里重新调用 HAL_UART_Receive_DMA。
+这段代码里几个设计的理由：
+
+- **RX 缓冲 2048 字节**：115200 下约 178 ms 的数据量，足够任务被更高优先级打断时不丢。
+- **事件队列 20**：事件处理要快，队列只是"通知"，数据仍在环形缓冲里。
+- **`on_frame` 必须是短函数**：复制到自己的队列就返回，解析放到另一个任务。
+- **溢出后 `uart_flush_input` + `xQueueReset`**：硬件 FIFO 已溢出时，残留数据和新数据混在一起，继续解析只会得到半帧。清掉重来比"尽量解析"可靠。
+
+:::warning[`uart_read_bytes` 的返回值要判断]
+它返回实际读到的字节数，可能小于 `evt.size`（超时）。如果直接拿 `evt.size` 当长度去解析，缓冲区尾部是上一次的旧数据，就会出现"偶尔多几个字节"。
 :::
 
-## 帧错误怎么排查
+## 8. 错误标志：FE、NE、ORE、PE 与 ESP32 的对应关系
 
-| 错误标志 | 含义 | 常见原因 |
-| --- | --- | --- |
-| **FE（Framing Error）** | 停止位不对 | **波特率不匹配** |
-| NE（Noise） | 采到噪声 | 干扰、线太长 |
-| ORE（Overrun） | 数据覆盖 | **来不及读**（没开 DMA/中断） |
-| PE（Parity） | 校验错 | 格式不一致或干扰 |
+| STM32 标志 | 含义 | 常见原因 | ESP32 对应事件 |
+| --- | --- | --- | --- |
+| FE（Framing Error） | 停止位采样到 0 | 波特率不匹配、格式错配 | `UART_FRAME_ERR` |
+| NE（Noise Error） | 三取二发现噪声 | 干扰、线太长、地不好 | 无独立事件，靠毛刺滤波和校验 |
+| ORE（Overrun Error） | 新数据覆盖未读数据 | 没开 DMA/中断、任务太慢 | `UART_FIFO_OVF` / `UART_BUFFER_FULL` |
+| PE（Parity Error） | 校验错 | 格式不一致、干扰 | `UART_PARITY_ERR` |
+| IDLE | 线路空闲 | 一帧结束 | `UART_DATA` + 超时，或 pattern detect |
 
-```c
-if (huart1.ErrorCode != HAL_UART_ERROR_NONE) {
-    printf("err=0x%X\n", huart1.ErrorCode);
-}
-```
+STM32 的 `HAL_UART_ErrorCallback` 或 `huart->ErrorCode` 可以一次看到多个错误；ESP32 则是逐个事件上报。排查顺序一样：**先看 FE/FRAME_ERR（波特率），再看 ORE/FIFO_OVF（消费速度），最后看 PE/PARITY_ERR（格式或干扰）**。
 
-:::danger[ORE 是最常见也最隐蔽的]
-**收到数据但没人读（或读太慢），新数据把旧数据覆盖，导致 ORE**
-
-**症状**：偶发丢字节，而且丢的位置不固定。
-
-**解决**：用 DMA 接收，或提高中断优先级、缩短中断处理时间。
+:::danger[ORE 是最隐蔽的]
+ORE 不是"收到错数据"，而是"旧数据还没人读，新数据已经来了"。症状是偶发丢字节，丢的位置不固定，而且往往在打印日志、写 Flash、WiFi 扫描这些"任务被卡住"的时刻出现。看到 ORE，先查任务优先级和阻塞调用，不要先怀疑线。
 :::
 
-## 常见坑
+## 9. RS-232 与 RS-485：TTL 串口不是"串口"
+
+ESP32 的 UART 引脚是 3.3 V TTL 电平：高 3.3 V、低 0 V、单端、共地。它不能直接接 RS-232 或 RS-485。
+
+| 项目 | TTL UART | RS-232 | RS-485 |
+| --- | --- | --- | --- |
+| 电平 | 0/3.3 V | 正负电压，单端 | 差分 A/B |
+| 距离 | 板内短线 | 较短距离 | 可达约 1200 m（SLLA070D） |
+| 拓扑 | 点对点 | 点对点 | 多点、半双工 |
+| 需要什么 | 直接连 | 电平转换芯片（如 MAX3232） | 收发器（如 MAX485）+ DE 控制 |
+| 终端电阻 | 无 | 无 | 长线/高速时两端各接，阻值接近电缆特性阻抗（典型 90～120 Ω） |
+
+RS-485 的几条硬规矩（TI SLLA070D）：
+
+- **终端电阻不是永远要接**：数据率低于 200 kbps，或信号上升/下降时间大于 4 倍单程线延时，可以不接；除此之外，RS-485 建议两端都接。
+- **终端电阻要接近特性阻抗**：常见双绞线在 100 Ω 量级，终端电阻要落在电缆特性阻抗的 20% 以内（SLLA070D 给的常见范围是 90～120 Ω）。
+- **共地仍然重要**：RS-485 是差分，但收发器有共模范围，远端地电位差太大一样会坏。长线、跨设备时用隔离收发器。
+- **空闲状态要有定义**：没有驱动时 A/B 之间的差分接近 0，接收器输出不确定，需要 fail-safe 偏置（外置电阻或带 fail-safe 的收发器）。
+
+ESP32 用 RS-485 时，`uart_set_mode(UART_PORT, UART_MODE_RS485_HALF_DUPLEX)` 会让 RTS 自动控制 DE/RE，发送时拉高、接收时拉低。但 RTS 的极性、收发器的 DE/RE 接法要对着收发器手册确认，不同芯片的 DE 高有效/低有效不一样。
+
+## 10. 常见坑
 
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
-| 全乱码 | 波特率/格式不一致 | 核对两端配置 |
-| 偶发乱码 | 时钟误差大 | 用外部晶振 |
-| 只收到第一个字节 | 没重启 DMA 接收 | 回调里重启 |
-| 丢字节 | ORE 溢出 | DMA + 大缓冲 |
-| 收不到任何数据 | TX/RX 接反 | 交叉连接 |
-| 收到自己的数据 | TX 接到 RX | 检查接线 |
-| 高速时丢包 | 无流控 | 降速或加 RTS/CTS |
-| 长线不稳定 | 干扰/电平 | 加 120 欧终端或用 RS485 |
+| 全乱码 | 波特率、数据位、校验、停止位有一项不一致 | 两端逐项核对，先用 9600 8N1 排除 |
+| 偶发乱码 | 时钟误差累积、HSI 精度不够 | 换外部晶振，按第 2.4 节算总误差 |
+| 只收到第一帧 | DMA Normal 模式传完没重启 | 在 IDLE/完成回调里重新启动接收 |
+| 高速丢字节 | 没流控、FIFO 溢出 | 加 RTS/CTS，或加大环形缓冲、提高任务优先级 |
+| 收到自己的数据 | TX 直接接 TX | TX 接对方 RX，交叉连接 |
+| 打印日志时丢数据 | 日志阻塞了接收任务 | 接收任务只入队，解析和打印放低优先级任务 |
+| 换板子就错 | 外设时钟不同，波特率误差变了 | 用示波器量位宽，重新算 USARTDIV |
+| RS-485 长线误码 | 没终端、没共地、没偏置 | 两端按电缆特性阻抗接（常见 100～120 Ω）、共地、fail-safe 偏置 |
+| 校验位打开后数据少一位 | 7E1 把第 8 位当校验 | 确认协议到底要 7 位还是 8 位 |
 
-:::warning[TX/RX 要交叉，不是直连]
-```text
-设备 A 的 TX 接到设备 B 的 RX
-设备 A 的 RX 接到设备 B 的 TX
-```
+## 11. 本课自检
 
-**直连（TX 接 TX）会收到自己发的数据** —— 看起来能通，实际是回环。
-:::
+- [ ] 能画出一帧的起始位、数据位、校验位、停止位。
+- [ ] 知道 STM32 的起始位要两次三取二确认，数据位在 8/9/10 采样点三取二。
+- [ ] 能写出 STM32 的波特率公式，并解释 36 MHz 下 115200 为什么有 0.15% 误差。
+- [ ] 能写出 ESP32 的分频公式，并解释为什么高波特率量化误差更大。
+- [ ] 知道 STM32 的接收容限是 3.03%～4.375%，"2%"只是工程余量。
+- [ ] 知道 HSI 全温 -2%～+2.5%，两端都用 HSI 会超容限。
+- [ ] 知道 STM32 9 位多机的地址比较只有 4 位，ESP32 没有 9 位。
+- [ ] 能说出 RTS/CTS 与 XON/XOFF 的取舍。
+- [ ] 能写出 ESP32 的事件接收任务，并处理 FIFO_OVF、FRAME_ERR、BUFFER_FULL。
+- [ ] 知道 STM32 的 IDLE + DMA 里 `HAL_UART_AbortReceive` 为什么不能省。
+- [ ] 知道 RS-485 终端电阻什么时候接、接多大、为什么还要共地。
 
-## 本课自检
+## 12. 下一步
 
-- [ ] **知道 UART 是异步的，靠双方时钟对齐**
-- [ ] **知道总误差要控制在 2% 以内**
-- [ ] 会算波特率误差，知道某些波特率天生算不准
-- [ ] **知道内部 RC（HSI）+-1% 不适合串口，要用外部晶振**
-- [ ] 知道 8N1 的含义，知道两端格式必须完全一致
-- [ ] 了解 9 位数据用于多机通信
-- [ ] **知道不接流控时高速会丢数据**
-- [ ] **会用空闲中断（IDLE）+ DMA 接收变长帧**
-- [ ] **知道 DMA 接收完必须重启，否则只收一帧**
-- [ ] 能通过 FE/NE/ORE/PE 标志定位问题
-- [ ] **知道 ORE 是来不及读导致的覆盖**
-- [ ] 知道 TX/RX 要交叉连接
+- 回到串口基础：[07 串口：板子的嘴和耳朵](./07-serial)。
+- I2C 的电气与死锁：[32 I2C 深入](./32-i2c-deep)。
+- SPI 的模式与片选：[34 SPI 深入](./34-spi-deep)。
+- 总目录：[ESP32 零基础导读](../esp-basics/)。
 
-## 下一步
+## 参考资料
 
-回到 [ESP32 零基础导读](../esp-basics/)。
+- Espressif，ESP-IDF Programming Guide v6.1，UART 章节（`uart_driver_install`、事件类型、流控阈值、RS-485 模式）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/uart.html
+- Espressif，ESP32 Technical Reference Manual v5.9，第 19 章 UART（§19.2 特性与 1024 字节共享 FIFO、§19.3.2 时钟分频与架构、§19.3.5 数据帧、§19.3.8 UART DMA）：https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf
+- Espressif，ESP32 Series Datasheet v5.3，§4.8.3 UART（5 MBaud、DMA、RS-232/RS-485、流控）：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+- STMicroelectronics，RM0008 Rev 21，第 27 章 USART（§27.3.3 接收与三取二、§27.3.4 波特率与表 192、§27.3.5 容限与表 193/194、§27.3.6 多机通信）：https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+- STMicroelectronics，DS5319 Rev 20（STM32F103x8/xB 数据手册），表 24 HSI 精度（25 ℃ -1.1%～+1.8%，全温 -2%～+2.5%）：https://www.st.com/resource/en/datasheet/stm32f103c8.pdf
+- Texas Instruments，SLLA070D《RS-422 and RS-485 Standards Overview and System Configurations》，§2.1.8 电缆终端、§4 终端与接地（200 kbps 规则、90～120 Ω、约 1200 m、地环路）：https://www.ti.com/lit/an/slla070d/slla070d.pdf
