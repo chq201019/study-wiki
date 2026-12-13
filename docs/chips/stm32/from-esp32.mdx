@@ -1,21 +1,21 @@
 ---
 title: ESP32 ↔ STM32 迁移对照
 sidebar_position: 6
-description: 两体系的概念对账表——时钟、引脚复用、内存模型、启动流程、烧录调试逐项对照，加一张换边翻车清单。
+description: 两体系概念对账，再给 GPIO、UART、PWM、ADC 四组双份可跑代码，并把时钟、中断、RTOS、分区表与 OTA 的差异逐项对齐，附迁移验收清单。
 ---
 
 # ESP32 ↔ STM32 迁移对照
 
-前几页的方言都散在各处，这一页做**总对账**：把两个体系逐个概念摆在一起。看完这张表，"换芯片"就从"重学"降级成"查表"。前半是概念对照（永久有用），后半是换边翻车清单（上手时用）。
+前几页的方言都散在各处，这一页做**总对账**：把两个体系逐个概念摆在一起。看完这张表，"换芯片"就从"重学"降级成"查表"。前半是概念对照（永久有用），中间是**同一件事两边怎么写**（照着改就能跑），后半是换边翻车清单（上手时用）。
 
 ## 1. 芯片架构概念对照
 
 | 概念 | ESP32-S3 | STM32F1/F4 | 谁更"看得见" |
 | --- | --- | --- | --- |
 | 内核 | Xtensa LX7（私有指令集）+ RISC-V 协核 | Arm Cortex-M（行业标准指令集） | STM32——Cortex 生态（CMSIS）跨厂通用 |
-| 主频来源 | 固件启动时配 PLL（menuconfig 配好） | **你的代码**跑 `SystemClock_Config` 现场倍频 | STM32——时钟树是必修课 |
-| 程序放哪 | 外挂 QSPI Flash，经 cache 执行 | **片内 Flash 原地执行**（零等待） | 各有取舍（见下） |
-| RAM | 512KB 片内 + 8MB 外挂 PSRAM | 20～192KB 片内，无 PSRAM（H7 有大 RAM 变体） | —— |
+| 主频来源 | 固件启动时配 PLL（menuconfig 配好），最高 240 MHz | **你的代码**跑 `SystemClock_Config` 现场倍频（F103 为 72 MHz） | STM32——时钟树是必修课 |
+| 程序放哪 | 外挂 QSPI Flash，经 cache 执行 | **片内 Flash 原地执行** | 各有取舍（见下） |
+| RAM | 512 KB 片内 + 外挂 PSRAM | 20～192 KB 片内，无 PSRAM（H7 有大 RAM 变体） | —— |
 | 外设到引脚 | GPIO 矩阵，**几乎任意映射** | 复用表（AF 表），每信号固定候选集 | ESP32 自由得多 |
 | 外设时钟 | 默认开，驱动按需门控 | **默认关**，用前必须 `__HAL_RCC_XXX_CLK_ENABLE` | STM32 显式 |
 | 中断控制器 | INTC（乐鑫自研） | NVIC（Arm 内核件，全行业一致） | Cortex 通用知识 |
@@ -24,36 +24,255 @@ description: 两体系的概念对账表——时钟、引脚复用、内存模�
 
 ### 两个值得展开的"哲学差异"
 
-**程序执行位置**。ESP32 把大 Flash 放片外，靠 cache 把"慢 Flash"跑出"快代码"的体感，代价是 cache miss 抖动 + 分区表复杂性；STM32 把 Flash 放片内，取指零等待、行为可预测（实时性好），代价是 Flash 大小限制了程序规模（64KB 的 F103 跑不了大中间件）。**IoT 场景（ESP32）看重"程序大、功能多"，控制场景（STM32）看重"确定性强、延迟稳定"**——很多"为什么用它不用它"的争论根源在这。
+**程序执行位置**。ESP32 把大 Flash 放片外，靠 cache 把"慢 Flash"跑出"快代码"的体感，代价是 cache miss 抖动 + 分区表复杂性；STM32 把 Flash 放片内，取指零等待、行为可预测（实时性好），代价是 Flash 大小限制了程序规模（64 KB 的 F103 跑不了大中间件）。**IoT 场景（ESP32）看重"程序大、功能多"，控制场景（STM32）看重"确定性强、延迟稳定"**——很多"为什么用它不用它"的争论根源在这。
 
 **引脚自由度**。ESP32 的 GPIO 矩阵（[L4 讲过](../../course/l4-peripherals/gpio)）允许"串口想去哪个脚去哪个脚"；STM32 的复用表是"USART1_TX 只能落 PA9/PA6 等固定候选"。设计电路时 STM32 必须先定引脚再画板，ESP32 可以先画板再定引脚。反过来看：STM32 引脚功能固定意味着**PCB 走线短、外设间干扰可控**——自由度的代价是布线随意性，工业设计反而喜欢约束。
 
-## 2. 工具与开发流对照
+## 2. 同一件事，两边怎么写
 
-| 环节 | ESP32 流 | STM32 流 | 迁移提示 |
+这一节是这一页的核心：**四个功能、八段代码**。每段都能单独编译进各自的工程骨架里（ESP-IDF 的 `app_main`、CubeMX 生成的 `main.c`）。
+
+### 2.1 GPIO 翻转
+
+ESP-IDF 是"先填结构体、再 `gpio_config`、最后 `gpio_set_level`"，引脚号是运行时参数，可以放到任何可用 GPIO：
+
+```c
+#include "driver/gpio.h"
+
+gpio_config_t io = {
+    .pin_bit_mask = 1ULL << GPIO_NUM_4,
+    .mode         = GPIO_MODE_OUTPUT,
+    .pull_up_en   = GPIO_PULLUP_DISABLE,
+    .pull_down_en = GPIO_PULLDOWN_DISABLE,
+    .intr_type    = GPIO_INTR_DISABLE,
+};
+gpio_config(&io);
+
+gpio_set_level(GPIO_NUM_4, 1);       // 高电平
+gpio_set_level(GPIO_NUM_4, 0);       // 低电平
+```
+
+STM32 是"CubeMX 生成初始化、代码里只读写"——引脚在编译期就定了，`MX_GPIO_Init()` 里已经开好 APB2 时钟并配好模式：
+
+```c
+/* MX_GPIO_Init() 已把 PC13 配成推挽输出（蓝板 LED 是灌电流，低电平亮） */
+HAL_GPIO_WritePin(GPIOC, LED_Pin, GPIO_PIN_RESET);
+HAL_GPIO_TogglePin(GPIOC, LED_Pin);
+HAL_Delay(500);
+```
+
+差别一句话：**ESP32 的引脚是变量，STM32 的引脚是宏**。所以 ESP32 的驱动能"传引脚号"，STM32 的驱动往往把 `GPIO_TypeDef*` 和 `Pin` 打包成一个句柄传。
+
+### 2.2 UART 发一串数据
+
+ESP-IDF：装驱动 → 配参数 → 映射引脚 → 写字节。关键点是**引脚可任意映射**，以及 `tx_buffer_size = 0` 时 `uart_write_bytes` 会阻塞到发完：
+
+```c
+#include "driver/uart.h"
+
+uart_config_t cfg = {
+    .baud_rate = 115200,
+    .data_bits = UART_DATA_8_BITS,
+    .parity    = UART_PARITY_DISABLE,
+    .stop_bits = UART_STOP_BITS_1,
+    .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+    .source_clk = UART_SCLK_DEFAULT,
+};
+uart_driver_install(UART_NUM_1, 1024, 0, 0, NULL, 0);
+uart_param_config(UART_NUM_1, &cfg);
+uart_set_pin(UART_NUM_1, 17, 18, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
+uart_write_bytes(UART_NUM_1, "hello\r\n", 7);
+```
+
+STM32：外设和引脚在 CubeMX 里绑定，代码只管收发。USART1 的 TX/RX 只能是 PA9/PA10（复用表决定），`HAL_UART_Transmit` 是阻塞式，超时参数必须给：
+
+```c
+uint8_t msg[] = "hello\r\n";
+HAL_UART_Transmit(&huart1, msg, sizeof(msg) - 1, 100);   // 100 ms 超时
+```
+
+想把日志接到 `printf`，STM32 还要重定向 `fputc`/`__io_putchar`（见[外设实战](./peripherals)）；ESP32 直接用 `ESP_LOGI`，底层走的就是 UART0。
+
+### 2.3 定时器 / PWM
+
+ESP-IDF 用 LEDC 外设，分"定时器"和"通道"两层：定时器定频率与分辨率，通道绑引脚、给占空比：
+
+```c
+#include "driver/ledc.h"
+
+ledc_timer_config_t t = {
+    .speed_mode      = LEDC_LOW_SPEED_MODE,
+    .timer_num       = LEDC_TIMER_0,
+    .duty_resolution = LEDC_TIMER_10_BIT,   // 0~1023
+    .freq_hz         = 1000,
+    .clk_cfg         = LEDC_AUTO_CLK,
+};
+ledc_timer_config(&t);
+
+ledc_channel_config_t ch = {
+    .gpio_num = 4, .speed_mode = LEDC_LOW_SPEED_MODE, .channel = LEDC_CHANNEL_0,
+    .timer_sel = LEDC_TIMER_0, .duty = 512, .hpoint = 0,
+};
+ledc_channel_config(&ch);
+
+ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, 256);   // 25%
+ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0);     // 必须提交才生效
+```
+
+STM32 用通用定时器的 PWM 通道，频率由 `PSC` 与 `ARR` 决定，占空比就是比较值：
+
+```c
+/* CubeMX: TIM3_CH1 输出，PSC=71、ARR=999 → 72MHz/(72×1000) = 1 kHz */
+HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
+__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, 250);   // 250/1000 = 25%
+```
+
+共同点是"频率与占空比要分两步设"；不同点是 ESP32 有 10/12/14 位分辨率可选，STM32 的分辨率由 `ARR` 隐含决定——`ARR` 越大分辨率越高、频率越低。
+
+### 2.4 ADC 单次采样
+
+ESP-IDF 的 oneshot 驱动分三步：建单元、配通道（衰减与位宽）、读：
+
+```c
+#include "esp_adc/adc_oneshot.h"
+
+adc_oneshot_unit_handle_t unit;
+adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1};
+adc_oneshot_new_unit(&u, &unit);
+
+adc_oneshot_chan_cfg_t c = {.atten = ADC_ATTEN_DB_12, .bitwidth = ADC_BITWIDTH_DEFAULT};
+adc_oneshot_config_channel(unit, ADC_CHANNEL_3, &c);   // ADC1_CH3 = GPIO4
+
+int raw = 0;
+adc_oneshot_read(unit, ADC_CHANNEL_3, &raw);           // 原始值，默认 12 位：0~4095
+```
+
+STM32 是"启动 → 等转换完成 → 取值"，三步都靠 HAL：
+
+```c
+HAL_ADC_Start(&hadc1);
+if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK) {
+    uint32_t raw = HAL_ADC_GetValue(&hadc1);   // F103 为 12 位，0~4095
+}
+HAL_ADC_Stop(&hadc1);
+```
+
+迁移时最容易漏的两件事：**ESP32 的衰减档决定量程**（不同档的有效测量范围差别很大，见 [ESP32-S3 图鉴](../../hardware/boards/esp/esp32-s2)的 ADC 一节）；**STM32 的 ADC 需要校准与稳定时间**，上电第一次转换前要留够采样时间（CubeMX 里的 Sampling Time）。
+
+## 3. 时钟与总线：上限不一样，机制也不一样
+
+| 项 | ESP32-S3 | STM32F103 |
+| --- | --- | --- |
+| 主频 | 最高 240 MHz（menuconfig 选） | 72 MHz（代码现场倍频） |
+| 时钟源 | 40 MHz 晶振 + PLL | 8 MHz HSE + PLL |
+| 总线分层 | 外设经 AHB/APB，时钟由驱动门控 | AHB 72 MHz、**APB1 ≤ 36 MHz**、APB2 ≤ 72 MHz |
+| 外设时钟 | 默认开 | **默认关**，`__HAL_RCC_XXX_CLK_ENABLE()` |
+| 改主频的代价 | 改配置、重编译 | 改主频必须同步改 Flash 等待周期与总线分频 |
+
+F103 的 APB1 上限 36 MHz 是硬红线（RM0008 第 7 章 RCC）：挂在这条总线上的 USART2/3、I2C、SPI2 都受它限制。ESP32 没有"APB1 只有主频一半"这种结构，但每个外设的时钟源可以单独选，选错时钟源导致波特率偏差是另一种坑。
+
+## 4. 中断：NVIC 分组 vs ESP 的中断分配
+
+| 项 | ESP32-S3 | STM32F103（Cortex-M3） |
+| --- | --- | --- |
+| 控制器 | INTC（乐鑫自研），配合 `esp_intr_alloc` | NVIC，配合 `HAL_NVIC_SetPriority` |
+| 优先级数量 | 1～3 级（更高层保留给系统） | 4 位 → 16 级，可分组 |
+| 分组概念 | 无 | `NVIC_PRIORITYGROUP_4` = 4 位抢占、0 位子优先级 |
+| ISR 放哪 | 默认在 Flash；cache 关闭期间要执行的必须 `IRAM_ATTR` | 片内 Flash，原地执行 |
+| ISR 里能做什么 | 必须短、不能阻塞、不能调用非 IRAM 安全的函数 | 同样要短；可以置标志、发信号量 |
+| 通知任务 | `xQueueSendFromISR` / `vTaskNotifyGiveFromISR` | 同左（都是 FreeRTOS） |
+
+三条迁移经验：
+
+1. **STM32 的"分组"在 ESP32 上没有对应物**。从 STM32 过来的人会找"子优先级"，ESP32 只有抢占级，且层级少——复杂嵌套要靠任务而不是中断来解。
+2. **ISR 里的代码位置在 ESP32 上是硬约束**。Flash 操作期间 cache 会关，这时如果中断向量指向 Flash 里的函数，直接崩。所以 ESP-IDF 要求把这类 ISR 用 `IRAM_ATTR` 放到 IRAM，并在 `esp_intr_alloc` 时带 `ESP_INTR_FLAG_IRAM`。
+3. **STM32 的 NVIC 优先级数值越小越高**，ESP32 也是，但两者的"级数"完全不同，别把 STM32 的 0～15 直接搬到 ESP32 的 1～3。
+
+## 5. RTOS API 对照
+
+ESP-IDF 用的就是 FreeRTOS，STM32 上则可能用 FreeRTOS 原生 API 或 CMSIS-RTOS v2 封装。三者的对应关系：
+
+| 功能 | FreeRTOS 原生 | CMSIS-RTOS v2 | ESP-IDF |
 | --- | --- | --- | --- |
-| 配置外设 | menuconfig + 代码传参 | **CubeMX 画图生成** | 接受"图形化"不是退步，是 ST 生态的标准姿势 |
-| 写代码 | VSCode + IDF | CubeIDE/Keil + HAL | `USER CODE` 区纪律要养成 |
-| 编译 | `idf.py build`（CMake） | IDE 内置构建 | 独立工具链 `arm-none-eabi-gcc` 与 IDF 的 gcc 同宗 |
-| 烧录 | `idf.py flash`（串口 esptool） | **ST-Link SWD**（CubeProgrammer） | SWD 多了断点调试能力，是升级不是降级 |
-| 调试 | 串口日志 + `idf.py monitor` | **断点/单步/看变量**（SWD）+ 串口 | 先学断点调试，效率翻倍 |
-| OTA | 分区表 + `esp_ota_*` 现成 | **没有现成的**，IoT 场景选 WB/带外挂 Flash 自建或上 IAP 方案 | 远程升级是 ESP32 的舒适区 |
-| 库生态 | idf 组件注册表 + Arduino 库 | 手动集成 + HAL 中间件 + STM32duino | ESP32 加库"npm 般顺滑"，STM32 更像"自己搭" |
+| 建任务 | `xTaskCreate` | `osThreadNew` | `xTaskCreate` / `xTaskCreatePinnedToCore` |
+| 延时 | `vTaskDelay` | `osDelay` | `vTaskDelay` |
+| 队列 | `xQueueSend/Receive` | `osMessageQueuePut/Get` | 同 FreeRTOS |
+| 信号量 | `xSemaphoreTake/Give` | `osSemaphoreAcquire/Release` | 同 FreeRTOS |
+| 事件组 | `xEventGroupSetBits/WaitBits` | `osEventFlagsSet/Wait` | 同 FreeRTOS |
+| ISR 内发送 | `...FromISR` 系列 | 直接用（API 本身 ISR 安全） | `...FromISR` 系列 |
+| 优先级范围 | `configMAX_PRIORITIES` | 同底层 | 由 menuconfig 决定 |
 
-## 3. 换边翻车清单
+CMSIS-RTOS v2 的写法（CubeMX 勾 FreeRTOS 后生成的就是这套）：
+
+```c
+#include "cmsis_os2.h"
+
+static void led_task(void *arg)
+{
+    for (;;) {
+        HAL_GPIO_TogglePin(GPIOC, LED_Pin);
+        osDelay(500);                 // 让出 CPU；ESP-IDF 里等价于 vTaskDelay
+    }
+}
+
+/* 创建：属性结构体 + 栈大小（字节）+ 优先级 */
+osThreadNew(led_task, NULL, &(osThreadAttr_t){
+    .name = "led", .stack_size = 512 * 4, .priority = osPriorityNormal,
+});
+```
+
+从 ESP32 过来最容易写错的是**栈大小单位**：ESP-IDF 的 `xTaskCreate` 用"字"（word），CMSIS-RTOS v2 的 `stack_size` 用"字节"，同样的 512 差 4 倍。
+
+## 6. Flash、分区表与升级
+
+| 项 | ESP32-S3 | STM32F103 |
+| --- | --- | --- |
+| 代码存放 | 外挂 Flash（常见 8 MB），经 cache 执行 | 片内 64 KB，原地执行 |
+| 布局描述 | 分区表 CSV（nvs / otadata / app / spiffs） | 链接脚本 `MEMORY` + 启动文件向量表 |
+| 升级机制 | OTA：`esp_ota_begin/write/end` + 双分区 | IAP：自己写 bootloader 跳转，改 `VTOR` |
+| 回滚 | `otadata` 记录，失败自动回退 | 要自己实现（双区 + 标志位） |
+| 升级中断电 | 旧分区仍可启动 | 取决于你的 bootloader 设计 |
+
+一句话总结：**ESP32 把"升级"做成了基础设施，STM32 把"升级"留成了作业**。ESP32 侧的分区表与 OTA 细节见 [OTA 升级](../../course/l5-wireless/ota)与[分区表与 OTA](../../course/l2-programming-model/partition-ota)，STM32 侧的跳转与向量表重定位见 [Bootloader 与 IAP](./bootloader)。
+
+## 7. 迁移验收清单
+
+```mermaid
+flowchart TD
+  A[拿到一块 STM32 板] --> B[能烧: SWD 连上且 Verify OK]
+  B --> C[能跑: 点灯 + 串口有输出]
+  C --> D[能调: 断点/单步/看变量]
+  D --> E[能定位复位原因: 读 RCC_CSR]
+  E --> F[能看懂 map: Flash/RAM 余量]
+  F --> G[能升级: IAP 或 OTA 方案跑通]
+```
+
+| # | 验收项 | 判据 | 对应能力 |
+| --- | --- | --- | --- |
+| 1 | 能烧 | ST-Link 连上、烧写校验通过 | 工具链与接线 |
+| 2 | 能跑 | 灯闪、串口 115200 有输出 | 时钟与 GPIO |
+| 3 | 能调 | 断点能停、能看变量 | Debug 配置（Serial Wire） |
+| 4 | 能定位复位原因 | 能读出上电/看门狗/掉压标志 | RCC_CSR 与启动流程 |
+| 5 | 能看懂内存 | map 里 Flash/RAM 余量算得出来 | 链接脚本 |
+| 6 | 能升级 | 固件能通过串口/OTA 更新 | Bootloader 与向量表 |
+
+六项全过，才算"换芯片完成"；前两项过、后四项不过，只是"能点灯"。
+
+## 8. 换边翻车清单
 
 ### ESP32 → STM32（本专栏主线方向）
 
 | 症状 | 病根 | 对应页 |
 | --- | --- | --- |
-| 写了寄存器/外设毫无反应 | 外设时钟没开（ESP32 没有"外设时钟默认关"概念） | [第一个工程 §4](./first-project) |
+| 写了寄存器/外设毫无反应 | 外设时钟没开（ESP32 没有"外设时钟默认关"概念） | [第一个工程](./first-project) §4 |
 | 引脚配不了想要的功能 | 复用表约束，那个信号落不到那个脚 | 本页 §1 |
-| 烧一次后调试器失联 | Debug 没配 Serial Wire，SWD 脚被复用 | [第一个工程常见坑](./first-project) |
-| I2C 全线搜不到设备 | HAL 地址要 `<<1`；总线没外接上拉 | [外设实战 §5](./peripherals) |
-| 任务里 `HAL_Delay` 卡顿 | SysTick 归 RTOS 后 HAL_Delay 变忙等，换 `osDelay` | [进阶 §2](./rtos-dma-power) |
-| 数组一开就 OOM | 没有 PSRAM 兜底，20KB SRAM 按字节规划 | [进阶 §2](./rtos-dma-power) |
-| Stop 唤醒后串口乱码 | 唤醒后时钟回落 8MHz，要重配时钟树 | [进阶 §3](./rtos-dma-power) |
-| printf 没输出 | 没重定向 `fputc/__io_putchar` | [外设实战 §2](./peripherals) |
+| 烧一次后调试器失联 | Debug 没配 Serial Wire，SWD 脚被复用 | [第一个工程](./first-project) §5 |
+| I2C 全线搜不到设备 | HAL 地址要 `<<1`；总线没外接上拉 | [外设实战](./peripherals) §5 |
+| 任务里 `HAL_Delay` 卡顿 | SysTick 归 RTOS 后 HAL_Delay 变忙等，换 `osDelay` | [进阶](./rtos-dma-power) §2 |
+| 数组一开就 OOM | 没有 PSRAM 兜底，20 KB SRAM 按字节规划 | [进阶](./rtos-dma-power) §2 |
+| Stop 唤醒后串口乱码 | 唤醒后时钟回落 8 MHz，要重配时钟树 | [进阶](./rtos-dma-power) §3 |
+| printf 没输出 | 没重定向 `fputc/__io_putchar` | [外设实战](./peripherals) §2 |
+| 任务栈莫名溢出 | CMSIS-RTOS v2 的栈按字节算，不是按字 | 本页 §5 |
 
 ### STM32 → ESP32（反向也有，常见于老同事）
 
@@ -61,11 +280,12 @@ description: 两体系的概念对账表——时钟、引脚复用、内存模�
 | --- | --- |
 | 找不到"开 GPIO 时钟"的函数 | ESP32 没有这层，直接 `gpio_config` |
 | 想把串口 TX 固定"复用"到某脚被 API 混淆 | GPIO 矩阵任意映射，随便指 |
-| Flash 不够的焦虑不适用 | 外挂 16MB Flash + 分区表，程序可以很大 |
+| Flash 不够的焦虑不适用 | 外挂 16 MB Flash + 分区表，程序可以很大 |
 | `delay(500)` 编译不过/变忙等 | ESP32 默认带 RTOS，用 `vTaskDelay(pdMS_TO_TICKS(500))` |
 | 中断服务函数里做了太多事 | ESP32 推荐 ISR 入队、任务处理（`xQueueSendFromISR`），STM32 习惯同样适用 |
+| ISR 一跑就崩 | 没加 `IRAM_ATTR`，cache 关闭期间取指失败 |
 
-## 4. 收束：学完两颗之后
+## 9. 收束：学完两颗之后
 
 到这里你已经踩过两个大厂的完整体系，可以抽象出**"任何 MCU 通用学习模板"**：
 
@@ -83,3 +303,17 @@ description: 两体系的概念对账表——时钟、引脚复用、内存模�
 
 - [其他主流芯片地图](../others/)——看看第三颗选谁
 - [跨型号移植指南（ESP32 家族）](../../reference/porting)——同家族内迁移的对照表
+- [第一个工程](./first-project)——STM32 侧的完整上手流程
+- [STM32 常用外设实战](./peripherals)——HAL 骨架与方言
+
+## 参考资料
+
+- Espressif《ESP-IDF Programming Guide — GPIO》——`gpio_config_t` 字段与 `gpio_set_level`：[GPIO](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html)
+- Espressif《ESP-IDF Programming Guide — UART》——`uart_param_config`、`uart_set_pin`、`uart_write_bytes` 与发送缓冲语义：[UART](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/uart.html)
+- Espressif《ESP-IDF Programming Guide — LEDC》——定时器/通道两层模型与 `ledc_update_duty`：[LEDC](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/ledc.html)
+- Espressif《ESP-IDF Programming Guide — ADC Oneshot》——衰减档与位宽配置：[ADC oneshot](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc_oneshot.html)
+- Espressif《ESP-IDF Programming Guide — Interrupt Allocation》——`ESP_INTR_FLAG_IRAM` 与 ISR 的 IRAM 约束：[Interrupt Allocation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/intr_alloc.html)
+- Espressif《ESP-IDF Programming Guide — FreeRTOS (IDF)》——任务创建与优先级配置：[FreeRTOS](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/freertos_idf.html)
+- ST《RM0008 — STM32F10xxx 参考手册》——第 7 章 RCC（APB1 ≤ 36 MHz、APB2 ≤ 72 MHz）、§3.3.3 读访问延迟、ADC 与 USB 预分频：[PDF](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- ST《PM0056 — Cortex-M3 编程手册》——NVIC 优先级分组与异常模型：[PDF](https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf)
+- Arm《CMSIS-RTOS v2 文档》——`osThreadNew`、`osDelay` 与栈大小的字节单位：[CMSIS-RTOS2](https://arm-software.github.io/CMSIS_5/RTOS2/html/index.html)

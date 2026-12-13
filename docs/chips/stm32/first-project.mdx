@@ -1,7 +1,7 @@
 ---
 title: 第一个工程：蓝板点灯全流程
 sidebar_position: 3
-description: 以 STM32F103C8T6 蓝板为例，从装工具、CubeMX 配置、写代码到烧录验证的完整流程，以及时钟树与启动流程的本质。
+description: 以 STM32F103C8T6 蓝板为例走通装工具、CubeMX 配置、写代码到烧录验证，并把 72 MHz 时钟树、启动文件与链接脚本、SWD 排错逐项算清。
 ---
 
 # 第一个工程：蓝板点灯全流程
@@ -12,28 +12,66 @@ description: 以 STM32F103C8T6 蓝板为例，从装工具、CubeMX 配置、写
 
 | 东西 | 说明 |
 | --- | --- |
-| 蓝板（F103C8T6） | 10～15 元；如果板载 LED 在 PC13（绝大多数蓝板都是） |
+| 蓝板（F103C8T6） | 10～15 元；板载 LED 在 PC13（绝大多数蓝板都是） |
 | ST-Link V2（克隆版可） | SWD 烧录调试，10～20 元 |
 | USB 转串口模块（可选） | 备胎烧录 + 看串口输出 |
 | STM32CubeMX + STM32CubeIDE | 官网免费下载（需注册 ST 账号）；国内可从 ST 中文社区找镜像 |
 
 蓝板的板载 LED 接在 **PC13**，且是**灌电流接法**（LED 阳极接 3.3V，阴极经电阻接 PC13）——所以**引脚输出低电平灯才亮**，和 ESP32 DevKitC 的 RGB 灯逻辑相反，先记住这点免得怀疑代码错了。
 
+顺带说明：蓝板本身已经是一块**最小系统板**——8 MHz 晶振、复位 RC、BOOT0 跳线、去耦电容都焊好了。所以这一页从头到尾不需要你画电路；等你要自己画板时，再看[最小系统与复位电路](../../course/l1-hardware/03-minimum-system)和[硬件设计要点](./hardware-design)。
+
 ## 1. CubeMX：创建工程
 
 1. **New Project → MCU 选择器**搜 `STM32F103C8`，选 `STM32F103C8Tx`
 2. **SYS**：Debug 选 `Serial Wire`（⚠️ 不选的话烧一次后 SWD 被禁用，板子"锁死"，见常见坑）
-3. **RCC**：HSE 选 `Crystal/Ceramic Resonator`（蓝板有 8MHz 外部晶振）
-4. **时钟树页**：HSE 8MHz → PLL 倍频 ×9 → SYSCLK **72MHz** → APB1 分频 /2（36MHz，F1 的 APB1 上限）、APB2 /1（72MHz）
+3. **RCC**：HSE 选 `Crystal/Ceramic Resonator`（蓝板有 8 MHz 外部晶振）
+4. **时钟树页**：HSE 8 MHz → PLL 倍频 ×9 → SYSCLK **72 MHz** → APB1 分频 /2（36 MHz）、APB2 /1（72 MHz）
 5. **引脚图上点 PC13** → 选 `GPIO_Output`，右键 User Label 命名 `LED`
-6. **Project Manager**：Toolchain 选 `STM32CubeIDE`；Code Generator 页勾上"Generate peripheral initialization as a pair of .c/.h files"（外设初始化分文件，工程整洁）
+6. **Project Manager**：Toolchain 选 `STM32CubeIDE`；Code Generator 页勾上"Generate peripheral initialization as a pair of .c/.h files"
 7. **GENERATE CODE**
 
 :::tip[时钟树这一步，是 ESP32 上你从没做过的]
-ESP32 的 240MHz 是固件里一行 `menuconfig` 配置（甚至默认就是），STM32 的主频是**上电后由你的代码现场把晶振倍频出来的**——第 6 节的启动流程会讲它在哪一步发生。新手期跟着上面数值配即可，**HSE 必须填 8MHz**（蓝板实际晶振），填错 25MHz 会让串口波特率全错。
+ESP32 的 240 MHz 是固件里一行 `menuconfig` 配置（甚至默认就是），STM32 的主频是**上电后由你的代码现场把晶振倍频出来的**——第 2 节算它，第 4 节讲它在启动流程的哪一步发生。新手期跟着上面数值配即可，**HSE 必须填 8 MHz**（蓝板实际晶振），填错 25 MHz 会让串口波特率全错。
 :::
 
-## 2. 写代码
+## 2. 时钟树：把 72 MHz 一步步算出来
+
+点灯能不能跑，第一关是时钟。F103 的时钟不是"设一个数字"，而是要同时满足**三条总线的上限**和 **Flash 的等待周期**。逐项算：
+
+| 环节 | 取值 | 硬限制 | 依据 |
+| --- | --- | --- | --- |
+| HSE | 8 MHz（蓝板晶振） | 4～16 MHz | DS5319 电气特性 · HSE 振荡器 |
+| PLL 输入 | HSE 8 MHz（不分频） | 1～25 MHz | RM0008 第 7 章 RCC · PLL 配置 |
+| PLL 倍频 | ×9 | 2～16 | 同上，PLLMUL 位 |
+| SYSCLK | 8 × 9 = **72 MHz** | ≤ 72 MHz | DS5319 最大主频 |
+| AHB 分频 | /1 → HCLK 72 MHz | ≤ 72 MHz | RM0008 第 7 章 |
+| APB1 分频 | /2 → PCLK1 **36 MHz** | **≤ 36 MHz** | RM0008 第 7 章（APB1 上限） |
+| APB2 分频 | /1 → PCLK2 72 MHz | ≤ 72 MHz | RM0008 第 7 章（APB2 上限） |
+| Flash 等待 | **2 WS** | 48 ＜ SYSCLK ≤ 72 MHz 时 2 WS | RM0008 §3.3.3（读访问延迟） |
+| ADC 时钟 | 72 / 6 = 12 MHz | ≤ 14 MHz | RM0008 第 7 章 ADC 预分频 |
+| USB 时钟 | 72 / 1.5 = **48 MHz** | 必须 48 MHz | RM0008 第 7 章 USB 预分频 |
+
+两条最容易踩的红线：
+
+- **APB1 不能超过 36 MHz**。想让 72 MHz 全速跑，APB1 必须 /2——这就是 CubeMX 里 APB1 那一格永远填 2 的原因。
+- **Flash 等待周期必须跟着主频改**。0 WS 只能跑到 24 MHz，24～48 MHz 要 1 WS，48～72 MHz 要 2 WS（RM0008 §3.3.3）。CubeMX 会替你写进 `FLASH->ACR`，但手写时钟配置时忘了这一句，症状是"能跑但随机死机"。
+
+```mermaid
+flowchart LR
+  HSE[HSE 8 MHz 晶振] --> PLL[PLL ×9]
+  PLL --> SYSCLK[SYSCLK 72 MHz]
+  SYSCLK --> AHB[AHB /1 = HCLK 72 MHz]
+  AHB --> APB1[APB1 /2 = 36 MHz<br/>上限 36]
+  AHB --> APB2[APB2 /1 = 72 MHz<br/>上限 72]
+  AHB --> FLASH[Flash 2 WS<br/>48~72 MHz 区间]
+  PLL --> USB[USB /1.5 = 48 MHz]
+  APB2 --> ADC[ADC /6 = 12 MHz<br/>上限 14]
+```
+
+时钟树每一段为什么这么设计、PLL 公式怎么通用、USB 为什么死守 48 MHz，[时钟系统深入](./clock-deep)讲透了，这里只保留"点灯必须配对"的那几格。
+
+## 3. 写代码：main.c 与 SystemClock_Config
 
 CubeIDE 里生成的 `main.c`，在用户区加点灯循环：
 
@@ -49,59 +87,224 @@ while (1)
 }
 ```
 
-编译（锤子图标），确认 0 Error。`HAL_Delay` 基于 SysTick（一个硬件倒计时器，每 1ms 中断一次减计数）——**和 ESP32 的 `vTaskDelay` 不同，它是死等**，不是让出 CPU。单任务点灯无所谓，跑 RTOS 后要换成 `osDelay`（见[进阶页](./rtos-dma-power)）。
+上面这 4 行背后，真正让 72 MHz 生效的是 `main()` 开头那句 `SystemClock_Config()`。它的骨架是：
 
-## 3. 烧录与验证
+```c
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef osc = {0};
+  RCC_ClkInitTypeDef clk = {0};
 
-1. ST-Link 接蓝板四根线：`SWDIO→DIO`、`SWCLK→CLK`、`GND→GND`、`3.3V→3.3`
+  /* 1. 打开 HSE 并等它稳定（HSERDY），再配 PLL：源 = HSE，倍频 = 9 */
+  osc.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+  osc.HSEState       = RCC_HSE_ON;
+  osc.PLL.PLLState   = RCC_PLL_ON;
+  osc.PLL.PLLSource  = RCC_PLLSOURCE_HSE;
+  osc.PLL.PLLMUL     = RCC_PLL_MUL9;          // 8 MHz × 9 = 72 MHz
+  HAL_RCC_OscConfig(&osc);
+
+  /* 2. 切换 SYSCLK 到 PLL，同时设好三条总线的分频与 Flash 等待周期 */
+  clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                     | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+  clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+  clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;       // HCLK  = 72 MHz
+  clk.APB1CLKDivider = RCC_HCLK_DIV2;         // PCLK1 = 36 MHz（上限）
+  clk.APB2CLKDivider = RCC_HCLK_DIV1;         // PCLK2 = 72 MHz
+  HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_2); // 第 2 个参数就是 2 WS
+}
+```
+
+注意最后那个 `FLASH_LATENCY_2`：它不是"顺便传的参数"，而是**72 MHz 能跑对的前提**（RM0008 §3.3.3）。HAL 把它写进 `FLASH->ACR` 的 LATENCY 位。
+
+`HAL_Delay` 基于 SysTick（一个硬件倒计时器）：HAL 初始化时把重装值设为 `SystemCoreClock/1000`，72 MHz 下就是 72000，每 1 ms 中断一次减计数。**和 ESP32 的 `vTaskDelay` 不同，它是死等**，不让出 CPU。单任务点灯无所谓，跑 RTOS 后要换成 `osDelay`（见[进阶页](./rtos-dma-power)）。
+
+### 3.1 `HAL_Delay` 与 `osDelay` 到底差在哪
+
+| 场景 | 该用哪个 | 原因 |
+| --- | --- | --- |
+| 裸机、初始化阶段 | `HAL_Delay(n)` | SysTick 归 HAL 管，简单直接 |
+| FreeRTOS 任务里 | `osDelay(n)`（CMSIS-RTOS v2） | 让出 CPU，同优先级任务能跑 |
+| 中断服务函数里 | 都不能用 | 中断里不能阻塞，用时间戳或标志位 |
+| 需要微秒级 | DWT 计数器或定时器 | `HAL_Delay` 最小分辨率是 1 ms |
+
+关键区别不是"精度"，而是**阻塞语义**：`HAL_Delay` 在任务里执行时，CPU 一直在 `while` 里轮询计数，高优先级任务照样被它挡着；`osDelay` 会把任务挂起并触发调度。CubeMX 里勾了 FreeRTOS 后，SysTick 归 RTOS 使用，HAL 的时基会改到 TIM 上（`HAL_InitTick` 被重定向），这也是"为什么加了 RTOS 后 SysTick 中断里多了调度代码"的原因。
+
+### 3.2 USER CODE 区纪律
+
+CubeMX 生成的 `main.c` 用成对的注释把"你的代码"和"生成的代码"分开，**重新生成时只有 `USER CODE` 之间的内容会保留**：
+
+| 区块 | 位置 | 重新生成后 |
+| --- | --- | --- |
+| `USER CODE BEGIN Includes` | 头文件区 | 保留 |
+| `USER CODE BEGIN PV` / `0` | 全局变量、私有函数 | 保留 |
+| `USER CODE BEGIN 2` | 各 `MX_xxx_Init()` 之后 | 保留 |
+| `USER CODE BEGIN WHILE` | `while (1)` 内 | 保留 |
+| `USER CODE BEGIN 3` | `while` 末尾 | 保留 |
+| 其余所有生成区 | `MX_GPIO_Init` 等函数体 | **被覆盖** |
+
+三条纪律：生成的 `MX_xxx_Init()` 不要手改（要改就改 `.ioc` 重新生成）；自己的函数写在 `USER CODE 0` 之后；`while (1)` 里的 `USER CODE END WHILE` 那行别删——它标记着保留区的边界。
+
+## 4. 启动文件、向量表与链接脚本
+
+程序从哪来、变量放哪、栈有多深，这三件事由**启动文件 + 链接脚本**决定。打开工程的 `STM32F103C8TX_FLASH.ld`，最上面就是内存地图：
+
+```ld
+/* 蓝板：64 KB Flash + 20 KB SRAM（DS5319 器件特性表） */
+MEMORY
+{
+  RAM   (xrw) : ORIGIN = 0x20000000, LENGTH = 20K
+  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 64K
+}
+
+/* 栈顶 = RAM 起始 + 20 KB = 0x20005000，启动文件第一条指令就把它装进 MSP */
+_estack = ORIGIN(RAM) + LENGTH(RAM);
+_Min_Stack_Size = 0x400;   /* 1 KB，HAL 库工程的常见起点 */
+_Min_Heap_Size  = 0x200;   /* 512 B，用 malloc 才有意义 */
+```
+
+三个必须会看的点：
+
+| 东西 | 在哪 | 怎么看 |
+| --- | --- | --- |
+| 向量表 | `startup_stm32f103xb.s` 开头的 `.word` 列表 | 第 0 项是栈顶 `_estack`，第 1 项是 `Reset_Handler` |
+| 栈/堆实际用量 | `build/*.map` 里的 `_ebss`、`_estack` | `_estack - _ebss` 就是还剩多少 RAM |
+| 中断服务函数名 | 向量表里的弱符号 | 你在 `stm32f1xx_it.c` 里重名实现即可覆盖 |
+
+启动流程逐帧分解（ESP32 把它藏在 ROM bootloader 里，STM32 让你看得见）：
+
+```mermaid
+flowchart LR
+  A[复位<br/>BOOT0=0 从 0x08000000 启动] --> B[startup_stm32f103xb.s<br/>装栈指针 + 建向量表]
+  B --> C[SystemInit<br/>配基础时钟]
+  C --> D[main<br/>HAL_Init + SystemClock_Config<br/>把主频提到 72MHz]
+  D --> E[MX_GPIO_Init<br/>开 GPIOC 时钟 + 配模式]
+  E --> F[你的 while 循环]
+```
+
+### 4.1 打开 map 文件看栈和堆
+
+编译完在 `build/`（或 `Debug/`）下会生成 `<工程名>.map`。它是一份"每个字节去了哪"的清单，最该看的是末尾这几行（数值仅示意，随工程变化）：
+
+```text
+.text           0x08000000      0x1a4c
+ .isr_vector    0x08000000       0x130   startup_stm32f103xb.o
+ .text          0x08000130      0x1a1c   main.o
+.data           0x20000000        0x1c
+ .data          0x20000000        0x1c   main.o
+.bss            0x2000001c       0x4b8
+ _ebss          0x200004d4         0x0
+ _estack        0x20005000         0x0
+```
+
+读法：
+
+- `.text` 从 `0x08000000` 开始、长度 `0x1a4c`（约 6.7 KB）——**Flash 用了多少**，64 KB 的蓝板还剩大把；
+- `_ebss = 0x200004d4` 是静态变量的末尾，`_estack = 0x20005000` 是栈顶，两者相减 ≈ 19 KB——**还剩多少 RAM 给栈和 `malloc`**；
+- 如果 `.bss` 一路涨到接近 `0x20005000`，第一次函数调用就会踩栈，症状是"进 main 就 HardFault"。
+
+反过来调栈大小也在链接脚本里：`_Min_Stack_Size` 改大，`.map` 里 `_estack` 不变但可用余量变小，链接器会在 RAM 不够时直接报 `region RAM overflowed`——**这比运行期随机死机好查一百倍**。
+
+1. **硬件复位**，BOOT0 为低（蓝板上有跳线帽固定），芯片从 **Flash 地址 0x08000000** 开始执行——ESP32 的对应物是 ROM bootloader 读分区表；STM32 没有分区表，**程序直接从 Flash 首地址原地执行**
+2. **启动文件**（`startup_stm32f103xb.s`，汇编）：把 `_estack` 装进 MSP、摆好向量表、初始化 `.data`（从 Flash 拷到 RAM）与清零 `.bss`，然后跳进 C 世界
+3. **SystemInit**（`system_stm32f1xx.c`）：配一个保底时钟（内部 8 MHz HSI），让芯片先能跑
+4. **`SystemClock_Config`**：开 HSE、等稳定、PLL ×9、切 SYSCLK——你在时钟树上拖的滑块，最终就是这一段代码
+5. **`MX_GPIO_Init`**：STM32 的 GPIO 挂在 APB2 上，**先 `__HAL_RCC_GPIOC_CLK_ENABLE()` 再操作**
+
+:::caution[新手最常见的"代码没错但不跑"：忘了开外设时钟]
+ST 为了省电默认把不用的外设时钟关掉。手动在 HAL 之外摸寄存器时，忘了 `__HAL_RCC_XXX_CLK_ENABLE()` 是头号翻车点，症状是"写了寄存器毫无反应"。ESP32 没有这层概念（外设时钟默认开、由驱动按需门控）。
+:::
+
+`.data` 为什么要拷、`.bss` 为什么必须清零、`VTOR` 在 IAP 场景怎么改，这三件事在[启动流程与链接脚本](./startup-linker)和[链接脚本与内存布局](./link-script)里各有专页。
+
+## 5. 烧录：SWD 与排错矩阵
+
+1. ST-Link 接蓝板四根线：`SWDIO→DIO`（PA13）、`SWCLK→CLK`（PA14）、`GND→GND`、`3.3V→3.3`
 2. CubeIDE 里 Run → Debug（小虫子图标），首次会弹 ST-Link 固件升级提示（克隆版**跳过**，别升级）
 3. 成功停在 `main` 入口断点 → 按 F8（Resume）全速运行
 
 **成功标志**：蓝板上 LED 每秒一闪，且 IDE 能暂停/继续/看到源码级执行位置——后者就是 SWD 调试在生效，比 ESP32 的"串口 printf 盲猜"先进一档。
 
-## 4. 从复位到 main()：启动流程逐帧分解
+连不上时按这张矩阵查，从上往下试：
 
-点灯成功后值得回看一遍"上电那零点几秒发生了什么"——这是 STM32 教学里最重要的一张认知地图，ESP32 把它藏在 ROM bootloader 里，STM32 让你看得见：
+| 症状 | 病根 | 处置 |
+| --- | --- | --- |
+| `No STM32 target found` | 接线错、板子没供电、SWD 被复用 | 先查 4 根线；USB 供电口要插 |
+| 之前能连，烧完一次就失联 | CubeMX 里 SYS Debug 没选 `Serial Wire`，PA13/14 被固件改成 GPIO | **Connect under reset**（复位期间连上）→ 擦除 → 烧回正确固件 |
+| 连接时好时坏、读 ID 偶发失败 | SWD 时钟太快、排线太长 | 把 ST-Link 的 SWD 频率从 4 MHz 降到 1.8 MHz 或 950 kHz |
+| Connect under reset 也连不上 | BOOT0 被拉高、芯片进了 bootloader | 把 BOOT0 跳线挪回 0 再连 |
+| 识别成 CS32 / CKS32 等 | 克隆芯片（兼容片） | 正常，个别工具链要开兼容开关；正版 ST-Link 固件可能拒绝，换 CubeProgrammer 试 |
+| 一进调试就停在 HardFault | 时钟配错（HSE 填 25 MHz）或栈溢出 | 先跑最小工程；检查 `_Min_Stack_Size` 与局部大数组 |
 
-```mermaid
-flowchart LR
-  A[复位<br/>BOOT0=0 从 0x08000000 启动] --> B[startup_stm32f103xb.s<br/>建栈指针+中断向量表]
-  B --> C[SystemInit<br/>配基础时钟]
-  C --> D[main<br/>HAL_Init + SystemClock_Config<br/>把主频提到 72MHz]
-  D --> E[MX_GPIO_Init<br/>开 GPIOC 时钟+配模式]
-  E --> F[你的 while 循环]
-```
-
-逐层说：
-
-1. **硬件复位**，BOOT0 引脚为低（蓝板上有跳线帽固定），芯片从 **Flash 地址 0x08000000** 开始执行——ESP32 的对应物是 ROM bootloader 读分区表；STM32 没有分区表，**程序直接从 Flash 首地址原地执行**（这也是 STM32 片内 Flash"零等待"的直观体现）
-2. **启动文件**（`startup_stm32f103xb.s`，汇编）：设置栈指针、把中断向量表放好、然后跳进 C 世界
-3. **SystemInit**（system_stm32f1xx.c）：配一个保底时钟（内部 8MHz HSI），让芯片先能跑
-4. **main 开头的 `SystemClock_Config`**：CubeMX 生成的那段函数——开 HSE、等它稳定、PLL 倍频 ×9、切换 SYSCLK 到 72MHz。**你画时钟树时拖的那些滑块，最终就是这一段代码**
-5. **`MX_GPIO_Init`**：注意 STM32 的 GPIO 挂在 APB2 总线上，**先要"开时钟"（`__HAL_RCC_GPIOC_CLK_ENABLE`）再操作**——ST 为了省电默认把不用的外设时钟关掉，这是 ESP32 上不存在的概念（ESP32 外设时钟默认开、按需门控由驱动管）
-
-:::caution[新手最常见的"代码没错但不跑"：忘了开外设时钟]
-手动在 HAL 之外摸寄存器时，忘了 `__HAL_RCC_XXX_CLK_ENABLE()` 是头号翻车点，症状是"写了寄存器毫无反应"。CubeMX 生成的代码已替你开好，但理解这个机制会让你日后看懂 80% 的"外设不工作"问题。
+:::tip["Connect under reset"为什么能救命]
+SWD 的调试口是在复位释放后才被固件重配的。如果固件把 PA13/PA14 改成了普通 GPIO，正常连接就永远连不上；而 **Connect under reset** 让 ST-Link 在 `NRST` 被拉低期间接管 SWD，此时固件还没跑，引脚仍是调试功能——连上后立刻擦除，就能救回来。
 :::
 
-## 5. 没有调试器时：串口 ISP 备胎方案
+## 6. 没有调试器：串口 ISP 备胎方案
 
-BOOT0 拉高（蓝板 BOOT 跳线挪到 1）→ 复位 → 芯片进入 **ROM 里的串口 bootloader**，通过 USART1（PA9/PA10，115200）用 STM32CubeProgrammer 或 `stm32flash` 工具烧录 → BOOT0 拉回 0 复位，正常运行。
+BOOT0 拉高（蓝板 BOOT 跳线挪到 1）→ 复位 → 芯片进入 **ROM 里的串口 bootloader**（ST 的 AN2606 描述了各型号内置 bootloader 支持的接口），通过 USART1（PA9/PA10）用 `stm32flash` 或 STM32CubeProgrammer 烧录 → BOOT0 拉回 0 复位，正常运行。
 
-注意：**串口 ISP 只能烧录，不能调试**；且蓝板的串口芯片 CH340 只接了 PA9/PA10，正好够用。这条路径和 ESP32 的 esptool 体验最接近。
+bootloader 的串口帧格式是 8 位数据 + 偶校验 + 1 位停止（工具会自动设置，不用手填）。命令行的典型流程：
+
+```bash
+# 1) 先确认连上了：读芯片信息（BOOT0=1，按一下复位键）
+stm32flash -b 115200 COM3
+
+# 2) 烧写 + 校验，烧完从 0x0 启动（BOOT0=0 时 0x0 映射到 Flash）
+stm32flash -b 115200 -w build/firmware.bin -v -g 0x0 COM3
+```
+
+注意：**串口 ISP 只能烧录，不能调试**；且蓝板的串口芯片只接了 PA9/PA10，正好够用。这条路径和 ESP32 的 esptool 体验最接近。
+
+两条烧录路线怎么选：
+
+| 维度 | SWD（ST-Link） | 串口 ISP |
+| --- | --- | --- |
+| 接线 | 4 根：SWDIO/SWCLK/GND/3.3V | 3 根：TX/RX/GND + BOOT0 跳线 |
+| 能否断点调试 | 能 | 不能 |
+| 速度 | 快（整片擦写几秒） | 慢（115200 下几十秒） |
+| 依赖 | ST-Link 硬件 | 任意 USB-TTL + ROM 里的 bootloader |
+| 板子被锁死时 | 需 Connect under reset | **最后的救命稻草** |
+
+建议：**平时一律用 SWD**，把串口 ISP 当成"砖头救援通道"和"手上没有 ST-Link 时的临时方案"。
+
+## 7. 验证：怎么算"跑通了"
+
+按顺序打勾，任何一项不过都别往下走：
+
+| 检查项 | 判据 | 不过说明什么 |
+| --- | --- | --- |
+| 能连上 | CubeIDE 能读到芯片 ID、能 halt | 供电、接线、SWD 配置 |
+| 能烧写 | 烧写后校验通过（Verify OK） | Flash 写保护、供电不足 |
+| 能跑 | PC13 灯 1 Hz 闪 | 极性、GPIO 初始化、时钟没起来 |
+| 能调 | 断点能停在 `main`、能单步、能看变量 | Debug 没选 Serial Wire |
+| 能看日志 | 串口 115200 有输出（重定向 `printf` 后） | `fputc` 没重定向（见[外设实战](./peripherals)） |
+
+想知道时钟**真的**是 72 MHz 而不是"看着像 72 MHz"，两个办法：调试时在 `main` 里看 `SystemCoreClock` 变量的值（HAL 在 `HAL_RCC_ClockConfig` 里算好它）；或者把 MCO 引脚配成输出 SYSCLK，用示波器直接量（做法见[时钟系统深入](./clock-deep)的"把时钟输出到引脚"一节）。波特率不对、`HAL_Delay` 慢一倍这类"玄学问题"，用这两个办法十分钟就能定位。
 
 ## 常见坑
 
 | 症状 | 病根 |
 | --- | --- |
-| 烧录一次后 ST-Link 再也连不上 | CubeMX 里 SYS Debug 没选 `Serial Wire`，固件把 PA13/14 复用成了 GPIO。**救援**：BOOT0 拉高用串口 ISP 烧回一个选了 SWD 的程序 |
-| 灯不闪，代码看着没错 | 蓝板 LED 是灌电流，试试先写"常亮"验证极性；或 PC13 没被初始化（确认 CubeMX 里点了输出） |
-| 串口乱码 | 时钟树 HSE 填了默认 25MHz（蓝板是 8MHz），波特率算错 |
-| `Error: ST-LINK error` | SWDIO/SWCLK 接反；或板子供电不足（USB 供电口要插） |
-| 克隆芯片识别成 CS32/CKS32 | 正常，兼容片，学习无碍；个别工具链对它有兼容开关 |
-| 断点后板子"卡死"正常吗 | 正常， halted 状态就是停住了；Resume 继续 |
+| 烧录一次后 ST-Link 再也连不上 | SYS Debug 没选 `Serial Wire`，固件把 PA13/14 复用成了 GPIO。**救援**：Connect under reset 擦除，或 BOOT0 拉高用串口 ISP 烧回 |
+| 灯不闪，代码看着没错 | 蓝板 LED 是灌电流，先写"常亮"验证极性；或 PC13 没被初始化 |
+| 串口乱码 | 时钟树 HSE 填了默认 25 MHz（蓝板是 8 MHz），波特率算错 |
+| 能跑但随机死机 | Flash 等待周期没跟着主频改（72 MHz 必须 2 WS） |
+| `Error: ST-LINK error` | SWDIO/SWCLK 接反；或板子供电不足 |
+| 克隆芯片识别成 CS32/CKS32 | 正常，兼容片；个别工具链对它有兼容开关 |
+| 断点后板子"卡死"正常吗 | 正常，halted 状态就是停住了；Resume 继续 |
 
 ## 下一步
 
 - [常用外设实战](./peripherals)——UART/ADC/TIM/I2C 一个个上
 - [ESP32↔STM32 迁移对照](./from-esp32)——把两边知识正式对齐
+- [时钟系统深入](./clock-deep)——把时钟树彻底吃透
+- [Bootloader 与 IAP](./bootloader)——向量表重定位的另一半故事
+
+## 参考资料
+
+- ST《RM0008 — STM32F101xx/102xx/103xx/105xx/107xx 参考手册》——第 7 章 RCC（时钟树、APB1/APB2 上限、PLL 与预分频）、§3.3.3 读访问延迟（Flash 等待周期）、启动配置：[PDF](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- ST《DS5319 — STM32F103x8/xB 数据手册》——器件特性表（64 KB Flash / 20 KB SRAM）、最大主频、HSE 振荡器与 NRST 引脚特性：[PDF](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf)
+- ST《PM0056 — STM32F10xxx/20xxx/21xxx/L1xxxx Cortex-M3 编程手册》——向量表、NVIC 与异常模型：[PDF](https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf)
+- ST《AN2586 — STM32F10xxx hardware development: getting started》——供电、复位、时钟与启动配置的硬件要求：[PDF](https://www.st.com/resource/en/application_note/an2586-stm32f10xxx-hardware-development-stmicroelectronics.pdf)
+- ST《AN2606 — STM32 microcontroller system memory boot mode》——内置 bootloader 支持的接口、USART1（PA9/PA10）与串口协议参数：[PDF](https://www.st.com/resource/en/application_note/cd00167594-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf)
+- `stm32flash` 的用法（`-b/-w/-v/-g` 参数）以工具自带帮助为准：`stm32flash -h`
