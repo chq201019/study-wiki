@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 15,
+  "round": 16,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -2103,9 +2103,9 @@
       "title": "性能剖析",
       "section": "course/l7-engineering",
       "lines": 120,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 16,
       "claim_score": 19,
       "desc_len": 45,
       "issues": [],
@@ -2113,16 +2113,16 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l7-engineering/project-template.mdx": {
       "title": "项目模板与规范",
       "section": "course/l7-engineering",
       "lines": 127,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 16,
       "claim_score": 0,
       "desc_len": 56,
       "issues": [],
@@ -2130,7 +2130,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l7-engineering/projects/01-env-monitor.mdx": {
@@ -2256,34 +2256,34 @@
       "title": "语音输入输出（I2S）",
       "section": "hardware",
       "lines": 272,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 16,
       "claim_score": 107,
       "desc_len": 62,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/esp/devkitc-1.mdx": {
       "title": "ESP32-S3-DevKitC-1（乐鑫官方开发板）",
       "section": "hardware/boards/esp",
       "lines": 414,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 16,
       "claim_score": 116,
       "desc_len": 160,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/esp/esp32-c3.mdx": {
@@ -4430,9 +4430,9 @@
       "title": "I2C 地址与总线冲突速查",
       "section": "hardware",
       "lines": 345,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 1,
+      "status": "verified",
+      "lane": "V",
+      "round": 16,
       "claim_score": 98,
       "desc_len": 75,
       "issues": [],
@@ -4460,8 +4460,8 @@
           "title": "i2c-bus.org — blocked bus"
         }
       ],
-      "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": "从 65 行扩到 351 非空行：补地址语法、保留地址、冲突五形态、TCA9548A、总线恢复、扫描代码与 i2cdetect 验证。"
     },
     "docs/hardware/index.mdx": {
@@ -4470,7 +4470,7 @@
       "lines": 85,
       "status": "polished",
       "lane": "Q",
-      "round": 14,
+      "round": 16,
       "claim_score": 3,
       "desc_len": 49,
       "issues": [],
@@ -7634,9 +7634,9 @@
       "title": "跨型号移植指南",
       "section": "reference",
       "lines": 112,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 16,
       "claim_score": 13,
       "desc_len": 66,
       "issues": [],
@@ -7644,7 +7644,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/software/algorithms/01-complexity.mdx": {
@@ -14348,9 +14348,9 @@
       "title": "LIN：单线主从总线与调度表",
       "section": "hardware/canopen-lin",
       "lines": 303,
-      "status": "created",
-      "lane": "E2",
-      "round": 14,
+      "status": "verified",
+      "lane": "V",
+      "round": 16,
       "claim_score": 94,
       "desc_len": 77,
       "issues": [],
@@ -14386,7 +14386,7 @@
           "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 303 行（id 02-lin）：单线 12 V 主从、帧结构与 PID/校验、调度表与时隙、休眠/唤醒、LIN 2.x 与 SAE J2602、节点设计；≥2 段代码、≥3 张表、≥3 条来源。"
     },
@@ -15011,7 +15011,28 @@
         "/docs/software/mcu-dsp/02-fft",
         "/docs/software"
       ]
+    },
+    {
+      "round": 16,
+      "started_at": "2026-12-14T03:25:00+08:00",
+      "closed_at": "2026-12-13T20:13:11.850Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "a39d436",
+      "live": [
+        "/docs/hardware/boards/esp/devkitc-1",
+        "/docs/hardware/audio-i2s",
+        "/docs/hardware/i2c-addresses",
+        "/docs/hardware/canopen-lin/02-lin",
+        "/docs/course/l7-engineering/profiling",
+        "/docs/course/l7-engineering/project-template",
+        "/docs/reference/porting",
+        "/docs/hardware/ethernet",
+        "/docs/hardware/ethernet/01-phy-rmii",
+        "/docs/hardware/ethernet/02-magnetics-poe",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T19:22:15.046Z"
+  "updated_at": "2026-12-13T20:13:11.897Z"
 }
