@@ -1098,8 +1098,8 @@
       "claim_score": 174,
       "desc_len": 81,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 38,
+      "fixes": 7,
       "sources": [
         {
           "title": "TI《LM1117 800-mA Low-Dropout Linear Regulator》数据手册（SNOS412Q，2023 修订）",
@@ -1136,7 +1136,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "L1 电源课从 83 行扩到 294 行：电源树预算、LDO/DC-DC 取舍（LM1117 与 TPS5430 手册数字）、去耦与上电时序、电池寿命算例、USB 供电边界、测量方法，含 2 个 mermaid、12 张表、python/c 两段代码、8 条参考资料。"
+      "notes": "对 ESP32-S3 DS v2.2、LM1117 SNOS412Q、TPS543x、SPRA953C、Schematic Checklist 与 USB 2.0 §7.2.1 核对 38 条：正确 34、已改正 2、无法核实并降级 2。五封装 θJA、压差/Iq、睡眠电流、500 mA、去耦分工全部对得上；续航数字与 VBUS 口径已改，自放电区间撤回。",
+      "source_count": 8
     },
     "docs/course/l1-hardware/03-minimum-system.mdx": {
       "title": "最小系统与复位电路",
@@ -1696,11 +1697,37 @@
       "desc_len": 64,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide v6.1，ESP-NOW（帧格式、250/1470 字节、peer 上限、发送回调语义）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide v6.1，ESP-WIFI-MESH（树形结构、路由表、性能数字）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-wifi-mesh.html"
+        },
+        {
+          "title": "Espressif，ESP-FAQ，ESP-NOW（1 Mbps、214/555 Kbps 实测、v1.0/v2.0 差异、加密 peer 数量）",
+          "url": "https://docs.espressif.com/projects/esp-faq/en/latest/application-solution/esp-now.html"
+        },
+        {
+          "title": "Espressif，ESP-Techpedia，Comparison of Different Mesh Solutions（单跳吞吐与延迟、距离、节点数）",
+          "url": "https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/solution-introduction/mesh/mesh-comparison.html"
+        },
+        {
+          "title": "Espressif，ESP-FAQ，ESP-WIFI-MESH Application Framework（1000 节点/512 建议、60 KB 内存、1456 字节、25 层、OTA 方式）",
+          "url": "https://docs.espressif.com/projects/esp-faq/en/latest/application-solution/wifi-mesh-development-framework.html"
+        },
+        {
+          "title": "Espressif，ESP-MDF Programming Guide，Mupgrade（分片、断点续传、组播、CRC、分区要求）",
+          "url": "https://docs.espressif.com/projects/esp-mdf/en/latest/api-guides/mupgrade.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 100 行补到 340 行：ESP-NOW 帧结构与 250 B/peer/信道/LMK/PMK、重发与广播、WiFi 共存；ESP-MESH 树形/自组网/路由/OTA、对等与多跳的吞吐延迟；≥3 段代码、拓扑 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/course/l5-wireless/index.mdx": {
       "title": "L5 无线与网络",
@@ -1819,11 +1846,41 @@
       "desc_len": 67,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "LVGL，Display (lv_display)（创建、缓冲模式、flush、三缓冲）",
+          "url": "https://lvgl.io/docs/open/main-modules/display"
+        },
+        {
+          "title": "LVGL，Setting Up Your Display(s)（`lv_display_set_buffers`、flush 回调、`flush_ready`）",
+          "url": "https://lvgl.io/docs/open/main-modules/display/setup"
+        },
+        {
+          "title": "LVGL，Input devices（indev 创建与 read 回调）",
+          "url": "https://lvgl.io/docs/open/main-modules/indev"
+        },
+        {
+          "title": "LVGL，Timer (lv_timer)（`lv_timer_handler`、定时器语义、异步调用）",
+          "url": "https://lvgl.io/docs/open/main-modules/timer"
+        },
+        {
+          "title": "LVGL，Integration Overview（tick 接口、主循环、线程安全与 `lv_lock`）",
+          "url": "https://lvgl.io/docs/open/integration/overview"
+        },
+        {
+          "title": "LVGL，Configuring LVGL（`lv_conf.h`、颜色格式、Kconfig）",
+          "url": "https://lvgl.io/docs/open/integration/configuration"
+        },
+        {
+          "title": "Espressif，esp_lvgl_port 组件（v2.9.3，支持 LVGL 8/9、`lvgl_port_lock`）",
+          "url": "https://components.espressif.com/components/espressif/esp_lvgl_port"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 111 行补到 340 行：lv_conf.h 关键项、flush 回调与双缓冲/DMA、flush_ready 时机、触摸/按键 read 与校准、tick/handler 周期与线程安全、内存/图片/帧率、RTOS 约束、常见故障；≥3 段代码、渲染链路 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 7
     },
     "docs/course/l6-system/index.mdx": {
       "title": "L6 系统能力",
@@ -2758,12 +2815,54 @@
       "claim_score": 147,
       "desc_len": 127,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 35,
+      "fixes": 7,
+      "sources": [
+        {
+          "title": "Arduino 官方 UNO R3 产品页（A000066）与官方排针图（Pinout-UNOrev3，2021-10 更新）",
+          "url": "https://docs.arduino.cc/hardware/uno-rev3/"
+        },
+        {
+          "title": "Arduino 官方 UNO R3 产品页（A000066）与官方排针图（Pinout-UNOrev3，2021-10 更新）",
+          "url": "https://content.arduino.cc/assets/Pinout-UNOrev3_latest.pdf"
+        },
+        {
+          "title": "Arduino 官方 UNO R3 原理图（Rev3e，UNO-TH_Rev3e_sch.pdf）与《更新 ATmega16U2 固件》指南",
+          "url": "https://content.arduino.cc/assets/UNO-TH_Rev3e_sch.pdf"
+        },
+        {
+          "title": "onsemi《NCP1117 1.0 A Low-Dropout Positive Fixed and Adjustable Voltage Regulators》数据手册",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf"
+        },
+        {
+          "title": "TI《LP2985 150-mA Low-Noise Low-Dropout Regulator》数据手册",
+          "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf"
+        },
+        {
+          "title": "Arduino AVR core 源码 `variants/standard/pins_arduino.h`（含 DIP-28 引脚注释）",
+          "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h"
+        },
+        {
+          "title": "Arduino AVR core `boards.txt`（uno 与 nano 条目）与 `bootloaders/optiboot/optiboot_atmega328.hex",
+          "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt"
+        },
+        {
+          "title": "Microchip / Atmel ATmega328P 数据手册（DS40002061，对应文档号 8271E），\"Memory Programming\" 与 \"Electrical Characteristics…",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf"
+        },
+        {
+          "title": "南京沁恒（WCH）官网驱动下载页",
+          "url": "https://www.wch-ic.com/downloads/CH341SER_ZIP.html"
+        },
+        {
+          "title": "avrdude 官方手册与 `avrdude.conf` 里的 programmer 定义",
+          "url": "https://avrdude.readthedocs.io/en/latest/"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "对 Arduino 官方 UNO R3 页/排针图/Rev3e 原理图、AVR core 的 pins_arduino.h/boards.txt、ATmega328P DS、NCP1117/LP2985 核对 35 条：正确 25、已改正 7、无法核实并降级 3。排针分组、GND 数、AREF 脚号、NCP1117 1.0 A、PTC 口径、Nano 波特率已改；新增 10 条参考资料并把 description 压到 100 字。",
+      "source_count": 10
     },
     "docs/hardware/boards/mcu/atmega328p.mdx": {
       "title": "ATmega328P（Arduino Uno R3）",
@@ -4188,11 +4287,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 6,
+      "fixes": 7,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「八个」改为「九个」，并在专题表尾补「电池管理与 BMS」入口，指向 ./bms/；其余段落未动。"
+      "notes": "硬件板块首页把横向专题数从「九个」改为「十个」，并在专题表尾补「CAN 上层协议」入口，指向 ./canopen-lin/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -5106,11 +5206,41 @@
       "desc_len": 78,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Linux man-pages，socket(7)（SO_REUSEADDR、SO_REUSEPORT、SO_RCVBUF、SO_RCVTIMEO、SIGPIPE）",
+          "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+        },
+        {
+          "title": "Linux man-pages，tcp(7)（TCP_NODELAY、keepalive 默认值、TCP_CORK、tcp_fin_timeout）",
+          "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+        },
+        {
+          "title": "Linux man-pages，epoll(7)（LT/ET 语义、ET 必须读到 EAGAIN）",
+          "url": "https://man7.org/linux/man-pages/man7/epoll.7.html"
+        },
+        {
+          "title": "Linux man-pages，accept(2)（新 socket 不继承 O_NONBLOCK、accept4）",
+          "url": "https://man7.org/linux/man-pages/man2/accept.2.html"
+        },
+        {
+          "title": "Linux man-pages，recv(2)（MSG_WAITALL 仍可能短读、EINTR）",
+          "url": "https://man7.org/linux/man-pages/man2/recv.2.html"
+        },
+        {
+          "title": "Linux man-pages，shutdown(2)（SHUT_RD/SHUT_WR/SHUT_RDWR）",
+          "url": "https://man7.org/linux/man-pages/man2/shutdown.2.html"
+        },
+        {
+          "title": "Linux 内核源码，include/net/tcp.h（`TCP_TIMEWAIT_LEN` 为 60 秒）",
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/include/net/tcp.h"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 127 行补到 340 行：socket 生命周期与 TIME_WAIT/CLOSE_WAIT、SO_REUSEADDR/REUSEPORT、短读短写与 EINTR、阻塞/非阻塞/超时、epoll LT/ET、TCP_NODELAY/KEEPALIVE、shutdown vs close、错误码、三种分帧；≥3 段代码、状态 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 7
     },
     "docs/hardware/linux/ssh.mdx": {
       "title": "SSH 深入",
@@ -13850,8 +13980,8 @@
       "claim_score": 170,
       "desc_len": 66,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 39,
+      "fixes": 7,
       "sources": [
         {
           "title": "Texas Instruments，*BQ2970/BQ2971/BQ2972/BQ2973 Cost-Effective Voltage and Current Protection IC for Single-C…",
@@ -13880,7 +14010,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 303 行（id 01-protection）：过充/过放/过流/短路判据、保护板与 MOS 选型（RDSON、VDS、SOA）、单节与多节拓扑、TVS 与保险丝、恢复策略与常见误判；≥2 段代码、≥3 张表、≥3 条来源。"
+      "notes": "对 BQ2970 SLUSBU9I、DW01x Rev 1.7、UMW 8205A、BQ76952 SLUSE13B 与 BQ25895 SLUSC88C 核对 39 条：正确 33、已改正 6。阈值、延时、Rds(on)、四格保护电流、热算例与 FET 选型均可复算；延时列归属、数量级、OCD/SCD 范围与两个章节号已改。",
+      "source_count": 6
     },
     "docs/hardware/bms/02-fuel-gauge-balancing.mdx": {
       "title": "电量计与均衡：SOC 估算与串联一致性",
@@ -13892,8 +14023,8 @@
       "claim_score": 135,
       "desc_len": 66,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 37,
+      "fixes": 8,
       "sources": [
         {
           "title": "Texas Instruments，*BQ34Z100-G1 Wide Range Fuel Gauge with Impedance Track Technology*，SLUSBZ5D（2021-04 修订）",
@@ -13918,7 +14049,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 300 行（id 02-fuel-gauge-balancing）：SOC 估算（库仑计、OCV、阻抗跟踪）、电量计选型、被动/主动均衡、串联一致性、老化与温度补偿；≥2 段代码、≥3 张表、≥3 条来源。"
+      "notes": "对 BQ34Z100-G1 SLUSBZ5D、SLUA450A、SLUAA81A、SDAA096 与 BQ76952 核对 37 条：正确 27、已改正 8、无法核实并降级 2。SOC 误差算术、Update Status、学习条件、均衡电流全部可复算；4 V/s→4 µV/s、三个章节号、功耗归属、单字节 SOC、电流方向已改。",
+      "source_count": 5
     },
     "docs/hardware/bms/index.mdx": {
       "title": "电池管理与 BMS：保护、计量与均衡",
@@ -13949,10 +14081,48 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "CAN in Automation，CANopen CC",
+          "url": "https://www.can-cia.org/can-knowledge/canopen/"
+        },
+        {
+          "title": "CiA，SDO protocol",
+          "url": "https://www.can-cia.org/can-knowledge/sdo-protocol"
+        },
+        {
+          "title": "CiA，PDO protocol",
+          "url": "https://www.can-cia.org/can-knowledge/pdo-protocol"
+        },
+        {
+          "title": "CiA，Network management (NMT)",
+          "url": "https://www.can-cia.org/can-knowledge/network-management"
+        },
+        {
+          "title": "CiA，Error control protocols",
+          "url": "https://www.can-cia.org/can-knowledge/error-control-protocols"
+        },
+        {
+          "title": "CiA，Special function protocols",
+          "url": "https://www.can-cia.org/can-knowledge/special-function-protocols"
+        },
+        {
+          "title": "ICP DAS，CAN-2000C CANopen Slave Device User's Manual",
+          "url": "https://icpdas.com.cn/cn/download/file.php?num=13196"
+        },
+        {
+          "title": "ST，RM0008 Reference manual",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "TI，SN65HVD230 3.3-V CAN Transceiver",
+          "url": "https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 320 行（id 01-canopen）：对象字典与 EDS、PDO/SDO、NMT 状态机、SYNC/EMCY/心跳、COB-ID 与优先级、波特率与终端、伺服/电机对接；≥2 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 9
     },
     "docs/hardware/canopen-lin/02-lin.mdx": {
       "title": "LIN：单线主从总线与调度表",
@@ -13966,10 +14136,40 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Microchip，LIN Protocol Support on UART Modules（TB2076）",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/LIN-Protocol-Support-on-UART-Modules-40002076A.pdf"
+        },
+        {
+          "title": "Microchip，dsPIC33AK128MC106 Family Reference Manual, 18.4.2.2 LIN/J2602",
+          "url": "https://onlinedocs.microchip.com/oxy/GUID-04B5982F-17EC-4A6E-B7FE-72DF0A5463B9-en-US-3/GUID-AFBB27D1-0D1C-44AC-88E7-779B443C263E.html"
+        },
+        {
+          "title": "TI，TLIN1029-Q1 Local Interconnect Network Transceiver",
+          "url": "https://www.ti.com/lit/ds/symlink/tlin1029-q1.pdf"
+        },
+        {
+          "title": "TI，TMS570LC43x Technical Reference Manual（SPRUJ79）",
+          "url": "https://www.ti.com/lit/ug/spruj79/spruj79.pdf"
+        },
+        {
+          "title": "NI，NI-XNET User Manual",
+          "url": "https://docs-be.ni.com/bundle/ni-xnet/page/lin-sleep-and-wakeup.html"
+        },
+        {
+          "title": "CiA / LIN，LIN standards and specifications",
+          "url": "https://www.lin-cia.org/standards/"
+        },
+        {
+          "title": "ST，RM0008 Reference manual",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 303 行（id 02-lin）：单线 12 V 主从、帧结构与 PID/校验、调度表与时隙、休眠/唤醒、LIN 2.x 与 SAE J2602、节点设计；≥2 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 7
     },
     "docs/hardware/canopen-lin/index.mdx": {
       "title": "CAN 上层协议：CANopen 与 LIN",
@@ -13985,22 +14185,12 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新栏目首页 50 行（不写 id、sidebar_position 0）：这一栏解决什么问题、CANopen 与 LIN 的分工、两页顺序、与 CAN 基础/现场总线/电机页的互链、车用与伺服场景的安全边界。",
+      "source_count": 0
     }
   },
-  "backlog": [
-    {
-      "slug": "hardware/canopen-lin",
-      "title": "CAN 上层协议：CANopen 与 LIN",
-      "priority": 5,
-      "why": "chips/stm32/can.mdx 只讲 STM32 CAN 外设（位时序、过滤器、收发）。缺对象字典与 PDO/SDO/NMT 的 CANopen，也缺单线 LIN 的主从调度、帧类型与休眠唤醒。车规与工控项目会直接问到。",
-      "sources": [
-        "https://www.can-cia.org/can-knowledge/canopen/",
-        "https://www.lin-subbus.org/"
-      ]
-    }
-  ],
+  "backlog": [],
   "rounds": [
     {
       "round": 1,
@@ -14459,5 +14649,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T18:07:23.827Z"
+  "updated_at": "2026-12-13T18:10:33.841Z"
 }
