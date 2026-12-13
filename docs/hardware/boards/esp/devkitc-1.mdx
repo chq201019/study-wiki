@@ -163,8 +163,8 @@ void loop() {
 | **RGB 灯** | 一颗可寻址灯珠（v1.1 原理图为 SK68XXMINI-HS） | **v1.0 → GPIO48，v1.1 → GPIO38**；走单线串行协议，不是普通 GPIO 电平 |
 | **电源灯** | 红色 LED，随 3.3 V 上电常亮 | **不可编程**，只表示 LDO 有输出 |
 | **LDO** | `SGM2212-3.3XKC3G/TR`，SOT-223-3 封装 | 数据手册标称 **800 mA**，但受散热限制，实际远达不到，见第七节 |
-| **主晶振** | 封在模组屏蔽罩内 | 板上没有可更换的晶振；具体频点以 WROOM-1 数据手册为准 |
-| **RTC 晶振** | 32.768 kHz，模组内可选贴 | 影响低功耗定时精度，是否贴以模组数据手册为准 |
+| **主晶振** | **40 MHz**，封在模组屏蔽罩内 | 板上没有可更换的晶振（WROOM-1 数据手册 Features） |
+| **RTC 晶振** | **模组上没有 32.768 kHz 晶振**；需要高精度低功耗定时时，自己在 GPIO15 / GPIO16（XTAL_32K_P / N）外接 | 不接时用芯片内部 RC 振荡器，低功耗定时精度较低；以 WROOM-1 数据手册与 ESP32-S3 数据手册为准 |
 | **排针** | 2 排 × 22 针 = **44 针**，2.54 mm 间距 | 名称与官方原理图序号一致（J1 / J3） |
 | **Flash / PSRAM** | 由模组型号决定 | N16R8 = 16 MB / 8 MB；N32R16V = 32 MB / 16 MB（WROOM-2） |
 | **板载传感器 / 调试器** | **都没有** | 没有 IMU，没有调试器（CP2102N 只是 USB 转串口，不是调试器） |
@@ -192,11 +192,11 @@ void loop() {
 | --- | --- |
 | **45** | ESP32-S3 芯片一共有多少个 GPIO（编号 0～21 和 26～48，中间 22～25 不存在） |
 | **36** | 这块板**真正引到排针上**的 GPIO 个数 |
-| **33** | 八线 Flash + PSRAM 版本（N16R8、N8R2 等）上，排针里**真正能自由用**的个数（36 − 35/36/37） |
+| **33** | 带八线（Octal）PSRAM 的版本（N16R8、R16V，以及 WROOM-2 的 N32R16V）上，排针里**真正能自由用**的个数（36 − GPIO35/36/37）。N8R2 是四线 PSRAM，35/36/37 仍可用 |
 
-**没引出的 9 个是 GPIO26～34**：它们被模组内部的 Flash / PSRAM SPI 总线占着，模组上根本没有对应的焊盘伸到排针。官方文档原话是"所有可用 GPIO 管脚（除 flash 的 SPI 总线）均已引出"。
+**没引出的 9 个是 GPIO26～34**：GPIO26～32 固定接模组内部的 Flash / PSRAM SPI 总线；GPIO33 / 34 是八线模式下的高 4 位数据线，模组也没有把它们引到焊盘。所以这 9 个在排针上根本找不到。官方文档原话是"所有可用 GPIO 管脚（除 flash 的 SPI 总线）均已引出"。
 
-**引出了但不能用的是 GPIO35 / 36 / 37**：官方文档明确写了，在板载 8 线 SPI Flash / PSRAM 的开发板上，这三个脚用于芯片与 Flash / PSRAM 之间的通信，**外部不可使用**。
+**引出了但不能用的是 GPIO35 / 36 / 37**：官方文档明确写了，在板载八线（Octal）SPI PSRAM 的 WROOM-1 / 1U 模组、以及 WROOM-2 模组的开发板上，这三个脚用于芯片与 Flash / PSRAM 之间的通信，**外部不可使用**；四线 PSRAM 的 N8R2 不在此列（WROOM-1 数据手册表 1-1 与脚注 b）。
 
 ### J1（一侧排针，22 针）
 
@@ -239,9 +239,9 @@ void loop() {
 | 8 | `40` | I/O | GPIO40（MTDO, CLK_OUT2） |
 | 9 | `39` | I/O | GPIO39（MTCK, CLK_OUT3） |
 | 10 | `38` | I/O | GPIO38（**v1.1 板上接了 RGB 灯**） |
-| 11 | `37` | I/O | GPIO37 — **八线 Flash 版本上不可用** |
-| 12 | `36` | I/O | GPIO36 — **八线 Flash 版本上不可用** |
-| 13 | `35` | I/O | GPIO35 — **八线 Flash 版本上不可用** |
+| 11 | `37` | I/O | GPIO37 — **八线 PSRAM 版本上不可用** |
+| 12 | `36` | I/O | GPIO36 — **八线 PSRAM 版本上不可用** |
+| 13 | `35` | I/O | GPIO35 — **八线 PSRAM 版本上不可用** |
 | 14 | `0` | I/O | GPIO0（**BOOT 按键**，strapping） |
 | 15 | `45` | I/O | GPIO45（strapping，决定 Flash 供电电压） |
 | 16 | `48` | I/O | GPIO48（**v1.0 板上接了 RGB 灯**） |
@@ -265,8 +265,10 @@ void loop() {
 | **GPIO19 / GPIO20** | 原生 USB 口的 D− / D+ | 不用原生 USB 时可以当普通 I/O |
 | **GPIO43 / GPIO44** | UART0（TX / RX），经 CP2102N 到 UART 口 | 占了就看不到日志；要用串口打印就别动 |
 | **GPIO38**（v1.1）或 **GPIO48**（v1.0） | 板载 RGB 灯 | 另一个脚是**自由的**，可以当普通 I/O |
-| **GPIO35 / 36 / 37** | Flash / PSRAM 八线总线 | **不可用**，一驱动就可能崩 |
+| **GPIO35 / 36 / 37** | Flash / PSRAM 八线总线（仅 N16R8 / R16V / WROOM-2 版本） | **不可用**，一驱动就可能崩 |
 | **GPIO45 / GPIO46** | strapping | 能当 I/O，但别加**上拉 / 下拉电阻** |
+
+**GPIO3 也是 strapping 脚**（决定 JTAG 信号源走引脚还是 USB），不过它没有被任何板载器件占用；复位后同样可以当普通 I/O 用。
 
 :::danger[GPIO45 是这块板上最危险的一个脚]
 GPIO45 在复位瞬间决定 Flash 的供电电压。模组里的 Flash 是 3.3 V 的，此时 GPIO45 必须保持低。
@@ -317,7 +319,7 @@ GPIO45 在复位瞬间决定 Flash 的供电电压。模组里的 Flash 是 3.3 
 | **UART 口** | UART / COM / USB-to-UART | CP210x / CH34x 之类的 **USB 串口**（一个 COM 号） | **默认都用它**：看日志、烧固件、发 AT 指令 |
 | **USB 口** | USB / OTG | `USB JTAG/serial debug unit` 或一个复合 USB 设备 | 只做 USB 功能开发，或用 USB-JTAG 单步调试时 |
 
-官方 v1.1 用户指南的原话是：**"在后续步骤中，默认使用 USB 转 UART 接口"**。v1.0 版的指南更直接——"软件暂不支持通过 ESP32-S3 USB 接口连接"。**新手记住一句：插靠下的 UART 口。**
+官方 v1.1 用户指南的原话是：**"在后续步骤中，默认使用 USB 转 UART 接口"**。v1.0 版的指南写的是"通过 ESP32-S3 USB 接口连接在软件上尚未完全实现"（not fully implemented in software）。**新手记住一句：插靠下的 UART 口。**
 
 ### 插错口会怎样
 
@@ -527,20 +529,14 @@ USB 线里有四根线：VBUS、GND、D+、D−。**只充电的线只焊了 VBU
 
 ---
 
-**外部资料来源**
+## 参考资料
 
-| 内容 | 来源 |
-| --- | --- |
-| 板载组件清单（模组、LDO、排针、两个 USB 口、BOOT / RST 按键、USB 转 UART 桥接器、RGB LED、3.3 V 电源灯）、三种供电方式、GPIO35 / 36 / 37 不可使用、必备硬件与"充电线"警告、v1.1 默认使用 USB 转 UART 接口 | 乐鑫官方《ESP32-S3-DevKitC-1 v1.1 用户指南》，esp-dev-kits 文档（docs.espressif.com/projects/esp-dev-kits，zh_CN/latest，esp32s3/esp32-s3-devkitc-1） |
-| **v1.0 的 RGB LED 接 GPIO48、v1.1 接 GPIO38**（"硬件版本"一节原文：首次发布版本的 RGB LED 连接到 GPIO48，而 v1.1 版本的 RGB LED 连接到 GPIO38） | 同上，v1.1 用户指南"硬件版本"一节；v1.0 用户指南的组件表写作"由 GPIO48 驱动" |
-| J1 / J3 全部 44 针的序号、丝印名称、类型与对应芯片脚（含 RTC_GPIO、TOUCH、ADC 通道、FSPI 复用） | 同上，用户指南"排针"一节的两张表 |
-| 官方订购型号与 Flash / PSRAM / 天线配置（N32R16V、N16R8、1U-N16R8 及四款停产型号） | 同上，用户指南"订购信息"一节 |
-| 两个 USB 座为 MICRO USB（J2、J4）、LDO 为 `SGM2212-3.3XKC3G/TR`（U2）、桥接芯片 `CP2102N-A02-GQFN28`（U3）、RGB 灯珠 SK68XXMINI-HS（D6）、按键 NTC013-AT1J-A160T、自动下载三极管 `L8050QLT1G`（Q1 / Q2）、两颗 `1N5819HW-7-F` 肖特基（D1 / D7） | 乐鑫官方原理图 `SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf`（dl.espressif.com/dl/schematics/） |
-| DTR / RTS 与 EN、GPIO0 的自动下载真值表 | 同上，原理图第 1 页 "Auto program" 注释区 |
-| SGM2212 输出电流 800 mA、SOT-223-3 封装、θJA 117 °C/W、压降、热关断 165 °C | SG Micro《SGM2212 800mA, Low Noise, Low Quiescent Current, High PSRR, Low Dropout Linear Regulator》数据手册（JULY 2023 - REV. A.2） |
-| `rgbLedWrite()` 接口与 `neopixelWrite()` 的弃用关系 | arduino-esp32 源码 `cores/esp32/esp32-hal-rgb-led.h` |
-| `ESP.getFlashChipSize()`、`ESP.getPsramSize()`、`ESP.getFreeHeap()`、`ESP.getChipModel()`、`ESP.getChipCores()`、`ESP.getChipRevision()`、`ESP.getCpuFreqMHz()` | arduino-esp32 源码 `cores/esp32/Esp.h`；版本宏见 `esp_arduino_version.h`（主线为 4.0.0） |
-| `idf.py set-target` / `flash monitor` 用法、退出监视器用 `Ctrl + ]` | ESP-IDF 官方文档（快速入门） |
-| 45 个 GPIO 的编号分布、22～25 不存在、GPIO35 / 36 / 37 的 Octal 复用、Strapping 脚说明 | 站内 [ESP32-S3 芯片系列页](./esp32-s3)，其数字核对自 ESP-IDF `components/soc/esp32s3/include/soc/` 下的头文件 |
-| 舵机启动电流、为什么不能从 `3V3` 取电 | 站内 [舵机控制](../../servo) |
-| 价格量级 | 站内口径，非官方报价，仅作量级参考 |
+1. 乐鑫《ESP32-S3-DevKitC-1 v1.1 用户指南》：板载组件清单、三种供电方式、GPIO35/36/37 在八线 PSRAM 版本上不可用、"在后续步骤中默认使用 USB 转 UART 接口"、订购型号表、J1/J3 引脚表、v1.0 与 v1.1 的 RGB 灯差异。https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+2. 乐鑫《ESP32-S3-DevKitC-1 v1.0 用户指南》：v1.0 的 RGB 灯由 GPIO48 驱动；"通过 ESP32-S3 USB 接口连接在软件上尚未完全实现"（not fully implemented in software）。https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html
+3. 乐鑫《ESP32-S3-DevKitC-1 V1.1 原理图》（2022-11-30）：J2/J4 为 MICRO USB、U2 为 SGM2212-3.3XKC3G/TR、U3 为 CP2102N-A02-GQFN28、D1/D7 为 1N5819HW-7-F、Q1/Q2 为 L8050QLT1G、D6 为 SK68XXMINI-HS、D5 为红色电源灯，以及第 2 页 "Auto program" 区的 DTR/RTS → EN/GPIO0 真值表。https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf
+4. 乐鑫《ESP32-S3 Series Datasheet》v2.2：45 个可编程 GPIO；GPIO0/3/45/46 为 4 个 strapping 脚（表 3-1）；GPIO45 决定 VDD_SPI 电压（表 3-4：默认弱下拉为 3.3 V，拉高为 1.8 V）；GPIO19/20 为 USB D−/D+；GPIO33～37 在八线模式下作高 4 位数据线与 DQS（2.3.5 节）。https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
+5. 乐鑫《ESP32-S3-WROOM-1 & WROOM-1U Datasheet》v1.8：40 MHz 晶振；表 1-1 中 N8R2 为 8 MB 四线 Flash + 2 MB 四线 PSRAM、N16R8 为 16 MB 四线 Flash + 8 MB 八线 PSRAM；脚注 b 说明只有八线 PSRAM 模组占用 GPIO35/36/37；模组引脚图不含 GPIO33/34。https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+6. SG Micro《SGM2212 800mA, Low Noise, Low Quiescent Current, High PSRR, Low Dropout Linear Regulator》数据手册（JULY 2023）：800 mA 输出、SOT-223-3 封装、θJA 117 °C/W（Absolute Maximum Ratings → Package Thermal Resistance）、800 mA 压降 390/450 mV（25 °C）与 610 mV（全温区）、限流 810～1100 mA、热关断 165 °C。https://www.sg-micro.com/rect/assets/54089b71-cc25-4f36-af2e-34b07f00a108/SGM2212.pdf
+7. arduino-esp32 4.0.0 发布页：`rgbLedWrite()` 自 3.1.0 起提供，`neopixelWrite()` 自 3.1.0 起标记弃用；主线当前为 4.0.0。https://github.com/espressif/arduino-esp32/releases
+8. ESP-IDF 快速入门：`idf.py set-target` / `flash monitor` 用法，退出监视器用 `Ctrl + ]`。https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/index.html
+9. 站内 [ESP32-S3 芯片系列页](./esp32-s3)：45 个 GPIO 的编号分布（22～25 不存在）、Strapping 脚说明；[舵机控制](../../servo)：舵机启动电流与为什么不能从 `3V3` 取电。价格量级为站内口径，非官方报价。

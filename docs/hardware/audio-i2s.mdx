@@ -6,14 +6,14 @@ sidebar_position: 111
 
 # 语音输入输出（I2S）
 
-麦克风和喇叭都不用模拟信号进 ESP32。因为 ESP32 的 ADC 噪声大、精度有限（12 位、有效位约 9～10 位），做音频采集会满是底噪。正确的做法是**让音频从头到尾走数字**：麦克风自己完成 ADC，ESP32 只收 I2S 数据流。
+麦克风和喇叭都不用模拟信号进 ESP32。因为 ESP32 的 ADC 噪声大、精度有限（12 位 SAR ADC；实际有效位受噪声、参考和布线影响，明显低于 12 位），做音频采集容易满是底噪。正确的做法是**让音频从头到尾走数字**：麦克风自己完成 ADC，ESP32 只收 I2S 数据流。
 
 ## 一、为什么音频不能走 I2C 或 SPI
 
 | 总线 | 速率上限 | 16 kHz / 16 bit 单声道需要 | 结论 |
 | --- | --- | --- | --- |
-| I2C 100 kHz | 约 100 kbit/s | 256 kbit/s | 差 3 倍，不够 |
-| I2C 400 kHz | 约 400 kbit/s | 256 kbit/s | 勉强，但 CPU 全程搬数据 |
+| I2C 100 kHz | 约 100 kbit/s | 256 kbit/s | 约 2.5 倍差距，不够 |
+| I2C 400 kHz | 约 400 kbit/s | 256 kbit/s | 速率够，但没有音频时钟语义，CPU 要全程搬数据 |
 | SPI 10 MHz | 约 10 Mbit/s | 256 kbit/s | 速率够，但**没有时钟同步语义** |
 | **I2S** | 数十 Mbit/s | 256 kbit/s | 专用音频外设，DMA 搬运 |
 
@@ -62,9 +62,9 @@ BCLK 频率 = 采样率 × 位深 × 声道数
 | --- | --- |
 | 接口 | I2S 从机，只输出 |
 | 供电 | 3.3V（**不能接 5V**） |
-| 电流 | 约 1.4 mA |
+| 电流 | 约 1.4 mA（1.8 V 典型；本页未取到原厂手册原文，以模块手册为准） |
 | 位深 | 24 bit（ESP32 侧按 32 bit 读，低位补 0） |
-| 信噪比 | 61 dB |
+| 信噪比 | 约 61 dB(A)（同上，以模块手册为准） |
 | 声道选择 | L/R 引脚：接 GND = 左声道，接 VCC = 右声道 |
 
 接线（ESP32-S3）：
@@ -94,7 +94,7 @@ L/R 悬空时输出数据在左右时隙里随机出现，表现为**采集到�
 | 输出 | 3.2 W（4Ω 负载，5V 供电） |
 | 需要配置 | 不需要，接上就叫 |
 | 内置 | DAC + D 类功放 |
-| 增益设定 | GAIN 引脚：悬空 9 dB，接 GND 15 dB，接 VDD 12 dB |
+| 增益设定 | GAIN 引脚：悬空 9 dB，接 GND 12 dB，接 VDD 6 dB，经 100 kΩ 接 GND 15 dB，经 100 kΩ 接 VDD 3 dB（数据手册 Gain Selection 表） |
 
 接线：
 
@@ -105,13 +105,13 @@ GND    ────  GND
 LRC    ────  GPIO16     ← LRCLK
 BCLK   ────  GPIO17     ← BCLK
 DIN    ────  GPIO18     ← DOUT，主控输出
-SD     ────  悬空        ← 悬空=正常工作；接 GND=关机
+SD     ────  VDD         ← 接高=正常工作（选左声道）；接 GND=关机
 ```
 
-:::warning[SD 引脚不是"数据"，是关断]
-MAX98357A 的 SD 是 **shutdown**，拉低就静音。
+:::warning[SD 引脚不是"数据"，是关断兼声道选择]
+MAX98357A 的 SD_MODE 是 **shutdown / 声道选择**复用脚：接 GND 关机静音，接 VDD 正常工作并只放左声道；VDD 经不同阻值上拉还能选右声道或 (左+右)/2（数据手册 SD_MODE Control 表）。**不能悬空**——悬空电平未定义，不保证正常工作。
 
-有人把它当数据线接到了 SPI 的 MOSI 上，结果**永远没声音**。悬空或接 VDD 才是正常工作。
+有人把它当数据线接到了 SPI 的 MOSI 上，结果**永远没声音**。接 VDD 才是正常工作。
 :::
 
 ### PCM5102 —— 纯 DAC
@@ -136,9 +136,9 @@ MAX98357A 的 SD 是 **shutdown**，拉低就静音。
 | 音乐播放 | **44.1 kHz** | 16 bit | 88 KB/s |
 | 高保真 | 48 kHz | 24 bit | 144 KB/s |
 
-**16 kHz 是语音识别的标准**，原因很实在：
+**16 kHz 是语音识别最常见的采样率**，原因很实在：
 
-- 人声主要能量在 300～3400 Hz，按奈奎斯特定理 8 kHz 就够，但 ASR 模型训练时用的是 16 kHz 数据，喂 8 kHz 进去识别率明显下降
+- 语音的可懂度主要集中在电话带宽（约 300～3400 Hz）内，按奈奎斯特定理 8 kHz 就够；但常见 ASR 模型是按 16 kHz 数据训练的，喂 8 kHz 进去识别率会明显下降
 - 44.1 kHz 对语音是纯浪费：数据量翻 2.75 倍，识别率一点不涨，还多占内存和带宽
 
 :::danger[44.1 kHz 才是音乐]
@@ -162,16 +162,16 @@ MAX98357A 的 SD 是 **shutdown**，拉低就静音。
 乐鑫官方组件，跑在 ESP32-S3 上。两种模式：
 
 - **WakeNet**（唤醒词）：一直监听，听到「你好小智」才唤醒，功耗低
-- **MultiNet**（命令词）：识别 20～200 条自定义命令词，每条 3～5 个汉字
+- **MultiNet**（命令词）：识别自定义命令词，官方 README 标称最多 300 条（视模型与芯片），每条 3～5 个汉字
 
 ```bash
 idf.py add-dependency "espressif/esp-sr"
 ```
 
-:::warning[ESP-SR 只支持 ESP32-S3 和 ESP32-P4]
-经典 ESP32 没有向量指令，算力跑不动；ESP32-C3 单核也不行。
+:::warning[ESP-SR 的芯片支持随版本变化]
+ESP-SR 的支持表不是"只有 S3 / P4"：按 2026 年 10 月的 README，WakeNet 覆盖 ESP32、ESP32-S2、S3、S31、P4、C3、C5、C6，MultiNet 覆盖 ESP32、S3、P4、S31。差别在**能用哪档模型**：没有 SIMD 的芯片（经典 ESP32、C3、C5 等）要用 WakeNet9s / 10s 这类轻量模型，识别率和命令词数量都要打折。
 
-买板子前先确认型号，否则组件装上了也链接不过（undefined reference to esp_srmodel_init）。
+买板子前先查 esp-sr README 的 Supported Targets 表，否则组件装上了也可能链接不过（undefined reference to esp_srmodel_init）。
 :::
 
 ### 云端 ASR：流程与代价
@@ -241,7 +241,7 @@ size_t mic_read(int16_t *out, size_t samples) {
   }
   size_t n = bytes_read / sizeof(int32_t);
   for (size_t i = 0; i < n; i++) {
-    out[i] = (int16_t)(raw[i] >> 14);   /* 24 位有效 → 16 位 */
+    out[i] = (int16_t)(raw[i] >> 16);   /* 32 位左对齐的 24 位 → 16 位 */
   }
   return n;
 }
@@ -250,9 +250,9 @@ size_t mic_read(int16_t *out, size_t samples) {
 :::danger[24 位麦克风右移多少位]
 INMP441 输出 24 位数据，ESP32 按 32 位读时左对齐（高 24 位有效，低 8 位为 0）。
 
-正确做法是右移 **14～16 位**得到 16 位。移少了声音正常但底噪大，移多了音量小。
+**换算成 16 位要右移 16 位**：8 位是把数据挪回低位，另外 8 位是 24 位 → 16 位。右移 14 位相当于额外乘 4，安静时听起来更"响"，但大声时会削顶；右移 18 位则小 4 倍。**先按 16 位换算，再按需要单独乘增益**，不要把移位当音量旋钮。
 
-**判断标准**：安静环境读到的绝对值应在 100～500，正常说话峰值 8000～20000。超出就调移位数。
+**经验值**：安静环境读到的绝对值约 100～500，正常说话峰值 8000～20000。超出这个范围先查移位和增益，不要直接改麦克风供电。
 :::
 
 ## 七、代码：I2S 播放（MAX98357A）
@@ -324,13 +324,13 @@ D 类功放（MAX98357A）靠高频 PWM 开关输出，开关频率约 300 kHz�
 
 ### I2S 对时钟抖动敏感
 
-BCLK 抖动 1% 就会让音频出现可闻失真（高频破音、像信号不好）。
+BCLK 抖动会让采样时刻前后偏移，明显时表现为高频发破、像信号不好；具体容限取决于 DAC / 功放手册，不是所有器件都一样。
 
 具体约束：
 
 - BCLK / LRCLK 走线**尽量短**，别超过 10 cm，不要和功放输出线并行
 - 不要用长杜邦线拉 I2S，尤其是面包板
-- ESP32 的 I2S 时钟由 APLL 或 PLL_D2 分频得到，**44.1 kHz 在 PLL_D2 下存在小数分频误差**，听感上是轻微走音；要求高时用 I2S_CLK_SRC_APLL（但 APLL 只有 I2S_NUM_0 能用）
+- ESP32-S3 的 I2S 时钟源只有 PLL_D2（240 MHz）、PLL_F160M、XTAL 和外部时钟，**没有 APLL**（见 `soc_periph_i2s_clk_src_t`）。44.1 kHz 族从 160 MHz 分频不一定整除，实际采样率会有微小偏差，听感上是轻微走音；要避开就选 48 kHz 族，或用外部 MCLK 当时钟源
 
 ### 全双工：回声消除是必答题
 
@@ -341,7 +341,7 @@ BCLK 抖动 1% 就会让音频出现可闻失真（高频破音、像信号不�
 | 做法 | 效果 | 代价 |
 | --- | --- | --- |
 | 半双工（说完再放） | 彻底没有回声 | 不能像打电话那样打断 |
-| 软件 AEC（ESP-SR 的 aec 组件） | 能压 20～30 dB | 吃 CPU，要参考信号 |
+| 软件 AEC（ESP-SR 的 aec 组件） | 能明显压掉回声，具体幅度取决于环境、模型和参考信号质量（以 ESP-SR 文档为准） | 吃 CPU，要参考信号 |
 | 物理隔离（麦克风远离喇叭、加隔音棉） | 压 10～15 dB | 结构受限 |
 
 中小学项目优先**半双工**：按键说话、松开播放。实现简单，效果确定。
@@ -352,11 +352,11 @@ BCLK 抖动 1% 就会让音频出现可闻失真（高频破音、像信号不�
 | --- | --- | --- | --- |
 | 8Ω 1W | 5V | 约 350 mA | 5V/1A |
 | 4Ω 3W | 5V | 约 700 mA | 5V/2A |
-| 4Ω 3W | 3.3V | 约 500 mA | 3.3V/1.5A |
+| 4Ω（3.3V 下理论最大约 1.3W，做不到 3W） | 3.3V | 约 500 mA | 3.3V/1.5A |
 
 从 ESP32 开发板的 3.3V 引脚取电给功放，音量开到 70% 以上就会 brownout 重启。
 
-**独立 5V + 1000 µF 电容**是标配。另外注意喇叭阻抗：MAX98357A 标称 4Ω，接 8Ω 只是音量小一半不会坏；接 2Ω 会过流保护。
+**独立 5V + 1000 µF 电容**是标配。另外注意喇叭阻抗：MAX98357A 按 4Ω / 8Ω 给指标，接 8Ω 输出功率约减半（−3 dB）不会坏；接 2Ω 这类低于 4Ω 的负载会超出器件设计范围，可能触发保护甚至损坏。
 
 ## 九、最小完整链路
 
@@ -367,3 +367,12 @@ INMP441 ──I2S0(收)──> ESP32-S3 ──I2S1(发)──> MAX98357A ──>
 ```
 
 这个结构能同时避开底噪、欠压复位和啸叫三个坑。接线时唯一容易错的地方是 **INMP441 的 SD 接主控 DIN，MAX98357A 的 DIN 接主控 DOUT**——两个模块都叫 DIN/SD，但方向相反。
+
+## 参考资料
+
+1. 乐鑫《Inter-IC Sound (I2S)》ESP-IDF 文档（ESP32-S3）：BCLK / WS / MCLK 的定义、slot_bit_width 与采样率的关系、mono / stereo 模式、24 位数据要求 mclk_multiple 为 3 的倍数、全双工共享 BCLK/WS。https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2s.html
+2. 乐鑫《ESP32-S3 Series Datasheet》v2.2：两个 12 位 SAR ADC、45 个 GPIO、GPIO19/20 为 USB D−/D+（接线时避开）。https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
+3. Analog Devices / Maxim《MAX98357A / MAX98357B》数据手册：2.5～5.5 V 供电、5 V / 4Ω 时 3.2 W、GAIN 五档（9/12/6/15/3 dB）、SD_MODE 的开关与声道选择表、300 kHz 开关频率。https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf
+4. TI《PCM5102》数据手册：3.3 V 供电、16/24/32 位、最高 384 kHz、硬件配置（不占用 I2C 控制口）。https://www.ti.com/lit/ds/symlink/pcm5102.pdf
+5. 乐鑫 `esp-sr` README：WakeNet / MultiNet 的 Supported Targets 表、MultiNet 最多 300 条命令词、WakeNet9s/10s 面向无 SIMD 芯片。https://github.com/espressif/esp-sr
+6. 说明：INMP441 已停产，TDK InvenSense 的产品页与数据手册在本机网络下不可达（403 / 503），所以本页没有把 INMP441 的电流、信噪比当作已核对数字，只保留"24 位 I2S 从机、L/R 选声道"这类接口事实；具体参数以你手上模块的厂商手册为准。
