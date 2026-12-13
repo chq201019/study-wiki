@@ -257,5 +257,86 @@
     "Q 只有一条：hardware/index.mdx 十三→十四 + 车载电源专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（调试与追踪之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200（本轮 AN3361/OMNIFET/LDP24A 已实测）；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-019.json。"
-  ]
+  ],
+  "e2_result": {
+    "lane": "E2",
+    "branch": "kettu/session-c92b70-expand-new-11",
+    "pages": [
+      {
+        "path": "docs/hardware/automotive-power/index.mdx",
+        "lines": 70,
+        "target": "50~80",
+        "id": null,
+        "sidebar_position": 0,
+        "description": 84,
+        "mermaid": 1,
+        "tables": 2,
+        "language_fences": 2,
+        "sources": 5
+      },
+      {
+        "path": "docs/hardware/automotive-power/01-transients.mdx",
+        "lines": 306,
+        "target": "300~420",
+        "id": "01-transients",
+        "description": 102,
+        "mermaid": 2,
+        "tables": 14,
+        "language_fences": 4,
+        "code_blocks": 2,
+        "sources": 8
+      },
+      {
+        "path": "docs/hardware/automotive-power/02-protection.mdx",
+        "lines": 303,
+        "target": "300~420",
+        "id": "02-protection",
+        "description": 112,
+        "mermaid": 2,
+        "tables": 16,
+        "language_fences": 4,
+        "code_blocks": 2,
+        "sources": 8
+      }
+    ],
+    "q_task": {
+      "path": "docs/hardware/index.mdx",
+      "edits": [
+        "第 50 行标题「十三个横向专题」→「十四个横向专题」",
+        "第 52 行「下面十三个专题」→「下面十四个专题」",
+        "第 69 行专题表尾新增车载电源一行（调试与追踪之后）",
+        "第 72 行「这十三个专题」→「这十四个专题」"
+      ]
+    },
+    "sources": [
+      "https://www.nen.nl/en/norm/pdf/preview/document/177786/",
+      "https://zxd.catarc.org.cn/kfs/file/downportal?md5=480135f4c170af444540c33b8783cf4e",
+      "https://www.st.com/resource/en/application_note/dm00024664-schottky-diode-avalanche-performance-in-automotive-applications-stmicroelectronics.pdf",
+      "https://www.st.com/resource/en/application_note/dm00255001-vipower-omnifet-iii-hardware-design-guide-stmicroelectronics.pdf",
+      "https://www.st.com/resource/en/datasheet/ldp24a.pdf",
+      "https://www.st.com/en/protections-and-emi-filters/ldp24a.html",
+      "https://www.ti.com/lit/ab/snoaaa1/snoaaa1.pdf",
+      "https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf",
+      "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ApplicationNotes/ApplicationNotes/Automotive-Cold-Crank-Load-Dump-Standards-DS00006186.pdf",
+      "https://www.bourns.com/docs/Product-Datasheets/SMBJ.pdf",
+      "http://www.aecouncil.com/AECDocuments.html"
+    ],
+    "verification": {
+      "gate": "4 页（3 个 E2 新页 + Q 首页），错误 0，告警 0，退出码 0（本线临时 round，未动 round-019.json 的任务条目）",
+      "sources": "11 个去重 URL 全部 200，失败 0/11（ST 带浏览器 UA）",
+      "checks": "check_sidebar「sidebars.ts OK」（借主工作区 node_modules 跑，跑完已删 junction）；check_docid 727 文件一致；check_jsx_safe 无风险 <；check_links 全部有效；check_mdx_all 727 文件 0 问题；check_frontmatter 727 文件 0 处",
+      "mdx_compile": "@mdx-js/mdx 3.1.1 + remark-gfm/math/directive/frontmatter + rehype-katex 编译 4 个改动文件，4/4 OK",
+      "build": "本 worktree 无 node_modules，npm run build 留给复核步骤；docs 724→727 页，构建页数基线应 ≥729"
+    },
+    "sidebar": "未改 sidebars.ts。请复核步骤按 sidebar_notes[0] 在「调试与追踪（3 篇）」之后、「传感器与执行器（4 篇）」之前插入「车载电源（3 篇）」（link + index/01-transients/02-protection 三条 items）。",
+    "notes": [
+      "新页数字全部指到「型号 + 文档 + 章节/表号」：ISO 16750-2:2012 §4.2 表 1/表 2 与 §4.3.1.1.2（NEN 预览原文）；GB/T 28046.2—202X（修改采用 ISO 16750-2:2023）§4.3.1.2 表 5、§4.6.4.2.2 表 13、§4.6.4.2.3 表 14、§4.7 表 15/表 16；ST AN3361 表 1~表 4 与 §2.2；ST AN4798 表 4/表 6 与 §3.2；ST LDP24A 数据手册（VRM 24 V、VBR 25~32 V、VCL 40 V、Ipp 30 A/40 ms、IFSM 500 A/10 ms、Note 1 短路失效）；Bourns SMBJ 数据手册（SMBJ24A~36A 的 VRWM/VBR/VCL，10/1000 µs 与 8/20 µs 两组）；TI LM74700-Q1 §6.1/§6.3；TI SNOAAA1 表 1（试验 A 12 V/24 V、10 次脉冲、试验 A/B 原为 5A/5B）；Microchip DS-00006186 表 2-1/表 1-1。",
+      "SOURCE-CONFLICT：脉冲 4 的持续时间在两份 ST 文档里不同（AN3361 表 1 写 40 ms，AN4798 表 6 写 100 ms）。正文按「40 ms 或 100 ms，见注」处理并说明是版本/严酷度差异，未按单一来源写死。",
+      "跨接启动 26 V 取自 ISO 16750-2 的 2023 版（经 GB/T 28046.2—202X 表 5）；早期版本与部分车厂大纲写 24 V，正文已提示按客户大纲核对。",
+      "能量算例是模型估算（指数衰减、td 定义为降到 10%，τ=td/ln10），正文明确标注为量级判断、不替代台架测试；12 V 试验 A 两个合法组合 100 J / 535 J，24 V 低内阻组合 820 J，600 W TVS 折算 0.6 J。",
+      "LDP24A 的 24 V stand-off 与 25 V 最低击穿被明确写成「不能直接挂在 26 V 跨接的 12 V 轨、也不能用于 24 V 系统（正常到 32 V）」，并把产品页的 Obsolete/Out of Production 状态写进选型提醒——结论是从窗口反推，不是从型号名反推。",
+      "未复制既有页面大段内容；与 power/06-protection 的分工在首页与两页的「下一步」互链；Q 任务四处编辑逐条写在 q_task.edits。",
+      "提交前已清 GIT_CONFIG_COUNT/GIT_CONFIG_VALUE_0/GIT_CONFIG_KEY_0；只 add 本线 4 个 docs 文件与 round-019.json，未 add docs 整目录，未碰 sidebars.ts。"
+    ]
+  }
 }
