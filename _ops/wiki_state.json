@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 8,
+  "round": 9,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -329,9 +329,9 @@
       "title": "第一个工程：蓝板点灯全流程",
       "section": "chips/stm32",
       "lines": 74,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 9,
       "claim_score": 17,
       "desc_len": 64,
       "issues": [],
@@ -339,7 +339,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/chips/stm32/flash-eeprom.mdx": {
@@ -397,9 +397,9 @@
       "title": "ESP32 ↔ STM32 迁移对照",
       "section": "chips/stm32",
       "lines": 60,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 9,
       "claim_score": 7,
       "desc_len": 48,
       "issues": [],
@@ -407,7 +407,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/chips/stm32/hal-ll-register.mdx": {
@@ -977,9 +977,9 @@
       "title": "最小系统与复位电路",
       "section": "course/l1-hardware",
       "lines": 76,
-      "status": "polished",
-      "lane": "Q",
-      "round": 3,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 9,
       "claim_score": 22,
       "desc_len": 58,
       "issues": [],
@@ -987,7 +987,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l1-hardware/04-pcb-basics.mdx": {
@@ -1973,17 +1973,17 @@
       "title": "ESP32-S2（ESP32-S2-Saola-1）",
       "section": "hardware/boards/esp",
       "lines": 877,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 9,
       "claim_score": 260,
       "desc_len": 153,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/esp/esp32-s3.mdx": {
@@ -2249,17 +2249,17 @@
       "title": "ATmega328P（Arduino Uno R3）",
       "section": "hardware/boards/mcu",
       "lines": 583,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 9,
       "claim_score": 288,
       "desc_len": 137,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/mcu/domestic.mdx": {
@@ -2317,17 +2317,17 @@
       "title": "MSP430（LaunchPad MSP-EXP430G2ET）",
       "section": "hardware/boards/mcu",
       "lines": 644,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 9,
       "claim_score": 240,
       "desc_len": 122,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/mcu/nrf52-devkit.mdx": {
@@ -2569,9 +2569,9 @@
       "title": "STM32L4（NUCLEO-L476RG）",
       "section": "hardware/boards/stm",
       "lines": 741,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 9,
       "claim_score": 245,
       "desc_len": 164,
       "issues": [
@@ -2580,8 +2580,8 @@
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/stm/nucleo.mdx": {
@@ -3453,9 +3453,9 @@
       "title": "硬件开发",
       "section": "hardware",
       "lines": 80,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 9,
       "claim_score": 3,
       "desc_len": 49,
       "issues": [],
@@ -3463,7 +3463,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/linux/boot-01.mdx": {
@@ -5654,9 +5654,9 @@
       "title": "射频与天线",
       "section": "hardware/rf",
       "lines": 20,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "polished",
+      "lane": "Q",
+      "round": 9,
       "claim_score": 0,
       "desc_len": 55,
       "issues": [],
@@ -5664,7 +5664,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/sd-card.mdx": {
@@ -12981,7 +12981,30 @@
         "/docs/hardware/stm-basics/13-adc",
         "/docs/quickstart/bus"
       ]
+    },
+    {
+      "round": 9,
+      "started_at": "2026-12-13T17:10:00+08:00",
+      "closed_at": "2026-12-13T10:21:10.491Z",
+      "tasks": 13,
+      "deployed": true,
+      "commit": "47adae2",
+      "live": [
+        "/docs/hardware/boards/mcu/atmega328p",
+        "/docs/hardware/boards/esp/esp32-s2",
+        "/docs/hardware/boards/stm/l4",
+        "/docs/hardware/boards/mcu/msp430",
+        "/docs/course/l1-hardware/03-minimum-system",
+        "/docs/chips/stm32/first-project",
+        "/docs/chips/stm32/from-esp32",
+        "/docs/hardware/fieldbus",
+        "/docs/hardware/fieldbus/01-rs485",
+        "/docs/hardware/fieldbus/02-modbus",
+        "/docs/hardware/rf/05-lora",
+        "/docs/hardware/rf",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T08:42:17.135Z"
+  "updated_at": "2026-12-13T10:21:10.547Z"
 }
