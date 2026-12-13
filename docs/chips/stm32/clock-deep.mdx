@@ -247,6 +247,17 @@ HAL_RCC_MCOConfig(RCC_MCO1, RCC_MCO1SOURCE_SYSCLK, RCC_MCODIV_1);
 实际项目请用 CubeMX 生成。这里贴出来是为了让你看懂每一步在做什么。
 :::
 
+下图是这段配置从 HSE 起振到 72MHz 的六步顺序，Flash 等待周期必须配在提频之前。
+
+```mermaid
+flowchart TD
+    A["开 HSE 并等待 HSERDY 置位"] --> B["配 Flash 等待周期为 2 并开预取缓冲"]
+    B --> C["配 PLL 源为 HSE 倍频 9 倍"]
+    C --> D["配置总线分频 AHB 1 APB1 2 APB2 1"]
+    D --> E["把 SYSCLK 切到 PLL 并等待 SWS 确认"]
+    E --> F["调用 SystemCoreClockUpdate 更新全局变量"]
+```
+
 ```c
 void clock_72mhz_from_8mhz_hse(void)
 {

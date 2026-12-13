@@ -124,6 +124,16 @@ $$
 
 以逻辑分析仪（PulseView / sigrok）为例：
 
+下图是抓一次波形并读出来的五个固定步骤。
+
+```mermaid
+flowchart TD
+  A["接通道 至少接 SCL SDA 或 SCK MOSI MISO CS 并接 GND"] --> B["设采样率与时长"]
+  B --> C["设触发 I2C 用 SDA 下降沿 SPI 用 CS 下降沿"]
+  C --> D["加解码器并填对参数"]
+  D --> E["解码结果与波形对照"]
+```
+
 1. **接通道**：至少接 SCL/SDA 或 SCK/MOSI/MISO/CS，**必须接 GND**。
 2. **设采样率与时长**：I2C 400 kHz → 4 MSa/s，抓 1 秒足够；SPI 4 MHz → 50 MSa/s，抓 50 ms 就够（数据量已经很大）。
 3. **设触发**：I2C 用 SDA 下降沿触发，SPI 用 CS 下降沿触发。**不设触发会抓到一堆无关波形**。

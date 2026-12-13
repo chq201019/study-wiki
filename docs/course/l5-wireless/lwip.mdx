@@ -37,6 +37,17 @@ description: socket 模型入门、TCP/UDP 实战与超时纪律、HTTP 客户�
 
 ### TCP 客户端完整示例（手工 HTTP）
 
+下图是这个 HTTP 客户端从建立连接到关闭套接字的完整流程。
+
+```mermaid
+flowchart TD
+  A["socket 创建 TCP 套接字"] --> B["setsockopt 设收发超时各 5 秒"]
+  B --> C["connect 连接服务器"]
+  C --> D["send 发送 HTTP 请求"]
+  D --> E["recv 循环收数据"]
+  E --> F["close 关闭套接字"]
+```
+
 ```c
 #include <lwip/sockets.h>
 #include <string.h>

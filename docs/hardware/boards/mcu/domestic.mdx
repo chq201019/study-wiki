@@ -1,6 +1,6 @@
 ---
 title: GD32 / CH32 / AT32（国产 MCU 三家）
-description: 三家国产 32 位 MCU 合页：GD32F103 引脚对齐 STM32F103 但主频 108MHz、CH32V003 是 16KB Flash 2KB SRAM 的几毛钱 RISC-V、AT32F403A 跑到 240MHz 带 FPU；含三家对照大表、与 F103 替代表、工具链、三段点灯代码和十二条真机坑
+description: 三家国产 32 位 MCU 合页：GD32F103 引脚对齐 STM32F103 但主频 108MHz、CH32V003 是 16KB Flash 2KB SRAM 的几毛钱 RISC-V、AT32F403A 跑到 240MHz 带 FPU；含三家对照大表、与 F103 替代表、工具链、三段点灯代码和十四条常见坑
 sidebar_position: 4
 ---
 
@@ -22,7 +22,7 @@ sidebar_position: 4
 下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
 
 :::tip[本页数字的可信度说明]
-本页的内核、主频、Flash、SRAM、GPIO 数、ADC 位数与通道数、封装、供电范围，逐个核对了三家官方数据手册与选型表：兆易 **GD32F103xx Datasheet Rev3.3** 与官网选型表、沁恒 **CH32V003DS0 Rev1.8** 与 **CH32V003RM V1.9**、沁恒官网 CH32V307 产品页与 CH32V30x Datasheet V3.4、雅特力 **DS_AT32F403A V2.04** 与 **RM_AT32F403A_407 V2.06**、**DS_AT32F435_437 V2.20**。出处写在文末「外部资料来源」表，精确到手册版本与章节。
+本页的内核、主频、Flash、SRAM、GPIO 数、ADC 位数与通道数、封装、供电范围，逐个核对了三家官方数据手册与选型表：兆易 **GD32F103xx Datasheet Rev3.3** 与官网选型表、沁恒 **CH32V003DS0 Rev1.8** 与 **CH32V003RM V1.9**、沁恒官网 CH32V307 产品页与 CH32V30x Datasheet V3.4、雅特力 **DS_AT32F403A V2.04** 与 **RM_AT32F403A_407 V2.06**、**DS_AT32F435_437 V2.20**。出处写在文末「外部资料来源」表，精确到手册版本与章节；可在线打开的三家官方产品页链接也一并列在该表里。
 
 凡没法核实到确定值的电流、采样率离散性等，本页一律写 **"以数据手册为准"**，不凑整、不照抄二手博客。价格是站内口径，非官方报价，只作量级参考。
 :::
@@ -64,7 +64,7 @@ CH32 是南京沁恒微电子（WCH）的产品线，分两条：
 
 #### AT32：雅特力，ARM 路线，主频和外设更猛
 
-AT32 是雅特力（Artery）的产品线。**AT32F403A 用 Cortex-M4F 内核，主频 240 MHz**，自带 FPU 和 DSP 指令，SRAM 最高 224 KB，带以太网、两路 CAN、XMC 外部存储器控制器；**AT32F435** 进一步做到 288 MHz，SRAM 默认 384 KB、最大可配 512 KB，支持外挂 SDRAM、两路 QSPI、摄像头接口。
+AT32 是雅特力（Artery）的产品线。**AT32F403A 用 Cortex-M4F 内核，主频 240 MHz**，自带 FPU 和 DSP 指令，SRAM 最高 224 KB，带两路 CAN、XMC 外部存储器控制器（**F403A 本身不带以太网**，要网口得选同系列的 AT32F407）；**AT32F435** 进一步做到 288 MHz，SRAM 默认 384 KB、最大可配 512 KB，支持外挂 SDRAM、两路 QSPI、摄像头接口。
 
 AT32 的库是自家的标准外设库（BSP），函数命名和 STM32 HAL 不同，但工程模板同时给了 Keil、IAR、AT32 IDE、eclipse GCC 几种。
 
@@ -89,14 +89,14 @@ AT32 的库是自家的标准外设库（BSP），函数命名和 STM32 HAL 不�
 | 代表型号 | GD32F103C8T6；GD32F303 | CH32V003；CH32V307 | AT32F403A；AT32F435 |
 | 内核 | Cortex-M3（F103）；Cortex-M4（F303） | 青稞 V2A，RV32EC（V003）；青稞 V4F，IMAFC 含单精度 FPU（V307） | Cortex-M4F，带单精度 FPU 与 DSP 指令 |
 | 最高主频 | 108 MHz（F103）；120 MHz（F303） | 48 MHz（V003）；144 MHz（V307） | 240 MHz（F403A）；288 MHz（F435） |
-| 片内 Flash | 64 KB（C8T6）；F303 最高 3072 KB | 16 KB CodeFlash + 1920 B 出厂 BootLoader（V003）；480 KB CodeFlash，其中 256 KB 零等待（V307） | 256～1024 KB（F403A）；256～4032 KB（F435） |
+| 片内 Flash | 64 KB（C8T6）；F303 最高 3072 KB | 16 KB CodeFlash + 1920 B 出厂 BootLoader（V003）；256 KB CodeFlash 零等待，选项字节可配至最大 480 KB（V307） | 256～1024 KB（F403A）；256～4032 KB（F435） |
 | 片内 SRAM | 20 KB（C8T6）；F303 最高 96 KB | 2 KB（V003）；64 KB（V307） | 最高 224 KB（F403A）；默认 384 KB，最大可配 512 KB（F435） |
 | GPIO 数 | 最多 37（LQFP48，C8T6） | 最多 18（V003）；80（V307） | 最多 80（LQFP100，F403A）；具体以所选封装数据手册为准 |
-| ADC | 2 个 12 位，10 个外部通道（C8T6） | 1 个 10 位，8 个外部通道 + 2 个内部信号源（V003）；2 个 12 位 16 通道（V307） | 3 个 12 位，最多 16 个输入通道，0.5 µs 转换时间（F403A） |
+| ADC | 2 个 12 位，10 个外部通道（C8T6） | 1 个 10 位，8 个外部通道 + 2 个内部信号源（V003）；2 个 12 位 ADC，通道数以 CH32V30x 数据手册为准（V307） | 3 个 12 位，最多 16 个输入通道，0.5 µs 转换时间（F403A） |
 | DAC | 部分型号有 2 个 12 位 DAC；C8T6 不带 | 无（V003）；2 个 12 位 DAC（V307） | 2 个 12 位 DAC（F403A） |
-| 定时器 | 3 个通用 16 位 + 1 个高级 16 位（C8T6）；全系列最多 10 通用 + 2 高级 + 2 基本 | 1 个高级 16 位 + 1 个通用 16 位（V003）；10 组定时器（V307） | 17 个定时器（F403A）；18 个（F435） |
-| 通信接口 | 3 USART、2 I2C、2 SPI、1 CAN 2.0B、USB 2.0 FS（C8T6） | 1 USART、1 I2C、1 SPI（V003）；3 USART + 5 UART、2 I2C、3 SPI、2 I2S、2 CAN、SDIO（V307） | 最多 8 USART/UART、4 SPI/I2S、2 CAN、USB FS、10/100M 以太网 MAC（F403A）；23 个通信接口、双 OTGFS（F435） |
-| 高级外设 | EXMC 外部存储器控制器、SDIO（大封装型号） | DMA 1 通道、运放比较器（V003）；USB 2.0 高速 480 Mbps 内置 PHY、千兆以太网 MAC 内置 10M PHY、FSMC、DVP 摄像头接口（V307） | XMC 支持 SDRAM / NOR / NAND / PSRAM、两路 QSPI、并口 LCD 8080/6800 模式、DVP（F435） |
+| 定时器 | 3 个通用 16 位 + 1 个高级 16 位（C8T6）；全系列最多 10 通用 + 2 高级 + 2 基本 | 1 个高级 16 位 + 1 个通用 16 位（V003）；定时器组数以 CH32V30x 数据手册为准（V307） | 2 高级 + 10 通用（2×32 位 + 8×16 位）+ 2 基本（F403A）；3 高级 + 10 通用 + 2 基本（F435） |
+| 通信接口 | 3 USART、2 I2C、2 SPI、1 CAN 2.0B、USB 2.0 FS（C8T6） | 1 USART、1 I2C、1 SPI（V003）；3 USART + 5 UART、2 I2C、3 SPI、2 I2S、2 CAN、SDIO（V307） | 最多 8 路 U(S)ART（4 USART + 4 UART）、4 SPI/I2S、2 CAN、USB 2.0 FS（F403A，无以太网）；4 USART + 4 UART、4 SPI/I2S、2 CAN、2 个 USB FS OTG、红外发射（F435） |
+| 高级外设 | EXMC 外部存储器控制器、SDIO（大封装型号） | DMA1 7 通道、运放 / 比较器（V003）；USB 2.0 高速 480 Mbps 内置 PHY、千兆以太网 MAC 内置 10M PHY、FSMC、DVP 摄像头接口（V307） | XMC 支持 SDRAM / NOR / NAND / PSRAM、两路 QSPI、并口 LCD 8080/6800 模式、DVP（F435；以太网只在 F437 上） |
 | 封装 | QFN36、LQFP48 / 64 / 100 / 144 | TSSOP20、QFN20、SOP16、SOP8（V003）；V307 封装以数据手册为准 | LQFP100 / 64 / 48、QFN48（F403A） |
 | 供电电压 | 2.6 ～ 3.6 V | 2.7 ～ 5.5 V 宽电压（V003，3.3 V 或 5 V 供电）；2.5 / 3.3 V（V307） | 2.6 ～ 3.6 V，IO 可承受 5 V 电平 |
 | 工作温度 | −40 ～ +85 °C | −40 ～ +85 °C | −40 ～ +105 °C（F403A） |
@@ -106,7 +106,7 @@ AT32 的库是自家的标准外设库（BSP），函数命名和 STM32 HAL 不�
 
 **CH32V003 的 Flash 为什么写成 16 KB？** 数据手册把存储分成三块：16 KB 用户 CodeFlash、1920 B 出厂固化的 BootLoader、64 B 用户自定义存储。你能写的程序空间是 16 KB，BootLoader 那块不能当普通 Flash 用。
 
-**CH32V307 的 480 KB 不是全部零等待。** 其中 256 KB 是零等待应用区，其余是非零等待数据区；分配和等待策略以 CH32V30x 数据手册为准。
+**CH32V307 的 480 KB 不是全部零等待。** 沁恒产品页给的标称值是 256 KB Flash，数据手册写的则是 CodeFlash「可配最大 480 KB」，由零等待应用区 + 非零等待数据区拼成。默认配置、各段大小和等待策略以 CH32V30x 数据手册的存储器章节为准。
 
 **AT32F403A 的 SRAM 为什么写 96+128？** 手册里是两块 SRAM 拼成最高 224 KB：主 SRAM 96 KB，外加一块 128 KB 的附加 SRAM；小容量型号不一定带第二块，选型号时看具体订货号。
 
@@ -119,7 +119,7 @@ AT32 的库是自家的标准外设库（BSP），函数命名和 STM32 HAL 不�
 | 内核 | Cortex-M3，无 FPU | GD32F103 同为 M3；AT32F403A 是 M4F；CH32V003 是 RV32EC 小内核 |
 | 主频 | 72 MHz | GD32F103 108 MHz；AT32F403A 240 MHz；CH32V003 48 MHz |
 | Flash / SRAM | 64 KB / 20 KB | GD32F103 同为 64 KB / 20 KB；AT32F403A 256 KB 起 / 最高 224 KB；CH32V003 16 KB / 2 KB |
-| 以太网 | 无 | CH32V307、AT32F403A / F435 带 ETH MAC |
+| 以太网 | 无 | CH32V307 带千兆 ETH MAC + 内置 10M PHY；AT32 侧要选 AT32F407 / F437，F403A 和 F435 本身不带 ETH |
 | 高速 USB | 仅 FS 设备 | CH32V307 带 HS 480 Mbps PHY |
 
 ## 三、和兄弟型号怎么选
@@ -132,7 +132,7 @@ AT32 的库是自家的标准外设库（BSP），函数命名和 STM32 HAL 不�
 | 学生入门、板子便宜、想把单片机基础走一遍 | **GD32F103 核心板** 或 **CH32V003 小黑板** | GD32 生态接近 STM32 教程最多；V003 极便宜但资源极小，适合练寄存器 |
 | 料钱敏感的小节点：指示灯、按键、简单传感器、单总线器件 | **CH32V003** | 一元上下，16 KB Flash / 2 KB SRAM 够跑控制逻辑；别指望它跑协议栈或大显示 |
 | 需要浮点运算、电机控制、数字电源、图形界面 | **AT32F403A / F435** | M4F 带 FPU，主频 240 / 288 MHz，SRAM 大，定时器和 ADC 数量足 |
-| 要做 USB 高速设备或以太网设备 | **CH32V307** 或 **AT32F435** | V307 带 HS PHY 和 ETH MAC；F435 带双 OTGFS、ETH、DVP |
+| 要做 USB 高速设备或以太网设备 | **CH32V307** 或 **AT32F437** | V307 带 HS PHY 和千兆 ETH MAC；AT32 侧带 ETH MAC 的是 F437（F435 有双 OTGFS 和 DVP，但没有 ETH） |
 | 想玩 RISC-V 指令集、看开源生态 | **CH32V 系列** | 自研青稞内核，MounRiver Studio 免费，社区有 ch32fun、CH32duino 等第三方生态 |
 | 电池供电、要极低待机电流 | 本页三家都不是首选 | 低功耗要另看 STM32L4、nRF52 这类低功耗路线；本页不展开 |
 
@@ -154,7 +154,7 @@ AT32 的库是自家的标准外设库（BSP），函数命名和 STM32 HAL 不�
 | 家族 | 低端档 | 高端档 | 跨档差异 |
 | --- | --- | --- | --- |
 | GD32 | F103（M3，108 MHz） | F303（M4，120 MHz） | F303 带 DSP 指令、外设更多；是否有 FPU 看具体型号 |
-| CH32 | V003（V2A，48 MHz，16 KB） | V307（V4F，144 MHz，480 KB，HS USB + ETH） | 两者不是一个量级，V307 对标互联型，V003 对标入门小节点 |
+| CH32 | V003（V2A，48 MHz，16 KB） | V307（V4F，144 MHz，256 KB 可配至 480 KB，HS USB + ETH） | 两者不是一个量级，V307 对标互联型，V003 对标入门小节点 |
 | AT32 | F403A（M4F，240 MHz，最高 224 KB SRAM） | F435（M4F，288 MHz，最高 512 KB SRAM，SDRAM / DVP） | F435 内存和外部接口强一档，适合屏、摄像头、大缓冲数据 |
 
 ## 四、典型开发板与购买
@@ -168,7 +168,7 @@ AT32 的库是自家的标准外设库（BSP），函数命名和 STM32 HAL 不�
 | CH32V003 小黑板 / 最小系统板 | CH32 | 几元到十几元，引出 TSSOP20 或 SOP8 可用脚，板载 LED | 超低成本节点、玩 RISC-V | 引出脚很少，上电前先对照封装引脚表 |
 | CH32V307 评估板 | CH32 | 带以太网口、USB 高速座、Flash、排针 | 做网络 / USB 实验 | 板子资源和 V003 完全不同，教程不通用 |
 | AT-START-F403A 官方评估板 | AT32 | 板载 AT-Link-EZ 调试器、按键 LED、Arduino Uno R3 扩展座 | 官方入门、量产参考 | 板载调试器不用另买仿真器；板载 LED 引脚以板卡 UM 为准 |
-| AT32F435 评估板 | AT32 | 带 SDRAM 焊盘 / 座、LCD 接口、ETH、USB | 高性能项目验证 | 价格高于 F403A 板 |
+| AT32F435 评估板 | AT32 | 带 SDRAM 焊盘 / 座、LCD 接口、USB | 高性能项目验证 | F435 板不带网口，要 ETH 看 AT32F437 的板子 |
 | 裸芯片（散新 / 原装） | 三家 | 做产品打样 | 有焊接和烧录条件的人 | 散新料风险高，见第十一节 |
 
 ### 买之前要确认什么
@@ -198,12 +198,12 @@ AT32 的库是自家的标准外设库（BSP），函数命名和 STM32 HAL 不�
 
 | 差异层 | 具体表现 | 不能无脑替换的情况 |
 | --- | --- | --- |
-| **Flash 等待周期 / 取指策略** | GD32F10x 标称 Flash 零等待执行，F103 在 72 MHz 需要 2 个等待周期；同样的代码在 GD32 上跑得更快 | 用 for / while 循环做的精确延时、模拟 I2C / SPI / 单总线时序，时长整体偏短，必须重标定 |
+| **Flash 等待周期 / 取指策略** | GD32F10x 前 256 KB Flash 零等待执行，F103 在 72 MHz 需要 2 个等待周期；同样的代码在 GD32 上跑得更快 | 用 for / while 循环做的精确延时、模拟 I2C / SPI / 单总线时序，时长整体偏短，必须重标定 |
 | **ADC 采样时间** | 两家 ADC 的采样保持周期、内部基准、温度系数定义不同 | 直接照抄 F103 的采样周期配置，读数偏差或跳变；要按自家手册重调 |
 | **时钟使能顺序** | GD32 要求**先开外设时钟、再配置外设寄存器**；ST 的库习惯可以先配置后开时钟 | 先写寄存器后开时钟，GD32 上配置可能不生效 |
 | **HSE 起振超时** | GD 与 ST 的外部晶振起振时间不同，标准库里的超时宏要放大 | 用外部晶振又不改超时宏，起振慢的批次可能卡在等待状态 |
 | **寄存器个别位** | USB、部分定时器、时钟树个别控制位、Flash 编程算法有差异 | 用到这些外设时不能直接搬寄存器代码 |
-| **上电 / 启动时序** | AT32F403A 从复位到 main 约 13 ms，F103 约 2.5 ms；Standby 唤醒 8 ms 对 50 µs | 上位机要求芯片上电立刻应答、或唤醒后马上采样的电路要复核 |
+| **上电 / 启动时序** | 雅特力 MG0007 迁移笔记给的量级：AT32F403A 从复位到 main 约 13 ms、F103 约 2.5 ms；Standby 唤醒 8 ms 对 50 µs | 上位机要求芯片上电立刻应答、或唤醒后马上采样的电路要复核 |
 | **5 V 容忍脚** | 哪些脚是 FT 容忍 5 V，各家引脚定义表标记不同 | 把 5 V 信号接到非 FT 脚，可能损坏输入缓冲 |
 
 ### 各家族禁区引脚
@@ -493,7 +493,7 @@ int main(void)
 | 直流电机 | PWM + 方向 GPIO | 定时器 PWM + 两个 GPIO | 同上 | 必须走驱动板，不能直连 |
 | 旋转编码器 | 定时器编码器模式 | GD32 / AT32 定时器支持 | V003 定时器功能有限，可能要 GPIO 中断计数 | 看手册定时器章节是否带编码器接口 |
 | CAN 模块 | CAN | GD32F103、AT32F403A、CH32V307 带 CAN | V003 没有 CAN | 外挂收发器 TJA1050 一类 |
-| 以太网 | ETH MAC | AT32F403A / F435、CH32V307 | V003 没有 | 外挂 PHY（V307 内置 10M PHY，千兆 MAC 需外接千兆 PHY） |
+| 以太网 | ETH MAC | AT32F407 / F437、CH32V307 | V003 没有 | AT32 侧芯片只带 MAC，PHY 要外挂；V307 是千兆 MAC + 内置 10M PHY，要千兆还得外接千兆 PHY |
 | W25Q 系列 Flash | SPI | SPI + 片选 | 可以但要自己写读取驱动 | 3.3 V 器件，直连 |
 | 温度 / 电位器模拟量 | ADC | 12 位 ADC | V003 是 10 位 ADC，8 个外部通道 | 采样周期和基准按各家手册调 |
 
@@ -541,7 +541,7 @@ int main(void)
 
 ## 十一、常见坑
 
-这张表里每一条都是真机上会浪费半天的问题。现象 / 原因 / 解决三列对照。
+这张表里每一条都是上手时容易浪费半天的问题。现象 / 原因 / 解决三列对照。
 
 ### 坑速查表
 
@@ -557,7 +557,7 @@ int main(void)
 | 8 | 丝印型号和工具读出的 ID 对不上 | 散新料混有兼容片或改印片 | 以调试工具读出的 ID / Flash size 为准，别只信丝印 |
 | 9 | AT32 代码编译报一堆找不到函数 | AT32 BSP 函数名、结构体字段和 STM32 HAL 完全不同 | 按第七节库风格表改写；用 BSP 模板工程起步 |
 | 10 | CH32 用 ST-Link 烧不上 | V003 是 RISC-V 单线调试，老 WCH-Link R1v1 也不支持 | 用 WCH-LinkE + MRS / WCH-LinkUtility |
-| 11 | 上电后芯片半天不响应上位机 | AT32F403A 复位到 main 约 13 ms，Standby 唤醒 8 ms，比 F103 慢很多 | 上位机等待时间放宽；时序敏感电路查启动与唤醒流程 |
+| 11 | 上电后芯片半天不响应上位机 | AT32F403A 复位到 main 约 13 ms、Standby 唤醒 8 ms（MG0007 迁移笔记口径），比 F103 慢很多 | 上位机等待时间放宽；时序敏感电路查启动与唤醒流程 |
 | 12 | 用 5 V 给 CH32V003 供电后，对接的 3.3 V 器件被打坏 | IO 高电平跟随 VDD，5 V 供电时 IO 也是 5 V 域 | 3.3 V 系统就用 3.3 V 供电；必须 5 V 供电时加电平转换 |
 | 13 | 小封装板子上某个脚怎么配置都没反应 | 该脚在这个封装上根本没引出 | 对照封装引脚表，换一个引出的脚 |
 | 14 | 串口乱码 | 主频没配对、晶振频率填错，波特率整体偏移 | 先打印系统时钟确认主频，再核对 HSE 频率 |
@@ -674,7 +674,7 @@ CH32V003 只有 2 KB SRAM。一段带浮点的 printf、一个几十字节的缓
 
 1. GD32F103：Cortex-M3，108 MHz，64 KB Flash，20 KB SRAM，37 个 GPIO（LQFP48）
 2. CH32V003：RV32EC，48 MHz，16 KB Flash，2 KB SRAM，18 个 GPIO，10 位 ADC
-3. CH32V307：V4F 带 FPU，144 MHz，64 KB SRAM，480 KB Flash，USB HS + 以太网
+3. CH32V307：V4F 带 FPU，144 MHz，64 KB SRAM，256 KB Flash（可配至 480 KB），USB HS + 以太网
 4. AT32F403A：Cortex-M4F，240 MHz，最高 224 KB SRAM，3 个 12 位 ADC
 5. AT32F435：Cortex-M4F，288 MHz，SRAM 默认 384 KB 最大 512 KB，支持 SDRAM 与摄像头接口
 
@@ -686,15 +686,18 @@ CH32V003 只有 2 KB SRAM。一段带浮点的 printf、一个几十字节的缓
 
 | 内容 | 来源 |
 | --- | --- |
-| GD32F103 内核 Cortex-M3、108 MHz、Flash / SRAM 分档、GPIO 数、ADC 与定时器 / 通信外设数量、2.6 ～ 3.6 V 供电、封装 | **兆易创新 GD32F103xx Datasheet Rev3.3**（GD32F103xx Datasheet_Rev3.3.pdf）概述与特性表；官网选型表 GD32F103C8T6 / C6T6 / RCT6 页面 |
-| GD32F303 为 Cortex-M4、120 MHz、最高 3072 KB Flash / 96 KB SRAM、2.6 ～ 3.6 V | **兆易创新 GD32F30x 系列产品页**与 GD32F303 选型表（GD32F303RIT6 页面） |
+| GD32F103 内核 Cortex-M3、108 MHz、Flash / SRAM 分档、GPIO 数、ADC 与定时器 / 通信外设数量、2.6 ～ 3.6 V 供电、封装 | **兆易创新 GD32F103xx Datasheet Rev3.3** 概述与特性表；**C8T6 选型页逐项**（64 KB Flash / 20 KB SRAM / 37 I-O / 3 个 16 位通用 + 1 个高级定时器 / 2 个 12 位 ADC 共 10 通道 / 3 USART / 2 I2C / 2 SPI / 1 个 CAN 2.0B / USB 2.0 / LQFP48 / −40～85 ℃）：[https://www.gigadevice.com/product/mcu/mcus-product-selector/gd32f103c8t6](https://www.gigadevice.com/product/mcu/mcus-product-selector/gd32f103c8t6) |
+| GD32F10x 系列上限（108 MHz、16 K～3 M Flash、6 K～96 K SRAM、2.6～3.6 V、5 V 容忍 IO、36～144 pin、10 通用 + 2 基本 + 2 高级定时器、前 256 KB 零等待） | **兆易创新 GD32 Arm Cortex-M3 系列页**：[https://www.gd32mcu.com/en/product/m3](https://www.gd32mcu.com/en/product/m3) |
+| GD32F303 为 Cortex-M4、120 MHz、最高 3072 KB Flash / 96 KB SRAM、2.6 ～ 3.6 V、对 F103 向下 pin-to-pin | **兆易创新 GD32 Arm Cortex-M4 系列页**（128 K～3072 K Flash、32 K～96 K SRAM、120 MHz、M4 内核、F303 向下引脚兼容 F103）：[https://www.gd32mcu.com/en/product/m4](https://www.gd32mcu.com/en/product/m4) |
 | GD32 固件库版本、Keil DFP 版本、开发工具 | **兆易创新官网下载页**：GD32F10x Firmware Library V2.7.0、GD32F10x AddOn / DFP 2.3.0、GD32 Embedded Builder v1.5.12_Rel；**AN076 GD32F10x Hardware Development Guide Rev1.3** 电源章节 |
 | GD32 与 STM32 迁移差异（先开时钟再配置、HSE 超时放大、零等待取指导致软件延时偏短、ADC 重调） | 兆易迁移口径应用笔记（AN001 体系），经电子工程世界、电子工程专辑迁移文章交叉核对；具体寄存器位以 **GD32F10x 用户手册**对应章节为准 |
-| CH32V003 内核青稞 V2A / RV32EC、48 MHz、16 KB CodeFlash + 1920 B BootLoader、2 KB SRAM、18 IO、10 位 ADC 8 外部通道 + 2 内部、定时器 / 接口、封装 TSSOP20 / QFN20 / SOP16 / SOP8、2.7 ～ 5.5 V | **沁恒 CH32V003DS0 Rev1.8**（CH32V003DS0.PDF）；**CH32V003 Reference Manual V1.9** 第 1 章存储器分配、第 7 章 GPIO、第 9 章 ADC（ADC 输入时钟最高 24 MHz） |
+| CH32V003 内核青稞 V2A / RV32EC、48 MHz、16 KB CodeFlash + 1920 B BootLoader、2 KB SRAM、18 IO、10 位 ADC 8 外部通道 + 2 内部信号源（ADCCLK 最高 24 MHz）、DMA1 7 通道、TIM1 / TIM2、封装 TSSOP20 / QFN20 / SOP16 / SOP8、2.7 ～ 5.5 V | **沁恒 CH32V003 产品页**（V2A 内核、48 MHz、16 KB Flash、10 位 ADC、单线调试、3.3 V 或 5 V 供电、−40～85 ℃）：[https://www.wch-ic.com/products/CH32V003.html](https://www.wch-ic.com/products/CH32V003.html)；**CH32V003DS0 Rev1.8**；**CH32V003 Reference Manual V1.9** 第 8 章 DMA1（表 8-2 列出 7 个通道）、第 9 章 ADC（“10-bit … up to 24 MHz input clock … 8 external channels and 2 internal signal source”） |
 | CH32V003 官方例程与库函数命名、单线调试 | **GitHub openwch/ch32v003** 仓库 EVT/EXAM/GPIO 目录；沁恒官网 CH32V003EVT.ZIP；**MounRiver Studio V1.92** 下载页；**WCH-Link 使用说明**支持型号表（CH32V003 需 WCH-LinkE） |
-| CH32V307 青稞 V4F、144 MHz、单精度 FPU、64 KB SRAM、480 KB CodeFlash（256 KB 零等待）、80 IO、双 ADC / DAC、USB HS 480 Mbps 内置 PHY、千兆 ETH MAC 内置 10M PHY、8 路 U(S)ART、双 CAN、SDIO / FSMC / DVP | **沁恒官网 CH32V307 产品页**；**CH32V303/305/307/317 Datasheet V3.4** 第 2 章规格与型号对照表 |
-| AT32F403A 内核 Cortex-M4F、240 MHz、Flash 256 ～ 1024 KB、SRAM 96+128 KB 最高 224 KB、3 个 12 位 ADC 最多 16 通道 0.5 µs、2 个 DAC、17 定时器、双 CAN、ETH MAC、封装与 2.6 ～ 3.6 V、5 V 容忍 IO | **雅特力 DS_AT32F403A V2.04**；**RM_AT32F403A_407 V2.06** 功能概述与 ADC 章节；**MG0007 Migrating from SXX32F103 to AT32F403A V2.0.1** 差异对照表（主频 / APB、启动 13 ms、Standby 唤醒 8 ms、SRAM、18 KB Boot Memory） |
-| AT32F435 内核 Cortex-M4F、288 MHz、Flash 256 ～ 4032 KB、SRAM 默认 384 KB 最大 512 KB、XMC 支持 SDRAM / NOR / NAND / PSRAM、双 QSPI、双 OTGFS、ETH、DVP、18 定时器、3 ADC、23 通信接口 | **雅特力 DS_AT32F435_437 V2.20**；**RM_AT32F435_437 V2.07** 功能概述与存储器章节 |
+| CH32V307 青稞 V4F、144 MHz、单精度 FPU、64 KB SRAM、256 KB Flash（数据手册写 CodeFlash 可配最大 480 KB，零等待区 + 非零等待区）、80 IO、USB HS 480 Mbps 内置 PHY、千兆 ETH MAC 内置 10M PHY、8 路 U(S)ART（5 个 UART）、2 I2C、3 SPI、双 CAN、SDIO / FSMC / DVP | **沁恒官网 CH32V307 产品页**（“up to 144MHz”“64KB SRAM, 256KB Flash”“480Mbps built-in PHY”“Gigabit Ethernet…”）：[https://www.wch-ic.com/products/CH32V307.html](https://www.wch-ic.com/products/CH32V307.html)；**CH32V303/305/307/317 Datasheet V3.4** 第 2 章规格与型号对照表（VCT6：64 K SRAM / 80 GPIO / 8 路 U(S)ART） |
+| AT32F403A 内核 Cortex-M4F、240 MHz、Flash 256 ～ 1024 KB、SRAM 96+128 KB 最高 224 KB、3 个 12 位 ADC 最多 16 通道 0.5 µs、2 个 DAC、定时器 2 高级 + 2×32 位 + 8×16 位通用 + 2 基本、双 CAN、USB FS、**无 ETH MAC**（ETH 在 AT32F407）、封装与 2.6 ～ 3.6 V、5 V 容忍 IO、−40～105 ℃ | **雅特力 AT32F403A 系列产品页**（Features 与 Product Selector 表；“10/100M Ethernet MAC”只出现在 AT32F407 页）：[https://www.arterychip.com/en/product/AT32F403A.jsp](https://www.arterychip.com/en/product/AT32F403A.jsp)；**DS_AT32F403A V2.04**（APB1 / APB2 上限 120 MHz 见表 13 通用工作条件）；**RM_AT32F403A_407 V2.06**；**MG0007 迁移笔记 V2.0.1**（启动 13 ms、Standby 唤醒 8 ms） |
+| AT32F435 内核 Cortex-M4F、288 MHz、Flash 256 ～ 4032 KB、SRAM 默认 384 KB 最大可配 512 KB、XMC 支持 SDRAM / NOR / NAND / PSRAM、双 QSPI、双 USB FS OTG（无 ETH，ETH 在 AT32F437）、DVP、定时器 3 高级 + 2×32 位 + 8×16 位通用 + 2 基本、3 ADC（5.33 Msps）、最多 116 IO | **雅特力 AT32F435 系列产品页**（Features 与 Product Selector 表）：[https://www.arterychip.com/en/product/AT32F435.jsp](https://www.arterychip.com/en/product/AT32F435.jsp) |
+| AT32 带以太网的是 F407 / F437（10/100M MAC，自带 DMA 与 4 KB SRAM，MII / RMII），F403A / F435 无 ETH | **雅特力 AT32F407 产品页**：[https://www.arterychip.com/en/product/AT32F407.jsp](https://www.arterychip.com/en/product/AT32F407.jsp)；**雅特力 AT32F437 产品页**：[https://www.arterychip.com/en/product/AT32F437.jsp](https://www.arterychip.com/en/product/AT32F437.jsp) |
 | AT32 BSP 结构、模板工程、IDE 支持 | **AN0023 AT32F403A/407 入门使用指南 V2.0.5**；**AT32 IDE 用户手册**（UM_AT32IDE_CH）；官网 AT-START-F403A V1.2 板卡资料；BSP 包名 `AT32F403A_407_Firmware_Library_V2.x.x` |
 | 价格区间（GD32 核心板 10 ～ 18 元、V003 板 3 ～ 10 元、AT-START 40 ～ 80 元等） | 站内口径，非官方报价，仅作量级参考 |
-| 未经本页核实、以手册为准的项 | 各家 Run / Stop / Standby 具体电流、IO 单脚灌拉电流上限、GD32F303 各型号 FPU 有无、AT32F435 各封装 GPIO 数、ADC 精度（INL / DNL）与 ESD 等级，均以对应型号数据手册电气特性表为准 |
+| 未经本页核实、以手册为准的项 | 各家 Run / Stop / Standby 具体电流、IO 单脚灌拉电流上限、GD32F303 各型号 FPU 有无、AT32F435 各封装 GPIO 数、CH32V307 的 ADC 通道数与定时器组数、CH32V003 的 TIM 数量与 64 B 用户存储区细节、ADC 精度（INL / DNL）与 ESD 等级，均以对应型号数据手册电气特性表 / 型号对照表为准 |
+| 本轮（V-domestic 校验）核对方式 | 逐条打开上表列出的官方页面（兆易 gd32mcu.com 与 gigadevice.com 选型页、沁恒 wch-ic.com 产品页、雅特力 arterychip.com F403A / F407 / F435 / F437 页）比对数字；datasheet / 参考手册类 PDF 无法在线打开，凡只写在 PDF 里的量（AT32 启动 13 ms、Standby 8 ms、APB 120 MHz 的寄存器注记、CH32 库与 IDE 版本号）保留原引注，不当作已核对 |

@@ -50,6 +50,17 @@ void loop() {
 
 把"阶段"定义成枚举，每个阶段只做一件事，并明确"什么条件下转到哪"。
 
+下图是这段代码里四个状态的流转关系。
+
+```mermaid
+flowchart LR
+  IDLE["Idle 空闲"] -- "检测到按下" --> DEB["Debounce 消抖"]
+  DEB -- "20 ms 后仍按下" --> PRESSED["Pressed 确认按下"]
+  DEB -- "20 ms 后已松开" --> IDLE
+  PRESSED -- "执行动作一次" --> RELEASED["Released 等松开"]
+  RELEASED -- "检测到松开" --> IDLE
+```
+
 ```cpp
 enum class State { Idle, Debounce, Pressed, Released };
 

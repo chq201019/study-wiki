@@ -92,6 +92,15 @@ CubeMX 会自动限制，但你手动改时要留意。
 
 ## 方式一：轮询读取（最简单）
 
+下图是一次轮询读取的四个步骤。
+
+```mermaid
+flowchart LR
+  A["① HAL_ADC_Start 启动转换"] --> B["② HAL_ADC_PollForConversion 等转换完成 最多 10 ms"]
+  B --> C["③ HAL_ADC_GetValue 读数"]
+  C --> D["④ HAL_ADC_Stop 停止 可选"]
+```
+
 ```c
 #include "adc.h"
 

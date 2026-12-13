@@ -128,6 +128,19 @@ False
 
 **所以比较方法遇到不认识的类型，要返回 `NotImplemented`，不要抛异常或硬返回 `False`。**
 
+下图是 Python 执行一次比较时找实现的完整顺序。
+
+```mermaid
+flowchart TD
+  A["执行一次比较"] --> B["先试左边对象的 __eq__"]
+  B --> C{"左边返回 NotImplemented 吗"}
+  C -- "否" --> G["直接得到结果"]
+  C -- "是" --> D["再试右边对象的 __eq__ 反射"]
+  D --> E{"右边也返回 NotImplemented 吗"}
+  E -- "否" --> G
+  E -- "是" --> F["比较返回 False 算术抛 TypeError"]
+```
+
 :::danger[定义了 `__eq__` 就必须定义 `__hash__`]
 Python 的规则：**一旦你在类里定义了 `__eq__` 而没定义 `__hash__`，`__hash__` 会被自动设为 `None`**，实例立刻变成不可哈希。
 

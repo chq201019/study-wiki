@@ -82,7 +82,7 @@ STM32 F 103 C 8 T 6
  └─────────────────── ST 家 32 位 MCU
 ```
 
-**为什么"8"是 64 KB 而不是 128 KB？** 因为 Flash 容量这一位用的是容量代码而不是顺序数字：6 = 32 KB、8 = 64 KB、B = 128 KB、C = 256 KB、E = 512 KB、G = 1024 KB。按十六进制顺着数，跳过 A。数据手册 Table 62（Ordering information scheme）里有这张对照表。
+**为什么"8"是 64 KB 而不是 128 KB？** 因为 Flash 容量这一位用的是容量代码而不是顺序数字：6 = 32 KB、8 = 64 KB、B = 128 KB、C = 256 KB、E = 512 KB、G = 1024 KB。按十六进制顺着数，跳过 A。数据手册的 Ordering information scheme 一节里有这张对照表（各版本表号不同，以你手上那版的目录为准）。
 
 ### 它到底解决了什么问题
 
@@ -90,7 +90,7 @@ STM32 F 103 C 8 T 6
 | --- | --- | --- |
 | 8 位机（8051 / AVR）算 32 位数据又慢又费劲 | **32 位内核 + 硬件单周期乘法** | 同样算法快一到两个数量级 |
 | 8 位机中断响应不确定，几十个周期起步 | **Cortex-M3 的 NVIC**，硬件向量表 | 中断延迟 12 个周期（尾链优化可到 6 个） |
-| 外设少，串口只有一个 | **2×USART、1×I2C、1×SPI、1×CAN、1×USB**（48 脚型号，见第二节注释） | 一个板子同时挂屏、传感器、调试口 |
+| 外设少，串口只有一个 | **3×USART、2×I2C、2×SPI、1×CAN、1×USB**（48 脚型号，见第二节注释） | 一个板子同时挂屏、传感器、调试口 |
 | 只能靠串口打日志猜 bug | **SWD 两线调试**，能单步、断点、看变量 | "能查问题"和"只能猜"的区别 |
 | 5 V 和 3.3 V 器件混用时烧引脚 | **大部分 IO 是 5 V 容忍（FT）** | 老式 5 V 模块能直连（但要看清哪些脚不是 FT） |
 
@@ -113,16 +113,16 @@ STM32 F 103 C 8 T 6
 | 片内 Flash | **64 KB** | 页大小 **1 KB**（HAL 里 FLASH_PAGE_SIZE = 0x400） |
 | 片内 SRAM | **20 KB** | 运行时变量全在这里，见下方实话 |
 | 备份域 | 20 字节后备寄存器 + RTC | 由 VBAT 供电，主电源掉了也不丢 |
-| GPIO | **37 个** | PA0～PA15、PB0～PB15、PC13～PC15 |
+| GPIO | **37 个** | PA0～PA15、PB0～PB15、PC13～PC15，再加晶振脚 PD0 / PD1 |
 | ADC | **2 个 12 位 ADC**，48 脚封装 **10 个外部通道** | 另有 2 个**内部**通道：温度传感器、VREFINT |
 | DAC | **没有** | 全 F103 系列都没有 |
 | 通用定时器 | **3 个**（TIM2 / TIM3 / TIM4），16 位 | 每个 4 通道，能出 PWM |
 | 高级定时器 | **1 个**（TIM1），16 位 | 带死区和刹车输入，专为电机 / 电源设计 |
 | 看门狗 | 独立看门狗 IWDG + 窗口看门狗 WWDG | IWDG 由独立 40 kHz RC 供时钟 |
 | SysTick | 1 个 24 位 | Cortex-M3 内核自带，做系统时基 |
-| USART | **2 个**（USART1 / USART2） | 100 脚型号才是 3 个 |
-| SPI | **1 个**（SPI1） | 100 脚型号是 2 个 |
-| I2C | **1 个**（I2C1） | 100 脚型号是 2 个 |
+| USART | **3 个**（USART1 / USART2 / USART3） | USART3 在 PB10 / PB11；36 脚型号才是 2 个 |
+| SPI | **2 个**（SPI1 / SPI2） | SPI2 在 PB13 / PB14 / PB15 |
+| I2C | **2 个**（I2C1 / I2C2） | I2C2 与 USART3 共用 PB10 / PB11 |
 | CAN | **1 个**（bxCAN） | 需要外挂收发器，如 TJA1050 |
 | USB | **1 个**（USB 2.0 Full-Speed 设备） | 只能做设备，不能做主机 |
 | DMA | **DMA1，7 个通道** | 通道与请求的映射是**固定**的，见第九节 |
@@ -133,11 +133,13 @@ STM32 F 103 C 8 T 6
 | 参考价 | 蓝板 **12～20 元**，芯片散新 3～8 元 | 站内统一口径，见 [03 型号怎么选](../../stm-basics/03-choose-board) |
 
 :::warning[这张表最容易看错的一列：外设数量按引脚数分档]
-数据手册 Table 2 是一张**四列**的表，分别对应 Tx（36 脚）、**Cx（48 脚）**、Rx（64 脚）、Vx（100 脚）。同一个"STM32F103"名字下，48 脚只有 1 个 SPI、1 个 I2C、2 个 USART，而 100 脚有 2 个 SPI、2 个 I2C、3 个 USART。
+数据手册 Table 2 是一张**四列**的表，分别对应 Tx（36 脚）、**Cx（48 脚）**、Rx（64 脚）、Vx（100 脚）。Cx 那一列写的是 **3 个 USART、2 个 SPI、2 个 I2C**；只有最小的 Tx（36 脚）才是 2 个 USART、1 个 SPI、1 个 I2C。
 
-**这就是为什么网上"F103 有 3 个串口"的说法对 C8T6 不成立。** 你看的可能是 VET6（100 脚）的教程。买板子前先确认封装，写代码前先确认你要的那个 USART3 在这颗片子上到底有没有引脚引出来。
+也就是说 C8T6 上**确实有 USART3（PB10 / PB11）、SPI2（PB13 / PB14 / PB15）、I2C2（PB10 / PB11）**——LQFP48 把 PB0～PB15 全部引了出来，缺的是 PC0～PC12。网上很多"C8T6 只有 1 个 SPI、1 个 I2C、2 个串口"的说法，是把 36 脚型号的参数当成了 48 脚型号。
 
-数据手册脚注的原话是："For devices having reduced peripheral counts, it is always the lower number of peripheral that is included."
+真正要当心的是**引脚复用**：PB10 / PB11 既是 USART3 又是 I2C2，同一时刻只能用其中一个；PB13～PB15 的 SPI2 和 JTAG 无关，但 PB3 / PB4 要先关 JTAG 才能当普通脚（见第五节）。
+
+数据手册 Table 5 脚注的原话是："For devices having reduced peripheral counts, it is always the lower number of peripheral that is included."——它说的是**外设编号从 1 开始连续**（只有 1 个 SPI 时它叫 SPI1），不是"48 脚只剩 1 个 SPI"。
 :::
 
 ### 关于 20 KB SRAM 的一句实话
@@ -266,16 +268,16 @@ F103C8 一列来自 DS5319 Table 2 的 48 脚列；其余型号是各家族的�
 | **10** | ADC 的外部通道数 | PC0～PC5 上的 ADC12_IN10～IN15 在这颗 48 脚的片子上**没有引出** |
 
 ```text
-端口 A：PA0 ～ PA15   16 个（全部可用）
-端口 B：PB0 ～ PB15   16 个（全部可用）
+端口 A：PA0 ～ PA15   16 个
+端口 B：PB0 ～ PB15   16 个
 端口 C：PC13 / PC14 / PC15   3 个（PC0～PC12 在 48 脚封装上不存在）
-端口 D / E：不存在
+端口 D：只有 PD0 / PD1   2 个（就是第 5、6 脚的 OSC_IN / OSC_OUT）
+端口 E：不存在
 
-16 + 16 + 3 = 35 个普通 IO
-再加上默认拿去做调试的 PA13(SWDIO) / PA14(SWCLK) = 37
+16 + 16 + 3 + 2 = 37，正好对上数据手册 Table 2 的 GPIOs = 37
 ```
 
-**结论：算引脚预算时按 35 个算比较安全**（留出 SWD 那两根）。
+**结论：算引脚预算时按 35 个算比较安全**——37 个里有 2 个（PD0 / PD1）被板上那颗 8 MHz 晶振占掉了；如果再把 SWD 的 PA13 / PA14 留出来，能自由分配的就是 **33 个**。
 
 :::danger[PC0～PC12 不存在的后果]
 网上大量 F103 教程用的是 64 脚或 100 脚板子，代码里写 GPIOC + GPIO_PIN_0 去读一个模拟量。
@@ -384,8 +386,8 @@ __HAL_AFIO_REMAP_SWJ_NOJTAG();
 | ADC12_IN13 | PC3 | **不可用** |
 | ADC12_IN14 | PC4 | **不可用** |
 | ADC12_IN15 | PC5 | **不可用** |
-| **ADC12_IN16** | **内部：温度传感器** | 无引脚，软件选通道即可 |
-| **ADC12_IN17** | **内部：VREFINT（1.20 V 基准）** | 无引脚，软件选通道即可 |
+| **ADC1_IN16** | **内部：温度传感器** | 无引脚，软件选通道即可（只有 ADC1 有这条通道） |
+| **ADC1_IN17** | **内部：VREFINT（1.20 V 典型）** | 无引脚，软件选通道即可（只有 ADC1 有这条通道） |
 
 :::danger[为什么"12 位 ADC 只有 10 个通道"是这页最重要的一句话]
 数据手册 Table 2 里 Cx 那一列的原文就是 **"10 channels"**，写的是外部通道数。
@@ -829,7 +831,7 @@ PCLK1  : 36000000 Hz
 PCLK2  : 72000000 Hz
 Flash  : 64 KB
 UID    : 1A2B3C4D-5E6F7788-99AABBCC
-1e6 loop took 42 ms (dummy=1783293952)
+1e6 loop took 42 ms (dummy=1783293664)
 ===== running, LED on PC13 blinks =====
 tick=500 ms
 tick=1000 ms
@@ -1069,7 +1071,7 @@ PA1=2046 (1650 mV)  VREFINT=1491  VDDA=3305 mV  TEMP=1790
 
 **这个程序回答一个问题**：72 MHz 到底怎么变成 1 kHz 的 PWM？
 
-用 TIM3_CH1（PB4）输出 PWM 驱动一颗 LED。**注意 PB4 默认是 JTAG 的 JNTRST 脚**，所以代码里第一件事是关掉 JTAG 只留 SWD——这正是第五节讲的那个知识点。
+用 TIM3_CH1（PB4）输出 PWM 驱动一颗 LED。这里要拆两件事：**PB4 默认是 JTAG 的 JNTRST 脚**，要关掉 JTAG 只留 SWD；**而 TIM3_CH1 默认在 PA6，想让它出现在 PB4 上，还必须打开 TIM3 的部分重映射**（HAL 头文件原话：PARTIAL: Partial remap (CH1/PB4, CH2/PB5, CH3/PB0, CH4/PB1)）。两件事都做，PB4 才有 PWM。
 
 ```c
 /*
@@ -1182,12 +1184,16 @@ static void GPIO_Init(void)
     __HAL_RCC_AFIO_CLK_ENABLE();
     __HAL_RCC_GPIOC_CLK_ENABLE();
 
-    /* 关键：关掉 JTAG 只保留 SWD，这样 PB4 才能当普通 IO 用。
+    /* 关键一：关掉 JTAG 只保留 SWD，PB4 才不再是 JNTRST。
        关掉之后 PA13/PA14 仍是 SWDIO/SWCLK，调试不受影响；
        释放出来的是 PA15 / PB3 / PB4。 */
     __HAL_AFIO_REMAP_SWJ_NOJTAG();
 
-    /* PB4 = TIM3_CH1，复用推挽输出，50 MHz */
+    /* 关键二：TIM3_CH1 默认在 PA6，PB4 上的是「部分重映射」后的 CH1。
+       只关 JTAG 不做这一步，PB4 只是个普通 GPIO，PWM 不会有任何输出。 */
+    __HAL_AFIO_REMAP_TIM3_PARTIAL();
+
+    /* PB4 = TIM3_CH1（部分重映射后），复用推挽输出，50 MHz */
     gpio.Pin   = GPIO_PIN_4;
     gpio.Mode  = GPIO_MODE_AF_PP;
     gpio.Pull  = GPIO_NOPULL;
@@ -1272,15 +1278,16 @@ peak, CCR1=999
 bottom, CCR1=0
 ```
 
-:::danger[这段代码里藏着一个最容易漏的调用]
-`__HAL_AFIO_REMAP_SWJ_NOJTAG()` 这一行，**不做的话 PB4 完全不会有输出**——因为它上电后是 JTAG 的 JNTRST，你写的 `HAL_GPIO_Init` 对它无效。
+:::danger[这段代码里藏着两个最容易漏的调用]
+1. `__HAL_AFIO_REMAP_SWJ_NOJTAG()` 不做，PB4 一直是 JTAG 的 JNTRST，你的 `HAL_GPIO_Init` 对它无效。
+2. `__HAL_AFIO_REMAP_TIM3_PARTIAL()` 不做，PB4 虽然成了普通 IO，但它**不是 TIM3_CH1**（TIM3_CH1 默认在 PA6），定时器照样不会有波形出来。
 
-现象是"代码没有任何报错，LED 就是不亮"，非常难查。
+两个都漏，现象都是"代码没有任何报错，LED 就是不亮"，非常难查。
 
 | 你想用的脚 | 需要先做什么 |
 | --- | --- |
-| PB4 | `__HAL_AFIO_REMAP_SWJ_NOJTAG()`（关 JTAG 留 SWD） |
-| PA15 / PB3 | 同上 |
+| PB4（当 TIM3_CH1） | `__HAL_AFIO_REMAP_SWJ_NOJTAG()` + `__HAL_AFIO_REMAP_TIM3_PARTIAL()` |
+| PB4 / PB5 / PB3 / PA15（当普通 IO） | `__HAL_AFIO_REMAP_SWJ_NOJTAG()`（关 JTAG 留 SWD） |
 | PA13 / PA14 | **不需要关 JTAG**，但关了 SWD 就再也连不上调试器，别干 |
 | PB6 / PB7（重映射成 USART1） | `__HAL_AFIO_REMAP_USART1_ENABLE()` |
 :::
@@ -1308,7 +1315,7 @@ bottom, CCR1=0
 | **没有 DAC** | 没有真正的模拟输出 | PWM + RC 低通；或外挂 MCP4725（I2C） |
 | **20 KB RAM** | 装不下大缓冲和 RTOS + 协议栈 | 精简缓冲；上 F411 |
 | **64 KB Flash** | 带浮点 printf 后所剩无几 | 用 `printf` 的整数格式；关掉 `-u _printf_float` |
-| **1 个 SPI、1 个 I2C** | 屏和 SD 卡都走 SPI 时会抢 | 分时复用加不同 CS；或换 F103RCT6 |
+| **外设只有 2 个 SPI、2 个 I2C，而且引脚复用** | SPI2 要占 PB13～PB15；I2C2 和 USART3 抢 PB10 / PB11，同时只能用其中一个 | 分时复用加不同 CS；或换 F103RCT6（引脚更多、能同时接） |
 | **I2C 外设有硬件 bug** | 特定错误状态下 BUSY 位锁死 | 加超时 + 软复位；或改用软件 I2C（见 [15 I2C](../../stm-basics/15-i2c)） |
 | **DMA 通道固定** | ADC1 和 TIM2_CH3 都只能走 CH1 | 设计时先查映射表，见下 |
 | **没有 USB 主机** | 只能做设备 | 要读 U 盘得用 CH376 之类的芯片 |
@@ -1376,7 +1383,7 @@ bottom, CCR1=0
 | 模拟供电 VDDA | 同上，且要求与 VDD 一起上电 | VDD 与 VDDA 之间的差值要求以数据手册 Table 6 为准 |
 | 备份域 VBAT | **1.8 ～ 3.6 V** | 数据手册 2.3.9 节 |
 | 绝对最大额定值 | **以数据手册 Table 6 为准** | 超了永久损坏，不要试 |
-| GPIO 输出高电平 VOH | 接近 VDD | 具体测试条件与最小值以数据手册 Table 35 为准 |
+| GPIO 输出高电平 VOH | 接近 VDD | 具体测试条件与最小值以数据手册 "Output voltage levels" 表为准 |
 | GPIO 输出低电平 VOL | 接近 0 V | 同上 |
 | 5 V 容忍脚输入上限 | **VDD + 4.0 V** | 数据手册 Table 6 |
 | 非 5 V 容忍脚输入上限 | **4.0 V** | 数据手册 Table 6 |
@@ -1396,12 +1403,12 @@ bottom, CCR1=0
 | 驱动 MOS 管栅极 | 几乎不耗 | 可直接接，但注意开关速度 |
 | 驱动继电器 / 电机 / 大功率 LED | **0 mA（不接）** | 必须用三极管 / MOS / 驱动模块 |
 
-还有一条更隐蔽的约束：**所有脚加起来不能超过 150 mA。** 一颗 5 mm 高亮 LED 就吃 20 mA，你点亮七颗就接近上限了——`PC13` 只给 3 mA 也正是这个总预算的一部分。
+还有一条更隐蔽的约束：**所有 IO 的灌/拉电流之和，加上芯片自己的运行电流，不能超过 IVDD / IVSS 的 150 mA。** 数据手册 "Output driving current" 一节的原文就是这个口径：所有 IO 在 VDD 上取走的电流 + MCU 最大运行电流，不得超过 VDD 的绝对最大额定值。一颗 5 mm 高亮 LED 就吃 20 mA，你点亮七颗就接近这个预算了——`PC13` 只给 3 mA 也正是这个总预算的一部分。
 :::
 
-### 电流消耗（数据手册实测值）
+### 电流消耗（数据手册给出的数值）
 
-下表直接抄自 DS5319，条件是 TA = 85 °C 下的最大值，以及 25 °C 下的典型值。
+下表直接抄自 DS5319，条件是 TA = 85 °C 下的最大值，以及 25 °C 下的典型值。注意 **Table 16 的典型值按 VDD 分 2.0 / 2.4 / 3.3 V 三列**，下表取的是 **2.4 V 那一列**；3.3 V 时对应值略高（Stop 24 µA、Stop 低功耗 14 µA、Standby + IWDG 3.4 µA）。
 
 | 状态 | 数值 | 出处 |
 | --- | --- | --- |
@@ -1410,17 +1417,17 @@ bottom, CCR1=0
 | Run 模式 @8 MHz，外设全开 | 8.6 mA | Table 13 |
 | **Sleep 模式 @72 MHz（只有 CPU 停）** | **30 mA** | Table 15 |
 | Sleep 模式 @72 MHz，外设全关 | 7.5 mA | Table 15 |
-| **Stop 模式**（稳压器运行、RC 全关、无 IWDG） | **约 23.5 µA 典型**（3.3 V、25 °C） | Table 16 |
-| Stop 模式（稳压器低功耗） | 约 13.5 µA 典型 | Table 16 |
-| **Standby 模式**（LSI 和 IWDG 都关、RTC 关） | **约 2 µA 典型** | Table 16 |
-| Standby 模式（LSI + IWDG 开） | 约 2.6 µA 典型 | Table 16 |
-| VBAT 域（RTC 走时） | 约 1.1 µA 典型（3.3 V、25 °C） | Table 16 |
+| **Stop 模式**（稳压器运行、RC 全关、无 IWDG） | **约 23.5 µA 典型**（VDD = 2.4 V、25 °C） | Table 16 |
+| Stop 模式（稳压器低功耗） | 约 13.5 µA 典型（同上条件） | Table 16 |
+| **Standby 模式**（LSI 和 IWDG 都关、RTC 关） | **约 2 µA 典型**（VDD = 2.4 V、25 °C） | Table 16 |
+| Standby 模式（LSI + IWDG 开） | 约 2.6 µA 典型（同上条件） | Table 16 |
+| VBAT 域（RTC 走时） | 约 1.1 µA 典型（VDD = 2.4 V、25 °C） | Table 16 |
 
 :::warning[这几个数字怎么用]
 1. **50 mA 是"最大值"，不是"典型值"**，做电源预算时用这个数最保险。
 2. **Stop 和 Standby 差了十倍以上**，但代价不同：Stop 保留了 SRAM 和寄存器内容，Standby 全丢（唤醒相当于重新上电）。
-3. **别拿 2 µA 去设计电池设备**——那只是芯片本身。蓝板上还有 LDO 的静态电流（AMS1117 典型 5 mA 量级）、板载 LED 的电阻回路，实测下来整块板会远远高于 2 µA。
-4. 数据手册 Table 17 / 18 / 19 还给了"典型电流"，本页不给，因为那几张表的测试条件（代码内容、外设开关、温度）一变数字就变。**要精确值请自己查表。**
+3. **别拿 2 µA 去设计电池设备**——那只是芯片本身。蓝板上还有 LDO 的静态电流（AMS1117 典型 5 mA 量级）、板载 LED 的电阻回路，整块板的实际待机会远远高于 2 µA。
+4. 数据手册后面还有几张"典型电流 vs 频率/温度"的表和图，本页不给，因为那些数字的测试条件（代码内容、外设开关、温度）一变就变。**要精确值请自己查表。**
 :::
 
 ### 热设计
@@ -1432,7 +1439,7 @@ bottom, CCR1=0
 | 密闭外壳内长期高温 | 降低主频到 48 MHz、或换 DC-DC |
 | 芯片本身发烫 | 检查是不是有引脚短路、或者 IO 灌了过大电流 |
 
-LQFP48 封装的热阻（结到环境）**以数据手册 Table 63（Package thermal characteristics）为准**——同一张表里 LQFP64 是 45 °C/W，LQFP48 的数值请自己查那一行，我不替你猜。
+LQFP48 封装的热阻（结到环境）**是 55 °C/W**，出处是数据手册 Table 63 "Package thermal characteristics"；同一张表里 LQFP64（10 × 10 mm）是 45 °C/W。算结温用 Tj = Ta + P × θJA，72 MHz 满载时芯片自身功耗约 0.17 W（50 mA × 3.3 V），对应温升大约 9 °C。
 
 ## 十一、常见坑
 
@@ -1450,7 +1457,7 @@ LQFP48 封装的热阻（结到环境）**以数据手册 Table 63（Package the
 | 6 | ADC 读数**乱跳几十个 LSB** | ADC 时钟超了 14 MHz；或采样时间太短；或 VDDA 脏 | ADC 预分频用 /6；采样时间 71.5 周期；VDDA 加 10 nF + 1 µF |
 | 7 | 读 VREFINT / 温度传感器永远是 0 | 用的是 ADC2，**内部通道只有 ADC1 能访问**；或没置 `ADC_CR2_TSVREFE` | 改用 ADC1；加上 `ADC->CR2 |= ADC_CR2_TSVREFE` |
 | 8 | PWM 有频率但**占空比改不动** | 忘了调 `HAL_TIM_PWM_Start`；或 `__HAL_TIM_SET_COMPARE` 的通道号写错 | 先 Start 再设比较值；通道号用 `TIM_CHANNEL_1` 这种宏 |
-| 9 | PB4 / PA15 / PB3 完全没有输出 | 这几个脚上电默认是 JTAG 功能 | 先调 `__HAL_AFIO_REMAP_SWJ_NOJTAG()` |
+| 9 | PB4 / PA15 / PB3 完全没有输出（或 PB4 上量不到 PWM） | 这几个脚上电默认是 JTAG 功能；另外 PB4 上的 TIM3_CH1 是**重映射**出来的 | 先调 `__HAL_AFIO_REMAP_SWJ_NOJTAG()`；要用 PB4 输出 PWM 再加 `__HAL_AFIO_REMAP_TIM3_PARTIAL()` |
 | 10 | 定时器算出来的时间是**两倍** | 用了 APB1 的 36 MHz 算，实际定时器时钟是 72 MHz | 按 72 MHz 算，见第七节的"隐藏倍频" |
 | 11 | 程序跑几分钟莫名 **HardFault** | RAM 溢出（20 KB 被撑爆），栈踩坏了变量 | 看 `.map` 文件的 RAM 用量；减小大数组；加大栈 |
 | 12 | 接上舵机后**板子反复复位** | 舵机从 3V3 取电，LDO 扛不住启动电流 | 舵机独立供电，只共地 |
@@ -1637,23 +1644,32 @@ LQFP48 封装的热阻（结到环境）**以数据手册 Table 63（Package the
 
 ---
 
-**外部资料来源**
+## 参考资料
+
+**本轮（V-f103）逐条核对的官方原文**
+
+- **ST 数据手册 DS5319**（STM32F103x8 / STM32F103xB，medium-density）— [https://www.st.com/resource/en/datasheet/stm32f103c8.pdf](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf)：第 2 节的 Table 2（外设数量、GPIOs = 37、ADC 10 通道）、Table 5（引脚定义、复用、FT 标记、PC13～PC15 注 5）、Table 6（电压）、Table 7（电流）、Table 12（VREFINT）、Table 13 / 15 / 16（功耗）、ADC 特性表与 Table 50（温度传感器）、Table 63（热阻）。
+- **ST 参考手册 RM0008** — [https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)：RCC 章节（APB 预分频 ≠ 1 时定时器时钟 ×2）、Flash 等待周期（48 MHz < SYSCLK ≤ 72 MHz 需 2 WS）、medium-density 的 Flash 页大小 1 KB、系统存储器 bootloader、DMA1 请求映射、DBGMCU 的 DEV_ID = 0x410。
+- **ST 编程手册 PM0056** — [https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf](https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf)：Cortex-M3 的 NVIC / 向量表 / 异常进入时序（中断延迟 12 个周期、尾链优化 6 个周期）。
+- **ST HAL 驱动 stm32f1xx-hal-driver v1.1.10**（STM32CubeF1 v1.8.7）头文件：`__HAL_AFIO_REMAP_SWJ_NOJTAG`、`__HAL_AFIO_REMAP_TIM3_PARTIAL`（注释原文 "PARTIAL: Partial remap (CH1/PB4, CH2/PB5, CH3/PB0, CH4/PB1)"）、`FLASH_PAGE_SIZE = 0x400`、`FLASH_LATENCY_2`、`RCC_ADCPCLK2_DIV6` 等宏名。
 
 | 内容 | 来源 |
 | --- | --- |
-| 内核、主频、Flash / SRAM 容量、定时器与外设数量、GPIO 数 = 37、ADC 外部通道数 = 10、工作电压 2.0～3.6 V | **ST 数据手册 DS5319 Rev 20**（STM32F103x8 / STM32F103xB），Table 2 "Medium-density device features and peripheral counts" |
-| 每个引脚的复用功能、ADC12_IN0～IN17 的映射、FT（5 V 容忍）标记、PC13/14/15 只能灌 3 mA | **DS5319 Rev 20**，Table 5 "Medium-density STM32F103xx pin definitions" 及脚注 2、5 |
-| 绝对最大额定值、5 V 容忍脚输入上限 VDD + 4.0 V、非 FT 脚 4.0 V | **DS5319 Rev 20**，Table 6 |
-| 单脚 25 mA、VDD / VSS 总电流 150 mA | **DS5319 Rev 20**，Table 7 "Current characteristics" |
-| Run 模式 50.0 mA @72 MHz、Sleep 30 mA、Stop 约 23.5 µA、Standby 约 2 µA、VBAT 约 1.1 µA | **DS5319 Rev 20**，Table 13 / 15 / 16 |
-| bootloader 在系统存储器里、通过 USART1 烧录 | **DS5319 Rev 20**，第 2.3.8 节 "Boot modes" |
-| 内部 VREFINT 典型 1.20 V、采样时间 5.1～17.1 µs | **DS5319 Rev 20**，Table 12 "Embedded internal reference voltage" |
-| 温度传感器接 ADC12_IN16 | **DS5319 Rev 20**，第 2.3.23 节 |
-| LQFP48 热阻、ADC 精度（INL / DNL / 失调）具体数值、I/O AC 特性、ESD 等级、I2C / SPI / USB 时序 | **DS5319 Rev 20**，Table 63、Table 49 / 50、Table 37、Table 33、第 5.3.16 节等，**本页不给具体数字，以数据手册为准** |
-| 温度传感器 V25 与 Avg_Slope 系数 | **DS5319 Rev 20**，Table 50 "TS characteristics"，**系数随批次离散且手册改版调整过，以你手上的版本为准** |
-| HAL 驱动版本 v1.1.10、函数原型、结构体字段、宏名（`RCC_ADCPCLK2_DIV6`、`ADC_CHANNEL_VREFINT`、`ADC_SAMPLETIME_71CYCLES_5`、`FLASH_LATENCY_2`、`__HAL_AFIO_REMAP_SWJ_NOJTAG` 等） | **ST 官方 stm32f1xx-hal-driver v1.1.10**（STM32CubeF1 v1.8.7）的 Inc/ 头文件，逐个核对 |
+| 内核、主频、Flash / SRAM 容量、定时器数量、**48 脚 USART = 3 / SPI = 2 / I2C = 2**、GPIO 数 = 37、ADC 外部通道数 = 10、工作电压 2.0～3.6 V | **ST 数据手册 DS5319**，Table 2 "Medium-density device features and peripheral counts"（四列：Tx 36 脚 / Cx 48 脚 / Rx 64 脚 / Vx 100 脚） |
+| 每个引脚的复用功能、ADC12_IN0～IN9 与内部 ADC1_IN16 / IN17、FT（5 V 容忍）标记、PC13/14/15 只能灌 3 mA 且速度 ≤ 2 MHz / 负载 ≤ 30 pF | **DS5319**，Table 5 "Medium-density STM32F103xx pin definitions" 及脚注 2、5 |
+| 绝对最大额定值、5 V 容忍脚输入上限 VDD + 4.0 V、非 FT 脚 4.0 V | **DS5319**，Table 6 "Voltage characteristics" |
+| 单脚 25 mA、IVDD / IVSS 各 150 mA；"所有 IO 电流之和 + 运行电流不得超过 IVDD" | **DS5319**，Table 7 "Current characteristics" 与 5.3 节 "Output driving current" |
+| Run 72 MHz 50.0 mA（85 °C 最大值）、32.8 mA（外设全关）、8 MHz 8.6 mA、Sleep 30 mA / 7.5 mA、Stop 23.5 µA、Standby 2 µA、VBAT 1.1 µA（**µA 级典型值取 Table 16 的 VDD = 2.4 V 列**；同表 3.3 V 列为 Stop 24 µA、Stop 低功耗 14 µA、Standby + IWDG 3.4 µA） | **DS5319**，Table 13 / 15 / 16 |
+| bootloader 在系统存储器里、通过 USART1 烧录 | **DS5319**，第 2.3.8 节 "Boot modes" |
+| 内部 VREFINT 典型 1.20 V（1.16～1.26 V）、采样时间 5.1～17.1 µs | **DS5319**，Table 12 "Embedded internal reference voltage" |
+| 温度传感器接 ADC1_IN16（只有 ADC1 有该通道） | **DS5319**，Table 5 / 温度传感器一节；RM0008 的 ADC 章节 |
+| LQFP48 热阻 55 °C/W、LQFP64 45 °C/W | **DS5319**，Table 63 "Package thermal characteristics" |
+| ADC 时钟上限 14 MHz、ADC 分辨率 12 位 | **DS5319**，ADC characteristics 表（fADC = 0.6～14 MHz） |
+| ADC 精度（INL / DNL / 失调）、I/O AC 特性、ESD 等级、I2C / SPI / USB 时序 | **DS5319** 的对应表，**本页不给具体数字，以数据手册为准** |
+| 温度传感器 V25 与 Avg_Slope 系数（Typ 1.43 V / 4.3 mV/°C） | **DS5319**，Table 50 "TS characteristics"，**系数随批次离散且手册改版调整过，以你手上的版本为准** |
+| HAL 驱动版本 v1.1.10、函数原型、结构体字段、宏名（`RCC_ADCPCLK2_DIV6`、`ADC_CHANNEL_VREFINT`、`ADC_SAMPLETIME_71CYCLES_5`、`FLASH_LATENCY_2`、`__HAL_AFIO_REMAP_SWJ_NOJTAG`、`__HAL_AFIO_REMAP_TIM3_PARTIAL` 等） | **ST 官方 stm32f1xx-hal-driver v1.1.10**（STM32CubeF1 v1.8.7）的 Inc/ 头文件，逐个核对 |
 | UID_BASE = 0x1FFFF7E8、FLASHSIZE_BASE = 0x1FFFF7E0、VREFINT 校准值 = 0x1FFFF7BA | **ST 官方 cmsis-device-f1** 的 `stm32f103xb.h`（前两项）与 ST 应用笔记 AN3964 口径（VREFINT 校准地址），**该地址在不同型号上可能不同，以对应型号的参考手册为准** |
-| APB 预分频 ≠ 1 时定时器时钟 ×2 | ST **参考手册 RM0008** 的 RCC 章节 |
-| Flash 页大小 1 KB（`FLASH_PAGE_SIZE = 0x400`） | **stm32f1xx_hal_flash_ex.h** 宏定义 |
+| APB 预分频 ≠ 1 时定时器时钟 ×2；Flash 0/1/2 等待周期的分界（24 / 48 MHz） | ST **参考手册 RM0008** 的 RCC 与 Flash 章节 |
+| Flash 页大小 1 KB（`FLASH_PAGE_SIZE = 0x400`） | **stm32f1xx_hal_flash_ex.h** 宏定义（STM32F103xB 分支）与 RM0008 |
 | 价格区间（蓝板 12～20 元、ST-Link 15～25 元） | 站内口径，非官方报价，仅作量级参考 |
 | 型号定位与选型口径 | 站内 [STM32 导读](../../../chips/stm32/)、[03 型号怎么选](../../stm-basics/03-choose-board) |

@@ -1,0 +1,99 @@
+{
+  "round": 8,
+  "started_at": "2026-12-13T16:12:00+08:00",
+  "goal": "第 8 轮：校验两块高断言密度板卡页；扩充两页过短硬件速查；给 24 页补 mermaid 结构图",
+  "tasks": [
+    {
+      "id": "V-f103",
+      "lane": "V",
+      "path": "docs/hardware/boards/stm/f103.mdx",
+      "title": "STM32F103 板卡",
+      "strict": true,
+      "focus": "F103C8T6 的 Flash/RAM、主频与总线、引脚与复用、ADC 通道与精度、定时器数量、供电与 BOOT 配置、最小系统元件",
+      "sources": [
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf"
+      ]
+    },
+    {
+      "id": "V-domestic",
+      "lane": "V",
+      "path": "docs/hardware/boards/mcu/domestic.mdx",
+      "title": "国产 MCU 板卡",
+      "strict": true,
+      "focus": "GD32/CH32/AT32 与 STM32 的对应关系与差异、主频与 Flash、USB/CAN 外设、工具链与烧录方式、兼容性边界",
+      "sources": [
+        "https://www.gd32mcu.com/en/",
+        "https://www.wch-ic.com/products/CH32.html",
+        "https://www.arterychip.com/en/product/AT32F403A.jsp"
+      ]
+    },
+    {
+      "id": "E1-driver-timing",
+      "lane": "E1",
+      "path": "docs/hardware/driver-timing.mdx",
+      "title": "驱动时序",
+      "strict": true,
+      "focus": "从 63 行扩到 300 行左右：建立/保持时间、上升沿与采样沿、时序图怎么读、示波器测量方法、裕量与温度、常见时序故障",
+      "sources": [
+        "https://www.ti.com/lit/an/scaa042a/scaa042a.pdf",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html",
+        "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+      ]
+    },
+    {
+      "id": "E1-power-levels",
+      "lane": "E1",
+      "path": "docs/hardware/power-levels.mdx",
+      "title": "电平与接口",
+      "strict": true,
+      "focus": "从 64 行扩到 300 行左右：3.3V/5V 互连、电平转换方案、开漏与上拉、输入阈值与噪声容限、ESD 与热插拔、常见烧片原因",
+      "sources": [
+        "https://www.ti.com/lit/an/scea044/scea044.pdf",
+        "https://www.nxp.com/docs/en/application-note/AN10441.pdf",
+        "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+      ]
+    },
+    {
+      "id": "Q-mermaid-chips",
+      "lane": "Q",
+      "paths": [
+        "docs/chips/stm32/bootloader.mdx",
+        "docs/chips/stm32/can.mdx",
+        "docs/chips/stm32/clock-deep.mdx",
+        "docs/chips/stm32/dma-deep.mdx",
+        "docs/chips/stm32/flash-eeprom.mdx",
+        "docs/chips/stm32/freertos-deep.mdx",
+        "docs/chips/stm32/interrupt-deep.mdx",
+        "docs/chips/stm32/lowpower-deep.mdx",
+        "docs/chips/stm32/watchdog.mdx",
+        "docs/chips/stm32/usb-cdc.mdx",
+        "docs/chips/stm32/timer-advanced.mdx",
+        "docs/chips/stm32/link-script.mdx"
+      ],
+      "strict": false,
+      "focus": "每页补 1 张 mermaid 结构/流程图"
+    },
+    {
+      "id": "Q-mermaid-soft",
+      "lane": "Q",
+      "paths": [
+        "docs/course/l2-programming-model/state-machine.mdx",
+        "docs/course/l4-peripherals/adc-dac.mdx",
+        "docs/course/l4-peripherals/bus-timing.mdx",
+        "docs/course/l5-wireless/lwip.mdx",
+        "docs/course/l6-system/usb.mdx",
+        "docs/software/cpp/templates-01.mdx",
+        "docs/software/cpp/stl-algorithms-01.mdx",
+        "docs/software/python/oop-02.mdx",
+        "docs/software/python/stdlib-01.mdx",
+        "docs/hardware/esp-basics/29-memory.mdx",
+        "docs/hardware/stm-basics/13-adc.mdx",
+        "docs/quickstart/bus.mdx"
+      ],
+      "strict": false,
+      "focus": "每页补 1 张 mermaid 结构/流程图"
+    }
+  ]
+}

@@ -76,6 +76,19 @@ SystemClock_Config();      /* ← 必须重新配置！ */
 **这是 Stop 模式的头号坑。**
 :::
 
+下图是进 Stop 到唤醒后恢复的完整顺序，唤醒后恢复时钟那一步最容易被忘。
+
+```mermaid
+flowchart TD
+    A["关掉不用的外设时钟"] --> B["配置 EXTI 线或 WKUP 引脚作唤醒源"]
+    B --> C["HAL_SuspendTick 停掉 SysTick"]
+    C --> D["进入 Stop 模式"]
+    D --> E["被唤醒源唤醒 时钟已变回 HSI 8MHz"]
+    E --> F["HAL_ResumeTick 恢复 SysTick"]
+    F --> G["重调 SystemClock_Config"]
+    G --> H["重新初始化 GPIO 与串口"]
+```
+
 ```c
 /* 完整的 Stop 模式流程 */
 void enter_stop_and_wake(void)

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 7,
+  "round": 8,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -90,7 +90,7 @@
     "docs/ai-coding/workflow.mdx": {
       "title": "agent 开发工作流",
       "section": "ai-coding",
-      "lines": 366,
+      "lines": 327,
       "status": "expanded",
       "lane": "E1",
       "round": 7,
@@ -102,8 +102,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "从 102 行扩到 366 行：任务拆解、上下文组织、计划-执行-验证循环、工具权限、失败恢复与代码审查。",
-      "source_count": 0
+      "notes": "从 102 行扩到 366 行：任务拆解、上下文组织、计划-执行-验证循环、工具权限、失败恢复与代码审查。"
     },
     "docs/chips/index.mdx": {
       "title": "其他芯片",
@@ -227,10 +226,10 @@
     "docs/chips/stm32/bootloader.mdx": {
       "title": "10 Bootloader 与 IAP 升级",
       "section": "chips/stm32",
-      "lines": 259,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 270,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 14,
       "desc_len": 56,
       "issues": [],
@@ -238,16 +237,17 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/can.mdx": {
       "title": "13 CAN 总线",
       "section": "chips/stm32",
-      "lines": 208,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 220,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 23,
       "desc_len": 59,
       "issues": [],
@@ -255,25 +255,27 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/clock-deep.mdx": {
       "title": "02 时钟系统深入",
       "section": "chips/stm32",
-      "lines": 228,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 60,
+      "lines": 237,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
+      "claim_score": 63,
       "desc_len": 62,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/debug-advanced.mdx": {
       "title": "18 调试进阶",
@@ -295,10 +297,10 @@
     "docs/chips/stm32/dma-deep.mdx": {
       "title": "04 DMA 深入",
       "section": "chips/stm32",
-      "lines": 234,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 247,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 5,
       "desc_len": 59,
       "issues": [],
@@ -306,8 +308,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/ecosystem.mdx": {
       "title": "STM32 开发生态",
@@ -346,10 +349,10 @@
     "docs/chips/stm32/flash-eeprom.mdx": {
       "title": "11 Flash 读写与 EEPROM 模拟",
       "section": "chips/stm32",
-      "lines": 223,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 234,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 21,
       "desc_len": 65,
       "issues": [],
@@ -357,16 +360,17 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/freertos-deep.mdx": {
       "title": "15 FreeRTOS 深入",
       "section": "chips/stm32",
-      "lines": 208,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 218,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 22,
       "desc_len": 61,
       "issues": [],
@@ -374,8 +378,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/freertos-sync.mdx": {
       "title": "16 FreeRTOS 同步机制",
@@ -465,10 +470,10 @@
     "docs/chips/stm32/interrupt-deep.mdx": {
       "title": "03 中断系统深入",
       "section": "chips/stm32",
-      "lines": 242,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 252,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 15,
       "desc_len": 55,
       "issues": [],
@@ -476,16 +481,17 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/link-script.mdx": {
       "title": "链接脚本与内存布局",
       "section": "chips/stm32",
-      "lines": 174,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 183,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 0,
       "desc_len": 62,
       "issues": [],
@@ -493,25 +499,27 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/lowpower-deep.mdx": {
       "title": "07 低功耗模式深入",
       "section": "chips/stm32",
-      "lines": 221,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 50,
+      "lines": 232,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
+      "claim_score": 51,
       "desc_len": 66,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/performance.mdx": {
       "title": "12 性能优化与代码尺寸",
@@ -635,10 +643,10 @@
     "docs/chips/stm32/timer-advanced.mdx": {
       "title": "05 定时器高级用法",
       "section": "chips/stm32",
-      "lines": 236,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 245,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 22,
       "desc_len": 53,
       "issues": [],
@@ -646,33 +654,35 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/usb-cdc.mdx": {
       "title": "14 USB 设备：CDC 虚拟串口",
       "section": "chips/stm32",
-      "lines": 183,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 29,
+      "lines": 193,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
+      "claim_score": 31,
       "desc_len": 60,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/chips/stm32/watchdog.mdx": {
       "title": "08 看门狗：IWDG 与 WWDG",
       "section": "chips/stm32",
-      "lines": 284,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 294,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 13,
       "desc_len": 59,
       "issues": [],
@@ -680,8 +690,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/index.mdx": {
       "title": "完整教程",
@@ -1185,19 +1196,20 @@
     "docs/course/l2-programming-model/state-machine.mdx": {
       "title": "状态机：把 loop 里的 if 拆干净",
       "section": "course/l2-programming-model",
-      "lines": 187,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 3,
+      "lines": 196,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
+      "claim_score": 5,
       "desc_len": 61,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l3-arduino/02-library.mdx": {
       "title": "Arduino 库是怎么工作的",
@@ -1272,19 +1284,20 @@
     "docs/course/l4-peripherals/adc-dac.mdx": {
       "title": "ADC 与模拟信号",
       "section": "course/l4-peripherals",
-      "lines": 201,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 46,
+      "lines": 210,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
+      "claim_score": 47,
       "desc_len": 52,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l4-peripherals/audio.mdx": {
       "title": "I2S 与音频",
@@ -1306,10 +1319,10 @@
     "docs/course/l4-peripherals/bus-timing.mdx": {
       "title": "总线时序：用逻辑分析仪抓波形",
       "section": "course/l4-peripherals",
-      "lines": 126,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 134,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 28,
       "desc_len": 70,
       "issues": [],
@@ -1317,8 +1330,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l4-peripherals/gpio.mdx": {
       "title": "GPIO 与中断",
@@ -1459,10 +1473,10 @@
     "docs/course/l5-wireless/lwip.mdx": {
       "title": "lwIP 与网络栈",
       "section": "course/l5-wireless",
-      "lines": 141,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "lines": 150,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
       "claim_score": 2,
       "desc_len": 55,
       "issues": [],
@@ -1470,8 +1484,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l5-wireless/ota.mdx": {
       "title": "OTA 升级",
@@ -1631,19 +1646,20 @@
     "docs/course/l6-system/usb.mdx": {
       "title": "USB",
       "section": "course/l6-system",
-      "lines": 89,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 4,
+      "lines": 98,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
+      "claim_score": 5,
       "desc_len": 56,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/course/l7-engineering/capstones.mdx": {
       "title": "毕业项目",
@@ -2266,19 +2282,37 @@
     "docs/hardware/boards/mcu/domestic.mdx": {
       "title": "GD32 / CH32 / AT32（国产 MCU 三家）",
       "section": "hardware/boards/mcu",
-      "lines": 529,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 361,
+      "lines": 703,
+      "status": "verified",
+      "lane": "V",
+      "round": 8,
+      "claim_score": 408,
       "desc_len": 157,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "claims_checked": 14,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://www.gd32mcu.com/en/product/m3",
+          "title": "GD32 Cortex-M3 系列页"
+        },
+        {
+          "url": "https://www.wch-ic.com/products/CH32V307.html",
+          "title": "CH32V307 产品页"
+        },
+        {
+          "url": "https://www.arterychip.com/en/product/AT32F403A.jsp",
+          "title": "AT32F403A 系列页"
+        },
+        {
+          "url": "https://www.arterychip.com/en/product/AT32F407.jsp",
+          "title": "AT32F407 系列页"
+        }
+      ],
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
+      "notes": "按兆易/沁恒/雅特力官方页核对 14 条：修正以太网型号归属、CH32V307 Flash 与 DMA 通道、AT32 定时器汇总，无法在线核对的数值标注来源口径。",
+      "source_count": 4
     },
     "docs/hardware/boards/mcu/index.mdx": {
       "title": "其他 MCU 开发板",
@@ -2446,21 +2480,35 @@
       "notes": ""
     },
     "docs/hardware/boards/stm/f103.mdx": {
-      "title": "STM32F103（C8T6 蓝板）",
+      "title": "STM32F103 板卡",
       "section": "hardware/boards/stm",
-      "lines": 1312,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 404,
+      "lines": 1675,
+      "status": "verified",
+      "lane": "V",
+      "round": 8,
+      "claim_score": 443,
       "desc_len": 151,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
-      "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "claims_checked": 20,
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+          "title": "DS5319 STM32F103x8/xB"
+        },
+        {
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+          "title": "RM0008 参考手册"
+        },
+        {
+          "url": "https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf",
+          "title": "PM0056 编程手册"
+        }
+      ],
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
+      "notes": "按 DS5319/RM0008 核对 20 条：修正 48 脚外设数量、GPIO 推导、TIM3 重映射缺失、低功耗表电压列与 IO 电流口径，补热阻与内部通道名。",
+      "source_count": 3
     },
     "docs/hardware/boards/stm/f4.mdx": {
       "title": "STM32F4（探索者 STM32F407ZGT6）",
@@ -2609,21 +2657,35 @@
       "notes": ""
     },
     "docs/hardware/driver-timing.mdx": {
-      "title": "驱动时序与寄存器速查",
+      "title": "驱动时序",
       "section": "hardware",
-      "lines": 88,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 48,
-      "desc_len": 110,
+      "lines": 399,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 8,
+      "claim_score": 81,
+      "desc_len": 93,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://docs.kernel.org/spi/spi-summary.html",
+          "title": "Linux SPI 概述"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html",
+          "title": "ESP-IDF SPI Master"
+        },
+        {
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_slave.html",
+          "title": "ESP-IDF SPI Slave"
+        }
+      ],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "从 117 行扩到 399 行：时序预算、四模式、读图六步、示波器测法、扫频找临界频率，原速查保留为附录。",
+      "source_count": 3
     },
     "docs/hardware/esp/index.mdx": {
       "title": "ESP 系列",
@@ -3049,7 +3111,7 @@
     "docs/hardware/esp-basics/24-filesystem.mdx": {
       "title": "24 文件系统",
       "section": "hardware/esp-basics",
-      "lines": 261,
+      "lines": 228,
       "status": "verified",
       "lane": "V",
       "round": 7,
@@ -3061,8 +3123,7 @@
       "sources": [],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 ESP-IDF SPIFFS/FAT/LittleFS 文档复核并修订，补参考资料（中断前完成，结果未回传）。",
-      "source_count": 0
+      "notes": "按 ESP-IDF SPIFFS/FAT/LittleFS 文档复核并修订，补参考资料（中断前完成，结果未回传）。"
     },
     "docs/hardware/esp-basics/25-ota.mdx": {
       "title": "25 OTA 升级",
@@ -3135,19 +3196,20 @@
     "docs/hardware/esp-basics/29-memory.mdx": {
       "title": "29 内存与性能",
       "section": "hardware/esp-basics",
-      "lines": 237,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 32,
+      "lines": 249,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
+      "claim_score": 34,
       "desc_len": 48,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/esp-basics/30-next.mdx": {
       "title": "30 下一步：ESP32 之后",
@@ -5491,21 +5553,39 @@
       "notes": ""
     },
     "docs/hardware/power-levels.mdx": {
-      "title": "逻辑电平与供电预算速查",
+      "title": "电平与接口",
       "section": "hardware",
-      "lines": 63,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 103,
-      "desc_len": 59,
+      "lines": 431,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 8,
+      "claim_score": 365,
+      "desc_len": 70,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 5,
+      "sources": [
+        {
+          "url": "https://www.ti.com/lit/an/scea044/scea044.pdf",
+          "title": "TI SCEA044 电压转换"
+        },
+        {
+          "url": "https://www.nxp.com/docs/en/application-note/AN10441.pdf",
+          "title": "NXP AN10441 I2C 电平转换"
+        },
+        {
+          "url": "https://www.ti.com/lit/an/slva689/slva689.pdf",
+          "title": "TI SLVA689 上拉电阻计算"
+        },
+        {
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+          "title": "ESP32-S3 数据手册"
+        }
+      ],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "从 64 行扩到 431 行：3.3V/5V 互连与分压、电平转换方案、开漏上拉 Rp 区间、噪声容限、ESD 与烧片路径。",
+      "source_count": 4
     },
     "docs/hardware/rf/01-antenna-basics.mdx": {
       "title": "天线基础：波长、增益与驻波",
@@ -5952,19 +6032,20 @@
     "docs/hardware/stm-basics/13-adc.mdx": {
       "title": "13 ADC 采集",
       "section": "hardware/stm-basics",
-      "lines": 203,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
-      "claim_score": 36,
+      "lines": 210,
+      "status": "polished",
+      "lane": "Q",
+      "round": 8,
+      "claim_score": 37,
       "desc_len": 67,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/hardware/stm-basics/14-interrupt.mdx": {
       "title": "14 中断与 NVIC",
@@ -6207,10 +6288,10 @@
     "docs/quickstart/bus.mdx": {
       "title": "QS-8 总线：I2C / UART",
       "section": "quickstart",
-      "lines": 59,
+      "lines": 67,
       "status": "polished",
       "lane": "Q",
-      "round": 4,
+      "round": 8,
       "claim_score": 4,
       "desc_len": 56,
       "issues": [],
@@ -6218,8 +6299,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/quickstart/debug.mdx": {
       "title": "QS-5 串口与调试",
@@ -8660,7 +8742,7 @@
       "lines": 131,
       "status": "polished",
       "lane": "Q",
-      "round": 5,
+      "round": 8,
       "claim_score": 1,
       "desc_len": 61,
       "issues": [],
@@ -8668,8 +8750,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/cpp/stl-algorithms-02.mdx": {
       "title": "02 lambda 深度",
@@ -8844,10 +8927,10 @@
     "docs/software/cpp/templates-01.mdx": {
       "title": "01 模板",
       "section": "software/cpp",
-      "lines": 168,
+      "lines": 178,
       "status": "polished",
       "lane": "Q",
-      "round": 5,
+      "round": 8,
       "claim_score": 0,
       "desc_len": 55,
       "issues": [],
@@ -8855,8 +8938,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/cpp/templates-02.mdx": {
       "title": "02 模板特化",
@@ -10412,10 +10496,10 @@
     "docs/software/python/oop-02.mdx": {
       "title": "02 魔术方法：让自定义类型像内建类型",
       "section": "software/python",
-      "lines": 150,
+      "lines": 161,
       "status": "polished",
       "lane": "Q",
-      "round": 5,
+      "round": 8,
       "claim_score": 0,
       "desc_len": 54,
       "issues": [],
@@ -10423,8 +10507,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/python/oop-03.mdx": {
       "title": "03 dataclass：告别样板代码",
@@ -10548,10 +10633,10 @@
     "docs/software/python/stdlib-01.mdx": {
       "title": "01 标准库精讲",
       "section": "software/python",
-      "lines": 184,
+      "lines": 197,
       "status": "polished",
       "lane": "Q",
-      "round": 5,
+      "round": 8,
       "claim_score": 0,
       "desc_len": 73,
       "issues": [],
@@ -10559,8 +10644,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "",
+      "source_count": 0
     },
     "docs/software/python/stdlib-02.mdx": {
       "title": "02 functools：函数工具",
@@ -11538,7 +11624,7 @@
     "docs/software/systems/08-timer-eventloop.mdx": {
       "title": "定时器与事件循环：把'到点做事'做准",
       "section": "software/systems",
-      "lines": 348,
+      "lines": 309,
       "status": "verified",
       "lane": "V",
       "round": 7,
@@ -11550,8 +11636,7 @@
       "sources": [],
       "last_verified": "2026-12-12",
       "last_edited": "2026-12-12",
-      "notes": "按 man7 时间与定时器接口复核并修订，补参考资料（中断前完成，结果未回传）。",
-      "source_count": 0
+      "notes": "按 man7 时间与定时器接口复核并修订，补参考资料（中断前完成，结果未回传）。"
     },
     "docs/software/systems/09-serialization.mdx": {
       "title": "序列化选型：JSON、CBOR 与 Protobuf",
@@ -12507,8 +12592,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 321 行：int8 量化、MicroInterpreter 与 arena、算子注册、ESP32-S3/STM32 集成与预算。",
-      "source_count": 0
+      "notes": "新建 321 行：int8 量化、MicroInterpreter 与 arena、算子注册、ESP32-S3/STM32 集成与预算。"
     },
     "docs/software/edge-ai/02-cmsis-nn.mdx": {
       "title": "CMSIS-NN：让卷积在 Cortex-M 上跑快",
@@ -12525,13 +12609,12 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 389 行：CMSIS-NN 定点算子、requantize、offset 符号、算子替换与 DSP/Helium 路径。",
-      "source_count": 0
+      "notes": "新建 389 行：CMSIS-NN 定点算子、requantize、offset 符号、算子替换与 DSP/Helium 路径。"
     },
     "docs/software/edge-ai/index.mdx": {
       "title": "边缘 AI：MCU 上的模型推理",
       "section": "software/edge-ai",
-      "lines": 140,
+      "lines": 90,
       "status": "created",
       "lane": "E2",
       "round": 7,
@@ -12543,11 +12626,81 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-12",
-      "notes": "新建 140 行栏目首页：内存/算力/功耗三条边界、TFLM 与 CMSIS-NN 分工、量化与算子支持、阅读顺序。",
-      "source_count": 0
+      "notes": "新建 140 行栏目首页：内存/算力/功耗三条边界、TFLM 与 CMSIS-NN 分工、量化与算子支持、阅读顺序。"
     }
   },
-  "backlog": [],
+  "backlog": [
+    {
+      "slug": "hardware/display",
+      "title": "显示与人机交互（LVGL）",
+      "priority": 1,
+      "why": "站内没有显示/LVGL 内容，而这是 ESP32/STM32 项目最常见的下一步；包含移植、缓冲、性能三条主线。",
+      "sources": [
+        "https://docs.lvgl.io/",
+        "https://github.com/lvgl/lvgl",
+        "https://docs.espressif.com/projects/esp-idf/"
+      ]
+    },
+    {
+      "slug": "hardware/motor",
+      "title": "电机控制（FOC / 无刷电机）",
+      "priority": 2,
+      "why": "已有直流电机与编码器页，但缺 FOC 的坐标变换、电流环、SVPWM 与参数辨识。",
+      "sources": [
+        "https://www.st.com/en/motor-drivers/stm32-motor-control.html",
+        "https://odriverobotics.com/shop"
+      ]
+    },
+    {
+      "slug": "software/testing",
+      "title": "测试与 CI（单元测试、HIL、流水线）",
+      "priority": 3,
+      "why": "工程化板块缺「怎么证明代码是对的」：Unity/CMock、覆盖率、GitHub Actions、硬件在环。",
+      "sources": [
+        "https://throwtheswitch.org/unity",
+        "https://docs.github.com/actions"
+      ]
+    },
+    {
+      "slug": "hardware/storage",
+      "title": "存储与文件系统（LittleFS / FAT / 磨损均衡）",
+      "priority": 4,
+      "why": "现有 storage 页偏概念，缺掉电一致性、磨损均衡、SPI Flash 实测方法。",
+      "sources": [
+        "https://github.com/littlefs-project/littlefs",
+        "https://elm-chan.org/fsw/ff/00index_e.html"
+      ]
+    },
+    {
+      "slug": "software/security",
+      "title": "嵌入式安全（安全启动、Flash 加密、密钥）",
+      "priority": 5,
+      "why": "量产板块没有安全章节，ESP32/STM32 的安全启动与调试口保护是高频问题。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/security/secure-boot-v2.html"
+      ]
+    },
+    {
+      "slug": "hardware/usb",
+      "title": "USB 设备与主机（CDC/HID/MSC）",
+      "priority": 6,
+      "why": "站内多处提到 USB-CDC，但没有枚举、描述符、端点与故障排查的系统讲解。",
+      "sources": [
+        "https://www.usb.org/documents",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/usb_device.html"
+      ]
+    },
+    {
+      "slug": "software/ml-on-mcu",
+      "title": "MCU 上的机器学习（TFLite Micro / CMSIS-NN）",
+      "priority": 7,
+      "why": "端侧推理是热点，但需要讲清内存、量化与算子支持边界。",
+      "sources": [
+        "https://ai.google.dev/edge/litert/microcontrollers/overview",
+        "https://github.com/ARM-software/CMSIS-NN"
+      ]
+    }
+  ],
   "rounds": [
     {
       "round": 1,
@@ -12836,7 +12989,15 @@
         "/docs/software/edge-ai/01-tflite-micro",
         "/docs/software/edge-ai/02-cmsis-nn"
       ]
+    },
+    {
+      "round": 8,
+      "started_at": "2026-12-13T16:12:00+08:00",
+      "closed_at": null,
+      "tasks": 28,
+      "deployed": false,
+      "commit": null
     }
   ],
-  "updated_at": "2026-12-12T13:59:55.953Z"
+  "updated_at": "2026-12-13T08:30:06.497Z"
 }

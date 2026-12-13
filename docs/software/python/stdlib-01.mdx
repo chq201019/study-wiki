@@ -12,6 +12,21 @@ description: "collections、itertools、pathlib 等九个天天用得上的模�
 
 ## 1. collections：更好的容器
 
+下图是本页这几个模块各自解决的问题。
+
+```mermaid
+flowchart TD
+  A["标准库"] --> B["collections 更好的容器"]
+  A --> C["itertools 迭代器工具箱"]
+  B --> B1["Counter 计数"]
+  B --> B2["defaultdict 带默认值的字典"]
+  B --> B3["deque 双端队列"]
+  B --> B4["namedtuple 带名字的元组"]
+  B --> B5["ChainMap 多层配置"]
+  C --> C1["全部返回惰性迭代器 不占内存"]
+  C --> C2["groupby 只分相邻元素 必须先排序"]
+```
+
 ### `Counter`：计数
 
 ```python

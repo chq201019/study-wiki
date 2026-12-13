@@ -42,6 +42,20 @@ ESP_LOGI(TAG, "空闲堆: %d 字节", esp_get_free_heap_size());
 | 溢出后果 | `malloc` 返回 NULL | **崩溃** |
 | 谁管理 | 你 | 编译器 |
 
+下图是堆与栈在分配方式和溢出后果上的区别。
+
+```mermaid
+flowchart TD
+  M["内存"] --> H["堆 全局共享 约 300 KB"]
+  M --> S["栈 每个任务独立 2 到 8 KB"]
+  H --> H1["malloc 或 new 分配"]
+  H --> H2["速度慢"]
+  H --> H3["失败时返回 NULL"]
+  S --> S1["函数调用自动分配"]
+  S --> S2["速度快"]
+  S --> S3["溢出即崩溃"]
+```
+
 :::danger[任务栈默认只有几 KB]
 ```c
 void my_task(void *arg)

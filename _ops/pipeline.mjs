@@ -148,7 +148,7 @@ function analyze(file, opts = {}) {
   const fences = [];
   for (let i = fmEnd; i < lines.length; i++) {
     const line = lines[i];
-    const m = line.match(/^```(.*)$/);
+    const m = line.match(/^```([A-Za-z0-9_+-]*)\s*$/);
     if (m) {
       if (!inFence) {
         inFence = true;
@@ -202,6 +202,11 @@ function analyze(file, opts = {}) {
   const todoRe = /\bTODO\b|\bFIXME\b|\bTBD\b|待补充|待完善/;
   for (const {n, text: line} of prose) {
     if (todoRe.test(stripInlineCode(line))) warnings.push(`L${n}: 疑似占位/TODO`);
+  }
+
+  // MDX 不支持 <https://...> 自动链接，会被当成 JSX 解析
+  for (const {n, text: line} of prose) {
+    if (/<https?:\/\/[^>\s]+>/.test(line)) errors.push(`L${n}: 使用 <URL> 自动链接，MDX 会解析失败，请改成 [URL](URL)`);
   }
 
   // 站内链接

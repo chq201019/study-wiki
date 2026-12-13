@@ -123,6 +123,18 @@ HAL_NVIC_SetPriority(USART1_IRQn, 5, 0);
 **所以想让 A 打断 B，A 的抢占优先级必须严格小于 B。**
 :::
 
+下图是上面那两行设置下，TIM3 抢占 USART1 的嵌套过程。
+
+```mermaid
+flowchart TD
+    A["主程序运行中"] --> B["USART1 中断进入 抢占优先级 5"]
+    B --> C{"此时来了 TIM3 中断 抢占优先级 0"}
+    C -->|"抢占优先级更小"| D["打断 USART1 先跑 TIM3 的 ISR"]
+    D --> E["TIM3 处理完 退回 USART1 继续"]
+    E --> F["USART1 处理完 返回主程序"]
+    C -->|"同级或优先级更低"| G["等当前 ISR 结束后再执行"]
+```
+
 ## 中断延迟由什么组成
 
 ```text

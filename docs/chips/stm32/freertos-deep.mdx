@@ -215,6 +215,18 @@ portYIELD_FROM_ISR(woken);        /* ← 不能漏 */
 **漏了它 → 被唤醒的任务最多延迟 1ms 才运行**，实时性差。
 :::
 
+下图是中断里调用内核 API 的完整判断路径，两处判断决定了能不能安全调用。
+
+```mermaid
+flowchart TD
+    A["外设中断进入 ISR"] --> B{"中断优先级数值是否大于等于 MAX_SYSCALL 值"}
+    B -->|"不是"| C["不能调用任何 FreeRTOS API"]
+    B -->|"是"| D["调用 FromISR 版本 API 并传入 woken"]
+    D --> E{"是否唤醒了更高优先级的任务"}
+    E -->|"是"| F["portYIELD_FROM_ISR 在中断返回时立刻切换"]
+    E -->|"否"| G["等下一个 Tick 再调度"]
+```
+
 :::warning[中断优先级与 FreeRTOS 的关系]
 ```c
 /* 只有优先级数值 ≥ 这个值的中断，才能调用 FromISR API */

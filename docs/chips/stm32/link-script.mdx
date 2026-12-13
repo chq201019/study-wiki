@@ -33,6 +33,17 @@ ldr r2, =_edata
 ```
 :::
 
+下图把这些节和它们在 Flash 与 RAM 里的落点对应起来。
+
+```mermaid
+flowchart TD
+    A["函数与常量 放进 text 与 rodata"] --> B["段 LOAD 留在 FLASH 由 CPU 直接取指"]
+    C["有初值的全局变量 放进 data"] --> D["加载地址 LMA 在 FLASH"]
+    D --> E["运行地址 VMA 在 RAM"]
+    E --> F["启动代码把 FLASH 里的初值拷到 RAM"]
+    G["无初值与零初值全局变量 放进 bss"] --> H["段 LOAD 直接放在 RAM"]
+```
+
 ## MEMORY：声明可用区域
 
 ```ld
