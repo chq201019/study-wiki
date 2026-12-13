@@ -2,16 +2,16 @@
 id: lwip
 title: lwIP 与网络栈
 sidebar_position: 4
-description: socket 模型入门、TCP/UDP 实战与超时纪律、HTTP 客户端、MQTT、协议栈内存调优与连接管理。
+description: lwIP 在 ESP-IDF 里的分层、socket 超时与错误码、TCP 客户端/服务端、UDP 与组播、HTTP/TLS 边界、协议栈内存估算与 MQTT 重连。
 ---
 
 # lwIP 与网络栈
 
-设备拿到 IP（上一章）之后，要真正"说话"就得走网络协议。**lwIP** 是 ESP-IDF 内置的轻量级 TCP/IP 协议栈——"轻量"是相对电脑操作系统里那些协议栈而言的，它用很少的内存实现了完整的 TCP/UDP/DNS/DHCP。
+设备拿到 IP（上一章 [WiFi 深度](./wifi)）之后，要真正"说话"就得走网络协议。**lwIP** 是 ESP-IDF 内置的轻量级 TCP/IP 协议栈——"轻量"是相对电脑操作系统里那些协议栈而言的，它用很少的内存实现了完整的 TCP/UDP/DNS/DHCP。
 
 **socket（套接字）**是网络编程的通用名词：你可以把它想成"信箱"——程序往 socket 里写数据，协议栈负责按地址投递；对方 socket 收到后取走。**这套 API 是全行业通用的**（电脑上的 Linux/Windows 网络编程用的是几乎一样的接口），学会一次，到处能用。
 
-日常开发里，底下的 socket 大多被封装好的客户端组件替你管了（HTTP 用 `esp_http_client`、MQTT 用 `esp-mqtt`）。但排错和理解超时、连接数这些问题，必须懂底下的 socket 模型——这就是本章的内容。
+日常开发里，底下的 socket 大多被封装好的客户端组件替你管了（HTTP 用 `esp_http_client`、MQTT 用 `esp-mqtt`）。但排错和理解超时、连接数这些问题，必须懂底下的 socket 模型——这就是本章的内容。本章不重复 WiFi 的扫描、认证、省电细节，那些在 [WiFi 深度](./wifi)；也不讲 BLE，见 [BLE 深度](./ble)。
 
 ## 0. 先懂一点 TCP 和 UDP 的区别
 
@@ -24,79 +24,228 @@ description: socket 模型入门、TCP/UDP 实战与超时纪律、HTTP 客户�
 
 选型一句话：**要"一定送到"用 TCP，要"快和省"且丢一点无所谓用 UDP**。绝大多数字联网应用选 TCP。
 
-## 1. 常用 API 地图
+## 1. lwIP 在 ESP-IDF 里的位置
+
+ESP-IDF 的数据路径是分层的：应用只面对 socket（或封装好的客户端），下面依次是 lwIP、`esp_netif`、WiFi/以太网驱动和射频。**分层的好处是排错可以逐层排除**：socket 返回错误，先看是不是 IP 没拿到（`esp_netif` 层），再看是不是驱动没收到包（WiFi 层）。
+
+```mermaid
+flowchart TD
+  A["应用任务<br/>socket / esp_http_client / esp-mqtt"] --> B["lwIP<br/>TCP / UDP / IP / DHCP / DNS"]
+  B --> C["esp_netif<br/>netif、IP 事件、DHCP 客户端"]
+  C --> D["WiFi 或以太网驱动"]
+  D --> E["射频 / PHY"]
+```
+
+| 层 | 谁提供 | 主要职责 | 你能调的开关 |
+| --- | --- | --- | --- |
+| 应用 | 你的代码 | 组织报文、处理业务 | 超时、任务优先级 |
+| lwIP | `esp-lwip` 组件 | TCP/UDP/IP/ICMP、DNS、DHCP 客户端 | `CONFIG_LWIP_*` |
+| 网络接口 | `esp_netif` | 把驱动接到 lwIP、发 IP 事件 | 静态 IP、hostname、路由 |
+| 驱动 | WiFi/Ethernet | 收发帧、重传、省电 | `CONFIG_ESP_WIFI_*`、PHY 配置 |
+
+**三套 API 的支持程度不一样**，这是选型的硬约束：
+
+- **BSD Sockets**：ESP-IDF 正式支持，也是官方示例的默认写法。本章只用它。
+- **Netconn**：编译进固件，但 Espressif 明确写"enabled but not supported"——不测试、不保证，个别功能只在 socket 路径上正确。除非你在移植上游 lwIP 代码，否则不要选。
+- **Raw API**：单线程设计，ESP-IDF 不支持。
+
+lwIP 有一个**专用的 TCP/IP 任务**（`esp_netif_init()` 时创建）处理所有 socket 请求。它的优先级固定为 18（`ESP_TASK_TCPIP_PRIO`），CPU 亲和性由 `CONFIG_LWIP_TCPIP_TASK_AFFINITY` 控制，收包邮箱大小是 `CONFIG_LWIP_TCPIP_RECVMBOX_SIZE`。**应用任务优先级不要压过它**，否则收包会被饿死、表现为"能发不能收"。
+
+## 2. 常用 API 地图与错误码
 
 | 头文件 | 提供 |
 | --- | --- |
 | `lwip/sockets.h` | `socket` `bind` `connect` `send` `recv` `listen` `accept` `close` |
-| `lwip/netdb.h` | `gethostbyname` DNS 解析 |
-| `lwip/inet.h` | `htons` `inet_ntoa` 地址换算 |
-| `esp_http_client` | HTTP 客户端（推荐，省事） |
-| `esp_websocket_client` | WebSocket |
-| `esp-mqtt` | MQTT 客户端 |
+| `lwip/netdb.h` | `getaddrinfo`、`gethostbyname` |
+| `lwip/inet.h` | `htons`、`inet_ntoa`、`inet_pton` |
+| `esp_http_client.h` | HTTP 客户端（推荐，省事） |
+| `esp_websocket_client.h` | WebSocket |
+| `mqtt_client.h` | MQTT 客户端（独立组件） |
 
-### TCP 客户端完整示例（手工 HTTP）
+socket 选项不是全都支持，常用的这些够用：
 
-下图是这个 HTTP 客户端从建立连接到关闭套接字的完整流程。
+| 选项 | 作用 | 前提 |
+| --- | --- | --- |
+| `SO_RCVTIMEO` / `SO_SNDTIMEO` | 收/发超时（`struct timeval`） | 总是可用 |
+| `SO_REUSEADDR` | 重启后立即复用端口 | `CONFIG_LWIP_SO_REUSE`（默认开） |
+| `SO_RCVBUF` | 改接收缓冲 | `CONFIG_LWIP_SO_RCVBUF`（默认关） |
+| `TCP_NODELAY` | 关 Nagle，小包立即发 | TCP socket |
+| `TCP_KEEPIDLE` / `TCP_KEEPINTVL` / `TCP_KEEPCNT` | TCP keepalive 三参数 | TCP socket |
+| `IP_ADD_MEMBERSHIP` | 加入组播组 | UDP socket |
+
+出错时 `errno` 才是原因，`-1` 只是"失败了"。ESP-IDF 文档列出的常见值：
+
+| errno | 含义 | 通常怎么来的 |
+| --- | --- | --- |
+| `ECONNREFUSED` | 连接被拒绝 | 端口没人监听、服务器防火墙 |
+| `ETIMEDOUT` | 连接超时 | 对端不回 SYN、路由不通 |
+| `ENETUNREACH` | 网络不可达 | 没拿到 IP 或没有默认路由 |
+| `EHOSTUNREACH` | 主机不可达 | ARP 失败、IP 不存在 |
+| `EADDRINUSE` | 地址已被占用 | 服务端没设 `SO_REUSEADDR` |
+| `ECONNABORTED` | 连接被中止 | 对端异常关闭、WiFi 断开 |
+| `EINPROGRESS` | 连接正在进行 | 非阻塞 `connect` 的正常返回 |
+| `EALREADY` | 已经连过了 | 重复 `connect` |
+
+`select()` 在 ESP-IDF 里走 VFS 层；`poll()` 内部是用 `select()` 实现的，**能用 `select()` 就别用 `poll()`**（性能更好）。如果 select 只等 socket，关掉 `CONFIG_VFS_SUPPORT_SELECT` 还能再快一点。
+
+## 3. TCP 客户端：先解决"连不上"和"卡死"
+
+下图是手工 HTTP 客户端从建立连接到关闭套接字的完整流程。多出来的一步是"非阻塞 connect + select"——**为了给连接本身设一个上限**。
 
 ```mermaid
 flowchart TD
-  A["socket 创建 TCP 套接字"] --> B["setsockopt 设收发超时各 5 秒"]
-  B --> C["connect 连接服务器"]
-  C --> D["send 发送 HTTP 请求"]
-  D --> E["recv 循环收数据"]
-  E --> F["close 关闭套接字"]
+  A["getaddrinfo 解析主机"] --> B["socket 创建 TCP 套接字"]
+  B --> C["fcntl 设为非阻塞"]
+  C --> D["connect 返回 EINPROGRESS"]
+  D --> E["select 等可写，最多 5 秒"]
+  E -->|可写| F["getsockopt 读 SO_ERROR"]
+  F -->|0| G["恢复阻塞并设收发超时"]
+  G --> H["send 请求、recv 循环收数据"]
+  H --> I["close 关闭套接字"]
 ```
 
 ```c
-#include <lwip/sockets.h>
+#include "lwip/sockets.h"
+#include "lwip/netdb.h"
+#include <fcntl.h>
+#include <stdio.h>
 #include <string.h>
+#include <errno.h>
 
-int http_get(const char *host, uint16_t port, const char *path) {
-    struct sockaddr_in addr = {0};
-    addr.sin_family = AF_INET;
-    addr.sin_port   = htons(port);                    // 端口号要转网络字节序（大端）
-    inet_pton(AF_INET, host, &addr.sin_addr);         // 字符串 IP → 结构体
-
-    int sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-    if (sock < 0) return -1;
-
-    struct timeval tv = { .tv_sec = 5, .tv_usec = 0 };
-    setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));   // 收超时 5 秒
-    setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));   // 发超时 5 秒
-
-    if (connect(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-        ESP_LOGE(TAG, "连接失败: errno=%d", errno);
-        close(sock);
+static int tcp_connect(const char *host, const char *port, int timeout_s) {
+    struct addrinfo hints = { .ai_family = AF_INET, .ai_socktype = SOCK_STREAM };
+    struct addrinfo *res = NULL;
+    if (getaddrinfo(host, port, &hints, &res) != 0 || res == NULL) {
+        ESP_LOGE(TAG, "DNS 失败: %s", host);
         return -1;
     }
 
+    int fd = socket(res->ai_family, res->ai_socktype, res->ai_protocol);
+    if (fd < 0) { freeaddrinfo(res); return -1; }
+
+    int flags = fcntl(fd, F_GETFL, 0);
+    fcntl(fd, F_SETFL, flags | O_NONBLOCK);        // 非阻塞，才能给 connect 设上限
+
+    int rc = connect(fd, res->ai_addr, res->ai_addrlen);
+    freeaddrinfo(res);
+    if (rc < 0 && errno != EINPROGRESS) {
+        ESP_LOGE(TAG, "connect 立即失败: errno=%d", errno);
+        close(fd);
+        return -1;
+    }
+    if (rc < 0) {                                   // EINPROGRESS：等它变可写
+        fd_set wfds;
+        FD_ZERO(&wfds);
+        FD_SET(fd, &wfds);
+        struct timeval tv = { .tv_sec = timeout_s, .tv_usec = 0 };
+        rc = select(fd + 1, NULL, &wfds, NULL, &tv);
+        if (rc <= 0) {                              // 0 = 超时，-1 = select 出错
+            ESP_LOGE(TAG, "connect 超时: rc=%d", rc);
+            close(fd);
+            return -1;
+        }
+        int err = 0;
+        socklen_t len = sizeof(err);
+        getsockopt(fd, SOL_SOCKET, SO_ERROR, &err, &len);  // 可写不等于连上，还要看 SO_ERROR
+        if (err != 0) {
+            ESP_LOGE(TAG, "connect 失败: errno=%d", err);
+            close(fd);
+            return -1;
+        }
+    }
+
+    fcntl(fd, F_SETFL, flags);                      // 恢复阻塞模式
+    struct timeval tv = { .tv_sec = timeout_s, .tv_usec = 0 };
+    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+    setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+    return fd;
+}
+
+static int send_all(int fd, const char *buf, int len) {
+    int sent = 0;
+    while (sent < len) {
+        int n = send(fd, buf + sent, len - sent, 0);
+        if (n <= 0) return -1;                      // 超时（errno=EAGAIN）或对端关闭
+        sent += n;
+    }
+    return sent;
+}
+```
+
+拿到 fd 之后，发请求和收响应就是顺序读写。注意 `recv` 返回 0 表示**对端正常关闭**，返回 `-1` 且 `errno` 为 `EAGAIN`/`EWOULDBLOCK` 表示**超时**——两者要分开处理：
+
+```c
+static int http_get(const char *host, const char *port, const char *path) {
+    int fd = tcp_connect(host, port, 5);
+    if (fd < 0) return -1;
+
     char req[256];
-    int req_len = snprintf(req, sizeof(req),
-             "GET %s HTTP/1.1\r\n"
-             "Host: %s\r\n"
-             "Connection: close\r\n"
-             "\r\n", path, host);
-    send(sock, req, req_len, 0);
+    int n = snprintf(req, sizeof(req),
+                     "GET %s HTTP/1.1\r\nHost: %s\r\nConnection: close\r\n\r\n", path, host);
+    if (send_all(fd, req, n) < 0) { close(fd); return -1; }
 
     char buf[512];
-    int total = 0, n;
-    while ((n = recv(sock, buf + total, sizeof(buf) - total - 1, 0)) > 0) {
-        total += n;
-        if (total >= (int)sizeof(buf) - 1) break;
+    int total = 0, r;
+    while ((r = recv(fd, buf + total, sizeof(buf) - total - 1, 0)) > 0) {
+        total += r;
+        if (total >= (int)sizeof(buf) - 1) break;   // 演示用：只保留前 511 字节
     }
     buf[total] = 0;
-    close(sock);
+    close(fd);
     ESP_LOGI(TAG, "收到 %d 字节", total);
     return total;
 }
 ```
 
 :::danger[一定要设置 `SO_RCVTIMEO`/`SO_SNDTIMEO`]
-socket 的 `recv`/`connect` **默认是永久阻塞**——服务器不响应时任务永远卡住，看门狗把整个系统复位。**每个 socket 创建后第一件事就是设超时**。这是网络编程第一铁律。
+`recv` **默认永久阻塞**——服务器不响应时任务永远卡住，看门狗把整个系统复位。`connect` 虽然最终会因协议栈重传失败而返回，但可能要几十秒，所以上面用"非阻塞 + select"给它设上限。**每个 socket 创建后第一件事就是设超时**。这是网络编程第一铁律。
 :::
 
-### UDP（更简单的选择）
+### TCP 服务端
+
+服务端多三步：`bind` 固定端口、`listen` 进入监听、`accept` 取出一个已完成握手的连接。**`accept` 返回的是新 socket**，原来的监听 socket 继续接客。
+
+```c
+static void tcp_server(void) {
+    int fd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+    int yes = 1;
+    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof(yes));   // 重启后端口不残留
+
+    struct sockaddr_in addr = {
+        .sin_family = AF_INET,
+        .sin_port = htons(5000),
+        .sin_addr.s_addr = htonl(INADDR_ANY),      // 监听所有网卡
+    };
+    bind(fd, (struct sockaddr *)&addr, sizeof(addr));
+    listen(fd, 2);                                 // backlog：排队等待 accept 的连接数
+
+    for (;;) {
+        struct sockaddr_in peer;
+        socklen_t len = sizeof(peer);
+        int c = accept(fd, (struct sockaddr *)&peer, &len);
+        if (c < 0) continue;
+        char line[128];
+        int n = recv(c, line, sizeof(line) - 1, 0);
+        if (n > 0) {
+            line[n] = 0;
+            send(c, line, n, 0);                   // 原样回显
+        }
+        close(c);
+    }
+}
+```
+
+| 动作 | 客户端 | 服务端 |
+| --- | --- | --- |
+| 建 socket | `socket()` | `socket()` |
+| 绑地址 | 不用（内核选源端口） | `bind()` 固定端口 |
+| 连接 | `connect()` | `listen()` + `accept()` |
+| 收发 | `send` / `recv` | `accept` 返回的新 fd 上 `send` / `recv` |
+| 关闭 | `close()` | 先 `close(新 fd)`，监听 fd 不关 |
+
+## 4. UDP、广播与组播
+
+UDP 没有 connect/握手，每个包都带目标地址（`sendto`）。也不需要"断开"——`close` 就完了。
 
 ```c
 int sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);   // SOCK_DGRAM = UDP
@@ -106,96 +255,213 @@ inet_pton(AF_INET, "192.168.1.100", &to.sin_addr);
 sendto(sock, buf, len, 0, (struct sockaddr *)&to, sizeof(to));   // 每包自带地址
 ```
 
-UDP 没有 connect/握手，每个包都带目标地址（sendto）。也不需要"断开"——close 就完了。
-
-## 2. HTTP 客户端（推荐）
-
-手写 HTTP 只在理解原理时用，日常直接用封装好的组件：
+**广播要显式打开 `SO_BROADCAST`**，否则 `sendto` 返回 `EACCES`；目标地址用受限广播 `255.255.255.255`，或按子网算出的广播地址（如 `192.168.1.255`）。
 
 ```c
-esp_http_client_config_t cfg = {
-    .url = "http://example.com/api",
-    .method = HTTP_METHOD_POST,
-    .timeout_ms = 10000,                     // ★ 默认也有超时，但明写更安心
-    .event_handler = http_event_handler,     // 接收数据的回调
-};
-esp_http_client_handle_t c = esp_http_client_init(&cfg);
-esp_http_client_set_header(c, "Content-Type", "application/json");
-esp_http_client_set_post_field(c, body, strlen(body));
-esp_http_client_perform(c);                  // 发出去，响应在回调里收
-esp_http_client_cleanup(c);
+int yes = 1;
+setsockopt(sock, SOL_SOCKET, SO_BROADCAST, &yes, sizeof(yes));
 ```
 
-**流式接收**（上传数据、设备上报）必须用 `event_handler`，不能等 `perform()` 返回：
+组播则是"加入一个组"再收：`IP_ADD_MEMBERSHIP` 把本机挂到 `239.x.x.x` 这样的组地址上，发端仍然用普通 `sendto`。**同一张网卡上多个 socket 可以加入同一个组**，但每个 socket 都要单独加一次。
+
+UDP 有一个容易忽略的失败：连续 `sendto` 可能返回 `-1`、`errno=ENOMEM`——不是内存泄漏，而是**底层驱动的发送缓冲被占满了**。官方建议检查返回值并做短延时重传，或者调大 WiFi/以太网的 TX buffer 数量。
+
+## 5. HTTP 客户端与 TLS 的边界
+
+手写 HTTP 只在理解原理时用，日常直接用封装好的组件。**HTTP 和 HTTPS 的差别不在 `esp_http_client` 的用法，而在"证书怎么校验"**：
+
+| 场景 | 做法 | 代价 |
+| --- | --- | --- |
+| 明文 HTTP | `url` 用 `http` 开头 | 无加密，只适合内网调试 |
+| HTTPS + 证书包 | `.crt_bundle_attach = esp_crt_bundle_attach` | 固件带根证书包，体积较大 |
+| HTTPS + 固定证书 | `.cert_pem = 服务器证书` | 只信任这一张证书，换证书要改固件 |
+| 跳过校验 | `skip_cert_common_name_check` 或关校验 | **等于没有 TLS**，只用于临时调试 |
 
 ```c
-esp_err_t http_event(esp_http_client_event_t *evt) {
+#include "esp_http_client.h"
+#include "esp_crt_bundle.h"
+#include <stdio.h>
+
+static esp_err_t on_http_data(esp_http_client_event_t *evt) {
     if (evt->event_id == HTTP_EVENT_ON_DATA && evt->data_len > 0) {
-        ESP_LOGI(TAG, "收到 %d 字节", evt->data_len);   // 数据分块到达，边收边处理
+        fwrite(evt->data, 1, evt->data_len, stdout);   // 数据分块到达，边收边处理
     }
     return ESP_OK;
 }
+
+void https_get(const char *url) {                 // 调用时传完整地址，例如 API 的 https 地址
+    esp_http_client_config_t cfg = {
+        .url = url,
+        .crt_bundle_attach = esp_crt_bundle_attach,    // 用证书包校验服务器
+        .timeout_ms = 10000,                           // 写 0 表示用默认的 5 秒
+        .keep_alive_enable = true,                     // 复用连接，省一次握手
+        .event_handler = on_http_data,
+    };
+    esp_http_client_handle_t c = esp_http_client_init(&cfg);
+    esp_err_t err = esp_http_client_perform(c);
+    if (err == ESP_OK) {
+        ESP_LOGI(TAG, "HTTP %d, content_length=%lld",
+                 esp_http_client_get_status_code(c),
+                 (long long)esp_http_client_get_content_length(c));
+    }
+    esp_http_client_cleanup(c);
+}
 ```
 
-## 3. 内存调优：能开多少连接是算出来的
+几个默认值要记住：`timeout_ms` 写 0 时默认 **5 秒**；`keep_alive_enable` 打开后空闲 5 秒、间隔 5 秒、重试 3 次；证书校验不通过时 `perform` 返回证书校验失败一类的 `ESP_ERR_ESP_TLS_*` 错误，而不是 HTTP 状态码。
 
-lwIP 的内存由 `CONFIG_LWIP_*` 系列参数控制（menuconfig），直接决定"能开多少并发连接、每个连接的吞吐"：
+**流式接收**（上传数据、设备上报）必须用 `event_handler`，不能等 `perform()` 返回——响应体大于内部缓冲时会被分块回调。如果只是取一小段 JSON，也可以 `esp_http_client_read` 自己读，但同样要处理"读到的比 Content-Length 少"的情况。
 
-| 参数 | 默认 | 调整建议 |
-| --- | --- | --- |
-| `CONFIG_LWIP_TCP_SND_BUF_DEFAULT` | 5744 | 上传大数据时调大（吞吐正比） |
-| `CONFIG_LWIP_TCP_WND_DEFAULT` | 5744 | 下载大文件时调大 |
-| `CONFIG_LWIP_TCPIP_RECVMBOX_SIZE` | 64 | 多连接时调大 |
-| `CONFIG_LWIP_MAX_SOCKETS` | 10 | HTTP + MQTT 同时用要 ≥ 10 |
+TLS 本身由 `esp_tls` 负责。它支持 TLS 1.2 和 TLS 1.3，两者都能做会话复用（TLS 1.2 用 session ID 或 ticket，TLS 1.3 只用 ticket），但要打开 `CONFIG_ESP_TLS_CLIENT_SESSION_TICKETS` 并自己保存 ticket。**没有会话复用时，每次 HTTPS 都要完整握手，这是"每隔几分钟上报一次"场景的主要电量开销之一。**
 
-**每个 socket 都吃内存**（收发缓冲）——"连接越多、缓冲越大"= 内存越紧。512KB 内存的设备上，TLS 连接单个就能吃 40KB+。开不动新连接报 `ERR_MEM`，先想是不是这几项顶到了。
+## 6. 内存与连接数：能开多少是算出来的
 
-## 4. MQTT 客户端
+lwIP 的内存由 `CONFIG_LWIP_*` 控制。下面这些默认值取自 ESP-IDF v6.1.1 的 `components/lwip/Kconfig`——**不同 IDF 版本会变，升级后要重新核对**：
+
+| 参数 | v6.1.1 默认 | 作用 | 调整方向 |
+| --- | --- | --- | --- |
+| `CONFIG_LWIP_MAX_SOCKETS` | 10 | 系统同时存在的 socket 上限（范围 1～253） | 要多连接就加，但每个都吃内存 |
+| `CONFIG_LWIP_TCP_SND_BUF_DEFAULT` | 5760 | 每个 TCP 连接的发送缓冲（字节） | 上传大流量时调大 |
+| `CONFIG_LWIP_TCP_WND_DEFAULT` | 5760 | 每个 TCP 连接的接收窗口（字节） | 下载大流量时调大 |
+| `CONFIG_LWIP_TCP_MSS` | 1440 | 单段最大载荷（范围 536～1460） | 一般不动 |
+| `CONFIG_LWIP_TCPIP_RECVMBOX_SIZE` | 32 | TCP/IP 任务收件箱（范围 6～64，未开窗口缩放时） | 多连接高吞吐时调大 |
+| `CONFIG_LWIP_TCP_RECVMBOX_SIZE` | 6 | 每个 TCP socket 的收件箱 | 一般不动 |
+| `CONFIG_LWIP_TCP_MSL` | 60000 | 最大段生存期（毫秒） | 连接回收慢时调小 |
+| `CONFIG_LWIP_TCP_FIN_WAIT_TIMEOUT` | 20000 | FIN_WAIT_2 超时（毫秒） | 同上 |
+
+官方给出的峰值估算公式是：
+
+```text
+lwip_peak = udp_con_num * lwip_udp_conn
+          + tcp_con_num * (lwip_tcp_tx_win + lwip_tcp_rx_win + lwip_tcp_conn)
+```
+
+按默认值粗算：一个 TCP 连接光收发窗口就是 5760 + 5760 = 11520 字节，再加快 PCB 等结构；10 个连接约 **112.5 KB**（11520 × 10，只是窗口部分，不含 PCB）。512 KB SRAM 的芯片上，这已经占了两成多。**所以"连接数上不去"通常不是 bug，是预算不够。**
+
+```c
+#include "esp_heap_caps.h"
+#include "esp_system.h"
+
+void net_heap_report(void) {
+    ESP_LOGI(TAG, "free=%u B, largest=%u B, min_since_boot=%u B",
+             (unsigned)esp_get_free_heap_size(),
+             (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_8BIT),
+             (unsigned)esp_get_minimum_free_heap_size());
+}
+```
+
+`largest` 比 `free` 更能说明问题：碎片化时 `free` 看着不少，但连续块已经不够分配一个 5.7 KB 的窗口。**在连接建立前后各打一次这个日志，差值就是这条连接的真实成本。**
+
+不想用 IPv6 的话，关掉 `CONFIG_LWIP_IPV6` 官方给的收益是约 39 KB 固件、启动时 2 KB RAM、运行中 7 KB RAM；关 IPv4 约 26 KB 固件、600 B 启动、6 KB 运行。注意：**WiFi 的 TCP 窗口和 WiFi 动态缓冲要匹配**，`CONFIG_LWIP_TCP_WND_DEFAULT` 配得比 WiFi 接收缓冲大，吞吐不会更好，只会更费内存（见 [WiFi 驱动性能与省电](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html)）。
+
+## 7. MQTT：参数、QoS 与重连
+
+从 ESP-IDF v6.0 起，ESP-MQTT 已经移出 IDF 主仓，变成独立组件 `espressif/mqtt`。**按官方文档现在的写法加依赖**：
 
 ```bash
-idf.py add-dependency "espressif/esp-mqtt"
+idf.py add-dependency "espressif/mqtt"
 ```
 
 ```c
-esp_mqtt_client_config_t cfg = {
-    .broker.address.uri = "mqtt://broker.com",
-    .credentials.username = "user",
-    .credentials.password = "pass",
-    .session.keepalive = 60,
-};
-esp_mqtt_client_handle_t mqtt = esp_mqtt_client_init(&cfg);
-esp_mqtt_client_register_event(mqtt, MQTT_EVENT_ANY, mqtt_event_handler, NULL);
-esp_mqtt_client_start(mqtt);
+#include "mqtt_client.h"
 
-// 收发：
-esp_mqtt_client_subscribe(mqtt, "cmd/device1", 1);            // 订阅
-esp_mqtt_client_publish(mqtt, "data/device1", payload, 0, 1, 0);   // 发布
+static void mqtt_event_handler(void *arg, esp_event_base_t base,
+                               int32_t id, void *data) {
+    esp_mqtt_event_handle_t e = (esp_mqtt_event_handle_t)data;
+    switch ((esp_mqtt_event_id_t)id) {
+    case MQTT_EVENT_CONNECTED:
+        // 重连后 broker 不记得你的订阅（clean session），每次都要重订阅
+        esp_mqtt_client_subscribe(e->client, "cmd/device1", 1);
+        break;
+    case MQTT_EVENT_DATA:
+        ESP_LOGI(TAG, "topic=%.*s payload=%.*s",
+                 e->topic_len, e->topic, e->data_len, e->data);
+        break;
+    case MQTT_EVENT_ERROR:
+        ESP_LOGE(TAG, "error_type=%d", e->error_handle->error_type);
+        break;
+    default:
+        break;
+    }
+}
+
+void mqtt_start(void) {
+    esp_mqtt_client_config_t cfg = {
+        .broker.address.uri = "mqtts://broker.example.com:8883",
+        .credentials.client_id = "sensor-01",       // 不填则默认 ESP32_ + MAC 后三字节
+        .session.keepalive = 60,                    // 0 表示用默认值，不是关闭
+        .network.timeout_ms = 10000,                // 网络操作超时
+        .network.reconnect_timeout_ms = 10000,      // 断线后每 10 秒重试
+        .buffer.size = 1024,                        // 收发缓冲，默认 1024
+    };
+    esp_mqtt_client_handle_t c = esp_mqtt_client_init(&cfg);
+    esp_mqtt_client_register_event(c, ESP_EVENT_ANY_ID, mqtt_event_handler, NULL);
+    esp_mqtt_client_start(c);
+}
 ```
 
-**MQTT 三句话入门**：一切消息发到一个"主题"（topic，如 `data/device1`）；发布者把消息挂到主题上；订阅者盯着主题收消息。中间的邮局叫 broker（服务器）。设备端的典型分工：`data/xxx` 上行传感器数据、`cmd/xxx` 下行命令——收到命令也是事件回调。
+| QoS | 语义 | 谁保存 | 典型用途 |
+| --- | --- | --- | --- |
+| 0 | 最多一次，发完就忘 | 不保存 | 高频传感器数据，丢一包无所谓 |
+| 1 | 至少一次，可能重复 | 发送方 outbox | 命令、告警，要求不丢 |
+| 2 | 恰好一次，四次握手 | 双方 | 计费、开关状态，代价最高 |
 
-IDF 的 MQTT 是**独立任务驱动**的（不像 Arduino 的 PubSubClient 要在 loop 里反复调 `loop()`），断线自动重连——这是它更稳的原因。
+**发布返回值要检查**：`esp_mqtt_client_publish` 成功返回消息 ID（QoS 0 返回 0），失败返回 `-1`，**outbox 满返回 `-2`**。QoS 0 断开时直接返回 `-1`；QoS 1/2 会进 outbox，等重连后重传，但 outbox 有字节上限（`outbox.limit`），堆多了会一直返回 `-2`。
 
-### 连接质量监控
+keepalive 默认 **120 秒**，客户端实际按一半（60 秒）发 PINGREQ，给 broker 留出超时余量。`disable_auto_reconnect` 默认关（也就是自动重连开着），重连间隔由 `network.reconnect_timeout_ms` 控制。**重连成功后第一件事一定是重新订阅**——这是 MQTT 最常见的"连上了但收不到命令"。
 
-```text
-MQTT_EVENT_CONNECTED    → 连上了（重连后要重新订阅！）
-MQTT_EVENT_DISCONNECTED → 断了（记时间，配合退避重连）
-MQTT_EVENT_ERROR        → 读 error_handle->error_type 看是什么错
-```
+| 事件 | 什么时候来 | 该做什么 |
+| --- | --- | --- |
+| `MQTT_EVENT_BEFORE_CONNECT` | 初始化完、开始连之前 | 可以在这里打日志 |
+| `MQTT_EVENT_CONNECTED` | 连上 broker | 重新订阅、发上线状态 |
+| `MQTT_EVENT_DISCONNECTED` | 断线 | 记录原因，等待自动重连 |
+| `MQTT_EVENT_SUBSCRIBED` | broker 确认订阅 | 确认 QoS，别假设一定成功 |
+| `MQTT_EVENT_DATA` | 收到消息 | 按 `topic_len` 比较，别用 `strcmp` 猜 |
+| `MQTT_EVENT_ERROR` | 出错 | 读 `error_type` 区分传输层和 broker 拒绝 |
 
-## 5. 常见故障
+## 8. 验证：怎么确认真的通了
 
-| 现象 | 原因 |
-| --- | --- |
-| `connect()` 返回 -1 | DNS 失败或网络不通；检查是否真的拿到 IP（上一章的 IP 事件） |
-| 连上了但收不到数据 | 没设超时，任务阻塞在 recv（铁律） |
-| MQTT 连上就断 | Broker 协议版本不匹配；keepalive 太短；同 clientId 两台设备互踢 |
-| 内存不足开不了连接 | 调 TCP 缓冲参数；减少同时连接数 |
-| 多任务同时用 socket 出错 | socket 不是线程安全的，跨任务共享要加锁（或每任务自己的 socket） |
-| DNS 解析慢 | 用 IP 直连，或缓存解析结果 |
-| HTTP 收到一半断 | 数据大于内部缓冲——用 event_handler 流式收 |
+网络问题最怕"看起来通了"。按下面的顺序逐层验证，哪一层不过就停在哪一层：
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 拿到 IP | 监听 `IP_EVENT_STA_GOT_IP`，打印 `ip_info.ip` | 有非 0 地址，且和路由器同网段 |
+| 链路可达 | PC 上 `ping <设备 IP>` | 有回包，丢包率 0 |
+| DNS | 设备日志打印 `getaddrinfo` 返回值 | 返回 0，地址不是 0.0.0.0 |
+| TCP 端口 | PC 上 `nc -l 5000`，设备连过去 | 设备返回连接成功，PC 收到字节 |
+| 吞吐 | 跑 `wifi/iperf` 示例，PC 上 `iperf -s` | 与数据手册/文档的量级相符 |
+| 内存 | 连接前后各打一次 `net_heap_report()` | 差值稳定，没有逐次下降 |
+| 信号 | `esp_wifi_sta_get_ap_info()` 读 `rssi` | 不低于 -75 dBm（工程经验值） |
+
+"逐次下降"要特别关注：如果每建一次连接 `free` 就少几 KB 且不回升，多半是**没 `close`**，或者 `accept` 出来的 socket 漏关。lwIP 的 `MAX_SOCKETS` 默认只有 10，漏几个就再也建不了新连接。
+
+## 9. 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `connect()` 返回 -1 | DNS 失败或网络不通 | 先确认拿到 IP；打印 `errno` 和 `getaddrinfo` 返回值 |
+| 连上了但收不到数据 | 没设超时，任务阻塞在 recv | 设 `SO_RCVTIMEO`，区分 0（对端关闭）和 -1（超时） |
+| `send` 只发了一半 | TCP 是字节流，不保证一次发完 | 循环发到 `sent == len` |
+| MQTT 连上就断 | 协议版本不匹配；keepalive 太短；同 clientId 互踢 | 换唯一 clientId；keepalive 不小于 60 秒 |
+| MQTT 重连后收不到命令 | 没在 `MQTT_EVENT_CONNECTED` 里重订阅 | 每次连上都重新 subscribe |
+| 内存不足开不了连接 | 窗口/缓冲默认值偏大，或 socket 泄漏 | 调小 `TCP_WND`/`TCP_SND_BUF`，检查 close |
+| 多任务同时用 socket 出错 | 同一 socket 多线程同时读或同时写不支持 | 加锁，或每任务一个 socket |
+| UDP 广播发不出去 | 没开 `SO_BROADCAST` | `setsockopt` 打开再 `sendto` |
+| 服务端重启后 bind 失败 | 端口还在 TIME_WAIT | 设 `SO_REUSEADDR` |
+| DNS 解析慢 | 每次连接都重新解析 | 缓存结果，或用 IP 直连 |
 
 ## 下一步
 
-[OTA 升级](./ota)
+- 还没连上网？先看 [WiFi 深度](./wifi)，把扫描、认证、四次握手和重连状态机走一遍。
+- 要配网或做近距离控制？看 [BLE 深度](./ble)。
+- 要做无线自组网、不经过路由器？看 [ESP-NOW 与 Mesh](./esp-mesh-now)。
+- 固件要远程升级？看 [OTA 升级](./ota)。
+
+## 参考资料
+
+1. Espressif, *ESP-IDF Programming Guide — lwIP*（Supported APIs、Netconn API、Limitations、Performance Optimization、Peak Buffer Usage）：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/lwip.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/lwip.html)
+2. Espressif, *ESP-IDF API Reference — esp_http_client*（`timeout_ms`、`crt_bundle_attach`、`keep_alive_*` 默认值）：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_http_client.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_http_client.html)
+3. Espressif, *ESP-MQTT 文档*（Broker URI 与端口、Session、Outbox、Events、`publish` 返回值）：[https://docs.espressif.com/projects/esp-mqtt/en/latest/](https://docs.espressif.com/projects/esp-mqtt/en/latest/)
+4. Espressif, *ESP-IDF API Reference — ESP-TLS*（服务器校验、TLS 1.2/1.3 会话复用）：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html)
+5. Espressif, *ESP-IDF v6.1.1 `components/lwip/Kconfig`*（本文所有 `CONFIG_LWIP_*` 默认值）：[https://github.com/espressif/esp-idf/blob/v6.1.1/components/lwip/Kconfig](https://github.com/espressif/esp-idf/blob/v6.1.1/components/lwip/Kconfig)
+6. Espressif, *Wi-Fi Performance and Power Save — Wi-Fi Buffer Usage*（TCP 窗口与 WiFi 动态缓冲的匹配关系）：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html)
