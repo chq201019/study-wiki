@@ -4,7 +4,13 @@
   "goal": "第 13 轮：校验 4 页（电流与逻辑分析仪 / 结温与热阻 / 散热路径与测量 / 经典 ESP32）；把 ESP32 的 ADC 与 WiFi 两课、L6 的功耗管理课补成 280 行以上的完整一课；从 backlog p4 开「电池管理与 BMS」栏目（3 页）；同步硬件板块首页的专题入口",
   "state_before": {
     "pages": 706,
-    "status": {"baseline": 430, "expanded": 19, "verified": 35, "polished": 189, "created": 33},
+    "status": {
+      "baseline": 430,
+      "expanded": 19,
+      "verified": 35,
+      "polished": 189,
+      "created": 33
+    },
     "backlog_before": 2,
     "last_commit": "56ea1f1",
     "head_branch": "kettu/session-c92b70",
@@ -18,28 +24,110 @@
       "node _ops/pipeline.mjs select --lane E2 --count 2"
     ],
     "v_candidates": [
-      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V（12 条断言），之后只改过 description；重复校验收益低"},
-      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "handover 明确：板级数据源是 stm32-base 社区记录，不在资料红线，只在有实物核对时做"},
-      {"path": "docs/hardware/thermal/01-junction-temperature.mdx", "assertion_density": 224, "picked": true, "note": "第 12 轮新建、从未过 V"},
-      {"path": "docs/course/l1-hardware/02-power.mdx", "assertion_density": 163, "picked": false, "reason": "第 10 轮 E1 刚重写并带 5 条来源，排在本轮四个 new/大页之后"},
-      {"path": "docs/hardware/measurement/02-current-logic.mdx", "assertion_density": 163, "picked": true, "note": "第 10 轮新建、从未过 V"},
-      {"path": "docs/hardware/thermal/02-cooling-and-measurement.mdx", "assertion_density": 159, "picked": true, "note": "第 12 轮新建、从未过 V"},
-      {"path": "docs/hardware/boards/esp/esp32-classic.mdx", "assertion_density": 153, "picked": true, "note": "798 行、从没做过 V 的经典版大页"},
-      {"path": "docs/hardware/boards/stm/blue-pill.mdx", "assertion_density": 149, "picked": false, "reason": "板卡页大部分是社区板级信息，排后"},
-      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "舵机参数多来自零售页，权威数据手册少"},
-      {"path": "docs/hardware/boards/mcu/arduino-uno.mdx", "assertion_density": 138, "picked": false, "reason": "本轮 V 已满 4 页，留第 14 轮"}
+      {
+        "path": "docs/hardware/boards/stm/l4.mdx",
+        "assertion_density": 263,
+        "picked": false,
+        "reason": "第 9 轮已做过 V（12 条断言），之后只改过 description；重复校验收益低"
+      },
+      {
+        "path": "docs/hardware/boards/stm/stm32-minimum-board.mdx",
+        "assertion_density": 229,
+        "picked": false,
+        "reason": "handover 明确：板级数据源是 stm32-base 社区记录，不在资料红线，只在有实物核对时做"
+      },
+      {
+        "path": "docs/hardware/thermal/01-junction-temperature.mdx",
+        "assertion_density": 224,
+        "picked": true,
+        "note": "第 12 轮新建、从未过 V"
+      },
+      {
+        "path": "docs/course/l1-hardware/02-power.mdx",
+        "assertion_density": 163,
+        "picked": false,
+        "reason": "第 10 轮 E1 刚重写并带 5 条来源，排在本轮四个 new/大页之后"
+      },
+      {
+        "path": "docs/hardware/measurement/02-current-logic.mdx",
+        "assertion_density": 163,
+        "picked": true,
+        "note": "第 10 轮新建、从未过 V"
+      },
+      {
+        "path": "docs/hardware/thermal/02-cooling-and-measurement.mdx",
+        "assertion_density": 159,
+        "picked": true,
+        "note": "第 12 轮新建、从未过 V"
+      },
+      {
+        "path": "docs/hardware/boards/esp/esp32-classic.mdx",
+        "assertion_density": 153,
+        "picked": true,
+        "note": "798 行、从没做过 V 的经典版大页"
+      },
+      {
+        "path": "docs/hardware/boards/stm/blue-pill.mdx",
+        "assertion_density": 149,
+        "picked": false,
+        "reason": "板卡页大部分是社区板级信息，排后"
+      },
+      {
+        "path": "docs/hardware/servo.mdx",
+        "assertion_density": 148,
+        "picked": false,
+        "reason": "舵机参数多来自零售页，权威数据手册少"
+      },
+      {
+        "path": "docs/hardware/boards/mcu/arduino-uno.mdx",
+        "assertion_density": 138,
+        "picked": false,
+        "reason": "本轮 V 已满 4 页，留第 14 轮"
+      }
     ],
     "e1_candidates": [
-      {"path": "docs/hardware/esp-basics/35-adc-esp.mdx", "lines": 121, "picked": true},
-      {"path": "docs/hardware/esp-basics/38-wifi-deep.mdx", "lines": 121, "picked": true},
-      {"path": "docs/course/l6-system/power.mdx", "lines": 137, "picked": true},
-      {"path": "docs/course/l6-system/gui-lvgl.mdx", "lines": 111, "picked": false, "reason": "LVGL 需要大量图形库 API 示例，本轮三个已满；留后续"},
-      {"path": "docs/chips/stm32/ecosystem.mdx", "lines": 96, "picked": false, "reason": "与第 11 轮 first-project 的「工程目录与产物」附录重叠"}
+      {
+        "path": "docs/hardware/esp-basics/35-adc-esp.mdx",
+        "lines": 121,
+        "picked": true
+      },
+      {
+        "path": "docs/hardware/esp-basics/38-wifi-deep.mdx",
+        "lines": 121,
+        "picked": true
+      },
+      {
+        "path": "docs/course/l6-system/power.mdx",
+        "lines": 137,
+        "picked": true
+      },
+      {
+        "path": "docs/course/l6-system/gui-lvgl.mdx",
+        "lines": 111,
+        "picked": false,
+        "reason": "LVGL 需要大量图形库 API 示例，本轮三个已满；留后续"
+      },
+      {
+        "path": "docs/chips/stm32/ecosystem.mdx",
+        "lines": 96,
+        "picked": false,
+        "reason": "与第 11 轮 first-project 的「工程目录与产物」附录重叠"
+      }
     ],
     "e1_rationale": "handover 要求本轮「抽 2～3 页短课补到 280+」。ESP32 零基础系列的页数中位数是 200 行，35 ADC 与 38 WiFi 都只有 121 行，明显低于系列水平，且都只讲结论没讲校准/协议细节；L6 的功耗管理 137 行，是 L6 里唯一没有公式与测量闭环的一课（USB 第 11 轮已补到 281 行）。三页都不与第 12 轮的 V/E1 冲突。",
     "e2_candidates": [
-      {"slug": "hardware/bms", "priority": 4, "picked": true, "why_verified": "全站 BMS 0 处、电量计 0 处、库仑 0 处；保护板 5 处、过充 2 处、过放 4 处、均衡 3 处（还多是「负载均衡」）；电源栏目只有 02-battery-charging（充电）与 06-protection（外部威胁），没有一页讲保护板拓扑、MOS 选型、SOC 估算与均衡。backlog 的「BMS 关键词全站 0 命中」与实测一致。"},
-      {"slug": "hardware/canopen-lin", "priority": 5, "picked": false, "reason": "按 handover 留到第 14 轮；两个新栏目分两轮开，避免同轮两次改 sidebars 与互链"}
+      {
+        "slug": "hardware/bms",
+        "priority": 4,
+        "picked": true,
+        "why_verified": "全站 BMS 0 处、电量计 0 处、库仑 0 处；保护板 5 处、过充 2 处、过放 4 处、均衡 3 处（还多是「负载均衡」）；电源栏目只有 02-battery-charging（充电）与 06-protection（外部威胁），没有一页讲保护板拓扑、MOS 选型、SOC 估算与均衡。backlog 的「BMS 关键词全站 0 命中」与实测一致。"
+      },
+      {
+        "slug": "hardware/canopen-lin",
+        "priority": 5,
+        "picked": false,
+        "reason": "按 handover 留到第 14 轮；两个新栏目分两轮开，避免同轮两次改 sidebars 与互链"
+      }
     ]
   },
   "tasks": [
@@ -56,7 +144,42 @@
         "https://www.ti.com/lit/ds/symlink/ina219.pdf",
         "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf",
         "https://sigrok.org/wiki/Main_Page"
-      ]
+      ],
+      "verify": {
+        "claims": 30,
+        "correct": 25,
+        "fixed": 3,
+        "downgraded": 2,
+        "summary": "对 TI INA226 SBOS547C、INA219 SBOS448G 与 ACS712 数据手册逐条复算：分流四约束表 16 个数值、电荷量/续航 8 个算术、共模与 CMRR、地址/寄存器均正确；改 3 处引用与措辞（地址编码表号、共模范围章节号、1 mA 以下“只能”改“优先”），2 条逻辑分析仪经验值按原文限定保留。",
+        "fixes": [
+          "地址 0x40～0x4F 的编码表号由 Table 7-1 补为 Table 6-2（Table 7-1 只是寄存器表）",
+          "共模范围引用由 Recommended Operating Conditions 改为 §5.5 Electrical Characteristics 与 §5.1 Absolute Maximum Ratings",
+          "“要测 1 mA 以下只能用 INA226”改为“要把 1 mA 以下测准，优先 INA226”（10 µV 失调与信号同量级）",
+          "参考资料补 SBOS547C / SBOS448G 版本号与 Table 6-2/7-1"
+        ],
+        "sources": [
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+            "note": "SBOS547C（2026-08）：§5.1/§5.5、Table 6-2、Table 7-1；2.5 µV LSB、±2.5/±10 µV、0.1%、126 dB、0～36 V"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+            "note": "SBOS448G（2015-12）：0～26 V、12 位、10 µV/4 mV LSB、CMRR 100 dB"
+          },
+          {
+            "url": "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf",
+            "note": "ACS712：5 V、±5/20/30 A、66～185 mV/A、80 kHz、1.2 mΩ、2.4 kVRMS、25 ℃ 1.5%"
+          },
+          {
+            "url": "https://sigrok.org/wiki/Protocol_decoders",
+            "note": "逻辑分析仪协议解码器清单，用于解码参数对照"
+          },
+          {
+            "url": "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html",
+            "note": "电流探头与分流法分工的旁证"
+          }
+        ]
+      }
     },
     {
       "id": "V-thermal-junction",
@@ -71,7 +194,43 @@
         "https://www.ti.com/lit/an/snva419c/snva419c.pdf",
         "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
         "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
-      ]
+      ],
+      "verify": {
+        "claims": 30,
+        "correct": 29,
+        "fixed": 1,
+        "downgraded": 0,
+        "summary": "对 TI SPRA953D、SNVA419C、ST DS5319 Rev 20、ESP32-S3 DS v2.2 与 AMS1117 逐条核对：θ 参数定义/标准、70～95% 从板走、1s0p/2s2p 50%、Table 1-1、表 63 八封装、447 mW 例、AMS1117 三行算例、S3 无 θJA 表与 −40～125 ℃ 全部正确；只补了 S3 环境温度表漏掉的 RH2（105 ℃）行。",
+        "fixes": [
+          "S3 环境温度表补 ESP32-S3RH2（105 ℃ / 2 MB Quad SPI PSRAM）行，并把 FN8/FH4R2 备注补全，避免“带 PSRAM 就是 65 ℃”的误读"
+        ],
+        "sources": [
+          {
+            "url": "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+            "note": "SPRA953D（2024-03）：§1.1 70～95%、§1.2 50%、Table 1-1、§2.3 θCS、§3 ψJT 0.5～2、§3.1 热电偶、§3.2 散热器不用 ψJT、§7 定义"
+          },
+          {
+            "url": "https://www.ti.com/lit/an/snva419c/snva419c.pdf",
+            "note": "SNVA419C：§3.5.1 θJT 50～200 °C/W 与 θJC 1.35"
+          },
+          {
+            "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+            "note": "DS5319 Rev 20：§6.10.1 Table 63、§6.10.2 447 mW 例、Table 9、Table 51"
+          },
+          {
+            "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+            "note": "S3 DS v2.2：Table 1-1、Table 5-1、Table 5-7、§4.2.2.2"
+          },
+          {
+            "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
+            "note": "AMS1117：θJA 90、θJC 15、tab 30、合计 45、Tj 125"
+          },
+          {
+            "url": "https://www.henkel-adhesives.com/us/en/products/thermal-management-materials.html",
+            "note": "10 ℃ 寿命减半的经验说法"
+          }
+        ]
+      }
     },
     {
       "id": "V-thermal-cooling",
@@ -86,7 +245,45 @@
         "https://www.ti.com/lit/an/snva419c/snva419c.pdf",
         "https://www.henkel-adhesives.com/us/en/products/thermal-management-materials.html",
         "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
-      ]
+      ],
+      "verify": {
+        "claims": 30,
+        "correct": 29,
+        "fixed": 0,
+        "downgraded": 1,
+        "summary": "对 SPRA953D、SNVA419C、DS5319、ESP32-S3 DS、ESP-IDF temp_sensor 与 Henkel 逐条核对：15.29 cm²/W、铜厚 1/2/4 oz、28.3→21.2、5.5/1.5 ℃、过孔 71.4/261/140/128/1000、16→16.3/40→6.5、TIM 12 个值、θSA 三行、2 W 例、热电偶规范、温度传感器误差与线程安全全部正确；未改数字，1 条温升判据按原文“工程判据”保留。",
+        "fixes": [],
+        "sources": [
+          {
+            "url": "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+            "note": "SPRA953D：§1.1/§2.2 热量占比、§2.3 θCS、§3.1 热电偶、§3.2 散热器场景"
+          },
+          {
+            "url": "https://www.ti.com/lit/an/snva419c/snva419c.pdf",
+            "note": "SNVA419C：§3.1 15.29 cm²/W、§3.2 1 mm 过孔、§3.3 铜厚、§3.4 断口、Table 1"
+          },
+          {
+            "url": "https://www.henkel-adhesives.com/us/en/products/thermal-management-materials.html",
+            "note": "TIM 形态与 10 ℃ 寿命减半"
+          },
+          {
+            "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+            "note": "DS5319 Table 51：V25/斜率/±1～2 ℃/17.1 µs"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/temp_sensor.html",
+            "note": "ESP-IDF v6.1.1：线程安全、不可在中断调用、测的是硅片温度"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32s3/api-reference/peripherals/temp_sensor.html",
+            "note": "v5.5.1：误差分档 <1/<2/<3 ℃"
+          },
+          {
+            "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+            "note": "S3 DS v2.2 Table 1-1 环境上限"
+          }
+        ]
+      }
     },
     {
       "id": "V-esp32classic",
@@ -100,7 +297,62 @@
         "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
         "https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf",
         "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html"
-      ]
+      ],
+      "verify": {
+        "claims": 45,
+        "correct": 27,
+        "fixed": 16,
+        "downgraded": 2,
+        "summary": "对 ESP32 DS v5.3、TRM v5.9、DevKitC V4 UG、Errata GPIO-3.11、WROVER-E DS 与 IDF v5.5.1 soc_caps 逐条核对 45 条：外设计数、引脚/strapping/ADC 映射、启动与供电大体正确；改 16 处（RTC 16 KB、WROVER 8 MB、LEDC 16/8、SPI 4、S2 OTG、C3/C6 Serial/JTAG、C6 20 位、ADC 表 4-4 误差、章节号 5.2/5.3/5.4、睡眠电流 0.8 mA/10 µA、LDO 1 A/1.2 W、GPIO-3.11 措辞、IDF v5.5.x、参考资料 6 条），霍尔与 P4 年份按降级保留。",
+        "fixes": [
+          "RTC SRAM：以数据手册为准 → 16 KB（DS v5.3 Features）",
+          "PSRAM：WROVER 常见 2 MB → WROVER-E 常见 8 MB（EOL R2 为 2 MB），3 处同步",
+          "LEDC：8 通道/4 定时器 → IDF 8/4 + 芯片 16 个 PWM 发生器（8 高速+8 低速）/8 定时器（DS §4.8.8）",
+          "SPI：3 个控制器 → 4 个（SPI0/1 Flash，SPI2/3 用户；SOC_SPI_PERIPH_NUM 只计 3 个通用）（DS Features/§4.8）",
+          "S2 原生 USB：有（无 OTG）→ 有（全速 OTG）（S2 DS §4.2.1.11）",
+          "C3/C6 原生 USB：无 → Serial/JTAG（无 OTG）（C3/C6 DS）",
+          "C6 LEDC 最高分辨率：14 位 → 20 位（C6 DS §4.2.1.9；soc_caps BIT_WIDTH=20）",
+          "GPIO2：启动模式第二位/别被拉低 → 下载模式附加条件（GPIO0=0 且 GPIO2=0，Table 3-3）/别被拉高",
+          "ADC 衰减档表：补校准后总误差 ±23/30/40/60 mV，表号改 Table 4-4，并补 Table 4-3 的 2450 mV 注",
+          "ADC2+WiFi：补 oneshot 仲裁、通常读失败、也可能被干扰（顶表与坑 4）",
+          "章节号：5.2 推荐工作条件 → Recommended Power Supply Characteristics；5.4 DC 特性 → 5.3 DC Characteristics；5.4/5.6 电流 → 5.4 RF Current Consumption",
+          "睡眠电流：Light Sleep 百 µA/Deep Sleep 十 µA（以 5.4 节）→ 0.8 mA/10 µA（DS Table 4-2）",
+          "LDO：额定约 800 mA → 标称 1 A 级，SOT-223 保证功耗 1.2 W，5→3.3 V 持续电流远低于 1 A（AMS1117 Note 2）",
+          "GPIO36/39：约 80 ns 下拉脉冲/中断有缺陷/霍尔占用 → Errata GPIO-3.11（SAR ADC1/2/AMP 上电 80 ns，忽略输入；霍尔已从 TRM v4.8 移除）",
+          "版本：本机 IDF v5.5.6 → v5.5.x（本步按 v5.5.1 复核）；Arduino core 3.x 底层 IDF 5.5.x → IDF 5.x 一代",
+          "新增 ## 参考资料 6 条 URL（DS v5.3、TRM v5.9、DevKitC V4 UG、Errata GPIO-3.11、WROVER-E DS、IDF ADC/DAC）"
+        ],
+        "sources": [
+          {
+            "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+            "note": "ESP32 DS v5.3：Features、Pins、Table 3-1/3-3/3-4/3-5、Table 4-2/4-3/4-4、§4.8.8 LEDC、第 5 章"
+          },
+          {
+            "url": "https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf",
+            "note": "ESP32 TRM v5.9：Table 6.11-1、LED PWM 16 通道/8 定时器、MCPWM 2 外设、PCNT/RMT、v4.8 移除 hall"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+            "note": "DevKitC V4 UG：J2/J3 排针、GPIO6～11 引出注[2]、16/17 在 WROVER 保留"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/03-errata-description/esp32/gpio-inputs-pulled-down.html",
+            "note": "Errata GPIO-3.11：GPIO36/39 约 80 ns 下拉与变通"
+          },
+          {
+            "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf",
+            "note": "WROVER-E：N4R8/N8R8 8 MB；EOL R2 2 MB"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html",
+            "note": "ADC oneshot：ADC2 与 WiFi 仲裁；衰减档"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html",
+            "note": "DAC：oneshot/连续模式 API 与换算"
+          }
+        ]
+      }
     },
     {
       "id": "E1-adc-esp",
@@ -133,7 +385,8 @@
       ]
     },
     {
-      "id": "E1-l6-power",      "lane": "E1",
+      "id": "E1-l6-power",
+      "lane": "E1",
       "path": "docs/course/l6-system/power.mdx",
       "title": "功耗管理",
       "strict": true,
@@ -159,7 +412,10 @@
         "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
         "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf"
       ],
-      "links_required": ["docs/hardware/bms/01-protection.mdx", "docs/hardware/bms/02-fuel-gauge-balancing.mdx"]
+      "links_required": [
+        "docs/hardware/bms/01-protection.mdx",
+        "docs/hardware/bms/02-fuel-gauge-balancing.mdx"
+      ]
     },
     {
       "id": "E2-bms-protection",
@@ -175,7 +431,11 @@
         "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
         "https://www.ti.com/lit/ds/symlink/bq25895.pdf"
       ],
-      "links_required": ["docs/hardware/bms/index.mdx", "docs/hardware/bms/02-fuel-gauge-balancing.mdx", "docs/hardware/power/06-protection.mdx"]
+      "links_required": [
+        "docs/hardware/bms/index.mdx",
+        "docs/hardware/bms/02-fuel-gauge-balancing.mdx",
+        "docs/hardware/power/06-protection.mdx"
+      ]
     },
     {
       "id": "E2-bms-gauge",
@@ -191,7 +451,11 @@
         "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
         "https://www.ti.com/product/BQ34Z100-G1"
       ],
-      "links_required": ["docs/hardware/bms/index.mdx", "docs/hardware/bms/01-protection.mdx", "docs/hardware/measurement/02-current-logic.mdx"]
+      "links_required": [
+        "docs/hardware/bms/index.mdx",
+        "docs/hardware/bms/01-protection.mdx",
+        "docs/hardware/measurement/02-current-logic.mdx"
+      ]
     },
     {
       "id": "Q-hardware-index",
@@ -225,7 +489,8 @@
     "Q 只有一条：hardware/index.mdx 八→九 + BMS 专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（热设计之后）。",
     "来源已实测：任务单 23 个 URL 用与 pipeline 相同的浏览器 UA 逐条跑过，1 个 404（esp-dev-kits 的 esp32-devkitc-v4/user-guide.html）已换成 esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html，其余 22 个 2xx。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 全站 PDF 404；Nordic/silabs 403；JEDEC 403。",
-    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-013.json。"
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-013.json。",
+    "校验线 V 完成：4 页 135 条断言（correct 110 / fixed 20 / downgraded 5），逐条证据在 _ops/rounds/round-013-verify.md；只改 4 个 docs 页，未动 sidebars.ts；V 四页 gate --page --strict 0 错 0 警，20 个参考 URL 全 200。"
   ],
   "e2_result": {
     "step": "开新内容 E2",
