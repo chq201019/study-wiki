@@ -1,0 +1,326 @@
+{
+  "round": 19,
+  "generated_at": "2026-12-13T22:46:31.568Z",
+  "method": "lines 取 frontmatter 之后的非空行数（_ops/pipeline.mjs gate 的 stats.lines 同口径）；claims_checked / fixes 来自 _ops/rounds/round-019-verify.md 的逐条表与各线交付说明；sources 从各页 `## 参考资料` 实取，并与基线 0d0da98 的旧版逐 URL 相减，只记本轮新增（本轮 sources --round 全部 200）",
+  "tasks": [
+    {
+      "path": "docs/hardware/debug-trace/01-swd-jtag.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 343,
+      "claims_checked": 64,
+      "fixes": [
+        "reset_config 的 token 改为 trst_and_srst",
+        "telnet 4444 的引用改到 OpenOCD 手册 §15",
+        "target 配置路径在 0.12 与 master 不同，正文分别注明"
+      ],
+      "summary": "对 OpenOCD 手册、RM0008 §31、DS5319、CMSIS-Core 与 SEGGER/ESP-IDF 文档核对 64 条：正确 61、已改正 3。SWD 包结构/ACK/turnaround/100 kΩ 上拉、SWJ_CFG=010、三种复位、FPB 6 断点与 DWT 4 观察点、RTT 与 SWO 数字全部对上；reset_config token、telnet 引用与 target 路径已改。",
+      "sources": [
+        {
+          "title": "TI：IEEE 1149.1 (JTAG) Testability Primer（SSYA002C） — TAP 状态机：TMS 保持高电平并给 5 个以上 TCK 即进入 Test-Logic-Reset。",
+          "url": "https://www.ti.com/lit/an/ssya002c/ssya002c.pdf"
+        },
+        {
+          "title": "OpenOCD User's Guide",
+          "url": "https://openocd.org/doc/html/General-Commands.html"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/debug-trace/02-trace.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 348,
+      "claims_checked": 60,
+      "fixes": [
+        "删掉手册里不存在的 -dbgbase 选项",
+        "dap info 的引用 §11 → §10",
+        "「JTAG 与 UART 不能同时用」改为 APPTRACE_DEST_ALL 才能运行时切换"
+      ],
+      "summary": "对 CoreSight 文档、OpenOCD 手册、CMSIS-Core、SEGGER RTT、ESP-IDF tracing/apptrace 与 ST 手册核对 60 条：正确 57、已改正 3。CoreSight source/link/sink、ETM 参数、ETB 4 KB/trigger、DWT 回绕、ITM port 0、apptrace 16 KB 全部对上；-dbgbase、§11→§10、APPTRACE_DEST_ALL 已改。",
+      "sources": []
+    },
+    {
+      "path": "docs/hardware/stm-basics/01-what-is-stm32.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 289,
+      "claims_checked": 50,
+      "fixes": [
+        "ADC 1 µs 的 APB2 只能是 28/56 MHz（14 MHz 经最小 /2 得不到 14 MHz）",
+        "U 家族节点改为 U0/U5（U0 是 M0+）"
+      ],
+      "summary": "对 DS5319/RM0008 与各系列数据手册核对 50 条：正确 48、已改正 2。型号逐位拆解、8 个型号 Flash/SRAM/封装、BOOT 三种模式与第 4 个 SYSCLK 锁存、0x1FFFF7E0/E8、时钟树与 64 MHz 上限全部对上；ADC 1 µs 的 APB2 频率与 U0/U5 家族已改。",
+      "sources": [
+        {
+          "title": "STMicroelectronics，STM32G431x6/x8/xB 数据手册，DS12589 Rev 6",
+          "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf"
+        },
+        {
+          "title": "STMicroelectronics，STM32L431xx 数据手册，DS11453 Rev 3",
+          "url": "https://www.st.com/resource/en/datasheet/stm32l431cc.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/stm-basics/05-toolchain.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 282,
+      "claims_checked": 40,
+      "fixes": [],
+      "summary": "对 UM1718/UM2609、GNU 工具链/binutils、OpenOCD、CMake 与 GDB 文档核对 40 条：正确 39、无法核实并降级 1。CubeMX/CubeIDE 分工、CMake 工具链文件、-mcpu/-mfloat-abi、size 五列、program 语法、adapter speed、target 路径全部对上；「首次启动必须登录 ST 账号」降级为「提示登录」。",
+      "sources": []
+    },
+    {
+      "path": "docs/hardware/esp-basics/32-i2c-deep.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 365,
+      "claims_checked": 0,
+      "fixes": [
+        "从 160 行扩到 365 行：开漏电气与时序（Vil/Vih、400 pF、tr）、上拉完整算法（Rp(max)/Rp(min)）与两组算例、速率模式与总线电容",
+        "时钟延展与替代、9 时钟解卡与总线恢复代码、多主仲裁与地址冲突、ESP-IDF 两代 API 差异",
+        "≥3 段代码、一次读写时序 mermaid、≥3 张表、≥3 条参考资料"
+      ],
+      "summary": "从 160 行补到 365 行：开漏电气与上升时间、上拉 Rp(max)/Rp(min) 完整算法与两组算例、速率模式与总线电容、时钟延展与替代、9 时钟解卡与总线恢复、多主仲裁、两代 API 差异；≥3 段代码、时序 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide v6.1，I2C 章节（总线-设备模型、`scl_wait_us`、`i2c_master_probe`、400 kHz 上限）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2c.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.0 迁移指南，外设章节（旧 I2C 驱动 EOL、NACK 错误码变化）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/migration-guides/release-6.x/6.0/peripherals.html"
+        },
+        {
+          "title": "Texas Instruments，SLVA689A《I2C Bus Pullup Resistor Calculation》，第 2 节式 (1)～(6)、表 2-1、第 4 节算例",
+          "url": "https://www.ti.com/lit/an/slva689/slva689.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLVA704A《Understanding the I2C Bus》，第 1～3 节（开漏、START/STOP、ACK/NACK、读写格式）",
+          "url": "https://www.ti.com/lit/an/slva704/slva704.pdf"
+        },
+        {
+          "title": "I2C-bus.org（NXP 维护的官方 I2C 站点）的规范页，对应 NXP UM10204《I2C-bus specification and user manual》Rev 7.0（§3.1.9 时钟延展、§…",
+          "url": "https://www.i2c-bus.org/specification/"
+        },
+        {
+          "title": "I2C-bus.org（NXP 维护的官方 I2C 站点），Fast Mode Plus 页（1 Mbit/s、20 mA、550 pF、120 ns）",
+          "url": "https://www.i2c-bus.org/fast-mode-plus/"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3，§4.8.4 I2C、§5.3 表 5-3 DC 特性（VIH/VIL、RPU 45 kΩ、CIN 2 pF）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP32 Technical Reference Manual v5.9，第 21 章 I2C Controller（§21.2 特性、§21.3.3 总线时序、SCL 频率公式）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf"
+        },
+        {
+          "title": "STMicroelectronics，DS5319 Rev 20（STM32F103x8/xB 数据手册），表 36 I/O 静态特性（RPU 30～50 kΩ、CIO 5 pF）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/esp-basics/33-uart-deep.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 365,
+      "claims_checked": 0,
+      "fixes": [
+        "从 159 行扩到 365 行：异步帧与 16x 三取二采样、波特率误差来源与容限算例、数据格式/校验/9 位多机",
+        "RTS/CTS 与软件流控取舍、DMA 环形缓冲与半满/全满/空闲中断、帧错误/溢出/噪声区分、RS-232/485 电平边界",
+        "≥3 段代码、DMA 收包流程 mermaid、≥3 张表、≥3 条参考资料"
+      ],
+      "summary": "从 159 行补到 365 行：异步帧与 16x 三取二采样、波特率误差与容限算例、数据格式/校验/9 位多机、RTS/CTS 与软件流控、DMA 环形缓冲与中断、帧错误/溢出/噪声、RS-232/485 边界；≥3 段代码、DMA 流程 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide v6.1，UART 章节（`uart_driver_install`、事件类型、流控阈值、RS-485 模式）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/uart.html"
+        },
+        {
+          "title": "Espressif，ESP32 Technical Reference Manual v5.9，第 19 章 UART（§19.2 特性与 1024 字节共享 FIFO、§19.3.2 时钟分频与架构、§19.3.5…",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3，§4.8.3 UART（5 MBaud、DMA、RS-232/RS-485、流控）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "STMicroelectronics，RM0008 Rev 21，第 27 章 USART（§27.3.3 接收与三取二、§27.3.4 波特率与表 192、§27.3.5 容限与表 193/194、§27.3.6 …",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，DS5319 Rev 20（STM32F103x8/xB 数据手册），表 24 HSI 精度（25 ℃ -1.1%～+1.8%，全温 -2%～+2.5%）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLLA070D《RS-422 and RS-485 Standards Overview and System Configurations》，§2.1.8 电缆终端、§4 终端…",
+          "url": "https://www.ti.com/lit/an/slla070d/slla070d.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/esp-basics/34-spi-deep.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 286,
+      "claims_checked": 0,
+      "fixes": [
+        "从 136 行扩到 286 行：四种模式与 CPOL/CPHA 波形、CS 建立/保持与多从机/菊花链、最高频率与 tSU/tH、走线/探头负载",
+        "全双工 DMA 与半双工 3-wire、事务与队列、多设备仲裁与总线锁、常见坑（模式/CS/DMA 对齐/长线反射）",
+        "≥3 段代码、一次事务 mermaid、≥3 张表、≥3 条参考资料"
+      ],
+      "summary": "从 136 行补到 286 行：四种模式与波形、CS 时序与多从机/菊花链、最高频率与 tSU/tH、走线与探头负载、全双工 DMA 与 3-wire、事务/队列、总线锁、常见坑；≥3 段代码、事务 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide v6.1，SPI Master 章节（事务长度、DMA 对齐、64/4092 字节上限、80/40 MHz 与 26 MHz、整数分频、CS 时…",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide v6.1，SPI Slave 章节",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_slave.html"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3，§4.8.2 SPI（四个控制器、四线全/半双工、三线半双工、CPOL/CPHA）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP32 Technical Reference Manual v5.9，第 20 章 SPI Controller（§20.4 时钟控制与 CPOL/CPHA、SPI_CLK_EQU_SYSC…",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/automotive-power/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 70,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新栏目首页 70 行（不写 id、sidebar_position 0）：为什么车载电源特殊（12 V/24 V 窗口、抛负载、冷启动）、瞬态与防护两页分工、两页顺序、与电源/热设计/PCB 页的关系、上车认证与安全边界。",
+      "sources": [
+        {
+          "title": "ISO 16750-2:2012《道路车辆 电气及电子设备的环境条件和试验 第 2 部分：电气负荷》§4.2（12 V/24 V 的电压代码 A～H）、§4.3.1.1（长时过压）、§4.6.4（抛负载试验 A/B）…",
+          "url": "https://www.nen.nl/en/norm/pdf/preview/document/177786/"
+        },
+        {
+          "title": "GB/T 28046.2—202X《道路车辆 电气及电子设备的环境条件和试验 第 2 部分：电气负荷》",
+          "url": "https://zxd.catarc.org.cn/kfs/file/downportal?md5=480135f4c170af444540c33b8783cf4e"
+        },
+        {
+          "title": "AN3361",
+          "url": "https://www.st.com/resource/en/application_note/dm00024664-schottky-diode-avalanche-performance-in-automotive-applications-stmicroelectronics.pdf"
+        },
+        {
+          "title": "AN4798",
+          "url": "https://www.st.com/resource/en/application_note/dm00255001-vipower-omnifet-iii-hardware-design-guide-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Texas Instruments，SNOAAA1《Protection against Unsuppressed Load Dump in Automotive Systems using LM74930-Q1》",
+          "url": "https://www.ti.com/lit/ab/snoaaa1/snoaaa1.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/automotive-power/01-transients.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 306,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新页 306 行（id 01-transients）：ISO 7637-2 六类脉冲与等级、抛负载（有无集中抑制）、快启/冷启动、反接与跳线、瞬态能量与钳位、测试布置与波形；≥2 段代码、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "ISO 16750-2:2012《道路车辆 电气及电子设备的环境条件和试验 第 2 部分：电气负荷》§4.2 表 1/表 2（12 V 与 24 V 系统的 A～H 电压代码）、§4.3.1.1.2（18 V/60 …",
+          "url": "https://www.nen.nl/en/norm/pdf/preview/document/177786/"
+        },
+        {
+          "title": "GB/T 28046.2—202X《道路车辆 电气及电子设备的环境条件和试验 第 2 部分：电气负荷》",
+          "url": "https://zxd.catarc.org.cn/kfs/file/downportal?md5=480135f4c170af444540c33b8783cf4e"
+        },
+        {
+          "title": "STMicroelectronics，AN3361《Schottky diode avalanche performance in automotive applications》表 1（各脉冲的来源与 12 V 电…",
+          "url": "https://www.st.com/resource/en/application_note/dm00024664-schottky-diode-avalanche-performance-in-automotive-applications-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN4798《VIPower OMNIFET III hardware design guide》表 6",
+          "url": "https://www.st.com/resource/en/application_note/dm00255001-vipower-omnifet-iii-hardware-design-guide-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Texas Instruments，SNOAAA1《Protection against Unsuppressed Load Dump in Automotive Systems using LM74930-Q1》表…",
+          "url": "https://www.ti.com/lit/ab/snoaaa1/snoaaa1.pdf"
+        },
+        {
+          "title": "Microchip，DS-00006186《Automotive Cold Crank/Load Dump Standards Basic Introduction》表 2-1（冷启动的正常/严酷档电压）、表 1-1…",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ApplicationNotes/ApplicationNotes/Automotive-Cold-Crank-Load-Dump-Standards-DS00006186.pdf"
+        },
+        {
+          "title": "Bourns，SMBJ 系列瞬态电压抑制二极管数据手册（600 W、10/1000 µs 与 8/20 µs 两种波形的钳位电压与峰值电流）。SMBJ series",
+          "url": "https://www.bourns.com/docs/Product-Datasheets/SMBJ.pdf"
+        },
+        {
+          "title": "Texas Instruments，LM74700-Q1 数据手册（3.2～65 V 工作范围、−65 V 反向额定、20 mV 正向压降、反向电流阻断响应）。LM74700-Q1",
+          "url": "https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/automotive-power/02-protection.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 303,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新页 303 行（id 02-protection）：TVS 选型（VRWM/VBR/VC/峰值功率）、反接 MOS 与理想二极管、保险丝/PTC、输入滤波与布局、车规器件与降额、常见失效；≥2 段代码、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Bourns，SMBJ 系列瞬态电压抑制二极管数据手册",
+          "url": "https://www.bourns.com/docs/Product-Datasheets/SMBJ.pdf"
+        },
+        {
+          "title": "STMicroelectronics，LDP24A 数据手册",
+          "url": "https://www.st.com/resource/en/datasheet/ldp24a.pdf"
+        },
+        {
+          "title": "STMicroelectronics，LDP24A 产品页",
+          "url": "https://www.st.com/en/protections-and-emi-filters/ldp24a.html"
+        },
+        {
+          "title": "Texas Instruments，LM74700-Q1 数据手册",
+          "url": "https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN4798《VIPower OMNIFET III hardware design guide》表 4（反接保护概念分类）、§3.2.1（肖特基的 VRRM 与 1～2 A 限…",
+          "url": "https://www.st.com/resource/en/application_note/dm00255001-vipower-omnifet-iii-hardware-design-guide-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN3361《Schottky diode avalanche performance in automotive applications》§2.2（PARM 与降额曲线，11…",
+          "url": "https://www.st.com/resource/en/application_note/dm00024664-schottky-diode-avalanche-performance-in-automotive-applications-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Texas Instruments，SNOAAA1《Protection against Unsuppressed Load Dump in Automotive Systems using LM74930-Q1》",
+          "url": "https://www.ti.com/lit/ab/snoaaa1/snoaaa1.pdf"
+        },
+        {
+          "title": "Automotive Electronics Council，AEC 文档列表",
+          "url": "http://www.aecouncil.com/AECDocuments.html"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/index.mdx",
+      "lane": "Q",
+      "status": "polished",
+      "lines": 89,
+      "claims_checked": 0,
+      "fixes": [
+        "标题与两处正文「十三个横向专题」→「十四个横向专题」，专题表尾新增「车载电源 ./automotive-power/」一行，其余段落未动"
+      ],
+      "summary": "硬件板块首页把横向专题数从「十三个」改为「十四个」，并在专题表尾补「车载电源」入口，指向 ./automotive-power/；其余段落未动。",
+      "sources": []
+    }
+  ]
+}
