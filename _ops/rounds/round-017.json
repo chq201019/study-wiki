@@ -1,0 +1,266 @@
+{
+  "round": 17,
+  "started_at": "2026-12-14T04:20:00+08:00",
+  "goal": "第 17 轮：backlog 仍为空，先提 4 个候选主题再选一个（本轮选 GNSS/NMEA 定位）；复核上一轮新建/扩充的 4 页（以太网两页、ADC 实战、型号怎么选）；把 L5 的 lwIP、BLE、WiFi 三课从 150~169 行补到 280 行以上；硬件板块首页加定位入口",
+  "state_before": {
+    "pages": 718,
+    "status": {"baseline": 410, "expanded": 29, "verified": 51, "polished": 189, "created": 39},
+    "backlog_before": 0,
+    "last_commit": "557fd47",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 16 轮已上线并回写台账（718 页，TODO/占位 0，backlog 0）。本轮按 handover 要求先提候选主题、再选 E2；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 8",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "backlog_note": "backlog 为 0，按 handover 要求先提候选主题。本轮提 4 个：GNSS 定位（选中）、蜂窝物联网（资料不稳）、EMC 预兼容测试（与 pcb/05 重叠）、功能安全（标准付费、逐器件手册）。",
+    "candidate_topics": [
+      {
+        "slug": "hardware/gnss",
+        "title": "GNSS 定位：模块、天线与 NMEA 解析",
+        "picked": true,
+        "why_gap": "全站「GNSS」0 处、「NMEA」0 处；GPS 只在串口/外设表的「GPS 模块」一列里出现过，没有一页讲模块选型、有源/无源天线与馈电、冷/温/热启动与 TTFF、NMEA 语句解析、PPS 授时、精度指标（HDOP/VDOP）与室内无星的排查。做定位类项目（追踪器、时钟、农机）的人只能直接啃 u-blox 手册。",
+        "sources": [
+          "https://www.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf",
+          "https://www.u-blox.com/sites/default/files/products/documents/NEO-M8_ProductSummary_UBX-16000345.pdf",
+          "https://www.u-blox.com/sites/default/files/products/documents/u-blox8-M8_ReceiverDescrProtSpec_UBX-13003221.pdf"
+        ]
+      },
+      {
+        "slug": "hardware/cellular",
+        "title": "蜂窝物联网：NB-IoT / Cat.1 模组与 AT 联网",
+        "picked": false,
+        "why_gap": "全站只有 reference/libraries 一行 esp_modem、iot-protocols 与 lora 页顺带提 NB-IoT。",
+        "existing_coverage": "资料不稳：docs.espressif.com 的 esp-modem 文档（en/latest）已 404，Quectel/SIMCom 的 AT 手册没有稳定直链（产品页没有可直接抓取的 PDF href），无法把每条 AT 命令指到原文。"
+      },
+      {
+        "slug": "hardware/emc-testing",
+        "title": "EMC 预兼容测试：近场探头、LISN 与 ESD/EFT",
+        "picked": false,
+        "why_gap": "有预兼容测试的方法缺口。",
+        "existing_coverage": "但 hardware/pcb/05-emc-basics（234 行）已覆盖辐射/传导、整改顺序与连接器地，rf/04-certification（243 行）已覆盖认证；再做一栏会重复一半。ST AN1709（EMC design guide）可访问（带 UA 的 fetch 200），留到后续做「测量仪器与测试布置」窄主题。"
+      },
+      {
+        "slug": "hardware/functional-safety",
+        "title": "功能安全：IEC 61508 / ISO 26262 与安全机制",
+        "picked": false,
+        "why_gap": "全站只有 canopen-lin/index 一句 ISO 13849/IEC 61508。",
+        "existing_coverage": "标准原文付费、厂商安全手册逐器件逐型号，做一个栏目需要先选定具体器件并逐份核对，工作量超一轮。"
+      }
+    ],
+    "handover_directions_check": {
+      "emc": "部分覆盖：pcb/05-emc-basics 与 rf/04-certification。",
+      "manufacturing": "已覆盖：manufacturing 4 页（262/291/297/256 行）。",
+      "linux_driver_dt": "已覆盖：linux/kernel-01～04（216/72/209/228 行）。",
+      "motor_foc": "已覆盖：motor/01-foc-basics 304 行 + 02-foc-tuning 321 行。"
+    },
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "板级数据源不在红线"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "缺厂商数据手册"},
+      {"path": "docs/hardware/boards/mcu/nrf52.mdx", "assertion_density": 136, "picked": false, "reason": "Nordic 站点 403"},
+      {"path": "docs/hardware/boards/esp/esp32-cam-board.mdx", "assertion_density": 134, "picked": false, "reason": "安信可裸板无官方手册"},
+      {"path": "docs/hardware/boards/linux/allwinner.mdx", "assertion_density": 133, "picked": false, "reason": "社区资料为主"},
+      {"path": "docs/hardware/ethernet/02-magnetics-poe.mdx", "assertion_density": 130, "picked": true, "note": "第 16 轮新建、从未过 V"},
+      {"path": "docs/hardware/esp-basics/35-adc-esp.mdx", "assertion_density": 106, "picked": true, "note": "第 15 轮扩写、从未过 V"},
+      {"path": "docs/hardware/ethernet/01-phy-rmii.mdx", "assertion_density": 105, "picked": true, "note": "第 16 轮新建、从未过 V"},
+      {"path": "docs/hardware/esp-basics/02-choose-board.mdx", "assertion_density": 98, "picked": true, "note": "第 15 轮扩写、从未过 V"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/course/l5-wireless/lwip.mdx", "lines": 150, "picked": true},
+      {"path": "docs/course/l5-wireless/ble.mdx", "lines": 167, "picked": true},
+      {"path": "docs/course/l5-wireless/wifi.mdx", "lines": 169, "picked": true},
+      {"path": "docs/course/l7-engineering/testing.mdx", "lines": 98, "picked": false, "reason": "与 software/testing 的单元测试/HIL 重叠"},
+      {"path": "docs/reference/module-wiring.mdx", "lines": 103, "picked": false, "reason": "速查表，扩写会破坏查阅体验"}
+    ],
+    "e1_rationale": "L5 无线线是完整教程里最薄的一段：lwIP 150、BLE 167、WiFi 169，三页都在 280 目标线以下，且三页互为上下游（WiFi 连上→lwIP 收发→BLE 配网）。补完这条线，L5 就从「能连上」推到「能稳定收发」。",
+    "e2_rationale": "选 GNSS：缺口最实（GNSS/NMEA 全站 0 处）、权威源最稳（u-blox NEO-M8 数据手册/产品简介/接收机协议规范三份 PDF 全部 200）、与现有页互补（串口、功耗、天线、PPS 授时都能链回现有页）。"
+  },
+  "tasks": [
+    {
+      "id": "V-eth-phy",
+      "lane": "V",
+      "path": "docs/hardware/ethernet/01-phy-rmii.mdx",
+      "title": "PHY 与 RMII：MAC 到变压器之间的那段",
+      "strict": true,
+      "lines_before": 319,
+      "focus": "第 16 轮新建、首次 V，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 第 14～37 行 MAC/PHY/变压器/RJ45 四层分工；② 第 38～57 行 MII/RMII/RGMII 的引脚数与时钟关系；③ 第 58～82 行 RMII 的九根线与方向；④ 第 83～115 行 50 MHz 参考时钟的三种来源与「四个坑」；⑤ 第 116～243 行 MDIO/MDC 时序、读寄存器与写 BMCR 的两段代码；⑥ 第 244～262 行 PHY 地址、复位与自协商；⑦ 第 263～283 行 DP83848C/DP83867IR 的选型参数，对 TI 两份数据手册；⑧ 第 284～365 行上电与链路调试顺序、ESP-IDF/Linux 两段代码；⑨ 第 366～409 行差分对/终端/地布局与常见坑；⑩ 第 410 行起参考资料逐条验证。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/dp83848c.pdf",
+        "https://www.ti.com/lit/ds/symlink/dp83867ir.pdf",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html"
+      ]
+    },
+    {
+      "id": "V-eth-magnetics",
+      "lane": "V",
+      "path": "docs/hardware/ethernet/02-magnetics-poe.mdx",
+      "title": "变压器、RJ45 与 PoE：隔离与供电",
+      "strict": true,
+      "lines_before": 302,
+      "focus": "第 16 轮新建、首次 V，逐条核对（每条给结论）：① 第 14～51 行变压器的四个作用、磁件构成与布局三规则；② 第 52～90 行关键参数（匝比、隔离电压、插入损耗、回波损耗、温度）与千兆四对；③ 第 91～113 行中心抽头两种接法与自检；④ 第 114～137 行 Bob Smith 端接（75 Ω + 1 nF）与 PoE 下的例外；⑤ 第 138～173 行 RJ45 引脚/线序/屏蔽与集成磁性件；⑥ 第 174～255 行 PoE 802.3af/at 的功率等级、检测/分级/上电、两种供电方式、48 V 的理由、物料差异；⑦ 第 256～323 行隔离/浪涌/EMC 与链路降速、PoE 不供电的测量顺序；⑧ 第 324～406 行 BMSR 读速率与 PoE 功率预算两段代码；⑨ 第 417 行起参考资料（DP83848C 的变压器要求、TPS2375、esp_eth）逐条验证。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/dp83848c.pdf",
+        "https://www.ti.com/lit/ds/symlink/tps2375.pdf",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html"
+      ]
+    },
+    {
+      "id": "V-adc-esp",
+      "lane": "V",
+      "path": "docs/hardware/esp-basics/35-adc-esp.mdx",
+      "title": "35 ESP32 ADC 实战",
+      "strict": true,
+      "lines_before": 326,
+      "focus": "第 15 轮扩写后首次 V，逐条核对（每条给结论）：① 第 12～24 行结论段与「11 dB 不是 0～3.3 V 线性」；② 第 25～58 行四个衰减档的量程与有效区间，对 ESP32 数据手册 ADC 章节；③ 第 59～98 行 WiFi 干扰的机制与规避；④ 第 99～118 行 esp_adc_cal / adc_cali 两代校准 API 与 eFuse；⑤ 第 119～128 行「什么时候该换方案」的判据；⑥ 第 129～165 行坑表；⑦ 全文代码（oneshot、continuous/DMA、校准）的 API 名称与参数；⑧ 参考资料逐条验证。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_oneshot.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_calibration.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+      ]
+    },
+    {
+      "id": "V-choose-board",
+      "lane": "V",
+      "path": "docs/hardware/esp-basics/02-choose-board.mdx",
+      "title": "02 型号怎么选",
+      "strict": true,
+      "lines_before": 286,
+      "focus": "第 15 轮扩写后首次 V，逐条核对（每条给结论）：① 第 12～27 行结论段；② 第 28～55 行「ESP-IDF v5.3.5 支持的十个目标」是否与当前 IDF 支持列表一致（版本号要写清）；③ 第 56～74 行 S3/C3/经典 ESP32 对比；④ 第 75～102 行 Flash/PSRAM 后缀（N4/N8/N16、R2/R8）与选型；⑤ 第 103～151 行买板注意、配件与不建议买；⑥ 价格量级表的「站内口径」声明。来源：Espressif 产品页、S3 数据手册、ESP-IDF get-started。",
+      "sources": [
+        "https://www.espressif.com/en/products/socs/esp32",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html"
+      ]
+    },
+    {
+      "id": "E1-lwip",
+      "lane": "E1",
+      "path": "docs/course/l5-wireless/lwip.mdx",
+      "title": "lwIP 与网络栈",
+      "strict": true,
+      "lines_before": 150,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留 TCP/UDP 区别、API 地图、HTTP、内存调优、MQTT、故障）：① lwIP 在 ESP-IDF 里的位置（netif、tcpip 任务、socket/netconn 两套 API）；② socket 与 netconn 的取舍；③ TCP 客户端/服务端的完整骨架与错误处理；④ UDP 与广播/组播；⑤ HTTP 客户端（esp_http_client）与 TLS（esp-tls）的边界；⑥ 内存与连接数：TCP_SND_BUF/TCP_WND、MEMP_NUM_*、heap 监控，给「能开多少连接」的估算方法；⑦ MQTT 客户端参数（keepalive、QoS、clean session）与断线重连；⑧ 常见故障表（DNS 失败、连接被重置、发送阻塞）；⑨ 代码 ≥3 段；⑩ mermaid：数据路径；⑪ 表格 ≥3；⑫ `## 参考资料` ≥3 条（ESP-IDF lwIP 指南、esp_http_client、MQTT 文档）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/lwip.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_http_client.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/mqtt.html"
+      ]
+    },
+    {
+      "id": "E1-ble",
+      "lane": "E1",
+      "path": "docs/course/l5-wireless/ble.mdx",
+      "title": "BLE 深度",
+      "strict": true,
+      "lines_before": 167,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留世界模型、两个协议栈、GAP、GATT、功耗、手机调试、经典蓝牙边界）：① 广播包 31 字节的字段布局与「放不下怎么办」（scan response、扩展广播）；② 连接参数（interval、latency、supervision timeout）与功耗/延迟的取舍；③ GATT 服务/特征/描述符、读/写/通知/指示、MTU 协商；④ 配对与绑定（Just Works、Passkey、LE Secure Connections）与隐私；⑤ NimBLE 与 Bluedroid 的取舍、代码骨架；⑥ 功耗预算：广播/连接/睡眠三段的电流与占空比；⑦ 手机端调试（nRF Connect）与常见故障；⑧ 代码 ≥3 段；⑨ mermaid：连接状态；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ESP-IDF NimBLE、GAP、GATT 文档）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/bluetooth/nimble/index.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/bluetooth/esp_gap_ble.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/bluetooth/esp_gatts.html"
+      ]
+    },
+    {
+      "id": "E1-wifi",
+      "lane": "E1",
+      "path": "docs/course/l5-wireless/wifi.mdx",
+      "title": "WiFi 深度",
+      "strict": true,
+      "lines_before": 169,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留原理、事件驱动、省电、连接速度、brownout、AP+STA、重连）：① 802.11 的扫描/认证/关联/四次握手流程与事件顺序；② 安全模式（WPA2/WPA3/PMF）与 enterprise 的边界；③ 省电三模式（modem/light sleep、DTIM）与吞吐/延迟的取舍；④ 连接速度与 RSSI/信道/带宽/MCS；⑤ brownout 与电源设计的关系；⑥ AP+STA 共存与信道约束；⑦ 断线重连的状态机与退避；⑧ 代码 ≥3 段；⑨ mermaid：连接状态机；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ESP-IDF WiFi 指南/API、ESP32 数据手册射频章节）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+      ]
+    },
+    {
+      "id": "E2-gnss-index",
+      "lane": "E2",
+      "path": "docs/hardware/gnss/index.mdx",
+      "title": "GNSS 定位：模块、天线与 NMEA 解析",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（定位漂、冷启动慢、室内没星、NMEA 读不懂、时间和位置对不上）；② GNSS 与 WiFi/BLE 定位、LoRa 的区别；③ 两页目录与阅读顺序（01 模块与天线 → 02 NMEA/UBX 解析）；④ 最小系统：模块+天线+串口+电源，以及有源天线的馈电；⑤ 与站内分工（串口见 esp-basics/07、天线见 rf/01、功耗见 power/04、授时见 esp-basics/18）；⑥ 法规与安全边界（室外天空视野、有源天线短路保护）。",
+      "sources": [
+        "https://www.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf",
+        "https://www.u-blox.com/sites/default/files/products/documents/NEO-M8_ProductSummary_UBX-16000345.pdf"
+      ],
+      "links_required": ["docs/hardware/gnss/01-module-antenna.mdx", "docs/hardware/gnss/02-nmea-ubx.mdx"]
+    },
+    {
+      "id": "E2-gnss-module",
+      "lane": "E2",
+      "path": "docs/hardware/gnss/01-module-antenna.mdx",
+      "title": "GNSS 模块与天线：从冷启动到定位",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-module-antenna）：① 模块家族（u-blox NEO-M8/M10、Quectel L76、ATGM336H）与选型维度（星座、频点、灵敏度、TTFF、功耗、接口）；② 电源与备份域（2.7～3.6 V、V_BCKP、纽扣电池与超级电容）；③ 接口（UART 默认波特率、I2C/SPI、PPS）；④ 天线：无源 vs 有源、馈电与偏置、LNA 增益、驻波与接地平面、天线摆放与天空视野；⑤ 冷/温/热启动与 TTFF、AGPS/AssistNow 的加速原理；⑥ 精度指标（CEP、RMS、HDOP/VDOP）与「米级」的真实含义；⑦ 低功耗模式（周期定位、待机）；⑧ 布局与 ESD；⑨ 代码 ≥2 段（UART 初始化、PPS 时间戳）；⑩ mermaid：天线—模块—主控链路；⑪ 表格 ≥3；⑫ `## 参考资料` ≥3 条（NEO-M8 数据手册、产品简介、接收机协议规范）。",
+      "sources": [
+        "https://www.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf",
+        "https://www.u-blox.com/sites/default/files/products/documents/NEO-M8_ProductSummary_UBX-16000345.pdf",
+        "https://www.u-blox.com/sites/default/files/products/documents/u-blox8-M8_ReceiverDescrProtSpec_UBX-13003221.pdf"
+      ],
+      "links_required": ["docs/hardware/gnss/index.mdx", "docs/hardware/gnss/02-nmea-ubx.mdx", "docs/hardware/rf/01-antenna-basics.mdx"]
+    },
+    {
+      "id": "E2-gnss-nmea",
+      "lane": "E2",
+      "path": "docs/hardware/gnss/02-nmea-ubx.mdx",
+      "title": "NMEA 与 UBX：把定位数据读出来",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-nmea-ubx）：① NMEA 0183 的帧结构（$ 开头、逗号分隔、* 校验、CRLF）与校验和算法；② 常用语句逐字段：GGA（时间/经纬度/定位质量/卫星数/HDOP/海拔）、RMC（日期/速度/航向）、GSA/GSV（卫星与信噪比）、VTG/GLL；③ 度分格式与十进制转换、WGS84 与本地坐标；④ UBX 二进制协议基础（同步字节、长度、校验、常用消息），以及 NMEA/UBX 切换；⑤ PPS 与授时：秒脉冲对齐、时间戳误差；⑥ 定位质量与漂移：HDOP/VDOP、静止漂移、轨迹平滑；⑦ 代码 ≥2 段（NMEA 解析、校验和与坐标转换）；⑧ mermaid：数据流；⑨ 表格 ≥3；⑩ `## 参考资料` ≥3 条（接收机协议规范、NEO-M8 数据手册、产品简介）。",
+      "sources": [
+        "https://www.u-blox.com/sites/default/files/products/documents/u-blox8-M8_ReceiverDescrProtSpec_UBX-13003221.pdf",
+        "https://www.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf",
+        "https://www.u-blox.com/sites/default/files/products/documents/NEO-M8_ProductSummary_UBX-16000345.pdf"
+      ],
+      "links_required": ["docs/hardware/gnss/index.mdx", "docs/hardware/gnss/01-module-antenna.mdx", "docs/hardware/esp-basics/07-serial.mdx"]
+    },
+    {
+      "id": "Q-hardware-index",
+      "lane": "Q",
+      "path": "docs/hardware/index.mdx",
+      "title": "硬件开发（板块首页）",
+      "strict": false,
+      "lines_before": 86,
+      "focus": "① 第 50 行标题「十一个横向专题」→「十二个横向专题」；② 第 52 行「下面十一个专题」与第 65 行「这十一个专题」同步改成十二；③ 专题表尾（以太网硬件行之后）加一行：| [**定位与 GNSS**](./gnss/) | 模块与天线选型、冷/热启动与 TTFF、NMEA/UBX 解析、PPS 授时与漂移 | 做追踪器、授时、农机或室外定位时 |。其余段落不动。"
+    }
+  ],
+  "sidebar_notes": [
+    "hardwareSidebar 在「以太网硬件（3 篇）」分类之后、「传感器与执行器（4 篇）」之前插入定位与 GNSS 分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: '定位与 GNSS（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'hardware/gnss/index'},\n  items: [\n    'hardware/gnss/index',\n    'hardware/gnss/01-module-antenna',\n    'hardware/gnss/02-nmea-ubx',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-017.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-017.json 无 4xx/5xx；ST 要带浏览器 UA",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 718 → 721 页，build/**/index.html ≥ 723",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-017.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 仍为 0，未新增条目）。",
+    "backlog 为 0，按 handover 要求先提 4 个候选：GNSS（选中）、蜂窝（esp-modem 404、AT 手册无稳定直链）、EMC 预兼容测试（与 pcb/05、rf/04 重叠一半）、功能安全（标准付费、逐器件手册）。handover 四个方向（EMC/量产/Linux 驱动/FOC）前几轮已核过：量产/Linux/FOC 已覆盖、EMC 部分覆盖。",
+    "V 四页全部是最近两轮新建/扩写、从未过 V 的页：ethernet/01（319）、ethernet/02（302）、35-adc-esp（326）、02-choose-board（286）。l4 已核过、stm32-minimum-board/nrf52/esp32-cam/allwinner/servo 因数据源不在红线或不可访问跳过。",
+    "E1 选 L5 无线三课 lwIP（150）、BLE（167）、WiFi（169）：三页都在 280 目标线以下且互为上下游（连上→收发→配网），补完 L5 从「能连上」推到「能稳定收发」。",
+    "E2 选 GNSS（3 页）：全站 GNSS/NMEA 0 处，u-blox NEO-M8 数据手册、产品简介、接收机协议规范三份 PDF 全部 200；旧路径（带 %28UBX-...%29 的 URL）已 404，正确形式是不带括号的 UBX-15031086.pdf。",
+    "Q 只有一条：hardware/index.mdx 十一→十二 + 定位与 GNSS 专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（以太网硬件之后）。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200（AN1709 已实测）；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；Nordic/silabs/JEDEC 403；u-blox 旧 PDF 路径 404。",
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-017.json。"
+  ]
+}
