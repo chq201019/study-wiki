@@ -231,6 +231,7 @@
     "E1 未选第 9 轮那三页（03-minimum-system 238、first-project 231、from-esp32 237 行）：它们已过 200 行硬线、结构完整，只是低于 280 目标；把 83/90/89 行的课补起来收益更大。第 11 轮可顺手把这三页补到 280+。",
     "E2 只开 1 个主题（测量与仪器，3 页）：规模已相当于第 9 轮 fieldbus 的 3 页；rust-embedded 需要 no_std/cortex-m-rt、embassy、RTIC 三页才成体系，留到第 11 轮，避免两个新栏目同轮互链与侧边栏一次改太多。",
     "backlog p2 的 why 数字已按实测修正：原写「54 页出现示波器」，实测 7 个文件 18 处；「逻辑分析仪」8 处、「探头」8 处、「万用表」11 处、「电流探头」0 处、「分流电阻」0 处。这条修正只写进本文件与交付文档，不改 wiki_state.json。",
+    "校验线选 power-levels 的补充理由：台账里它的 status=expanded、lane=E1（第 8 轮扩写），从未走过 V；第 9 轮选页文档写「第 8 轮刚校验过」，是把 expanded 误当成 verified。本轮按 lane 字段纠正并补校验，V 线四页没有与第 9 轮重复的页面。",
     "Q-hardware-index 只改板块首页的三处计数与一行表格，属于「新栏目入口」的配套修改，由集中修复步骤执行；sidebars.ts 由复核步骤统一改，写作步骤不碰。",
     "环境事实（本步实测）：① 跑 git 前必须清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；② www.st.com 用 curl 会返回 567（反爬），用带浏览器 UA 的 fetch 才是 200，pipeline 的 sources 走 fetch，所以以 node 脚本结果为准；③ www.tek.com 的文档页对本机 403，但 download.tek.com 的 PDF 直链 200，引用示波器资料要用 PDF 直链；④ docs.espressif.com 的 `.../en/stable/esp32s3/hw-reference/...` 现 404，用 `.../en/latest/...` 或 esp-dev-kits 路径；⑤ NXP AN10441 / AN97055 两个 PDF 均 404，power-levels 的 MOS 电平转换段需要换来源或降级。",
     "侧边栏变更点已写进 sidebar_notes，交由复核步骤统一改；本步没有新增 backlog 条目，队列还有 rust-embedded / thermal / bms / canopen-lin 四条 + 377 个短页，不存在「无可做任务」。"
