@@ -2109,11 +2109,53 @@
       "desc_len": 51,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "GNU gprof 手册（编译与链接、flat profile、采样误差与 `-s` 合并）",
+          "url": "https://sourceware.org/binutils/docs/gprof/"
+        },
+        {
+          "title": "Linux 内核 `perf stat` 手册页（`-e`、`-d`、`-r` 的语义与输出字段）",
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/tools/perf/Documentation/perf-stat.txt"
+        },
+        {
+          "title": "Linux 内核 `perf record` 手册页（`-F/--freq`、`-g`、`--call-graph` 与帧指针注意事项）",
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/tools/perf/Documentation/perf-record.txt"
+        },
+        {
+          "title": "ESP-IDF 编程指南「Application Level Tracing Transport (apptrace)」",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tracing/transports.html"
+        },
+        {
+          "title": "freertos.html",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/freertos.html"
+        },
+        {
+          "title": "real_time_stats README",
+          "url": "https://github.com/espressif/esp-idf/blob/v6.1.1/examples/system/freertos/real_time_stats/README.md"
+        },
+        {
+          "title": "Arm CMSIS Core 头文件 `core_cm4.h`（`DWT_BASE`、`DWT->CYCCNT`、`DWT_CTRL_CYCCNTENA_Msk`、`CoreDebug_DEMCR_TRCENA_Ms…",
+          "url": "https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/Core/Include/core_cm4.h"
+        },
+        {
+          "title": "ESP-IDF 头文件 `esp_cpu.h`（`esp_cpu_get_cycle_count()` 的语义与返回值）",
+          "url": "https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_hw_support/include/esp_cpu.h"
+        },
+        {
+          "title": "Brendan Gregg 的 FlameGraph 工具链（`stackcollapse-perf.pl`、`flamegraph.pl`）",
+          "url": "https://github.com/brendangregg/FlameGraph"
+        },
+        {
+          "title": "strace 手册页（`-c` 汇总、`-f` 跟随子进程）",
+          "url": "https://man7.org/linux/man-pages/man1/strace.1.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 120 行补到 312 行：瓶颈分类、采样 vs 插桩、MCU 的 DWT/GPIO 翻转/FreeRTOS stats、Linux 的 perf/火焰图/strace、误差与优化顺序；≥3 段代码、定位流程 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 10
     },
     "docs/course/l7-engineering/project-template.mdx": {
       "title": "项目模板与规范",
@@ -2126,11 +2168,45 @@
       "desc_len": 53,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "ESP-IDF 构建系统（最小工程、`idf_component_register` 的参数、`REQUIRES`/`PRIV_REQUIRES` 的传递规则、`PROJECT_VER` 的取值顺序）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/build-system.html"
+        },
+        {
+          "title": "ESP-IDF 工程配置指南（`sdkconfig` 与 `sdkconfig.defaults` 的加载顺序、`CONFIG_` 宏、`Kconfig.projbuild` 的位置）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/kconfig/project-configuration-guide.html"
+        },
+        {
+          "title": "Kconfig 语言参考（`bool`/`int`/`string`/`hex`、`range`、`default`、`depends on`、`menu`、`choice`）",
+          "url": "https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html"
+        },
+        {
+          "title": "应用镜像格式（`esp_app_desc_t` 的字段、32 字节上限、`esp_app_get_description()`）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/app_image_format.html"
+        },
+        {
+          "title": "语义化版本 2.0.0 规范",
+          "url": "https://semver.org/"
+        },
+        {
+          "title": "Keep a Changelog 1.1.0（六类变更、`Unreleased`、日期格式、`[YANKED]`）",
+          "url": "https://keepachangelog.com/en/1.1.0/"
+        },
+        {
+          "title": "Git 钩子文档（`pre-commit` 的语义、`core.hooksPath`、`--no-verify`）",
+          "url": "https://git-scm.com/docs/githooks"
+        },
+        {
+          "title": "CMake `target_include_directories` 的 `PUBLIC`/`PRIVATE`/`INTERFACE` 作用域",
+          "url": "https://cmake.org/cmake/help/latest/command/target_include_directories.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 127 行补到 315 行：目录与模块边界、命名规范、错误处理模式、日志规范、Kconfig/CMake/头文件三层配置、版本号与固件标识、提交检查与 CI 钩子；≥3 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 8
     },
     "docs/course/l7-engineering/projects/01-env-monitor.mdx": {
       "title": "项目一 · 室内环境监测终端",
@@ -2261,12 +2337,34 @@
       "claim_score": 132,
       "desc_len": 62,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 46,
+      "fixes": 12,
+      "sources": [
+        {
+          "title": "乐鑫《Inter-IC Sound (I2S)》ESP-IDF 文档（ESP32-S3）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2s.html"
+        },
+        {
+          "title": "乐鑫《ESP32-S3 Series Datasheet》v2.2",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Analog Devices / Maxim《MAX98357A / MAX98357B》数据手册",
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf"
+        },
+        {
+          "title": "TI《PCM5102》数据手册",
+          "url": "https://www.ti.com/lit/ds/symlink/pcm5102.pdf"
+        },
+        {
+          "title": "乐鑫 `esp-sr` README",
+          "url": "https://github.com/espressif/esp-sr"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "对 ESP-IDF I2S、MAX98357A、PCM5102、ESP32-S3 DS、esp-sr README 与 soc 时钟源核对 46 条：正确 28、已改正 12、无法核实并降级 6。MAX98357A 的 GAIN 五档与 SD_MODE、24 位右移、S3 无 APLL、ESP-SR 支持表与 MultiNet 300 条、4Ω 3.3 V 做不到 3 W 已改。",
+      "source_count": 5
     },
     "docs/hardware/boards/esp/devkitc-1.mdx": {
       "title": "ESP32-S3-DevKitC-1（乐鑫官方开发板）",
@@ -2278,12 +2376,46 @@
       "claim_score": 133,
       "desc_len": 160,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 43,
+      "fixes": 8,
+      "sources": [
+        {
+          "title": "乐鑫《ESP32-S3-DevKitC-1 v1.1 用户指南》",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "title": "乐鑫《ESP32-S3-DevKitC-1 v1.0 用户指南》",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html"
+        },
+        {
+          "title": "乐鑫《ESP32-S3-DevKitC-1 V1.1 原理图》（2022-11-30）",
+          "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf"
+        },
+        {
+          "title": "乐鑫《ESP32-S3 Series Datasheet》v2.2",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "乐鑫《ESP32-S3-WROOM-1 & WROOM-1U Datasheet》v1.8",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
+        },
+        {
+          "title": "SG Micro《SGM2212 800mA, Low Noise, Low Quiescent Current, High PSRR, Low Dropout Linear Regulator》数据手册（JULY …",
+          "url": "https://www.sg-micro.com/rect/assets/54089b71-cc25-4f36-af2e-34b07f00a108/SGM2212.pdf"
+        },
+        {
+          "title": "arduino-esp32 4.0.0 发布页",
+          "url": "https://github.com/espressif/arduino-esp32/releases"
+        },
+        {
+          "title": "ESP-IDF 快速入门",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/index.html"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "对 UG11/UG10/DS v2.2/WM v1.8/SCH v1.1/SGM2212 核对 43 条：正确 32、已改正 6、无法核实并降级 5。核心改正：N8R2 是四线 PSRAM 不占 35/36/37、模组没有 32.768 kHz 晶振、v1.0 的 USB 原文是 not fully implemented；补 GPIO3 strapping；参考资料改为 9 条 URL。",
+      "source_count": 8
     },
     "docs/hardware/boards/esp/esp32-c3.mdx": {
       "title": "ESP32-C3（ESP32-C3-DevKitM-1）",
@@ -4431,8 +4563,8 @@
       "claim_score": 101,
       "desc_len": 75,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 10,
+      "claims_checked": 41,
+      "fixes": 14,
       "sources": [
         {
           "url": "https://www.i2c-bus.org/addressing/",
@@ -4453,11 +4585,36 @@
         {
           "url": "https://www.i2c-bus.org/i2c-primer/analysing-obscure-problems/blocked-bus/",
           "title": "i2c-bus.org — blocked bus"
+        },
+        {
+          "title": "NXP《UM10204 I2C-bus specification and user manual》",
+          "url": "https://cache.nxp.com/docs/en/user-guide/UM10204.pdf"
+        },
+        {
+          "title": "Arduino `Wire.endTransmission()` 语言参考",
+          "url": "https://docs.arduino.cc/language-reference/en/functions/communication/wire/endTransmission/"
+        },
+        {
+          "title": "Linux 内核 `drivers/iio/light/bh1750.c`",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/iio/light/bh1750.c"
+        },
+        {
+          "title": "Bosch BMP280 数据手册",
+          "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf"
+        },
+        {
+          "title": "ADI DS3231 数据手册",
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf"
+        },
+        {
+          "title": "TI PCF8574 数据手册",
+          "url": "https://www.ti.com/lit/ds/symlink/pcf8574.pdf"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 65 行扩到 351 非空行：补地址语法、保留地址、冲突五形态、TCA9548A、总线恢复、扫描代码与 i2cdetect 验证。"
+      "notes": "对 UM10204、TCA9548A、i2cdetect(8)、Arduino Wire、BMP280/DS3231/PCF8574 与 Linux bh1750 驱动核对 41 条：正确 37、已改正 2、无法核实并降级 2。UM10204 链接换 cache.nxp.com、TCA9548A 表号与「一次只开一个」的语义已改，模块地址表补核对说明。",
+      "source_count": 11
     },
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
@@ -4470,11 +4627,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 7,
+      "fixes": 8,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「九个」改为「十个」，并在专题表尾补「CAN 上层协议」入口，指向 ./canopen-lin/；其余段落未动。"
+      "notes": "硬件板块首页把横向专题数从「十个」改为「十一个」，并在专题表尾补「以太网硬件」入口，指向 ./ethernet/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -7634,11 +7792,57 @@
       "desc_len": 53,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "ST RM0008（STM32F101/102/103/105/107 参考手册）",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "ST RM0090（STM32F405/407/415/417/427/437/429/439 参考手册）",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "ST RM0440（STM32G4 系列参考手册）",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "ST RM0394（STM32L41x/42x/43x/44x/45x/46x 参考手册）",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0394-stm32l41xxx42xxx43xxx44xxx45xxx46xxx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "ST DS5319（STM32F103x8/xB 数据手册）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "cmsis-device-l4",
+          "url": "https://github.com/STMicroelectronics/cmsis-device-l4"
+        },
+        {
+          "title": "cmsis-device-g4",
+          "url": "https://github.com/STMicroelectronics/cmsis-device-g4"
+        },
+        {
+          "title": "Espressif ESP32 数据手册（34 个可编程 GPIO、最多 18 通道 12 位 SAR ADC、strapping 脚）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif ESP32-S3 数据手册（45 个 GPIO、4 个 strapping、片内 Flash/PSRAM 占用 6 或 7 个 GPIO、最多 20 通道 ADC）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif ESP32-C3 数据手册（22 个 GPIO、3 个 strapping、片内 Flash 占用 6 个 GPIO、最多 6 通道 ADC）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf"
+        },
+        {
+          "title": "ESP-IDF SoC 能力宏（`soc_caps.h` 中的 `SOC_ADC_CHANNEL_NUM`、`SOC_USB_OTG_SUPPORTED` 等）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/soc_caps.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 112 行补到 284 行：四种移植粒度、外设差异清单、STM32F1→F4/G4/L4 与 ESP32→S3/C3/C6 的具体差异、八步移植顺序、验证清单与回退；≥3 段代码、决策树 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 11
     },
     "docs/software/algorithms/01-complexity.mdx": {
       "title": "复杂度与实测：O(n) 只是起点",
@@ -14346,8 +14550,8 @@
       "claim_score": 96,
       "desc_len": 77,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 44,
+      "fixes": 6,
       "sources": [
         {
           "title": "Microchip，LIN Protocol Support on UART Modules（TB2076）",
@@ -14376,11 +14580,20 @@
         {
           "title": "ST，RM0008 Reference manual",
           "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "TI，TJA1021 ISO 17987/LIN 2.x/SAE J2602 transceiver",
+          "url": "https://cache.nxp.com/docs/en/data-sheet/TJA1021.pdf"
+        },
+        {
+          "title": "LIN Consortium，LIN Protocol Specification Revision 1.3（大学镜像的规范原文）",
+          "url": "https://lniv.fe.uni-lj.si/courses/ndes/LIN_Spec_1_3.pdf"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 303 行（id 02-lin）：单线 12 V 主从、帧结构与 PID/校验、调度表与时隙、休眠/唤醒、LIN 2.x 与 SAE J2602、节点设计；≥2 段代码、≥3 张表、≥3 条来源。"
+      "notes": "对 LIN 1.3 规范、TJA1021、TLIN1029-Q1、NI-XNET、RM0008、TB2076 与 dsPIC FRM 核对 44 条：正确 39、已改正 2、无法核实并降级 3。LIN 1.3 已保留 0x3C/0x3D、TLIN1029 45 kΩ 无原文、±2% 补 Table 8.2 出处、Supplier ID 与 2.2A 表述已改。",
+      "source_count": 9
     },
     "docs/hardware/canopen-lin/index.mdx": {
       "title": "CAN 上层协议：CANopen 与 LIN",
@@ -14533,10 +14746,36 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "TI DP83848C/DP83848I/DP83848VYB/DP83848YB 数据手册（SNLS266E） — §4.5 时钟接口、§4.8 复位、§4.9 strapping、§5.6 AC 时序（T2.1.…",
+          "url": "https://www.ti.com/lit/ds/symlink/dp83848c.pdf"
+        },
+        {
+          "title": "TI DP83867IR/DP83867CR 数据手册（SNLS484J） — §6.3 供电与温度、§7.3.3 时钟输出、§7.4.1.1 RGMII（12 根线、125 MHz、16 档 0.25 ns 延迟）…",
+          "url": "https://www.ti.com/lit/ds/symlink/dp83867ir.pdf"
+        },
+        {
+          "title": "Espressif ESP-IDF Ethernet 驱动文档 — 只支持 RMII、REF_CLK 三种模式、GPIO0 strapping、Wi-Fi/APLL 冲突、`phy_addr` 与复位超时、`esp_…",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html"
+        },
+        {
+          "title": "Espressif ESP32 系列数据手册（v5.3） — §4.8.13 片内 MAC（17 根 MII / 9 根 RMII）、§4.10 EMAC 的 IO_MUX 引脚表（第 49 页）。",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "TI AN-1469 PHYTER Design & Layout Guide（SNLA079D） — §2.3 变压器与 Bob Smith、§2.4 MDI 的 EMI 建议、§5.1 MII 终端、§10.2 …",
+          "url": "https://www.ti.com/lit/an/snla079/snla079.pdf"
+        },
+        {
+          "title": "IEEE 802.3 标准 — Clause 22 的 MII 寄存器定义（BMCR、BMSR、PHYIDR）与 MDIO 帧格式。标准本身收费，报文格式与寄存器位定义以 PHY 手册的对应表为准。",
+          "url": "https://standards.ieee.org/ieee/802.3/"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 319 行（id 01-phy-rmii）：MAC 与 PHY 分工、RMII 引脚与时序（50 MHz REF_CLK）、MDIO/MDC、自协商与链路状态、常见 PHY 选型、时钟与复位、链路调试；≥2 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/hardware/ethernet/02-magnetics-poe.mdx": {
       "title": "变压器、RJ45 与 PoE：隔离与供电",
@@ -14550,10 +14789,36 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "TI DP83848C/DP83848I/DP83848VYB/DP83848YB 数据手册（SNLS266E） — §5.2 ESD、§7.2.1.1 典型网络电路、§7.2.1.4 磁性件、Table 7-4 变…",
+          "url": "https://www.ti.com/lit/ds/symlink/dp83848c.pdf"
+        },
+        {
+          "title": "TI DP83867IR/DP83867CR 数据手册（SNLS484J） — §6.2 ESD（MDI ±8 kV）、§9.2.1.1 集成终端与中心抽头、Figure 9-2 四对磁件连接。",
+          "url": "https://www.ti.com/lit/ds/symlink/dp83867ir.pdf"
+        },
+        {
+          "title": "TI TPS2375 数据手册（SLVS525B） — AVAILABLE OPTIONS 表（30.5 V / 39.3 V UVLO）、Table 1 分级电阻与 PD 功率、DET 检测电阻 24.9 kΩ、I…",
+          "url": "https://www.ti.com/lit/ds/symlink/tps2375.pdf"
+        },
+        {
+          "title": "TI TPS2378 数据手册（SLVSB99C） — §7.3.3 分级、§7.3.4 检测（23.75～26.25 kΩ）、Table 1、Table 2（15.4 W / 30 W、37～57 V / 42.5…",
+          "url": "https://www.ti.com/lit/ds/symlink/tps2378.pdf"
+        },
+        {
+          "title": "TI AN-1469 PHYTER Design & Layout Guide（SNLA079D） — §2.3 变压器隔离、Bob Smith 75 Ω + 1000 pF/2 kV、PoE 不适用；§2.4 MD…",
+          "url": "https://www.ti.com/lit/an/snla079/snla079.pdf"
+        },
+        {
+          "title": "Espressif ESP-IDF Ethernet 驱动文档 — PHY 复位与链路检查的软件侧流程。",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 302 行（id 02-magnetics-poe）：变压器与共模扼流、RJ45 与 Bob Smith 端接、隔离耐压与爬电、PoE（802.3af/at）检测/分级/供电、PD 接口与散热、链路不通常见原因；≥2 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/hardware/ethernet/index.mdx": {
       "title": "以太网硬件：PHY、RMII、变压器与 PoE",
@@ -14569,8 +14834,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新栏目首页 61 行（不写 id、sidebar_position 0）：为什么 MCU 要接有线网、MAC/PHY/变压器/RJ45 四段分工、两页顺序、与 CAN/现场总线/电源的分工、PoE 与隔离的安全边界。",
+      "source_count": 0
     }
   },
   "backlog": [],
@@ -15074,5 +15340,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T20:13:40.281Z"
+  "updated_at": "2026-12-13T20:16:09.221Z"
 }
