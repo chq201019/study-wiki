@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 9,
+  "round": 10,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1020,9 +1020,9 @@
       "title": "电源与电源树",
       "section": "course/l1-hardware",
       "lines": 83,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 10,
       "claim_score": 42,
       "desc_len": 73,
       "issues": [],
@@ -1030,7 +1030,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l1-hardware/03-minimum-system.mdx": {
@@ -1088,9 +1088,9 @@
       "title": "从面包板到 PCB",
       "section": "course/l1-hardware",
       "lines": 90,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 10,
       "claim_score": 18,
       "desc_len": 74,
       "issues": [],
@@ -1098,16 +1098,16 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l1-hardware/05-soldering.mdx": {
       "title": "焊接与返修",
       "section": "course/l1-hardware",
       "lines": 89,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 10,
       "claim_score": 11,
       "desc_len": 51,
       "issues": [],
@@ -1115,7 +1115,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l1-hardware/board.mdx": {
@@ -2106,17 +2106,17 @@
       "title": "ESP32-S3（ESP32-S3-DevKitC-1）",
       "section": "hardware/boards/esp",
       "lines": 1078,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 10,
       "claim_score": 193,
       "desc_len": 132,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/esp/index.mdx": {
@@ -2659,9 +2659,9 @@
       "title": "STM32F4（探索者 STM32F407ZGT6）",
       "section": "hardware/boards/stm",
       "lines": 873,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 10,
       "claim_score": 234,
       "desc_len": 162,
       "issues": [
@@ -2670,17 +2670,17 @@
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/stm/g4.mdx": {
       "title": "STM32G4（NUCLEO-G474RE）",
       "section": "hardware/boards/stm",
       "lines": 777,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 10,
       "claim_score": 195,
       "desc_len": 212,
       "issues": [
@@ -2689,8 +2689,8 @@
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/stm/h7.mdx": {
@@ -3635,7 +3635,7 @@
       "lines": 81,
       "status": "polished",
       "lane": "Q",
-      "round": 9,
+      "round": 10,
       "claim_score": 3,
       "desc_len": 49,
       "issues": [],
@@ -5716,9 +5716,9 @@
       "title": "电平与接口",
       "section": "hardware",
       "lines": 431,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 8,
+      "status": "verified",
+      "lane": "V",
+      "round": 10,
       "claim_score": 365,
       "desc_len": 70,
       "issues": [],
@@ -5742,7 +5742,7 @@
           "title": "ESP32-S3 数据手册"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 64 行扩到 431 行：3.3V/5V 互连与分压、电平转换方案、开漏上拉 Rp 区间、噪声容限、ESD 与烧片路径。"
     },
@@ -13331,7 +13331,28 @@
         "/docs/hardware/rf",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 10,
+      "started_at": "2026-12-13T18:45:00+08:00",
+      "closed_at": "2026-12-13T12:11:56.354Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "13a5745",
+      "live": [
+        "/docs/hardware/power-levels",
+        "/docs/hardware/boards/stm/f4",
+        "/docs/hardware/boards/stm/g4",
+        "/docs/hardware/boards/esp/esp32-s3",
+        "/docs/course/l1-hardware/02-power",
+        "/docs/course/l1-hardware/04-pcb-basics",
+        "/docs/course/l1-hardware/05-soldering",
+        "/docs/hardware/measurement",
+        "/docs/hardware/measurement/01-oscilloscope",
+        "/docs/hardware/measurement/02-current-logic",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T10:26:37.303Z"
+  "updated_at": "2026-12-13T12:11:56.413Z"
 }
