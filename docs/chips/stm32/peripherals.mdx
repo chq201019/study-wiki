@@ -1,14 +1,45 @@
 ---
 title: STM32 常用外设实战
 sidebar_position: 4
-description: GPIO/EXTI、UART、ADC、TIM PWM、I2C/SPI 的 HAL 实战，每项与 ESP32 对照，重点讲"STM32 特有的约束"。
+description: GPIO/EXTI、UART、ADC、TIM、I2C/SPI 的 HAL 最小实现与验证方法，每个外设都给出可跑的代码、该查的手册表号和最常见的错误现象。
 ---
 
 # STM32 常用外设实战
 
-原理你在[完整教程 L4](../../course/l4-peripherals/)已经学透了——GPIO 电平与上拉、UART 字节帧、ADC 逐次逼近、PWM 平均效应、I2C 应答机制，全部通用。这一页只干两件事：给出每个外设的 **HAL 实战骨架**，以及**每个外设上 STM32 特有的约束/方言**（ESP32 没有或不一样的部分）。
+原理你在[完整教程 L4](../../course/l4-peripherals/)已经学透了——GPIO 电平与上拉、UART 字节帧、ADC 逐次逼近、PWM 平均效应、I2C 应答机制，全部通用。这一页不重讲原理，只干三件事：给出每个外设的 **HAL 最小实现**、**STM32 特有的约束**（ESP32 没有或不一样的部分）、以及**怎么确认它真的在工作**。
 
-约定：以下均基于 F1 系列（蓝板），CubeMX 已配好对应外设。换 F4/G4 思路不变，只有函数名细节差异（如 `HAL_ADCEx_Calibration_Start`）。
+约定：均基于 F1 系列（蓝板 STM32F103C8T6）、CubeMX 生成的 HAL 工程、系统时钟 72 MHz。换 F4/G4 思路不变，函数名细节有差异（例如 F4 的 ADC 校准签名不同）。
+
+## 0. 目标与前提
+
+读完这一页，你应该能：
+
+- 给任意引脚配好 EXTI，并说清它为什么只能走固定的 EXTI 线、中断优先级怎么排
+- 用 UART DMA + IDLE 收不定长帧，出错时能分辨 ORE / FE / NE
+- 把 ADC 从"能读数"做到"知道数准不准"：校准、采样时间、Vrefint 反推 VDDA
+- 用 TIM 做 PWM、测频测占空比、读增量编码器，并用 DMA 连续改占空比
+- 判断 I2C 卡死是地址错、上拉不对、还是从机在拉伸时钟
+- 用示波器、万用表和串口把每个外设验证一遍，而不是"编译过了就算"
+
+```mermaid
+flowchart LR
+  subgraph 输入
+    PIN[GPIO 电平] --> EXTI[EXTI 线]
+    RX[USART RX] --> DMA1[DMA1 通道]
+    AIN[模拟输入] --> ADC[ADC1 规则组]
+    ENC[编码器 A/B] --> TIM[TIM 编码器接口]
+  end
+  EXTI --> NVIC[NVIC 优先级]
+  DMA1 --> MEM[SRAM 缓冲区]
+  ADC --> MEM
+  TIM --> CCR[CCR 捕获值]
+  NVIC --> CPU[CPU / 回调]
+  MEM --> CPU
+  CCR --> CPU
+  CPU --> TX[USART TX / PWM 输出]
+```
+
+这张图就是本页的组织方式：**每个外设最终都落到"谁在什么时候通知 CPU"**。通知方式是中断、DMA 完成事件，或者干脆轮询——选错通知方式，代码就会又慢又不稳。
 
 ## 1. GPIO 与外部中断（EXTI）
 
@@ -22,23 +53,61 @@ GPIO_PinState s = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0);  // 读输入
 
 **STM32 特有约束一：模式枚举比 ESP32 细**。CubeMX 里 GPIO 有 `Input / Output PP（推挽）/ Output OD（开漏）/ Analog / EXTI 模式`。推挽和开漏的区别在[本站 GPIO 上拉下拉本质一节](../../course/l4-peripherals/gpio)讲过：**I2C 必须开漏、线与场景必须开漏**——ESP32 里 I2C 驱动自动帮你配好，STM32 里软件模拟 I2C 或检查波形时要自己知道选 OD。
 
-**特有约束二：中断引脚走 EXTI 线，且"同号线不共存"**。每个引脚都能触发 EXTI（外部中断控制器），但规则是 **PA0、PB0、PC0 共用 EXTI0 线**——同一时刻只能一个。ESP32 的 GPIO 中断是每脚独立的，这是最典型的"方言差异"：
+**特有约束二：中断引脚走 EXTI 线，且"同号线不共存"**。每个引脚都能触发 EXTI，但规则是 **PA0、PB0、PC0 共用 EXTI0 线**——同一时刻只能选一个。选择的寄存器是 `AFIO_EXTICR1`～`EXTICR4`，每 4 位选一个端口（`0000` = PA、`0001` = PB、`0010` = PC……），见 RM0008 §9.4.3。ESP32 的 GPIO 中断是每脚独立的，这是最典型的"方言差异"：
+
+| EXTI 线 | 可选的引脚 | 对应中断向量 |
+| --- | --- | --- |
+| EXTI0 | PA0 / PB0 / PC0 / PD0 … | `EXTI0_IRQHandler` |
+| EXTI1 | PA1 / PB1 / PC1 / PD1 … | `EXTI1_IRQHandler` |
+| EXTI2 | PA2 / PB2 / PC2 / PD2 … | `EXTI2_IRQHandler` |
+| EXTI3 | PA3 / PB3 / PC3 / PD3 … | `EXTI3_IRQHandler` |
+| EXTI4 | PA4 / PB4 / PC4 / PD4 … | `EXTI4_IRQHandler` |
+| EXTI5～9 | PA5～PA9 / PB5～PB9 … | `EXTI9_5_IRQHandler`（5～9 共用一个向量） |
+| EXTI10～15 | PA10～PA15 / PB10～PB15 … | `EXTI15_10_IRQHandler`（10～15 共用一个向量） |
+
+最后两行是新手最容易漏的：**EXTI5～9 共用 `EXTI9_5_IRQHandler`，10～15 共用 `EXTI15_10_IRQHandler`**。你在 CubeMX 里勾了 PB5 和 PB6 两个中断，生成的启动文件里只有一个向量，两个引脚的回调都会进 `HAL_GPIO_EXTI_Callback`，靠 `GPIO_Pin` 参数区分。
+
+完整的按键中断骨架：
 
 ```c
-// CubeMX 里给 PB0 配 GPIO_EXTI0 模式后自动生成：
-HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)   // 中断回调（HAL 统一入口）
+/* CubeMX: PB0 配 GPIO_EXTI0，下降沿触发；NVIC 里使能 EXTI0 中断 */
+void app_key_init(void)
+{
+  HAL_NVIC_SetPriority(EXTI0_IRQn, 5, 0);   /* 数值越大优先级越低 */
+  HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+}
+
+/* 函数名必须与启动文件里的向量名一致，不能自己改名 */
+void EXTI0_IRQHandler(void)
+{
+  HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_0);     /* 先清 EXTI->PR，再调回调 */
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
   if (GPIO_Pin == KEY_Pin) {
-    // 注意：这里在中断上下文！快进快出，别 HAL_Delay
+    g_key_tick = HAL_GetTick();             /* 只记时间戳，消抖放主循环 */
   }
 }
 ```
+
+三个关键点：
+
+1. **`HAL_GPIO_EXTI_IRQHandler` 会先清挂起位再调回调**（HAL 源码里就是 `__HAL_GPIO_EXTI_CLEAR_IT` 紧跟 `HAL_GPIO_EXTI_Callback`），所以回调里不用再清。反过来，如果你绕过它直接写 `HAL_GPIO_EXTI_Callback(...)`，挂起位永远不清，会变成中断风暴——主循环一行都跑不到。
+2. **中断里禁止阻塞调用**。`HAL_Delay` 依赖 SysTick，而 SysTick 优先级通常低于 EXTI，在 EXTI 里等 SysTick 等于自己把自己锁死。要延时就让出中断，回主循环或 RTOS 任务里做。
+3. **优先级数值是反的**：Cortex-M 里 0 最高。F1 只实现了 4 个优先级位，HAL 默认 `NVIC_PRIORITYGROUP_4`（4 位全给抢占优先级，没有子优先级），也就是 0～15 共 16 级，见 PM0056 §4.4.5 与表 45。分组改错会让"抢占"和"子优先级"的含义整体错位，这和[中断深入](./interrupt-deep)里讲的是同一件事。
 
 按键消抖思路和[快速上手 QS-4](../../quickstart/adc-dac)一致：中断里只记时间戳，延迟判断放主循环。
 
 ## 2. UART：轮询 → 中断 → DMA 三段进化
 
-F1 蓝板的 USART1 接 PA9(TX)/PA10(RX)，CubeMX 配好 115200-8-N-1 后：
+F1 蓝板的 USART1 接 PA9(TX)/PA10(RX)，CubeMX 配好 115200-8-N-1 后，三种写法对应三种负载：
+
+| 写法 | CPU 占用 | 适合 | 掉字节的风险 |
+| --- | --- | --- | --- |
+| `HAL_UART_Transmit/Receive` 轮询 | 全程占用 | 调试打印、几十字节 | 高：收的时候别的都别干 |
+| `HAL_UART_Receive_IT` 单字节中断 | 每字节一次中断 | 低频命令、协议简单 | 中：中断被更高的优先级挡住就 ORE |
+| DMA + IDLE | 每帧一次中断 | 不定长数据帧、高速率 | 低：DMA 在后台搬，CPU 只处理整帧 |
 
 ```c
 // 阻塞式（最简单，量小时够用）
@@ -54,7 +123,80 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
 }
 ```
 
-**printf 重定向**（STM32 的"串口打印"要先做这一步，ESP32 里 `printf` 开箱即用）：
+### 2.1 DMA + IDLE：收不定长帧的标准答案
+
+串口协议的帧长通常不固定（Modbus、GPS、自定义 JSON 都这样）。靠"收满 N 字节"判断不了帧尾，靠"超时"又要自己写定时器。STM32 的 USART 自带一个硬件判据：**总线空闲（IDLE）**——接收线上超过一个字符时间没有新数据，IDLE 位置 1。RM0008 的 USART_SR 说明里写得很明确：IDLE 由硬件在检测到空闲线时置位，**清除方式是"先读 SR 再读 DR"的软件序列**（§USART_SR 位 4）。
+
+```c
+#define RX_SIZE 256
+static uint8_t rx_buf[RX_SIZE];
+
+void uart_dma_start(void)
+{
+  /* 较新的 CubeF1 HAL 提供这个 API：收满或 IDLE 都会回调 */
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rx_buf, RX_SIZE);
+  /* 只要整帧事件，不要半传输事件，否则一帧会被处理两次 */
+  __HAL_DMA_DISABLE_IT(huart1.hdmarx, DMA_IT_HT);
+}
+
+/* 收到的字节数由 Size 给出，不需要自己算 DMA 剩余计数 */
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+{
+  if (huart->Instance == USART1) {
+    ringbuf_push(rx_buf, Size);                              /* 整帧入环形缓冲 */
+    HAL_UARTEx_ReceiveToIdle_DMA(huart, rx_buf, RX_SIZE);    /* 必须重新挂！ */
+  }
+}
+```
+
+`RX_SIZE` 的类型是 `uint16_t`，所以单次最多 65535 字节；更大的帧要么分段，要么改用循环 DMA + 自己算位置。
+
+老工程里没有 `ReceiveToIdle_DMA` 时，用普通 DMA 加手动开 IDLE 中断，原理完全一样：
+
+```c
+/* 老写法：DMA 循环收 + 手动开 IDLE 中断 */
+HAL_UART_Receive_DMA(&huart1, rx_buf, RX_SIZE);
+__HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
+
+void USART1_IRQHandler(void)
+{
+  HAL_UART_IRQHandler(&huart1);                    /* 让 HAL 处理 RXNE/错误 */
+  if (__HAL_UART_GET_FLAG(&huart1, UART_FLAG_IDLE)) {
+    __HAL_UART_CLEAR_IDLEFLAG(&huart1);            /* 内部就是读 SR 再读 DR */
+    uint16_t pos = RX_SIZE - __HAL_DMA_GET_COUNTER(huart1.hdmarx);
+    packet_done(rx_buf, pos);
+  }
+}
+```
+
+注意这段 `USART1_IRQHandler` **没有参数**——它是中断向量，不是你随便定义的函数。原页面曾经把它写成带 `UART_HandleTypeDef *` 参数，那样链接阶段就会因为向量表里的名字对不上而进默认死循环。
+
+### 2.2 出错时先分清 ORE / FE / NE
+
+接收错误不会让程序崩溃，但会静默丢数据。HAL 把这些错误汇总进 `huart->ErrorCode`，在 `HAL_UART_ErrorCallback` 里能逐位判断：
+
+| 错误位 | 含义 | 常见原因 | 处理 |
+| --- | --- | --- | --- |
+| `HAL_UART_ERROR_ORE` | 溢出：RDR 还没被读走，新字节又来了 | 中断被长时间关闭、优先级太低、波特率太高 | 提高中断优先级 / 改 DMA / 降波特率 |
+| `HAL_UART_ERROR_FE` | 帧错误：停止位不对 | 两边波特率不一致、电平不匹配（3.3 V 对 5 V）、没共地 | 对波特率、查电平、共地 |
+| `HAL_UART_ERROR_NE` | 噪声：采样到毛刺 | 线太长、无屏蔽、电机干扰 | 缩短线、加屏蔽/磁珠、降速 |
+| `HAL_UART_ERROR_PE` | 校验错 | 校验位配置不一致 | 两边都开或都关 |
+
+```c
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+{
+  if (huart->ErrorCode & HAL_UART_ERROR_ORE) { /* 统计丢包，必要时提高优先级 */ }
+  if (huart->ErrorCode & HAL_UART_ERROR_FE)  { /* 九成是波特率或地线问题 */ }
+  /* 错误会终止本次接收，必须重新挂，否则串口从此收不到东西 */
+  HAL_UARTEx_ReceiveToIdle_DMA(huart, rx_buf, RX_SIZE);
+}
+```
+
+最后一个坑很隐蔽：**HAL 在错误处理里会把接收状态复位，回调不重新挂接收就永久静默**。现象是"跑了几天突然收不到数据，重启就好"。
+
+### 2.3 printf 重定向
+
+STM32 的"串口打印"要先做这一步，ESP32 里 `printf` 开箱即用：
 
 ```c
 #include <stdio.h>
@@ -65,27 +207,96 @@ int fputc(int ch, FILE *f) {                       // Keil/ArmCC 写法
 // GCC（CubeIDE）改写 int __io_putchar(int ch) 同理
 ```
 
-**方言差异对照**：ESP32 的 `uart_write_bytes` 天生异步带环形缓冲；HAL 的阻塞式发长包会卡 CPU——所以 STM32 实战里 UART 进阶方向是 **DMA 收发**（见[进阶页](./rtos-dma-power)）。
+阻塞式 `fputc` 在 115200 下每字节约 87 µs，打印一行 40 字符就是 3.5 ms——**别在中断或控制循环里 printf**。要非阻塞就自己写环形缓冲 + DMA 发送，不要在 `fputc` 里等。
 
 ## 3. ADC：先校准，再谈精度
 
-F1 的 ADC 是 12 位逐次逼近型（原理见[L4 ADC 一节](../../course/l4-peripherals/adc-dac)，完全一致）。STM32 特有的两件事：
+F1 的 ADC 是 12 位逐次逼近型，最多 18 个通道（16 个外部 + 2 个内部），原理见 [L4 ADC 一节](../../course/l4-peripherals/adc-dac)，误差来源见[ADC 深入](./adc-deep)。这里只讲 HAL 实战里必须做对的三步。
+
+### 3.1 时钟、采样时间与转换时间
+
+RM0008 §11.1 写死了硬限制：**ADC 输入时钟由 PCLK2 分频得到，不得超过 14 MHz**。72 MHz 主频下 PCLK2 = 72 MHz，预分频只能选 /6（12 MHz）或 /8（9 MHz），选 /4 就是 18 MHz，超规。
+
+转换时间有现成公式（RM0008 §11.6）：
+
+```text
+Tconv = 采样时间 + 12.5 个 ADC 周期
+```
+
+采样时间由 `SMP[2:0]` 逐通道设置，可选 1.5、7.5、13.5、28.5、41.5、55.5、71.5、239.5 个周期。手册给的例子很直观：ADCCLK = 14 MHz、采样 1.5 周期时，Tconv = 14 周期 = 1 µs。也就是说**最快也就 1 MSa/s 左右**，还要留给多通道轮询。
+
+采样时间不是越短越好：源阻抗越高，采样电容充电越慢，时间不够就会读到偏低的电压。这是 [ADC 深入](./adc-deep)里"采样时间必须匹配源阻抗"那一节的内容。
+
+### 3.2 校准：上电后一次，别忘了
+
+RM0008 §11.4 的原话是"建议每次上电后都做一次校准"：校准会为电容阵列的每个电容算出修正码，之后的转换都用它扣掉误差。HAL 里就是一行：
+
+```c
+HAL_ADCEx_Calibration_Start(&hadc1);   /* 必须在 HAL_ADC_Start 之前 */
+```
+
+调用前 ADC 必须已经上电（`ADON = 1`）至少两个 ADC 时钟周期。CubeMX 生成的 `MX_ADC1_Init()` 里已经置了 ADON，所以紧跟初始化调用即可。**漏掉校准的典型现象是读数出现固定偏差，而且换一块板子偏差还不一样**——因为每个芯片的电容阵列都不同。
+
+### 3.3 单通道轮询（最小可跑）
 
 ```c
 HAL_ADC_Start(&hadc1);
-HAL_ADC_PollForConversion(&hadc1, 10);
-uint16_t raw = HAL_ADC_GetValue(&hadc1);           // 0~4095
-float volt = raw * 3.3f / 4095.0f;
+if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK) {
+  uint16_t raw = HAL_ADC_GetValue(&hadc1);   /* 0～4095 */
+  float volt = raw * 3.3f / 4095.0f;         /* 3.3 只是名义值，见 3.5 */
+}
+HAL_ADC_Stop(&hadc1);
 ```
 
-1. **参考电压不是决定好的**：ESP32 模组出厂校准存在 eFuse 里，`esp_adc_cal` 直接给修正值；STM32 的换算基于 **VDDA 引脚实际电压**——供电是 3.27V 还是 3.34V，满量程就漂。精密场合要么测供电，要么用内部基准通道（F1 有 Vrefint 通道反推 VDDA）
-2. **F1 的 ADC 时钟上限 14MHz**：72MHz 主频下 ADC 预分频必须选 /6（12MHz），超了精度崩坏。**每个外设有自己的时钟树分支约束**，这是 STM32 时钟树的"分支纪律"，CubeMX 会标红违规，但要知道红在哪
+### 3.4 多通道 + DMA：规则组扫描
 
-另外注意 F1 的 ADC 和 ESP32 的 ADC2 一样**有共享冲突**（注入/规则组、双 ADC 交替）——常规单通道轮询够用时不用管。
+多通道必须让 ADC 自己按顺序扫，再用 DMA 把结果搬走，否则 CPU 要在每个通道间切换。CubeMX 里把几个通道加进规则组、打开 Scan Conversion Mode、DMA Continuous Requests，DMA 选 **DMA1 通道 1**（ADC1 的请求固定在这个通道，见 RM0008 表 78）。
 
-## 4. TIM：定时器的"四大家族"与 PWM
+```c
+#define ADC_N 4
+static uint16_t adc_raw[ADC_N];   /* DMA 外设数据宽度配 Half Word，缓冲区就按 uint16_t 声明 */
 
-STM32 的 TIM（Timer）相当于 ESP32 里"定时器 + LEDC + MCPWM"三样合一，家族庞大：
+void adc_dma_start(void)
+{
+  HAL_ADCEx_Calibration_Start(&hadc1);
+  /* HAL 的形参类型是 uint32_t*，这里只是传地址；实际搬运宽度由 DMA 配置决定 */
+  HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_raw, ADC_N);
+}
+
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+  /* 规则组按 CubeMX 里的顺序存放：adc_raw[3] 是 Vrefint */
+  float vdda = 1.20f * 4095.0f / (float)adc_raw[3];
+  float v0   = (float)adc_raw[0] * vdda / 4095.0f;
+  (void)v0;
+}
+```
+
+那个 `(uint32_t *)` 强转是 HAL 的历史包袱，不是让你把缓冲区声明成 32 位：如果 DMA 配成 Word 宽度而缓冲区是 `uint16_t`，相邻通道的数据会互相覆盖，现象是"通道值两两相同、跳变"。
+
+### 3.5 Vrefint：不用万用表也能知道 VDDA
+
+F1 内部有一个稳定的 1.20 V 基准（DS5319 表 12：1.16～1.26 V），接在 ADC1 的通道 17 上。它是比例式的：**读数与 VDDA 成反比**，所以可以反推实际供电：
+
+```text
+VDDA = VREFINT × 4095 / raw_vrefint
+```
+
+VDDA = 3.300 V、VREFINT = 1.200 V 时，理论读数约 1489；如果读到 1440，说明 VDDA 其实约 3.41 V，你按 3.3 V 换算的电压全都偏低 3%。代码见上一节。使用时要把 `ADC1->CR2` 的 `TSVREFE` 置 1（CubeMX 勾了内部通道会自动置位），采样时间给足——DS5319 表 12 给 Vrefint 的最短采样时间是 5.1 µs，保险起见直接给 239.5 周期。
+
+### 3.6 内部温度传感器：能测趋势，不能当温度计
+
+温度传感器接通道 16，公式在 RM0008 §11.10：
+
+```text
+Temperature = (V25 − VSENSE) / Avg_Slope + 25
+```
+
+DS5319 表 51 给了参数：V25 典型 1.43 V、Avg_Slope 典型 4.3 mV/℃，推荐采样时间 17.1 µs。**注意手册自己就提醒**：这条线的偏移逐片不同（可差 45 ℃），它适合检测温度变化趋势，要绝对温度请用外部传感器。
+
+## 4. TIM：定时器的"四大家族"与四种用法
+
+STM32 的 TIM 相当于 ESP32 里"定时器 + LEDC + MCPWM"三样合一，家族庞大：
 
 | 类型 | 代表 | 干什么 |
 | --- | --- | --- |
@@ -94,7 +305,11 @@ STM32 的 TIM（Timer）相当于 ESP32 里"定时器 + LEDC + MCPWM"三样合�
 | 基本定时器 | TIM6/TIM7 | 只能定时触发（常给 ADC 打拍子） |
 | SysTick | 内核级 | HAL_Delay 的心跳，别拿去做别的 |
 
-PWM 实战（CubeMX 里把 TIM3 CH1 配成 PWM Generation，输出到 PA6）：
+**先记住一个时钟坑**：TIM2～TIM4 挂在 APB1 上（36 MHz），但 RM0008 §7.2 明确写了，APB 预分频不为 1 时**定时器时钟是 APB 频率的两倍**。所以 PCLK1 = 36 MHz 时 TIM2 的计数时钟仍是 72 MHz。按 36 MHz 算 PSC，PWM 频率会差一倍——这是"示波器一量频率不对"的头号原因。
+
+### 4.1 PWM：PSC 和 ARR 两个数决定一切
+
+CubeMX 里把 TIM3 CH1 配成 PWM Generation，输出到 PA6：
 
 ```c
 // 预分频 PSC=71 → 计数频率 72MHz/72=1MHz
@@ -103,11 +318,101 @@ HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
 __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, 500);  // 50% 占空比（0~999）
 ```
 
-**和 ESP32 的 PWM 对照**：LEDC 是"通道↔引脚自由映射"，TIM 是"通道固定落在定时器附带的引脚上"（复用表决定）；LEDC 频率分辨率 14 位可调，STM32 的分辨率由 **ARR（自动重装值）** 决定——你配 PSC 和 ARR 两个数联合决定"频率多高、每级多细"。这两个数的取舍关系就是[本站 PWM 平均效应一节](../../course/l4-peripherals/pwm)的原理翻成方言。
+公式只有两条：
+
+```text
+f_PWM  = f_TIM / ((PSC + 1) × (ARR + 1))
+分辨率 = 1 / (ARR + 1)
+```
+
+72 MHz、PSC=71、ARR=999：1 MHz / 1000 = 1 kHz，分辨率 0.1%。想更细就加大 ARR，代价是频率降低——这就是[本站 PWM 平均效应一节](../../course/l4-peripherals/pwm)的原理翻成方言。ESP32 的 LEDC 是"通道↔引脚自由映射、分辨率 14 位可调"；STM32 的通道固定落在定时器附带的引脚上（复用表决定），分辨率由 ARR 决定。
+
+改占空比时如果出现"偶发一拍的毛刺"，检查 `OCxPE`（CCR 预装载）是否打开：不开的话，你在计数器跑到一半时改 CCR，当前周期就会被截短。
+
+### 4.2 输入捕获：测频与测占空比
+
+STM32 有一个专门模式叫 **PWM 输入模式**：同一个 TI1 输入被两个捕获通道使用，一个抓上升沿、一个抓下降沿，同时把从模式配成复位（RM0008 §15.3.6）。结果非常省事：
+
+- `CCR1` = 一个完整周期的计数值
+- `CCR2` = 高电平的计数值
+
+```c
+/* CubeMX: TIM3 CH1 配 "PWM Input on CH1"，预分频 71 → 计数时钟 1 MHz */
+HAL_TIM_IC_Start(&htim3, TIM_CHANNEL_1);        /* 周期捕获 */
+HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_2);     /* 高电平捕获，用中断取数 */
+
+void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
+{
+  if (htim->Instance == TIM3 && htim->Channel == HAL_TIM_ACTIVE_CHANNEL_2) {
+    uint32_t period = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1) + 1;
+    uint32_t high   = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_2);
+    g_freq_hz  = 1000000u / period;
+    g_duty_pct = high * 100u / period;
+  }
+}
+```
+
+`+1` 不能省：计数器从 0 数到 CCR1 后被复位，实际周期是 CCR1 + 1 个计数。要测更高频率就把 PSC 调小；要测更低频率就调大 PSC，或者用溢出中断把 16 位计数扩展成 32 位。
+
+### 4.3 编码器接口：硬件替你数脉冲
+
+把 TIM2 的 CH1/CH2 接到编码器 A/B 相，CubeMX 选 Encoder Mode，`SMS = 011` 表示**在 TI1 和 TI2 的两个边沿都计数**，也就是一圈的计数是线数的 4 倍（RM0008 §15.3.12 与表 85）。方向由硬件写进 `TIMx_CR1` 的 `DIR` 位，不需要软件判断先后。
+
+```c
+HAL_TIM_Encoder_Start(&htim2, TIM_CHANNEL_ALL);
+int16_t count = (int16_t)__HAL_TIM_GET_COUNTER(&htim2);   /* 有符号，反转会往下数 */
+int     dir   = __HAL_TIM_IS_TIM_COUNTING_DOWN(&htim2);
+```
+
+两个实战细节：
+
+- **ARR 要在启动前配好**。编码器模式下计数器在 0～ARR 之间循环，ARR 太小（比如 65535 默认值配 100 线编码器）没事，但你想用溢出判断圈数时，ARR 就是你的量程。
+- **机械抖动会多计数**。编码器接口有输入滤波器（`ICxF`），低速手拧的场合把滤波开到几个采样周期，能消掉大部分抖动。
+
+### 4.4 PWM + DMA：不占 CPU 地改占空比
+
+呼吸灯、音频播放、LED 阵列扫描都需要"每个周期换一个 CCR 值"。用中断改会占用大量 CPU，用 DMA 就是定时器每个更新事件自动从数组里取下一个值：
+
+```c
+static uint32_t duty_lut[64];    /* 预先算好的占空比序列 */
+
+/* CubeMX: TIM3 CH1 PWM Generation，DMA 请求选 TIM3_CH1/TRIG 对应的通道 */
+HAL_TIM_PWM_Start_DMA(&htim3, TIM_CHANNEL_1, duty_lut, 64);
+```
+
+前提是 `CCR` 预装载（`OCxPE`）打开，否则 DMA 写入的时机可能落在计数器已过 CCR 的位置，输出会出现随机毛刺。序列播完要么重挂，要么把 DMA 配成循环。
+
+### 4.5 更新中断：最普通的"定时干一件事"
+
+```c
+HAL_TIM_Base_Start_IT(&htim2);            /* 只开更新中断，不输出引脚 */
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  if (htim->Instance == TIM2) { g_tick_1ms++; }
+}
+```
+
+注意它和 `HAL_Delay` 是两套东西：前者是你自己的时基，后者依赖 SysTick。跑 RTOS 之后 `HAL_Delay` 会失效，自己的定时器中断反而更可靠。
 
 ## 5. I2C / SPI：HAL 骨架 + "方言雷区"
 
-### I2C（硬件外设，PB6 SCL / PB7 SDA 默认映射）
+### 5.1 I2C 的时序底线
+
+I2C 的速率不是"配个数字就行"，它由总线电容和上拉电阻共同决定。DS5319 表 41 给了 F1 的 I2C 时序指标，摘几条最常用的：
+
+| 参数 | 标准模式（100 kHz） | 快速模式（400 kHz） | 含义 |
+| --- | --- | --- | --- |
+| SCL 低电平时间 | 最小 4.7 µs | 最小 1.3 µs | 上拉越弱，低电平越难快速拉回 |
+| SCL 高电平时间 | 最小 4.0 µs | 最小 0.6 µs | 高电平靠上拉电阻充电 |
+| SDA/SCL 上升时间 | 最大 1000 ns | 最大 300 ns | 总线电容越大越慢 |
+| 总线电容 | 最大 400 pF | 最大 400 pF | 线长、器件数都算在内 |
+
+表 41 的注释还给了外设时钟前提：**要跑标准模式，fPCLK1 至少 2 MHz；要跑快速模式，至少 4 MHz**。蓝板 PCLK1 = 36 MHz，两个模式都够。反过来，如果你把时钟降到 1 MHz 想省电，I2C 直接不工作。
+
+上拉电阻的估算：上升时间约 `0.847 × R × C`（从 0.3 VDD 到 0.7 VDD 的一阶 RC）。400 pF、4.7 kΩ 时约 1.6 µs，已经超过快速模式的 300 ns 上限——所以 400 kHz 下要么减小上拉（2.2 kΩ），要么缩短总线、减少器件。这就是"示波器看波形是圆角、通信偶发 NACK"的物理原因。
+
+### 5.2 地址左移与 Mem_Write
 
 ```c
 uint8_t data[2] = {0x00, 0x42};
@@ -118,9 +423,47 @@ HAL_I2C_Mem_Write(&hi2c1, 0x68 << 1, 0x6B, I2C_MEMADD_SIZE_8BIT, &data[1], 1, 10
 
 1. **地址要左移一位**：HAL 的设备参数是"8 位地址含读写位"，习惯写 7 位地址的（如 MPU6050 的 `0x68`）必须 `<< 1`——**ESP32 的 `i2c_master_write_to_device` 用 7 位，这是两生态间最高频的移植 bug**
 2. **`Mem_Write/Read` 是"带寄存器地址"的变体**：传感器几乎都是"先写寄存器号再读写数据"，用 `Mem_` 系列一步到位；裸的 `Master_Transmit/Receive` 相当于手动两段
-3. **F1 硬件 I2C 有历史遗留怪癖**（总线易卡死），大量老教程直接软件模拟 I2C。学习期用硬件 I2C + 遇到卡死就复位外设即可，见常见坑
+3. **F1 硬件 I2C 有历史遗留怪癖**（总线易卡死），大量老教程直接软件模拟 I2C。学习期用硬件 I2C + 遇到卡死就复位外设即可，见 5.3
 
-### SPI（默认 PA4～PA7：NSS/SCK/MISO/MOSI）
+### 5.3 时钟拉伸与"总线卡死"救援
+
+I2C 是从机可以"踩住"SCL 不放的协议：从机没准备好时把 SCL 拉低，主机必须等。**STM32 的硬件 I2C 没有超时机制**，从机拉死（复位一半、供电不足、固件跑飞）时，主机会永远停在 BUSY。RM0008 的 I2C 章节明确写了从机会在 ADDR/DR 事件期间拉伸 SCL，主机侧只能等。
+
+救援的标准动作是手动发 9 个 SCL 时钟，让从机把剩下的字节吐完，再发 STOP：
+
+```c
+void i2c_bus_recover(void)
+{
+  HAL_I2C_DeInit(&hi2c1);
+  /* 把 SCL/SDA 临时切成开漏 GPIO，手动打时钟 */
+  for (int i = 0; i < 9; i++) {
+    HAL_GPIO_WritePin(I2C_SCL_GPIO_Port, I2C_SCL_Pin, GPIO_PIN_RESET);
+    HAL_Delay(1);
+    HAL_GPIO_WritePin(I2C_SCL_GPIO_Port, I2C_SCL_Pin, GPIO_PIN_SET);
+    HAL_Delay(1);
+  }
+  /* 补一个 STOP：SCL 高时 SDA 由低变高 */
+  HAL_GPIO_WritePin(I2C_SDA_GPIO_Port, I2C_SDA_Pin, GPIO_PIN_RESET);
+  HAL_Delay(1);
+  HAL_GPIO_WritePin(I2C_SCL_GPIO_Port, I2C_SCL_Pin, GPIO_PIN_SET);
+  HAL_Delay(1);
+  HAL_GPIO_WritePin(I2C_SDA_GPIO_Port, I2C_SDA_Pin, GPIO_PIN_SET);
+  HAL_I2C_Init(&hi2c1);
+}
+```
+
+### 5.4 SPI 的四种模式
+
+SPI 没有"标准模式"，只有 CPOL/CPHA 的四种组合，**主从必须完全一致**，否则收到的就是错位数据。判断方法看从机手册的时序图：时钟空闲时是高还是低决定 CPOL，数据在第一个还是第二个边沿被采样决定 CPHA。
+
+| 模式 | CPOL | CPHA | 空闲电平 | 采样边沿 |
+| --- | --- | --- | --- | --- |
+| Mode 0 | 0 | 0 | 低 | 第一个（上升） |
+| Mode 1 | 0 | 1 | 低 | 第二个（下降） |
+| Mode 2 | 1 | 0 | 高 | 第一个（下降） |
+| Mode 3 | 1 | 1 | 高 | 第二个（上升） |
+
+RM0008 §25.3.1 的注记里还有两条硬规矩：**改 CPOL/CPHA 之前必须先清 SPE 关掉 SPI**；**SCK 的空闲电平必须与 CPOL 一致**（CPOL=1 时外部要把 SCK 上拉）。**别背"某类器件用哪个模式"的结论**，直接看从机手册的时序图：时钟空闲在哪一电平、数据在第几个边沿被采样，两个问题一问就能定出 CPOL/CPHA。
 
 ```c
 HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_RESET);   // 片选拉低
@@ -130,17 +473,44 @@ HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_SET);
 
 SPI 是全双工的：**想收 1 字节必须同时发 1 字节**（发哑字节 0xFF）。HAL 的 `TransmitReceive` 直接体现这个本质，比 ESP32 的 `spi_device_transmit` 把细节包得更露骨。OLED/Flash/SD 卡驱动思路与 [QS-8](../../quickstart/bus) 完全一致，只是换 API。
 
+数据量大的时候换成 DMA，收发各一个通道（SPI1_RX 固定 DMA1 通道 2、SPI1_TX 固定通道 3，见 RM0008 表 78）：
+
+```c
+HAL_SPI_TransmitReceive_DMA(&hspi1, txBuf, rxBuf, len);
+/* 完成回调里再拉高 CS，不能在调用后立刻拉高 */
+void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi) { /* CS high */ }
+```
+
+**CS 时序是 SPI 最常见的坑**：HAL 的阻塞函数返回时最后一个字节已经移出，但 DMA 版本是异步的，函数返回时数据还在路上。调用后立刻拉高 CS，从机会认为帧被截断。
+
 ## 6. 外设速查对照表
 
 | 功能 | ESP32 (IDF) | STM32 (HAL) | 易踩方言 |
 | --- | --- | --- | --- |
 | 写引脚 | `gpio_set_level(4,1)` | `HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,...)` | 引脚 = 端口+序号二元组 |
 | 串口发 | `uart_write_bytes` | `HAL_UART_Transmit` | printf 要重定向 |
-| 读 ADC | `adc1_get_raw`（带校准） | `HAL_ADC_GetValue` | 参考电压=VDDA 实测 |
+| 读 ADC | `adc1_get_raw`（带校准） | `HAL_ADC_GetValue` | 参考电压=VDDA 实际值 |
 | PWM | `ledc_set_duty` | `__HAL_TIM_SET_COMPARE` | 占空比上限=ARR，不是 2^14 |
 | I2C 写寄存器 | `i2c_master_write_to_device` | `HAL_I2C_Mem_Write` | 地址要 `<<1` |
 | SPI 全双工 | `spi_device_transmit` | `HAL_SPI_TransmitReceive` | 收必须配发 |
 | 延时让出 CPU | `vTaskDelay` | （裸机）`HAL_Delay`=死等 | 跑 RTOS 后换 `osDelay` |
+
+## 7. 怎么验证它真的在工作
+
+编译通过只说明语法对。下面这张表是每个外设的"最小证伪实验"——做完再往下写业务代码，能省掉大量"到底是硬件还是软件"的扯皮。
+
+| 外设 | 验证动作 | 期望现象 | 不对时先查 |
+| --- | --- | --- | --- |
+| GPIO | 主循环 1 Hz 翻转 LED | 万用表电压 0/3.3 V 交替，或示波器 1 Hz 方波 | 引脚模式、是否被别的外设复用占用 |
+| EXTI | 按键按下一次，串口打印一次计数 | 计数 +1，不重复 | 抖动、`EXTI->PR` 没清、向量名写错 |
+| UART | TX 与 RX 短接做回环，发什么收什么 | 原样回显 | 波特率、`Alternate Function` 复用、共地 |
+| UART DMA | 上位机连发 100 帧不定长数据 | 每帧长度正确、无粘包 | 有没有重挂接收、HT 中断是否被误开 |
+| ADC | 输入接 3.3 V 与 GND，再看 Vrefint 读数 | 满量程约 4095、零约 0、Vrefint 约 1489 | 校准、ADC 时钟 ≤ 14 MHz、采样时间 |
+| TIM PWM | 示波器测 PA6 | 1 kHz、占空比 50% | PSC/ARR、TIM 时钟是否 ×2、通道引脚 |
+| TIM 捕获 | 信号发生器给 1 kHz 方波 | 读数 1000 Hz、占空比与信号一致 | 输入通道映射、PSC、是否开了从模式复位 |
+| 编码器 | 手转一圈 | 计数变化 = 线数 × 4 | A/B 相接反、滤波、ARR |
+| I2C | 扫描 0x08～0x77，找 `0x68<<1` | 只出现挂了的器件地址 | 上拉、地址左移、总线是否 BUSY |
+| SPI | MOSI 与 MISO 短接，发 `0xA5` | 收到 `0xA5` | 模式（CPOL/CPHA）、CS、时钟极性 |
 
 ## 常见坑
 
@@ -149,11 +519,25 @@ SPI 是全双工的：**想收 1 字节必须同时发 1 字节**（发哑字节
 | I2C 扫不到设备 | 地址没 `<<1`；或 SDA/SCL 没接上拉（硬件 I2C 内部弱上拉不可靠，外接 4.7k） |
 | I2C 总线卡死，之后所有传输 BUSY | 从机拉死 SDA。救援：SCL 手动打 9 个时钟释放总线，或复位 I2C 外设 |
 | PWM 频率/占空比改不动 | 忘了 `HAL_TIM_PWM_Start`；或改了 CCR 但定时器没开 ARR 预装载 |
+| PWM 频率正好差一倍 | 按 PCLK1 算了 TIM2～TIM4，忘了 APB 分频不为 1 时定时器时钟 ×2 |
 | ADC 数值抖得厉害 | ADC 时钟超 14MHz；输入阻抗太高（加一级 RC 或运放跟随） |
+| ADC 通道值两两相同 | DMA 数据宽度配成 Word，缓冲区却是 `uint16_t` |
 | 中断回调里 HAL_Delay 死等 | SysTick 中断优先级低于 EXTI，嵌套卡死——**中断里禁止阻塞调用** |
 | HAL_UART_Receive_IT 只收一次 | 回调里忘了重新挂接收 |
+| 串口跑几天突然收不到 | 出过错但 `HAL_UART_ErrorCallback` 里没重挂 |
+| EXTI 中断进一次就卡死主循环 | 没走 `HAL_GPIO_EXTI_IRQHandler`，挂起位没清，中断反复触发 |
+| SPI DMA 收一半 | 函数返回就拉高了 CS；应等 `HAL_SPI_TxRxCpltCallback` |
 
 ## 下一步
 
 - [进阶：DMA / FreeRTOS / 低功耗](./rtos-dma-power)——项目变复杂后的三板斧
+- [中断深入](./interrupt-deep)——NVIC、优先级分组与临界区
+- [定时器进阶](./timer-advanced)——死区、单脉冲、从模式
 - [ESP32↔STM32 迁移对照](./from-esp32)——概念层总对账
+
+## 参考资料
+
+- STMicroelectronics, *RM0008 Reference manual: STM32F101xx/102xx/103xx/105xx/107xx advanced ARM-based 32-bit MCUs*, Rev 21：§9.4.3 AFIO_EXTICR1（EXTI 线端口选择）、§11.1 ADC 时钟上限、§11.4 校准、§11.6 转换时间、§11.10 温度传感器、§15.3.6 PWM 输入模式、§15.3.12 编码器接口、§25.3.1 SPI CPOL/CPHA、表 78 DMA1 请求映射。https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+- STMicroelectronics, *DS5319 Datasheet: STM32F103x8 STM32F103xB*, Rev 20：表 12 内部基准电压、表 41 I2C 特性、表 51 温度传感器特性。https://www.st.com/resource/en/datasheet/stm32f103c8.pdf
+- Arm, *PM0056 Programming manual: STM32F10xxx/20xxx/21xxx/30xxx/31xxx/35xxx/37xxx Cortex-M3*, Rev 7：§4.4.5 SCB_AIRCR 与表 45 优先级分组。https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf
+- STMicroelectronics, *STM32CubeF1*（F1 系列 HAL 驱动与例程的官方发布页；`HAL_GPIO_EXTI_IRQHandler` 的清标志顺序、`HAL_UARTEx_ReceiveToIdle_DMA` 均以其中的 `STM32F1xx_HAL_Driver` 为准）。https://www.st.com/en/embedded-software/stm32cubef1.html
