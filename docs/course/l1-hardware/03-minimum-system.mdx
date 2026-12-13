@@ -220,6 +220,64 @@ AVR 没有"启动脚"，它把启动配置烧进**熔丝位**，断电不丢：
 
 Uno 的三字节是 `lfuse=0xFF`、`hfuse=0xDE`、`efuse=0xFD`（Arduino 官方 `ArduinoCore-avr` 仓库里 `boards.txt` 的 Uno 条目）。出厂默认 `lfuse=0x62` 则是"内部 8 MHz RC + 8 分频 = 1 MHz"——**这就是为什么一片全新的 ATmega328P 焊上去跑得特别慢**。
 
+### 5.4 自动下载电路：DTR/RTS 到底在干什么
+
+开发板上的"一键下载"不是魔法，靠的是 USB 转串口芯片的两根调制解调器控制线：**DTR** 和 **RTS**。esptool 在烧录前按固定顺序拨动这两根线，把芯片先"按进复位"、再"放进下载模式"。
+
+ESP32-S3-DevKitC-1 的原理图里，这块电路标着 **Auto program**，用两只 NPN（L8050QLT1G）交叉驱动 `CHIP_PU` 与 `GPIO0`：
+
+```text
+DTR ──10 kΩ── Q1 基极        Q1 集电极 ── CHIP_PU (EN)
+RTS ──10 kΩ── Q2 基极        Q2 集电极 ── GPIO0
+Q1 发射极接 RTS，Q2 发射极接 DTR（交叉耦合，只有一根线有效时才动作）
+```
+
+原理图把真值表直接印在电路旁边（DTR、RTS 为芯片引脚电平，1 = 高、0 = 低；这两个信号低有效，所以 0 也表示 asserted）：
+
+| DTR | RTS | CHIP_PU | GPIO0 | 芯片状态 |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 正常运行 |
+| 0 | 0 | 1 | 1 | 正常运行 |
+| 1 | 0 | 0 | 1 | **按住复位** |
+| 0 | 1 | 1 | 0 | **下载模式** |
+
+从这张表能读出两件事：
+
+1. **两根线同时有效（0/0）不会复位芯片**。这是官方电路特意加的：很多串口工具一打开串口就把 DTR、RTS 一起拉低，如果 RTS 直接接 EN，板子会被一直按在复位里。esptool 文档明确说，两只三极管的电路就是为了躲开这个坑。
+2. **进下载模式是"先复位、再在复位释放时把 GPIO0 拉低"**。(1,0) 先把 EN 拉低；(0,1) 让 EN 回高、同时 GPIO0 变低。EN 上有 10 kΩ + 1 µF 的 RC，上升要十几毫秒；GPIO0 只有上拉、没有大电容，翻转很快——**RC 把"释放复位"拖慢，正好给 GPIO0 留出建立时间**。这也是为什么 EN 的电容不能省、GPIO0 上反而不能加大电容。
+
+:::warning[软件里的 DTR/RTS 与引脚电平是反的]
+esptool 文档特别注明：DTR、RTS 是**低有效**信号，软件里的 `True` 对应引脚 0 V，`False` 对应 VCC。CH340 的数据手册也把这两个脚写成 `DTR#`/`RTS#`（低有效）。所以不要把"软件里 DTR=True"当成"引脚高电平"；自己写串口工具时，先用万用表量一次再下结论。
+:::
+
+CH340/CP2102 的差异主要在"引出了几根线"，不在协议：
+
+| 情况 | 现象 | 怎么办 |
+| --- | --- | --- |
+| 模块引出 DTR + RTS | 可以自动下载 | 按上面的真值表接两只三极管 |
+| 只引出 TX/RX/GND | 没有自动下载 | 手动按住 BOOT 再点 RST，或先拉低 GPIO0 再复位 |
+| 只有 DTR、没有 RTS | 只能控制一根线 | 把 DTR 接 EN 做复位，GPIO0 用按键手动拉低 |
+| 串口工具打开就复位 | 驱动在打开端口时拨动了控制线 | 关掉硬件流控；或换官方两管电路 |
+
+STM32 没有这套"自动下载"。STM32 的启动区由 **BOOT0 在复位时的电平**决定（RM0008 的 Boot configuration），串口 ISP 进的是芯片 ROM 里的 bootloader（AN2606），所以标准蓝板上是"BOOT0 跳线 + 复位键"，不是 DTR/RTS。市面上的一键下载电路是板厂自己加的：用 DTR 控 NRST、RTS 控 BOOT0，再配合上位机时序——它属于**板级外设**，不是 STM32 芯片的功能。
+
+### 5.5 自动下载电路检查表
+
+焊接/调试一块自绘板时，按这张表逐项打勾：
+
+| # | 检查项 | 判据 |
+| --- | --- | --- |
+| 1 | DTR、RTS 是否接到三极管基极 | 各串 10 kΩ，不能直接接到 EN/GPIO0 |
+| 2 | 两只三极管方向 | NPN 的发射极接对方的控制线，集电极接 EN/GPIO0 |
+| 3 | EN 的 RC | 10 kΩ 上拉 + 1 µF 对地，缺电容会导致自动复位偶发失败 |
+| 4 | GPIO0 上拉 | 10 kΩ 上拉，按键才接地；不得并大电容 |
+| 5 | 手动按键 | BOOT 拉低 GPIO0、RST 拉低 EN，两者不能互相短路 |
+| 6 | 打开串口 | 不按任何键，芯片应正常跑程序，而不是停在复位 |
+| 7 | 烧录 | `idf.py flash` 能自动进下载，无需手按 BOOT |
+| 8 | 烧完 | 复位后程序运行，日志从 UART0 或 USB-Serial-JTAG 出来 |
+
+第 6 项最容易翻车：把 RTS 直接接到 EN、又没做"两管交叉"，串口工具一打开就把 EN 拉低，表现为"上电不跑、拔掉串口就好"。
+
 ## 6. 代码：把复位原因打出来
 
 最小系统做好之后，第一件要做的事不是点灯，而是**让芯片告诉你它为什么重启**。ESP-IDF 提供了 `esp_reset_reason()`：
@@ -326,6 +384,10 @@ flowchart TD
 
 ## 参考资料
 
+- Espressif《ESP32-S3-DevKitC-1 v1.1 用户指南》——Boot/Reset 按键、USB-to-UART 与 USB-OTG 两个接口、GPIO19/20 的用途：[user_guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+- Espressif《ESP32-S3-DevKitC-1 V1.1 原理图》——Auto program 电路的 DTR/RTS 真值表、两只 L8050QLT1G 与 EN 的 1 µF：[PDF](https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf)
+- Espressif《esptool — Boot Mode Selection》——DTR/RTS 低有效（`True` = 0 V）、两管电路避免"同时有效即复位"、EN 需 1～10 µF：[boot-mode-selection](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html)
+- WCH《CH340 数据手册 CH340DS1》——`DTR#`/`RTS#` 为低有效的 MODEM 联络输出：[CH340DS1](https://www.wch.cn/downloads/CH340DS1_PDF.html)
 - Espressif《ESP32-S3 Series Datasheet》——Power-up and Reset Timing、Strapping Pins、Electrical Characteristics 章节：[PDF](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)
 - Espressif《ESP Hardware Design Guidelines — ESP32-S3 Schematic Checklist》——Power Supply、Chip Power-up and Reset Timing、Clock Source、Strapping Pins 各节：[schematic-checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
 - Espressif《ESP-IDF Programming Guide — Miscellaneous System APIs》——`esp_reset_reason()` 与 `esp_reset_reason_t` 取值：[misc_system_api](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/misc_system_api.html)

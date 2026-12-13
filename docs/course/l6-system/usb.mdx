@@ -2,138 +2,382 @@
 id: usb
 title: USB
 sidebar_position: 5
-description: S3 的两套 USB 能力、TinyUSB 设备类、HID 报告描述符逐行解读、Suspend 省电与常见问题。
+description: 从主机/设备模型、枚举与描述符讲到 S3 的两套 USB、HID 键盘、CDC 虚拟串口与 100/500 mA 供电边界，附可跑代码与排错表。
 ---
 
 # USB
 
-S3 有原生 USB OTG（Full-Speed 12Mbps）——注意这不是"能充电的 USB 口"，而是**芯片自己能扮演 USB 设备**：插上电脑，它可以是键盘、鼠标、U 盘、虚拟串口、MIDI 乐器。配合 TinyUSB（一个业界通用的轻量 USB 协议栈）可以做出各种 USB 设备。
+USB 不是"一根能充电的线"，而是一套**主机说了算**的协议：主机轮询、设备应答；设备把能力写进描述符，主机读完再决定加载哪个驱动。S3 有原生 USB OTG（Full-Speed 12 Mbit/s），插上电脑可以变成键盘、鼠标、U 盘、虚拟串口或 MIDI 乐器。
 
-## 1. USB-Serial-JTAG vs TinyUSB：别搞混的两套能力
+这一课把"模型 → 枚举 → 描述符 → 设备类 → 供电"连成一条线，代码用 TinyUSB/esp_tinyusb。更细的描述符字段与排障取证在 [USB 设备：描述符、枚举与 CDC/HID/MSC](../../hardware/usb/01-usb-device) 与 [USB 排障](../../hardware/usb/02-usb-troubleshooting)。
 
-S3 芯片内置两套 USB 相关的东西：
+## 0. 本课目标
 
-| | USB-Serial-JTAG | TinyUSB |
-| --- | --- | --- |
-| 是什么 | 芯片内部固化的"串口+调试"功能 | 软件协议栈，能扮演任意 USB 设备 |
-| 你要写代码吗 | 不用，芯片自带 | 要，自己定义"我是谁" |
-| 用途 | 烧录、看日志、JTAG 调试 | HID / MIDI / CDC / MSC / DFU |
+学完这一页，你应该能：
 
-一个限制：**两套能力共用 GPIO19/20 这对引脚**。跑 TinyUSB 设备时，USB-Serial-JTAG 的串口/调试功能就没了（烧录会退回 ROM 下载模式兜底：按住 BOOT 复位）。开发期建议日志走 UART0 引脚，把 19/20 留给 USB 设备。
+1. 说清主机、设备、端点、管道的关系，以及四种传输各适合什么数据；
+2. 画出从插入到驱动绑定的枚举流程，并读懂设备/配置/接口/端点描述符；
+3. 写出一块 HID 键盘和一路 CDC 虚拟串口，并在主机上验证；
+4. 算清 `bMaxPower`、未配置 100 mA、配置后 500 mA、挂起 2.5 mA 这几条供电边界；
+5. 判断 S3 的 USB-OTG 与 USB-Serial-JTAG 为什么不能同时用。
 
-## 2. TinyUSB 设备类
+## 1. USB 的模型：主机、设备、端点、管道
 
-"设备类（Device Class）"是 USB 标准里的"设备品种"——电脑看到品种就知道该用哪个驱动：
+USB 是**主机中心**的总线：一条总线只有一个主机，设备不会主动发数据，所有传输都由主机发起。主机用 7 位地址区分设备，地址 0 留给"还没分配地址"的默认设备。
 
-| 类 | 用途 | 例 |
-| --- | --- | --- |
-| CDC | 虚拟串口 | 插上电脑出现一个 COM 口 |
-| HID | 人机接口 | 键盘、鼠标、摇杆、游戏手柄 |
-| MIDI | 音乐控制 | MIDI 键盘、控制器 |
-| MSC | 大容量存储 | U 盘 |
-| DFU | 固件升级 | 设备固件升级协议 |
-| Vendor | 自定义 | 私有协议 |
+地址 0 是默认地址，1～127 才是可分配地址，所以一条总线最多 127 个设备（Hub 自己也要占一个地址）。设备刚插上时都用地址 0，主机必须先把它们逐个"改名"，否则多个新设备会抢同一个地址。
 
-## 3. 做一块 HID 键盘
+设备侧的"门"叫**端点（Endpoint）**：每个端点有地址（0～15）和方向，方向从主机看——`IN` 是设备到主机，`OUT` 是主机到设备。端点 0 永远是控制端点，负责枚举和标准请求；其他端点按传输类型配置。端点 0 是唯一一个"两个方向都能用"的端点，所以枚举时不需要先配方向。
 
-以 esp-usb 组件（乐鑫对 TinyUSB 的封装）为例，完整可编译代码在官方仓库 `esp-usb/examples/device/hid`——**本节讲清结构和概念，代码以示例为准**：
+主机侧的端点叫**管道（Pipe）**：一条管道绑定一个端点，传输类型在管道建立时确定，之后基本不变。
 
-```bash
-idf.py add-dependency "espressif/esp_tinyusb"
-```
+USB 2.0 定义四种传输类型：
 
-做 HID 键盘的三步：
+| 类型 | 调度方式 | 有没有重传 | 典型用途 |
+| --- | --- | --- | --- |
+| 控制（Control） | 主机发起，突发 | 有 | 枚举、标准请求、类请求 |
+| 中断（Interrupt） | 周期轮询，有延迟上限 | 有 | 键盘、鼠标、状态通知 |
+| 批量（Bulk） | 用剩余带宽，不保证延迟 | 有 | U 盘、CDC 数据 |
+| 同步（Isochronous） | 周期预留带宽 | **无** | 音频、视频 |
 
-1. **装驱动**：填设备描述符（厂商 ID、产品 ID、名字）后 `tinyusb_driver_install()`
-2. **声明报告描述符（Report Descriptor）**：一段特殊的二进制数据，向电脑"自我介绍"——"我是键盘，我有 8 个修饰键 + 6 个按键位"。见下方解释
-3. **发报告**：按键时把键值数组通过 HID 接口发给电脑，松开时发全 0
+时间基准也不一样：全速/低速总线上一个**帧**是 1 ms，高速总线上一个**微帧**是 125 µs；中断和同步端点按 N 个（微）帧给一次机会。
 
-下图是这块 HID 键盘从上电到发出一键的完整流程。
+## 2. 速度等级与 S3 的边界
+
+USB 2.0 只有三档信号速率：
+
+| 等级 | 速率 | 典型设备 | S3 支持？ |
+| --- | --- | --- | --- |
+| 低速（LS） | 1.5 Mbit/s | 鼠标、键盘 | 不支持 |
+| 全速（FS） | 12 Mbit/s | CDC、HID、MSC、音频 | **只支持这档** |
+| 高速（HS） | 480 Mbit/s | U 盘、摄像头、高速采集 | 不支持 |
+
+S3 的 USB-OTG 是一个 **Full-Speed（USB 1.1）** 外设，内部 PHY，端点 0 之外还有 6 个可配置端点，最多 5 个 IN 端点（含端点 0）同时活跃。所以不要给它写 HS 描述符，也不要指望 480 Mbit/s。
+
+"USB 1.1 外设"和"USB 2.0 主机"不矛盾：S3 接在 USB 2.0 端口上时，主机按全速设备枚举它，链路速率就是 12 Mbit/s，不会因为主机支持高速而变快。
+
+更关键的约束是：**S3 内部有两个 USB 控制器（USB-OTG 与 USB-Serial-JTAG），但只有一个 PHY，同一时刻只能有一个工作**。用 TinyUSB 把 OTG 配成设备，USB-Serial-JTAG 的串口/JTAG 就没了；要在调试的同时跑 USB 设备，只能外接 PHY，或把调试口切到普通 JTAG。
+
+| 路径 | 谁在干活 | 速率 | 典型用途 | 占不占 S3 的 PHY |
+| --- | --- | --- | --- | --- |
+| USB-OTG 口 | S3 的 OTG 控制器 | FS 12 Mbit/s | TinyUSB 设备/主机 | 占 |
+| USB-Serial-JTAG | S3 的固定功能 | FS 12 Mbit/s | 烧录、日志、JTAG | 占 |
+| USB-to-UART 口 | 板上独立的桥片（DevKitC-1 是 CP2102N） | 最高 3 Mbit/s | 烧录、看 UART0 日志 | 不占 |
+
+开发期建议：**日志走 UART0（USB-to-UART 口），GPIO19/20 留给 TinyUSB 设备**。这样即使 USB 设备把 PHY 占了，你仍然能看到启动日志。
+
+## 3. 枚举：从插上到驱动绑定
+
+枚举是主机"问清楚你是谁"的过程。USB 2.0 §9.1.2 把它拆成八步：
+
+1. 设备插入，Hub 通过状态变化端点报告"某端口有变化"；
+2. 主机查询 Hub，确认是哪个端口、发生了什么；
+3. 主机至少等 **100 ms**，让插入过程和设备供电稳定，然后发端口使能与复位；
+4. 复位释放后，设备进入 **Default** 状态：地址 0、最多取 100 mA、所有寄存器回到默认；
+5. 主机分配唯一地址，设备进入 **Address** 状态；
+6. 主机通过默认控制管道读设备描述符，先拿 8 字节确认 `bMaxPacketSize0`；
+7. 主机读配置 0～n-1 的完整描述符树（配置、接口、端点、类特定描述符）；
+8. 主机发 `SetConfiguration` 选中一个配置，设备进入 **Configured** 状态，可以按 `bMaxPower` 取电。
 
 ```mermaid
 flowchart TD
-  A["装驱动 填好设备描述符后安装驱动"] --> B["声明报告描述符 向电脑自我介绍"]
-  B --> C["按键时发报告"]
-  C --> D["按下发键码 0x04"]
-  D --> E["延时 20 ms 给电脑反应时间"]
-  E --> F["发全 0 表示松开"]
+  A[插入 USB] --> B[Hub 报告端口变化]
+  B --> C[主机等待 ≥100 ms]
+  C --> D[端口复位]
+  D --> E[Default：地址 0，≤100 mA]
+  E --> F[读设备描述符前 8 字节]
+  F --> G[SetAddress：分配唯一地址]
+  G --> H[读配置/接口/端点描述符]
+  H --> I[SetConfiguration：选中配置]
+  I --> J[Configured：可按 bMaxPower 取电]
+  J --> K[操作系统匹配驱动并绑定]
 ```
 
-### 报告描述符：HID 的"自我介绍信"
+四个状态对应的供电与地址，是排障时最该记住的：
 
-电脑对键盘一无所知，全靠这段描述符了解它。下面是标准键盘描述符的核心部分，逐行注释：
+| 状态 | 地址 | 可取电流 | 主机在做什么 |
+| --- | --- | --- | --- |
+| Powered | 未分配 | ≤100 mA | 刚检测到插入，端口还没使能 |
+| Default | 0 | ≤100 mA | 刚复位，用默认管道读设备描述符 |
+| Address | 主机分配 | ≤100 mA | 读配置描述符，还没选配置 |
+| Configured | 主机分配 | ≤`bMaxPower` | 驱动绑定，设备开始工作 |
+| Suspended | 保持 | 见 §9 | 总线空闲，设备降功耗 |
+
+枚举失败时，`dmesg` 会卡在某一步：卡在"读设备描述符"多半是描述符长度/内容不一致；卡在"分配地址"多半是电气或 PHY；枚举成功但没有驱动，多半是类代码或接口归属写错。
+
+### 3.1 端点描述符里的 `bInterval`
+
+中断和同步端点靠 `bInterval` 告诉主机"多久来问我一次"，但它的单位随速度变：
+
+| 速度 | `bInterval` 含义 | 取值范围 |
+| --- | --- | --- |
+| 全速/低速（中断） | 毫秒（帧） | 1～255 |
+| 高速（中断） | `2^(bInterval-1)` 个微帧 | 1～16 |
+| 全速/高速（同步） | `2^(bInterval-1)` 个帧/微帧 | 1～16 |
+
+所以全速 HID 键盘写 `bInterval = 10` 就是"每 10 ms 轮询一次"；高速设备写 10 不是 10 ms，而是 512 个微帧（64 ms）。换速度时这个字段必须重算，不能照抄。
+
+同步端点没有重传，周期一旦定错，主机只会看到丢帧或爆音，不会像批量那样重试。
+
+## 4. 描述符体系：设备、配置、接口、端点
+
+描述符是一棵用 `bLength` + `bDescriptorType` 串起来的树。主机不认识某个描述符时，靠 `bLength` 跳过它，所以**长度字段必须诚实**。
+
+| 描述符 | `bDescriptorType` | 作用 | 关键字段 |
+| --- | --- | --- | --- |
+| 设备 | `0x01` | 我是谁、默认管道多大 | `bcdUSB`、`idVendor`/`idProduct`、`bMaxPacketSize0`、`bNumConfigurations` |
+| 配置 | `0x02` | 这个配置有多少接口、要多少电 | `wTotalLength`、`bNumInterfaces`、`bmAttributes`、`bMaxPower` |
+| 接口 | `0x04` | 这个功能属于哪个设备类 | `bInterfaceNumber`、`bNumEndpoints`、类/子类/协议三元组 |
+| 端点 | `0x05` | 数据往哪走、什么类型、多大包 | `bEndpointAddress`、`bmAttributes`、`wMaxPacketSize`、`bInterval` |
+| 字符串 | `0x03` | 厂商/产品/序列号 | UTF-16LE；索引 0 是语言 ID |
+| HID 报告 | `0x22` | HID 设备的数据布局 | 由 HID 类规范定义，不是标准描述符 |
+| BOS | `0x0F` | USB 2.1 扩展能力 | 可选，USB 2.0 设备可不带 |
+
+几个最容易写错的字段：
+
+- **`bMaxPower` 的单位是 2 mA**：`50` 表示 100 mA，`250` 表示 500 mA。写成 `100` 只代表 200 mA，不是 100 mA。
+- **配置描述符的 `bmAttributes`**：D7 保留且必须为 1，D6 表示自供电，D5 表示支持远程唤醒，低 5 位保留为 0。
+- **端点描述符的 `bmAttributes` 低 2 位**：`00` 控制、`01` 同步、`10` 批量、`11` 中断。
+- **`bEndpointAddress` 的 bit 7 是方向**：1 = IN（设备到主机），0 = OUT（主机到设备）；低 4 位是端点号。
+- **`wTotalLength` 是整棵子树的长度**：配置描述符自己 + 所有接口 + 所有端点 + 所有类特定描述符。只算自己，主机就会报"配置描述符请求失败"。
+
+复合设备（一个配置里多个接口）在设备描述符里把 `bDeviceClass` 写成 `0x00`（由接口描述符决定类），每个接口写自己的类代码；如果一组接口属于同一个功能（比如 CDC 的通信接口 + 数据接口），还要加 Interface Association Descriptor（IAD）。
+
+## 5. 设备类：主机靠它选驱动
+
+设备类代码可以写在设备描述符，也可以写在接口描述符。绝大多数设备把类写在接口层，这样同一个配置里可以混多个功能。
+
+| 类 | Base Class | 典型用途 | 主机侧驱动 |
+| --- | --- | --- | --- |
+| 音频（Audio） | `0x01` | 扬声器、麦克风、MIDI | 系统音频/MIDI 驱动 |
+| 通信（CDC） | `0x02` | 虚拟串口、调制解调器 | CDC-ACM / usbser |
+| 人机接口（HID） | `0x03` | 键盘、鼠标、游戏手柄 | HID 驱动 |
+| 大容量存储（MSC） | `0x08` | U 盘、读卡器 |  mass storage |
+| 应用特定（DFU） | `0xFE`，子类 `0x01`，协议 `0x01` | 固件升级 | DFU 驱动 |
+| 厂商自定义 | `0xFF` | 私有协议 | WinUSB/libusb/厂商驱动 |
+
+注意 **MIDI 不是独立的 Base Class**：它是 Audio 类（`0x01`）下的 MIDI Streaming 子类。写描述符时别去表里找"MIDI 类"。
+
+设备类只决定"主机大概知道你是干什么的"，具体数据格式仍由类规范定义：HID 靠报告描述符，CDC 靠 CDC 功能描述符 + 线路编码，MSC 靠 SCSI 命令集。
+
+## 6. S3 的两套 USB 与 GPIO19/20
+
+S3 把 USB D−/D+ 固定在 **GPIO19/GPIO20**（注意顺序：19 是 D−，20 是 D+）。这两个脚是 3.3 V 逻辑，不能直接接 5 V；USB 连接器的 VBUS 是 5 V，只用来供电和检测，不进芯片 IO。
+
+| 能力 | 谁实现 | 你要写代码吗 | 用途 | 代价 |
+| --- | --- | --- | --- | --- |
+| USB-Serial-JTAG | S3 内部固定功能 | 不用 | 烧录、`printf` 日志、JTAG 调试 | 占用 GPIO19/20 与 PHY |
+| USB-OTG + TinyUSB | S3 OTG + 软件栈 | 要 | HID/CDC/MSC/MIDI/自定义设备 | 占用 GPIO19/20 与 PHY |
+| USB-to-UART | 板上桥片（如 CP2102N） | 不用 | 烧录、UART0 日志 | 不占 S3 的 USB |
+
+两条硬规则：
+
+1. **两套 S3 USB 不能同时用**。它们共享一个 PHY；跑 TinyUSB 设备时，USB-Serial-JTAG 的串口和 JTAG 都没了。
+2. **烧录要有兜底**。TinyUSB 把 PHY 占了以后，`idf.py flash` 可能连不上；此时按住 BOOT 再点 RST，让芯片进 ROM 下载模式，烧完再复位。
+
+## 7. HID 键盘：报告描述符逐行读
+
+HID 设备的核心不是"发什么键"，而是**报告描述符**——一段二进制，告诉主机"我有 8 个修饰键、1 个保留字节、6 个键码，每个字段多少位"。下面这份是 HID 1.11 附录 B.1 的键盘描述符，逐行加了注释：
 
 ```c
 const uint8_t hid_report_desc[] = {
-    0x05, 0x01,        // 用途页：通用桌面设备
-    0x09, 0x06,        // 用途：键盘
-    0xA1, 0x01,        // 开始一个集合（应用层）
-    0x05, 0x07,        //   用途页：键码
-    0x19, 0xE0,        //   用途最小值：左 Ctrl
-    0x29, 0xE7,        //   用途最大值：右 GUI（8 个修饰键）
-    0x15, 0x00,        //   逻辑最小值 0
-    0x25, 0x01,        //   逻辑最大值 1（每个键位只有按下/没按下）
-    0x75, 0x01,        //   每个字段 1 位
-    0x95, 0x08,        //   共 8 个字段（8 个修饰键）
-    0x81, 0x02,        //   输入项：数据、变量
-    // ……省略 6 个普通按键位的字节……
-    0xC0,              // 集合结束
+    0x05, 0x01,        // Usage Page (Generic Desktop)
+    0x09, 0x06,        // Usage (Keyboard)
+    0xA1, 0x01,        // Collection (Application)
+    0x05, 0x07,        //   Usage Page (Key Codes)
+    0x19, 0xE0,        //   Usage Minimum (224) = 左 Ctrl
+    0x29, 0xE7,        //   Usage Maximum (231) = 右 GUI
+    0x15, 0x00,        //   Logical Minimum (0)
+    0x25, 0x01,        //   Logical Maximum (1)
+    0x75, 0x01,        //   Report Size (1 bit)
+    0x95, 0x08,        //   Report Count (8)
+    0x81, 0x02,        //   Input (Data, Variable, Absolute) → 8 个修饰键
+    0x95, 0x01,        //   Report Count (1)
+    0x75, 0x08,        //   Report Size (8 bit)
+    0x81, 0x01,        //   Input (Constant) → 1 个保留字节
+    0x95, 0x05,        //   Report Count (5)
+    0x75, 0x01,        //   Report Size (1 bit)
+    0x05, 0x08,        //   Usage Page (LEDs)
+    0x19, 0x01,        //   Usage Minimum (1)
+    0x29, 0x05,        //   Usage Maximum (5)
+    0x91, 0x02,        //   Output (Data, Variable, Absolute) → 5 个 LED
+    0x95, 0x01,        //   Report Count (1)
+    0x75, 0x03,        //   Report Size (3 bit)
+    0x91, 0x01,        //   Output (Constant) → LED 填充
+    0x95, 0x06,        //   Report Count (6)
+    0x75, 0x08,        //   Report Size (8 bit)
+    0x15, 0x00,        //   Logical Minimum (0)
+    0x25, 0xFF,        //   Logical Maximum (255)
+    0x05, 0x07,        //   Usage Page (Key Codes)
+    0x19, 0x00,        //   Usage Minimum (0)
+    0x29, 0xFF,        //   Usage Maximum (255)
+    0x81, 0x00,        //   Input (Data, Array) → 6 个键码
+    0xC0,              // End Collection
 };
 ```
 
-**改自定义设备（摇杆、旋钮、脚踏板）就是改这份描述符**——"我有 2 个轴，每个轴 10 位精度"对应的字段组合在 USB HID 规范文档里都有表可查。描述符写错的表现是"设备被电脑识别但按键没反应"，用在线的 HID 描述符解析工具能直接验证。
+这份描述符对应的输入报告是 **8 字节**，布局与 HID 1.11 附录 B.1 的表一致：
 
-按一次"A"键的完整流程：
+| 字节 | 内容 | 说明 |
+| --- | --- | --- |
+| 0 | 修饰键位图 | bit0 左 Ctrl … bit7 右 GUI |
+| 1 | 保留 | 固定 0，OEM 可用，BIOS 应忽略 |
+| 2～7 | 6 个键码 | 按下的键；0 表示空位 |
 
-```c
-// 1. 发"A"按下（键码 0x04）
-uint8_t report[6] = {0, 0, 0x04, 0, 0, 0};
-tud_hid_keyboard_report(REPORT_ID_KEYBOARD, 0, report);
-vTaskDelay(pdMS_TO_TICKS(20));                    // 给电脑一点反应时间
-
-// 2. 发全 0（松开）——不松开电脑会以为你在长按
-uint8_t empty[6] = {0};
-tud_hid_keyboard_report(REPORT_ID_KEYBOARD, 0, empty);
-```
-
-## 4. 电池鼠标/键盘的省电
-
-USB 协议有 **Suspend（挂起）**机制：主机（电脑）可以让设备"睡觉"，也可以唤醒它。电池供电的 USB 设备必须实现挂起，否则电脑关机后设备还在傻等（充电口抽干电池）：
+发一次"A"键（HID 键码 `0x04`），再发全 0 松开：
 
 ```c
-// TinyUSB 在挂起/恢复时会回调你注册的函数（又是回调模式）
-void tud_mount_cb(void) { /* 插上电脑 */ }
-void tud_umount_cb(void) { /* 拔掉 */ }
-void tud_suspend_cb(bool remote_wakeup_en) {
-    // 电脑让睡了：关外设、进低功耗
+/* 本描述符没有 Report ID，所以第一个参数传 0 */
+static const uint8_t key_a[6]   = {0x04, 0, 0, 0, 0, 0};
+static const uint8_t key_none[6] = {0};
+
+if (tud_hid_ready()) {
+    tud_hid_keyboard_report(0, 0, key_a);      // 第二参数是修饰键，第三参数是 6 个键码
 }
-void tud_resume_cb(void) { /* 被唤醒 */ }
+vTaskDelay(pdMS_TO_TICKS(20));                  // 给主机一点时间
+if (tud_hid_ready()) {
+    tud_hid_keyboard_report(0, 0, key_none);   // 必须发松开，否则主机会认为长按
+}
 ```
 
-同时设备描述符里的 `bMaxPower` 字段声明"我最多要多少毫安"（单位 2mA）——超过 500mA 的请求是不合规的，电脑可以直接拒。
+三个容易踩的点：
 
-## 5. MIDI
+- **第一个参数是 Report ID**。描述符里没有 `0x85`（Report ID）这项，就传 0；如果加了 Report ID，函数和描述符必须一致，否则主机会把 ID 当成第一个数据字节。
+- **第二个参数是修饰键，第三个参数才是 6 个键码**。不要把一个 6 字节数组当成"整个报告"传进去；修饰键和保留字节由函数填。
+- **发之前查 `tud_hid_ready()`**。上一包还没被主机取走时，报告会被丢弃；连续按键要先保证端点空闲。
 
-MIDI 设备类把你的芯片变成一件乐器：发一条标准 MIDI 消息（如"Note On，音 C4，力度 100"），电脑上的音乐软件就收到音符。MIDI 消息格式固定三字节：状态字节 + 两个数据字节：
+报告描述符写错，典型现象是"设备被识别成 HID，但按键没反应"；这时先用 `lsusb -v` 看 HID 报告描述符有没有被主机正确读出，再对照 HID 1.11 的 Item 表逐项检查。
+
+## 8. CDC 虚拟串口
+
+CDC-ACM 让设备在主机上出现一个 COM 口。它通常由两个接口组成：一个通信接口（中断 IN 端点发线路状态）和一个数据接口（批量 IN/OUT 收发数据）。
+
+TinyUSB 的设备侧 API 很直接：
+
+| API | 作用 |
+| --- | --- |
+| `tud_cdc_connected()` | 主机是否已配置且 DTR 有效 |
+| `tud_cdc_available()` | 接收缓冲里有多少字节 |
+| `tud_cdc_read(buf, len)` | 从接收缓冲取数据，返回实际字节数 |
+| `tud_cdc_write(buf, len)` | 往发送 FIFO 写数据，返回实际写入数 |
+| `tud_cdc_write_flush()` | 立即启动发送，不等 FIFO 填满 |
+
+一个不回显就丢数据的回环任务：
+
+```c
+void cdc_echo_task(void *arg)
+{
+    uint8_t buf[64];
+    for (;;) {
+        if (tud_cdc_connected()) {
+            uint32_t n = tud_cdc_read(buf, sizeof(buf));
+            if (n > 0) {
+                tud_cdc_write(buf, n);
+                tud_cdc_write_flush();
+            }
+        }
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
+}
+```
+
+`tud_cdc_write()` 可能只写进去一部分（FIFO 满），返回值小于 `n` 时要把剩下的字节留着下次再写；示例为了简洁假设 64 字节能一次写完，正式代码要处理余量。
+
+烧录并从主机验证：
+
+```bash
+# 编译、烧录，然后打开 USB 串口（Linux 一般是 /dev/ttyACM0，Windows 是 COMx）
+idf.py -p /dev/ttyACM0 flash monitor
+
+# 主机侧用 pyserial 发一行，看是否回显
+python - <<'PY'
+import serial
+with serial.Serial('/dev/ttyACM0', 115200, timeout=1) as s:
+    s.write(b'hello usb\n')
+    print(s.readline())
+PY
+```
+
+CDC 传的是**字节流，不是 UART 时序**：主机设置的波特率、数据位、校验位只是"请求"，设备可以照做，也可以忽略。真正决定能不能发的是 DTR——很多终端要打开端口并置 DTR 后，`tud_cdc_connected()` 才为真。
+
+## 9. 供电边界：100 mA、500 mA、2.5 mA
+
+USB 2.0 用"单位负载"管供电：**1 个单位负载 = 100 mA**。设备上电后默认是低功耗，最多取 1 个单位负载；配置完成后，高功耗设备最多取 5 个单位负载（500 mA）。
+
+| 状态 | 电流上限 | 依据 |
+| --- | --- | --- |
+| 未配置（Default/Address） | 100 mA | USB 2.0 §7.2.1、§9.1.2 |
+| 已配置，低功耗 | 100 mA | `bMaxPower` ≤ 50 |
+| 已配置，高功耗 | 500 mA | `bMaxPower` ≤ 250 |
+| 挂起，低功耗 | 500 µA | USB 2.0 §7.2.3 |
+| 挂起，高功耗且支持远程唤醒 | 2.5 mA | USB 2.0 §7.2.3 |
+
+`bMaxPower` 就是给主机看的"配置后我要多少电"，单位 2 mA。设备不能"先斩后奏"：配置前超过 100 mA，主机可以直接关端口；配置后超过 `bMaxPower`，属于违规，遇到严格的 Hub 会被切断。
+
+:::warning[USB-C 能供 5 A，不等于 bMaxPower 能写 5 A]
+`bMaxPower` 是 USB 2.0 的描述符字段，最大 500 mA（`250`）。USB-C/PD 的高功率是另一套协商（CC 线上的 PD 协议），不会因为插了 USB-C 线就自动变成 3 A。设备要更大电流，得先做 PD 协商，再在系统层面管理，不能只改描述符。
+:::
+
+自供电设备还要监控 VBUS：ESP-USB 文档给的判据是 **VBUS > 4.75 V 视为有效，< 4.35 V 视为无效**，并且拔线后 3 ms 内检测脚要变低。S3 的 IO 是 3.3 V，不能直接量 5 V VBUS，要用分压或比较器。
+
+## 10. Suspend / Resume 与远程唤醒
+
+总线连续 **3 ms** 没有活动，设备就必须进入 Suspend，把电流降到上面的挂起上限；总线上出现 Resume 信号（或设备发起远程唤醒）再回来。挂起期间设备要保持地址和配置，不能丢掉状态。
+
+TinyUSB 的原始回调与 esp_tinyusb 的事件不是一回事：
+
+| 场景 | 原始 TinyUSB | esp_tinyusb |
+| --- | --- | --- |
+| 插上/拔下 | `tud_mount_cb` / `tud_umount_cb` | `TINYUSB_EVENT_ATTACHED` / `TINYUSB_EVENT_DETACHED` |
+| 挂起/恢复 | `tud_suspend_cb(bool remote_wakeup_en)` / `tud_resume_cb` | `TINYUSB_EVENT_SUSPENDED` / `TINYUSB_EVENT_RESUMED` |
+| 发起远程唤醒 | `tud_remote_wakeup()` | `tinyusb_remote_wakeup()` |
+
+**用 esp_tinyusb 时不要再自己定义 `tud_suspend_cb`/`tud_resume_cb`**：组件已经实现了它们，再定义会链接报重复符号；应该注册 `tinyusb_config_t::event_cb`，在事件回调里处理。只有直接用上游 TinyUSB 时才写这些 `tud_*_cb`。
+
+挂起时该做的事：关掉 LED、射频、外部传感器，把 MCU 进 light-sleep；恢复后重新初始化那些被关掉的外设。只在"主机已使能远程唤醒、且设备确实处于挂起"时才能发远程唤醒，否则主机会忽略甚至复位设备。
+
+## 11. MIDI：Audio 类里的一个子类
+
+MIDI 设备把芯片变成一件乐器：发一条三字节消息，主机上的音乐软件就收到音符。
 
 ```text
-0x90 0x3C 0x64   ← Note On（0x90），C4 音（0x3C），力度 100（0x64）
+0x90 0x3C 0x64   ← Note On（0x90），C4（0x3C），力度 100（0x64）
 0x80 0x3C 0x00   ← Note Off
 ```
 
-esp-usb 仓库的 `examples/device/usb_midi` 有完整实现，包括消息封装和描述符。典型应用：自制 MIDI 控制器（旋钮+滑条+脚踏板）。
+MIDI 在 USB 里属于 **Audio 类（Base Class `0x01`）的 MIDI Streaming 子类**，不是独立的设备类。TinyUSB 的 `midi_test`/`midi2_device` 示例有完整描述符和收发代码；自制 MIDI 控制器（旋钮 + 滑条 + 脚踏板）就是把按键/ADC 读数翻译成这些三字节消息。
 
-## 6. 常见问题
+## 12. 常见问题
 
-| 现象 | 原因 |
-| --- | --- |
-| 电脑完全没反应 | 描述符非法；GPIO19/20 被 USB-Serial-JTAG 抢占；用了只能充电的线 |
-| 设备认识但功能不对 | 报告描述符与实际发送的报告不匹配 |
-| HID 键盘无反应 | 描述符写错；或报告格式和声明的不一致 |
-| 长按变成连打 | 忘了发"松开"报告 |
-| USB MSC 传输慢 | 缓冲区太小，或没用 DMA 可达内存 |
-| 烧录不好使了 | TinyUSB 运行时占用了 USB 口——按住 BOOT 进 ROM 下载模式兜底 |
+| 现象 | 先查什么 | 常见原因 |
+| --- | --- | --- |
+| 插上完全没反应 | 换数据线、量 VBUS、看 `dmesg` | 充电线；D+/D− 接反；GPIO19/20 被 USB-Serial-JTAG 占 |
+| 设备管理器报"描述符请求失败" | 描述符长度与 `wTotalLength` | 配置描述符只算了自己，没算接口/端点 |
+| 枚举成功但没有 COM/盘符 | 类代码与接口归属 | `bInterfaceClass` 写错；复合设备缺 IAD |
+| HID 识别了但按键没反应 | `lsusb -v` 看报告描述符 | Report ID 不一致；报告格式与描述符不匹配 |
+| 按一下变成连打 | 松开报告 | 只发了按下，没发全 0 |
+| CDC 打不开或收不到 | DTR、驱动、端点 | 终端没置 DTR；`tud_cdc_connected()` 为假 |
+| 一开串口就复位 | DTR/RTS 电路 | 简化板把 RTS 直接接 EN；换官方两管电路 |
+| 烧录突然连不上 | BOOT + RST | TinyUSB 占了 PHY；进 ROM 下载模式再烧 |
+| 大电流设备被断开 | `bMaxPower` 与实际电流 | 超过 500 mA 或超过声明值；改自供电/PD |
+| 挂起电流超标 | 外设与时钟 | LED、射频、传感器没关；忘了 remote wakeup 的 2.5 mA 上限 |
+
+主机侧取证工具：Linux 用 `lsusb -v`、`dmesg`、`usbmon` + Wireshark；Windows 用 USB Device Tree Viewer / usbview；macOS 用"系统信息 → USB"。先确认设备到底枚举到哪一步，再改固件，比盲改描述符快得多。
+
+主机报 `Device not configured` 时，先看 `SetConfiguration` 有没有成功、`bNumInterfaces` 与接口描述符数量是否一致，而不是先换线。
 
 ## 下一步
 
-[图形界面](./gui-lvgl)
+- [图形界面](./gui-lvgl)——把 USB 设备接到屏幕上做交互
+- [USB 设备：描述符、枚举与 CDC/HID/MSC](../../hardware/usb/01-usb-device)——描述符字段与类协议的完整版
+- [USB 排障](../../hardware/usb/02-usb-troubleshooting)——从 VBUS 到端点 stall 的六层取证
+- [STM32 USB CDC](../../chips/stm32/usb-cdc)——换到 STM32 时 USB 外设怎么写
+
+## 参考资料
+
+- USB-IF《Universal Serial Bus Specification Revision 2.0》——§4.2.1 三档速率、§5.3.3 帧/微帧、§5.4 四种传输、§7.2.1 单位负载与 100/500 mA、§7.2.3 挂起电流、§9.1.2 枚举、§9.6.3 配置描述符与 `bMaxPower`：[USB 2.0](https://usb.org/document-library/usb-20-specification)
+- USB-IF《Device Class Definition for Human Interface Devices (HID) Version 1.11》——§6.2.2 报告描述符、附录 B.1 键盘报告布局：[HID 1.11](https://usb.org/sites/default/files/hid1_11.pdf)
+- USB-IF《Defined Class Codes》——Audio `0x01`、CDC `0x02`、HID `0x03`、MSC `0x08`、DFU `0xFE/01/01`、Vendor `0xFF`：[Class Codes](https://www.usb.org/defined-class-codes)
+- TinyUSB《Documentation》——设备栈、HID 报告 API、CDC 收发 API 与 `tud_*_cb` 语义：[TinyUSB](https://docs.tinyusb.org/en/latest/)
+- Espressif《ESP-USB Programming Guide — USB Device Stack》——S3 只有 FS、两个控制器共享 PHY、GPIO19/20、CDC-ACM 初始化与 suspend/resume 事件：[USB Device](https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_device.html)
+- Espressif《ESP32-S3-DevKitC-1 v1.1 用户指南》——USB 口与 USB-to-UART 口的区别、桥片速率：[DevKitC-1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
