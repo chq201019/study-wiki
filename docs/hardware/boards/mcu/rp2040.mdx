@@ -1,6 +1,6 @@
 ---
 title: RP2040（Raspberry Pi Pico）
-description: 双核 Cortex-M0+ 最高 133MHz、264KB SRAM 分 6 个 bank、片上没有 Flash 全靠外挂 QSPI 执行，30 个用户 GPIO 加 8 个 PIO 状态机；进 UF2 模式要按住 BOOTSEL 上电，GPIO 全是 3.3V 不能直连 5V，Pico W 无线必须先初始化 CYW43439
+description: 双核 Cortex-M0+ 最高 133MHz、264KB SRAM 分 6 个 bank、片上无 Flash，靠外挂 QSPI 执行，30 个 GPIO 加 8 个 PIO 状态机；进 UF2 要按住 BOOTSEL 上电，GPIO 全是 3.3V 不能直连 5V，Pico W 无线必须先初始化 CYW43439
 sidebar_position: 3
 ---
 
@@ -24,7 +24,7 @@ RP2040 是树莓派基金会自己设计的第一颗单片机，官方开发板�
 下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
 
 :::tip[本页数字的可信度说明]
-这一页的外设数量、内存结构、引脚定义、封装与供电范围，逐个核对了 **RP2040 官方数据手册 RP-008371-DS-1**（2025-02-20 构建版）、**Pico 板级数据手册 RP-008307-DS-2**、**Pico W 数据手册 RP-008312-DS-1**、**Pico 2 数据手册 RP-008299-DS-2**，以及 **Pico SDK 2.3.1** 的头文件。
+这一页的外设数量、内存结构、引脚定义、封装与供电范围，逐个核对了 **RP2040 Datasheet（文档号 RP-008371，Release 13，2026-11-19 构建）**、**Pico Datasheet（Release 22）**、**Pico W Datasheet（Release 8）**、**Pico 2 Datasheet（Release 5）**，以及 **Pico SDK 2.x** 的头文件。
 
 手册里查不到确定值的地方，本页明确写「**以数据手册为准**」并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
 :::
@@ -70,7 +70,7 @@ RP2040 是树莓派基金会（Raspberry Pi Ltd）设计的 **32 位通用单片
 
 ### 核心规格
 
-下表来自 **RP2040 数据手册 RP-008371-DS-1** 的 1.2 节 Summary、2.6 节 Memory、2.19 节 GPIO、第 3 章 PIO、4.1～4.9 节外设，以及 Pico SDK 2.3.1 头文件核对。
+下表来自 **RP2040 Datasheet（Release 13）** 的 1.2 节 Summary、2.6 节 Memory、2.19 节 GPIO、第 3 章 PIO、4.1～4.9 节外设，以及 Pico SDK 2.x 头文件核对。
 
 | 项目 | 参数 | 备注 / 出处 |
 | --- | --- | --- |
@@ -363,14 +363,14 @@ Pico 有 VSYS 外部供电和 USB 供电两个入口。同时接多个电源时�
 
 | 路线 | 工具 | 适合谁 | 版本口径 |
 | --- | --- | --- | --- |
-| **C / C++（Pico SDK）** | Pico SDK + CMake + arm-none-eabi-gcc，或官方 VS Code 扩展 | 裸机、性能敏感、要学底层 | 本页代码按 **Pico SDK 2.3.1** 核对 |
+| **C / C++（Pico SDK）** | Pico SDK + CMake + arm-none-eabi-gcc，或官方 VS Code 扩展 | 裸机、性能敏感、要学底层 | 本页代码按 **Pico SDK 2.x** 核对 |
 | **MicroPython** | 官方 RPI_PICO UF2 固件 + Thonny 或 mpremote | 快速原型、教学、脚本化项目 | 本页按 **MicroPython v1.29.0** 官方固件核对 API |
 
 ### Pico SDK 工程的基本拼图
 
 | 工具 / 组件 | 作用 |
 | --- | --- |
-| Pico SDK 2.3.1 | 板级初始化、GPIO / PIO / ADC / PWM / UART 等驱动与头文件 |
+| Pico SDK 2.x | 板级初始化、GPIO / PIO / ADC / PWM / UART 等驱动与头文件 |
 | CMake | 工程配置，`pico_enable_stdio_usb()` 选 USB CDC 标准输出 |
 | ARM GCC（arm-none-eabi-gcc） | 交叉编译 |
 | picotool / OpenOCD + CMSIS-DAP | 读芯片信息、SWD 烧录与调试（可选） |
@@ -407,7 +407,7 @@ SDK 从 1.x 到 2.x 有过接口调整；MicroPython 不同版本对 `machine` �
 | 项 | 值 |
 | --- | --- |
 | 板卡 | Raspberry Pi Pico（RP2040，2 MB Flash）；Pico W 点灯见代码二备注 |
-| SDK / 固件 | C 段：Pico SDK 2.3.1，`pico_stdlib`；Python 段：MicroPython v1.29.0 |
+| SDK / 固件 | C 段：Pico SDK 2.x，`pico_stdlib`；Python 段：MicroPython v1.29.0 |
 | 串口 | USB CDC，115200-8-N-1；USB 枚举完成前打印会丢失 |
 | 文件放法 | C 段把内容写进工程主 `.c` 文件；Python 段直接在 REPL 或 Thonny 运行 |
 
@@ -416,7 +416,7 @@ SDK 从 1.x 到 2.x 有过接口调整；MicroPython 不同版本对 `machine` �
 ```c
 /*
  * RP2040 / Pico 点灯 + USB 串口打印
- * 适用：Pico SDK 2.3.1（pico_stdlib）
+ * 适用：Pico SDK 2.x（pico_stdlib）
  * 接线：板载 LED = GP25；Micro-USB 接电脑，串口 115200-8-N-1
  * 现象：LED 每 500ms 翻转一次；串口周期性打印 tick
  */
@@ -547,7 +547,7 @@ C 主程序 `ws2812.c`：
 ```c
 /*
  * RP2040 PIO 驱动 WS2812 灯带（RGB）
- * 适用：Pico SDK 2.3.1，hardware_pio
+ * 适用：Pico SDK 2.x，hardware_pio
  * 接线：数据线接 GP2；灯带 5V/GND 独立供电，只共地
  * 现象：8 颗灯上红、绿、蓝依次追逐；串口打印初始化信息
  * 构建：CMake 用 pico_generate_pio_header() 生成 ws2812.pio.h
@@ -837,14 +837,23 @@ RP2040 没有 FPU。ROM 里的快速浮点库只是把软件例程优化过，�
 | 16 KB ROM 内容：启动例程、Flash 启动流程、Flash 编程例程、USB MSC UF2 下载器、快速浮点软件库；Bootrom 启动顺序与 RPI-RP2 盘 | **RP2040 Datasheet RP-008371-DS-1**，2.6.1 节 ROM、2.8 节 Bootrom、2.8.4 节 USB Mass Storage Interface |
 | 264 KB SRAM 分 6 bank：4 × 64 KB + 2 × 4 KB，交错映射与直连镜像；Cache 16 KB、USB DPRAM 4 KB 可回收 | **RP2040 Datasheet RP-008371-DS-1**，2.6.2 节 SRAM、2.6 节 Memory |
 | 无片上 Flash，专用 QSPI XIP 总线，最大支持 16 MB 外挂 Flash；地址地图 ROM 0x00000000 / XIP 0x10000000 / SRAM 0x20000000 | **RP2040 Datasheet RP-008371-DS-1**，2.6.3 节 Flash、2.2 节 Address Map |
-| ADC 通道 0～3 对应 GP26～GP29，通道 4 为内部温度传感器；12 位 500 ksps | **RP2040 Datasheet RP-008371-DS-1**，4.9 节 ADC and Temperature Sensor；**Pico SDK 2.3.1** `hardware_adc/include/hardware/adc.h` 注释 |
+| ADC 通道 0～3 对应 GP26～GP29，通道 4 为内部温度传感器；12 位 500 ksps | **RP2040 Datasheet RP-008371-DS-1**，4.9 节 ADC and Temperature Sensor；**Pico SDK 2.x** `hardware_adc/include/hardware/adc.h` 注释 |
 | IOVDD 1.8～3.3 V；输入电压不得超过 IOVDD；驱动强度 2 / 4 / 8 / 12 mA；各电压域供电范围 | **RP2040 Datasheet RP-008371-DS-1**，2.9 节 Power Supplies、2.19.4 节 Pads、5.5.3 节 Pin Specifications |
 | 12 MHz 外部晶振；USB 下载器要求 12 MHz 晶振或 12 MHz 时钟输入 | **RP2040 Datasheet RP-008371-DS-1**，2.16 节 Crystal Oscillator、1.4.2 节 Pin Descriptions |
-| Pico 板 2 MB Flash（W25Q16JV）、引出 26 GPIO、GP29 测 VSYS/3、GP25 接 LED、GP24 VBUS 检测、GP23 SMPS 省电、VSYS 1.8～5.5 V、BOOTSEL 模式流程、SWD 3 针 | **Raspberry Pi Pico Datasheet RP-008307-DS-2**，About 一节、2.1 节 Pinout、3.1.2 节 BOOTSEL mode、4.4 节 Powerchain |
-| Pico W 的 CYW43439：WiFi 4 802.11n 2.4 GHz、蓝牙 5.2，SPI 连接；WL_GPIO0 接 LED、WL_GPIO1 接 SMPS、WL_GPIO2 接 VBUS；CLK 与 VSYS 监控复用 | **Pico W Datasheet RP-008312-DS-1**，第 3 章板级设计中的无线接口与引脚复用小节（具体小节号以该版手册目录为准） |
-| Pico 2 / RP2350：双核 M33 或 Hazard3 RISC-V @150 MHz、520 KB SRAM、4 MB Flash、3 PIO 共 12 状态机，软硬件兼容 Pico 1 | **Pico 2 Datasheet RP-008299-DS-2**，About 一节；**RP2350 Product Brief RP-008374** |
+| Pico 板 2 MB Flash（W25Q16JV）、引出 26 GPIO、GP29 测 VSYS/3、GP25 接 LED、GP24 VBUS 检测、GP23 SMPS 省电、VSYS 1.8～5.5 V、BOOTSEL 模式流程、SWD 3 针 | **Raspberry Pi Pico Datasheet（Release 22）**，About 一节、2.1 节 Pinout、3.1.2 节 BOOTSEL mode、4.4 节 Powerchain |
+| Pico W 的 CYW43439：WiFi 4 802.11n 2.4 GHz、蓝牙 5.2，SPI 连接；WL_GPIO0 接 LED、WL_GPIO1 接 SMPS、WL_GPIO2 接 VBUS；CLK 与 VSYS 监控复用 | **Pico W Datasheet（Release 8）**，第 3 章板级设计中的无线接口与引脚复用小节（具体小节号以该版手册目录为准） |
+| Pico 2 / RP2350：双核 M33 或 Hazard3 RISC-V @150 MHz、520 KB SRAM、4 MB Flash、3 PIO 共 12 状态机，软硬件兼容 Pico 1 | **Pico 2 Datasheet（Release 5）**，About 一节；**RP2350 Product Brief RP-008374** |
 | PIO 状态机结构、32 条指令共享、WS2812 时序示例 | **RP2040 Datasheet RP-008371-DS-1**，第 3 章 PIO，3.6.2 节 WS2812 LEDs |
-| SDK 函数与宏名（`stdio_init_all`、`gpio_init`、`pio_claim_free_sm_and_add_program_for_gpio_range`、`multicore_launch_core1`、`adc_gpio_init` 等） | **Pico SDK 2.3.1** 头文件与官方 pico-examples 仓库 `pio/ws2812` |
+| SDK 函数与宏名（`stdio_init_all`、`gpio_init`、`pio_claim_free_sm_and_add_program_for_gpio_range`、`multicore_launch_core1`、`adc_gpio_init` 等） | **Pico SDK 2.x** 头文件与官方 pico-examples 仓库 `pio/ws2812` |
 | MicroPython API（`machine.Pin`、`Pin.OUT`、`toggle`、`time.sleep_ms`）与板型固件 | **MicroPython v1.29.0** 官方 RPI_PICO 固件与文档 |
 | Run / Sleep / Dormant 具体电流 µA 值、封装热阻、ESD 等级、ADC 精度（INL / DNL） | **RP2040 Datasheet RP-008371-DS-1**，2.11 节 Power Control、第 5 章 Pin Specifications，**本页不列估算值，以数据手册为准** |
 | 价格区间（官方 Pico 25～35 元、第三方板 10～25 元） | 站内口径，非官方报价，仅作量级参考 |
+
+## 参考资料
+
+- [RP2040 Datasheet（Release 13，2026-11-19 构建）](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)：1.2 节 Summary、2.2 节 Address Map、2.6 节 Memory、2.9 节 Power Supplies、2.11 节 Power Control、2.15 节 Clocks、2.19 节 GPIO、第 3 章 PIO、4.1～4.9 节外设、5.1 节封装热特性、5.5 节 Pin Specifications。
+- [Raspberry Pi Pico Datasheet（Release 22）](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf)：板级引脚、GPIO23/24/25/29 的板内用途、26 个引出 GPIO、VSYS 1.8～5.5 V、BOOTSEL、W25Q16JV。
+- [Raspberry Pi Pico W Datasheet（Release 8）](https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf)：CYW43439、WL_GPIO0/1/2、GPIO23～25 与 GPIO29 的无线复用。
+- [Raspberry Pi Pico 2 Datasheet（Release 5）](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf)：RP2350A、150 MHz、520 kB SRAM、3 块 PIO / 12 状态机、4 MB Flash。
+- [Pico SDK API 文档](https://raspberrypi.github.io/pico-sdk-doxygen/)：`stdio_init_all`、`gpio_*`、`pio_claim_free_sm_and_add_program_for_gpio_range`、`multicore_launch_core1`、`adc_gpio_init` 等 API。
+- [MicroPython RPI_PICO 固件下载页](https://micropython.org/download/RPI_PICO/)：v1.29.0（2026-08-24）等官方 UF2 与版本记录。

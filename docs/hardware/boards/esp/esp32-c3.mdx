@@ -106,7 +106,7 @@ C3 上不存在"把任务钉到 Core 1"这种写法——`xTaskCreatePinnedToCor
 | 温度传感器 | 片上 1 路，-40～125 °C | 测芯片内部温度，不是环境温度 |
 | 通用定时器 | **2 个** 54 位硬件定时器 | 另有 52-bit system timer、3 个硬件看门狗 |
 | LEDC（PWM） | **6 通道** / 4 定时器，最高 **14 位**分辨率 | 老款 ESP32 是 20 位，这是个坑 |
-| RMT | **2 发 2 收**，每通道 48 字 ×32-bit 内存 | WS2812、红外、单总线靠它 |
+| RMT | **2 发 2 收**，4 通道共享 192 × 32-bit 内存（平均每通道 48 字） | WS2812、红外、单总线靠它 |
 | I2S | **1 个** | 音频输入输出、PDM 麦克风 |
 | I2C | **1 个**控制器，主/从均可 | 标准 100k、快速 400k、最高约 800k |
 | SPI | **SPI0/1 服务 Flash，SPI2 给用户**（主/从 + DMA） | 数据手册 Features 列 3 个 SPI，用户可用的是 SPI2 |
@@ -297,11 +297,11 @@ strapping 是"上电或复位那一刻，芯片读几个脚的电平来决定怎
 
 | 启动模式 | GPIO2 | GPIO8 | GPIO9 |
 | --- | --- | --- | --- |
-| SPI Boot（从 Flash 启动） | 1 | 1 | 1 |
+| SPI Boot（从 Flash 启动） | 1 | 任意值（建议 1） | 1 |
 | Joint Download Boot（下载模式） | 1 | 1 | 0 |
 
 :::danger[GPIO9 被外设拉低会直接不进程序]
-GPIO9 是启动模式的关键采样位：复位时为低会进入下载模式，正常程序不跑。如果在 GPIO9 上接了一个自带上拉/下拉的模块，复位瞬间电平被拉错，现象就是"板子上电没反应、串口一片死寂"。**第一件事是拔掉 GPIO9 上的所有东西。** 另外 GPIO8 还控制 ROM 消息打印到哪个通道（UART0 还是 USB Serial/JTAG），复位时被外接电路拉扯也可能导致看不到启动日志。
+GPIO9 是启动模式的关键采样位：复位时为低（且 GPIO8 为高）会进入下载模式，正常程序不跑。如果在 GPIO9 上接了一个自带上拉/下拉的模块，复位瞬间电平被拉错，现象就是"板子上电没反应、串口一片死寂"。**第一件事是拔掉 GPIO9 上的所有东西。** 另外 GPIO8 还控制 ROM 消息打印到哪个通道（UART0 还是 USB Serial/JTAG），复位时被外接电路拉扯也可能导致看不到启动日志。
 :::
 
 ### ADC 通道分布
@@ -309,7 +309,7 @@ GPIO9 是启动模式的关键采样位：复位时为低会进入下载模式�
 | ADC 单元 | 通道 | 对应 GPIO | 注意事项 |
 | --- | --- | --- | --- |
 | **ADC1** | 0～4 | **GPIO0～GPIO4** | **首选**，出厂校准；WiFi 开着也能用 |
-| ADC2 | 0 | **GPIO5** | 未出厂校准；**与 WiFi 共享**，且部分批次 Errata 不可用，见第十一节 |
+| ADC2 | 0 | **GPIO5** | **与 WiFi 共享**；ESP-IDF 稳定版文档明确 ADC2 oneshot 不再支持（结果不稳定，见 Errata），可用 `CONFIG_ADC_ONESHOT_FORCE_USE_ADC2_ON_C3` 强制开启 |
 | 分辨率 | 12 位（0～4095） | 全部通道 | 最高采样率 100 kSPS（数据手册 Table 5-5） |
 
 这条映射对着 ESP-IDF `adc_channel.h` 逐个核对：`ADC1_CHANNEL_0_GPIO_NUM` 是 0，`ADC1_CHANNEL_4_GPIO_NUM` 是 4，`ADC2_CHANNEL_0_GPIO_NUM` 是 5。
@@ -730,7 +730,7 @@ DevKitM-1 / DevKitC-02 的板载 RGB 是**单线串联寻址灯珠**（类似 WS
 | --- | --- | --- |
 | **原生 USB Serial/JTAG** | 片上 Full-Speed USB，CDC-ACM 串口 + 紧凑 JTAG 指令 | 一根线烧录、日志、断点调试，免转接芯片 |
 | **TWAI（CAN）** | 1 路 CAN 2.0 控制器，硬件 FIFO 64 字节 | 接 CAN 收发器做车载/工业总线 |
-| **RMT** | 2 发 2 收，每通道 48 字内存 | WS2812 灯带、红外收发、DHT 单总线 |
+| **RMT** | 2 发 2 收，4 通道共享 192 × 32-bit 内存 | WS2812 灯带、红外收发、DHT 单总线 |
 | **安全硬件** | AES-128/256、SHA、RSA、HMAC、安全启动、Flash 加密 | 做量产产品时的加密与认证 |
 | **GDMA** | 3 发 3 收共享通道 | I2S、SPI2、ADC、加密引擎搬数据不占 CPU |
 | **温度传感器** | 片上 -40～125 °C | 监控芯片自身过热情况 |
@@ -745,7 +745,7 @@ DevKitM-1 / DevKitC-02 的板载 RGB 是**单线串联寻址灯珠**（类似 WS
 | **没有经典蓝牙** | 连不了蓝牙音箱，A2DP 用不了 | 要音频就用 BLE 音频方案或换经典 ESP32 |
 | **没有 802.15.4** | 跑不了 Zigbee / Thread | 换 C6 / H2 |
 | **没有 USB OTG** | 不能模拟键盘鼠标、不能读 U 盘、不能接 USB 声卡 | 要 USB 设备功能换 S3 |
-| **ADC2 与 WiFi 共享** | 开 WiFi 时 GPIO5 模拟读数不稳，部分批次 Errata 不可用 | 模拟量只走 ADC1（GPIO0～4） |
+| **ADC2 与 WiFi 共享** | 开 WiFi 时 GPIO5 模拟读数不稳；ESP-IDF 稳定版文档已把 ADC2 oneshot 标为不支持 | 模拟量只走 ADC1（GPIO0～4） |
 | **ADC 精度一般** | 12 位但有效位数有限，噪声偏大 | 用校准 API，或外挂 ADS1115 |
 | **LEDC 只有 14 位** | 比老 ESP32 的 20 位低 | 一般调光够用，极端场合换方案 |
 | **GPIO 数量少** | 22 个编号扣掉禁区后可自由用约 15 个 | 规划时先做引脚预算，见下方提示 |
@@ -792,8 +792,8 @@ DevKitM-1 / DevKitC-02 的板载 RGB 是**单线串联寻址灯珠**（类似 WS
 | GPIO 输入高门限 | 0.75 × VDD | 数据手册 Table 5-4 |
 | GPIO 输入低门限 | 0.25 × VDD | 数据手册 Table 5-4 |
 | **GPIO 是否耐 5 V** | **不耐！** | 直接接 5 V 会损坏，必须电平转换或分压 |
-| 单脚源出电流 | 典型 **40 mA**（`I_OH`） | 数据手册 Table 5-4，别用它直接驱动继电器、电机 |
-| 单脚吸入电流 | 典型 **28 mA**（`I_OL`） | 数据手册 Table 5-4 |
+| 单脚源出电流 | 典型 **40 mA**（`I_OH`，`PAD_DRIVER=3`、VOH ≥ 2.64 V） | 数据手册 Table 5-4，别用它直接驱动继电器、电机 |
+| 单脚吸入电流 | 典型 **28 mA**（`I_OL`，`PAD_DRIVER=3`、VOL = 0.495 V） | 数据手册 Table 5-4 |
 | 内部上下拉电阻 | 典型 **45 kΩ** | 数据手册 Table 5-4 |
 | 所有脚输出电流总和 | 绝对最大 1000 mA | 数据手册 Table 5-1 注 2 |
 
@@ -883,7 +883,7 @@ C3 满载（160 MHz 跑满 + WiFi 发射）时芯片会温热，**这是正常�
 | 2 | 插上 USB 后串口完全没输出，连 ROM 日志都没有 | 板子是原生 USB 路径，却按桥接 UART0 找 COM 口；或反过来 | 先按第四节辨认表确认走线，再选对端口和驱动 |
 | 3 | 开 WiFi 后程序偶发卡顿、控制环抖一下 | **单核**，WiFi 协议栈和你的代码抢同一颗 160 MHz CPU，没有第二颗核可躲 | 关键循环写短、降低协议栈负担；硬实时需求换平台 |
 | 4 | `analogRead` / ADC 读数在开 WiFi 后变成 0 或乱跳 | 用了 **ADC2（GPIO5）**，与 WiFi 共享射频/硬件资源 | 改用 ADC1（GPIO0～4） |
-| 5 | ADC2 oneshot 初始化或读取异常、结果不稳定 | 部分批次 **Errata** 导致 ADC2 不可用；v5.x oneshot 驱动默认不支持 ADC2 | 避开 GPIO5；确需使用见 Errata 与 `CONFIG_ADC_ONESHOT_FORCE_USE_ADC2_ON_C3` 说明 |
+| 5 | ADC2 oneshot 初始化或读取异常、结果不稳定 | ESP-IDF 稳定版文档写明 ADC2 oneshot **不再支持**（硬件限制，结果不稳定，见 C3 Errata）；驱动默认不启用 ADC2 | 避开 GPIO5；确需使用见 Errata 与 `CONFIG_ADC_ONESHOT_FORCE_USE_ADC2_ON_C3` 说明 |
 | 6 | 编译报错说 `dacWrite` 未定义，或找 GPIO25/26 | **C3 没有 DAC**，那是经典 ESP32 的外设和 API | 删掉，改用 PWM + 滤波或外挂 DAC 芯片 |
 | 7 | 接了 GPIO18/19 当普通 IO，USB 就枚举不上；反过来用了 USB 后这两个脚失灵 | **GPIO18/19 是 USB D-/D+**，默认连 USB Serial/JTAG | 不用 USB 时按数据手册重配置；接外设前先确认 USB 用途 |
 | 8 | 程序跑起来后偶发崩溃，日志指向奇怪地址 | 驱动了 **GPIO12～17**（Flash 总线），打乱正在执行的代码 | 立刻换脚；必要时 `esptool.py --chip esp32c3 erase_flash` |
@@ -1061,9 +1061,18 @@ C3 只有一个物理 USB 口，但板内走线分两种：
 | GPIO 编号、Flash 引脚映射、USB D-/D+、UART0 引脚、Strapping 脚与启动模式 | ESP32-C3 Series Datasheet v2.5，第 2 章 Table 2-1 / 2-4 / 2-6 / 2-12，第 3 章 Table 3-1 / 3-3 |
 | USB Serial/JTAG 功能（CDC-ACM + JTAG、Full-Speed 12 Mbit/s、无 480 Mbit/s）、I2S/TWAI/LEDC/RMT/ADC 外设描述 | ESP32-C3 Series Datasheet v2.5，4.2.1.5 节、4.2.1.3～4.2.1.8 节、4.2.2.1 节 |
 | 推荐工作条件、DC 特性、上下拉电阻、ADC 量程、电流消耗（WiFi 峰值 / Modem-sleep / Light Sleep / Deep Sleep） | ESP32-C3 Series Datasheet v2.5，Table 5-1 / 5-2 / 5-4 / 5-5 / 5-6 / 5-7 / 5-8 / 5-9 |
-| ADC2 oneshot 限制、Errata 说明、强制使用 ADC2 的 Kconfig | ESP-IDF v5.5 文档 ADC Oneshot Mode Driver - Hardware Limitations；ESP32-C3 Series SoC Errata |
+| ADC2 oneshot 限制、Errata 说明、强制使用 ADC2 的 Kconfig | ESP-IDF 稳定版文档 ADC Oneshot Mode Driver - Hardware Limitations（v6.1.1）；ESP32-C3 Series SoC Errata |
 | ADC2 与 WiFi 共享（`adc2_get_raw` 在 `esp_wifi_start()` 与 `esp_wifi_stop()` 之间可能失败） | ESP-IDF v4.3 ESP32-C3 ADC 驱动文档 Note |
 | 官方板组件、模组型号、RGB 灯 GPIO8、USB 至 UART 桥接器 | 乐鑫 ESP32-C3-DevKitM-1 / ESP32-C3-DevKitC-02 用户指南（esp-dev-kits latest） |
 | XIAO ESP32C3 内存、GPIO/ADC 数量、尺寸、电池与充电 | Seeed Studio Wiki - XIAO ESP32C3 Getting Started |
 | 选型定位与"新手只考虑 S3 或 C3"口径 | 站内 [02 型号怎么选](../../esp-basics/02-choose-board) |
 | 价格区间 | 站内口径 8～20 元量级，非官方报价，仅作量级参考 |
+
+## 参考资料
+
+- [ESP32-C3 Series Datasheet v2.5](https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf)：Features、第 2 章 Pin Overview / Table 2-12、第 3 章 Boot Configurations（Table 3-1 / 3-3）、第 4 章外设、第 5 章电气与电流（Table 5-1～5-9）。
+- [ESP32-C3 Technical Reference Manual](https://www.espressif.com/sites/default/files/documentation/esp32-c3_technical_reference_manual_en.pdf)：GPIO Matrix、LED PWM、RMT、USB Serial/JTAG、低功耗与唤醒源。
+- [ESP-IDF GPIO 文档（ESP32-C3）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/peripherals/gpio.html)：GPIO 编号、可输出掩码、上拉与 strapping 约束。
+- [ESP-IDF ADC Oneshot 文档（ESP32-C3）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/peripherals/adc/adc_oneshot.html)：ADC2 oneshot 不再支持、`CONFIG_ADC_ONESHOT_FORCE_USE_ADC2_ON_C3`、校准接口。
+- [ESP32-C3 Hardware Design Guidelines — Schematic Checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html)：单电源 ≥500 mA、10 μF + 0.1 μF、VDD_SPI 1 μF、GPIO2/8/9 上拉与电容限制。
+- [ESP32-C3-DevKitM-1 User Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/hw-reference/esp32c3/user-guide-devkitm-1.html)：官方板的 USB 桥接、RGB 灯 GPIO8、BOOT/RST 与排针。
