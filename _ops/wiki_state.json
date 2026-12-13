@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 11,
+  "round": 12,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -629,9 +629,9 @@
       "title": "STM32 常用外设实战",
       "section": "chips/stm32",
       "lines": 112,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 12,
       "claim_score": 20,
       "desc_len": 74,
       "issues": [],
@@ -639,7 +639,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/chips/stm32/pool-allocator.mdx": {
@@ -697,9 +697,9 @@
       "title": "STM32 进阶：DMA、FreeRTOS 与低功耗",
       "section": "chips/stm32",
       "lines": 93,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 12,
       "claim_score": 8,
       "desc_len": 79,
       "issues": [],
@@ -707,7 +707,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/chips/stm32/startup-linker.mdx": {
@@ -1705,9 +1705,9 @@
       "title": "OTA 升级",
       "section": "course/l5-wireless",
       "lines": 102,
-      "status": "polished",
-      "lane": "Q",
-      "round": 4,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 12,
       "claim_score": 5,
       "desc_len": 58,
       "issues": [],
@@ -1715,7 +1715,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l5-wireless/wifi.mdx": {
@@ -2169,17 +2169,17 @@
       "title": "ESP32-C6（ESP32-C6-DevKitC-1）",
       "section": "hardware/boards/esp",
       "lines": 717,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 12,
       "claim_score": 144,
       "desc_len": 148,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/esp/esp32-cam-board.mdx": {
@@ -2906,17 +2906,17 @@
       "title": "STC8051（STC89C52RC 最小系统板）",
       "section": "hardware/boards/mcu",
       "lines": 514,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 12,
       "claim_score": 162,
       "desc_len": 114,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/stm/blue-pill.mdx": {
@@ -3056,9 +3056,9 @@
       "title": "STM32H7（NUCLEO-H743ZI2）",
       "section": "hardware/boards/stm",
       "lines": 684,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 12,
       "claim_score": 156,
       "desc_len": 198,
       "issues": [
@@ -3067,8 +3067,8 @@
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/stm/index.mdx": {
@@ -3994,7 +3994,7 @@
       "lines": 82,
       "status": "polished",
       "lane": "Q",
-      "round": 10,
+      "round": 12,
       "claim_score": 3,
       "desc_len": 49,
       "issues": [],
@@ -13301,9 +13301,9 @@
       "title": "示波器与探头：带宽、采样率与接地",
       "section": "hardware/measurement",
       "lines": 299,
-      "status": "created",
-      "lane": "E2",
-      "round": 10,
+      "status": "verified",
+      "lane": "V",
+      "round": 12,
       "claim_score": 174,
       "desc_len": 62,
       "issues": [],
@@ -13335,7 +13335,7 @@
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/ledc.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 299 行：带宽与上升时间（0.35/tr、系统 tr 合成）、采样率与混叠、8 位与 ENOB、探头与补偿、接地与安全、纹波与上电时序、常见误判；1 个 mermaid、10 张表、9 段带语言代码、6 条厂商原文。"
     },
@@ -13969,7 +13969,28 @@
         "/docs/software",
         "/docs/hardware/boards/stm/l4"
       ]
+    },
+    {
+      "round": 12,
+      "started_at": "2026-12-13T22:05:00+08:00",
+      "closed_at": "2026-12-13T15:18:54.914Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "6808275",
+      "live": [
+        "/docs/hardware/boards/mcu/stc8051",
+        "/docs/hardware/boards/stm/h7",
+        "/docs/hardware/boards/esp/esp32-c6",
+        "/docs/hardware/measurement/01-oscilloscope",
+        "/docs/chips/stm32/peripherals",
+        "/docs/chips/stm32/rtos-dma-power",
+        "/docs/course/l5-wireless/ota",
+        "/docs/hardware/thermal",
+        "/docs/hardware/thermal/01-junction-temperature",
+        "/docs/hardware/thermal/02-cooling-and-measurement",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T14:01:09.606Z"
+  "updated_at": "2026-12-13T15:18:54.964Z"
 }
