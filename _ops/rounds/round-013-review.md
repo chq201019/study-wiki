@@ -98,3 +98,55 @@ docs 下 .mdx = 709（706 → 709）
 
 - 本轮 diff 只含 11 个任务页 + `_ops/rounds` + `sidebars.ts`（本步所加）；无删页改名；`scripts/` 无改动。
 - 合并后 `_ops/rounds/round-013.json` 的 `e2_result` 与 V 的 note 都在，两边信息没有丢。
+
+---
+
+# 第 13 轮复检（第 2 次，集中修复后）
+
+- 复检时间：2026-12-14
+- 复检对象：`dc22f74`（集中修复，第 1 次不通过后的修复提交）
+- 结论：**通过**
+
+## R1. 唯一未通过项核销
+
+| 位置 | 修复内容 | 核销 |
+| --- | --- | --- |
+| `docs/hardware/index.mdx:50` | 「## 八个横向专题」→「## 九个横向专题」 | 是 |
+| `docs/hardware/index.mdx:52` | 「下面八个专题…」→「下面九个专题…」 | 是 |
+| `docs/hardware/index.mdx:64` | 专题表尾新增「电池管理与 BMS `./bms/`」一行 | 是 |
+| `docs/hardware/index.mdx:67` | 「这八个专题…」→「这九个专题…」 | 是 |
+
+结构化核对：横向专题行 9 个（电源与功耗、PCB 与 EMC、射频与天线、传感器与执行器、量产与可靠性、工业现场总线、测量与仪器、热设计与散热、电池管理与 BMS），加 3 个芯片系列行共 12 行；全文「八个」0 处、「九个」3 处。
+
+台账核对：`_ops/rounds/round-013.json` 用文本插入方式只加了一条 note（9→10），`json.loads` 通过，`round=13`、`tasks=11`、`e2_result.pages=3` 均未受影响，第 1 次合并进来的 E2 结果没有丢。
+
+## R2. 门禁、来源与六项检查（全部 exit 0）
+
+```
+gate --round round-013.json --strict → 11 页，错误 0，告警 0
+sources --round round-013.json       → 38 个 URL，失败 0 / 38
+check_sidebar.js  → sidebars.ts OK
+check_docid.py    → 709 文件 id 与文件名一致
+check_jsx_safe.py → 无参 20 文件 OK；全仓 709 文件复算 0 处
+check_links.py    → 所有相对链接有效（新增 ./bms/ 通过）
+check_mdx_all.py  → 709 文件 0 问题
+check_frontmatter.py → 709 文件 0 问题
+```
+
+## R3. 构建
+
+```
+npm run build → [SUCCESS]，exit 0，postbuild OK
+build/**/index.html = 711（与第 1 次复核持平，未回退）
+```
+
+产物直读 `build/docs/hardware/index.html`：`href=/docs/hardware/bms/` 2 处（正文表格 + 侧边栏）、「九个横向专题」7 处、「这九个专题」1 处、「八个横向专题」0 处、「电池管理与 BMS」3 处；BMS 三页产物 3/3 存在。
+
+## R4. 复检结论
+
+第 1 次不通过的唯一原因（Q-hardware-index 未执行）已消除：板块首页标题、两处正文与专题表都改到「九」，BMS 栏目在板块首页与侧边栏都有入口。门禁 0 错 0 警、来源 38/38、六项检查全过、构建 711 页未回退，抽查三页结论沿用第 1 次复核（本轮修复未触碰这三页），**通过**，可进入发布上线。
+
+## R5. 遗留流程建议（不阻断）
+
+Q 线连续五轮（9～13）无人认领的根因已确认：工作流没有 Q 执行步骤，三条写作分支都不含 `docs/hardware/index.mdx`，E2 在 `e2_result.notes` 里把它留给「Q 线」。下一轮选页时请把 `Q-*` 的 path 并入 E2 分支，或让 E2 验收包含板块首页那一行。
+
