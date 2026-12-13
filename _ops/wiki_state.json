@@ -1708,7 +1708,7 @@
     "docs/course/l5-wireless/ble.mdx": {
       "title": "BLE 深度",
       "section": "course/l5-wireless",
-      "lines": 285,
+      "lines": 286,
       "status": "verified",
       "lane": "V",
       "round": 18,
@@ -1749,8 +1749,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 167 行补到 285 行：广播包布局、连接参数取舍、GATT 与 MTU、配对绑定与隐私、NimBLE/Bluedroid、功耗预算、手机调试；≥3 段代码、连接状态 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "从 167 行补到 285 行：广播包布局、连接参数取舍、GATT 与 MTU、配对绑定与隐私、NimBLE/Bluedroid、功耗预算、手机调试；≥3 段代码、连接状态 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l5-wireless/esp-mesh-now.mdx": {
       "title": "ESP-MESH 与 ESP-NOW",
@@ -1814,7 +1813,7 @@
     "docs/course/l5-wireless/lwip.mdx": {
       "title": "lwIP 与网络栈",
       "section": "course/l5-wireless",
-      "lines": 372,
+      "lines": 374,
       "status": "verified",
       "lane": "V",
       "round": 18,
@@ -1851,8 +1850,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 150 行补到 372 行：lwIP 在 ESP-IDF 的位置与两套 API、TCP/UDP 骨架、HTTP/TLS 边界、内存与连接数估算、MQTT 与重连、故障表；≥3 段代码、数据路径 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "从 150 行补到 372 行：lwIP 在 ESP-IDF 的位置与两套 API、TCP/UDP 骨架、HTTP/TLS 边界、内存与连接数估算、MQTT 与重连、故障表；≥3 段代码、数据路径 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l5-wireless/ota.mdx": {
       "title": "OTA 升级",
@@ -1936,8 +1934,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 169 行补到 330 行：扫描/认证/关联/四次握手、安全模式与 PMF、省电三模式与 DTIM、RSSI/信道/MCS、brownout、AP+STA、重连退避；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "从 169 行补到 330 行：扫描/认证/关联/四次握手、安全模式与 PMF、省电三模式与 DTIM、RSSI/信道/MCS、brownout、AP+STA、重连退避；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l6-system/ai.mdx": {
       "title": "AI 能力",
@@ -3902,8 +3899,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 Espressif 各型号数据手册与 WROOM-32 v3.8 核对 40 条：正确 39、已改正 1。NRND/EOL 出处精确化（WROOM-32 v3.8 页脚、ESP32 DS 封面型号表），补 S2 v1.9 与 WROOM-32 v3.8 两份来源。",
-      "source_count": 14
+      "notes": "对 Espressif 各型号数据手册与 WROOM-32 v3.8 核对 40 条：正确 39、已改正 1。NRND/EOL 出处精确化（WROOM-32 v3.8 页脚、ESP32 DS 封面型号表），补 S2 v1.9 与 WROOM-32 v3.8 两份来源。"
     },
     "docs/hardware/esp-basics/03-hardware.mdx": {
       "title": "03 硬件准备与接线",
@@ -4502,8 +4498,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 ESP-IDF ADC oneshot/calibration/continuous 文档、ESP32 DS Table 4-3/4-4 与 ESP32-S3 DS Table 5-5/5-6 核对 42 条：42 条全对；补 adc_types.h 来源（ADC_ATTEN_DB_11 废弃、type1/type2）。",
-      "source_count": 6
+      "notes": "对 ESP-IDF ADC oneshot/calibration/continuous 文档、ESP32 DS Table 4-3/4-4 与 ESP32-S3 DS Table 5-5/5-6 核对 42 条：42 条全对；补 adc_types.h 来源（ADC_ATTEN_DB_11 废弃、type1/type2）。"
     },
     "docs/hardware/esp-basics/36-ble.mdx": {
       "title": "36 BLE 入门",
@@ -4714,7 +4709,7 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 87,
+      "lines": 88,
       "status": "polished",
       "lane": "Q",
       "round": 18,
@@ -4726,8 +4721,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「十一个」改为「十二个」，并在专题表尾补「定位与 GNSS」入口，指向 ./gnss/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「十一个」改为「十二个」，并在专题表尾补「定位与 GNSS」入口，指向 ./gnss/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -7148,12 +7142,12 @@
     "docs/hardware/stm-basics/01-what-is-stm32.mdx": {
       "title": "01 STM32 是什么",
       "section": "hardware/stm-basics",
-      "lines": 129,
+      "lines": 287,
       "status": "expanded",
       "lane": "E1",
       "round": 18,
-      "claim_score": 29,
-      "desc_len": 49,
+      "claim_score": 102,
+      "desc_len": 66,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -7182,12 +7176,12 @@
     "docs/hardware/stm-basics/03-choose-board.mdx": {
       "title": "03 型号怎么选",
       "section": "hardware/stm-basics",
-      "lines": 126,
+      "lines": 283,
       "status": "expanded",
       "lane": "E1",
       "round": 18,
-      "claim_score": 13,
-      "desc_len": 49,
+      "claim_score": 82,
+      "desc_len": 48,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -7216,12 +7210,12 @@
     "docs/hardware/stm-basics/05-toolchain.mdx": {
       "title": "05 装工具链",
       "section": "hardware/stm-basics",
-      "lines": 161,
+      "lines": 282,
       "status": "expanded",
       "lane": "E1",
       "round": 18,
       "claim_score": 4,
-      "desc_len": 54,
+      "desc_len": 102,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -14867,8 +14861,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 DP83848/DP83867 数据手册、ESP-IDF Ethernet 驱动、ESP32 DS 与 IEEE 802.3 核对 50 条：正确 47、已改正 3。示例枚举 ETH_DUPLEX_FULL、EMAC 引脚表出处（附录 A.3 Table 6-3）与 RMII 计数口径已改。",
-      "source_count": 6
+      "notes": "对 DP83848/DP83867 数据手册、ESP-IDF Ethernet 驱动、ESP32 DS 与 IEEE 802.3 核对 50 条：正确 47、已改正 3。示例枚举 ETH_DUPLEX_FULL、EMAC 引脚表出处（附录 A.3 Table 6-3）与 RMII 计数口径已改。"
     },
     "docs/hardware/ethernet/02-magnetics-poe.mdx": {
       "title": "变压器、RJ45 与 PoE：隔离与供电",
@@ -14914,8 +14907,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 DP83848/DP83867、TPS2375/TPS2378、AN-1469 与 ESP-IDF 驱动核对 52 条：正确 48、已改正 4。Bob Smith 泄放 0.32 A、BMSR 全双工 bit12、Class 4 出处与 DET 窗口已改。",
-      "source_count": 7
+      "notes": "对 DP83848/DP83867、TPS2375/TPS2378、AN-1469 与 ESP-IDF 驱动核对 52 条：正确 48、已改正 4。Bob Smith 泄放 0.32 A、BMSR 全双工 bit12、Class 4 出处与 DET 窗口已改。"
     },
     "docs/hardware/ethernet/index.mdx": {
       "title": "以太网硬件：PHY、RMII、变压器与 PoE",
@@ -14941,7 +14933,7 @@
       "status": "verified",
       "lane": "V",
       "round": 18,
-      "claim_score": 81,
+      "claim_score": 86,
       "desc_len": 114,
       "issues": [],
       "claims_checked": 0,
@@ -14966,8 +14958,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 313 行（id 01-module-antenna）：GNSS 星座与频点、模块选型（单模/多模、更新率）、有源天线与馈电、冷/温/热启动与 TTFF、灵敏度与遮挡、PCB 天线与接地、功耗与备份电池。",
-      "source_count": 4
+      "notes": "新页 313 行（id 01-module-antenna）：GNSS 星座与频点、模块选型（单模/多模、更新率）、有源天线与馈电、冷/温/热启动与 TTFF、灵敏度与遮挡、PCB 天线与接地、功耗与备份电池。"
     },
     "docs/hardware/gnss/02-nmea-ubx.mdx": {
       "title": "NMEA 与 UBX：把定位数据读出来",
@@ -15001,8 +14992,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 322 行（id 02-nmea-ubx）：NMEA 0183 语句（GGA/RMC/GSA/GSV/VTG）逐字段、校验和、UBX 二进制帧与配置、PPS 授时与漂移、解析代码与常见错误、多系统与坐标转换。",
-      "source_count": 4
+      "notes": "新页 322 行（id 02-nmea-ubx）：NMEA 0183 语句（GGA/RMC/GSA/GSV/VTG）逐字段、校验和、UBX 二进制帧与配置、PPS 授时与漂移、解析代码与常见错误、多系统与坐标转换。"
     },
     "docs/hardware/gnss/index.mdx": {
       "title": "定位与 GNSS：模块、天线与 NMEA 解析",
@@ -15019,8 +15009,58 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 61 行（不写 id、sidebar_position 0）：为什么需要 GNSS、模块/天线/解析三段分工、两页顺序、与电源/热设计/测量的关系、室内定位与多系统安全边界。",
-      "source_count": 0
+      "notes": "新栏目首页 61 行（不写 id、sidebar_position 0）：为什么需要 GNSS、模块/天线/解析三段分工、两页顺序、与电源/热设计/测量的关系、室内定位与多系统安全边界。"
+    },
+    "docs/hardware/debug-trace/01-swd-jtag.mdx": {
+      "title": "SWD 与 JTAG：从接线到断点",
+      "section": "hardware/debug-trace",
+      "lines": 341,
+      "status": "created",
+      "lane": "E2",
+      "round": 18,
+      "claim_score": 56,
+      "desc_len": 117,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/debug-trace/02-trace.mdx": {
+      "title": "CoreSight 与 trace：看程序到底跑了哪条路",
+      "section": "hardware/debug-trace",
+      "lines": 348,
+      "status": "created",
+      "lane": "E2",
+      "round": 18,
+      "claim_score": 41,
+      "desc_len": 111,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/debug-trace/index.mdx": {
+      "title": "调试与追踪：SWD/JTAG、CoreSight 与 trace",
+      "section": "hardware/debug-trace",
+      "lines": 66,
+      "status": "created",
+      "lane": "E2",
+      "round": 18,
+      "claim_score": 0,
+      "desc_len": 105,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -15566,5 +15606,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T21:54:56.660Z"
+  "updated_at": "2026-12-13T21:55:25.287Z"
 }
