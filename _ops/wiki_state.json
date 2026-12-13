@@ -1580,11 +1580,37 @@
       "desc_len": 67,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/index.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_oneshot.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_continuous.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_calibration.html"
+        },
+        {
+          "title": "Espressif，ESP32-S3 Series Datasheet v2.2（表 5-2 工作电压、表 5-5 DNL/INL/采样率、表 5-6 有效量程与校准误差）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Microchip，MCP4725 12-Bit DAC Datasheet（DS22039）",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 210 行补到 306 行：ADC 采样保持/输入阻抗/参考源、ENOB 与噪声、过采样与平均、DAC 建立时间与滤波、raw→物理量换算与校准、误差预算、布局与验证；≥3 段代码、信号链 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/course/l4-peripherals/audio.mdx": {
       "title": "I2S 与音频",
@@ -1614,11 +1640,33 @@
       "desc_len": 68,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "sigrok，sigrok-cli 手册页（`-d`、`--config`、`--time`、`-C`、`-P`、`-A`、`--triggers`）",
+          "url": "https://sigrok.org/wiki/Sigrok-cli"
+        },
+        {
+          "title": "STMicroelectronics，RM0008 Rev 21",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Espressif，ESP32-S3 Series Datasheet v2.2（表 5-4 VIH/VIL/CIN；§4.2.1.5 SPI 时钟上限）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLVA689",
+          "url": "https://www.ti.com/lit/an/slva689/slva689.pdf"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/spi_master.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 134 行补到 281 行：建立/保持/传播延迟、逻辑分析仪采样率与门限、探头负载、触发与解码、I2C/SPI/UART 时序判读、长线与反射、时序余量、常见误判；≥3 段命令、测量流程 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 5
     },
     "docs/course/l4-peripherals/gpio.mdx": {
       "title": "GPIO 与中断",
@@ -1648,11 +1696,37 @@
       "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/spi_master.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/uart.html"
+        },
+        {
+          "title": "Espressif，ESP32-S3 Series Datasheet v2.2（§4.2.1.1～4.2.1.8、表 2-1、表 5-4）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLVA689",
+          "url": "https://www.ti.com/lit/an/slva689/slva689.pdf"
+        },
+        {
+          "title": "STMicroelectronics，RM0008 Rev 21（§25.3.1 SPI 时钟相位与极性）",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 214 行补到 351 行：三条总线的电气/速率/拓扑对比与选型决策、I2C 上拉与地址、SPI 四模式与多从机、UART 流控与 9 位、共享与仲裁、电平转换、故障对照与抓波方法；≥3 段代码、决策 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/course/l4-peripherals/index.mdx": {
       "title": "L4 外设深度",
@@ -4433,8 +4507,8 @@
       "claim_score": 120,
       "desc_len": 69,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 96,
+      "fixes": 5,
       "sources": [
         {
           "title": "Espressif，ESP-IDF Programming Guide v6.1，I2C 章节（总线-设备模型、`scl_wait_us`、`i2c_master_probe`、400 kHz 上限）",
@@ -4471,11 +4545,16 @@
         {
           "title": "STMicroelectronics，DS5319 Rev 20（STM32F103x8/xB 数据手册），表 36 I/O 静态特性（RPU 30～50 kΩ、CIO 5 pF）",
           "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "Linux 内核文档，i2c-dev（`I2C_SLAVE` ioctl 的地址在低 7 位、10 位地址用 `I2C_TENBIT` 切换）",
+          "url": "https://docs.kernel.org/i2c/dev-interface.html"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 160 行补到 365 行：开漏电气与上升时间、上拉 Rp(max)/Rp(min) 完整算法与两组算例、速率模式与总线电容、时钟延展与替代、9 时钟解卡与总线恢复、多主仲裁、两代 API 差异；≥3 段代码、时序 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 UM10204、SLVA689A/SLVA704A、i2c-bus.org、ESP32 DS/TRM、DS5319 与 ESP-IDF 文档核对 96 条：正确 91、已改正 4、无法核实并降级 1。开漏电气、上拉算法与算例、时钟延展、9 时钟解卡全部对上；VIH/VIL 表号与「5 V 上拉」论述已改。",
+      "source_count": 10
     },
     "docs/hardware/esp-basics/33-uart-deep.mdx": {
       "title": "33 UART 深入",
@@ -4487,8 +4566,8 @@
       "claim_score": 139,
       "desc_len": 71,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 129,
+      "fixes": 6,
       "sources": [
         {
           "title": "Espressif，ESP-IDF Programming Guide v6.1，UART 章节（`uart_driver_install`、事件类型、流控阈值、RS-485 模式）",
@@ -4517,7 +4596,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 159 行补到 365 行：异步帧与 16x 三取二采样、波特率误差与容限算例、数据格式/校验/9 位多机、RTS/CTS 与软件流控、DMA 环形缓冲与中断、帧错误/溢出/噪声、RS-232/485 边界；≥3 段代码、DMA 流程 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 ESP-IDF UART、ESP32 TRM/DS、RM0008 §27、DS5319 与 TI SLLA070D 核对 129 条：正确 125、已改正 4。帧结构、16x 三取二、波特率容限、DMA 与流控全部对上；8N1/8E1 错位、双停止位 FE、RS485 RTS/DTR 分工已改。",
+      "source_count": 6
     },
     "docs/hardware/esp-basics/34-spi-deep.mdx": {
       "title": "34 SPI 深入",
@@ -4529,7 +4609,7 @@
       "claim_score": 56,
       "desc_len": 74,
       "issues": [],
-      "claims_checked": 0,
+      "claims_checked": 74,
       "fixes": 3,
       "sources": [
         {
@@ -4551,7 +4631,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 136 行补到 286 行：四种模式与波形、CS 时序与多从机/菊花链、最高频率与 tSU/tH、走线与探头负载、全双工 DMA 与 3-wire、事务/队列、总线锁、常见坑；≥3 段代码、事务 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 ESP-IDF SPI Master/Slave、ESP32 TRM/DS 与 RM0008 核对 74 条：**74 条全对，0 改动**（四种模式、CS 时序、DMA 对齐、事务/队列、总线锁全部有原文）。",
+      "source_count": 4
     },
     "docs/hardware/esp-basics/35-adc-esp.mdx": {
       "title": "35 ESP32 ADC 实战",
@@ -4812,11 +4893,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 11,
+      "fixes": 12,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「十三个」改为「十四个」，并在专题表尾补「车载电源」入口，指向 ./automotive-power/；其余段落未动。"
+      "notes": "硬件板块首页把横向专题数从「十四个」改为「十五个」，并在专题表尾补「音频编解码器」入口，指向 ./audio-codec/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -15404,8 +15486,8 @@
       "claim_score": 334,
       "desc_len": 102,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 147,
+      "fixes": 5,
       "sources": [
         {
           "title": "ISO 16750-2:2012《道路车辆 电气及电子设备的环境条件和试验 第 2 部分：电气负荷》§4.2 表 1/表 2（12 V 与 24 V 系统的 A～H 电压代码）、§4.3.1.1.2（18 V/60 …",
@@ -15442,7 +15524,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 306 行（id 01-transients）：ISO 7637-2 六类脉冲与等级、抛负载（有无集中抑制）、快启/冷启动、反接与跳线、瞬态能量与钳位、测试布置与波形；≥2 段代码、≥3 张表、≥3 条来源。"
+      "notes": "对 ISO 16750-2、GB/T 28046.2、AN3361/AN4798、SNOAAA1、Microchip DS-00006186、Bourns SMBJ 与 LM74700-Q1 核对 147 条：正确 140、已改正 6、无法核实并降级 1。电压代码、抛负载、冷启动、TVS/反接全部对上；12 V/24 V 试验 A 能量、六/七种脉冲、发生器校验引用已改。",
+      "source_count": 8
     },
     "docs/hardware/automotive-power/02-protection.mdx": {
       "title": "防护设计：TVS、反接 MOS 与布局",
@@ -15544,10 +15627,28 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Texas Instruments，TLV320AIC3104《Low-Power Stereo Audio Codec for Portable Audio and Telephony》数据手册 SLAS510G（…",
+          "url": "https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf"
+        },
+        {
+          "title": "乐鑫，《Inter-IC Sound (I2S)》ESP-IDF 编程指南（ESP32，v6.1）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2s.html"
+        },
+        {
+          "title": "乐鑫，《ESP-ADF》文档",
+          "url": "https://docs.espressif.com/projects/esp-adf/en/latest/"
+        },
+        {
+          "title": "Linux 内核文档，《ALSA SoC Layer Overview》",
+          "url": "https://docs.kernel.org/sound/soc/overview.html"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 326 行（id 01-codec-chip）：codec 内部结构（ADC/DAC/PGA/混音/耳机驱动）、I2S/PCM 接口与主从时钟、MCLK/BCLK/LRCK 关系、寄存器页与位域、上电/静音时序、典型芯片（ES8388/WM8960/TLV320）对比。",
+      "source_count": 4
     },
     "docs/hardware/audio-codec/02-codec-driver.mdx": {
       "title": "Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF",
@@ -15561,10 +15662,44 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Linux 内核文档，《ALSA SoC Layer Overview》",
+          "url": "https://docs.kernel.org/sound/soc/overview.html"
+        },
+        {
+          "title": "Linux 内核文档，《Dynamic Audio Power Management for Portable Devices》",
+          "url": "https://docs.kernel.org/sound/soc/dapm.html"
+        },
+        {
+          "title": "Linux 内核文档，《ASoC Machine Driver》",
+          "url": "https://docs.kernel.org/sound/soc/machine.html"
+        },
+        {
+          "title": "simple-card.yaml",
+          "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/devicetree/bindings/sound/simple-card.yaml"
+        },
+        {
+          "title": "ti,tlv320aic3x.yaml",
+          "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/devicetree/bindings/sound/ti,tlv320aic3x.yaml"
+        },
+        {
+          "title": "Linux 内核源码，`sound/soc/codecs/tlv320aic3x.c` 与 `tlv320aic3x-i2c.c",
+          "url": "https://raw.githubusercontent.com/torvalds/linux/master/sound/soc/codecs/tlv320aic3x.c"
+        },
+        {
+          "title": "v3 文档",
+          "url": "https://docs.espressif.com/projects/esp-adf/en/latest/"
+        },
+        {
+          "title": "v2.x API",
+          "url": "https://docs.espressif.com/projects/esp-adf/en/release-v2.x/api-reference/index.html"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 312 行（id 02-codec-driver）：Linux ASoC 三层（platform/codec/machine）、DAI 与 DAPM、设备树与时钟、ESP-ADF 的 codec 抽象与 I2S 流、调试（寄存器读写、时钟测量、爆音排查）；≥2 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 8
     },
     "docs/hardware/audio-codec/index.mdx": {
       "title": "音频编解码器：寄存器、时钟与 ASoC/ESP-ADF",
@@ -15578,10 +15713,24 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Texas Instruments，TLV320AIC3104 数据手册 SLAS510G",
+          "url": "https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf"
+        },
+        {
+          "title": "Linux 内核文档，《ALSA SoC Layer Overview》与《Dynamic Audio Power Management》",
+          "url": "https://docs.kernel.org/sound/soc/index.html"
+        },
+        {
+          "title": "乐鑫，ESP-ADF 文档",
+          "url": "https://docs.espressif.com/projects/esp-adf/en/latest/"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新栏目首页 59 行（不写 id、sidebar_position 0）：为什么 codec 不是「接上 I2S 就响」、芯片/驱动/时钟三块分工、两页顺序、与 audio-i2s/audio 栏目和 Linux ASoC 的关系、爆音与时钟安全边界。",
+      "source_count": 3
     }
   },
   "backlog": [],
@@ -16169,5 +16318,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T23:31:44.149Z"
+  "updated_at": "2026-12-13T23:34:07.504Z"
 }
