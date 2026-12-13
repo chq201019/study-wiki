@@ -1,0 +1,470 @@
+---
+id: 02-trace
+title: "CoreSight 与 trace：看程序到底跑了哪条路"
+sidebar_position: 2
+description: "断点看当下，trace 看过程：CoreSight 的 ETM/ETB/ITM/DWT 各管什么、指令与数据 trace 的差别、片上 ETB 与外部探头的取舍、SWO 与 RTT 怎么选、采样与完整 trace 的边界。"
+---
+
+# CoreSight 与 trace：看程序到底跑了哪条路
+
+断点能告诉你「现在停在哪」，但很多问题发生在你来不及停下的瞬间：HardFault 前的最后几条指令、每 100 微秒一次的中断风暴、栈溢出时那条被踩坏的返回地址、任务切换时的优先级反转。这些问题的共同点是**过程比状态重要**，而 trace 就是记录过程的硬件。
+
+这一页讲清 CoreSight 的几个组件分别能记录什么、数据从芯片里怎么出来、在 STM32 与 ESP32 上各自能用到哪一步。协议与接线在 [01 SWD 与 JTAG](./01-swd-jtag)，栏目总览见 [调试与追踪](./)。
+
+## 1. 断点看不到的三类问题
+
+| 问题 | 断点为什么不够 | 需要什么 |
+| --- | --- | --- |
+| **死机前的最后几条指令** | 停下时现场已经被异常处理覆盖，断点只能停在「已经坏了」之后 | ETB 的循环缓冲，或带触发窗口的指令 trace |
+| **偶发的中断风暴** | 断点会改变时序，而且你不可能为每个中断都下断点 | 事件 trace、ITM 事件、或带时间戳的 ETM |
+| **栈溢出 / 野指针的路径** | 只知道变量被写坏，不知道是哪条调用路径写的 | DWT 观察点 + 指令 trace，或栈哨兵 + 观察点 |
+
+**先想清楚要回答哪个问题，再选组件**。trace 不是「开了就更好」：它会占引脚、占 RAM、改变时序，数据量还很大。能用一个观察点解决的问题，不要上 ETM。
+
+## 2. CoreSight 的组件地图
+
+CoreSight 不是一颗芯片，而是一套**按 source、link、sink 分类的硬件积木**。source 产生压缩后的执行流，经 ATB（Advanced Trace Bus）与 link 组件送到 sink；sink 要么存进片上内存，要么从引脚送出去。配置走 APB，数据走 ATB，两条路是分开的（Linux 内核 CoreSight 文档）。
+
+```mermaid
+flowchart LR
+  subgraph S["Source：谁产生 trace"]
+    ETM["ETM<br/>指令路径"]
+    ITM["ITM<br/>软件写 stimulus"]
+    DWT["DWT<br/>数据观察点/计数器"]
+  end
+  subgraph L["Link：怎么汇合"]
+    F["Funnel / Replicator<br/>ATB 汇合与复制"]
+  end
+  subgraph K["Sink：往哪落地"]
+    ETB["ETB<br/>片上 SRAM 循环缓冲"]
+    TPIU["TPIU<br/>格式化后从引脚输出"]
+  end
+  ETM --> F
+  ITM --> F
+  DWT --> F
+  F --> ETB
+  F --> TPIU
+  TPIU -->|"SWO 单线<br/>或并行 trace 口"| P["调试探针 / 逻辑分析仪"]
+  ETB -->|"调试器读内存"| P
+```
+
+| 组件 | 分类 | 记录什么 | 典型代价 |
+| --- | --- | --- | --- |
+| **ETM**（Embedded Trace Macrocell） | source | 压缩后的指令执行路径，可配置只记录某段地址 | 数据量大，需要 ETB 或外部 trace 口 |
+| **ITM**（Instrumentation Trace Macrocell） | source | 软件写进 32 个 stimulus port 的数据 | 带宽低，适合事件与低频日志 |
+| **DWT**（Data Watchpoint and Trace） | source/计数器 | 数据观察点、周期计数、CPI/异常/睡眠等计数 | 比较器只有 4 个 |
+| **ETB**（Embedded Trace Buffer） | sink | 把 trace 流存进片上 SRAM | 容量小，常见 4 KB |
+| **TPIU**（Trace Port Interface Unit） | sink | 把 trace 流格式化后从引脚送出 | 占引脚，需要探针支持 |
+| **Funnel / Replicator** | link | 多路 ATB 汇合或复制 | 由芯片设计决定，软件一般不用管 |
+| **ROM Table** | 发现 | 告诉调试器芯片里有哪些 CoreSight 组件、基地址在哪 | 表错了调试器就找不到组件 |
+
+两条总线要分清，否则会把「配置」和「数据」混在一起：
+
+| 总线 | 传什么 | 谁控制 |
+| --- | --- | --- |
+| **APB**（Debug APB） | 配置寄存器：ETM 比较器、ETB 控制、TPIU 分频 | 调试器通过 DAP 读写 |
+| **ATB**（Advanced Trace Bus） | trace 数据本身：从 source 经 link 到 sink | 硬件自动流转，软件只配置不搬运 |
+
+### 2.1 ROM Table 是「组件目录」
+
+调试器不可能为每颗芯片硬编码所有 CoreSight 地址，它靠 **ROM Table** 枚举：从 DAP 的某个 MEM-AP 进去，读 ROM Table，得到每个组件的基地址与类型。OpenOCD 的 `dap info` 就是干这件事的：
+
+```text
+(gdb) monitor dap info
+```
+
+输出会列出 ROM Table 里每一项的地址与组件 ID。**如果 ROM Table 内容不对、或被时钟门控挡住，OpenOCD 可能找不到调试组件**；手册给的办法是用 `-dbgbase` 直接指定调试控制器的基地址，绕过 ROM Table 解析（OpenOCD 用户指南 §11）。这也是为什么有些芯片在低功耗模式下连不上：不是 SWD 坏了，是组件所在的电源域被关了。
+
+### 2.2 STM32F103 的内核里已经有一套
+
+RM0008 §31.1 明确列出 Cortex-M3 的调试组件：**SWJ-DP、AHB-AP、ITM、FPB、DWT、TPIU、ETM**。其中 TPIU 与 ETM 只在「引脚引出的大封装」上可用；F103 的 48 脚小封装可能没有 trace 引脚，但 ITM/DWT 仍然在内核里。
+
+这也解释了为什么同一份代码在 F103 上能用 SWO 打印，却不一定能用 ETM：**ITM 只需要 SWO 一根线，ETM 需要完整的 trace 口（TRACECLK + TRACED[3:0]）**。
+
+## 3. ETM：指令 trace 的主力
+
+ETM 记录的是「CPU 执行了哪条指令、从哪跳到哪」，输出是**压缩后的路径流**，不是原始地址列表。要把它还原成源码行，需要：
+
+1. 芯片里的 ETM 按配置采集；
+2. 数据进 ETB 或从 TPIU 送出；
+3. 主机用 ELF 文件与解码器（如 `ptm2human`、DS-5、Trace32）还原。
+
+Linux 内核文档给了一个很直观的例子：ETB 里抓到的数据被解码后，能看到每条指令的地址、机器码、是否跳转、以及时间戳。**这就是「程序到底跑了哪条路」的直接证据。**
+
+### 3.1 ETM 的配置参数
+
+OpenOCD 的 `etm config` 需要四个关键参数（OpenOCD 用户指南 §16.1.1）：
+
+| 参数 | 可选值 | 说明 |
+| --- | --- | --- |
+| **width** | 4、8、16（ETMv3 起还可 1、2、24、32、48、64） | trace 口的数据宽度 |
+| **mode** | normal、multiplexed、demultiplexed | 数据与时钟的复用方式 |
+| **clocking** | half、full | 半速或全速时钟 |
+| **driver** | `etb`、`dummy`、厂商驱动 | 数据往哪送 |
+
+这些参数必须与芯片实际引出的 trace 口匹配。**配错了不会报「参数错误」，而是抓到一堆解不出来的数据**，所以第一次配置时要用 `etm info` 看芯片支持哪些组合。
+
+#### ETM 不是只能「全记」
+
+ETM 里有地址比较器、数据比较器、计数器和 sequencer，可以把记录范围收窄到你关心的一段。OpenOCD 手册列了几种典型场景：
+
+| 想看什么 | 配置思路 | 局限 |
+| --- | --- | --- |
+| **某个函数内部的执行流，不含它调用的子函数** | 用地址范围比较器只使能这个函数体 | 需要知道函数在 Flash 里的地址范围 |
+| **某个函数及其所有子调用** | 进入函数时开 trace，退出时关 | 递归与多入口会让状态机复杂 |
+| **第 5 次调用某函数时的执行流** | 地址比较器 + 计数器 | 计数器资源有限 |
+| **某段代码对外设寄存器的写** | 数据比较器 + ViewData 过滤 | 只能覆盖有限地址 |
+| **只在中断处理期间记录数据访问** | 中断入口/出口触发 sequencer | 依赖芯片对异常事件的连接 |
+
+**这解释了 ETM 的真正价值**：不是「把整段程序录下来」，而是「只在可疑的那一小段打开记录」。范围越窄，ETB 越够用，解码也越快。
+
+### 3.2 ETB 与外部 trace 口
+
+| 方式 | 数据去哪 | 容量/带宽 | 适合什么 |
+| --- | --- | --- | --- |
+| **ETB** | 片上 SRAM，调试器事后读 | 常见 4 KB，芯片间差异大 | 死机现场、短窗口、低成本 |
+| **外部 trace 口** | TPIU 引脚到探针/逻辑分析仪 | 取决于引脚数与探针缓冲 | 长时间、全速、完整路径 |
+
+OpenOCD 手册说得很实在：**ETB 常见的容量是 4 KB**；外部 trace 口常见 38-pin Mictor，高端探针能缓几 MB。对 Cortex-M 来说，4 KB 的 ETB 在指令 trace 下很快填满，所以真正有用的用法是**触发窗口**：让 ETB 一直循环记录，等某个事件触发后再停下来读「事件前 + 事件后」的一段。
+
+`etb trigger_percent` 就是控制这个窗口的：默认 50%（事件前后各一半），最小 2%（几乎全记事件前），最大 100%（几乎全记事件后）。抓 HardFault 时，通常希望**多留事件前**的数据，因为你想知道「是怎么走到这里的」。
+
+### 3.3 哪些 STM32 有 ETM/ETB
+
+| 型号 | ETM | ETB | 依据 |
+| --- | --- | --- | --- |
+| **STM32F103** | 有，大封装引出 TPIU | 无 | RM0008 §31.1、§31.15、§31.17 |
+| **STM32F407** | 有 | 数据手册未列 ETB | DS8626 §3.39 |
+| **STM32H743** | 有 | **4 KB** | DS12110 §3.43 与特性表 |
+
+**不要假设「Cortex-M4 就一定有 ETB」**：ETM 是内核可选组件，ETB 是芯片厂商在外围加的 SRAM，两者都不是内核标配。选型时看数据手册的 debug 章节，或者直接看 OpenOCD 连接后 `etm info` 的输出。
+
+:::warning[OpenOCD 的 ETM 支持并不完整]
+OpenOCD 手册自己写着「ETM 支持似乎用得不多」「可能有问题」，而且早期只支持 ARM7/9/11 的 ETM。Cortex-M 上能不能用、用到什么程度，取决于你的 OpenOCD 版本、目标脚本与探针。**先用 `etm info` 确认能看到 ETM，再谈抓数据**；看不到就老实回到 ETB/ITM/RTT。
+:::
+
+## 4. DWT：数据观察点与计数器
+
+DWT 是 Cortex-M3/M4/M7 里的「数据 watchpoint + 性能计数器」单元。CMSIS-Core 的寄存器映射列得很清楚：
+
+| 寄存器 | 作用 |
+| --- | --- |
+| `DWT->COMP0..3` | 4 个比较器，设置要观察的地址 |
+| `DWT->MASK0..3` | 地址掩码，决定比较多少位 |
+| `DWT->FUNCTION0..3` | 比较器功能：读、写、读写、PC 匹配等 |
+| `DWT->CYCCNT` | 32 位周期计数器 |
+| `DWT->CPICNT` / `EXCCNT` / `SLEEPCNT` / `LSUCNT` / `FOLDCNT` | CPI、异常开销、睡眠、Load/Store、折叠指令的计数 |
+| `DWT->PCSR` | 程序计数器采样值 |
+
+**DWT 的定位是「轻量」**：它不记录完整路径，只在你关心的地址上触发，或者给你一组计数器。优点是几乎不影响运行、不需要额外引脚；缺点是你必须事先知道要观察什么。
+
+这些计数器各自回答一个很具体的问题：
+
+| 计数器 | 量什么 | 典型用途 |
+| --- | --- | --- |
+| **CYCCNT** | 内核走过的总周期 | 一段代码的绝对耗时 |
+| **CPICNT** | 额外的 CPI 周期 | 判断流水线停顿是否异常 |
+| **EXCCNT** | 异常进入/退出的开销周期 | 中断太频繁时，量化异常开销 |
+| **SLEEPCNT** | 睡眠周期 | 低功耗占空比 |
+| **LSUCNT** | Load/Store 额外周期 | 判断总线等待是否拖慢 |
+| **FOLDCNT** | 被折叠的指令数 | 评估分支/流水线效率 |
+
+读这些计数器不需要暂停内核，所以它们适合放在「不能停」的实时路径里；代价是它们只给汇总值，不给你「哪一条指令慢」。
+
+### 4.1 用周期计数器量一段代码
+
+```c
+#include "core_cm4.h"
+
+static void dwt_init(void)
+{
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;  /* 打开 trace 时钟 */
+    DWT->CYCCNT = 0;
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;             /* 启动周期计数器 */
+}
+
+static uint32_t measure_cycles(void)
+{
+    uint32_t t0 = DWT->CYCCNT;
+    /* 这里放要测量的代码 */
+    uint32_t t1 = DWT->CYCCNT;
+    return t1 - t0;                                   /* 32 位溢出会自然回绕 */
+}
+```
+
+用法与限制：
+
+- **单位是内核周期**，不是秒；要换成时间就除以主频。主频变了，换算系数也要变。
+- **计数器 32 位会回绕**：72 MHz 下约 59.6 秒回绕一次（本机复算：2^32 / 72e6），测量窗口要短于这个值，或者用软件扩展高位。
+- **调试器 halt 时计数器通常也停**，所以它量的是「CPU 真正跑的周期」，适合做实时性分析。
+- 需要 `CoreDebug->DEMCR` 的 `TRCENA` 先打开，否则 DWT 不工作。
+
+### 4.2 用 PCSR 做统计采样
+
+`DWT->PCSR` 给出当前的 PC 采样值。调试器可以每隔一段时间读一次，把读到的 PC 归到函数区间，得到**统计意义上的热点**：
+
+| 采样方式 | 得到什么 | 漏掉什么 |
+| --- | --- | --- |
+| 周期性读 `DWT->PCSR` | 各函数的采样占比 | 短于采样间隔的调用、精确的调用顺序 |
+| `DWT->CYCCNT` 包围计 | 某段代码的总周期 | 段内哪一行最贵 |
+| ETM 指令 trace | 完整执行路径 | 需要 ETB/外部 trace，数据量大 |
+
+**采样不是 trace**：它只给「大概在哪里花时间」，不能回答「死机前最后执行了哪条」。做性能优化时采样通常够用；做死机取证时必须用 ETB 或完整 trace。
+
+## 5. ITM：软件自己写事件
+
+ITM 有 **32 个 stimulus port**，软件往 `ITM->PORT[n]` 写数据，硬件把数据打包进 trace 流。它不依赖 ETM，也不需要额外引脚（走 SWO 或 TPIU），所以是「低成本的 printf 替代」。
+
+```c
+#include "core_cm4.h"
+
+static void itm_init(void)
+{
+    ITM->TER |= (1UL << 0);              /* 打开 stimulus port 0 */
+    ITM->TCR |= ITM_TCR_ITMENA_Msk;      /* 打开 ITM */
+}
+
+static void itm_putc(char c)
+{
+    ITM->PORT[0].u8 = (uint8_t)c;        /* 写进 FIFO；满了由硬件处理 */
+}
+```
+
+几个实战要点：
+
+- **port 0 在 OpenOCD 创建目标时自动打开**，其它 port 要 `itm port N on`（OpenOCD 用户指南 §16.6.4）。
+- **ITM 的带宽很低**：它走 SWO 单线，日志一多就丢包。适合「事件 ID + 时间戳」，不适合整段字符串。
+- **不要用 ITM 做阻塞式 printf**：FIFO 满时阻塞会改变时序；要么接受丢包，要么在应用层做环形缓冲。
+- **ITM 的时钟与 SWO 波特率要匹配**：TPIU 的 `-traceclk` 与 `-pin-freq` 配错，主机收到的就是乱码。
+
+## 6. SWO、TPIU 与 ETB：数据怎么出芯片
+
+| 通道 | 物理形态 | 带宽 | 主机怎么接 | 适合 |
+| --- | --- | --- | --- | --- |
+| **SWO** | 单线异步（UART 或 Manchester） | 低到中 | 调试探针的 SWO 输入 | ITM 日志、事件 |
+| **并行 trace 口** | TRACECLK + TRACED[0:3] 等 | 高 | 高端探针或逻辑分析仪 | ETM 指令 trace |
+| **ETB** | 片上 SRAM | 取决于芯片 | 调试器读内存 | 短窗口、死机现场 |
+| **RTT** | 调试口读写 RAM | 高 | J-Link 等支持 RTT 的探针 | 高频日志、二进制数据 |
+
+OpenOCD 配置 TPIU 时，`-protocol` 选 `sync`、`uart` 或 `manchester`；`-traceclk` 是必填的 trace 时钟频率；`-pin-freq` 只在异步模式下使用，省略时由探针驱动自动选最大支持速率（OpenOCD 用户指南 §16.6.3）。
+
+```tcl
+# 先看目标脚本有没有创建 TPIU 对象
+tpiu names
+
+# STM32F1：HCLK 72 MHz，SWO 2 MHz
+stm32f1x.tpiu configure -protocol uart -traceclk 72000000 -pin-freq 2000000
+stm32f1x.tpiu enable
+
+# ITM 的 port 0 默认已开；要开别的 port：
+itm port 1 on
+```
+
+**SWO 与 ETM 不是一回事**：SWO 只是「输出通道」，ITM 与 DWT 的数据可以走它；ETM 的指令流带宽高得多，通常走并行 trace 口或 ETB。把 SWO 当成「能看指令流」是常见的误解——**SWO 上看不到 PC 轨迹，除非芯片支持在 SWO 上输出 ETM 数据（很少见）**。
+
+### 6.1 用 ETB 抓一次死机现场
+
+ETB 的典型用法不是「一直录」，而是「循环录，出事就停」：
+
+1. **配置 ETM 与 ETB**：`etm config` 的 driver 选 `etb`，`etb config` 关联目标与 ETB；
+2. **设置触发窗口**：`etb trigger_percent` 调小，让事件前的数据多留一些；
+3. **启动采集**：`etm start`，让程序继续跑；
+4. **等异常发生**：HardFault、断言失败、看门狗复位前都可以；
+5. **停下来看状态**：`etm status` 确认是「触发了」还是「溢出了」，两者含义完全不同；
+6. **导出并解码**：`etm dump trace.bin`，再用 ELF 与解码器还原成源码行。
+
+```tcl
+# 先确认目标脚本声明了 ETM；不同芯片的 target 配置写法不同
+etm info
+
+# 以 ETB 为 sink 的典型配置（具体参数按芯片支持的能力填）
+etm config $_TARGETNAME 4 normal full etb
+etb config $_TARGETNAME $_CHIPNAME.etb
+etm start
+
+# 出事之后
+etm status
+etm dump trace.bin
+```
+
+**`etm status` 是最容易被跳过的一步**：如果显示 overflow，说明 ETB 在触发前就已经被写满，你拿到的不是「事件前的一段」，而是「更早的一段被覆盖后的残片」；这时要么缩小 trace 范围，要么换更大的 sink。
+
+## 7. ITM/SWO 与 RTT 怎么选
+
+| 项 | ITM + SWO | RTT |
+| --- | --- | --- |
+| **额外引脚** | 需要 SWO 引出 | 不需要 |
+| **传输介质** | 单线异步 | 调试口读写目标 RAM |
+| **速度** | 受 SWO 引脚限制 | J-Link 常规约 1.1 MB/s，高接口可达 3.5 MB/s |
+| **目标开销** | 写 FIFO，满时可能丢包 | 一次 memcpy，缓冲满按配置阻塞或丢弃 |
+| **没接调试器** | 通常无输出 | 非阻塞模式可继续跑 |
+| **依赖** | 任意支持 SWO 的探针 | 主要 J-Link；OpenOCD 新版也有 RTT |
+| **适合** | 低频事件、板子已引出 SWO | 高频日志、二进制波形、长时间记录 |
+
+RTT 的官方数字很具体：512 字节缓冲、高接口速度下 3.5 MB/s、普通 J-Link 1.1 MB/s；代码约 500 字节 ROM，控制块 24 字节，每通道再加 24 字节加缓冲大小。它默认非阻塞，所以**没接调试器时不会卡住程序**（SEGGER RTT 文档）。
+
+```c
+#include "SEGGER_RTT.h"
+
+void trace_init(void)
+{
+    SEGGER_RTT_Init();
+    SEGGER_RTT_WriteString(0, "trace ready\r\n");
+}
+
+void trace_event(uint32_t id, uint32_t arg)
+{
+    SEGGER_RTT_printf(0, "evt=%u arg=%u\r\n", (unsigned)id, (unsigned)arg);
+}
+```
+
+**选择建议**：
+
+1. 板子已经引出 SWO，而且日志量不大 → ITM/SWO，少一个依赖；
+2. 日志量大、要传二进制、或板子没引 SWO → RTT；
+3. 两个都想用 → 分开通道：ITM 传事件，RTT 传大块数据，别把 SWO 塞满。
+
+## 8. 采样剖析与完整 trace 的边界
+
+| 方法 | 回答什么问题 | 数据量 | 侵入性 | 典型工具 |
+| --- | --- | --- | --- | --- |
+| **GPIO 打点 + 示波器** | 这段代码花了多久、中断多久进一次 | 很小 | 低 | 示波器、逻辑分析仪 |
+| **周期计数器** | 某段代码的周期数 | 很小 | 极低 | DWT CYCCNT |
+| **PC 采样** | 时间大致花在哪些函数 | 小 | 低 | DWT PCSR + 调试器 |
+| **ITM 事件** | 关键事件的时间顺序 | 中 | 低 | SWO、SystemView |
+| **ETM 指令 trace** | 完整执行路径、死机前最后几条 | 很大 | 中到高 | ETB、J-Trace、Trace32 |
+
+**采样剖析的盲区**：如果某个中断只跑了 2 微秒，而采样间隔是 1 毫秒，它几乎不可能被采到；但正是这个中断在破坏时序。**trace 的价值就在这类「短、偶发、关键」的事件上**。
+
+反过来，如果你只是想知道「哪个函数最热」，采样就够了，不值得为 ETM 折腾半天。**先用便宜的方法回答便宜的问题。**
+
+## 9. ESP32 与 STM32 的可用性差异
+
+| 项 | STM32（Cortex-M3/M4/M7） | ESP32（Xtensa） |
+| --- | --- | --- |
+| **调试口** | SWD 两线，或 JTAG 四线 | JTAG 四线，**不支持 SWD** |
+| **ITM/DWT** | M3/M4/M7 有，M0/M0+ 没有 | 没有 CoreSight 的 ITM/DWT |
+| **ETM/ETB** | 看具体型号：F103 有 ETM，H743 有 4 KB ETB | 不用 CoreSight ETM/ETB |
+| **软件 trace** | ITM/SWO、RTT | esp_trace / apptrace，走 JTAG 或 UART |
+| **典型入口** | CubeIDE 的 SWV、OpenOCD 的 `tpiu`/`itm`、J-Link SWO Viewer | menuconfig 的 ESP Trace Configuration、OpenOCD 的 `esp apptrace` |
+
+ESP32 的 apptrace 有几个很具体的设计（ESP-IDF Tracing 文档）：
+
+- **两种模式**：post-mortem 默认模式，不跟主机握手，写满就覆盖旧数据；streaming 模式在主机连上后等主机读，超时就丢数据。
+- **16 KB 块**：JTAG 模式下 trace 数据按 16 KB 块暴露给主机；post-mortem 覆盖也以 16 KB 为粒度。所以崩溃前不足一块的关键数据可能刚好被丢掉。
+- **4 字节块头**：每个用户数据块前有 2 字节分配大小 + 2 字节实际写入长度，主机据此判断有没有写完整。
+- **JTAG 与 UART 可同时用**：JTAG 吞吐更高、支持主机控制开始/停止/dump；UART 不需要调试探针，但吞吐低。
+
+ESP-IDF 的 trace 不止 apptrace 一种，按问题选入口：
+
+| 功能 | 入口 | 适合回答 |
+| --- | --- | --- |
+| **apptrace** | `esp_trace` 的 transport 组件 | 任意应用数据、日志、二进制波形 |
+| **SEGGER SystemView** | `espressif/esp_sysview` 依赖 + apptrace | FreeRTOS 任务/ISR 的时序与切换 |
+| **Gcov** | apptrace over JTAG | 代码覆盖率 |
+| **函数 trace** | 编译器插桩 | 每个函数的进入/退出 |
+| **自定义 trace 库** | `esp_trace` 扩展接口 | 接入第三方 recorder |
+
+```ini
+# sdkconfig.defaults：只用 apptrace、不挂第三方 trace 库
+CONFIG_ESP_TRACE_ENABLE=y
+CONFIG_ESP_TRACE_LIB_NONE=y
+CONFIG_ESP_TRACE_TRANSPORT_APPTRACE=y
+CONFIG_APPTRACE_DEST_JTAG=y
+```
+
+注意：`CONFIG_APPTRACE_DEST_JTAG` 只是选目的地，**真正抓数据还要在主机侧跑 OpenOCD 并发 `esp apptrace start`**；只改配置不接主机，什么也看不到。
+
+```bash
+# 先让 OpenOCD 跑起来，再连它的 telnet 控制台（默认 4444）
+telnet localhost 4444
+
+# 抓 2048 字节，1 ms 轮询，5 秒没有新数据就停
+esp apptrace start file://trace.log 1 2048 5 0 0
+
+# 只 dump post-mortem 缓冲
+esp apptrace dump 1 trace.log
+```
+
+ESP32 上没有 CoreSight 的 ITM/DWT，所以 **01 页里那套「DWT 周期计数器 + ITM stimulus port」的代码不能直接搬过去**；ESP32 要用 `esp_trace`/`apptrace` 或 `esp_timer` 自己打时间戳。反过来说，STM32 上也不要用 `esp apptrace` 命令，那是 Espressif 的 OpenOCD 分支扩展。
+
+## 10. trace 能回答的五个问题
+
+| 问题 | 用哪个组件 | 怎么配 |
+| --- | --- | --- |
+| **死机前最后执行了哪几条指令** | ETM + ETB | ETB 循环记录，`etb trigger_percent` 偏事件前，触发后 dump |
+| **哪个中断在疯狂触发** | ITM 事件或 ETM | 在 ISR 入口写 ITM port，或让 ETM 只记录异常向量区间 |
+| **谁把栈写坏了** | DWT 观察点 + ETM | 栈末尾放哨兵，DWT 观察写；命中后用 ETM 回看调用路径 |
+| **任务切换为什么这么慢** | ITM/SystemView 或 ETM | 在调度器钩子写事件，或用 ETM 记录调度器代码区间 |
+| **时间到底花在哪个函数** | DWT CYCCNT / PCSR 采样 | 先采样定位热点，再对热点函数用周期计数器精测 |
+
+选择顺序建议：
+
+1. 先问「是不是过程问题」：如果停下来的那一刻就能看出原因，用断点，不要上 trace；
+2. 再问「要不要完整路径」：不要路径就用 DWT 计数器、观察点或 GPIO 打点；
+3. 要路径再看「有没有 ETB」：有就配触发窗口，没有就看有没有并行 trace 口与探针；
+4. 都没有就退回 ITM/SWO 或 RTT，用事件把过程「拼」出来。
+
+**最后一种不是妥协**：在调度器、ISR 入口、关键状态机里打事件，往往比完整指令 trace 更容易读，因为它直接给出了「发生了什么」，而不是「执行了哪条指令」。
+
+## 11. 一次 trace 的落地顺序
+
+```mermaid
+flowchart TD
+  A["先问：要回答哪个问题"] --> B{"需要完整路径吗"}
+  B -->|"不需要"| C["先试 DWT 计数器 / 观察点 / GPIO 打点"]
+  B -->|"需要"| D{"芯片有 ETB 吗"}
+  D -->|"有"| E["配 ETM + ETB，设触发窗口，dump 后解码"]
+  D -->|"没有"| F{"有并行 trace 口和探针吗"}
+  F -->|"有"| G["ETM + TPIU，外部探针流式采集"]
+  F -->|"没有"| H["退回 ITM/SWO 或 RTT，记录关键事件"]
+  C --> I["拿到数据，回到代码验证假设"]
+  E --> I
+  G --> I
+  H --> I
+```
+
+落地时按这五步走，别一上来就配 ETM：
+
+1. **明确问题**：是死机、是性能、还是时序？不同问题用不同组件。
+2. **确认资源**：`etm info` 看有没有 ETM，数据手册看有没有 ETB，板子看有没有引出 trace 脚。
+3. **先做最小验证**：ITM 打一个字节、DWT 量一段空循环，确认链路通。
+4. **再加复杂度**：ETB 触发窗口、ETM 地址过滤、外部 trace 流式采集。
+5. **保存现场**：把 ELF、trace 文件、OpenOCD 配置一起存档，否则下次解不出来。
+
+## 12. 六个容易踩的坑
+
+| 坑 | 现象 | 原因与解法 |
+| --- | --- | --- |
+| **把 SWO 当指令 trace** | 只看到 ITM 日志，看不到 PC 轨迹 | SWO 是输出通道，不是 ETM；指令 trace 要走 ETB 或并行 trace 口 |
+| **ETB 配成 100% 事件后** | 触发后只有几条指令，看不到原因 | `etb trigger_percent` 调小，给事件前留空间 |
+| **trace 时钟配错** | 主机收到乱码或解码失败 | `-traceclk` 必须等于 TPIU 输入时钟，通常是 HCLK |
+| **SWO 波特率超过探针能力** | 丢包、乱码 | `-pin-freq` 降到达标为止；先用低速率验证 |
+| **以为 M0+ 也有 DWT/ITM** | 代码编译过，运行没反应 | CMSIS 映射表里 M0/M0+ 的 DWT/ITM 是「-」；用 GPIO 打点或 MTB（若芯片支持） |
+| **ESP32 崩溃后 dump 不到关键数据** | trace 文件很短 | post-mortem 按 16 KB 覆盖，崩溃前不足一块的数据可能已丢；调 `CONFIG_APPTRACE_POSTMORTEM_FLUSH_THRESH` |
+| **`etm info` 什么都看不到** | 命令报错或没有输出 | 芯片没有 ETM、OpenOCD 版本不支持、或目标脚本没声明 ETM；先查数据手册与 `etm info` 的支持列表 |
+| **dump 出来的 trace 解不出源码** | 解码器报「无法匹配地址」 | ELF 与烧录的固件不是同一版；trace 只记录地址，必须用对应的 ELF 与链接地址解码 |
+
+## 13. 自检
+
+1. CoreSight 的 source、link、sink 各举两个例子，它们之间用什么总线传数据？
+2. ETM 与 DWT 记录的东西有什么本质区别？各自适合回答什么问题？
+3. ETB 和 TPIU 都是 sink，什么时候选 ETB，什么时候选 TPIU？
+4. ITM 的 32 个 stimulus port 是干什么的？为什么它不能替代 ETM？
+5. 采样剖析为什么会漏掉短中断？什么情况下必须上完整 trace？
+6. ESP32 的 apptrace 为什么按 16 KB 块覆盖？这对崩溃取证有什么影响？
+
+## 参考资料
+
+1. [Linux Kernel：CoreSight - HW Assisted Tracing on ARM](https://docs.kernel.org/trace/coresight/coresight.html) — source/link/sink 分类、ATB 与 APB 分工、ETM/ITM/ETB/TPIU 的职责、ETB 数据解码示例。
+2. [OpenOCD User's Guide：Architecture and Core Commands](https://openocd.org/doc/html/Architecture-and-Core-Commands.html) — §16.1 ETM 配置与 `etm tracemode`、§16.1.3 ETB 驱动与 `etb trigger_percent`、§16.6.3 TPIU/SWO 配置、§16.6.4 `itm port`。
+3. [OpenOCD User's Guide：TAP Declaration](https://openocd.org/doc/html/TAP-Declaration.html) — `dap info` 读取 ROM Table、`-dbgbase` 绕过 ROM Table 解析。
+4. [CMSIS-Core（Cortex-M）Register Mapping](https://arm-software.github.io/CMSIS_5/latest/Core/html/regMap_pg.html) — DWT 的 COMP0～3/MASK0～3/FUNCTION0～3、CYCCNT、PCSR、ITM 的 PORT/TER/TCR、TPIU 寄存器，以及 M0/M0+ 没有 DWT/ITM 的说明。
+5. [CMSIS-Core：DWT_Type Struct Reference](https://arm-software.github.io/CMSIS_5/latest/Core/html/structDWT__Type.html) — DWT 各寄存器的偏移与读写属性。
+6. [SEGGER：J-Link RTT](https://www.segger.com/products/debug-probes/j-link/technology/about-real-time-transfer/) — RTT 的 1.1 MB/s 与 3.5 MB/s、500 字节 ROM、24 字节控制块、阻塞/非阻塞模式。
+7. [ESP-IDF：Tracing](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tracing/index.html) — esp_trace 体系、SystemView、apptrace、Gcov、函数 trace 的分工。
+8. [ESP-IDF：Application Level Tracing Transport（apptrace）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tracing/transports.html) — post-mortem/streaming 两种模式、16 KB 块、4 字节块头、OpenOCD `esp apptrace` 命令与 4444 端口。
+9. [STMicroelectronics RM0008（STM32F10xxx 参考手册）](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) — §31.1 Cortex-M3 调试组件、§31.15 ETM、§31.17 TPIU。
+10. [STMicroelectronics DS8626（STM32F405/407 数据手册）](https://www.st.com/resource/en/datasheet/stm32f405rg.pdf) — §3.39 Embedded Trace Macrocell。
+11. [STMicroelectronics DS12110（STM32H743 数据手册）](https://www.st.com/resource/en/datasheet/stm32h743bi.pdf) — §3.43 Debug infrastructure、4 KB embedded trace buffer、ETM/TPIU。
+12. [ESP-IDF：JTAG Debugging](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html) — ESP32 的 JTAG 引脚、不支持 SWD、OpenOCD 与 GDB 的启动方式。
