@@ -463,6 +463,7 @@
     "来源已实测：STC89C52RC（stcmicro PDF）200、AT89C52（Microchip doc0313）200、ST H7 三份（带 UA）200、C6 数据手册/TRM/DevKitC/GPIO 200、示波器页六条参考资料 200、ESP-IDF OTA 与分区表 200、MCUboot 200、FreeRTOS 与 CMSIS-RTOS2 200、TI SPRA953C/SNVA419C 200、Henkel 导热材料页 200。JEDEC 站点（jesd51-1 / 热标准页）对本机 403，热阻定义改引 TI SPRA953C 的转述并在正文注明原始标准号。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带浏览器 UA 的 fetch 200；raspberrypi.com 文档站 403（用 datasheets PDF）；NXP 全站 PDF 404；Nordic/silabs 403。",
     "发布提醒：主工作区 docs/ 下仍有 5 个未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-012.json。",
-    "校验线 V 完成：4 页 133 条断言（正确 108 / 已改正 16 / 无法核实并降级 9），逐条证据在 _ops/rounds/round-012-verify.md；只改这 4 页，未动 sidebars.ts。"
+    "校验线 V 完成：4 页 133 条断言（正确 108 / 已改正 16 / 无法核实并降级 9），逐条证据在 _ops/rounds/round-012-verify.md；只改这 4 页，未动 sidebars.ts。",
+    "集中修复（第 6 步）：复核第 7 节唯一未通过项 Q-hardware-index 已执行——docs/hardware/index.mdx 三处「七」改「八」（第 50/52/66 行），专题表尾加「热设计与散热」一行（+4/−3 行）。复验：gate 11 页 0 错 0 警 exit 0；sources 37/37 全 200；六项检查全 exit 0（jsx_safe 全仓 706 文件）；npm run build exit 0，build/**/index.html=708，产物含 href=/docs/hardware/thermal/ 与「八个横向专题」。未放宽检查脚本、未删页、未删既有内容；未改 sidebars.ts 与热设计三页。"
   ]
 }
