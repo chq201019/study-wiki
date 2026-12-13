@@ -1708,12 +1708,12 @@
     "docs/course/l5-wireless/ble.mdx": {
       "title": "BLE 深度",
       "section": "course/l5-wireless",
-      "lines": 167,
+      "lines": 285,
       "status": "expanded",
       "lane": "E1",
       "round": 17,
-      "claim_score": 14,
-      "desc_len": 48,
+      "claim_score": 85,
+      "desc_len": 65,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1784,12 +1784,12 @@
     "docs/course/l5-wireless/lwip.mdx": {
       "title": "lwIP 与网络栈",
       "section": "course/l5-wireless",
-      "lines": 150,
+      "lines": 372,
       "status": "expanded",
       "lane": "E1",
       "round": 17,
-      "claim_score": 2,
-      "desc_len": 55,
+      "claim_score": 10,
+      "desc_len": 83,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1839,12 +1839,12 @@
     "docs/course/l5-wireless/wifi.mdx": {
       "title": "WiFi 深度",
       "section": "course/l5-wireless",
-      "lines": 169,
+      "lines": 330,
       "status": "expanded",
       "lane": "E1",
       "round": 17,
-      "claim_score": 1,
-      "desc_len": 48,
+      "claim_score": 12,
+      "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -2154,8 +2154,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 120 行补到 312 行：瓶颈分类、采样 vs 插桩、MCU 的 DWT/GPIO 翻转/FreeRTOS stats、Linux 的 perf/火焰图/strace、误差与优化顺序；≥3 段代码、定位流程 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 10
+      "notes": "从 120 行补到 312 行：瓶颈分类、采样 vs 插桩、MCU 的 DWT/GPIO 翻转/FreeRTOS stats、Linux 的 perf/火焰图/strace、误差与优化顺序；≥3 段代码、定位流程 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l7-engineering/project-template.mdx": {
       "title": "项目模板与规范",
@@ -2205,8 +2204,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 127 行补到 315 行：目录与模块边界、命名规范、错误处理模式、日志规范、Kconfig/CMake/头文件三层配置、版本号与固件标识、提交检查与 CI 钩子；≥3 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 8
+      "notes": "从 127 行补到 315 行：目录与模块边界、命名规范、错误处理模式、日志规范、Kconfig/CMake/头文件三层配置、版本号与固件标识、提交检查与 CI 钩子；≥3 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/course/l7-engineering/projects/01-env-monitor.mdx": {
       "title": "项目一 · 室内环境监测终端",
@@ -2363,8 +2361,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 ESP-IDF I2S、MAX98357A、PCM5102、ESP32-S3 DS、esp-sr README 与 soc 时钟源核对 46 条：正确 28、已改正 12、无法核实并降级 6。MAX98357A 的 GAIN 五档与 SD_MODE、24 位右移、S3 无 APLL、ESP-SR 支持表与 MultiNet 300 条、4Ω 3.3 V 做不到 3 W 已改。",
-      "source_count": 5
+      "notes": "对 ESP-IDF I2S、MAX98357A、PCM5102、ESP32-S3 DS、esp-sr README 与 soc 时钟源核对 46 条：正确 28、已改正 12、无法核实并降级 6。MAX98357A 的 GAIN 五档与 SD_MODE、24 位右移、S3 无 APLL、ESP-SR 支持表与 MultiNet 300 条、4Ω 3.3 V 做不到 3 W 已改。"
     },
     "docs/hardware/boards/esp/devkitc-1.mdx": {
       "title": "ESP32-S3-DevKitC-1（乐鑫官方开发板）",
@@ -2414,8 +2411,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 UG11/UG10/DS v2.2/WM v1.8/SCH v1.1/SGM2212 核对 43 条：正确 32、已改正 6、无法核实并降级 5。核心改正：N8R2 是四线 PSRAM 不占 35/36/37、模组没有 32.768 kHz 晶振、v1.0 的 USB 原文是 not fully implemented；补 GPIO3 strapping；参考资料改为 9 条 URL。",
-      "source_count": 8
+      "notes": "对 UG11/UG10/DS v2.2/WM v1.8/SCH v1.1/SGM2212 核对 43 条：正确 32、已改正 6、无法核实并降级 5。核心改正：N8R2 是四线 PSRAM 不占 35/36/37、模组没有 32.768 kHz 晶振、v1.0 的 USB 原文是 not fully implemented；补 GPIO3 strapping；参考资料改为 9 条 URL。"
     },
     "docs/hardware/boards/esp/esp32-c3.mdx": {
       "title": "ESP32-C3（ESP32-C3-DevKitM-1）",
@@ -3751,11 +3747,11 @@
     "docs/hardware/esp-basics/02-choose-board.mdx": {
       "title": "02 型号怎么选",
       "section": "hardware/esp-basics",
-      "lines": 286,
+      "lines": 288,
       "status": "verified",
       "lane": "V",
       "round": 17,
-      "claim_score": 98,
+      "claim_score": 101,
       "desc_len": 53,
       "issues": [],
       "claims_checked": 0,
@@ -4374,7 +4370,7 @@
     "docs/hardware/esp-basics/35-adc-esp.mdx": {
       "title": "35 ESP32 ADC 实战",
       "section": "hardware/esp-basics",
-      "lines": 326,
+      "lines": 327,
       "status": "verified",
       "lane": "V",
       "round": 17,
@@ -4613,13 +4609,12 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 UM10204、TCA9548A、i2cdetect(8)、Arduino Wire、BMP280/DS3231/PCF8574 与 Linux bh1750 驱动核对 41 条：正确 37、已改正 2、无法核实并降级 2。UM10204 链接换 cache.nxp.com、TCA9548A 表号与「一次只开一个」的语义已改，模块地址表补核对说明。",
-      "source_count": 11
+      "notes": "对 UM10204、TCA9548A、i2cdetect(8)、Arduino Wire、BMP280/DS3231/PCF8574 与 Linux bh1750 驱动核对 41 条：正确 37、已改正 2、无法核实并降级 2。UM10204 链接换 cache.nxp.com、TCA9548A 表号与「一次只开一个」的语义已改，模块地址表补核对说明。"
     },
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 86,
+      "lines": 87,
       "status": "polished",
       "lane": "Q",
       "round": 17,
@@ -4631,8 +4626,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「十个」改为「十一个」，并在专题表尾补「以太网硬件」入口，指向 ./ethernet/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「十个」改为「十一个」，并在专题表尾补「以太网硬件」入口，指向 ./ethernet/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -7841,8 +7835,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 112 行补到 284 行：四种移植粒度、外设差异清单、STM32F1→F4/G4/L4 与 ESP32→S3/C3/C6 的具体差异、八步移植顺序、验证清单与回退；≥3 段代码、决策树 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 11
+      "notes": "从 112 行补到 284 行：四种移植粒度、外设差异清单、STM32F1→F4/G4/L4 与 ESP32→S3/C3/C6 的具体差异、八步移植顺序、验证清单与回退；≥3 段代码、决策树 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/software/algorithms/01-complexity.mdx": {
       "title": "复杂度与实测：O(n) 只是起点",
@@ -14592,8 +14585,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 LIN 1.3 规范、TJA1021、TLIN1029-Q1、NI-XNET、RM0008、TB2076 与 dsPIC FRM 核对 44 条：正确 39、已改正 2、无法核实并降级 3。LIN 1.3 已保留 0x3C/0x3D、TLIN1029 45 kΩ 无原文、±2% 补 Table 8.2 出处、Supplier ID 与 2.2A 表述已改。",
-      "source_count": 9
+      "notes": "对 LIN 1.3 规范、TJA1021、TLIN1029-Q1、NI-XNET、RM0008、TB2076 与 dsPIC FRM 核对 44 条：正确 39、已改正 2、无法核实并降级 3。LIN 1.3 已保留 0x3C/0x3D、TLIN1029 45 kΩ 无原文、±2% 补 Table 8.2 出处、Supplier ID 与 2.2A 表述已改。"
     },
     "docs/hardware/canopen-lin/index.mdx": {
       "title": "CAN 上层协议：CANopen 与 LIN",
@@ -14774,17 +14766,16 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 319 行（id 01-phy-rmii）：MAC 与 PHY 分工、RMII 引脚与时序（50 MHz REF_CLK）、MDIO/MDC、自协商与链路状态、常见 PHY 选型、时钟与复位、链路调试；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "新页 319 行（id 01-phy-rmii）：MAC 与 PHY 分工、RMII 引脚与时序（50 MHz REF_CLK）、MDIO/MDC、自协商与链路状态、常见 PHY 选型、时钟与复位、链路调试；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/ethernet/02-magnetics-poe.mdx": {
       "title": "变压器、RJ45 与 PoE：隔离与供电",
       "section": "hardware/ethernet",
-      "lines": 302,
+      "lines": 304,
       "status": "verified",
       "lane": "V",
       "round": 17,
-      "claim_score": 130,
+      "claim_score": 137,
       "desc_len": 91,
       "issues": [],
       "claims_checked": 0,
@@ -14817,8 +14808,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 302 行（id 02-magnetics-poe）：变压器与共模扼流、RJ45 与 Bob Smith 端接、隔离耐压与爬电、PoE（802.3af/at）检测/分级/供电、PD 接口与散热、链路不通常见原因；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "新页 302 行（id 02-magnetics-poe）：变压器与共模扼流、RJ45 与 Bob Smith 端接、隔离耐压与爬电、PoE（802.3af/at）检测/分级/供电、PD 接口与散热、链路不通常见原因；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/ethernet/index.mdx": {
       "title": "以太网硬件：PHY、RMII、变压器与 PoE",
@@ -14835,8 +14825,58 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 61 行（不写 id、sidebar_position 0）：为什么 MCU 要接有线网、MAC/PHY/变压器/RJ45 四段分工、两页顺序、与 CAN/现场总线/电源的分工、PoE 与隔离的安全边界。",
-      "source_count": 0
+      "notes": "新栏目首页 61 行（不写 id、sidebar_position 0）：为什么 MCU 要接有线网、MAC/PHY/变压器/RJ45 四段分工、两页顺序、与 CAN/现场总线/电源的分工、PoE 与隔离的安全边界。"
+    },
+    "docs/hardware/gnss/01-module-antenna.mdx": {
+      "title": "GNSS 模块与天线：从冷启动到定位",
+      "section": "hardware/gnss",
+      "lines": 313,
+      "status": "created",
+      "lane": "E2",
+      "round": 17,
+      "claim_score": 81,
+      "desc_len": 114,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/gnss/02-nmea-ubx.mdx": {
+      "title": "NMEA 与 UBX：把定位数据读出来",
+      "section": "hardware/gnss",
+      "lines": 322,
+      "status": "created",
+      "lane": "E2",
+      "round": 17,
+      "claim_score": 23,
+      "desc_len": 83,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/gnss/index.mdx": {
+      "title": "定位与 GNSS：模块、天线与 NMEA 解析",
+      "section": "hardware/gnss",
+      "lines": 61,
+      "status": "created",
+      "lane": "E2",
+      "round": 17,
+      "claim_score": 5,
+      "desc_len": 64,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -15361,5 +15401,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T21:04:51.829Z"
+  "updated_at": "2026-12-13T21:05:20.462Z"
 }
