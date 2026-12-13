@@ -20,7 +20,7 @@ sidebar_position: 2
 下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
 
 :::tip[本页数字的可信度说明]
-本页的容量、引脚、定时器位数、ADC 参数、外设数量，逐个核对了 Atmel/Microchip 官方家族数据手册（文档号 8271E-AVR-07/2012，覆盖 ATmega48/88/168/328/P，对应 Microchip 站点上的 DS40002061）、Arduino 官方 UNO R3 用户手册（A000066）与 Nano 用户手册（A000005），并在本机 **Arduino AVR core 1.8.8** 的源码里复核了 ADC 分频、PWM 引脚映射和上传波特率。
+本页的容量、引脚、定时器位数、ADC 参数、外设数量，逐个核对了 Atmel/Microchip 官方家族数据手册（文档号 **DS40002061B**，内容对应 Rev. 8271J–11/2015，覆盖 ATmega48A/PA/88A/PA/168A/PA/328/328P）、Arduino 官方 UNO R3 页面（A000066 手册的在线版）与 Nano 页面，并在本机 **Arduino AVR core 1.8.8** 的源码里复核了 ADC 分频、PWM 引脚映射和上传波特率（`boards.txt` 的 `uno.upload.speed=115200`）。
 
 凡是手册里查不到确定值的地方，本页明确写「**以数据手册为准**」并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
 :::
@@ -86,7 +86,7 @@ ATmega328P 是 Microchip（原 Atmel）出品的 **8 位 AVR 架构通用单片�
 | --- | --- | --- |
 | 内核 | **AVR 8 位 RISC** | 32 个 8 位通用工作寄存器（第 7 章） |
 | 最高主频 | 芯片 **20 MHz**；Uno/Nano 板载 **16 MHz**；Pro Mini 有 **8 MHz** 版本 | 速度分级见第十节与数据手册第 29 章 |
-| Flash（程序存储器） | **32 KB** | Uno 上约 **0.5 KB** 被 bootloader 占用（Arduino Store 技术规格） |
+| Flash（程序存储器） | **32 KB** | Uno 上 **512 B**（0.5 KB）被 bootloader 占用：本机 AVR core 1.8.8 `boards.txt` 里 `uno.upload.maximum_size=32256`，32768 − 32256 = 512 |
 | SRAM（运行内存） | **2 KB** | **本站读者最容易撞的墙**，见本节下方展开 |
 | EEPROM（掉电保存） | **1 KB** | 存参数、校准值；写入有寿命限制 |
 | Flash 擦写寿命 | **10,000 次** 写/擦循环 | Features 一节；数据 retention 20 年 @85 °C / 100 年 @25 °C |
@@ -101,7 +101,7 @@ ATmega328P 是 Microchip（原 Atmel）出品的 **8 位 AVR 架构通用单片�
 | 外部中断 | **2 路**独立外部中断（INT0、INT1）+ 全部 I/O 可触发引脚变化中断（PCINT） | 第 13 章 |
 | 模拟比较器 | 1 个片上模拟比较器 | 第 23 章 |
 | 看门狗 | 片上振荡器驱动的可编程看门狗定时器 | 第 11 章 |
-| 封装 | 28 脚 PDIP；32 脚 TQFP；28 脚 QFN/MLF；32 脚 QFN/MLF | Features 一节；PDIP 可手工插面包板 |
+| 封装 | 28 脚 PDIP（SPDIP）；32 脚 TQFP；28 脚 VQFN；32 脚 VQFN（旧称 MLF） | Features 一节；PDIP 可手工插面包板 |
 | 工作电压 | 芯片 **1.8～5.5 V**（按速度分级） | 板级电压见第四节，第十节展开 |
 
 ### 三个内存：必须分开记
@@ -140,7 +140,7 @@ ATmega328P 是 Microchip（原 Atmel）出品的 **8 位 AVR 架构通用单片�
 | --- | --- | --- | --- |
 | 28 脚 PDIP（直插，Uno R3 底座那颗） | Port B 8 位 + Port C 6 位（PC0～PC5）+ Port D 8 位 | **23 条** | PC6 是 RESET 复位脚，不作普通 IO；PDIP 只引出 ADC0～5 |
 | 32 脚 TQFP（贴片，Nano 上常见） | 同上，多出 ADC6、ADC7 | **23 条 GPIO**，模拟通道 8 路 | 脚距 0.8 mm，手工焊有难度 |
-| 28 / 32 脚 QFN/MLF（贴片） | 同上 | **23 条 GPIO** | 底部散热焊盘需接地 |
+| 28 / 32 脚 VQFN（旧称 MLF，贴片） | 同上 | **23 条 GPIO** | 底部散热焊盘需接地 |
 
 端口位宽：Port B 是 8 位（PB0～PB7），Port C 是 7 位结构（PC0～PC6，PC6 复用为 RESET），Port D 是 8 位（PD0～PD7）。
 
@@ -392,6 +392,10 @@ avrdude -C avrdude.conf -p m328p -c usbtiny -U flash:w:main.hex:i
 avrdude -C avrdude.conf -p m328p -c stk500v1 -P COM5 -b 19200 -U flash:w:main.hex:i
 ```
 
+:::note[两个 programmer 名字其实是一套协议]
+avrdude 官方程序员列表里，`-c arduino` 的说明就是「Arduino bootloader using STK500 v1 protocol」，`-c stk500v1` 是「Atmel STK500 v1」；两者走的都是 STK500 v1 帧格式，区别在默认波特率和复位时序。`-b 19200` 是 ArduinoISP 示例固件的默认速率，**换一份烧写器固件就要跟着改波特率**，以固件里的 `BAUD` 定义为准。命令里的 `-C avrdude.conf` 可以省略，avrdude 会自己找默认配置文件。
+:::
+
 ### ADC 分频在框架里写死在哪
 
 本机 AVR core 1.8.8 `cores/arduino/wiring.c` 的初始化代码按 `F_CPU` 选 ADC 预分频：
@@ -601,16 +605,21 @@ raw = 1023, voltage = 5.00 V
 
 ### 功耗量级
 
-数据手册第 29 章电源电流表（典型值，25 °C 附近，具体型号与温度以手册为准）：
+数据手册 **Table 29-8（ATmega328P DC characteristics，TA = −40～85 °C）** 的电源电流行（典型值 25 °C）：
 
-| 模式 | 条件 | 典型电流 |
-| --- | --- | --- |
-| 运行 Active | 1 MHz，1.8 V | 约 **0.2 mA** |
-| 空闲 Idle | 1 MHz，1.8 V | 约 0.03 mA |
-| 掉电 Power-down | 停振，仅外部唤醒 | 约 **0.1 µA** |
-| 省电 Power-save | 含 32 kHz RTC 运行 | 约 **0.75 µA** |
+| 模式 | 条件 | 典型电流 | 最大 |
+| --- | --- | --- | --- |
+| 运行 Active | 1 MHz，VCC = 2 V | **0.3 mA** | 0.5 mA |
+| 运行 Active | 8 MHz，VCC = 5 V | **5.2 mA** | 9 mA |
+| 空闲 Idle | 1 MHz，VCC = 2 V | **0.04 mA** | 0.15 mA |
+| 掉电 Power-down | WDT 关，VCC = 3 V | **0.1 µA** | 2 µA |
+| 省电 Power-save | 32 kHz TOSC 开，VCC = 1.8 V | **0.8 µA** | — |
 
-Active 模式在 8 MHz、5 V 下典型约 4 mA 量级（手册电流表）。电池供电项目优先用 Power-down / Power-save，并把不用的外设时钟关掉（`PRR` 寄存器，见第 10 章 Power Management）。
+:::warning[别照抄 Features 首页那三个数]
+数据手册第 1 页 Features 写的是「Power Consumption at 1 MHz, 1.8 V, 25 °C：Active 0.2 mA、Power-down 0.1 µA、Power-save 0.75 µA」——这组数对应的是 **ATmega48A** 的 Table 29-1（Active 0.2 mA、Idle 0.03 mA、Power-save 0.75 µA）。**ATmega328P 自己的表是 Table 29-8**，数值更高：Active 0.3 mA、Idle 0.04 mA、Power-save 0.8 µA。做功耗预算时按 Table 29-8 算，别拿小容量型号的数当 328P 的数。
+:::
+
+电池供电项目优先用 Power-down / Power-save，并把不用的外设时钟关掉（`PRR` 寄存器，见第 10 章 Power Management）。Power-down 一行分「WDT 开 / 关」两种条件：WDT 开着是 **4.2 µA（典型）/ 8 µA（最大）**，比关掉时大一个数量级以上——低功耗项目里看门狗要不要留，得单独权衡。
 
 ### IO 电流限额
 
@@ -779,14 +788,23 @@ Active 模式在 8 MHz、5 V 下典型约 4 mA 量级（手册电流表）。电
 
 | 内容 | 来源 |
 | --- | --- |
-| 内核吞吐、32 个工作寄存器、Flash/SRAM/EEPROM 容量、擦写寿命、GPIO 数、封装、电压与速度分级、温度范围 | Atmel/Microchip 家族数据手册 **8271E-AVR-07/2012**（ATmega48A/PA/88A/PA/168A/PA/328/328/P，Microchip 站点 DS40002061 对应文档），Features 一节、第 2 章 Overview、第 7 章 AVR CPU Core、第 8 章 AVR Memories |
+| 内核吞吐、32 个工作寄存器、Flash/SRAM/EEPROM 容量、擦写寿命、GPIO 数、封装、电压与速度分级、温度范围 | Atmel/Microchip 家族数据手册 **DS40002061B**（Rev. 8271J–11/2015，ATmega48A/PA/88A/PA/168A/PA/328/328P），Features 一节、第 2 章 Overview、第 7 章 AVR CPU Core、第 8 章 AVR Memories |
 | 外部中断 INT0/INT1 与 PCINT、引脚变化中断 | 数据手册第 13 章 External Interrupts（EICRA/EIMSK/PCMSK 寄存器节） |
 | 定时器 TC0/TC1/TC2 位数与 PWM 通道 | 数据手册第 17 章 Timer/Counter0 and Timer/Counter1 Prescalers、第 18 章 Timer/Counter2 |
 | SPI、USART0、TWI 外设 | 数据手册第 19 章 SPI、第 20 章 USART0、第 22 章 TWI（I²C） |
 | ADC 通道数、10 位分辨率、参考源选择、转换时间、采样率、预分频 | 数据手册第 24 章 Analog-to-Digital Converter：Table 24-1 ADC Conversion Time、Table 24-3 Voltage Reference Selections、Table 24-4 Input Channel Selections、Table 24-5 ADC Prescaler Selections、第 24.4 / 24.5.2 节 |
-| IO 电流限额、电源电流、掉电/省电模式电流 | 数据手册第 29 章 Electrical Characteristics，Table 29-1 及电源电流表；具体电流值以手册对应型号表为准 |
+| IO 电流限额、电源电流、掉电/省电模式电流 | 数据手册第 29 章 Electrical Characteristics：Table 29-1 Absolute Maximum Ratings（单脚 40 mA、VCC/GND 合计 200 mA）、**Table 29-8 ATmega328P DC characteristics**（电源电流各行）、Table 29-1 注 3（20 mA @5 V / 10 mA @3 V 测试条件） |
 | Uno R3 板级拓扑、16U2 USB 桥、内存与外设清单、5 V/16 MHz 规格 | Arduino 官方 **UNO R3 User Manual A000066**；Arduino Store UNO Rev3 技术规格页 |
 | Nano 5 V/16 MHz、2 KB SRAM、1 KB EEPROM、PWM/模拟脚数量 | Arduino 官方 **Nano User Manual A000005** |
 | ADC 预分频代码、PWM 引脚到定时器映射、Uno 上传波特率 115200 | 本机 **Arduino AVR core 1.8.8**：`cores/arduino/wiring.c`、`variants/standard/pins_arduino.h`、`boards.txt` |
 | 工具链版本 | arduino-avr-gcc **7.3.0-atmel3.6.1-arduino7**、AVRDUDE **8.0.0-arduino1**、Arduino IDE **2.3.8**（arduino-cli 1.4.1）；avr-libc 手册 `<avr/io.h>`、`<util/delay.h>` |
 | 价格区间 | 站内口径，非官方报价，仅作量级参考 |
+
+## 参考资料
+
+- Microchip 数据手册 **DS40002061B**（ATmega48A/PA/88A/PA/168A/PA/328/328P，内容对应 Rev. 8271J–11/2015）：Features（容量、寿命、速度分级、温度、GPIO 23 条、封装）、第 8 章 AVR Memories、第 24 章 ADC（Table 24-1 / 24-3 / 24-4 / 24-5）、第 29 章 Electrical Characteristics（Table 29-1 绝对最大额定值、**Table 29-8 ATmega328P DC characteristics**、第 29.3 节 Speed Grades）——[ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf)
+- Arduino 官方 **UNO R3** 产品与文档页（ATmega328P、16 MHz、14 个数字 IO 其中 6 路 PWM、6 路模拟输入、1 KB EEPROM）——[docs.arduino.cc/hardware/uno-rev3/](https://docs.arduino.cc/hardware/uno-rev3/)
+- Arduino 官方 **Nano** 文档页（同款 ATmega328P、5 V/16 MHz 板级口径）——[docs.arduino.cc/hardware/nano/](https://docs.arduino.cc/hardware/nano/)
+- AVRDUDE 8.0 文档 **附录 C List of Programmers**（`arduino` = Arduino bootloader using STK500 v1 protocol；`stk500v1` = Atmel STK500 v1；`usbtiny`、`arduino_as_isp` 条目）——[avrdudes.github.io/avrdude/8.0/avrdude_44.html](https://avrdudes.github.io/avrdude/8.0/avrdude_44.html)
+- avr-libc 用户手册（`<avr/io.h>` 寄存器与位名、`<util/delay.h>` 延时）——[www.nongnu.org/avr-libc/user-manual/](https://www.nongnu.org/avr-libc/user-manual/)
+- 本机 **Arduino AVR core 1.8.8** 源码（无公开链接，随 Arduino IDE 的 Boards Manager 安装）：`cores/arduino/wiring.c`（ADC 预分频按 F_CPU 选 128/64/32/16/8）、`variants/standard/pins_arduino.h`（`digital_pin_to_timer_PGM`：D3=TIMER2B、D5=TIMER0B、D6=TIMER0A、D9=TIMER1A、D10=TIMER1B、D11=TIMER2A）、`boards.txt`（`uno.upload.maximum_size=32256` → bootloader 512 B；`uno.upload.speed=115200`；Pro Mini 8 MHz 档 `f_cpu=8000000L`）

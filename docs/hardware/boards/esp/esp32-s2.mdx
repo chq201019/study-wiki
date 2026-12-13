@@ -1,6 +1,6 @@
 ---
 title: ESP32-S2（ESP32-S2-Saola-1）
-description: 单核 LX7 240MHz、320KB SRAM、43 个 GPIO，只有 WiFi 没有蓝牙；USB 只有 OTG 没有 Serial/JTAG，一根线看日志在 S2 上不成立；ADC 是 13 位不是 12 位，两路 DAC 在 GPIO17 与 GPIO18，22 到 25 号 GPIO 根本不存在
+description: 单核 LX7 240MHz、320KB SRAM、43 个 GPIO，只有 WiFi 无蓝牙；USB 只有 OTG 没有 Serial/JTAG，一根线看日志不成立；ADC 是 12 位（13 位只对 v0.0 老片成立），两路 DAC 在 GPIO17/18，22～25 号 GPIO 不存在
 sidebar_position: 5
 ---
 
@@ -8,7 +8,7 @@ sidebar_position: 5
 
 **如果你现在只想知道该不该买：新项目不要买 S2。** 它是乐鑫 2020 年前后的过渡型号，单核、没有蓝牙、没有向量指令，如今在 [02 型号怎么选](../../esp-basics/02-choose-board) 里被明确标为「过渡产品，不推荐」。同价位能买到 [ESP32-S3](./esp32-s3)（双核 + BLE + 8 MB PSRAM）或 [ESP32-C3](./esp32-c3)（便宜 RISC-V），没有理由新开坑选 S2。
 
-**如果你手上已经有一块：这一页帮你把能用的价值和会踩的坑讲清楚。** S2 并不是一无是处，它有两个今天看仍然稀罕的东西：**两路 8 位 DAC**（S3 和 C3 都没有），以及一颗 **13 位 RTC ADC**（其它 ESP32 家族基本是 12 位）。手上已有板子、需要模拟电压输出、需要多一点 ADC 精度、或者赶上清库存低价，S2 仍然能用。
+**如果你手上已经有一块：这一页帮你把能用的价值和会踩的坑讲清楚。** S2 并不是一无是处，它有两个今天看仍然实用的东西：**两路 8 位 DAC**（S3 和 C3 都没有），以及 **20 个通道的 12 位 SAR ADC**（ADC1、ADC2 各 10 路）。手上已有板子、需要模拟电压输出、需要多路采样、或者赶上清库存低价，S2 仍然能用。
 
 这一页有五个反直觉的点，网上老教程基本不会讲：
 
@@ -16,7 +16,7 @@ sidebar_position: 5
 | --- | --- |
 | **没有任何蓝牙**，只有 2.4 GHz WiFi | 想连手机 BLE 串口、蓝牙耳机，代码层面就做不到 |
 | USB 只有 **OTG 控制器**，没有 S3 那种 USB Serial/JTAG | 原生 USB 口不能当调试串口用，日志只能走 UART0 |
-| RTC ADC 是 **13 位**（量程 0～8191），不是 S3/经典 ESP32 的 12 位 | 照抄 12 位换算公式，电压算出来差一截 |
+| 网上都说「S2 的 ADC 是 13 位」，其实只有 chip revision v0.0 是这样（量程 0～8191）；现在买到的 v1.0 是 **12 位、满量程 0～4095** | 照 8191 换算，算出来的电压大一倍 |
 | **两路 DAC 在 GPIO17 / GPIO18**，不是经典 ESP32 的 GPIO25 / GPIO26 | 照老教程接线，DAC 输出根本不在你接的脚上 |
 | GPIO 编号断层：**22、23、24、25 不存在**，GPIO46 只能输入 | 写 `gpio_set_level(GPIO_NUM_23, 1)` 直接返回错误 |
 
@@ -112,7 +112,7 @@ LX7 在 S2 上**不带向量指令**（SIMD）。向量指令是 S3 才加上的
 | 无线 | 2.4 GHz **WiFi 4**（802.11 b/g/n），1T1R，最高 150 Mbps | **没有经典蓝牙，也没有 BLE** |
 | 原生 USB | **USB 2.0 全速 OTG**（Full-Speed 12 Mbps） | **没有** USB Serial/JTAG 控制器 |
 | GPIO | **43 个**可用（0～21、26～46） | 22～25 不存在；GPIO46 仅输入 |
-| ADC | 2 个 SAR ADC，共 **20 通道**；RTC 控制器 **13 位**，数字控制器 12 位 | ADC1: GPIO1～10；ADC2: GPIO11～20 |
+| ADC | 2 个 SAR ADC，共 **20 通道**，**12 位**（满量程 0～4095，Vref 1100 mV）；13 位只对 chip revision v0.0 成立 | ADC1: GPIO1～10；ADC2: GPIO11～20 |
 | DAC | **2 路 8 位**，GPIO17 / GPIO18 | S3、C3 都没有，这是 S2 少有的保留项 |
 | 触摸 | **14 个**外部通道（GPIO1～14） | 另有 1 个内部去噪通道不引出 |
 | 通用定时器 | 2 组 × 2 个 = **4 个**，64 位计数 | DS 4.1.3.2 |
@@ -182,7 +182,7 @@ S2 常见 WROVER 模组只挂 **2 MB** PSRAM。一帧 QVGA 彩色图像就要上
 | WiFi | WiFi 4 | **WiFi 4** | WiFi 4 | WiFi 4 |
 | 蓝牙 | 经典 + BLE | **没有** | BLE 5.0 | BLE 5.0 |
 | 原生 USB | 没有 | **OTG（无 Serial/JTAG）** | OTG + Serial/JTAG | 无 |
-| ADC（RTC） | 12 位 | **13 位** | 12 位 | 12 位 |
+| ADC（RTC） | 12 位 | **12 位**（v0.0 老片为 13 位） | 12 位 | 12 位 |
 | DAC | **2 路 8 位** | **2 路 8 位** | 没有 | 没有 |
 | 触摸 | 10 路 | **14 路** | 14 路 | 没有 |
 | LEDC 最高分辨率（IDF 口径） | 20 位 | **14 位** | 14 位 | 14 位 |
@@ -206,7 +206,7 @@ S2 常见 WROVER 模组只挂 **2 MB** PSRAM。一帧 QVGA 彩色图像就要上
 :::tip[这些场景 S2 可以留着用]
 - **手上已经有一块 S2**——不必为了「追新」换掉，下面的外设它基本都能跑
 - **需要两路真实模拟电压输出**——S2 和经典 ESP32 是家族里仅有的带 DAC 的型号，S3/C3 只能 PWM 加滤波凑
-- **需要 13 位 ADC 的分辨率**——RTC ADC 量程 0～8191，比 12 位多一级量化精度
+- **需要多路模拟采样**——ADC1 / ADC2 各 10 路，共 20 通道，12 位量化（0～4095）
 - **做低成本 WiFi 传感器节点、简单屏幕 / 摄像头演示**——清库存价格低，练练手不心疼
 - **研究原生 USB OTG 设备开发**——S2 的 OTG 控制器和 S3 同源，概念可以互通
 :::
@@ -221,11 +221,11 @@ S2 常见 WROVER 模组只挂 **2 MB** PSRAM。一帧 QVGA 彩色图像就要上
 
 | 板卡 / 模组 | 特点 | 适合谁 | 注意 |
 | --- | --- | --- | --- |
-| **ESP32-S2-Saola-1**（官方） | 板载 WROVER 模组（4 MB Flash + 2 MB PSRAM），Micro-USB + USB 转串口桥，BOOT / RST 按键，WS2812 RGB 灯在 GPIO18 | 官方资料最齐，想跟着乐鑫例程跑 | 原装渠道存货不多；Micro-USB 座子老化是常见玄学故障 |
+| **ESP32-S2-Saola-1**（官方） | 板载 WROVER 模组（4 MB Flash + 2 MB PSRAM），Micro-USB + USB 转串口桥，BOOT / RST 按键，WS2812 RGB 灯在 GPIO18 | 官方资料最齐，想跟着乐鑫例程跑 | 官方文档已把它归入 EOL 板卡；Micro-USB 座子老化是常见玄学故障 |
 | **ESP32-S2-DevKitC-1 / DevKitM-1**（官方） | 双排针引出，模组可选 WROOM / WROVER | 做面包板实验 | 同样以库存为主 |
 | **ESP32-S2-Kaluga-1 套件** | 主板 + 四块扩展板：音频（LyraT-8311A）、触摸（LyraP-TouchA，六键）、3.2 寸 LCD（LyraP-LCD32）、摄像头（LyraP-CAM，支持 OV2640 / OV3660） | 评估 S2 的多媒体能力 | 第三方渠道多已停产，价格偏高，不建议新买 |
 | 兼容 S2 最小系统板（国产） | 面包板友好，常见 4 MB Flash、无 PSRAM | 练手、静态展示 | 质量参差，看焊接和丝印；无 PSRAM 做不了视觉 |
-| **ESP32-S2-WROOM / WROOM-I** 模组 | 4 MB Flash，**无 PSRAM**，PCB 天线 / 天线座两种 | 自己画板做产品 | 官方状态 EOL，别当新物料选型 |
+| **ESP32-S2-WROOM / WROOM-I** 模组 | 4 MB Flash，**无 PSRAM**，PCB 天线 / 天线座两种 | 自己画板做产品 | 芯片变体里只有 2 MB 的 S2FH2 标了 EOL（Table 1-1），4 MB 版本没标；但整条 S2 线在清库存，别当新物料选型 |
 | **ESP32-S2-WROVER / WROVER-I** 模组 | 4 MB Flash + **2 MB PSRAM**，PCB 天线 / 天线座 | 自己画板，需要图像缓冲 | Saola-1 用的就是这颗 |
 
 **「以什么价格能买到」这件事不给死数字。** 芯片和板子价格随批次、渠道、汇率变，S2 又以库存货为主，价格波动比主流型号大。站内统一口径是兼容板 15～30 元量级，自己搜「ESP32-S2 WROVER」比对即可；以下价格均为**非官方报价，仅作量级参考**。
@@ -258,7 +258,7 @@ ESP32-S2 的 GPIO 编号**不连续**：0～21 有 22 个，26～46 有 21 个�
 不存在：22 23 24 25
 ```
 
-我核对了 IDF v5.5.2 的 `components/soc/esp32s2/include/soc/gpio_num.h`：枚举从 `GPIO_NUM_21` 直接跳到 `GPIO_NUM_26`，中间四个编号没有定义；`SOC_GPIO_PIN_COUNT` 是 47（编号空间到 46），有效掩码 `SOC_GPIO_VALID_GPIO_MASK` 把 22～25 位清掉了。
+我核对了 IDF v5.5.2 的 `components/soc/esp32s2/include/soc/gpio_num.h`：枚举从 `GPIO_NUM_21` 直接跳到 `GPIO_NUM_26`，中间四个编号没有定义；`SOC_GPIO_PIN_COUNT` 是 47（编号空间到 46），有效掩码 `SOC_GPIO_VALID_GPIO_MASK` 把 22～25 位清掉了。数据手册 Table 2-3「IO MUX Functions」的 GPIO 列也是从 GPIO21 直接跳到 GPIO26，两边对得上。
 
 ### 电源引脚（Saola-1）
 
@@ -289,7 +289,7 @@ ESP32-S2 的 GPIO 编号**不连续**：0～21 有 22 个，26～46 有 21 个�
 :::warning[为什么 Flash 占用脚是 26～37]
 模组里的 Flash 和 PSRAM 走芯片专用 MSPI 总线。我核对了 IDF `components/soc/esp32s2/include/soc/spi_pins.h`：CS1=GPIO26、HD=27、WP=28、CS0=29、CLK=30、MISO=31、MOSI=32，8 线模式下 D4～D7=GPIO33～36、DQS=GPIO37。
 
-数据手册 Table 2-14「Pin Mapping Between Chip and Flash or PSRAM」按 Single / Dual / Quad / Octal 四种模式分别列了映射。**结论：排针上规划外设时，先把 26～37 整段划掉。** 站内 [引脚速查](../../../reference/pinout) 的口径与此一致。
+数据手册 Table 2-14「Pin Mapping Between Chip and Flash or PSRAM」按 Single / Dual / Quad / Octal 四种模式分别列了映射（它的 Pin No. 列是 QFN 封装脚号，不是 GPIO 编号，别对着那一列接线；GPIO 编号看 Table 2-3）。**结论：排针上规划外设时，先把 26～37 整段划掉。** 站内 [引脚速查](../../../reference/pinout) 的口径与此一致。
 :::
 
 ### 关于「仅输入脚」
@@ -334,20 +334,29 @@ GPIO45 决定 Flash 的供电电压。模组内部 Flash 大多是 3.3 V 的，�
 | ADC 单元 | 通道 | 对应 GPIO | 注意事项 |
 | --- | --- | --- | --- |
 | **ADC1** | 0～9 | **GPIO1～GPIO10** | **首选**，WiFi 开着也能用 |
-| ADC2 | 0～9 | **GPIO11～GPIO20** | **WiFi 开启时不可用**（射频抢硬件） |
-| RTC 分辨率 | **13 位**（0～8191） | 全部通道 | IDF `adc_ll.h` 注明 ESP32-S2 RTC 控制器只支持 13 bit |
-| 数字控制器（DMA） | 12 位 | 全部通道 | `SOC_ADC_DIGI_MAX_BITWIDTH 12` |
+| ADC2 | 0～9 | **GPIO11～GPIO20** | WiFi 开启时与射频共用，读数可能超时失败（驱动返回 `ESP_ERR_TIMEOUT`），关键采样别放这儿 |
+| RTC 控制器（单次转换） | **12 位**（0～4095，Vref 1100 mV） | 全部通道 | DS 4.2.2.1 与 TRM 32.2.3.2 的换算公式；13 位只对 chip revision v0.0 |
+| 数字控制器（DMA） | 12 位 | 全部通道 | TRM 32.2.3.2：12 位分辨率，`Vdata = Vref / 4095 × data` |
 
 这条映射对着 `components/soc/esp32s2/include/soc/adc_channel.h` 逐个抄的：`ADC1_CHANNEL_0_GPIO_NUM` 是 1，`ADC1_CHANNEL_9_GPIO_NUM` 是 10，`ADC2_CHANNEL_0_GPIO_NUM` 是 11。
 
 :::tip[ADC 的选脚原则]
 **只规划 ADC1（GPIO1～10）。** 站内 [10 ADC](../../esp-basics/10-adc) 和 [35 ADC 深度](../../esp-basics/35-adc-esp) 里有完整的衰减档位、校准和真实精度讨论。
 
-S2 的 ADC 在 11 dB 衰减下推荐测量区间是 **150～2450 mV**，超出 2450 mV 线性度明显变差（数据手册 Table 5-6 与 `adc_ll.h` 注释）。各档位有效区间：0 dB 档 0～700 mV、2.5 dB 档 0～950 mV、6 dB 档 0～1200 mV、11 dB 档 0～2300 mV。
+S2 各衰减档的有效测量区间见数据手册 Table 5-6：0 dB 档 0～700 mV、2.5 dB 档 0～950 mV、6 dB 档 0～1200 mV、11 dB 档 0～2300 mV。11 dB 档量程最大，但输入超过 **2450 mV** 后精度会明显变差（Table 5-5 的注），实际用建议留在这条线以下。
 :::
 
-:::warning[13 位这件事，手册文字和头文件口径不一致，以头文件为准]
-数据手册 v1.9 的 Features 和 4.2.2.1 小节文字写的是「12-bit SAR ADC」，但 IDF v5.5.2 的 `adc_ll.h` 明确写着 `Resolution: 13 bit`、「ESP32S2 RTC controller only support 13bit」，断言只接受 `ADC_BITWIDTH_13`。**RTC 单次转换按 13 位用（量程 0～8191）；走 DMA 的数字控制器是 12 位。** 写换算公式时别套 S3 的 4095 满量程。
+:::warning[ADC 到底几位：13 位还是 12 位，取舍依据在这里]
+这个分歧的根源是**芯片改版**，不是文档写错：
+
+| 说法 | 出处 | 适用范围 |
+| --- | --- | --- |
+| 13 位，满量程 0～8191 | TRM v1.3 第 32.1 节注 | **只有 chip revision v0.0** |
+| 12 位，满量程 0～4095 | DS v1.9 4.2.2.1；TRM v1.3 32.2.3.2 的 `Vdata = Vref / 4095 × data` | v1.0 及以后，也就是现在买得到的片子 |
+
+数据手册 Revision History 的 v1.7（2024.07）写得很明确：按 PCN20240602，芯片从 revision v0.0 升到 v1.0，同时「更新了 Features 与 4.2.2.1 的 SAR ADC 分辨率」。所以 13 bit / 8191 是**给 v0.0 老片用的口径**，老教程和部分驱动版本沿用至今；对 v1.0 芯片，实际有效位就是 12 位。
+
+**取舍：换算公式一律按 12 位、4095 满量程；Vref 设计值 1100 mV（单颗芯片的实际值在 1000～1200 mV 之间，要准就用校准 API）。** 只有确认手上是 v0.0 老片（极少见）才用 8191。
 :::
 
 ### DAC 通道分布
@@ -377,7 +386,7 @@ SPI2 那组同样对着 `spi_pins.h` 抄的：`SPI2_IOMUX_PIN_NUM_CS 10 / MOSI 1
 
 ### 深睡眠唤醒的引脚限制
 
-**只有 GPIO0～21 落在 RTC 域里，能做深睡眠唤醒源。** 核对 `soc_caps.h`：`SOC_RTCIO_PIN_COUNT` 是 22。
+**只有 GPIO0～21 落在 RTC 域里，能做深睡眠唤醒源。** 核对 `soc_caps.h`：`SOC_RTCIO_PIN_COUNT` 是 22；数据手册 Table 2-6「RTC Functions」列出的 RTC_GPIO0～RTC_GPIO21 正好覆盖 GPIO0～GPIO21，GPIO45 / 46 不在其中。
 
 把唤醒按键接到 GPIO26 以上（很常见的省脚思路）→ 深睡眠后再也醒不过来，只能断电重来。这条在站内 [31 低功耗](../../esp-basics/31-lowpower) 里反复强调。
 
@@ -795,7 +804,7 @@ I (312) S2-DAC: DAC channel 0 enabled on GPIO17
 | 外设 | 具体能力 | 典型用途 |
 | --- | --- | --- |
 | **两路 8 位 DAC** | GPIO17 / GPIO18，电阻串 + 缓冲结构，RTC 域供电 | 真实模拟电压输出、简易波形发生器、可控偏置 |
-| **13 位 RTC ADC** | 20 通道，0～8191 量化 | 多一级分辨率的电压采集 |
+| **20 通道 12 位 SAR ADC** | ADC1 / ADC2 各 10 路，0～4095 量化，Vref 1100 mV | 多路电压采集 |
 | **摄像头接口** | 8/16 位 DVP，时钟最高 40 MHz，DMA 搬运 | OV2640 / OV3660 图传、简单图像识别 |
 | **LCD 接口** | SPI2 出 8 位串行 RGB/8080/6800；I2S 出 8/16/24 位并口 | ST7789 / ILI9341 / 8080 并口屏 |
 | **原生 USB OTG** | USB 2.0 全速，可做设备也可做主机，集成 FS PHY | USB 键盘鼠标、USB 声卡、U 盘、CDC 串口 |
@@ -864,12 +873,12 @@ I (312) S2-DAC: DAC channel 0 enabled on GPIO17
 | 累计输入电流 | **0.5 A** | DS Table 5-2 |
 | 输入功率脚电压范围 | **-0.3 ～ 3.6 V** | DS Table 5-1 绝对最大额定值 |
 | 累计 IO 输出电流 | **最大 1800 mA**（全部脚合计） | DS Table 5-1 |
-| GPIO 逻辑高电平输入门限 | 最小 0.75 × VDD（典型 2 V） | DS Table 5-4 |
+| GPIO 逻辑高电平输入门限 | 最小 0.75 × VDD（3.3 V 供电时约 2.48 V） | DS Table 5-4 |
 | GPIO 逻辑低电平输入门限 | 最大 0.25 × VDD | DS Table 5-4 |
 | 高电平输出电流（VOH ≥ 2.64 V） | 典型 **40 mA** | DS Table 5-4 |
 | 低电平灌电流（VOL ≤ 0.495 V） | 典型 **28 mA** | DS Table 5-4 |
 | 内部上拉 / 下拉电阻 | 典型 **45 kΩ** | DS Table 5-4 |
-| **GPIO 是否耐 5 V** | **不耐！** | 输入功率脚上限 3.6 V，直接接 5 V 会损坏 |
+| **GPIO 是否耐 5 V** | **不耐！** | Table 5-4 规定 VIH 上限是 VDD + 0.3，5 V 已远超；Table 5-1 输入功率脚上限也只有 3.6 V |
 | 存储温度 | -40 ～ 150 °C | DS Table 5-1 |
 
 :::danger[5 V 传感器直接接 S2 = 烧板子]
@@ -908,7 +917,7 @@ I (312) S2-DAC: DAC channel 0 enabled on GPIO17
 | Power off（CHIP_PU 拉低） | 典型 **1 µA** | DS Table 5-9 |
 
 :::warning[带 PSRAM 的模组电流会更高]
-Table 5-8 注明：`ESP32-S2FN4R2`、`ESP32-S2R2` 这类片内带 PSRAM 的模组，实际功耗可能比表中数值高；Table 5-9 注 1 进一步说明，Light-sleep 下若相关 SPI 脚保持上拉，片内 PSRAM 自身耗电约 **140 µA**。做电池设备时以实测为准。
+数据手册 5.6.2 节正文（就在 Table 5-8 之前）注明：`ESP32-S2FN4R2`、`ESP32-S2R2` 这类片内带 PSRAM 的型号，实际功耗可能比表中数值高；Table 5-9 注 1 进一步说明，Light-sleep 下若相关 SPI 脚保持上拉，片内 PSRAM 自身耗电约 **140 µA**。做电池设备时以自己板子的实测数据为准。
 :::
 
 ### 电源设计的三条硬规矩
@@ -974,7 +983,7 @@ ESP_ERROR_CHECK(esp_pm_configure(&pm));
 | --- | --- | --- | --- |
 | 1 | 想调 BLE 串口 / 连蓝牙耳机，例程里找不到蓝牙组件 | **S2 没有任何蓝牙**，只有 WiFi | 需求是蓝牙就换 S3 / C3；S2 上手机通信走 WiFi |
 | 2 | 把原生 USB 插到电脑，设备管理器没有串口，日志一片空白 | S2 **没有 USB Serial/JTAG**；日志只走 UART0，靠板载转串口桥 | 插桥片对应的 USB 口；没桥的板子外接 USB-TTL 到 GPIO43/44 |
-| 3 | ADC 读数按 12 位公式换算，电压差一截 | S2 RTC ADC 是 **13 位**（0～8191），不是 S3 的 4095 满量程 | 按 8191 满量程换算；校准用 13 位 API |
+| 3 | 照网上「S2 是 13 位」的说法用 8191 换算，同一路电压算出来大一倍 | 13 位只对 chip revision v0.0 成立；v1.0 起是 **12 位**（0～4095） | 按 4095 满量程换算，位数取舍见第五节 ADC 表下的说明 |
 | 4 | 下单时以为 S2 和 S3 差不多，买回来发现没蓝牙、只有单核 | 两者外观接近，S2 是过渡型号 | 收货先跑代码二核对 `cpu cores : 1`、`BLE=no`；选型阶段就分清 |
 | 5 | 代码里用 GPIO22 / 23 / 24 / 25，初始化返回错误 | 这四个编号在 S2 芯片里**根本不存在** | 查 `gpio_num.h`；0～21 之后直接是 26 |
 | 6 | 想在 GPIO18 出 DAC 电压，板载灯乱闪 / 输出不对 | Saola-1 的 GPIO18 接了 **WS2812 RGB 灯**，同时它是 DAC_CHAN_1 | DAC 用 GPIO17（CHAN_0）；CHAN1 被板载灯硬连接占用，只能改板载走线或换 CHAN0 |
@@ -1002,12 +1011,12 @@ Saola-1 能一根线看日志，纯粹是因为板子上额外焊了一颗 **USB
 解决：第一次下载和看日志，一律走桥片对应的 UART 口；手上的板子没有桥片，就外接 USB-TTL 模块接 GPIO43（RX）/ GPIO44（TX），交叉连接、共地。
 :::
 
-:::danger[坑 2：ADC 是 13 位，不是 12 位——别照抄 S3 的换算]
-现象：S3 教程里 `raw / 4095 * 3.3` 的公式搬到 S2，测出来的电压总是偏低；或者代码里把分辨率设成 12 位，报警告 / 断言失败。
+:::danger[坑 2：把「13 位」当成现在这批 S2 的规格——电压会算大一倍]
+现象：照着老资料写 `raw / 8191 * 3.3`，同一路电压在 S2 上算出来是万用表读数的两倍；或者被驱动里的 13 位配置项误导，以为满量程是 8191。
 
-原因：IDF v5.5.2 `adc_ll.h` 写明 ESP32-S2 RTC 控制器 **只支持 13 bit**，数据寄存器 `data` 段宽 13 位，满量程 **0～8191**。S3 和经典 ESP32 的 RTC ADC 是 12 位（0～4095）。数据手册 v1.9 文字沿用了「12-bit」旧口径，以 HAL 头文件为准。
+原因：「13 位」来自 chip revision **v0.0** 的 SAR ADC（TRM v1.3 第 32.1 节的注），那批片子早已不量产。数据手册 v1.9 的 Features 与 4.2.2.1 写的是 **12 位**，TRM 32.2.3.2 的换算公式也是 `Vref / 4095 × data`，Vref 设计值 1100 mV。老教程和部分驱动版本沿用 13 位口径，源头就是这批老片。
 
-解决：换算按 8191 满量程；衰减档位区间见第五节 ADC 表；需要高精度就走硬件 + 软件校准，别指望裸读数。ADC 的完整讨论见 [35 ADC 深度](../../esp-basics/35-adc-esp)。
+解决：一律按 **12 位、4095 满量程**换算，或者直接调 `adc_cali_raw_to_voltage()` 让校准驱动出 mV；衰减档位区间见第五节 ADC 表。ADC 的完整讨论见 [35 ADC 深度](../../esp-basics/35-adc-esp)。
 :::
 
 :::warning[坑 3：把 S2 当 S3 买回来，是最不可逆的选错]
@@ -1058,7 +1067,7 @@ Saola-1 能一根线看日志，纯粹是因为板子上额外焊了一颗 **USB
 - [ ] **外接 LED 能闪**
   成功标志：代码一跑完后 GPIO4 上的 LED 周期亮灭
 - [ ] **ADC1 能读**
-  成功标志：转动电位器时 `raw` 在 0～8191 之间连续变化（13 位）
+  成功标志：转动电位器时 `raw` 在 0～4095 之间连续变化（12 位）
 - [ ] **DAC 能出电压**
   成功标志：代码三运行时 GPIO17 电压在 0～3.3 V 之间往复
 - [ ] **LEDC 能配**
@@ -1075,7 +1084,7 @@ Saola-1 能一根线看日志，纯粹是因为板子上额外焊了一颗 **USB
 
 - [ ] **知道 S2 没有蓝牙**
 - [ ] **知道日志走 UART0 桥片，原生 USB 不能看日志**
-- [ ] **知道 ADC 是 13 位、满量程 8191**
+- [ ] **知道 ADC 是 12 位、满量程 4095（13 位只对 v0.0 老片成立）**
 - [ ] **知道 DAC 在 GPIO17 / GPIO18，不在 25 / 26**
 - [ ] **知道 GPIO22～25 不存在、GPIO46 仅输入**
 - [ ] **知道 GPIO26～37 不能碰**
@@ -1126,13 +1135,21 @@ Saola-1 能一根线看日志，纯粹是因为板子上额外焊了一颗 **USB
 
 **ESP32-S2 = 单核 240 MHz + 43 个 GPIO + 2 MB PSRAM（模组）+ 全速 USB OTG + 只有 WiFi。**
 
-新项目别买它；手上已有、需要两路 DAC、需要 13 位 ADC、或者清库存低价时再用。记住五个数字再动手：**单核、无蓝牙、USB 无 Serial/JTAG、ADC 13 位满量程 8191、DAC 在 17/18。**
+新项目别买它；手上已有、需要两路 DAC、需要 20 路 ADC 通道、或者清库存低价时再用。记住五个数字再动手：**单核、无蓝牙、USB 无 Serial/JTAG、ADC 12 位满量程 4095、DAC 在 17/18。**
 
 其余的，它都能干，但天花板比 S3 低一截。
 
 ---
 
-**外部资料来源**
+## 参考资料
+
+- **ESP32-S2 Series Datasheet（Espressif，v1.9）**：Features、4.2.2.1 ADC、Table 1-1 芯片变体、Table 2-1 / 2-3 / 2-6 / 2-14 引脚、Table 3-1 / 3-3 启动配置、Table 5-1 ～ 5-9 电气与功耗：[esp32-s2_datasheet_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-s2_datasheet_en.pdf)
+- **ESP32-S2 Technical Reference Manual（Espressif，v1.3）**：32.1 节 ADC 分辨率注（13 位只对 chip revision v0.0）、32.2.3.2 ADC 换算公式与衰减档、32.3 ADC 寄存器、第 5 章 IO MUX：[esp32-s2_technical_reference_manual_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-s2_technical_reference_manual_en.pdf)
+- **ESP-IDF Programming Guide v6.x · ESP32-S2 · ADC Oneshot Mode Driver**：驱动层对位宽（`ADC_BITWIDTH_*`）与衰减档的对外口径：[adc_oneshot.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s2/api-reference/peripherals/adc/adc_oneshot.html)
+- **ESP32-S2-WROVER / ESP32-S2-WROVER-I Datasheet（Espressif）**：Features 与 Table 1，4 MB Flash + 2 MB PSRAM：[esp32-s2-wrover_datasheet_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-s2-wrover_esp32-s2-wrover-i_datasheet_en.pdf)
+- **ESP32-S2-Saola-1（esp-dev-kits，第 2 章 EOL Boards）**：Description of Components，WROVER 模组、USB-to-UART 桥、WS2812 在 GPIO18：[esp-dev-kits-en-master-esp32s2.pdf](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp-dev-kits-en-master-esp32s2.pdf)
+
+「内容 → 出处」的逐条对应如下。标注 DS 的是数据手册 v1.9，TRM 是技术参考手册 v1.3。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -1140,10 +1157,10 @@ Saola-1 能一根线看日志，纯粹是因为板子上额外焊了一颗 **USB
 | GPIO 编号、仅输入脚、 strapping 电平、启动模式、UART0 / JTAG / USB 引脚映射 | 数据手册 v1.9，Table 2-1 Pin Overview；Table 2-3 IO MUX Functions；Table 3-1 Default Configuration of Strapping Pins；Table 3-3 Chip Boot Mode Control；3.3 ROM Messages Printing Control |
 | ADC / DAC / 触摸通道映射，Flash 与 PSRAM 引脚映射 | 数据手册 v1.9，Table 2-8 Analog Functions；Table 2-9 Peripheral Pin Assignment；Table 2-14 Pin Mapping Between Chip and Flash or PSRAM |
 | 外设数量（SPI / I2S / I2C / UART / RMT / PCNT / LEDC / USB OTG / TWAI / 摄像头 / LCD） | 数据手册 v1.9，4.2.1.2 ～ 4.2.1.12；4.2.2.1 ～ 4.2.2.4；Features · Advanced Peripheral Interfaces |
-| 绝对最大额定值、推荐工作条件、DC 特性、ADC 量程与误差、电流消耗各模式数值 | 数据手册 v1.9，Table 5-1；Table 5-2；Table 5-4；Table 5-6；Table 5-7；Table 5-8；Table 5-9；5.5 ADC Characteristics |
-| 单核核数、ADC 13 位 RTC / 12 位数字控制器、DAC 两路、GPIO 掩码与断层、LEDC 8 通道 4 定时器 14 位、RMT 4 通道 64 字、定时器 4 个 64 位、I2C 2、I2S 1、UART 2、PCNT、TWAI、触摸通道数、USB OTG 数量、无 Serial/JTAG 宏 | ESP-IDF **v5.5.2** 源码 `components/soc/esp32s2/include/soc/soc_caps.h`、`gpio_num.h`、`adc_channel.h`、`dac_channel.h`、`spi_pins.h`；`components/hal/esp32s2/include/hal/adc_ll.h`；`components/esp_driver_dac/include/driver/dac_oneshot.h`、`driver/dac_types.h`；`components/hal/include/hal/dac_types.h` |
-| Saola-1 板载模组（4 MB Flash + 2 MB PSRAM）、USB-to-UART 桥、RGB 灯 GPIO18、排针功能 | Espressif《ESP32-S2-Saola-1 User Guide》**v1.2**，Description of Components；Header Block J2/J3；Block Diagram |
-| Kaluga-1 套件组成（音频 / 触摸 / LCD / 摄像头四块扩展板，OV2640 / OV3660） | Espressif《ESP32-S2-Kaluga-1 Kit User Guide》**v1.2**，Overview 与扩展板说明 |
+| 绝对最大额定值、推荐工作条件、DC 特性、ADC 量程与误差、电流消耗各模式数值 | 数据手册 v1.9，Table 5-1；Table 5-2；Table 5-4；Table 5-5 ADC Characteristics；Table 5-6 ADC Calibration Results；Table 5-7；Table 5-8；Table 5-9 |
+| 单核核数、ADC 位宽口径（v1.0 为 12 位，v0.0 为 13 位）、DAC 两路、GPIO 掩码与断层、LEDC 8 通道 4 定时器 14 位、RMT 4 通道 64 字、定时器 4 个 64 位、I2C 2、I2S 1、UART 2、PCNT、TWAI、触摸通道数、USB OTG 数量、无 Serial/JTAG 宏 | ESP-IDF **v5.5.2** 源码 `components/soc/esp32s2/include/soc/soc_caps.h`、`gpio_num.h`、`adc_channel.h`、`dac_channel.h`、`spi_pins.h`；`components/hal/esp32s2/include/hal/adc_ll.h`；`components/esp_driver_dac/include/driver/dac_oneshot.h`、`driver/dac_types.h`；`components/hal/include/hal/dac_types.h`。位数与换算另见 DS v1.9 4.2.2.1、TRM v1.3 32.2.3.2 |
+| Saola-1 板载模组（4 MB Flash + 2 MB PSRAM）、USB-to-UART 桥、RGB 灯 GPIO18、排针功能 | Espressif《ESP32-S2-Saola-1》（esp-dev-kits 文档，第 2 章 EOL Boards），Description of Components |
+| Kaluga-1 套件组成（音频 / 触摸 / LCD / 摄像头四块扩展板，OV2640 / OV3660） | Espressif《ESP32-S2-Kaluga-1》（esp-dev-kits 文档），Overview 与扩展板说明 |
 | 模组型号与 Flash / PSRAM 配置（WROOM 无 PSRAM、WROVER 2 MB PSRAM、各芯片变体） | 数据手册 v1.9 Table 1-1 ESP32-S2 Series Comparison；ESP32-S2-WROOM / WROVER 模组数据手册（乐鑫官网文档页） |
 | 选型口径（S2 为过渡产品、不推荐新项目） | 站内 [02 型号怎么选](../../esp-basics/02-choose-board) |
 | 价格区间 | 站内口径 15～30 元量级，非官方报价，仅作量级参考 |
