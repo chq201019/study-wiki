@@ -490,7 +490,8 @@
     "来源已实测：任务单 23 个 URL 用与 pipeline 相同的浏览器 UA 逐条跑过，1 个 404（esp-dev-kits 的 esp32-devkitc-v4/user-guide.html）已换成 esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html，其余 22 个 2xx。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 全站 PDF 404；Nordic/silabs 403；JEDEC 403。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-013.json。",
-    "校验线 V 完成：4 页 135 条断言（correct 110 / fixed 20 / downgraded 5），逐条证据在 _ops/rounds/round-013-verify.md；只改 4 个 docs 页，未动 sidebars.ts；V 四页 gate --page --strict 0 错 0 警，20 个参考 URL 全 200。"
+    "校验线 V 完成：4 页 135 条断言（correct 110 / fixed 20 / downgraded 5），逐条证据在 _ops/rounds/round-013-verify.md；只改 4 个 docs 页，未动 sidebars.ts；V 四页 gate --page --strict 0 错 0 警，20 个参考 URL 全 200。",
+    "集中修复（第 6 步）：复核第 7 节唯一未通过项 Q-hardware-index 已执行——docs/hardware/index.mdx 三处「八」改「九」（第 50/52/67 行），专题表尾加「电池管理与 BMS」一行（+4/−3 行）。复验：gate 11 页 0 错 0 警 exit 0；sources 38/38 全 200；六项检查全 exit 0（jsx_safe 全仓 709 文件）；npm run build exit 0，build/**/index.html=711，产物含 href=/docs/hardware/bms/ 与「九个横向专题」。未放宽检查脚本、未删页、未删既有内容；未改 sidebars.ts 与 BMS 三页。"
   ],
   "e2_result": {
     "step": "开新内容 E2",
