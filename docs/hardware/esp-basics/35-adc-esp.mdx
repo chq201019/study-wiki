@@ -2,167 +2,418 @@
 id: 35-adc-esp
 title: 35 ESP32 ADC 实战
 sidebar_position: 35
-description: ESP32 ADC 的真实精度、attenuation 怎么选、为什么 WiFi 一开读数就飘、校准与替代方案。
+description: ESP32 ADC 的真实精度、衰减档与量程、两代校准 API、连续采样与过采样、分压电阻与误差预算。
 ---
 
 # 35 ESP32 ADC 实战
 
-**本课目标**：知道 ESP32 的 ADC 能干什么、不能干什么。
+**本课目标**：把"ESP32 的 ADC 不准"拆成可量化的误差来源，知道什么时候校准就够、什么时候必须换外置 ADC。
 
-## 先说结论
+**先确认板子**：本站零基础系列默认 ESP32-S3（见 [10 ADC 入门](./10-adc)）。本课以 S3 为主，关键处给出经典 ESP32（ESP32-DevKitC）的差异。两者的通道映射、衰减档和校准表都不一样，混着抄会得到"看起来对、其实差 200 mV"的结果。
 
-:::danger[ESP32 的 ADC 是它最弱的外设之一]
-| 指标 | 典型表现 |
-| --- | --- |
-| 标称分辨率 | 12 位 |
-| **实际有效位数** | **约 9～10 位** |
-| 线性度 | 差（两端尤其明显） |
-| **WiFi 开启时** | **读数严重受干扰** |
+## 0. 先说结论
 
-**要精确测量请外接 ADS1115（16 位 I2C ADC）或 INA219。**
-:::
-
-## attenuation：先解决量程
-
-```c
-adc1_atten_t atten;
-adc1_channel_t ch = ADC1_CHANNEL_0;    /* S3 上对应 GPIO1 */
-
-/* 四种衰减 */
-adc1_config_channel_atten(ch, ADC_ATTEN_DB_11);   /* 0~3.1V 左右 */
-```
-
-| 衰减 | 建议量程 | 说明 |
+| 指标 | ESP32-S3（数据手册 v2.2） | 经典 ESP32（数据手册 v5.3） |
 | --- | --- | --- |
-| `ADC_ATTEN_DB_0` | 0 ～ 1.1V | 最线性 |
-| `ADC_ATTEN_DB_2_5` | 0 ～ 1.5V | |
-| `ADC_ATTEN_DB_6` | 0 ～ 2.2V | |
-| **`ADC_ATTEN_DB_11`** | **0 ～ 3.1V** | 最常用，但线性最差 |
+| 分辨率 | 12 位 | 12 位 |
+| DNL | ±4 LSB | ±7 LSB |
+| INL | ±8 LSB | ±12 LSB |
+| 采样率 | 100 kSPS | RTC 200 ksps，DIG 2 Msps |
+| 12 dB 档校准有效范围 | 0 ～ 2900 mV | 150 ～ 2450 mV |
+| 12 dB 档校准后总误差 | ±50 mV | ±60 mV |
 
-:::warning[11dB 是历史命名]
-**实际不是 11dB 衰减，而是一个量程档位的名字。**
+**12 位是码值分辨率，不是精度。** 最后一行的 ±50 mV 才决定你能测什么：2900 mV 量程上约 1.7% 的误差，测 3.7 V 锂电池只能分辨到几十毫伏，永远测不出"充满没有"以外的信息。
 
-**ESP32 的 11dB 档实际可用范围约 0.15～3.1V** —— 低于 0.15V 读出来是 0，高于 3.1V 饱和到 4095。
-
-**所以测 4.2V 电池必须先分压。**
+:::danger[三条不能做的事]
+1. **不能把 12 位当成 12 位有效精度**：末几位在跳，且两端非线性。
+2. **不能在 WiFi 工作时用 ADC2**：它与射频共用硬件，读数无效。
+3. **不能把超过 VDDA 的电压直接接 ADC 引脚**：测 4.2 V 电池必须先分压。
 :::
 
-```c
-/* 读一个通道 */
-adc1_config_width(ADC_WIDTH_BIT_12);
-int raw = adc1_get_raw(ch);              /* 0 ~ 4095 */
+## 1. 一次采样经过什么
 
-/* 换算成电压（粗略，未校准） */
-float v = raw / 4095.0f * 3.1f;
+```mermaid
+flowchart LR
+  A[被测信号] --> B[分压与 RC 滤波]
+  B --> C[GPIO 模拟输入]
+  C --> D[衰减器 0/2.5/6/12 dB]
+  D --> E[SAR ADC 12 位]
+  E --> F[raw 0 到 4095]
+  F --> G[adc_cali 校准]
+  G --> H[电压 mV]
+  H --> I[换算物理量]
+  J[eFuse 校准参数] -.-> G
+  K[WiFi 射频] -->|占用| E
 ```
 
-## WiFi 干扰：这是真实存在的严重问题
+链路上每一段都会加误差：分压电阻的容差进入读数，RC 滤波决定带宽，衰减档决定量程，SAR 的 INL/DNL 决定线性，eFuse 校准修正参考电压，最后由你换算成温度、电量或压力。
+
+**排查顺序永远从右往左**：先确认 mV 对不对，再谈物理量。反过来做，会把分压算错当成"传感器不准"。
+
+## 2. 衰减档：先解决量程
+
+ADC 核心只能测到参考电压 `Vref` 附近。要测更高电压，先用电阻分压把信号按 `k` 衰减：
+
+```text
+Vinput = (Vref / k) * raw / (2^bitwidth - 1)
+```
+
+`Vref` 设计值是 1100 mV，但芯片之间实际在 1000 ～ 1200 mV 之间（ESP-IDF ADC 校准文档），这就是不校准最多差 ±9% 的来源。`k` 与衰减档的对应关系是 0 dB → 1、2.5 dB → 0.75、6 dB → 0.5、12 dB → 0.25。
+
+| 衰减 | k | 理论满量程 Vref/k | S3 校准有效范围 | S3 校准后总误差 |
+| --- | --- | --- | --- | --- |
+| `ADC_ATTEN_DB_0` | 1 | 1100 mV | 0 ～ 850 mV | ±5 mV |
+| `ADC_ATTEN_DB_2_5` | 0.75 | 1467 mV | 0 ～ 1100 mV | ±6 mV |
+| `ADC_ATTEN_DB_6` | 0.5 | 2200 mV | 0 ～ 1600 mV | ±10 mV |
+| `ADC_ATTEN_DB_12` | 0.25 | 4400 mV | 0 ～ 2900 mV | ±50 mV |
+
+:::warning[理论满量程不是"能测到"]
+12 dB 档的 4400 mV 只是公式外推，引脚电压受 VDDA 限制，S3 数据手册表 5-6 只保证到 2900 mV。**超出这个范围后误差不再有保证**，经典 ESP32 更早：表 4-4 的保证只到 2450 mV。
+:::
+
+经典 ESP32 的对应表（数据手册 v5.3 表 4-4，校准后）：
+
+| 衰减 | 校准有效范围 | 总误差 |
+| --- | --- | --- |
+| 0 dB | 100 ～ 950 mV | ±23 mV |
+| 2.5 dB | 100 ～ 1250 mV | ±30 mV |
+| 6 dB | 150 ～ 1750 mV | ±40 mV |
+| 11/12 dB | 150 ～ 2450 mV | ±60 mV |
+
+**注意下限**：经典 ESP32 在 12 dB 档低于 150 mV 就进入非线性区，读数会严重偏低甚至贴 0，这不是"没接好"，是有效范围之外。S3 的表 5-6 从 0 mV 起，但小信号仍然被噪声淹没。
+
+:::tip[11 dB 与 12 dB 是同一个档]
+IDF v5 起 `ADC_ATTEN_DB_11` 已标为废弃，行为等同 `ADC_ATTEN_DB_12`。老代码能编译，新代码统一写 12，别再按"11 dB 衰减量"去推分压比。
+:::
+
+## 3. 从 raw 到电压
+
+以 S3、12 位、12 dB 档为例，1 LSB 的输入等效电压是：
+
+```text
+1 LSB = (1100 mV / 0.25) / 4095 = 1.07 mV
+```
+
+同样的算法，0 dB 档是 0.27 mV/LSB。**衰减越大，能测的电压越高，但每个码代表的变化也越大**，这是分辨率和量程的交换。
+
+| 误差来源 | 量级（S3，12 dB） | 软件能否消除 |
+| --- | --- | --- |
+| 量化 | 1.07 mV/LSB | 过采样可降低 |
+| 参考电压芯片差异 | 1000 ～ 1200 mV | eFuse 校准可修正大部分 |
+| INL / DNL | ±8 / ±4 LSB | 只能查表修正 |
+| 校准后残余 | ±50 mV | 不能 |
+| 分压电阻容差 | 1% 电阻 → 1% 读数 | 用 0.1% 或按实际电阻值算分压比 |
+| 噪声与工频干扰 | 取决于布板 | 滤波、屏蔽、平均 |
+
+把这几项加起来，**没有校准的读数差 100 mV 以上是常态**；校准后仍有几十毫伏。要测 10 mV 的变化，片内 ADC 不够。
+
+## 4. 校准：两代 API
+
+| 项目 | 旧 `esp_adc_cal` | 新 `adc_cali` |
+| --- | --- | --- |
+| 头文件 | `esp_adc_cal.h` | `esp_adc/adc_cali.h` |
+| 创建 | `esp_adc_cal_characterize()` | `adc_cali_create_scheme_*()` |
+| 转换 | `esp_adc_cal_raw_to_voltage()` | `adc_cali_raw_to_voltage()` |
+| 方案 | VREF / TP / 曲线 | line fitting / curve fitting |
+| 状态 | IDF v5 起废弃 | 推荐 |
+
+两代 API 用的都是出厂时烧进 eFuse 的校准参数。line fitting 用两点直线拟合，curve fitting 用多点曲线，后者在 S2/S3/C3 这类芯片上更准；经典 ESP32 只支持 line fitting。
+
+```c
+#include "esp_adc/adc_oneshot.h"
+#include "esp_adc/adc_cali.h"
+#include "esp_adc/adc_cali_scheme.h"
+
+static adc_oneshot_unit_handle_t s_adc;
+static adc_cali_handle_t s_cali;
+static const adc_channel_t s_ch = ADC_CHANNEL_0;   /* S3: GPIO1 */
+
+void adc_init(void)
+{
+    adc_oneshot_unit_init_cfg_t unit = { .unit_id = ADC_UNIT_1 };
+    ESP_ERROR_CHECK(adc_oneshot_new_unit(&unit, &s_adc));
+
+    adc_oneshot_chan_cfg_t ch = {
+        .atten = ADC_ATTEN_DB_12,
+        .bitwidth = ADC_BITWIDTH_12,
+    };
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc, s_ch, &ch));
+
+    adc_cali_curve_fitting_config_t curve = {
+        .unit_id = ADC_UNIT_1,
+        .atten = ADC_ATTEN_DB_12,
+        .bitwidth = ADC_BITWIDTH_12,
+    };
+    if (adc_cali_create_scheme_curve_fitting(&curve, &s_cali) != ESP_OK) {
+        adc_cali_line_fitting_config_t line = {
+            .unit_id = ADC_UNIT_1,
+            .atten = ADC_ATTEN_DB_12,
+            .bitwidth = ADC_BITWIDTH_12,
+        };
+        ESP_ERROR_CHECK(adc_cali_create_scheme_line_fitting(&line, &s_cali));
+    }
+}
+
+int adc_read_mv(void)
+{
+    int raw = 0, mv = 0;
+    ESP_ERROR_CHECK(adc_oneshot_read(s_adc, s_ch, &raw));
+    ESP_ERROR_CHECK(adc_cali_raw_to_voltage(s_cali, raw, &mv));
+    return mv;
+}
+```
+
+如果想知道这颗芯片到底支持哪种方案，先查一次，别在运行时猜：
+
+```c
+adc_cali_scheme_ver_t scheme;
+ESP_ERROR_CHECK(adc_cali_check_scheme(&scheme));
+if (scheme & ADC_CALI_SCHEME_VER_CURVE_FITTING) {
+    /* 用 curve fitting */
+} else if (scheme & ADC_CALI_SCHEME_VER_LINE_FITTING) {
+    /* 退回 line fitting */
+}
+```
+
+:::warning[校准救不了什么]
+校准修正的是参考电压带来的增益误差和部分偏移。**INL/DNL 造成的非线性、电源噪声、分压电阻误差，校准都管不了。** 校准后仍有 ±50 mV（S3，12 dB 档），这是数据手册的保证值，不是"再校一次就能更好"。
+:::
+
+## 5. 单次采样与连续采样
+
+| 场景 | oneshot | continuous（DMA） |
+| --- | --- | --- |
+| 采样节奏 | 按需，一次一个通道 | 持续，按 `sample_freq_hz` |
+| CPU 占用 | 每次调用轮询等待 | DMA 搬进 pool，任务读 |
+| 典型用途 | 电池电压、NTC、按键 | 电流波形、音频包络、振动 |
+| 硬件资源 | 无 | 占用 I2S0 作为 DMA FIFO |
+| 上限 | 受任务调度限制 | S3 100 kSPS，经典 ESP32 DIG 2 Msps |
+
+需要"每秒几千点以上"或"多通道严格等间隔"时用 continuous；只是每秒钟读一次电池电压，oneshot 更简单，也不会长期占着 DMA。
+
+```c
+#include "esp_adc/adc_continuous.h"
+
+#define FRAME_BYTES 256
+static adc_continuous_handle_t s_cont;
+
+void adc_cont_init(void)
+{
+    adc_continuous_handle_cfg_t h = {
+        .max_store_buf_size = 1024,
+        .conv_frame_size = FRAME_BYTES,
+    };
+    ESP_ERROR_CHECK(adc_continuous_new_handle(&h, &s_cont));
+
+    adc_digi_pattern_config_t pat = {
+        .atten = ADC_ATTEN_DB_12,
+        .channel = ADC_CHANNEL_0,
+        .unit = ADC_UNIT_1,
+        .bit_width = ADC_BITWIDTH_12,
+    };
+    adc_continuous_config_t cfg = {
+        .pattern_num = 1,
+        .adc_pattern = &pat,
+        .sample_freq_hz = 20 * 1000,
+        .conv_mode = ADC_CONV_SINGLE_UNIT_1,
+        .format = ADC_DIGI_OUTPUT_FORMAT_TYPE2,
+    };
+    ESP_ERROR_CHECK(adc_continuous_config(s_cont, &cfg));
+    ESP_ERROR_CHECK(adc_continuous_start(s_cont));
+}
+
+void adc_cont_task(void *arg)
+{
+    uint8_t buf[FRAME_BYTES];
+    uint32_t got = 0;
+
+    while (1) {
+        esp_err_t err = adc_continuous_read(s_cont, buf, FRAME_BYTES, &got, 100);
+        if (err == ESP_ERR_INVALID_STATE) {
+            continue;      /* 读得比采得慢，pool 溢出，这一帧丢了 */
+        }
+        if (err != ESP_OK) {
+            continue;
+        }
+        for (uint32_t i = 0; i + SOC_ADC_DIGI_RESULT_BYTES <= got;
+             i += SOC_ADC_DIGI_RESULT_BYTES) {
+            adc_digi_output_data_t *p = (adc_digi_output_data_t *)&buf[i];
+            int raw = p->type2.data;
+            int ch  = p->type2.channel;
+            (void)ch;
+            (void)raw;
+        }
+    }
+}
+```
+
+:::tip[TYPE1 还是 TYPE2]
+S3/C3 这类芯片用 `ADC_DIGI_OUTPUT_FORMAT_TYPE2`，取 `p->type2.data`；经典 ESP32 只支持 TYPE1，字段是 `p->type1.data`。**同一个结构体，字段名不同**，照抄示例前先看目标芯片的宏。
+:::
+
+`ESP_ERR_INVALID_STATE` 不是"驱动坏了"，而是官方文档明确说明的"采样速度高于读取速度、pool 已满"。要么提高任务优先级，要么加大 `max_store_buf_size`，要么降低 `sample_freq_hz`。
+
+## 6. 噪声、滤波与过采样
+
+ESP-IDF 的校准文档给的两条建议很直接：**ADC 输入脚并 100 nF 电容**，以及**多采样后平均**（文档示意图用了 64 次）。这两条能解决大部分"读数乱跳"。
+
+```c
+/* 中位数抗尖峰，均值降随机噪声，两个一起用 */
+static int cmp_int(const void *a, const void *b)
+{
+    return *(const int *)a - *(const int *)b;
+}
+
+int adc_read_filtered(int n)
+{
+    int buf[64];
+    if (n > 64) n = 64;
+    for (int i = 0; i < n; i++) {
+        buf[i] = adc_read_raw();
+    }
+    qsort(buf, n, sizeof(buf[0]), cmp_int);
+    /* 去掉两端各 1/8 再平均，兼顾尖峰与噪声 */
+    int lo = n / 8, hi = n - lo;
+    int64_t sum = 0;
+    for (int i = lo; i < hi; i++) sum += buf[i];
+    return (int)(sum / (hi - lo));
+}
+```
+
+过采样的收益是算术，不是玄学：N 个**互不相关**的噪声样本取平均，噪声降到 1/√N；样本数每乘 4，噪声减半，等效多 1 位。
+
+| 采样数 | 噪声下降 | 等效位数 | 代价 |
+| --- | --- | --- | --- |
+| 1 | 1× | 0 | 0 |
+| 4 | 2× | +1 位 | 时间 ×4 |
+| 16 | 4× | +2 位 | 时间 ×16 |
+| 64 | 8× | +3 位 | 时间 ×64 |
+| 256 | 16× | +4 位 | 时间 ×256 |
+
+**前提是噪声随机、输入在采样期间不变。** 如果跳动来自 WiFi 的周期性干扰或 50 Hz 工频，平均只能压一部分，根治要靠屏蔽、缩短走线、避开干扰时段采样。
+
+## 7. 分压与输入保护
+
+测高于 VDDA 的电压必须分压。分压比与源阻抗要一起算：
+
+```text
+Vadc = Vbat * R2 / (R1 + R2)
+I    = Vbat / (R1 + R2)
+Zout = R1 * R2 / (R1 + R2)
+```
+
+| R1 | R2 | 4.2 V 时 Vadc | 分压电流 | 源阻抗 | 评价 |
+| --- | --- | --- | --- | --- | --- |
+| 100 kΩ | 100 kΩ | 2.10 V | 21 µA | 50 kΩ | 省电，但源阻抗高，只适合慢速单次 |
+| 10 kΩ | 10 kΩ | 2.10 V | 210 µA | 5 kΩ | 推荐，误差与速度平衡 |
+| 100 kΩ | 100 kΩ + 运放跟随 | 2.10 V | 21 µA | 很低 | 电池长期监测的正解 |
+
+原页面的 100 kΩ/100 kΩ 不是不能用，但 **50 kΩ 源阻抗会让 SAR 的采样电容充不满**，读数偏低且随采样率变化。两个办法：把电阻降到 10 kΩ 量级（代价是 210 µA 常态电流），或者加一级运放跟随/加 100 nF 并把采样率降到很低。
+
+```c
+/* 分压还原：先算 Vadc，再乘分压比；ratio 用实际测量值，别用标称值 */
+#define R1_OHM 10000.0f
+#define R2_OHM 10000.0f
+
+float battery_voltage(void)
+{
+    int mv = adc_read_mv();                    /* 已校准的引脚电压 */
+    float ratio = (R1_OHM + R2_OHM) / R2_OHM;
+    return (mv / 1000.0f) * ratio;
+}
+```
+
+:::danger[输入保护不是可选项]
+分压电阻上端直接接电池，插拔瞬间会有振铃；ADC 脚前串 1 kΩ 并加 100 nF 到地，既限流又滤波。**不要用 5 V  tolerant 的假设**：ESP32 的模拟脚按 VDDA 供电，超压会通过 ESD 二极管灌进电源域。
+:::
+
+## 8. WiFi 与 ADC2
 
 ![ESP32 ADC2 与 WiFi 共用硬件：WiFi 开启时 ADC2 不可用，ADC1 不受影响](/img/diagrams/esp32-adc-wifi.svg)
 
+ESP-IDF 文档写得很清楚：**ADC2 也被 Wi-Fi 使用**，驱动在两者之间做了互斥保护。保护的表现不是"自动排队"，而是 `adc_oneshot_read()` 可能返回 `ESP_ERR_TIMEOUT`，此时读数是无效的。
 
-:::danger[开启 WiFi 后 ADC2 完全不可用]
-**ADC2 与 WiFi 共用硬件** —— 所以：
+| 芯片 | ADC1 通道 | ADC2 通道 | WiFi 冲突 |
+| --- | --- | --- | --- |
+| 经典 ESP32 | 8（GPIO32 ～ 39） | 10（GPIO4/0/2/15/13/12/14/27/25/26） | ADC2 不可用 |
+| ESP32-S2 | 10（GPIO1 ～ 10） | 10（GPIO11 ～ 20） | ADC2 不可用 |
+| ESP32-S3 | 10（GPIO1 ～ 10） | 10（GPIO11 ～ 20） | ADC2 不可用 |
+| ESP32-C3 | 5（GPIO0 ～ 4） | 1（GPIO5） | ADC2 不可用 |
+| ESP32-C6 | 7（GPIO0 ～ 6） | 无 ADC2 | 无硬件冲突 |
 
-- **WiFi 开启时，ADC2 的读数无效**（会返回错误或乱数）
-- **ADC1 仍然可用**，但会受到一定干扰
+**结论：联网项目一律用 ADC1。** 经典 ESP32 的 ADC1 在 GPIO32 ～ 39，其中 34 ～ 39 只能输入；S3 的 ADC1 在 GPIO1 ～ 10。换芯片时先查这张表，别按旧引脚号接线。
 
-**这是硬件限制，不是软件 bug。**
-:::
+ADC1 不受"占用"影响，但 WiFi 发射时电源和地弹跳仍会串进读数。这是布板与电源完整性问题，不是驱动能修的：采样尽量避开 TX 窗口，模拟走线远离天线和 DC-DC。
 
-```c
-/* ADC2 在 WiFi 下会失败 */
-esp_err_t err = adc2_get_raw(ch, ADC_WIDTH_BIT_12, &raw);
-if (err == ESP_ERR_INVALID_STATE) {
-    /* WiFi 正在使用 ADC2 */
-}
+## 9. 什么时候该换方案
+
+| 需求 | 建议 | 原因 |
+| --- | --- | --- |
+| 电池电压、粗略电量 | 片内 ADC + 分压 + 校准 | ±50 mV 足够判断"该充了" |
+| 电位器、按键 | 片内 ADC | 12 位码值够用 |
+| NTC 测温 ±1 ℃ | 片内 ADC + Steinhart-Hart 或查表 | 需要逐点校准 |
+| 小于 10 mV 的变化 | 外置 16 位 ADC（如 ADS1115） | 片内 1 LSB 就 1.07 mV，误差 ±50 mV |
+| 电流测量 | INA219 / INA226 | 自带分流放大与库仑计 |
+| 音频、振动波形 | 外置 ADC 或 I2S ADC | 片内连续模式噪声与通道数都吃紧 |
+
+外置 ADC 不是"更贵就更好"：ADS1115 这类 16 位器件要占用 I2C 总线、有转换时间，且它自己的参考源也有误差。**先算清楚需要几位、多快、什么接口，再选型。**
+
+## 10. 怎么验证读数可信
+
+| 步骤 | 做法 | 通过标准 |
+| --- | --- | --- |
+| 1. 比对 | 可调电源给 1.000 V，读 mV | 与万用表差在 ±50 mV 内 |
+| 2. 噪声 | 固定输入，连采 1000 次 | 峰峰值小于 20 mV，无明显周期尖峰 |
+| 3. 线性 | 0.2 ～ 2.8 V 每 0.2 V 一点 | 误差曲线平滑，无跳变 |
+
+```python
+import numpy as np
+
+mv = np.array([...])          # 一次连续采集的 mV 读数
+print("mean =", mv.mean())
+print("std  =", mv.std())
+print("pp   =", mv.max() - mv.min())
 ```
 
-:::tip[三条实用建议]
-1. **要用 ADC 就用 ADC1**（S3 上是 GPIO1～10）
-2. **采样时如果能短暂关 WiFi 就关**
-3. **多次采样取中位数**（去掉最大最小再平均）
-:::
+三点都过了，读数才有资格进入换算。**没有比对过的 ADC 读数，只能当"有变化"，不能当"是多少"。**
 
-```c
-/* 中位数滤波比平均值更抗尖峰 */
-static int median_of(int *a, int n) {
-    for (int i = 1; i < n; i++) {
-        int k = a[i], j = i - 1;
-        while (j >= 0 && a[j] > k) { a[j+1] = a[j]; j--; }
-        a[j+1] = k;
-    }
-    return a[n/2];
-}
-```
-
-## 校准
-
-```c
-/* ESP-IDF 提供校准 API */
-#include "esp_adc_cal.h"
-
-esp_adc_cal_characteristics_t chars;
-esp_adc_cal_value_t type = esp_adc_cal_characterize(
-    ADC_UNIT_1, ADC_ATTEN_DB_11, ADC_WIDTH_BIT_12, 1100, &chars);
-
-uint32_t mv;
-esp_adc_cal_raw_to_voltage(raw, &chars, &mv);
-```
-
-:::warning[校准能改善但救不了根本精度]
-**校准主要修正增益与偏移** —— 能把 ±100mV 的误差降到 ±30mV 左右。
-
-**但线性度差和噪声大这两个问题校准解决不了。**
-:::
-
-## 什么时候该换方案
-
-| 需求 | 建议 |
-| --- | --- |
-| 电池电量（粗略） | **ESP32 ADC 够用** |
-| 电位器/按键（10 位精度） | 够用 |
-| **测量小于 10mV 的变化** | 换 ADS1115 |
-| **需要 ±1% 精度** | 换外部 ADC |
-| 电流测量 | 用 INA219/INA226（自带 ADC + 计算） |
-
-## 常见坑
+## 11. 常见坑
 
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
-| 读数一直是 4095 | 输入超过 3.1V | 分压 |
-| 读数一直是 0 | 输入低于 0.15V | 换更小衰减档 |
-| 开 WiFi 后乱跳 | ADC2 被占用 | 改用 ADC1 |
-| 读数抖动 ±50 | 噪声 | 多次采样取中位数 |
-| 两端不准 | 非线性 | 避开 0V 与 3.1V 附近 |
-| GPIO 读不到 | 该引脚不是 ADC | 查引脚表（S3 上 1～10 是 ADC1） |
-
-:::danger[输入超过 3.3V 会损坏引脚]
-**ESP32 的 ADC 引脚不耐 5V。**
-
-**测 5V 或电池（4.2V）必须用电阻分压**：
-
-```text
-4.2V --[R1 100k]--+--[R2 100k]-- GND
-                  |
-                GPIO（读到 2.1V）
-```
-
-**分压比 2:1，满量程 4.2V 对应 2.1V，在安全范围内。**
-:::
+| 一直读到 4095 | 超过当前档位量程 | 换 12 dB 档或加分压 |
+| 一直读到 0 或严重偏低 | 低于有效下限（经典 ESP32 12 dB 档约 150 mV） | 换小衰减档或加偏置 |
+| 开 WiFi 后乱跳 | 用了 ADC2 | 换 ADC1，采样避开 TX |
+| 读数抖动 ±50 mV | 无 100 nF、长线、电源噪声 | 并电容、缩短走线、平均 |
+| 两端不准 | INL/DNL 与饱和 | 避开量程两端 |
+| 换芯片后量程不对 | 通道映射与衰减档不同 | 查数据手册的通道表 |
+| 分压后读数偏低 | 源阻抗太高，采样电容充不满 | 降电阻或加运放跟随 |
+| 校准后仍差 100 mV | 分压电阻容差、万用表本身不准 | 按实际电阻值算分压比、换 0.1% 电阻 |
 
 ## 本课自检
 
-- [ ] **知道 ESP32 ADC 实际只有 9～10 位有效精度**
-- [ ] **知道 11dB 档实际量程约 0.15～3.1V**
-- [ ] 知道低于 0.15V 读到 0，高于 3.1V 饱和
-- [ ] **知道 WiFi 开启时 ADC2 不可用（硬件限制）**
-- [ ] 知道要用 ADC 就用 ADC1（S3 上是 GPIO1～10）
-- [ ] **会用中位数滤波抗尖峰**
-- [ ] 会用 `esp_adc_cal` 校准（改善有限）
-- [ ] **知道要精确测量该换 ADS1115/INA219**
-- [ ] **知道输入超 3.3V 会损坏引脚，必须分压**
+- [ ] 知道 12 位是码值分辨率，S3 在 12 dB 档校准后仍有 ±50 mV 误差
+- [ ] 能说出四个衰减档的 `k` 与校准有效范围，知道"理论满量程"不等于"能测到"
+- [ ] 知道经典 ESP32 的 12 dB 档有效范围是 150 ～ 2450 mV
+- [ ] 会用 `adc_oneshot` + `adc_cali`，知道 line fitting 与 curve fitting 的区别
+- [ ] 知道 oneshot 与 continuous 各自的适用场景和 I2S0 占用
+- [ ] 会算过采样的位数收益，知道它只对随机噪声有效
+- [ ] 会算分压比、源阻抗与分压电流，知道 100 kΩ/100 kΩ 的代价
+- [ ] 知道 WiFi 工作时 ADC2 不可用，联网项目一律用 ADC1
+- [ ] 会用"比对、噪声、线性"三步验证读数
 
 ## 下一步
 
-回到 [ESP32 零基础导读](../esp-basics/)。
+- 还没打基础：回 [10 ADC 入门](./10-adc) 看单通道读取与分压。
+- 要把读数发出去：[14 WiFi 连接](./14-wifi) 与 [38 WiFi 深入](./38-wifi-deep)。
+- 要把功耗压下来：[功耗管理](../../course/l6-system/power) 讲睡眠与测量闭环。
+- 要测电流：[电流测量与逻辑分析仪](../../hardware/measurement/02-current-logic)。
+- 想回到整条学习路径：[ESP32 零基础导读](../esp-basics/)。
+
+## 参考资料
+
+1. Espressif，ESP-IDF Programming Guide v5.3/stable，Analog to Digital Converter (ADC) Oneshot Mode Driver：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html
+2. Espressif，ESP-IDF Programming Guide，ADC Calibration Driver（Vref 1100 mV、1000 ～ 1200 mV、100 nF 与多采样建议）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_calibration.html
+3. Espressif，ESP-IDF Programming Guide，ADC Continuous Mode Driver（I2S0、pool 溢出语义）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_continuous.html
+4. Espressif，ESP32 Series Datasheet v5.3，Table 4-3 ADC Characteristics、Table 4-4 ADC Calibration Results：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+5. Espressif，ESP32-S3 Series Datasheet v2.2，Table 5-5 ADC Characteristics、Table 5-6 ADC Calibration Results：https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf

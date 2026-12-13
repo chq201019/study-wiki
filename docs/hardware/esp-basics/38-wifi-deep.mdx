@@ -2,164 +2,383 @@
 id: 38-wifi-deep
 title: 38 WiFi 深入
 sidebar_position: 38
-description: WiFi 连接流程与状态机、为什么连不上、信号强度与吞吐的关系、省电模式、以及配网方案对比。
+description: WiFi 连接状态机与事件、断开原因码、扫描与 RSSI、省电与 DTIM、重连策略、AP/APSTA 与 BLE 共存、配网方案对比。
 ---
 
 # 38 WiFi 深入
 
-**本课目标**：能诊断"连不上 WiFi"的各类原因，知道配网该选哪种方案。
+**本课目标**：能按"射频 → 协议 → 网络"三层定位"连不上 WiFi"的原因，知道省电模式换来了什么、代价是什么，能把重连做成可控的状态机而不是无限循环。
 
-## 连接流程
+## 0. 先分清三层
 
-```text
-1. esp_wifi_init          初始化（NVS 存配置）
-2. esp_wifi_set_mode      STA / AP / APSTA
-3. esp_wifi_set_config    填 SSID 与密码
-4. esp_wifi_start         启动
-5. esp_wifi_connect       发起连接
-6. 等待 GOT_IP 事件        ← 只有这个才算真的连上
+"WiFi 有问题"是最没用的描述。先判断卡在哪一层，排查范围立刻缩小：
+
+```mermaid
+flowchart TD
+  A[应用: HTTP/MQTT/TLS] --> B[网络层: IP/DNS/路由]
+  B --> C[协议层: 关联/四次握手/加密]
+  C --> D[射频层: 2.4 GHz/信道/天线]
+  D --> E[硬件: 电源/晶振/匹配]
 ```
 
-:::danger[`WIFI_EVENT_STA_CONNECTED` 不等于能上网]
-**它只表示"关联到 AP 成功"，还没拿到 IP。**
+| 现象 | 最可能卡在 | 先看什么 |
+| --- | --- | --- |
+| 扫描不到 SSID，reason=201 | 射频层 | 2.4 GHz？信道 12/13？天线？ |
+| 能扫到但连不上，reason=15 | 协议层 | 密码、加密方式、PMF |
+| 拿到 IP，但请求超时 | 网络层 | 网关、DNS、服务器可达性 |
+| 能 ping 通，吞吐很低 | 射频/协议 | RSSI、信道拥塞、省电模式 |
+| 跑几小时断一次 | 协议/网络 | beacon 超时、路由器空闲踢人、心跳 |
 
-**必须等到 `IP_EVENT_STA_GOT_IP`**，这时才有可用的网络。
+## 1. 协议与安全：ESP32 到底支持什么
 
-**很多"连上了但请求失败"的 bug 就出在这里。**
+ESP32 系列是 **2.4 GHz、1T1R、802.11 b/g/n，最高 150 Mbps**（ESP32 数据手册 v5.3、ESP32-S3 数据手册 v2.2 的 Wi-Fi 特性）。没有 5 GHz，没有 802.11ac/ax。**买路由器时"双频合一"不是问题，问题是 5 GHz only 的 SSID 永远扫不到。**
+
+| 安全模式 | ESP32 支持 | 说明 |
+| --- | --- | --- |
+| Open | 是 | 不要用于产品 |
+| WEP | 是 | 已不安全，仅兼容老设备 |
+| WPA-Personal | 是 | TKIP，老设备 |
+| WPA2-Personal | 是 | CCMP，当前主力 |
+| WPA3-Personal | 是 | SAE，必须配 PMF |
+| WPA2/WPA3 混合 | 是 | `WIFI_AUTH_WPA2_WPA3_PSK` |
+| WPA2-Enterprise | 是 | EAP + 证书，需 `esp_wifi_sta_enterprise_enable()` |
+| WPA3-Enterprise | 视芯片 | 需要 GCMP 等硬件能力，查目标芯片手册 |
+
+**PMF（802.11w，管理帧保护）** 是 WPA3 的强制项。ESP-IDF 的 `wifi_pmf_config_t` 里：
+
+- `capable` 已废弃：只要 AP 宣告支持 PMF，设备就会用 PMF 连接。
+- `required = true`：拒绝所有不支持 PMF 的 AP。
+
+所以把 `required` 打开会让老路由器连不上；做产品时按目标路由器的能力决定，别默认拉满。
+
+```c
+wifi_config_t cfg = {
+    .sta = {
+        .ssid = "YOUR_SSID",
+        .password = "YOUR_PASSWORD",
+        /* 只接受 WPA2 及以上；更弱的直接不连 */
+        .threshold.authmode = WIFI_AUTH_WPA2_PSK,
+        .pmf_cfg = { .required = false },
+    },
+};
+ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &cfg));
+```
+
+`threshold.authmode` 是"最低可接受强度"，不是"只连这一种"。设成 `WIFI_AUTH_WPA2_PSK` 后，WPA3 的 AP 仍然能连（如果驱动支持），但 Open/WEP 会被拒绝。
+
+## 2. Station 的连接流程与状态机
+
+```mermaid
+stateDiagram-v2
+  [*] --> INIT
+  INIT --> STARTED: esp_wifi_start()
+  STARTED --> CONNECTING: esp_wifi_connect()
+  CONNECTING --> ASSOCIATED: WIFI_EVENT_STA_CONNECTED
+  ASSOCIATED --> ONLINE: IP_EVENT_STA_GOT_IP
+  CONNECTING --> BACKOFF: DISCONNECTED
+  ASSOCIATED --> BACKOFF: 四次握手失败
+  ONLINE --> BACKOFF: beacon 超时 / AP 重启
+  BACKOFF --> CONNECTING: 延时后重试
+  BACKOFF --> PROVISION: 超过重试上限
+  PROVISION --> CONNECTING: 写入新配置
+```
+
+| 事件 | 含义 | 该做什么 |
+| --- | --- | --- |
+| `WIFI_EVENT_STA_START` | 驱动启动 | 调 `esp_wifi_connect()` |
+| `WIFI_EVENT_STA_CONNECTED` | 关联成功 | 什么都别做，等 IP |
+| `IP_EVENT_STA_GOT_IP` | 拿到 IP | 真正的"上线"，可以发请求 |
+| `WIFI_EVENT_STA_DISCONNECTED` | 断开 | 按 reason 决定重试还是配网 |
+| `WIFI_EVENT_STA_BEACON_TIMEOUT` | 收不到 beacon | 检查信号/AP，驱动随后会断开 |
+| `WIFI_EVENT_SCAN_DONE` | 扫描完成 | 取结果，别在回调里做重活 |
+
+:::danger[`STA_CONNECTED` 不等于能上网]
+关联只完成到"链路层握手"。**没有 IP 就没有网络**，DNS、TCP、TLS 全部会失败。很多"连上了但请求失败"的 bug 就出在只等了 `STA_CONNECTED`。
+
+**判断在线的唯一标准是 `IP_EVENT_STA_GOT_IP`。**
 :::
 
 ```c
-static void event_handler(void *arg, esp_event_base_t base,
-                          int32_t id, void *data) {
+static EventGroupHandle_t s_wifi_events;
+static int s_retry;
+
+static void wifi_event_handler(void *arg, esp_event_base_t base,
+                               int32_t id, void *data)
+{
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) {
         esp_wifi_connect();
+    } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+        wifi_event_sta_disconnected_t *e = (wifi_event_sta_disconnected_t *)data;
+        ESP_LOGW(TAG, "disconnect, reason=%d", e->reason);
+        if (++s_retry <= 5) {
+            esp_wifi_connect();       /* 具体退避策略见第 7 节 */
+        } else {
+            xEventGroupSetBits(s_wifi_events, WIFI_FAIL_BIT);
+        }
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
         ip_event_got_ip_t *e = (ip_event_got_ip_t *)data;
-        ESP_LOGI(TAG, "got ip: " IPSTR, IP2STR(&e->ip_info.ip));
-    } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
-        /* 处理断开原因 */
+        ESP_LOGI(TAG, "got ip " IPSTR, IP2STR(&e->ip_info.ip));
+        s_retry = 0;
+        xEventGroupSetBits(s_wifi_events, WIFI_CONNECTED_BIT);
     }
 }
 ```
 
-## 断开原因码
+初始化顺序不能乱：`nvs_flash_init` → `esp_netif_init` → `esp_event_loop_create_default` → `esp_netif_create_default_wifi_sta` → `esp_wifi_init` → 注册事件 → `esp_wifi_set_mode` → `esp_wifi_set_config` → `esp_wifi_start`。**先 `set_config` 再 `start`**，否则第一次连接会用空配置。
 
-| reason | 含义 | 常见原因 |
-| --- | --- | --- |
-| 2 | AUTH_EXPIRE | 密码错 |
-| **15** | **4WAY_HANDSHAKE_TIMEOUT** | **密码错**（最常见） |
-| 201 | NO_AP_FOUND | SSID 不存在 / 距离远 |
-| 204 | HANDSHAKE_TIMEOUT | 信号弱 / 干扰 |
-| 205 | CONNECTION_FAIL | AP 拒绝 |
-| 200 | BEACON_TIMEOUT | 信号丢失 |
-
-:::tip[`4WAY_HANDSHAKE_TIMEOUT` 基本都是密码错]
-**ESP-IDF 的示例里很容易把密码打错** —— 注意大小写、特殊字符。
-
-**也可能**：AP 是 5GHz only（ESP32 只支持 2.4GHz）。
+:::warning[事件回调在系统事件任务里跑]
+回调里不要做阻塞操作：不要 `vTaskDelay`、不要同步 HTTP、不要等信号量。**回调里只置位、发队列、启动定时器**，真正的重连/配网逻辑放到自己的任务里。否则会把整个事件循环卡住，连断开事件都收不到。
 :::
 
-:::danger[ESP32 只支持 2.4GHz]
-**连 5GHz 的 SSID 永远失败** —— 而且报 `NO_AP_FOUND`，看起来像"信号不好"。
+## 3. 断开原因码：先看数字再猜
 
-**排查时先确认路由器是双频合一还是分开的 2.4G/5G SSID。**
+| reason | 枚举 | 常见原因 | 处理 |
+| --- | --- | --- | --- |
+| 2 | `AUTH_EXPIRE` | 认证超时，密码/加密不匹配 | 核对密码与 authmode |
+| 15 | `4WAY_HANDSHAKE_TIMEOUT` | **密码错**（最常见） | 核对密码、PMF、WPA3 |
+| 200 | `BEACON_TIMEOUT` | 信号丢失、AP 重启 | 检查距离/干扰，等待重连 |
+| 201 | `NO_AP_FOUND` | SSID 不存在、5 GHz、信道 12/13 | 确认 2.4 GHz 与信道 |
+| 202 | `AUTH_FAIL` | AP 拒绝认证 | 检查 MAC 过滤、企业认证 |
+| 203 | `ASSOC_FAIL` | AP 拒绝关联 | 连接数满、AP 配置 |
+| 204 | `HANDSHAKE_TIMEOUT` | 信号弱、干扰、四次握手超时 | 靠近 AP、换信道 |
+| 205 | `CONNECTION_FAIL` | AP 主动拒绝 | 看 AP 日志 |
+| 210 | `NO_AP_FOUND_W_COMPATIBLE_SECURITY` | 扫到了但加密不兼容 | 放宽 authmode 或改 AP |
+| 211 | `NO_AP_FOUND_IN_AUTHMODE_THRESHOLD` | 低于 `threshold.authmode` | 调低阈值 |
+| 212 | `NO_AP_FOUND_IN_RSSI_THRESHOLD` | 低于 `threshold.rssi` | 调低 RSSI 阈值 |
+
+:::tip[reason=15 的三种可能]
+1. 密码真的错了（大小写、空格、特殊字符）。
+2. AP 只允许 WPA3，而你的 `threshold.authmode` 或 SDK 配置不支持。
+3. PMF 要求不匹配：AP 强制 PMF，设备没开；或反过来。
+
+**先打印 reason 再改代码**，不要凭"感觉是密码"反复烧录。
 :::
 
-## RSSI 与吞吐
+## 4. 扫描：主动、被动与信道
 
-| RSSI (dBm) | 质量 | 体验 |
+| 维度 | 选项 | 说明 |
 | --- | --- | --- |
-| 大于 -50 | 极好 | 满速 |
-| -50 ～ -60 | 好 | 正常 |
-| -60 ～ -70 | 一般 | 还行 |
-| **-70 ～ -80** | **差** | **容易掉线** |
-| 小于 -80 | 极差 | 基本不可用 |
+| 主动/被动 | `WIFI_SCAN_TYPE_ACTIVE` / `PASSIVE` | 主动发 probe request（默认）；被动只听 beacon |
+| 范围 | `channel = 0` / `1 ～ 14` | 0 为全信道；指定信道更快 |
+| 前台/后台 | 由驱动决定 | 未连接时前台，已连接时后台 |
+| 阻塞 | `esp_wifi_scan_start(&cfg, true)` | `true` 阻塞到扫描完成 |
+
+`scan_time` 的规则很实用：主动扫描时 `min=0,max=0` 或 `min>0,max=0` 都按每信道 120 ms；`min=0,max>0` 按 `max`；`min>0,max>0` 则先待 `min`，发现 AP 后再待 `max`。**扫描总时长 ≈ 信道数 × 每信道驻留时间**，13 个信道 × 120 ms 已经 1.5 秒。
 
 ```c
-wifi_ap_record_t ap;
-esp_wifi_sta_get_ap_info(&ap);
-ESP_LOGI(TAG, "rssi = %d", ap.rssi);
+wifi_scan_config_t scan = {
+    .ssid = NULL,
+    .bssid = NULL,
+    .channel = 0,                    /* 全信道 */
+    .show_hidden = true,
+    .scan_type = WIFI_SCAN_TYPE_ACTIVE,
+};
+ESP_ERROR_CHECK(esp_wifi_scan_start(&scan, true));
+
+uint16_t n = 0;
+ESP_ERROR_CHECK(esp_wifi_scan_get_ap_num(&n));
+wifi_ap_record_t *aps = calloc(n, sizeof(wifi_ap_record_t));
+ESP_ERROR_CHECK(esp_wifi_scan_get_ap_records(&n, aps));
+
+for (int i = 0; i < n; i++) {
+    ESP_LOGI(TAG, "%-32s ch=%2d rssi=%4d auth=%d",
+             (char *)aps[i].ssid, aps[i].primary, aps[i].rssi, aps[i].authmode);
+}
+free(aps);
 ```
 
-:::warning[RSSI 不等于吞吐]
-**同 RSSI 下，2.4GHz 拥挤环境（邻居多）的吞吐可能远低于空旷环境。**
-
-**要测真实吞吐就得实际传数据**，不能只看 RSSI。
+:::warning[连接过程中不要扫描]
+`esp_wifi_scan_start()` 在连接进行中会立刻失败，因为连接优先级更高。**如果应用在断线事件里立刻重连、另一个任务又不停扫描，扫描会永远失败**（文档专门写了这个"scan starve"场景）。正确做法是：重连退避期间才扫描，或把扫描放到配网流程里。
 :::
 
-## 省电模式
+## 5. RSSI 与吞吐：相关，但不是因果
 
-| 模式 | 电流 | 延迟 |
+| RSSI | 经验分级 | 典型体验 |
 | --- | --- | --- |
-| `WIFI_PS_NONE` | 高（约 100mA+） | 低 |
-| **`WIFI_PS_MIN_MODEM`** | **中** | 中（默认） |
-| `WIFI_PS_MAX_MODEM` | 低 | 高 |
+| 大于 -50 dBm | 极好 | 满速，视频无压力 |
+| -50 ～ -60 dBm | 好 | 正常网页/上传 |
+| -60 ～ -70 dBm | 一般 | 可用，重传增多 |
+| -70 ～ -80 dBm | 差 | 容易掉线，吞吐骤降 |
+| 小于 -80 dBm | 极差 | 基本不可用 |
 
-:::danger[省电模式会大幅增加延迟]
-**Modem sleep 让 ESP32 周期性关闭射频** —— 别人发来的数据要等你醒来才收到。
+这张表是工程经验，不是协议规定。**RSSI 只说明"到达强度"，不说明"信道有多挤"**：同一个 -55 dBm，在空旷环境和 20 个邻居 AP 的公寓里，吞吐可能差几倍。
 
-**延迟可能从几毫秒变成几百毫秒。**
+ESP-IDF 文档给出的实验室数据（经典 ESP32，屏蔽箱/开放环境）：
 
-**交互类应用（遥控、实时控制）应该用 `WIFI_PS_NONE`。**
-:::
-
-## 配网方案对比
-
-| 方案 | 用户体验 | 复杂度 | 适合 |
+| 项目 | 开放环境 | 屏蔽箱 |
 | --- | --- | --- |
-| **SmartConfig** | 手机 App 发广播 | 低 | 简单产品 |
-| **AP 配网** | 连 ESP32 的 AP 再填表单 | 中 | **最可靠** |
-| BLE 配网 | App 连蓝牙传配置 | 高 | 已有 App |
-| 串口配网 | 连线配置 | 低 | 开发/工业 |
-| 二维码 | 扫码解析 | 中 | 有屏幕的产品 |
+| TCP RX | 20 Mbit/s | 65 Mbit/s |
+| TCP TX | 20 Mbit/s | 75 Mbit/s |
+| UDP RX | 30 Mbit/s | 85 Mbit/s |
+| UDP TX | 30 Mbit/s | 75 Mbit/s |
 
-:::tip[AP 配网最可靠]
-**ESP32 起一个 AP，手机连上去访问配置页面。**
+**看到"最高 150 Mbps"别按 150 算应用层吞吐**：那是 PHY 速率，经过协议开销、单射频半双工、TCP 窗口和 CPU 之后，20 ～ 30 Mbit/s 才是常见现实值。
 
-**优点**：兼容所有手机、能显示更多选项、失败可重试
+## 6. 省电：modem-sleep 与 DTIM
 
-**缺点**：用户要手动切换 WiFi
+WiFi 连上后，射频不必一直开。ESP-IDF 提供三种省电档：
 
-**SmartConfig 快但兼容性差**（部分手机/路由器型号失败）。
-:::
+| 模式 | 醒来节奏 | 广播数据 | 接收延迟 | 适用 |
+| --- | --- | --- | --- | --- |
+| `WIFI_PS_NONE` | 不睡，射频常开 | 不丢 | 最低 | 遥控、实时控制 |
+| `WIFI_PS_MIN_MODEM` | 每个 DTIM 醒来收 beacon | 不丢 | 一个 DTIM 周期 | 默认，大多数联网设备 |
+| `WIFI_PS_MAX_MODEM` | 每个 listen interval 醒来 | 可能丢 | 一个 listen interval | 极省电、能容忍丢广播 |
 
-## 常见坑
-
-| 现象 | 原因 | 解决 |
-| --- | --- | --- |
-| 连不上，reason=201 | 5GHz 或 SSID 隐藏 | 用 2.4GHz |
-| 连不上，reason=15 | 密码错 | 核对密码 |
-| 反复重连 | 信号弱 | 靠近 AP 或换天线 |
-| 拿到了 IP 但请求失败 | DNS 没配 | 检查 DHCP |
-| 延迟突然变大 | 省电模式 | 关 PS 或用 NONE |
-| 内存不足 | 开了太多 socket | 复用连接 |
-| 长时间运行后断连 | 路由器踢了空闲连接 | 加心跳 |
-
-:::danger[`esp_wifi_connect` 要限次数重试]
-**无限快速重连会让路由器把你拉黑**（或者功耗爆炸）。
+**MIN 模式的延迟上限由 AP 的 DTIM 周期决定**，不是你能完全控制的；**MAX 模式的延迟由 listen interval 决定**，可以设得更长，但广播（包括部分组播）会在睡眠期间丢失。文档明确说：MAX 模式下 station 可能在 DTIM 时刻正在睡，所以广播会丢。
 
 ```c
-static int retry = 0;
-if (++retry > 5) {
-    esp_wifi_disconnect();
-    /* 进入配网模式或休眠重试 */
-} else {
-    esp_wifi_connect();
+/* 默认就是 MIN；要更省电再切 MAX */
+ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_MIN_MODEM));
+
+/* MAX 模式的 listen interval：单位是 AP beacon 间隔，改完会触发重连 */
+wifi_config_t cfg = {0};
+ESP_ERROR_CHECK(esp_wifi_get_config(WIFI_IF_STA, &cfg));
+cfg.sta.listen_interval = 10;
+ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &cfg));
+ESP_ERROR_CHECK(esp_wifi_connect());
+```
+
+:::danger[省电模式会改变"实时性"的定义]
+Modem-sleep 下，别人发来的数据要等你醒来才收。**延迟从几毫秒变成几十到几百毫秒**，TCP 重传和 MQTT 心跳都会受影响。交互类应用要么 `WIFI_PS_NONE`，要么把协议设计成"设备主动上报"。
+
+另外：**WiFi 与 BLE 共存时，即使设了 `WIFI_PS_NONE`，WiFi 也只在自己的时间片内保持 active**，其余时间照样让给蓝牙。这是共存策略，不是 bug。
+:::
+
+## 7. 重连：退避、上限与 beacon 超时
+
+无限快速重连有三个后果：路由器可能把你拉黑、功耗爆炸、扫描永远抢不到机会。正确做法是**指数退避 + 上限 + 进入配网**：
+
+```c
+/* 在 DISCONNECTED 事件里调用；返回下一次重试的延时（秒） */
+static int backoff_seconds(int retry)
+{
+    static const int table[] = {1, 2, 4, 8, 16, 30, 60};
+    int n = sizeof(table) / sizeof(table[0]);
+    return table[retry < n ? retry : n - 1];
 }
 ```
+
+| 重试次数 | 延时 | 说明 |
+| --- | --- | --- |
+| 1 ～ 3 | 1/2/4 秒 | 快速恢复，多数瞬时掉线在这里恢复 |
+| 4 ～ 6 | 8/16/30 秒 | 给 AP 重启留时间 |
+| 超过 6 | 60 秒或转配网 | 密码/配置可能已变，别再空转 |
+
+**beacon 超时**是另一条线：station 在 `inactive time` 内收不到 AP 的 beacon，就判定超时，随后发 5 个 probe request；仍然没有响应就断开并上报 `WIFI_EVENT_STA_DISCONNECTED`。注意文档的提醒：**扫描过程会重置 beacon 超时计时器**，所以频繁扫描会掩盖"AP 已经挂了"。
+
+把退避真正落地，不要在事件回调里直接 `esp_wifi_connect()`：
+
+```c
+#include "esp_timer.h"
+
+static esp_timer_handle_t s_retry_timer;
+static int s_retry;
+
+static void retry_cb(void *arg)
+{
+    if (s_retry > 6) {
+        ESP_LOGW(TAG, "retry exhausted, go to provisioning");
+        provisioning_start();          /* 起 AP 或 BLE 配网 */
+        return;
+    }
+    ESP_LOGI(TAG, "reconnect #%d", s_retry);
+    esp_wifi_connect();
+}
+
+static void schedule_retry(void)
+{
+    int delay_s = backoff_seconds(s_retry++);
+    esp_timer_stop(s_retry_timer);     /* 防止多个断开事件叠加定时器 */
+    esp_timer_start_once(s_retry_timer, (uint64_t)delay_s * 1000000ULL);
+}
+
+void wifi_retry_init(void)
+{
+    const esp_timer_create_args_t args = {
+        .callback = retry_cb,
+        .name = "wifi_retry",
+    };
+    ESP_ERROR_CHECK(esp_timer_create(&args, &s_retry_timer));
+}
+```
+
+然后在 `WIFI_EVENT_STA_DISCONNECTED` 里调 `schedule_retry()`，在 `IP_EVENT_STA_GOT_IP` 里把 `s_retry` 清零并停掉定时器。**断开事件可能连续来多次，定时器必须先 `stop` 再 `start_once`**，否则会同时排好几个重连。
+
+```c
+/* inactive time 单位：秒；按 AP 的 beacon 间隔留足余量 */
+ESP_ERROR_CHECK(esp_wifi_set_inactive_time(WIFI_IF_STA, 10));
+```
+
+## 8. AP、APSTA 与 BLE 共存
+
+| 模式 | 做什么 | 代价 | 典型用途 |
+| --- | --- | --- | --- |
+| `WIFI_MODE_STA` | 连路由器 | 最低 | 正常联网设备 |
+| `WIFI_MODE_AP` | 自己当热点 | 无外网，需 NAT/转发 | 配网、局域网控制 |
+| `WIFI_MODE_APSTA` | 同时当热点和站点 | 单射频分时，吞吐互相抢 | 配网时保留云端连接 |
+
+APSTA 只有一个射频，**AP 和 STA 的吞吐加起来不会超过单射频能力**，而且两者只能工作在同一信道。做"边配网边保持连接"的产品，要接受吞吐下降和信道受限。
+
+AP 模式还有个容易忽略的点：**ESP32 的 AP 只缓存单播数据，不缓存组播**。省电的 station 连上来后，组播包可能丢。做本地组播发现（mDNS、SSDP）时要考虑这一点。
+
+BLE 与 WiFi 共存靠**分时**：`CONFIG_ESP_COEX_SW_COEXIST_ENABLE` 打开后，射频在 WiFi 和 BLE 之间切换。结果是两边吞吐都下降，BLE 连接间隔越短、WiFi 流量越大，互相伤害越明显。**不要把"WiFi 传图 + BLE 传音频"这种组合压到一颗 ESP32 上。**
+
+## 9. 配网方案对比
+
+| 方案 | 用户体验 | 复杂度 | 适合 |
+| --- | --- | --- | --- |
+| SmartConfig | 手机 App 发广播 | 低 | 简单产品 |
+| AP 配网 | 连 ESP32 的热点再填表 | 中 | **最可靠** |
+| BLE 配网 | App 连蓝牙传配置 | 高 | 已有 App |
+| 串口配网 | 有线配置 | 低 | 开发/工业 |
+| 二维码 | 扫码解析 | 中 | 有屏幕的产品 |
+
+**AP 配网最可靠**：兼容所有手机、能显示更多选项、失败可重试。缺点是用户要手动切 WiFi，而且配置页面必须做基本防护（配网完成后关闭 AP、限制尝试次数、不要明文存密码）。
+
+SmartConfig 快，但兼容性依赖手机和路由器，部分机型会失败；BLE 配网体验好，但要求 App 先完成蓝牙权限与连接流程。**先确定"用户手上有什么"，再选方案。**
+
+## 10. 诊断清单
+
+| 现象 | 先查 | 手段 |
+| --- | --- | --- |
+| reason=201 | 2.4 GHz？SSID 隐藏？信道 12/13？ | 手机热点对比；设国家码 `esp_wifi_set_country_code("CN", true)` |
+| reason=15 | 密码、authmode、PMF | 打印配置；用手机确认密码 |
+| reason=204/200 | 信号、干扰、AP 负载 | 看 RSSI；换信道 1/6/11 |
+| 有 IP 无外网 | 网关、DNS、服务器 | `ping` 网关；`getaddrinfo` |
+| 延迟忽大 | 省电模式、DTIM | 切 `WIFI_PS_NONE` 对比 |
+| 长时间运行断连 | 路由器空闲踢人、beacon 超时 | 加应用层心跳；查 AP 日志 |
+| 扫描总失败 | 正在连接 | 退避期间再扫 |
+
+:::tip[默认国家码是 01]
+ESP-IDF 默认国家码是 `01`（world safe mode），`ieee80211d_enabled` 默认打开。有些路由器把 2.4 GHz 放在 12/13 信道，站点在默认设置下可能扫不到。**要么把路由器信道固定到 1 ～ 11，要么先 `esp_wifi_set_country_code("CN", true)` 再扫描。**
 :::
 
 ## 本课自检
 
-- [ ] 知道连接流程的六步
-- [ ] **知道 `STA_CONNECTED` 不等于能上网，要等 `GOT_IP`**
-- [ ] **知道 reason=15（4WAY_HANDSHAKE_TIMEOUT）基本都是密码错**
-- [ ] **知道 ESP32 只支持 2.4GHz**
-- [ ] 知道 RSSI 分级，知道 RSSI 不等于吞吐
-- [ ] **知道省电模式会大幅增加延迟**
+- [ ] 能按"射频/协议/网络"三层定位问题，而不是笼统说"WiFi 不好"
+- [ ] 知道 ESP32 只支持 2.4 GHz、802.11 b/g/n、1T1R，PHY 150 Mbps 不等于应用吞吐
+- [ ] 知道 `STA_CONNECTED` 不等于能上网，必须等 `GOT_IP`
+- [ ] 能背出 reason 15/200/201/204 的含义与处理
+- [ ] 会配主动/被动扫描、指定信道，知道 scan_time 的 120 ms 规则
+- [ ] 知道 RSSI 不等于吞吐，会看信道拥塞
+- [ ] 能说清 MIN/MAX modem-sleep 的醒来节奏、广播与延迟代价
+- [ ] 会用指数退避 + 重试上限，知道 beacon 超时与扫描的相互影响
+- [ ] 知道 APSTA 单射频分时、AP 不缓存组播、WiFi/BLE 共存靠分时
 - [ ] 能对比五种配网方案，知道 AP 配网最可靠
-- [ ] **知道要限制重连次数**
 
 ## 下一步
 
-[24 MQTT 实战](./37-mqtt) 或回到 [ESP32 零基础导读](../esp-basics/)。
+- 连接代码的起点：[14 WiFi 连接](./14-wifi)
+- 把数据发出去：[37 MQTT 实战](./37-mqtt)
+- 蓝牙侧：[17 BLE 入门](./17-ble)
+- 省电与睡眠：[功耗管理](../../course/l6-system/power) 与 [31 低功耗与深度睡眠](./31-lowpower)
+- 回到整条学习路径：[ESP32 零基础导读](../esp-basics/)
+
+## 参考资料
+
+1. Espressif，ESP-IDF Programming Guide，Wi-Fi Driver（Station 场景、扫描、重连、beacon 超时）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/index.html
+2. Espressif，ESP-IDF Programming Guide，Wi-Fi Performance and Power Save（吞吐表、MIN/MAX modem-sleep、DTIM）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html
+3. Espressif，ESP-IDF Programming Guide，ESP Wi-Fi API（`wifi_pmf_config_t`、`esp_wifi_set_ps`、国家码）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html
+4. Espressif，ESP-IDF Programming Guide，Wi-Fi Security（支持的加密模式与 PMF）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/security-and-roaming.html
+5. Espressif，ESP32 Series Datasheet v5.3，Wi-Fi 特性（2.4 GHz、802.11 b/g/n、150 Mbps）：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+6. Espressif，ESP32-S3 Series Datasheet v2.2，Wi-Fi 特性（1T1R、150 Mbps）：https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
