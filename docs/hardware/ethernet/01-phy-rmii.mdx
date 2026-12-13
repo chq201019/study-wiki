@@ -42,7 +42,7 @@ flowchart LR
 | 接口 | 数据位宽 | 时钟 | 数据信号数 | 含管理线 | 速率 | 典型场景 |
 | --- | --- | --- | --- | --- | --- | --- |
 | **MII** | 4 bit 单沿 | 25 MHz（100M）/ 2.5 MHz（10M） | 15（含 TX_ER 为 16） | 17（含 TX_ER 为 18） | 10/100 Mb/s | 引脚富裕的 MCU、FPGA |
-| **RMII** | 2 bit 单沿 | 50 MHz | 7（RX_ER 可选） | 9 | 10/100 Mb/s | 引脚紧张的 MCU，ESP32 只支持这个 |
+| **RMII** | 2 bit 单沿 | 50 MHz | 7（RX_ER 另计，可选） | 9 | 10/100 Mb/s | 引脚紧张的 MCU，ESP32 只支持这个 |
 | **GMII** | 8 bit 单沿 | 125 MHz | 24 | 26 | 10/100/1000 Mb/s | 千兆 MAC 与 PHY 直连 |
 | **RGMII** | 4 bit 双沿 | 125 MHz | 12 | 14 | 10/100/1000 Mb/s | 千兆主流，引脚少一半 |
 
@@ -72,7 +72,7 @@ RMII 的信号分两组：7 根数据面 + 2 根管理面。数据面的引脚�
 | **MDIO** | 双向 | 管理数据 | 任意 GPIO（常用 GPIO18） |
 | RX_ER（可选） | PHY → MAC | 接收错误指示，MAC 可不用 | GPIO13（MTCK） |
 
-引脚表来自 ESP32 数据手册 §4.10 的 IO_MUX 表（第 49 页）；ESP-IDF 文档也说明数据面信号「固定到特定 GPIO，不能改」，控制面信号「可以通过 Matrix 路由到任意空闲 GPIO」。
+引脚表来自 ESP32 数据手册附录 A.3 的 Table 6-3 Ethernet_MAC（第 68 页的 RMII 两列）与 §2 的 Pin Overview；ESP-IDF 文档也说明数据面信号「固定到特定 GPIO，不能改」，控制面信号「可以通过 Matrix 路由到任意空闲 GPIO」。
 
 :::warning[三根线最容易接错]
 1. **TX 与 RX 不交叉**：MAC 的 TXD 接 PHY 的 TXD，MAC 的 RXD 接 PHY 的 RXD。这里是同名相连，不是 UART 的交叉接法。
@@ -326,7 +326,7 @@ static void eth_event_handler(void *arg, esp_event_base_t base,
         esp_eth_ioctl(hdl, ETH_CMD_G_DUPLEX_MODE, &duplex);
         mbps = (speed == ETH_SPEED_1000M) ? 1000 : (speed == ETH_SPEED_100M ? 100 : 10);
         printf("link up: %d Mbps, %s duplex\n", mbps,
-               duplex == ETH_LINK_FULL_DUPLEX ? "full" : "half");
+               duplex == ETH_DUPLEX_FULL ? "full" : "half");
         break;
     }
     case ETHERNET_EVENT_DISCONNECTED:
@@ -411,7 +411,7 @@ DP83848C 的典型电路里，MDI 的 49.9 Ω 电阻是 **±1%**，中心抽头�
 
 1. [TI DP83848C/DP83848I/DP83848VYB/DP83848YB 数据手册（SNLS266E）](https://www.ti.com/lit/ds/symlink/dp83848c.pdf) — §4.5 时钟接口、§4.8 复位、§4.9 strapping、§5.6 AC 时序（T2.1.1、T2.2.1、T2.2.4、T2.3.4）、§6.3.1.6 自协商时间、§6.3.2 Auto-MDIX、§6.4.2 RMII、§6.4.3.2 MDIO 帧、§6.4.5 PHY 地址、Table 6-4、Table 6-7、§7.2.1.4 磁性件、§7.2.2 布局。
 2. [TI DP83867IR/DP83867CR 数据手册（SNLS484J）](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf) — §6.3 供电与温度、§7.3.3 时钟输出、§7.4.1.1 RGMII（12 根线、125 MHz、16 档 0.25 ns 延迟）、§9.2.1.1 集成终端、§9.2.2.1.1 RGMII 布局、§9.2.2.2.1 MDI 布局。
-3. [Espressif ESP-IDF Ethernet 驱动文档](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html) — 只支持 RMII、REF_CLK 三种模式、GPIO0 strapping、Wi-Fi/APLL 冲突、`phy_addr` 与复位超时、`esp_eth_ioctl` 命令表。
-4. [Espressif ESP32 系列数据手册（v5.3）](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) — §4.8.13 片内 MAC（17 根 MII / 9 根 RMII）、§4.10 EMAC 的 IO_MUX 引脚表（第 49 页）。
+3. [Espressif ESP-IDF Ethernet 驱动文档](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html) — 只支持 RMII、REF_CLK 三种模式、GPIO0 strapping、Wi-Fi/APLL 冲突、`phy_addr` 与复位超时、`esp_eth_ioctl` 命令表、`eth_speed_t` 与 `eth_duplex_t`（`ETH_DUPLEX_FULL/HALF`）。
+4. [Espressif ESP32 系列数据手册（v5.3）](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) — §4.8.13 片内 MAC（17 根 MII / 9 根 RMII）、附录 A.3 Table 6-3 Ethernet_MAC（第 68 页，EMAC 各信号的 IO_MUX 引脚）。
 5. [TI AN-1469 PHYTER Design & Layout Guide（SNLA079D）](https://www.ti.com/lit/an/snla079/snla079.pdf) — §2.3 变压器与 Bob Smith、§2.4 MDI 的 EMI 建议、§5.1 MII 终端、§10.2 磁性件。
 6. [IEEE 802.3 标准](https://standards.ieee.org/ieee/802.3/) — Clause 22 的 MII 寄存器定义（BMCR、BMSR、PHYIDR）与 MDIO 帧格式。标准本身收费，报文格式与寄存器位定义以 PHY 手册的对应表为准。
