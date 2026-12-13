@@ -313,6 +313,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'CAN 上层协议（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/canopen-lin/index'},
+      items: [
+        'hardware/canopen-lin/index',
+        'hardware/canopen-lin/01-canopen',
+        'hardware/canopen-lin/02-lin',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
