@@ -1,0 +1,292 @@
+{
+  "round": 13,
+  "generated_at": "2026-12-13T16:55:16.604Z",
+  "method": "lines 取 frontmatter 之后的非空行数（_ops/pipeline.mjs gate 的 stats.lines 同口径）；claims_checked / fixes 来自 _ops/rounds/round-013-verify.md 的逐条表与各线交付说明；sources 从各页 `## 参考资料` 实取，并与基线 56ea1f1 的旧版逐 URL 相减，只记本轮新增（本轮 sources --round 全部 200）",
+  "tasks": [
+    {
+      "path": "docs/hardware/measurement/02-current-logic.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 289,
+      "claims_checked": 30,
+      "fixes": [
+        "地址 0x40～0x4F 的编码表号由 Table 7-1 补为 Table 6-2（Table 7-1 只是寄存器表）",
+        "共模范围引用由 Recommended Operating Conditions 改为 §5.5 Electrical Characteristics 与 §5.1 Absolute Maximum Ratings",
+        "「要测 1 mA 以下只能用 INA226」→「要把 1 mA 以下测准，优先 INA226」（10 µV 失调与信号同量级）",
+        "参考资料补 SBOS547C / SBOS448G 版本号与 Table 6-2 / 7-1"
+      ],
+      "summary": "对 TI INA226 SBOS547C、INA219 SBOS448G 与 ACS712 数据手册核对 30 条：正确 25、已改正 3、无法核实并降级 2。分流四约束表 16 个数值、电荷量/续航 8 个算术、共模与 CMRR、地址/寄存器均正确；改 3 处引用与措辞，2 条逻辑分析仪经验值按原文限定保留。",
+      "sources": []
+    },
+    {
+      "path": "docs/hardware/thermal/01-junction-temperature.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 304,
+      "claims_checked": 30,
+      "fixes": [
+        "S3 环境温度表补 ESP32-S3RH2（105 ℃ / 2 MB Quad SPI PSRAM）行，并补全 FN8 / FH4R2 备注，避免「带 PSRAM 就是 65 ℃」的误读"
+      ],
+      "summary": "对 SPRA953D、SNVA419C、DS5319 Rev 20、ESP32-S3 DS v2.2 与 AMS1117 核对 30 条：正确 29、已改正 1。θ 参数定义/标准、70～95% 从板走、1s0p/2s2p 50%、Table 1-1、表 63、447 mW 例、AMS1117 三行算例全部正确；只补 S3 环境温度表漏掉的 RH2（105 ℃）行。",
+      "sources": []
+    },
+    {
+      "path": "docs/hardware/thermal/02-cooling-and-measurement.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 303,
+      "claims_checked": 30,
+      "fixes": [],
+      "summary": "对 SPRA953D、SNVA419C、DS5319、ESP32-S3 DS、ESP-IDF temp_sensor 与 Henkel 核对 30 条：正确 29、无法核实并降级 1。15.29 cm²/W、铜厚、过孔、TIM、θSA 三行、2 W 例、传感器误差与线程安全全部正确；未改数字。",
+      "sources": []
+    },
+    {
+      "path": "docs/hardware/boards/esp/esp32-classic.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 806,
+      "claims_checked": 45,
+      "fixes": [
+        "RTC SRAM「以数据手册为准」→ 16 KB（DS v5.3 Features）",
+        "PSRAM「WROVER 常见 2 MB」→ WROVER-E 常见 8 MB（EOL R2 为 2 MB），3 处同步",
+        "LEDC 8 通道/4 定时器 → IDF 8/4 + 芯片 16 个 PWM 发生器（8 高速 + 8 低速）/8 定时器（DS §4.8.8）",
+        "SPI 3 个控制器 → 4 个（SPI0/1 Flash，SPI2/3 用户；SOC_SPI_PERIPH_NUM 只计 3 个通用）",
+        "S2 原生 USB「有（无 OTG）」→ 有（全速 OTG）；C3/C6「无」→ Serial/JTAG（无 OTG）",
+        "C6 LEDC 最高分辨率 14 位 → 20 位（C6 DS §4.2.1.9；soc_caps BIT_WIDTH=20）",
+        "GPIO2「启动模式第二位/别被拉低」→ 下载模式附加条件（GPIO0=0 且 GPIO2=0，Table 3-3）/别被拉高",
+        "ADC 衰减档表补校准后总误差 ±23/30/40/60 mV，表号改 Table 4-4，并补 Table 4-3 的 2450 mV 注",
+        "ADC2+WiFi 补 oneshot 仲裁、通常读失败、也可能被干扰（顶表与坑 4）",
+        "章节号：5.2 → Recommended Power Supply Characteristics；5.4 DC 特性 → 5.3 DC Characteristics；5.4/5.6 电流 → 5.4 RF Current Consumption",
+        "睡眠电流「Light 百 µA / Deep 十 µA」→ 0.8 mA / 10 µA（DS Table 4-2）",
+        "LDO「约 800 mA」→ 标称 1 A 级，SOT-223 保证功耗 1.2 W，5→3.3 V 持续电流远低于 1 A（AMS1117 Note 2）",
+        "GPIO36/39「约 80 ns 下拉脉冲/中断有缺陷/霍尔占用」→ Errata GPIO-3.11（SAR ADC1/2/AMP 上电 80 ns，忽略输入；霍尔已从 TRM v4.8 移除）",
+        "IDF 版本 v5.5.6 → v5.5.x（按 v5.5.1 复核）；Arduino core 3.x 底层 IDF 5.5.x → IDF 5.x 一代",
+        "新增 `## 参考资料` 6 条 URL（DS v5.3、TRM v5.9、DevKitC V4 UG、Errata GPIO-3.11、WROVER-E DS、IDF ADC/DAC）"
+      ],
+      "summary": "对 ESP32 DS v5.3、TRM v5.9、DevKitC V4 UG、Errata GPIO-3.11、WROVER-E DS 与 IDF soc_caps 核对 45 条：正确 27、已改正 16、无法核实并降级 2。RTC 16 KB、WROVER-E 8 MB、LEDC 16/8、SPI 4、S2 OTG、C3/C6 Serial-JTAG、C6 20 位、ADC 误差、章节号、睡眠电流、LDO 1 A、GPIO36/39 Errata 等已改；新增 6 条参考资料。",
+      "sources": [
+        {
+          "title": "乐鑫，《ESP32 Series Datasheet v5.3》",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "乐鑫，《ESP32 Technical Reference Manual v5.9》",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf"
+        },
+        {
+          "title": "乐鑫，《ESP32-DevKitC V4 User Guide》",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"
+        },
+        {
+          "title": "乐鑫，《ESP32 Series SoC Errata》GPIO-3.11",
+          "url": "https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/03-errata-description/esp32/gpio-inputs-pulled-down.html"
+        },
+        {
+          "title": "乐鑫，《ESP32-WROVER-E / WROVER-IE Datasheet》",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf"
+        },
+        {
+          "title": "乐鑫，《ESP-IDF v5.5 ADC Oneshot Mode Driver》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html"
+        },
+        {
+          "title": "乐鑫，《ESP-IDF v5.5 DAC》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/esp-basics/35-adc-esp.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 326,
+      "claims_checked": 0,
+      "fixes": [
+        "从 121 行扩到 326 行：衰减档与量程（0/2.5/6/11 dB 的满量程与有效区间，「11 dB 不是 0～3.3 V 线性」）",
+        "校准两代 API（esp_adc_cal / adc_cali、eFuse、曲线拟合与查表、ESP32/S2/S3/C3/C6 差异）、oneshot 与 continuous/DMA 的选择、过采样与输入阻抗边界",
+        "补 raw→电压→物理量换算、≥3 段代码、采样链路 mermaid、≥3 张表与 ≥3 条参考资料"
+      ],
+      "summary": "从 121 行补到 326 行：衰减档与量程、两代校准 API 与芯片差异、oneshot 与 continuous/DMA、过采样与输入阻抗、raw→电压→物理量换算；≥3 段代码、采样链路 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide v5.3/stable，Analog to Digital Converter (ADC) Oneshot Mode Driver",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，ADC Calibration Driver（Vref 1100 mV、1000 ～ 1200 mV、100 nF 与多采样建议）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_calibration.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，ADC Continuous Mode Driver（I2S0、pool 溢出语义）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_continuous.html"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3，Table 4-3 ADC Characteristics、Table 4-4 ADC Calibration Results",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP32-S3 Series Datasheet v2.2，Table 5-5 ADC Characteristics、Table 5-6 ADC Calibration Results",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/esp-basics/38-wifi-deep.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 299,
+      "claims_checked": 0,
+      "fixes": [
+        "从 121 行扩到 299 行：802.11 b/g/n、WPA2/WPA3、PMF 与企业级认证边界；station 完整流程与重连、AP/APSTA 取舍",
+        "扫描（主动/被动）、信道与 RSSI/吞吐、modem-sleep/light-sleep/DTIM 与 `esp_wifi_set_ps`、WiFi 与 BLE 共存",
+        "≥3 段代码、连接状态机 mermaid、≥3 张表与 ≥3 条参考资料"
+      ],
+      "summary": "从 121 行补到 299 行：协议与安全边界、station/AP/APSTA、扫描与信道、RSSI/吞吐、省电与 DTIM、WiFi/BLE 共存；≥3 段代码、连接状态机 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Wi-Fi Driver（Station 场景、扫描、重连、beacon 超时）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/index.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Wi-Fi Performance and Power Save（吞吐表、MIN/MAX modem-sleep、DTIM）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，ESP Wi-Fi API（`wifi_pmf_config_t`、`esp_wifi_set_ps`、国家码）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Wi-Fi Security（支持的加密模式与 PMF）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/security-and-roaming.html"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3，Wi-Fi 特性（2.4 GHz、802.11 b/g/n、150 Mbps）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP32-S3 Series Datasheet v2.2，Wi-Fi 特性（1T1R、150 Mbps）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/course/l6-system/power.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 306,
+      "claims_checked": 0,
+      "fixes": [
+        "从 137 行扩到 306 行：功耗预算表（占空比、DC-DC 效率、自放电、温度、18650 续航），esp_pm 的 DFS/自动 light sleep/锁",
+        "light/deep sleep 的保留域与唤醒源（定时器、ext0/ext1、触摸、UART）、唤醒时间与电流、RTC_DATA_ATTR 与 NVS 取舍",
+        "低功耗项目模板（状态机、批量上报、失败重试）、测量闭环（分流 + 示波器/功耗分析仪，互链测量栏目）、≥3 段代码、状态机 mermaid、≥3 张表与 ≥3 条参考资料"
+      ],
+      "summary": "从 137 行补到 306 行：功耗预算与 18650 续航表、esp_pm 配置、light/deep sleep 唤醒与保留域、RTC 内存/NVS、低功耗模板、测量闭环；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Power Management（DFS、三种电源锁、中断延迟）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/power_management.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Sleep Modes（唤醒源、RTC 内存、WiFi/BT 与睡眠）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3，Table 4-2 电源模式、Table 5-4 射频电流",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP32-S3 Series Datasheet v2.2，Table 5-9 Modem-sleep、Table 5-10 低功耗模式电流",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/bms/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 55,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新栏目首页 55 行（不写 id、sidebar_position 0）：这一栏解决什么问题、保护/计量/均衡三块分工、两页顺序、与电源/热设计/测量的分工、多节电池安全边界。",
+      "sources": []
+    },
+    {
+      "path": "docs/hardware/bms/01-protection.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 303,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新页 303 行（id 01-protection）：过充/过放/过流/短路判据、保护板与 MOS 选型（RDSON、VDS、SOA）、单节与多节拓扑、TVS 与保险丝、恢复策略与常见误判；≥2 段代码、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Texas Instruments，*BQ2970/BQ2971/BQ2972/BQ2973 Cost-Effective Voltage and Current Protection IC for Single-C…",
+          "url": "https://www.ti.com/lit/ds/symlink/bq2970.pdf"
+        },
+        {
+          "title": "Texas Instruments，*BQ76952 3-Series to 16-Series High Accuracy Battery Monitor and Protector*，SLUSE13B（2021-…",
+          "url": "https://www.ti.com/lit/ds/symlink/bq76952.pdf"
+        },
+        {
+          "title": "Texas Instruments，*BQ25895 I2C Controlled Single Cell 5-A Fast Charger*，SLUSC88C（2022-10 修订）",
+          "url": "https://www.ti.com/lit/ds/symlink/bq25895.pdf"
+        },
+        {
+          "title": "Fortune Semiconductor，*DW01x One Cell Lithium-ion/Polymer Battery Protection IC*，Rev 1.7（2014-05）",
+          "url": "http://www.ic-fortune.com/upload/Download/DW01x-DS-17_EN_53550.pdf"
+        },
+        {
+          "title": "UMW（UTD Semiconductor），*8205A Dual 20V N-Channel MOSFET*，2024-11",
+          "url": "https://www.umw-ic.com/static/pdf/5d0439f5fadb37df345eaeff8cdab35a.pdf"
+        },
+        {
+          "title": "IEC，*IEC 62133-2",
+          "url": "https://webstore.iec.ch/en/publication/32662"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/bms/02-fuel-gauge-balancing.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 300,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新页 300 行（id 02-fuel-gauge-balancing）：SOC 估算（库仑计、OCV、阻抗跟踪）、电量计选型、被动/主动均衡、串联一致性、老化与温度补偿；≥2 段代码、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Texas Instruments，*BQ34Z100-G1 Wide Range Fuel Gauge with Impedance Track Technology*，SLUSBZ5D（2021-04 修订）",
+          "url": "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf"
+        },
+        {
+          "title": "Texas Instruments，*Theory and Implementation of Impedance Track Battery Fuel-Gauging Algorithm in bq2750x Fa…",
+          "url": "https://www.ti.com/lit/an/slua450/slua450.pdf"
+        },
+        {
+          "title": "Texas Instruments，*Cell Balancing With BQ769x2 Battery Monitors*，SLUAA81A（2022-02 修订）",
+          "url": "https://www.ti.com/lit/an/sluaa81a/sluaa81a.pdf"
+        },
+        {
+          "title": "Texas Instruments，*Discrete Active Cell Balancing (ACB) Design*，SDAA096（2025-10）",
+          "url": "https://www.ti.com/lit/pdf/sdaa096"
+        },
+        {
+          "title": "Texas Instruments，*BQ76952 3-Series to 16-Series High Accuracy Battery Monitor and Protector*，SLUSE13B（2021-…",
+          "url": "https://www.ti.com/lit/ds/symlink/bq76952.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/index.mdx",
+      "lane": "Q",
+      "status": "polished",
+      "lines": 84,
+      "claims_checked": 0,
+      "fixes": [
+        "标题与两处正文「八个横向专题」→「九个横向专题」，专题表尾新增「电池管理与 BMS ./bms/」一行，其余段落未动"
+      ],
+      "summary": "硬件板块首页把横向专题数从「八个」改为「九个」，并在专题表尾补「电池管理与 BMS」入口，指向 ./bms/；其余段落未动。",
+      "sources": []
+    }
+  ]
+}

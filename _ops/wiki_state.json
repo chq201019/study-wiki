@@ -1872,11 +1872,29 @@
       "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Power Management（DFS、三种电源锁、中断延迟）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/power_management.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Sleep Modes（唤醒源、RTC 内存、WiFi/BT 与睡眠）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3，Table 4-2 电源模式、Table 5-4 射频电流",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP32-S3 Series Datasheet v2.2，Table 5-9 Modem-sleep、Table 5-10 低功耗模式电流",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 137 行补到 306 行：功耗预算与 18650 续航表、esp_pm 配置、light/deep sleep 唤醒与保留域、RTC 内存/NVS、低功耗模板、测量闭环；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 4
     },
     "docs/course/l6-system/security.mdx": {
       "title": "安全",
@@ -2314,12 +2332,42 @@
       "claim_score": 180,
       "desc_len": 139,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 45,
+      "fixes": 15,
+      "sources": [
+        {
+          "title": "乐鑫，《ESP32 Series Datasheet v5.3》",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "乐鑫，《ESP32 Technical Reference Manual v5.9》",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf"
+        },
+        {
+          "title": "乐鑫，《ESP32-DevKitC V4 User Guide》",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"
+        },
+        {
+          "title": "乐鑫，《ESP32 Series SoC Errata》GPIO-3.11",
+          "url": "https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/03-errata-description/esp32/gpio-inputs-pulled-down.html"
+        },
+        {
+          "title": "乐鑫，《ESP32-WROVER-E / WROVER-IE Datasheet》",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf"
+        },
+        {
+          "title": "乐鑫，《ESP-IDF v5.5 ADC Oneshot Mode Driver》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html"
+        },
+        {
+          "title": "乐鑫，《ESP-IDF v5.5 DAC》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "对 ESP32 DS v5.3、TRM v5.9、DevKitC V4 UG、Errata GPIO-3.11、WROVER-E DS 与 IDF soc_caps 核对 45 条：正确 27、已改正 16、无法核实并降级 2。RTC 16 KB、WROVER-E 8 MB、LEDC 16/8、SPI 4、S2 OTG、C3/C6 Serial-JTAG、C6 20 位、ADC 误差、章节号、睡眠电流、LDO 1 A、GPIO36/39 Errata 等已改；新增 6 条参考资料。",
+      "source_count": 7
     },
     "docs/hardware/boards/esp/esp32-s2.mdx": {
       "title": "ESP32-S2（ESP32-S2-Saola-1）",
@@ -3924,11 +3972,33 @@
       "desc_len": 51,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide v5.3/stable，Analog to Digital Converter (ADC) Oneshot Mode Driver",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，ADC Calibration Driver（Vref 1100 mV、1000 ～ 1200 mV、100 nF 与多采样建议）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_calibration.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，ADC Continuous Mode Driver（I2S0、pool 溢出语义）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_continuous.html"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3，Table 4-3 ADC Characteristics、Table 4-4 ADC Calibration Results",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP32-S3 Series Datasheet v2.2，Table 5-5 ADC Characteristics、Table 5-6 ADC Calibration Results",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 121 行补到 326 行：衰减档与量程、两代校准 API 与芯片差异、oneshot 与 continuous/DMA、过采样与输入阻抗、raw→电压→物理量换算；≥3 段代码、采样链路 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 5
     },
     "docs/hardware/esp-basics/36-ble.mdx": {
       "title": "36 BLE 入门",
@@ -3975,11 +4045,37 @@
       "desc_len": 68,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Wi-Fi Driver（Station 场景、扫描、重连、beacon 超时）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/index.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Wi-Fi Performance and Power Save（吞吐表、MIN/MAX modem-sleep、DTIM）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，ESP Wi-Fi API（`wifi_pmf_config_t`、`esp_wifi_set_ps`、国家码）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF Programming Guide，Wi-Fi Security（支持的加密模式与 PMF）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/security-and-roaming.html"
+        },
+        {
+          "title": "Espressif，ESP32 Series Datasheet v5.3，Wi-Fi 特性（2.4 GHz、802.11 b/g/n、150 Mbps）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP32-S3 Series Datasheet v2.2，Wi-Fi 特性（1T1R、150 Mbps）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 121 行补到 299 行：协议与安全边界、station/AP/APSTA、扫描与信道、RSSI/吞吐、省电与 DTIM、WiFi/BLE 共存；≥3 段代码、连接状态机 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/hardware/esp-basics/index.mdx": {
       "title": "ESP32 零基础完整教程",
@@ -4098,11 +4194,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 5,
+      "fixes": 6,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「七个」改为「八个」，并在专题表尾补「热设计与散热」入口，指向 ./thermal/；其余段落未动。"
+      "notes": "硬件板块首页把横向专题数从「八个」改为「九个」，并在专题表尾补「电池管理与 BMS」入口，指向 ./bms/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -13455,8 +13552,8 @@
       "claim_score": 165,
       "desc_len": 83,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 30,
+      "fixes": 4,
       "sources": [
         {
           "title": "TI，《INA226 36V, 16-Bit, Ultra-Precise I2C Output Current, Voltage, and Power Monitor》",
@@ -13481,7 +13578,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 289 行：万用表 burden voltage、分流电阻选型与功耗、高/低侧与 INA219/INA226 共模、µA 级睡眠电流、逻辑分析仪采样率/门限/解码；1 个 mermaid、14 张表、6 段带语言代码、5 条厂商原文。"
+      "notes": "对 TI INA226 SBOS547C、INA219 SBOS448G 与 ACS712 数据手册核对 30 条：正确 25、已改正 3、无法核实并降级 2。分流四约束表 16 个数值、电荷量/续航 8 个算术、共模与 CMRR、地址/寄存器均正确；改 3 处引用与措辞，2 条逻辑分析仪经验值按原文限定保留。",
+      "source_count": 5
     },
     "docs/hardware/measurement/index.mdx": {
       "title": "测量与仪器",
@@ -13655,8 +13753,8 @@
       "claim_score": 227,
       "desc_len": 82,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 30,
+      "fixes": 1,
       "sources": [
         {
           "title": "TI，SPRA953D《Semiconductor and IC Package Thermal Metrics》（2024-03 修订；URL 仍为 spra953c）",
@@ -13685,7 +13783,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 303 行（id 01-junction-temperature）：热阻网络与欧姆类比、θJC/θJB/θJA/ψJT/ψJB 与 JESD51 口径、功耗 P 的四种算法、三个算例、Zth 与脉冲负载、降额；python/c 两段代码、≥3 张表、≥3 条来源。"
+      "notes": "对 SPRA953D、SNVA419C、DS5319 Rev 20、ESP32-S3 DS v2.2 与 AMS1117 核对 30 条：正确 29、已改正 1。θ 参数定义/标准、70～95% 从板走、1s0p/2s2p 50%、Table 1-1、表 63、447 mW 例、AMS1117 三行算例全部正确；只补 S3 环境温度表漏掉的 RH2（105 ℃）行。",
+      "source_count": 6
     },
     "docs/hardware/thermal/02-cooling-and-measurement.mdx": {
       "title": "散热路径与温升测量：散热器、TIM 与铜箔",
@@ -13697,7 +13796,7 @@
       "claim_score": 159,
       "desc_len": 72,
       "issues": [],
-      "claims_checked": 0,
+      "claims_checked": 30,
       "fixes": 0,
       "sources": [
         {
@@ -13731,7 +13830,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 303 行（id 02-cooling-and-measurement）：铜箔/过孔/EPAD、散热器 θSA 选型公式与算例、TIM 与接触热阻、外壳与风道、热电偶/红外/内部传感器测量、温升测试步骤、降额与常见错误；python/c 两段代码、≥3 张表、≥3 条来源。"
+      "notes": "对 SPRA953D、SNVA419C、DS5319、ESP32-S3 DS、ESP-IDF temp_sensor 与 Henkel 核对 30 条：正确 29、无法核实并降级 1。15.29 cm²/W、铜厚、过孔、TIM、θSA 三行、2 W 例、传感器误差与线程安全全部正确；未改数字。",
+      "source_count": 7
     },
     "docs/hardware/thermal/index.mdx": {
       "title": "热设计与散热：从结温到散热路径",
@@ -13762,10 +13862,36 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Texas Instruments，*BQ2970/BQ2971/BQ2972/BQ2973 Cost-Effective Voltage and Current Protection IC for Single-C…",
+          "url": "https://www.ti.com/lit/ds/symlink/bq2970.pdf"
+        },
+        {
+          "title": "Texas Instruments，*BQ76952 3-Series to 16-Series High Accuracy Battery Monitor and Protector*，SLUSE13B（2021-…",
+          "url": "https://www.ti.com/lit/ds/symlink/bq76952.pdf"
+        },
+        {
+          "title": "Texas Instruments，*BQ25895 I2C Controlled Single Cell 5-A Fast Charger*，SLUSC88C（2022-10 修订）",
+          "url": "https://www.ti.com/lit/ds/symlink/bq25895.pdf"
+        },
+        {
+          "title": "Fortune Semiconductor，*DW01x One Cell Lithium-ion/Polymer Battery Protection IC*，Rev 1.7（2014-05）",
+          "url": "http://www.ic-fortune.com/upload/Download/DW01x-DS-17_EN_53550.pdf"
+        },
+        {
+          "title": "UMW（UTD Semiconductor），*8205A Dual 20V N-Channel MOSFET*，2024-11",
+          "url": "https://www.umw-ic.com/static/pdf/5d0439f5fadb37df345eaeff8cdab35a.pdf"
+        },
+        {
+          "title": "IEC，*IEC 62133-2",
+          "url": "https://webstore.iec.ch/en/publication/32662"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 303 行（id 01-protection）：过充/过放/过流/短路判据、保护板与 MOS 选型（RDSON、VDS、SOA）、单节与多节拓扑、TVS 与保险丝、恢复策略与常见误判；≥2 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/hardware/bms/02-fuel-gauge-balancing.mdx": {
       "title": "电量计与均衡：SOC 估算与串联一致性",
@@ -13779,10 +13905,32 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Texas Instruments，*BQ34Z100-G1 Wide Range Fuel Gauge with Impedance Track Technology*，SLUSBZ5D（2021-04 修订）",
+          "url": "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf"
+        },
+        {
+          "title": "Texas Instruments，*Theory and Implementation of Impedance Track Battery Fuel-Gauging Algorithm in bq2750x Fa…",
+          "url": "https://www.ti.com/lit/an/slua450/slua450.pdf"
+        },
+        {
+          "title": "Texas Instruments，*Cell Balancing With BQ769x2 Battery Monitors*，SLUAA81A（2022-02 修订）",
+          "url": "https://www.ti.com/lit/an/sluaa81a/sluaa81a.pdf"
+        },
+        {
+          "title": "Texas Instruments，*Discrete Active Cell Balancing (ACB) Design*，SDAA096（2025-10）",
+          "url": "https://www.ti.com/lit/pdf/sdaa096"
+        },
+        {
+          "title": "Texas Instruments，*BQ76952 3-Series to 16-Series High Accuracy Battery Monitor and Protector*，SLUSE13B（2021-…",
+          "url": "https://www.ti.com/lit/ds/symlink/bq76952.pdf"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 300 行（id 02-fuel-gauge-balancing）：SOC 估算（库仑计、OCV、阻抗跟踪）、电量计选型、被动/主动均衡、串联一致性、老化与温度补偿；≥2 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 5
     },
     "docs/hardware/bms/index.mdx": {
       "title": "电池管理与 BMS：保护、计量与均衡",
@@ -13798,22 +13946,12 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新栏目首页 55 行（不写 id、sidebar_position 0）：这一栏解决什么问题、保护/计量/均衡三块分工、两页顺序、与电源/热设计/测量的分工、多节电池安全边界。",
+      "source_count": 0
     }
   },
   "backlog": [
-    {
-      "slug": "hardware/bms",
-      "title": "电池管理与 BMS：保护、电量计与均衡",
-      "priority": 4,
-      "why": "电源栏目有 02-battery-charging 与 06-protection，但 BMS 关键词全站 0 命中：缺保护 IC 与 MOS 选型、库仑计与电压法电量计、SOC 估算误差、被动/主动均衡、多节串并联的安全边界。",
-      "sources": [
-        "https://www.ti.com/product/BQ34Z100-G1",
-        "https://www.ti.com/lit/ds/symlink/bq25895.pdf",
-        "https://www.analog.com/en/products/ltc6811.html"
-      ]
-    },
     {
       "slug": "hardware/canopen-lin",
       "title": "CAN 上层协议：CANopen 与 LIN",
@@ -14262,5 +14400,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T16:52:34.381Z"
+  "updated_at": "2026-12-13T16:55:40.871Z"
 }
