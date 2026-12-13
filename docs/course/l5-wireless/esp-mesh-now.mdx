@@ -2,137 +2,439 @@
 id: esp-mesh-now
 title: ESP-MESH 与 ESP-NOW
 sidebar_position: 6
-description: 无路由器场景的两种组网——ESP-NOW 点对点快报与 ESP-MESH 多跳接力网。
+description: ESP-NOW 的帧长、peer 表、加密与重发，ESP-WIFI-MESH 的树形组网、自愈与 OTA，附官方吞吐与延迟数字。
 ---
 
 # ESP-MESH 与 ESP-NOW
 
-没有路由器时，设备之间怎么通信？这两个协议是答案。它们都跑在 2.4G 射频上，但用法完全不同：
+没有路由器时，设备之间怎么通信？ESP32 给了两条路：**ESP-NOW** 是"无连接快报"，拿对方 MAC 地址直接发；**ESP-WIFI-MESH** 是"多跳树网"，节点互相接力，把数据一跳一跳送回根节点。
 
-- **ESP-NOW**：极简的"发一条消息"通道。不需要连路由器、不需要 IP 地址，拿对方 MAC 地址直接发。延迟只有几毫秒，适合遥控器、传感器互发数据这类"点对点快报"
-- **ESP-MESH**（新版本叫 **ESP-WIFI-MESH**）：让几十上百台设备**互相接力**组成一张网。离路由器最远的节点，数据由中间节点一跳一跳转发回来。适合覆盖大面积的传感网络
+这一页把两条路讲到能选型、能调通。Wi-Fi 连接本身见 [Wi-Fi 连接](./wifi)，TCP/IP 见 [lwIP](./lwip)，MQTT 见 [37 MQTT](../../hardware/esp-basics/37-mqtt)，射频链路预算见 [38 Wi-Fi 深入](../../hardware/esp-basics/38-wifi-deep)。本页只讲"没有路由器时设备之间怎么组网"。
 
-一句话选型：**几台设备互相传消息用 ESP-NOW；一大片设备要覆盖、要中继，用 ESP-MESH。**
+## 本课目标
 
-## 1. 两者的区别
+学完这一页，你应该能：
 
-| | ESP-NOW | ESP-MESH |
+- 说清 ESP-NOW 与 ESP-WIFI-MESH 各自解决什么问题，不把两者混用；
+- 知道 ESP-NOW 单包 250 字节（v1.0）与 1470 字节（v2.0）的来历，以及混用时的兼容规则；
+- 会配置 peer 表、信道与 PMK/LMK，知道加密 peer 的数量上限；
+- 会给 ESP-NOW 加应用层回执与序号，而不是把"发送回调成功"当成"对方收到了"；
+- 会读 ESP-WIFI-MESH 的根节点、层级、路由表与事件，能解释自愈过程。
+
+## 1. 两种协议的分工
+
+| 维度 | ESP-NOW | ESP-WIFI-MESH |
 | --- | --- | --- |
-| 拓扑 | 点对点（一对多广播） | 树形/网状，自动选根 |
-| 最大节点 | 加密连接 10 个 / 最多 20 个通道 | 理论上数百 |
-| 转发 | 无（收不到就直接丢了） | 中继节点会转发 |
-| 复杂度 | 低（几个 API） | 中（要理解树形结构） |
-| 适合 | 快速点对点、遥控 | 大范围覆盖、多跳 |
+| 连接方式 | 无连接，直接发厂商自定义动作帧 | 节点间建立 Wi-Fi 连接，组成树 |
+| 拓扑 | 点对点、一对多广播 | 树形，一个根节点，多层中继 |
+| 转发 | 不转发，收不到就丢 | 中间节点转发 |
+| 单包上限 | v1.0 250 字节，v2.0 1470 字节 | 1456 字节 |
+| 节点规模 | 单播配对 20 个；广播不计入 peer 表 | 官方称可到 1000 个，建议单网不超过 512 个 |
+| 延迟量级 | 单跳 10 ms 以内 | 每跳 10～30 ms，随层数累加 |
+| 需要 IP | 不需要 | 只有根节点对外部 IP 网络需要 TCP/IP |
+| 典型场景 | 遥控器、传感器快报、灯控 | 大面积覆盖、楼层/园区传感网、批量 OTA |
+
+一句话选型：**几台设备互发短消息用 ESP-NOW；一大片设备要覆盖、要中继、要统一升级，用 ESP-WIFI-MESH。**
 
 ```mermaid
-flowchart LR
-  subgraph ESP-NOW
-    A[设备A] <--> B[设备B]
-    A --> C[设备C]
-  end
-  subgraph ESP-MESH
-    D[Root] --- E[Node]
-    E --- F[Child]
-    E --- G[Child]
-    G --- H[深层节点]
-  end
+flowchart TD
+  A["设备之间要通信"] --> B{"要不要经过中间节点转发"}
+  B -->|"不要，点对点或广播"| C{"单包是否小于 250 字节"}
+  C -->|"是"| D["ESP-NOW 单播/广播"]
+  C -->|"否，且芯片支持 v2.0"| E["ESP-NOW v2.0，1470 字节"]
+  B -->|"要，覆盖大范围"| F{"是否已有路由器"}
+  F -->|"有"| G["ESP-WIFI-MESH 带路由模式"]
+  F -->|"没有"| H["ESP-WIFI-MESH 无路由模式"]
 ```
 
-## 2. ESP-NOW
+注意最后一条分支：无路由模式下，Mesh 节点的 softAP **不提供给手机等非 Mesh 设备连接**，只用于节点之间组网。要让手机配网或直连，应该用 ESP-Mesh-Lite 或在根节点上另开一个对外 AP。
+
+## 2. ESP-NOW 的帧格式与 250 字节
+
+ESP-NOW 把应用数据塞进一个 802.11 的**厂商自定义动作帧**（vendor-specific action frame），所以它不需要关联、不需要 IP，但仍然是标准 Wi-Fi 帧，会参与 CSMA/CA。
+
+| 字段 | 长度 | 说明 |
+| --- | --- | --- |
+| MAC Header | 24 字节 | FromDS/ToDS 都为 0，第一地址是目的、第二是源 |
+| Category Code | 1 字节 | 固定 127，表示厂商自定义 |
+| Organization Identifier | 3 字节 | 默认 0x18fe34，乐鑫的 OUI |
+| Random Values | 4 字节 | 防重放 |
+| Vendor Specific Content | 7 字节起 | 厂商自定义元素，应用数据在这里 |
+| FCS | 4 字节 | 帧校验 |
+
+厂商自定义元素本身还有 Element ID（221）、Length、OUI、Type、Version 等字段。**v1.0 的 Body 最多 250 字节**：因为 802.11 元素的 Length 字段只有 1 字节，最大 255，减去 OUI、Type、Version 等 5 字节开销，只剩 250。v2.0 把多个元素拼在一个动作帧里，才做到 1470 字节。
+
+| 版本 | 单包上限 | ESP-IDF 支持情况 | 兼容规则 |
+| --- | --- | --- | --- |
+| v1.0 | 250 字节 | 所有版本 | 只收 v1.0；收到不超过 250 字节的 v2.0 包也能收 |
+| v2.0 | 1470 字节 | v5.4 起；v5.4.0/5.4.1 曾按 1490 字节，v5.4.2 起改为 1470 | 能收 v1.0 与 v2.0 |
+
+混用网络里，**发送方把包压到 250 字节以内**最省事。超过 250 字节时，v1.0 设备只会保留前 250 字节或整包丢弃，不会报错给你。
+
+到手的芯片到底支持哪一代，不要按型号猜：运行时调 `esp_now_get_version()` 读版本号，再配合 `ESP_NOW_MAX_DATA_LEN` 与 `ESP_NOW_MAX_DATA_LEN_V2` 两个宏确认。
+
+## 3. peer 表、信道与加密
+
+ESP-NOW 发送前要把对方加入 **peer 表**；接收端不强制加 peer，但不加 peer 时只能收广播和未加密单播。
+
+| 限制项 | 数值 | 说明 |
+| --- | --- | --- |
+| peer 总数 | 20 | `ESP_NOW_MAX_TOTAL_PEER_NUM` |
+| 加密 peer 数 | IDF v5.1 起默认 7、最大 17；v5.1 之前固定 6 | `CONFIG_ESP_WIFI_ESPNOW_MAX_ENCRYPT_NUM` |
+| ESP32-C2 例外 | 默认 2、最大 4 | 同上，按芯片能力 |
+| 信道范围 | 0～14 | 0 表示跟随当前信道 |
+
+加密用 CCMP，密钥体系分两层：
+
+- **PMK**（Primary Master Key）16 字节，用 AES-128 加密 LMK；不设就用默认值。
+- **LMK**（Local Master Key）16 字节，每个 peer 一把，用来加密该 peer 的动作帧；不设就不加密。
+- **广播不能加密**。多播/广播帧是明文，敏感数据要自己在应用层加密。
+
+信道是最常见的"发了没反应"：ESP-NOW 不走 Wi-Fi 关联，但射频必须停在同一信道。设备连上 AP 后**不能再切信道**，ESP-NOW 只能跟随 AP 的信道；没连 AP 时可以用 `esp_wifi_set_channel()` 指定。
 
 ```c
 #include "esp_now.h"
 #include "esp_wifi.h"
+#include "string.h"
 
-static uint8_t peer_mac[6] = { 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF };  // 对方的 MAC
+static uint8_t s_peer_mac[6] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF};
+static const uint8_t s_pmk[16] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
 
-// 收到消息的回调（L0 的回调模式）
-void on_recv(const esp_now_recv_info_t *info, const uint8_t *data, int len) {
-    // info->src_addr 是发件人 MAC，data 是内容
-    printf("收到 %d 字节\n", len);
-}
+void now_init(void)
+{
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+    ESP_ERROR_CHECK(esp_wifi_start());
+    ESP_ERROR_CHECK(esp_wifi_set_channel(6, WIFI_SECOND_CHAN_NONE));
 
-void now_init(void) {
-    // 1. WiFi 先初始化到"不连接"状态（ESP-NOW 借用 WiFi 射频但不连路由器）
-    esp_wifi_set_mode(WIFI_MODE_STA);
-    esp_wifi_start();
-    esp_wifi_set_channel(6, WIFI_SECOND_CHAN_NONE);   // 信道必须一致！
+    ESP_ERROR_CHECK(esp_now_init());
+    ESP_ERROR_CHECK(esp_now_set_pmk(s_pmk));
 
-    // 2. ESP-NOW 初始化
-    esp_now_init();
-    esp_now_register_recv_cb(on_recv);
-
-    // 3. 添加对端
     esp_now_peer_info_t peer = {0};
-    memcpy(peer.peer_addr, peer_mac, 6);
-    peer.channel = 6;
-    peer.encrypt = false;                  // 先不加密（调试）
-    esp_now_add_peer(&peer);
-}
-
-void now_send(void) {
-    uint8_t data[] = {1, 2, 3};
-    esp_now_send(peer_mac, data, sizeof(data));   // 发完就返回，不管对方收没收到
+    memcpy(peer.peer_addr, s_peer_mac, 6);
+    peer.channel = 6;              /* 0 = 跟随当前信道 */
+    peer.ifidx = WIFI_IF_STA;
+    peer.encrypt = true;
+    for (int i = 0; i < 16; i++) {
+        peer.lmk[i] = (uint8_t)(0xA0 + i);
+    }
+    ESP_ERROR_CHECK(esp_now_add_peer(&peer));
 }
 ```
 
-### 要点逐条
+广播地址是 `FF:FF:FF:FF:FF:FF`。发广播前**也必须把广播地址加进 peer 表**，否则 `esp_now_send()` 返回 `ESP_ERR_ESPNOW_NOT_FOUND`。广播不加密，也不需要 LMK。
 
-1. **信道必须一致**：ESP-NOW 不走 WiFi 关联，但要先 `esp_wifi_set_channel()`，所有设备要在同一信道——"对讲机不在一个频道就什么都听不见"
-2. **发送是"发射后不管"**：`esp_now_send` 只是把包射出去。要确认送达，需要对方回一条消息（自己实现"回执"），或注册发送回调看状态
-3. **单包上限 250 字节**：大数据自己分片
-4. **广播地址（FF:FF:FF:FF:FF:FF）**：发给它 = 同信道所有设备都能收到——一对多就是广播地址
-5. **加密**：`peer.encrypt = true` 并配置 LMK 密钥可对单个对端加密；广播数据是明文可见的（同信道任何设备都能收到），敏感数据自己在上层加密
+## 4. 发送回调不等于对方收到
 
-**典型应用**：遥控手柄 → 小车（延迟 5ms 级）；温度节点 → 网关（免路由器组网）；一把遥控器控制多个灯（广播）。
+`esp_now_send()` 是异步的：它把帧交给 Wi-Fi 驱动就返回。发送回调里的 `ESP_NOW_SEND_SUCCESS` 只表示**MAC 层收到了 ACK**，不保证对方应用层处理了；对方任务忙、队列满、回调里丢包，都可能让数据消失。
 
-## 3. ESP-MESH
+官方文档给的可靠做法是：**接收方回一条 ACK，发送方超时重发，并给数据加序号去重。**
 
-MESH 把几十上百台设备组织成一棵树：**Root**（树根，连路由器）→ 一级节点 → 二级节点……数据从叶子往根逐跳汇聚。组网是自动的——新节点上电后自己找最近的父节点加入。
+```c
+typedef struct {
+    uint32_t seq;
+    uint8_t  payload[64];
+} now_msg_t;
 
-MESH 的 API 围绕一张配置表（`mesh_cfg_t`）展开：填网络 ID、信道、路由器信息（Root 节点才填）、事件回调，然后 `esp_mesh_init` + `esp_mesh_set_config` + `esp_mesh_start`。流程骨架：
+static uint32_t s_seq;
+static volatile bool s_waiting_ack;
+
+/* 发送回调：只清标志，不做长活 */
+static void on_sent(const uint8_t *mac_addr, esp_now_send_status_t status)
+{
+    s_waiting_ack = (status != ESP_NOW_SEND_SUCCESS);
+}
+
+/* 接收回调：在 Wi-Fi 任务里，尽快拷走数据 */
+static void on_recv(const esp_now_recv_info_t *info, const uint8_t *data, int len)
+{
+    if (len != sizeof(now_msg_t)) {
+        return;
+    }
+    const now_msg_t *msg = (const now_msg_t *)data;
+    /* 这里只做入队，解析放到应用任务 */
+    xQueueSend(s_now_queue, msg, 0);
+}
+
+/* 应用任务里发送，等上一包回调返回后再发下一包 */
+bool now_send_reliable(const uint8_t *mac, now_msg_t *msg)
+{
+    msg->seq = ++s_seq;
+    s_waiting_ack = true;
+    if (esp_now_send(mac, (uint8_t *)msg, sizeof(*msg)) != ESP_OK) {
+        return false;
+    }
+
+    /* 等待回调或超时；超时后重发，最多 3 次 */
+    for (int retry = 0; retry < 3 && s_waiting_ack; retry++) {
+        vTaskDelay(pdMS_TO_TICKS(20));
+        if (s_waiting_ack) {
+            esp_now_send(mac, (uint8_t *)msg, sizeof(*msg));
+        }
+    }
+    return !s_waiting_ack;
+}
+```
+
+两个硬约束：
+
+1. **上一包的发送回调返回前，不要发下一包。** 官方文档明确说，两包间隔太短会导致发送回调乱序，你就无法把回调对应到具体某一包。
+2. **回调运行在高优先级 Wi-Fi 任务里。** 回调里只做拷贝、置标志、入队；解析、打印、写 Flash 都放到低优先级任务。
+
+常见错误码与含义：
+
+| 返回值 | 含义 | 处理 |
+| --- | --- | --- |
+| `ESP_ERR_ESPNOW_NOT_FOUND` | peer 不在表里 | 先 `esp_now_add_peer()`，广播地址也要加 |
+| `ESP_ERR_ESPNOW_CHAN` | 当前信道与 peer 信道不一致 | 检查 `esp_wifi_set_channel()` 与 AP 信道 |
+| `ESP_ERR_ESPNOW_IF` | 接口不匹配 | peer 的 `ifidx` 要与发送接口一致 |
+| `ESP_ERR_ESPNOW_NO_MEM` | 内存不足 | 延迟后再发，别死循环重试 |
+| `ESP_ERR_ESPNOW_FULL` | peer 表满 | 删掉不用的 peer，或改用广播 |
+
+需要信号强度时，接收回调的 `info->rx_ctrl->rssi` 可以直接读（IDF v5.0.1 起回调参数是 `esp_now_recv_info_t`）。老版本回调没有 `rx_ctrl`，只能靠抓包或升级 IDF。
+
+## 5. 吞吐与延迟：用官方数字，不靠感觉
+
+Espressif 的 ESP-FAQ 给了一组可复现的测试条件：ESP32-DevKitC V4、STA 模式、默认 PHY 1 Mbps，**空旷环境约 214 Kbps，屏蔽箱内约 555 Kbps**。Techpedia 的 Mesh 方案对比表则给出：ESP-NOW 单跳吞吐小于 0.5 Mbps、单跳延迟 10 ms 以内、建议节点距离不超过 150 m、节点数小于 100。
+
+| 指标 | 官方数字 | 条件 |
+| --- | --- | --- |
+| 默认 PHY 速率 | 1 Mbps | 未调用限速 API |
+| 一对一吞吐（空旷） | 约 214 Kbps | ESP32-DevKitC V4，STA |
+| 一对一吞吐（屏蔽箱） | 约 555 Kbps | 同上，隔离干扰 |
+| 单跳吞吐上限 | 小于 0.5 Mbps | Mesh 方案对比口径 |
+| 单跳延迟 | 10 ms 以内 | 150 m 内 |
+| 建议距离 | 不超过 150 m | 空旷极限可到 300 m |
+
+把 250 字节按 1 Mbps 串行化，理论只要 2 ms；实测 214 Kbps 对应 250 字节约 9.3 ms 一包。差出来的部分是前导码、ACK、退避和重传。**所以规划带宽时按 200 Kbps 量级算，不要按 1 Mbps 算。** 每秒采 100 次、每次 250 字节就需要 200 Kbps，已经贴着上限，实际要留一半余量，或者把上报周期拉长。
+
+## 6. ESP-WIFI-MESH 的树形结构
+
+ESP-WIFI-MESH 让每个节点同时当 station 和 softAP：station 接口连父节点（上游），softAP 接口接子节点（下游）。Wi-Fi 本身限制 station 同时只连一个 AP，于是天然形成一棵树。
+
+```mermaid
+flowchart TD
+  R["Root：唯一连路由器的节点"] --> A["第二层节点 A"]
+  R --> B["第二层节点 B"]
+  A --> C["第三层节点 C"]
+  A --> D["第三层节点 D"]
+  B --> E["第三层节点 E"]
+  C --> F["叶子节点 F"]
+```
+
+| 角色 | 能做什么 | 不能做什么 |
+| --- | --- | --- |
+| Root | 连路由器，转发全网进出数据 | 一个网络只能有一个 |
+| Intermediate Parent | 一个上游、多个下游，转发别人的包 | 不能绕过父节点直接连路由器 |
+| Leaf | 只收发自己的包 | 不能再接子节点 |
+| Idle | 还没入网，扫描候选父节点 | 不能转发 |
+
+组网是自发的，顺序可以概括成四步：
+
+1. **选根**：谁连上路由器谁当根；也可以配置指定根。自组网模式下，根掉线后第二层节点会重新选举。
+2. **第二层成形**：根附近的空闲节点连上来，成为中间父节点。
+3. **逐层展开**：其余节点连到范围内的中间父节点，直到没有空闲节点或到达层数上限。
+4. **层数封顶**：处在最大层的节点自动变成叶子，不能再接子节点，防止树继续变深。
+
+父节点怎么选？先看**层数最浅**，同层再看**子节点最少**，同时还要通过 RSSI 门限。这样既压层数，又做负载均衡。节点还会在发现更浅的父节点时自动切换（Parent Node Switching），所以拓扑不是一次定死。
+
+容量与限制：
+
+| 项 | 数值 | 出处 |
+| --- | --- | --- |
+| 单网节点数 | 官方称 1000 个；建议稳定不超过 512 个 | ESP-FAQ Wi-Fi Mesh |
+| 树形最大层数 | 25 | ESP-FAQ，`esp_mesh_set_max_layer()` |
+| 链形最大层数 | 1000 | 同上 |
+| 单包最大长度 | 1456 字节 | ESP-FAQ |
+| 协议栈内存占用 | 约 60 KB | ESP-FAQ，典型应用不需要 PSRAM |
+
+"1000 个"是能力上限，不是体验承诺。节点越多，根节点的转发与路由表压力越大，官方建议单网控制在 512 个以内。
+
+## 7. 组网代码与事件
+
+Mesh 的 API 围绕 `mesh_cfg_t` 展开。启动 Mesh 之前，LwIP、事件循环与 Wi-Fi 必须先就位；所有节点必须配置**相同的 mesh_id、路由器信息与 softAP 配置**，否则入不了同一个网。
 
 ```c
 #include "esp_mesh.h"
+#include "esp_wifi.h"
+#include "esp_netif.h"
+#include "esp_event.h"
+#include "string.h"
 
-mesh_cfg_t cfg = {
-    .channel     = 6,                          // 全网统一信道
-    .mesh_id     = /* 全网统一的 6 字节 ID */,
-    .router      = /* Root 节点填：路由器 SSID/密码 */,
-    .event_cb    = &mesh_event_handler,        // 组网事件（入网/掉线/数据）
-};
-esp_mesh_init();
-esp_mesh_set_config(&cfg);
-esp_mesh_start();
+static const uint8_t s_mesh_id[6] = {0x77, 0x77, 0x77, 0x77, 0x77, 0x77};
+
+static void mesh_event_handler(void *arg, esp_event_base_t base,
+                               int32_t id, void *data)
+{
+    mesh_event_info_t *info = (mesh_event_info_t *)data;
+    switch (id) {
+    case MESH_EVENT_STARTED:
+        ESP_LOGI("MESH", "started");
+        break;
+    case MESH_EVENT_PARENT_CONNECTED:
+        ESP_LOGI("MESH", "parent connected, layer=%d root=%d",
+                 esp_mesh_get_layer(), info->parent_connected.is_root);
+        break;
+    case MESH_EVENT_PARENT_DISCONNECTED:
+        ESP_LOGW("MESH", "parent lost, reason=%d", info->parent_disconnected.reason);
+        break;
+    case MESH_EVENT_ROOT_ADDRESS:
+        ESP_LOGI("MESH", "root is ready");
+        break;
+    default:
+        break;
+    }
+}
+
+void mesh_start(void)
+{
+    /* 前置条件：每个可能成为根的节点都要初始化 LwIP */
+    ESP_ERROR_CHECK(esp_netif_init());
+    ESP_ERROR_CHECK(esp_event_loop_create_default());
+    wifi_init_config_t wcfg = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_ERROR_CHECK(esp_wifi_init(&wcfg));
+    ESP_ERROR_CHECK(esp_wifi_set_storage(WIFI_STORAGE_FLASH));
+    ESP_ERROR_CHECK(esp_wifi_start());
+
+    ESP_ERROR_CHECK(esp_mesh_init());
+    ESP_ERROR_CHECK(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID,
+                                               mesh_event_handler, NULL));
+
+    mesh_cfg_t cfg = MESH_INIT_CONFIG_DEFAULT();
+    cfg.channel = 6;
+    memcpy((uint8_t *)&cfg.mesh_id, s_mesh_id, 6);
+
+    cfg.router.ssid_len = strlen("your-router-ssid");
+    memcpy(cfg.router.ssid, "your-router-ssid", cfg.router.ssid_len);
+    memcpy(cfg.router.password, "your-router-password", strlen("your-router-password"));
+
+    /* softAP 密码 8～64 字符，最多 10 个连接 */
+    cfg.mesh_ap.max_connection = 6;
+    memcpy(cfg.mesh_ap.password, "mesh-ap-password", strlen("mesh-ap-password"));
+
+    ESP_ERROR_CHECK(esp_mesh_set_config(&cfg));
+    ESP_ERROR_CHECK(esp_mesh_start());
+}
 ```
 
-关键概念：
+常见事件与含义：
 
-| 概念 | 含义 |
+| 事件 | 什么时候来 | 该做什么 |
+| --- | --- | --- |
+| `MESH_EVENT_STARTED` | `esp_mesh_start()` 成功 | 打印节点类型，等待入网 |
+| `MESH_EVENT_PARENT_CONNECTED` | 连上父节点 | 可以开始发数据；根节点会先连路由器 |
+| `MESH_EVENT_PARENT_DISCONNECTED` | 父节点掉线 | 不要立刻重启，等自愈；持续失败再查配置与 RSSI |
+| `MESH_EVENT_ROOT_ADDRESS` | 根已就绪 | 可以开始往根发送上行数据 |
+| `MESH_EVENT_CHILD_CONNECTED` | 有子节点加入 | 更新本地节点计数 |
+| `MESH_EVENT_LAYER_CHANGE` | 层数变化 | 重新评估父节点质量 |
+
+发数据用 `esp_mesh_send()`。注意它只负责 Mesh 内部；叶子节点要发给外网服务器，必须先发给根，由根转发。
+
+```c
+void mesh_send_to_root(const char *text)
+{
+    mesh_data_t data = {
+        .data = (uint8_t *)text,
+        .size = strlen(text),
+        .proto = MESH_PROTO_BIN,
+        .tos = MESH_TOS_P2P,
+    };
+    /* to = NULL 表示发给根；MESH_DATA_TODS 表示上行 */
+    ESP_ERROR_CHECK(esp_mesh_send(NULL, &data, MESH_DATA_TODS, NULL, 0));
+}
+```
+
+## 8. 自愈与 OTA
+
+ESP-WIFI-MESH 的自愈是自动的：父节点掉线后，子节点重新扫描、重新选父；根节点掉线后，第二层节点发起选举，路由器 RSSI 最强的那个当新根，其余节点连到新根。官方给出的性能量级如下（测试条件：100 个节点、每节点最多 6 个下游、最大 6 层）：
+
+| 指标 | 官方数字 |
 | --- | --- |
-| Root | 连接路由器的节点，承担全网对外的出入口 |
-| Child | 直连 Root 或其它节点的子节点 |
-| 层数上限 | `CONFIG_ESP_MESH_MAX_LAYER`，默认 6 层 |
-| 自组网 | 谁连上路由器谁自动当 Root；Root 掉线时别的节点自动顶上 |
+| 从零组网时间 | 小于 60 秒 |
+| 根节点故障恢复 | 小于 10 秒 |
+| 子节点故障恢复 | 小于 5 秒 |
+| 每跳延迟 | 10～30 ms |
 
-注意：IDF 5.x 里旧的 `esp_mesh` 组件已被标记过时，新项目用 **esp-wifi-mesh** 组件（`idf.py add-dependency "espressif/esp-wifi-mesh"`），API 思想一致、实现更稳。**Mesh 参数组合多、调通门槛高，务必从官方示例 `examples/wifi/esp_wifi_mesh` 改起，不要从零写。**
+这些数字是测试条件下的量级，不是保证值；层数越深、干扰越大，恢复越慢。根节点切换只在**自组网模式**下支持，指定根的模式没有选举。
 
-部署建议：整个区域只让一个节点连路由器，其余全走 Mesh，这样能最大化省电（Mesh 节点常供电）。
+OTA 在 Mesh 里不能按"每个节点自己去下载"做，也不能"根节点把整个固件一次发给所有节点"。官方方案是：
 
-## 4. 选型建议
+1. 根节点连服务器，把固件下载到自己的 `ota_0` 或 `ota_1` 分区；
+2. 根节点把固件切成固定大小的分片，按 MAC 地址分发给目标节点；
+3. 每个节点收到分片后写入 Flash 并记录进度，缺哪片补哪片；
+4. 全部分片到齐后，节点在 `otadata` 分区标记下次启动的分区，由根节点发重启命令；
+5. 重启后各节点上报版本，主机确认升级完成。
 
-| 需求 | 选择 |
-| --- | --- |
-| 两个设备之间快速通信 | ESP-NOW |
-| 一对多广播（比如手环控制多个灯） | ESP-NOW 广播地址 |
-| 家庭/工厂大范围覆盖 | ESP-MESH |
-| 节点数 > 20 | ESP-MESH（且要规划信道） |
-| 需要跨楼层/室外远距离 | 都不行——电磁波穿墙衰减大，需要中继或 WiFi + 网关 |
+```mermaid
+sequenceDiagram
+  participant H as 主机/服务器
+  participant R as 根节点
+  participant N as 目标节点
+  H->>R: 固件 + 待升级设备列表
+  R->>R: 写入 ota_0/ota_1，校验长度
+  loop 每个分片
+    R->>N: 分片（组播/逐节点）
+    N->>N: 写 Flash，记录进度
+    N-->>R: 进度与缺片报告
+  end
+  R->>N: 重启命令
+  N-->>R: 上报新版本号
+  R-->>H: 汇总升级结果
+```
 
-:::warning[2.4G 频段拥挤]
-ESP-NOW 和 Mesh 都在 2.4G，环境里 WiFi 很多时互相干扰。部署前一定要扫信道，选干扰最小的（通常 1/6/11 中最空的那个）。Mesh 全网必须同信道——**信道规划是 Mesh 组网成败的第一关**。
-:::
+Espressif 的 Mupgrade 方案把这个流程做成了库，带断点续传、miniz 压缩、组播转发、CRC 校验与版本回退。三条纪律：
+
+- **分区表必须有 `otadata`、`ota_0`、`ota_1`**，固件不能超过分区大小；
+- **不要端到端传整个固件**：Mesh 只保证逐跳可靠，不保证端到端可靠，整包传必然丢；
+- **不要设备对设备升级**：版本不一致会把网络拆成孤岛。
+
+## 9. 选型与部署
+
+| 需求 | 选择 | 理由 |
+| --- | --- | --- |
+| 遥控器控制几个灯 | ESP-NOW 广播 | 不用配对 20 个 peer，载荷里带目标地址 |
+| 两个传感器互发 100 字节 | ESP-NOW 单播 | 延迟最低，代码最少 |
+| 一栋楼 200 个节点上报 | ESP-WIFI-MESH | 需要中继与统一 OTA |
+| 手机要直接连设备配置 | ESP-Mesh-Lite 或根节点另开 AP | 原生 Mesh 的 softAP 不接非 Mesh 设备 |
+| 需要 IP 到每个节点 | 不要用原生 Mesh | 只有根节点有 IP；考虑 Mesh-Lite 或 Thread |
+
+部署前按顺序检查：**信道**先用 Wi-Fi 扫描找 1/6/11 里最空的一个；**距离与层数**相邻节点控制在 150 m 内、树高层数别超过 6 层；**根节点**放在路由器信号好又能覆盖第一层的位置，它是单点，要给稳定供电；**规模**超过 100 个节点就按 512 的上限规划；**升级**先在小规模子网验证 Mupgrade 的分片、回滚与断电恢复。
+
+## 10. 验证：怎么确认真的通了
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 发送是否成功 | 发送回调的 `status` | 连续多次 `ESP_NOW_SEND_SUCCESS` |
+| 链路质量 | `info->rx_ctrl->rssi` | 稳定在 -70 dBm 以内更可靠 |
+| Mesh 是否入网 | `esp_mesh_is_root()`、`esp_mesh_get_layer()` | 层数稳定，根节点唯一 |
+| 丢包 | 应用层序号 + 接收计数 | 连续 1000 包丢包率可接受 |
+
+串口日志里能看到 `parent connected` 的 layer 与 root 字段；断开父节点后，应在 10 秒内重新出现。注意：**不要用 ping 验证 Mesh 内部连通性**。原生 Mesh 的转发在 Mesh 层完成，只有根节点有 IP；叶子节点之间没有 IP 可达性。验证要用 `esp_mesh_send()` 的应用层回执。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `esp_now_send` 返回 `NOT_FOUND` | 目标没加 peer，广播地址也没加 | 发送前统一 `esp_now_add_peer()` |
+| 发送回调成功但对方没收到 | 回调只代表 MAC 层 ACK | 应用层加回执与序号 |
+| 两台设备离得很近却收不到 | 信道不同，或一台连了 AP 被切走 | 统一信道；连 AP 后不要手动切信道 |
+| Mesh 节点一直 Idle | 信道、mesh_id、路由器配置不一致，或 RSSI 低于门限 | 逐项核对配置；临时降 RSSI 门限排查 |
+| OTA 到一半失败 | 整包传输、分区不够、断电 | 用 Mupgrade 分片；检查分区表与掉电恢复 |
+| 节点数一多就丢包 | 根节点转发瓶颈 | 控制单网规模，增加根节点带宽或分层汇聚 |
 
 ## 下一步
 
-[L6 系统能力](../l6-system/)
+- Wi-Fi 连接与省电：[Wi-Fi 连接](./wifi)
+- TCP/IP 与 socket：[lwIP](./lwip)
+- 固件升级的通用流程：[OTA](./ota)
+- 低功耗与睡眠：[功耗管理](../l6-system/power)
+- 系统能力总览：[L6 系统能力](../l6-system/)
+- 射频链路与天线：[Wi-Fi 深入](../../hardware/esp-basics/38-wifi-deep)
+
+## 参考资料
+
+1. Espressif，ESP-IDF Programming Guide v6.1，ESP-NOW（帧格式、250/1470 字节、peer 上限、发送回调语义）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html
+2. Espressif，ESP-IDF Programming Guide v6.1，ESP-WIFI-MESH（树形结构、路由表、性能数字）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-wifi-mesh.html
+3. Espressif，ESP-FAQ，ESP-NOW（1 Mbps、214/555 Kbps 实测、v1.0/v2.0 差异、加密 peer 数量）：https://docs.espressif.com/projects/esp-faq/en/latest/application-solution/esp-now.html
+4. Espressif，ESP-Techpedia，Comparison of Different Mesh Solutions（单跳吞吐与延迟、距离、节点数）：https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/solution-introduction/mesh/mesh-comparison.html
+5. Espressif，ESP-FAQ，ESP-WIFI-MESH Application Framework（1000 节点/512 建议、60 KB 内存、1456 字节、25 层、OTA 方式）：https://docs.espressif.com/projects/esp-faq/en/latest/application-solution/wifi-mesh-development-framework.html
+6. Espressif，ESP-MDF Programming Guide，Mupgrade（分片、断点续传、组播、CRC、分区要求）：https://docs.espressif.com/projects/esp-mdf/en/latest/api-guides/mupgrade.html
