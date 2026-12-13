@@ -65,11 +65,11 @@ NEO-M8 不是一颗芯片，而是一个系列四个变体，差异集中在**�
 | 水平精度 | 2.5 m CEP（GPS + GLONASS） | 1.5 m CEP |
 | 冷启动 | 26 s | 23～28 s（随星座组合） |
 | 热启动 | 1 s | 1 s |
-| **最大更新率** | 5 Hz 并发 / 10 Hz 单系统 | 默认 10 Hz（默认星座组合），高性能模式 20 Hz |
+| **最大更新率** | 5 Hz 并发 / 10 Hz 单系统 | 10 Hz（GPS + Galileo），高性能 20 Hz；出厂默认组合 GPS + Galileo + 北斗 B1I 为 3 Hz（高性能 12 Hz） |
 | 跟踪灵敏度 | −167 dBm | −167 dBm |
 | 备份域 | V_BCKP 1.4～3.6 V | 硬件备份 + 软件待机，V_BCKP 独立 |
 
-M8N 一列来自 NEO-M8 数据手册 §1.3 Table 1；M10S 一列来自 MAX-M10S 数据手册 §1.2 Table 1、Table 2。**注意更新率的写法**：NEO-M8 的 5 Hz 是「双系统并发」的上限，单系统可以到 10 Hz（M8Q 单系统 18 Hz）；M10S 的 20 Hz 需要"high performance"配置。
+M8N 一列来自 NEO-M8 数据手册 §1.3 Table 1；M10S 一列来自 MAX-M10S 数据手册 §1.2 Table 1、Table 2。**注意更新率的写法**：NEO-M8 的 5 Hz 是「双系统并发」的上限，单系统可以到 10 Hz（M8Q 单系统 18 Hz）；M10S 的 10/20 Hz 是 GPS + Galileo 组合，20 Hz 需要"high performance"配置，而出厂默认的 GPS + Galileo + 北斗 B1I 组合只有 3 Hz（高性能 12 Hz）。
 
 ### 2.2 选型四问
 
@@ -237,11 +237,11 @@ NEO-M8 的标称值（§1.3 Table 1，条件：所有卫星 −130 dBm，Galileo
 
 | 服务 | 数据从哪来 | 有效期 | 前提 |
 | --- | --- | --- | --- |
-| **AssistNow Online** | 联网向 u-blox 服务器取 | 数小时 | 设备能上网 |
+| **AssistNow Online** | 联网向 u-blox 服务器取 | 随星历有效（约 4 小时） | 设备能上网 |
 | **AssistNow Offline** | 提前下载长期轨道数据 | 最长 35 天 | 有 Flash 存（M8N/J） |
 | **AssistNow Autonomous** | 模块自己根据历史星历预测 | Flash 版 6 天，ROM 版 3 天（仅 GPS） | 之前收到过星历 |
 
-来源：§1.6.1～§1.6.3。**Offline 只覆盖 GPS 与 GLONASS**，北斗和 Galileo 不支持（§1.6.2 的说明），这一点常被忽略。
+来源：§1.6.1～§1.6.3。Online 的有效期手册没有单独给数字，这里按星历有效期（§14，约 4 小时）表述；**Offline 只覆盖 GPS 与 GLONASS**，北斗和 Galileo 不支持（§1.6.2 的说明），这一点常被忽略。
 
 ## 7. 精度指标：2.5 m 到底是什么意思
 

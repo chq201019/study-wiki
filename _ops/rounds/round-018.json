@@ -81,6 +81,14 @@
       "id": "V-gnss-module",
       "lane": "V",
       "path": "docs/hardware/gnss/01-module-antenna.mdx",
+      "verify": {
+        "claims": 67,
+        "correct": 65,
+        "fixed": 1,
+        "downgraded": 1,
+        "report": "_ops/rounds/round-018-verify.md",
+        "summary": "改正 M10S 更新率（10/20 Hz 只属 GPS+Galileo，出厂默认 B1I 组合 3/12 Hz）；AssistNow Online「数小时」无原文，降级为随星历约 4 小时；变体/供电/备份/接口/SPI 时序/天线/PSM 全部对上 NEO-M8 DS。"
+      },
       "title": "GNSS 模块与天线：从冷启动到定位",
       "strict": true,
       "lines_before": 313,
@@ -95,6 +103,14 @@
       "id": "V-gnss-nmea",
       "lane": "V",
       "path": "docs/hardware/gnss/02-nmea-ubx.mdx",
+      "verify": {
+        "claims": 59,
+        "correct": 57,
+        "fixed": 2,
+        "downgraded": 0,
+        "report": "_ops/rounds/round-018-verify.md",
+        "summary": "改正 CFG-NAV5 字段名 staticHoldThreshold→staticHoldThr、WGS84 出处改为 §8.7+§31.2.4.1；GGA/RMC/GSA/GSV/VTG 字段、NAV-PVT 偏移、CFG-MSG/PRT/RATE/GNSS、nano 与闰秒、PPS 建议全部对上协议规范。"
+      },
       "title": "NMEA 与 UBX：把定位数据读出来",
       "strict": true,
       "lines_before": 322,
@@ -109,6 +125,14 @@
       "id": "V-lwip",
       "lane": "V",
       "path": "docs/course/l5-wireless/lwip.mdx",
+      "verify": {
+        "claims": 55,
+        "correct": 53,
+        "fixed": 2,
+        "downgraded": 0,
+        "report": "_ops/rounds/round-018-verify.md",
+        "summary": "改正广播 EACCES 的说法（ESP-IDF 的 IP_SOF_BROADCAST 默认 0，不设也能发；Linux 才 EACCES）与坑表同一处；Kconfig 默认值、优先级 18、Netconn/Raw API、HTTP/TLS/MQTT 默认值全部对上 v6.1.1 与官方文档；补 MQTT v6.0 迁移指南与 esp-lwip/lwipopts 两条来源。"
+      },
       "title": "lwIP 与网络栈",
       "strict": true,
       "lines_before": 372,
@@ -123,6 +147,14 @@
       "id": "V-ble",
       "lane": "V",
       "path": "docs/course/l5-wireless/ble.mdx",
+      "verify": {
+        "claims": 44,
+        "correct": 43,
+        "fixed": 1,
+        "downgraded": 0,
+        "report": "_ops/rounds/round-018-verify.md",
+        "summary": "改正 1 s 连接功耗 150→157 µA（按页内公式复算）；广播 31/254/1650、间隔 20 ms～10.24 s、连接 7.5 ms～4 s、延迟 0～499、监督超时 0x000A～0x0C80、MTU 23/247、S3 176/93/7 µA 全部对上官方文档/Core Spec；补 Core Spec Vol 6 Part B 来源。"
+      },
       "title": "BLE 深度",
       "strict": true,
       "lines_before": 285,
@@ -259,6 +291,7 @@
     "Q 只有一条：hardware/index.mdx 十二→十三 + 调试与追踪专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（定位与 GNSS 之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200（本轮 UM1718/DS5319 已实测）；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；Nordic/silabs/JEDEC 403；u-blox 正确路径不带括号。",
     "来源实测与坑：任务单 19 个 URL 逐条实测全部 2xx。developer.arm.com 的文档页（CoreSight 规范 ihi0029、GNU Arm 下载页）对本机 fetch 一律 403（curl 200），改用 CMSIS-Core 文档（DWT/ITM/CoreDebug 寄存器定义）与 gcc.gnu.org/onlinedocs；launchpad.net 的 gcc-arm-embedded 页同样 403。",
-    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-018.json。"
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-018.json。",
+    "第 18 轮 V 完成：4 页 225 条断言（67/59/55/44），正确 218 / 已改正 6 / 无法核实并降级 1；逐条证据（型号+文档+章节/表号）在 _ops/rounds/round-018-verify.md。6 处改正：① gnss/01 M10S 更新率按星座组合改写（默认 GPS+Galileo+北斗 B1I 组合 3 Hz、高性能 12 Hz）；② gnss/02 CFG-NAV5 字段 staticHoldThreshold→staticHoldThr；③ gnss/02 WGS84 出处改为 §8.7/§31.2.4.1；④ lwip 广播 EACCES 改为「Linux 才 EACCES，ESP-IDF 的 IP_SOF_BROADCAST 默认 0，不设也能发」；⑤ lwip 坑表广播行同步；⑥ ble 1 s 连接功耗 150→157 µA。1 处降级：gnss/01 AssistNow Online「数小时」无原文，改为随星历约 4 小时。本机 gate 4 页 0 错 0 警、sources 21 URL 失败 0、六项检查全过、MDX 4/4 编译通过；未新增/删除页面（docs 仍 721），未碰 sidebars.ts，未改 E1/E2 页；研究目录 _ops/rounds/v18 与临时 round 已删。"
   ]
 }
