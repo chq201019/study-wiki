@@ -357,6 +357,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '调试与追踪（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/debug-trace/index'},
+      items: [
+        'hardware/debug-trace/index',
+        'hardware/debug-trace/01-swd-jtag',
+        'hardware/debug-trace/02-trace',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
