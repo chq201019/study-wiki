@@ -2,12 +2,12 @@
 id: 01-what-is-stm32
 title: 01 STM32 是什么
 sidebar_position: 1
-description: STM32 的字面含义、内部构成、Cortex-M 内核是什么、和电脑与 Arduino 的差别。
+description: STM32 的字面含义、家族与命名规则、Cortex-M 内核差异、最小系统，以及和 Arduino、ESP32、树莓派的定位对比。
 ---
 
 # 01 STM32 是什么
 
-**本课目标**：搞清 STM32 到底指什么，别被型号名和一堆术语搞晕。不用动手。
+**本课目标**：搞清 STM32 到底指什么，别被型号名和一堆术语搞晕。这一课不要求动手，但看完要能读懂常见型号，知道一块芯片要配哪些外围才能跑起来。
 
 ## 一句话
 
@@ -19,162 +19,363 @@ description: STM32 的字面含义、内部构成、Cortex-M 内核是什么、�
 | **M** | Microcontroller（单片机） |
 | **32** | 32 位架构 |
 
-**它是"什么外设都有、但默认不联网"的通用芯片。**
+**它是"什么外设都有、但默认不联网"的通用芯片。** 你给它供电、给它时钟、把程序烧进 Flash，它就按程序去控制引脚、采样电压、收发数据。
 
 ## 拆解一个型号：STM32F103C8T6
 
-这个型号就是著名的**「蓝板 Blue Pill」**上的芯片。
+这个型号是第三方「蓝板 Blue Pill」上最常见的芯片。命名规则写在数据手册的订购信息一节（DS5319 Rev 20 §7）：
 
 ```text
 STM32 F 103 C 8 T 6
- │    │  │   │ │ │ └─ 温度范围：6 = 工业级 -40~85℃
+ │    │  │   │ │ │ └─ 温度范围：6 = 工业级 -40～85 ℃
  │    │  │   │ │ └─── 封装：T = LQFP（四面扁平脚）
  │    │  │   │ └───── Flash 容量：8 = 64 KB
  │    │  │   └─────── 引脚数：C = 48 脚
- │    │  └─────────── 系列：103 = 基础型
- │    └────────────── 家族：F1 = Cortex-M3 主流档
+ │    │  └─────────── 子系列：103 = 性能线
+ │    └────────────── 产品类型：F = 通用型
  └─────────────────── ST 家 32 位 MCU
 ```
 
-:::tip[记住这张表，所有 STM32 型号都能读]
-规律全家族一致。**新手只需要会读这四段**：家族、系列、引脚数、Flash。
-
+:::tip[记住这四段，大部分型号都能读]
 | 位 | 含义 | 常见值 |
 | --- | --- | --- |
-| 家族 | 内核代次 | F1(M3) / F4(M4) / H7(M7) / G4 / L4(低功耗) |
-| 系列 | 外设组合 | 103 基础 / 411 高性能 / 431 带 DAC |
-| 引脚 | 封装引脚数 | T=36 / C=48 / R=64 / V=100 / Z=144 |
-| Flash | 存储大小 | 6=32K / 8=64K / B=128K / E=512K |
+| 产品类型 | 定位 | F 通用 / L 低功耗 / H 高性能 / G 主流模拟 / U 超低功耗 / W 无线 |
+| 子系列 | 外设组合 | 103 性能线 / 401 入门 M4 / 431 带模拟加速 / 743 高性能 |
+| 引脚数 | 封装引脚 | T=36 / C=48 / R=64 / V=100 |
+| Flash | 存储大小 | 6=32K / 8=64K / B=128K（其它字母查对应数据手册） |
 :::
 
-## Cortex-M 是什么
+**同一位数字在不同系列里不一定同义。** 比如 `103` 是 F1 的性能线，`401` 是 F4 的入门线；`8` 在 F103 上是 64 KB，在别的系列要重新查表。**读型号只能定位到"哪一档"，具体资源必须回到该型号的数据手册。**
 
-:::info[内核和外设是两回事]
-**Cortex-M 是 ARM 公司设计的 CPU 内核**，ST 买了授权，加上自己的外设做成 STM32。
+## 家族地图：字母代表定位
 
-```text
-ARM 设计内核（Cortex-M3/M4/M7）
-        ↓ 授权
-ST 用内核 + 自家外设 = STM32
-NXP 用内核 + 自家外设 = LPC
-Nordic 用内核 + 自家外设 = nRF
+```mermaid
+flowchart TD
+  A["STM32：ST 的 32 位 MCU"] --> B["F：通用型<br/>最经典、资料最多"]
+  A --> C["L：低功耗<br/>电池供电"]
+  A --> D["H：高性能<br/>大算力、大 RAM"]
+  A --> E["G：主流模拟<br/>电机、电源"]
+  A --> F["U：超低功耗 M33<br/>TrustZone"]
+  A --> G["W：无线<br/>WB：BLE / WL：Sub-GHz"]
+  B --> B1["F0 / F1 / F3"]
+  C --> C1["L0 / L1 / L4 / L5"]
+  D --> D1["F7 / H5 / H7"]
+  E --> E1["G0 / G4"]
 ```
 
-**所以不同厂家的 M3 芯片，CPU 指令集是一样的**——但外设寄存器完全不同（不能直接移植）。
+| 系列 | 定位 | 典型型号 | 什么时候选 |
+| --- | --- | --- | --- |
+| **F1** | Cortex-M3 主流 | STM32F103C8 | 入门、教学、老项目维护 |
+| **F4** | Cortex-M4F 带 FPU | STM32F401RE / F411RE | 需要浮点、DSP、USB |
+| **G4** | Cortex-M4F + 模拟加速 | STM32G431CB | 电机控制、数字电源 |
+| **L4** | Cortex-M4F 超低功耗 | STM32L431CC | 电池设备、低功耗采集 |
+| **H7** | Cortex-M7 高性能 | STM32H743ZI | 图形、复杂算法、大缓冲 |
+| **U5** | Cortex-M33 + TrustZone | STM32U575ZI | 安全 + 低功耗 |
+| **L0** | Cortex-M0+ 入门低功耗 | STM32L051C8 | 成本敏感的低功耗节点 |
 
-| 内核 | 特点 | 典型型号 |
-| --- | --- | --- |
-| Cortex-M0/M0+ | 最小最省电 | STM32F0 |
-| **Cortex-M3** | **经典主流** | **STM32F1** |
-| Cortex-M4 | **带 FPU（硬件浮点）** | STM32F4 / G4 / L4 |
-| Cortex-M7 | 高性能（400+ MHz） | STM32H7 |
+## 典型型号的硬指标
+
+下表只列**具体型号**，不拿系列名代替型号。每一行的数字都来自对应数据手册的 Features 列表或器件总表，版本号见文末参考资料。
+
+| 型号 | 内核 | 主频 | Flash | SRAM | 封装 | 数据手册 |
+| --- | --- | --- | --- | --- | --- | --- |
+| STM32F103C8 | Cortex-M3 | 72 MHz | 64 KB | 20 KB | LQFP48 | DS5319 Rev 20 表 2 |
+| STM32F401RE | Cortex-M4F | 84 MHz | 512 KB | 96 KB | LQFP64 | DS10086 Rev 5 Features |
+| STM32F411RE | Cortex-M4F | 100 MHz | 512 KB | 128 KB | LQFP64 | DS10314 Rev 8 Features |
+| STM32G431CB | Cortex-M4F | 170 MHz | 128 KB | 32 KB（22 + 10 CCM） | LQFP48 | DS12589 Rev 6 Features |
+| STM32L431CC | Cortex-M4F | 80 MHz | 256 KB | 64 KB | LQFP48 | DS11453 Rev 3 Features |
+| STM32H743ZI | Cortex-M7 | 480 MHz | 2 MB | 1 MB | LQFP144 | DS12110 Rev 11 Features |
+| STM32U575ZI | Cortex-M33 | 160 MHz | 2 MB | 786 KB | LQFP144 | DS13737 Rev 10 Features |
+| STM32L051C8 | Cortex-M0+ | 32 MHz | 64 KB | 8 KB | LQFP48 | DS10184 Rev 10 Features |
+
+:::warning[别把系列上限当成手里芯片的资源]
+"系列最高频"说的是整个系列里最高档的型号，不是每一颗都这样。**买之前把完整型号抄下来，回数据手册查那一行的 Flash、RAM、封装和温度等级。**
 :::
+
+:::tip[拿到一个陌生型号，按这个顺序读数据手册]
+1. 封面 Features：内核、Flash、SRAM、封装、温度范围
+2. 器件总表（Table 1/2）：同一子系列有哪些型号、差多少
+3. Pinouts and pin description：电源、调试、复用功能
+4. Electrical characteristics：电压、电流、ADC 精度、时钟上限
+5. Errata：这一版硅片已知的坑
+:::
+
+## Cortex-M 内核差在哪
+
+**Cortex-M 是 ARM 公司设计的 CPU 内核**，ST 买授权，加上自己的 Flash、SRAM 和外设做成 STM32。所以不同厂家的 M3 芯片指令集同源，但外设寄存器完全不同，代码不能直接搬。
+
+| 内核 | 硬件浮点 | DSP 指令 | Cache | 安全特性 | 典型系列 |
+| --- | --- | --- | --- | --- | --- |
+| Cortex-M0+ | 无 | 无 | 无 | MPU（部分型号） | STM32L0 |
+| Cortex-M3 | 无 | 无 | 无 | MPU | STM32F1 |
+| Cortex-M4F | 单精度 FPU | 有 | 无 | MPU | STM32F4 / G4 / L4 |
+| Cortex-M7 | 双精度 FPU | 有 | 16 KB I-cache + 16 KB D-cache | MPU | STM32H7 |
+| Cortex-M33 | 有 | 有 | 有（型号相关） | TrustZone + MPU | STM32U5 |
+
+这些差异的直接后果：
+
+- **没有 FPU 的 M0+/M3**：`float` 运算由软件库模拟，比硬件浮点慢得多；控制环、滤波器要么用定点，要么换 M4F。
+- **有 DSP 指令的 M4F/M7/M33**：单周期乘加（MAC）、饱和运算，做 FIR/FFT 更省时间。
+- **有 Cache 的 M7**：跑得快，但 DMA 与 Cache 的一致性要自己处理，不然会读到旧数据。
+- **有 TrustZone 的 M33**：可以把代码和数据划分成安全/非安全世界，做安全启动、密钥隔离。
+
+## 从芯片到最小系统
+
+芯片本身只是一块硅片。要让它跑起来，至少要有下面五块。F103C8 的引脚定义见 DS5319 Rev 20 表 5，启动配置见 RM0008 Rev 21 §3.4。
+
+```mermaid
+flowchart LR
+  P["电源<br/>VDD / VSS / VDDA / VBAT"] --> MCU["STM32"]
+  R["复位<br/>NRST"] --> MCU
+  C["时钟<br/>晶振或内部 RC"] --> MCU
+  B["启动<br/>BOOT0 / BOOT1"] --> MCU
+  D["调试<br/>SWDIO / SWCLK"] --> MCU
+  MCU --> IO["GPIO / 外设"]
+```
+
+| 部分 | F103C8 上的引脚 | 作用 | 不接会怎样 |
+| --- | --- | --- | --- |
+| 数字电源 | VDD / VSS（多组） | 给内核、Flash、IO 供电 | 不工作或随机复位 |
+| 模拟电源 | VDDA / VSSA | 给 ADC 等模拟部分供电 | ADC 读数漂移 |
+| 备份电源 | VBAT | 给 RTC 和备份寄存器供电 | 掉电后时间丢失 |
+| 复位 | NRST | 低电平复位，内部有上拉 | 上电时序不稳 |
+| 主时钟 | OSC_IN / OSC_OUT | 外接 4～16 MHz 晶振（DS5319 Features） | 可改用内部 8 MHz RC，但精度差 |
+| 启动 | BOOT0 / BOOT1 | 选择从 Flash、系统存储器还是 SRAM 启动 | 启动模式不确定 |
+| 调试 | SWDIO / SWCLK | 烧录与单步调试 | 只能靠串口猜 |
+
+:::tip[最小系统不是"能亮灯"就行]
+电源去耦、复位网络、BOOT 下拉这些"看起来不重要"的元件，决定了批量生产时会不会偶发不启动。**具体电容值和复位网络按数据手册的 Typical application 与 Figure 31 抄，不要凭经验改。**
+:::
+
+一块能稳定跑程序的最小系统，物料大致是这些：
+
+| 元件 | 作用 | 省掉会怎样 |
+| --- | --- | --- |
+| MCU（F103C8） | 主体 | —— |
+| 3.3 V 稳压 | 把 5 V 降到 2.0～3.6 V 工作区 | 电压超限，芯片损坏 |
+| 去耦电容 | 靠近每个 VDD 引脚，滤高频 | 跑飞、随机复位 |
+| 复位按键 + 上拉 | 手动复位，NRST 低有效 | 下载后要拔电重启 |
+| BOOT0 下拉电阻 | 默认从主 Flash 启动 | 上电进错启动模式 |
+| 8 MHz 晶振（可选，常见值） | 给 PLL 提供精确时钟 | 只能用内部 RC，串口/USB 精度差 |
+| SWD 排针 | 接 SWDIO/SWCLK/GND/3V3 | 没法烧录和调试 |
+
+**供电、复位、BOOT 三块先做对，再谈外设。** 这三块错了，后面所有调试都是在错误的地基上猜。
+
+### 启动时发生了什么
+
+复位释放后，芯片先锁存 BOOT 引脚，再从启动地址取栈顶和复位向量。RM0008 §3.4 给了三种模式：
+
+| BOOT1 | BOOT0 | 启动区域 | 用途 |
+| --- | --- | --- | --- |
+| x | 0 | 主 Flash | 正常运行自己的程序 |
+| 0 | 1 | 系统存储器 | 进出厂 bootloader |
+| 1 | 1 | 内嵌 SRAM | 调试或特殊情况 |
+
+BOOT 引脚的值在复位后的第 4 个 SYSCLK 上升沿被锁存（RM0008 §3.4），**复位之后再改 BOOT 已经晚了**。主 Flash 从 `0x0800 0000` 起映射，SRAM 从 `0x2000 0000` 起，链接脚本就是按这个地址 layout 的。
+
+每颗芯片还有一个出厂写好的电子签名：Flash 容量寄存器在 `0x1FFF F7E0`（单位 KB），96 位唯一 ID 在 `0x1FFF F7E8`（RM0008 §30.1、§30.2）。买回一块来路不明的板子，先读这两个值，比看卖家标题可靠：
+
+```c
+#include <stdint.h>
+
+#define FLASH_SIZE_REG (*(const volatile uint16_t *)0x1FFFF7E0)
+#define UID32_BASE     ((const volatile uint32_t *)0x1FFFF7E8)
+
+void chip_info(void)
+{
+    uint16_t flash_kb = FLASH_SIZE_REG;   /* 0x0080 表示 128 KB */
+    const volatile uint32_t *uid = UID32_BASE;
+
+    /* 96 位 UID 分三个 32 位字读出，可当设备序列号 */
+    uint32_t uid0 = uid[0];
+    uint32_t uid1 = uid[1];
+    uint32_t uid2 = uid[2];
+
+    (void)flash_kb;
+    (void)uid0;
+    (void)uid1;
+    (void)uid2;
+}
+```
+
+## 时钟从哪来
+
+CPU 不是"插上电就 72 MHz"。F103 内部有几路时钟源，经过 PLL 和分频器才送到内核与外设（DS5319 Rev 20 图 2 时钟树）：
+
+| 时钟源 | 频率 | 谁在用 | 特点 |
+| --- | --- | --- | --- |
+| HSE | 4～16 MHz 外部晶振 | PLL、USB | 精度高，需要外部晶振 |
+| HSI | 8 MHz 内部 RC | 系统时钟、PLL 输入 | 省元件，精度差 |
+| LSE | 32.768 kHz 外部晶振 | RTC | 走时准 |
+| LSI | 40 kHz 内部 RC | 独立看门狗、RTC 备选 | 不需要外部元件 |
+
+关键限制（同一张图的脚注）：
+
+- **SYSCLK 最高 72 MHz**，AHB 也最高 72 MHz。
+- **APB1 最高 36 MHz，APB2 最高 72 MHz**。挂错总线，外设就跑不到标称速度。
+- **USB 需要 48 MHz**，且必须由 HSE 经 PLL 提供；用 HSI 当 PLL 输入时系统最高只有 64 MHz。
+- **ADC 想要 1 µs 转换**，APB2 要配成 14、28 或 56 MHz，再经 ADC 预分频。
+
+:::warning[时钟配错，所有外设一起错]
+串口波特率不对、定时器周期不对、ADC 采样率不对，经常是同一个根因：**时钟树某一级算错了**。CubeMX 的 Clock Configuration 页会实时算频率，先用它把每一级对一遍，再怀疑代码。
+:::
+
+## 同一个型号，不同封装差什么
+
+F103 的 `T/C/R/V` 不只是引脚数不同，能用的 GPIO 和 ADC 通道也跟着变（DS5319 Rev 20 表 2）：
+
+| 封装代号 | 引脚数 | GPIO | ADC 通道 | 适合 |
+| --- | --- | --- | --- | --- |
+| T | 36 | 26 | 10 | 空间极小、IO 够用 |
+| C | 48 | 37 | 10 | 蓝板、入门 |
+| R | 64 | 51 | 16（TFBGA64 只有 15） | 外设多一点的板子 |
+| V | 100 | 80 | 16 | 需要大量 IO 或 FSMC |
+
+**选型时先数 IO，再数 ADC 通道，最后看封装能不能焊。** 同一个型号换成更小封装，可能直接少掉几个能用 ADC 的引脚。
 
 ## STM32F103C8T6 有什么
 
-| 资源 | 规格 | 对比 ESP32 |
+| 资源 | 规格（DS5319 Rev 20） | 对比 ESP32 |
 | --- | --- | --- |
-| 内核 | Cortex-M3 @ **72 MHz** | 双核 240 MHz |
-| Flash | **64 KB** | 4～16 MB |
-| SRAM | **20 KB** | 512 KB |
-| 定时器 | 4 个（含 PWM） | 多个 |
-| ADC | **12 位，2 个单元** | 12 位（非线性） |
-| 通信 | 3×USART、2×I2C、2×SPI、1×CAN | 类似 |
-| 无线 | **完全没有** | WiFi + BLE |
-| 调试 | **SWD（需要 ST-Link）** | USB 直连 |
+| 内核 | Cortex-M3 @ 72 MHz | 双核 Xtensa LX6 @ 240 MHz |
+| Flash | 64 KB | 448 KB ROM + 片外 Flash |
+| SRAM | 20 KB | 520 KB |
+| 定时器 | 3 个通用 + 1 个高级 | 多个 |
+| ADC | 2 个 12 位，10 通道（48 脚） | 12 位，非线性较明显 |
+| 通信 | 2×SPI、2×I2C、3×USART、1×USB、1×CAN | 类似，另有 WiFi/BLE |
+| GPIO | 37 | 34 |
+| 无线 | 完全没有 | WiFi + BLE |
+| 调试 | SWD + JTAG | JTAG / 串口 |
 
 :::danger[20 KB SRAM 是什么意思]
-**在电脑上随手开个 1 MB 数组，在这里直接编译不过/运行崩溃。**
+**在电脑上随手开个 1 MB 数组，在这里直接编译不过或运行崩溃。**
 
-| 内存类型 | 大小 |
-| --- | --- |
-| Flash（存代码） | 64 KB |
-| **SRAM（运行时变量）** | **20 KB** |
+| 内存类型 | 大小 | 存什么 |
+| --- | --- | --- |
+| Flash | 64 KB | 代码、常量、中断向量表 |
+| SRAM | 20 KB | 全局变量、栈、堆、缓冲区 |
 
-**所以 STM32 的程序普遍"抠门"**：不用 `printf` 全套、不用动态分配、不用大缓冲。
+HAL 库本身要吃掉几 KB RAM，剩下的才是你的。**所以 STM32 的程序普遍"抠门"**：不整套 `printf`、不随便 `malloc`、不收大缓冲。
 
-（HAL 库本身就要吃掉几 KB RAM，剩下的才是你的。）
+板载 LED 通常接在 PC13，低电平点亮（具体以手上板子的原理图为准）。用 HAL 写就是：
+
+```c
+/* CubeMX 里把 PC13 配成 GPIO_Output，初始电平 High（灭） */
+HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);  /* 亮 */
+HAL_Delay(500);
+HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);    /* 灭 */
+HAL_Delay(500);
+```
+
+注意 `GPIO_PIN_RESET` 才是亮。写反了会以为"板子没反应"，这是蓝板最常见的第一个坑。
 :::
 
-## 和电脑、Arduino 的对比
+## 和电脑、Arduino、ESP32、树莓派比
 
-| | 电脑 | Arduino Uno | **STM32F103** |
-| --- | --- | --- | --- |
-| CPU | 3～5 GHz | 16 MHz（8 位） | **72 MHz（32 位）** |
-| 内存 | 8～32 GB | 2 KB | **20 KB** |
-| 存储 | TB 级 | 32 KB | 64 KB |
-| 操作系统 | 完整 OS | 裸机 | **裸机 / FreeRTOS** |
-| 调试 | 随便 | 串口打日志 | **SWD 单步调试** |
-| 价格 | 几千 | 几十 | **十几元** |
+| | 电脑 | Arduino Uno R3 | **STM32F103C8** | ESP32 |
+| --- | --- | --- | --- | --- |
+| CPU | 多核，GHz 级 | AVR 8 位 @ 16 MHz | **32 位 @ 72 MHz** | 双核 32 位 @ 240 MHz |
+| 内存 | GB 级 | 2 KB SRAM | **20 KB SRAM** | 520 KB SRAM |
+| 存储 | TB 级 | 32 KB Flash | **64 KB Flash** | 448 KB ROM + 片外 Flash |
+| 操作系统 | 完整 OS | 裸机 | **裸机 / FreeRTOS** | FreeRTOS |
+| 调试 | 本地调试器 | 串口打日志 | **SWD 单步、断点** | JTAG / 串口 |
+| 无线 | 有 | 无 | **无** | WiFi + BLE |
+| 实时性 | 弱 | 一般 | **强** | 一般（有 WiFi 干扰） |
+
+数据来源：Arduino Uno R3 数据手册（ATmega328P，16 MHz、32 KB Flash、2 KB SRAM）；ESP32 系列数据手册 v5.3（双核 240 MHz、520 KB SRAM、448 KB ROM）；STM32F103C8 见 DS5319 表 2。
+
+**树莓派不属于这一类。** 它是应用处理器 + Linux，有 MMU、能跑完整操作系统、适合网络服务和图形界面；但它的实时性、低功耗和"上电立刻开始控制"的能力不如 MCU。**做电机环路、电池设备、硬实时控制，选 MCU；做网关、数据库、摄像头识别，选树莓派或 Linux 板。**
 
 :::tip[STM32 相比 Arduino 的最大优势：真正的调试器]
-Arduino 只能靠串口打日志猜。
+Arduino 主要靠串口打日志猜。STM32 用 ST-Link 可以单步执行、打断点、实时看变量、看外设寄存器。
 
-**STM32 用 ST-Link 可以**：
-
-- **单步执行**，看每一行的变量变化
-- **打断点**停住程序
-- **实时看变量**，不用加打印
-- **看寄存器**和外设状态
-
-**这是"能查问题"和"只能猜"的区别。**
-
-（代价：需要多买一个 ST-Link，二十元左右。）
+**这是"能查问题"和"只能猜"的区别。** 代价是要多一个调试器，接线也复杂一点。
 :::
 
-## 它能做什么
+## 开发方式有哪几种
+
+| 方式 | 组成 | 适合 | 代价 |
+| --- | --- | --- | --- |
+| **CubeMX + CubeIDE** | 图形配置 + 代码生成 + 编译调试 | 新手、教学、常规项目 | 安装包大、启动慢 |
+| CubeMX + Makefile/CMake | 生成工程 + 命令行编译 | 想接 CI、想用 VS Code | 要自己配工具链 |
+| PlatformIO | VS Code 插件 + 框架 | 已经熟悉 VS Code | 底层细节被封装 |
+| Arduino core for STM32 | Arduino API | 快速做原型 | 实时性和资源控制弱 |
+| Keil MDK | 商业 IDE | 企业老项目 | 收费，Windows only |
+
+**学习路径建议**：先用 CubeMX + CubeIDE 把"配置—生成—编译—烧录—调试"跑通，再学命令行构建。**不要一上来手写寄存器初始化**，时钟树和外设时钟错一处就不工作，而且不报错。
+
+## 它能做什么，不适合什么
 
 | 领域 | 典型应用 |
 | --- | --- |
-| **电机控制** | 无人机电调、云台、步进电机 |
-| **工业控制** | PLC、变频器、传感器采集 |
-| **仪表** | 万用表、血压计、电子秤 |
-| **汽车电子** | 车身控制、CAN 节点 |
-| **消费电子** | 电动牙刷、扫地机 |
-| **竞赛/教学** | 电子设计竞赛、课程设计 |
+| 电机控制 | 无人机电调、云台、步进电机 |
+| 工业控制 | PLC、变频器、传感器采集 |
+| 仪表 | 万用表、血压计、电子秤 |
+| 汽车电子 | 车身控制、CAN 节点 |
+| 消费电子 | 电动牙刷、扫地机 |
+| 竞赛/教学 | 电子设计竞赛、课程设计 |
 
-:::warning[它不适合什么]
 | 不适合 | 原因 |
 | --- | --- |
 | 需要 WiFi/蓝牙 | 没有，要外挂模块 |
-| 要跑 Linux/带屏幕的复杂 UI | RAM 太小 |
-| 需要大容量存储 | Flash 只有几十～几百 KB |
+| 跑 Linux、带复杂 UI 的屏幕 | RAM 太小，没有 MMU |
+| 大容量存储 | Flash 只有几十～几百 KB |
 | 快速做原型演示 | 配置比 Arduino 麻烦 |
 
-**这些场景用 ESP32 或嵌入式 Linux 更合适。**
-:::
+**这些场景用 ESP32 或嵌入式 Linux 更合适。** 选型不是"哪个芯片强"，而是"哪个芯片的短板不挡你的需求"。
+
+## 选型时最容易犯的五个错
+
+1. **只看 Flash，不看 RAM。** F103C8 是 64 KB Flash / 20 KB SRAM，缓冲区一大就爆栈。
+2. **把系列上限当成型号资源。** "F4 有 512 KB"不等于每个 F4 都有，必须查完整型号。
+3. **忽略封装。** LQFP48 的引脚间距是 0.5 mm（DS5319 表 62），手工焊和洞洞板都不友好；先买最小系统板，别直接焊芯片。
+4. **忽略温度等级。** 型号最后一位 `6` 是 -40～85 ℃，`7` 是 -40～105 ℃（DS5319 §7）。户外或电机旁边要留余量。
+5. **拿 F103 做它不擅长的事。** 没有无线、没有 MMU、SRAM 只有 20 KB；联网和图形界面换平台，别硬堆外设。
 
 ## 学 STM32 最难的地方
 
 :::danger[三个真实的坎]
 **① 工具链比 ESP32 复杂**
 
-要装 CubeMX + CubeIDE（或 Keil），配置 SWD 调试器，理解工程结构。
+要装 CubeMX + CubeIDE（或自己搭 GCC + OpenOCD），配置调试器，理解工程结构。
 
 **② 生成的代码很长**
 
-CubeMX 生成的 `main.c` 有几百行初始化，**一开始完全看不懂是正常的**。
+CubeMX 生成的 `main.c` 有几百行初始化，一开始完全看不懂是正常的。第 7 课会逐段拆。
 
 **③ 配置错误不报错，只是"不工作"**
 
-时钟没开、引脚没配、中断没使能——代码能编译、能烧进去，就是没反应。
-
-**所以这条线会花很多篇幅讲"为什么"，而不只是"怎么做"。**
+时钟没开、引脚没配、中断没使能——代码能编译、能烧进去，就是没反应。**所以这条线会花很多篇幅讲"为什么"，而不只是"怎么做"。**
 :::
 
 ## 本课自检
 
 - [ ] 知道 STM32 是 ST 的 32 位单片机
 - [ ] **会拆解 `STM32F103C8T6` 的每一段**
+- [ ] 知道 F/L/H/G/U/W 各代表什么定位
 - [ ] 知道 Cortex-M 是 ARM 设计的内核，ST 加外设做成芯片
-- [ ] 知道 M3/M4/M7 的定位差异
-- [ ] **知道 F103 只有 64KB Flash / 20KB SRAM**
+- [ ] 能说出 M0+/M3/M4F/M7/M33 在 FPU、DSP、Cache、TrustZone 上的差别
+- [ ] **知道 F103C8 只有 64 KB Flash / 20 KB SRAM**
+- [ ] 知道最小系统至少要有电源、复位、时钟、BOOT、SWD
 - [ ] **知道 STM32 默认没有无线**
-- [ ] **知道需要 ST-Link（SWD）而不是直接 USB**
+- [ ] 知道 BOOT0/BOOT1 决定从哪里启动
 - [ ] 知道 STM32 相比 Arduino 的优势是**真正的调试器**
 - [ ] 知道 STM32 不适合什么场景
 - [ ] 心理上接受"生成的代码一开始看不懂"
 
+## 参考资料
+
+1. STMicroelectronics，STM32F103x8/xB 数据手册，DS5319 Rev 20（2025-07）：https://www.st.com/resource/en/datasheet/stm32f103c8.pdf
+2. STMicroelectronics，RM0008 参考手册 Rev 21（STM32F101/102/103/105/107）：https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+3. STMicroelectronics，STM32F401xD/xE 数据手册，DS10086 Rev 5：https://www.st.com/resource/en/datasheet/stm32f401re.pdf
+4. STMicroelectronics，STM32F411xC/xE 数据手册，DS10314 Rev 8：https://www.st.com/resource/en/datasheet/stm32f411re.pdf
+5. STMicroelectronics，STM32H742/743 数据手册，DS12110 Rev 11：https://www.st.com/resource/en/datasheet/stm32h743zi.pdf
+6. STMicroelectronics，STM32U575 数据手册，DS13737 Rev 10：https://www.st.com/resource/en/datasheet/stm32u575zi.pdf
+7. STMicroelectronics，STM32L051x6/x8 数据手册，DS10184 Rev 10：https://www.st.com/resource/en/datasheet/stm32l051c8.pdf
+8. Arduino，UNO R3 产品数据手册（ATmega328P，16 MHz、32 KB Flash、2 KB SRAM）：https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
+9. Espressif，ESP32 Series Datasheet v5.3（双核 240 MHz、520 KB SRAM、448 KB ROM）：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+10. PlatformIO，ST STM32 平台文档：https://docs.platformio.org/en/latest/platforms/ststm32.html
+
 ## 下一步
 
-[02 和 ESP32 的关键区别](./02-vs-esp32) —— 如果你会 ESP32，这一课能帮你避免很多弯路。
+[02 和 ESP32 的关键区别](./02-vs-esp32) —— 如果你会 ESP32，这一课能帮你避免很多弯路。想先看型号怎么选，可以直接跳到 [03 型号怎么选](./03-choose-board)。
