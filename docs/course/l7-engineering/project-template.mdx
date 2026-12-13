@@ -2,78 +2,126 @@
 id: project-template
 title: 项目模板与规范
 sidebar_position: 2
-description: 可直接复用的 ESP-IDF 项目结构、命名约定、错误处理宏逐行讲解、Kconfig 统一配置与提交前检查清单。
+description: 从目录与组件边界、命名与错误处理、日志与配置三层，到语义化版本、提交检查与钩子，一套能直接抄用的工程骨架。
 ---
 
 # 项目模板与规范
 
-前面学的都是"能力"，这一章是"纪律"。项目小的时候怎么写都行；超过两三个文件后，**统一的目录、命名和错误处理**决定它是"能长大的项目"还是"越写越怕改的泥球"。这一页是可以直接抄进自己项目的模板。
+前面学的都是"能力"，这一章是"纪律"。项目小的时候怎么写都行；超过两三个文件后，**统一的目录、命名和错误处理**决定它是"能长大的项目"还是"越写越怕改的泥球"。
 
-## 1. 推荐的项目结构
+这一页给的不是风格偏好，而是一套**可检查**的约定：每条规则都能在提交前用命令或钩子验证，而不是靠自觉。
+
+## 1. 目录与组件边界
 
 ```text
 my_project/
-├── CMakeLists.txt
-├── sdkconfig.defaults           # 默认配置（提交）
-├── sdkconfig                    # 本地配置（不提交）
+├── CMakeLists.txt              # 只做三件事：版本要求、引入 IDF、定义工程
+├── sdkconfig.defaults          # 团队共享的配置初值（提交）
+├── sdkconfig                   # 本机配置（不提交）
 ├── partitions.csv
-├── dependencies.lock            # 组件版本锁定（提交）
+├── dependencies.lock           # 组件管理器生成（不要手改，随源码管理）
 ├── components/
-│   ├── app_driver/              # 硬件驱动
+│   ├── app_driver/             # 硬件驱动：对外只暴露 include/
 │   │   ├── CMakeLists.txt
 │   │   ├── include/app_driver.h
 │   │   └── src/app_driver.c
-│   ├── app_net/                 # 网络
-│   ├── app_storage/             # 存储
-│   └── app_ui/                  # 界面
+│   ├── app_net/                # 网络与协议
+│   ├── app_storage/            # 存储与配置
+│   └── app_ui/                 # 界面
 └── main/
     ├── CMakeLists.txt
-    ├── app_main.c               # 只做初始化和任务创建
-    └── Kconfig.projbuild
+    ├── app_main.c              # 只做初始化与建任务
+    └── Kconfig.projbuild       # 应用级配置项
 ```
 
-**为什么按"功能域"拆组件**（driver/net/storage/ui），而不是按文件类型：改一个功能只动一个文件夹——"加个传感器"只碰 app_driver；"改上报频率"只碰 app_net。**组件边界 = 修改的隔离墙**。
+**为什么按功能域拆，而不是按文件类型拆**（把所有 .c 放一个目录、所有 .h 放另一个）：功能域是"修改的隔离墙"。加一个传感器只动 `app_driver`，改上报频率只动 `app_net`，两个改动不会在同一个文件里打架。
 
-**原则**：`app_main.c` 只写"初始化 + 建任务"，业务逻辑全在组件里。
+边界靠两件事落实：**公共头文件只放在 `include/`**，实现细节留在 `src/`；**依赖用 `REQUIRES` / `PRIV_REQUIRES` 显式声明**，而不是靠"反正能编过"。
+
+```cmake
+# components/app_net/CMakeLists.txt
+idf_component_register(
+    SRCS "app_net.c" "http_client.c"
+    INCLUDE_DIRS "include"          # 别人 include 得到的目录
+    PRIV_INCLUDE_DIRS "src"         # 只有本组件自己的源文件能看到
+    REQUIRES app_driver             # 公共头里用到了它的类型
+    PRIV_REQUIRES esp_http_client esp_timer
+)
+```
+
+这四个参数的含义在 ESP-IDF 构建系统文档里写得很清楚：
+
+| 参数 | 作用范围 | 什么时候用 |
+| --- | --- | --- |
+| `INCLUDE_DIRS` | 本组件 + 所有依赖它的组件 | 放公共头文件 |
+| `PRIV_INCLUDE_DIRS` | 只有本组件的源文件 | 放内部头文件 |
+| `REQUIRES` | 顺着公共头往下传 | 公共头里 `#include` 了对方的头 |
+| `PRIV_REQUIRES` | 只影响本组件编译与链接 | 只有 .c 里用到对方 |
+
+`REQUIRES` 会**递归传递**：A 的公共头包含了 B，任何包含 A 的组件都会自动看到 B 的头文件路径。`PRIV_REQUIRES` 不传递，所以能显著减少编译命令行的长度。判断标准只有一句：**这个依赖会不会出现在我的公共头文件里？会，就用 `REQUIRES`；只在 .c 里用，就用 `PRIV_REQUIRES`。**
+
+依赖方向应当是一条单向的路，而不是一张网：
+
+```mermaid
+flowchart TD
+    MAIN[main：只做初始化与建任务] --> UI[app_ui]
+    MAIN --> NET[app_net]
+    MAIN --> STORAGE[app_storage]
+    MAIN --> DRV[app_driver]
+    NET --> DRV
+    UI --> DRV
+    STORAGE --> DRV
+    DRV --> HAL[ESP-IDF 驱动 / HAL]
+```
+
+图里的箭头是单向的，这就是重点：**下层不能反过来调用上层**。驱动层如果需要在事件发生时通知业务，用回调注册或队列，而不是 `#include "app_net.h"`。一旦出现反向依赖，组件就无法单独测试，也没法在另一个产品里复用。
+
+`main` 组件是特例：构建系统让它自动依赖所有组件，所以不需要给它写 `REQUIRES`。也正因如此，**`app_main.c` 一膨胀，整个工程的可测性就一起下降**。
 
 ```c
-// app_main.c 应该长这样
-void app_main(void) {
-    ESP_LOGI(TAG, "=== %s v%s 启动 ===", "my_project", "1.2.0");
+// main/app_main.c：只做三件事——初始化、建任务、报版本
+void app_main(void)
+{
+    ESP_LOGI(TAG, "启动 %s %s", APP_NAME, app_version_string());
 
-    nvs_flash_init();
-    app_driver_init();       // 驱动：自己 init
-    app_storage_init();      // 存储：自己 init
-    app_net_init();          // 网络：里面自己建任务
+    ESP_ERROR_CHECK(nvs_flash_init());
+    ESP_ERROR_CHECK(app_driver_init());
+    ESP_ERROR_CHECK(app_storage_init());
+    ESP_ERROR_CHECK(app_net_init());          // 网络组件内部自己建任务
 
     xTaskCreatePinnedToCore(main_task, "main", 8192, NULL, 5, NULL, 0);
 }
 ```
 
-**自检标准**：打开你的 app_main.c，如果超过一屏——它在干业务逻辑的活，该拆出去了。
+自检标准：**打开 `app_main.c`，如果超过一屏，它就在干业务逻辑的活，该拆出去了。**
 
-## 2. 命名规范
+## 2. 命名与编码规范
 
-| 对象 | 规范 | 例 |
-| --- | --- | --- |
-| 文件名 | 全小写 + 下划线 | `app_driver.c` |
-| 函数 | `模块_动作_对象` | `driver_sensor_read` |
-| 全局变量 | `g_` 前缀 | `g_is_connected` |
-| 静态变量 | `s_` 前缀（文件私有） | `s_retry_count` |
-| 宏（常量） | 全大写 | `MAX_RETRY_COUNT` |
-| typedef 类型 | `_t` 后缀 | `sensor_data_t` |
-| 日志标签 | 模块名大写 | `"SENSOR"` |
+| 对象 | 规范 | 例 | 理由 |
+| --- | --- | --- | --- |
+| 文件名 | 全小写 + 下划线 | `app_driver.c` | 跨文件系统大小写不敏感也能编 |
+| 函数 | `模块_动作_对象` | `driver_sensor_read` | 看名字就知道属于谁 |
+| 全局变量 | `g_` 前缀 | `g_is_connected` | 提醒"改之前想影响面" |
+| 静态变量 | `s_` 前缀 | `s_retry_count` | 文件私有，随便改 |
+| 宏常量 | 全大写 | `MAX_RETRY_COUNT` | 和变量一眼区分 |
+| 类型 | `_t` 后缀 | `sensor_data_t` | 和标准库风格一致 |
+| 布尔 | `is_` / `has_` / `can_` | `is_ready` | 读起来像句子 |
+| 带单位的量 | 后缀写单位 | `timeout_ms`、`freq_hz` | 杜绝"这个 100 是毫秒还是秒" |
 
-**为什么前缀值得坚持**：看到 `g_` 就知道"全工程可见，改之前想想影响面"；看到 `s_` 就知道"文件私有，随便改"；看到函数名就知道它属于哪个组件——**名字本身就是文档**。
+最后一条比看起来重要：`timeout`、`period`、`size` 这类名字如果不带单位，三个月后一定有人传错。**单位进名字，换算只在一处发生。**
 
-ESP-IDF 官方组件的命名可以直接照抄，看 `components/driver/include/driver/gpio.h` 就知道风格。
+## 3. 错误处理：三种手段，三种场合
 
-## 3. 错误处理模式
+| 手段 | 适用 | 失败时 | 代价 |
+| --- | --- | --- | --- |
+| 返回码 | 可恢复的运行时错误（总线 NAK、超时、内存不足） | 调用者决定重试/降级/上报 | 每个调用点都要检查 |
+| 断言 `assert` | 违反内部不变量（不可能发生的编程错误） | 立刻停住，便于定位 | 发布版通常要关掉，不能依赖 |
+| 看门狗复位 / panic | 无法继续、必须重启的状态 | 重启并记录原因 | 会丢现场，需配合崩溃日志 |
+
+约定是：**对外函数一律返回 `esp_err_t`，成功 `ESP_OK`，失败返回具体错误码；绝不吞掉错误。** "吞错误"的代码（调用后不看返回值）在三个月后会变成"不知道为什么数据不对"的无头案。
 
 ```c
-// 统一的错误检查宏（放在项目的公共头文件里）。
-// 用法：CHECK_ERR(某个返回 esp_err_t 的调用);
-// 作用：失败时打印"哪个文件哪一行、哪句话、什么错误"，然后把错误码往上返回
+// 放在公共头文件里的统一检查宏
 #define CHECK_ERR(x) do { \
     esp_err_t err_rc_ = (x); \
     if (err_rc_ != ESP_OK) { \
@@ -84,43 +132,80 @@ ESP-IDF 官方组件的命名可以直接照抄，看 `components/driver/include
 } while (0)
 ```
 
-逐段读懂这个宏（L0 宏一节的实战）：
+逐段读懂：
 
-- `\` 是续行符：宏必须写成"一行"，`\` 告诉编译器"下一行还是这一句"
-- `err_rc_` 带下划线后缀：避免和调用者的变量名撞车
-- `__func__` / `__LINE__` 是编译器内置的"当前函数名/行号"
-- `#x` 把参数原样变成字符串——报错里能看到出错的那个调用原文（`gpio_config(&io) 失败`）
-- `do { ... } while (0)` 是宏的标准包裹——保证宏在任何语法位置（哪怕没加花括号的 if 里）都正确工作
+- `\` 是续行符，宏必须写成"一行"。
+- `err_rc_` 带下划线后缀，避免和调用者的变量名撞车。
+- `__func__` / `__LINE__` 是编译器内置的当前函数名与行号。
+- `#x` 把参数原样变成字符串，报错里能看到出错的那个调用原文。
+- `do { ... } while (0)` 保证宏在任何语法位置都当成一条语句。
+
+顶层则要显式给降级路径，而不是"初始化失败就死":
 
 ```c
-// 顶层统一处理
-void app_main(void) {
+void app_main(void)
+{
     esp_err_t err = app_init();
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "初始化失败: %s", esp_err_to_name(err));
-        fallback_mode();     // 失败后的降级策略：至少保证能联网上报故障
+        fallback_mode();     // 至少保证能联网上报故障
         return;
     }
 }
 ```
 
-关键约定：**每个函数返回 `esp_err_t`，成功返回 `ESP_OK`，失败返回具体错误码，绝不吞掉错误**。"吞错误"的代码（调用后不看返回值）在三个月后变成"不知道为什么数据不对"的无头案。
+**不要在库代码里直接 `abort()` 或无限重启**：库不知道调用者的业务优先级，把"失败"变成"可报告的返回值"才是可组合的写法。
 
-## 4. 日志规范
+## 4. 日志：分级、标签、脱机
 
 ```c
-// 分级约定（L2 日志一节的落地版）
-ESP_LOGE(TAG, "传感器无响应");                    // 发生了，不能继续
-ESP_LOGW(TAG, "重试第 %d 次", i);                  // 发生了，但能兜住
-ESP_LOGI(TAG, "初始化完成, 共 %d 个设备", n);      // 关键状态变更
-ESP_LOGD(TAG, "原始值=%d 校准后=%d", raw, cal);   // 排查问题
+ESP_LOGE(TAG, "传感器无响应");                     // 发生了，不能继续
+ESP_LOGW(TAG, "重试第 %d 次", i);                   // 发生了，但能兜住
+ESP_LOGI(TAG, "初始化完成，共 %d 个设备", n);        // 关键状态变更
+ESP_LOGD(TAG, "原始值=%d 校准后=%d", raw, cal);     // 排查问题
+ESP_LOGV(TAG, "reg[0x%02X]=0x%02X", reg, val);     // 逐寄存器级细节
 ```
 
-**发布版本关闭 D/V 日志**（menuconfig 里设默认级别 Info），既省 flash 又省电。日志里该打什么：状态变更、错误及上下文、重试次数。不该打什么：循环里的高频数据、密码和密钥。
+三条规则：
 
-## 5. 配置项统一
+- **发布版把默认级别调到 Info**，D/V 只在开发版打开。字符串本身也占 Flash，关掉能省一截。
+- **该打**：状态变更、错误及上下文（谁、哪一步、什么参数）、重试次数、版本与配置摘要。
+- **不该打**：循环里的高频数据、密码与密钥、完整报文（用长度+摘要代替）。
 
-把可调参数放 Kconfig，不要散落在代码里（[组件模型的 Kconfig 一节](../l2-programming-model/component-cmake)）：
+串口打印还有一个隐性代价：**它会改变时序**，把偶发的竞态挤掉，于是"加了日志 bug 就消失"。这类问题要么用环形缓冲把日志存起来、事后导出，要么用不占串口时间的追踪通道（见 [性能剖析](./profiling) 的 apptrace 一节）。
+
+```c
+#include <stdarg.h>
+#include <stdio.h>
+
+// 最小可用的脱机日志：固定大小的环形缓冲，满了覆盖最旧的
+#define LOG_BUF_LINES  64
+#define LOG_LINE_MAX   96
+
+static char s_log[LOG_BUF_LINES][LOG_LINE_MAX];
+static size_t s_head;
+
+void log_push(const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(s_log[s_head], LOG_LINE_MAX, fmt, ap);
+    va_end(ap);
+    s_head = (s_head + 1) % LOG_BUF_LINES;   // 覆盖最旧的一条
+}
+```
+
+## 5. 配置：三层，各管一件事
+
+ESP-IDF 的配置体系有三层，混淆这三层是"我这能跑、你那不能跑"的头号原因。
+
+| 层 | 文件 | 谁写 | 进版本库 | 作用 |
+| --- | --- | --- | --- | --- |
+| 选项定义与默认值 | `Kconfig` / `Kconfig.projbuild` | 开发者 | 是 | 声明类型、范围、默认值 |
+| 团队初值 | `sdkconfig.defaults` | 开发者 | 是 | 覆盖默认值，作为新环境的起点 |
+| 本机最终值 | `sdkconfig` | `idf.py menuconfig` 生成 | **否** | 本机实际编译用的值 |
+
+关键点在官方文档里说得很明确：`sdkconfig.defaults` 里存的不是"Kconfig 的默认值"，而是**用户设定的初值**；加载顺序是 Kconfig 默认值 → `sdkconfig.defaults` → `sdkconfig`，而且用户设定值只能被更后面的用户设定值覆盖。所以**改了默认值要同步改 `sdkconfig.defaults`**，否则别人拉下来还是老配置。
 
 ```kconfig
 # main/Kconfig.projbuild
@@ -130,42 +215,205 @@ config APP_SAMPLE_RATE_HZ
     int "Sampling rate (Hz)"
     range 1 100
     default 10
+    help
+      传感器采样频率。越高越费电，超过 100 Hz 对多数传感器没有意义。
 
 config APP_LOG_LEVEL
-    int "Log level"
+    int "Log level (0-5)"
     range 0 5
     default 3
+
+choice APP_NET_MODE
+    prompt "Network mode"
+    default APP_NET_MODE_WIFI
+config APP_NET_MODE_WIFI
+    bool "Wi-Fi"
+config APP_NET_MODE_ETH
+    bool "Ethernet"
+endchoice
 
 endmenu
 ```
 
-```c
-TickType_t interval = pdMS_TO_TICKS(1000 / CONFIG_APP_SAMPLE_RATE_HZ);
-```
+`range` 会在 menuconfig 里做输入校验，`help` 会显示在选项下方——**参数的定义、取值范围和说明都在一个地方**，比散落在代码注释里可靠。
 
-**价值**：改采样率不用改代码重编（menuconfig 一改就行）；同一份源码编出不同配置的固件；参数有 range 校验和说明文档。
+代码里通过 `sdkconfig.h` 生成的 `CONFIG_` 宏使用，CMake 里则用同名变量：
+
+```c
+#include "sdkconfig.h"
+
+TickType_t interval = pdMS_TO_TICKS(1000 / CONFIG_APP_SAMPLE_RATE_HZ);
+
+#if CONFIG_APP_NET_MODE_ETH
+    net_start_ethernet();
+#else
+    net_start_wifi();
+#endif
+```
 
 ## 6. 版本号与固件标识
 
+版本号不是装饰。设备出问题时，第一句反问永远是"固件什么版本"——**没有版本号的固件等于没有名字的人**。
+
+语义化版本（SemVer 2.0.0）的规则可以压成一张表：
+
+| 改了什么 | 升哪一位 | 依据 |
+| --- | --- | --- |
+| 不兼容的对外变更（协议字段改了、配置项删了） | MAJOR | 规则 8 |
+| 向后兼容地新增功能 | MINOR | 规则 7 |
+| 向后兼容地修 bug | PATCH | 规则 6 |
+| 预发布（beta/rc） | 追加 `-rc.1` 一类后缀 | 规则 9，优先级低于正式版 |
+| 构建信息（日期、commit） | 追加 `+` 后缀 | 规则 10，**不参与**版本比较 |
+
+两条容易被忽略但很实用：
+
+- **0.y.z 是初始开发阶段**，公共接口不稳定，规则允许随便改（规则 4）。产品一旦对外，就应该走到 1.0.0。
+- **已发布的版本内容不得修改**（规则 3）。"改一行、重烧、版本号不动"直接违反这条——现场两台设备报同一个版本却行为不同，排查就失去了基准。
+
+固件里要把版本打出来。ESP-IDF 会把应用描述结构 `esp_app_desc_t` 放在镜像的 DROM 段开头，字段包括 `version`、`project_name`、`time`、`date`、`idf_ver`、`app_elf_sha256` 等；运行时可读：
+
 ```c
-// 用 git 描述或编译日期自动生成版本号
-ESP_LOGI(TAG, "固件 %s，编译于 %s %s", "1.2.0+" GIT_HASH, __DATE__, __TIME__);
+#include "esp_app_format.h"
+#include "esp_app_desc.h"
+
+void log_firmware_info(void)
+{
+    const esp_app_desc_t *d = esp_app_get_description();
+    ESP_LOGI(TAG, "固件 %s（工程 %s）", d->version, d->project_name);
+    ESP_LOGI(TAG, "编译 %s %s，IDF %s", d->date, d->time, d->idf_ver);
+    ESP_LOGI(TAG, "ELF SHA256 前 8 字节: %02x%02x%02x%02x%02x%02x%02x%02x",
+             d->app_elf_sha256[0], d->app_elf_sha256[1], d->app_elf_sha256[2], d->app_elf_sha256[3],
+             d->app_elf_sha256[4], d->app_elf_sha256[5], d->app_elf_sha256[6], d->app_elf_sha256[7]);
+}
 ```
 
-出问题反馈"设备不工作了"时，第一句反问是"固件什么版本"——**没有版本号的固件等于没有名字的人**。版本号和 OTA 配合（见 [OTA 章节](../l5-wireless/ota)）。
+`version` 与 `project_name` 这类字符串字段上限是 32 字节（含结尾的 `\0`），超长会被截断，所以别把一长串备注塞进版本号。
 
-## 7. 提交前检查清单
+`version` 从哪来？ESP-IDF 按固定顺序取值，第一条命中就用：
 
-- [ ] `idf.py fullclean && idf.py build` 无警告（开了 `-Werror` 就是硬约束）
-- [ ] `sdkconfig.defaults` 已更新并提交
-- [ ] `dependencies.lock` 已提交
-- [ ] `sdkconfig`（本地配置）已加入 `.gitignore`
+| 顺序 | 来源 | 说明 |
+| --- | --- | --- |
+| 1 | `CONFIG_APP_PROJECT_VER_FROM_CONFIG` + `CONFIG_APP_PROJECT_VER` | 配置里手填 |
+| 2 | 顶层 CMakeLists 里的 `PROJECT_VER` 变量 | 脚本生成 |
+| 3 | 工程根目录的 `version.txt` | 最简单 |
+| 4 | `project(... VERSION x.y.z)` | 跟 CMake 工程版本复用 |
+| 5 | Git 仓库里的 `git describe` 输出 | 自动化首选 |
+| 6 | 都没有则取 `"1"` | 兜底，等于没有版本 |
+
+用 Git 时最省事的做法是让它自动取 `git describe`，输出形如 `v1.4.0-3-gabc1234-dirty`：最近标签、距标签的提交数、提交号、是否有未提交改动。**这个字符串本身就是"能不能复现"的证据**——带 `-dirty` 的固件不该出现在现场。
+
+## 7. 提交前检查与钩子
+
+清单先写成人能执行的版本：
+
+- [ ] `idf.py fullclean && idf.py build` 零警告（开了 `-Werror` 就是硬约束）
+- [ ] `sdkconfig.defaults` 已同步并提交
+- [ ] `sdkconfig` 在本机 `.gitignore` 里
 - [ ] 没有硬编码的密码、密钥、token
-- [ ] 所有 `esp_err_t` 都检查了
-- [ ] 版本号已更新
-- [ ] 新加的功能有日志、错误有处理
-- [ ] README 或注释说明了这次改了什么
+- [ ] 所有 `esp_err_t` 都有检查（或显式 `(void)` 忽略并写明理由）
+- [ ] 新增的公共头文件里没有把私有依赖带出去
+- [ ] 版本号已更新，`CHANGELOG.md` 已写
+- [ ] 新增功能有日志、有失败路径
+
+再把它变成钩子，才不会靠记性。Git 的 `pre-commit` 钩子在提交前运行，非零退出就中止提交（`git commit --no-verify` 可以绕过，所以钩子是"防手滑"，不是"防恶意"）。默认钩子目录是 `.git/hooks`，它不进版本库；想在团队间共享，用 `core.hooksPath` 指向仓库内的目录：
+
+```bash
+#!/bin/sh
+# tools/hooks/pre-commit —— 提交前的最小检查
+set -e
+
+# 1. 禁止提交本机配置
+if git diff --cached --name-only | grep -qx "sdkconfig"; then
+    echo "拒绝提交 sdkconfig：它只属于本机" >&2
+    exit 1
+fi
+
+# 2. 禁止明显的密钥
+if git diff --cached | grep -nE "BEGIN (RSA|EC) PRIVATE KEY|password\s*=\s*\"" ; then
+    echo "疑似密钥，请先移除" >&2
+    exit 1
+fi
+
+# 3. 版本号变更必须带 CHANGELOG
+if git diff --cached --name-only | grep -q "version.txt"; then
+    git diff --cached --name-only | grep -q "CHANGELOG.md" || {
+        echo "改了版本号但没写 CHANGELOG" >&2
+        exit 1
+    }
+fi
+```
+
+启用方式（一次即可，且会进版本库）：
+
+```bash
+git config core.hooksPath tools/hooks
+chmod +x tools/hooks/pre-commit
+```
+
+`CHANGELOG.md` 按 Keep a Changelog 的约定写：最新版本在前，每个版本一个日期（ISO 8601，`YYYY-MM-DD`），变更分成六类；顶部保留一个 `Unreleased` 段落装还没发布的改动。
+
+```markdown
+# Changelog
+
+本项目遵循 [Semantic Versioning](https://semver.org/)。
+
+## [Unreleased]
+
+### Added
+- 以太网链路状态上报
+
+## [1.4.0] - 2026-03-08
+
+### Added
+- OTA 断点续传
+
+### Fixed
+- 深睡眠唤醒后 I2C 总线偶发锁死
+
+## [1.3.2] - 2026-02-11 [YANKED]
+
+- 该版本因看门狗误触发被撤回
+```
+
+六类分别是 `Added`（新增）、`Changed`（变更）、`Deprecated`（即将移除）、`Removed`（已移除）、`Fixed`（修复）、`Security`（安全）。`[YANKED]` 用来标记被撤回的版本——**出过问题的版本号必须留痕**，否则现场那台设备就成了孤儿。
+
+## 8. 验证：模板是否真的可复用
+
+模板的价值只能在"换一个人、换一台机器"时检验。至少做这三步：
+
+1. **干净构建**：`git clone` 到新目录，只按 README 的步骤走一遍，必须零警告编过。这一步会暴露所有"只在我机器上存在"的依赖。
+2. **版本可查**：烧录后从串口读到的版本、commit、编译时间，与 `git describe` 的结果对得上。
+3. **配置可复现**：删掉 `sdkconfig`，只留 `sdkconfig.defaults`，重新 `idf.py build`，产物的 `idf.py size` 与基线差异应在可解释范围内（关闭的调试日志、不同的优化级别都会改变大小）。
+
+三件事都过，模板才算"可交付"；只在自己机器上能编，那只是"我的工作区"。
+
+## 9. 常见坑
+
+| 现象 | 病根 | 处理 |
+| --- | --- | --- |
+| 别人拉下来编译报找不到头文件 | 公共头放在 `src/`，或依赖只写了 `PRIV_REQUIRES` | 公共头进 `include/`，公共依赖进 `REQUIRES` |
+| 改了 Kconfig 默认值，别人还是老行为 | `sdkconfig.defaults` 里存着旧值，覆盖了默认值 | 同步改 `sdkconfig.defaults` |
+| 提交里混进本机配置 | `sdkconfig` 没进 `.gitignore` | 加进 `.gitignore`，用钩子兜底 |
+| 现场两台设备同版本不同行为 | 改了代码没升版本号，违反 SemVer 规则 3 | 每次发布升版本，带 `-dirty` 的固件不发布 |
+| 版本号被截断 | 超过了 32 字节上限 | 版本号只放 `X.Y.Z` 与短后缀，长信息进构建信息段 |
+| 钩子对同事不生效 | 钩子放在 `.git/hooks`，不进版本库 | `git config core.hooksPath tools/hooks` |
+| 日志一开就复现不了 | 串口打印改变了时序 | 降级日志、环形缓冲、改用追踪通道 |
+| `main` 越来越胖 | 业务逻辑写进 `app_main.c` | 按功能域下沉到组件 |
 
 ## 下一步
 
-[测试](./testing)
+- [测试](./testing)——把"提交前检查"扩展成自动化用例
+- [性能剖析](./profiling)——用同一套基线验证改动
+- [组件与 CMake](../l2-programming-model/component-cmake)——构建系统的细节
+- [OTA](../l5-wireless/ota)——版本号真正开始影响升级策略的地方
+
+## 参考资料
+
+- ESP-IDF 构建系统（最小工程、`idf_component_register` 的参数、`REQUIRES`/`PRIV_REQUIRES` 的传递规则、`PROJECT_VER` 的取值顺序）：[build-system.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/build-system.html)
+- ESP-IDF 工程配置指南（`sdkconfig` 与 `sdkconfig.defaults` 的加载顺序、`CONFIG_` 宏、`Kconfig.projbuild` 的位置）：[project-configuration-guide.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/kconfig/project-configuration-guide.html)
+- Kconfig 语言参考（`bool`/`int`/`string`/`hex`、`range`、`default`、`depends on`、`menu`、`choice`）：[kconfig-language.html](https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html)
+- 应用镜像格式（`esp_app_desc_t` 的字段、32 字节上限、`esp_app_get_description()`）：[app_image_format.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/app_image_format.html)
+- 语义化版本 2.0.0 规范（规则 2～11：递增规则、0.y.z、预发布优先级、构建信息不参与比较）：[semver.org](https://semver.org/)
+- Keep a Changelog 1.1.0（六类变更、`Unreleased`、日期格式、`[YANKED]`）：[keepachangelog.com](https://keepachangelog.com/en/1.1.0/)
+- Git 钩子文档（`pre-commit` 的语义、`core.hooksPath`、`--no-verify`）：[githooks](https://git-scm.com/docs/githooks)
+- CMake `target_include_directories` 的 `PUBLIC`/`PRIVATE`/`INTERFACE` 作用域：[target_include_directories](https://cmake.org/cmake/help/latest/command/target_include_directories.html)
