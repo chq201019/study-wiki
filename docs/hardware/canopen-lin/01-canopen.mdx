@@ -1,0 +1,419 @@
+---
+id: 01-canopen
+title: "CANopen：对象字典、PDO/SDO 与 NMT"
+sidebar_position: 1
+description: "CAN 帧里的 8 个字节怎么变成位置、速度和状态：从 11 位 ID 的功能划分、对象字典与 EDS，到 SDO 读写、PDO 映射、NMT 状态机和 CiA 402 伺服对象。"
+---
+
+# CANopen：对象字典、PDO/SDO 与 NMT
+
+**这页解决什么问题**：你手上有一台 CANopen 伺服，手册只给了一张对象字典和一份 EDS 文件。你要让它转起来，得先发 NMT 把它从 Pre-operational 切到 Operational，再用 SDO 写 0x6060 选模式、写 0x607A 给目标位置，最后确认 0x6041 状态字到了 Operation enabled。这一页把这条链路拆开：CAN 的 11 位 ID 怎么分功能区、对象字典怎么查、SDO 和 PDO 的字节怎么排、NMT 状态机怎么走。
+
+## 这页和 CAN 总线那页的分工
+
+| 层次 | 解决的问题 | 本站位置 |
+| --- | --- | --- |
+| CAN 控制器与收发器 | 位时序、仲裁、过滤器、错误计数、终端电阻 | [CAN 总线](../../chips/stm32/can) |
+| CANopen | 8 个字节里每个字节是什么、谁能读写、节点怎么启停 | 本页 |
+| 设备 profile | 伺服的位置/速度/力矩对象、I/O 模块的通道映射 | 本页最后一节，详见 CiA 402/401 |
+
+CAN 只保证「这一帧可靠地到了」，CANopen 才规定「0x607A 的低 4 字节是目标位置，用户单位由 0x6091（齿轮比）和 0x6092（进给常数）共同决定」。
+
+## 11 位 ID 被切成功能区
+
+CANopen 用「功能码 + 节点号」拼出 11 位 COB-ID（Communication Object Identifier）。节点号 1～127，0 表示广播。功能码决定这一类帧干什么，节点号决定是谁的。
+
+| 功能 | COB-ID | 方向（以从站为参照） | 用途 |
+| --- | --- | --- | --- |
+| NMT | 0x000 | 主站 → 全体 | 启动、停止、复位、切 Pre-operational |
+| SYNC | 0x080 | 生产者 → 全体 | 同步节拍，DLC 通常为 0 |
+| EMCY | 0x081～0x0FF | 从站 → 主站 | 紧急错误，0x080 + 节点号 |
+| TIME | 0x100 | 时间生产者 → 全体 | 网络时间戳，6 字节 |
+| TPDO1 | 0x181～0x1FF | 从站 → 主站 | 从站发出的过程数据 |
+| RPDO1 | 0x201～0x27F | 主站 → 从站 | 从站接收的过程数据 |
+| TPDO2 | 0x281～0x2FF | 从站 → 主站 | 第二组过程数据 |
+| RPDO2 | 0x301～0x37F | 主站 → 从站 | 第二组过程数据 |
+| TPDO3 | 0x381～0x3FF | 从站 → 主站 | 第三组过程数据 |
+| RPDO3 | 0x401～0x47F | 主站 → 从站 | 第三组过程数据 |
+| TPDO4 | 0x481～0x4FF | 从站 → 主站 | 第四组过程数据 |
+| RPDO4 | 0x501～0x57F | 主站 → 从站 | 第四组过程数据 |
+| SDO 响应 | 0x581～0x5FF | 从站 → 主站 | 服务器回应读写 |
+| SDO 请求 | 0x601～0x67F | 主站 → 从站 | 客户端发起读写 |
+| 心跳 / 节点守护 | 0x701～0x77F | 从站 → 主站 | 报活与当前 NMT 状态 |
+
+这张表就是 CiA 301 的**预定义连接集**。ID 越小优先级越高，所以 NMT（0x000）和 SYNC（0x080）天然压过所有 PDO，PDO 又压过 SDO。
+
+:::warning[TPDO/RPDO 的方向是「从站视角」]
+同一组对象，从站叫 TPDO（它发），主站叫 RPDO（它收）。看厂商手册时先确认「这是站在谁的角度写的」，否则会把 0x181 和 0x201 弄反。
+:::
+
+## 对象字典：所有参数都住在这里
+
+CANopen 设备把每个参数放进一个 16 位索引 + 8 位子索引的表格，写成 4 位十六进制，例如 `0x6040:00`。索引范围按 CiA 301 划分：
+
+| 索引范围 | 内容 | 例子 |
+| --- | --- | --- |
+| 0x1000～0x1FFF | 通信参数（所有设备通用） | 0x1017 心跳周期、0x1018 身份对象 |
+| 0x2000～0x5FFF | 厂商自定义参数 | 厂商的增益、零点 |
+| 0x6000～0x9FFF | 标准设备 profile | 0x6040 控制字、0x6064 实际位置 |
+
+每个设备必须提供一份 **EDS**（Electronic Data Sheet，电子数据表），描述它支持哪些索引、数据类型、默认值、是否可映射到 PDO；EDS 加上现场配置值就是 **DCF**。主站配置工具和抓包分析工具都靠这份文件解释字节。
+
+| 索引 | 名称 | 为什么你会用到 |
+| --- | --- | --- |
+| 0x1000 | Device type | 低 16 位是设备 profile 号，0x0192 就是 CiA 402 伺服 |
+| 0x1001 | Error register | EMCY 帧里的错误位图 |
+| 0x1005 | COB-ID SYNC | 改 SYNC 的 ID 或关闭 SYNC |
+| 0x1006 | Communication cycle period | SYNC 周期，单位 µs |
+| 0x1010 | Store parameters | 写 `save` 把参数存进 EEPROM |
+| 0x1011 | Restore default | 写 `load` 恢复出厂 |
+| 0x1017 | Producer heartbeat time | 本节点心跳周期，单位 ms，0 表示关闭 |
+| 0x1018 | Identity | 厂商 ID、产品码、版本、序列号 |
+| 0x1400 / 0x1600 | RPDO1 通信 / 映射 | 主站发给从站的第一组过程数据 |
+| 0x1800 / 0x1A00 | TPDO1 通信 / 映射 | 从站发给主站的第一组过程数据 |
+
+### EDS 里有什么
+
+EDS 是 INI 格式的文本，主站工具读它来画界面、做合法性检查。至少要包含：
+
+| 段 | 内容 |
+| --- | --- |
+| `[FileInfo]` | 文件名、版本、创建工具 |
+| `[DeviceInfo]` | 厂商名、产品名、节点号范围、支持的波特率 |
+| `[DummyUsage]` | 声明用到哪些数据类型 |
+| `[1000]`、`[1018]` | 每个对象的索引、子索引、数据类型、默认值、读写权限 |
+| `[1400]`、`[1A00]` | PDO 通信参数与默认映射 |
+| `[MandatoryObjects]` / `[OptionalObjects]` | 必选与可选对象清单 |
+
+拿到新设备，先让主站导入 EDS，再对比「EDS 里的对象」和「SDO 实际读出来的值」。两者对不上，通常是固件版本比 EDS 新或旧。
+
+## SDO：点对点读写对象字典
+
+SDO（Service Data Object）是客户端/服务器模型：主站发请求到 `0x600 + node`，从站回响应到 `0x580 + node`。一次传输固定 8 字节，布局如下：
+
+| 字节 | 含义 |
+| --- | --- |
+| 0 | 命令字（ccs/scs），决定读/写、是否加速、几个字节 |
+| 1～2 | 对象索引，低字节在前 |
+| 3 | 子索引 |
+| 4～7 | 数据，或分段传输的长度/数据 |
+
+| 命令字 | 方向 | 含义 |
+| --- | --- | --- |
+| 0x40 | 客户端 → 服务器 | 上传请求（读） |
+| 0x43 / 0x47 / 0x4B / 0x4F | 服务器 → 客户端 | 上传响应，分别带 4 / 3 / 2 / 1 字节 |
+| 0x23 / 0x27 / 0x2B / 0x2F | 客户端 → 服务器 | 下载请求，分别写 4 / 3 / 2 / 1 字节 |
+| 0x60 | 服务器 → 客户端 | 下载响应 |
+| 0x80 | 任一方 | 中止传输，后 4 字节是 abort code |
+
+数据不超过 4 字节用**加速传输**，一个来回就结束；超过 4 字节用**分段传输**，每段最多 7 字节，靠 toggle 位交替。SDO 的优先级低于 PDO，适合配置参数，不适合每个控制周期都读写。
+
+```python
+# 用 python-can 读写一个 CANopen 从站（pip install python-can）
+import struct
+import can
+
+NODE = 0x05
+bus = can.Bus(interface="socketcan", channel="can0", bitrate=500000)
+
+
+def sdo_read(index: int, sub: int, timeout: float = 1.0) -> int:
+    req = bytes([0x40, index & 0xFF, index >> 8, sub, 0, 0, 0, 0])
+    bus.send(can.Message(arbitration_id=0x600 + NODE, data=req, is_extended_id=False))
+
+    resp = bus.recv(timeout=timeout)
+    if resp is None or resp.arbitration_id != 0x580 + NODE:
+        raise TimeoutError("没有收到 SDO 响应")
+
+    b = resp.data
+    if b[0] == 0x80:
+        code = struct.unpack_from("<I", b, 4)[0]
+        raise RuntimeError(f"SDO abort 0x{code:08X}")
+    if b[0] not in (0x43, 0x47, 0x4B, 0x4F):
+        raise RuntimeError(f"不是加速上传响应：0x{b[0]:02X}")
+
+    n = 4 - ((b[0] >> 2) & 0x03)      # 0x43→4 字节，0x4F→1 字节
+    return int.from_bytes(b[4:4 + n], "little")
+
+
+def sdo_write(index: int, sub: int, value: int, size: int) -> None:
+    cmd = {1: 0x2F, 2: 0x2B, 3: 0x27, 4: 0x23}[size]
+    req = bytes([cmd, index & 0xFF, index >> 8, sub]) + value.to_bytes(4, "little")
+    bus.send(can.Message(arbitration_id=0x600 + NODE, data=req, is_extended_id=False))
+
+    resp = bus.recv(timeout=1.0)
+    if resp is None or resp.arbitration_id != 0x580 + NODE:
+        raise TimeoutError("没有收到 SDO 响应")
+    if resp.data[0] == 0x80:
+        code = struct.unpack_from("<I", resp.data, 4)[0]
+        raise RuntimeError(f"SDO abort 0x{code:08X}")
+    if resp.data[0] != 0x60:
+        raise RuntimeError(f"不是下载响应：0x{resp.data[0]:02X}")
+
+
+print(hex(sdo_read(0x1000, 0x00)))          # 设备类型
+print(sdo_read(0x1018, 0x01))               # 厂商 ID
+sdo_write(0x1017, 0x00, 1000, 2)            # 心跳周期 1000 ms
+```
+
+服务器拒绝时回 0x80，后 4 字节是 abort code。现场最常见的几个：
+
+| abort code | 含义 | 通常是什么错了 |
+| --- | --- | --- |
+| 0x06020000 | 对象不存在 | 索引/子索引写错，或 EDS 与固件版本不匹配 |
+| 0x06010002 | 试图写只读对象 | 把状态字、实际位置当成了可写参数 |
+| 0x06040041 | 对象不能映射到 PDO | 该对象不可映射，或映射长度超过 8 字节 |
+| 0x06070012 | 服务参数长度太长 | 写 4 字节对象却只给了 2 字节 |
+| 0x06090011 | 子索引不存在 | 只写了索引，子索引用了 0 |
+| 0x06090030 | 参数值超出范围 | 单位或量程没对上 |
+| 0x08000021 | 设备当前状态不允许 | 设备还在初始化或故障态就写参数 |
+
+### 超过 4 字节：分段传输
+
+参数长于 4 字节（例如设备名 0x1008、PDO 映射数组）时，先发一个「初始化分段」请求，再一段一段传。每段 7 字节数据 + 1 字节控制，控制字节里的 toggle 位每段翻转一次，最后一段的 c 位置 1。
+
+| 字节 | 分段请求（下载） | 分段响应 |
+| --- | --- | --- |
+| 0 | bit0 = 0 表示段，bit1 = toggle，bit7 = c | 同样带 toggle 与 c |
+| 1～7 | 数据 | 数据 |
+
+分段传输比加速传输多好几个来回，配置阶段用没问题，别放进 1 ms 的控制循环。
+
+## PDO：一个周期一帧的过程数据
+
+PDO（Process Data Object）是 CANopen 的实时通道：一帧就是 8 字节纯数据，没有索引和子索引，开销最小。代价是**必须先约定好这 8 个字节怎么排**，这就是 PDO 映射。
+
+- 通信参数：RPDO 在 0x1400～0x15FF，TPDO 在 0x1800～0x19FF；
+- 映射参数：RPDO 在 0x1600～0x17FF，TPDO 在 0x1A00～0x1BFF；
+- 每个映射条目是 32 位：高 16 位对象索引，中间 8 位子索引，低 8 位长度（单位 bit）。
+
+```text
+0x6064 00 20  →  0x60640020  →  0x6064:00，32 位
+```
+
+改映射的固定顺序（CiA 301）：
+
+1. 把通信参数里的 COB-ID 最高位置 1，让这个 PDO 先失效；
+2. 往映射对象的子索引 0 写 0，清空映射；
+3. 逐个写子索引 1～n 的映射条目；
+4. 往子索引 0 写映射个数 n；
+5. 把 COB-ID 最高位清 0，让 PDO 重新生效。
+
+```python
+# 把 0x6064:00（实际位置，32 位）映射到 TPDO1，事件触发
+sdo_write(0x1800, 0x01, 0x80000181, 4)   # COB-ID = 0x181，bit31=1 先失效
+sdo_write(0x1A00, 0x00, 0, 1)
+sdo_write(0x1A00, 0x01, 0x60640020, 4)   # 索引 0x6064，子索引 0，32 位
+sdo_write(0x1A00, 0x00, 1, 1)
+sdo_write(0x1800, 0x02, 255, 1)          # 传输类型 255：事件触发
+sdo_write(0x1800, 0x01, 0x00000181, 4)   # bit31=0，PDO 生效
+```
+
+传输类型决定「什么时候发」：
+
+| 传输类型 | 行为 |
+| --- | --- |
+| 0 | 同步、非周期：收到 SYNC 后，数据变了才发 |
+| 1～240 | 同步、周期：每 n 个 SYNC 发一次 |
+| 241～251 | 保留 |
+| 252 / 253 | 只在收到远程帧请求时发（仅 TPDO） |
+| 254 / 255 | 事件触发：数据变化或事件定时器到期就发 |
+
+### PDO 还是 SDO
+
+| | SDO | PDO |
+| --- | --- | --- |
+| 用途 | 配置、诊断、读任意对象 | 周期性的过程数据 |
+| 开销 | 每帧 8 字节里带索引/子索引 | 8 字节全是数据 |
+| 方向 | 点对点，有响应 | 生产者广播，通常无响应 |
+| 何时可用 | Pre-operational 与 Operational | 只有 Operational |
+| 典型周期 | 几十毫秒到几秒 | 1～100 ms |
+
+:::tip[调试顺序：先 SDO，后 PDO]
+新设备先只做 SDO：读 0x1000、0x1018 确认节点号和 EDS 对得上，再读 0x1800/0x1A00 看默认映射。PDO 不通时，先确认 NMT 已经在 Operational，再确认 COB-ID 和映射长度——PDO 在 Pre-operational 下是被禁用的。
+:::
+
+## NMT：节点什么时候能干活
+
+NMT（Network Management）用一个 2 字节的广播帧控制所有节点，COB-ID 固定为 0x000，第一个字节是命令，第二个字节是节点号（0 表示全体）。
+
+```mermaid
+flowchart LR
+    INIT["Initialisation"] --> PRE["Pre-operational"]
+    PRE -->|"NMT 0x01"| OP["Operational"]
+    OP -->|"NMT 0x80"| PRE
+    PRE -->|"NMT 0x02"| STOP["Stopped"]
+    OP -->|"NMT 0x02"| STOP
+    STOP -->|"NMT 0x80 / 0x81 / 0x82"| PRE
+    OP -->|"NMT 0x81 / 0x82"| INIT
+```
+
+| 命令字 | 命令 | 结果 |
+| --- | --- | --- |
+| 0x01 | Start Remote Node | 进入 Operational，PDO 可用 |
+| 0x02 | Stop Remote Node | 进入 Stopped，只响应 NMT 和心跳 |
+| 0x80 | Enter Pre-operational | 进入 Pre-operational，SDO 可用，PDO 关闭 |
+| 0x81 | Reset Node | 复位应用与通信参数 |
+| 0x82 | Reset Communication | 只复位通信参数 |
+
+上电后设备自动完成初始化，发一条 **boot-up** 帧（COB-ID 0x700 + node，1 字节数据 0x00），然后停在 Pre-operational。此时可以 SDO 配置，但不能收发 PDO；主站发 0x01 之后才进 Operational。
+
+心跳也是 0x700 + node，1 字节数据表示当前状态：0x00 boot-up、0x04 Stopped、0x05 Operational、0x7F Pre-operational。生产者周期由 0x1017 配置（单位 ms），消费者在 0x1016 里登记「我期望谁多久发一次」。节点守护（node guarding）是更老的机制，靠远程帧轮询，CiA 已不推荐在新设计里使用。
+
+```c
+/* 从站侧：收到一帧后按 COB-ID 分发（CAN 控制器已把 id/dlc/data 填好） */
+void canopen_rx(uint16_t id, uint8_t dlc, const uint8_t *data)
+{
+    if (id == 0x000 && dlc >= 2) {
+        nmt_command(data[0], data[1]);          /* 0x01/0x02/0x80/0x81/0x82 */
+    } else if (id == 0x080) {
+        sync_counter++;                        /* 同步 PDO 在这里锁存 */
+    } else if (id >= 0x081 && id <= 0x0FF) {
+        emcy_rx(id, data, dlc);                 /* 其他节点的紧急报文 */
+    } else if (id == 0x600 + NODE) {
+        sdo_server_handle(data, dlc);           /* 主站读/写我的对象字典 */
+    } else if (id == 0x700 + NODE) {
+        heartbeat_rx(data, dlc);                /* 只有主站会收，从站可忽略 */
+    } else if ((id >= 0x201 && id <= 0x27F) || (id >= 0x301 && id <= 0x37F) ||
+               (id >= 0x401 && id <= 0x47F) || (id >= 0x501 && id <= 0x57F)) {
+        pdo_rx(id, data, dlc);                  /* 四组 RPDO，映射表决定写到哪 */
+    }
+}
+```
+
+心跳生产者本身很简单：周期到了就发一帧，数据就是当前 NMT 状态。
+
+```c
+/* 1 ms 节拍里递减，到 0 就发一帧心跳 */
+static uint16_t hb_ms;
+static uint8_t  nmt_state;      /* 0x04 Stopped / 0x05 Operational / 0x7F Pre-op */
+
+void canopen_tick_1ms(void)
+{
+    if (heartbeat_period_ms == 0) return;   /* 0x1017 = 0 表示关闭 */
+    if (--hb_ms) return;
+    hb_ms = heartbeat_period_ms;
+
+    uint8_t data = nmt_state;
+    can_send(0x700 + NODE, 1, &data);       /* 1 字节：当前状态 */
+}
+```
+
+## SYNC 与 EMCY
+
+SYNC 由生产者周期发出，COB-ID 0x080，默认 DLC=0；CiA 301 v4.1 以后可选带 1 字节计数器。周期写在 0x1006，单位 µs。所有同步 PDO 都以它为节拍。
+
+EMCY 的 COB-ID 是 0x080 + node，8 字节布局固定：
+
+| 字节 | 内容 |
+| --- | --- |
+| 0～1 | Emergency error code，低字节在前 |
+| 2 | Error register，对应对象 0x1001 |
+| 3～7 | 厂商自定义信息，最多 5 字节 |
+
+同一个错误事件只发一次 EMCY，错误消失后不再补发；要持续监控，得靠心跳和 0x1001 的轮询。
+
+## CiA 402 与 CiA 401：设备 profile
+
+CANopen 只规定通信，具体设备的功能由 profile 规定。伺服/变频器看 **CiA 402**，I/O 模块看 **CiA 401**。
+
+CiA 402 的核心对象：
+
+| 索引 | 名称 | 作用 |
+| --- | --- | --- |
+| 0x6040 | Controlword | 主站写，控制状态机与动作 |
+| 0x6041 | Statusword | 从站报当前状态 |
+| 0x6060 | Modes of operation | 选位置/速度/力矩/回零等模式 |
+| 0x6061 | Modes of operation display | 实际生效的模式 |
+| 0x6064 | Position actual value | 实际位置 |
+| 0x606C | Velocity actual value | 实际速度 |
+| 0x6071 | Target torque | 目标力矩 |
+| 0x607A | Target position | 目标位置 |
+| 0x6081 | Profile velocity | 位置模式下的巡航速度 |
+
+控制字最常用的几条命令：
+
+| 控制字 | 命令 | 典型迁移 |
+| --- | --- | --- |
+| 0x0006 | Shutdown | Switch on disabled → Ready to switch on |
+| 0x0007 | Switch on | Ready to switch on → Switched on |
+| 0x000F | Enable operation | Switched on → Operation enabled |
+| 0x0002 | Quick stop | 按 0x605A 的方式快速停下 |
+| 0x0000 | Disable voltage | 断使能 |
+| 0x0080 | Fault reset | 故障后复位（bit7） |
+
+状态字用掩码判断，别直接比整个字：
+
+| 掩码后 | 状态 |
+| --- | --- |
+| `status & 0x004F == 0x0040` | Switch on disabled |
+| `status & 0x006F == 0x0021` | Ready to switch on |
+| `status & 0x006F == 0x0023` | Switched on |
+| `status & 0x006F == 0x0027` | Operation enabled |
+| `status & 0x006F == 0x0007` | Quick stop active |
+| `status & 0x004F == 0x0008` | Fault |
+
+CiA 401 则把数字量和模拟量按组映射：第一个 TPDO/RPDO 默认承载最多 64 路数字输入/输出，其余三个默认 PDO 承载最多 12 路 16 位模拟量。它不规定「第几路接哪个传感器」，那是 LDF/EDS 和厂商约定的事。
+
+## 实现顺序
+
+| 顺序 | 做什么 | 验收 |
+| --- | --- | --- |
+| 1 | 定对象字典：最少 0x1000、0x1001、0x1018、0x1017 | 主站能 SDO 读出厂商 ID 和产品码 |
+| 2 | 实现 SDO 服务器：加速读写 + abort | 读写 0x1017 成功，越界返回正确 abort code |
+| 3 | 加心跳：0x1017 周期发 0x700 + node | 主站看到 0x05（Operational）周期出现 |
+| 4 | 配 PDO：默认映射 + 传输类型 | 收到 0x01 后，TPDO 按周期/事件出现 |
+| 5 | 加 EMCY：错误码 + 0x1001 | 人为触发一次错误，抓到 0x081 + node |
+| 6 | 接 profile：伺服 0x6040/0x6041，I/O 0x6000 区 | 状态字能走到 Operation enabled |
+
+## 验证
+
+```bash
+# 1. 看总线上有没有心跳（500 kbit/s，节点 5）
+candump can0,0x705:0x7FF
+
+# 2. 用 SDO 读设备类型和身份对象（canopen 工具或 python-can）
+python3 sdo_probe.py
+
+# 3. 发 NMT 启动，再看 TPDO 是否出现
+cansend can0 000#0105
+candump can0,0x185:0x7FF
+
+# 4. 抓 EMCY（把节点 5 的电源拉到欠压，或人为置错误位）
+candump can0,0x085:0x7FF
+```
+
+判断标准：心跳周期与 0x1017 一致（误差在毫秒级）；SDO 读 0x1000 返回的低 16 位等于 profile 号；发 0x01 后 TPDO 开始更新，发 0x80 后停止；EMCY 的 error code 与手册错误表对得上。
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| SDO 没响应 | 节点号错、波特率错、没接终端电阻 | 先 `candump` 看有没有任何帧，再确认 0x600 + node |
+| SDO 回 0x06020000 | 索引/子索引不在 EDS 里 | 对照 EDS 和固件版本，别照抄旧手册 |
+| NMT 发了没反应 | 用了扩展帧，或节点号写成 0x80 | NMT 是 11 位标准帧，数据 `[命令, 节点号]` |
+| PDO 一直不发 | 还在 Pre-operational | 先发 0x01；再看传输类型和事件定时器 |
+| PDO 数据错位 | 映射顺序或长度与手册不一致 | 读回 0x1A00 逐条核对，注意长度单位是 bit |
+| 心跳超时 | 0x1017 写了 0，或主站 0x1016 没登记 | 生产者写非 0 周期，消费者登记节点号与超时 |
+| 一上电就 Bus-Off | 波特率不一致或 CAN_H/CAN_L 接反 | 断电量 60 Ω，确认所有节点同一波特率 |
+| 写参数后断电丢失 | 没写 0x1010 的 `save` | 写 0x1010:01 = 0x65766173 保存 |
+
+## 下一步
+
+- 回到栏目首页：[CAN 上层协议：CANopen 与 LIN](./)
+- 同栏另一条路线：[LIN：单线主从总线与调度表](./02-lin)
+- 回到 CAN 控制器本身：[CAN 总线](../../chips/stm32/can)
+- 电池包里的 CANopen：BMS 的保护与计量见 [电池管理与 BMS](../bms/)
+- 端口保护与隔离：[保护电路](../power/06-protection)
+
+## 参考资料
+
+- CAN in Automation，*CANopen CC: the standardized embedded network*：分层、对象字典范围、通信对象总览。[https://www.can-cia.org/can-knowledge/canopen/](https://www.can-cia.org/can-knowledge/canopen/)
+- CiA，*SDO protocol*：加速/分段/块传输、SDO 通道与 0x1200 区参数。[https://www.can-cia.org/can-knowledge/sdo-protocol](https://www.can-cia.org/can-knowledge/sdo-protocol)
+- CiA，*PDO protocol*：PDO 参数、触发事件、映射过程与 0x1400/0x1600/0x1800/0x1A00 区。[https://www.can-cia.org/can-knowledge/pdo-protocol](https://www.can-cia.org/can-knowledge/pdo-protocol)
+- CiA，*Network management (NMT)*：四个状态、初始化子状态、2 字节 NMT 协议。[https://www.can-cia.org/can-knowledge/network-management](https://www.can-cia.org/can-knowledge/network-management)
+- CiA，*Error control protocols*：心跳、boot-up、node guarding 与 0x1017。[https://www.can-cia.org/can-knowledge/error-control-protocols](https://www.can-cia.org/can-knowledge/error-control-protocols)
+- CiA，*Special function protocols*：SYNC 0x080、EMCY 0x080 + node、TIME 0x100 的帧格式。[https://www.can-cia.org/can-knowledge/special-function-protocols](https://www.can-cia.org/can-knowledge/special-function-protocols)
+- ICP DAS，*CAN-2000C CANopen Slave Device User's Manual*：SDO 命令字、abort code 表、NMT 命令字与 PDO 传输类型的实现示例。[https://icpdas.com.cn/cn/download/file.php?num=13196](https://icpdas.com.cn/cn/download/file.php?num=13196)
+- ST，*RM0008 Reference manual*：STM32F1 的 bxCAN 寄存器、位时序与过滤器配置。[https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- TI，*SN65HVD230 3.3-V CAN Transceiver*：收发器电气参数与 1 Mbit/s 工作条件。[https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf](https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf)
