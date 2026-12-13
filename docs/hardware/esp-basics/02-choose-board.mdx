@@ -2,30 +2,115 @@
 id: 02-choose-board
 title: 02 型号怎么选
 sidebar_position: 2
-description: ESP32 十个芯片目标的差异、S3/C3/经典 ESP32 怎么选、Flash 和 PSRAM 要多大，以及具体买什么。
+description: ESP32 全家族参数对照、模组后缀怎么读、Flash 与 PSRAM 要多大，以及新手到底该买哪一块板。
 ---
 
 # 02 型号怎么选
 
-**本课目标**：看完就知道该买哪块板子，不再纠结。
+**本课目标**：看完就知道该买哪块板子，不再纠结；同时能读懂商品页上那串 `N16R8` 之类的后缀，知道它对应多少 Flash、多少 PSRAM、能不能在高温环境用。
 
 ## 先说结论
 
 :::tip[买这个就够了]
-**ESP32-S3 开发板，Flash 16MB + PSRAM 8MB**（常写成 N16R8）。
-
-价格约 25～40 元。
+**ESP32-S3 开发板，Flash 16 MB + PSRAM 8 MB**（常写成 N16R8）。
 
 **理由**：
 
-- S3 是当前主力型号，生态最全
-- 有**原生 USB**（一根线就能烧录+串口）
-- 双核 240MHz，性能充足
-- 16MB Flash + 8MB PSRAM 足够做大项目
-- 教程、例程都是围绕它写的
+- S3 是当前主力型号，生态最全；
+- 有**原生 USB**（一根线就能烧录 + 看串口）；
+- 双核 240 MHz，45 个 GPIO，接屏幕、摄像头都不缺脚；
+- 16 MB Flash + 8 MB PSRAM 足够做大项目；
+- 站内教程、例程都是围绕它写的。
+
+**预算紧就买 ESP32-C3**：单核 RISC-V 160 MHz、22 个 GPIO，做"联网 + 几个传感器"完全够，价格只有 S3 的一半左右。
 :::
 
-## 本地 ESP-IDF v5.3.5 支持的十个目标
+价格属于市场行情，不是数据手册数据。站内统一口径（非官方报价，仅作量级参考）：S3 开发板 25～40 元、C3 国产小板 8～15 元 / 官方兼容板 18～30 元、经典 ESP32 20～30 元。
+
+## 选型决策树
+
+```mermaid
+flowchart TD
+  A["要做什么"] --> B{"要不要无线"}
+  B -->|"只要 802.15.4 / BLE，不要 Wi-Fi"| H2["ESP32-H2"]
+  B -->|"要 Wi-Fi"| C{"要不要 5 GHz 或 Wi-Fi 6"}
+  C -->|"要 5 GHz 双频"| C5["ESP32-C5"]
+  C -->|"要 Wi-Fi 6 与 Thread/Zigbee"| C6["ESP32-C6 / C61"]
+  C -->|"2.4 GHz Wi-Fi 4 就够"| D{"要不要屏幕/摄像头/大 PSRAM"}
+  D -->|"要"| S3["ESP32-S3（N16R8）"]
+  D -->|"不要，越便宜越好"| C3["ESP32-C3"]
+  B -->|"完全不要无线，要多媒体"| P4["ESP32-P4"]
+```
+
+这张树只解决"选哪个系列"，不解决"买哪块板"。系列的差别在下一张表。
+
+## 下单前先回答五个问题
+
+选型之所以纠结，通常是因为把"型号"当成了第一个问题。真正决定型号的是这五个问题，按顺序问完，答案基本只剩一两个：
+
+1. **要不要无线，要哪种无线？** 只要 BLE 与 802.15.4 选 H2；要 Wi-Fi 才继续往下问；完全不要无线又要多媒体选 P4。
+2. **要不要 5 GHz？** 要就只能是 C5。2.4 GHz 的 Wi-Fi 4 对绝大多数项目够用。
+3. **工作环境最高多少度？** 超过 65 ℃ 就不能选带 Octal PSRAM 的 R8/R16V 模组，得换 R2 或 H4。
+4. **要接多少外设？** 屏幕 + 摄像头 + SD 卡这种组合，22 个 GPIO 的 C3 会不够，直接上 S3。
+5. **要不要原生 USB？** 想模拟键盘鼠标、做 USB 声卡、或者不想装 CH340 驱动，选带 OTG 的 S2/S3/P4。
+
+**五个问题里只要有一个答案是"要"，型号基本就定了**；全是"不要"就买最便宜的 C3。
+
+## 全家族参数对照
+
+下表每一行都按**该型号数据手册的特性列表**取数，不是按型号名字猜的：
+
+| 型号 | 内核 | 最高主频 | 片上 SRAM | 无线 | USB | GPIO |
+| --- | --- | --- | --- | --- | --- | --- |
+| ESP32（经典） | 双核 Xtensa LX6 | 240 MHz | 520 KB | Wi-Fi 4 + BT 4.2 双模 | 无 | 34 |
+| ESP32-S2 | 单核 Xtensa LX7 | 240 MHz | 320 KB | Wi-Fi 4（无蓝牙） | 全速 OTG | 43 |
+| **ESP32-S3** | 双核 Xtensa LX7 | 240 MHz | 512 KB | Wi-Fi 4 + BLE 5 | OTG + Serial/JTAG | 45 |
+| ESP32-C3 | 单核 RISC-V | 160 MHz | 400 KB（含 16 KB cache） | Wi-Fi 4 + BLE 5 | Serial/JTAG | 22 |
+| ESP32-C5 | RISC-V HP + LP | 240 MHz（LP 48 MHz） | 384 KB HP + 16 KB LP | Wi-Fi 6 双频 + BLE 5 + 802.15.4 | Serial/JTAG | 29 |
+| ESP32-C6 | RISC-V HP + LP | 160 MHz（LP 20 MHz） | 512 KB HP + 16 KB LP | Wi-Fi 6 + BLE 5 + 802.15.4 | Serial/JTAG | 30 / 22 |
+| ESP32-C61 | 单核 RISC-V | 160 MHz | 320 KB | Wi-Fi 6 + BLE 5 | Serial/JTAG | 30 |
+| ESP32-H2 | 单核 RISC-V | 96 MHz | 320 KB | BLE 5 + 802.15.4（无 Wi-Fi） | Serial/JTAG | 19 |
+| ESP32-P4 | 双核 RISC-V + LP 核 | 400 MHz（LP 40 MHz） | 768 KB L2MEM + 32 KB LP | 无 | HS OTG + FS OTG | 55 |
+
+几个容易看错的格子：
+
+- **C3 的 400 KB 里含 16 KB cache**，不是全部可当内存用；C6 是 512 KB HP SRAM 加 16 KB LP SRAM，两个域分开算。
+- **C6 的 GPIO 数取决于封装**：QFN40 是 30 个，QFN32 是 22 个。买之前看清封装。
+- **P4 没有无线**。它的卖点是 MIPI CSI/DSI、H.264 编码、ISP 这些多媒体外设，联网要靠外挂。
+- **S2 没有蓝牙**，是 2020 年前后的过渡型号，新项目不建议选。
+
+各型号的详细引脚、外设、坑，站内有单独板卡页：[S3](../boards/esp/esp32-s3)、[C3](../boards/esp/esp32-c3)、[C6](../boards/esp/esp32-c6)、[S2](../boards/esp/esp32-s2)、[经典 ESP32](../boards/esp/esp32-classic)。
+
+## 每个系列适合谁
+
+参数表只能告诉你"有什么"，选型还要看"值不值得为它多花钱"：
+
+| 系列 | 一句话定位 | 值得选它的场景 | 别选它的理由 |
+| --- | --- | --- | --- |
+| 经典 ESP32 | 第一代，资料最多 | 跟着老教程学、需要经典蓝牙或 DAC | 模组已标 NRND，新设计不要用 |
+| ESP32-S2 | 单核 + 原生 USB，无蓝牙 | 只要 Wi-Fi、要 USB OTG | 没有蓝牙，生态在收缩 |
+| **ESP32-S3** | 家族主力，外设最全 | 屏幕、摄像头、音频、通用项目 | 比 C3 贵一倍左右 |
+| ESP32-C3 | 最便宜的 Wi-Fi 方案 | 传感器节点、简单联网 | GPIO 只有 22 个，外设少 |
+| ESP32-C5 | 双频 Wi-Fi 6 | 2.4 GHz 拥挤、需要 5 GHz | 新、资料少、价格高 |
+| ESP32-C6 | Wi-Fi 6 + Thread/Zigbee | 要接 Matter/Thread 生态 | 主频仍 160 MHz，算力不如 S3 |
+| ESP32-C61 | C6 的裁剪版 | 只要 Wi-Fi 6、成本敏感 | 没有 802.15.4，GPIO 少 |
+| ESP32-H2 | 无 Wi-Fi 的 802.15.4 节点 | 纯 Thread/Zigbee 传感网 | 不能直连路由器 |
+| ESP32-P4 | 无线的多媒体 SoC | MIPI 屏、摄像头、视频编码 | 必须外挂联网芯片 |
+
+**产品线字母只是分类，不代表档次。** H2 的主频只有 96 MHz，但它在"低功耗 802.15.4 节点"这件事上比 S3 更合适——选型看的是匹配，不是排名。
+
+## 产品线字母的含义
+
+| 字母 | 含义 | 型号 | 选它的理由 |
+| --- | --- | --- | --- |
+| **S** | 高性能 Xtensa | S2、S3 | 算力与外设最全，S3 有向量指令 |
+| **C** | 低成本 RISC-V | C2、C3、C5、C6、C61 | 便宜、RISC-V、新一代带 Wi-Fi 6 |
+| **H** | 无 Wi-Fi，只做 802.15.4 + BLE | H2 | 做 Thread/Zigbee 节点，成本与功耗都低 |
+| **P** | 高性能多媒体 | P4 | 屏幕、摄像头、视频编码 |
+
+**后面的数字是"第几代改进"，不是性能等级。** C6 比 C3 新，但 C6 的主频仍是 160 MHz；S2 的 GPIO 是 43 个、S3 是 45 个，数量相近，真正的差别在 S3 多了 BLE 5 和 USB OTG。
+
+## 本地 ESP-IDF v5.3.5 支持的目标
 
 ```text
 esp32    esp32s2   esp32s3
@@ -33,133 +118,278 @@ esp32c2  esp32c3   esp32c5   esp32c6  esp32c61
 esp32h2  esp32p4
 ```
 
-| 系列 | 定位 | 说明 |
-| --- | --- | --- |
-| **ESP32**（经典） | 第一代 | 双核，最老的型号，资料最多 |
-| **ESP32-S2** | 单核 + USB | 无蓝牙，过渡产品，不推荐 |
-| **ESP32-S3** | **主力** | 双核 + USB + AI 指令，**推荐** |
-| **ESP32-C3** | 低成本 | RISC-V 单核，便宜（十几元） |
-| **ESP32-C6** | 新一代 | 支持 WiFi 6 + 802.15.4（Zigbee/Thread） |
-| **ESP32-H2** | 无 WiFi | 只有 802.15.4 + BLE |
-| **ESP32-P4** | 高性能 | 无 WiFi，主打多媒体 |
+这十个目标就是 `idf.py set-target` 能填的值；ESP-IDF 的构建系统文档给的查法是 `idf.py --list-targets`，**以你本机 IDF 版本输出的列表为准**——新版本会加目标，旧版本可能没有 C5/C61。
 
-:::warning[别买太偏的型号]
-**ESP32-C2 / C5 / C61 / H2 / P4 这些偏门型号**：
+**能编译不等于买得到、资料全**：C2/C5/C61/H2/P4 属于偏门型号，中文教程少、例程不全，新手遇到问题不好搜。
 
-- 中文教程少
-- 例程不全
-- 遇到问题不好搜
+:::warning[新手只看两个型号]
+**ESP32-S3 或 ESP32-C3。** 其余型号等你有明确需求（要 5 GHz、要 Thread、要 MIPI 屏）再考虑。
 
-**新手只考虑 ESP32-S3 或 ESP32-C3。**
+买之前用一条命令确认你的 IDF 到底支持哪些目标：
+
+```bash
+idf.py --list-targets
+```
 :::
 
-## S3 vs C3 vs 经典 ESP32
+## 模组后缀怎么读
 
-| | 经典 ESP32 | **ESP32-S3** | ESP32-C3 |
-| --- | --- | --- | --- |
-| 架构 | Xtensa 双核 | Xtensa 双核 | **RISC-V 单核** |
-| 主频 | 240 MHz | 240 MHz | 160 MHz |
-| 蓝牙 | 经典 + BLE | BLE 5.0 | BLE 5.0 |
-| 原生 USB | ❌ | ✅ | ❌（部分型号有） |
-| 价格 | 20～30 元 | 25～40 元 | **12～20 元** |
-| 教程丰富度 | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ |
+开发板上焊的是**模组**，商品页写的 `N16R8` 是模组型号的后缀。以 ESP32-S3-WROOM-1 的订购表为例：
 
-:::tip[怎么选]
-- **预算够、想长期玩** → **ESP32-S3（N16R8）**
-- **只要便宜、简单联网** → **ESP32-C3**
-- **跟着老教程学** → 经典 ESP32（但注意它没有原生 USB）
+| 后缀 | 含义 |
+| --- | --- |
+| `N4` / `N8` / `N16` | 封装内 Quad SPI Flash 容量：4 / 8 / 16 MB |
+| `R2` | 封装内 2 MB Quad SPI PSRAM |
+| `R8` | 封装内 8 MB **Octal** SPI PSRAM |
+| `R16V` | 封装内 16 MB Octal SPI PSRAM，VDD_SPI 为 1.8 V |
+| `H4` | 4 MB Flash，工作温度上限 105 ℃ |
+| `U`（型号末尾） | 用外部天线连接器，不带 PCB 天线 |
 
-**如果只能买一块，买 S3。**
+所以 `ESP32-S3-WROOM-1-N16R8` = 16 MB Flash + 8 MB Octal PSRAM + PCB 天线。
+
+:::danger[一个几乎没人告诉你的温度坑]
+ESP32-S3-WROOM-1 订购表里，**带 R8 / R16V（Octal PSRAM）的型号环境温度只有 −40～65 ℃**，而不带 PSRAM 或带 R2 的型号是 −40～85 ℃。
+
+模组手册给的例外是：R8/R16V 打开 PSRAM ECC 功能后可以到 85 ℃，但**可用 PSRAM 容量会减少 1/16**。
+
+做户外、车载、工业项目时，这一条会直接决定你能不能选 N16R8。**高温场景宁可选 N16R2，或者选 H4 版本。**
 :::
 
 ## Flash 和 PSRAM 要多大
 
-型号命名里的 `N16R8` 是什么意思：
-
 ```text
 N16 R8
- │   └─ 8 MB PSRAM
+ │   └─ 8 MB PSRAM（Octal）
  └───── 16 MB Flash
 ```
 
-| 配置 | 够用吗 |
-| --- | --- |
-| N4（4MB Flash，无 PSRAM） | 基础够用，做不了大项目 |
-| N8R2（8MB + 2MB PSRAM） | 够用 |
-| **N16R8（16MB + 8MB PSRAM）** | **推荐，一步到位** |
-
-:::info[PSRAM 是什么]
-**PSRAM = 外挂的"假内存"**，通过 SPI 访问，速度比 SRAM 慢但容量大（2～8 MB）。
-
-**用途**：
-
-- 存图片/字库
-- 音频缓冲
-- 大缓冲区（摄像头帧）
-
-**做点灯、传感器不需要 PSRAM。** 但差价不大，买了不亏。
-:::
-
-## 买板子要注意的几个点
-
-:::danger[这些细节会影响你第一天能不能跑通]
-| 要注意 | 原因 |
-| --- | --- |
-| **有 USB 转串口芯片**（CH340/CP2102） | 否则电脑识别不到 |
-| **有 BOOT 和 RESET 按键** | 烧不进去时手动进下载模式 |
-| **引脚排针已焊好** | 否则你要自己焊 |
-| **明确标了型号**（别买"ESP32 兼容"） | 避免踩坑 |
-| **USB 口是 Type-C** | 更耐用，别买 Micro-USB 老化款 |
-:::
-
-:::warning[两种"ESP32-S3 开发板"的区别]
-| 类型 | USB 口 | 说明 |
+| 配置 | 够用吗 | 典型场景 |
 | --- | --- | --- |
-| **带 USB 转串口芯片** | 1 个（COM 口） | 最常见，兼容性好 |
-| **原生 USB（USB-OTG）** | 1～2 个 | S3 原生支持，可模拟键盘等 |
+| N4（4 MB Flash，无 PSRAM） | 点灯、传感器够用 | 单文件小固件、无文件系统 |
+| N8R2（8 MB + 2 MB PSRAM） | 够用且温度余量大 | 传感器网关、小屏 UI |
+| **N16R8（16 MB + 8 MB PSRAM）** | **推荐，一步到位** | 摄像头、音频、多分区 OTA |
+| N16R16V | 极限大缓冲 | 高分辨率图像、语音缓冲 |
 
-**新手买"带串口芯片"的那种最稳**——插上就是一个 COM 口，不用管驱动细节。
+**Flash 决定"能装多少东西"，PSRAM 决定"能开多大的缓冲"。** 两者不能互相替代：
+
+- Flash 装固件、文件系统、字库、OTA 备份分区；16 MB 的意义是能同时放两个 app 分区还留出文件系统。
+- PSRAM 是运行时的大缓冲，摄像头一帧、音频几秒都在这；它不能被 Flash 代替，也不会在掉电后保留。
+
+:::info[PSRAM 是什么，什么时候需要]
+**PSRAM 是外挂的"伪静态内存"**，通过 SPI/OSPI 访问，比片内 SRAM 慢，但容量大。
+
+需要它的场景：摄像头帧缓冲、音频缓冲、大图片与字库、LVGL 的大画面缓存。
+
+**做点灯、读传感器、发 MQTT 不需要 PSRAM。** 但差价不大，买带 PSRAM 的版本以后不用换板。
 :::
+
+## Flash 大了怎么花：分区表要先想好
+
+16 MB Flash 不是"16 MB 随便用"。它要按**分区表**切开，每块各有用途：
+
+| 分区 | 放什么 | 为什么不能省 |
+| --- | --- | --- |
+| `nvs` | 键值配置、Wi-Fi 凭据、校准值 | 掉电要保留的东西都在这里 |
+| `phy_init` | 射频校准数据 | 删了射频性能会下降 |
+| `factory` 或 `ota_0` | 当前应用固件 | 没有它启动不了 |
+| `ota_1` | OTA 新固件 | 双分区 OTA 的必备条件 |
+| `storage` | SPIFFS/LittleFS 文件系统 | 存网页、字库、日志 |
+
+**双分区 OTA 的代价是应用固件要存两份**：如果 app 分区各给 4 MB，16 MB Flash 里就只剩 8 MB 左右给文件系统——而且还要再扣掉 NVS、bootloader、分区表自己占的那点。所以"Flash 要多大"这个问题，真正要算的是**固件大小 × 2 + 文件系统 + NVS**。
+
+分区表怎么写、`partitions_two_ota.csv` 的用法见 [24 文件系统](./24-filesystem) 与 [25 OTA](./25-ota)。
+
+## 买回来先验证：Flash 和 PSRAM 到底多大
+
+商品页写 N16R8，不代表你手上这块真是。烧一段代码让芯片自己报：
+
+```c
+#include "esp_flash.h"
+#include "esp_psram.h"
+#include "esp_heap_caps.h"
+#include "esp_log.h"
+
+static const char *TAG = "board";
+
+void app_main(void)
+{
+    uint32_t flash_size = 0;
+    if (esp_flash_get_size(NULL, &flash_size) == ESP_OK) {
+        ESP_LOGI(TAG, "flash = %lu MB", (unsigned long)(flash_size / (1024 * 1024)));
+    }
+    ESP_LOGI(TAG, "psram = %u MB",
+             (unsigned)(esp_psram_get_size() / (1024 * 1024)));
+    ESP_LOGI(TAG, "psram heap total = %u bytes",
+             (unsigned)heap_caps_get_total_size(MALLOC_CAP_SPIRAM));
+}
+```
+
+要看到非 0 的 PSRAM，`menuconfig` 里得先打开 PSRAM 支持（S3 的 Octal PSRAM 还要选对模式），否则 `esp_psram_get_size()` 返回 0——**这是"8 MB 变成 0 MB"的最常见原因**，不是板子坏了。
+
+不写代码也能查 Flash 型号：
+
+```bash
+esptool.py --port COM5 flash_id
+```
+
+输出里有 Flash 厂商 ID 与容量。**容量对不上就是买到换料板了**，直接退。
+
+## 开发板形态怎么挑
+
+同一个模组，不同厂商会做成完全不同的形态：
+
+| 形态 | 特点 | 适合谁 |
+| --- | --- | --- |
+| **官方 DevKitC 类** | 双排针、BOOT/RESET 键、USB 转串口，尺寸大 | 面包板学习、跟教程 |
+| **小尺寸板（XIAO 类）** | 拇指大小，引脚少，常带电池管理 | 穿戴、小体积项目 |
+| **一体机（M5 类）** | 自带屏、按键、外壳、电池 | 做演示、做产品原型 |
+| **摄像头板（CAM 类）** | 带摄像头与 microSD，引脚复用严重 | 图像项目，不适合当通用板 |
+
+**新手买第一种。** 后三种的引脚定义、供电方式都和教程里的板子不同，出了问题很难判断是代码还是硬件。
+
+## 商品页话术怎么读
+
+同样写"ESP32 开发板"，商品页上的措辞差别很大。下面这些词值得逐个核对：
+
+| 页面写法 | 真实含义 | 该问什么 |
+| --- | --- | --- |
+| "ESP32 兼容" | 没说清是哪一代芯片 | 要完整模组型号，如 ESP32-S3-WROOM-1-N16R8 |
+| "双核 240 MHz" | 只说明了主频，没说是 LX6 还是 LX7 | 问芯片型号，LX6 是经典款 |
+| "8 MB 大内存" | 可能指 Flash，也可能指 PSRAM | 分别问 Flash 与 PSRAM 容量 |
+| "支持 Wi-Fi 6" | 只有 C5/C6/C61 支持 | 型号不一致就是虚假宣传 |
+| "工业级" | 模组手册里没有这个词 | 问工作温度范围，对照订购表 |
+| "带天线" | 可能是 PCB 天线，也可能是 IPEX 座 | 要外置天线认 `U` 版本或 IPEX 座 |
+
+:::tip[只认完整模组型号]
+`ESP32-S3-WROOM-1-N16R8` 这样的完整型号能对上数据手册的订购表，出了问题可以追责。
+
+只写"ESP32-S3 开发板"的，你无法确认它用的是哪个 Flash、哪个 PSRAM、哪个温度等级。
+:::
+
+## 量产时看的东西不一样
+
+学习阶段只关心"能不能跑"，量产要关心五件学习时不存在的事：
+
+| 关注点 | 学习阶段 | 量产阶段 |
+| --- | --- | --- |
+| 天线 | 板载 PCB 天线够用 | 要过 RF 认证、要选 PCB 天线或外置座 |
+| 供电 | USB 供电 | 3.0～3.6 V 范围、纹波、上下电时序（以具体模组手册为准） |
+| 温度 | 室温 | 按模组订购表的 −40～85 ℃ 或 −40～65 ℃ 选 |
+| 认证 | 不需要 | 用已认证模组，比自己过认证便宜得多 |
+| 供货 | 随便买 | 看 NRND/EOL 状态，避免设计完就停产 |
+
+**"用模组而不是自己画芯片"的最大好处就在这里**：射频认证、天线匹配、屏蔽这些麻烦事，模组厂已经做完了。
+
+经典 ESP32 的 `ESP32-WROOM-32` 模组数据手册封面上就标着 NRND（不推荐新设计）；`ESP32-D0WDR2-V3` 芯片也已经 EOL。**新设计别从这两个开始。**
 
 ## 一起要买的东西
 
-| 东西 | 价格 | 为什么需要 |
+| 东西 | 参考价 | 为什么需要 |
 | --- | --- | --- |
-| **面包板** | 8～15 元 | 免焊接线 |
-| **杜邦线**（公对公/公对母） | 5～10 元 | 连接 |
-| **LED + 电阻套装** | 8～10 元 | 点灯实验 |
-| **按键** | 3～5 元 | 输入实验 |
-| **电位器**（10k） | 2 元 | ADC 实验 |
-| **万用表** | 30 元 | **排查供电必备** |
+| 面包板 | 8～15 元 | 免焊接线 |
+| 杜邦线（公对公/公对母） | 5～10 元 | 连接 |
+| LED + 电阻套装 | 8～10 元 | 点灯实验 |
+| 按键 | 3～5 元 | 输入实验 |
+| 电位器（10k） | 2 元 | ADC 实验 |
+| 万用表 | 30 元起 | **排查供电必备** |
 
-**总计约 80～120 元，能走完前 12 课。**
+**总计百元量级，能走完前 12 课。**
 
 :::tip[万用表别省]
-"板子莫名其妙重启"里至少一半是供电问题。
+"板子莫名其妙重启"里至少一半是供电问题：USB 线压降、电脑 USB 口限流、板上稳压器余量不足。
 
-**量一下电压**比换十根线都快。
+**量一下 5 V 和 3.3 V** 比换十根线都快。发射瞬间的电流量级见 [01 ESP32 是什么](./01-what-is-esp32) 的功耗表。
 :::
 
 ## 不建议买的东西（新手阶段）
 
 | 东西 | 为什么不建议 |
 | --- | --- |
-| 贵的传感器套件（几百元） | 大部分用不上，先学好基础 |
-| 摄像头模块 | 新手难度高 |
-| 电机驱动 + 电机 | 涉及供电隔离，容易烧板 |
-| 一块以上的板子 | 先玩透一块 |
+| 几百元的传感器套件 | 大部分用不上，先把基础外设学完 |
+| 摄像头模块 | 引脚复用和供电都比想象中麻烦 |
+| 电机驱动 + 电机 | 涉及供电隔离与反电动势，容易烧板 |
+| 一块以上的板子 | 先玩透一块，再买第二块做对照 |
+
+## 常见坑
+
+| 坑 | 现象 | 怎么避 |
+| --- | --- | --- |
+| 买"ESP32 兼容"不标型号 | 收到发现是 ESP8266 或旧批次 | 认准完整模组型号 |
+| Micro-USB 老化口 | 供电不足、接触不良 | 选 Type-C |
+| 没有 BOOT 键 | 烧不进去时只能手动短接 | 买带 BOOT/RESET 的板 |
+| 排针未焊 | 到手不能用 | 商品页确认"已焊接" |
+| 天线版本买错 | 想接外置天线却买到 PCB 天线版 | 要外置天线选带 `U` 或 IPEX 座的版本 |
+| 只看 Flash 不看 PSRAM | 摄像头项目内存不够 | 认 `R2` / `R8` 后缀 |
+| 高温环境买 R8 | 65 ℃ 以上不稳定 | 选 R2 或 H4，见上文温度坑 |
+
+## 选错了怎么办
+
+买了 C3 想做摄像头、或者买了经典款想跟站内教程，都不是灾难。三条路：
+
+1. **先用手上的板子把基础外设过完**。GPIO、I2C、SPI、定时器这些知识在各型号之间完全通用，换板只是改引脚号。
+2. **确认缺的是"引脚"还是"外设"**。C3 缺的是 GPIO 数量和 LCD/摄像头外设，不是算力；S2 缺的是蓝牙。缺什么补什么。
+3. **换板时按 [跨型号移植指南](../../reference/porting)** 走一遍：目标芯片改 `idf.py set-target`、引脚改 `menuconfig`、外设驱动看新芯片的 `soc_caps.h`。
+
+**唯一不建议的做法是"两块板同时学"**：引脚定义、供电、烧录方式都不一样，会把时间全花在对照上。
+
+## 五个常见问题
+
+| 问题 | 回答 |
+| --- | --- |
+| S3 和 C3 差价值不值 | 值。多出来的是双核、45 个 GPIO、原生 USB 与 8 MB PSRAM 的可能 |
+| 一定要买官方 DevKitC 吗 | 不用，兼容板只要模组型号真实、稳压和 USB 转串口做对就够 |
+| N16R8 会不会太浪费 | 不会，Flash 和 PSRAM 都是"有备无患"的东西，差价远小于换板成本 |
+| 买了 N4 没 PSRAM 能做摄像头吗 | 能跑但分辨率与帧率受限，建议换 N8R2 以上 |
+| 为什么别人的 S3 有 8 MB PSRAM 我的没有 | 模组后缀不同，R8 才有 8 MB；用 `esp_psram_get_size()` 确认 |
+
+## 采购清单速查
+
+```text
+必需
+  [ ] ESP32-S3 开发板（N16R8，带 BOOT/RESET，排针已焊，Type-C）
+  [ ] 面包板 1 块
+  [ ] 杜邦线：公对公 20 根、公对母 20 根
+  [ ] LED 5 个 + 220Ω / 1kΩ 电阻各 10 个
+  [ ] 轻触按键 5 个
+  [ ] 10k 电位器 2 个
+  [ ] 万用表 1 台
+
+以后再加
+  [ ] 0.96 寸 I2C OLED（第 12 课）
+  [ ] 温湿度传感器（第 26 课）
+  [ ] 逻辑分析仪（调 SPI/I2C 时序时）
+```
 
 ## 本课自检
 
 - [ ] 知道本地 ESP-IDF 支持十个芯片目标
 - [ ] **知道新手该买 ESP32-S3（N16R8）或 ESP32-C3**
 - [ ] **知道别买偏门型号（C2/C5/C61/H2/P4）**
-- [ ] 能读懂 `N16R8` 的含义（16MB Flash + 8MB PSRAM）
-- [ ] 知道 PSRAM 是什么、什么时候需要
-- [ ] 知道买板要注意：串口芯片、BOOT/RESET 键、排针已焊
-- [ ] 知道还要买面包板、杜邦线、LED、电阻、万用表
-- [ ] **知道万用表不能省**
+- [ ] 能读懂 `N16R8`：16 MB Flash + 8 MB PSRAM
+- [ ] 知道 `R8` 的温度上限只有 65 ℃，高温场景要换 R2 或 H4
+- [ ] 知道 PSRAM 是外挂大缓冲，掉电丢失，不能用 Flash 代替
+- [ ] 会写代码验证 Flash 与 PSRAM 实际容量
+- [ ] 知道买板要注意：串口芯片、BOOT/RESET 键、排针已焊、Type-C
 
 ## 下一步
 
 [03 硬件准备与接线](./03-hardware) —— 面包板怎么用，LED 和电阻怎么接才不会烧。
+
+板子到手后如果认不出串口，直接跳 [04 驱动安装](./04-driver)。
+
+## 参考资料
+
+| 来源 | 用途 |
+| --- | --- |
+| [ESP32-S3-WROOM-1 模组数据手册（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | 订购表（N4/N8/N16、R2/R8/R16V、H4、U 后缀）与温度范围、PSRAM ECC 说明 |
+| [ESP32-S3 Series Datasheet v2.2（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf) | S3 的 SRAM、GPIO、USB、ADC 数量 |
+| [ESP32 Series Datasheet v5.3（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) | 经典 ESP32 的 520 KB SRAM、34 GPIO、型号命名 |
+| [ESP32-C3 Series Datasheet v2.5（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf) | C3 的 400 KB SRAM（含 16 KB cache）、22 GPIO、160 MHz |
+| [ESP32-C6 Series Datasheet v1.6（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf) | C6 的 512 KB HP SRAM、30/22 GPIO（按封装）、Wi-Fi 6 + 802.15.4 |
+| [ESP32-C5 Series Datasheet v1.5（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-c5_datasheet_en.pdf) | C5 的双频 Wi-Fi 6、29 GPIO、240 MHz |
+| [ESP32-C61 Series Datasheet v1.1（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-c61_datasheet_en.pdf) | C61 的 320 KB SRAM、30 GPIO |
+| [ESP32-H2 Series Datasheet v1.3（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-h2_datasheet_en.pdf) | H2 的 96 MHz、320 KB SRAM、19 GPIO、无 Wi-Fi |
+| [ESP32-P4 Series Datasheet v0.7（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf) | P4 的 400 MHz 双核、768 KB L2MEM、55 GPIO、无无线 |
+| [ESP-IDF 快速入门（stable）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html) | `idf.py set-target`、烧录与串口监视 |
+| [ESP-IDF 构建系统说明](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html) | `idf.py --list-targets` 查可用目标 |
+| [乐鑫 SoC 产品页](https://www.espressif.com/en/products/socs/esp32) | 家族一览与产品状态 |
