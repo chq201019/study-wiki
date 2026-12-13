@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 19,
+  "round": 20,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1573,9 +1573,9 @@
       "title": "ADC 与模拟信号",
       "section": "course/l4-peripherals",
       "lines": 210,
-      "status": "polished",
-      "lane": "Q",
-      "round": 8,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 20,
       "claim_score": 47,
       "desc_len": 52,
       "issues": [],
@@ -1607,9 +1607,9 @@
       "title": "总线时序：用逻辑分析仪抓波形",
       "section": "course/l4-peripherals",
       "lines": 134,
-      "status": "polished",
-      "lane": "Q",
-      "round": 8,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 20,
       "claim_score": 28,
       "desc_len": 70,
       "issues": [],
@@ -1641,9 +1641,9 @@
       "title": "I2C / SPI / UART",
       "section": "course/l4-peripherals",
       "lines": 214,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 20,
       "claim_score": 17,
       "desc_len": 51,
       "issues": [],
@@ -1651,7 +1651,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l4-peripherals/index.mdx": {
@@ -4427,9 +4427,9 @@
       "title": "32 I2C 深入",
       "section": "hardware/esp-basics",
       "lines": 365,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 19,
+      "status": "verified",
+      "lane": "V",
+      "round": 20,
       "claim_score": 116,
       "desc_len": 69,
       "issues": [],
@@ -4473,7 +4473,7 @@
           "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 160 行补到 365 行：开漏电气与上升时间、上拉 Rp(max)/Rp(min) 完整算法与两组算例、速率模式与总线电容、时钟延展与替代、9 时钟解卡与总线恢复、多主仲裁、两代 API 差异；≥3 段代码、时序 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 9
@@ -4482,9 +4482,9 @@
       "title": "33 UART 深入",
       "section": "hardware/esp-basics",
       "lines": 365,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 19,
+      "status": "verified",
+      "lane": "V",
+      "round": 20,
       "claim_score": 139,
       "desc_len": 71,
       "issues": [],
@@ -4516,7 +4516,7 @@
           "url": "https://www.ti.com/lit/an/slla070d/slla070d.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 159 行补到 365 行：异步帧与 16x 三取二采样、波特率误差与容限算例、数据格式/校验/9 位多机、RTS/CTS 与软件流控、DMA 环形缓冲与中断、帧错误/溢出/噪声、RS-232/485 边界；≥3 段代码、DMA 流程 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -4525,9 +4525,9 @@
       "title": "34 SPI 深入",
       "section": "hardware/esp-basics",
       "lines": 286,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 19,
+      "status": "verified",
+      "lane": "V",
+      "round": 20,
       "claim_score": 56,
       "desc_len": 74,
       "issues": [],
@@ -4551,7 +4551,7 @@
           "url": "https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 136 行补到 286 行：四种模式与波形、CS 时序与多从机/菊花链、最高频率与 tSU/tH、走线与探头负载、全双工 DMA 与 3-wire、事务/队列、总线锁、常见坑；≥3 段代码、事务 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 4
@@ -4810,7 +4810,7 @@
       "lines": 89,
       "status": "polished",
       "lane": "Q",
-      "round": 19,
+      "round": 20,
       "claim_score": 5,
       "desc_len": 49,
       "issues": [],
@@ -15406,9 +15406,9 @@
       "title": "车载瞬态：抛负载、快启与 ISO 7637-2",
       "section": "hardware/automotive-power",
       "lines": 306,
-      "status": "created",
-      "lane": "E2",
-      "round": 19,
+      "status": "verified",
+      "lane": "V",
+      "round": 20,
       "claim_score": 290,
       "desc_len": 102,
       "issues": [],
@@ -15448,7 +15448,7 @@
           "url": "https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 306 行（id 01-transients）：ISO 7637-2 六类脉冲与等级、抛负载（有无集中抑制）、快启/冷启动、反接与跳线、瞬态能量与钳位、测试布置与波形；≥2 段代码、≥3 张表、≥3 条来源。",
       "source_count": 8
@@ -16106,7 +16106,28 @@
         "/docs/hardware/automotive-power/02-protection",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 20,
+      "started_at": "2026-12-14T06:50:00+08:00",
+      "closed_at": "2026-12-13T23:31:15.177Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "7e284f9",
+      "live": [
+        "/docs/hardware/esp-basics/32-i2c-deep",
+        "/docs/hardware/esp-basics/33-uart-deep",
+        "/docs/hardware/esp-basics/34-spi-deep",
+        "/docs/hardware/automotive-power/01-transients",
+        "/docs/course/l4-peripherals/i2c-spi-uart",
+        "/docs/course/l4-peripherals/adc-dac",
+        "/docs/course/l4-peripherals/bus-timing",
+        "/docs/hardware/audio-codec",
+        "/docs/hardware/audio-codec/01-codec-chip",
+        "/docs/hardware/audio-codec/02-codec-driver",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T22:46:44.225Z"
+  "updated_at": "2026-12-13T23:31:15.233Z"
 }
