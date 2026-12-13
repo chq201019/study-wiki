@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 12,
+  "round": 13,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1868,9 +1868,9 @@
       "title": "功耗管理",
       "section": "course/l6-system",
       "lines": 137,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 13,
       "claim_score": 24,
       "desc_len": 50,
       "issues": [],
@@ -1878,7 +1878,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l6-system/security.mdx": {
@@ -2312,17 +2312,17 @@
       "title": "ESP32（ESP32-DevKitC V4）",
       "section": "hardware/boards/esp",
       "lines": 798,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 13,
       "claim_score": 153,
       "desc_len": 132,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/esp/esp32-s2.mdx": {
@@ -3923,9 +3923,9 @@
       "title": "35 ESP32 ADC 实战",
       "section": "hardware/esp-basics",
       "lines": 121,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 13,
       "claim_score": 40,
       "desc_len": 56,
       "issues": [],
@@ -3933,7 +3933,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/esp-basics/36-ble.mdx": {
@@ -3974,9 +3974,9 @@
       "title": "38 WiFi 深入",
       "section": "hardware/esp-basics",
       "lines": 121,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 13,
       "claim_score": 6,
       "desc_len": 46,
       "issues": [],
@@ -3984,7 +3984,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/esp-basics/index.mdx": {
@@ -4099,7 +4099,7 @@
       "lines": 83,
       "status": "polished",
       "lane": "Q",
-      "round": 12,
+      "round": 13,
       "claim_score": 3,
       "desc_len": 49,
       "issues": [],
@@ -13457,9 +13457,9 @@
       "title": "电流测量与逻辑分析仪",
       "section": "hardware/measurement",
       "lines": 289,
-      "status": "created",
-      "lane": "E2",
-      "round": 10,
+      "status": "verified",
+      "lane": "V",
+      "round": 13,
       "claim_score": 163,
       "desc_len": 83,
       "issues": [],
@@ -13487,7 +13487,7 @@
           "url": "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 289 行：万用表 burden voltage、分流电阻选型与功耗、高/低侧与 INA219/INA226 共模、µA 级睡眠电流、逻辑分析仪采样率/门限/解码；1 个 mermaid、14 张表、6 段带语言代码、5 条厂商原文。"
     },
@@ -13657,9 +13657,9 @@
       "title": "结温与热阻：θJA、θJC 与 Tj 怎么算",
       "section": "hardware/thermal",
       "lines": 303,
-      "status": "created",
-      "lane": "E2",
-      "round": 12,
+      "status": "verified",
+      "lane": "V",
+      "round": 13,
       "claim_score": 224,
       "desc_len": 82,
       "issues": [],
@@ -13691,7 +13691,7 @@
           "url": "https://www.henkel-adhesives.com/us/en/products/thermal-management-materials.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 303 行（id 01-junction-temperature）：热阻网络与欧姆类比、θJC/θJB/θJA/ψJT/ψJB 与 JESD51 口径、功耗 P 的四种算法、三个算例、Zth 与脉冲负载、降额；python/c 两段代码、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -13700,9 +13700,9 @@
       "title": "散热路径与温升测量：散热器、TIM 与铜箔",
       "section": "hardware/thermal",
       "lines": 303,
-      "status": "created",
-      "lane": "E2",
-      "round": 12,
+      "status": "verified",
+      "lane": "V",
+      "round": 13,
       "claim_score": 159,
       "desc_len": 72,
       "issues": [],
@@ -13738,7 +13738,7 @@
           "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 303 行（id 02-cooling-and-measurement）：铜箔/过孔/EPAD、散热器 θSA 选型公式与算例、TIM 与接触热阻、外壳与风道、热电偶/红外/内部传感器测量、温升测试步骤、降额与常见错误；python/c 两段代码、≥3 张表、≥3 条来源。",
       "source_count": 7
@@ -14199,7 +14199,28 @@
         "/docs/hardware/thermal/02-cooling-and-measurement",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 13,
+      "started_at": "2026-12-13T23:30:00+08:00",
+      "closed_at": "2026-12-13T16:51:52.360Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "792f69a",
+      "live": [
+        "/docs/hardware/measurement/02-current-logic",
+        "/docs/hardware/thermal/01-junction-temperature",
+        "/docs/hardware/thermal/02-cooling-and-measurement",
+        "/docs/hardware/boards/esp/esp32-classic",
+        "/docs/hardware/esp-basics/35-adc-esp",
+        "/docs/hardware/esp-basics/38-wifi-deep",
+        "/docs/course/l6-system/power",
+        "/docs/hardware/bms",
+        "/docs/hardware/bms/01-protection",
+        "/docs/hardware/bms/02-fuel-gauge-balancing",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T15:24:27.766Z"
+  "updated_at": "2026-12-13T16:51:52.406Z"
 }
