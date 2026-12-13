@@ -1,0 +1,90 @@
+---
+title: "MCU 上的数字信号处理"
+sidebar_position: 0
+description: "把滤波器与频谱放到单片机上：采样与混叠、FIR/IIR 的定点落地、CMSIS-DSP 的调用与实时预算，两页从原理走到能跑。"
+---
+
+# MCU 上的数字信号处理
+
+**这一栏解决什么问题**：传感器读数一直在抖，音频要频谱，电流环要在几百微秒内算完一个滤波器。公式在书上、系数在 MATLAB 里，抄到单片机上却跑不动、结果还不对——**不是公式错了，是采样、位数、实时预算这三件事没有先算清楚**。
+
+这一栏讲的是「同一套 DSP，怎么在几十 KB RAM、几十到几百 MHz 的 Cortex-M 上落地」：先把采样与混叠这道关守住，再决定用 FIR 还是 IIR，然后把系数换成 CMSIS-DSP 要的顺序和格式，最后按每样本的乘加次数算一次预算。
+
+## MCU 上做 DSP 的四个约束
+
+| 约束 | 卡的是什么 | 越界表现 | 本栏的对策 |
+| --- | --- | --- | --- |
+| RAM | 系数、状态、块缓冲、FFT 输入输出都占 SRAM | 链接时 `.bss` 放不下，或挤掉协议栈 | 用块处理摊薄状态；FFT 点数按分辨率够用就停 |
+| 算力 | 每样本乘加次数 × 采样率 | 采样周期内算不完，缓冲区溢出、丢样 | 先估 MAC/s，再用 DWT 周期计数器核 |
+| 定点 | Q15 的 1 LSB 是 3.05e-5，累加会溢出 | 输出饱和、波形削顶、滤波器自激 | 系数与输入都按 1.15 归一，累加用 64 位 |
+| 实时性 | 结果必须在下一个采样点前出来 | 抖动、控制环相位滞后 | 块处理 + DMA，运算放在主循环而不是中断 |
+
+四条约束里，**采样是最先要守住的**：混叠一旦发生，后面用再高阶的滤波器也补不回来。所以阅读顺序是先看 [01 滤波器](./01-filters) 的采样与混叠，再看滤波器结构。
+
+## CMSIS-DSP 在这一层里的位置
+
+```mermaid
+flowchart LR
+    A["你的应用<br/>电流环 / 音频 / 振动"] --> B["CMSIS-DSP<br/>arm_fir / arm_biquad / arm_rfft"]
+    B --> C["Cortex-M 内核<br/>FPU、SIMD、单周期 MAC"]
+    C --> D["ADC / DMA / 定时器<br/>采样与搬运"]
+    A --> E["自己写的定点代码<br/>CMSIS-DSP 没覆盖的算子"]
+    E --> C
+```
+
+CMSIS-DSP 是 Arm 官方的 Cortex-M/Cortex-A 计算库，按数据类型分成 q7、q15、q31、f32、f64 几套函数 [1]。它不是「更快的 MATLAB」：它只提供算子，**采样率、点数、系数从哪来、结果怎么解释，仍然要你决定**。
+
+两件工程上的小事直接影响性能：
+
+- 头文件可以只包含用到的模块（`Include/dsp/` 下的单个头），不必整包 `arm_math.h`，链接器才容易删掉没用的表 [1]。
+- 官方建议用 `-Ofast` 编译；不要用 `-fno-builtin` 或 `-ffreestanding`，否则库里的 `memcpy` 类型转换优化会失效，性能明显下降 [1]。
+
+## 两页怎么读
+
+| # | 页面 | 解决什么 | 读完能做什么 |
+| --- | --- | --- | --- |
+| 1 | [FIR 与 IIR：把滤波器放到单片机上](./01-filters) | 采样与混叠、线性相位、窗函数法、双二阶级联、Q15 落地、实时预算 | 能选结构、算出阶数与延迟、把系数按 CMSIS 的顺序装进去并验证 |
+| 2 | [FFT 实战：窗函数、分辨率与频谱读数](./02-fft) | DFT 与 FFT、`fs/N` 分辨率、泄漏与窗、幅度与 dB、实数 FFT 的打包格式 | 能配置 ADC+DMA 采样、跑一次 rfft、把峰值读成正确的频率与幅度 |
+
+建议按顺序读：第 2 页的窗函数与第 1 页的窗函数法是同一套概念，先在第 1 页把「窗会加宽主瓣」看明白，第 2 页才不会把泄漏当成谐波。
+
+## 先修课
+
+| 先修内容 | 去哪补 | 为什么这一栏默认你会 |
+| --- | --- | --- |
+| 采样、量化、ADC 读数 | [ADC 与模拟信号](../../course/l4-peripherals/adc-dac) · [ADC 采样与校准](../../hardware/sensors/03-adc-calibration) | 不知道 12 位码怎么变成 Q15，后面系数对了结果也错 |
+| Q 格式、溢出、舍入 | [嵌入式算法取舍](../algorithms/12-embedded-algorithms) · [浮点数](../c-basics/07-float) | 本栏只讲「滤波器里的定点」，不重复讲 Q15 的乘法规则 |
+| DMA 与定时器触发 | [ADC 与模拟信号](../../course/l4-peripherals/adc-dac) | FFT 的采样必须由定时器均匀触发，不能用 `while` 轮询 |
+| 复数、正弦、频域 | [算法与数据结构](../algorithms/) | 至少要知道「时域波形」与「频率分量」是同一组数据的两种看法 |
+
+## 与边缘 AI 的分工
+
+[边缘 AI](../edge-ai/) 讲的是神经网络算子（卷积、全连接、量化）在 MCU 上怎么跑；这一栏讲的是**经典 DSP**：滤波、频谱、相关。两者的底座相同（Cortex-M 的乘加与 SIMD），但输入不同：
+
+- 神经网络的输入是「已经采好的张量」，本栏的输入是「连续不断的采样流」，要先解决采样与分块。
+- 神经网络的性能看 `invoke()` 耗时，本栏的性能看「每样本乘加次数 × 采样率」。
+- 两栏都会用到定点，但本栏更关心系数量化后滤波器还稳不稳，而不是权重精度掉了几个点。
+
+## 这一栏不做什么
+
+- 不教 MATLAB、Python 的滤波器设计工具怎么点按钮；只给可复现的设计脚本与判断标准。
+- 不写某一颗芯片的完整工程（CubeMX 怎么点、ESP-IDF 怎么建组件）；那些在 [STM32 系列](../../hardware/stm/)、[ESP 系列](../../hardware/esp/) 与 [库与组件速查](../../reference/libraries)。
+- 不承诺「多少 MHz 一定能跑多少阶」：周期数取决于编译器、优化等级、内核与内存等待，必须自己量。
+
+## 开始之前
+
+- 手上有一块 Cortex-M4F 或 M7 的板子（F103 这类 M3 也能跑，但没有 FPU，浮点会很慢）；只有 M0 也能学，但请直接看 q15 路径。
+- 知道怎么用定时器触发 ADC、怎么让 DMA 把一块数据搬进内存；不熟就先看 [ADC 与模拟信号](../../course/l4-peripherals/adc-dac)。
+- 接受「先算预算再写代码」：DSP 代码通常不长，难的是知道它为什么在你板子上跑不完。
+
+## 下一步
+
+- 从采样与滤波器结构开始 → [FIR 与 IIR](./01-filters)
+- 直接做频谱 → [FFT 实战](./02-fft)
+- 想先补定点基础 → [嵌入式算法取舍](../algorithms/12-embedded-algorithms)
+
+## 参考资料
+
+1. [CMSIS-DSP Overview](https://arm-software.github.io/CMSIS-DSP/main/index.html) — 支撑「面向 Cortex-M/Cortex-A」「按 q7/q15/q31/f32/f64 分套件」「可只包含单个头文件」「建议 `-Ofast`，避免 `-fno-builtin` 与 `-ffreestanding`」。
+2. [CMSIS-DSP Filtering Functions](https://arm-software.github.io/CMSIS-DSP/main/group__groupFilters.html) — 滤波器分类：FIR、双二阶级联（DF1/DF2T）、LMS、抽取与插值。
+3. [ST AN4841：Digital signal processing for STM32 microcontrollers using CMSIS](https://www.st.com/resource/en/application_note/an4841-digital-signal-processing-for-stm32f7-microcontrollers-using-arm-cortexm7-stmicroelectronics.pdf) — 支撑「CMSIS-DSP 覆盖 FIR、IIR、FFT」「Cortex-M4 的单周期 MAC 与 SIMD 指令是 DSP 性能的基础」，以及 ST 工程里 CMSIS-DSP 的位置。

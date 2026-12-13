@@ -1,0 +1,454 @@
+---
+id: 02-fft
+title: "FFT 实战：窗函数、分辨率与频谱读数"
+sidebar_position: 2
+description: "从 DFT 到实数 FFT：分辨率为什么是 fs/N、窗函数怎么选、幅度与 dB 怎么读，以及 CMSIS-DSP 的打包格式与 ADC+DMA 采样链路。"
+---
+
+# FFT 实战：窗函数、分辨率与频谱读数
+
+时域波形看不出 50 Hz 的工频干扰、也看不出轴承的 3.2 kHz 故障频率，FFT 把它们变成一根根谱线。但在单片机上做 FFT，最容易错的不是「算不出来」，而是**算出来了却读错**：
+
+- 把窗函数的主瓣旁瓣当成「谐波」，在频谱上找出一堆不存在的频率。
+- 补零到 8192 点，以为分辨率变成了 `fs/8192`，其实两个靠得很近的音仍然分不开。
+- 用了 Hann 窗却不做幅度修正，同一个 1.0 的正弦读出来是 0.5。
+- 把 `arm_rfft_fast_f32` 的输出当成「N/2 个连续的复数」直接送进 `arm_cmplx_mag_f32`，直流与 Nyquist 被混成一个数。
+
+这页是 [MCU 上的数字信号处理](./) 专栏的第 2 篇，按「分辨率 → 窗 → 幅度 → CMSIS 调用 → 采样链路 → 误读」的顺序走。滤波器结构见 [01 滤波器](./01-filters)；ADC 配置的基础见 [ADC 与模拟信号](../../course/l4-peripherals/adc-dac)；神经网络侧的频谱特征见 [L6 系统能力 · AI](../../course/l6-system/ai)，本页只讲经典 FFT。
+
+## 1. DFT 与 FFT：省掉的是什么
+
+### 1.1 DFT 的定义
+
+对 `N` 个采样点 `x[0..N-1]`，离散傅里叶变换给出 `N` 个复数：
+
+```text
+X[k] = Σ(n=0..N-1) x[n] · e^(-j·2π·k·n/N)      k = 0, 1, ..., N-1
+```
+
+每个 `X[k]` 是一根谱线：模值是该频率的幅度，辐角是相位。`k` 对应的频率是 `k·fs/N`，所以相邻谱线的间隔是 `fs/N`。
+
+直接按定义算，每个 `k` 要做 `N` 次复数乘加，总共 `N²` 次。`N = 1024` 时是 1048576 次复数乘加；FFT 利用旋转因子的周期性与对称性，把运算量降到约 `(N/2)·log2(N)` 个蝶形，1024 点是 5120 个蝶形，差 204.8 倍。这就是「FFT 不是另一种变换，只是 DFT 的快速算法」的含义。
+
+| N | DFT 复数乘加（约） | FFT 蝶形（约） | 倍数 |
+| --- | --- | --- | --- |
+| 64 | 4096 | 192 | 21.3 |
+| 256 | 65536 | 1024 | 64 |
+| 1024 | 1048576 | 5120 | 204.8 |
+| 4096 | 16777216 | 24576 | 682.7 |
+
+CMSIS-DSP 的复数 FFT 支持 16～4096 点（2 的幂），实数 FFT 支持 32～4096 点 [1][2]。点数不是 2 的幂时，要么补零到下一个 2 的幂（会改变频率栅格），要么换别的算法；在 Cortex-M 上，CMSIS-DSP 的通用 CFFT 不接受任意长度。
+
+### 1.2 实数 FFT 为什么只要一半
+
+实际采样都是实数。实序列的频谱有共轭对称性：`X[N-k] = conj(X[k])`。所以 `k = 0..N/2` 这 `N/2+1` 个复数就包含了全部信息，负频率那一半是冗余的。
+
+`arm_rfft_fast_f32` 就是利用这一点：输入 `N` 个实数，输出仍然是 `N` 个 `float`，但里面塞的是 `N/2+1` 个复数（打包方式见第 5.1 节）。它比同样点数的 CFFT 快，因为内部只做 `N/2` 点的复数 FFT 加一级组合 [2]。
+
+## 2. 分辨率：`fs/N`，不是补零
+
+### 2.1 三个频率要分清
+
+| 名称 | 公式 | `fs = 8 kHz`、`N = 1024` | 含义 |
+| --- | --- | --- | --- |
+| 采样率 | `fs` | 8000 Hz | 每秒采多少个点 |
+| Nyquist 频率 | `fs/2` | 4000 Hz | 能表示的最高频率 |
+| 频率分辨率 | `fs/N` | 7.8125 Hz | 相邻谱线的间隔，也是能分开两个音的最小间隔的量级 |
+| 时间窗长度 | `N/fs` | 128 ms | 截取了多少时间的信号 |
+
+分辨率由**观测时间**决定：`fs/N = 1/(N/fs) = 1/T`。想看更细的谱，只能采更长时间；补零不会增加信息，只是把同一条连续谱用更密的栅格画出来。
+
+### 2.2 补零的真实作用
+
+补零（zero padding）是在 `N` 个采样后面补 0 再做更长的 FFT。它做的是**频域插值**：谱线变密了，但每根谱线的宽度（主瓣）仍由原来的 `N` 和窗函数决定。
+
+本机用 NumPy 2.4.6 复算了一组对比（`fs = 8 kHz`、`N = 1024`、Hann 窗、两个等幅正弦）：
+
+| 两音间隔 | 不补零（1024 点） | 补零到 8192 点 | 结论 |
+| --- | --- | --- | --- |
+| 4 Hz | 1 个峰 | 仍然 1 个峰 | 小于分辨率，补零分不开 |
+| 8 Hz | 2 个峰 | 2 个峰 | 大于 `fs/N`，本来就能分开 |
+
+所以「补零提高分辨率」是错的；准确说法是「补零让频谱曲线更平滑、峰值位置更容易插值，但**分辨能力**由窗长决定」。要分开 4 Hz 的两个音，在 8 kHz 采样下至少需要 `1/4 Hz = 250 ms` 的观测时间，也就是 `N = 2000` 点以上。
+
+### 2.3 点数怎么选
+
+| 想要的分辨率 | `fs = 8 kHz` 所需 N | 时间窗 | 备注 |
+| --- | --- | --- | --- |
+| 31.25 Hz | 256 | 32 ms | 只看主要分量，速度快 |
+| 15.625 Hz | 512 | 64 ms | 语音、振动常用 |
+| 7.8125 Hz | 1024 | 128 ms | 工频与谐波分析常用 |
+| 3.90625 Hz | 2048 | 256 ms | 低速机械、电力 |
+| 1.953125 Hz | 4096 | 512 ms | CMSIS-DSP 实数 FFT 的上限 |
+
+点数翻倍，分辨率翻倍细，但 FFT 运算量与 RAM 也翻倍；更重要的是**时间窗翻倍**，实时性变差。先用「需要分开多近的两个频率」反推 `N`，再确认这个 `N` 的时间窗你的系统等得起。
+
+## 3. 窗函数：泄漏从哪来
+
+### 3.1 截断就是乘矩形窗
+
+FFT 只取 `N` 个点，等于把无限长的信号乘了一个长度为 `N` 的矩形窗。时域相乘等于频域卷积：一个纯正弦的谱线会被矩形窗的频谱「抹开」，能量漏到旁边的谱线上，这就是**频谱泄漏**。
+
+泄漏的表现：
+
+- 单频信号的峰不是一根线，而是一个主瓣加一串旁瓣。
+- 旁瓣会把附近的小信号淹没；矩形窗的旁瓣只比主峰低十几 dB。
+- 如果信号频率刚好落在两根谱线中间（半格），峰值还会下降，这叫**扇贝损失**（scalloping loss）。
+
+### 3.2 窗的取舍
+
+加窗就是用一个两端渐变的函数去乘信号，让截断处平滑，旁瓣大幅下降，代价是主瓣变宽（分辨率变差）。CMSIS-DSP 的窗函数文档给了每个窗的量化参数 [3][4]：
+
+| 窗 | CMSIS 函数 | 峰值旁瓣 | 等效噪声带宽 | 3 dB 带宽 | 平坦度 | 推荐重叠 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hann | `arm_hanning_f32` | 31.5 dB | 1.5 bins | 1.4382 bins | -1.4236 dB | 50 % |
+| Hamming | `arm_hamming_f32` | 42.7 dB | 1.3628 bins | 1.3008 bins | -1.7514 dB | 50 % |
+| Blackman-Harris 92 dB | `arm_blackman_harris_92db_f32` | 92.0 dB | 2.0044 bins | 1.8962 bins | -0.8256 dB | 66.1 % |
+| Flat-top（HFT90D） | `arm_hft90d_f32` | 90.2 dB | 3.8832 bins | 3.8320 bins | -0.0039 dB | 76.0 % |
+
+怎么读这张表：
+
+- **峰值旁瓣**决定「大信号旁边的小信号能不能看见」。Hann 的旁瓣比主瓣低 31.5 dB，Hamming 低 42.7 dB；要测 90 dB 动态范围（比如音频失真），就得用 Blackman-Harris。
+- **等效噪声带宽**决定「一根谱线收进来多少噪声」。ENBW 越大，单根谱线的噪声功率越大，但总噪声守恒。
+- **平坦度**决定「频率落在两根谱线中间时幅度掉多少」。Flat-top 的平坦度是 -0.0039 dB，专门用来测幅度；Hann 是 -1.42 dB，测幅度会有接近 1.4 dB 的扇贝损失。
+- **推荐重叠**是分段平均时相邻帧该重叠多少，保证总能量不因窗的衰减而丢失。
+
+### 3.3 测频率还是测幅度
+
+| 目标 | 首选窗 | 理由 |
+| --- | --- | --- |
+| 找有没有某个频率、看谐波 | Hann | 旁瓣够低、主瓣不太宽，综合最好 |
+| 两个频率靠得很近，要分开 | 矩形或 Hann（短窗） | 主瓣最窄；但旁瓣高，弱信号会被淹 |
+| 精确测一个音的幅度 | Flat-top | 平坦度 -0.0039 dB，半格也不掉 |
+| 看宽带噪声的谱密度 | Hann + 平均 | ENBW 已知，功率可校正 |
+| 音频失真、动态范围 | Blackman-Harris | 旁瓣 92 dB，THD 测量不会被旁瓣盖住 |
+
+一个常见误区是「窗越复杂越好」。窗越宽，主瓣越宽，两个靠近的频率越分不开；如果目标只是检测某个已知频率的能量，Hann 往往比 Blackman-Harris 更合适。
+
+## 4. 幅度、相位与 dB
+
+### 4.1 单边谱与幅度修正
+
+对实信号，正负频率各有一半能量。做单边谱时，除直流与 Nyquist 外，要把正频率的幅度乘 2。
+
+设输入是 `x[n] = A·sin(2π·f·n/fs + φ)`，且 `f` 正好落在第 `k` 根谱线上，则：
+
+```text
+|X[k]| ≈ A · N/2 · CG
+```
+
+其中 `CG` 是窗的相干增益（coherent gain），等于窗系数的平均值。所以幅度估计是：
+
+```text
+A ≈ 2 · |X[k]| / (N · CG)        （k = 1 .. N/2-1）
+A ≈ |X[k]| / (N · CG)            （k = 0 或 N/2，直流与 Nyquist 不乘 2）
+```
+
+相位用 `atan2(Im(X[k]), Re(X[k]))` 取，但要注意两点：一是相位需要一个时间参考，直接对单帧做 FFT 得到的相位会随信号起始位置变化；二是窗与滤波器的延迟都会叠加一个线性相位，测传递函数的相位时必须先扣掉这段延迟，或者用参考通道做互谱。对实信号，正频率与负频率的相位互为相反数，只有正频率那一半有意义。
+
+本机按定义算出的相干增益：
+
+| 窗 | 相干增益 CG | 说明 |
+| --- | --- | --- |
+| 矩形 | 1.0 | 不做窗时 |
+| Hann | 0.5 | `0.5 - 0.5cos` 的均值 |
+| Hamming | 0.54 | `0.54 - 0.46cos` 的均值 |
+| Blackman-Harris 92 dB | 0.35875 | 四项系数之和 |
+| HFT90D | 0.215579 | 按五项系数算出的均值 |
+
+不做窗（矩形）时 `CG = 1`，公式退化成 `A ≈ 2|X[k]|/N`。这也是很多教程只写 `2/N` 的原因；一旦加窗，`2/N` 就错了。
+
+### 4.2 扇贝损失：频率落在两格之间
+
+如果 `f` 不在谱线上，峰值会下降。本机用 `N = 1024`、`fs = 8 kHz`、单音 `A = 1.0`，把频率放在第 128.5 根谱线（1003.90625 Hz）复算：
+
+| 窗 | 峰值读数 | 相对 1.0 的误差 | 说明 |
+| --- | --- | --- | --- |
+| 矩形 | 0.6376 | -3.91 dB | 最坏情况，约 -3.92 dB |
+| Hann | 0.8488 | -1.42 dB | 与文档的平坦度 -1.4236 dB 吻合 |
+| Hamming | 0.8175 | -1.75 dB | 与文档的 -1.7514 dB 吻合 |
+| Flat-top（HFT90D） | 0.9989 | -0.01 dB | 平坦度 -0.0039 dB，本机复算值 |
+
+这张表说明：**同一个 1.0 的正弦，用矩形窗读出来可能只有 0.64**。如果你的系统要求幅度误差小于 1 dB，要么保证频率落在谱线上（用整周期采样），要么用 Flat-top，要么做峰值插值。
+
+### 4.3 dB 与噪声底
+
+幅度转 dB：
+
+```text
+dB = 20 · log10(A / A_ref)      （幅度、电压）
+dB = 10 · log10(P / P_ref)      （功率、能量）
+```
+
+频谱上常把「满量程」当 0 dB 参考：12 位 ADC 满量程正弦的峰值对应 `2^11 = 2048` 个码，`A_ref = 1.0`（归一化后）。一个 -80 dB 的分量意味着幅度是满量程的 `1e-4`，在 12 位 ADC 上约 0.2 个码，已经被量化噪声淹没；所以 12 位 ADC 的实用动态范围大约 70 dB 出头，不要指望在频谱上看到 -100 dB 的谐波。
+
+噪声底不要用「dB 的平均」：应该把多帧的**功率**（幅度的平方）相加再平均，最后转 dB。对白噪声，`M` 帧平均能把噪声底的方差降到 `1/M`，但不会改变它的均值。
+
+## 5. CMSIS-DSP 的实数 FFT
+
+### 5.1 打包格式：最容易错的地方
+
+`arm_rfft_fast_f32` 的输出是 `N` 个 `float`，但它不是 `N` 个复数，也不是「前一半实部、后一半虚部」。实际布局是 [2]：
+
+```text
+pOut[0] = DC（实数）
+pOut[1] = Nyquist（实数）
+pOut[2] = Re(bin 1)
+pOut[3] = Im(bin 1)
+pOut[4] = Re(bin 2)
+pOut[5] = Im(bin 2)
+...
+```
+
+也就是说，Nyquist 被塞进了「第一个复数的虚部」里，因为那一格本来是 0。于是：
+
+- 直流幅度是 `fabsf(pOut[0])`。
+- Nyquist 幅度是 `fabsf(pOut[1])`。
+- 第 1～N/2-1 根谱线是 `pOut[2..N-1]` 的连续复数对，可以直接交给 `arm_cmplx_mag_f32(&pOut[2], &mag[1], N/2 - 1)` [5]。
+
+如果直接 `arm_cmplx_mag_f32(pOut, mag, N/2)`，bin 1～N/2-1 的幅度其实是对的，但 `mag[0]` 会变成 `sqrt(DC² + Nyquist²)`，把两个实数混成一个；Nyquist 那根谱线也没有独立位置。正确做法是单独取 `pOut[0]` 与 `pOut[1]`，再从 `pOut[2]` 开始算。
+
+### 5.2 f32 的完整处理
+
+```c
+#include "arm_math.h"
+#include <math.h>
+
+#define FFT_N 1024
+
+static arm_rfft_fast_instance_f32 rfft;
+static float32_t fft_in[FFT_N];
+static float32_t fft_out[FFT_N];
+static float32_t mag[FFT_N / 2 + 1];
+static float32_t window[FFT_N];
+
+void fft_init(void)
+{
+    arm_rfft_fast_init_f32(&rfft, FFT_N);   /* 支持 32, 64, ..., 4096 */
+    arm_hanning_f32(window, FFT_N);
+}
+
+void fft_process(const uint16_t *adc_buf)
+{
+    /* 1. 去直流、归一化到 ±1.0，再加窗 */
+    for (int i = 0; i < FFT_N; i++) {
+        float32_t x = ((float32_t)adc_buf[i] - 2048.0f) / 2048.0f;
+        fft_in[i] = x * window[i];
+    }
+
+    /* 2. 实数 FFT；fft_in 会被修改，输出必须另给缓冲区 */
+    arm_rfft_fast_f32(&rfft, fft_in, fft_out, 0);
+
+    /* 3. 按打包格式取幅度：DC、Nyquist 单独处理 */
+    mag[0] = fabsf(fft_out[0]);
+    mag[FFT_N / 2] = fabsf(fft_out[1]);
+    arm_cmplx_mag_f32(&fft_out[2], &mag[1], FFT_N / 2 - 1);
+
+    /* 4. 单边谱 + Hann 相干增益 0.5：A = 2|X|/(N*0.5) */
+    for (int k = 0; k <= FFT_N / 2; k++) {
+        mag[k] *= 2.0f / (FFT_N * 0.5f);
+    }
+    mag[0] *= 0.5f;              /* 直流不乘 2 */
+    mag[FFT_N / 2] *= 0.5f;      /* Nyquist 不乘 2 */
+}
+```
+
+几个要点：
+
+- `arm_rfft_fast_init_f32` 的第二个参数是**实数序列长度**，不是复数长度；`FFT_N = 1024` 就传 1024 [2]。
+- 如果点数固定，优先用 `arm_rfft_fast_init_1024_f32` 这类「按长度」的初始化函数，链接器才能删掉其它长度的表；用通用初始化会把所有表都拉进来 [1]。
+- `fft_in` 会被函数修改，下一帧必须重新填 [2]。
+- 输出缓冲区必须与输入不同；Neon 版本还要求额外的临时缓冲区，Cortex-M 的标量版本不需要。
+
+### 5.3 q15 的 CFFT：输出不是 1.15
+
+如果芯片没有 FPU，或者你想省 RAM，可以用 q15 的复数 FFT。`arm_cfft_q15` 是原位运算，输入输出都是交错的 `q15_t` 数组 [6]：
+
+```c
+#include "arm_math.h"
+
+#define FFT_N 1024
+
+static arm_cfft_instance_q15 cfft;
+static q15_t cbuf[2 * FFT_N];
+static q15_t qmag[FFT_N];
+
+void cfft_q15_init(void)
+{
+    arm_cfft_init_1024_q15(&cfft);      /* 长度固定的初始化，便于裁剪表 */
+}
+
+void cfft_q15_process(const uint16_t *adc_buf)
+{
+    for (int i = 0; i < FFT_N; i++) {
+        cbuf[2 * i]     = (q15_t)((adc_buf[i] - 2048) << 4);  /* 实部 */
+        cbuf[2 * i + 1] = 0;                                   /* 虚部 */
+    }
+
+    arm_cfft_q15(&cfft, cbuf, 0, 1);    /* 正变换，输出按自然顺序 */
+
+    /* 1024 点 q15 CFFT 的输出是 11.5 格式，左移 10 位才回到 1.15 */
+    for (int i = 0; i < 2 * FFT_N; i++) {
+        int32_t v = ((int32_t)cbuf[i]) << 10;
+        if (v > 32767)  v = 32767;
+        if (v < -32768) v = -32768;
+        cbuf[i] = (q15_t)v;
+    }
+
+    arm_cmplx_mag_q15(cbuf, qmag, FFT_N);   /* 输出是 2.14 格式 */
+}
+```
+
+q15 CFFT 的输入输出格式随点数变化，官方给了一张表 [6]：
+
+| 点数 | 输入格式 | 输出格式 | 回到 1.15 要左移 |
+| --- | --- | --- | --- |
+| 16 | 1.15 | 5.11 | 4 位 |
+| 64 | 1.15 | 7.9 | 6 位 |
+| 256 | 1.15 | 9.7 | 8 位 |
+| 1024 | 1.15 | 11.5 | 10 位 |
+
+**不要把 q15 CFFT 的输出直接当 1.15 读**：1024 点的输出是 11.5 格式，量程到 ±1024；如果按 1.15 直接除以 32768，读数会小 1024 倍，看起来像「信号消失了」，其实只是格式没换。逆变换（CIFFT）的 upscale 是 0，不要照抄正变换的移位。
+
+另外，q15 的 `arm_cmplx_mag_q15` 输出是 2.14 格式，不是 1.15 [5]；要得到 1.15 的幅度，还要再左移 1 位并饱和。这就是为什么很多 q15 频谱代码里有一串看似随意的移位——每一位都对应一个格式。
+
+## 6. ADC + DMA + 定时器：把采样做均匀
+
+整条链路可以画成这样，任何一环不满足「等间隔、不丢样、格式对」，后面的频谱都不可信：
+
+```mermaid
+flowchart LR
+    A["定时器 TRGO<br/>等间隔触发"] --> B["ADC + DMA<br/>N 点实数"]
+    B --> C["去直流 + 加窗<br/>Hann / Flat-top"]
+    C --> D["arm_rfft_fast_f32<br/>N 点实数 FFT"]
+    D --> E["打包输出<br/>DC / Nyquist / bins"]
+    E --> F["arm_cmplx_mag_f32<br/>幅度与单边谱修正"]
+    F --> G["找峰 / dB / 多帧平均"]
+```
+
+### 6.1 为什么必须用定时器触发
+
+FFT 假设采样是**等间隔**的。如果用 `while` 循环里 `HAL_ADC_GetValue()` 轮询，采样间隔会被中断、打印、其他任务拉长，频谱上会出现莫名其妙的宽裙边和假峰。正确做法是：
+
+```text
+TIM3 更新事件（TRGO） → ADC1 外部触发 → 每次转换完由 DMA 搬到内存 → 半满/全满中断
+```
+
+定时器把「什么时候采」变成硬件事件，CPU 忙不忙都不影响采样间隔。STM32F4 在 168 MHz 主频下，APB1 定时器时钟是 84 MHz；要 8 kHz 采样：
+
+```text
+ARR = 84 000 000 / 8000 - 1 = 10499
+PSC = 0
+```
+
+如果 APB1 分频或主频不同，这个数要重算。CubeMX 里还要把 ADC 的触发源设为 `TIM3_TRGO`、关闭连续转换、DMA 设为 Circular。
+
+### 6.2 块大小与双缓冲
+
+```c
+#define FFT_N 1024
+
+static uint16_t adc_buf[FFT_N];
+static volatile uint8_t fft_ready = 0;
+
+/* CubeMX 生成初始化后，启动定时器与 ADC DMA */
+void adc_dma_start(void)
+{
+    HAL_TIM_Base_Start(&htim3);
+    HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc_buf, FFT_N);
+}
+
+/* DMA 搬满 FFT_N 个半字后回调 */
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+    if (hadc->Instance == ADC1) {
+        fft_ready = 1;          /* 只置标志，不在中断里做 FFT */
+    }
+}
+
+int main(void)
+{
+    /* ... 初始化 ... */
+    adc_dma_start();
+    for (;;) {
+        if (fft_ready) {
+            fft_ready = 0;
+            fft_process(adc_buf);
+            /* 这里再用 mag[] 找峰、算 THD、送显示 */
+        }
+    }
+}
+```
+
+`HAL_ADC_Start_DMA` 的长度参数是**转换次数**，不是字节数；ADC 配成 12 位、DMA 半字模式时，`FFT_N = 1024` 就是 1024 个半字。回调里只置标志，FFT 放主循环，否则一次 1024 点 FFT 可能几毫秒，会阻塞其它中断。
+
+块大小与采样率一起决定延迟：`FFT_N = 1024`、`fs = 8 kHz` 时，一帧 128 ms，加上计算与传输，频谱更新率大约 7 次/秒。要更快的更新率，只能降点数（分辨率变差）或提高采样率（点数不变时分辨率变差）。
+
+### 6.3 采样率与抗混叠
+
+FFT 之前同样要抗混叠。`fs = 8 kHz` 时，4 kHz 以上的分量会折进 0～4 kHz；如果只关心 1 kHz 以下的机械振动，ADC 前至少要有低通把 4 kHz 附近压下去。数字滤波器放在 FFT 之前只能「让折进来的东西看起来小一点」，不能消除混叠。
+
+## 7. 常见误读
+
+| 现象 | 真正的原因 | 怎么确认 |
+| --- | --- | --- |
+| 频谱上多出几根不该有的峰 | 窗的旁瓣，或采样不是等间隔 | 换 Blackman-Harris 看峰是否消失；查定时器触发 |
+| 补零后「分辨率变高」 | 只是插值，主瓣没变窄 | 用两个已知间隔的音测能否分开 |
+| 同一个正弦读出的幅度每次不同 | 频率没落在谱线上（扇贝损失） | 用 Flat-top 或整周期采样 |
+| 幅度只有应有值的一半 | 忘了单边谱乘 2，或忘了除相干增益 | 用 1.0 的整格正弦对表 |
+| 频谱整体错位一格 | rfft 打包格式读错 | 打印 pOut[0..5]，检查 DC/Nyquist |
+| q15 频谱读数小得离谱，或转成 Q15 后大面积饱和 | 输出格式不是 1.15 | 查点数对应的 upscale 位数 |
+| 低频段很大一块 | 直流偏置没去掉 | 先减均值再加窗 |
+| 噪声底随帧数下降但信号也下降 | 把 dB 直接平均了 | 改为功率平均后再转 dB |
+
+## 8. 怎么验证频谱是对的
+
+最可靠的办法是**自己造一个已知信号**，看 FFT 能不能把它读回来：
+
+1. 用 DAC、PWM+RC 或信号发生器送一个 `A = 0.5`、`f = 1000 Hz` 的正弦，`fs = 8 kHz`、`N = 1024`。1000 Hz 对应第 `1000/7.8125 = 128` 根谱线，正好整格。
+2. 加 Hann 窗，按第 4 节的公式算幅度，应该在 0.5 附近（±2 %）。如果读到 0.25，检查是不是忘了乘 2；读到 1.0 左右，检查是不是忘了除 `CG = 0.5`。
+3. 把信号改成 1003.9 Hz（半格），Hann 的读数应该掉到约 0.42（0.5 × 0.8488）；换 Flat-top 应该还在 0.5 附近。这一步验证窗与幅度修正。
+4. 送两个间隔 4 Hz 的音，确认 1024 点分不开；补零到 8192 仍然分不开。这一步验证分辨率的概念。
+5. 最后用 NumPy 对同一段采样做 FFT，逐点对比幅度，误差应该在 1 % 以内；如果差很多，先查打包格式与格式移位。
+
+Python 侧的对照：
+
+```python
+import numpy as np
+
+fs, n = 8000, 1024
+t = np.arange(n) / fs
+x = 0.5 * np.sin(2 * np.pi * 1000 * t)
+w = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(n) / n)   # Hann，周期形式
+X = np.fft.rfft(x * w)
+k = int(np.argmax(np.abs(X[1:])) + 1)
+amp = 2 * np.abs(X[k]) / (n * 0.5)
+print('bin =', k, 'freq =', k * fs / n, 'amplitude =', round(float(amp), 4))
+```
+
+本机输出：
+
+```text
+bin = 128 freq = 1000.0 amplitude = 0.5
+```
+
+## 9. 自检清单
+
+- [ ] 我能解释 `fs/N`、`1/T`、Nyquist 频率三者的关系，并说明补零为什么不提高分辨率。
+- [ ] 给定两个音的间隔与 `fs`，我能算出至少需要多少点才能分开。
+- [ ] 我能说出 Hann、Hamming、Blackman-Harris、Flat-top 各自的旁瓣与适用场景。
+- [ ] 我能写出 rfft 的打包格式，并正确取出 DC、Nyquist 与 bin 1～N/2-1。
+- [ ] 我知道加窗后幅度要除相干增益，且直流与 Nyquist 不乘 2。
+- [ ] 我能说出 q15 CFFT 在 1024 点时的输出格式与回 1.15 的移位位数。
+- [ ] 我能用定时器触发 ADC + DMA 做出等间隔采样，并解释为什么不能在中断里跑 FFT。
+
+## 参考资料
+
+1. [CMSIS-DSP Transform Functions](https://arm-software.github.io/CMSIS-DSP/main/group__groupTransforms.html) — 支撑「CFFT 支持 16～4096 点、RFFT 支持 32～4096 点」「固定点数初始化便于链接器裁剪表」「Helium/Neon 的 API 差异」。
+2. [CMSIS-DSP Real FFT F32](https://arm-software.github.io/CMSIS-DSP/main/group__RealFFTF32.html) — 支撑「实数 FFT 输入长度 32～4096」「输入缓冲区会被修改」「输出 N 个 float 的打包方式」「Nyquist 打包进第一个复数的虚部」。
+3. [CMSIS-DSP Window Functions](https://arm-software.github.io/CMSIS-DSP/main/group__groupWindow.html) — 支撑 Hann/Hamming/Blackman-Harris/Flat-top 的函数名与「测幅度优先 Flat-top」的建议。
+4. [CMSIS-DSP HFT90D Window](https://arm-software.github.io/CMSIS-DSP/main/group__WindowHFT90D.html) — 支撑 Flat-top 的峰值旁瓣 90.2 dB、ENBW 3.8832 bins、平坦度 -0.0039 dB、推荐重叠 76 %。
+5. [CMSIS-DSP Complex Magnitude](https://arm-software.github.io/CMSIS-DSP/main/group__cmplx__mag.html) — 支撑 `arm_cmplx_mag_f32` 的交错输入与 `sqrt(re²+im²)`，以及 q15 版本输出 2.14 格式。
+6. [CMSIS-DSP Complex FFT Q15](https://arm-software.github.io/CMSIS-DSP/main/group__ComplexFFTQ15.html) — 支撑 q15 CFFT 的点数、原位运算、输入 1.15 / 输出格式随点数变化（16 点 5.11、1024 点 11.5）与 upscale 位数。
+7. [Analog Devices MT-002：What the Nyquist Criterion Means to Your Sampled Data System Design](https://www.analog.com/media/en/training-seminars/tutorials/MT-002.pdf) — 支撑 Nyquist 判据、混叠与抗混叠滤波器的位置。
+8. [ST AN4841：Digital signal processing for STM32 microcontrollers using CMSIS](https://www.st.com/resource/en/application_note/an4841-digital-signal-processing-for-stm32f7-microcontrollers-using-arm-cortexm7-stmicroelectronics.pdf) — 支撑 STM32 上 CMSIS-DSP 的 FFT 示例、浮点/定点格式与 MDK 工具链的测量条件。

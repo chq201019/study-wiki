@@ -253,6 +253,117 @@
     "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
     "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
   },
+  "e2_result": {
+    "lane": "E2",
+    "round": 15,
+    "completed_at": "2026-12-14T02:41:50+08:00",
+    "branch": "kettu/session-c92b70-expand-new-7",
+    "pages": [
+      {
+        "path": "docs/software/mcu-dsp/index.mdx",
+        "title": "MCU 上的数字信号处理",
+        "lines": 58,
+        "mermaid": 1,
+        "tables": 3,
+        "code_blocks": 1,
+        "refs": 3,
+        "desc_len": 63,
+        "id": null
+      },
+      {
+        "path": "docs/software/mcu-dsp/01-filters.mdx",
+        "title": "FIR 与 IIR：把滤波器放到单片机上",
+        "lines": 315,
+        "mermaid": 1,
+        "tables": 7,
+        "code_blocks": 20,
+        "refs": 6,
+        "desc_len": 66,
+        "id": "01-filters"
+      },
+      {
+        "path": "docs/software/mcu-dsp/02-fft.mdx",
+        "title": "FFT 实战：窗函数、分辨率与频谱读数",
+        "lines": 323,
+        "mermaid": 1,
+        "tables": 10,
+        "code_blocks": 13,
+        "refs": 8,
+        "desc_len": 78,
+        "id": "02-fft"
+      }
+    ],
+    "q_task": {
+      "id": "Q-software-index",
+      "path": "docs/software/index.mdx",
+      "done": true,
+      "changes": [
+        "在「两条横向主线」表之后插入 :::tip[嵌入式 DSP 专线]，2 句，入口 ./mcu-dsp/",
+        "在「## 下一步」增加「要在 MCU 上做滤波或频谱 → [嵌入式 DSP](./mcu-dsp/)」",
+        "未动 mermaid、学习路径表、三条主线叙述与既有链接"
+      ],
+      "note": "按 _ops/PIPELINE.md 阶段 0 第 5 条与阶段 2 的规则，Q-* 并入 E2 执行；工作流没有 Q 执行步骤，留给复核会重演第 9～14 轮的漏项。"
+    },
+    "sidebar_note": "本步未改 sidebars.ts。按 round 的 sidebar_notes[0]：softwareSidebar 在「嵌入式 Rust（3 篇）」分类之后、`],` 之前插入「嵌入式 DSP（3 篇）」分类，link id 为 software/mcu-dsp/index，items 为 index/01-filters/02-fft；由复核步骤统一改。",
+    "interlinks": {
+      "index": [
+        "./01-filters",
+        "./02-fft",
+        "../../course/l4-peripherals/adc-dac",
+        "../../hardware/sensors/03-adc-calibration",
+        "../algorithms/12-embedded-algorithms",
+        "../c-basics/07-float",
+        "../edge-ai/",
+        "../../hardware/stm/",
+        "../../hardware/esp/",
+        "../../reference/libraries"
+      ],
+      "01": [
+        "./",
+        "../algorithms/12-embedded-algorithms",
+        "../../course/l4-peripherals/adc-dac",
+        "./02-fft"
+      ],
+      "02": [
+        "./",
+        "./01-filters",
+        "../../course/l4-peripherals/adc-dac",
+        "../../course/l6-system/ai"
+      ],
+      "q": [
+        "./mcu-dsp/"
+      ]
+    },
+    "sources": [
+      "https://arm-software.github.io/CMSIS-DSP/main/index.html",
+      "https://arm-software.github.io/CMSIS-DSP/main/group__groupFilters.html",
+      "https://arm-software.github.io/CMSIS-DSP/main/group__FIR.html",
+      "https://arm-software.github.io/CMSIS-DSP/main/group__BiquadCascadeDF1.html",
+      "https://arm-software.github.io/CMSIS-DSP/main/group__groupWindow.html",
+      "https://arm-software.github.io/CMSIS-DSP/main/group__WindowHFT90D.html",
+      "https://arm-software.github.io/CMSIS-DSP/main/group__groupTransforms.html",
+      "https://arm-software.github.io/CMSIS-DSP/main/group__RealFFTF32.html",
+      "https://arm-software.github.io/CMSIS-DSP/main/group__ComplexFFTQ15.html",
+      "https://arm-software.github.io/CMSIS-DSP/main/group__cmplx__mag.html",
+      "https://www.analog.com/media/en/training-seminars/tutorials/MT-002.pdf",
+      "https://www.st.com/resource/en/application_note/an4841-digital-signal-processing-for-stm32f7-microcontrollers-using-arm-cortexm7-stmicroelectronics.pdf"
+    ],
+    "source_policy": "只用 Arm CMSIS-DSP 官方文档、ADI MT-002 厂商教程、ST AN4841 厂商应用笔记；不引博客/百科/内容农场。正文里的滤波器阶数、窗函数读数、扇贝损失、补零对比、相干增益均由本机 NumPy 2.4.6 + SciPy 1.17.1 复算并贴出运行输出；未在真实板卡上实测，正文一律写「本机复算」而不是「实测」。",
+    "checks": {
+      "gate": "E2+Q 4 页 0 错 0 警，exit 0",
+      "sources": "12 个 URL 全部 200，失败 0/12",
+      "mdx_compile": "4/4 OK（@mdx-js/mdx 3.1.1 + gfm/math/directive + katex）",
+      "six_checks": "check_sidebar OK；check_docid 715 文件一致；check_jsx_safe 4 文件 OK；check_links 全部有效；check_mdx_all 715 文件 0；check_frontmatter 715 文件 0",
+      "snippets": "01 与 02 的 python 代码块实际运行，输出与正文贴出的逐字一致"
+    },
+    "notes": [
+      "新建 software/mcu-dsp 栏目 3 页，不塞进 algorithms：算法页讲 Q 格式与滑动平均的通用规则，本栏讲滤波器/FFT 的工程落地，职责不同。",
+      "index.mdx 不写 id、sidebar_position 0；两篇正文显式 id 与文件名一致；站内链接全部用目录形式，无 ../index 写法。",
+      "Q-software-index 已在本步完成，不再留给复核；否则按第 9～14 轮的经验会再漏一次。",
+      "sidebars.ts 未改，docs/ 只新增 3 个文件并修改 docs/software/index.mdx；未改 V/E1 页面，未动 scripts/ 与构建配置。",
+      "本 worktree 没有 node_modules，npm run build 留给「复核门禁与构建」；预期 docs 712 → 715 页，build/**/index.html ≥ 717。"
+    ]
+  },
   "notes": [
     "本轮只选页、不改正文：除新建 _ops/rounds/round-015.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 已空，本轮不新增条目）。",
     "backlog 已空，按 handover 要求先提 4 个候选主题：本轮选 MCU DSP；EMC 测试因 pcb/05 与 rf/04 已覆盖原理与认证、只剩预兼容实操而排后；结构与防护（IP 等级）缺可访问的权威源（IEC 60529 付费、厂商站点 403）；连接器与线束同理（JST/Molex/TE 全 403）。handover 建议的 Linux 驱动/设备树（kernel-01～04，设备树 39 处）、量产测试（4 页）、电机 FOC（304+321 行）都已覆盖，不重复做。",
