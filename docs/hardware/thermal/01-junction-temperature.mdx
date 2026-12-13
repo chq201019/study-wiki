@@ -275,7 +275,8 @@ ESP32-S3 的各型号环境上限也不一样（数据手册表 1-1）：
 | 型号 | 环境温度上限 | 备注 |
 | --- | --- | --- |
 | ESP32-S3（裸片） | 105 ℃ | 无片内 Flash/PSRAM |
-| ESP32-S3FN8 / FH4R2 | 85 ℃ | Quad SPI Flash |
+| ESP32-S3RH2 | 105 ℃ | 2 MB Quad SPI PSRAM |
+| ESP32-S3FN8 / FH4R2 | 85 ℃ | Quad SPI Flash（FH4R2 另带 2 MB Quad PSRAM） |
 | ESP32-S3R8 / R8V / R16V | 65 ℃ | Octal SPI PSRAM；开 PSRAM ECC 可到 85 ℃，可用容量减 1/16 |
 
 拿“S3 是 85 ℃”去套 R8 模块，是常见的选型错误。

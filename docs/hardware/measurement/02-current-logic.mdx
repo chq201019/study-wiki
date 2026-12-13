@@ -104,7 +104,7 @@ description: "万用表串联的 burden voltage、分流电阻与 INA226/INA219 
 | 低侧 | 共模电压接近 0，普通运放就能做 | 把负载的地抬起来，可能影响 UART/USB/ADC 参考 | 独立负载、实验室测量 |
 | 高侧 | 负载地保持完整，可做短路检测 | 需要承受共模电压的放大器/专用芯片 | 产品设计、电池供电设备 |
 
-高侧的代价集中在共模电压上。INA226 的共模范围是 0～36 V，INA219 是 0～26 V（TI《INA226》《INA219》数据手册，Recommended Operating Conditions 与 Absolute Maximum Ratings）。选型时这条比精度更容易翻车：12 V 电池系统上直接上 INA219，静态没问题，但浪涌或反接瞬间就可能超限。
+高侧的代价集中在共模电压上。INA226 的母线/共模输入范围是 0～36 V，INA219 是 0～26 V（TI《INA226》数据手册 5.5 节 Electrical Characteristics、5.1 节 Absolute Maximum Ratings；《INA219》Electrical Characteristics 与 Absolute Maximum Ratings）。选型时这条比精度更容易翻车：12 V 电池系统上直接上 INA219，静态没问题，但浪涌或反接瞬间就可能超限。
 
 共模抑制也不是无限的。INA226 的 CMRR 最小 126 dB，INA219 最小 100 dB（同前，Electrical Characteristics）。126 dB 相当于把共模变化压到百万分之一，看起来很好——但这是直流指标，频率升高后会下降，开关电源的共模尖峰会漏过来。
 
@@ -121,7 +121,7 @@ description: "万用表串联的 burden voltage、分流电阻与 INA226/INA219 
 | CMRR（最小） | 100 dB | 126 dB |
 | 适合 | 12 V 以下、mA 级测量 | 24 V 系统、mA～µA 级 |
 
-两条判断：**系统电压高于 26 V 只能用 INA226**（还要留浪涌余量）；**要测 1 mA 以下只能用 INA226**（12 位配 0.1 Ω 时，INA219 的 1 LSB 就是 100 µA）。反过来，如果只是看 5 V 系统几百毫安的电流，INA219 足够，价格也更低。
+两条判断：**系统电压高于 26 V 只能用 INA226**（还要留浪涌余量）；**要把 1 mA 以下测准，优先 INA226**（12 位配 0.1 Ω 时，INA219 的 1 LSB 就是 100 µA，10 µV 的失调也与信号同量级）。反过来，如果只是看 5 V 系统几百毫安的电流，INA219 足够，价格也更低。
 
 ### µA 级：为什么读数能差一个数量级
 
@@ -329,7 +329,7 @@ if __name__ == "__main__":
 
 ### c：用 STM32 HAL 读 INA226 的分流电压
 
-INA226 的分流电压寄存器是 `01h`，1 LSB = 2.5 µV，二进制补码，高位在前；默认地址 `0x40`，A0/A1 接法不同可到 `0x4F`（TI《INA226》数据手册，Table 7-1 Register Set Summary）。下面这段只读到"电流"这一步，校准寄存器那条路留给需要功率读数的场合：
+INA226 的分流电压寄存器是 `01h`，1 LSB = 2.5 µV，二进制补码，高位在前；默认地址 `0x40`，A0/A1 接法不同可到 `0x4F`（TI《INA226》数据手册，Table 7-1 Register Set Summary；地址编码见 Table 6-2 Address Pins and Target Addresses）。下面这段只读到"电流"这一步，校准寄存器那条路留给需要功率读数的场合：
 
 ```c
 #include "main.h"
@@ -397,8 +397,8 @@ float ina226_current_a(I2C_HandleTypeDef *hi2c, float r_shunt_ohm)
 
 ## 参考资料
 
-- TI，《INA226 36V, 16-Bit, Ultra-Precise I2C Output Current, Voltage, and Power Monitor》：母线电压 0～36 V、16 位、分流电压 1 LSB = 2.5 µV、分流失调 ±2.5/±10 µV、增益误差最大 0.1%、CMRR 最小 126 dB、寄存器 `00h`/`01h` 与地址 0x40～0x4F。https://www.ti.com/lit/ds/symlink/ina226.pdf
-- TI，《INA219 Zero-Drift, Bidirectional Current/Power Monitor With I2C Interface》：母线电压 0～26 V、12 位、分流电压 1 LSB = 10 µV、CMRR 最小 100 dB、校准寄存器与电流/功率换算。https://www.ti.com/lit/ds/symlink/ina219.pdf
+- TI，《INA226 36V, 16-Bit, Ultra-Precise I2C Output Current, Voltage, and Power Monitor》（SBOS547C，2026-08 修订）：母线电压 0～36 V、16 位、分流电压 1 LSB = 2.5 µV、分流失调 ±2.5/±10 µV、增益误差最大 0.1%、CMRR 最小 126 dB、寄存器 00h（配置）/01h（分流）（Table 7-1）、地址 0x40～0x4F（Table 6-2）。https://www.ti.com/lit/ds/symlink/ina226.pdf
+- TI，《INA219 Zero-Drift, Bidirectional Current/Power Monitor With I2C Interface》（SBOS448G，2015-12 修订）：母线电压 0～26 V、12 位、分流电压 1 LSB = 10 µV、母线 1 LSB = 4 mV、CMRR 最小 100 dB、校准寄存器与电流/功率换算。https://www.ti.com/lit/ds/symlink/ina219.pdf
 - Allegro MicroSystems，《ACS712 Fully Integrated, Hall-Effect-Based Linear Current Sensor IC》：5.0 V 单电源、±5/±20/±30 A 三个版本、灵敏度 66～185 mV/A、80 kHz 带宽、1.2 mΩ 内部导体电阻、2.4 kVRMS 隔离、25 ℃ 时总输出误差 1.5%。https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf
 - sigrok 项目，《Protocol decoders》：开源逻辑分析软件的协议解码器清单（UART、I2C、SPI 等），可作为解码参数与实现细节的对照。https://sigrok.org/wiki/Protocol_decoders
 - Rohde & Schwarz，《Oscilloscope and probe fundamentals》：霍尔电流探头"不接入回路测量电流"的原理与探头分类，可作为电流探头与分流法分工的旁证。https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html

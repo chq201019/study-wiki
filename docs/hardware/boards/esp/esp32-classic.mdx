@@ -1,6 +1,6 @@
 ---
 title: ESP32（ESP32-DevKitC V4）
-description: 双核 LX6 240MHz、520KB SRAM、34 个 GPIO：6 到 11 接 Flash 碰了不启动、34 到 39 仅输入无上拉、ADC2 开 WiFi 就读不了、两路 8 位 DAC 独一份、没有原生 USB 靠 CH340 或 CP2102 转串口
+description: 双核 LX6 240MHz、520KB SRAM、34 个 GPIO：6 到 11 接 Flash 碰了不启动、34 到 39 仅输入无上拉、ADC2 开 WiFi 就读不了、两路 8 位 DAC 只有经典和 S2 有、没有原生 USB 靠 CH340 或 CP2102 转串口
 sidebar_position: 1
 ---
 
@@ -16,7 +16,7 @@ sidebar_position: 1
 | GPIO34～39 只能输入，没有输出能力，也没有内部上下拉 | 接 LED 不亮，当按键悬空读到的是乱码 |
 | ADC2 的 10 个通道和 WiFi 硬件互斥 | 开了 WiFi 之后 ADC2 读数失败或乱跳 |
 | 芯片本身没有 USB，板子靠 CH340 或 CP2102 转串口 | 插上线识别不到串口，先怀疑驱动和桥片，别怀疑芯片 |
-| 两路 DAC（GPIO25/26）是经典型号独有，S3/C3/C6 上根本不存在 | 照抄老教程的 `dacWrite` 直接编译不过 |
+| 两路 DAC（GPIO25/26）只有经典 ESP32 和 S2 才有，S3/C3/C6 上根本不存在 | 照抄老教程的 `dacWrite` 直接编译不过 |
 
 下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
 
@@ -65,12 +65,12 @@ sidebar_position: 1
 
 ### 一个必须先讲清的概念：PSRAM 是什么
 
-**PSRAM**（Pseudo Static RAM，伪静态随机存储器）是「长得像 SRAM、用起来像 SRAM、内部其实是 DRAM」的芯片。它通过 SPI 总线和主控相连，速度比片内 SRAM 慢（访问要过 cache），但**容量大、便宜**。经典 ESP32 片内有 520 KB SRAM，WROVER 模组外面再挂一颗 PSRAM（常见 2 MB），用来放大数组、音频缓冲、字库。
+**PSRAM**（Pseudo Static RAM，伪静态随机存储器）是「长得像 SRAM、用起来像 SRAM、内部其实是 DRAM」的芯片。它通过 SPI 总线和主控相连，速度比片内 SRAM 慢（访问要过 cache），但**容量大、便宜**。经典 ESP32 片内有 520 KB SRAM，WROVER 模组外面再挂一颗 PSRAM（WROVER-E 常见 8 MB；已 EOL 的 R2 版本是 2 MB），用来放大数组、音频缓冲、字库。
 
-「挂在外面」这个词很关键：PSRAM 的地址是**映射**进 CPU 地址空间的，不是硬盘。你可以像访问普通数组一样访问它，只是慢一点。也正因为它是外部芯片，**它占用了宝贵的 GPIO**——WROVER 模组上 GPIO16、17 就是 PSRAM 的片选和时钟/数据线，这是第五节里禁区表的来源之一。
+「挂在外面」这个词很关键：PSRAM 的地址是**映射**进 CPU 地址空间的，不是硬盘。你可以像访问普通数组一样访问它，只是慢一点。也正因为它是外部芯片，**它占用了宝贵的 GPIO**——WROVER 模组上 GPIO16 是 PSRAM 片选、GPIO17 是 PSRAM 时钟，数据线与 Flash 共用，这是第五节里禁区表的来源之一。
 
 :::tip[本页数字的可信度说明]
-表格里的外设数量不是从网上抄的，而是逐个核对了本机 ESP-IDF v5.5.6 源码里的 `components/soc/esp32/include/soc/soc_caps.h`（以及 `gpio_num.h`、`adc_channel.h`、`dac_channel.h`、`touch_sensor_channel.h`、`spi_pins.h`、`rtc_io_channel.h` 等配套头文件）。你打开同样的文件搜 `SOC_LEDC_TIMER_BIT_WIDTH`、`SOC_GPIO_PIN_COUNT` 就能自己复核。
+表格里的外设数量不是从网上抄的，而是逐个核对了 ESP-IDF v5.5.x 源码里的 `components/soc/esp32/include/soc/soc_caps.h`（本步按 v5.5.1 复核；以及 `gpio_num.h`、`adc_channel.h`、`dac_channel.h`、`touch_sensor_channel.h`、`spi_pins.h`、`rtc_io_channel.h` 等配套头文件）。你打开同样的文件搜 `SOC_LEDC_TIMER_BIT_WIDTH`、`SOC_GPIO_PIN_COUNT` 就能自己复核。
 
 凡是我没能核实到确定值的，这一页会明确写 **「以数据手册为准」**，并给出数据手册的章节号。**宁可少写一个数，也不给你一个编出来的数。**
 :::
@@ -85,24 +85,24 @@ sidebar_position: 1
 | 最高主频 | **240 MHz** | 可降频省电（80 / 160 MHz） |
 | 片上 SRAM | **520 KB** | 实际可用远小于此，见下方说明 |
 | 片上 ROM | **448 KB** | 装启动代码和部分系统函数 |
-| RTC SRAM | 以数据手册为准（个位数到十几 KB 量级，随芯片版本） | 深睡眠期间保持内容 |
+| RTC SRAM | **16 KB** | 深睡眠期间保持内容（数据手册第 1 章 Features） |
 | Flash | 模组外挂，WROOM-32 常见 **4 MB** | SPI 接口，模组内已集成 |
-| PSRAM | WROVER 模组外挂，常见 **2 MB** | 占用 GPIO16 / 17，见第五节 |
+| PSRAM | WROVER-E 模组外挂，常见 **8 MB**（EOL 的 R2 版本 2 MB） | 占用 GPIO16 / 17，见第五节 |
 | 无线 | 2.4 GHz **WiFi 4**（802.11 b/g/n）+ **蓝牙 v4.2 BR/EDR + BLE** | **有经典蓝牙**，这是它和 S2/S3/C3/C6 最实在的差异之一 |
 | 以太网 MAC | **有**，带专用 DMA，支持 IEEE 1588 时间戳 | 需外挂 PHY 芯片（如 LAN8720），芯片本身只到 MAC |
-| 片内霍尔传感器 | **有**，接 ADC1 的通道 0 和通道 3（GPIO36 / 39） | S3 等后继型号已取消 |
+| 片内霍尔传感器 | **不再作为可用外设**：早期 TRM 有 hall 章节，v4.8（2022-12）按 PCN20221202 移除；数据手册 v5.3 Features 未列 | 需要磁场检测请外置霍尔器件 |
 | GPIO | **34 个**可用 pad（0～19、21～23、25～27、32～39） | 不存在/未引出的编号见第五节 |
 | ADC | 2 个 **12 位** SAR ADC：ADC1 **8 通道**，ADC2 **10 通道**，共 18 通道 | **ADC2 与 WiFi 互斥**，见第五节和第十一节 |
-| DAC | **2 路 8 位**，GPIO25（通道 0）、GPIO26（通道 1） | 经典型号独有 |
+| DAC | **2 路 8 位**，GPIO25（通道 0）、GPIO26（通道 1） | 经典 ESP32 与 S2 才有；S3/C3/C6 无 |
 | 触摸 | **10 路**电容触摸 | GPIO4 / 0 / 2 / 15 / 13 / 12 / 14 / 27 / 33 / 32 |
 | 通用定时器 | 2 组 × 2 个 = **4 个**，64 位计数 | 另有 1 个 RTC 定时器 |
-| LEDC（PWM） | **8 通道** / 4 定时器，最高 **20 位**分辨率 | S3 上限只有 14 位，别照搬 |
+| LEDC（PWM） | ESP-IDF 口径 **8 通道 / 4 定时器**，最高 **20 位**分辨率；芯片硬件为 16 个 PWM 发生器（8 高速 + 8 低速）与 8 个定时器（数据手册 4.8.8 节） | S3 上限只有 14 位，别照搬 |
 | RMT | **8 通道**，每通道 64 个字内存 | WS2812 灯带、红外收发、DHT 单总线 |
 | PCNT | **1 组 8 单元 × 2 通道** | 编码器计数，硬件完成不占 CPU |
 | MCPWM | **2 组**，每组 3 定时器 / 3 比较器 | 电机控制，硬件死区 |
 | I2S | **2 个** | 音频输入输出、PDM 麦克风 |
 | I2C | **2 个** | 任意引脚可映射 |
-| SPI | **3 个**控制器（SPI0/1 接模组 Flash，用户可用 HSPI / VSPI） | 见 `spi_pins.h` |
+| SPI | **4 个控制器**：SPI0/SPI1 接模组 Flash，SPI2（HSPI）/SPI3（VSPI）用户可用；ESP-IDF 的 `SOC_SPI_PERIPH_NUM` 只计后三个通用控制器 | 见数据手册 4.8 节与 `spi_pins.h` |
 | UART | **3 个** | UART0 = GPIO1（TX）/ GPIO3（RX），是日志口 |
 | TWAI（CAN） | **1 个**控制器 | 兼容 ISO 11898-1（CAN 2.0） |
 | 原生 USB | **没有** | 板子靠板载 CH340 / CP2102 转串口 |
@@ -138,13 +138,13 @@ sidebar_position: 1
 | 主频 | 240 MHz | 240 MHz | 240 MHz | 160 MHz | 160 MHz |
 | 可用 GPIO | 34 | 43 | 45 | 22 | 约 30 |
 | 片上 SRAM | 520 KB | 320 KB | 512 KB | 400 KB | 512 KB |
-| PSRAM 支持 | 有（WROVER 模组，常见 2 MB） | 有 | 有，可到 8 MB | 无 | 无 |
+| PSRAM 支持 | 有（WROVER-E 常见 8 MB） | 有 | 有，可到 8 MB | 无 | 无 |
 | WiFi | WiFi 4 | WiFi 4 | WiFi 4 | WiFi 4 | **WiFi 6** |
 | 蓝牙 | **经典 + BLE 4.2** | **没有** | BLE 5.0 | BLE 5.0 | BLE 5.0 + 802.15.4 |
-| 原生 USB | 没有 | 有（无 OTG） | OTG + Serial/JTAG | 无 | 无 |
+| 原生 USB | 没有 | 有（全速 OTG） | OTG + Serial/JTAG | Serial/JTAG（无 OTG） | Serial/JTAG（无 OTG） |
 | DAC | **2 路 8 位** | 2 路 8 位 | **没有** | 没有 | 没有 |
 | 触摸 | 10 路 | 14 路 | 14 路 | 没有 | 没有 |
-| LEDC 最高分辨率 | **20 位** | 14 位 | 14 位 | 14 位 | 14 位 |
+| LEDC 最高分辨率 | **20 位** | 14 位 | 14 位 | 14 位 | **20 位** |
 | 以太网 MAC | **有** | 没有 | 没有 | 没有 | 没有 |
 | 价格（开发板） | **20～30 元** | — | 25～40 元 | 12～20 元 | — |
 
@@ -248,7 +248,7 @@ sidebar_position: 1
 | **EN / CHIP_PU** | 芯片使能复位脚 | 接按键到地即复位 | 不能悬空，板子上已配上拉和 RC 电路 |
 
 :::danger[3V3 到底能给多少电流]
-开发板上的 LDO（常见是 AMS1117-3.3 一类 SOT-223 封装器件）额定约 **800 mA**，**这 800 mA 要分给 ESP32 自己、WiFi 发射峰值、你的 OLED、你的传感器**。
+开发板上的 LDO（DevKitC V4 常见 AMS1117-3.3 一类 SOT-223 器件）标称 **1 A 级**，但 AMS1117 手册给的 SOT-223 保证功耗上限是 1.2 W，5 V 降到 3.3 V 时持续电流远低于 1 A。**这点余量要分给 ESP32 自己、WiFi 发射峰值、你的 OLED、你的传感器**。
 
 真实后果：接一个 SG90 舵机，静态测试一切正常，一让它动，板子就重启——串口刷 `Brownout detector was triggered`。这不是代码问题，是供电塌了。舵机供电的完整分析见 [舵机控制](../../servo)。
 
@@ -260,7 +260,7 @@ sidebar_position: 1
 | 引脚 | 被谁占用 | 碰了会怎样 |
 | --- | --- | --- |
 | **GPIO6 ～ GPIO11** | 模组内部 SPI Flash 的 CLK / MISO / MOSI / HD / WP / CS0 | **最典型的禁区**：接了外设后电平被打乱，芯片从 Flash 取指失败，**根本不启动，串口一片死寂** |
-| **GPIO16 / 17** | 仅 WROVER 模组：外挂 PSRAM 的片选 / 时钟数据线 | 在 WROVER 板上接外设会打乱 PSRAM；纯 WROOM-32 板上这两个脚空闲可用 |
+| **GPIO16 / 17** | 仅 WROVER 模组：外挂 PSRAM 的片选 / 时钟（数据线与 Flash 共用） | 在 WROVER 板上接外设会打乱 PSRAM；纯 WROOM-32 板上这两个脚空闲可用 |
 | **GPIO34 ～ GPIO39** | 仅输入脚，没有输出驱动器，也没有内部上下拉 | 接 LED 不亮；当输入必须外加确定电平，悬空读数是乱码 |
 | **GPIO1 / GPIO3** | UART0 的 TXD / RXD，也就是日志口 | 占了就看不到 `ESP_LOG` 输出，等于调试瞎了 |
 | **GPIO0 / 2 / 5 / 12 / 15** | Strapping 脚，复位瞬间被采样 | 复位瞬间电平被外设拉错会开不了机，见下表 |
@@ -306,7 +306,7 @@ Strapping 是「上电或复位那一刻，芯片读几个脚的电平来决定�
 | 引脚 | 内部默认 | 决定什么 | 复位时的电平含义 | 你能怎么用 |
 | --- | --- | --- | --- | --- |
 | **GPIO0** | 上拉 | 启动模式：SPI 启动还是下载启动 | 1 = SPI Flash 启动；0 = 串口下载启动 | 已接 BOOT 按键；**别外接下拉** |
-| **GPIO2** | 下拉 | 启动模式的第二位 | SPI 启动时为无关项；和 GPIO0 同时为 0 才进下载模式 | 可以用，但别在复位瞬间被拉低 |
+| **GPIO2** | 下拉 | 下载模式的附加条件 | SPI 启动时任意值；下载模式要求 GPIO0 = 0 且 GPIO2 = 0（数据手册 Table 3-3） | 可以用，但别在复位瞬间被拉高 |
 | **GPIO12**（MTDI） | 下拉 | 内置 LDO（VDD_SDIO）电压 | 0 = **3.3 V**；1 = **1.8 V** | **最容易出事的一个**，见下方警告 |
 | **GPIO15**（MTDO） | 上拉 | 启动过程中 U0TXD 是否打印日志 | 1 = 正常打印；0 = 上电静默 | 可用，别加上拉之外的强拉 |
 | **GPIO5** | 上拉 | SDIO 从机的采样 / 输出时序沿 | 复位瞬间采样，启动后可改 | 普通脚，避免复位瞬间接强上下拉 |
@@ -329,21 +329,21 @@ GPIO12（MTDI）决定给模组 Flash / PSRAM 供电的内置 LDO 电压。模�
 
 这条映射我对着 `components/soc/esp32/include/soc/adc_channel.h` 逐个抄的：`ADC1_CHANNEL_0_GPIO_NUM` 是 36，`ADC2_CHANNEL_0_GPIO_NUM` 是 4，`ADC2_CHANNEL_8_GPIO_NUM` 是 25。
 
-这是新手最容易踩的一条：「为什么我的 ADC 读数一直是 0 或者乱跳？」——因为接了 ADC2 的脚，同时又开了 WiFi。
+这是新手最容易踩的一条：「为什么我的 ADC 读数一直是 0 或者乱跳？」——因为接了 ADC2 的脚，同时又开了 WiFi。ESP-IDF 的 oneshot 驱动会在 WiFi 与 ADC2 之间做仲裁，结果通常是读失败（超时/无效值），也可能读到被射频干扰的值。
 
-**ADC 衰减档与量程**（VDD_A = 3.3 V，官方 ADC 文档口径）：
+**ADC 衰减档与量程**（VDD3P3 = 3.3 V，数据手册 Table 4-4 的 eFuse 校准后结果）：
 
-| 衰减档 | 可测输入电压范围 | 说明 |
-| --- | --- | --- |
-| `ADC_ATTEN_DB_0` | 100 mV ～ 950 mV | 量程最小，线性最好 |
-| `ADC_ATTEN_DB_2_5` | 100 mV ～ 1250 mV | — |
-| `ADC_ATTEN_DB_6` | 150 mV ～ 1750 mV | — |
-| `ADC_ATTEN_DB_12` | 150 mV ～ 2450 mV | 量程最大，超出线性度明显变差 |
+| 衰减档 | 可测输入电压范围 | 校准后总误差（最大） | 说明 |
+| --- | --- | --- | --- |
+| `ADC_ATTEN_DB_0`（atten = 0） | 100 mV ～ 950 mV | ±23 mV | 量程最小，线性最好 |
+| `ADC_ATTEN_DB_2_5`（atten = 1） | 100 mV ～ 1250 mV | ±30 mV | — |
+| `ADC_ATTEN_DB_6`（atten = 2） | 150 mV ～ 1750 mV | ±40 mV | — |
+| `ADC_ATTEN_DB_12`（atten = 3） | 150 mV ～ 2450 mV | ±60 mV | 量程最大；读数超过约 2450 mV 后精度明显变差（Table 4-3 注） |
 
 :::tip[ADC 的选脚原则]
 **只规划 ADC1（GPIO32～39）。** 站内 [10 ADC](../../esp-basics/10-adc) 和 [35 ADC 深度](../../esp-basics/35-adc-esp) 里有完整的衰减档位、校准和真实精度讨论。
 
-另外注意：经典 ESP32 的 **ADC2 不支持 DMA 连续转换**；要 DMA 采样只能用 ADC1。
+另外注意：经典 ESP32 的 **ADC2 不支持 DMA 连续转换**（`SOC_ADC_DIG_SUPPORTED_UNIT()` 只对 unit 0 返回 1）；要 DMA 采样只能用 ADC1。
 :::
 
 ### 常用功能推荐引脚
@@ -450,7 +450,7 @@ esptool.py --chip esp32 --port COM5 flash_id
 | 项 | 值 |
 | --- | --- |
 | 工具链 | 随 IDF 一起装（xtensa-esp-elf），不需要单独装 |
-| SDK 版本 | **v5.x**（本机核对 v5.5.6，以你本机 `idf.py --version` 输出为准） |
+| SDK 版本 | **v5.x**（本步按 v5.5.1 复核，以你本机 `idf.py --version` 输出为准） |
 | 构建系统 | CMake + Ninja |
 | **目标名** | **`esp32`**（注意：不是 `esp32classic`，也不是 `esp32s3`） |
 | 烧录 | USB 转串口（唯一日常通道）；外部 JTAG 可接 GPIO12～15 |
@@ -487,7 +487,7 @@ idf.py -p COM5 flash monitor
 
 | 项 | 值 |
 | --- | --- |
-| 开发板包 | **arduino-esp32 3.x**（底层是 ESP-IDF 5.5.x 一代） |
+| 开发板包 | **arduino-esp32 3.x**（底层是 ESP-IDF 5.x 一代；具体小版本以 Arduino core 发布说明为准） |
 | 安装方式 | Arduino IDE → 首选项 → 附加开发板管理器网址 → 装 `esp32 by Espressif Systems` |
 | 选板 | **ESP32 Dev Module** |
 | 关键设置 | Flash Size 按模组选（常见 4 MB）；带 PSRAM 的板再开 PSRAM |
@@ -729,7 +729,7 @@ void app_main(void)
 | **经典蓝牙** | BR/EDR 4.2 + BLE，支持 A2DP / SPP 等 | 蓝牙音箱、蓝牙串口、经典 HID |
 | **以太网 MAC** | 带专用 DMA，IEEE 1588 PTP | 外挂 PHY 接网线，做有线 IoT 网关 |
 | **触摸** | 10 路电容触摸 | 无机械按键面板、防水按钮 |
-| **LEDC 20 位** | 8 通道，分辨率上限 20 位 | 调光、高精度 PWM |
+| **LEDC 20 位** | 芯片 16 个 PWM 发生器 / 8 定时器（ESP-IDF 暴露 8 通道 / 4 定时器），分辨率上限 20 位 | 调光、高精度 PWM |
 | **RMT + PCNT + MCPWM** | 灯带、编码器、电机三件套齐全 | 机器人、云台、直流/无刷电机 |
 | **生态资料** | 十年积累的例程、库、教程 | 跟着学不容易踩空 |
 
@@ -780,13 +780,13 @@ void app_main(void)
 
 | 项目 | 值 | 说明 |
 | --- | --- | --- |
-| 主供电（VDD3P3） | **3.3 V**，允许范围以数据手册 5.2 节「推荐工作条件」为准 | 数据手册标称芯片工作电压 2.3 V～3.6 V |
+| 主供电（VDD3P3） | **3.3 V**，允许范围以数据手册 5.2 节 Recommended Power Supply Characteristics 为准 | 数据手册标称芯片工作电压 2.3 V～3.6 V |
 | 绝对最大额定值 | **以数据手册 5.1 节为准** | 超了会永久损坏，不要试 |
 | GPIO 逻辑高电平 | 约 3.3 V | 输出高电平接近 VDD |
 | GPIO 逻辑低电平 | 约 0 V | — |
 | **GPIO 是否耐 5 V** | **不耐！** | 直接接 5 V 会损坏，必须电平转换或分压 |
-| 单脚最大输出电流 | **以数据手册 5.4 节「DC 特性」为准** | 别用它直接驱动继电器、电机 |
-| 所有脚输出电流总和 | **以数据手册 5.4 节为准** | 新手最容易忽略的一条 |
+| 单脚最大输出电流 | **以数据手册 5.3 节 DC Characteristics 为准** | 别用它直接驱动继电器、电机 |
+| 所有脚输出电流总和 | **以数据手册 5.3 节为准** | 新手最容易忽略的一条 |
 
 :::danger[5 V 传感器直接接经典 ESP32 = 烧板子]
 很多 Arduino 时代的模块（特别是老款超声波 HC-SR04、老款继电器模块）输出 **5 V 电平**。经典 ESP32 的 GPIO **不耐 5 V**。
@@ -810,11 +810,11 @@ void app_main(void)
 | --- | --- | --- |
 | 正常运行（WiFi 关） | 几十 mA 量级 | 具体值随主频、外设开关变化 |
 | WiFi 发射瞬间 | **数百 mA 峰值** | 这是电源设计的**关键约束** |
-| Light Sleep | 百 µA 量级 | 内存全保留，能被 GPIO / 定时器唤醒 |
-| Deep Sleep | **十 µA 量级** | 只剩 RTC 域，唤醒后要从头初始化；数据手册标称深睡眠电流在 10 µA 量级，具体以 5.4 节为准 |
+| Light Sleep | **0.8 mA 量级** | 内存全保留，能被 GPIO / 定时器唤醒（数据手册 Table 4-2） |
+| Deep Sleep | **10 µA 量级** | 只剩 RTC 域，唤醒后要从头初始化（数据手册 Table 4-2） |
 
-:::warning[准确的电流数字请查数据手册第 5 章]
-乐鑫的 ESP32 数据手册有「Current Consumption Characteristics」一节，里面分模式、分频点列了详细表格，还标了测试条件（电压、温度、时钟配置）。
+:::warning[准确的电流数字请查数据手册]
+乐鑫的 ESP32 数据手册第 4 章 Table 4-2 按电源模式列了 Active / Modem-sleep / Light-sleep / Deep-sleep / Hibernation 的电流，第 5 章 Table 5-4 按射频模式列了 Wi-Fi / 蓝牙的发射与接收电流，都标了测试条件（电压、温度、占空比）。
 
 **本站不给具体 µA / mA 数字，是因为这些数字强依赖于**：主频多少、开了哪些外设、PSRAM 开没开、Flash 型号、温度。抄一个数字过来只会让你测出来对不上然后怀疑自己。
 :::
@@ -883,14 +883,14 @@ ESP_ERROR_CHECK(esp_pm_configure(&pm));
 | 1 | 板子接上外设后**根本不启动**，无任何日志 | 外设拉到了 GPIO6～11（Flash 总线），或 WROVER 上占了 16/17 | 拔掉这些脚上的东西，把 6～11 划到禁区 |
 | 2 | 上电瞬间起不来，串口死寂；GPIO12 上接了带上拉的模块 | GPIO12（MTDI）被拉高，VDD_SDIO 切成 1.8 V，3.3 V Flash 供电不匹配 | 拔掉 GPIO12 上的外设，复位时保持低电平 |
 | 3 | 每次上电直接进下载模式，程序不跑 | GPIO0 复位瞬间被拉低（外接下拉、模块上拉抢电平） | 去掉 GPIO0 上的下拉；靠 BOOT 键手动进下载即可 |
-| 4 | 开了 WiFi 之后 ADC 读数是 0 或乱跳，关掉 WiFi 又正常 | 用了 **ADC2**（GPIO4/0/2/15/13/12/14/27/25/26），射频抢占硬件 | 模拟输入改接 **ADC1**（GPIO32～39） |
+| 4 | 开了 WiFi 之后 ADC 读数是 0、读失败或乱跳，关掉 WiFi 又正常 | 用了 **ADC2**（GPIO4/0/2/15/13/12/14/27/25/26），射频抢占硬件 | 模拟输入改接 **ADC1**（GPIO32～39） |
 | 5 | GPIO34～39 上的 LED 不亮；按键悬空时读数乱跳 | 这六个脚**仅输入**，没有输出驱动器，也没有内部上下拉 | 只当输入用；按键外加确定的上拉/下拉电阻 |
 | 6 | 想用 ADC2 回采 DAC 输出，WiFi 一开就失败 | GPIO25/26 同时是 ADC2_CH8/CH9，ADC2 与 WiFi 互斥 | 回采走外部比较器或换 ADC1；DAC 直推本身可与 WiFi 共存 |
 | 7 | 照抄老教程调 `dacWrite`，换 S3/C3 后编译报未定义 | S3/C3/C6 **没有 DAC 外设**，整套 API 不存在 | 经典板才用 DAC；其他板改 PWM + 滤波或外挂 DAC |
 | 8 | WROVER 板上接了外设到 GPIO16/17，随机死机或 PSRAM 异常 | 16/17 已接模组内部 PSRAM | 这两个脚悬空给模组用；换 WROOM-32 板则空闲可用 |
 | 9 | 插上 USB 完全识别不到串口 | 经典芯片无原生 USB，桥片驱动没装 / 线是充电线 / 桥片损坏 | 装 CH340 或 CP210x 驱动，换数据线，认桥片丝印 |
 | 10 | 串口刷 `Brownout detector was triggered` 反复重启 | 供电不足（舵机、电机、劣质 USB 线、山寨 LDO） | 独立电源，换线，见第十节 |
-| 11 | 在 GPIO36 或 39 上挂了中断，开 ADC / 睡眠 + WiFi/BT 后行为异常 | 已知 erratum：RTC 模拟子系统上电时 36/39 会有约 80 ns 下拉脉冲，这两个脚的中断有缺陷 | 中断别挂 36/39；霍尔传感器也占用这两个脚，不要改它们配置 |
+| 11 | 在 GPIO36 或 39 上挂了中断，开 ADC / 给 RTC 外设上电后行为异常 | 已知 erratum GPIO-3.11：给 SAR ADC1/ADC2/AMP 等 RTC 外设上电时，GPIO36/39 的输入会被拉低约 80 ns，边沿中断会被误触发 | 这期间忽略 36/39 的输入；中断尽量别挂这两个脚（早期文档里的霍尔功能也在这两个脚，但该功能已从 TRM v4.8 起移除） |
 | 12 | ADC 引脚悬空，读数一直顶到 4095 或随机跳 | 悬空输入是高阻，电平不确定 | 接确定电平，或加下拉 / 上拉电阻 |
 | 13 | 以为「双核 240 MHz」自己跑满两颗核 | `xTaskCreate` 不指定核，FreeRTOS 自己决定；`app_main` 默认只在一颗核 | 用 `xTaskCreatePinnedToCore(..., core_id)` 显式指定 |
 | 14 | 烧录时报 `Failed to connect to ESP32: No serial data received` | 没进下载模式 | 按住 BOOT 再按 RST，见第六节 |
@@ -962,7 +962,7 @@ xTaskCreatePinnedToCore(my_task, "worker", 4096, NULL, 5, NULL, 1);
 - [ ] **Flash 大小对**
   成功标志：打印 `flash size : 4 MB`（WROOM-32 常见值；按你模组的实际容量）
 - [ ] **带 PSRAM 的板子能识别 PSRAM**
-  成功标志：程序里 `esp_psram_is_initialized()` 为真，`esp_psram_get_size()` 返回 2 MB 量级
+  成功标志：程序里 `esp_psram_is_initialized()` 为真，`esp_psram_get_size()` 返回模组实际容量（WROVER-E 常见 8 MB）
 - [ ] **内部堆量级合理**
   成功标志：`internal heap` 三百 KB 上下；只剩几十 KB 就要查大数组
 
@@ -1050,11 +1050,21 @@ xTaskCreatePinnedToCore(my_task, "worker", 4096, NULL, 5, NULL, 1);
 
 | 内容 | 来源 |
 | --- | --- |
-| 外设数量、GPIO 掩码、ADC/DAC/触摸通道映射、LEDC 位宽、定时器 / RMT / PCNT / I2S / I2C / SPI / UART 数量 | 本机 ESP-IDF v5.5.6 源码 `components/soc/esp32/include/soc/soc_caps.h`、`gpio_num.h`、`adc_channel.h`、`dac_channel.h`、`touch_sensor_channel.h`、`spi_pins.h`、`rtc_io_channel.h` |
-| 内核 LX6 双核 240 MHz、520 KB SRAM、448 KB ROM、WiFi 802.11 b/g/n、蓝牙 v4.2 BR/EDR + BLE、34 个 GPIO、12 位 SAR ADC 18 通道、两路 8 位 DAC、10 路触摸、以太网 MAC + IEEE 1588 | ESP32 Series Datasheet v5.3（乐鑫官方），第 1 章 Features、第 2 章 Pins、第 4 章 Functional Description |
+| 外设数量、GPIO 掩码、ADC/DAC/触摸通道映射、LEDC 位宽、定时器 / RMT / PCNT / I2S / I2C / SPI / UART 数量 | ESP-IDF v5.5.x 源码（本步按 v5.5.1 复核）`components/soc/esp32/include/soc/soc_caps.h`、`gpio_num.h`、`adc_channel.h`、`dac_channel.h`、`touch_sensor_channel.h`、`spi_pins.h`、`rtc_io_channel.h` |
+| 内核 LX6 双核 240 MHz、520 KB SRAM、448 KB ROM、16 KB RTC SRAM、WiFi 802.11 b/g/n、蓝牙 v4.2 BR/EDR + BLE、34 个 GPIO、12 位 SAR ADC 18 通道、两路 8 位 DAC、10 路触摸、以太网 MAC + IEEE 1588、LEDC 16 个 PWM 发生器 / 8 定时器 | ESP32 Series Datasheet v5.3（乐鑫官方），第 1 章 Features、第 2 章 Pins、第 4 章 Functional Description（4.8.8 节 LED PWM） |
 | Strapping 脚表（GPIO0/2/5/12-MTDI/15-MTDO）、启动模式、VDD_SDIO 3.3 V / 1.8 V 选择、U0TXD 打印控制 | ESP32 Series Datasheet v5.3 第 3 章 Boot Configurations，Table 3-1 默认配置、Table 3-3 Chip Boot Mode Control；ESP32-WROOM-32 模组规格书 2.3 节 Strapping 管脚 表 3 |
-| ADC 衰减档对应量程（0/2.5/6/12 dB）、ADC2 与 WiFi 互斥、ADC2 不支持 DMA、霍尔传感器占用 ADC1_CH0/CH3（GPIO36/39） | ESP-IDF v5.5.5 文档「Analog to Digital Converter (ADC)」章节 ADC Attenuation / ADC Limitations；ESP32 Hardware Design Guidelines 第 11 章 ADC 表 |
-| DAC 通道引脚（GPIO25 通道 0、GPIO26 通道 1）、8 位分辨率、输出电压公式、连续模式借用 I2S0 DMA、oneshot 单次转换耗时 | ESP-IDF v5.5.5 文档「Digital To Analog Converter (DAC)」章节；本机 `components/esp_driver_dac/include/driver/dac_oneshot.h`、`dac_types.h` |
-| 电流消耗、绝对最大额定值、推荐工作条件、DC 特性（单脚电流等） | ESP32 Series Datasheet 第 5 章 Electrical Characteristics（5.1 Absolute Maximum Ratings、5.2 Recommended Operating Conditions、5.4 DC Characteristics、5.4/5.6 Current Consumption），**本页不给具体数值，以手册为准** |
+| ADC 衰减档对应量程（0/2.5/6/12 dB）与校准后总误差、ADC2 与 WiFi 互斥、ADC2 不支持 DMA | ESP32 Series Datasheet v5.3 第 4 章 Table 4-4 ADC Calibration Results、Table 4-3 ADC Characteristics；ESP-IDF v5.5.x `soc_caps.h` 的 `SOC_ADC_DIG_SUPPORTED_UNIT` |
+| DAC 通道引脚（GPIO25 通道 0、GPIO26 通道 1）、8 位分辨率、输出电压公式、连续模式借用 I2S0 DMA、oneshot 单次转换耗时 | ESP-IDF v5.5.x 文档「Digital To Analog Converter (DAC)」章节；`components/esp_driver_dac/include/driver/dac_oneshot.h`、`dac_types.h` |
+| 电源模式电流（Light-sleep 0.8 mA、Deep-sleep 10 µA）、绝对最大额定值、推荐供电、DC 特性（单脚电流等） | ESP32 Series Datasheet 第 4 章 Table 4-2 Power Consumption by Power Modes、第 5 章 5.1 Absolute Maximum Ratings、5.2 Recommended Power Supply Characteristics、5.3 DC Characteristics、5.4 RF Current Consumption；**本页只给量级，具体以手册为准** |
 | 选型口径（经典 ESP32 20～30 元、S2 不推荐、新项目优先 S3） | 站内 [02 型号怎么选](../../esp-basics/02-choose-board) |
 | 价格区间 | 站内口径 20～30 元，非官方报价，仅作量级参考 |
+
+## 参考资料
+
+- 乐鑫，《ESP32 Series Datasheet v5.3》：第 1 章 Features（520 KB SRAM、448 KB ROM、16 KB RTC SRAM、34 GPIO、18 通道 ADC、2 路 DAC、10 路触摸）、第 2 章 Pins、第 3 章 Boot Configurations（Table 3-1、Table 3-3、Table 3-4）、第 4 章 Table 4-2 电源模式电流与 Table 4-3/4-4 ADC 特性、第 4.8.8 节 LED PWM（16 个发生器 / 8 个定时器 / 20 位）。https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+- 乐鑫，《ESP32 Technical Reference Manual v5.9》：第 6 章 IO_MUX 与 GPIO Matrix（RTC IO 与 ADC/触摸映射）、LED PWM 章（16 通道、8 定时器）、MCPWM 章（两个外设，各 3 定时器 / 3 操作器）、PCNT 与 RMT 章；修订历史记录 v4.8（2022-12）按 PCN20221202 移除 hall sensor 章节。https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf
+- 乐鑫，《ESP32-DevKitC V4 User Guide》：J2/J3 排针表（GPIO6～11 以 D0/D1/D2/D3/CMD/CLK 引出并注明仅供 Flash/PSRAM 使用）、GPIO16/17 在 WROVER 上保留、三种供电方式、板载 USB 转串口。https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html
+- 乐鑫，《ESP32 Series SoC Errata》GPIO-3.11：给 SAR ADC1、SAR ADC2、AMP 等 RTC 外设上电时，GPIO36/39 的输入会被拉低约 80 ns；变通方法是这期间忽略这两个脚的输入。https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/03-errata-description/esp32/gpio-inputs-pulled-down.html
+- 乐鑫，《ESP32-WROVER-E / WROVER-IE Datasheet》：WROVER-E 常见 8 MB PSRAM（N4R8/N8R8），已 EOL 的 N4R2/N8R2/N16R2 为 2 MB。https://www.espressif.com/sites/default/files/documentation/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf
+- 乐鑫，《ESP-IDF v5.5 ADC Oneshot Mode Driver》：ADC 衰减档、ADC2 与 WiFi 的仲裁、`SOC_ADC_DIG_SUPPORTED_UNIT` 对 ADC2 连续模式的限制。https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html
+- 乐鑫，《ESP-IDF v5.5 DAC》：DAC oneshot 与连续模式 API、8 位分辨率与输出换算。https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html
