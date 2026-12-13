@@ -655,8 +655,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 112 行补到 399 行：GPIO/EXTI、UART（DMA+IDLE）、ADC（多通道+DMA+过采样+Vrefint）、TIM（捕获/编码器/PWM+DMA）、I2C 时序、SPI 四模式逐项补全，每个外设给最小代码与错误现象；≥4 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 4
+      "notes": "从 112 行补到 399 行：GPIO/EXTI、UART（DMA+IDLE）、ADC（多通道+DMA+过采样+Vrefint）、TIM（捕获/编码器/PWM+DMA）、I2C 时序、SPI 四模式逐项补全，每个外设给最小代码与错误现象；≥4 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/chips/stm32/pool-allocator.mdx": {
       "title": "内存分配器与对象池",
@@ -745,8 +744,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 93 行补到 320 行：DMA1 请求映射与双缓冲、FreeRTOSConfig 关键项与栈溢出、F103 Sleep/Stop/Standby 与唤醒恢复、tickless idle、常见坑表；≥3 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 93 行补到 320 行：DMA1 请求映射与双缓冲、FreeRTOSConfig 关键项与栈溢出、F103 Sleep/Stop/Standby 与唤醒恢复、tickless idle、常见坑表；≥3 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/chips/stm32/startup-linker.mdx": {
       "title": "09 启动流程与链接脚本",
@@ -1774,8 +1772,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 102 行补到 321 行：esp_https_ota 最小实现、分区表与大小估算、回滚与自检超时、签名/安全启动边界、批量升级策略、STM32 IAP 对照、失败模式与状态机；≥3 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 102 行补到 321 行：esp_https_ota 最小实现、分区表与大小估算、回滚与自检超时、签名/安全启动边界、批量升级策略、STM32 IAP 对照、失败模式与状态机；≥3 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/course/l5-wireless/wifi.mdx": {
       "title": "WiFi 深度",
@@ -1867,12 +1864,12 @@
     "docs/course/l6-system/power.mdx": {
       "title": "功耗管理",
       "section": "course/l6-system",
-      "lines": 137,
+      "lines": 306,
       "status": "expanded",
       "lane": "E1",
       "round": 13,
-      "claim_score": 24,
-      "desc_len": 50,
+      "claim_score": 53,
+      "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -2254,8 +2251,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 C6 数据手册 v1.6 与 TRM v1.2 核对 38 条：正确 31、已改正 5、无法核实并降级 2。最实质的是「LP 核不能访问 HP SRAM」不成立（TRM 3.7.1 可访问、延迟高），另改 SPI 3 个、LP UART FIFO 32 B、VDDPST1、GPIO27 复用与电源脚名。",
-      "source_count": 4
+      "notes": "按 C6 数据手册 v1.6 与 TRM v1.2 核对 38 条：正确 31、已改正 5、无法核实并降级 2。最实质的是「LP 核不能访问 HP SRAM」不成立（TRM 3.7.1 可访问、延迟高），另改 SPI 3 个、LP UART FIFO 32 B、VDDPST1、GPIO27 复用与电源脚名。"
     },
     "docs/hardware/boards/esp/esp32-cam-board.mdx": {
       "title": "ESP32-CAM 开发板（安信可裸板）",
@@ -2311,12 +2307,12 @@
     "docs/hardware/boards/esp/esp32-classic.mdx": {
       "title": "ESP32（ESP32-DevKitC V4）",
       "section": "hardware/boards/esp",
-      "lines": 798,
+      "lines": 806,
       "status": "verified",
       "lane": "V",
       "round": 13,
-      "claim_score": 153,
-      "desc_len": 132,
+      "claim_score": 180,
+      "desc_len": 139,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -3002,8 +2998,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 STC89C52RC 手册、STC8G 手册与 AT89C52 数据手册核对 30 条：正确 21、已改正 5、无法核实并降级 4。工作频率 0～48/24 MHz、35/39 个 IO、P0 开漏、147/1944 时钟归属、STC8G IRC 上限已改；复位/晶振元件值与工具版本号降级。",
-      "source_count": 3
+      "notes": "按 STC89C52RC 手册、STC8G 手册与 AT89C52 数据手册核对 30 条：正确 21、已改正 5、无法核实并降级 4。工作频率 0～48/24 MHz、35/39 个 IO、P0 开漏、147/1944 时钟归属、STC8G IRC 上限已改；复位/晶振元件值与工具版本号降级。"
     },
     "docs/hardware/boards/stm/blue-pill.mdx": {
       "title": "STM32F103C8T6 蓝板（Blue Pill）",
@@ -3174,8 +3169,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 DS12110 Rev 11、RM0433、UM2407、DS12556 Rev 8 核对 40 条：正确 35、已改正 4、无法核实并降级 1。LQFP144 GPIO 140→114、DS 版本与三处表号、Run 148/226 mA、UM2409→UM2407 已改；HAL/CubeIDE 版本号降级。",
-      "source_count": 5
+      "notes": "按 DS12110 Rev 11、RM0433、UM2407、DS12556 Rev 8 核对 40 条：正确 35、已改正 4、无法核实并降级 1。LQFP144 GPIO 140→114、DS 版本与三处表号、Run 148/226 mA、UM2409→UM2407 已改；HAL/CubeIDE 版本号降级。"
     },
     "docs/hardware/boards/stm/index.mdx": {
       "title": "STM 系列开发板",
@@ -3922,12 +3916,12 @@
     "docs/hardware/esp-basics/35-adc-esp.mdx": {
       "title": "35 ESP32 ADC 实战",
       "section": "hardware/esp-basics",
-      "lines": 121,
+      "lines": 326,
       "status": "expanded",
       "lane": "E1",
       "round": 13,
-      "claim_score": 40,
-      "desc_len": 56,
+      "claim_score": 106,
+      "desc_len": 51,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -3973,12 +3967,12 @@
     "docs/hardware/esp-basics/38-wifi-deep.mdx": {
       "title": "38 WiFi 深入",
       "section": "hardware/esp-basics",
-      "lines": 121,
+      "lines": 299,
       "status": "expanded",
       "lane": "E1",
       "round": 13,
-      "claim_score": 6,
-      "desc_len": 46,
+      "claim_score": 7,
+      "desc_len": 68,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -4096,7 +4090,7 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 83,
+      "lines": 84,
       "status": "polished",
       "lane": "Q",
       "round": 13,
@@ -4108,8 +4102,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「七个」改为「八个」，并在专题表尾补「热设计与散热」入口，指向 ./thermal/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「七个」改为「八个」，并在专题表尾补「热设计与散热」入口，指向 ./thermal/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -13450,8 +13443,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 Keysight 5988-8008EN、R&S buyer guide、Tektronix 3AW_19134_2、Yokogawa 701946 规格书、ADI MT-003 核对 25 条：正确 21、已改正 2、无法核实并降级 2。50 Ω/3.3 V 功率 109→218 mW、R&S「3～5 倍」归属已改，701946 的补偿范围与 CAT II 300 Vrms 无据已删。",
-      "source_count": 8
+      "notes": "按 Keysight 5988-8008EN、R&S buyer guide、Tektronix 3AW_19134_2、Yokogawa 701946 规格书、ADI MT-003 核对 25 条：正确 21、已改正 2、无法核实并降级 2。50 Ω/3.3 V 功率 109→218 mW、R&S「3～5 倍」归属已改，701946 的补偿范围与 CAT II 300 Vrms 无据已删。"
     },
     "docs/hardware/measurement/02-current-logic.mdx": {
       "title": "电流测量与逻辑分析仪",
@@ -13460,7 +13452,7 @@
       "status": "verified",
       "lane": "V",
       "round": 13,
-      "claim_score": 163,
+      "claim_score": 165,
       "desc_len": 83,
       "issues": [],
       "claims_checked": 0,
@@ -13656,11 +13648,11 @@
     "docs/hardware/thermal/01-junction-temperature.mdx": {
       "title": "结温与热阻：θJA、θJC 与 Tj 怎么算",
       "section": "hardware/thermal",
-      "lines": 303,
+      "lines": 304,
       "status": "verified",
       "lane": "V",
       "round": 13,
-      "claim_score": 224,
+      "claim_score": 227,
       "desc_len": 82,
       "issues": [],
       "claims_checked": 0,
@@ -13693,8 +13685,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 303 行（id 01-junction-temperature）：热阻网络与欧姆类比、θJC/θJB/θJA/ψJT/ψJB 与 JESD51 口径、功耗 P 的四种算法、三个算例、Zth 与脉冲负载、降额；python/c 两段代码、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "新页 303 行（id 01-junction-temperature）：热阻网络与欧姆类比、θJC/θJB/θJA/ψJT/ψJB 与 JESD51 口径、功耗 P 的四种算法、三个算例、Zth 与脉冲负载、降额；python/c 两段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/thermal/02-cooling-and-measurement.mdx": {
       "title": "散热路径与温升测量：散热器、TIM 与铜箔",
@@ -13740,8 +13731,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 303 行（id 02-cooling-and-measurement）：铜箔/过孔/EPAD、散热器 θSA 选型公式与算例、TIM 与接触热阻、外壳与风道、热电偶/红外/内部传感器测量、温升测试步骤、降额与常见错误；python/c 两段代码、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "新页 303 行（id 02-cooling-and-measurement）：铜箔/过孔/EPAD、散热器 θSA 选型公式与算例、TIM 与接触热阻、外壳与风道、热电偶/红外/内部传感器测量、温升测试步骤、降额与常见错误；python/c 两段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/thermal/index.mdx": {
       "title": "热设计与散热：从结温到散热路径",
@@ -13758,8 +13748,58 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 55 行（不写 id、sidebar_position 0）：这一栏解决什么问题、三条散热路径、何时需要认真做热设计、两页顺序、与电源/PCB/测量/量产的分工、安全边界。",
-      "source_count": 0
+      "notes": "新栏目首页 55 行（不写 id、sidebar_position 0）：这一栏解决什么问题、三条散热路径、何时需要认真做热设计、两页顺序、与电源/PCB/测量/量产的分工、安全边界。"
+    },
+    "docs/hardware/bms/01-protection.mdx": {
+      "title": "保护与 MOS：过充、过放、过流与短路",
+      "section": "hardware/bms",
+      "lines": 303,
+      "status": "created",
+      "lane": "E2",
+      "round": 13,
+      "claim_score": 159,
+      "desc_len": 66,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/bms/02-fuel-gauge-balancing.mdx": {
+      "title": "电量计与均衡：SOC 估算与串联一致性",
+      "section": "hardware/bms",
+      "lines": 300,
+      "status": "created",
+      "lane": "E2",
+      "round": 13,
+      "claim_score": 131,
+      "desc_len": 66,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/bms/index.mdx": {
+      "title": "电池管理与 BMS：保护、计量与均衡",
+      "section": "hardware/bms",
+      "lines": 55,
+      "status": "created",
+      "lane": "E2",
+      "round": 13,
+      "claim_score": 4,
+      "desc_len": 65,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [
@@ -14222,5 +14262,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T16:51:52.406Z"
+  "updated_at": "2026-12-13T16:52:34.381Z"
 }
