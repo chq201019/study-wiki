@@ -353,6 +353,7 @@
     "E2 三页已建成：docs/software/rust-embedded/index.mdx（57 行，无 id）、01-no-std.mdx（302 行，id 01-no-std）、02-embassy.mdx（327 行，id 02-embassy）；每页 ≥1 mermaid、≥2 带语言代码块、≥3 表格、description 99/106/118 字。三页正文共 21 个 URL，用 pipeline sources --page 实测全部 200，失败 0。",
     "E2 代码按固定版本写：embassy-executor 0.10、embassy-time 0.5、embassy-nrf 0.11、embassy-sync 0.9、embassy-futures 0.1、stm32f1xx-hal 0.11；`Uarte::new` 在 0.11 的签名是 (外设, RX, TX, 中断绑定, 配置) 且不返回 Result，正文已按此写并提示升级时要看同版本 docs.rs。mermaid 两处分别画启动流程与 async 唤醒链。",
     "互链已齐：index → 01/02 + ../c/、../cpp/、nrf52、rp2040、rpi-zero、f103；01 → index、02、f103、blue-pill、../c/；02 → index、01、nrf52、rp2040、rpi-zero。站内链接全部通过 check_links.py 与 gate 的相对链接解析。",
-    "Nordic 官方文档站（docs.nordicsemi.com / infocenter / 产品页）对本机一律 403，nRF52840 DK 的 LED 与 UART 引脚改引 Farnell 托管的官方《nRF52840 DK Hardware v1.0.0 User Guide》PDF（200）；embassy 的 nRF UART 引脚与 `Output::new(P0_13, ...)` 另有 Embassy Book 的 basic application 一节佐证。"
+    "Nordic 官方文档站（docs.nordicsemi.com / infocenter / 产品页）对本机一律 403，nRF52840 DK 的 LED 与 UART 引脚改引 Farnell 托管的官方《nRF52840 DK Hardware v1.0.0 User Guide》PDF（200）；embassy 的 nRF UART 引脚与 `Output::new(P0_13, ...)` 另有 Embassy Book 的 basic application 一节佐证。",
+    "集中修复（第 6 步）：复核第 7 节两条未执行 Q 任务已补齐。① Q-software-index：docs/software/index.mdx 在三条主线表后加 :::tip[第四条线：嵌入式 Rust]（专线、no_std/所有权/async、入口 ./rust-embedded/、与 C/C++ 先会后学），「## 下一步」加「想用 Rust 写固件 → 嵌入式 Rust」；② Q-l4-desc：docs/hardware/boards/stm/l4.mdx frontmatter description 164→158 字，正文未动。复验：gate 13 页 0 错 0 警（唯一告警已消）、sources 84/84 全 200、六项检查全 exit 0（jsx_safe 全仓 703 文件）、npm run build exit 0 且 build/**/index.html=705，产物含 /docs/software/rust-embedded/ 与新版 description。未放宽检查脚本、未删页、未删内容，未改 sidebars.ts。"
   ]
 }
