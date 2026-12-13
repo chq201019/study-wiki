@@ -55,7 +55,7 @@ S3 的 ADC 是逐次逼近型（SAR）。转换开始时内部采样电容先充
 | 项目 | ESP32-S3 | 出处 |
 | --- | --- | --- |
 | ADC 数量 | 2 个（ADC1 / ADC2），都是 SAR | 数据手册 §4.2.2.1；IDF ADC 概览 |
-| 分辨率 | 默认 12 位（4096 级），可配 9～13 位 | IDF ADC 概览 |
+| 分辨率 | 默认 12 位（4096 级）；S3 的 `SOC_ADC_RTC_MIN/MAX_BITWIDTH` 都是 12，驱动只接受 12 位，9～13 位的枚举是给别的型号的 | 数据手册 §4.2.2.1；IDF `soc_caps.h` |
 | 通道 | ADC1：GPIO1～10（通道 0～9）；ADC2：GPIO11～20（通道 0～9） | IDF `adc_channel.h` |
 | 基准电压 | 设计值 1100 mV，单颗芯片实际在 1000～1200 mV 之间 | IDF ADC 概览、校准驱动 |
 | 最大采样率 | 100 kSPS（数据手册测试条件：DC 输入、外接 100 nF、25 ℃、关 WiFi） | 数据手册表 5-5 |
@@ -137,11 +137,13 @@ esp_err_t adc_read_mv(int *mv)
 {
     int raw = 0;
     ESP_RETURN_ON_ERROR(adc_oneshot_read(adc1, ADC_CHANNEL_0, &raw), "adc", "read");
-    return adc_cali_raw_to_voltage(cali, raw, mv);
+    return adc_cali_chan_raw_to_voltage(cali, ADC_CHANNEL_0, raw, mv);
 }
 ```
 
 `adc_cali_create_scheme_curve_fitting()` 返回 `ESP_ERR_NOT_SUPPORTED` 的含义是"这颗芯片的校准 eFuse 位不对"。乐鑫保证模组出厂时已烧好，遇到这个错误应该换芯片或找原厂，不要自己写 eFuse。
+
+S3 上要用带 channel 的 `adc_cali_chan_raw_to_voltage()`：ESP-IDF 的 S3 校准文档写明 `adc_cali_raw_to_voltage()` 在这个目标上返回 `ESP_ERR_NOT_SUPPORTED`。
 
 ### 4.3 读数还是跳？先看噪声来源
 
@@ -396,6 +398,7 @@ RC 后面接高阻抗负载（运放输入、MOS 栅极）没问题；直接驱�
 - Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）：ADC 概览（Vref、衰减、通道） — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/index.html
 - Espressif，ESP-IDF v6.1：ADC 单次模式驱动（Hardware Limitations：ADC2 与 WiFi） — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_oneshot.html
 - Espressif，ESP-IDF v6.1：ADC 连续模式驱动（池溢出、解析、ADC2 DMA 限制） — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_continuous.html
-- Espressif，ESP-IDF v6.1：ADC 校准驱动（曲线拟合、eFuse、降噪） — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_calibration.html
+- Espressif，ESP-IDF v6.1：ADC 校准驱动（曲线拟合、eFuse、降噪；S3 用 `adc_cali_chan_raw_to_voltage()`） — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_calibration.html
 - Espressif，ESP32-S3 Series Datasheet v2.2（表 5-2 工作电压、表 5-5 DNL/INL/采样率、表 5-6 有效量程与校准误差） — https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
+- Espressif，ESP-IDF v6.1.1 源码 `components/soc/esp32s3/include/soc/soc_caps.h`（`SOC_ADC_RTC_MIN/MAX_BITWIDTH = 12`、`SOC_ADC_DIGI_RESULT_BYTES = 4`） — https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/soc/esp32s3/include/soc/soc_caps.h
 - Microchip，MCP4725 12-Bit DAC Datasheet（DS22039） — https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf

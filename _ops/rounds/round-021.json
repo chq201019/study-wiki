@@ -258,6 +258,46 @@
     "E2 选软件架构（3 页）：全站「软件架构」0 处、「事件驱动」1 处；QP/C、FreeRTOS、Zephyr kernel、ESP-IDF build-system 文档全部 200。",
     "Q 只有一条：software/index.mdx 加架构专线 tip 与下一步入口；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（嵌入式 DSP 之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）。",
-    "本轮教训（handover 记）：发布前清掉工作区临时验证脚本/导出文件，避免被 publish 的 git add 带进提交；本步临时脚本已删，只提交 _ops/rounds/round-021.json。"
-  ]
+    "本轮教训（handover 记）：发布前清掉工作区临时验证脚本/导出文件，避免被 publish 的 git add 带进提交；本步临时脚本已删，只提交 _ops/rounds/round-021.json。",
+    "V 线完成：4 页 429 条断言（98/99/128/104），正确 409 / 已改正 19 / 无法核实并降级 1。逐条证据在 _ops/rounds/round-021-verify.md；gate 4 页 0 错 0 警、sources 23 URL 全 200、六项检查全过、MDX 编译 4/4。只改 4 个 docs 文件与 round-021.json，未碰 sidebars.ts，未新增/删除页面。"
+  ],
+  "verify": {
+    "pages": 4,
+    "assertions": 429,
+    "correct": 409,
+    "fixed": 19,
+    "downgraded": 1,
+    "sources": 23,
+    "detail": "_ops/rounds/round-021-verify.md",
+    "per_page": {
+      "docs/course/l4-peripherals/i2c-spi-uart.mdx": "98 条：正确 91 / 已改正 7 / 降级 0",
+      "docs/course/l4-peripherals/adc-dac.mdx": "99 条：正确 97 / 已改正 2 / 降级 0",
+      "docs/hardware/audio-codec/01-codec-chip.mdx": "128 条：正确 119 / 已改正 8 / 降级 1",
+      "docs/hardware/audio-codec/02-codec-driver.mdx": "104 条：正确 102 / 已改正 2 / 降级 0"
+    },
+    "fixes": [
+      "i2c-spi-uart：上拉表标题「按 100 pF」改为「按不同的总线电容」（表内 50/100/200 pF 三行）。",
+      "i2c-spi-uart：SPI2/SPI3 的 8 线能力拆开（SPI2 支持 8 线、SPI3 只到 4 线；从机均 60 MHz）。",
+      "i2c-spi-uart：GPIO 矩阵「40 MHz 以下」改为「40 MHz 及以下」。",
+      "i2c-spi-uart：8 MHz 事务表 16 字节 490→390 KB/s，并注明文档该行与 41 µs 不自洽。",
+      "i2c-spi-uart：UART 数据位「5～9」改为「5～8」（ESP32 UART 只支持 5～8）。",
+      "i2c-spi-uart：GPIO19/20 毛刺出处「表 2-1」改为「表 2-2 注 2」，并补 60 µs/3.2 ms/2 ms。",
+      "i2c-spi-uart：I2C 能力行补「芯片最高 800 kbit/s、IDF 主机限 400 kHz」。",
+      "adc-dac：分辨率「可配 9～13 位」改为 S3 只接受 12 位（SOC_ADC_RTC_MIN/MAX_BITWIDTH=12）。",
+      "adc-dac：校准代码改用 adc_cali_chan_raw_to_voltage()（S3 文档写明 raw_to_voltage 返回 ESP_ERR_NOT_SUPPORTED）。",
+      "01-codec-chip：12 MHz 的 46.875 kHz 由「慢半音」改为「低约 2.3%、约 41 音分」。",
+      "01-codec-chip：12 MHz/44.1k 补「按式 (2) 是 44 100.0 Hz，表 10-1 记 44 100.3 Hz，差 0.3 Hz」。",
+      "01-codec-chip：切页读回 R0 由「明确要求」改为「建议」（§10.5.2 原文 it is recommended）。",
+      "01-codec-chip：爆音弱驱动改为 R51/R65 的 D2；R37/R38 只配 HPLCOM/HPRCOM 常量 VCM。",
+      "01-codec-chip：R2 的「NDAC/NADC」改为「NADC/NDAC」。",
+      "01-codec-chip：TDM 的 R9 D3 补「只在 BCLK 为主机输出时有效」。",
+      "01-codec-chip：R14 补「D6/D3 不能同时为 1」。",
+      "01-codec-chip：第 9 节 PLL 代码预期输出由 0.0007% 改为 44 100.0 Hz/0。",
+      "02-codec-driver：dai_link 字段表补 6.x 已改 cpus/codecs/platforms 的警告。",
+      "02-codec-driver：HP DAC Playback Volume 范围改为「TLV 0～-59 dB；寄存器低段实际 -78.3 dB」。"
+    ],
+    "downgrades": [
+      "01-codec-chip：把无出处的「音量小 6 dB 量级」改为「音量明显变小」，保留可观察现象与判据。"
+    ]
+  }
 }

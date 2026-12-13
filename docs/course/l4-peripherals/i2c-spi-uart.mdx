@@ -76,9 +76,9 @@ SDA/SCL 都是**开漏**：设备只能把线拉低，不能主动推高；线�
 上拉电阻不能随便取，它被两个边界夹住：
 
 1. **下限**：线被拉低时，电流从 VDD 经电阻灌进开漏管。3.3 V、VOL 0.4 V、灌电流 3 mA 时，$R_{\min} = (3.3 - 0.4) / 0.003 \approx 967\ \Omega$。
-2. **上限**：上升沿是 RC 充电。从 0.3 VDD 充到 0.7 VDD 的时间 $t_r = 0.8473 \times R \times C_{bus}$，反解出 $R_{\max} = t_r / (0.8473 \times C_{bus})$。快速模式要求 $t_r \le 300\ \mathrm{ns}$，标准模式 $t_r \le 1000\ \mathrm{ns}$（TI SLVA689 表 2-1，与 UM10204 表 10 一致）。
+2. **上限**：上升沿是 RC 充电。从 0.3 VDD 充到 0.7 VDD 的时间 $t_r = 0.8473 \times R \times C_{bus}$，反解出 $R_{\max} = t_r / (0.8473 \times C_{bus})$。快速模式要求 $t_r \le 300\ \mathrm{ns}$，标准模式 $t_r \le 1000\ \mathrm{ns}$（TI SLVA689 表 2-1）。
 
-按 100 pF 的总线电容算：
+按不同的总线电容算（$t_r$ 都用 0.8473RC 反推）：
 
 | C_bus | 400 kHz 的 R_max | 实际选 | 选完的 t_r |
 | --- | --- | --- | --- |
@@ -200,18 +200,20 @@ ESP-IDF 把一次 SPI 事务拆成五段，任何一段都可以跳过：
 
 ### 3.4 速度上限与"小事务很慢"
 
-S3 的 SPI2/SPI3 作为主机，2 线全双工和 1/2/4/8 线半双工都能到 80 MHz（数据手册 §4.2.1.5）；作为从机上限 60 MHz。但这是芯片能力，不是板级能力：
+S3 的 SPI2/SPI3 作为主机，2 线全双工都能到 80 MHz；SPI2 还能做 1/2/4/8 线半双工（8 线 SDR 到 80 MHz、DDR 到 40 MHz），SPI3 只支持 1/2/4 线；两者作为从机上限都是 60 MHz（数据手册 §4.2.1.5）。但这是芯片能力，不是板级能力：
 
-- 走 GPIO 矩阵时，40 MHz 以下与 IO_MUX 直连表现相同，超过 40 MHz 就要优先用 IO_MUX 的默认引脚（ESP-IDF SPI Master 文档）。
+- 走 GPIO 矩阵时，40 MHz 及以下与 IO_MUX 直连表现相同，超过 40 MHz 就要优先用 IO_MUX 的默认引脚（ESP-IDF SPI Master 文档）。
 - 实际能跑多快由从机器件、走线长度、地回流决定。20 cm 杜邦线 + 10 MHz 是常见的"开始偶发出错"区间。
 
-另一个容易被忽略的成本是**事务间隔**。ESP-IDF 文档给的经验式是 $20 + 8n/F_{spi}$ 微秒（n 为字节数，F 为 MHz）。8 MHz 下：
+另一个容易被忽略的成本是**事务间隔**。ESP-IDF 文档给的中断事务开销是 $20 + 8n/F_{spi}$ 微秒（n 为字节数，F 为 MHz）；同页 8 MHz 的实测表按约 25 µs 固定间隔算，所以 1 字节是 26 µs：
 
 | 一次事务字节数 | 总耗时 | 有效速率 |
 | --- | --- | --- |
 | 1 | 26 µs | 38.5 KB/s |
-| 16 | 41 µs | 490 KB/s |
+| 16 | 41 µs | 390 KB/s |
 | 64 | 89 µs | 719 KB/s |
+
+（文档那张表里 16 字节一行印的是 490.2 KB/s，和它自己的 16 B / 41 µs 对不上；按耗时才自洽，引用时以微秒数为准。）
 
 所以"SPI 很快"只对大块传输成立；一次只发一两个字节的传感器，瓶颈在固定开销上。
 
@@ -266,7 +268,7 @@ ESP-IDF 文档明确：半双工模式下"同时有读和写阶段"的事务不�
 
 ### 4.1 一帧长什么样
 
-UART 把每个字节包成一帧：1 个起始位（低）、5～9 个数据位（低位先发）、可选校验位、1～2 个停止位（高）。最常用的 8N1 一帧是 **10 位**（1 起始 + 8 数据 + 1 停止）。
+UART 把每个字节包成一帧：1 个起始位（低）、5～8 个数据位（低位先发）、可选校验位、1～2 个停止位（高）。ESP32 的 UART 只支持 5～8 位数据；最常用的 8N1 一帧是 **10 位**（1 起始 + 8 数据 + 1 停止）。
 
 | 波特率 | 一位时间 | 8N1 一帧（10 位） |
 | --- | --- | --- |
@@ -347,7 +349,7 @@ RS-485 是 UART 加一个差分收发器。ESP-IDF 支持 `UART_MODE_RS485_HALF_
 
 | 外设 | 数量/能力 | 说明 |
 | --- | --- | --- |
-| I2C | 2 个控制器 | 主机 SCL 不超过 400 kHz；SDA/SCL 可映射到任意 GPIO |
+| I2C | 2 个控制器 | ESP-IDF 主机模式限 400 kHz；芯片控制器最高 800 kbit/s（受上拉强度限制）；SDA/SCL 可映射到任意 GPIO |
 | SPI | 4 个控制器 | SPI0/SPI1 归 Flash/PSRAM，用户只能用 SPI2/SPI3 |
 | SPI2 | 6 根 SPI_CS，主机 80 MHz | 支持 1/2/4/8 线，半双工 8 线也到 80 MHz |
 | SPI3 | 3 根 SPI_CS，主机 80 MHz | 支持 1/2/4 线 |
@@ -358,7 +360,7 @@ RS-485 是 UART 加一个差分收发器。ESP-IDF 支持 `UART_MODE_RS485_HALF_
 数据来源：ESP32-S3 数据手册 §4.2.1.1～4.2.1.8 与 ESP-IDF 对应驱动页。两个细节：
 
 - **UART0 尽量别动**：它默认是日志口和下载口，改了波特率或引脚，出问题时连日志都看不到。
-- **GPIO19/20 有上电毛刺**：数据手册表 2-1 的注释写明这两个脚在上电瞬间会出现高电平毛刺。拿它们做 USB 没问题，做别的用途要接受这个初始状态。
+- **GPIO19/20 有上电毛刺**：数据手册表 2-2 的注 2 写明这两个脚在上电瞬间各有两次高电平毛刺，每次约 60 µs；GPIO19 的毛刺总时长约 3.2 ms，GPIO20 的延时约 2 ms。拿它们做 USB 没问题，做别的用途要接受这个初始状态。
 
 :::danger[ADC2 引脚与 UART 默认引脚重叠]
 S3 上 GPIO17/18 既是 UART1 的默认 TX/RX，也是 ADC2 的通道 6/7。ADC2 的连续模式 DMA 在 S3 上不可用（见 [ADC 与模拟信号](./adc-dac) 第 8 节），单次模式又要和 WiFi 抢。规划引脚的原则：**模拟输入全部排在 ADC1（GPIO1～10）**，UART 反正能重映射，先给模拟量和摄像头让路。
@@ -458,6 +460,6 @@ flowchart TD
 - Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）：I2C — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html
 - Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）：SPI Master Driver — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/spi_master.html
 - Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）：UART — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/uart.html
-- Espressif，ESP32-S3 Series Datasheet v2.2（§4.2.1.1～4.2.1.8、表 2-1、表 5-4） — https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
+- Espressif，ESP32-S3 Series Datasheet v2.2（§4.2.1.1～4.2.1.8、表 2-2 注 2、表 5-4） — https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
 - Texas Instruments，SLVA689：I2C Bus Pullup Resistor Calculation（表 2-1） — https://www.ti.com/lit/an/slva689/slva689.pdf
-- STMicroelectronics，RM0008 Rev 21（§25.3.1 SPI 时钟相位与极性） — https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+- STMicroelectronics，RM0008 Rev 21（§25.3.1 SPI 时钟相位与极性、§27.3.5 表 193/194 USART 接收容限） — https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
