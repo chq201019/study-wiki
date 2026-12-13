@@ -1091,11 +1091,11 @@
     "docs/course/l1-hardware/02-power.mdx": {
       "title": "电源与电源树",
       "section": "course/l1-hardware",
-      "lines": 294,
+      "lines": 295,
       "status": "verified",
       "lane": "V",
       "round": 14,
-      "claim_score": 163,
+      "claim_score": 174,
       "desc_len": 81,
       "issues": [],
       "claims_checked": 0,
@@ -1688,12 +1688,12 @@
     "docs/course/l5-wireless/esp-mesh-now.mdx": {
       "title": "ESP-MESH 与 ESP-NOW",
       "section": "course/l5-wireless",
-      "lines": 100,
+      "lines": 340,
       "status": "expanded",
       "lane": "E1",
       "round": 14,
-      "claim_score": 3,
-      "desc_len": 43,
+      "claim_score": 44,
+      "desc_len": 64,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1811,12 +1811,12 @@
     "docs/course/l6-system/gui-lvgl.mdx": {
       "title": "图形界面 LVGL",
       "section": "course/l6-system",
-      "lines": 111,
+      "lines": 340,
       "status": "expanded",
       "lane": "E1",
       "round": 14,
-      "claim_score": 10,
-      "desc_len": 55,
+      "claim_score": 20,
+      "desc_len": 67,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1893,8 +1893,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 137 行补到 306 行：功耗预算与 18650 续航表、esp_pm 配置、light/deep sleep 唤醒与保留域、RTC 内存/NVS、低功耗模板、测量闭环；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 4
+      "notes": "从 137 行补到 306 行：功耗预算与 18650 续航表、esp_pm 配置、light/deep sleep 唤醒与保留域、RTC 内存/NVS、低功耗模板、测量闭环；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l6-system/security.mdx": {
       "title": "安全",
@@ -2366,8 +2365,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 ESP32 DS v5.3、TRM v5.9、DevKitC V4 UG、Errata GPIO-3.11、WROVER-E DS 与 IDF soc_caps 核对 45 条：正确 27、已改正 16、无法核实并降级 2。RTC 16 KB、WROVER-E 8 MB、LEDC 16/8、SPI 4、S2 OTG、C3/C6 Serial-JTAG、C6 20 位、ADC 误差、章节号、睡眠电流、LDO 1 A、GPIO36/39 Errata 等已改；新增 6 条参考资料。",
-      "source_count": 7
+      "notes": "对 ESP32 DS v5.3、TRM v5.9、DevKitC V4 UG、Errata GPIO-3.11、WROVER-E DS 与 IDF soc_caps 核对 45 条：正确 27、已改正 16、无法核实并降级 2。RTC 16 KB、WROVER-E 8 MB、LEDC 16/8、SPI 4、S2 OTG、C3/C6 Serial-JTAG、C6 20 位、ADC 误差、章节号、睡眠电流、LDO 1 A、GPIO36/39 Errata 等已改；新增 6 条参考资料。"
     },
     "docs/hardware/boards/esp/esp32-s2.mdx": {
       "title": "ESP32-S2（ESP32-S2-Saola-1）",
@@ -2753,15 +2751,13 @@
     "docs/hardware/boards/mcu/arduino-uno.mdx": {
       "title": "Arduino UNO R3（板卡页）",
       "section": "hardware/boards/mcu",
-      "lines": 341,
+      "lines": 343,
       "status": "verified",
       "lane": "V",
       "round": 14,
-      "claim_score": 138,
-      "desc_len": 170,
-      "issues": [
-        "description 偏长（170 字）"
-      ],
+      "claim_score": 147,
+      "desc_len": 127,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -3997,8 +3993,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 121 行补到 326 行：衰减档与量程、两代校准 API 与芯片差异、oneshot 与 continuous/DMA、过采样与输入阻抗、raw→电压→物理量换算；≥3 段代码、采样链路 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 121 行补到 326 行：衰减档与量程、两代校准 API 与芯片差异、oneshot 与 continuous/DMA、过采样与输入阻抗、raw→电压→物理量换算；≥3 段代码、采样链路 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/esp-basics/36-ble.mdx": {
       "title": "36 BLE 入门",
@@ -4074,8 +4069,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 121 行补到 299 行：协议与安全边界、station/AP/APSTA、扫描与信道、RSSI/吞吐、省电与 DTIM、WiFi/BLE 共存；≥3 段代码、连接状态机 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "从 121 行补到 299 行：协议与安全边界、station/AP/APSTA、扫描与信道、RSSI/吞吐、省电与 DTIM、WiFi/BLE 共存；≥3 段代码、连接状态机 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/esp-basics/index.mdx": {
       "title": "ESP32 零基础完整教程",
@@ -4186,7 +4180,7 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 84,
+      "lines": 85,
       "status": "polished",
       "lane": "Q",
       "round": 14,
@@ -4198,8 +4192,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「八个」改为「九个」，并在专题表尾补「电池管理与 BMS」入口，指向 ./bms/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「八个」改为「九个」，并在专题表尾补「电池管理与 BMS」入口，指向 ./bms/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -5105,12 +5098,12 @@
     "docs/hardware/linux/sockets.mdx": {
       "title": "Socket 编程陷阱",
       "section": "hardware/linux",
-      "lines": 127,
+      "lines": 340,
       "status": "expanded",
       "lane": "E1",
       "round": 14,
-      "claim_score": 3,
-      "desc_len": 68,
+      "claim_score": 8,
+      "desc_len": 78,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -13578,8 +13571,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 TI INA226 SBOS547C、INA219 SBOS448G 与 ACS712 数据手册核对 30 条：正确 25、已改正 3、无法核实并降级 2。分流四约束表 16 个数值、电荷量/续航 8 个算术、共模与 CMRR、地址/寄存器均正确；改 3 处引用与措辞，2 条逻辑分析仪经验值按原文限定保留。",
-      "source_count": 5
+      "notes": "对 TI INA226 SBOS547C、INA219 SBOS448G 与 ACS712 数据手册核对 30 条：正确 25、已改正 3、无法核实并降级 2。分流四约束表 16 个数值、电荷量/续航 8 个算术、共模与 CMRR、地址/寄存器均正确；改 3 处引用与措辞，2 条逻辑分析仪经验值按原文限定保留。"
     },
     "docs/hardware/measurement/index.mdx": {
       "title": "测量与仪器",
@@ -13783,8 +13775,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 SPRA953D、SNVA419C、DS5319 Rev 20、ESP32-S3 DS v2.2 与 AMS1117 核对 30 条：正确 29、已改正 1。θ 参数定义/标准、70～95% 从板走、1s0p/2s2p 50%、Table 1-1、表 63、447 mW 例、AMS1117 三行算例全部正确；只补 S3 环境温度表漏掉的 RH2（105 ℃）行。",
-      "source_count": 6
+      "notes": "对 SPRA953D、SNVA419C、DS5319 Rev 20、ESP32-S3 DS v2.2 与 AMS1117 核对 30 条：正确 29、已改正 1。θ 参数定义/标准、70～95% 从板走、1s0p/2s2p 50%、Table 1-1、表 63、447 mW 例、AMS1117 三行算例全部正确；只补 S3 环境温度表漏掉的 RH2（105 ℃）行。"
     },
     "docs/hardware/thermal/02-cooling-and-measurement.mdx": {
       "title": "散热路径与温升测量：散热器、TIM 与铜箔",
@@ -13830,8 +13821,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 SPRA953D、SNVA419C、DS5319、ESP32-S3 DS、ESP-IDF temp_sensor 与 Henkel 核对 30 条：正确 29、无法核实并降级 1。15.29 cm²/W、铜厚、过孔、TIM、θSA 三行、2 W 例、传感器误差与线程安全全部正确；未改数字。",
-      "source_count": 7
+      "notes": "对 SPRA953D、SNVA419C、DS5319、ESP32-S3 DS、ESP-IDF temp_sensor 与 Henkel 核对 30 条：正确 29、无法核实并降级 1。15.29 cm²/W、铜厚、过孔、TIM、θSA 三行、2 W 例、传感器误差与线程安全全部正确；未改数字。"
     },
     "docs/hardware/thermal/index.mdx": {
       "title": "热设计与散热：从结温到散热路径",
@@ -13857,7 +13847,7 @@
       "status": "verified",
       "lane": "V",
       "round": 14,
-      "claim_score": 159,
+      "claim_score": 170,
       "desc_len": 66,
       "issues": [],
       "claims_checked": 0,
@@ -13890,17 +13880,16 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 303 行（id 01-protection）：过充/过放/过流/短路判据、保护板与 MOS 选型（RDSON、VDS、SOA）、单节与多节拓扑、TVS 与保险丝、恢复策略与常见误判；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "新页 303 行（id 01-protection）：过充/过放/过流/短路判据、保护板与 MOS 选型（RDSON、VDS、SOA）、单节与多节拓扑、TVS 与保险丝、恢复策略与常见误判；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/bms/02-fuel-gauge-balancing.mdx": {
       "title": "电量计与均衡：SOC 估算与串联一致性",
       "section": "hardware/bms",
-      "lines": 300,
+      "lines": 307,
       "status": "verified",
       "lane": "V",
       "round": 14,
-      "claim_score": 131,
+      "claim_score": 135,
       "desc_len": 66,
       "issues": [],
       "claims_checked": 0,
@@ -13929,8 +13918,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 300 行（id 02-fuel-gauge-balancing）：SOC 估算（库仑计、OCV、阻抗跟踪）、电量计选型、被动/主动均衡、串联一致性、老化与温度补偿；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "新页 300 行（id 02-fuel-gauge-balancing）：SOC 估算（库仑计、OCV、阻抗跟踪）、电量计选型、被动/主动均衡、串联一致性、老化与温度补偿；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/bms/index.mdx": {
       "title": "电池管理与 BMS：保护、计量与均衡",
@@ -13947,8 +13935,58 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 55 行（不写 id、sidebar_position 0）：这一栏解决什么问题、保护/计量/均衡三块分工、两页顺序、与电源/热设计/测量的分工、多节电池安全边界。",
-      "source_count": 0
+      "notes": "新栏目首页 55 行（不写 id、sidebar_position 0）：这一栏解决什么问题、保护/计量/均衡三块分工、两页顺序、与电源/热设计/测量的分工、多节电池安全边界。"
+    },
+    "docs/hardware/canopen-lin/01-canopen.mdx": {
+      "title": "CANopen：对象字典、PDO/SDO 与 NMT",
+      "section": "hardware/canopen-lin",
+      "lines": 320,
+      "status": "created",
+      "lane": "E2",
+      "round": 14,
+      "claim_score": 66,
+      "desc_len": 90,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/canopen-lin/02-lin.mdx": {
+      "title": "LIN：单线主从总线与调度表",
+      "section": "hardware/canopen-lin",
+      "lines": 303,
+      "status": "created",
+      "lane": "E2",
+      "round": 14,
+      "claim_score": 94,
+      "desc_len": 77,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/canopen-lin/index.mdx": {
+      "title": "CAN 上层协议：CANopen 与 LIN",
+      "section": "hardware/canopen-lin",
+      "lines": 50,
+      "status": "created",
+      "lane": "E2",
+      "round": 14,
+      "claim_score": 5,
+      "desc_len": 78,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [
@@ -14421,5 +14459,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T18:06:53.392Z"
+  "updated_at": "2026-12-13T18:07:23.827Z"
 }
