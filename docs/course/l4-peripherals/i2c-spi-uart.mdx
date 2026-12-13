@@ -2,289 +2,462 @@
 id: i2c-spi-uart
 title: I2C / SPI / UART
 sidebar_position: 5
-description: 三种总线的原理与选型、I2C 新驱动逐行讲解、SPI 模式详解、UART 实战、总线调试工具与排查树。
+description: 三条总线的物理层与协议对比、I2C 上拉与地址、SPI 四种模式与片选、UART 帧与流控，以及 ESP32-S3 的控制器数量、选型决策和调试顺序。
 ---
 
 # I2C / SPI / UART
 
-前两章的外设都长在芯片"肚子里"。这一章的三个接口解决另一个问题：**芯片怎么和外面的模块（OLED 屏、传感器、SD 卡）对话**。它们统称"总线（Bus）"——一条线上可以挂多个设备的通信通道。
+**本课目标**：拿到一个模块，能在三条总线里选出对的那条；接上之后，能按固定顺序判断问题出在电气、配置还是协议。
 
-三种总线一句话分工：
+这一页讲"怎么选、怎么接、怎么调"。三条总线各自的深入课在 [32 I2C 深入](../../hardware/esp-basics/32-i2c-deep)、[33 UART 深入](../../hardware/esp-basics/33-uart-deep)、[34 SPI 深入](../../hardware/esp-basics/34-spi-deep)；用逻辑分析仪抓波形见 [总线时序](./bus-timing)。
 
-| 总线 | 一句话 | 类比 |
-| --- | --- | --- |
-| **I2C** | 两根线挂一堆低速设备，靠"门牌号"（地址）区分谁是谁 | 公司广播：报部门名点名 |
-| **SPI** | 速度快，每个设备多一根"片选线"单独点名 | 专线电话：一根线对应一个人 |
-| **UART** | 点对点两根线（TX 发、RX 收），最简单古老 | 两个人对讲机 |
+## 0. 三条总线的一句话
 
-选型决策放在第 5 节，先把三个都用起来。
+| 总线 | 一句话 | 类比 | 谁点名 |
+| --- | --- | --- | --- |
+| **I2C** | 两根线挂一串低速设备，靠地址区分 | 公司广播：报部门名点名 | 地址（7 位） |
+| **SPI** | 速度快，每个设备多一根片选线 | 专线电话：一根线对应一个人 | 片选 CS |
+| **UART** | 点对点两根线，最简单古老 | 两个人对讲机 | 没有点名，一对一 |
 
-## 1. I2C
+选型不是"哪个快用哪个"：SPI 最快但每个设备多占一根引脚；I2C 最省线但总线上所有设备共享 400 kHz 上限；UART 不需要时钟，代价是双方必须事先约定同一个波特率。
 
-### 协议原理（三分钟版）
+## 1. 物理层对比
 
-I2C 只有 SDA（数据）、SCL（时钟）两根线。主机（ESP32）带着节奏，每个设备有 7 位**地址**（门牌号）。一次通信的流程：
+| 项目 | I2C | SPI | UART |
+| --- | --- | --- | --- |
+| 信号线 | SDA + SCL（2 根） | SCLK + MOSI + MISO + CS（每个从机一根 CS） | TX + RX（2 根，交叉接） |
+| 双工 | 半双工 | 全双工（四线） | 全双工 |
+| 拓扑 | 总线，多主多从 | 总线，一主多从（菊花链可共 CS） | 点对点 |
+| 时钟 | 主机产生，从机可拉低延展 | 主机产生 | 无时钟，靠波特率 |
+| 应答 | 每字节一个 ACK/NACK | 无，协议层自己校验 | 无，可加奇偶校验 |
+| 典型速率 | 100 / 400 kbit/s | 几 MHz 到 80 MHz | 9.6 kbit/s 到几 Mbit/s |
+| 传输距离 | 板内，几十厘米 | 板内，几厘米到十几厘米 | 几米（TTL），RS-485 可到约 1200 m |
+| 引脚代价 | 固定 2 根，加设备不加线 | 每个设备多 1 根 CS | 固定 2 根 |
+| 典型器件 | OLED、温湿度、EEPROM、IMU | Flash、LCD、SD 卡、无线模块 | GPS、蓝牙模块、调试口、工控仪表 |
 
-```text
-1. 主机广播：0x3C 号请注意（起始信号 + 地址）
-2. 目标设备回应：在！（ACK 应答）
-3. 主机发数据 / 收数据（每个字节都要对方 ACK）
-4. 结束信号
+三条总线都是**单端信号**：电平参考各自的地，所以"共地"永远是第一位的。也都**不支持热插拔**：带电插拔时先接地的引脚不确定，瞬间的电位差会从 IO 口灌电流。
+
+上表的速率上限对 S3 有具体数字，见第 5 节；电气细节（阈值、上升沿、驱动能力）见各深入课。
+
+## 2. I2C：两根线怎么点名
+
+### 2.1 一次"读寄存器"在总线上发生什么
+
+I2C 只有 SDA（数据）和 SCL（时钟）。主机产生时钟，每个从机有 7 位地址。以"读一个从机的寄存器"为例（地址用常见的 0x3C，换器件时按手册改）：
+
+```mermaid
+sequenceDiagram
+  participant M as 主机（S3）
+  participant S as 从机（7 位地址 0x3C）
+  M->>S: START + 地址+W（0x3C 左移一位，最低位 0）
+  S-->>M: ACK（第 9 个时钟拉低 SDA）
+  M->>S: 寄存器号 0x00
+  S-->>M: ACK
+  M->>S: 重复 START + 地址+R（最低位 1）
+  S-->>M: ACK
+  S->>M: 数据 0xAB
+  M-->>S: NACK（最后一个字节，告诉从机别再发）
+  M->>S: STOP
 ```
 
-**"每个字节都有应答"是 I2C 调试的宝贵特性**：设备没接好、地址不对、没供电，都会表现为"没有 ACK"——主机能立刻知道通信失败，而不是收一堆乱码。
+几个容易记错的点：
 
-### 一次"写寄存器"的字节级分解
+- **START 是"违规"的电平变化**：SCL 高电平期间把 SDA 拉低。正常数据只能在 SCL 低电平期间变化，所以这个组合不会出现在数据里。
+- **地址是 7 位，读写位是第 8 位**。写 0x3C 时线上发的是 `0x3C << 1 | 0 = 0x78`，读是 `0x79`。ESP-IDF 的 `device_address` 要填 **7 位地址**，文档明确说不要填带读写位的 8 位地址。
+- **ACK 由接收方驱动**：第 9 个时钟谁收数据谁把 SDA 拉低。所以"没有 ACK"能直接定位到设备侧（没供电、地址错、没接好），而不是"数据发错了"。
+- **读最后一个字节要回 NACK**：主机用 NACK 告诉从机"够了"，然后发 STOP。ESP-IDF 的 `i2c_master_transmit_receive()` 已经处理好这个细节。
 
-把 `write_reg(0x00, 0xAB)`（往 0x00 号寄存器写 0xAB）这一行代码在总线上发生的事逐字节摊开（用 [L1 的时刻表读法](../l1-hardware/board)）：
+![I2C 一帧波形：SCL 高电平期间把 SDA 拉低是 START，接着 7 位地址加读写位，第 9 拍接收方拉低 SDA 应答，SCL 高时释放 SDA 是 STOP](/img/diagrams/esp32-i2c-timing.svg)
 
-```text
-时刻 →        T1       T2        T3       T4        T5       T6        T7
-            ┌────────┬─────────┬────────┬─────────┬────────┬─────────┬───────┐
-SDA 上的内容 │ START  │ 0x3C+W  │  ACK   │  0x00   │  ACK   │  0xAB   │ STOP  │
-            │ 起始信号│ 地址+写  │ 设备应答│ 寄存器号 │ 设备应答│ 数据     │ 结束  │
-            └────────┴─────────┴────────┴─────────┴────────┴─────────┴───────┘
-               主机发    主机发    设备拉低   主机发    设备拉低   主机发    主机发
-```
+### 2.2 开漏与上拉：两个边界把电阻夹在中间
 
-![I2C 一帧波形：SCL 高电平期间把 SDA 拉低是 START，接着 7 位地址加读写位（0x3C 左移、写方向 = 0111 1000），第 9 拍接收方拉低 SDA 应答，SCL 高时释放 SDA 是 STOP](/img/diagrams/esp32-i2c-timing.svg)
+SDA/SCL 都是**开漏**：设备只能把线拉低，不能主动推高；线回到高电平靠上拉电阻。于是同一根线上多个设备同时说话也不会打架——谁拉低就是低，全松手才是高。这也解释了"I2C 必须有上拉"：没人拉低时，总得有人把线抬回去。
 
-逐段读：
+上拉电阻不能随便取，它被两个边界夹住：
 
-- **START（起始）**：SCL 高电平期间把 SDA 拉低——一个"违规"的电平变化（正常时 SDA 只能在 SCL 低电平时变化），所有设备瞬间竖起耳朵："要开始了"
-- **地址 + 读写位**：7 位地址（0x3C）加 1 位方向（0 = 主机写）。**总线上所有设备都在听这一段**，只有地址对上的那个继续回应，其余装睡
-- **ACK（应答）**：每个字节后的第 9 个时钟，接收方把 SDA 拉低表示"收到了"。**应答位由接收方驱动**——这就是为什么"没有 ACK"能精确定位是设备的问题
-- **数据**：寄存器号 0x00（告诉设备"我要写你的哪个内部寄存器"），再跟数据 0xAB。**先寄存器号后数据**是几乎所有 I2C 传感器的通用约定
-- **STOP（结束）**：SCL 高电平期间释放 SDA（拉高），总线回到空闲
+1. **下限**：线被拉低时，电流从 VDD 经电阻灌进开漏管。3.3 V、VOL 0.4 V、灌电流 3 mA 时，$R_{\min} = (3.3 - 0.4) / 0.003 \approx 967\ \Omega$。
+2. **上限**：上升沿是 RC 充电。从 0.3 VDD 充到 0.7 VDD 的时间 $t_r = 0.8473 \times R \times C_{bus}$，反解出 $R_{\max} = t_r / (0.8473 \times C_{bus})$。快速模式要求 $t_r \le 300\ \mathrm{ns}$，标准模式 $t_r \le 1000\ \mathrm{ns}$（TI SLVA689 表 2-1，与 UM10204 表 10 一致）。
 
-读方向的通信（`read_reg`）多一步"重复起始"：先写寄存器号、不发 STOP 直接重新 START 换成读方向——看懂上面这张表，逻辑分析仪抓到的 I2C 波形你就能逐字节解码了。
+按 100 pF 的总线电容算：
 
-### 为什么两根线能挂一堆设备：开漏 + 上拉
+| C_bus | 400 kHz 的 R_max | 实际选 | 选完的 t_r |
+| --- | --- | --- | --- |
+| 50 pF | 7.08 kΩ | 4.7 kΩ | 199 ns |
+| 100 pF | 3.54 kΩ | 2.2 kΩ | 186 ns |
+| 200 pF | 1.77 kΩ | 1.5 kΩ | 254 ns |
 
-I2C 的 SDA/SCL 都工作在**开漏（Open-Drain）**模式（[GPIO 章](./gpio)讲过原理）：每个设备只能把线**拉低**，不能主动推高；线空闲时由上拉电阻拉回 3.3V。这个设计的妙处：**多个设备同时说话也打不起来**——谁拉低线就是低，全都松手线才是高。若用普通推挽输出，A 推高 B 拉低 = 两个电源硬碰硬，一次通信就烧 I/O。这也解释了 I2C 五坑之首"必须有上拉电阻"：**没人拉低时，总得有人把线抬回去**。
+400 pF 时 $R_{\max}=885\ \Omega$ 已经小于 $R_{\min}=967\ \Omega$，**没有任何合规电阻**——这时只能降速或减少总线电容，完整推导见 [32 I2C 深入](../../hardware/esp-basics/32-i2c-deep)。
 
-### S3 的硬件能力
+:::tip[内部上拉不能当 I2C 上拉]
+ESP32-S3 数据手册表 5-4 给的内部弱上拉是 45 kΩ（典型）。它只适合按键这类静态电平，拿它跑 400 kHz 会得到很慢的上升沿。`enable_internal_pullup = true` 只在"手边没有电阻、先点个亮"时救急，ESP-IDF 文档也说它"不够强"，推荐外接。
+:::
 
-- 2 个控制器，都支持主机（Master）模式
-- 标准模式 100kHz / 快速模式 400kHz / 高速模式（部分外设 3.4Mbps）
-- 通过 GPIO 矩阵，SDA/SCL 可以映射到任意引脚
+### 2.3 时钟延展与多主
 
-### 新驱动（IDF 5.5）
+- **时钟延展（clock stretching）**：从机忙不过来时可以拉住 SCL 不放，主机必须等。ESP-IDF 的 `scl_wait_us` 就是给这个等待设上限，文档提醒"从机可能拉低到 12 ms"，所以这个值不能设得太小。
+- **多主仲裁**：两个主机同时发，靠开漏的"线与"逐位比较，输的一方自动退出且不破坏数据。这是 I2C 规范自带的能力，不靠软件。
+- **地址冲突**：同地址设备不能挂同一条总线。带 ADDR 脚的模块可以改地址，或者用 PCA9548A 这类一分八的复用器。
+
+### 2.4 用新驱动写一段能用的代码
+
+ESP-IDF 5.x 的 I2C 驱动分"总线句柄"和"设备句柄"两层：先建总线，再把设备挂上去。老教程里的 `i2c_cmd_link_create()` 那一套是旧驱动，语法不同，不要混着抄。
 
 ```c
 #include "driver/i2c_master.h"
+#include "esp_check.h"
+#include "esp_log.h"
 
-i2c_master_bus_handle_t bus;     // 总线把手
-i2c_master_dev_handle_t dev;     // 挂在总线上的某个设备把手
+static const char *TAG = "i2c";
+i2c_master_bus_handle_t bus;
+i2c_master_dev_handle_t dev;
 
-void i2c_init(void) {
-    // 1. 造总线
+esp_err_t i2c_init(void)
+{
     i2c_master_bus_config_t bus_cfg = {
         .i2c_port   = I2C_NUM_0,
         .sda_io_num = GPIO_NUM_8,
         .scl_io_num = GPIO_NUM_9,
         .clk_source = I2C_CLK_SRC_DEFAULT,
-        .glitch_ignore_cnt = 7,        // 毛刺过滤计数
-        .flags.enable_internal_pullup = true,   // 启用内部上拉（弱，短线够用）
+        .glitch_ignore_cnt = 7,
+        .flags.enable_internal_pullup = false,   // 板上已有 2.2k 外部上拉
     };
-    i2c_new_master_bus(&bus_cfg, &bus);
+    ESP_RETURN_ON_ERROR(i2c_new_master_bus(&bus_cfg, &bus), TAG, "new bus");
 
-    // 2. 往总线上挂设备（地址 + 速度）
     i2c_device_config_t dev_cfg = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7,
-        .device_address = 0x3C,        // SSD1306 OLED 的地址
-        .scl_speed_hz   = 400000,      // 400kHz
+        .device_address  = 0x3C,                 // 7 位地址，不是 0x78
+        .scl_speed_hz    = 400000,
     };
-    i2c_master_bus_add_device(bus, &dev_cfg, &dev);
+    return i2c_master_bus_add_device(bus, &dev_cfg, &dev);
 }
 
-void write_reg(uint8_t reg, uint8_t val) {
-    uint8_t buf[2] = { reg, val };
-    i2c_master_transmit(dev, buf, 2, 100);   // 发 2 字节，超时 100ms
+esp_err_t i2c_write_reg(uint8_t reg, uint8_t val)
+{
+    uint8_t buf[2] = {reg, val};
+    return i2c_master_transmit(dev, buf, sizeof(buf), 100);   // 超时 100 ms
 }
 
-void read_reg(uint8_t reg, uint8_t *out, size_t len) {
-    // 先发寄存器地址（我要读哪），再读 len 字节回来
-    i2c_master_transmit_receive(dev, &reg, 1, out, len, 100);
+esp_err_t i2c_read_reg(uint8_t reg, uint8_t *out, size_t len)
+{
+    // 先写寄存器号（不发 STOP），再读 len 字节
+    return i2c_master_transmit_receive(dev, &reg, 1, out, len, 100);
 }
 ```
 
-### ⚠️ 五个必踩的坑
-
-1. **上拉电阻**：I2C 是开漏输出（只能拉低、松手靠电阻拉高），**必须有上拉**（通常 4.7kΩ 到 3.3V）。很多模块没焊上。实测方法：量 SDA/SCL 空闲时是否接近 3.3V——如果是 0.x V 就是缺上拉
-2. **一次只有一个任务能操作同一条总线**：多任务并发用要加锁（互斥锁包住"传输"）——总线是共享资源
-3. **地址冲突**：同地址设备挂同一条总线就撞车。解法：带地址选择脚的模块（ADDR 脚拉高变另一个地址）、或 I2C 多路复用器（PCA9548A，一变八）
-4. **长线降速**：杜邦线超过 30cm 就降到 100kHz——线越长电容越大，边沿越缓，高速读错
-5. **设备地址会变**：SSD1306 有 0x3C/0x3D，MPU6050 有 0x68/0x69（AD0 脚决定）。**用扫描器确认，别猜**
-
-### 地址扫描器（I2C 排错第一工具）
+排错第一步不是读代码，是跑一遍地址扫描：
 
 ```c
 for (uint8_t addr = 0x08; addr < 0x78; addr++) {
-    esp_err_t err = i2c_master_probe(bus, addr, 50);
-    if (err == ESP_OK) ESP_LOGI(TAG, "发现设备 0x%02x", addr);
+    if (i2c_master_probe(bus, addr, 50) == ESP_OK) {
+        ESP_LOGI(TAG, "found 0x%02x", addr);
+    }
 }
 ```
 
-跑一遍，扫出来的地址和模块手册对——对上说明硬件活着；一个都扫不到，按下面的排查树走。
+`i2c_master_probe()` 文档特别提醒：调用时 SDA/SCL 上必须有上拉；如果超时先查上拉，而不是先怀疑地址。
 
-## 2. SPI
+## 3. SPI：四根线、四种模式、一根片选
 
-### 三种 SPI 主机
+### 3.1 线的分工
 
-| 总线 | 说明 |
-| --- | --- |
-| SPI2（GPSPI2，Arduino 里叫 FSPI） | **通用首选**，可映射任意引脚 |
-| SPI3（GPSPI3，Arduino 里叫 HSPI） | 通用，和 SPI2 二选一或并用 |
-| SPI0 / SPI1 | **专用于片内 Flash/PSRAM，禁止占用** |
-
-### 四根线的分工
-
-| 线 | 名字 | 干什么 |
+| 线 | 方向 | 作用 |
 | --- | --- | --- |
-| SCLK | 时钟 | 主机提供节奏 |
-| MOSI | 主出从入 | 主机 → 设备的数据 |
-| MISO | 主入从出 | 设备 → 主机的数据 |
-| CS | 片选 | 拉低谁，谁才听——多设备各占一根 CS |
+| SCLK | 主机 → 从机 | 时钟，主机给节奏 |
+| MOSI | 主机 → 从机 | 主机发数据 |
+| MISO | 从机 → 主机 | 从机回数据 |
+| CS | 主机 → 从机 | 拉低选中，多设备各占一根 |
 
-I2C 靠地址点名，SPI 靠 CS 线点名——**所以 SPI 快（无地址开销）但每个设备多占一根线**。
+I2C 靠地址点名，SPI 靠 CS 点名，所以 SPI 没有地址开销、速度快，代价是每个设备多一根线。S3 的 SPI2 有 6 根 SPI_CS，SPI3 有 3 根（数据手册 §4.2.1.5）。
 
-### 主机配置
+### 3.2 四种模式：CPOL 与 CPHA
+
+SPI 没有统一时序，由两个参数组合出四种模式：
+
+| 模式 | CPOL（空闲电平） | CPHA（采样沿） | 采样发生在 |
+| --- | --- | --- | --- |
+| 0 | 0（低） | 0 | 第一个边沿（上升） |
+| 1 | 0（低） | 1 | 第二个边沿（下降） |
+| 2 | 1（高） | 0 | 第一个边沿（下降） |
+| 3 | 1（高） | 1 | 第二个边沿（上升） |
+
+RM0008 第 25.3.1 节的原文：CPOL 决定"没有数据传输时时钟的稳态电平"；CPHA 置位时"第二个边沿是 MSB 的采样点"，清零时"第一个边沿是采样点"。配错的典型症状是**能通信但数据整体移位或全乱**——因为采样点落在了数据跳变的时刻。
+
+判断方法只有两个：查器件手册的 SPI timing 图（空闲高还是低、数据在哪个沿稳定），或者用逻辑分析仪看一眼空闲电平和第一个沿。
+
+### 3.3 一次事务的五个阶段
+
+ESP-IDF 把一次 SPI 事务拆成五段，任何一段都可以跳过：
+
+| 阶段 | 内容 | 配置在哪 |
+| --- | --- | --- |
+| Command | 0～16 位命令 | `command_bits` + `trans.cmd` |
+| Address | 0～32 位地址 | `address_bits` + `trans.addr` |
+| Dummy | 空时钟，等从机准备 | `trans.length` 与 `rxlength` 配合 |
+| Write | 主机发数据 | `tx_buffer` + `trans.length` |
+| Read | 从机回数据 | `rx_buffer` + `trans.rxlength` |
+
+两个最常见的坑：`trans.length` 的单位是**位**不是字节；`command_bits = 0` 时 `trans.cmd` 会被静默丢弃（Flash 读 ID 时表现为"命令没发出去"）。
+
+### 3.4 速度上限与"小事务很慢"
+
+S3 的 SPI2/SPI3 作为主机，2 线全双工和 1/2/4/8 线半双工都能到 80 MHz（数据手册 §4.2.1.5）；作为从机上限 60 MHz。但这是芯片能力，不是板级能力：
+
+- 走 GPIO 矩阵时，40 MHz 以下与 IO_MUX 直连表现相同，超过 40 MHz 就要优先用 IO_MUX 的默认引脚（ESP-IDF SPI Master 文档）。
+- 实际能跑多快由从机器件、走线长度、地回流决定。20 cm 杜邦线 + 10 MHz 是常见的"开始偶发出错"区间。
+
+另一个容易被忽略的成本是**事务间隔**。ESP-IDF 文档给的经验式是 $20 + 8n/F_{spi}$ 微秒（n 为字节数，F 为 MHz）。8 MHz 下：
+
+| 一次事务字节数 | 总耗时 | 有效速率 |
+| --- | --- | --- |
+| 1 | 26 µs | 38.5 KB/s |
+| 16 | 41 µs | 490 KB/s |
+| 64 | 89 µs | 719 KB/s |
+
+所以"SPI 很快"只对大块传输成立；一次只发一两个字节的传感器，瓶颈在固定开销上。
+
+### 3.5 DMA 的三个要求和一段读 ID 的代码
+
+启用 DMA 时，收发缓冲区必须满足：在 DMA 可访问的内部内存里、32 位对齐、长度是 4 的倍数。不满足不会报错，但驱动会临时分配并拷贝，效率下降（ESP-IDF SPI Master 文档）。
 
 ```c
 #include "driver/spi_master.h"
 
-spi_device_handle_t spi;
-void spi_bus_init(void) {
-    // 1. 造总线（四根线）
+spi_device_handle_t flash;
+
+void spi_init(void)
+{
     spi_bus_config_t bus_cfg = {
-        .mosi_io_num     = GPIO_NUM_11,
-        .miso_io_num     = GPIO_NUM_13,
-        .sclk_io_num     = GPIO_NUM_12,
-        .quadwp_io_num   = -1,          // -1 = 不用四线模式
-        .quadhd_io_num   = -1,
+        .mosi_io_num = GPIO_NUM_11,
+        .miso_io_num = GPIO_NUM_13,
+        .sclk_io_num = GPIO_NUM_12,
+        .quadwp_io_num = -1,
+        .quadhd_io_num = -1,
         .max_transfer_sz = 4096,
     };
-    spi_bus_initialize(SPI2_HOST, &bus_cfg, SPI_DMA_CH_AUTO);   // DMA 自动
+    ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &bus_cfg, SPI_DMA_CH_AUTO));
 
-    // 2. 挂设备（每个设备一份配置）
     spi_device_interface_config_t dev_cfg = {
-        .clock_speed_hz = 40000000,     // 40MHz（屏幕/SD 卡常用）
-        .mode           = 0,            // 0~3，与从设备时序对应，见下表
-        .spics_io_num   = GPIO_NUM_10,
-        .queue_size     = 7,
+        .clock_speed_hz = 20 * 1000 * 1000,
+        .mode = 0,
+        .spics_io_num = GPIO_NUM_10,
+        .queue_size = 4,
+        .command_bits = 8,          // 读 ID 的命令只有 1 字节
     };
-    spi_bus_add_device(SPI2_HOST, &dev_cfg, &spi);
+    ESP_ERROR_CHECK(spi_bus_add_device(SPI2_HOST, &dev_cfg, &flash));
 }
 
-// 收发一次
-spi_transaction_t t = {
-    .length = 8 * 3,                    // 位数（不是字节数！）
-    .tx_buffer = tx_data,
-    .rx_buffer = rx_data,
-};
-spi_device_transmit(spi, &t);
+// 读 JEDEC ID：发 0x9F，收 3 字节。rxlength 不设时默认等于 length。
+esp_err_t flash_read_id(uint8_t id[3])
+{
+    spi_transaction_t t = {
+        .cmd = 0x9F,
+        .length = 8 * 3,            // 位！不是 3
+        .rx_buffer = id,
+    };
+    return spi_device_transmit(flash, &t);
+}
 ```
 
-### SPI 模式（CPOL/CPHA）：为什么设备读出乱码
+:::tip[半双工不能同时读写]
+ESP-IDF 文档明确：半双工模式下"同时有读和写阶段"的事务不支持，要双向就用全双工。三线 SPI（少一根 MISO 或 MOSI）属于半双工，`flags` 要设 `SPI_DEVICE_HALFDUPLEX`。
+:::
 
-SPI 没有统一时序，四种模式由两个参数组合：**CPOL**（时钟空闲时是高是低）、**CPHA**（第一个沿采样还是第二个沿采样）：
+## 4. UART：没有时钟，靠约定
 
-| mode | CPOL | CPHA | 空闲时 | 采样沿 |
-| --- | --- | --- | --- | --- |
-| 0 | 0 | 0 | 低 | 第一个上升沿 |
-| 1 | 0 | 1 | 低 | 第二个上升沿 |
-| 2 | 1 | 0 | 高 | 第一个下降沿 |
-| 3 | 1 | 1 | 高 | 第二个下降沿 |
+### 4.1 一帧长什么样
 
-**模式配错 = 数据全对不上位**（能通信但内容乱）。SD 卡是 mode 0，多数 Flash 也是 mode 0，但 LCD 常常是 mode 3。查模块手册的 "SPI timing" 或用逻辑分析仪看一眼时钟空闲状态就能确定。
+UART 把每个字节包成一帧：1 个起始位（低）、5～9 个数据位（低位先发）、可选校验位、1～2 个停止位（高）。最常用的 8N1 一帧是 **10 位**（1 起始 + 8 数据 + 1 停止）。
 
-## 3. UART
+| 波特率 | 一位时间 | 8N1 一帧（10 位） |
+| --- | --- | --- |
+| 9600 | 104.17 µs | 1.042 ms |
+| 115200 | 8.68 µs | 86.8 µs |
+| 460800 | 2.17 µs | 21.7 µs |
+| 921600 | 1.085 µs | 10.85 µs |
+
+### 4.2 波特率误差为什么会累积
+
+接收端没有时钟线，只能靠起始位的下降沿对齐，然后在每一位的中间采样。所以双方的时钟误差会在**一帧之内累积**：到最后一个停止位时，累计偏移约等于 9.5 个位时间乘以相对误差。半个位宽是 5.26%，也就是说理论上超过约 5% 才开始稳定出错。STM32F103 参考手册 §27.3.5 的接收容限表（表 193/194）给的是 3.03%～4.375%，具体值取决于 8 位还是 9 位模式（M 位）、小数分频是否为 0，以及噪声标志是否当错误处理——比理论值低，因为还要留噪声和采样误差的余量。
+
+工程结论：**两端各用晶振、误差各控制在 1% 以内**，2% 已经是"接近临界"而不是"绝对安全"。用内部 RC 振荡器做 UART 时钟时，全温范围可能超差（ESP32 的 RC 精度见 [33 UART 深入](../../hardware/esp-basics/33-uart-deep)）。
+
+### 4.3 流控：RTS/CTS 与 XON/XOFF
+
+| 方式 | 信号 | 什么时候用 |
+| --- | --- | --- |
+| 硬件流控 | RTS/CTS 两根线 | 高速、数据量大，接收方来不及取 |
+| 软件流控 | XON（0x11）/ XOFF（0x13） | 线不够，且数据里不会出现这两个字节 |
+| 无流控 | 无 | 低速、短包，接收缓冲足够 |
+
+ESP-IDF 的 `uart_config_t` 里 `rx_flow_ctrl_thresh` 是触发 RTS 的接收 FIFO 水位，文档示例用 122；硬件 FIFO 的长度用 `UART_HW_FIFO_LEN(uart_num)` 取，安装驱动时接收环形缓冲必须大于它。
+
+### 4.4 一段带事件队列的收发代码
 
 ```c
 #include "driver/uart.h"
 
-uart_config_t cfg = {
-    .baud_rate = 115200,
-    .data_bits = UART_DATA_8_BITS,
-    .parity    = UART_PARITY_DISABLE,
-    .stop_bits = UART_STOP_BITS_1,
-    .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
-    .source_clk = UART_SCLK_DEFAULT,
-};
-uart_driver_install(UART_NUM_1, 4096, 4096, 0, NULL, 0);   // 收/发缓冲各 4KB
-uart_param_config(UART_NUM_1, &cfg);
-uart_set_pin(UART_NUM_1, 17, 16, -1, -1);   // TX=17, RX=16（-1 = 不用流控）
+#define UART_PORT UART_NUM_1
+static QueueHandle_t uart_evt;
 
-// 用法：就是读写
-uart_write_bytes(UART_NUM_1, "hello\n", 6);
-int len = uart_read_bytes(UART_NUM_1, buf, sizeof(buf), pdMS_TO_TICKS(100));
+void uart_init(void)
+{
+    uart_config_t cfg = {
+        .baud_rate = 115200,
+        .data_bits = UART_DATA_8_BITS,
+        .parity    = UART_PARITY_DISABLE,
+        .stop_bits = UART_STOP_BITS_1,
+        .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+        .source_clk = UART_SCLK_DEFAULT,
+    };
+    ESP_ERROR_CHECK(uart_driver_install(UART_PORT, 2048, 1024, 20, &uart_evt, 0));
+    ESP_ERROR_CHECK(uart_param_config(UART_PORT, &cfg));
+    ESP_ERROR_CHECK(uart_set_pin(UART_PORT, 17, 18,
+                                 UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
+}
+
+void uart_rx_task(void *arg)
+{
+    uint8_t buf[128];
+    uart_event_t evt;
+    while (1) {
+        if (xQueueReceive(uart_evt, &evt, portMAX_DELAY) != pdTRUE) continue;
+        if (evt.type == UART_DATA) {
+            // 关键：按 evt.size 和缓冲区大小的较小值读，不能直接读 sizeof(buf)
+            size_t want = evt.size < sizeof(buf) ? evt.size : sizeof(buf);
+            int n = uart_read_bytes(UART_PORT, buf, want, pdMS_TO_TICKS(50));
+            if (n > 0) {
+                // 处理 buf[0..n)
+            }
+        } else if (evt.type == UART_FIFO_OVF || evt.type == UART_BUFFER_FULL) {
+            uart_flush_input(UART_PORT);   // 溢出后数据已经不可信，清掉重来
+        }
+    }
+}
 ```
 
-| UART | 引脚 | 用途 |
-| --- | --- | --- |
-| UART0 | GPIO43/44 | 调试日志 + 下载，尽量别动 |
-| UART1 | GPIO17/18（可改） | 常用外设接口 |
-| UART2 | 可任意映射 | 备用 |
+事件类型里还有 `UART_PARITY_ERR`、`UART_FRAME_ERR`、`UART_BREAK`。**帧错误多半是波特率或数据格式不匹配，奇偶错误多半是干扰或双方校验位配置不同**——两者不要混为一谈。
 
-:::danger[避开与 ADC2 重叠的默认引脚]
-S3 上 UART1 的默认引脚是 GPIO17/18，而这两个脚同时属于 ADC2 通道——WiFi 开着时它们读不了模拟量（见 [ADC 章节](./adc-dac)）。规划引脚的原则：**UART1/2 都支持重映射到任意脚**，先给 ADC 和摄像头这类"挑位置"的外设留好脚，串口随便挪。
+### 4.5 环回测试与 RS-485
+
+把 TX 和 RX 短接，自己发自己收。收到说明芯片侧配置和引脚都对，问题在对面设备或接线；收不到说明引脚映射、驱动安装或硬件有问题。这是验证串口最快的一步。
+
+RS-485 是 UART 加一个差分收发器。ESP-IDF 支持 `UART_MODE_RS485_HALF_DUPLEX`，驱动会自动控制 RTS 做收发切换（DTR 由硬件直接控制）。注意这个模式下要关掉硬件流控——RTS 已经被方向控制占用了。
+
+## 5. ESP32-S3 到底有几个
+
+| 外设 | 数量/能力 | 说明 |
+| --- | --- | --- |
+| I2C | 2 个控制器 | 主机 SCL 不超过 400 kHz；SDA/SCL 可映射到任意 GPIO |
+| SPI | 4 个控制器 | SPI0/SPI1 归 Flash/PSRAM，用户只能用 SPI2/SPI3 |
+| SPI2 | 6 根 SPI_CS，主机 80 MHz | 支持 1/2/4/8 线，半双工 8 线也到 80 MHz |
+| SPI3 | 3 根 SPI_CS，主机 80 MHz | 支持 1/2/4 线 |
+| UART | 3 个控制器 | UART0 默认接 GPIO43/44 做日志；UART1/2 可重映射 |
+| USB Serial/JTAG | 1 个 | 占用 GPIO19（D-）/GPIO20（D+），可当串口和 JTAG |
+| DMA | GDMA | SPI2/SPI3 各接一个 GDMA 通道；UART 走 UHCI |
+
+数据来源：ESP32-S3 数据手册 §4.2.1.1～4.2.1.8 与 ESP-IDF 对应驱动页。两个细节：
+
+- **UART0 尽量别动**：它默认是日志口和下载口，改了波特率或引脚，出问题时连日志都看不到。
+- **GPIO19/20 有上电毛刺**：数据手册表 2-1 的注释写明这两个脚在上电瞬间会出现高电平毛刺。拿它们做 USB 没问题，做别的用途要接受这个初始状态。
+
+:::danger[ADC2 引脚与 UART 默认引脚重叠]
+S3 上 GPIO17/18 既是 UART1 的默认 TX/RX，也是 ADC2 的通道 6/7。ADC2 的连续模式 DMA 在 S3 上不可用（见 [ADC 与模拟信号](./adc-dac) 第 8 节），单次模式又要和 WiFi 抢。规划引脚的原则：**模拟输入全部排在 ADC1（GPIO1～10）**，UART 反正能重映射，先给模拟量和摄像头让路。
 :::
 
-**接线交叉**：A 的 TX 接 B 的 RX、A 的 RX 接 B 的 TX——"对讲机不能同嘴同耳"。通信乱码时第一查波特率一致、第二查 TX/RX 有没有接反。
-
-### 环回测试（验证硬件连通）
-
-把 TX 和 RX 用一根线短接，然后自己发自己收——收到的就是自己发的字符。**这是验证串口接线最快的办法**：环回通 = 芯片侧没问题，问题在对面设备；环回不通 = 引脚配置/接线有问题。
-
-## 4. USB-Serial-JTAG（S3 独有）
-
-ESP32-S3 芯片里集成了 USB-Serial-JTAG 控制器，可以直接用原生 USB 口（GPIO19/20）当串口和 JTAG 用，不需要 USB-UART 桥。
-
-好处：设备管理器里直接就能烧录和看日志，不依赖桥接芯片；砖了也有 ROM 下载模式兜底。代价：TinyUSB 设备模式想用时这对脚要出让；USB 供电不足时更容易掉电。
-
-## 5. 三种总线怎么选
+## 6. 怎么选：一棵决策树
 
 ```mermaid
 flowchart TD
-  A[需求] --> B{两个以上设备共用一组线?}
-  B -->|是| C[I2C 地址区分]
-  B -->|否| D{带宽 > 1Mbps?}
-  D -->|是| E[SPI + 片选]
-  D -->|否| F{距离 > 1米 或 电平不同?}
-  F -->|是| G[UART]
-  F -->|否| H[随便，I2C 最省线]
+  A[要接一个模块] --> B{模块手册写的是哪种接口?}
+  B -->|I2C| C{总线上已有几个设备?}
+  C -->|两个以上| C1[I2C 直接并上去<br/>查地址是否冲突]
+  C -->|一个| C2[I2C 最省线]
+  B -->|SPI| D{需要多快?}
+  D -->|几 MB/s 或刷屏| D1[SPI + DMA]
+  D -->|几 kB/s| D2[SPI 也行<br/>但注意小事务开销]
+  B -->|UART| E{距离多远?}
+  E -->|板内| E1[TTL UART<br/>TX/RX 交叉]
+  E -->|几米以上| E2[加 RS-485/RS-232 收发器]
+  B -->|都不是| F[先确认是不是<br/>单总线/模拟量/PWM]
 ```
 
 | 需求实例 | 选 | 原因 |
 | --- | --- | --- |
 | OLED + 温湿度 + 气压三个小模块 | I2C | 都低速，两根线全搞定 |
-| 320×240 彩屏 | SPI | 每秒几 MB 的数据量，I2C 扛不住 |
+| 320×240 彩屏 | SPI + DMA | 每秒几 MB，I2C 扛不住 |
 | 和 PC / 另一块板子通信 | UART | 点对点、距离远、实现简单 |
-| SD 卡 | SPI（或 SDMMC） | 协议要求 |
+| SD 卡 | SPI 或 SDMMC | 协议要求；SDMMC 更快但占固定引脚 |
+| 一片 16 位 ADC | SPI | 采样率高，I2C 的 400 kHz 不够 |
+| 多个相同地址的传感器 | I2C + 复用器 | 地址冲突，PCA9548A 一分八 |
 
-## 6. 总线调试
-
-| 工具 | 用途 |
-| --- | --- |
-| 逻辑分析仪（8 路，¥30） | 解码 I2C/SPI/UART，抓时序问题——**总线排错神器** |
-| PulseView（免费软件） | 配合上面的分析仪，图形化看波形 |
-| 示波器 | 看信号质量、上升沿、噪声 |
-
-I2C 无响应的完整排查树（按顺序走）：
+## 7. 调试的固定顺序：先电气，后协议
 
 ```mermaid
 flowchart TD
-  A[无 ACK] --> B[量 SDA/SCL 空闲电压<br/>应接近 3.3V]
-  B -->|低| C[缺上拉电阻 或 短路]
-  B -->|高| D[跑地址扫描器 0x08~0x77]
-  D --> E{扫到设备?}
-  E -->|否| F[SDA/SCL 接反?<br/>模块地址不对?<br/>供电缺失?]
-  E -->|是| G[设备可能睡眠中<br/>或需要先写寄存器唤醒]
+  A[设备不响应] --> B[万用表: 供电与共地]
+  B -->|不对| B1[先修电源]
+  B -->|对| C[量信号线静态电平]
+  C -->|I2C 不是高| C1[查上拉/短路]
+  C -->|正常| D[逻辑分析仪接上看有没有波形]
+  D -->|没有| D1[查引脚复用与驱动安装]
+  D -->|有| E[开协议解码器看地址/命令]
+  E -->|地址无 ACK| E1[查地址、CS、器件供电]
+  E -->|数据错位| E2[查模式/波特率/采样率]
+  E -->|偶发错| E3[降速复测, 再查信号质量]
 ```
 
-**逻辑分析仪怎么看**：接 SDA/SCL/地三根线，抓一段通信，PulseView 自动解码成十六进制——一眼看到"地址 0x3C 发出去了但没 ACK"，比在代码里猜快十倍。
+这个顺序的价值在于**每一步都能排除一整类原因**。反过来，一上来就改代码，往往在"上拉没焊"这种问题上浪费半天。
+
+| 步骤 | 工具 | 判据 |
+| --- | --- | --- |
+| 供电与共地 | 万用表 | 模块 VCC 在器件要求范围内，两地之间电压接近 0 |
+| 静态电平 | 万用表 | I2C 两条线空闲都接近 VDD；UART TX 空闲为高 |
+| 有没有波形 | 逻辑分析仪 | 触发后能看到时钟/数据翻转 |
+| 协议对不对 | 解码器 | 地址、寄存器号、读写位与代码一致 |
+| 信号好不好 | 示波器 | 上升沿、过冲、电源纹波 |
+
+## 8. 验证：三条总线各跑一个最小闭环
+
+| 总线 | 动作 | 通过标准 | 失败先查 |
+| --- | --- | --- | --- |
+| I2C | 扫描 0x08～0x77 | 扫到模块手册上的地址 | 上拉、供电、SDA/SCL 接反 |
+| SPI | 读 JEDEC ID | 返回 3 字节，且与器件手册一致 | CS、模式、`command_bits` |
+| UART | TX/RX 短接环回 | 发什么收什么 | 引脚映射、波特率、驱动安装 |
+
+把结果记下来，出问题时才有对比：
+
+| 项目 | 期望 | 实测 | 结论 |
+| --- | --- | --- | --- |
+| I2C 地址 | 0x3C |  |  |
+| SPI JEDEC ID | 按手册 |  |  |
+| UART 环回 | 原样返回 |  |  |
+
+## 9. 常见坑
+
+| 现象 | 原因 | 对策 |
+| --- | --- | --- |
+| I2C 一个设备都扫不到 | 没上拉、没共地、模块没供电 | 先量空闲电平，再查供电 |
+| I2C 时好时坏 | 上拉偏大、线太长、总线电容大 | 降速到 100 kHz，缩短线，换 2.2 kΩ |
+| I2C 地址对但读回 0xFF | 从机没准备好或寄存器地址错 | 看手册的寄存器映射，加延时重试 |
+| SPI 读回全 0xFF | MISO 没接、CS 没拉低、从机没供电 | 示波器看 CS 和 MISO |
+| SPI 数据整体移位 | CPHA 配反 | 换 mode 0↔1 或 2↔3 复测 |
+| SPI 只有第一字节对 | CS 在字节之间被拉高 | 一次事务发完，别拆包 |
+| UART 全是乱码 | 波特率不一致、TX/RX 没交叉、没共地 | 先环回，再核对两端配置 |
+| UART 偶发帧错误 | 时钟误差累积、线太长、干扰 | 降波特率，用晶振时钟，加共地 |
+| 改了 UART0 后看不到日志 | 日志口被占用 | 日志留在 UART0，外设用 UART1/2 |
 
 ## 下一步
 
-[I2S 与音频](./audio)
+- 抓波形定位：[总线时序：用逻辑分析仪抓波形](./bus-timing)
+- 模拟量：[ADC 与模拟信号](./adc-dac)
+- 三条总线的深入课：[32 I2C 深入](../../hardware/esp-basics/32-i2c-deep)、[33 UART 深入](../../hardware/esp-basics/33-uart-deep)、[34 SPI 深入](../../hardware/esp-basics/34-spi-deep)
+- 常用地址表：[I2C 地址速查](../../hardware/i2c-addresses)
+
+## 参考资料
+
+- Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）：I2C — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html
+- Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）：SPI Master Driver — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/spi_master.html
+- Espressif，ESP-IDF v6.1 Programming Guide（ESP32-S3）：UART — https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/uart.html
+- Espressif，ESP32-S3 Series Datasheet v2.2（§4.2.1.1～4.2.1.8、表 2-1、表 5-4） — https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
+- Texas Instruments，SLVA689：I2C Bus Pullup Resistor Calculation（表 2-1） — https://www.ti.com/lit/an/slva689/slva689.pdf
+- STMicroelectronics，RM0008 Rev 21（§25.3.1 SPI 时钟相位与极性） — https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
