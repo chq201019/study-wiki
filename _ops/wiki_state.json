@@ -634,11 +634,29 @@
       "desc_len": 77,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "STMicroelectronics, *RM0008 Reference manual",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics, *DS5319 Datasheet",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "Arm, *PM0056 Programming manual",
+          "url": "https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics, *STM32CubeF1*（F1 系列 HAL 驱动与例程的官方发布页；`HAL_GPIO_EXTI_IRQHandler` 的清标志顺序、`HAL_UARTEx_Receiv…",
+          "url": "https://www.st.com/en/embedded-software/stm32cubef1.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 112 行补到 399 行：GPIO/EXTI、UART（DMA+IDLE）、ADC（多通道+DMA+过采样+Vrefint）、TIM（捕获/编码器/PWM+DMA）、I2C 时序、SPI 四模式逐项补全，每个外设给最小代码与错误现象；≥4 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 4
     },
     "docs/chips/stm32/pool-allocator.mdx": {
       "title": "内存分配器与对象池",
@@ -702,11 +720,33 @@
       "desc_len": 82,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "STMicroelectronics, *RM0008 Reference manual*, Rev 21",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics, *DS5319 Datasheet",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "FreeRTOS, *Customisation",
+          "url": "https://www.freertos.org/a00110.html"
+        },
+        {
+          "title": "Arm, *CMSIS-RTOS2 文档",
+          "url": "https://arm-software.github.io/CMSIS_5/RTOS2/html/group__CMSIS__RTOS__ThreadMgmt.html"
+        },
+        {
+          "title": "Arm, *PM0056 Programming manual*, Rev 7",
+          "url": "https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 93 行补到 320 行：DMA1 请求映射与双缓冲、FreeRTOSConfig 关键项与栈溢出、F103 Sleep/Stop/Standby 与唤醒恢复、tickless idle、常见坑表；≥3 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 5
     },
     "docs/chips/stm32/startup-linker.mdx": {
       "title": "09 启动流程与链接脚本",
@@ -1709,11 +1749,33 @@
       "desc_len": 62,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif, *ESP-IDF Programming Guide",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html"
+        },
+        {
+          "title": "Espressif, *ESP-IDF Programming Guide",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html"
+        },
+        {
+          "title": "Espressif, *ESP-IDF Programming Guide",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html"
+        },
+        {
+          "title": "Espressif, *ESP-IDF API Reference",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/esp_https_ota.html"
+        },
+        {
+          "title": "MCUboot, *Design",
+          "url": "https://docs.mcuboot.com/design.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 102 行补到 321 行：esp_https_ota 最小实现、分区表与大小估算、回滚与自检超时、签名/安全启动边界、批量升级策略、STM32 IAP 对照、失败模式与状态机；≥3 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 5
     },
     "docs/course/l5-wireless/wifi.mdx": {
       "title": "WiFi 深度",
@@ -2170,12 +2232,30 @@
       "claim_score": 145,
       "desc_len": 148,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 38,
+      "fixes": 7,
+      "sources": [
+        {
+          "title": "《ESP32-C6 Series Datasheet》v1.6",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf"
+        },
+        {
+          "title": "《ESP32-C6 Technical Reference Manual》v1.2",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_technical_reference_manual_en.pdf"
+        },
+        {
+          "title": "乐鑫 ESP32-C6-DevKitC-1 用户指南",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/index.html"
+        },
+        {
+          "title": "ESP-IDF ESP32-C6 GPIO 文档",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c6/api-reference/peripherals/gpio.html"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "按 C6 数据手册 v1.6 与 TRM v1.2 核对 38 条：正确 31、已改正 5、无法核实并降级 2。最实质的是「LP 核不能访问 HP SRAM」不成立（TRM 3.7.1 可访问、延迟高），另改 SPI 3 个、LP UART FIFO 32 B、VDDPST1、GPIO27 复用与电源脚名。",
+      "source_count": 4
     },
     "docs/hardware/boards/esp/esp32-cam-board.mdx": {
       "title": "ESP32-CAM 开发板（安信可裸板）",
@@ -2904,12 +2984,26 @@
       "claim_score": 166,
       "desc_len": 114,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 30,
+      "fixes": 7,
+      "sources": [
+        {
+          "title": "STC 官方《STC89C51RC/RD+ 系列单片机器件手册》（英文版）",
+          "url": "https://www.stcmicro.com/datasheet/STC89C52RC.pdf"
+        },
+        {
+          "title": "STC 官方《STC8G 系列单片机器件手册》",
+          "url": "https://www.stcmicro.com/datasheet/STC8G.pdf"
+        },
+        {
+          "title": "Microchip《AT89C52 8-bit Microcontroller with 8K Bytes Flash》数据手册",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc0313.pdf"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "按 STC89C52RC 手册、STC8G 手册与 AT89C52 数据手册核对 30 条：正确 21、已改正 5、无法核实并降级 4。工作频率 0～48/24 MHz、35/39 个 IO、P0 开漏、147/1944 时钟归属、STC8G IRC 上限已改；复位/晶振元件值与工具版本号降级。",
+      "source_count": 3
     },
     "docs/hardware/boards/stm/blue-pill.mdx": {
       "title": "STM32F103C8T6 蓝板（Blue Pill）",
@@ -3054,12 +3148,34 @@
       "claim_score": 162,
       "desc_len": 157,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 40,
+      "fixes": 6,
+      "sources": [
+        {
+          "title": "ST 数据手册 DS12110 Rev 11（STM32H742xI/G、STM32H743xI/G）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32h743zi.pdf"
+        },
+        {
+          "title": "ST 参考手册 RM0433（H742/H743/753、H750 Value Line）",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0433-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "ST 用户手册 UM2407（STM32H7 Nucleo-144 boards MB1364）",
+          "url": "https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo-144-boards-mb1364-stmicroelectronics.pdf"
+        },
+        {
+          "title": "ST 数据手册 DS12556 Rev 8（STM32H750xB）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32h750xb.pdf"
+        },
+        {
+          "title": "ST 产品页 STM32H743/753",
+          "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32h743-753.html"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "按 DS12110 Rev 11、RM0433、UM2407、DS12556 Rev 8 核对 40 条：正确 35、已改正 4、无法核实并降级 1。LQFP144 GPIO 140→114、DS 版本与三处表号、Run 148/226 mA、UM2409→UM2407 已改；HAL/CubeIDE 版本号降级。",
+      "source_count": 5
     },
     "docs/hardware/boards/stm/index.mdx": {
       "title": "STM 系列开发板",
@@ -3988,11 +4104,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 4,
+      "fixes": 5,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「六个」改为「七个」，并在专题表尾补「测量与仪器」入口，指向 ./measurement/；其余段落未动。"
+      "notes": "硬件板块首页把横向专题数从「七个」改为「八个」，并在专题表尾补「热设计与散热」入口，指向 ./thermal/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -13295,8 +13412,8 @@
       "claim_score": 177,
       "desc_len": 62,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 25,
+      "fixes": 5,
       "sources": [
         {
           "title": "Keysight，《Understanding Oscilloscope Frequency Response and Its Effect on Rise-Time Accuracy》应用报告 5988-8008EN",
@@ -13321,11 +13438,20 @@
         {
           "title": "Espressif，《ESP-IDF LED Controller (LEDC)》",
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/ledc.html"
+        },
+        {
+          "title": "Yokogawa Test & Measurement，《701946 Miniature Passive Probe 400V / 500MHz》产品页与规格书 LF701946-01EN",
+          "url": "https://tmi.yokogawa.com/bx/solutions/products/oscilloscopes/voltage-probes/701946-miniature-passive-probe/"
+        },
+        {
+          "title": "Yokogawa Test & Measurement，《701946 Miniature Passive Probe 400V / 500MHz》产品页与规格书 LF701946-01EN",
+          "url": "https://cdn.tmi.yokogawa.com/1/2585/files/LF701946-01EN.pdf"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 299 行：带宽与上升时间（0.35/tr、系统 tr 合成）、采样率与混叠、8 位与 ENOB、探头与补偿、接地与安全、纹波与上电时序、常见误判；1 个 mermaid、10 张表、9 段带语言代码、6 条厂商原文。"
+      "notes": "按 Keysight 5988-8008EN、R&S buyer guide、Tektronix 3AW_19134_2、Yokogawa 701946 规格书、ADI MT-003 核对 25 条：正确 21、已改正 2、无法核实并降级 2。50 Ω/3.3 V 功率 109→218 mW、R&S「3～5 倍」归属已改，701946 的补偿范围与 CAT II 300 Vrms 无据已删。",
+      "source_count": 8
     },
     "docs/hardware/measurement/02-current-logic.mdx": {
       "title": "电流测量与逻辑分析仪",
@@ -13539,10 +13665,36 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "TI，SPRA953D《Semiconductor and IC Package Thermal Metrics》（2024-03 修订；URL 仍为 spra953c）",
+          "url": "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
+        },
+        {
+          "title": "TI，SNVA419C《AN-2020 Thermal Design By Insight, Not Hindsight》（2013-04 修订）",
+          "url": "https://www.ti.com/lit/an/snva419c/snva419c.pdf"
+        },
+        {
+          "title": "ST，DS5319 Rev 20《STM32F103x8/xB datasheet》第 6.10 节表 63、表 9、第 5.3.19 节表 51",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "Espressif，《ESP32-S3 Series Datasheet v2.2》表 1-1、表 5-7、第 4.2.2.2 节",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "AMS，《AMS1117 1A Low Dropout Voltage Regulator》Thermal Considerations",
+          "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
+        },
+        {
+          "title": "Henkel，《Thermal management materials》",
+          "url": "https://www.henkel-adhesives.com/us/en/products/thermal-management-materials.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "新页 303 行（id 01-junction-temperature）：热阻网络与欧姆类比、θJC/θJB/θJA/ψJT/ψJB 与 JESD51 口径、功耗 P 的四种算法、三个算例、Zth 与脉冲负载、降额；python/c 两段代码、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/hardware/thermal/02-cooling-and-measurement.mdx": {
       "title": "散热路径与温升测量：散热器、TIM 与铜箔",
@@ -13556,10 +13708,40 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "TI，SPRA953D《Semiconductor and IC Package Thermal Metrics》",
+          "url": "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
+        },
+        {
+          "title": "TI，SNVA419C《AN-2020 Thermal Design By Insight, Not Hindsight》",
+          "url": "https://www.ti.com/lit/an/snva419c/snva419c.pdf"
+        },
+        {
+          "title": "Henkel，《Thermal management materials》",
+          "url": "https://www.henkel-adhesives.com/us/en/products/thermal-management-materials.html"
+        },
+        {
+          "title": "ST，DS5319 Rev 20《STM32F103x8/xB datasheet》表 51",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "Espressif，《ESP-IDF v6.1 Temperature Sensor (ESP32-S3)》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/temp_sensor.html"
+        },
+        {
+          "title": "Espressif，《ESP-IDF v5.5 Temperature Sensor (ESP32-S3)》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32s3/api-reference/peripherals/temp_sensor.html"
+        },
+        {
+          "title": "Espressif，《ESP32-S3 Series Datasheet v2.2》表 1-1",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "新页 303 行（id 02-cooling-and-measurement）：铜箔/过孔/EPAD、散热器 θSA 选型公式与算例、TIM 与接触热阻、外壳与风道、热电偶/红外/内部传感器测量、温升测试步骤、降额与常见错误；python/c 两段代码、≥3 张表、≥3 条来源。",
+      "source_count": 7
     },
     "docs/hardware/thermal/index.mdx": {
       "title": "热设计与散热：从结温到散热路径",
@@ -13576,20 +13758,11 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "新栏目首页 55 行（不写 id、sidebar_position 0）：这一栏解决什么问题、三条散热路径、何时需要认真做热设计、两页顺序、与电源/PCB/测量/量产的分工、安全边界。",
+      "source_count": 0
     }
   },
   "backlog": [
-    {
-      "slug": "hardware/thermal",
-      "title": "热设计：结温、热阻与散热路径",
-      "priority": 4,
-      "why": "13 页提到「热设计」，多是一两句「注意散热」。缺独立页讲 θJA/θJC/θJB、结温计算、散热器与导热界面材料、PCB 铜箔与过孔散热、温升实测与降额。量产与可靠性栏目缺这一块。",
-      "sources": [
-        "https://www.jedec.org/standards-documents/docs/jesd51-1",
-        "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
-      ]
-    },
     {
       "slug": "hardware/bms",
       "title": "电池管理与 BMS：保护、电量计与均衡",
@@ -14028,5 +14201,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T15:19:46.059Z"
+  "updated_at": "2026-12-13T15:24:27.766Z"
 }
