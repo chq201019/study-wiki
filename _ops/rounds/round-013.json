@@ -226,5 +226,31 @@
     "来源已实测：任务单 23 个 URL 用与 pipeline 相同的浏览器 UA 逐条跑过，1 个 404（esp-dev-kits 的 esp32-devkitc-v4/user-guide.html）已换成 esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html，其余 22 个 2xx。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 全站 PDF 404；Nordic/silabs 403；JEDEC 403。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-013.json。"
-  ]
+  ],
+  "e2_result": {
+    "step": "开新内容 E2",
+    "branch": "kettu/session-c92b70-expand-new-5",
+    "status": "done",
+    "pages": [
+      {"path": "docs/hardware/bms/index.mdx", "lines": 55, "mermaid": 1, "tables": 4, "code_langs": 1, "refs": 3, "id": null, "note": "栏目首页，不写 id，sidebar_position: 0"},
+      {"path": "docs/hardware/bms/01-protection.mdx", "lines": 303, "mermaid": 2, "tables": 11, "code_langs": 4, "refs": 6, "id": "01-protection"},
+      {"path": "docs/hardware/bms/02-fuel-gauge-balancing.mdx", "lines": 300, "mermaid": 1, "tables": 12, "code_langs": 4, "refs": 5, "id": "02-fuel-gauge-balancing"}
+    ],
+    "sources": [
+      "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
+      "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
+      "https://www.ti.com/lit/ds/symlink/bq25895.pdf",
+      "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf",
+      "https://www.ti.com/lit/an/slua450/slua450.pdf",
+      "https://www.ti.com/lit/an/sluaa81a/sluaa81a.pdf",
+      "https://www.ti.com/lit/pdf/sdaa096",
+      "https://www.umw-ic.com/static/pdf/5d0439f5fadb37df345eaeff8cdab35a.pdf",
+      "http://www.ic-fortune.com/upload/Download/DW01x-DS-17_EN_53550.pdf",
+      "https://webstore.iec.ch/en/publication/32662"
+    ],
+    "checks": "E2-only gate --strict: 3 页 0 错 0 警；sources --page: 10/10 全 200；check_sidebar / check_docid / check_jsx_safe / check_links / check_mdx_all / check_frontmatter 全 exit 0；@mdx-js/mdx 3.1.1 编译 3/3；两段 C 代码 gcc -std=c11 -Wall -Wextra 编译 0 警告；两段 python 示例实际运行通过",
+    "sidebar": "sidebars.ts 未改；复核步骤按 sidebar_notes 在「热设计与散热（3 篇）」之后插入「电池管理与 BMS（3 篇）」",
+    "links": "index → 01/02；01 → index（./）、02、../power/02-battery-charging、../power/06-protection、../thermal/01-junction-temperature；02 → index（./）、01、../measurement/02-current-logic、../power/02-battery-charging、../thermal/01-junction-temperature",
+    "notes": "只新建 3 个 docs 文件，未碰 sidebars.ts、未改其他线页面；Q-hardware-index 的九专题与专题表行由 Q 线处理，本步未改 hardware/index.mdx"
+  }
 }
