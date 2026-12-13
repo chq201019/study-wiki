@@ -368,6 +368,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '车载电源（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/automotive-power/index'},
+      items: [
+        'hardware/automotive-power/index',
+        'hardware/automotive-power/01-transients',
+        'hardware/automotive-power/02-protection',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
