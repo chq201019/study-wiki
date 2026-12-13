@@ -107,3 +107,68 @@ npm run build                             → [SUCCESS] Generated static files i
 - `l4.mdx` 的 `description` 164 字超 160（基线存量）。要消掉这条告警只需压到 160 字以内，语义不变。
 - E1 三页非空行数为 244 / 236 / 242，写作分支报的是含空行的 338 / 311 / 320。验收硬线是「≥200 行」，三页均过；若按「目标 280 行非空」的口径则偏短，建议后续轮次补，不作为本轮阻断项。
 - 本轮 diff 另含 `docs/hardware/power/05-power-integrity.mdx`、`06-protection.mdx`、`docs/reference/index.mdx` 的链接文案同步（改标题后跟着改 label），每处 2 行，无实质内容变更，不构成越界。
+
+---
+
+# 第 9 轮复检（第 2 次，集中修复后）
+
+- 复检时间：2026-12-13
+- 复检对象：`4e8bc01`（集中修复，第 1 次不通过后的修复提交）
+- 结论：**通过**
+
+## R1. 7 条必须修复项逐条核销
+
+| # | 位置 | 修复内容 | 核销 |
+| --- | --- | --- | --- |
+| 1 | `docs/hardware/rf/index.mdx:4` | description「四页」→「五页」，并补第 5 页主题「LoRa 扩频与链路预算」 | 是 |
+| 2 | `docs/hardware/rf/index.mdx:19` | 「怎么读」表加第 5 行指向 `./05-lora` | 是 |
+| 3 | `docs/hardware/index.mdx:50` | 「五个横向专题」→「六个横向专题」 | 是 |
+| 4 | `docs/hardware/index.mdx:52`、`:64` | 正文两处「五个专题」→「六个」 | 是 |
+| 5 | `docs/hardware/index.mdx:61` | 专题表加「工业现场总线」行指向 `./fieldbus/` | 是 |
+| 6 | `docs/subjects/physics/03-circuits.mdx:129` | 两处 `<` → `\lt` | 是 |
+| 7 | `docs/subjects/math/01-functions.mdx:161` | `$0<x<1$` → `$0\lt x\lt 1$` | 是 |
+
+改动面核对：`git show --numstat 4e8bc01` 为 docs 侧 +8/−6（4/3、2/1、1/1、1/1），与交付说明一致；`git diff --diff-filter=DR d73e5fd..HEAD` 为空（无删页、无改名）；`git diff --stat d73e5fd..HEAD -- scripts/` 为空（未放宽任何检查脚本）。
+
+## R2. 门禁与来源
+
+```
+gate --round round-009.json --strict → 13 页，错误 0，告警 1     [exit=0]
+sources --round round-009.json       → 51 个 URL，失败 0 / 51   [exit=0]
+```
+
+告警仍是 `l4.mdx` description 164 字（基线存量），按第 8 节口径不动。
+
+## R3. 六项固定检查（全部 exit 0）
+
+| 检查 | 结果 |
+| --- | --- |
+| `check_sidebar.js` | OK |
+| `check_docid.py` | 697 文件 id 与文件名一致 |
+| `check_jsx_safe.py` | OK（无参口径 20 个文件）；全仓 697 文件复算 **0 处**（修复前 1～2 处） |
+| `check_links.py` | 所有相对链接有效（新增 `./05-lora`、`./fieldbus/` 通过） |
+| `check_mdx_all.py` | 697 文件 0 问题 |
+| `check_frontmatter.py` | 697 文件 0 问题 |
+
+## R4. 构建
+
+```
+npm run build → [SUCCESS]，exit 0，postbuild OK
+build/**/index.html = 699（上一轮主仓 695；本轮 +4 页，与第 1 次复检持平）
+```
+
+产物直读核对（Docusaurus 输出为无引号属性，按 `href=/docs/...` 匹配）：
+
+| 产物 | 命中 |
+| --- | --- |
+| `build/docs/hardware/rf/index.html` | `href=/docs/hardware/rf/05-lora` ×2（侧边栏 + 目录表）；「五页」×2 |
+| `build/docs/hardware/index.html` | `href=/docs/hardware/fieldbus/` ×2（侧边栏 + 专题表）；「六个」×9 |
+| `build/docs/subjects/math/01-functions/index.html` | `katex-error` 0；MathML 输出 `<mo>&lt;</mo>`，annotation `0\lt x\lt 1` |
+| `build/docs/subjects/physics/03-circuits/index.html` | `katex-error` 0；`&lt;` 4 处（含改动的两个关系符） |
+
+`\lt` 在 KaTeX 里是 `<` 的等价写法，MathML 与视觉输出都是小于号，公式含义未变。
+
+## R5. 复检结论
+
+第 1 次不通过的两类原因均已消除：Q-rf-index / Q-hardware-index 补齐后，新栏目与 05-lora 在侧边栏、栏目首页、板块首页三处都有入口；`check_jsx_safe` 在无参与全仓两种口径下都是 0。门禁 0 错误、来源 51/51、六项检查全过、构建 699 页不减，**通过**，可进入发布上线。
+
