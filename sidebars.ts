@@ -277,6 +277,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '电池管理与 BMS（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/bms/index'},
+      items: [
+        'hardware/bms/index',
+        'hardware/bms/01-protection',
+        'hardware/bms/02-fuel-gauge-balancing',
+      ],
+    },
+    {
+      type: 'category',
       label: '射频与天线（5 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/rf/index'},
