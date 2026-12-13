@@ -2,110 +2,336 @@
 id: 03-minimum-system
 title: 最小系统与复位电路
 sidebar_position: 4
-description: 让一颗芯片"跑起来"最少需要什么：电源、复位、时钟、启动脚与下载电路，逐项给电路和参数，附"板子不启动"的排查顺序。
+description: 以 ESP32-S3 为主线讲清最小系统：复位 RC 的取值依据、40 MHz 晶振负载电容、去耦按频段分工、启动脚与熔丝位，附 STM32/AVR 对照和四信号测量方法。
 ---
 
 # 最小系统与复位电路
 
 "最小系统"指的是**去掉所有外设，只让芯片能跑起来的那部分电路**。看懂它，你就能判断一块自己画的板子是"设计错了"还是"程序错了"。
 
+这一页以 **ESP32-S3 裸芯片**为主线——它是自绘板最常撞坑的一颗（内部没有集成晶振、Flash 要外挂、复位脚叫 `CHIP_PU` 而不是 `EN`）。每一节的数字都能指回乐鑫数据手册或硬件设计指南的具体章节，末尾再给 STM32 与 AVR 的对照，因为这三家的复位与启动哲学完全不同。
+
+## 0. 本课目标
+
+学完这一页，你应该能：
+
+1. 给 `CHIP_PU` 算出复位 RC 的取值，并说清"13.9 ms"这个数从哪来；
+2. 用负载电容公式给 40 MHz 晶振选 C1/C2，而不是抄别人的 10 pF；
+3. 按频段说清 10 µF / 1 µF / 0.1 µF 各管什么，以及为什么位置比容值更重要；
+4. 查表读出 ESP32-S3 的 strapping 脚、STM32 的 BOOT0/BOOT1、AVR 的熔丝位；
+5. 用四个信号在十分钟内判断一块新板"最小系统是否正常"。
+
+:::tip[先记住一件事：EN 是开发板上的丝印，不是芯片引脚名]
+ESP32-S3 芯片上这个脚叫 `CHIP_PU`（第 4 脚）。开发板（DevKitC、Saola）把它引出成排针并丝印 `EN`，所以社区一律叫它 EN。看数据手册时要按 `CHIP_PU` 搜，看板子时按 `EN` 找，两者是同一个东西。
+:::
+
 ## 1. 最小系统四件套
 
 | 组成 | 作用 | 缺了会怎样 |
 | --- | --- | --- |
-| 电源 | 3.3V 稳定供电 | 完全不上电，或反复复位 |
-| 复位 | 上电时给 EN 一个低脉冲 | 状态不定，程序不跑 |
-| 时钟 | 芯片内部 RC 或外部晶振 | 内部 RC 也能跑，外部更准 |
-| 启动配置 | BOOT / strapping 脚电平 | 进不了正常启动模式 |
+| 电源 | 3.0～3.6 V 稳定供电，单电源时建议 3.3 V / 不小于 500 mA | 完全不上电，或发射瞬间掉压复位 |
+| 复位 | 上电时把 `CHIP_PU` 按住一段时间再释放 | 状态不定，程序不跑或反复重启 |
+| 时钟 | 外部 40 MHz 晶振（ESP32-S3 强制要求） | 芯片根本不启动 |
+| 启动配置 | GPIO0 / GPIO46 / GPIO45 / GPIO3 的电平 | 进不了正常启动模式 |
 
-## 2. 复位电路
+四个里最容易被省掉的是复位电路，最容易被抄错的是时钟（很多人以为 ESP32 有内部 RC 就能跑，其实 S3 的固件只支持 40 MHz 外部晶振）。
 
-ESP32-S3 的 `EN` 脚是低有效复位，内部有弱上拉，标准外部电路：
+## 2. 复位电路：CHIP_PU 的电平与时间
+
+### 2.1 三个硬指标
+
+乐鑫《ESP32-S3 硬件设计指南》的 Schematic Checklist 把复位要求写成了一张表，三个数必须记住：
+
+| 参数 | 含义 | 要求 | 出处 |
+| --- | --- | --- | --- |
+| `VIL_nRST` | 判定为"复位有效"的电平 | −0.3 V ～ 0.25 × VDD3P3_RTC | Schematic Checklist · Chip Power-up and Reset Timing |
+| `tSTBL` | 电源稳定后、`CHIP_PU` 拉高前要留的时间 | ≥ 50 µs | 同上，Table "Description of Timing Parameters for Power-up and Reset" |
+| `tRST` | `CHIP_PU` 保持在 `VIL_nRST` 以下的时间 | ≥ 50 µs | 同上 |
+
+也就是说：**电源爬到位以后，至少还要按住复位 50 µs**；而复位释放（`CHIP_PU` 从 0 升到高电平门限）本身就是 RC 充电过程，这段时间天然满足 `tSTBL`。
+
+### 2.2 RC 取值：13.9 ms 是怎么来的
+
+标准电路（和开发板一致）：
 
 ```text
-3V3 ── 10kΩ ── EN ── 0.1µF ── GND
-                 │
-                 └── 按键 ── GND
+3V3 ── 10 kΩ ──┬── CHIP_PU
+               │
+              0.1 µF 或 1 µF
+               │
+              GND
+               │
+              按键 ── GND
 ```
 
-| 元件 | 取值 | 作用 |
-| --- | --- | --- |
-| 上拉电阻 | 10 kΩ | 保证平时高电平 |
-| 对地电容 | 0.1 µF | 上电延时，等电源稳定后再释放复位 |
-| 复位按键 | 轻触开关 | 手动复位 |
-
-**RC 时间常数**：
+电容上的电压按 $V(t) = V_{DD}\left(1 - e^{-t/RC}\right)$ 上升。要升到高电平门限（数据手册里 `CHIP_PU` 与 GPIO 同档，取 0.75 × VDD3P3_RTC），解出来：
 
 $$
-\tau = RC = 10\,\mathrm{k}\Omega \times 0.1\,\mu\mathrm{F} = 1\ \mathrm{ms}
+t = -RC \ln(1 - 0.75) = RC \ln 4 \approx 1.386\,RC
 $$
 
-一般取 1～10 ms 的 3～5 倍就够，**电容别太大**：1 µF 会让复位释放变慢，串口会出现"上电后 0.5 秒才打印"甚至反复重启。
+代入两组常见取值：
 
-:::warning[不要直接把 EN 接到 3V3]
-省掉 RC 直接上拉，上电瞬间电源还在爬升，芯片可能在 1.8V 就开始执行，行为不可预测。省这两个元件是自绘板最常见的错。
+| R | C | τ = RC | 升到 0.75 × VDD 的时间 | 结论 |
+| --- | --- | --- | --- | --- |
+| 10 kΩ | 0.1 µF | 1 ms | ≈ 1.39 ms | 能用，但对慢上升电源余量小 |
+| 10 kΩ | 1 µF | 10 ms | ≈ 13.9 ms | 乐鑫推荐值 |
+
+乐鑫在 Checklist 里给的结论很明确：**"推荐 R = 10 kΩ、C = 1 μF"**，并补了一句"具体参数要按实际电源的上电与复位时序调整"。所以 0.1 µF 不是错，只是余量小；1 µF 是官方起点。
+
+反过来算下限：`tSTBL` 只要 50 µs，对应 τ ≥ 50 µs / 1.386 ≈ 36 µs，即 R = 10 kΩ 时 C ≥ 3.6 nF。**这说明 50 µs 不是设计目标，真正的约束是电源上升时间**——见下一节。
+
+### 2.3 电源上升慢、电池供电怎么办
+
+LDO 的启动时间（数据手册里的 turn-on time / rise time）通常是几百 µs 到几 ms 量级。如果 RC 的 13.9 ms 盖不住电源爬升，芯片可能在 1.8 V 就开始执行，行为不可预测——这正是"省掉 RC 直接上拉"最典型的翻车方式。
+
+乐鑫在 Checklist 里点名了三种情况，**单靠 RC 不够**，要加电源监控芯片（threshold 建议 3.0 V 附近）：
+
+- 电源上升/下降很慢（例如电池充电过程中）；
+- 频繁上下电；
+- 电源本身不稳（例如光伏供电）。
+
+:::warning[不要直接把 CHIP_PU 接到 3V3]
+省掉 RC 直接上拉，上电瞬间电源还在爬升，芯片可能在 1.8 V 就开始执行；而 Checklist 明确要求"`CHIP_PU` 不得悬空"。省这两个元件是自绘板最常见的错。
 :::
 
-## 3. 时钟
+### 2.4 STM32 与 AVR 的复位对照
 
-| 方案 | 精度 | 适用 |
-| --- | --- | --- |
-| 内部 RC（默认 8 MHz 校准） | ±1% | 一般应用、串口通讯 |
-| 外部 40 MHz 晶振 | ±10 ppm | WiFi/BLE、USB、要求稳定的场合 |
+三家的复位脚都是低有效，但"要不要外部元件"完全不同：
 
-ESP32-S3 的 WiFi 需要较高时钟精度，**官方模组内部已集成 40 MHz 晶振**，自己画板时如果用的是裸芯片，必须外加 40 MHz 晶振 + 两个匹配电容（通常 10～22 pF，按晶振手册的负载电容算）。
-
-## 4. 启动与下载电路
-
-| 脚 | 正常启动 | 下载模式 |
-| --- | --- | --- |
-| GPIO0 | 高 | **低** |
-| EN | 先低后高 | 先低后高（配合 GPIO0 低） |
-| GPIO45 | 低（3.3V Flash） | 同 |
-| GPIO46 | 低（打印日志） | 同 |
-
-自动下载电路（USB 转串口芯片 DTR/RTS 控制）用两个三极管交叉控制 EN 与 GPIO0，这也是 DevKitC 上"点上传就自动进下载模式"的原理。自己画板想省事，就留两个按键：**BOOT（GPIO0 对地）** 与 **RST（EN 对地）**。
-
-## 5. 判断"最小系统是否正常"的四个信号
-
-按顺序测，能快速定位到底哪一环坏了：
-
-| 顺序 | 测什么 | 正常值 | 异常说明 |
+| 项 | ESP32-S3 `CHIP_PU` | STM32F1 `NRST` | ATmega328P `RESET` |
 | --- | --- | --- | --- |
-| 1 | 3V3 对 GND | 3.3 V ± 5% | 电源问题 |
-| 2 | EN 脚电压 | 约 3.3 V | 一直是 0 V → 复位被拉死 |
-| 3 | 40 MHz 晶振（示波器） | 40 MHz 正弦 | 不起振 → 晶振或负载电容错 |
-| 4 | TX 脚（GPIO43） | 上电时有一串数据 | 无输出 → 芯片没跑起来或 TX 接错 |
+| 内部上拉 | 有（外部仍建议 10 kΩ + 电容） | 有弱上拉，外部通常只加对地小电容 | 有，外部上拉常见 10 kΩ |
+| 典型外部电路 | 10 kΩ 上拉 + 1 µF 对地 + 按键 | 100 nF 量级对地 + 按键（细节见 ST AN2586 复位章节） | 10 kΩ 上拉 + 可选 100 nF + 按键 |
+| 复位门限 | 0.25 / 0.75 × VDD3P3_RTC | 见 DS5319 的 NRST 引脚特性表 | 见数据手册 System Control and Reset 章节 |
+| 谁必须自己算 | 必须：芯片无内部复位延时保证 | 通常不必 | 通常不必 |
+
+STM32 侧的完整做法（去耦、BOOT0、SWD）在[硬件设计要点](../../chips/stm32/hardware-design)里已经展开，这里只留对照。AVR 侧的板级细节在 [ATmega328P 图鉴](../../hardware/boards/mcu/atmega328p)。
+
+## 3. 时钟：40 MHz 晶振与负载电容
+
+### 3.1 硬性要求
+
+| 项 | 要求 | 出处 |
+| --- | --- | --- |
+| 频率 | 只支持 40 MHz（固件不支持别的频率） | Checklist · External Crystal Clock Source |
+| 精度 | ±10 ppm 以内 | 同上 |
+| 起振幅度 | 建议大于 500 mV | 同上 |
+| 串联元件 | `XTAL_P` 上先放 24 nH 电感抑制谐波 | 同上 |
+| RTC 晶振（可选） | 32.768 kHz，ESR ≤ 70 kΩ，并联 5 MΩ ＜ R ≤ 10 MΩ 偏置 | Checklist · RTC Clock Source |
+
+### 3.2 负载电容怎么算
+
+晶振数据手册给的是**负载电容 CL**（常见 8 pF、10 pF），不是"外接电容"。两者的关系是：
+
+$$
+C_L = \frac{C_1 \times C_4}{C_1 + C_4} + C_{stray}
+$$
+
+`Cstray` 是 PCB 走线与引脚寄生电容，按板子估，通常几个 pF。算例：晶振 CL = 10 pF、估 Cstray = 3 pF，则
+
+$$
+\frac{C_1 C_4}{C_1 + C_4} = 7\ \mathrm{pF} \Rightarrow C_1 = C_4 = 14\ \mathrm{pF}
+$$
+
+取相邻标称值 15 pF，然后按下面的方法实测微调——**这一步不能省，因为 Cstray 从来估不准**。
+
+### 3.3 起振裕量与频偏校准
+
+乐鑫给的方法是"发单音、看频偏"：
+
+1. 用 Certification and Test Tool 让芯片进 TX tone 模式；
+2. 用频谱仪/综测仪解调，读出实际频偏；
+3. 调 C1/C4，把频偏压到 ±10 ppm 以内：
+   - 频偏为正 → 等效负载电容偏小 → **加大**外部电容；
+   - 频偏为负 → 等效负载电容偏大 → **减小**外部电容。
+
+顺带记住两个副作用：晶振制造不良（本身超过 ±10 ppm、温漂大）会直接表现为 WiFi 连不上；而"WiFi 连不上但软件没问题"时，调晶振电容是官方列出的排查步骤之一。
+
+### 3.4 内部 RC 与外部晶振的取舍
+
+| 方案 | 精度 | 能否用于 ESP32-S3 | 适用 |
+| --- | --- | --- | --- |
+| 内部 RC | 较差，随温度漂移 | **不能**（S3 固件只认 40 MHz 外部晶振） | 其他 MCU 的一般应用 |
+| 外部 40 MHz 晶振 | ±10 ppm | 必须 | 所有 ESP32-S3 设计 |
+| 模组（如 WROOM/WROVER） | 已集成 | 直接可用 | 不想碰射频与晶振时的首选 |
+
+**结论**：用模组就绕开了这一整节；用裸芯片就必须自己承担晶振、负载电容与频偏校准。
+
+## 4. 去耦：按频段分工
+
+电容不是"越多越好"，而是**每个容值负责一段频率**，且位置决定它能不能起作用。
+
+| 容值 | 管什么 | 放哪 | 出处 |
+| --- | --- | --- | --- |
+| 10 µF | 发射瞬间的大电流、低频段储能 | VDD3P3 电源轨；入口再放一颗（靠得近可合并） | Checklist · Analog Power Supply |
+| 1 µF | 中频段 | `VDD_SPI` 旁，与 0.1 µF 并联 | Checklist · Digital Power Supply |
+| 0.1 µF | 高频段 | **每个电源脚旁**，越近越好 | 同上 |
+
+三条工程纪律：
+
+1. **0.1 µF 必须和引脚同层、就近打过孔到地平面**。走 5 mm 细线再接电容，等效串联电感就把高频旁路能力吃掉了。
+2. **10 µF 可以远**，它管的是瞬时大电流，靠的是容量不是速度。
+3. **`VDD_SPI` 不要堆大电容**——Checklist 明确写"请勿加大容量电容"，因为它是给 Flash/PSRAM 供电的，容值过大会影响上电时序。
+
+:::tip[为什么 ESP32 的 10 µF 是"必须"而不是"建议"]
+Checklist 原文：发射时电流会突增，可能导致电源轨塌陷，因此**强烈建议**在 VDD3P3 电源轨上放 10 µF，与 1 µF 等并联使用。WiFi 发射的峰值电流是毫安级待机电流的几十倍，这一颗电容决定你的板子能不能稳定联网。
+:::
+
+## 5. 启动脚与下载电路
+
+### 5.1 ESP32-S3 的 strapping
+
+ESP32-S3 的 strapping 脚是 **GPIO0、GPIO3、GPIO45、GPIO46**（注意：不是三个，GPIO3 也算）。上电复位时芯片读这四个脚的电平决定启动行为，之后它们恢复成普通 IO。
+
+| 启动模式 | GPIO0 | GPIO46 |
+| --- | --- | --- |
+| 默认配置（内部） | 1（上拉） | 0（下拉） |
+| SPI Boot（正常启动） | 1 | 任意 |
+| Joint Download Boot（下载） | 0 | 0 |
+
+工程要点：
+
+- GPIO0 外接 **10 kΩ 上拉**，按键才接地；
+- **GPIO0 上不要放大电容**，否则芯片可能误进下载模式（Checklist 原文警告）；
+- strapping 电平要在 `CHIP_PU` 拉高后保持 **≥ 3 ms**（表里的 `tH`），之后才被当普通 IO 使用；
+- GPIO45 决定 `VDD_SPI` 电压（3.3 V / 1.8 V），具体看数据手册 VDD_SPI Voltage Control 表；用模组且 eFuse 已烧好时可省掉这颗电阻。
+
+### 5.2 STM32 的 BOOT0 / BOOT1
+
+| BOOT0 | BOOT1 | 启动区 | 用途 |
+| --- | --- | --- | --- |
+| 0 | 任意 | 主 Flash（0x08000000） | 正常运行 |
+| 1 | 0 | 系统存储器（内置 bootloader） | 串口/USB 烧录 |
+| 1 | 1 | 内置 SRAM | 调试用，掉电即失 |
+
+F103 上 **BOOT1 与 PB2 共用引脚**，所以"BOOT1 跳线"实际上是"PB2 上电时的电平"。启动模式表见 RM0008 的 Boot configuration 一节。
+
+### 5.3 AVR 的熔丝位
+
+AVR 没有"启动脚"，它把启动配置烧进**熔丝位**，断电不丢：
+
+| 位 | 作用 | Arduino Uno 的值 |
+| --- | --- | --- |
+| `CKSEL3..0` | 选时钟源（内部 RC / 外部晶振 / 外部时钟） | `1111` = 外部 16 MHz 晶振 |
+| `SUT1..0` | 启动延时（等晶振稳定多久） | `11` = 16K CK + 65 ms |
+| `CKDIV8` | 系统时钟 8 分频 | `1` = 不分频 |
+| `BOOTSZ1..0` / `BOOTRST` | bootloader 区大小与复位跳转 | 512 B 区，复位先进 bootloader |
+
+Uno 的三字节是 `lfuse=0xFF`、`hfuse=0xDE`、`efuse=0xFD`（Arduino 官方 `ArduinoCore-avr` 仓库里 `boards.txt` 的 Uno 条目）。出厂默认 `lfuse=0x62` 则是"内部 8 MHz RC + 8 分频 = 1 MHz"——**这就是为什么一片全新的 ATmega328P 焊上去跑得特别慢**。
+
+## 6. 代码：把复位原因打出来
+
+最小系统做好之后，第一件要做的事不是点灯，而是**让芯片告诉你它为什么重启**。ESP-IDF 提供了 `esp_reset_reason()`：
+
+```c
+#include "esp_system.h"
+#include "esp_log.h"
+
+static const char *TAG = "boot";
+
+static const char *reason_name(esp_reset_reason_t r)
+{
+    switch (r) {
+    case ESP_RST_POWERON:   return "POWERON";     // 正常上电
+    case ESP_RST_EXT:       return "EXT_PIN";     // 外部复位脚
+    case ESP_RST_SW:        return "SOFTWARE";    // esp_restart()
+    case ESP_RST_PANIC:     return "PANIC";       // 异常/看门狗前崩溃
+    case ESP_RST_INT_WDT:   return "INT_WDT";
+    case ESP_RST_TASK_WDT:  return "TASK_WDT";
+    case ESP_RST_DEEPSLEEP: return "DEEPSLEEP";   // 深睡唤醒
+    case ESP_RST_BROWNOUT:  return "BROWNOUT";    // 掉压，重点怀疑电源
+    default:                return "OTHER";
+    }
+}
+
+void app_main(void)
+{
+    esp_reset_reason_t r = esp_reset_reason();
+    ESP_LOGI(TAG, "reset reason = %s (%d)", reason_name(r), (int)r);
+}
+```
+
+判读规则很实用：
+
+- 上电第一次是 `POWERON`，之后每次都是 `BROWNOUT` → 电源带不动，回去查 10 µF 与 LDO；
+- 反复 `PANIC` / `TASK_WDT` → 是软件问题，最小系统没问题；
+- 按了复位键却是 `POWERON` → 你的按键根本没接到 `CHIP_PU`。
+
+AVR 那边对应的是"先烧对熔丝位"，命令行一行：
+
+```bash
+# 把一片新 ATmega328P 配成 Uno 的时钟配置：16 MHz 外部晶振、16K CK + 65 ms 启动
+avrdude -p m328p -c usbasp -U lfuse:w:0xFF:m -U hfuse:w:0xDE:m -U efuse:w:0xFD:m
+```
+
+:::caution[熔丝位写错会把芯片"锁死"]
+把 `RSTDISBL` 或 `SPIEN` 写错，ISP 就再也连不上，只能用高压并行编程器救。改熔丝前先把三个值抄下来，改完立刻回读确认。
+:::
+
+## 7. 验证：四个信号怎么测
+
+按顺序测，能快速定位到底哪一环坏了。**测量方法比数值更重要**——同样的数，测法不对会得出相反结论。
+
+| 序 | 测什么 | 怎么测 | 正常表现 | 异常说明 |
+| --- | --- | --- | --- | --- |
+| 1 | 3V3 对 GND | 万用表直流档；再换示波器 AC 耦合、20 MHz 带宽限制看纹波 | 3.0～3.6 V，纹波在几十 mV 量级 | 电压低 → 电源链；纹波大 → 去耦或 LDO |
+| 2 | `CHIP_PU` | 万用表直流档；上电瞬间用示波器单次触发看爬升 | 稳态约 3.3 V，上电时有一段低电平 | 一直 0 V → 复位被拉死（按键短路、电容漏电） |
+| 3 | 40 MHz 晶振 | 示波器 + 短地线探头（带宽远高于 40 MHz），测 `XTAL_P` | 40 MHz 正弦，幅度 > 500 mV | 不起振 → 晶振、负载电容或焊接 |
+| 4 | U0TXD（GPIO43） | USB-TTL 接 115200 8N1，或示波器看有无串行波形 | 上电打印一串启动日志 | 无输出 → 芯片没跑起来，或 TX 接错 |
+
+示波器测纹波的两个坑：**探头地线夹要拔掉、换接地弹簧**（长地线引入的干扰比纹波本身还大）；**用 AC 耦合 + 20 MHz 带宽限制**，否则你看到的是开关噪声而不是电源纹波。
 
 第 4 步是分水岭：**只要 TX 有启动日志，说明最小系统是好的，问题在程序或外设**。
 
-## 6. 自己画板最容易错的五处
-
-| 错误 | 后果 | 修正 |
-| --- | --- | --- |
-| EN 没有 RC，直接上拉 | 上电时序不可靠 | 补 10 kΩ + 0.1 µF |
-| 3V3 只放一个 0.1 µF | 大电流时掉压 | 每芯片 0.1 µF + 入口 10 µF |
-| GPIO0 直接接地 | 永远进下载模式 | 加 10 kΩ 上拉，按键才接地 |
-| 忘了引出 TX/RX | 出问题没法看日志 | 至少留 4 针排针（3V3/GND/TX/RX） |
-| 天线区域铺铜或走线 | WiFi 距离骤降 | 天线下方禁铺铜，模组按手册留净空 |
-
-## 7. 一块板子从"不启动"到"能跑"的排查顺序
+## 8. 排查流程
 
 ```mermaid
 flowchart TD
-  A[不启动] --> B{3V3 电压正常?}
-  B -->|否| C[查电源链: LDO/短路/负载]
-  B -->|是| D{EN 脚是高电平?}
-  D -->|否| E[查复位: 按键短路/电容漏电]
-  D -->|是| F{TX 有启动日志?}
-  F -->|否| G[查晶振 / BOOT 脚 / 芯片焊接]
-  F -->|是| H[最小系统 OK, 查程序与外设]
+  A[新板不启动] --> B{3V3 在 3.0~3.6V?}
+  B -->|否| C[查电源链: LDO 输入/短路/负载过大]
+  B -->|是| D{纹波是否过大?}
+  D -->|是| E[补 10uF 与 0.1uF, 缩短地回路]
+  D -->|否| F{CHIP_PU 稳态是高?}
+  E --> F
+  F -->|否| G[查复位: 按键短路 / 电容漏电 / RC 取值]
+  F -->|是| H{40MHz 晶振起振?}
+  H -->|否| I[查晶振焊接 / 负载电容 / 24nH 串联件]
+  H -->|是| J{U0TXD 有启动日志?}
+  J -->|否| K[查 strapping: GPIO0 是否被拉低 / GPIO46]
+  J -->|是| L[最小系统 OK, 查程序与外设]
 ```
 
-这张图能覆盖九成的"新板子点不亮"。
+这张图能覆盖九成的"新板子点不亮"。注意顺序：**先电源、再复位、再时钟、最后启动脚**——因为后一级的测量结果依赖前一级正常。
 
-## 8. 下一步
+## 9. 常见坑
+
+| 错误 | 后果 | 修正 |
+| --- | --- | --- |
+| `CHIP_PU` 没有 RC，直接上拉 | 上电时序不可靠，1.8 V 就跑 | 补 10 kΩ + 1 µF（官方推荐值） |
+| 3V3 只放一个 0.1 µF | 发射瞬间掉压、反复重启 | VDD3P3 放 10 µF，每个电源脚 0.1 µF |
+| GPIO0 直接接地 | 永远进下载模式 | 加 10 kΩ 上拉，按键才接地 |
+| GPIO0 上并了大电容 | 上电被读成低，误进下载 | 去掉电容，只留上拉 |
+| 忘了引出 TX/RX | 出问题没法看日志 | 至少留 4 针排针（3V3/GND/TX/RX） |
+| 晶振负载电容抄"10 pF" | 频偏超标，WiFi 连不上 | 按 CL 公式算，再按频偏实测微调 |
+| 用裸芯片却以为有内部 RC | 完全不启动 | ESP32-S3 必须外接 40 MHz 晶振 |
+| 天线区域铺铜或走线 | WiFi 距离骤降 | 天线下方禁铺铜，模组按手册留净空 |
+
+## 10. 下一步
 
 - 电源链怎么设计：[电源与电源树](./02-power)
 - 把电路做成板子：[PCB 入门](./04-pcb-basics)
 - 焊接与返修：[焊接与返修](./05-soldering)
+- STM32 侧的同类细节：[硬件设计要点](../../chips/stm32/hardware-design)
+
+## 参考资料
+
+- Espressif《ESP32-S3 Series Datasheet》——Power-up and Reset Timing、Strapping Pins、Electrical Characteristics 章节：[PDF](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)
+- Espressif《ESP Hardware Design Guidelines — ESP32-S3 Schematic Checklist》——Power Supply、Chip Power-up and Reset Timing、Clock Source、Strapping Pins 各节：[schematic-checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
+- Espressif《ESP-IDF Programming Guide — Miscellaneous System APIs》——`esp_reset_reason()` 与 `esp_reset_reason_t` 取值：[misc_system_api](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/misc_system_api.html)
+- ST《AN2586 — STM32F10xxx hardware development: getting started》——复位、时钟、去耦与启动配置章节：[PDF](https://www.st.com/resource/en/application_note/an2586-stm32f10xxx-hardware-development-stmicroelectronics.pdf)
+- ST《DS5319 — STM32F103x8/STM32F103xB datasheet》——NRST 引脚特性与电气参数表：[PDF](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf)
+- Microchip《AVR042 — AVR Hardware Design Considerations》——复位引脚、晶振与去耦布局建议：[PDF](https://ww1.microchip.com/downloads/en/AppNotes/Atmel-2521-AVR-Hardware-Design-Considerations_ApplicationNote_AVR042.pdf)
+- Microchip《ATmega328P Datasheet》（ATmega48A/PA/88A/PA/168A/PA/328/P）——System Control and Reset、System Clock and Clock Options、Fuse Bits 各章：[PDF](https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf)
+- Arduino《Arduino Uno Rev3 硬件页》——板载 16 MHz 晶振、复位与供电结构：[uno-rev3](https://docs.arduino.cc/hardware/uno-rev3/)
+- Arduino 官方 `ArduinoCore-avr` 仓库的 `boards.txt`（Uno 条目的 `low_fuses=0xFF`、`high_fuses=0xDE`、`extended_fuses=0xFD`）
