@@ -266,6 +266,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '热设计与散热（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/thermal/index'},
+      items: [
+        'hardware/thermal/index',
+        'hardware/thermal/01-junction-temperature',
+        'hardware/thermal/02-cooling-and-measurement',
+      ],
+    },
+    {
+      type: 'category',
       label: '射频与天线（5 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/rf/index'},
