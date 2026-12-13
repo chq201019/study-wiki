@@ -1572,12 +1572,12 @@
     "docs/course/l4-peripherals/adc-dac.mdx": {
       "title": "ADC 与模拟信号",
       "section": "course/l4-peripherals",
-      "lines": 210,
+      "lines": 306,
       "status": "expanded",
       "lane": "E1",
       "round": 20,
-      "claim_score": 47,
-      "desc_len": 52,
+      "claim_score": 68,
+      "desc_len": 67,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1606,12 +1606,12 @@
     "docs/course/l4-peripherals/bus-timing.mdx": {
       "title": "总线时序：用逻辑分析仪抓波形",
       "section": "course/l4-peripherals",
-      "lines": 134,
+      "lines": 281,
       "status": "expanded",
       "lane": "E1",
       "round": 20,
-      "claim_score": 28,
-      "desc_len": 70,
+      "claim_score": 90,
+      "desc_len": 68,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1640,12 +1640,12 @@
     "docs/course/l4-peripherals/i2c-spi-uart.mdx": {
       "title": "I2C / SPI / UART",
       "section": "course/l4-peripherals",
-      "lines": 214,
+      "lines": 351,
       "status": "expanded",
       "lane": "E1",
       "round": 20,
-      "claim_score": 17,
-      "desc_len": 51,
+      "claim_score": 68,
+      "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -4426,11 +4426,11 @@
     "docs/hardware/esp-basics/32-i2c-deep.mdx": {
       "title": "32 I2C 深入",
       "section": "hardware/esp-basics",
-      "lines": 365,
+      "lines": 366,
       "status": "verified",
       "lane": "V",
       "round": 20,
-      "claim_score": 116,
+      "claim_score": 120,
       "desc_len": 69,
       "issues": [],
       "claims_checked": 0,
@@ -4475,8 +4475,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 160 行补到 365 行：开漏电气与上升时间、上拉 Rp(max)/Rp(min) 完整算法与两组算例、速率模式与总线电容、时钟延展与替代、9 时钟解卡与总线恢复、多主仲裁、两代 API 差异；≥3 段代码、时序 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 9
+      "notes": "从 160 行补到 365 行：开漏电气与上升时间、上拉 Rp(max)/Rp(min) 完整算法与两组算例、速率模式与总线电容、时钟延展与替代、9 时钟解卡与总线恢复、多主仲裁、两代 API 差异；≥3 段代码、时序 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/esp-basics/33-uart-deep.mdx": {
       "title": "33 UART 深入",
@@ -4518,8 +4517,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 159 行补到 365 行：异步帧与 16x 三取二采样、波特率误差与容限算例、数据格式/校验/9 位多机、RTS/CTS 与软件流控、DMA 环形缓冲与中断、帧错误/溢出/噪声、RS-232/485 边界；≥3 段代码、DMA 流程 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "从 159 行补到 365 行：异步帧与 16x 三取二采样、波特率误差与容限算例、数据格式/校验/9 位多机、RTS/CTS 与软件流控、DMA 环形缓冲与中断、帧错误/溢出/噪声、RS-232/485 边界；≥3 段代码、DMA 流程 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/esp-basics/34-spi-deep.mdx": {
       "title": "34 SPI 深入",
@@ -4553,8 +4551,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 136 行补到 286 行：四种模式与波形、CS 时序与多从机/菊花链、最高频率与 tSU/tH、走线与探头负载、全双工 DMA 与 3-wire、事务/队列、总线锁、常见坑；≥3 段代码、事务 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 4
+      "notes": "从 136 行补到 286 行：四种模式与波形、CS 时序与多从机/菊花链、最高频率与 tSU/tH、走线与探头负载、全双工 DMA 与 3-wire、事务/队列、总线锁、常见坑；≥3 段代码、事务 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/esp-basics/35-adc-esp.mdx": {
       "title": "35 ESP32 ADC 实战",
@@ -4807,7 +4804,7 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 89,
+      "lines": 90,
       "status": "polished",
       "lane": "Q",
       "round": 20,
@@ -4819,8 +4816,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「十三个」改为「十四个」，并在专题表尾补「车载电源」入口，指向 ./automotive-power/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「十三个」改为「十四个」，并在专题表尾补「车载电源」入口，指向 ./automotive-power/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -7302,8 +7298,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 DS5319/RM0008 与各系列数据手册核对 50 条：正确 48、已改正 2。型号逐位拆解、8 个型号 Flash/SRAM/封装、BOOT 三种模式与第 4 个 SYSCLK 锁存、0x1FFFF7E0/E8、时钟树与 64 MHz 上限全部对上；ADC 1 µs 的 APB2 频率与 U0/U5 家族已改。",
-      "source_count": 12
+      "notes": "对 DS5319/RM0008 与各系列数据手册核对 50 条：正确 48、已改正 2。型号逐位拆解、8 个型号 Flash/SRAM/封装、BOOT 三种模式与第 4 个 SYSCLK 锁存、0x1FFFF7E0/E8、时钟树与 64 MHz 上限全部对上；ADC 1 µs 的 APB2 频率与 U0/U5 家族已改。"
     },
     "docs/hardware/stm-basics/02-vs-esp32.mdx": {
       "title": "02 和 ESP32 的关键区别",
@@ -7457,8 +7452,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 UM1718/UM2609、GNU 工具链/binutils、OpenOCD、CMake 与 GDB 文档核对 40 条：正确 39、无法核实并降级 1。CubeMX/CubeIDE 分工、CMake 工具链文件、-mcpu/-mfloat-abi、size 五列、program 语法、adapter speed、target 路径全部对上；「首次启动必须登录 ST 账号」降级为「提示登录」。",
-      "source_count": 10
+      "notes": "对 UM1718/UM2609、GNU 工具链/binutils、OpenOCD、CMake 与 GDB 文档核对 40 条：正确 39、无法核实并降级 1。CubeMX/CubeIDE 分工、CMake 工具链文件、-mcpu/-mfloat-abi、size 五列、program 语法、adapter speed、target 路径全部对上；「首次启动必须登录 ST 账号」降级为「提示登录」。"
     },
     "docs/hardware/stm-basics/06-first-project.mdx": {
       "title": "06 第一个工程：CubeMX 生成",
@@ -15315,8 +15309,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 OpenOCD 手册、RM0008 §31、DS5319、CMSIS-Core 与 SEGGER/ESP-IDF 文档核对 64 条：正确 61、已改正 3。SWD 包结构/ACK/turnaround/100 kΩ 上拉、SWJ_CFG=010、三种复位、FPB 6 断点与 DWT 4 观察点、RTT 与 SWO 数字全部对上；reset_config token、telnet 引用与 target 路径已改。",
-      "source_count": 13
+      "notes": "对 OpenOCD 手册、RM0008 §31、DS5319、CMSIS-Core 与 SEGGER/ESP-IDF 文档核对 64 条：正确 61、已改正 3。SWD 包结构/ACK/turnaround/100 kΩ 上拉、SWJ_CFG=010、三种复位、FPB 6 断点与 DWT 4 观察点、RTT 与 SWO 数字全部对上；reset_config token、telnet 引用与 target 路径已改。"
     },
     "docs/hardware/debug-trace/02-trace.mdx": {
       "title": "CoreSight 与 trace：看程序到底跑了哪条路",
@@ -15382,8 +15375,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 CoreSight 文档、OpenOCD 手册、CMSIS-Core、SEGGER RTT、ESP-IDF tracing/apptrace 与 ST 手册核对 60 条：正确 57、已改正 3。CoreSight source/link/sink、ETM 参数、ETB 4 KB/trigger、DWT 回绕、ITM port 0、apptrace 16 KB 全部对上；-dbgbase、§11→§10、APPTRACE_DEST_ALL 已改。",
-      "source_count": 12
+      "notes": "对 CoreSight 文档、OpenOCD 手册、CMSIS-Core、SEGGER RTT、ESP-IDF tracing/apptrace 与 ST 手册核对 60 条：正确 57、已改正 3。CoreSight source/link/sink、ETM 参数、ETB 4 KB/trigger、DWT 回绕、ITM port 0、apptrace 16 KB 全部对上；-dbgbase、§11→§10、APPTRACE_DEST_ALL 已改。"
     },
     "docs/hardware/debug-trace/index.mdx": {
       "title": "调试与追踪：SWD/JTAG、CoreSight 与 trace",
@@ -15405,11 +15397,11 @@
     "docs/hardware/automotive-power/01-transients.mdx": {
       "title": "车载瞬态：抛负载、快启与 ISO 7637-2",
       "section": "hardware/automotive-power",
-      "lines": 306,
+      "lines": 314,
       "status": "verified",
       "lane": "V",
       "round": 20,
-      "claim_score": 290,
+      "claim_score": 334,
       "desc_len": 102,
       "issues": [],
       "claims_checked": 0,
@@ -15450,8 +15442,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 306 行（id 01-transients）：ISO 7637-2 六类脉冲与等级、抛负载（有无集中抑制）、快启/冷启动、反接与跳线、瞬态能量与钳位、测试布置与波形；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 8
+      "notes": "新页 306 行（id 01-transients）：ISO 7637-2 六类脉冲与等级、抛负载（有无集中抑制）、快启/冷启动、反接与跳线、瞬态能量与钳位、测试布置与波形；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/automotive-power/02-protection.mdx": {
       "title": "防护设计：TVS、反接 MOS 与布局",
@@ -15501,8 +15492,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新页 303 行（id 02-protection）：TVS 选型（VRWM/VBR/VC/峰值功率）、反接 MOS 与理想二极管、保险丝/PTC、输入滤波与布局、车规器件与降额、常见失效；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 8
+      "notes": "新页 303 行（id 02-protection）：TVS 选型（VRWM/VBR/VC/峰值功率）、反接 MOS 与理想二极管、保险丝/PTC、输入滤波与布局、车规器件与降额、常见失效；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/automotive-power/index.mdx": {
       "title": "车载电源与瞬态防护：抛负载、反接与 ISO 7637",
@@ -15540,8 +15530,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 70 行（不写 id、sidebar_position 0）：为什么车载电源特殊（12 V/24 V 窗口、抛负载、冷启动）、瞬态与防护两页分工、两页顺序、与电源/热设计/PCB 页的关系、上车认证与安全边界。",
-      "source_count": 5
+      "notes": "新栏目首页 70 行（不写 id、sidebar_position 0）：为什么车载电源特殊（12 V/24 V 窗口、抛负载、冷启动）、瞬态与防护两页分工、两页顺序、与电源/热设计/PCB 页的关系、上车认证与安全边界。"
+    },
+    "docs/hardware/audio-codec/01-codec-chip.mdx": {
+      "title": "Codec 芯片：内部结构、时钟与寄存器",
+      "section": "hardware/audio-codec",
+      "lines": 326,
+      "status": "created",
+      "lane": "E2",
+      "round": 20,
+      "claim_score": 101,
+      "desc_len": 113,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/audio-codec/02-codec-driver.mdx": {
+      "title": "Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF",
+      "section": "hardware/audio-codec",
+      "lines": 312,
+      "status": "created",
+      "lane": "E2",
+      "round": 20,
+      "claim_score": 21,
+      "desc_len": 118,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/audio-codec/index.mdx": {
+      "title": "音频编解码器：寄存器、时钟与 ASoC/ESP-ADF",
+      "section": "hardware/audio-codec",
+      "lines": 59,
+      "status": "created",
+      "lane": "E2",
+      "round": 20,
+      "claim_score": 10,
+      "desc_len": 107,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -16129,5 +16169,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T23:31:15.233Z"
+  "updated_at": "2026-12-13T23:31:44.149Z"
 }
