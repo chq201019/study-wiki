@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 14,
+  "round": 15,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -312,9 +312,9 @@
       "title": "STM32 开发生态",
       "section": "chips/stm32",
       "lines": 96,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 15,
       "claim_score": 7,
       "desc_len": 76,
       "issues": [],
@@ -322,7 +322,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/chips/stm32/first-project.mdx": {
@@ -2773,17 +2773,17 @@
       "title": "树莓派 4B / 5（实物板卡页）",
       "section": "hardware/boards/linux",
       "lines": 417,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 15,
       "claim_score": 125,
       "desc_len": 144,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/linux/rpi-zero.mdx": {
@@ -3147,9 +3147,9 @@
       "title": "STM32F103C8T6 蓝板（Blue Pill）",
       "section": "hardware/boards/stm",
       "lines": 444,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 15,
       "claim_score": 149,
       "desc_len": 163,
       "issues": [
@@ -3158,8 +3158,8 @@
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/stm/f103.mdx": {
@@ -3469,9 +3469,9 @@
       "title": "01 ESP32 是什么",
       "section": "hardware/esp-basics",
       "lines": 104,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 15,
       "claim_score": 26,
       "desc_len": 46,
       "issues": [],
@@ -3479,16 +3479,16 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/esp-basics/02-choose-board.mdx": {
       "title": "02 型号怎么选",
       "section": "hardware/esp-basics",
       "lines": 119,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 15,
       "claim_score": 18,
       "desc_len": 61,
       "issues": [],
@@ -3496,7 +3496,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/esp-basics/03-hardware.mdx": {
@@ -6083,17 +6083,17 @@
       "title": "电机驱动 L298N / TB6612 / DRV8833",
       "section": "hardware",
       "lines": 348,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 15,
       "claim_score": 118,
       "desc_len": 81,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/pcb/01-schematic-to-pcb.mdx": {
@@ -6219,17 +6219,17 @@
       "title": "电源拓扑：LDO 与 DCDC 怎么选",
       "section": "hardware/power",
       "lines": 253,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 15,
       "claim_score": 133,
       "desc_len": 97,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/power/02-battery-charging.mdx": {
@@ -10525,7 +10525,7 @@
       "lines": 79,
       "status": "polished",
       "lane": "Q",
-      "round": 11,
+      "round": 15,
       "claim_score": 0,
       "desc_len": 49,
       "issues": [],
@@ -14647,7 +14647,28 @@
         "/docs/hardware/canopen-lin/02-lin",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 15,
+      "started_at": "2026-12-14T02:15:00+08:00",
+      "closed_at": "2026-12-13T19:19:35.828Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "13ecdc5",
+      "live": [
+        "/docs/hardware/power/01-topology",
+        "/docs/hardware/boards/linux/rpi-4-5",
+        "/docs/hardware/motor-driver",
+        "/docs/hardware/boards/stm/blue-pill",
+        "/docs/hardware/esp-basics/01-what-is-esp32",
+        "/docs/hardware/esp-basics/02-choose-board",
+        "/docs/chips/stm32/ecosystem",
+        "/docs/software/mcu-dsp",
+        "/docs/software/mcu-dsp/01-filters",
+        "/docs/software/mcu-dsp/02-fft",
+        "/docs/software"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T18:10:33.841Z"
+  "updated_at": "2026-12-13T19:19:35.874Z"
 }
