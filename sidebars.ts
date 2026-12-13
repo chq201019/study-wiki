@@ -335,6 +335,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '以太网硬件（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/ethernet/index'},
+      items: [
+        'hardware/ethernet/index',
+        'hardware/ethernet/01-phy-rmii',
+        'hardware/ethernet/02-magnetics-poe',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
