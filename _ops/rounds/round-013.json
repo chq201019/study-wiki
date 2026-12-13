@@ -1,0 +1,230 @@
+{
+  "round": 13,
+  "started_at": "2026-12-13T23:30:00+08:00",
+  "goal": "第 13 轮：校验 4 页（电流与逻辑分析仪 / 结温与热阻 / 散热路径与测量 / 经典 ESP32）；把 ESP32 的 ADC 与 WiFi 两课、L6 的功耗管理课补成 280 行以上的完整一课；从 backlog p4 开「电池管理与 BMS」栏目（3 页）；同步硬件板块首页的专题入口",
+  "state_before": {
+    "pages": 706,
+    "status": {"baseline": 430, "expanded": 19, "verified": 35, "polished": 189, "created": 33},
+    "backlog_before": 2,
+    "last_commit": "56ea1f1",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 12 轮已上线并回写台账（706 页，TODO/占位 0，backlog 2）。本轮选走 p4 bms，余 canopen-lin p5；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 10",
+      "node _ops/pipeline.mjs select --lane E1 --count 5",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V（12 条断言），之后只改过 description；重复校验收益低"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "handover 明确：板级数据源是 stm32-base 社区记录，不在资料红线，只在有实物核对时做"},
+      {"path": "docs/hardware/thermal/01-junction-temperature.mdx", "assertion_density": 224, "picked": true, "note": "第 12 轮新建、从未过 V"},
+      {"path": "docs/course/l1-hardware/02-power.mdx", "assertion_density": 163, "picked": false, "reason": "第 10 轮 E1 刚重写并带 5 条来源，排在本轮四个 new/大页之后"},
+      {"path": "docs/hardware/measurement/02-current-logic.mdx", "assertion_density": 163, "picked": true, "note": "第 10 轮新建、从未过 V"},
+      {"path": "docs/hardware/thermal/02-cooling-and-measurement.mdx", "assertion_density": 159, "picked": true, "note": "第 12 轮新建、从未过 V"},
+      {"path": "docs/hardware/boards/esp/esp32-classic.mdx", "assertion_density": 153, "picked": true, "note": "798 行、从没做过 V 的经典版大页"},
+      {"path": "docs/hardware/boards/stm/blue-pill.mdx", "assertion_density": 149, "picked": false, "reason": "板卡页大部分是社区板级信息，排后"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "舵机参数多来自零售页，权威数据手册少"},
+      {"path": "docs/hardware/boards/mcu/arduino-uno.mdx", "assertion_density": 138, "picked": false, "reason": "本轮 V 已满 4 页，留第 14 轮"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/hardware/esp-basics/35-adc-esp.mdx", "lines": 121, "picked": true},
+      {"path": "docs/hardware/esp-basics/38-wifi-deep.mdx", "lines": 121, "picked": true},
+      {"path": "docs/course/l6-system/power.mdx", "lines": 137, "picked": true},
+      {"path": "docs/course/l6-system/gui-lvgl.mdx", "lines": 111, "picked": false, "reason": "LVGL 需要大量图形库 API 示例，本轮三个已满；留后续"},
+      {"path": "docs/chips/stm32/ecosystem.mdx", "lines": 96, "picked": false, "reason": "与第 11 轮 first-project 的「工程目录与产物」附录重叠"}
+    ],
+    "e1_rationale": "handover 要求本轮「抽 2～3 页短课补到 280+」。ESP32 零基础系列的页数中位数是 200 行，35 ADC 与 38 WiFi 都只有 121 行，明显低于系列水平，且都只讲结论没讲校准/协议细节；L6 的功耗管理 137 行，是 L6 里唯一没有公式与测量闭环的一课（USB 第 11 轮已补到 281 行）。三页都不与第 12 轮的 V/E1 冲突。",
+    "e2_candidates": [
+      {"slug": "hardware/bms", "priority": 4, "picked": true, "why_verified": "全站 BMS 0 处、电量计 0 处、库仑 0 处；保护板 5 处、过充 2 处、过放 4 处、均衡 3 处（还多是「负载均衡」）；电源栏目只有 02-battery-charging（充电）与 06-protection（外部威胁），没有一页讲保护板拓扑、MOS 选型、SOC 估算与均衡。backlog 的「BMS 关键词全站 0 命中」与实测一致。"},
+      {"slug": "hardware/canopen-lin", "priority": 5, "picked": false, "reason": "按 handover 留到第 14 轮；两个新栏目分两轮开，避免同轮两次改 sidebars 与互链"}
+    ]
+  },
+  "tasks": [
+    {
+      "id": "V-current-logic",
+      "lane": "V",
+      "path": "docs/hardware/measurement/02-current-logic.mdx",
+      "title": "电流测量与逻辑分析仪",
+      "strict": true,
+      "lines_before": 289,
+      "focus": "第 10 轮新建、从未过 V，按「新建页首次校验」对待，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 第 41～57 行分流四约束表：0.01/0.1/1/10 Ω 在 1 A 下的压降、功耗、分辨率（2.5 µV/R）、失调误差（10 µV/R），对 TI INA226 数据手册（1 LSB=2.5 µV、offset ±2.5/±10 µV、gain 0.1%）；② 第 62 行开尔文接法与「0.01 Ω 两端各 1 mΩ 焊点 = 20% 误差」；③ 第 69～75 行三种接法表（8 mA 时 0.8 mV；2 A 过 0.1 Ω = 200 mV ≈ 3.3 V 的 6%）；④ 第 85～91 行平均/峰值/电荷量：0.4 mC → 0.00011 mAh、每秒一次 → 9.6 mAh/天 的算术；⑤ 第 102～109 行高/低侧、INA226 共模 0～36 V、INA219 0～26 V、CMRR 126/100 dB；⑥ 第 115～124 行 INA219/INA226 选型表（12/16 位、10/2.5 µV、4/1.25 mV、26/36 V、100/126 dB）；⑦ 第 130～141 行 µA 级的四点（±100 µA 误差、25 µA LSB、10 Ω 过 20 mA=200 mV、10 µF×10 Ω=100 µs、3.3 V/10 Ω=330 mA）；⑧ 第 170～275 行逻辑分析仪的采样率/门限/解码设置与「抓不到数据」排查顺序；⑨ 第 290～364 行 python/c 代码的量程、单位与校准；⑩ 第 398 行起的参考资料逐条打开验证可访问。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+        "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+        "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf",
+        "https://sigrok.org/wiki/Main_Page"
+      ]
+    },
+    {
+      "id": "V-thermal-junction",
+      "lane": "V",
+      "path": "docs/hardware/thermal/01-junction-temperature.mdx",
+      "title": "结温与热阻：θJA、θJC 与 Tj 怎么算",
+      "strict": true,
+      "lines_before": 303,
+      "focus": "第 12 轮新建、从未过 V，逐条核对（每条给结论）：① 第 35～38 行 Tj=Ta+P×θJA 与「SPRA953D 1.1 节：静止空气下 70%～95% 的热量从测试板散出」——公开下载的是 SPRA953C，必须确认 D 版是否存在、章节号是否对，否则改成 C 版；② 第 55～63 行 θJA/θJC/θJB/ψJT/ψJB 的定义与 JESD51-1/2/8/6 对应关系；ψJT 0.5～2 °C/W 与 θJT 50～200 °C/W 的口径；③ 第 65～69 行 1s0p/2s2p「仅测试板不同 θJA 差 50%」与 SPRA953 表 1-1 的因素量级（PCB 100%、芯片/焊盘 50%、封装 35%、海拔 18%、环温 7%、功耗 3%）；④ 第 89～100 行 DS5319 Rev 20 表 63 的 8 个封装 θJA（18/32/44/45/46/55/59/65 °C/W）逐项对 ST 数据手册；⑤ 第 104 行「ESP32-S3 数据手册 v2.2 没有 θJA/θJC 表、温度传感器 −40～125 ℃」对 S3 数据手册；⑥ 第 155～172 行 AMS1117：θJA 90、θJC 15、tab 30、合计 45、Tj≤125，与三行算例（55.3/85.9/116.5 与 47.6/63.0/78.2）；⑦ 第 176～189 行 F103 示例（Ta 82 ℃、IDD 50 mA、VDD 3.5 V、20×8 mA/0.4 V + 8×20 mA/1.3 V=272 mW、PD 447 mW、LQFP100 102.6 ℃）对 DS5319 第 6.10.2 节；⑧ 第 193～209 行 S3 340 mA → P=1.12 W 与所需 θJA 表（89.1/75.8/53.5/35.7/17.8）；⑨ 第 264～300 行降额与可靠性（Tj max、85/105/125 ℃ 后缀、温度循环只写手册限值）；⑩ 第 436 行起的参考资料逐条验证。",
+      "sources": [
+        "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+        "https://www.ti.com/lit/an/snva419c/snva419c.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+      ]
+    },
+    {
+      "id": "V-thermal-cooling",
+      "lane": "V",
+      "path": "docs/hardware/thermal/02-cooling-and-measurement.mdx",
+      "title": "散热路径与温升测量：散热器、TIM 与铜箔",
+      "strict": true,
+      "lines_before": 303,
+      "focus": "第 12 轮新建、从未过 V，逐条核对（每条给结论）：① 第 52 行 SNVA419C 3.1 节：1 W/40 ℃ 温升至少约 15.29 cm²（2.37 in²）板面积、风冷减半、四层板好约 30%；② 第 56 行铜厚 1/2/4 oz 建议与「3×3 英寸板 1 oz→2 oz，θJA 28.3→21.2 °C/W，约 25%」；③ 第 58 行铜箔断口 5.5 ℃、顺热流断口 1.5 ℃；④ 第 62～72 行过孔表（1 cm² 1 oz 横向 71.4；12 mil/0.5 oz 261；12 mil/1 oz 140；8 mil 塞孔 128；1 cm² 到空气 1000）与 16 孔→16.3、40 孔→6.5 的并联算术；⑤ 第 91～98 行散热器 θSA 的测试条件（温差、风向、安装方向）；⑥ 第 110～140 行 TIM：厚度/导热系数/接触热阻的取舍；⑦ 第 142～172 行 θSA ≤ (Tj−Ta)/P − θJC − θTIM 的推导与算例；⑧ 第 201～220 行 2 W DC-DC 模块完整例子；⑨ 第 222～267 行热电偶/红外/内部传感器/ψJT 反推 Tj 的方法与误差；⑩ 第 288～310 行降额与常见错误表；⑪ 第 415 行起参考资料逐条验证（SPRA953C、SNVA419C、Henkel、ST DS）。",
+      "sources": [
+        "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+        "https://www.ti.com/lit/an/snva419c/snva419c.pdf",
+        "https://www.henkel-adhesives.com/us/en/products/thermal-management-materials.html",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+      ]
+    },
+    {
+      "id": "V-esp32classic",
+      "lane": "V",
+      "path": "docs/hardware/boards/esp/esp32-classic.mdx",
+      "title": "ESP32（ESP32-DevKitC V4）",
+      "strict": true,
+      "lines_before": 798,
+      "focus": "逐条核对（每条给结论）：① 第 80～110 行规格表对 ESP32 数据手册：双核 LX6 240 MHz、520 KB SRAM、4 MB Flash、2 MB PSRAM、WiFi 4 + BT 4.2 BR/EDR + BLE、以太网 MAC + IEEE 1588、片内霍尔（GPIO36/39，ADC1 通道 0/3）、34 个可用 pad、2×12 位 ADC 18 通道、2×8 位 DAC（GPIO25/26）、10 路触摸、4×64 位定时器、LEDC 8 通道 20 位、RMT 8 通道/64 字、PCNT 8×2、MCPWM 2 组、I2S 2、I2C 2、SPI 3、UART 3、TWAI 1、QFN48；② 第 135～149 行五型号对比；③ 第 224～370 行引脚：34 个 pad 编号不连续、仅输入 34～39、strapping、ADC 通道分布、深睡唤醒限制；④ 第 779～874 行电气与功耗：VDD 3.0～3.6 V、绝对最大、0.75/0.25×VDD、40/28 mA、总电流上限、电流表（Wi-Fi/BLE/Modem-sleep/Light/Deep）对数据手册第 5 章；⑤ 第 97 行触摸 10 路引脚清单；⑥ 第 106 行 UART0=GPIO1/3；⑦ 第 156 行「A2DP/SPP 在 S3/C3 编译不过」的准确性；⑧ 第 1054 行左右 Features 表引「ESP32 Series Datasheet v5.3」是否与现版本一致。补 `## 参考资料`：ESP32 数据手册、ESP32 TRM、DevKitC V4 用户指南、ESP-IDF 文档。",
+      "sources": [
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf",
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html"
+      ]
+    },
+    {
+      "id": "E1-adc-esp",
+      "lane": "E1",
+      "path": "docs/hardware/esp-basics/35-adc-esp.mdx",
+      "title": "35 ESP32 ADC 实战",
+      "strict": true,
+      "lines_before": 121,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留现有 attenuation/WiFi 干扰/校准结论）：① 衰减档与量程：0/2.5/6/11 dB 对应的满量程与有效区间，说明「11 dB 不是 0～3.3 V 线性」；② 校准：esp_adc_cal / adc_cali 两代 API、eFuse 校准、曲线拟合与查表、不同芯片（ESP32/S2/S3/C3/C6）的差异；③ oneshot vs continuous（DMA）两种模式的选择、连续采样 + 滤波的代码；④ 噪声与分辨率：过采样/平均、参考电压、输入阻抗与分压电阻的取值边界；⑤ 从 raw 到电压再到物理量的完整换算，含校准后的误差量级；⑥ 代码 ≥3 段（oneshot + cali、continuous/DMA、python 拟合或误差计算）；⑦ mermaid：采样链路；⑧ 表格 ≥3 张；⑨ `## 参考资料` ≥3 条（ESP-IDF ADC oneshot / calibration、ESP32 数据手册 ADC 章节、ESP-IDF ADC continuous 文档）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_oneshot.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_calibration.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+      ]
+    },
+    {
+      "id": "E1-wifi-deep",
+      "lane": "E1",
+      "path": "docs/hardware/esp-basics/38-wifi-deep.mdx",
+      "title": "38 WiFi 深入",
+      "strict": true,
+      "lines_before": 121,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留连接流程/断开原因码/RSSI/省电/配网对比）：① 协议与安全：802.11 b/g/n、WPA2/WPA3、PMF、企业级认证的边界；② station 模式完整流程（初始化/配置/连接/重连/事件组），以及 AP 模式与 APSTA 的取舍；③ 扫描（主动/被动）与信道、RSSI 与吞吐的关系（MCS/带宽/天线）；④ 省电：modem-sleep 与 light-sleep 对 WiFi 的影响、DTIM、`esp_wifi_set_ps` 的三种模式；⑤ 共存：WiFi 与 BLE 的分时、对吞吐的影响；⑥ 代码 ≥3 段（station 连接与重连、扫描、省电设置）；⑦ mermaid：连接状态机；⑧ 表格 ≥3 张；⑨ `## 参考资料` ≥3 条（ESP-IDF WiFi 文档、ESP-IDF WiFi 编程指南、ESP32 数据手册射频章节）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+      ]
+    },
+    {
+      "id": "E1-l6-power",      "lane": "E1",
+      "path": "docs/course/l6-system/power.mdx",
+      "title": "功耗管理",
+      "strict": true,
+      "lines_before": 137,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留算账/esp_pm/三种睡眠/持久化/模板/测量/陷阱）：① 功耗预算：平均电流、占空比、电池容量与实际可用容量（DC-DC 效率、自放电、温度），把「一节 18650 能用多久」算成一张表；② esp_pm 的配置项（DFS、自动 light sleep、锁）与实测影响；③ light sleep 与 deep sleep 的保留域、唤醒源（定时器、ext0/ext1、触摸、UART）、唤醒时间与电流；④ RTC 内存与持久化（RTC_DATA_ATTR、NVS 的取舍）；⑤ 低功耗项目模板：状态机、批量上报、失败重试；⑥ 测量闭环：分流 + 示波器/功耗分析仪、平均与峰值、睡眠电流的测法（与测量栏目互链）；⑦ 代码 ≥3 段；⑧ mermaid：唤醒-工作-睡眠状态机；⑨ 表格 ≥3 张；⑩ `## 参考资料` ≥3 条（ESP-IDF 电源管理、睡眠模式、ESP32 数据手册电流章节）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/power_management.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+      ]
+    },
+    {
+      "id": "E2-bms-index",
+      "lane": "E2",
+      "path": "docs/hardware/bms/index.mdx",
+      "title": "电池管理与 BMS：保护、计量与均衡",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（电池包为什么会鼓包/起火、电量为什么跳变、串联电池为什么一组先坏）；② BMS 的三件事：保护（过充/过放/过流/短路/温度）、计量（SOC/SOH）、均衡（被动/主动）；③ 单节保护板 vs 多节 BMS 的分界（1S 用 DW01 一类，多节用 AFE）；④ 本栏两页目录与阅读顺序（01 保护与 MOS → 02 电量计与均衡）；⑤ 与站内分工（power/02-battery-charging 讲充电、power/06-protection 讲外部威胁、thermal 讲发热、measurement 讲测电流）；⑥ 安全边界（锂电短路测试、绝缘、运输法规、不要用「保护板」替代充电器）。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
+        "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf"
+      ],
+      "links_required": ["docs/hardware/bms/01-protection.mdx", "docs/hardware/bms/02-fuel-gauge-balancing.mdx"]
+    },
+    {
+      "id": "E2-bms-protection",
+      "lane": "E2",
+      "path": "docs/hardware/bms/01-protection.mdx",
+      "title": "保护与 MOS：过充、过放、过流与短路",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-protection）：① 保护对象与阈值：过充 4.25～4.30 V、过放 2.5～2.8 V、过流/短路检测与延迟，逐项对 TI BQ2970 数据手册；② 单节保护板拓扑：DW01 + 8205A 双 NMOS（或 BQ2970 + 外部 MOS）的原理图、充放电回路、体二极管方向；③ MOS 选型：Rds(on)、Vgs(th)、Vds、Id、SOA、并联均流与栅极电阻；8205A 的典型参数；④ 多节 AFE：BQ76952 的电压采样、保护阈值可配、CHG/DSG 驱动、均衡；⑤ 二级保护：PTC/保险丝、NTC、充电器 CC/CV、反接与热插拔；⑥ 安全测试与边界：短路测试方法、绝缘、电池包结构、运输；⑦ mermaid：保护板回路；⑧ 表格 ≥3 张（阈值、MOS 参数、故障现象）；⑨ 代码 ≥2 段（保护状态机、I2C 读 AFE 或 python 阈值计算）；⑩ `## 参考资料` ≥3 条（BQ2970、BQ76952、BQ25895）。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
+        "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
+        "https://www.ti.com/lit/ds/symlink/bq25895.pdf"
+      ],
+      "links_required": ["docs/hardware/bms/index.mdx", "docs/hardware/bms/02-fuel-gauge-balancing.mdx", "docs/hardware/power/06-protection.mdx"]
+    },
+    {
+      "id": "E2-bms-gauge",
+      "lane": "E2",
+      "path": "docs/hardware/bms/02-fuel-gauge-balancing.mdx",
+      "title": "电量计与均衡：SOC 估算与串联一致性",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-fuel-gauge-balancing）：① SOC 的定义与误差来源（初始 SOC、电流测量误差累积、温度、老化、自放电）；② 电压法（OCV-SOC 曲线、迟滞、负载压降、需要静置）与库仑计（分流/检流、积分、漂移校正）的取舍；③ BQ34Z100-G1 的 Impedance Track 思路（电压 + 电流 + 阻抗模型、学习循环、Qmax 更新），说明它为什么能比纯库仑计稳；④ 分流电阻与开尔文接法、量程与分辨率（与测量栏目互链）；⑤ 均衡：被动（电阻放电、发热、只能小电流）与主动（电感/电容/变压器）的拓扑与效率，BQ76952 的内部均衡；⑥ 多节串联不一致的来源（容量、内阻、自放电、温度梯度）与维护策略；⑦ SOH 与寿命；⑧ mermaid：SOC 估算与均衡流程；⑨ 表格 ≥3 张；⑩ 代码 ≥2 段（python 库仑计积分 + 电压法对照、c 读电量计 I2C）；⑪ `## 参考资料` ≥3 条（BQ34Z100-G1、BQ76952、BQ25895）。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf",
+        "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
+        "https://www.ti.com/product/BQ34Z100-G1"
+      ],
+      "links_required": ["docs/hardware/bms/index.mdx", "docs/hardware/bms/01-protection.mdx", "docs/hardware/measurement/02-current-logic.mdx"]
+    },
+    {
+      "id": "Q-hardware-index",
+      "lane": "Q",
+      "path": "docs/hardware/index.mdx",
+      "title": "硬件开发（板块首页）",
+      "strict": false,
+      "lines_before": 83,
+      "focus": "① 第 50 行标题「八个横向专题」→「九个横向专题」；② 第 52 行「下面八个专题」与第 65 行「这八个专题」同步改成九；③ 专题表尾（热设计与散热行之后）加一行：| [**电池管理与 BMS**](./bms/) | 保护板与 MOS、电量计与 SOC 误差、被动/主动均衡、多节串联的安全边界 | 做电池供电产品、要算续航或做多节电池包时 |。其余段落不动。"
+    }
+  ],
+  "sidebar_notes": [
+    "hardwareSidebar 在「热设计与散热（3 篇）」分类（sidebars.ts 第 267～277 行）之后、「射频与天线（5 篇）」（第 278 行）之前插入电池管理分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: '电池管理与 BMS（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'hardware/bms/index'},\n  items: [\n    'hardware/bms/index',\n    'hardware/bms/01-protection',\n    'hardware/bms/02-fuel-gauge-balancing',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-013.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-013.json 无 4xx/5xx；ST 要带浏览器 UA；JEDEC 403 不直接引",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 706 → 709 页，build/**/index.html ≥ 711",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-013.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 第 12 轮收到 2 条）。",
+    "V 本轮四个页面有三个是最近两轮新建、从未过 V 的页（current-logic、thermal 两页），另一个是从未校验的 798 行经典 ESP32 页；l4 第 9 轮已核过、stm32-minimum-board 数据源不在红线，均跳过。",
+    "E1 选 ESP32 系列的 ADC/WiFi 两课 + L6 功耗管理：esp-basics 的页数中位数是 200 行，35/38 两页只有 121 行；L6 power 137 行，是 L6 里唯一没有公式与测量闭环的一课。",
+    "E2 按 handover 只开 BMS（3 页），canopen-lin 留第 14 轮。backlog 数字与实测一致：BMS/电量计/库仑全站 0 处，保护板 5、过充 2、过放 4、均衡 3（多为「负载均衡」）。",
+    "Q 只有一条：hardware/index.mdx 八→九 + BMS 专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（热设计之后）。",
+    "来源已实测：任务单 23 个 URL 用与 pipeline 相同的浏览器 UA 逐条跑过，1 个 404（esp-dev-kits 的 esp32-devkitc-v4/user-guide.html）已换成 esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html，其余 22 个 2xx。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 全站 PDF 404；Nordic/silabs 403；JEDEC 403。",
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-013.json。"
+  ]
+}
