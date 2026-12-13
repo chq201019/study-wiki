@@ -57,7 +57,54 @@
         "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
         "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
         "https://usb.org/document-library/usb-20-specification"
-      ]
+      ],
+      "verify": {
+        "claims": 38,
+        "correct": 34,
+        "fixed": 2,
+        "downgraded": 2,
+        "summary": "对 ESP32-S3 DS v2.2 的 Table 5-2/5-7/5-8/5-10、LM1117 SNOS412Q 的 §7.3/7.4/7.5、TPS543x、SPRA953C、ESP32-S3 Schematic Checklist 与 USB 2.0 §7.2.1 逐条核对：五个封装的 θJA、压差与 Iq、睡眠电流、500 mA 要求、去耦分工全部对得上；改正 2 处（续航数字、VBUS 口径），补 1 处算例说明，降级 2 条无出处的经验值。",
+        "fixes": [
+          "「加上 5 mA 静态电流只剩一年多」改为「只剩半个月（2000 mAh ÷ 5 mA = 400 h ≈ 16.7 天）」，与本节表格里的 16.7 天一致",
+          "USB 的 4.75～5.25 V 补限定为「源端 5 V±5%，设备端还要扣线缆与负载压降」，避免被当成设备端保证值",
+          "0.51 W 算例补一句：计入 Iq 时为 0.535 W、58.0 ℃，与脚本输出一致（原文只按忽略 Iq 的公式算）",
+          "自放电把 11 年压到「几个月到一两年」改为「取决于具体电芯与保护板的规格书」，撤回无出处的区间"
+        ],
+        "sources": [
+          {
+            "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+            "note": "ESP32-S3 Series Datasheet v2.2：Table 5-2（3.0～3.6 V、注 4 单电源 ≥500 mA）、Table 5-7/5-8/5-10（发射、接收、睡眠、PSRAM 140 µA）"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf",
+            "note": "LM1117 SNOS412Q（2023-01）：§7.3（VIN ≤15 V、TJ 125 ℃）、§7.4 Thermal Information（61.6/23.8/45.1/39.3/41.3 ℃/W）、§7.5（压差 1.2/1.3 V、Iq 5/10 mA）"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/tps5430.pdf",
+            "note": "TPS543x：Features 5.5～36 V、3 A、500 kHz、95%；Description 的 UVLO 5.5 V"
+          },
+          {
+            "url": "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+            "note": "SPRA953C：静止空气 JEDEC 测量中约 70%～95% 热量从测试板导出，RθJA 不能直接当板级值"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+            "note": "ESP32-S3 Schematic Checklist：Power Supply（3.3 V、≥500 mA、入口 ≥10 µF）、Digital Power Supply（0.1 µF/1 µF）"
+          },
+          {
+            "url": "https://www.usb.org/document-library/usb-20-specification",
+            "note": "USB 2.0 §7.2.1：单位负载 100 mA、未配置 1 个、配置后 5 个（500 mA）、源端 VBUS 5 V±5%"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/misc_system_api.html",
+            "note": "ESP-IDF misc_system_api：esp_reset_reason()/esp_reset_reason_t、ESP_RST_BROWNOUT"
+          },
+          {
+            "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_oneshot.html",
+            "note": "ESP-IDF ADC Oneshot Driver：adc_oneshot_new_unit/config_channel/read"
+          }
+        ]
+      }
     },
     {
       "id": "V-bms-protection",
@@ -71,7 +118,49 @@
         "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
         "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
         "https://www.ti.com/lit/ds/symlink/bq25895.pdf"
-      ]
+      ],
+      "verify": {
+        "claims": 39,
+        "correct": 33,
+        "fixed": 6,
+        "downgraded": 0,
+        "summary": "对 BQ2970 SLUSBU9I 的 Table 8-1/§8.4.2/§8.4.6/§9.2.2、DW01x Rev 1.7 的 §5/§8/§10、UMW 8205A、BQ76952 SLUSE13B 的 §7.3/7.20/7.25/7.26/15.1/16.1 与 BQ25895 SLUSC88C 逐条核对：阈值、延时、Rds(on)、四格保护电流、热算例、FET 选型算例全部可复算；改正 6 处（延时列归属、数量级、OCD/SCD 符号与范围、两个章节号），其余正确。",
+        "fixes": [
+          "延时列名改为「BQ2970 延时（表 8-1）」，并补 DW01A 的固定延时（TOC 80 ms/最大 200 ms、TOD 40 ms/100 ms、TOI1 10 ms/20 ms、TOI2 5 µs/50 µs，Rev 1.7 第 10 节）",
+          "「差四个数量级」限定为 BQ2970，DW01A 改「三到四个数量级」，并注明 TD 脚只在测试时缩短延时",
+          "BQ76952 OCD 改为 −4～−200 mV（2 mV 步进，VSRP−VSRN）",
+          "BQ76952 SCD 改为 −10～−500 mV（16 档）、延时 15～450 µs（15 µs 步进）",
+          "BQ76952 节数行补「BAT 引脚工作范围 4.7～80 V（§7.3）」，与 §16.1 的 5～80 V 并列",
+          "DW01A 参考资料章节号由第 9 节改为第 10 节",
+          "BQ25895 参考资料章节号由 §6.5 改为 §7.5"
+        ],
+        "sources": [
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
+            "note": "BQ2970 SLUSBU9I（2024-08）：Table 8-1 阈值与延时、§8.4.2 过充屏蔽、§8.4.6 0V 充电、§9.1 低边双 NMOS、§9.2.2 FET 选型算例"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
+            "note": "BQ76952 SLUSE13B（2021-11）：§1、§7.3（BAT 4.7～80 V）、§7.20、§7.25、§7.26、§15.1、§16.1（3～16 串、5～80 V）"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/bq25895.pdf",
+            "note": "BQ25895 SLUSC88C（2022-10）：§7.5 电气特性、§8.2.7.3 终止、Table 8-4 默认参数（12 h 安全定时器）"
+          },
+          {
+            "url": "http://www.ic-fortune.com/upload/Download/DW01x-DS-17_EN_53550.pdf",
+            "note": "Fortune DW01x Rev 1.7：§5 产品列表（4.300/4.100/2.40/3.00/150 mV）、§8 典型应用（R1/C1/R2）、§10 电气特性（TOC 80 ms、TOD 40 ms、TOI1 10 ms、TOI2 5 µs、SCD 1.35 V）"
+          },
+          {
+            "url": "https://www.umw-ic.com/static/pdf/5d0439f5fadb37df345eaeff8cdab35a.pdf",
+            "note": "UMW 8205A（2024-11）：Vdss 20 V、Vgs ±12 V、Id 5 A/20 A、Pd 0.83 W、RθJA 150 ℃/W、Rds(on) 27/36 mΩ、Vgs(th) 0.5～1.2 V、Ciss 630 pF"
+          },
+          {
+            "url": "https://webstore.iec.ch/en/publication/32662",
+            "note": "IEC 62133-2:2017+AMD1:2021：便携式锂电芯与电池的安全要求（整包认证依据）"
+          }
+        ]
+      }
     },
     {
       "id": "V-bms-gauge",
@@ -85,7 +174,50 @@
         "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf",
         "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
         "https://www.ti.com/product/BQ34Z100-G1"
-      ]
+      ],
+      "verify": {
+        "claims": 37,
+        "correct": 27,
+        "fixed": 8,
+        "downgraded": 2,
+        "summary": "对 BQ34Z100-G1 SLUSBZ5D 的 Table 7-1/7-16、§7.3.2.10、§7.3.5、§7.3.6.8、§7.3.6.10、§7.3.7.3、§7.3.9、§7.3.10.2、§7.3.15.5，SLUA450A §2.2/2.3/2.6，SLUAA81A、SDAA096 与 BQ76952 逐条核对：SOC 误差算术、Update Status、学习条件、均衡电流与安时数全部可复算；改正 8 处（单位、三个章节号、功耗归属、单字节 SOC、电流方向），降级 2 条工程判据。",
+        "fixes": [
+          "dV/dt 判据由 4 V/s 改为 4 µV/s（BQ34Z100-G1 §7.3.6.8），并注明 SLUA450 §2.2 原文写 4 V/s、两文档差 10⁶，三处同步",
+          "RSOC_HOLD 的章节号 §7.3.5 → §7.3.7.3（Pack Configuration C）",
+          "内部温度传感器的章节号 §7.3.5 → §7.3.9",
+          "FCC 的引用补 SLUA450 §2.6（FCC 随放电倍率变化），不再只指 §7.3.1.6",
+          "均衡功耗拆成片内 0.10 W 与外部两颗 20 Ω 的 0.15 W，删掉「主要落在片内」",
+          "C 代码把 SOC 改为单字节读（新增 gauge_read_u8），并在注释里说明 0x02/0x03 是单字节命令",
+          "电流方向改为「充电为正、放电为负」，并以 §7.3.10.2 的判据为证",
+          "SOC 积分式的符号约定加注「本页约定，寄存器方向相反」，避免与代码冲突"
+        ],
+        "sources": [
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf",
+            "note": "BQ34Z100-G1 SLUSBZ5D（2021-04）：Table 7-1 命令、§7.3.1.6 FCC、§7.3.2.10 SOH、§7.3.5 5～20 mΩ、§7.3.6.8 RELAX/4 µV/s、§7.3.6.10/Table 7-16 Update Status、§7.3.7.3 Pack Configuration C、§7.3.9 温度、§7.3.10.2 电流方向、§7.3.15.5 I2C 地址 0x55"
+          },
+          {
+            "url": "https://www.ti.com/lit/an/slua450/slua450.pdf",
+            "note": "SLUA450A（2022-11）：§2.2 DOD/OCV（30 min、dV/dt<4 V/s 原文）、§2.3 Qmax（37%/90%、10～40 ℃、3737～3800 mV）、§2.6 FCC 随放电倍率变化"
+          },
+          {
+            "url": "https://www.ti.com/lit/an/sluaa81a/sluaa81a.pdf",
+            "note": "SLUAA81A（2022-02）：I_Balance = VCell/(2×Rn+RCB)、Rn 20 Ω、4.2/(2×20+25)≈65 mA、0.1 W 量级"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
+            "note": "BQ76952 SLUSE13B：§1（<1 µV 失调、±200 mV）、§7.20（28 Ω）、§15.1（自主均衡只做不相邻节）"
+          },
+          {
+            "url": "https://www.ti.com/lit/pdf/sdaa096",
+            "note": "SDAA096（2025-10）§2：飞跨电容/电感储能/变压器/DC-DC+开关矩阵四类"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/bq25895.pdf",
+            "note": "BQ25895 SLUSC88C Table 8-4：4.208 V/2.048 A/256 mA/12 h 默认值"
+          }
+        ]
+      }
     },
     {
       "id": "V-arduino-uno",
@@ -99,7 +231,65 @@
         "https://docs.arduino.cc/hardware/uno-rev3/",
         "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
         "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf"
-      ]
+      ],
+      "verify": {
+        "claims": 35,
+        "correct": 25,
+        "fixed": 7,
+        "downgraded": 3,
+        "summary": "对 Arduino 官方 UNO R3 产品页与排针图、Rev3e 原理图、AVR core 的 pins_arduino.h 与 boards.txt、ATmega328P DS、NCP1117/LP2985 数据手册逐条核对：引脚映射、签名、Fuse、ICSP、供电路径与器件型号全部对得上；改正 6 处（排针分组、GND 数、AREF 脚号、NCP1117 电流、PTC 口径、Nano 波特率），补齐 10 条可访问来源，降级 3 条经验值。",
+        "fixes": [
+          "数字排针表按官方排针图重写：上排 SCL/SDA/AREF/GND/D13…D8，下排 D7…D0；GND 由 5 个改为 3 个（电源 2 + 数字上排 1）",
+          "AREF 的 DIP-28 脚号由 20 改为 21，并注明脚 20 是 AVCC",
+          "NCP1117 的标称电流由 800 mA 改为 1.0 A（电气特性按 800 mA 规定），两处同步",
+          "PTC 的「500 mA 触发」改为「保持电流 500 mA（MF-MSMF050-2），动作电流更高」，两处同步",
+          "Nano 的 57600 限定为 old bootloader（新 bootloader 是 115200），两处同步",
+          "「外部资料来源」改为 `## 参考资料`，补 10 条可访问 URL（官方页/排针图/原理图/pins_arduino.h/boards.txt/ATmega328P/NCP1117/LP2985/CH341SER/avrdude）",
+          "description 由 170 字压到 100 字，消除 gate 的「偏长」告警"
+        ],
+        "sources": [
+          {
+            "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+            "note": "Arduino UNO R3 官方产品页（A000066）：DIP-28 可换、14 数字 IO/6 模拟输入、尺寸与输入电压"
+          },
+          {
+            "url": "https://content.arduino.cc/assets/Pinout-UNOrev3_latest.pdf",
+            "note": "Arduino 官方 UNO R3 排针图（2021-10）：32 针分组、SCL/SDA/AREF/GND 位置、每脚 20 mA、3V3 50 mA、VIN 6～20 V"
+          },
+          {
+            "url": "https://content.arduino.cc/assets/UNO-TH_Rev3e_sch.pdf",
+            "note": "Arduino UNO R3 原理图 Rev3e：NCP1117ST50T3G、LP2985-33DBVR、MF-MSMF050-2、ATmega16U2-MU、双 16 MHz 晶振、DTR 100 nF、D13 运放缓冲"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h",
+            "note": "Arduino AVR core：D0～D13/A0～A5 的端口映射、A0=14、DIP-28 引脚注释（脚 21 = AREF、脚 20 = AVCC）"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt",
+            "note": "Arduino AVR core boards.txt：uno 的 low/high/extended fuse = 0xFF/0xDE/0xFD、lock 0x0F、upload 115200、maximum_size 32256；nano 的 old bootloader 57600"
+          },
+          {
+            "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+            "note": "ATmega328P DS40002061：器件签名 0x1e950f、每脚 40 mA 绝对上限、SPI 下载时序"
+          },
+          {
+            "url": "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf",
+            "note": "onsemi NCP1117：1.0 A 标称、800 mA 测试条件、SOT-223"
+          },
+          {
+            "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
+            "note": "TI LP2985：150 mA、SOT-23-5"
+          },
+          {
+            "url": "https://www.wch-ic.com/downloads/CH341SER_ZIP.html",
+            "note": "WCH CH341SER 驱动（CH340/CH341 系列）"
+          },
+          {
+            "url": "https://avrdude.readthedocs.io/en/latest/",
+            "note": "avrdude 手册：-c/-b/-U 的写法与 programmer 定义"
+          }
+        ]
+      }
     },
     {
       "id": "E1-esp-mesh-now",

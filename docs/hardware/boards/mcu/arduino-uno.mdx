@@ -1,6 +1,6 @@
 ---
 title: Arduino UNO R3（板卡页）
-description: 手上这块 UNO R3 的实操说明：为什么它的 USB 口是方形 Type-B、ATmega16U2 与克隆板 CH340 怎么分、D0/D1 被串口占着不能接东西、32 针排针每个脚对应芯片哪个端口、5V 与 3V3 到底能给多少毫安、Vin 与 USB 谁在供电、ICSP 补烧 bootloader 的接线与命令、以及让它变砖的八个坑
+description: 手上这块 UNO R3 的实操说明：方形 Type-B 口、ATmega16U2 与克隆板 CH340 怎么分、D0/D1 为什么不能接东西、32 针排针对应芯片哪个端口、5V 与 3V3 能给多少毫安、ICSP 补烧 bootloader 的接线与命令
 sidebar_position: 2
 ---
 
@@ -113,9 +113,9 @@ sidebar_position: 2
 | **主晶振** | 16.000 MHz | 决定 `millis()`、`delay()` 与串口波特率的误差来源 |
 | **复位按键** | 一颗轻触开关，接 RESET（PC6） | 按下拉低复位；另有自动复位电路（DTR 经 100 nF 电容） |
 | **DC 电源座** | 桶形 2.1 mm，**内正外负** | 输入 6～20 V，官方推荐 7～12 V |
-| **5 V 稳压器** | `NCP1117ST50T3G`（SOT-223） | 器件标称 800 mA，板级实际受散热与保险丝限制，见第七节 |
+| **5 V 稳压器** | `NCP1117ST50T3G`（SOT-223） | 器件标称 1.0 A（电气特性按 800 mA 规定），板级实际受散热与保险丝限制，见第七节 |
 | **3.3 V 稳压器** | `LP2985-33DBVR`（SOT-23-5） | Arduino 官方规格标注 **3.3 V 引脚最大 50 mA** |
-| **自恢复保险丝** | USB 供电路径上的 PTC | 官方约 500 mA 触发；克隆板常缺 |
+| **自恢复保险丝** | USB 供电路径上的 PTC（原理图 F1 = `MF-MSMF050-2`） | 标称保持电流 500 mA，动作电流高于此值；克隆板常缺 |
 | **板载 LED** | `ON` 电源灯、`L`（D13）、`TX`、`RX` | `L` 经运放缓冲接 D13（原版），因此不明显加载 D13 的驱动能力 |
 | **排针** | 4 组，共 **32 针**，2.54 mm 间距 | 分组见下表 |
 | **ICSP 排针** | 2×3 两组 | 一组给 328P（补 bootloader），一组给 16U2（重刷 USB 固件） |
@@ -124,11 +124,11 @@ sidebar_position: 2
 
 ### 32 针排针怎么分组
 
-| 组 | 针数 | 从左到右（面对板子、USB 口朝左上） | 说明 |
+| 组 | 针数 | 引脚（按 Arduino 官方 UNO R3 排针图，从 USB 那侧往另一侧读） | 说明 |
 | --- | --- | --- | --- |
 | 电源组（右下） | 8 | `NC` `IOREF` `RESET` `3V3` `5V` `GND` `GND` `VIN` | `IOREF` 是给扩展板读电平用的，不作电源 |
-| 数字组上排 | 10 | `AREF` `GND` `D13` `D12` `D11` `D10` `D9` `D8` `D7` `D6` | R3 在这一排（`AREF` 旁）新增了 `SDA`、`SCL` |
-| 数字组下排 | 8 | `D0` `D1` `D2` `D3` `D4` `D5` `GND` `GND` | `D0` / `D1` 是串口，见第四节 |
+| 数字组上排 | 10 | `SCL` `SDA` `AREF` `GND` `D13` `D12` `D11` `D10` `D9` `D8` | R3 在这一排（`AREF` 旁）新增了 `SDA`、`SCL`，与 `A4`/`A5` 同一网络 |
+| 数字组下排 | 8 | `D7` `D6` `D5` `D4` `D3` `D2` `D1` `D0` | `D0` / `D1` 是串口，见第四节 |
 | 模拟组（左下） | 6 | `A0` `A1` `A2` `A3` `A4` `A5` | A4 = SDA，A5 = SCL |
 
 :::note[不同批次的丝印顺序略有差异]
@@ -164,7 +164,7 @@ sidebar_position: 2
 | `A4` | PC4 | 脚 27 | ADC4；TWI **SDA** | 板上已有 4.7 kΩ 上拉 |
 | `A5` | PC5 | 脚 28 | ADC5；TWI **SCL** | 板上已有 4.7 kΩ 上拉 |
 | `RESET` | PC6 | 脚 1 | 复位 | 低电平复位，不作 IO |
-| `AREF` | — | 脚 20 | ADC 外部基准 | 不接外部基准时别灌电压 |
+| `AREF` | — | 脚 21 | ADC 外部基准 | 不接外部基准时别灌电压（脚 20 是 AVCC，别把这两个搞混） |
 
 :::tip[三套编号怎么快速换算]
 - **Arduino 编号**：`D0`～`D13`、`A0`～`A5`，写代码时用的就是这套
@@ -202,7 +202,7 @@ sidebar_position: 2
 | **`5V`** | 板载 5 V 稳压输出（USB 供电时经保险丝直通） | 给 5 V 传感器、LCD、逻辑芯片 | 舵机、电机、继电器、电磁阀一律不行 |
 | **`3V3`** | 板载 3.3 V 稳压输出 | 给 3.3 V 小模块供电 | 官方规格 **最大 50 mA**；克隆板可能根本没这路 |
 | **`VIN`** | DC 座电压（经一颗二极管接到稳压器输入） | **输入**：接 7～12 V 外部电源；**测**：可量到 DC 座电压减约 0.7 V | 不能当 5 V 用；反接必烧 |
-| **`GND`** | 共 5 个（电源组 2、数字上排 1、数字下排 2） | 所有外设必须共地 | 不共地时读数全乱 |
+| **`GND`** | 共 3 个（电源组 2、数字上排 1） | 所有外设必须共地 | 不共地时读数全乱 |
 | **`IOREF`** | 一个跟着 5 V 走的参考电平 | 扩展板用它判断主板电平 | 不能取电 |
 | **`AREF`** | ADC 外部基准输入 | 需要高精度时接外部基准 | 平时空着，别灌电压 |
 
@@ -314,7 +314,7 @@ avrdude -c stk500v1 -P COM5 -b 19200 -p m328p \
 
 | 现象 | 最可能原因 | 怎么解 |
 | --- | --- | --- |
-| `stk500_recv(): programmer is not responding`，`TX` / `RX` 闪三下 | **`D0` / `D1` 上接了外设**，或开发板选错（选成 Nano 会用 57600） | 拔掉 `D0` / `D1` 上的线；把开发板明确选成 `Arduino Uno` |
+| `stk500_recv(): programmer is not responding`，`TX` / `RX` 闪三下 | **`D0` / `D1` 上接了外设**，或开发板选错（Nano 的 old bootloader 用 57600，UNO 是 115200） | 拔掉 `D0` / `D1` 上的线；把开发板明确选成 `Arduino Uno` |
 | 设备管理器里根本没有 COM 口 | 方口线是充电线，或 CH340 驱动没装 | 换一根能传数据的方口线；装 CH340 驱动（见第八节） |
 | 未知设备 / 黄色感叹号 | 克隆板 CH340 驱动缺失或被识别错 | 装 WCH 官方 `CH341SER` 驱动；不行就先卸载设备再重插 |
 | `can't open device`，端口被占用 | 串口监视器还开着 | 关掉监视器再上传 |
@@ -330,7 +330,7 @@ UNO R3 板上有自动电源选择电路（比较器 + MOSFET），**不需要�
 
 | 供电路径 | 什么时候用 | 电流从哪来 | 注意 |
 | --- | --- | --- | --- |
-| **USB 方口** | 调试、上传时的默认方式 | 电脑 USB 口，经板上 PTC 保险丝 | 保险丝约 500 mA 触发，超了板子会「假死」 |
+| **USB 方口** | 调试、上传时的默认方式 | 电脑 USB 口，经板上 PTC 保险丝 | PTC 标称保持电流 500 mA（`MF-MSMF050-2`），动作电流更高；超了板子会「假死」 |
 | **DC 座** | 带电机、长时间独立运行 | 外部 6～20 V，经 `NCP1117` 降到 5 V | 推荐 7～12 V；低于 7 V 时 5 V 可能掉压 |
 | **`VIN` 排针** | 同上，用杜邦线喂电 | 同 DC 座，但绕过座子上的二极管 | 反接没有任何保护，一次就报废 |
 
@@ -338,7 +338,7 @@ UNO R3 板上有自动电源选择电路（比较器 + MOSFET），**不需要�
 
 | 输出点 | 器件能力 | Arduino 官方标称 | 实际建议 | 说明 |
 | --- | --- | --- | --- | --- |
-| **`5V`** | NCP1117 器件标称 800 mA | 官方未给单一板级数字 | **长期 200～300 mA 以内** | USB 供电还要过 500 mA 保险丝；`VIN` 供电时受稳压器散热限制 |
+| **`5V`** | NCP1117 器件标称 1.0 A（规格按 800 mA 给） | 官方未给单一板级数字 | **长期 200～300 mA 以内** | USB 供电还要过 500 mA 保险丝；`VIN` 供电时受稳压器散热限制 |
 | **`3V3`** | LP2985 本身可达约 150 mA | **50 mA**（官方 UNO R3 规格） | **按 50 mA 用** | 克隆板可能根本没这路输出 |
 | **单个 IO 脚** | 每脚 20 mA（绝对最大 40 mA） | 同左，以数据手册为准 | 驱动 LED 串 220 Ω～1 kΩ | 直连 LED 不串电阻会超限 |
 | **全部 IO 合计** | 芯片有总限额 | 以 ATmega328P 数据手册 Absolute Maximum 章节为准 | 别让多个脚同时满负荷 | 详见 [芯片页](./atmega328p) 第十节 |
@@ -377,7 +377,7 @@ SG90 堵转电流接近 1 A，MG996R 2.5 A 以上，**远超 `5V` 排针能给�
 | **插着 USB 又从 DC 座 / `VIN` 灌电，板子发烫** | 两路电源同时在推 | 只保留一路供电 |
 | **舵机 / 电机一转板子就重启** | 从 `5V` 排针取电，电流远超能力 | 外设独立供电，只共 `GND` |
 | **新换的裸 ATmega328P 烧不进去** | 新片出厂**没有 bootloader**，Flash 是空的 | 用 ICSP 先烧 bootloader，见第六节 |
-| **开发板选成了 Nano，上传就失败** | Nano 的 bootloader 波特率是 57600，UNO 是 115200 | 明确选 `Arduino Uno` |
+| **开发板选成了 Nano，上传就失败** | Nano 的 old bootloader 是 57600、新 bootloader 是 115200（`boards.txt` 的 `nano.menu.cpu.*.upload.speed`），UNO 是 115200；型号或选项选错就握不上手 | 明确选 `Arduino Uno` |
 | **烧过一次就再也连不上，`RESET` 一直是低** | 外接了复位元件，或 `RESET` 被强下拉 | 断开 `RESET` 上的外接器件 |
 | **插上 USB 毫无反应，`ON` 灯不亮** | 保险丝跳了（短路过），或线是充电线 | 拔掉所有外设等一分钟；换线；仍有问题量 `5V` |
 | **5 V 传感器直连 3.3 V 板，或反过来** | 两边电平不同，灌电流打坏输入脚 | 加分压或双向电平转换模块 |
@@ -425,18 +425,20 @@ SG90 堵转电流接近 1 A，MG996R 2.5 A 以上，**远超 `5V` 排针能给�
 
 ---
 
-**外部资料来源**
+## 参考资料
 
-| 内容 | 来源 |
-| --- | --- |
-| 板卡定位、USB Type-B 方口、32 针排针分组、DC 座 2.1 mm 内正、7～12 V 推荐输入（范围 6～20 V）、每脚 20 mA、3.3 V 引脚 50 mA、Flash 32 KB 中 0.5 KB 给 bootloader、尺寸 68.6 × 53.4 mm | Arduino 官方 UNO R3 产品页与用户手册（A000066），docs.arduino.cc |
-| ATmega16U2 作为 USB 转串口、第二组 ICSP 用于重刷 16U2 固件 | Arduino 官方 UNO R3 原理图（Rev3）与《更新 ATmega16U2 固件》指南 |
-| `NCP1117ST50T3G`（5 V）、`LP2985-33DBVR`（3.3 V）、PTC 自恢复保险丝、自动电源选择（比较器 + MOSFET）、`D13` LED 经运放缓冲 | 同上，Arduino UNO R3 原理图 |
-| `D0`～`D13` / `A0`～`A5` 与 PDx / PBx / PCx 的映射、`A0` = 数字脚 14 | Arduino AVR core 源码 `variants/standard/pins_arduino.h` |
-| optiboot 512 字节、UNO 上传波特率 115200、Nano 为 57600、fuse 值 0xFF / 0xDE / 0xFD | Arduino AVR core `boards.txt`（uno 与 nano 条目）与 `bootloaders/optiboot/optiboot_atmega328.hex` |
-| ATmega328P 器件签名 `0x1e950f`、fuse 分组、SPI 下载（ICSP）时序、每脚 40 mA 绝对上限 | Microchip / Atmel ATmega328P 数据手册（DS40002061，对应文档号 8271E），"Memory Programming" 与 "Electrical Characteristics" 章节 |
-| 芯片内核、内存布局、定时器与 PWM 通道、ADC 参数、I2C 上拉 | 站内 [ATmega328P 芯片系列页](./atmega328p) |
-| CH340 / CH341 系列驱动 `CH341SER` | 南京沁恒（WCH）官网驱动下载页 |
-| `avrdude` 参数（`-c stk500v1`、`-b 19200`、`-U` 写法） | avrdude 官方手册与 `avrdude.conf` 里的 programmer 定义 |
-| 舵机堵转电流量级、为何不能从板子取电 | 站内 [舵机控制](../../servo) |
-| 价格量级 | 站内口径，非官方报价，仅作量级参考 |
+| 内容 | 来源 | 链接 |
+| --- | --- | --- |
+| 板卡定位、USB Type-B 方口、32 针排针分组、DC 座 2.1 mm 内正、7～12 V 推荐输入（范围 6～20 V）、每脚 20 mA、3.3 V 引脚 50 mA、Flash 32 KB 中 0.5 KB 给 bootloader、尺寸 68.6 × 53.4 mm | Arduino 官方 UNO R3 产品页（A000066）与官方排针图（Pinout-UNOrev3，2021-10 更新） | [产品页](https://docs.arduino.cc/hardware/uno-rev3/) · [排针图 PDF](https://content.arduino.cc/assets/Pinout-UNOrev3_latest.pdf) |
+| ATmega16U2 作为 USB 转串口、第二组 ICSP 用于重刷 16U2 固件 | Arduino 官方 UNO R3 原理图（Rev3e，UNO-TH_Rev3e_sch.pdf）与《更新 ATmega16U2 固件》指南 | [原理图 PDF](https://content.arduino.cc/assets/UNO-TH_Rev3e_sch.pdf) |
+| `NCP1117ST50T3G`（5 V）、`LP2985-33DBVR`（3.3 V）、PTC `MF-MSMF050-2`、自动电源选择（比较器 + MOSFET）、`D13` LED 经运放缓冲 | 同上，Arduino UNO R3 原理图 | [原理图 PDF](https://content.arduino.cc/assets/UNO-TH_Rev3e_sch.pdf) |
+| `NCP1117` 的 1.0 A 标称与 800 mA 测试条件 | onsemi《NCP1117 1.0 A Low-Dropout Positive Fixed and Adjustable Voltage Regulators》数据手册 | [ncp1117-d.pdf](https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf) |
+| `LP2985` 的 150 mA 能力与封装 | TI《LP2985 150-mA Low-Noise Low-Dropout Regulator》数据手册 | [lp2985.pdf](https://www.ti.com/lit/ds/symlink/lp2985.pdf) |
+| `D0`～`D13` / `A0`～`A5` 与 PDx / PBx / PCx 的映射、`A0` = 数字脚 14、`AREF` 为脚 21 | Arduino AVR core 源码 `variants/standard/pins_arduino.h`（含 DIP-28 引脚注释） | [pins_arduino.h](https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/standard/pins_arduino.h) |
+| optiboot 512 字节、UNO 上传波特率 115200、`upload.maximum_size=32256`、fuse 值 0xFF / 0xDE / 0xFD、Nano 的 old bootloader 57600 | Arduino AVR core `boards.txt`（uno 与 nano 条目）与 `bootloaders/optiboot/optiboot_atmega328.hex` | [boards.txt](https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/boards.txt) |
+| ATmega328P 器件签名 `0x1e950f`、fuse 分组、SPI 下载（ICSP）时序、每脚 40 mA 绝对上限 | Microchip / Atmel ATmega328P 数据手册（DS40002061，对应文档号 8271E），"Memory Programming" 与 "Electrical Characteristics" 章节 | [ATmega328P.pdf](https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf) |
+| 芯片内核、内存布局、定时器与 PWM 通道、ADC 参数、I2C 上拉 | 站内 [ATmega328P 芯片系列页](./atmega328p) | — |
+| CH340 / CH341 系列驱动 `CH341SER` | 南京沁恒（WCH）官网驱动下载页 | [CH341SER](https://www.wch-ic.com/downloads/CH341SER_ZIP.html) |
+| `avrdude` 参数（`-c stk500v1`、`-b 19200`、`-U` 写法） | avrdude 官方手册与 `avrdude.conf` 里的 programmer 定义 | [avrdude 文档](https://avrdude.readthedocs.io/en/latest/) |
+| 舵机堵转电流量级、为何不能从板子取电 | 站内 [舵机控制](../../servo) | — |
+| 价格量级 | 站内口径，非官方报价，仅作量级参考 | — |
