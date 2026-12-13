@@ -90,7 +90,7 @@ function readState() {
   if (!fs.existsSync(STATE_PATH)) return {schema: 1, round: 0, pages: {}, backlog: DEFAULT_BACKLOG, rounds: []};
   const s = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
   s.pages ||= {};
-  s.backlog ||= DEFAULT_BACKLOG;
+  if (!Array.isArray(s.backlog)) s.backlog = DEFAULT_BACKLOG;
   s.rounds ||= [];
   return s;
 }
@@ -352,7 +352,7 @@ function seedState() {
   }
   // 删除已不存在的页
   for (const r of Object.keys(state.pages)) if (!fs.existsSync(abs(r))) delete state.pages[r];
-  if (!state.backlog || !state.backlog.length) state.backlog = DEFAULT_BACKLOG;
+  if (!Array.isArray(state.backlog)) state.backlog = DEFAULT_BACKLOG;
   saveState(state);
   console.log(`seed: ${files.length} 页（新增 ${added}），backlog ${state.backlog.length} 项`);
 }

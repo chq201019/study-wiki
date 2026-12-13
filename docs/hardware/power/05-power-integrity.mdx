@@ -11,7 +11,7 @@ description: "为什么去耦电容不是随便放一颗、直流偏压怎么吃
 
 这页讲的是电源轨上的"波形"，不是"电压"。
 
-**和站内其他页的分工**：[供电、电池与低功耗](../power-battery) 讲选型与电流账，[逻辑电平与供电预算速查](../power-levels) 讲电平与总电流，[PCB 基础](../../course/l1-hardware/04-pcb-basics) 讲布线基本功，[STM32 硬件设计要点](../../chips/stm32/hardware-design) 讲最小系统的去耦惯例。这页只回答一个问题：**一条电源轨要满足什么条件，才算"够干净"**，以及不干净时怎么定位。
+**和站内其他页的分工**：[供电、电池与低功耗](../power-battery) 讲选型与电流账，[电平与接口](../power-levels) 讲电平与总电流，[PCB 基础](../../course/l1-hardware/04-pcb-basics) 讲布线基本功，[STM32 硬件设计要点](../../chips/stm32/hardware-design) 讲最小系统的去耦惯例。这页只回答一个问题：**一条电源轨要满足什么条件，才算"够干净"**，以及不干净时怎么定位。
 
 ## 原理
 
@@ -394,7 +394,7 @@ void rail_watch_init_and_run(void)
 ## 下一步
 
 - 供电方案与电池账 → [供电、电池与低功耗](../power-battery)
-- 电平与总电流预算 → [逻辑电平与供电预算速查](../power-levels)
+- 电平与总电流预算 → [电平与接口](../power-levels)
 - 板级布线基本功 → [PCB 基础](../../course/l1-hardware/04-pcb-basics)
 - 电源被拉垮之后要防的那一层 → [保护电路：反接、过压、浪涌与 ESD](./06-protection)
 - 回到 [ESP32 零基础导读](../esp-basics/)
