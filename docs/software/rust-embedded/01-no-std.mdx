@@ -1,0 +1,412 @@
+---
+id: 01-no-std
+title: "no_std 起步：工具链、cortex-m-rt 与第一个点灯"
+sidebar_position: 1
+description: "蓝板 PC13 点灯全程：no_std/no_main/panic_handler、cortex-m-rt 的向量表与 memory.x、PAC/HAL/BSP 分层、probe-rs 烧录与 defmt 日志。"
+---
+
+# no_std 起步：工具链、cortex-m-rt 与第一个点灯
+
+## 这页解决什么问题
+
+你在电脑上写 Rust，习惯了 `println!`、`Vec`、`std::thread`。把同一份代码 `cargo build` 给单片机，第一步就卡住：目标平台没有操作系统，没有文件系统，没有堆，也没有进程入口。链接器还会告诉你缺一个 `panic_handler`，缺一个 `memory.x`，或者干脆说 `can't find crate for std`。
+
+这些报错不是配置错了，而是**裸机程序本来就不该有这些东西**。这一页从零把一个 Rust 程序送上 STM32F103C8T6 蓝板：先选对 target，再讲清 `no_std` 去掉的是什么，然后让 `cortex-m-rt` 接管启动流程，最后用 `probe-rs` 烧进去、用 `defmt` 把日志送回电脑。
+
+看完这一页，你应该能独立回答四个问题：为什么目标三元组不能随便选、`memory.x` 里的两个地址从哪来、`#[entry]` 之前芯片做了什么、以及程序不亮时先查哪一层。
+
+栏目首页在 [嵌入式 Rust](../rust-embedded/)，下一步是把这套东西换成 async：[embassy](./02-embassy)。如果你还没写过 C 版本的蓝板点灯，先看 [F103 芯片页](../../hardware/boards/stm/f103) 和 [蓝板实物页](../../hardware/boards/stm/blue-pill)，两边对照着看最省事。
+
+## 1. 先选对 target
+
+Rust 的交叉编译靠目标三元组（target triple）描述“给哪种 CPU、哪种环境生成代码”。裸机 Cortex-M 的三元组都以 `none-eabi` 结尾：`none` 表示没有操作系统，`eabi` 表示用 ARM 的嵌入式 ABI。选错内核不会立刻报错，而是生成一条芯片不认识的指令，跑起来直接 HardFault。
+
+| 芯片内核 | 目标三元组 | 典型芯片 |
+| --- | --- | --- |
+| Cortex-M0 / M0+ | `thumbv6m-none-eabi` | STM32F0、RP2040 的两个核、nRF51 |
+| Cortex-M3 | `thumbv7m-none-eabi` | STM32F103、STM32F1 全系 |
+| Cortex-M4 / M7（无 FPU） | `thumbv7em-none-eabi` | STM32F405 关掉 FPU 时、部分 M7 |
+| Cortex-M4F / M7F（有 FPU） | `thumbv7em-none-eabihf` | STM32F4、STM32G4、STM32H7 |
+| Cortex-M23 | `thumbv8m.base-none-eabi` | 部分低端 M23 |
+| Cortex-M33 | `thumbv8m.main-none-eabi` | STM32L5、STM32U5 |
+| Cortex-M33F | `thumbv8m.main-none-eabihf` | 带 FPU 的 M33 |
+
+蓝板上的 STM32F103C8T6 是 Cortex-M3，所以本篇用 `thumbv7m-none-eabi`。如果你手上的板子是 STM32F411 这类 M4F，把下面所有 `thumbv7m` 换成 `thumbv7em-none-eabihf` 即可，其余步骤不变。
+
+```bash
+# 只装需要的 target，不要把所有 thumb 目标都装上
+rustup target add thumbv7m-none-eabi
+
+# 确认工具链里有它
+rustup target list --installed
+rustc --print target-list | grep thumb
+```
+
+Rust 官方把裸机 target 放在 Tier 2（保证能构建，不保证在真实硬件上跑过），所以“能编译”不等于“能启动”。芯片能不能跑，取决于你后面写的 `memory.x`、启动文件和时钟配置。目标支持的层级可以查 [rustc 平台支持表](https://doc.rust-lang.org/rustc/platform-support.html)。
+
+烧录和调试用 `probe-rs`，它同时负责三件事：把 ELF 写进 Flash、复位并运行、通过 RTT 把 `defmt` 日志解码到终端。安装走官方脚本或 Cargo：
+
+```bash
+# 任选一种；Cargo 方式会顺带装 cargo-flash / cargo-embed
+cargo install probe-rs-tools --locked
+
+# 确认探针和芯片都能被识别
+probe-rs list
+probe-rs chip list | grep -i stm32f103
+```
+
+Linux 下普通用户默认没有 USB 设备权限，需要按 probe-rs 文档的 Probe Setup 一节装 udev 规则；Windows 与 macOS 通常插上就能用，个别探针要按同一节换驱动。`probe-rs chip list` 里的芯片名要和 `.cargo/config.toml` 里写的完全一致，常见写法是带封装后缀的 `STM32F103C8Tx`。
+
+它的工作方式是直接说 SWD 协议，不依赖 Keil、IAR 或 STM32CubeProgrammer。ST-Link、J-Link、CMSIS-DAP、甚至树莓派 Pico 刷成 Picoprobe 都能用。这对跨平台很重要：同一套命令在 Windows、Linux、macOS 上一样跑，CI 里也能烧板和跑测试。
+
+:::note[烧录器不是仿真器]
+`probe-rs run` 只做“写 Flash、复位、读日志”，不做指令级单步和断点。要单步调试，用 `probe-rs gdb` 或在编辑器里接 Debug Adapter；日常定位“程序有没有跑到这里”，日志比断点快得多。
+:::
+
+## 2. no_std 到底去掉了什么
+
+`std` 不是语言的一部分，而是一套建立在操作系统之上的标准库：文件、网络、线程、时间、动态内存分配，全都依赖系统调用。裸机没有系统调用，所以只能链接 `core`。`core` 保留了语言原语（整数、浮点、切片、`Option`、`Result`、原子操作），但不提供任何平台相关能力。
+
+| 能力 | `std` | `no_std` + `core` |
+| --- | --- | --- |
+| 堆分配（`Box`、`Vec`） | 有 | 默认没有，要自己接 `alloc` 和分配器 |
+| 集合类型（`HashMap` 等） | 有 | 没有，改用 `heapless` 等静态容器 |
+| 栈溢出保护 | 有 | 没有，靠链接脚本和 `flip-link` 这类工具 |
+| 程序启动前的初始化 | 有运行时 | 没有，由 `cortex-m-rt` 或芯片厂商的启动文件负责 |
+| 打印到终端 | `println!` | 没有，改用 RTT / UART / `defmt` |
+| 适用场景 | 应用、服务、工具 | 固件、bootloader、内核 |
+
+一个最小的 `no_std` 程序需要三个属性，缺一不可：
+
+```rust
+#![no_std]   // 不链接 std，只链接 core
+#![no_main]  // 不要 Rust 运行时的 main 入口
+
+use panic_halt as _; // 提供 #[panic_handler]
+
+#[cortex_m_rt::entry]
+fn main() -> ! {
+    loop {}
+}
+```
+
+- `#![no_std]`：把 `std` 从依赖图里去掉。注意它不会自动给你堆，也不会自动给你 `println!`。
+- `#![no_main]`：Rust 默认的 `main` 是由 C 运行时调用的，裸机没有 C 运行时。入口改由 `cortex-m-rt` 的 `#[entry]` 提供。
+- `#[panic_handler]`：`core` 里的 `panic!` 必须由最终二进制提供一个处理函数，否则链接失败。`panic-halt` 的做法是死循环停机；`panic-probe` 会把 panic 信息通过 RTT 或 `defmt` 发到电脑，并让主机端以非零状态退出，调试时更好用。
+
+`panic-probe` 的两种输出方式由 feature 决定：`print-rtt` 走 `rtt-target`，`print-defmt` 走 `defmt` 的传输层。用 `defmt` 时通常选后者，这样 panic 信息和普通日志走同一条通道。
+
+```toml
+[dependencies]
+panic-probe = { version = "0.3", features = ["print-defmt"] }
+```
+
+:::tip[panic 处理器只能有一个]
+`panic-halt`、`panic-probe`、`panic-itm` 都实现了 `#[panic_handler]`。同时依赖两个，链接器会报 `multiple definition of '__rust_start_panic'` 一类的错误。换调试方式时，记得把旧的 panic crate 从 `Cargo.toml` 里删掉。
+:::
+
+## 3. cortex-m-rt 接管了什么
+
+`cortex-m-rt` 是一个很小的运行时 crate，它不操作任何外设，只做启动阶段必须做的四件事：建立向量表、把 `.data` 从 Flash 拷到 RAM、把 `.bss` 清零、跳到你的 `#[entry]`。如果 target 带 FPU（`-eabihf`），它还会在跳转前使能 FPU。
+
+```mermaid
+flowchart TD
+    A["上电 / 复位"] --> B["从 0x08000000 读初始 SP<br/>从 0x08000004 读 Reset 向量"]
+    B --> C["Reset 处理函数"]
+    C --> D["拷贝 .data 到 RAM"]
+    D --> E["清零 .bss"]
+    E --> F{"target 带 FPU?"}
+    F -->|是| G["使能 FPU"]
+    F -->|否| H["跳过"]
+    G --> I["调用 #[entry] 标记的 main"]
+    H --> I
+    I --> J["你的初始化代码"]
+    J --> K["loop 或 executor"]
+```
+
+向量表被放在独立的 `.vector_table` 段里，所以 `size -A` 能把它和真正的代码分开统计。一个最小的 Cortex-M3 程序大概长这样：
+
+```text
+section             size         addr
+.vector_table      0x400    0x8000000
+.text               0x88    0x8000400
+.rodata              0x0    0x8000488
+.data                0x0   0x20000000
+.bss                 0x0   0x20000000
+```
+
+`.vector_table` 的 0x400 字节是 256 个 4 字节向量，前两个是初始栈指针和复位向量。`.text` 从 0x08000400 开始，是因为向量表占掉了最前面的 1 KB。这个布局不是固定的，芯片的 Flash 配置区、bootloader 预留区都会改变它。
+
+链接脚本由 `cortex-m-rt` 提供，叫 `link.x`；你只需要提供 `memory.x` 描述芯片的 Flash 和 RAM：
+
+```text
+/* STM32F103C8T6：64 KB Flash，20 KB SRAM */
+MEMORY
+{
+  FLASH : ORIGIN = 0x08000000, LENGTH = 64K
+  RAM   : ORIGIN = 0x20000000, LENGTH = 20K
+}
+```
+
+这两个地址来自芯片的存储器映射，不是随便填的：Cortex-M3 的代码区从 0x00000000 开始，STM32 把 Flash 重映射到 0x08000000；SRAM 固定在 0x20000000。写成 128K 会让链接器把代码放到不存在的地址，烧录后第一脚就 HardFault。
+
+栈指针默认放在 RAM 的最高地址，向下生长。`cortex-m-rt` 会根据 `MEMORY` 自动算出 `_stack_start`；只有要把栈放到 CCM 这类特殊 RAM 时，才需要自己写 `_stack_start`，并且必须 8 字节对齐。
+
+`memory.x` 不会自动被链接器找到，需要一个 `build.rs` 把它复制到 Cargo 的 `OUT_DIR`，再把该目录加进链接搜索路径：
+
+```rust
+use std::env;
+use std::fs::File;
+use std::io::Write;
+use std::path::PathBuf;
+
+fn main() {
+    let out = &PathBuf::from(env::var_os("OUT_DIR").unwrap());
+    File::create(out.join("memory.x"))
+        .unwrap()
+        .write_all(include_bytes!("memory.x"))
+        .unwrap();
+    println!("cargo:rustc-link-search={}", out.display());
+    println!("cargo:rerun-if-changed=memory.x");
+}
+```
+
+`.cargo/config.toml` 把 target 和链接参数固定下来，这样 `cargo build` 不需要每次手写一长串 `--target` 和 `RUSTFLAGS`：
+
+```toml
+[target.thumbv7m-none-eabi]
+runner = "probe-rs run --chip STM32F103C8Tx"
+rustflags = ["-C", "link-arg=-Tlink.x"]
+
+[build]
+target = "thumbv7m-none-eabi"
+```
+
+`rustflags` 里的 `-Tlink.x` 是关键：它让链接器使用 `cortex-m-rt` 的脚本，从而把向量表放到 Flash 开头、把 `.data`/`.bss` 放到 RAM。少了它，程序能编译，但入口地址和内存布局都不对。
+
+## 4. PAC / HAL / BSP 三层
+
+裸机 Rust 的外设访问通常分三层，越往下越接近寄存器，越往上越接近“这块板子”：
+
+| 层 | 作用 | STM32F103 的例子 | 什么时候用 |
+| --- | --- | --- | --- |
+| PAC | 由 SVD 文件生成的寄存器级 API，一个结构体对应一个外设 | `stm32f1xx-hal` 重新导出的 `pac` | HAL 没覆盖的外设、查寄存器细节 |
+| HAL | 在 PAC 上封装类型安全的外设驱动，实现 `embedded-hal` trait | `stm32f1xx-hal` 的 `gpio`、`serial`、`timer` | 绝大多数应用代码 |
+| BSP | 针对某块开发板预设引脚、时钟、外设 | `stm32f3-discovery` 这类板级 crate | 入门、快速验证 |
+
+PAC 的寄存器访问是“读—改—写”三段式，闭包参数让编译器检查字段，未设置的位保持默认值：
+
+```rust
+// 以 stm32f1xx-hal 重新导出的 PAC 为例；字段名以你锁定的版本为准
+let dp = pac::Peripherals::take().unwrap();
+
+// 打开 GPIOC 的时钟（APB2 上的 IOPCEN 位）
+dp.RCC.apb2enr.modify(|_, w| w.iopcen().set_bit());
+
+// 把 PC13 配成通用推挽输出（MODE13 = 10）
+dp.GPIOC.crh.modify(|_, w| w.mode13().output());
+```
+
+`Peripherals::take()` 只能成功一次，它保证每个外设结构体在程序里只有一个所有者。这是 Rust 在嵌入式里最有价值的一条约束：**同一个 UART 不可能被两个任务同时初始化**，编译器在类型层面就挡住了 C 里常见的重复初始化。
+
+想先看 C 里同样的寄存器操作，去 [C 语言主线](../c/) 的位运算与指针章节；两边对照，能直观看出“类型系统替你挡了什么”。
+
+HAL 把“先开时钟、再配寄存器、再算分频”这些步骤收进构造函数。以 `stm32f1xx-hal` 0.11 为例，它要求你在 feature 里明确写出芯片型号和密度：
+
+```toml
+[dependencies]
+stm32f1xx-hal = { version = "0.11", features = ["stm32f103", "medium"] }
+```
+
+`medium` 对应 64 KB / 128 KB Flash 的中容量器件；C8T6 是 64 KB，属于 medium。密度选错，HAL 可能把某些外设的地址算错，或者干脆不编译对应模块。
+
+## 5. 完整工程：蓝板 PC13 点灯
+
+下面是一个能直接跑的最小工程。目录结构：
+
+```text
+bluepill-blink/
+├── .cargo/
+│   └── config.toml
+├── Cargo.toml
+├── build.rs
+├── memory.x
+└── src/
+    └── main.rs
+```
+
+`Cargo.toml`：
+
+```toml
+[package]
+name = "bluepill-blink"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+panic-halt = "0.2"
+stm32f1xx-hal = { version = "0.11", features = ["stm32f103", "medium"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+```
+
+`src/main.rs`：
+
+```rust
+#![no_std]
+#![no_main]
+
+use panic_halt as _;
+use stm32f1xx_hal::{pac, prelude::*};
+
+#[cortex_m_rt::entry]
+fn main() -> ! {
+    // 取得外设所有权；只能 take 一次
+    let dp = pac::Peripherals::take().unwrap();
+
+    // 冻结时钟配置。这里保持复位后的 HSI 8 MHz，够点灯用
+    let mut rcc = dp.RCC.constrain();
+    let mut flash = dp.FLASH.constrain();
+    let _clocks = rcc.cfgr.freeze(&mut flash.acr);
+
+    // GPIOC 挂在 APB2 上；split 之后每个引脚都是独立类型
+    let mut gpioc = dp.GPIOC.split(&mut rcc.apb2);
+
+    // 蓝板的用户 LED 接 PC13，低电平点亮
+    let mut led = gpioc.pc13.into_push_pull_output(&mut gpioc.crh);
+    led.set_high(); // 先灭
+
+    loop {
+        led.set_low(); // 亮
+        cortex_m::asm::delay(2_000_000);
+        led.set_high(); // 灭
+        cortex_m::asm::delay(2_000_000);
+    }
+}
+```
+
+编译、烧录、运行：
+
+```bash
+cargo build --release
+cargo run --release
+```
+
+`cargo run` 会调用 `.cargo/config.toml` 里的 runner，也就是 `probe-rs run`。它先擦除并写入 Flash，再复位运行，最后把 RTT 通道接到终端。看到 `probe-rs` 打印擦除、写入和 `Finished`，板子上的绿灯开始闪，就说明启动流程、链接脚本、时钟和 GPIO 全部对上了。
+
+关于点亮逻辑要强调一次：**PC13 是低电平点亮**，因为 LED 一端接 3.3 V，另一端接 PC13。`set_low()` 才是亮，`set_high()` 是灭。另外 PC13 属于备份电源域，ST 数据手册对它的灌电流限制是 3 mA，点板载 LED 没问题，驱动继电器或高亮 LED 一定要换脚并加三极管。
+
+关于延时也要说实话：`cortex_m::asm::delay(n)` 只保证“至少 n 个 CPU 周期”，它用固定次数的循环实现，多数 Cortex-M 每轮循环约 3 个周期。所以 8 MHz 下 `delay(2_000_000)` 的下限是 0.25 s，实际约 0.75 s，而且会被中断拉长。它适合点灯和上电时序这种不要求精度的场合；要精确延时，用定时器或 `embassy-time`。
+
+## 6. 加上日志：defmt + RTT
+
+点灯只能告诉你“程序跑到了这里”，排错还需要变量值。裸机上最省事的日志方案是 `defmt` + RTT：日志格式化不在芯片上做，芯片只发送字符串索引和二进制参数，由电脑端的 `probe-rs` 还原成文本。这样固件里不用背 `core::fmt` 的格式化代码，Flash 占用小很多。
+
+`Cargo.toml` 加三个依赖，并把 `panic-halt` 换成 `panic-probe`：
+
+```toml
+[dependencies]
+defmt = "0.3"
+defmt-rtt = "0.4"
+panic-probe = { version = "0.3", features = ["print-defmt"] }
+```
+
+`main.rs` 里把两个 crate 引入（下划线表示只用它的全局注册，不直接调用）：
+
+```rust
+use defmt_rtt as _;
+use panic_probe as _;
+
+#[cortex_m_rt::entry]
+fn main() -> ! {
+    defmt::info!("blue pill booted");
+    // ... 初始化 ...
+    loop {
+        defmt::info!("tick");
+        cortex_m::asm::delay(2_000_000);
+    }
+}
+```
+
+`probe-rs run` 内置了 defmt 解码器，不需要额外装 `defmt-print`。日志级别用环境变量 `DEFMT_LOG` 控制，它在**编译期**过滤，没打开的级别不会进固件：
+
+```bash
+DEFMT_LOG=debug cargo run --release
+```
+
+Windows PowerShell 里写法不同：
+
+```powershell
+$env:DEFMT_LOG = "debug"
+cargo run --release
+```
+
+终端里出现带时间戳和源码位置的 `INFO tick`，就说明 RTT 通道、defmt 传输层和 `probe-rs` 三者都通了。如果只看到 `frame-index` 之类的乱码，通常是固件和主机端的 defmt 版本不匹配，或者 release 配置里没留调试信息；在 `[profile.release]` 里加 `debug = 2` 可以解决后者。
+
+### RTT 是怎么把日志送出来的
+
+RTT（Real-Time Transfer）不占 UART 引脚，而是在目标芯片的 RAM 里放一组环形缓冲区，外加一块描述缓冲区位置的控制块。目标端只做“把字节写进环”，主机端通过调试探针的 MEM-AP 直接读 RAM，再按同样的布局解析。整个过程不需要芯片参与搬运，所以对时序的影响很小。
+
+- **目标端**：`defmt-rtt` 负责注册全局 logger，拿到一块上行缓冲区；`defmt::info!` 把字符串索引和参数写进去。
+- **主机端**：`probe-rs` 找到控制块后轮询，读走新数据，用固件里的字符串表还原成文本。
+- **缓冲区满**：按 `defmt-rtt` 的配置决定是丢日志还是阻塞。无论哪种，都不要在中断里高频打印，否则实时性会被日志拖垮。
+
+RTT 也有代价：它要求调试探针一直连着。产品脱机运行时没有 RTT，日志要么改走 UART，要么存进 Flash 环形区，要么干脆只保留错误码。
+
+:::warning[日志不能当 printf 用]
+`defmt` 的字符串是编译期驻留的，`info!("value = {}", x)` 里的 `x` 必须实现 `defmt::Format`，不是 `core::fmt::Debug`。整数、浮点、切片、`Option` 这些常见类型都已经实现；自定义结构体要 `#[derive(defmt::Format)]`。另外 RTT 缓冲区很小，别在中断里高频打印，否则会阻塞或丢日志。
+:::
+
+## 7. 排错表
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `can't find crate for std` | 目标没有 `std`，但依赖里某个 crate 默认开了 `std` | 给依赖加 `default-features = false`，或换 `no_std` 版本 |
+| `#[panic_handler]` 重复定义 | 同时引入了 `panic-halt` 和 `panic-probe` | 只保留一个 |
+| `undefined reference to main` | 缺 `#[entry]`，或 `#![no_main]` 写成了 `#![no_std]` | 检查入口属性与 `cortex-m-rt` 依赖 |
+| `cannot find linker script link.x` | 没加 `-C link-arg=-Tlink.x` | 写进 `.cargo/config.toml` 的 `rustflags` |
+| `region FLASH overflowed` | `memory.x` 的 LENGTH 小于实际芯片，或代码太大 | 核对型号的 Flash 容量；开 `opt-level = "s"` 与 `lto` |
+| 烧录成功但不运行 | `memory.x` 地址错、向量表没放到 Flash 开头 | 用 `size -A` 看 `.vector_table` 是否在 0x08000000 |
+| `probe-rs` 找不到芯片 | 芯片名写错、探针没插好、Linux 没 udev 规则 | `probe-rs list`、`probe-rs chip list` 逐项核对 |
+| LED 一直不亮 | 以为高电平点亮；或 BOOT0 被拉高进了 bootloader | PC13 写低；确认 BOOT0 跳线在 0 |
+| 一上电就 HardFault | target 选错（M3 用了 M4F 的 target）、栈溢出 | 换 `thumbv7m-none-eabi`；查 `.bss` 与栈大小 |
+
+## 8. C 与 Rust 的概念对照
+
+| C 里的东西 | Rust 里的对应物 | 差别 |
+| --- | --- | --- |
+| 指针 + `malloc` | 引用 + 所有权；`heapless` 静态容器 | 默认没有堆，生命周期在编译期检查 |
+| `volatile uint32_t *` | `read_volatile` / `write_volatile`，或 PAC 的寄存器 API | 编译器不会优化掉 volatile 访问 |
+| `startup_stm32f103xb.s` | `cortex-m-rt` 的 `link.x` + `memory.x` | 启动流程由 crate 提供，不再手写汇编 |
+| `void EXTI0_IRQHandler(void)` | `#[interrupt] fn EXTI0()` | 函数名与向量表的绑定由宏检查 |
+| `printf` 重定向 | `defmt` + RTT，或 `embedded-io` 写 UART | 格式化在主机端完成，固件更小 |
+| `#define LED_PIN 13` | HAL 的 `pc13` 类型 | 引脚状态（输入/输出/复用）由类型表达 |
+
+## 9. 自检清单
+
+- [ ] `rustup target list --installed` 里有与内核匹配的 target，且 `.cargo/config.toml` 的 `[build] target` 与它一致。
+- [ ] `memory.x` 的 Flash 起始地址是 0x08000000，容量与芯片型号一致。
+- [ ] `build.rs` 会把 `memory.x` 复制到 `OUT_DIR` 并打印 `cargo:rustc-link-search`。
+- [ ] `rustflags` 里有 `-C link-arg=-Tlink.x`。
+- [ ] 只引入了一个 panic 处理器。
+- [ ] `size -A` 里 `.vector_table` 在 0x08000000，`.data`/`.bss` 在 0x20000000。
+- [ ] `probe-rs chip list` 能找到配置里的芯片名。
+- [ ] 知道 PC13 低电平点亮，且灌电流上限 3 mA。
+
+## 参考资料
+
+- [The Embedded Rust Book](https://docs.rust-embedded.org/book/)：交叉编译、PAC/HAL 分层与 `no_std` 的总体说明。
+- [A no_std Rust Environment](https://docs.rust-embedded.org/book/intro/no-std.html)：`core` 与 `std` 的能力对照表。
+- [Memory-mapped Registers](https://docs.rust-embedded.org/book/start/registers.html)：PAC 的 `read`/`write`/`modify` 语义与 HAL 的 `constrain`/`split`。
+- [The Embedonomicon](https://docs.rust-embedded.org/embedonomicon/)：从零构建 `no_std` 程序、链接脚本与 `memory.x` 的细节。
+- [cortex-m-rt 文档](https://docs.rs/cortex-m-rt/latest/cortex_m_rt/)：`#[entry]`、向量表、`memory.x`、`_stack_start` 与 `size -A` 的官方说明。
+- [stm32f1xx-hal 文档](https://docs.rs/stm32f1xx-hal/latest/stm32f1xx_hal/)：支持的芯片 feature、密度 feature 与常用初始化流程。
+- [probe-rs 安装](https://probe.rs/docs/getting-started/installation/) 与 [probe-rs run](https://probe.rs/docs/tools/probe-rs/)：安装方式、runner 配置、烧录与 RTT/defmt 日志。
+- [defmt book](https://defmt.ferrous-systems.com/)：延迟格式化、字符串压缩、`defmt-rtt` 传输与 `panic-probe`。
+- [rustc Platform Support](https://doc.rust-lang.org/rustc/platform-support.html)：`thumbv6m`/`thumbv7m`/`thumbv7em` 等 target 对应的内核。
+- [STM32F103C8 数据手册](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf)：存储器映射、PC13 的 3 mA 灌电流限制。
