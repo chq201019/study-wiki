@@ -1,0 +1,231 @@
+{
+  "round": 12,
+  "started_at": "2026-12-13T22:05:00+08:00",
+  "goal": "第 12 轮：校验 4 页（STC8051 / STM32H7 / ESP32-C6 / 第 10 轮新建的示波器页）；把 STM32 进阶的两页与 L5 的 OTA 课补成 280 行以上的完整一课；从 backlog p4 开「热设计与散热」栏目（3 页）；同步硬件板块首页的专题入口",
+  "state_before": {
+    "pages": 703,
+    "status": {"baseline": 435, "expanded": 16, "verified": 31, "polished": 190, "created": 31},
+    "backlog_before": 3,
+    "last_commit": "f687d20",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 11 轮已上线并回写台账（703 页，TODO/占位 0，backlog 3）。本轮选走 p4 thermal，余 bms p4 / canopen-lin p5；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 5",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V（12 条断言），之后只改过 description；重复校验收益低"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "handover 明确：板级数据源是 stm32-base 社区记录，不在资料红线，只在有实物核对时做"},
+      {"path": "docs/hardware/measurement/01-oscilloscope.mdx", "assertion_density": 174, "picked": true, "note": "第 10 轮新建、从未过 V；带宽/采样率/探头数字最容易被当真"},
+      {"path": "docs/course/l1-hardware/02-power.mdx", "assertion_density": 163, "picked": false, "reason": "第 10 轮 E1 刚重写并带 5 条来源，写完还没到需要独立复核的时点；留后续"},
+      {"path": "docs/hardware/measurement/02-current-logic.mdx", "assertion_density": 163, "picked": false, "reason": "同上，且本轮 V 已选示波器页，测量栏目一次一页"},
+      {"path": "docs/hardware/boards/mcu/stc8051.mdx", "assertion_density": 162, "picked": true},
+      {"path": "docs/hardware/boards/stm/h7.mdx", "assertion_density": 156, "picked": true},
+      {"path": "docs/hardware/boards/esp/esp32-c6.mdx", "assertion_density": 144, "picked": true}
+    ],
+    "e1_candidates": [
+      {"path": "docs/chips/stm32/peripherals.mdx", "lines": 112, "picked": true},
+      {"path": "docs/chips/stm32/rtos-dma-power.mdx", "lines": 93, "picked": true},
+      {"path": "docs/chips/stm32/ecosystem.mdx", "lines": 96, "picked": false, "reason": "工程目录/产物那部分第 11 轮刚写进 first-project 的附录，再扩会重复"},
+      {"path": "docs/chips/stm32/profiling-embedded.mdx", "lines": 109, "picked": false, "reason": "电流测量与第 10 轮的测量栏目重叠；本轮不做"},
+      {"path": "docs/course/l5-wireless/ota.mdx", "lines": 102, "picked": true}
+    ],
+    "e1_rationale": "handover 要求本轮「抽 2～3 页短课补到 280+」。STM32 进阶的两页（peripherals 112、rtos-dma-power 93）是 first-project 之后的主线，且都没有一条参考资料；OTA（102）是 L5 里唯一讲升级通道却没有实现细节的一课，与 L2 的分区表原理页互补。ecosystem 与 profiling 分别因与第 11 轮附录、与测量栏目重叠而跳过。",
+    "e2_candidates": [
+      {"slug": "hardware/thermal", "priority": 4, "picked": true, "why_verified": "全站「热设计」0 处、「结温」0 处、「θJA」0 处、「导热」0 处，「热阻」1 处、「散热」6 处，集中在 driver-timing、motor-driver、power-battery、module-wiring 四页的一句话；没有一页讲 θJA/θJC、结温计算、散热器与 TIM、铜箔/过孔散热、温升测量与降额。backlog 原写「13 页提到热设计」，实测口径与它不符，按实测修正。"},
+      {"slug": "hardware/bms", "priority": 4, "picked": false, "reason": "按 handover 安排留到第 13 轮；两个新栏目分两轮开，避免同轮两次改 sidebars 与互链"}
+    ]
+  },
+  "tasks": [
+    {
+      "id": "V-stc8051",
+      "lane": "V",
+      "path": "docs/hardware/boards/mcu/stc8051.mdx",
+      "title": "STC8051（STC89C52RC 最小系统板）",
+      "strict": true,
+      "lines_before": 514,
+      "focus": "逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 第 89～104 行规格表对 STC89C52RC 手册：增强型 8051、6T/12T、5.5～3.3 V、0～40 MHz（实际 48 MHz）、8 KB Flash、512 B SRAM、4 KB EEPROM、3 个 16 位定时器（T0/T1/T2）、8 个中断向量/4 级优先级/4 路外部中断、1 个 UART、15 位 WDT、无 ADC/PWM/I2C/SPI、35/39 个 IO、PDIP-40/LQFP-44/PLCC-44/PQFP-44、温度档；② 第 106～117 行 RAM 分层：低 128 B + 高 128 B（仅间接寻址）+ 256 B XRAM = 512 B，RD+ 系列 1280 B；③ 第 127～138 行 STC8H/STC8G 1T 代对比（1T 约快 12 倍、IRC 4～45 MHz、64 KB Flash、ADC 12 位约 800 ksps、1.9～5.5 V）；④ 第 191～248 行 PDIP-40 引脚分组、P0 开漏/其余准双向、P0 上拉 10K～4.7K、EA/ALE/PSEN、复位高电平、5 V 电平；⑤ 第 266～284 行串口 ISP 下载流程与「必须断电重开」的冷启动检测机制；⑥ 第 414～470 行 9600 bps @ 11.0592 MHz 的定时器初值与 SMOD 设置，按公式复算；⑦ 第 515～545 行电气：5 V 逻辑、空闲/掉电模式与唤醒源；功耗页刻意不给具体数，核对是否该保留这种写法。补 `## 参考资料`：STC89C52RC 手册（stcmicro PDF）、AT89C52（Microchip doc0313）对照。",
+      "sources": [
+        "https://www.stcmicro.com/datasheet/STC89C52RC.pdf",
+        "https://ww1.microchip.com/downloads/en/DeviceDoc/doc0313.pdf"
+      ]
+    },
+    {
+      "id": "V-h7",
+      "lane": "V",
+      "path": "docs/hardware/boards/stm/h7.mdx",
+      "title": "STM32H7（NUCLEO-H743ZI2）",
+      "strict": true,
+      "lines_before": 684,
+      "focus": "逐条核对（每条给结论）：① 第 113～148 行规格表对 DS12110 Rev 10 Table 2：480 MHz/VOS0、2 MB 双 bank Flash、约 1 MB RAM（192 KB TCM + 864 KB 用户 SRAM + 4 KB 备份）、168/140 GPIO、3 个 16 位 ADC 3.6 MSPS 36 通道、2 路 12 位 DAC、2 比较器/2 运放、DFSDM、定时器（2 高级 + 2×32 位 + 10 通用 + 2 基本 + 5 LPTIM + HRTIM 2.1 ns）、4 USART+4 UART+1 LPUART 12.5 Mbit/s、6 SPI、4 I2C、4 SAI、2 SDMMC、2 FDCAN、USB FS+HS、以太网、DCMI、LTDC、DMA2D+JPEG、FMC+QUADSPI、1.62～3.6 V；② 第 154～169 行 RAM 分布与 DMA 可达性：ITCM 64 KB@0x0、DTCM 128 KB@0x20000000、AXI 512 KB@0x24000000、SRAM1/2 128 KB、SRAM3 32 KB、SRAM4 64 KB、备份 4 KB；TCM 只能 MDMA、BDMA 只能 SRAM4/备份；③ 第 177～183 行 Flash 结构（2 MB 双 bank 8×128 KB；H750 128 KB）与 RM0433 Table 17 等待周期；④ 第 711～742 行电气：VOS0 与 480 MHz 前提、VCAP 2.2 µF（DS12110 Table 25/124）、功耗量级；⑤ 第 722～731 行 VCAP 电容数量与接法；⑥ 第 273～286 行 NUCLEO-H743ZI2 的 LED/按键（UM2409 §7.6）；⑦ 第 326～352 行 SDK/工具链版本（STM32CubeH7 与 HAL 版本）是否可核对。补 `## 参考资料`：DS12110、RM0433、UM2409。",
+      "sources": [
+        "https://www.st.com/resource/en/datasheet/stm32h743zi.pdf",
+        "https://www.st.com/resource/en/reference_manual/rm0433-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/user_manual/um2409-stm32h7-nucleo-144-boards-mb1364-stmicroelectronics.pdf"
+      ]
+    },
+    {
+      "id": "V-esp32c6",
+      "lane": "V",
+      "path": "docs/hardware/boards/esp/esp32-c6.mdx",
+      "title": "ESP32-C6（ESP32-C6-DevKitC-1）",
+      "strict": true,
+      "lines_before": 717,
+      "focus": "逐条核对（每条给结论）：① 第 88～110 行规格表对 ESP32-C6 数据手册：512 KB HP SRAM + 16 KB LP SRAM、Wi-Fi 6 1T1R 150 Mbps、BLE 5.3、802.15.4-2015 250 kbps、USB Serial/JTAG FS 12 Mbps、30（QFN40）/22（QFN32）GPIO、1 个 12 位 ADC 7 通道（GPIO0～6）、无 DAC、2 个 54 位 GPTimer、LEDC 6 通道最高 20 位、RMT 4 通道（2 发 2 收）、MCPWM 1 组、PCNT 1×4×2、I2S 1、2 I2C（HP+LP）、2 SPI、3 UART（2 HP+1 LP，FIFO 128/16）、2 TWAI、PARLIO/SDIO/SDM/GDMA 3+3、安全套件、QFN40/QFN32 5×5；② 第 112～118 行 512 KB 口径；③ 第 132～150 行 C3/C6/S3 对比（GPIO、512+16 KB、Wi-Fi 6、BLE 5.3、802.15.4、USB、PSRAM）；④ 第 228～330 行 GPIO 0～30、QFN32 的 22 个、strapping、片内 Flash 脚、ADC 通道、LP IO；⑤ 第 783～880 行电气：3.0～3.6 V、0.75/0.25×VDD、40/28 mA、45 kΩ、总电流上限；电流表（Wi-Fi 6 峰值、BLE、802.15.4、light/deep sleep）对 Table 5-x；⑥ 第 96 行片内温度传感器与第 108 行安全特性。补 `## 参考资料`：C6 数据手册、C6 TRM、DevKitC-1 用户指南、ESP-IDF C6 GPIO 文档。",
+      "sources": [
+        "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-c6_technical_reference_manual_en.pdf",
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/index.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c6/api-reference/peripherals/gpio.html"
+      ]
+    },
+    {
+      "id": "V-oscilloscope",
+      "lane": "V",
+      "path": "docs/hardware/measurement/01-oscilloscope.mdx",
+      "title": "示波器与探头：带宽、采样率与接地",
+      "strict": true,
+      "lines_before": 299,
+      "focus": "这是第 10 轮新建、从未过 V 的一页，按「新建页首次校验」对待，逐条核对（每条给结论）：① 第 31 行 −3 dB/70.7% 与「100 MHz 测 100 MHz 只剩约七成」（R&S 基础文档）；② 第 36～40 行 tr≈0.35/BW 与 Keysight 5988-8008EN 的「理论 0.339、实用 0.35」；③ 第 42～49 行带宽/tr 表逐行复算（50 MHz→7 ns、100→3.5、200→1.75、350→1.0、500→0.7、1 GHz→350 ps）与「3 倍余量」；④ 第 53～58 行 3～5 倍规则、0.5/tr 主频、250 MHz/150 MHz 两条合成验算（1.4 ns→10.1 ns/1%、2.33 ns→10.27 ns/2.7%）；⑤ 第 60～61 行平坦响应 0.4～0.5 系数；⑥ 第 66～90 行系统带宽公式与四行表（98 MHz/3.57 ns、70.7/4.95、186/1.88、354/0.99；5 ns 信号读数 6.14/7.04/5.34/5.10 与误差 23/41/6.8/1.9%）；⑦ 第 96～109 行记录长度表、采样率 ≥2.5× 带宽、90 MHz 用 100 MSa/s 折成 10 MHz；⑧ 第 119～136 行 8 位 256 台阶、8 V/256≈31 mV、SNR=6.02N+1.76（49.9/62.0/74.0）、ENOB 公式（ADI MT-003）；⑨ 第 148～215 行 10:1 探头代价、10 MΩ∥约 10 pF、补偿电容、地线电感、1×/10× 带宽与输入阻抗；⑩ 第 237～280 行六个典型测量设置、纹波三动作（AC 耦合 + 20 MHz 带宽限制 + 地弹簧）、探头负载；⑪ 第 415～422 行六条参考资料逐条打开验证可访问，失效的换同等级来源（Keysight 5988-8008EN、R&S 买家指南、Tektronix 3AW_19134_2、Yokogawa 701946、ADI MT-003、Espressif LEDC）。",
+      "sources": [
+        "https://helpfiles.keysight.com/sp/PD1000A/Content/PD1500A%20DPT%20Tests/5988-8008en.pdf",
+        "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html",
+        "https://download.tek.com/document/3AW_19134_2.pdf",
+        "https://tmi.yokogawa.com/bx/solutions/products/data-acquisition-equipment/scopecorders/voltage-probes/701946-miniature-passive-probe/",
+        "https://www.analog.com/media/en/training-seminars/tutorials/MT-003.pdf"
+      ]
+    },
+    {
+      "id": "E1-peripherals",
+      "lane": "E1",
+      "path": "docs/chips/stm32/peripherals.mdx",
+      "title": "STM32 常用外设实战",
+      "strict": true,
+      "lines_before": 112,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留现有 HAL 骨架与「STM32 方言」叙述）：① GPIO/EXTI 补 NVIC 优先级设置、EXTI 线与 AFIO 映射（F1 的 AFIO->EXTICR）、回调只清标志的写法；② UART 补 DMA 收发 + IDLE 中断的完整流程（与 rtos-dma-power 的 DMA 节互相引用，不重复讲原理）、错误回调（ORE/FE/NE）处理；③ ADC 补多通道 + DMA + 过采样/校准（F1 的 ADC 校准必须在启动前）、Vrefint 反推 VDDA 的公式与代码；④ TIM 补输入捕获测频/测占空比、编码器接口、PWM + DMA 改占空比、更新中断；⑤ I2C 补时序参数（标准/快速模式、上升时间）、时钟拉伸、地址左移的完整对照；⑥ SPI 补四种模式（CPOL/CPHA）与常见从机配置、DMA 全双工；⑦ 每个外设一段「最小可跑代码 + 常见错误现象」；⑧ mermaid：外设初始化与中断/ DMA 数据流；⑨ `## 参考资料` ≥3 条（RM0008、PM0056、DS5319）。代码 ≥4 段，表格 ≥3 张。",
+      "sources": [
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+      ]
+    },
+    {
+      "id": "E1-rtos-dma-power",
+      "lane": "E1",
+      "path": "docs/chips/stm32/rtos-dma-power.mdx",
+      "title": "STM32 进阶：DMA、FreeRTOS 与低功耗",
+      "strict": true,
+      "lines_before": 93,
+      "target_lines": "280~340",
+      "focus": "补成完整一课：① DMA 补 F1 的 DMA1 七通道请求映射表（USART1_RX=通道 5 等）、内存到内存、循环/双缓冲、传输完成/半完成中断、与 Cache 无关但要注意的地址对齐；② FreeRTOS 补 FreeRTOSConfig 关键项（heap_4、configTOTAL_HEAP_SIZE、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW、configMAX_SYSCALL_INTERRUPT_PRIORITY）、栈溢出钩子、任务优先级与抢占、队列/信号量/事件组的选择表；③ 低功耗补 F103 数据手册的 Sleep/Stop/Standby 电流与唤醒时间口径、RTC 唤醒、EXTI 唤醒、进入 Stop 前 GPIO 配置、唤醒后时钟恢复的完整代码；④ 三者的组合：低功耗 + RTOS 的 tickless idle；⑤ 常见坑表（DMA 缓冲放错、栈溢出、configASSERT 卡死、HAL_Delay）；⑥ mermaid：DMA 数据流或低功耗状态机；⑦ `## 参考资料` ≥3 条（RM0008、DS5319、FreeRTOS 文档、CMSIS-RTOS2 文档）。代码 ≥3 段，表格 ≥3 张。",
+      "sources": [
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+        "https://www.freertos.org/",
+        "https://arm-software.github.io/CMSIS_5/RTOS2/html/index.html"
+      ]
+    },
+    {
+      "id": "E1-ota",
+      "lane": "E1",
+      "path": "docs/course/l5-wireless/ota.mdx",
+      "title": "OTA 升级",
+      "strict": true,
+      "lines_before": 102,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留三种通道、回滚、自检清单）：① HTTP OTA 的最小实现：`esp_https_ota` 的配置结构、证书/服务器校验、分块写入、进度回调、失败清理；② 分区表：factory/ota_0/ota_1 与 otadata 的布局、`idf.py partition-table` 查看、分区大小估算；③ 回滚：`esp_ota_mark_app_valid_cancel_rollback` 的调用时机、`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`、自检超时；④ 固件签名与安全启动 v2 的关系、签名私钥的保管边界（不写具体密钥）；⑤ 批量升级：分批/灰度、版本号与设备组、限速与重试、升级失败率统计；⑥ 与 STM32 IAP/bootloader 的对照表（向量表重定位、双 bank、串口/CAN 升级）；⑦ 失败模式表（下载中断、校验失败、启动崩溃、回滚失败）；⑧ mermaid：升级状态机；⑨ `## 参考资料` ≥3 条（ESP-IDF OTA、分区表、MCUboot、ESP-IDF secure boot 或 bootloader 文档）。代码 ≥3 段（C、bash、python 服务器端或 curl），表格 ≥3 张。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html",
+        "https://docs.mcuboot.com/"
+      ]
+    },
+    {
+      "id": "E2-thermal-index",
+      "lane": "E2",
+      "path": "docs/hardware/thermal/index.mdx",
+      "title": "热设计与散热：结温、热阻与散热路径",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（芯片烫手但不知道会不会坏；外壳温度不等于结温；数据手册的 θJA 是在特定测试板上测的）；② 三条散热路径（芯片→封装→PCB/散热器→环境；传导/对流/辐射）与一张路径图；③ 什么时候需要认真做热设计（功耗 >0.5 W、密闭外壳、高温环境、电池旁边、长期满载）；④ 三页目录与阅读顺序（01 结温与热阻 → 02 散热路径与测量）；⑤ 与站内分工（power/04-lowpower-design、power/05-power-integrity、pcb/02-layout-rules、measurement/ 测温、manufacturing/ 老化）；⑥ 安全边界（散热器带电、导热膏、风扇与开孔）。",
+      "sources": [
+        "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+        "https://www.ti.com/lit/an/snva419c/snva419c.pdf"
+      ],
+      "links_required": ["docs/hardware/thermal/01-junction-temperature.mdx", "docs/hardware/thermal/02-cooling-and-measurement.mdx"]
+    },
+    {
+      "id": "E2-thermal-junction",
+      "lane": "E2",
+      "path": "docs/hardware/thermal/01-junction-temperature.mdx",
+      "title": "结温与热阻：θJA、θJC 与 Tj 怎么算",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-junction-temperature）：① 热阻网络与欧姆类比：Tj = Ta + P×θJA、θJC/θJB/θJA/ψJT/ψJB 的定义与测试条件（JEDEC JESD51 口径，经 TI SPRA953C 说明）；② 数据手册怎么读：θJA 的测试板条件（1S0P/2S2P 口径）、θJC 用于散热器计算、ψJT 用于估结温、θJA 不能跨封装/跨板照搬；③ 功耗 P 怎么算：LDO 线性损耗 (Vin−Vout)×I、DC-DC 损耗、MCU 动态功耗 P=C·V²·f + 静态、IO 驱动与射频峰值；④ 三个算例：AMS1117 5→3.3 V/500 mA、STM32F103 72 MHz 满载、ESP32-S3 峰值发射；⑤ 瞬态热阻抗 Zth 与脉冲负载；⑥ 降额：Tj max、85/105/125 ℃ 后缀、长期可靠性与温度循环（只写手册给的限值，不编寿命数字）；⑦ mermaid：热阻网络；⑧ ≥2 段带语言代码：python 算 Tj 与所需 θSA、c 读 STM32/ESP32 内部温度传感器；⑨ `## 参考资料` ≥3 条（SPRA953C、SNVA419C、ST DS5319 或 DS12110 热特性表、Espressif S3 数据手册）。表格 ≥3 张。",
+      "sources": [
+        "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+        "https://www.ti.com/lit/an/snva419c/snva419c.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+      ],
+      "links_required": ["docs/hardware/thermal/index.mdx", "docs/hardware/thermal/02-cooling-and-measurement.mdx", "docs/hardware/power/04-lowpower-design.mdx"]
+    },
+    {
+      "id": "E2-thermal-cooling",
+      "lane": "E2",
+      "path": "docs/hardware/thermal/02-cooling-and-measurement.mdx",
+      "title": "散热路径与温升测量：散热器、TIM 与铜箔",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-cooling-and-measurement）：① 散热手段全景：PCB 铜箔面积与过孔阵列、散热焊盘（EPAD）、散热器（θSA、自然对流 vs 强制风冷）、导热界面材料（TIM 的 W/mK、厚度、接触热阻）、灌封与外壳；② 散热器选型：θSA ≤ (Tj−Ta)/P − θJC − θTIM，给一个带算例的完整流程；③ 外壳与风道：密闭外壳的等效热阻、开孔位置、风扇曲线与风量（只写方法，不编具体型号数据）；④ 测量：K 型热电偶的焊接/粘贴、红外热像的发射率、内部温度传感器校准、用 ψJT 反推 Tj；⑤ 温升测试步骤：稳态判据、环境温度记录、最坏工况（满载 + 最高环温 + 密闭）、数据表模板；⑥ 降额与可靠性：结温余量、热循环、导热膏老化；⑦ 常见错误表（只测外壳、风扇对着散热器吹反、TIM 涂太厚、过孔不够）；⑧ mermaid：散热路径与热阻串联；⑨ ≥2 段带语言代码：python 散热器选型计算（含 TIM 与余量）、c 读内部温度并做超温保护；⑩ `## 参考资料` ≥3 条（SPRA953C、SNVA419C、Henkel 导热材料页、ST/Espressif 数据手册热特性）。表格 ≥3 张。",
+      "sources": [
+        "https://www.ti.com/lit/an/spra953c/spra953c.pdf",
+        "https://www.ti.com/lit/an/snva419c/snva419c.pdf",
+        "https://www.henkel-adhesives.com/us/en/products/thermal-management-materials.html",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+      ],
+      "links_required": ["docs/hardware/thermal/index.mdx", "docs/hardware/thermal/01-junction-temperature.mdx", "docs/hardware/measurement/index.mdx"]
+    },
+    {
+      "id": "Q-hardware-index",
+      "lane": "Q",
+      "path": "docs/hardware/index.mdx",
+      "title": "硬件开发（板块首页）",
+      "strict": false,
+      "lines_before": 82,
+      "focus": "① 第 50 行标题「七个横向专题」→「八个横向专题」；② 第 52 行「下面七个专题」与第 65 行「这七个专题」同步改成八；③ 专题表尾（第 62 行测量与仪器之后）加一行：| [**热设计与散热**](./thermal/) | 结温与热阻、散热器与导热界面材料、PCB 铜箔与过孔散热、温升测量与降额 | 板子发烫、要过高温环境或做密闭外壳时 |。其余段落不动。"
+    }
+  ],
+  "sidebar_notes": [
+    "hardwareSidebar 在「测量与仪器（3 篇）」分类（sidebars.ts 第 256～266 行）之后、「射频与天线（5 篇）」（第 267 行）之前插入热设计分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: '热设计与散热（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'hardware/thermal/index'},\n  items: [\n    'hardware/thermal/index',\n    'hardware/thermal/01-junction-temperature',\n    'hardware/thermal/02-cooling-and-measurement',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-012.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-012.json 无 4xx/5xx；ST 要带浏览器 UA；JEDEC 站点 403，热阻定义引 TI SPRA953C 的转述",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 703 → 706 页，build/**/index.html ≥ 708",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-012.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 在第 11 轮已收到 3 条）。",
+    "V 不选 l4：第 9 轮已核过 12 条断言，之后只改过 description（第 11 轮 Q），重复校验收益低；也不选 stm32-minimum-board，按 handover 只在有实物核对时做。measurement/01 是第 10 轮新建、从未过 V 的页，本轮按「新建页首次校验」补上。",
+    "E1 选 STM32 进阶两页 + OTA：三页都没有一条参考资料；ecosystem 因与第 11 轮 first-project 附录（工程目录与产物）重叠而跳过，profiling-embedded 因与第 10 轮测量栏目重叠而跳过。",
+    "E2 按 handover 只开一个栏目（热设计与散热，3 页），bms 留第 13 轮。backlog 的「13 页提到热设计」已按实测修正：热设计 0、结温 0、θJA 0、导热 0、热阻 1、散热 6，集中在 4 个文件的一句话。",
+    "Q 只有一条：hardware/index.mdx 七→八 + 热设计专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（测量与仪器之后）。",
+    "来源已实测：STC89C52RC（stcmicro PDF）200、AT89C52（Microchip doc0313）200、ST H7 三份（带 UA）200、C6 数据手册/TRM/DevKitC/GPIO 200、示波器页六条参考资料 200、ESP-IDF OTA 与分区表 200、MCUboot 200、FreeRTOS 与 CMSIS-RTOS2 200、TI SPRA953C/SNVA419C 200、Henkel 导热材料页 200。JEDEC 站点（jesd51-1 / 热标准页）对本机 403，热阻定义改引 TI SPRA953C 的转述并在正文注明原始标准号。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带浏览器 UA 的 fetch 200；raspberrypi.com 文档站 403（用 datasheets PDF）；NXP 全站 PDF 404；Nordic/silabs 403。",
+    "发布提醒：主工作区 docs/ 下仍有 5 个未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-012.json。"
+  ]
+}
