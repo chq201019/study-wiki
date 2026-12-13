@@ -361,8 +361,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "把点灯流程补成完整一课：时钟树逐项算清并给配置代码、链接脚本与 map 读法、SWD/ISP 两套烧录与排错矩阵、验收判据；数据来自 RM0008 / DS5319 / PM0056 / AN2586 / AN2606。",
-      "source_count": 5
+      "notes": "把点灯流程补成完整一课：时钟树逐项算清并给配置代码、链接脚本与 map 读法、SWD/ISP 两套烧录与排错矩阵、验收判据；数据来自 RM0008 / DS5319 / PM0056 / AN2586 / AN2606。"
     },
     "docs/chips/stm32/flash-eeprom.mdx": {
       "title": "11 Flash 读写与 EEPROM 模拟",
@@ -467,8 +466,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从对照表升级为「对照 + 双份可跑代码」：四个外设各给 ESP-IDF 与 STM32 HAL 两段实现，另补时钟/总线、中断、RTOS、分区表与 OTA 四张对照表与验收清单。",
-      "source_count": 9
+      "notes": "从对照表升级为「对照 + 双份可跑代码」：四个外设各给 ESP-IDF 与 STM32 HAL 两段实现，另补时钟/总线、中断、RTOS、分区表与 OTA 四张对照表与验收清单。"
     },
     "docs/chips/stm32/hal-ll-register.mdx": {
       "title": "01 HAL / LL / 寄存器：三种抽象层",
@@ -1019,12 +1017,12 @@
     "docs/course/l1-hardware/02-power.mdx": {
       "title": "电源与电源树",
       "section": "course/l1-hardware",
-      "lines": 83,
+      "lines": 294,
       "status": "expanded",
       "lane": "E1",
       "round": 10,
-      "claim_score": 42,
-      "desc_len": 73,
+      "claim_score": 163,
+      "desc_len": 81,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1081,18 +1079,17 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "以 ESP32-S3 裸芯片为主线重写最小系统：复位 RC 与电源上升时间、晶振负载电容算例、去耦分频段、启动脚三平台对照、四信号测量方法与排查决策树，全部数字指到 ESP32-S3 数据手册 / Schematic Checklist / AN2586 / AVR042。",
-      "source_count": 8
+      "notes": "以 ESP32-S3 裸芯片为主线重写最小系统：复位 RC 与电源上升时间、晶振负载电容算例、去耦分频段、启动脚三平台对照、四信号测量方法与排查决策树，全部数字指到 ESP32-S3 数据手册 / Schematic Checklist / AN2586 / AVR042。"
     },
     "docs/course/l1-hardware/04-pcb-basics.mdx": {
       "title": "从面包板到 PCB",
       "section": "course/l1-hardware",
-      "lines": 90,
+      "lines": 280,
       "status": "expanded",
       "lane": "E1",
       "round": 10,
-      "claim_score": 18,
-      "desc_len": 74,
+      "claim_score": 71,
+      "desc_len": 63,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1104,12 +1101,12 @@
     "docs/course/l1-hardware/05-soldering.mdx": {
       "title": "焊接与返修",
       "section": "course/l1-hardware",
-      "lines": 89,
+      "lines": 288,
       "status": "expanded",
       "lane": "E1",
       "round": 10,
-      "claim_score": 11,
-      "desc_len": 51,
+      "claim_score": 53,
+      "desc_len": 57,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -2099,17 +2096,16 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 DS v1.9 / TRM v1.3 / ESP-IDF v5.5.2 源码核对 12 条：11 条正确或补依据、1 条实质错误（ADC 13 位）已改正并加取舍表；衰减档、VIH、PSRAM 电流、EOL 四处按证据收窄。",
-      "source_count": 5
+      "notes": "按 DS v1.9 / TRM v1.3 / ESP-IDF v5.5.2 源码核对 12 条：11 条正确或补依据、1 条实质错误（ADC 13 位）已改正并加取舍表；衰减档、VIH、PSRAM 电流、EOL 四处按证据收窄。"
     },
     "docs/hardware/boards/esp/esp32-s3.mdx": {
       "title": "ESP32-S3（ESP32-S3-DevKitC-1）",
       "section": "hardware/boards/esp",
-      "lines": 1078,
+      "lines": 1119,
       "status": "verified",
       "lane": "V",
       "round": 10,
-      "claim_score": 193,
+      "claim_score": 234,
       "desc_len": 132,
       "issues": [],
       "claims_checked": 0,
@@ -2397,8 +2393,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 DS40002061B 逐条核对 30 条：正确 25、已改正 5；功耗表原本引错成 ATmega48A 的表，换回 328P 的 Table 29-8 并补 8 MHz/5 V 值；改文档号、封装名与 bootloader 出处，补全参考资料。",
-      "source_count": 5
+      "notes": "按 DS40002061B 逐条核对 30 条：正确 25、已改正 5；功耗表原本引错成 ATmega48A 的表，换回 328P 的 Table 29-8 并补 8 MHz/5 V 值；改文档号、封装名与 bootloader 出处，补全参考资料。"
     },
     "docs/hardware/boards/mcu/domestic.mdx": {
       "title": "GD32 / CH32 / AT32（国产 MCU 三家）",
@@ -2491,8 +2486,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 SLAS735J / SLAU144 / SLAU772A 核对 15 条：已改正 6 条（G2153 ADC、UCA0 收发脚、LPM3/LPM0 的 GIE、SREF_0、表号），另有 3 条降级或补依据；其中收发脚写反与缺 GIE 会直接让读者调不通。",
-      "source_count": 6
+      "notes": "按 SLAS735J / SLAU144 / SLAU772A 核对 15 条：已改正 6 条（G2153 ADC、UCA0 收发脚、LPM3/LPM0 的 GIE、SREF_0、表号），另有 3 条降级或补依据；其中收发脚写反与缺 GIE 会直接让读者调不通。"
     },
     "docs/hardware/boards/mcu/nrf52-devkit.mdx": {
       "title": "nRF52840 DK / Dongle（Nordic 官方板）",
@@ -2658,15 +2652,13 @@
     "docs/hardware/boards/stm/f4.mdx": {
       "title": "STM32F4（探索者 STM32F407ZGT6）",
       "section": "hardware/boards/stm",
-      "lines": 873,
+      "lines": 898,
       "status": "verified",
       "lane": "V",
       "round": 10,
-      "claim_score": 234,
-      "desc_len": 162,
-      "issues": [
-        "description 偏长（162 字）"
-      ],
+      "claim_score": 255,
+      "desc_len": 142,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -2677,15 +2669,13 @@
     "docs/hardware/boards/stm/g4.mdx": {
       "title": "STM32G4（NUCLEO-G474RE）",
       "section": "hardware/boards/stm",
-      "lines": 777,
+      "lines": 791,
       "status": "verified",
       "lane": "V",
       "round": 10,
-      "claim_score": 195,
-      "desc_len": 212,
-      "issues": [
-        "description 偏长（212 字）"
-      ],
+      "claim_score": 197,
+      "desc_len": 144,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -2738,7 +2728,9 @@
       "round": 9,
       "claim_score": 263,
       "desc_len": 164,
-      "issues": [],
+      "issues": [
+        "description 偏长（164 字）"
+      ],
       "claims_checked": 12,
       "fixes": 7,
       "sources": [
@@ -2761,8 +2753,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 DS10198 Rev 11 / DS11912 / RM0351 / UM1724 Rev 17 核对 12 条：5 条已改正（Run 电流口径、L452 Stop2、表号、文档版本、STOP2 进入条件），其余正确或补依据。",
-      "source_count": 4
+      "notes": "按 DS10198 Rev 11 / DS11912 / RM0351 / UM1724 Rev 17 核对 12 条：5 条已改正（Run 电流口径、L452 Stop2、表号、文档版本、STOP2 进入条件），其余正确或补依据。"
     },
     "docs/hardware/boards/stm/nucleo.mdx": {
       "title": "ST 官方 NUCLEO 开发板（NUCLEO-64 系列）",
@@ -3630,9 +3621,9 @@
       "notes": "从 65 行扩到 351 非空行：补地址语法、保留地址、冲突五形态、TCA9548A、总线恢复、扫描代码与 i2cdetect 验证。"
     },
     "docs/hardware/index.mdx": {
-      "title": "硬件开发（板块首页）",
+      "title": "硬件开发",
       "section": "hardware",
-      "lines": 81,
+      "lines": 82,
       "status": "polished",
       "lane": "Q",
       "round": 10,
@@ -3644,8 +3635,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "板块首页专题计数与专题表补齐，工业现场总线栏目可从首页进入。",
-      "source_count": 0
+      "notes": "板块首页专题计数与专题表补齐，工业现场总线栏目可从首页进入。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -5715,11 +5705,11 @@
     "docs/hardware/power-levels.mdx": {
       "title": "电平与接口",
       "section": "hardware",
-      "lines": 431,
+      "lines": 454,
       "status": "verified",
       "lane": "V",
       "round": 10,
-      "claim_score": 365,
+      "claim_score": 393,
       "desc_len": 70,
       "issues": [],
       "claims_checked": 0,
@@ -5832,7 +5822,7 @@
       "notes": ""
     },
     "docs/hardware/rf/index.mdx": {
-      "title": "射频与天线（栏目首页）",
+      "title": "射频与天线",
       "section": "hardware/rf",
       "lines": 21,
       "status": "polished",
@@ -5846,8 +5836,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "栏目首页计数与目录补齐，让 05-lora 在栏目首页有入口。",
-      "source_count": 0
+      "notes": "栏目首页计数与目录补齐，让 05-lora 在栏目首页有入口。"
     },
     "docs/hardware/sd-card.mdx": {
       "title": "SD 卡与文件系统",
@@ -12824,8 +12813,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "RS-485 物理层一课：把「为什么 A/B 反接、少 120 Ω 就丢包」讲透——共模与门限、终端与偏置计算、星形/支线禁忌、隔离与防护、收发切换时序，配 STM32 HAL 与 ESP-IDF 两段半双工代码。",
-      "source_count": 7
+      "notes": "RS-485 物理层一课：把「为什么 A/B 反接、少 120 Ω 就丢包」讲透——共模与门限、终端与偏置计算、星形/支线禁忌、隔离与防护、收发切换时序，配 STM32 HAL 与 ESP-IDF 两段半双工代码。"
     },
     "docs/hardware/fieldbus/02-modbus.mdx": {
       "title": "Modbus RTU / TCP：帧格式、功能码与调试",
@@ -12863,11 +12851,10 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "Modbus 一课：从帧结构到能自己写从站、能用 pymodbus 抓包定位「地址差一、A/B 反接、CRC 不过」；数量上限、异常码、CRC 参数与帧间隔全部指到规范章节。",
-      "source_count": 5
+      "notes": "Modbus 一课：从帧结构到能自己写从站、能用 pymodbus 抓包定位「地址差一、A/B 反接、CRC 不过」；数量上限、异常码、CRC 参数与帧间隔全部指到规范章节。"
     },
     "docs/hardware/fieldbus/index.mdx": {
-      "title": "工业现场总线：RS-485 与 Modbus",
+      "title": "工业现场总线",
       "section": "hardware/fieldbus",
       "lines": 53,
       "status": "created",
@@ -12881,8 +12868,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页：说明这一栏解决「设备只给 RS-485 口、接上去读不出数」的问题，给横向协议分工表与阅读顺序，细节留给两篇正文。",
-      "source_count": 0
+      "notes": "新栏目首页：说明这一栏解决「设备只给 RS-485 口、接上去读不出数」的问题，给横向协议分工表与阅读顺序，细节留给两篇正文。"
     },
     "docs/hardware/rf/05-lora.mdx": {
       "title": "LoRa 与 LoRaWAN：扩频因子、链路预算与入网",
@@ -12924,8 +12910,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "LoRa 一课：讲清扩频因子换距离的代价（空中时间与占空比）、链路预算怎么算、SX1262 怎么初始化、LoRaWAN 怎么入网；公式类数值明确标注为计算值。",
-      "source_count": 6
+      "notes": "LoRa 一课：讲清扩频因子换距离的代价（空中时间与占空比）、链路预算怎么算、SX1262 怎么初始化、LoRaWAN 怎么入网；公式类数值明确标注为计算值。"
+    },
+    "docs/hardware/measurement/01-oscilloscope.mdx": {
+      "title": "示波器与探头：带宽、采样率与接地",
+      "section": "hardware/measurement",
+      "lines": 299,
+      "status": "created",
+      "lane": "E2",
+      "round": 10,
+      "claim_score": 174,
+      "desc_len": 62,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-13",
+      "notes": ""
+    },
+    "docs/hardware/measurement/02-current-logic.mdx": {
+      "title": "电流测量与逻辑分析仪",
+      "section": "hardware/measurement",
+      "lines": 289,
+      "status": "created",
+      "lane": "E2",
+      "round": 10,
+      "claim_score": 163,
+      "desc_len": 83,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-13",
+      "notes": ""
+    },
+    "docs/hardware/measurement/index.mdx": {
+      "title": "测量与仪器",
+      "section": "hardware/measurement",
+      "lines": 55,
+      "status": "created",
+      "lane": "E2",
+      "round": 10,
+      "claim_score": 2,
+      "desc_len": 72,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-13",
+      "notes": ""
     }
   },
   "backlog": [
@@ -13354,5 +13390,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T12:11:56.413Z"
+  "updated_at": "2026-12-13T12:14:22.065Z"
 }
