@@ -101,6 +101,17 @@ const sidebars: SidebarsConfig = {
         'software/edge-ai/02-cmsis-nn',
       ],
     },
+    {
+      type: 'category',
+      label: '嵌入式 Rust（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'software/rust-embedded/index'},
+      items: [
+        'software/rust-embedded/index',
+        'software/rust-embedded/01-no-std',
+        'software/rust-embedded/02-embassy',
+      ],
+    },
   ],
   hardwareSidebar: [
     'hardware/index',
