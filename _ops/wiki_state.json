@@ -328,7 +328,7 @@
     "docs/chips/stm32/first-project.mdx": {
       "title": "第一个工程：蓝板点灯全流程",
       "section": "chips/stm32",
-      "lines": 231,
+      "lines": 291,
       "status": "expanded",
       "lane": "E1",
       "round": 11,
@@ -417,11 +417,11 @@
     "docs/chips/stm32/from-esp32.mdx": {
       "title": "ESP32 ↔ STM32 迁移对照",
       "section": "chips/stm32",
-      "lines": 237,
+      "lines": 281,
       "status": "expanded",
       "lane": "E1",
       "round": 11,
-      "claim_score": 32,
+      "claim_score": 36,
       "desc_len": 76,
       "issues": [],
       "claims_checked": 0,
@@ -1062,17 +1062,16 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "L1 电源课从 83 行扩到 294 行：电源树预算、LDO/DC-DC 取舍（LM1117 与 TPS5430 手册数字）、去耦与上电时序、电池寿命算例、USB 供电边界、测量方法，含 2 个 mermaid、12 张表、python/c 两段代码、8 条参考资料。",
-      "source_count": 8
+      "notes": "L1 电源课从 83 行扩到 294 行：电源树预算、LDO/DC-DC 取舍（LM1117 与 TPS5430 手册数字）、去耦与上电时序、电池寿命算例、USB 供电边界、测量方法，含 2 个 mermaid、12 张表、python/c 两段代码、8 条参考资料。"
     },
     "docs/course/l1-hardware/03-minimum-system.mdx": {
       "title": "最小系统与复位电路",
       "section": "course/l1-hardware",
-      "lines": 238,
+      "lines": 284,
       "status": "expanded",
       "lane": "E1",
       "round": 11,
-      "claim_score": 71,
+      "claim_score": 74,
       "desc_len": 86,
       "issues": [],
       "claims_checked": 0,
@@ -1155,8 +1154,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "L1 PCB 课从 90 行扩到 280 行：三种搭法取舍、面包板为什么在 10 MHz 出错、IPC-2221 走线/过孔载流复算、地平面与回流、USB 90 Ω/天线 50 Ω、安规间距、打样能力与 kicad-cli 流程，含 2 个 mermaid、13 张表、python/bash 两段代码、6 条参考资料。",
-      "source_count": 6
+      "notes": "L1 PCB 课从 90 行扩到 280 行：三种搭法取舍、面包板为什么在 10 MHz 出错、IPC-2221 走线/过孔载流复算、地平面与回流、USB 90 Ω/天线 50 Ω、安规间距、打样能力与 kicad-cli 流程，含 2 个 mermaid、13 张表、python/bash 两段代码、6 条参考资料。"
     },
     "docs/course/l1-hardware/05-soldering.mdx": {
       "title": "焊接与返修",
@@ -1198,8 +1196,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "L1 焊接课从 89 行扩到 288 行：工具与合金（Sn63Pb37 183 ℃、SAC305 217/220 ℃）、助焊剂、五步法、热风与回流曲线、缺陷图谱与返修、ESD，含 2 个 mermaid、12 张表、python/gcode 两段代码、6 条参考资料。",
-      "source_count": 6
+      "notes": "L1 焊接课从 89 行扩到 288 行：工具与合金（Sn63Pb37 183 ℃、SAC305 217/220 ℃）、助焊剂、五步法、热风与回流曲线、缺陷图谱与返修、ESD，含 2 个 mermaid、12 张表、python/gcode 两段代码、6 条参考资料。"
     },
     "docs/course/l1-hardware/board.mdx": {
       "title": "开发板与硬件原理",
@@ -1807,12 +1804,12 @@
     "docs/course/l6-system/usb.mdx": {
       "title": "USB",
       "section": "course/l6-system",
-      "lines": 98,
+      "lines": 281,
       "status": "expanded",
       "lane": "E1",
       "round": 11,
-      "claim_score": 5,
-      "desc_len": 56,
+      "claim_score": 58,
+      "desc_len": 72,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -2047,11 +2044,11 @@
     "docs/hardware/boards/esp/esp32-c3.mdx": {
       "title": "ESP32-C3（ESP32-C3-DevKitM-1）",
       "section": "hardware/boards/esp",
-      "lines": 820,
+      "lines": 827,
       "status": "verified",
       "lane": "V",
       "round": 11,
-      "claim_score": 174,
+      "claim_score": 177,
       "desc_len": 116,
       "issues": [],
       "claims_checked": 0,
@@ -2244,8 +2241,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 ESP32-S3 数据手册 v2.2、TRM、ESP-IDF v5.4+ 文档核对 19 条：正确 12、已改正 5、无法核实并降级 1、保留并补来源 1。修掉 0.75×VDD 与「不耐 5 V」的自相矛盾、1500 mA 表号错位、ADC 衰减旧口径、SPI 数量与 S2 OTG 对比。",
-      "source_count": 11
+      "notes": "按 ESP32-S3 数据手册 v2.2、TRM、ESP-IDF v5.4+ 文档核对 19 条：正确 12、已改正 5、无法核实并降级 1、保留并补来源 1。修掉 0.75×VDD 与「不耐 5 V」的自相矛盾、1500 mA 表号错位、ADC 衰减旧口径、SPI 数量与 S2 OTG 对比。"
     },
     "docs/hardware/boards/esp/index.mdx": {
       "title": "ESP 系列开发板",
@@ -2284,11 +2280,11 @@
     "docs/hardware/boards/esp/wroom-module.mdx": {
       "title": "ESP32-S3-WROOM-1（邮票孔模组）",
       "section": "hardware/boards/esp",
-      "lines": 494,
+      "lines": 501,
       "status": "verified",
       "lane": "V",
       "round": 11,
-      "claim_score": 177,
+      "claim_score": 186,
       "desc_len": 91,
       "issues": [],
       "claims_checked": 0,
@@ -2369,11 +2365,11 @@
     "docs/hardware/boards/linux/raspberry-pi.mdx": {
       "title": "树莓派（Raspberry Pi 5 / 4B）",
       "section": "hardware/boards/linux",
-      "lines": 514,
+      "lines": 523,
       "status": "verified",
       "lane": "V",
       "round": 11,
-      "claim_score": 180,
+      "claim_score": 205,
       "desc_len": 130,
       "issues": [],
       "claims_checked": 0,
@@ -2680,15 +2676,13 @@
     "docs/hardware/boards/mcu/rp2040.mdx": {
       "title": "RP2040（Raspberry Pi Pico）",
       "section": "hardware/boards/mcu",
-      "lines": 647,
+      "lines": 654,
       "status": "verified",
       "lane": "V",
       "round": 11,
-      "claim_score": 182,
-      "desc_len": 164,
-      "issues": [
-        "description 偏长（164 字）"
-      ],
+      "claim_score": 186,
+      "desc_len": 158,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -2821,8 +2815,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 DS8626 Rev 12 / RM0090 / AN4488 核对 25 条：正确 20、已改正 4、无法核实并降级 1。DS 版本与 Table 2 表号、F411/F446 文档号、Run 电流口径（87 mA 为外设全开）已改正；CubeF4/HAL 版本号降级为编写口径。",
-      "source_count": 6
+      "notes": "按 DS8626 Rev 12 / RM0090 / AN4488 核对 25 条：正确 20、已改正 4、无法核实并降级 1。DS 版本与 Table 2 表号、F411/F446 文档号、Run 电流口径（87 mA 为外设全开）已改正；CubeF4/HAL 版本号降级为编写口径。"
     },
     "docs/hardware/boards/stm/g4.mdx": {
       "title": "STM32G4（NUCLEO-G474RE）",
@@ -2864,8 +2857,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 DS12288/DS12589、RM0440、UM2505、AN5346/AN5093 核对 20 条：正确 14、已改正 4、无法核实并降级 2。TIM20/TIM15 定时器归类、HRTIM 结构、B1=PC13、ST-LINK 占用脚已改正；CoreMark 与 163 µA/MHz 降级。",
-      "source_count": 6
+      "notes": "按 DS12288/DS12589、RM0440、UM2505、AN5346/AN5093 核对 20 条：正确 14、已改正 4、无法核实并降级 2。TIM20/TIM15 定时器归类、HRTIM 结构、B1=PC13、ST-LINK 占用脚已改正；CoreMark 与 163 µA/MHz 降级。"
     },
     "docs/hardware/boards/stm/h7.mdx": {
       "title": "STM32H7（NUCLEO-H743ZI2）",
@@ -2911,10 +2903,8 @@
       "lane": "Q",
       "round": 11,
       "claim_score": 263,
-      "desc_len": 164,
-      "issues": [
-        "description 偏长（164 字）"
-      ],
+      "desc_len": 158,
+      "issues": [],
       "claims_checked": 12,
       "fixes": 7,
       "sources": [
@@ -3805,7 +3795,7 @@
       "notes": "从 65 行扩到 351 非空行：补地址语法、保留地址、冲突五形态、TCA9548A、总线恢复、扫描代码与 i2cdetect 验证。"
     },
     "docs/hardware/index.mdx": {
-      "title": "硬件开发（板块首页）",
+      "title": "硬件开发",
       "section": "hardware",
       "lines": 82,
       "status": "polished",
@@ -3819,8 +3809,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「六个」改为「七个」，并在专题表尾补「测量与仪器」入口，指向 ./measurement/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「六个」改为「七个」，并在专题表尾补「测量与仪器」入口，指向 ./measurement/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -5935,8 +5924,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 ESP32-S3 数据手册 v2.2、TI SCEA044/SLVA689/PCA9306 核对 31 条：正确 20、已改正 5、无法核实并降级 4、换源 1、保留并补可复核来源 1。绝对最大电压符号、两格逻辑电平、WiFi/BLE 峰值电流已改正；AN10441 失效后 MOS 段改引 TI 原文。",
-      "source_count": 8
+      "notes": "按 ESP32-S3 数据手册 v2.2、TI SCEA044/SLVA689/PCA9306 核对 31 条：正确 20、已改正 5、无法核实并降级 4、换源 1、保留并补可复核来源 1。绝对最大电压符号、两格逻辑电平、WiFi/BLE 峰值电流已改正；AN10441 失效后 MOS 段改引 TI 原文。"
     },
     "docs/hardware/rf/01-antenna-basics.mdx": {
       "title": "天线基础：波长、增益与驻波",
@@ -10021,7 +10009,7 @@
     "docs/software/index.mdx": {
       "title": "软件编程",
       "section": "software",
-      "lines": 74,
+      "lines": 79,
       "status": "polished",
       "lane": "Q",
       "round": 11,
@@ -13154,8 +13142,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新页 299 行：带宽与上升时间（0.35/tr、系统 tr 合成）、采样率与混叠、8 位与 ENOB、探头与补偿、接地与安全、纹波与上电时序、常见误判；1 个 mermaid、10 张表、9 段带语言代码、6 条厂商原文。",
-      "source_count": 6
+      "notes": "新页 299 行：带宽与上升时间（0.35/tr、系统 tr 合成）、采样率与混叠、8 位与 ENOB、探头与补偿、接地与安全、纹波与上电时序、常见误判；1 个 mermaid、10 张表、9 段带语言代码、6 条厂商原文。"
     },
     "docs/hardware/measurement/02-current-logic.mdx": {
       "title": "电流测量与逻辑分析仪",
@@ -13193,11 +13180,10 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新页 289 行：万用表 burden voltage、分流电阻选型与功耗、高/低侧与 INA219/INA226 共模、µA 级睡眠电流、逻辑分析仪采样率/门限/解码；1 个 mermaid、14 张表、6 段带语言代码、5 条厂商原文。",
-      "source_count": 5
+      "notes": "新页 289 行：万用表 burden voltage、分流电阻选型与功耗、高/低侧与 INA219/INA226 共模、µA 级睡眠电流、逻辑分析仪采样率/门限/解码；1 个 mermaid、14 张表、6 段带语言代码、5 条厂商原文。"
     },
     "docs/hardware/measurement/index.mdx": {
-      "title": "测量与仪器：先能看见，再谈调通",
+      "title": "测量与仪器",
       "section": "hardware/measurement",
       "lines": 55,
       "status": "created",
@@ -13211,8 +13197,58 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 55 行：这一栏解决什么问题、仪器分工表、两页阅读顺序、安全边界、与 power/driver-timing 的分工、相邻栏目入口；按站内 index 口径不写 id、不设参考资料。",
-      "source_count": 0
+      "notes": "新栏目首页 55 行：这一栏解决什么问题、仪器分工表、两页阅读顺序、安全边界、与 power/driver-timing 的分工、相邻栏目入口；按站内 index 口径不写 id、不设参考资料。"
+    },
+    "docs/software/rust-embedded/01-no-std.mdx": {
+      "title": "no_std 起步：工具链、cortex-m-rt 与第一个点灯",
+      "section": "software/rust-embedded",
+      "lines": 302,
+      "status": "created",
+      "lane": "E2",
+      "round": 11,
+      "claim_score": 15,
+      "desc_len": 106,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-13",
+      "notes": ""
+    },
+    "docs/software/rust-embedded/02-embassy.mdx": {
+      "title": "embassy：把 async 跑在单片机上",
+      "section": "software/rust-embedded",
+      "lines": 328,
+      "status": "created",
+      "lane": "E2",
+      "round": 11,
+      "claim_score": 6,
+      "desc_len": 118,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-13",
+      "notes": ""
+    },
+    "docs/software/rust-embedded/index.mdx": {
+      "title": "嵌入式 Rust：从 no_std 到 async",
+      "section": "software/rust-embedded",
+      "lines": 57,
+      "status": "created",
+      "lane": "E2",
+      "round": 11,
+      "claim_score": 0,
+      "desc_len": 99,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-13",
+      "notes": ""
     }
   },
   "backlog": [
@@ -13654,5 +13690,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T13:51:44.663Z"
+  "updated_at": "2026-12-13T13:52:54.687Z"
 }
