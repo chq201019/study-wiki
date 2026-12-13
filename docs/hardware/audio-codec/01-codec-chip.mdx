@@ -1,0 +1,420 @@
+---
+id: 01-codec-chip
+title: "Codec 芯片：内部结构、时钟与寄存器"
+sidebar_position: 1
+description: "以 TI TLV320AIC3104 为例拆开 codec：ADC/DAC/PGA/AGC/耳放/mic bias、MCLK/BCLK/LRCK 与 PLL 算法、四种音频接口与 TDM、寄存器与 I2C、上电序列与爆音抑制。"
+---
+
+# Codec 芯片：内部结构、时钟与寄存器
+
+**这页解决什么问题**：你拿到一颗 codec（ES8388、ES8311、TLV320AIC3104、WM8960 之类），照抄了别人的寄存器序列，结果没声音；或者有声音但采样率不对、录音有底噪、插耳机「啪」一声。这些都不是玄学，是**没搞清芯片内部哪一段被谁供电、被哪个时钟驱动、被哪个寄存器接通**。
+
+这页和 [语音输入输出（I2S）](../audio-i2s) 的分工：那一页讲 INMP441、MAX98357A、PCM5102 这类**模块**怎么接线、I2S 参数怎么配；这一页讲**芯片**里面有什么、时钟怎么算、寄存器怎么写。模块是 codec 的一段，codec 是模块的全体。
+
+## 一、先把 codec 拆开看
+
+一颗音频 codec 的本质是「模拟前端 + ADC + 数字接口 + DAC + 模拟输出」四段的组合，每一段都能单独断电、单独改增益。以 TLV320AIC3104 为例，它的数据手册把这条链画成 Figure 10-1（第 20 页），带寄存器标注的版本是 Figure 10-2（第 21 页），结构可以概括成：
+
+```mermaid
+flowchart LR
+  A["模拟输入<br/>MIC1/MIC2/LINE1/LINE2"] --> B["输入选择与电平<br/>0 ～ -12 dB"]
+  B --> C["PGA<br/>0 ～ 59.5 dB"]
+  C --> D["AGC<br/>目标电平/attack/decay"]
+  D --> E["ADC<br/>ΔΣ 128 倍过采样"]
+  E --> F["抽取滤波 + 高通"]
+  F --> G["音频接口<br/>I2S/LJ/RJ/DSP/TDM"]
+  G --> H["DAC<br/>数字音量 + 去加重/3D"]
+  H --> I["输出混音与音量<br/>0 ～ 9 dB"]
+  I --> J["耳放/线路驱动<br/>30 mW @16 Ω"]
+  K["MICBIAS<br/>2 V / 2.5 V / AVDD"] --> A
+  L["PLL 与时钟分频"] --> E
+  L --> H
+```
+
+| 模块 | 干什么 | 谁控制它（TLV320AIC3104 寄存器页 0） |
+| --- | --- | --- |
+| 输入选择与电平 | 把某个模拟输入接到 PGA，顺带 0 ～ -12 dB 衰减 | R17～R24 |
+| PGA | 麦克风前置放大，0 ～ 59.5 dB，0.5 dB 步进 | R15、R16 |
+| AGC | 录音自动增益，含目标电平、attack、decay、噪声门 | R26～R32、R103～R106 |
+| ADC | 立体声 ΔΣ，单速率 8～48 kHz，双速率到 96 kHz | R19、R22 的通道电源位；R2 分频 |
+| DAC | 立体声，数字音量 0 ～ -63.5 dB | R43、R44；R37 电源位 |
+| 输出混音与音量 | DAC/PGA 旁路到耳放或线路输出，0 ～ 9 dB | R38～R42、R51～R93 |
+| 耳放 | 单端 16 Ω 负载每路 30 mW | R37、R38、R42、R51、R65 |
+| MICBIAS | 给驻极体/硅麦偏置，2 V 或 2.5 V，4 mA 驱动 | R25 |
+| 时钟 | MCLK/BCLK 二选一进分频或 PLL，产出 256·fS | R2～R6、R101、R102 |
+
+:::tip[模块和芯片的差别就在这张表]
+INMP441 只有一个 ADC 加一个 I2S 从机口；MAX98357A 只有一个 DAC 加一个 D 类功放。它们把上表剪成了一行，所以「接上就能用」。codec 芯片把整张表都给你，代价是**你必须把用不到的段关掉、把用到的段按顺序打开**，否则要么没声，要么底噪。
+:::
+
+## 二、时钟：MCLK、BCLK、LRCK 与 PLL
+
+### 2.1 三根时钟的关系
+
+| 信号 | 另一个名字 | 频率 | 作用 |
+| --- | --- | --- | --- |
+| MCLK | 主时钟、system clock | 通常 256·fS、384·fS、512·fS | 给 codec 内部的 ΔΣ 调制器和数字滤波器提供基准 |
+| BCLK | 位时钟、SCLK | fS × 声道数 × 每声道位数 | 每个 BCLK 传一位数据 |
+| LRCK | 帧时钟、WCLK、WS | 正好等于 fS | 低/高电平各代表一个声道的一帧 |
+
+以 48 kHz、双声道、16 bit 为例：LRCK = 48 kHz，BCLK = 48 000 × 2 × 16 = 1.536 MHz（即 32·fS），MCLK 取 12.288 MHz（256·fS）。换成 24 bit 时 BCLK = 2.304 MHz（48·fS），MCLK 若还用 256·fS 就**不是 BCLK 的整数倍**，这时要改用 384·fS（18.432 MHz）。
+
+:::warning[256·fS 不是随便定的]
+codec 内部要 256·fS 的音频主时钟才能跑 ΔΣ 调制器——TLV320AIC3104 §10.3.3.1 原文是“need an internal audio master clock at a frequency of 256 fS(ref)”。MCLK 给 12 MHz 而不是 12.288 MHz，芯片也能工作，但**采样率会偏**：48 kHz 变成 46.875 kHz，听感是整体慢半音。要精确就两条路：给 256·fS 的整数倍时钟，或者开 PLL。
+:::
+
+### 2.2 AIC3104 的时钟树
+
+```mermaid
+flowchart LR
+  M["MCLK"] --> SW1["CLKDIV_IN 选择<br/>R102 D7:D6"]
+  G2["GPIO2"] --> SW1
+  B["BCLK"] --> SW1
+  SW1 --> Q["÷Q<br/>Q = 2 ～ 17"]
+  Q --> CD["CLKDIV_OUT"]
+  M --> SW2["PLLCLK_IN 选择<br/>R102 D5:D4"]
+  G2 --> SW2
+  B --> SW2
+  SW2 --> P["PLL<br/>K = J.D，R，P"]
+  P --> PD["PLLDIV_OUT"]
+  CD --> MUX["R101 D0"]
+  PD --> MUX
+  MUX --> CK["CODEC_CLKIN = 256 × fS"]
+```
+
+两条公式，数据手册 §10.3.3.1 式 (1)、式 (2)：
+
+```text
+PLL 关：fS(ref) = CLKDIV_IN / (128 × Q)          Q = 2, 3, ..., 17
+PLL 开：fS(ref) = PLLCLK_IN × K × R / (2048 × P)  K = J.D
+```
+
+其中 P = 1～8（R3 的 D2:D0），Q 在 R3 的 D6:D3，J 在 R4 的 D7:D2（1～63），D 的高 8 位在 R5、低 6 位在 R6（0～9999），R 在 R11 的 D3:D0（1～16）。
+
+**算例一（PLL 关，最省事）**：MCLK = 12.288 MHz，Q = 2 → fS = 12 288 000 / (128 × 2) = 48 000 Hz，零误差。这就是为什么音频晶振常见 12.288 MHz、11.2896 MHz、24.576 MHz——前两个分别是 48 kHz 与 44.1 kHz 的 256 倍，第三个是 48 kHz 的 512 倍。
+
+**算例二（PLL 开，用系统现成时钟）**：MCLK = 12 MHz，要 48 kHz，取 P = 1、R = 1、K = 8.192（J = 8，D = 1920）→ 12 000 000 × 8.192 / 2048 = 48 000 Hz。同一颗 12 MHz 晶振要 44.1 kHz，则 K = 7.5264 → 44 100.3 Hz，误差 0.0007%。这两个例子在数据手册表 10-1 里都能找到对应行。
+
+PLL 打开时有硬约束（§10.3.3.1）：当 D 不为 0 时，10 MHz ≤ PLLCLK_IN/P ≤ 20 MHz、80 MHz ≤ PLLCLK_IN·K·R/P ≤ 110 MHz、J 取 4～11 且 R = 1。算完 K 一定要回头验这三个不等式，不然芯片能锁上但指标不保证。
+
+### 2.3 只有三根线时（没有 MCLK）
+
+I2S 只有 BCLK、LRCK、DATA 三根线时，codec 只能拿 BCLK 当时钟源：R102 的 D7:D6 = 10（CLKDIV_IN 用 BCLK）、D5:D4 = 10（PLLCLK_IN 用 BCLK）。数据手册在式 (1) 下面专门写了一句：三线 I2S 且 PLL_IN 选 BCLK 时，**CLKDIV_IN 也必须选 BCLK**——只改一个，时钟树就断了。
+
+代价是 BCLK 会随采样率变，PLL 每次换采样率都要重算并等待锁定；好处是省一根线、省一个晶振。
+
+### 2.4 ESP32 这一侧的三个约束
+
+1. **mclk_multiple**：ESP-IDF 的 `i2s_std_clk_config_t::mclk_multiple` 决定 MCLK 是 fS 的几倍，默认 `I2S_MCLK_MULTIPLE_256`。当 slot 位宽是 24 bit 时，必须选能被 3 整除的倍数（如 384），否则 WS 会不准（ESP-IDF《Inter-IC Sound (I2S)》Clock Terminology）。
+2. **MCLK 引脚**：ESP32 的 MCLK **只能**用 GPIO0、GPIO1 或 GPIO3（同上，Note），而 GPIO0 是 strapping 脚，一般不推荐。ESP32-S3 的约束不同，以对应型号的 TRM 为准。
+3. **时钟源**：ESP-IDF 提供 `I2S_CLK_SRC_APLL`，但**能不能用随芯片不同**。有 APLL 的型号可以让 44.1 kHz 族也精确；没有 APLL 的型号只能从 160 MHz 之类的固定源分频，44.1 kHz 会有微小偏差——先查你手上芯片的 TRM 时钟树，别照抄别人的 `clk_src`。
+
+:::danger[MCLK 用错脚，现象是「I2C 能读到 ID，但没声」]
+寄存器读写走 I2C，跟音频时钟无关；MCLK 没出来或出在非法的脚上，I2C 依然正常，所以「能读到芯片 ID」**不能**证明时钟是对的。先用示波器量 MCLK/BCLK/LRCK 三根线，再看寄存器。
+:::
+
+## 三、音频接口：四种模式与 TDM
+
+TLV320AIC3104 的音频口支持左对齐、右对齐、I2S、DSP 四种模式，外加用 256 时钟模式实现的 TDM（§10.3.2）。区别只在**一帧里数据从哪个 BCLK 开始**：
+
+| 模式 | 数据起点 | 一帧内的排布 | 常见用途 |
+| --- | --- | --- | --- |
+| I2S（Philips） | WCLK 跳变后**第二个** BCLK 上升沿 | 左声道占前半帧，右声道后半帧 | 最通用，ESP32/STM32 默认 |
+| 左对齐（LJ） | WCLK 跳变后**第一个** BCLK | MSB 紧贴帧边界 | 无 MCLK 时常用，DSP 芯片多见 |
+| 右对齐（RJ） | 一帧的**最后**一位对齐到下一个 WCLK 边沿 | LSB 贴帧尾 | 老式 PCM 接口 |
+| DSP | WCLK 上升沿直接开始，左声道后紧跟右声道 | 两声道背靠背，不隔半帧 | 电话 PCM、TDM 基址 |
+
+寄存器上就是 R9 的 D7:D6：00 = I2S、01 = DSP、10 = 右对齐、11 = 左对齐；D5:D4 是字长：00 = 16、01 = 20、10 = 24、11 = 32 bit（表 10-15）。
+
+**TDM 怎么做**：把 R9 的 D3 置 1 进 256 时钟模式（每帧固定 256 个 BCLK，与字长无关），用 R10 设数据偏移，再把 R8 的 D5 置 1，让 DOUT 在「没有有效数据」的时段变高阻。这样多颗 codec 可以挂在同一根 DOUT 上，各占一个偏移。数据手册建议 TDM 用左对齐或 DSP 模式（§10.3.2.5）。
+
+:::warning[模式错一位，听起来像「音量小了一半」]
+I2S 和左对齐只差一个 BCLK。配错时整帧数据移位，16 bit 数据会被当成「符号位在错误位置」，轻则音量小 6 dB 量级、高频发毛，重则全是噪声。**判断方法**：把采样值打到串口，看静音时是不是接近 0、说话时是不是在 ±1000 以上；再看示波器上 DOUT 的第一位是否紧贴 WCLK 边沿。
+:::
+
+## 四、寄存器模型与 I2C
+
+### 4.1 两页、每页 128 个寄存器
+
+TLV320AIC3104 的寄存器是**分页**的（§10.5.2）：地址 0 是页选择寄存器，写 0x00 进第 0 页、写 0x01 进第 1 页，之后访问的 1～127 都落在当前页。第 0 页是电源、时钟、通路、增益；第 1 页是数字滤波系数（录音处理、去加重、3D 等）。
+
+数据手册明确要求：**每次切换页之后读回 R0**，确认页切换真的生效了再写后面的寄存器（§10.5.2）。这不是洁癖——I2C 上偶发干扰会让页选择写失败，接着你以为在配第 1 页的系数，其实全写进了第 0 页的电源寄存器。
+
+### 4.2 I2C 地址与读写时序
+
+| 项 | 值 | 出处 |
+| --- | --- | --- |
+| 7 位从地址 | 0011000 = 0x18 | §10.5.1 |
+| 写地址字节 | 0x30 | 0x18 左移一位 |
+| 寄存器地址 | 8 位 | §10.5.1 图 10-24 |
+| 数据 | 8 位，先写寄存器地址再写数据 | 图 10-24 |
+| 读 | 写寄存器地址 → 重复起始 → 读地址 → 读 1 字节 | 图 10-25 |
+| 自动递增 | 不发 STOP 继续写，地址自动 +1 | §10.5.1 |
+| 速度 | 标准模式与快速模式（400 kHz） | §10.5.1 |
+| 快速模式时序 | tHD-STA、tSU-STA、tSU-STO 最小 0.9 µs | §10.5.1 图 10-23 |
+
+自动递增很适合「一次写一整段初始化序列」：起始 + 0x30 + 首寄存器地址 + N 个数据 + STOP，N 个寄存器就写完了。但**跨页不会自动跳**，写第 1 页之前仍要先写 R0。
+
+### 4.3 关键寄存器速查
+
+| 寄存器 | 名字 | 你实际会改的位 |
+| --- | --- | --- |
+| R0 | 页选择 | D0：0 = 第 0 页，1 = 第 1 页 |
+| R1 | 软件复位 | D7 写 1 自清零，两页全部回默认值 |
+| R2 | 采样率分频 | D7:D4 = NADC，D3:D0 = NDAC，都写 0000 即 ÷1 |
+| R3 | PLL A | D7 = PLL 使能，D6:D3 = Q，D2:D0 = P |
+| R4～R6 | PLL B/C/D | J（1～63）与 D（0～9999） |
+| R7 | 数据通路 | D4:D3 左 DAC 通路，D2:D1 右 DAC 通路，D7 选 44.1k/48k 族 |
+| R8 | 接口 A | D7 BCLK 方向，D6 WCLK 方向，D5 DOUT 高阻 |
+| R9 | 接口 B | D7:D6 模式，D5:D4 字长，D3 256 时钟模式 |
+| R10 | 数据偏移 | TDM 时用，单位是 BCLK |
+| R14 | 输出耦合方式 | D6 = 1 交流耦合，D3 = 1 全差分 |
+| R15/R16 | 左/右 PGA | D7 静音（复位为 1），D6:D0 增益 0～59.5 dB |
+| R17～R24 | 输入选择与电平 | R17、R18 每 4 位一个输入；R19、R21、R22、R24 另含单端/差分位；1111 = 不接 |
+| R25 | MICBIAS | D7:D6：00 关、01 2 V、10 2.5 V、11 接 AVDD |
+| R37 | DAC 电源与 HPLCOM | D7 左 DAC、D6 右 DAC、D5:D4 HPLCOM 配置 |
+| R38 | 高功率输出配置 | D5:D3 HPRCOM 配置，D2 短路保护使能 |
+| R42 | 爆音抑制 | D7:D4 上电延时（0～4 s），D1 弱驱动源 |
+| R43/R44 | 左/右 DAC 数字音量 | D7 静音（复位为 1），D6:D0 0～-63.5 dB |
+| R51/R65 | HPLOUT/HPROUT 电平 | D7:D4 0～9 dB，D3 静音位（1 = 不静音），D0 上电 |
+| R101/R102 | 时钟源选择 | R101 D0 选 PLL 还是分频；R102 选 MCLK/GPIO2/BCLK |
+
+## 五、上电与初始化顺序
+
+顺序错了会出现「寄存器都对，就是没声」或「每次上电爆一声」。数据手册给的两条硬要求是：**所有电源到位后 RESET 至少拉低 10 ns**（不做这一步，芯片可能根本不响应寄存器读写，§10.3.1）；**软件复位会把两页寄存器全部清回默认值**，所以运行时改音量不要用 R1，直接改对应寄存器（§10.3.1）。
+
+推荐的顺序是「时钟 → 复位 → 接口 → 模拟通路 → 最后开输出」：
+
+| 顺序 | 做什么 | 为什么在这个位置 |
+| --- | --- | --- |
+| 1 | 供电稳定，RESET 拉低再释放 | 不复位可能不响应 I2C |
+| 2 | 写 R0 选页，写 R1 软复位 | 从确定的默认状态开始 |
+| 3 | 配 R3/R4/R5/R6（PLL）或只配 R3 的 Q | 时钟不对，后面全是白配 |
+| 4 | 配 R2 分频、R7 数据通路 | 决定 fS 与左右声道来源 |
+| 5 | 配 R8/R9/R10 接口 | 主/从、格式、字长 |
+| 6 | 配模拟输入、PGA、MICBIAS | 先把信号送进 PGA |
+| 7 | 配 R43/R44 数字音量、R37/R38 输出配置 | DAC 与输出级先「准备好但不响」 |
+| 8 | 最后写 R51/R65 上电，配 R42 延时 | 让输出在延时后缓慢起来，避免爆音 |
+
+下面这段是 48 kHz、16 bit、I2S 从机、MCLK = 12.288 MHz、交流耦合耳机的完整序列（ESP-IDF 新 I2C 驱动）：
+
+```c
+#include "driver/i2c_master.h"
+#include "esp_err.h"
+#include "freertos/FreeRTOS.h"
+
+#define AIC3104_ADDR 0x18          /* 7 位地址，见 SLAS510G §10.5.1 */
+
+static i2c_master_dev_handle_t s_codec;
+
+static esp_err_t aic_write(uint8_t reg, uint8_t val)
+{
+    uint8_t buf[2] = {reg, val};
+    /* 寄存器地址 + 数据，一次事务；超时不要用 -1 */
+    return i2c_master_transmit(s_codec, buf, sizeof(buf), 100);
+}
+
+/* 读回 R0，确认页选择真的生效（数据手册 §10.5.2 的要求） */
+static esp_err_t aic_check_page(uint8_t expect)
+{
+    uint8_t reg = 0x00;
+    uint8_t page = 0xFF;
+    esp_err_t err = i2c_master_transmit_receive(s_codec, &reg, 1, &page, 1, 100);
+    if (err != ESP_OK) return err;
+    return (page == expect) ? ESP_OK : ESP_FAIL;
+}
+
+/* 返回值：ESP_OK 表示序列全部写成功；任何一步 NACK 都会立刻返回 */
+esp_err_t aic3104_init_48k_i2s_slave(void)
+{
+    esp_err_t err;
+
+    err = aic_write(0x00, 0x00);          /* R0  第 0 页 */
+    if (err) return err;
+    err = aic_check_page(0x00);            /* 读回确认，失败就停 */
+    if (err) return err;
+    err = aic_write(0x01, 0x80);          /* R1  软件复位，两页回默认 */
+    if (err) return err;
+    vTaskDelay(pdMS_TO_TICKS(10));        /* 等内部复位完成再配置 */
+
+    err = aic_write(0x03, 0x11);          /* R3  PLL 关，Q = 2，P = 1 */
+    if (err) return err;
+    /* MCLK = 12.288 MHz，Q = 2 → fS = 12.288M / (128 × 2) = 48 kHz */
+
+    err = aic_write(0x02, 0x00);          /* R2  NADC = NDAC = 1 */
+    if (err) return err;
+    err = aic_write(0x07, 0x0A);          /* R7  左/右 DAC 都播本声道 */
+    if (err) return err;
+
+    err = aic_write(0x08, 0x00);          /* R8  BCLK/WCLK 输入 = 从机 */
+    if (err) return err;
+    err = aic_write(0x09, 0x00);          /* R9  I2S 模式，16 bit */
+    if (err) return err;
+    err = aic_write(0x0A, 0x00);          /* R10 偏移 0 */
+    if (err) return err;
+
+    err = aic_write(0x11, 0x00);          /* R17 MIC2L/MIC2R 接 PGA，0 dB */
+    if (err) return err;
+    err = aic_write(0x13, 0x04);          /* R19 MIC1LP 单端 0 dB，左 ADC 上电 */
+    if (err) return err;
+    err = aic_write(0x16, 0x04);          /* R22 MIC1RP 单端 0 dB，右 ADC 上电 */
+    if (err) return err;
+
+    err = aic_write(0x0F, 0x00);          /* R15 左 PGA 0 dB，取消静音 */
+    if (err) return err;
+    err = aic_write(0x10, 0x00);          /* R16 右 PGA 0 dB，取消静音 */
+    if (err) return err;
+    err = aic_write(0x19, 0x80);          /* R25 MICBIAS = 2.5 V */
+    if (err) return err;
+
+    err = aic_write(0x2B, 0x00);          /* R43 左 DAC 数字音量 0 dB，取消静音 */
+    if (err) return err;
+    err = aic_write(0x2C, 0x00);          /* R44 右 DAC 数字音量 0 dB，取消静音 */
+    if (err) return err;
+
+    err = aic_write(0x0E, 0x40);          /* R14 高功率输出用交流耦合 */
+    if (err) return err;
+    err = aic_write(0x25, 0xD0);          /* R37 左右 DAC 上电，HPLCOM = VCM */
+    if (err) return err;
+    err = aic_write(0x26, 0x0C);          /* R38 HPRCOM = VCM，开短路保护 */
+    if (err) return err;
+    err = aic_write(0x2A, 0x52);          /* R42 上电延时 50 ms，弱驱动用带隙 */
+    if (err) return err;
+
+    err = aic_write(0x33, 0x09);          /* R51 HPLOUT 0 dB，不静音，上电 */
+    if (err) return err;
+    err = aic_write(0x41, 0x09);          /* R65 HPROUT 同上 */
+    return err;
+}
+```
+
+:::tip[每个值的来路]
+R3 = 0x11 是「D7 = 0 + Q = 0010 + P = 001」（表 10-9）；R7 = 0x0A 是「左 DAC = 01、右 DAC = 01」（表 10-13）；R37 = 0xD0 是「左/右 DAC 上电 + HPLCOM = 01 常量 VCM」（表 10-43）；R38 = 0x0C 是「HPRCOM = 001 + 短路保护使能」；R42 = 0x52 是「延时 0101 = 50 ms + 弱驱动用带隙」（表 10-48）；R51/R65 = 0x09 是「电平 0000、静音位 1、高阻位 0、上电位 1」（表 10-58、表 10-72）。换一颗 codec 不要照抄这些数，照抄**顺序**。
+:::
+
+## 六、模拟前端：mic bias、PGA、AGC、耳放
+
+| 项 | 参数 | 出处 |
+| --- | --- | --- |
+| MICBIAS | 2 V 或 2.5 V，4 mA 驱动，也可直接接 AVDD | §10.3.9、表 10-31 |
+| PGA 增益 | 0 ～ 59.5 dB，0.5 dB 步进，软步进避免咔嗒 | §10.3.3.2、表 10-21 |
+| 输入电平 | 0 ～ -12 dB，**1.5 dB** 步进；1111 = 该输入不接 PGA | 表 10-23、表 10-25 |
+| AGC | 目标电平、attack/decay、噪声门均可编程 | §10.3.3 与表 10-32 起 |
+| DAC 数字音量 | 0 ～ -63.5 dB，0.5 dB 步进 | 表 10-49、表 10-50 |
+| 输出级音量 | 0 ～ 9 dB，1 dB 步进（数据手册说它不是音量控制，是满幅校准） | §10.3.7 |
+| 输出共模 | 1.35 V / 1.5 V / 1.65 V / 1.8 V 可选 | §8.5 Electrical Characteristics |
+| 耳放能力 | 16 Ω 单端每路 30 mW；32 Ω 15 mW | §10.3.7、§8.5 |
+
+:::danger[三个「复位后就不对」的默认值]
+1. **PGA 复位是静音**（R15/R16 的 D7 = 1）。只配输入选择不取消 PGA 静音，录出来是一条直线。
+2. **DAC 数字音量复位是静音**（R43/R44 的 D7 = 1）。耳放上电了也没声，很容易误判成「耳放坏了」。
+3. **输入电平复位是 1111 = 不接**（R17～R24）。默认状态下模拟输入根本没进 PGA，必须显式写 0000 才以 0 dB 接上。
+:::
+
+TI 在这颗芯片上把录音自动增益叫 **AGC**，很多 codec 数据手册叫 **ALC**（自动电平控制），两者是同一类功能：把录音电平拉回目标窗口。名字不同不代表少了功能，查寄存器时按「目标电平 + attack + decay + 噪声门」四个关键词找。
+
+**爆音（pop）怎么来的、怎么压**：输出级上电瞬间，耦合电容上的电压从 0 跳到 VCM，耳机里就是一声「啪」。AIC3104 给了三层手段（§10.3.7、表 10-48）：R14 声明输出是交流耦合还是无电容、R42 设上电延时（0～4 s，按耦合电容和负载选，通常 50～200 ms）、R37/R38 让断电时输出弱驱动到 VCM 而不是悬空。**顺序仍然是「先配好，再上电」**：先写 R42 的延时，最后才写 R51/R65 的上电位。
+
+## 七、采样率切换
+
+运行时从 48 kHz 切到 44.1 kHz，要按「先静音、再停流、改时钟、重开」的顺序，不能只改一个寄存器：
+
+| 步骤 | 动什么 | 注意 |
+| --- | --- | --- |
+| 1 | R43/R44 置静音，R51/R65 静音 | 避免切换瞬间的爆音 |
+| 2 | 停 I2S 流（主机侧停 BCLK/LRCK） | 时钟还在跑时改分频，芯片可能进异常状态 |
+| 3 | 改 R3（Q 或 PLL 的 K/P/R），必要时改 R4～R6 | 44.1 kHz 族建议直接开 PLL，用 12 MHz 之类的现成时钟 |
+| 4 | 改 R2 的 NDAC/NADC，改 R7 的 D7（44.1k/48k 族） | R7 的 D7 决定 AGC 时间常数按哪一族算 |
+| 5 | 重开流，取消静音 | 等 PLL 锁定后再取消静音 |
+
+Linux 下这一步由 ASoC 的 `hw_params` 在每次开流时完成（`tlv320aic3x` 驱动实现了 `.hw_params`），所以用户态**不能**在播放中途改采样率——`aplay` 换 `-r` 就是关掉重开。ESP-ADF 里对应 `i2s_stream_set_clk()`，同样是停流重配的语义。
+
+## 八、布局与供电
+
+| 项 | 要求 | 出处 |
+| --- | --- | --- |
+| 模拟电源 AVDD | 2.7～3.6 V | 首页 Features |
+| 数字内核 DVDD | 1.525～1.95 V | 首页 Features |
+| IO 电源 IOVDD | 1.1～3.6 V | 首页 Features |
+| 去耦 | 电容尽量贴近电源脚 | §13.1 |
+| 地 | 模拟地与数字地分开，散热焊盘接模拟输出驱动地 | §13.1 |
+| 差分信号 | 能差分就走差分，抗噪更好 | §13.1 |
+| RESET | 对地并 1 nF，防 ESD 把芯片打进默认状态 | §10.3.1 |
+
+MCLK 是最脏的一根线：它是整颗芯片的取样基准，走长了、贴着 D 类功放输出走，抖动直接变成底噪。**MCLK 走线短、包地、远离功率级**，这一条比换一颗更贵的 codec 有效。
+
+## 九、验证
+
+按这个顺序验，每一步都能独立失败，定位最快：
+
+| 步骤 | 怎么做 | 通过标准 |
+| --- | --- | --- |
+| 1 | I2C 扫描 | 0x18 有应答；不应答先查供电与 RESET |
+| 2 | 读 R0 再写 R0 读回 | 读回值等于写入值，页切换正常 |
+| 3 | 示波器量 MCLK/BCLK/LRCK | 频率比 = 256 : 32 : 1（16 bit 双声道时），且 LRCK = 目标 fS |
+| 4 | 播放 1 kHz 正弦 | 示波器看耳放输出，幅度稳定、无削顶 |
+| 5 | 静音状态下听 | 没有持续「嘶」声；有则是时钟或电源耦合 |
+| 6 | 反复上电 20 次 | 没有爆音、没有一次不出声（复位时序的应力测试） |
+
+```python
+# 算 PLL：给定 MCLK 与目标 fS，找出 P/R/K 并报告误差
+# 公式来自 SLAS510G §10.3.3.1 式 (2)：fS = PLLCLK_IN * K * R / (2048 * P)
+def best_pll(mclk_hz, fs_hz, p_max=8, r_max=16):
+    best = None
+    for p in range(1, p_max + 1):
+        for r in range(1, r_max + 1):
+            k = fs_hz * 2048 * p / (mclk_hz * r)
+            j = int(k)
+            d = round((k - j) * 10000)
+            if d == 10000:          # 四舍五入到整数部分，别丢
+                j, d = j + 1, 0
+            if not (1 <= j <= 63) or d > 9999:
+                continue
+            # D 不为 0 时的约束：10~20 MHz 输入、J 在 4~11、R = 1
+            if d and not (10e6 <= mclk_hz / p <= 20e6 and 4 <= j <= 11 and r == 1):
+                continue
+            fs = mclk_hz * (j + d / 10000) * r / (2048 * p)
+            err = abs(fs - fs_hz) / fs_hz
+            if best is None or err < best[0]:
+                best = (err, p, r, j, d, fs)
+    return best
+
+for mclk in (12_000_000, 12_288_000, 24_576_000):
+    err, p, r, j, d, fs = best_pll(mclk, 44_100)
+    print(f"MCLK={mclk/1e6:.3f} MHz  P={p} R={r} J={j} D={d:04d}  "
+          f"fS={fs:.1f} Hz  误差={err*100:.4f}%")
+```
+
+预期输出里 12.288 MHz 会给出接近零误差的组合，12 MHz 则是 J = 7、D = 5264、误差 0.0007%——和数据手册表 10-1 对得上。**这段代码只做算术，不碰硬件**；算出来的值要按寄存器位域拆开写进 R3～R6。
+
+## 十、常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| I2C 能读到 ID，但完全没声 | MCLK 没出、出在非法脚位，或 R8 把 BCLK/WCLK 配成了输出 | 示波器先量三根时钟，再查 R8 |
+| 录音是一条直线 | R15/R16 的 PGA 静音位没清（复位为 1） | 写 0x00 取消静音 |
+| 有声音但很小、发闷 | 输入电平还是 1111（不接）或被设成 -12 dB | 显式写 0000，再调 PGA 增益 |
+| 每次上电「啪」一声 | 输出上电没有延时，或 R14 的耦合方式声明错 | 配 R42，最后再写 R51/R65 上电位 |
+| 采样率慢半音 | MCLK 不是 256·fS，且没开 PLL | 给 12.288 MHz 整数倍，或按式 (2) 开 PLL |
+| 左右声道反了 | R7 的左右 DAC 通路配成 10（交叉） | 都写 01 |
+| 切采样率后失锁 | 只改了 R2，没改 R3/PLL | 停流 → 改时钟 → 重开 |
+| 运行中偶发寄存器错乱 | 用了 R1 软复位当「重置」 | 软复位会清两页，改单个寄存器就好 |
+| 24 bit 数据全是噪声 | 主机 slot 位宽与 R9 字长不一致 | 两边都设 24 bit，MCLK 改 384·fS |
+
+## 下一步
+
+- 芯片通了，接下来怎么让 Linux 或 ESP-ADF 帮你管它 → [02 Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF](./02-codec-driver)
+- 还在选模块、不确定要不要上 codec → [语音输入输出（I2S）](../audio-i2s)
+- 录下来的声音要做滤波和频谱 → [FIR 与 IIR：把滤波器放到单片机上](../../software/mcu-dsp/01-filters)
+- 供电与去耦的通用方法 → [电源完整性](../power/05-power-integrity)
+- 回到 [音频编解码器](./) 或 [硬件开发](../)
+
+---
+
+## 参考资料
+
+1. Texas Instruments，TLV320AIC3104《Low-Power Stereo Audio Codec for Portable Audio and Telephony》数据手册 SLAS510G（2007-03 首版，2021-02 修订）：§10.3.1 硬件复位与 1 nF 建议、§10.3.2 音频接口四种模式与 TDM、§10.3.3.1 时钟树与式 (1)(2)、表 10-1 典型 MCLK 配置、§10.5.1 I2C 与 7 位地址 0011000、§10.5.2 分页与读回要求、§10.3.9 MICBIAS、§13.1 布局建议，以及表 10-6～表 10-102 的寄存器定义。[https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf](https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf)
+2. 乐鑫，《Inter-IC Sound (I2S)》ESP-IDF 编程指南（ESP32，v6.1）：mclk_multiple 与 24 bit 需选 3 的倍数、ESP32 的 MCLK 只能用 GPIO0/GPIO1/GPIO3、`I2S_CLK_SRC_APLL` 的可用性、BCLK 与 slot 位宽的关系。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2s.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2s.html)
+3. 乐鑫，《ESP-ADF》文档：板级 codec 的初始化与 I2S 配置走 `audio_hal` 抽象层，`audio_hal_codec_i2s_iface_t` 描述采样率、位宽与格式。[https://docs.espressif.com/projects/esp-adf/en/latest/](https://docs.espressif.com/projects/esp-adf/en/latest/)
+4. Linux 内核文档，《ALSA SoC Layer Overview》：codec 类驱动负责寄存器、控件与 DAPM 定义，平台类驱动负责 DMA 与 DAI。[https://docs.kernel.org/sound/soc/overview.html](https://docs.kernel.org/sound/soc/overview.html)
+5. 说明：本页的寄存器默认值与位域按 SLAS510G 的寄存器表（表 10-6 起）抄录，没有实测；不同 revision 的复位值有过实质改动（例如 Rev G 把 R51 的 D1 复位值从 1 改成 0），换批次前对一遍你手上那份数据手册的修订记录。

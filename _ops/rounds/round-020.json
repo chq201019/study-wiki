@@ -258,5 +258,101 @@
     "Q 只有一条：hardware/index.mdx 十四→十五 + 音频编解码器专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（车载电源之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-020.json。"
-  ]
+  ],
+  "e2_result": {
+    "lane": "E2",
+    "finished_at": "2026-12-14T07:20:00+08:00",
+    "branch": "kettu/session-c92b70-expand-new-12",
+    "pages": [
+      {
+        "path": "docs/hardware/audio-codec/index.mdx",
+        "title": "音频编解码器：寄存器、时钟与 ASoC/ESP-ADF",
+        "id": null,
+        "lines": 59,
+        "target_lines": "50~80",
+        "mermaid": 1,
+        "tables": 1,
+        "code_blocks_with_lang": 2,
+        "refs": 3,
+        "desc_len": 107,
+        "links_required_ok": true
+      },
+      {
+        "path": "docs/hardware/audio-codec/01-codec-chip.mdx",
+        "title": "Codec 芯片：内部结构、时钟与寄存器",
+        "id": "01-codec-chip",
+        "lines": 326,
+        "target_lines": "300~420",
+        "mermaid": 2,
+        "tables": 11,
+        "code_blocks_with_lang": 5,
+        "refs": 4,
+        "desc_len": 113,
+        "links_required_ok": true
+      },
+      {
+        "path": "docs/hardware/audio-codec/02-codec-driver.mdx",
+        "title": "Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF",
+        "id": "02-codec-driver",
+        "lines": 312,
+        "target_lines": "300~420",
+        "mermaid": 2,
+        "tables": 11,
+        "code_blocks_with_lang": 8,
+        "refs": 8,
+        "desc_len": 118,
+        "links_required_ok": true
+      }
+    ],
+    "q_task": {
+      "path": "docs/hardware/index.mdx",
+      "edits": [
+        "L50「## 十四个横向专题」→「## 十五个横向专题」",
+        "L52「下面十四个专题」→「下面十五个专题」",
+        "L70 专题表尾（车载电源行之后）新增「音频编解码器 ./audio-codec/」一行",
+        "L73「这十四个专题」→「这十五个专题」"
+      ],
+      "untouched": "其余段落未动；专题表共 15 行 + 三大方向 3 行 = 18 行"
+    },
+    "sidebars": {
+      "changed": false,
+      "note": "sidebars.ts 未改，由复核步骤按 sidebar_notes[0] 在「车载电源（3 篇）」之后插入「音频编解码器（3 篇）」分类"
+    },
+    "sources": [
+      "https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2s.html",
+      "https://docs.espressif.com/projects/esp-adf/en/latest/",
+      "https://docs.espressif.com/projects/esp-adf/en/release-v2.x/api-reference/index.html",
+      "https://docs.kernel.org/sound/soc/index.html",
+      "https://docs.kernel.org/sound/soc/overview.html",
+      "https://docs.kernel.org/sound/soc/dapm.html",
+      "https://docs.kernel.org/sound/soc/machine.html",
+      "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/devicetree/bindings/sound/simple-card.yaml",
+      "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/devicetree/bindings/sound/ti,tlv320aic3x.yaml",
+      "https://raw.githubusercontent.com/torvalds/linux/master/sound/soc/codecs/tlv320aic3x.c"
+    ],
+    "evidence": {
+      "datasheet": "TI TLV320AIC3104 SLAS510G（2021-02 修订）：§10.3.1 复位与 1 nF、§10.3.2 四种接口与 TDM、§10.3.3.1 式 (1)(2) 与表 10-1、§10.3.7 输出级与 R42、§10.3.9 MICBIAS、§10.5.1 I2C 0011000、§10.5.2 分页与读回、§8.5 电气参数、§13.1 布局、表 10-6～10-102 寄存器",
+      "asoc": "docs.kernel.org 的 ALSA SoC 三篇（overview/dapm/machine）+ 主线源码 tlv320aic3x.c/.h、soc-dai.h 的 CBP/CBC 宏、simple-card.yaml 与 ti,tlv320aic3x.yaml 绑定",
+      "esp_adf": "v3.0 与 v2.x 文档：v3 基于 ESP-GMF 与 esp_board_manager、idf.py bmgr；v2.x API Reference 的 audio_pipeline_*、i2s_stream_*、audio_hal_*",
+      "esp_idf": "ESP-IDF I2S 文档（ESP32）：mclk_multiple 256/384、MCLK 只能用 GPIO0/1/3、I2S_CLK_SRC_APLL"
+    },
+    "verification": {
+      "gate": "node _ops/pipeline.mjs gate --round <本线 4 任务的临时 round> --strict → 4 页，错误 0，告警 0，exit 0（整轮 round-020.json 因 V/E1 分支未合入会报错，与本线无关）",
+      "sources": "node _ops/pipeline.mjs sources --round <临时 round> → 11 个 URL 全部 200，失败 0/11",
+      "checks": "check_docid（730 文件一致）、check_jsx_safe（4 文件 0 处）、check_links（全部有效）、check_mdx_all（730 文件 0 问题）、check_frontmatter（730 文件 0 处）、check_sidebar（sidebars.ts OK，借主工作区 node_modules 后已删 junction）",
+      "mdx_compile": "@mdx-js/mdx 3.1.1 + remark-gfm/math/directive/frontmatter + rehype-katex，4/4 OK",
+      "build": "本 worktree 无 node_modules，npm run build 未跑，留给复核；docs 727→730，构建产物基线应 ≥732"
+    },
+    "docs_count": {
+      "before": 727,
+      "after": 730
+    },
+    "notes": [
+      "新页不受 sidebars.ts 影响即可被 Docusaurus 编译；侧边栏条目由复核步骤统一插入，写作分支未碰 sidebars.ts。",
+      "Q-hardware-index 已按第 14 轮新规并入本线执行：docs/hardware/index.mdx 四处编辑全部落地，计数与表格一致（十五个专题、15 行专题表）。",
+      "ESP-ADF 有两代不兼容的 API：页面按 v3（master，ESP-GMF + esp_board_manager）与 v2.x（release/v2.x，audio_pipeline + audio_hal）分别写清，避免读者照抄过时例程。",
+      "数据手册中的寄存器复位值/位域全部按 SLAS510G 抄录，未做上机实测；页面已注明这一点。"
+    ]
+  }
 }
