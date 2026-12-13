@@ -377,8 +377,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 231 行补到 291 行：新增「工程目录与编译产物速查」（目录树、.elf/.hex/.bin/.map、size 的 text/data/bss、.data 双份、-Og/-O2/-flto、newlib-nano、进不进 git 的表）；参考资料由 5 条增到 9 条。",
-      "source_count": 9
+      "notes": "从 231 行补到 291 行：新增「工程目录与编译产物速查」（目录树、.elf/.hex/.bin/.map、size 的 text/data/bss、.data 双份、-Og/-O2/-flto、newlib-nano、进不进 git 的表）；参考资料由 5 条增到 9 条。"
     },
     "docs/chips/stm32/flash-eeprom.mdx": {
       "title": "11 Flash 读写与 EEPROM 模拟",
@@ -503,8 +502,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 237 行补到 281 行：新增「双体系 API 速查表」25～30 行覆盖 GPIO/UART/PWM/ADC/I2C/SPI/定时器/看门狗/低功耗/日志/RTOS/临界区/ISR/复位原因，表后补三条差异；参考资料由 9 条增到 14 条。",
-      "source_count": 14
+      "notes": "从 237 行补到 281 行：新增「双体系 API 速查表」25～30 行覆盖 GPIO/UART/PWM/ADC/I2C/SPI/定时器/看门狗/低功耗/日志/RTOS/临界区/ISR/复位原因，表后补三条差异；参考资料由 9 条增到 14 条。"
     },
     "docs/chips/stm32/hal-ll-register.mdx": {
       "title": "01 HAL / LL / 寄存器：三种抽象层",
@@ -628,12 +626,12 @@
     "docs/chips/stm32/peripherals.mdx": {
       "title": "STM32 常用外设实战",
       "section": "chips/stm32",
-      "lines": 112,
+      "lines": 399,
       "status": "expanded",
       "lane": "E1",
       "round": 12,
-      "claim_score": 20,
-      "desc_len": 74,
+      "claim_score": 85,
+      "desc_len": 77,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -696,12 +694,12 @@
     "docs/chips/stm32/rtos-dma-power.mdx": {
       "title": "STM32 进阶：DMA、FreeRTOS 与低功耗",
       "section": "chips/stm32",
-      "lines": 93,
+      "lines": 320,
       "status": "expanded",
       "lane": "E1",
       "round": 12,
-      "claim_score": 8,
-      "desc_len": 79,
+      "claim_score": 64,
+      "desc_len": 82,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1166,8 +1164,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 238 行补到 284 行：新增 5.4 自动下载电路（DTR/RTS 真值表、两管/单管接法、CH340/CP2102 极性、STM32 BOOT0+ISP 对照、检查表与 4 类坑）；保留原 id 与既有链接，参考资料由 8 条增到 12 条。",
-      "source_count": 12
+      "notes": "从 238 行补到 284 行：新增 5.4 自动下载电路（DTR/RTS 真值表、两管/单管接法、CH340/CP2102 极性、STM32 BOOT0+ISP 对照、检查表与 4 类坑）；保留原 id 与既有链接，参考资料由 8 条增到 12 条。"
     },
     "docs/course/l1-hardware/04-pcb-basics.mdx": {
       "title": "从面包板到 PCB",
@@ -1704,12 +1701,12 @@
     "docs/course/l5-wireless/ota.mdx": {
       "title": "OTA 升级",
       "section": "course/l5-wireless",
-      "lines": 102,
+      "lines": 321,
       "status": "expanded",
       "lane": "E1",
       "round": 12,
-      "claim_score": 5,
-      "desc_len": 58,
+      "claim_score": 16,
+      "desc_len": 62,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1896,8 +1893,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "L6 的 USB 从 98 行扩成 281 行完整一课：传输模型、速度等级、枚举（mermaid）、描述符逐字段、设备类、S3 两套 USB、HID 键盘、CDC、供电边界、Suspend/Resume、常见问题；参考资料 0 → 6 条。",
-      "source_count": 6
+      "notes": "L6 的 USB 从 98 行扩成 281 行完整一课：传输模型、速度等级、枚举（mermaid）、描述符逐字段、设备类、S3 两套 USB、HID 键盘、CDC、供电边界、Suspend/Resume、常见问题；参考资料 0 → 6 条。"
     },
     "docs/course/l7-engineering/capstones.mdx": {
       "title": "毕业项目",
@@ -2162,17 +2158,16 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 ESP32-C3 数据手册 v2.5、TRM、ESP-IDF 文档核对 25 条：正确 21、已改正 4。RMT 192 字共享口径、SPI Boot 的 GPIO8 任意值、GPIO9 进下载模式的条件、ADC2 oneshot 不再支持已改正。",
-      "source_count": 6
+      "notes": "按 ESP32-C3 数据手册 v2.5、TRM、ESP-IDF 文档核对 25 条：正确 21、已改正 4。RMT 192 字共享口径、SPI Boot 的 GPIO8 任意值、GPIO9 进下载模式的条件、ADC2 oneshot 不再支持已改正。"
     },
     "docs/hardware/boards/esp/esp32-c6.mdx": {
       "title": "ESP32-C6（ESP32-C6-DevKitC-1）",
       "section": "hardware/boards/esp",
-      "lines": 717,
+      "lines": 725,
       "status": "verified",
       "lane": "V",
       "round": 12,
-      "claim_score": 144,
+      "claim_score": 145,
       "desc_len": 148,
       "issues": [],
       "claims_checked": 0,
@@ -2424,8 +2419,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 ESP32-S3-WROOM-1 数据手册 v1.8、S3 数据手册、DevKitC-1 用户指南核对 27 条：正确 22、已改正 5。半孔分布、IO46 启动要求、Modem-sleep 电流行、GPIO26～34 归属与第 9 章名已改；新建 `## 参考资料`（6 条）。",
-      "source_count": 6
+      "notes": "按 ESP32-S3-WROOM-1 数据手册 v1.8、S3 数据手册、DevKitC-1 用户指南核对 27 条：正确 22、已改正 5。半孔分布、IO46 启动要求、Modem-sleep 电流行、GPIO26～34 归属与第 9 章名已改；新建 `## 参考资料`（6 条）。"
     },
     "docs/hardware/boards/index.mdx": {
       "title": "开发板图鉴",
@@ -2543,8 +2537,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 Pi 5/4/Zero 2 W 官方 brief 与 datasheet、CM4 数据手册、RP1 手册核对 22 条：正确 13、已改正 6、无法核实并降级 1、保留并补来源 2。GPIO VIH 1.6→2.0 V、驱动强度分型号、两处无出处频率与 LPDDR4-3200 已改。",
-      "source_count": 8
+      "notes": "按 Pi 5/4/Zero 2 W 官方 brief 与 datasheet、CM4 数据手册、RP1 手册核对 22 条：正确 13、已改正 6、无法核实并降级 1、保留并补来源 2。GPIO VIH 1.6→2.0 V、驱动强度分型号、两处无出处频率与 LPDDR4-3200 已改。"
     },
     "docs/hardware/boards/linux/rk3568-board.mdx": {
       "title": "RK3568 开发板（典型国产工业板）",
@@ -2880,8 +2873,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "按 RP2040 数据手册 Release 13 与 Pico/Pico W/Pico 2 数据手册核对 21 条：正确 18、已改正 2、无法核实并降级 1。数据手册与三块板卡的文档版本已更新；Pico SDK 2.3.1 降级为 2.x。",
-      "source_count": 6
+      "notes": "按 RP2040 数据手册 Release 13 与 Pico/Pico W/Pico 2 数据手册核对 21 条：正确 18、已改正 2、无法核实并降级 1。数据手册与三块板卡的文档版本已更新；Pico SDK 2.3.1 降级为 2.x。"
     },
     "docs/hardware/boards/mcu/stc-minimum.mdx": {
       "title": "STC 8051 最小系统板（十几块钱那块小板）",
@@ -2905,11 +2897,11 @@
     "docs/hardware/boards/mcu/stc8051.mdx": {
       "title": "STC8051（STC89C52RC 最小系统板）",
       "section": "hardware/boards/mcu",
-      "lines": 514,
+      "lines": 518,
       "status": "verified",
       "lane": "V",
       "round": 12,
-      "claim_score": 162,
+      "claim_score": 166,
       "desc_len": 114,
       "issues": [],
       "claims_checked": 0,
@@ -3055,15 +3047,13 @@
     "docs/hardware/boards/stm/h7.mdx": {
       "title": "STM32H7（NUCLEO-H743ZI2）",
       "section": "hardware/boards/stm",
-      "lines": 684,
+      "lines": 690,
       "status": "verified",
       "lane": "V",
       "round": 12,
-      "claim_score": 156,
-      "desc_len": 198,
-      "issues": [
-        "description 偏长（198 字）"
-      ],
+      "claim_score": 162,
+      "desc_len": 157,
+      "issues": [],
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
@@ -3120,8 +3110,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "只把 frontmatter description 从 164 字压到 158 字，消掉 gate 唯一告警；正文未动。",
-      "source_count": 4
+      "notes": "只把 frontmatter description 从 164 字压到 158 字，消掉 gate 唯一告警；正文未动。"
     },
     "docs/hardware/boards/stm/nucleo.mdx": {
       "title": "ST 官方 NUCLEO 开发板（NUCLEO-64 系列）",
@@ -3991,7 +3980,7 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 82,
+      "lines": 83,
       "status": "polished",
       "lane": "Q",
       "round": 12,
@@ -10215,8 +10204,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "软件板块首页加「第四条线：嵌入式 Rust」提示块与「下一步」入口，指向 ./rust-embedded/，三条主线叙述与 mermaid 未动。",
-      "source_count": 0
+      "notes": "软件板块首页加「第四条线：嵌入式 Rust」提示块与「下一步」入口，指向 ./rust-embedded/，三条主线叙述与 mermaid 未动。"
     },
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
@@ -13304,7 +13292,7 @@
       "status": "verified",
       "lane": "V",
       "round": 12,
-      "claim_score": 174,
+      "claim_score": 177,
       "desc_len": 62,
       "issues": [],
       "claims_checked": 0,
@@ -13454,8 +13442,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新页 302 行（id 01-no-std）：rustup target、no_std 三件事、cortex-m-rt 与 memory.x、PAC/HAL/BSP 分层、完整 Cargo.toml + main.rs + memory.x + probe-rs、defmt/RTT、排错表；11 条来源。",
-      "source_count": 11
+      "notes": "新页 302 行（id 01-no-std）：rustup target、no_std 三件事、cortex-m-rt 与 memory.x、PAC/HAL/BSP 分层、完整 Cargo.toml + main.rs + memory.x + probe-rs、defmt/RTT、排错表；11 条来源。"
     },
     "docs/software/rust-embedded/02-embassy.mdx": {
       "title": "embassy：把 async 跑在单片机上",
@@ -13521,8 +13508,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新页 328 行（id 02-embassy）：async 在 MCU 上的 executor/waker/中断、embassy 组成、定时点灯 + UART 回显、spawn/select/join 与 Channel/Signal、低功耗、与 RTIC 对照、性能与体积、排错表；12 条来源。",
-      "source_count": 12
+      "notes": "新页 328 行（id 02-embassy）：async 在 MCU 上的 executor/waker/中断、embassy 组成、定时点灯 + UART 回显、spawn/select/join 与 Channel/Signal、低功耗、与 RTIC 对照、性能与体积、排错表；12 条来源。"
     },
     "docs/software/rust-embedded/index.mdx": {
       "title": "嵌入式 Rust：从 no_std 到 async",
@@ -13539,8 +13525,58 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 57 行（不写 id、sidebar_position 0）：这一栏解决什么问题、适用与不适用、两页顺序、工具链四条命令、与站内 C/C++ 和板卡页的分工、相邻页互链。",
-      "source_count": 0
+      "notes": "新栏目首页 57 行（不写 id、sidebar_position 0）：这一栏解决什么问题、适用与不适用、两页顺序、工具链四条命令、与站内 C/C++ 和板卡页的分工、相邻页互链。"
+    },
+    "docs/hardware/thermal/01-junction-temperature.mdx": {
+      "title": "结温与热阻：θJA、θJC 与 Tj 怎么算",
+      "section": "hardware/thermal",
+      "lines": 303,
+      "status": "created",
+      "lane": "E2",
+      "round": 12,
+      "claim_score": 224,
+      "desc_len": 82,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-13",
+      "notes": ""
+    },
+    "docs/hardware/thermal/02-cooling-and-measurement.mdx": {
+      "title": "散热路径与温升测量：散热器、TIM 与铜箔",
+      "section": "hardware/thermal",
+      "lines": 303,
+      "status": "created",
+      "lane": "E2",
+      "round": 12,
+      "claim_score": 159,
+      "desc_len": 72,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-13",
+      "notes": ""
+    },
+    "docs/hardware/thermal/index.mdx": {
+      "title": "热设计与散热：从结温到散热路径",
+      "section": "hardware/thermal",
+      "lines": 55,
+      "status": "created",
+      "lane": "E2",
+      "round": 12,
+      "claim_score": 3,
+      "desc_len": 64,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-13",
+      "notes": ""
     }
   },
   "backlog": [
@@ -13992,5 +14028,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T15:18:54.964Z"
+  "updated_at": "2026-12-13T15:19:46.059Z"
 }
