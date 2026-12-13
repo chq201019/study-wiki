@@ -224,6 +224,7 @@
     "backlog 由 0 扩到 7 条候选（fieldbus / lora / measurement / rust-embedded / thermal / bms / canopen-lin），选走 p1 fieldbus 与 p2 lora，余 5 条留给后续轮次。",
     "E2 的栏目首页用 strict:false（沿用第 4、5 轮 E2-*-index 口径），因为站内 53 个 index.mdx 一律不写 id、篇幅 24～30 行，写 250 行会与既有栏目首页风格冲突；两篇正文页仍走 strict:true 的 250 行门槛。",
     "E2 两页正文与栏目首页均由写作步骤新建目录 docs/hardware/fieldbus/，不触碰 sidebars.ts。",
-    "环境坑复述：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0；MDX 不写 <!-- -->；admonition 用 :::tip[标题]；正文用 ～ 不用 ~；index.mdx 不写 id；站内链接指向目录首页写 ../xxx/。"
+    "环境坑复述：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0；MDX 不写 <!-- -->；admonition 用 :::tip[标题]；正文用 ～ 不用 ~；index.mdx 不写 id；站内链接指向目录首页写 ../xxx/。",
+    "集中修复（step 6）：复核报告的 7 条必须修复项全部修完——Q-rf-index（rf/index.mdx description 四页→五页 + 补 LoRa 到描述与「怎么读」表第 5 行）、Q-hardware-index（hardware/index.mdx 五→六个横向专题共 3 处 + 专题表补工业现场总线行）、check_jsx_safe 两处（03-circuits.mdx:129 与 01-functions.mdx:161 的数学 < 改 \\lt，KaTeX 等价）。复验：gate 13 页 0 错 1 告警（l4 description 基线存量，按复核意见不动）、六项检查全 exit 0（check_jsx_safe 改全仓 697 文件口径，0 处）、npm run build [SUCCESS] 且 build/**/index.html = 699。详见 _ops/rounds/round-009-fix.md。"
   ]
 }
