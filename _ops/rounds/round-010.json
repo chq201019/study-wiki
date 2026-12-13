@@ -161,8 +161,8 @@
       "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
       "focus": "新栏目首页：① 这一栏解决什么问题（板子能跑但不知道为什么：复位、通信错、功耗对不上、波形看不见）；② 仪器分工表：万用表 / 示波器 / 逻辑分析仪 / 电流探头 / 源表，各自能看见什么、看不见什么；③ 本栏两页目录与阅读顺序（01 示波器与探头 → 02 电流与逻辑分析仪）；④ 安全边界：探头地夹与大地相连、差分测量、CAT 等级、被测电路带电；⑤ 与站内分工：power/05-power-integrity 讲电源完整性原理、driver-timing 讲时序、本栏讲怎么测；⑥ 链接相邻栏目（../power/、../pcb/、../boards/）。不写正文细节，细节交给两篇正文页。",
       "sources": [
-        "https://download.tek.com/document/3AW_19134_2.pdf",
-        "https://www.fluke.com/en-us/learn/best-practices/measurement-basics/electricity/how-to-measure-current"
+        "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html",
+        "https://download.tek.com/document/3AW_19134_2.pdf"
       ],
       "links_required": ["docs/hardware/measurement/01-oscilloscope.mdx", "docs/hardware/measurement/02-current-logic.mdx"]
     },
@@ -176,8 +176,11 @@
       "target_lines": "280~420",
       "focus": "新页（id: 01-oscilloscope）：① 带宽与上升时间：BW≈0.35/tr、系统 tr=√(tr_sig²+tr_scope²+tr_probe²)、5 倍法则；② 采样率与记录长度：奈奎斯特、混叠、采样率/带宽比、插值；③ 垂直分辨率 8 位与 ENOB、DC 增益/偏置；④ 探头：1×/10×/100×、10 MΩ∥约 10 pF、补偿电容与方波校准、地线弹簧 vs 长地线电感、差分探头、电流探头；⑤ 触发：边沿/脉宽/欠幅/串行/单次、释抑；⑥ 典型测量：电源纹波（AC 耦合 + 20 MHz 带宽限制）、上电时序、复位、晶振起振、UART/I2C/SPI 波形、上升沿；⑦ 安全：地夹=大地，不能夹半桥高侧，差分/隔离；⑧ 误差来源：探头负载、地环路、共模、量化；⑨ mermaid 测量决策；⑩ 表格（带宽 vs 信号、探头档位、任务设置）；⑪ ≥2 段带语言代码：c 生成已知频率/占空比的测试信号（ESP-IDF LEDC 或 STM32 TIM），python 由 tr 反推所需带宽与采样率；⑫ 来源 ≥3（Tektronix XYZs、Fluke、Espressif/ST 文档）。",
       "sources": [
+        "https://helpfiles.keysight.com/sp/PD1000A/Content/PD1500A%20DPT%20Tests/5988-8008en.pdf",
+        "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html",
         "https://download.tek.com/document/3AW_19134_2.pdf",
-        "https://www.fluke.com/en-us/learn/best-practices/measurement-basics/electricity/how-to-measure-voltage",
+        "https://tmi.yokogawa.com/bx/solutions/products/data-acquisition-equipment/scopecorders/voltage-probes/701946-miniature-passive-probe/",
+        "https://www.analog.com/media/en/training-seminars/tutorials/MT-003.pdf",
         "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/ledc.html"
       ],
       "links_required": ["docs/hardware/measurement/index.mdx", "docs/hardware/measurement/02-current-logic.mdx", "docs/hardware/power/05-power-integrity.mdx"]
@@ -195,9 +198,8 @@
         "https://www.ti.com/lit/ds/symlink/ina226.pdf",
         "https://www.ti.com/lit/ds/symlink/ina219.pdf",
         "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf",
-        "https://www.fluke.com/en-us/learn/best-practices/measurement-basics/electricity/how-to-measure-current",
-        "https://sigrok.org/wiki/Main_Page",
-        "https://support.saleae.com/product/user-guide/using-logic/connecting-the-logic-hardware"
+        "https://sigrok.org/wiki/Protocol_decoders",
+        "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html"
       ],
       "links_required": ["docs/hardware/measurement/index.mdx", "docs/hardware/measurement/01-oscilloscope.mdx", "docs/hardware/power/03-power-budget.mdx"]
     },
@@ -234,6 +236,11 @@
     "校验线选 power-levels 的补充理由：台账里它的 status=expanded、lane=E1（第 8 轮扩写），从未走过 V；第 9 轮选页文档写「第 8 轮刚校验过」，是把 expanded 误当成 verified。本轮按 lane 字段纠正并补校验，V 线四页没有与第 9 轮重复的页面。",
     "Q-hardware-index 只改板块首页的三处计数与一行表格，属于「新栏目入口」的配套修改，由集中修复步骤执行；sidebars.ts 由复核步骤统一改，写作步骤不碰。",
     "环境事实（本步实测）：① 跑 git 前必须清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；② www.st.com 用 curl 会返回 567（反爬），用带浏览器 UA 的 fetch 才是 200，pipeline 的 sources 走 fetch，所以以 node 脚本结果为准；③ www.tek.com 的文档页对本机 403，但 download.tek.com 的 PDF 直链 200，引用示波器资料要用 PDF 直链；④ docs.espressif.com 的 `.../en/stable/esp32s3/hw-reference/...` 现 404，用 `.../en/latest/...` 或 esp-dev-kits 路径；⑤ NXP AN10441 / AN97055 两个 PDF 均 404，power-levels 的 MOS 电平转换段需要换来源或降级。",
-    "侧边栏变更点已写进 sidebar_notes，交由复核步骤统一改；本步没有新增 backlog 条目，队列还有 rust-embedded / thermal / bms / canopen-lin 四条 + 377 个短页，不存在「无可做任务」。"
+    "侧边栏变更点已写进 sidebar_notes，交由复核步骤统一改；本步没有新增 backlog 条目，队列还有 rust-embedded / thermal / bms / canopen-lin 四条 + 377 个短页，不存在「无可做任务」。",
+    "E2（第 4 步）已完成：新建 docs/hardware/measurement/index.mdx（54 非空行，无 id、sidebar_position: 0）+ 01-oscilloscope.mdx（299 非空行，id: 01-oscilloscope）+ 02-current-logic.mdx（289 非空行，id: 02-current-logic）。三页 mermaid 各 1 个；表格 8/11/3；带语言代码块 9/6/1；参考资料 URL 6/5/0（首页按站内 index 口径不设参考资料，细节在两篇正文）。互链：index ↔ 两篇正文、01 ↔ 02、01 → ../power/05-power-integrity、02 → ../power/03-power-budget，均指向目录首页写法 ../measurement/。",
+    "E2 资料最终清单（全部实测 200，sources 10/10 通过）：Keysight 5988-8008EN（0.35/tr、系统带宽倒数平方和、读数 tr 平方和、10%～90%、0.5/tr、平坦响应 0.4～0.5、混叠）、R&S《Oscilloscope and probe fundamentals》（−3 dB 与 30% 衰减、3～5 倍规则、采样率 ≥2.5×带宽、8 位 256 级、HD 模式、触发与死区、探头分类）、Tektronix 3AW_19134_2（参考端接保护地、无源探头禁止浮地测量、地环路、共模范围与 CMRR）、Yokogawa 701946（10:1、10 MΩ、9.5 pF、补偿 10～25 pF、CAT II 300 Vrms）、ADI MT-003（SNR=6.02N+1.76、ENOB）、ESP-IDF LEDC（API 与频率/分辨率关系）、TI INA226（0～36 V、16 位、2.5 µV LSB、±2.5/±10 µV 失调、0.1% 增益误差、CMRR 126 dB、Table 7-1 寄存器）、TI INA219（0～26 V、12 位、10 µV LSB、4 mV 母线 LSB、CMRR 100 dB）、Allegro ACS712（5 V、±5/±20/±30 A、66～185 mV/A、80 kHz、1.2 mΩ、2.4 kVRMS）、sigrok Protocol decoders（解码器清单）。",
+    "E2 资料替换与降级（下游不要再用原候选）：① Fluke 的两个 learn/best-practices 链接虽然返回 200，但实测内容是被重定向的通用导航页（不同 slug 返回同一模板、约 339 KB），没有 burden voltage 的具体口径，已弃用；burden voltage 改为「按表手册规格 + 欧姆定律算」，正文只给假设值（2 Ω）并注明是假设。② www.tek.com 的文档页 403，download.tek.com 的 PDF 直链 200，示波器资料引 PDF。③ support.saleae.com 是 JS 渲染，正文抓不到门限/采样率口径，改用 sigrok 解码器页 + R&S 的探头/电流探头说明。④ www.keysight.com 的 assets PDF 链接返回 text/html（反爬），改用 helpfiles.keysight.com 上的同一份 5988-8008EN PDF。⑤ INA226 的 pdftotext 表格列有错位，只采用能明确对应的数字（0～36 V、16 位、2.5 µV、±2.5/±10 µV、0.1%、126 dB、Table 7-1），没有引用错位行。",
+    "E2 所有数字均按公式复算，正文标明「计算值」：带宽-上升时代表（50 MHz→7 ns … 1 GHz→350 ps）、系统带宽合成表（100+500→98 MHz/3.57 ns，5 ns 读成 6.14 ns 等）、8 位在 1 V/div 下 31.25 mV 台阶、10 pF 在 1/10/100 MHz 的容抗 15.9 kΩ/1.59 kΩ/159 Ω、分流电阻四档（0.01/0.1/1/10 Ω 的压降、功耗、25 µA 分辨率、100 µA 失调）、电荷量 0.4 mC（≈0.4 mAh/h）、续航 742 h 与 676 h。",
+    "环境事实（本步实测，供复核与发布参考）：① 本机 PowerShell 的 Invoke-WebRequest 对多数站点直接抛异常（TLS/代理），node fetch 正常，pipeline 的 sources 走 fetch，因此以 sources 结果为准（本轮 E2 10/10 返回 200）。② 本 worktree 没有 node_modules，npm run build 与 check_sidebar.js（依赖 typescript）留给复核步骤。③ 跑 git 前仍需清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0，否则报 missing config key GIT_CONFIG_KEY_0。"
   ]
 }
