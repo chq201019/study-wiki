@@ -360,8 +360,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 96 行补到 317 行：工具链逐件与版本、CLI 流程（CMake + gcc + OpenOCD）、HAL/LL 取舍、SWD/SWO/GDB、工程结构与版本管理、与 Arduino/PlatformIO/Zephyr 关系、环境错误表；≥3 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 9
+      "notes": "从 96 行补到 317 行：工具链逐件与版本、CLI 流程（CMake + gcc + OpenOCD）、HAL/LL 取舍、SWD/SWO/GDB、工程结构与版本管理、与 Arduino/PlatformIO/Zephyr 关系、环境错误表；≥3 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/chips/stm32/first-project.mdx": {
       "title": "第一个工程：蓝板点灯全流程",
@@ -2102,12 +2101,12 @@
     "docs/course/l7-engineering/profiling.mdx": {
       "title": "性能剖析",
       "section": "course/l7-engineering",
-      "lines": 120,
+      "lines": 312,
       "status": "expanded",
       "lane": "E1",
       "round": 16,
-      "claim_score": 19,
-      "desc_len": 45,
+      "claim_score": 24,
+      "desc_len": 51,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -2119,12 +2118,12 @@
     "docs/course/l7-engineering/project-template.mdx": {
       "title": "项目模板与规范",
       "section": "course/l7-engineering",
-      "lines": 127,
+      "lines": 315,
       "status": "expanded",
       "lane": "E1",
       "round": 16,
-      "claim_score": 0,
-      "desc_len": 56,
+      "claim_score": 5,
+      "desc_len": 53,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -2255,11 +2254,11 @@
     "docs/hardware/audio-i2s.mdx": {
       "title": "语音输入输出（I2S）",
       "section": "hardware",
-      "lines": 272,
+      "lines": 279,
       "status": "verified",
       "lane": "V",
       "round": 16,
-      "claim_score": 107,
+      "claim_score": 132,
       "desc_len": 62,
       "issues": [],
       "claims_checked": 0,
@@ -2272,11 +2271,11 @@
     "docs/hardware/boards/esp/devkitc-1.mdx": {
       "title": "ESP32-S3-DevKitC-1（乐鑫官方开发板）",
       "section": "hardware/boards/esp",
-      "lines": 414,
+      "lines": 409,
       "status": "verified",
       "lane": "V",
       "round": 16,
-      "claim_score": 116,
+      "claim_score": 133,
       "desc_len": 160,
       "issues": [],
       "claims_checked": 0,
@@ -2884,8 +2883,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 Pi 5/4B Product Brief、官方 Power/USB/GPIO/Revision/Camera/PCIe/HAT+ 文档与 connector DS 核对 42 条：正确 33、已改正 7、无法核实并降级 2。板级接口、电源档位、40 针映射、修订码全部对得上；Pi 5 电源写法、PCIe FFC、SPI0/SPI1 两组、HAT 上拉、3.3V 轨、Zero 2 W 2A 已改。",
-      "source_count": 16
+      "notes": "对 Pi 5/4B Product Brief、官方 Power/USB/GPIO/Revision/Camera/PCIe/HAT+ 文档与 connector DS 核对 42 条：正确 33、已改正 7、无法核实并降级 2。板级接口、电源档位、40 针映射、修订码全部对得上；Pi 5 电源写法、PCIe FFC、SPI0/SPI1 两组、HAT 上拉、3.3V 轨、Zero 2 W 2A 已改。"
     },
     "docs/hardware/boards/linux/rpi-zero.mdx": {
       "title": "树莓派 Zero / Zero 2 W（小尺寸板）",
@@ -3275,8 +3273,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 DS5319 Rev 20、AN2586、AN2606 Rev 71、RM0008 Rev 21 核对 32 条：正确 24、已改正 2、无法核实并降级 6。48/37/32、64KB/20KB、PC13 ±3mA、JTAG/SWD、ADC 10 通道、Device ID 0x410、bootloader 8E1 与 2KB 全部对得上；PC13 与 AN2606 假引文已改，6 条板级数据改为以实物为准。",
-      "source_count": 4
+      "notes": "对 DS5319 Rev 20、AN2586、AN2606 Rev 71、RM0008 Rev 21 核对 32 条：正确 24、已改正 2、无法核实并降级 6。48/37/32、64KB/20KB、PC13 ±3mA、JTAG/SWD、ADC 10 通道、Device ID 0x410、bootloader 8E1 与 2KB 全部对得上；PC13 与 AN2606 假引文已改，6 条板级数据改为以实物为准。"
     },
     "docs/hardware/boards/stm/f103.mdx": {
       "title": "STM32F103（C8T6 蓝板）",
@@ -3617,8 +3614,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 104 行补到 290 行：家族与命名、内部框图、模组/开发板/芯片三层、与 AVR/STM32/树莓派对比、四种开发方式、应用与局限、三个常见误解；芯片→模组→开发板 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 104 行补到 290 行：家族与命名、内部框图、模组/开发板/芯片三层、与 AVR/STM32/树莓派对比、四种开发方式、应用与局限、三个常见误解；芯片→模组→开发板 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/esp-basics/02-choose-board.mdx": {
       "title": "02 型号怎么选",
@@ -3684,8 +3680,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 119 行补到 286 行：选型决策树、全家族参数表、Flash/PSRAM 后缀读法、开发板形态、采购坑、价格量级；决策树 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 12
+      "notes": "从 119 行补到 286 行：选型决策树、全家族参数表、Flash/PSRAM 后缀读法、开发板形态、采购坑、价格量级；决策树 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/esp-basics/03-hardware.mdx": {
       "title": "03 硬件准备与接线",
@@ -4429,11 +4424,11 @@
     "docs/hardware/i2c-addresses.mdx": {
       "title": "I2C 地址与总线冲突速查",
       "section": "hardware",
-      "lines": 345,
+      "lines": 349,
       "status": "verified",
       "lane": "V",
       "round": 16,
-      "claim_score": 98,
+      "claim_score": 101,
       "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
@@ -4467,7 +4462,7 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 85,
+      "lines": 86,
       "status": "polished",
       "lane": "Q",
       "round": 16,
@@ -6301,8 +6296,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 ST L298 DS0218 Rev 5、Toshiba TB6612FNG、TI DRV8833 SLVSAR1E、ESP32 DS v5.3 与 Arduino-ESP32 LEDC 核对 40 条：正确 26、已改正 10、无法核实并降级 4。电压/电流/压降/使能门限/PWM 频率全部有原文；L298 电压电流压降与功耗、TB6612 峰值条件与门限、DRV8833 PWM 上限、ESP32 40mA、堵转倍数已改。",
-      "source_count": 5
+      "notes": "对 ST L298 DS0218 Rev 5、Toshiba TB6612FNG、TI DRV8833 SLVSAR1E、ESP32 DS v5.3 与 Arduino-ESP32 LEDC 核对 40 条：正确 26、已改正 10、无法核实并降级 4。电压/电流/压降/使能门限/PWM 频率全部有原文；L298 电压电流压降与功耗、TB6612 峰值条件与门限、DRV8833 PWM 上限、ESP32 40mA、堵转倍数已改。"
     },
     "docs/hardware/pcb/01-schematic-to-pcb.mdx": {
       "title": "从原理图到 PCB：一份能打样的检查单",
@@ -6451,8 +6445,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 SLVA079 §4、AN-140、LM1117 SNOS412Q、TPS7A02 SBVS178 与 SPRA953C §1 核对 38 条：正确 31、已改正 4、无法核实并降级 3。效率公式、压差、热阻、噪声与 PSRR 定义全部对得上；噪声量级、PSRR 20 dB、噪声带宽、100% 以上效率已改；C/Python 代码均编译运行且与正文一致。",
-      "source_count": 3
+      "notes": "对 SLVA079 §4、AN-140、LM1117 SNOS412Q、TPS7A02 SBVS178 与 SPRA953C §1 核对 38 条：正确 31、已改正 4、无法核实并降级 3。效率公式、压差、热阻、噪声与 PSRR 定义全部对得上；噪声量级、PSRR 20 dB、噪声带宽、100% 以上效率已改；C/Python 代码均编译运行且与正文一致。"
     },
     "docs/hardware/power/02-battery-charging.mdx": {
       "title": "电池与充电管理：从 CC/CV 到保护板",
@@ -7633,12 +7626,12 @@
     "docs/reference/porting.mdx": {
       "title": "跨型号移植指南",
       "section": "reference",
-      "lines": 112,
+      "lines": 284,
       "status": "expanded",
       "lane": "E1",
       "round": 16,
-      "claim_score": 13,
-      "desc_len": 66,
+      "claim_score": 37,
+      "desc_len": 53,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -10756,8 +10749,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "软件板块首页加「嵌入式 DSP 专线」提示块与「下一步」入口，指向 ./mcu-dsp/，三条主线叙述与 mermaid 未动。",
-      "source_count": 0
+      "notes": "软件板块首页加「嵌入式 DSP 专线」提示块与「下一步」入口，指向 ./mcu-dsp/，三条主线叙述与 mermaid 未动。"
     },
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
@@ -14347,11 +14339,11 @@
     "docs/hardware/canopen-lin/02-lin.mdx": {
       "title": "LIN：单线主从总线与调度表",
       "section": "hardware/canopen-lin",
-      "lines": 303,
+      "lines": 305,
       "status": "verified",
       "lane": "V",
       "round": 16,
-      "claim_score": 94,
+      "claim_score": 96,
       "desc_len": 77,
       "issues": [],
       "claims_checked": 0,
@@ -14447,8 +14439,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新页 315 行（id 01-filters）：FIR/IIR 结构与差分方程、定点 Q 格式与饱和、CMSIS-DSP 函数与状态缓冲、窗函数法设计、系数生成、群延迟与相位、实时性与 MIPS 估算；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "新页 315 行（id 01-filters）：FIR/IIR 结构与差分方程、定点 Q 格式与饱和、CMSIS-DSP 函数与状态缓冲、窗函数法设计、系数生成、群延迟与相位、实时性与 MIPS 估算；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/software/mcu-dsp/02-fft.mdx": {
       "title": "FFT 实战：窗函数、分辨率与频谱读数",
@@ -14498,8 +14489,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新页 323 行（id 02-fft）：DFT/FFT 与蝶形、实序列 rfft、窗函数与泄漏、分辨率与补零、频谱幅值/相位读数、CMSIS-DSP 调用与位反转、噪声底与动态范围；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 8
+      "notes": "新页 323 行（id 02-fft）：DFT/FFT 与蝶形、实序列 rfft、窗函数与泄漏、分辨率与补零、频谱幅值/相位读数、CMSIS-DSP 调用与位反转、噪声底与动态范围；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/software/mcu-dsp/index.mdx": {
       "title": "MCU 上的数字信号处理",
@@ -14529,8 +14519,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 58 行（不写 id、sidebar_position 0）：为什么 MCU 要做 DSP、滤波/FFT/CMSIS-DSP 三块分工、两页顺序、与采样/定点数先修课和 measurement 栏目的关系、算力与精度边界。",
-      "source_count": 3
+      "notes": "新栏目首页 58 行（不写 id、sidebar_position 0）：为什么 MCU 要做 DSP、滤波/FFT/CMSIS-DSP 三块分工、两页顺序、与采样/定点数先修课和 measurement 栏目的关系、算力与精度边界。"
+    },
+    "docs/hardware/ethernet/01-phy-rmii.mdx": {
+      "title": "PHY 与 RMII：MAC 到变压器之间的那段",
+      "section": "hardware/ethernet",
+      "lines": 319,
+      "status": "created",
+      "lane": "E2",
+      "round": 16,
+      "claim_score": 105,
+      "desc_len": 94,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/ethernet/02-magnetics-poe.mdx": {
+      "title": "变压器、RJ45 与 PoE：隔离与供电",
+      "section": "hardware/ethernet",
+      "lines": 302,
+      "status": "created",
+      "lane": "E2",
+      "round": 16,
+      "claim_score": 130,
+      "desc_len": 91,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/ethernet/index.mdx": {
+      "title": "以太网硬件：PHY、RMII、变压器与 PoE",
+      "section": "hardware/ethernet",
+      "lines": 61,
+      "status": "created",
+      "lane": "E2",
+      "round": 16,
+      "claim_score": 9,
+      "desc_len": 74,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -15034,5 +15074,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T20:13:11.897Z"
+  "updated_at": "2026-12-13T20:13:40.281Z"
 }
