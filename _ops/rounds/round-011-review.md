@@ -97,3 +97,60 @@ build/**/index.html = 705（第 10 轮 702，+3 页；与验收预期 ≥705 一
 - E2 三页非空行 308 / 334，index 62，符合 new_pages 口径。
 - 本轮 diff 只含 11 个任务页 + `_ops/rounds` 文件，无越界改动。
 - **流程观察**：Q 线已连续三轮（第 9、10、11 轮）在写作阶段无人认领，每次都要靠集中修复补。建议把 Q 任务并进 E2 分支（同属「站点导航/口径一致性」），或给 Q 单列一个执行步骤，否则每轮都要多跑一次「复核 → 不通过 → 修复」。
+
+---
+
+# 第 11 轮复检（第 2 次，集中修复后）
+
+- 复检时间：2026-12-13
+- 复检对象：`30d1354`（集中修复，第 1 次不通过后的修复提交）
+- 结论：**通过**
+
+## R1. 两条未通过项核销
+
+| 任务 | 位置 | 修复内容 | 核销 |
+| --- | --- | --- | --- |
+| `Q-software-index` | `docs/software/index.mdx:31-34` | 三条主线表后新增 `:::tip[第四条线：嵌入式 Rust]`，含 `no_std`/所有权/embassy 三件事、入口 `./rust-embedded/`、与 C/C++ 的先后关系 | 是 |
+| `Q-software-index` | `docs/software/index.mdx:113` | 「## 下一步」新增「想用 Rust 写固件 → [嵌入式 Rust](./rust-embedded/)」 | 是 |
+| `Q-l4-desc` | `docs/hardware/boards/stm/l4.mdx:3` | `description` 164 字 → **158 字**（`Flash 加`→`Flash+`、`512KB 加 160KB`→`512KB+160KB`、`能在 Stop 模式唤醒`→`可在 Stop 唤醒`），事实不变，正文未动 | 是 |
+
+改动面：`git show 30d1354 --name-status` 为 4 个文件（`docs/software/index.mdx`、`docs/hardware/boards/stm/l4.mdx`、`_ops/rounds/round-011-fix.md`、`_ops/rounds/round-011.json`），docs 侧 +7/−1；未碰 `sidebars.ts`、Rust 三页与 V/E1 页；`scripts/` 无改动；`--diff-filter=DR` 为空（无删页改名）。
+
+## R2. 门禁（本轮首次 0 告警）、来源与六项检查
+
+```
+gate --round round-011.json --strict → 13 页，错误 0，告警 0     [exit=0]
+sources --round round-011.json       → 84 个 URL，失败 0 / 84   [exit=0]
+check_sidebar.js  → sidebars.ts OK
+check_docid.py    → 703 文件 id 与文件名一致
+check_jsx_safe.py → 无参 20 文件 OK；全仓 703 文件复算 0 处
+check_links.py    → 所有相对链接有效（新增 ./rust-embedded/ 通过）
+check_mdx_all.py  → 703 文件 0 问题
+check_frontmatter.py → 703 文件 0 问题
+```
+
+l4 的 `description` 实测 158 字（阈值 160），连跑三轮 gate 的历史告警消失。
+
+## R3. 构建
+
+```
+npm run build → [SUCCESS]，exit 0，postbuild OK
+build/**/index.html = 705（第 10 轮 702，第 1 次复核 705，未回退）
+```
+
+产物直读：
+
+| 产物 | 命中 |
+| --- | --- |
+| `build/docs/software/index.html` | `href=/docs/software/rust-embedded/` 3 处（tip + 下一步 + 侧边栏）、「第四条线：嵌入式 Rust」1 处、「想用 Rust 写固件」1 处 |
+| `build/docs/hardware/boards/stm/l4/index.html` | 新 description 已进页面（`512KB+160KB` 2 处、`可在 Stop 唤醒` 2 处、`过采样到 16 位` 3 处） |
+| Rust 三页产物 | 3/3 存在 |
+
+## R4. 复检结论
+
+第 1 次不通过的两条 Q 任务已补齐：软件板块首页有 Rust 入口（tip + 下一步）且链接有效，l4 的 description 压到 158 字、gate 首次达到 0 错 0 警。来源 84/84、六项检查全过、构建 705 页未回退，抽查三页结论沿用第 1 次复核（本轮修复未触碰这三页），**通过**，可进入发布上线。
+
+## R5. 遗留流程建议（不阻断）
+
+Q 线连续三轮无人认领的问题未解决，本轮又靠集中修复补。下轮选页时建议把 Q 任务并入 E2 分支或单列步骤。
+
