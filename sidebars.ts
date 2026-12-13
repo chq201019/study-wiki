@@ -244,6 +244,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '测量与仪器（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/measurement/index'},
+      items: [
+        'hardware/measurement/index',
+        'hardware/measurement/01-oscilloscope',
+        'hardware/measurement/02-current-logic',
+      ],
+    },
+    {
+      type: 'category',
       label: '射频与天线（5 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/rf/index'},
