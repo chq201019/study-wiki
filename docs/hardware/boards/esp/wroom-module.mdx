@@ -75,7 +75,7 @@ sidebar_position: 4
 | --- | --- | --- |
 | 中间 | **金属屏蔽罩** | 上面印着完整型号，比如 `ESP32-S3-WROOM-1-N16R8`。**这是验货第一现场** |
 | 一端 | **PCB 板载天线区** | 屏蔽罩外侧一块没铺铜、没走线的净空区，形状是一条弯折的走线 |
-| 四周 | **40 个半圆焊盘** | 两条长边各 20 个，1.27 mm 间距，切口齐整 |
+| 三条边 | **40 个半圆焊盘** | 左 14 + 下 13 + 右 13（天线那头不排焊盘），1.27 mm 间距，切口齐整 |
 | 背面 | **散热焊盘 EPAD** | 底面的方形大铜箔，就是引脚表里的第 41 脚 |
 | 背面 | **少量元件** | 一般不贴件；有元件的话通常是匹配网络或滤波，位置以官方原理图为准 |
 | 屏蔽罩上 | **数据矩阵码** | 官方包装信息里称为 data matrix，用以追溯批次 |
@@ -251,10 +251,10 @@ ESP32-S3 内置 **USB Serial/JTAG 控制器**，和 USB-OTG 共用 GPIO19 / GPIO
 | 数字 | 含义 |
 | --- | --- |
 | **41** | 模组的引脚总数：40 个半孔焊盘 + 1 个底部散热焊盘 EPAD |
-| **40** | 两条长边上的半孔数量（每边 20 个），焊盘节距 **1.27 mm** |
+| **40** | 三条边上的半孔总数：左 14、下 13、右 13（天线那头不排焊盘），焊盘节距 **1.27 mm** |
 | **36** | 其中真正是 GPIO 的个数。八线 PSRAM 型号（`R8` / `R16V`）上只剩 **33** 个可用 |
 
-ESP32-S3 芯片一共 45 个 GPIO，**GPIO26 ～ GPIO34 这 9 个在模组内部就被 Flash 总线占用了，模组上根本没有对应的焊盘。**
+ESP32-S3 芯片一共 45 个 GPIO，**GPIO26 ～ GPIO34 这 9 个没有引出到模组焊盘**：其中 GPIO26～GPIO32 是封装内 Flash 的 SPI0/1 总线，GPIO33/34 是 FSPI 高位信号（数据手册第 2.3.4 / 2.3.5 节把它们列为 P4 / P3 级）。
 
 ### 完整引脚表（第 1 ～ 41 脚）
 
@@ -314,7 +314,7 @@ ESP32-S3 芯片一共 45 个 GPIO，**GPIO26 ～ GPIO34 这 9 个在模组内部
 | --- | --- | --- |
 | **IO35 / IO36 / IO37** | `R8` / `R16V` 型号上**不可用** | 被八线 PSRAM 占用，数据手册明确写"不可用于其他用途" |
 | **IO0** | 能当 IO，但**别外接较强上拉/下拉** | 复位时采样决定启动模式 |
-| **IO46** | 能当 IO，但**复位时必须为低** | 进下载模式需要 IO0 = 0 **且** IO46 = 0 |
+| **IO46** | 能当 IO；**进下载模式时必须为低**（SPI 启动时可为任意值） | 进下载模式需要 IO0 = 0 **且** IO46 = 0 |
 | **IO45** | 能当 IO，但**上电时不能为高** | 决定 VDD_SPI 电压；内部弱下拉 |
 | **IO3** | 能当 IO，但**没有内部上下拉** | 只在 eFuse 烧了 `STRAP_JTAG_SEL` 时才被采样，官方要求它不能处于高阻态 |
 | **IO19 / IO20** | 用原生 USB 或 USB-Serial-JTAG 时被占用 | 两者共用这对脚，同一时刻只能用其一 |
@@ -510,14 +510,14 @@ esptool.py --chip esp32s3 --port COM5 erase_flash
 | Wi-Fi 接收（HT20 / HT40） | 95 mA / 97 mA | Table 6-4 |
 | 蓝牙 LE 发射 @20 dBm | **峰值 344 mA** | Table 6-5 |
 | 蓝牙 LE 接收 | 93 mA | Table 6-5 |
-| Modem-sleep，240 MHz 双核 128 位访问 | 典型 72.4 mA（外设时钟全关）/ 87.9 mA（全开） | Table 6-6 |
+| Modem-sleep，240 MHz，单核跑 128 位访问、另一核 idle | 典型 72.4 mA（外设时钟全关）/ 87.9 mA（全开） | Table 6-6；双核都跑 128 位是 91.7 / 107.9 mA |
 | Light-sleep | 典型 240 µA | Table 6-7 |
 | Deep-sleep（RTC 内存 + RTC 外设上电） | 典型 8 µA | Table 6-7 |
 | Deep-sleep（仅 RTC 内存上电） | 典型 7 µA | Table 6-7 |
 | EN 拉低（关机） | 典型 1 µA | Table 6-7 |
 
 :::warning[低功耗项目和"平均值"是两回事]
-表里的 deep-sleep 是 **7 ～ 8 µA**，看着很美。但**带 PSRAM 的型号要另外加上 PSRAM 的静态电流**——数据手册脚注给的例子是 8 MB 八线 PSRAM（3.3 V）约 140 µA、2 MB 四线 PSRAM 约 40 µA。
+表里的 deep-sleep 是 **7 ～ 8 µA**，看着很美。但**带 PSRAM 的型号要另外加上 PSRAM 的静态电流**——数据手册脚注给的例子是 8 MB 八线 PSRAM（3.3 V）约 140 µA、8 MB 八线 PSRAM（1.8 V）约 200 µA、2 MB 四线 PSRAM 约 40 µA。
 
 也就是说：`N16R8` 的 deep-sleep 不是 8 µA，而是 8 µA 加 140 µA 量级。**要真的做低功耗产品，先算清楚这一笔。**
 :::
@@ -630,7 +630,7 @@ esptool.py --chip esp32s3 --port COM5 erase_flash
 | 上电稳定时间 tSTBL 最小 50 μs、复位拉低时间 tRST 最小 50 μs | 同上，Table 4-6 |
 | 工作电压 3.0 ～ 3.6 V、外部电源最小 0.5 A、绝对最大 −0.3 ～ 3.6 V | 同上，Table 6-1 / Table 6-2 |
 | Wi-Fi 与 BLE 峰值电流、Modem-sleep / Light-sleep / Deep-sleep 电流、PSRAM 静态电流脚注 | 同上，Table 6-4 / 6-5 / 6-6 / 6-7 |
-| EN 脚 RC 延迟电路推荐 R = 10 kΩ、C = 1 μF；EPAD 焊接说明（非必须、焊膏过量会导致其他脚虚焊） | 同上，第 9 章 Module Schematics 的图注 |
+| EN 脚 RC 延迟电路推荐 R = 10 kΩ、C = 1 μF；EPAD 焊接说明（非必须、焊膏过量会导致其他脚虚焊） | 同上，第 9 章 Peripheral Schematics 的说明 |
 | 焊盘节距 1.27 mm、焊盘尺寸、推荐 land pattern 与源文件、STEP 3D 模型 | 同上，第 10 章 Physical Dimensions（Figure 10-1）、第 11 章 PCB Layout Recommendations |
 | `WROOM-1U` 使用 U.FL / MHF I / AMC 兼容天线座；**出厂不含外接天线**；认证用天线为 2.4 GHz、50 Ω、最大增益不超过 2.33 dBi | 同上，第 10.2 节 Dimensions of External Antenna Connector |
 | 射频认证见官方证书页、环保认证 RoHS / REACH | 同上，第 1.1 节 Operating Conditions - Certification |
@@ -640,6 +640,15 @@ esptool.py --chip esp32s3 --port COM5 erase_flash
 | `ESP.getChipModel()`、`ESP.getChipRevision()`、`ESP.getChipCores()`、`ESP.getCpuFreqMHz()`、`ESP.getFlashChipSize()`、`ESP.getPsramSize()`、`ESP.getFreeHeap()`、`ESP.getEfuseMac()` | arduino-esp32 源码 `cores/esp32/Esp.h` |
 | `idf.py set-target` / `flash monitor` 用法、退出监视器 `Ctrl + ]` | ESP-IDF 官方文档（快速入门） |
 | esptool 命令行入口由 `esptool.py` 改为 `esptool` | esptool 官方文档 |
-| 45 个 GPIO 的编号分布、GPIO26 ～ GPIO34 被模组 Flash 总线占用 | 站内 [ESP32-S3 芯片系列页](./esp32-s3) |
+| 45 个 GPIO 的编号分布、GPIO26～GPIO34 未引出到模组焊盘（26～32 为封装内 Flash，33/34 为 FSPI 高位） | 站内 [ESP32-S3 芯片系列页](./esp32-s3) |
 | 官方开发板上的 LDO 型号与散热推演、两个 USB 口的分工 | 站内 [ESP32-S3-DevKitC-1](./devkitc-1) |
 | 价格量级 | 站内口径，非官方报价，仅作量级参考 |
+
+## 参考资料
+
+- [ESP32-S3-WROOM-1 & ESP32-S3-WROOM-1U Datasheet v1.8](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)：型号表 Table 1-1 / 1-2、引脚 Table 3-1、启动时序 Table 4-2 / 4-3 / 4-6、电气 Table 6-1 / 6-2、电流 Table 6-4～6-7、尺寸第 10 章、Land Pattern 第 11 章。
+- [ESP32-S3 Series Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)：45 个 GPIO、strapping 默认电平 Table 3-1、GPIO 分配优先级第 2.3.4 / 2.3.5 节。
+- [ESP32-S3 Hardware Design Guidelines — Schematic Checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)：单电源 ≥500 mA、EN 的 10 kΩ + 1 μF、40 MHz ±10 ppm、U0TXD 499 Ω、USB 22/33 Ω、32.768 kHz 并联电阻。
+- [ESP32-S3 Hardware Design Guidelines — PCB Layout Design](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html)：天线伸出板边、禁止四边挖空、外壳内各方向 ≥15 mm、EPAD 网格与地孔。
+- [ESP32-S3-DevKitC-1 User Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)：官方开发板的供电与 USB 通道对照。
+- [esptool 文档（ESP32-S3）](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/)：`flash_id` / `write_flash` / `erase_flash` 与 5.x 命令入口。

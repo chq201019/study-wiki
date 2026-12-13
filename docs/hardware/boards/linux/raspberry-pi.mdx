@@ -73,9 +73,9 @@ Zero 2 W     RP3A0 SiP（BCM2710A1），四核 Cortex-A53 @1GHz，512MB
 | 主控 SoC | Broadcom **BCM2712** | Broadcom **BCM2711** | RP3A0 SiP（内含 **BCM2710A1**） |
 | CPU 内核 | 四核 64-bit Arm **Cortex-A76** | 四核 64-bit Arm **Cortex-A72** | 四核 64-bit Arm **Cortex-A53** |
 | 最高主频 | **2.4 GHz** | **1.8 GHz**（早期批次数据手册标 1.5 GHz） | **1.0 GHz** |
-| 缓存 | 每核 512 KB L2，共享 2 MB L3 | 每核 32 KB 数据 + 48 KB 指令 L1，1 MB L2 | 以官方简报为准 |
-| GPU | VideoCore VII（800 MHz） | VideoCore VI（500 MHz） | VideoCore IV（400 MHz） |
-| 内存类型 | LPDDR4X-4267 SDRAM | LPDDR4-3200 SDRAM | 512 MB LPDDR2 |
+| 缓存 | 每核 512 KB L2，共享 2 MB L3 | 每核 32 KB L1D + 48 KB L1I，共享 1 MB L2（Cortex-A72 内核规格，以 ARM 官方资料为准） | 以官方简报为准 |
+| GPU | VideoCore VII（800 MHz） | VideoCore VI | VideoCore IV |
+| 内存类型 | LPDDR4X-4267 SDRAM | LPDDR4 SDRAM | 512 MB LPDDR2 |
 | 内存档位 | 1 / 2 / 4 / 8 / 16 GB（销售档位随批次，以官网为准） | 1 / 2 / 3 / 4 / 8 GB | 512 MB（固定） |
 | 无线 | 双频 802.11ac WiFi，蓝牙 5.0 / BLE | 双频 802.11ac WiFi，蓝牙 5.0 / BLE | 2.4 GHz 802.11 b/g/n，蓝牙 4.2 / BLE |
 | 有线网络 | 千兆以太网（PoE+ 需另购 HAT） | 千兆以太网 | 无 |
@@ -84,7 +84,7 @@ Zero 2 W     RP3A0 SiP（BCM2710A1），四核 Cortex-A53 @1GHz，512MB
 | 扩展总线 | PCIe 2.0 x1（接 NVMe SSD 需 M.2 转接板） | 无 PCIe 引出 | 无 |
 | 视频输出 | 2 × micro-HDMI，最高 4Kp60 | 2 × micro-HDMI，最高 4Kp60 | 1 × Mini HDMI |
 | 供电接口 | USB-C（PD） | USB-C | micro USB |
-| 推荐电源 | 5 V / 5 A（27 W USB-C PD） | 5 V / 3 A（15 W USB-C） | 5 V / 2.5 A（micro USB） |
+| 推荐电源 | 5 V / 5 A USB-C PD（官方 27 W 电源） | 5 V / 3 A（15 W USB-C） | 5 V / 2.5 A（micro USB） |
 | 参考价格 | 见第四节，站内口径仅作量级参考 | 见第四节 | 见第四节 |
 
 ### 接口与存储细节
@@ -143,7 +143,7 @@ Pi 5 最大的架构变化是引入了 **RP1**（Raspberry Pi 自研的 I/O 控�
 | --- | --- | --- | --- | --- |
 | 主板（4 GB 档） | 需另购 | 需另购 | 512 MB 固定 | 注意内存档位别买错 |
 | 主板（8 GB 档） | 需另购 | 需另购 | 无此档位 | 视觉 / 多任务建议 8 GB |
-| 电源 | 5 V / 5 A USB-C PD（27 W） | 5 V / 3 A USB-C（15 W） | 5 V / 2.5 A micro USB | 电源不达标是大坑，见第十节 |
+| 电源 | 5 V / 5 A USB-C PD（官方 27 W 电源） | 5 V / 3 A USB-C（15 W） | 5 V / 2.5 A micro USB | 电源不达标是大坑，见第十节 |
 | 散热 | 散热器或主动风扇（Pi 5 有专用 JST-SH 风扇口） | 散热器 | 一般不需要 | 长期满载建议装散热 |
 | microSD 卡 | A1/A2 高速卡，建议 32 GB 以上 | 同左 | 同左 | 劣质卡是系统损坏高发原因 |
 | 外壳 | 专用 Pi 5 壳 | 专用 Pi 4 壳 | Zero 壳 | 尺寸互不通用 |
@@ -189,7 +189,7 @@ Pi 5 最大的架构变化是引入了 **RP1**（Raspberry Pi 自研的 I/O 控�
 ### 绝对不能碰的禁区
 
 :::tip[排针第一安全规则：5 V 绝不能进任何 GPIO]
-所有用户 GPIO 都是 **3.3 V 逻辑**：输出高电平是 3.3 V，输入**只接受最高 3.3 V**，没有 5 V 容忍能力。把 5 V 信号直接接到 GPIO 上，可能烧坏引脚输入保护乃至主控。需要接 5 V 传感器时，必须用电平转换芯片或电阻分压，不能直连。
+所有用户 GPIO 都是 **3.3 V 逻辑**：输出高电平典型 3.3 V（VOH 最小 2.9 V），输入高电平门限 **VIH 最小 2.0 V、VIL 最大 0.8 V**，且**只接受最高 3.3 V**，没有 5 V 容忍能力。把 5 V 信号直接接到 GPIO 上，可能烧坏引脚输入保护乃至主控。需要接 5 V 传感器时，必须用电平转换芯片或电阻分压，不能直连。
 :::
 
 | 禁区 / 慎用点 | 原因 | 正确做法 |
@@ -204,10 +204,10 @@ Pi 5 最大的架构变化是引入了 **RP1**（Raspberry Pi 自研的 I/O 控�
 
 | 项目 | 数值 / 说明 | 出处 |
 | --- | --- | --- |
-| GPIO 逻辑电平 | 3.3 V，输入高电平判定下限约 1.6 V | 官方硬件文档 Voltage specifications 节 |
-| 单脚输出电流设计上限 | 16 mA（安全设计值，不建议长期顶满） | 官方硬件文档 Why don't I set all my pads to the maximum current 节 |
-| 全部 GPIO 合计电流 | 最大总计约 50 mA | 官方 GPIO 说明 |
-| 3.3 V 轨设计平均负载 | 每脚约 3 mA 量级；按 16 mA 全挂会压垮 3.3 V 轨 | 官方硬件文档 Safe current 节 |
+| GPIO 逻辑电平 | 3.3 V；VIH 最小 2.0 V，VIL 最大 0.8 V；VOH 最小 2.9 V，VOL 最大 0.4 V | 官方硬件文档 Voltage specifications 节；BCM2711 数值见 CM4 Datasheet Table 4 |
+| 单脚输出驱动强度 | Pi 4（BCM2711）可设 2/4/8/12/16 mA；Pi 5（RP1）只有 2/4/8/12 mA。驱动强度是「仍满足规格」的电流，不等于可长期顶满的工作电流 | 官方 GPIO pads control；RP1 Peripherals 3.1.3 Pads |
+| 全部 GPIO 合计电流 | 官方 FAQ 对老型号（BCM271x 及更早）的口径是全部脚合计约 50 mA；Pi 5 按 RP1 驱动强度与外设预算设计 | 官方 GPIO FAQ；Pi 5 见 RP1 Peripherals 3.1.3 |
+| 3.3 V 轨设计平均负载 | 50 mA 摊到全部脚约每脚 3 mA 量级；按每脚 16 mA 全挂会压垮 3.3 V 轨 | 按官方 GPIO FAQ 的 50 mA 估算 |
 | ADC | **排针上无模拟输入** | 官方 GPIO 白皮书 |
 | 5 V 容忍 | **无** | 官方 Voltage specifications 节 |
 
@@ -521,7 +521,7 @@ Pi 5 提供两个 **4-lane MIPI 收发器**，摄像头和显示屏都可以接�
 
 | 型号 | 推荐电压 / 电流 | 接口 | 供电不足时的表现 |
 | --- | --- | --- | --- |
-| Pi 5 | 5 V / 5 A（27 W USB-C PD） | USB-C | 未检测到 5 A 档位时，USB 外设总电流限制到 600 mA；可能限频、掉设备 |
+| Pi 5 | 5 V / 5 A USB-C PD（官方 27 W 电源） | USB-C | 未检测到 5 A 档位时，USB 外设总电流限制到 600 mA；可能限频、掉设备 |
 | Pi 4 Model B | 5 V / 3 A（15 W USB-C） | USB-C | 欠压时限频、USB 设备掉线 |
 | Zero 2 W | 5 V / 2.5 A | micro USB | 无线高负载时重启或掉线 |
 
@@ -559,13 +559,13 @@ Pi 5 提供两个 **4-lane MIPI 收发器**，摄像头和显示屏都可以接�
 | 2 | 接电位器 / 模拟传感器后读不出变化值 | 排针上**没有 ADC**，硬件就不存在模拟输入通道 | 外挂 SPI / I2C ADC，或换数字传感器 |
 | 3 | 照老教程写的 `RPi.GPIO` 程序在 Pi 5 上报错或挂死 | RPi.GPIO 靠直接映射 SoC 寄存器工作，访问不到 RP1 上的 GPIO | 改用 gpiozero + lgpio；旧代码可试 `rpi-lgpio` 过渡 |
 | 4 | 脚本里把 chip 号写成 `gpiochip0`（或 `gpiochip4`），换块板就找不到脚 | Pi 4 用户 GPIO 在 gpiochip0；Pi 5 早期在 gpiochip4，新内核重排后又回到 gpiochip0 | 用 `gpiodetect` / `gpiofind` 动态解析，不写死编号 |
-| 5 | Pi 5 接了硬盘 / 摄像头后反复重启、USB 设备掉线 | 用了 3 A 或更差的充电器 / 线材，PD 协商不到 5 A 档位，外设电流被压到 600 mA | 换 5 V / 5 A 27 W PD 电源与合格线材，外设供电留预算 |
+| 5 | Pi 5 接了硬盘 / 摄像头后反复重启、USB 设备掉线 | 用了 3 A 或更差的充电器 / 线材，PD 协商不到 5 A 档位，外设电流被压到 600 mA | 换 5 V / 5 A（官方 27 W）PD 电源与合格线材，外设供电留预算 |
 | 6 | 系统随机损坏、分区变只读、启动失败 | microSD 卡质量差或寿命到，Linux 写日志对卡损耗大 | 换 A1/A2 高速卡；重要项目上 USB / PCIe SSD，并定期备份 |
 | 7 | 一满载就明显变卡、编译很慢 | 散热不足，80 °C 后开始软降频、85 °C 硬降频 | 装散热片 / 主动风扇，Pi 5 用专用风扇口 |
 | 8 | 老摄像头 / 显示屏排线插不上 Pi 5，或插歪后接触不良 | Pi 5 是 22-way 0.5 mm mini FPC，老线是 15-way 1 mm standard FPC | 买对应 mini-to-standard 转接线；摄像头线与显示屏线不互换 |
 | 9 | `pigpiod` / pigpio 程序在 Pi 5 起不来 | pigpio 为 Broadcom SoC 内存映射量身定制，Pi 5 上被硬编码拒绝 | 换 lgpio / libgpiod 路径；新项目不选 pigpio |
 | 10 | 舵机一动板子就重启或掉电 | 舵机启动 / 堵转电流数百毫安到 1 A，从排针取电压垮电源轨 | 舵机独立电源，与主板共地；GPIO 只给信号 |
-| 11 | 多个 LED 或小继电器全挂 GPIO，3.3 V 轨异常 | 3.3 V 轨按每脚约 3 mA 平均负载设计，合计上限约 50 mA | 外设走驱动板 / 三极管，GPIO 只输出电平 |
+| 11 | 多个 LED 或小继电器全挂 GPIO，3.3 V 轨异常 | 3.3 V 轨按全部脚合计约 50 mA 设计（老型号官方 FAQ 口径） | 外设走驱动板 / 三极管，GPIO 只输出电平 |
 | 12 | 老教程里的 `gpio` 命令（wiringPi）在新系统找不到 | wiringPi 2019 年停更，不兼容 RP1 | 改用 `pinctrl`、gpiozero 或 libgpiod |
 
 ### 三个值得单独展开的坑
@@ -688,13 +688,24 @@ Pi 5 提供两个 **4-lane MIPI 收发器**，摄像头和显示屏都可以接�
 
 | 内容 | 来源 |
 | --- | --- |
-| Pi 5 SoC、内核、缓存、内存档位、WiFi/蓝牙、USB、以太网、MIPI、PCIe、供电接口 | Raspberry Pi 5 Product Brief，RP-008348-DS-3，Specification 节 |
-| Pi 4B SoC、主频、内存档位、无线、USB、以太网、排线与视频接口 | Raspberry Pi 4 Model B Product Brief，RP-008344-DS-5，Specification 节 |
-| Zero 2 W SoC（BCM2710A1 / RP3A0）、512 MB LPDDR2、无线、接口、5 V / 2.5 A 供电 | Raspberry Pi Zero 2 W Product Brief，RP-008359-DS-1，Specification 节 |
+| Pi 5 SoC、内核、缓存、内存档位、WiFi/蓝牙、USB、以太网、MIPI、PCIe、供电接口 | Raspberry Pi 5 Product Brief（2026-11 版），Specification 节 |
+| Pi 4B SoC、主频、内存档位、无线、USB、以太网、排线与视频接口 | Raspberry Pi 4 Model B Product Brief（2026-10 版），Specification 节 |
+| Zero 2 W SoC（BCM2710A1 / RP3A0）、512 MB LPDDR2、无线、接口、5 V / 2.5 A 供电 | Raspberry Pi Zero 2 W Product Brief（2024-04 版），Specification 节 |
 | 各型号推荐电源电压电流、Pi 5 3 A 下外设限 600 mA、下游 USB 电流预算 | Raspberry Pi Documentation，Getting started / Power supply 表；USB Power Delivery on Raspberry Pi 5，RP-009856-WP-1 |
-| GPIO 3.3 V 电平、无 5 V 容忍、单脚 16 mA 与总计 50 mA、3.3 V 轨平均负载、温度降频 80～85 °C | Raspberry Pi Documentation，Raspberry Pi hardware：Voltage specifications、Frequency management and thermal control 节 |
+| GPIO 3.3 V 电平、VIH 最小 2.0 V / VIL 最大 0.8 V、VOH 最小 2.9 V、无 5 V 容忍、驱动强度（BCM2711 2～16 mA、RP1 2～12 mA）、老型号合计约 50 mA、温度降频 80～85 °C | Raspberry Pi Documentation，Raspberry Pi hardware：Voltage specifications、GPIO pads control、Frequency management and thermal control 节；BCM2711 数值见 CM4 Datasheet Table 4；RP1 见 RP1 Peripherals 3.1.3 Pads |
 | gpiochip 枚举（Pi 4 `pinctrl-bcm2711`、Pi 5 `pinctrl-rp1` 与编号重排）、RPi.GPIO / pigpio / libgpiod 状态与命令用法 | GPIO Usage on Raspberry Pi Devices and Current Best Practices，RP-006553-WP-2，GPIO on Raspberry Pi SBCs、RPi.GPIO、libgpiod、pigpio 节 |
 | gpiozero 后端工厂支持矩阵（Pi 5 仅 lgpio）、Servo / PWMOutputDevice 参数与默认脉宽 | gpiozero 2.0.1.post3 文档，API - Pins、API - Output Devices 章，Changelog post3 |
 | Pi 5 与老板子排线座型差异（22-way 0.5 mm mini FPC 转 15-way 1 mm standard FFC，摄像头线与显示屏线不互换） | Raspberry Pi Documentation，Touch Display / Touch Display 2 兼容性节；Camera Module hardware 文档 |
 | 选型口径与舵机电流、共地原则 | 站内 [舵机控制 SG90 / MG996R](../../servo)、[跨型号移植指南](../../../reference/porting) |
 | 价格区间 | 站内口径，非官方报价，仅作量级参考，随渠道与批次波动 |
+
+## 参考资料
+
+- [Raspberry Pi 5 Product Brief（2026-11 版）](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf)：BCM2712 / A76 2.4 GHz、VideoCore VII 800 MHz、LPDDR4X-4267、PCIe 2.0 x1、2×4-lane MIPI、5 V/5 A。
+- [Raspberry Pi 4 Model B Product Brief（2026-10 版）](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf)：BCM2711 / A72 1.8 GHz、LPDDR4、USB 3.0、2×micro-HDMI、5 V/3 A。
+- [Raspberry Pi 4 Model B Datasheet（Release 1.1）](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf)：早期 1.5 GHz 口径、VideoCore VI、28 个 GPIO、SD 卡模式。
+- [Raspberry Pi Zero 2 W Product Brief（2024-04 版）](https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf)：RP3A0 / BCM2710A1、512 MB LPDDR2、2.4 GHz 802.11b/g/n、BT 4.2、5 V/2.5 A。
+- [BCM2711 ARM Peripherals](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf)：BCM2711 外设与地址映射。
+- [Raspberry Pi Compute Module 4 Datasheet](https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf)：Table 4 DC characteristics，BCM2711 GPIO 的 VIH 2.0 V / VIL 0.8 V / VOH 2.9 V。
+- [RP1 Peripherals](https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf)：3.1.3 Pads，RP1 GPIO 驱动强度 2/4/8/12 mA。
+- [A history of GPIO usage on Raspberry Pi devices and current best practices（RP-006553-WP）](https://pip.raspberrypi.com/categories/685-whitepapers-app-notes/documents/RP-006553-WP/A-history-of-GPIO-usage-on-Raspberry-Pi-devices-and-current-best-practices.pdf)：RPi.GPIO / pigpio / libgpiod 在 Pi 5 上的状态与迁移路径。
