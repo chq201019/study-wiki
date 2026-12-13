@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 18,
+  "round": 19,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -4429,9 +4429,9 @@
       "title": "32 I2C 深入",
       "section": "hardware/esp-basics",
       "lines": 160,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 19,
       "claim_score": 24,
       "desc_len": 51,
       "issues": [],
@@ -4439,16 +4439,16 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/esp-basics/33-uart-deep.mdx": {
       "title": "33 UART 深入",
       "section": "hardware/esp-basics",
       "lines": 159,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 19,
       "claim_score": 21,
       "desc_len": 46,
       "issues": [],
@@ -4456,16 +4456,16 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/esp-basics/34-spi-deep.mdx": {
       "title": "34 SPI 深入",
       "section": "hardware/esp-basics",
       "lines": 136,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 19,
       "claim_score": 4,
       "desc_len": 63,
       "issues": [],
@@ -4473,7 +4473,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/esp-basics/35-adc-esp.mdx": {
@@ -4730,7 +4730,7 @@
       "lines": 88,
       "status": "polished",
       "lane": "Q",
-      "round": 18,
+      "round": 19,
       "claim_score": 3,
       "desc_len": 49,
       "issues": [],
@@ -7162,9 +7162,9 @@
       "title": "01 STM32 是什么",
       "section": "hardware/stm-basics",
       "lines": 287,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 18,
+      "status": "verified",
+      "lane": "V",
+      "round": 19,
       "claim_score": 102,
       "desc_len": 66,
       "issues": [],
@@ -7212,7 +7212,7 @@
           "url": "https://docs.platformio.org/en/latest/platforms/ststm32.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 129 行补到 287 行：家族与命名规则、Cortex-M0+/M3/M4/M7/M33 差别、从芯片到最小系统、与 AVR/ESP32/树莓派对比、开发方式与学习路径、选型误区；家族/选型 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 10
@@ -7318,9 +7318,9 @@
       "title": "05 装工具链",
       "section": "hardware/stm-basics",
       "lines": 282,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 18,
+      "status": "verified",
+      "lane": "V",
+      "round": 19,
       "claim_score": 4,
       "desc_len": 102,
       "issues": [],
@@ -7368,7 +7368,7 @@
           "url": "https://sourceware.org/gdb/documentation/"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 161 行补到 282 行：工具链四件套与版本、三平台安装与环境变量、CMake + Ninja + OpenOCD CLI 流程、elf/hex/bin/map 与 size、烧录调试第一条命令、常见环境错误表；≥3 段命令、≥3 张表、≥3 条来源。",
       "source_count": 10
@@ -15166,9 +15166,9 @@
       "title": "SWD 与 JTAG：从接线到断点",
       "section": "hardware/debug-trace",
       "lines": 341,
-      "status": "created",
-      "lane": "E2",
-      "round": 18,
+      "status": "verified",
+      "lane": "V",
+      "round": 19,
       "claim_score": 56,
       "desc_len": 117,
       "issues": [],
@@ -15220,7 +15220,7 @@
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/tips-and-quirks.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 341 行（id 01-swd-jtag）：SWD/JTAG 引脚与接线、SWD 协议与 DP/AP、调试器（ST-LINK/J-Link/DAPLink）与 OpenOCD 分工、断点/watchpoint、连接失败排查、目标电压与复位方式。",
       "source_count": 11
@@ -15229,9 +15229,9 @@
       "title": "CoreSight 与 trace：看程序到底跑了哪条路",
       "section": "hardware/debug-trace",
       "lines": 348,
-      "status": "created",
-      "lane": "E2",
-      "round": 18,
+      "status": "verified",
+      "lane": "V",
+      "round": 19,
       "claim_score": 41,
       "desc_len": 111,
       "issues": [],
@@ -15287,7 +15287,7 @@
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 348 行（id 02-trace）：CoreSight 组成（ETM/ETB/ETM4/ITM/TPIU）、SWO 与 RTT 的区别、trace 抓取与分析、指令/数据 trace、时间戳与覆盖、带宽与引脚、常见问题。",
       "source_count": 12
@@ -15852,7 +15852,28 @@
         "/docs/hardware/debug-trace/02-trace",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 19,
+      "started_at": "2026-12-14T06:00:00+08:00",
+      "closed_at": "2026-12-13T22:44:16.942Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "0a72a77",
+      "live": [
+        "/docs/hardware/debug-trace/01-swd-jtag",
+        "/docs/hardware/debug-trace/02-trace",
+        "/docs/hardware/stm-basics/01-what-is-stm32",
+        "/docs/hardware/stm-basics/05-toolchain",
+        "/docs/hardware/esp-basics/32-i2c-deep",
+        "/docs/hardware/esp-basics/33-uart-deep",
+        "/docs/hardware/esp-basics/34-spi-deep",
+        "/docs/hardware/automotive-power",
+        "/docs/hardware/automotive-power/01-transients",
+        "/docs/hardware/automotive-power/02-protection",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T21:57:20.929Z"
+  "updated_at": "2026-12-13T22:44:16.988Z"
 }
