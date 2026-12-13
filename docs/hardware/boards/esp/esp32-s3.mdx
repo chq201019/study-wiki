@@ -101,7 +101,7 @@ LX7 相比上一代 LX6 多了**向量指令**（一条指令同时处理一组�
 | PCNT | **4 单元 × 2 通道** | 编码器计数，硬件完成不占 CPU |
 | I2S | **2 个** | 音频输入输出、PDM 麦克风 |
 | I2C | **2 个** | 任意引脚可映射 |
-| SPI | **3 个**（SPI0/1 给 Flash，SPI2 给你用） | SPI3 没有固定 IOMUX 脚 |
+| SPI | **4 个控制器**：SPI0/SPI1 固定接 Flash/PSRAM，**SPI2 与 SPI3 可作通用**（SPI2 有固定 IOMUX 脚 10/11/12/13，SPI3 走 GPIO Matrix） | 数据手册特性列表 "Two SPI ports for communication with flash and RAM / Two general-purpose SPI ports"；ESP-IDF SPI master 文档的 IOMUX 脚表只给 SPI2 一组 |
 | UART | **3 个** | UART0 = GPIO43/44，是日志口 |
 | TWAI（CAN） | **1 个**控制器 | 能接 CAN 收发器做车载 |
 | LCD 接口 | 1 路 I80（16 位）+ 1 路 RGB（16 位） | 刷屏不占 CPU，能到很高帧率 |
@@ -137,12 +137,12 @@ LX7 相比上一代 LX6 多了**向量指令**（一条指令同时处理一组�
 | --- | --- | --- | --- | --- | --- |
 | 内核 | 双核 Xtensa LX6 | 单核 LX7 | **双核 Xtensa LX7** | 单核 RISC-V | 单核 RISC-V |
 | 主频 | 240 MHz | 240 MHz | **240 MHz** | 160 MHz | 160 MHz |
-| 可用 GPIO | 34 | 43 | **45** | 22 | 约 30 |
+| 可用 GPIO | 34（其中 6 个仅输入） | 43 | **45** | 22 | 30（QFN40）/ 22（QFN32） |
 | 片上 SRAM | 520 KB | 320 KB | **512 KB** | 400 KB | 512 KB |
 | PSRAM 支持 | 有（WROVER 模组） | 有 | **有，可到 8 MB** | 无 | 无 |
 | WiFi | WiFi 4 | WiFi 4 | **WiFi 4** | WiFi 4 | **WiFi 6** |
 | 蓝牙 | 经典 + BLE | **没有** | **BLE 5.0** | BLE 5.0 | BLE 5.0 + 802.15.4 |
-| 原生 USB | 没有 | 有（无 OTG） | **OTG + Serial/JTAG** | 无 | 无 |
+| 原生 USB | 没有 | **有（Full-speed USB OTG）** | **OTG FS + Serial/JTAG** | 无（有 USB Serial/JTAG） | 无（有 USB Serial/JTAG） |
 | DAC | **2 路 8 位** | 2 路 8 位 | **没有** | 没有 | 没有 |
 | 触摸 | 10 路 | 14 路 | **14 路** | 没有 | 没有 |
 | LEDC 最高分辨率 | 20 位 | 14 位 | **14 位** | 14 位 | 14 位 |
@@ -151,6 +151,11 @@ LX7 相比上一代 LX6 多了**向量指令**（一条指令同时处理一组�
 | 价格（开发板） | 20～30 元 | — | **25～40 元** | 12～20 元 | — |
 
 价格和"资料丰富度"的口径与站内 [02 型号怎么选](../../esp-basics/02-choose-board) 保持一致，那里还有一张更偏"买哪块"的表。
+
+这张跨型号表的每一格都按**各自芯片的数据手册特性列表**取：经典 ESP32 是 520 KB SRAM / 34 GPIO（含 6 个仅输入）/
+2 路 8 位 DAC；ESP32-S2 是 320 KB / 43 GPIO / Full-speed USB OTG / 14 路触摸；ESP32-C3 是 400 KB（含 16 KB cache）/
+22 GPIO / 只有 USB Serial-JTAG；ESP32-C6 是 512 KB HP SRAM / 30 GPIO（QFN40）/ WiFi 6 + 802.15.4。
+LEDC 位宽那两行（20 位 vs 14 位）来自各芯片 TRM 的 LED PWM 章节，不是数据手册特性列表给的。
 
 ### 决策建议
 
@@ -230,7 +235,10 @@ ESP32-S3 的 GPIO 编号**不连续**：0～21 有 22 个，26～48 有 23 个�
 | **G** | 地 | 所有外设必须共地 | — |
 
 :::danger[3V3 到底能给多少电流]
-开发板上的 LDO（常见是 AMS1117-3.3 一类 SOT-223 封装器件）额定约 **800 mA**，**这 800 mA 要分给 ESP32 自己、WiFi 发射峰值、你的 OLED、你的传感器**。
+开发板上的 LDO 只标"5 V 转 3.3 V"，**没有标额定电流**（ESP32-S3-DevKitC-1 用户指南的硬件说明就这一句）；
+实际能出多少取决于板上那颗器件的型号（同类板常见 AMS1117 档 800 mA～1 A 量级，**以你板子上的丝印为准**）。
+厂商原理图检查单给的下限是：**单电源供电时 3.3 V 输出不小于 500 mA**。这 500 mA～1 A 要分给
+ESP32 自己、WiFi 发射峰值（表 5-7 里 802.11b 峰值 340 mA），再分给你的 OLED、你的传感器。
 
 真实后果：接一个 SG90 舵机，静态测试一切正常，一让它动，板子就重启——串口刷 `Brownout detector was triggered`。这不是代码问题，是供电塌了。舵机供电的完整分析见 [舵机控制](../../servo)。
 
@@ -318,7 +326,10 @@ GPIO45 决定 Flash 的供电电压。模组内部 Flash 大多是 3.3 V 的，�
 :::tip[ADC 的选脚原则]
 **只规划 ADC1（GPIO1～10）。** 站内 [10 ADC](../../esp-basics/10-adc) 和 [35 ADC 深度](../../esp-basics/35-adc-esp) 里有完整的衰减档位、校准和真实精度讨论。
 
-S3 的 ADC 在 11 dB 衰减下的**推荐测量区间只有 150～2450 mV**，超出这个范围线性度明显变差。这不是编的，是 ESP-IDF 头文件 `components/hal/esp32s3/include/hal/adc_ll.h` 里的原话。
+S3 的 ADC 在最高衰减档（ESP-IDF v5.4 起写作 **12 dB**，旧版写作 11 dB）下的有效测量区间，
+按数据手册 **Table 5-6（ADC 校准结果）** 是 **0～2900 mV、总误差 ±50 mV**：靠近两端（几十 mV 以内、
+或接近 2900 mV）读数不可信，中间段才是可用区。ESP-IDF 的 ADC 文档现在也只给"参考数据手册
+ADC Characteristics 查量程"，不再在驱动文档里写死一个区间。
 :::
 
 ### 常用功能推荐引脚
@@ -882,7 +893,7 @@ I (886) S3-ADC: raw=   8  voltage=   6 mV  duty=   32
 | 编译或运行时报 LEDC 相关错误 | 用了 `LEDC_TIMER_16_BIT`。**S3 硬件上限 14 位**，枚举里有 16 但配不上，`ESP_ERROR_CHECK` 会直接 abort |
 | ADC 读数一直是 0 | 电位器没接好，或者接到了 GPIO11～20（ADC2）同时开了 WiFi |
 | 读数跳得厉害 | ADC 噪声，正常。加 0.1 µF 电容到地，或做多次平均 |
-| `voltage` 比万用表低一截 | 满量程附近线性度差，S3 的推荐区间是 150～2450 mV |
+| `voltage` 比万用表低一截 | 靠近量程两端读数不可信：12 dB 档的有效区间是 0～2900 mV、总误差 ±50 mV（数据手册 Table 5-6），被测电压要落在中间段 |
 | LED 亮但没有渐变 | 忘了 `ledc_update_duty`，duty 改了也没生效 |
 
 :::warning[14 位这个限制值得单独强调]
@@ -1121,10 +1132,11 @@ raw=2051  volt=1.653 V  duty= 8203  heap=28xxxx  wifi=3
 | 绝对最大额定值 | **以数据手册第 5.1 节为准** | 超了会永久损坏，不要试 |
 | GPIO 逻辑高电平 | 约 3.3 V | 输出高电平接近 VDD |
 | GPIO 逻辑低电平 | 约 0 V | |
-| GPIO 输入高门限 | 约 0.75 × VDD | 所以 5 V 器件输出能可靠驱动 3.3 V 输入 |
-| **GPIO 是否耐 5 V** | **不耐！** | 直接接 5 V 会损坏，必须电平转换或分压 |
-| 单脚最大输出电流 | **以数据手册第 5.4 节"DC 特性"为准** | 别用它直接驱动继电器、电机 |
-| 所有脚输出电流总和 | **以数据手册第 5.4 节为准** | 这是新手最容易忽略的一条 |
+| GPIO 输入高门限 VIH | **0.75 × VDD = 2.475 V**（VDD = 3.3 V），数据手册表 5-4 | 只说明"3.3 V 器件（VOH ≥ 2.64 V）能推得动它" |
+| GPIO 输入低门限 VIL | **0.25 × VDD = 0.825 V**，数据手册表 5-4 | 低于它才确定判低 |
+| **GPIO 是否耐 5 V** | **不耐！** 绝对最大 −0.3～3.6 V（表 5-1） | 5 V 器件输出**电平上够**（5 V > 2.475 V），但**电压上超限**，钳位二极管会长期导通直到打坏，必须电平转换或分压 |
+| 单脚最大输出电流 | IOH/IOL 典型 **40 mA / 28 mA**（表 5-4，PAD_DRIVER = 3） | 别用它直接驱动继电器、电机 |
+| 所有脚输出电流总和 | 累计 IO 输出电流最大 **1500 mA**（表 5-1 绝对最大额定） | 这是新手最容易忽略的一条 |
 
 :::danger[5 V 传感器直接接 ESP32-S3 = 烧板子]
 很多 Arduino 时代的模块（特别是老款超声波 HC-SR04、老款继电器模块）输出 **5 V 电平**。ESP32-S3 的 GPIO **不耐 5 V**。
@@ -1389,13 +1401,46 @@ xTaskCreatePinnedToCore(my_task, "worker", 4096, NULL, 5, NULL, 1);
 
 ---
 
-**外部资料来源**
+## 参考资料
+
+下表是本页每个数字对应的原文位置；能直接打开的原文链接在表后。
 
 | 内容 | 来源 |
 | --- | --- |
-| 外设数量、GPIO 掩码、ADC 通道映射、LEDC 位宽、PSRAM 引脚 | 本机 ESP-IDF v5.5.6 源码 `components/soc/esp32s3/include/soc/*.h` |
-| 电流消耗、绝对最大额定值、推荐工作条件、DC 特性 | ESP32-S3 数据手册第 5 章（5.1 / 5.2 / 5.4 / 5.6 节），**本页不给具体数字** |
-| ADC 推荐测量区间、衰减档位对应量程 | ESP-IDF `components/hal/esp32s3/include/hal/adc_ll.h` |
-| Arduino API 名称与签名 | arduino-esp32 **3.3.8** 的 `cores/esp32/Esp.h`、`esp32-hal-ledc.h`、`esp32-hal-adc.h` |
+| 外设数量（45 GPIO / 2×12 位 ADC 20 通道 / 14 触摸 / 4×54 位定时器 / LEDC 8 通道 / 2 MCPWM / 3 UART / 2 I2C / 2 I2S / TWAI / USB OTG FS + USB Serial-JTAG / 无 DAC）、ROM 384 KB、SRAM 512 KB、RTC SRAM 16 KB、QFN56 | ESP32-S3 数据手册 v2.2 特性列表（第 3～5 页）与第 1 章型号对比 |
+| GPIO 编号 0～21、26～48（GPIO22～25 不存在）、上电毛刺、strapping 脚、ADC 通道映射、VDD_SPI 电压控制 | 数据手册第 2 章 Pins：Table 2-1（pin overview）、Table 2-2（power-up glitches）、2.3.4 节限制、Table 2-5/2-6（模拟功能） |
+| 绝对最大额定、推荐工作条件、DC 特性（VIH/VIL/VOH/VOL、IOH/IOL、RPU/RPD）、ADC 校准后的有效测量区间与总误差、电流消耗 | 数据手册第 5 章：5.1（Table 5-1）、5.2（Table 5-2）、5.4（Table 5-4）、5.5（Table 5-5/5-6）、5.6（Table 5-7～5-10） |
+| 3.3 V / ≥500 mA 供电、电源入口 ESD + ≥10 µF、CHIP_PU 的 10 kΩ/1 µF 与 tSTBL ≥ 50 µs、U0TXD 499 Ω、USB 22/33 Ω、GPIO33～37 被 Octal Flash/PSRAM 占用 | Espressif《ESP32-S3 Schematic Checklist》（ESP Hardware Design Guidelines） |
+| 板载 RGB 灯 GPIO48（初版）/ GPIO38（v1.1）、5 V→3.3 V LDO 无电流标称、排针引脚表 | Espressif《ESP32-S3-DevKitC-1 User Guide v1.1》（esp-dev-kits） |
+| ADC 衰减档位（0/2.5/6/12 dB）、ADC1/ADC2 通道枚举与 GPIO 对应、ADC2 与 WiFi 的关系 | ESP-IDF 文档 ADC oneshot / ADC 概览（ESP32-S3 版） |
+| SPI2 的 IOMUX 脚（CS0=10、SCLK=12、MISO=13、MOSI=11）、SPI1/2/3 主机 ID | ESP-IDF 文档 SPI Master 驱动（ESP32-S3 版） |
+| Arduino API 名称与签名 | arduino-esp32 的 GPIO / LEDC / ADC 文档与头文件 |
+| 跨型号对比（经典 ESP32 520 KB/34 GPIO、S2 320 KB/43 GPIO/USB OTG、C3 400 KB/22 GPIO、C6 512 KB/30 GPIO） | 各芯片数据手册特性列表：ESP32、ESP32-S2、ESP32-C3、ESP32-C6（链接见下 8～11） |
 | 型号定位与选型口径 | 站内 [02 型号怎么选](../../esp-basics/02-choose-board)、[跨型号移植指南](../../../reference/porting) |
 | 价格区间 | 站内口径 25～40 元，非官方报价，仅作量级参考 |
+| 本页正文里"本机 ESP-IDF 源码核对"的几处（`gpio_num.h`、`soc_caps.h`、`spi_pins.h`、`adc_channel.h`） | 编写时在本机 ESP-IDF v5.5.6 安装目录里逐行核对；换版本后这些宏可能移动位置，结论以数据手册与 ESP-IDF 文档为准 |
+
+原文链接（2026 年 12 月逐一打开确认可访问）：
+
+1. Espressif，*ESP32-S3 Series Datasheet*（v2.2）——
+   [esp32-s3_datasheet_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)
+2. Espressif，*ESP32-S3 Technical Reference Manual*——
+   [esp32-s3_technical_reference_manual_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf)
+3. Espressif，*ESP32-S3 Schematic Checklist*（ESP Hardware Design Guidelines）——
+   [schematic-checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
+4. Espressif，*ESP32-S3-DevKitC-1 User Guide（v1.1）*——
+   [user_guide_v1.1](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+5. Espressif，*ESP-IDF ADC 概览（ESP32-S3）*——
+   [adc](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/adc/index.html)
+6. Espressif，*ESP-IDF SPI Master 驱动（ESP32-S3）*——
+   [spi_master](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)
+7. Espressif，*ESP-IDF GPIO 驱动（ESP32-S3）*——
+   [gpio](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html)
+8. Espressif，*ESP32 Series Datasheet*——
+   [esp32_datasheet_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf)
+9. Espressif，*ESP32-S2 Series Datasheet*——
+   [esp32-s2_datasheet_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-s2_datasheet_en.pdf)
+10. Espressif，*ESP32-C3 Series Datasheet*——
+    [esp32-c3_datasheet_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf)
+11. Espressif，*ESP32-C6 Series Datasheet*——
+    [esp32-c6_datasheet_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf)

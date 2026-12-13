@@ -48,12 +48,36 @@
       "strict": true,
       "lines_before": 431,
       "focus": "逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 第 43～51 行 ESP32-S3 电气表：VIH 0.75×VDD=2.475 V、VIL 0.25×VDD=0.825 V、VOH 0.8×VDD=2.64 V、VOL 0.1×VDD=0.33 V、绝对最大 −0.3～3.6 V、IOH/IOL 40/28 mA、RPU/RPD 45 kΩ，逐项对数据手册 5.1 绝对最大额定 / 5.4 DC 特性，并核对页面写的「表 5-4」「表 5-1」在现行版本里是否仍是这两个表号；② 第 69～79 行「五套标准」表（5V CMOS 3.5/1.5/4.44/0.4、5V TTL 2.0/0.8、3.3V LVTTL、2.5V CMOS 1.7/0.7、1.8V CMOS 0.65/0.35）对 TI 电压转换应用报告 Figure 1，注意 1.8V CMOS 的 VOH 写成「—」是否原文如此；③ 第 90～100 行噪声容限算术：2.64−2.475=0.165 V、0.825−0.33=0.495 V、分压到 3.0 V 余量 0.525 V、分压到 2.6 V 余量 0.125 V；④ 第 123～139 行 I2C 上拉：Rp(min)=(VCC−VOL)/IOL、Rp(max)=tr/(0.8473·Cb) 的出处（TI SLVA689 式 1 / 式 6），tr 1000/300/120 ns、Cb 400/550 pF、VOL 0.4 V@3 mA 对 NXP UM10204 的表；表内 967 Ω、11.8 kΩ、3.54 kΩ、2.95 kΩ 逐个复算；⑤ 第 143～153 行 NXP AN10441 的 MOS 双向电平转换（G 接 VDD1、VDD2≥VDD1、不支持 Hs、2V/10V 示例）——注意 AN10441 与 AN97055 两个 PDF 现均 404，必须换同等级来源（TI SCEA044 只覆盖 TXS/TXB，不含这颗 MOS 方案）或把无出处的细节降级；⑥ 第 169～185 行 TXS/TXB：TXS 固定 10 kΩ 上拉、TXS0108E smart 上拉 4 kΩ/40 kΩ、R1/R2 150 Ω，对 TI SCEA044；⑦ 第 274～285 行 ESD：器件 HBM ±2000 V（JS-001）、IEC 61000-4-2 ±4/±8 kV、Espressif 检查单的 500 mA、入口 10 µF、CHIP_PU 10 kΩ+1 µF、tSTBL≥50 µs、U0TXD 499 Ω、USB D+/D− 22/33 Ω；⑧ 第 303 行「ESP32-S3 单脚 40 mA、累计 IO 输出 1500 mA」是否有数据手册依据；⑨ 第 311～325 行供电预算表的 SG90/MG996R/28BYJ-48/WS2812B/MQ-2/继电器/HuskyLens/MaixCAM 电流，多数没有厂商出处，逐条判「可核实 / 无法核实并降级为量级」；⑩ 第 337 行「220V 侧爬电距离 ≥6 mm」的条件与出处（IEC 60664-1 或厂商安规文档），不能只写结论；⑪ 第 445～503 行验证判据（20 MHz 带宽限制、AC 耦合、I2C 扫描确认上拉）与方法学是否一致。最后补齐 `## 参考资料`（现有第 533 行起），每条 URL 实测可访问。",
+      "verify": {
+        "claims": 31,
+        "correct": 20,
+        "fixed": 5,
+        "downgraded": 4,
+        "unverifiable_kept": 1,
+        "resource_replaced": 1,
+        "report": "_ops/rounds/round-010-verify.md § 1",
+        "fixed_list": [
+          "绝对最大额定 0.3～3.6 V → −0.3～3.6 V（表 5-1，表格与代码注释同步）",
+          "五标准表 5V CMOS VOL 0.4 → 0.5 V（SCEA044 Figure 1，按词坐标定位）",
+          "五标准表 1.8V CMOS VOH “—” → VCC − 0.45 V = 1.35 V（同上）",
+          "Figure 1 实际 7 组标准，正文写明只取常用 5 组",
+          "供电预算 ESP32 WiFi 峰值 250–500 mA → 340 mA（表 5-7）/ BLE 335 mA（表 5-8）"
+        ],
+        "downgraded_list": [
+          "AN10441 的 VDD2≥VDD1、2V/10V 举例、允许短暂反接 → 删，改引 PCA9306（VREF2 ≥ VREF1+0.6 V、≤400 kHz）",
+          "供电预算表 12 行模块电流 → 标「量级/数据手册」两档，未核到厂商规格书的不再当确定值",
+          "220 V 爬电 ≥6 mm → 改为按 IEC 60664-1 查污染等级/材料组/绝缘类型，不给单一数字",
+          "ESP8266 A0 最大 1.0 V → 改为「走板载分压，量程以板子说明与数据手册 TOUT 为准」"
+        ]
+      },
       "sources": [
-        "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
-        "https://www.ti.com/lit/an/slva689/slva689.pdf",
         "https://www.ti.com/lit/an/scea044/scea044.pdf",
-        "https://www.nxp.com/docs/en/user-guide/UM10204.pdf",
-        "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+        "https://www.ti.com/lit/an/slva689/slva689.pdf",
+        "https://www.ti.com/lit/ds/symlink/pca9306.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+        "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+        "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+        "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/gpio.html"
       ]
     },
     {
@@ -64,10 +88,29 @@
       "strict": true,
       "lines_before": 873,
       "focus": "逐条核对（每条给结论）：① 第 117～146 行规格表对 DS8626（Rev 10）特性表与 Table 3：168 MHz/210 DMIPS、1 MB Flash+512 B OTP、192 KB=112+16+64 KB、140 GPIO/138 FT、3×12 位 ADC 单 2.4 MSPS / 三重 7.2 MSPS / 24 通道、2×12 位 DAC、定时器 2 高级+10 通用+2 基本、16 DMA 流、4 USART+2 UART 10.5 Mbit/s、3 SPI 42 Mbit/s、3 I2C、2 CAN、SDIO、DCMI、OTG FS/HS、以太网 MAC、FSMC 不支持 SDRAM、1.8～3.6 V；② 第 152～171 行 SRAM 分区（SRAM1 112 KB@0x2000_0000、SRAM2 16 KB、CCM 64 KB@0x1000_0000、备份 4 KB）与「CCM 只能 CPU 访问、DMA 不可达」；③ 第 173～183 行 Flash 扇区（0～3 每 16 KB、4 为 64 KB、5～11 每 128 KB）与 512 KB 型号止于扇区 7；④ 第 187～207 行 F401/F411/F407/F446 对比（84/100/168/180 MHz、64-96/128/192/128 KB、ADC/DAC 数量、F446 的 FMC 支持 SDRAM）与 DS10086/DS9405/DS10689 对应关系；⑤ 第 270～300 行分封装 GPIO 51/82/114/140、VCAP 每颗 2.2 µF 且 ESR<2 Ω（DS8626 Table 16）、VDD 去耦 15×100 nF+4.7 µF（Figure 21）、VDDA 与 VDD 上电差 300 mV、旁路模式换 100 nF；⑥ 第 317～323 行 FT 5 V 容忍 138 个、以 Table 7 I/O 结构列为准；⑦ 第 327～332 行 ADC123_IN0～IN15 与内部通道只在 ADC1；⑧ 第 943～963 行：VDD 1.8～3.6 V（0～70 °C 外部监控可到 1.7 V）、VBAT 1.65～3.6 V、VDDA−VDD 300 mV、Run 87 mA@168 MHz 与页面写的「DS8626 Table 20」表号、Stop/Standby 口径；⑨ 第 967～972 行 ΘJA 46/43/40/38 °C/W 是否有 DS8626 热阻表依据（没有就降级为量级）；⑩ 第 389～403 行固件版本口径（STM32CubeF4 v1.29.0、HAL 1.8.5）与第 1009 行 DS8626 Rev 10 是否可核对。补 `## 参考资料`：DS8626、RM0090、AN2586，若引用 NUCLEO-F407 再补 UM1472。",
+      "verify": {
+        "claims": 25,
+        "correct": 20,
+        "fixed": 4,
+        "downgraded": 1,
+        "report": "_ops/rounds/round-010-verify.md § 2",
+        "fixed_list": [
+          "DS8626 Rev 10 → Rev 12（2026-03），全文 7 处 + 文末来源表",
+          "「Table 3（Features and peripheral counts）」→ Table 2（Rev 12 里 Table 3 已用于 Regulator ON/OFF），4 处",
+          "F411 文档号 DS9405 → DS10314；F446 文档号 DS10689 → DS10693",
+          "Run 87 mA 被描述成「外设关闭」→ 实为外设全开（Table 20），补「外设全关 40 mA」与 85/105 ℃ 最大值 102/109、54/61 mA"
+        ],
+        "downgraded_list": [
+          "STM32CubeF4 v1.29.0 / HAL v1.8.5 / CMSIS 版本号：本机 github 不可达、ST 页面 JS 渲染，标为「本页编写时口径，以本机固件包为准」"
+        ]
+      },
       "sources": [
         "https://www.st.com/resource/en/datasheet/stm32f407zg.pdf",
         "https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
-        "https://www.st.com/resource/en/application_note/an2586-stm32f10xxx-hardware-development-stmicroelectronics.pdf"
+        "https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f401re.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f411re.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f446ze.pdf"
       ]
     },
     {
@@ -78,11 +121,30 @@
       "strict": true,
       "lines_before": 777,
       "focus": "逐条核对（每条给结论）：① 第 112～139 行 G431RB/G474RE 规格表对 DS12589/DS12288 Table 2（LQFP64 列）：170 MHz、128/512 KB Flash、32 KB=16+6+10 与 128 KB=80+16+32 的 SRAM 分块、52 GPIO、ADC 2/5 个与 23/26 外部通道、单 ADC 4 Msps / 多 ADC 同步 3.46 Msps、ADC 时钟 60/52 MHz、12 位+过采样到 16 位、DAC 4/7 通道（2 外部+2 内部 / 3+4）、COMP 4/7、OPAMP 3/6、定时器 14/17、HRTIM 184 ps/12 路、FDCAN 1/3、USB FS 仅设备、SPI 3/4、I2C 3/4、USART/UART 组合、DMA 12/16、QUADSPI、1.71～3.6 V 与 VDDA 1.62 V；② 第 116 行「213 DMIPS；CoreMark 550/569」的出处，ST 产品页现在是否还能打开；③ 第 141～153 行定时器分类：把 TIM15 归入「高级电机控制定时器」是否成立（RM0440 的定时器分类）、G474 的 2 个 32 位通用定时器、G431 的 5 个 16 位通用定时器；④ 第 155～166 行 CORDIC/FMAC：Q1.31/Q1.15 定点格式对 RM0440 的 CORDIC/FMAC 章节与 AN5325；⑤ 第 222～244 行引脚：PB8=BOOT0、PF0/PF1=HSE、PC14/PC15=LSE、NUCLEO-G474RE 的 LD2=PA5 高电平点亮、B1=PA0、LPUART1=PA2/PA3、USART1=PC4/PC5、ST-LINK 占用 PA13/PA14/PA8/PA10，逐项对 UM2505 表；⑥ 第 256～258 行「G4 没有需要外接电容的 VCAP 脚」；⑦ 第 770～792 行供电与功耗口径（有没有把量级写成确定值）；⑧ 第 108～110 行「Table 2 / LQFP64 列」与 DS 版本号是否对得上。补 `## 参考资料`：DS12288、DS12589、RM0440、UM2505、AN5346。",
+      "verify": {
+        "claims": 20,
+        "correct": 14,
+        "fixed": 4,
+        "downgraded": 2,
+        "report": "_ops/rounds/round-010-verify.md § 3",
+        "fixed_list": [
+          "G474 高级电机控制定时器 TIM1/TIM8/TIM15 → TIM1/TIM8/TIM20（DS12288 目录与 HRTIM 章节；TIM15 属通用定时器，2 通道 + 1 互补）",
+          "HRTIM「6 个 16 位计数器」→ 1 主 + 6 从共 7 个定时器、12 路高分辨率输出、184 ps（两处）",
+          "NUCLEO 用户按键 B1「PA0」→ 出厂默认 PC13（SB16 ON），改 PA0 需动 SB21/SB16（UM2505 § 6）；表格/问题场景/自检/总结/来源表同步",
+          "「ST-LINK 占用 PA8（STLK_MCO）、PA10（STLK_LED）」→ 实际是 PA13/PA14（SWD）+ PF0-OSC_IN（仅用 ST-LINK MCO 8 MHz 时，UM2505 § 7.5.1）"
+        ],
+        "downgraded_list": [
+          "CoreMark 550 / 569 → 两个口径都在 ST 材料里出现过、无可复核页面，正文不给单一数字",
+          "动态功耗「约 163 µA/MHz」→ 未核到原文，改为按 DS 电流表查"
+        ]
+      },
       "sources": [
         "https://www.st.com/resource/en/datasheet/stm32g474re.pdf",
         "https://www.st.com/resource/en/datasheet/stm32g431rb.pdf",
         "https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
-        "https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo-64-boards-mb1360-stmicroelectronics.pdf"
+        "https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo-64-boards-mb1360-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/application_note/an5346-stm32g4-series-adc-and-analog-peripherals-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/application_note/an5093-hardware-and-layout-guidelines-for-stm32g4-series-stmicroelectronics.pdf"
       ]
     },
     {
@@ -93,12 +155,36 @@
       "strict": true,
       "lines_before": 1078,
       "focus": "逐条核对（每条给结论）：① 第 83～111 行规格表对 ESP32-S3 数据手册 Features/Pins：双核 LX7 240 MHz、512 KB SRAM、45 GPIO、2×12 位 ADC 20 通道、14 触摸、4×54 位定时器、LEDC 8 通道/最高 14 位、RMT 8 通道、MCPWM 2 组、PCNT 4×2、I2S 2、I2C 2、SPI 3、UART 3、TWAI 1、LCD I80+RGB、无以太网 MAC、QFN56 7×7；② 第 113～130 行 512 KB SRAM 的占用说明（ROM/cache/协议栈）与「空跑 heap 三百多 KB」的口径；③ 第 136～151 行五型号对比（经典 ESP32 520 KB/34 GPIO、S2 320 KB/43、C3 400 KB/22、C6 512 KB/30、DAC/触摸/LEDC 位宽/以太网差异）；④ 第 212～222 行 GPIO 编号 0～21、26～48 共 45 个，22～25 不存在；⑤ 第 224～238 行 DevKitC-1 电源脚与「板载 LDO 额定约 800 mA」的说法（对 DevKitC-1 原理图/用户指南，查不到就降级为「常见 AMS1117 档位，以板上器件为准」）；⑥ 第 240～269 行禁区：35/36/37 Octal Flash/PSRAM、33/34 未引出、19/20 USB、43/44 UART0、0/45/46 strapping；⑦ 第 271～286 行「S3 没有仅输入脚」对数据手册 IO 表；⑧ 第 287～350 行 strapping 默认电平与下载模式组合、ADC 通道分布、深睡眠唤醒只在 RTCIO 0～21；⑨ 第 1116～1141 行：VDD3P3 3.3 V、绝对最大、VIH 0.75×VDD、不耐 5 V——第 1124 行「0.75×VDD 所以 5 V 器件输出能可靠驱动 3.3 V 输入」与第 1125 行「不耐 5 V」自相矛盾，必须改成「电平够，但电压超绝对最大，仍会损坏」；⑩ 第 1143～1160 行电流只给量级，核对是否与数据手册 5.6 节口径冲突、要不要补具体表号；⑪ 第 1166～1183 行 LDO ≥500 mA/1 A、10 µF、brownout 排查与 Espressif 检查单一致。补 `## 参考资料`：数据手册、TRM、ESP-IDF GPIO/ADC 文档、S3 硬件设计指南/检查单、DevKitC-1 用户指南（注意 `.../en/stable/esp32s3/hw-reference/...` 现 404，用 `.../en/latest/...` 或 esp-dev-kits 路径）。",
+      "verify": {
+        "claims": 19,
+        "correct": 12,
+        "fixed": 5,
+        "downgraded": 1,
+        "kept_with_sources": 1,
+        "report": "_ops/rounds/round-010-verify.md § 4",
+        "fixed_list": [
+          "电气表第 1124/1125 行自相矛盾（0.75×VDD 所以 5 V 能驱动 / 不耐 5 V）→ 拆开：电平够但超 −0.3～3.6 V 绝对最大，钳位二极管会长期导通直到打坏",
+          "「所有脚输出电流总和以 5.4 节为准」→ 累计 IO 输出 1500 mA 在 5.1 节 Table 5-1；单脚 IOH/IOL 才在 5.4",
+          "ADC「11 dB 下推荐区间 150～2450 mV，adc_ll.h 原话」→ 12 dB（ESP-IDF v5.4 起改名）/ 0～2900 mV、总误差 ±50 mV（DS Table 5-6），删无出处下限",
+          "「SPI 3 个」→ 4 个控制器：SPI0/1 接 Flash，SPI2（IOMUX 10/11/12/13）与 SPI3（GPIO Matrix）可通用",
+          "对比表 ESP32-S2「有（无 OTG）」→ 有（Full-speed USB OTG）；C3/C6 补「无 OTG，有 USB Serial/JTAG」"
+        ],
+        "downgraded_list": [
+          "板载 LDO「额定约 800 mA」→ DevKitC-1 指南无电流标称，改为「以板上器件为准（常见 800 mA～1 A 量级）」，硬下限引检查单 ≥500 mA"
+        ]
+      },
       "sources": [
         "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
         "https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf",
-        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html",
         "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
-        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html"
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/adc/index.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html",
+        "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-s2_datasheet_en.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf"
       ]
     },
     {
