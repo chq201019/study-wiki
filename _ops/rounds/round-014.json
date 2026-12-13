@@ -417,7 +417,8 @@
     "Q 只有一条：hardware/index.mdx 九→十 + CAN 上层协议专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（工业现场总线之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 全站 PDF 404 但数据手册页可访问；Nordic/silabs 403；JEDEC 403。",
     "来源实测补充：LVGL 文档已迁到 lvgl.io/docs/open/（旧 docs.lvgl.io/master/porting/* 全部 404），本任务单已改用新站 integration / main-modules/display / main-modules/indev；LIN 官网 lin-subbus.org 在本机 node fetch 下 TLS 失败（curl 200），改用 Microchip 托管的 LIN 2.2A 规范原文（fetch 200）与 NXP AN3756，避免 sources 门禁误报。",
-    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-014.json。"
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-014.json。",
+    "集中修复（第 6 步）：复核第 7 节 Q-hardware-index 已执行——docs/hardware/index.mdx 三处「九」改「十」（第 50/52/68 行），专题表尾加「CAN 上层协议」一行（+4/−3 行）；同时按复核建议把「Q-* 并入 E2、E2 验收含板块首页对应行与三处计数」写进 _ops/PIPELINE.md 阶段 0 第 5 条与阶段 2（+3/−1 行），从下一轮起止住连续六轮的漏项。复验：gate 11 页 0 错 0 警 exit 0；sources 64/64 全 200；六项检查全 exit 0（jsx_safe 全仓 712 文件）；npm run build exit 0，build/**/index.html=714，产物含 href=/docs/hardware/canopen-lin/ 与「十个横向专题」。未放宽检查脚本、未删页、未删内容；未改 sidebars.ts 与 canopen-lin 三页。"
   ],
   "e2_result": {
     "lane": "E2",
