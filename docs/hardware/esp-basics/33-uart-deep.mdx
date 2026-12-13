@@ -201,8 +201,8 @@ STM32F103 给的接收容限（RM0008 表 193、表 194）：
 
 格式错配的典型症状：
 
-- **一端 8N1、一端 8E1**：8E1 比 8N1 多一个校验位。8N1 的接收方会把校验位当成停止位：校验位为低就报帧错误（FE），为高则"看起来正常"，但下一帧的起始位会顶到本该是停止位的位置，长帧连续发时开始偶发错。
-- **一端 1 停止位、一端 2 停止位**：接收方按 2 个停止位收，却只来了 1 个，第二个停止位的位置上是下一帧的起始位（低电平），于是报帧错误。
+- **一端 8N1、一端 8E1**：8E1 比 8N1 多一个校验位，接收方按 8N1 收时会把校验位当成停止位：校验位为 0 立刻报帧错误（FE）；校验位为 1 时这一帧"看着对"，真正的停止位被当成帧间空闲，下一帧再靠起始位的下降沿重新同步。反过来（接收方 8E1、发送方 8N1）更隐蔽：接收方把停止位当校验位采样，校验结果取决于数据里 1 的个数（偶发 PE）；背靠背发送时，停止位的位置上已经是下一帧的起始位，于是报 FE。
+- **一端 1 停止位、一端 2 停止位**：接收方按 2 个停止位收，却只来了 1 个。RM0008 §27.3.3 写得很明确：2 个停止位时只在第一个停止位上采样并做帧错误检查，第二个停止位不检查——所以 STM32 上这种错配常常既不报 FE 也不一定丢数据，但这属于实现细节，换一颗 UART 就可能报错或错位。不能靠它兼容，两端必须一致。
 - **一端 115200、一端 9600**：收到的是某个固定乱码字节，因为采样点完全错位。
 
 :::danger[先核对格式，再怀疑代码]
@@ -446,7 +446,7 @@ RS-485 的几条硬规矩（TI SLLA070D）：
 - **共地仍然重要**：RS-485 是差分，但收发器有共模范围，远端地电位差太大一样会坏。长线、跨设备时用隔离收发器。
 - **空闲状态要有定义**：没有驱动时 A/B 之间的差分接近 0，接收器输出不确定，需要 fail-safe 偏置（外置电阻或带 fail-safe 的收发器）。
 
-ESP32 用 RS-485 时，`uart_set_mode(UART_PORT, UART_MODE_RS485_HALF_DUPLEX)` 会让 RTS 自动控制 DE/RE，发送时拉高、接收时拉低。但 RTS 的极性、收发器的 DE/RE 接法要对着收发器手册确认，不同芯片的 DE 高有效/低有效不一样。
+ESP32 用 RS-485 时，`uart_set_mode(UART_PORT, UART_MODE_RS485_HALF_DUPLEX)` 由驱动在发送期间拉高 RTS、发完最后一个比特再拉低（ESP-IDF 文档：RS-485 半双工下 RTS 由驱动软件控制，DTR 由硬件直接控制）。DE/RE 接哪根、极性如何，要对着收发器手册确认，不同芯片的 DE 高有效/低有效不一样。
 
 ## 10. 常见坑
 
@@ -485,9 +485,9 @@ ESP32 用 RS-485 时，`uart_set_mode(UART_PORT, UART_MODE_RS485_HALF_DUPLEX)` �
 
 ## 参考资料
 
-- Espressif，ESP-IDF Programming Guide v6.1，UART 章节（`uart_driver_install`、事件类型、流控阈值、RS-485 模式）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/uart.html
+- Espressif，ESP-IDF Programming Guide v6.1.1，UART 章节（`uart_driver_install`、事件类型、流控阈值、RS-485 模式）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/uart.html
 - Espressif，ESP32 Technical Reference Manual v5.9，第 19 章 UART（§19.2 特性与 1024 字节共享 FIFO、§19.3.2 时钟分频与架构、§19.3.5 数据帧、§19.3.8 UART DMA）：https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf
 - Espressif，ESP32 Series Datasheet v5.3，§4.8.3 UART（5 MBaud、DMA、RS-232/RS-485、流控）：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
 - STMicroelectronics，RM0008 Rev 21，第 27 章 USART（§27.3.3 接收与三取二、§27.3.4 波特率与表 192、§27.3.5 容限与表 193/194、§27.3.6 多机通信）：https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
 - STMicroelectronics，DS5319 Rev 20（STM32F103x8/xB 数据手册），表 24 HSI 精度（25 ℃ -1.1%～+1.8%，全温 -2%～+2.5%）：https://www.st.com/resource/en/datasheet/stm32f103c8.pdf
-- Texas Instruments，SLLA070D《RS-422 and RS-485 Standards Overview and System Configurations》，§2.1.8 电缆终端、§4 终端与接地（200 kbps 规则、90～120 Ω、约 1200 m、地环路）：https://www.ti.com/lit/an/slla070d/slla070d.pdf
+- Texas Instruments，SLLA070D《RS-422 and RS-485 Standards Overview and System Configurations》，§2.1.8 电缆终端（200 kbps 规则）、§2.2 最大电缆长度（约 1200 m）、§4 终端与接地（90～120 Ω、地环路）：https://www.ti.com/lit/an/slla070d/slla070d.pdf

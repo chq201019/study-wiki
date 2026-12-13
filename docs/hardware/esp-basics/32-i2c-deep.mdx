@@ -41,9 +41,9 @@ I2C 的 SDA 和 SCL 都是开漏（open-drain）：每个设备只能把线拉�
 
 ### 1.2 阈值不是"3.3 V 就是高"
 
-I2C 规范把高、低电平定义成 VDD 的比例，而不是固定电压。接收方在 0.3 VDD 以下认低、0.7 VDD 以上认高，中间是不确定区（UM10204 Rev 7.0 表 11 的 VIH/VIL）。ESP32 的 GPIO 阈值比这个更严：
+I2C 规范把高、低电平定义成 VDD 的比例，而不是固定电压。接收方在 0.3 VDD 以下认低、0.7 VDD 以上认高，中间是不确定区（UM10204 Rev 7.0 表 10 的 VIH/VIL）。ESP32 的 GPIO 阈值比这个更严：
 
-| 参数 | I2C 规范（UM10204 表 11） | ESP32 数据手册（表 5-3） | 设计时怎么用 |
+| 参数 | I2C 规范（UM10204 表 10） | ESP32 数据手册（表 5-3） | 设计时怎么用 |
 | --- | --- | --- | --- |
 | VIL（认低上限） | 0.3 × VDD | 0.25 × VDD | 取更严的 0.25 VDD |
 | VIH（认高下限） | 0.7 × VDD | 0.75 × VDD | 取更严的 0.75 VDD |
@@ -71,7 +71,7 @@ t_r = 0.8473 × R × C_bus
 | 高速模式（Hs） | 3.4 Mbit/s | 见规范 §6.2 的 Hs 时序表 | 100～400 pF | 3 mA |
 | 超快模式（UFm） | 5 Mbit/s | 推挽，不适用 | 不适用 | 推挽输出 |
 
-Fm+ 的数字来自 I2C 官方站点的 Fast Mode Plus 页；Sm/Fm 的数字在 UM10204 表 11 和 TI SLVA689 表 2-1 里一致。注意 Fm+ 的 20 mA 是"器件要能灌 20 mA"，不是"你可以随便把电阻降到 100 Ω"：电阻太小，低电平会被抬高，VOL 反而超标。
+Fm+ 的数字来自 I2C 官方站点的 Fast Mode Plus 页；Sm/Fm 的 tr 与 Cb 在 UM10204 表 11 和 TI SLVA689 表 2-1 里一致，3 mA 的灌电流能力见 UM10204 表 10。注意 Fm+ 的 20 mA 是"器件要能灌 20 mA"，不是"你可以随便把电阻降到 100 Ω"：电阻太小，低电平会被抬高，VOL 反而超标。
 
 ## 2. 上拉电阻：两条约束把它夹在中间
 
@@ -134,7 +134,7 @@ t_r = 0.8473 × 45 kΩ × 100 pF ≈ 3.81 μs
 
 ### 2.6 上拉接到哪个电源
 
-上拉电阻接 **3.3 V**，不要接 5 V。原因不是"5 V 会烧 ESP32"这么简单：I2C 的高电平由总线电源决定，接 5 V 时 SDA/SCL 空闲就是 5 V，而 ESP32 的 GPIO 不是 5 V 容忍的（数据手册绝对最大额定值里 VDD+0.3 V 就是上限）。
+上拉电阻接 **3.3 V**，不要接 5 V。原因不是"5 V 会烧 ESP32"这么简单：I2C 的高电平由总线电源决定，接 5 V 时 SDA/SCL 空闲就是 5 V，而 ESP32 的 GPIO 不是 5 V 容忍的（数据手册表 5-1 的绝对最大额定值只给到 3.6 V，表 5-3 的 VIH 上限是 VDD + 0.3 V）。
 
 如果总线上有必须 5 V 的器件，正确做法是电平转换器或 I2C 隔离/缓冲器，不是"把上拉接到 5 V 再串个电阻碰运气"。
 
@@ -490,12 +490,13 @@ I2C 空闲时两条线都是高电平，通信时高低变化很快，万用表�
 
 ## 参考资料
 
-- Espressif，ESP-IDF Programming Guide v6.1，I2C 章节（总线-设备模型、`scl_wait_us`、`i2c_master_probe`、400 kHz 上限）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2c.html
+- Espressif，ESP-IDF Programming Guide v6.1.1，I2C 章节（总线-设备模型、`scl_wait_us`、`i2c_master_probe`、400 kHz 上限）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2c.html
 - Espressif，ESP-IDF v6.0 迁移指南，外设章节（旧 I2C 驱动 EOL、NACK 错误码变化）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/migration-guides/release-6.x/6.0/peripherals.html
 - Texas Instruments，SLVA689A《I2C Bus Pullup Resistor Calculation》，第 2 节式 (1)～(6)、表 2-1、第 4 节算例：https://www.ti.com/lit/an/slva689/slva689.pdf
 - Texas Instruments，SLVA704A《Understanding the I2C Bus》，第 1～3 节（开漏、START/STOP、ACK/NACK、读写格式）：https://www.ti.com/lit/an/slva704/slva704.pdf
-- I2C-bus.org（NXP 维护的官方 I2C 站点）的规范页，对应 NXP UM10204《I2C-bus specification and user manual》Rev 7.0（§3.1.9 时钟延展、§3.1.16 总线清除、§3.2.9 表 8 保留地址、表 11 电气特性）：https://www.i2c-bus.org/specification/
+- I2C-bus.org（NXP 维护的官方 I2C 站点）的规范页，对应 NXP UM10204《I2C-bus specification and user manual》Rev 7.0（§3.1.9 时钟延展、§3.1.16 总线清除、§3.2.9 表 8 保留地址、表 10 的 VIL/VIH/Ci、表 11 的 tr/Cb 时序）：https://www.i2c-bus.org/specification/
 - I2C-bus.org（NXP 维护的官方 I2C 站点），Fast Mode Plus 页（1 Mbit/s、20 mA、550 pF、120 ns）：https://www.i2c-bus.org/fast-mode-plus/
 - Espressif，ESP32 Series Datasheet v5.3，§4.8.4 I2C、§5.3 表 5-3 DC 特性（VIH/VIL、RPU 45 kΩ、CIN 2 pF）：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
 - Espressif，ESP32 Technical Reference Manual v5.9，第 21 章 I2C Controller（§21.2 特性、§21.3.3 总线时序、SCL 频率公式）：https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf
 - STMicroelectronics，DS5319 Rev 20（STM32F103x8/xB 数据手册），表 36 I/O 静态特性（RPU 30～50 kΩ、CIO 5 pF）：https://www.st.com/resource/en/datasheet/stm32f103c8.pdf
+- Linux 内核文档，i2c-dev（`I2C_SLAVE` ioctl 的地址在低 7 位、10 位地址用 `I2C_TENBIT` 切换）：https://docs.kernel.org/i2c/dev-interface.html
