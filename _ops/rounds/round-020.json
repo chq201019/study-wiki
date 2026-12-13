@@ -249,6 +249,34 @@
     "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
     "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
   },
+  "verify": {
+    "pages": 4,
+    "assertions": 446,
+    "correct": 430,
+    "fixed": 14,
+    "downgraded": 2,
+    "detail": "_ops/rounds/round-020-verify.md",
+    "per_page": {
+      "docs/hardware/esp-basics/32-i2c-deep.mdx": "96 条：正确 91 / 已改正 4 / 降级 1",
+      "docs/hardware/esp-basics/33-uart-deep.mdx": "129 条：正确 125 / 已改正 4 / 降级 0",
+      "docs/hardware/esp-basics/34-spi-deep.mdx": "74 条：正确 74 / 已改正 0 / 降级 0",
+      "docs/hardware/automotive-power/01-transients.mdx": "147 条：正确 140 / 已改正 6 / 降级 1"
+    },
+    "fixes": [
+      "32-i2c-deep：VIH/VIL 的引用从 UM10204 表 11 改为表 10（表 10 是 I/O stage 特性，表 11 是总线时序）。",
+      "32-i2c-deep：ESP32 输入上限从「绝对最大额定值 VDD+0.3」改为「表 5-1 只给到 3.6 V，表 5-3 的 VIH 上限是 VDD+0.3」。",
+      "33-uart-deep：8N1/8E1 错配的症状改为分方向描述（原「下一帧起始位顶到停止位、长帧偶发错」无依据）。",
+      "33-uart-deep：1 停止位发、2 停止位收改为「STM32 只在第一个停止位检查 FE，第二个不检查」（RM0008 §27.3.3）。",
+      "33-uart-deep：RS-485 半双工改为「RTS 由驱动控制、DTR 由硬件控制」（ESP-IDF UART 文档）。",
+      "01-transients：12 V 试验 A 能量 100～535 J → 10～535 J（补 td 40 ms 下限）。",
+      "01-transients：24 V 试验 A 能量 159～820 J → 45～820 J（原值把 td=350 ms 的低压组合当下限）。",
+      "01-transients：「ISO 7637-2 的六种脉冲」→ 七种（1/2a/2b/3a/3b/4/5b），并补 td 上下限算例。"
+    ],
+    "downgrades": [
+      "32-i2c-deep：STM32 HAL 地址是否含 R/W 位——HAL 头文件取不到，保留「以 HAL 版本注释为准」。",
+      "01-transients：ISO 16750-2:2012 的表号/章节号/附录号无法核对（NEN 预览为扫描页），改引 GB/T 28046.2—202X 对应表号并写明 ISO 表号随版本变化。"
+    ]
+  },
   "notes": [
     "本轮只选页、不改正文：除新建 _ops/rounds/round-020.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 仍为 0，未新增条目）。",
     "backlog 为 0，按 handover 要求先提 3 个候选：音频 codec（选中）、PTP 时间同步（资料可访问但受众窄、与 GNSS PPS 页部分重叠）、EMC 预兼容测试（与 pcb/05、rf/04 重叠）。handover 四个方向前几轮已核：量产/Linux/FOC 已覆盖、EMC 部分覆盖。",
@@ -257,6 +285,7 @@
     "E2 选音频 codec（3 页）：codec 全站 0 处，audio-i2s 只讲模块接线；TI TLV320AIC3104、ESP-ADF、ASoC/DAPM/machine 文档全部 200。",
     "Q 只有一条：hardware/index.mdx 十四→十五 + 音频编解码器专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（车载电源之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）。",
-    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-020.json。"
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-020.json。",
+    "V 线完成：4 页 446 条断言（96/129/74/147），正确 430 / 已改正 14 / 无法核实并降级 2；逐条证据（型号+文档+章节/表号）在 _ops/rounds/round-020-verify.md。改正：I2C 的 VIH/VIL 表号（表 11→表 10）与 ESP32 输入上限依据、UART 的 8N1/8E1 与 1/2 停止位症状、RS-485 半双工 RTS/DTR 分工、车载能量区间（12 V 10～535 J、24 V 45～820 J）、「六种脉冲」→七种。降级：STM32 HAL 地址含义、ISO 16750-2:2012 的表号/章节号（改引 GB/T 28046.2—202X）。本机：gate 4 页 0 错 0 警、sources 23 URL 全 200、六项检查全过、@mdx-js/mdx 4/4 编译 OK。只改 4 个 docs 文件与 round 文件，未碰 sidebars.ts。"
   ]
 }
