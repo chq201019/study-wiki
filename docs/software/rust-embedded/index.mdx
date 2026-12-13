@@ -1,0 +1,84 @@
+---
+title: "嵌入式 Rust：从 no_std 到 async"
+sidebar_position: 0
+description: "用所有权和类型系统写固件的专线：先搞清 no_std、cortex-m-rt 与 probe-rs，再用 embassy 的 async 任务处理多个外设的等待，附与 C 主线和 RTIC 的分工。"
+---
+
+# 嵌入式 Rust：从 no_std 到 async
+
+**这一栏解决什么问题**：C 写固件，内存错误和并发错误往往在跑起来之后才暴露——野指针、忘记 `volatile`、中断和主循环抢同一个变量、栈悄悄溢出。Rust 的所有权、借用检查和类型系统能在编译期挡掉其中一部分，而且不需要操作系统、不需要垃圾回收。
+
+这一栏不是“Rust 语法课”，也不替代 C。它讲的是：**同一块板子，用 Rust 从零跑到能点灯、能收串口、能同时处理多个外设的等待，需要哪些零件，各自负责什么**。
+
+## 适合谁，不适合谁
+
+| 场景 | 适合 | 理由 |
+| --- | --- | --- |
+| 新项目、驱动、协议栈 | 是 | 类型系统能表达引脚状态、外设所有权和缓冲区生命周期 |
+| 团队已经会 Rust | 是 | 学习成本主要在 HAL 和芯片，不在语言 |
+| 厂商只提供 C SDK 的芯片 | 看情况 | 可以用 C 驱动 + Rust 应用（FFI），但要多一层绑定 |
+| 团队没人会 Rust、工期很紧 | 否 | 借用检查器的报错需要时间消化，赶工期会更慢 |
+| 需要大量现成例程 | 看情况 | STM32/nRF/RP2040 的 Rust 生态在增长，但不如 C 全 |
+
+## 两篇正文怎么读
+
+| # | 页面 | 解决什么 |
+| --- | --- | --- |
+| 1 | [no_std 起步：工具链、cortex-m-rt 与第一个点灯](./01-no-std) | target 怎么选、`no_std`/`no_main`/`panic_handler` 三件事、`memory.x` 与向量表、PAC/HAL/BSP 分层、蓝板点灯与 defmt 日志 |
+| 2 | [embassy：把 async 跑在单片机上](./02-embassy) | executor 与 waker、embassy 各 crate 的分工、nRF52840 点灯 + UART 回显、spawn/select/Channel、低功耗与 RTIC 对照 |
+
+建议按顺序读。第一页解决“程序怎么启动、怎么烧进去”，第二页才谈“多个等待怎么并行”。跳过第一页直接上 embassy，遇到链接错误会不知道从哪查。
+
+```mermaid
+flowchart LR
+    A["会写桌面 Rust"] --> B["01 no_std<br/>工具链 / 启动 / 点灯"]
+    B --> C["02 embassy<br/>async 任务与并发"]
+    B --> D["看得懂 HAL 源码"]
+    C --> E["多外设并发<br/>协议栈 / 状态机"]
+    D --> F["自己写驱动<br/>或改 PAC"]
+```
+
+## 工具链一眼看全
+
+```bash
+# 1. 给目标内核装标准库的 core 部分
+rustup target add thumbv7em-none-eabihf
+
+# 2. 新建工程并加上 HAL、运行时、panic 处理器
+cargo new --bin my-firmware && cd my-firmware
+cargo add cortex-m cortex-m-rt panic-halt
+
+# 3. 装烧录器；它会顺带提供 cargo-flash / cargo-embed
+cargo install probe-rs-tools --locked
+
+# 4. 烧录并看日志（runner 配好后可直接 cargo run）
+probe-rs run --chip nRF52840_xxAA
+```
+
+四条命令里最容易出错的是第 1 条：target 必须和芯片内核匹配。M3 用 `thumbv7m-none-eabi`，M4F 用 `thumbv7em-none-eabihf`，M0+ 用 `thumbv6m-none-eabi`；选错的症状通常是“烧进去就 HardFault”。
+
+## 和站内其他栏目的分工
+
+| 你想学的 | 去哪一页 |
+| --- | --- |
+| C 语言本身：指针、内存、位运算 | [C 语言主线](../c/) |
+| C++ 的 RAII、模板与零开销抽象 | [C++ 主线](../cpp/) |
+| nRF52840 的芯片资源、DK 与协议栈 | [nRF52 芯片页](../../hardware/boards/mcu/nrf52) |
+| RP2040 的双核、PIO 与 Pico 板 | [RP2040 页](../../hardware/boards/mcu/rp2040) |
+| 在 Linux 上跑 Rust（不是裸机） | [树莓派 Zero 页](../../hardware/boards/linux/rpi-zero) |
+| STM32F103 的寄存器、时钟与启动模式 | [F103 芯片页](../../hardware/boards/stm/f103) |
+
+本栏只讲“Rust 怎么落到这些板子上”；芯片本身的电气参数、外设细节和板级坑，以上面的页面为准。
+
+## 开始之前
+
+- 写过至少一个能编译运行的 Rust 程序，知道 `cargo build`、`Result`、`trait` 大概是什么。
+- 知道什么是寄存器、中断、GPIO 推挽输出；没写过裸机也行，但要知道“上电后第一行代码不是你写的”。
+- 手上有 STM32F103 蓝板、nRF52840 DK 或 RP2040 中的任意一块，以及一个能被 `probe-rs` 识别的调试探针。
+- 接受“先读报错再改代码”：Rust 的编译错误通常直接告诉你哪里不对，照着改比猜快。
+
+## 下一步
+
+- 从零开始 → [no_std 起步](./01-no-std)
+- 已经有裸机基础，直接看并发 → [embassy](./02-embassy)
+- 想先补 C 的底层基础 → [C 语言主线](../c/)

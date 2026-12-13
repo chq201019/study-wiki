@@ -190,9 +190,16 @@
       "focus": "新页（id: 01-no-std）：① 工具链：rustup target add thumbv7em-none-eabihf / thumbv6m-none-eabi、`cargo build --target`、.cargo/config.toml 的 runner；② no_std 三件事：`#![no_std]`、`#![no_main]`、`#[panic_handler]`，以及为什么需要 `panic-halt`/`panic-probe`；③ cortex-m-rt：`#[entry]`、向量表、memory.x 的 MEMORY/`_stack_start`、链接脚本里 .vector_table/.text/.data/.bss 的落点；④ 分层：PAC（svd2rust 生成）→ HAL（stm32f1xx-hal / rp2040-hal / nrf52840-hal）→ BSP，各自负责什么；⑤ 完整代码：Cargo.toml、main.rs（蓝板 PC13 点灯 + 延时）、memory.x、`probe-rs run`；⑥ 日志：defmt + RTT 与 `probe-rs` 的用法；⑦ 排错表：target 不对、缺 memory.x、没有 panic handler、链接地址超范围、HAL 版本 API 变动、Linux udev 权限；⑧ C 与 Rust 的概念对照表（指针/所有权、volatile/`read_volatile`、中断/`#[interrupt]`）；⑨ mermaid：编译→链接→烧录→运行流程；⑩ `## 参考资料` ≥3 条（rust-embedded book、embedonomicon、cortex-m-rt docs、probe-rs docs）。代码 ≥3 段（toml、rust、text/ini），表格 ≥2。",
       "sources": [
         "https://docs.rust-embedded.org/book/",
+        "https://docs.rust-embedded.org/book/intro/no-std.html",
+        "https://docs.rust-embedded.org/book/start/registers.html",
         "https://docs.rust-embedded.org/embedonomicon/",
-        "https://docs.rs/cortex-m-rt",
-        "https://probe.rs/docs/"
+        "https://docs.rs/cortex-m-rt/latest/cortex_m_rt/",
+        "https://docs.rs/stm32f1xx-hal/latest/stm32f1xx_hal/",
+        "https://probe.rs/docs/getting-started/installation/",
+        "https://probe.rs/docs/tools/probe-rs/",
+        "https://defmt.ferrous-systems.com/",
+        "https://doc.rust-lang.org/rustc/platform-support.html",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
       ],
       "links_required": ["docs/software/rust-embedded/index.mdx", "docs/software/rust-embedded/02-embassy.mdx", "docs/hardware/boards/stm/f103.mdx", "docs/software/c/index.mdx"]
     },
@@ -207,9 +214,17 @@
       "focus": "新页（id: 02-embassy）：① 为什么 MCU 上能跑 async：executor + waker + 中断，无堆、无 GC；② embassy 的组成：embassy-executor、embassy-stm32 / embassy-nrf / embassy-rp、time driver、HAL；③ 完整代码：`#[embassy_executor::main]` + 定时器点灯 + UART 回显（含 Cargo features 与 `embassy-time` 的 tick 配置）；④ 任务与并发：`spawn`、`select`、`join`、Channel/Signal、超时；⑤ 低功耗：WFI、Stop 模式与 async 唤醒；⑥ 与 RTIC 的分工对照表（编译期优先级 vs async 任务、共享资源、中断延迟）；⑦ 与裸机中断写法对照（一个 EXTI 中断的两种写法）；⑧ 性能与体积：任务栈、`opt-level`、`lto`、binary size；⑨ 排错表：executor 没跑、在 async 里阻塞、feature 选错芯片、时钟没配、probe-rs 烧不进去；⑩ mermaid：任务调度与中断唤醒；⑪ `## 参考资料` ≥3 条（embassy book、embassy-executor docs、probe-rs、rust-embedded book）。代码 ≥3 段（toml、rust、bash），表格 ≥2。",
       "sources": [
         "https://embassy.dev/book/",
-        "https://docs.rs/embassy-executor",
-        "https://probe.rs/docs/",
-        "https://docs.rust-embedded.org/book/"
+        "https://docs.rs/embassy-executor/latest/embassy_executor/",
+        "https://docs.rs/embassy-time/latest/embassy_time/struct.Timer.html",
+        "https://docs.rs/embassy-sync/latest/embassy_sync/channel/struct.Channel.html",
+        "https://docs.rs/embassy-futures/latest/embassy_futures/select/index.html",
+        "https://docs.rs/embassy-futures/latest/embassy_futures/join/index.html",
+        "https://docs.rs/embassy-nrf/latest/embassy_nrf/uarte/struct.Uarte.html",
+        "https://probe.rs/docs/tools/probe-rs/",
+        "https://docs.rust-embedded.org/book/",
+        "https://rtic.rs/2/book/en/",
+        "https://doc.rust-lang.org/cargo/reference/profiles.html",
+        "http://www.farnell.com/datasheets/4628166.pdf"
       ],
       "links_required": ["docs/software/rust-embedded/index.mdx", "docs/software/rust-embedded/01-no-std.mdx", "docs/hardware/boards/mcu/nrf52.mdx"]
     },
@@ -257,6 +272,10 @@
     "本步没有新增 backlog 条目；队列还有 thermal / bms / canopen-lin 三条 + 374 个短页 + 442 页无 mermaid，不存在「无可做任务」。",
     "本步用与 pipeline 相同的浏览器 UA 把任务单里的 31 个来源 URL 逐条实测了一遍：1 个 403（raspberrypi.com/documentation/microcontrollers/pico-series.html）已换成 datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf，其余 30 个全部 2xx。`pipeline sources --round` 只抽查页面正文里已有的 URL（新页还没创建，所以它只报了现有 22 个），任务单 sources 的核验用的是这份独立清单。",
     "handover 里的 V 待办「esp-basics 13 位 ADC 旧口径」本步已复核：全站 mdx 里已没有 ADC 13 位/8191 的断言（第 9 轮修 esp32-s2 时一并清掉），唯一出现 8191 的是 reference/api-map 讲 LEDC 位宽的句子；所以 V 不再重复查这一条，改为按 claim_score 取 rp2040 / 树莓派 / WROOM-1 / C3 四页。",
-    "发布提醒（给第 7～8 步）：主工作区 docs/ 下还有 5 个未跟踪的导出文件（测试文档与选页文档），发布时只 git add 本轮任务涉及的具体文件，不要 `git add docs` 整目录；本步提交只含 _ops/rounds/round-011.json。"
+    "发布提醒（给第 7～8 步）：主工作区 docs/ 下还有 5 个未跟踪的导出文件（测试文档与选页文档），发布时只 git add 本轮任务涉及的具体文件，不要 `git add docs` 整目录；本步提交只含 _ops/rounds/round-011.json。",
+    "E2 三页已建成：docs/software/rust-embedded/index.mdx（57 行，无 id）、01-no-std.mdx（302 行，id 01-no-std）、02-embassy.mdx（327 行，id 02-embassy）；每页 ≥1 mermaid、≥2 带语言代码块、≥3 表格、description 99/106/118 字。三页正文共 21 个 URL，用 pipeline sources --page 实测全部 200，失败 0。",
+    "E2 代码按固定版本写：embassy-executor 0.10、embassy-time 0.5、embassy-nrf 0.11、embassy-sync 0.9、embassy-futures 0.1、stm32f1xx-hal 0.11；`Uarte::new` 在 0.11 的签名是 (外设, RX, TX, 中断绑定, 配置) 且不返回 Result，正文已按此写并提示升级时要看同版本 docs.rs。mermaid 两处分别画启动流程与 async 唤醒链。",
+    "互链已齐：index → 01/02 + ../c/、../cpp/、nrf52、rp2040、rpi-zero、f103；01 → index、02、f103、blue-pill、../c/；02 → index、01、nrf52、rp2040、rpi-zero。站内链接全部通过 check_links.py 与 gate 的相对链接解析。",
+    "Nordic 官方文档站（docs.nordicsemi.com / infocenter / 产品页）对本机一律 403，nRF52840 DK 的 LED 与 UART 引脚改引 Farnell 托管的官方《nRF52840 DK Hardware v1.0.0 User Guide》PDF（200）；embassy 的 nRF UART 引脚与 `Output::new(P0_13, ...)` 另有 Embassy Book 的 basic application 一节佐证。"
   ]
 }
