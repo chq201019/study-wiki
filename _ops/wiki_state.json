@@ -1025,11 +1025,45 @@
       "desc_len": 81,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "TI《LM1117 800-mA Low-Dropout Linear Regulator》数据手册（SNOS412Q，2023 修订）",
+          "url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf"
+        },
+        {
+          "title": "TI《TPS5430 5.5-V to 36-V, 3-A Step-Down Converter》数据手册",
+          "url": "https://www.ti.com/lit/ds/symlink/tps5430.pdf"
+        },
+        {
+          "title": "TI 应用报告《Semiconductor and IC Package Thermal Metrics》（SPRA953C）",
+          "url": "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
+        },
+        {
+          "title": "Espressif《ESP32-S3 Series Datasheet》v2.2",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif《ESP Hardware Design Guidelines — ESP32-S3 Schematic Checklist》",
+          "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+        },
+        {
+          "title": "USB-IF《Universal Serial Bus Specification Revision 2.0》",
+          "url": "https://www.usb.org/document-library/usb-20-specification"
+        },
+        {
+          "title": "Espressif《ESP-IDF Programming Guide — Miscellaneous System APIs》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/misc_system_api.html"
+        },
+        {
+          "title": "Espressif《ESP-IDF Programming Guide — ADC Oneshot Driver》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_oneshot.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "L1 电源课从 83 行扩到 294 行：电源树预算、LDO/DC-DC 取舍（LM1117 与 TPS5430 手册数字）、去耦与上电时序、电池寿命算例、USB 供电边界、测量方法，含 2 个 mermaid、12 张表、python/c 两段代码、8 条参考资料。",
+      "source_count": 8
     },
     "docs/course/l1-hardware/03-minimum-system.mdx": {
       "title": "最小系统与复位电路",
@@ -1092,11 +1126,37 @@
       "desc_len": 63,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 2,
+      "sources": [
+        {
+          "title": "TI 应用报告《PCB Layout Guideline for Automotive LED Drivers》（SNVA766，2017）",
+          "url": "https://www.ti.com/lit/an/snva766/snva766.pdf"
+        },
+        {
+          "title": "TI 应用报告《PCB Design Guidelines For Reduced EMI》（SZZA009）",
+          "url": "https://www.ti.com/lit/an/szza009/szza009.pdf"
+        },
+        {
+          "title": "Espressif《ESP Hardware Design Guidelines — ESP32-S3 PCB Layout Design》",
+          "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html"
+        },
+        {
+          "title": "嘉立创《Rigid PCB Manufacturing Capabilities》",
+          "url": "https://jlcpcb.com/capabilities/pcb-capabilities"
+        },
+        {
+          "title": "IPC-2221B《Generic Standard on Printed Board Design》",
+          "url": "https://www.ipc.org/TOC/IPC-2221B.pdf"
+        },
+        {
+          "title": "KiCad《kicad-cli》命令行文档",
+          "url": "https://docs.kicad.org/8.0/en/cli/cli.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "L1 PCB 课从 90 行扩到 280 行：三种搭法取舍、面包板为什么在 10 MHz 出错、IPC-2221 走线/过孔载流复算、地平面与回流、USB 90 Ω/天线 50 Ω、安规间距、打样能力与 kicad-cli 流程，含 2 个 mermaid、13 张表、python/bash 两段代码、6 条参考资料。",
+      "source_count": 6
     },
     "docs/course/l1-hardware/05-soldering.mdx": {
       "title": "焊接与返修",
@@ -1109,11 +1169,37 @@
       "desc_len": 57,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 2,
+      "sources": [
+        {
+          "title": "Indium Corporation《Solder Alloys》合金表",
+          "url": "https://www.indium.com/products/alloys/solder-alloys/"
+        },
+        {
+          "title": "Indium Corporation《Indium8.9HF (Indalloy276) Pb-Free Solder Paste》产品数据表",
+          "url": "https://www.indium.com/wp-content/uploads/2025/03/Indium8.9HF-Indalloy276-Pb-Free-Solder-Paste-PDS-99692-A4-R0-1.pdf"
+        },
+        {
+          "title": "Kester《48 Activated Rosin Flux Cored Wire》产品数据表",
+          "url": "https://www.kester.com/downloads?EntryId=5618&Command=Core_Download"
+        },
+        {
+          "title": "Kester《Hand Soldering Short Course》",
+          "url": "https://www.kester.com/Portals/0/Documents/Knowledge%20Base/Hand%20Soldering%20Short%20Course.pdf"
+        },
+        {
+          "title": "Kester《Lead-free Hand Soldering》技术文章",
+          "url": "https://www.kester.com/Portals/0/Documents/Knowledge%20Base/Lead-free-Hand-Soldering.pdf"
+        },
+        {
+          "title": "Hakko 官方《Maintenance》支持页",
+          "url": "https://www.hakko.com/english/support/maintenance/"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "L1 焊接课从 89 行扩到 288 行：工具与合金（Sn63Pb37 183 ℃、SAC305 217/220 ℃）、助焊剂、五步法、热风与回流曲线、缺陷图谱与返修、ESD，含 2 个 mermaid、12 张表、python/gcode 两段代码、6 条参考资料。",
+      "source_count": 6
     },
     "docs/course/l1-hardware/board.mdx": {
       "title": "开发板与硬件原理",
@@ -2108,12 +2194,58 @@
       "claim_score": 234,
       "desc_len": 132,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 19,
+      "fixes": 6,
+      "sources": [
+        {
+          "title": "Espressif，*ESP32-S3 Series Datasheet*（v2.2）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，*ESP32-S3 Technical Reference Manual*",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf"
+        },
+        {
+          "title": "Espressif，*ESP32-S3 Schematic Checklist*（ESP Hardware Design Guidelines）",
+          "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+        },
+        {
+          "title": "Espressif，*ESP32-S3-DevKitC-1 User Guide（v1.1）*",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+        },
+        {
+          "title": "Espressif，*ESP-IDF ADC 概览（ESP32-S3）*",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/adc/index.html"
+        },
+        {
+          "title": "Espressif，*ESP-IDF SPI Master 驱动（ESP32-S3）*",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html"
+        },
+        {
+          "title": "Espressif，*ESP-IDF GPIO 驱动（ESP32-S3）*",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html"
+        },
+        {
+          "title": "Espressif，*ESP32 Series Datasheet*",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，*ESP32-S2 Series Datasheet*",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s2_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，*ESP32-C3 Series Datasheet*",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，*ESP32-C6 Series Datasheet*",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "按 ESP32-S3 数据手册 v2.2、TRM、ESP-IDF v5.4+ 文档核对 19 条：正确 12、已改正 5、无法核实并降级 1、保留并补来源 1。修掉 0.75×VDD 与「不耐 5 V」的自相矛盾、1500 mA 表号错位、ADC 衰减旧口径、SPI 数量与 S2 OTG 对比。",
+      "source_count": 11
     },
     "docs/hardware/boards/esp/index.mdx": {
       "title": "ESP 系列开发板",
@@ -2659,12 +2791,38 @@
       "claim_score": 255,
       "desc_len": 142,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 25,
+      "fixes": 5,
+      "sources": [
+        {
+          "title": "STMicroelectronics，*STM32F405xx STM32F407xx Datasheet*（DS8626 Rev 12，2026-03）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f407zg.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*RM0090 Reference manual*（STM32F405/415、F407/417、F427/437、F429/439）",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*AN4488 — Getting started with STM32F4xxxx MCU hardware development*（电源方案与最小系统口径）",
+          "url": "https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*STM32F401xD/xE Datasheet*（DS10086 Rev 5）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f401re.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*STM32F411xC/xE Datasheet*（DS10314）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f411re.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*STM32F446xC/E Datasheet*（DS10693）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f446ze.pdf"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "按 DS8626 Rev 12 / RM0090 / AN4488 核对 25 条：正确 20、已改正 4、无法核实并降级 1。DS 版本与 Table 2 表号、F411/F446 文档号、Run 电流口径（87 mA 为外设全开）已改正；CubeF4/HAL 版本号降级为编写口径。",
+      "source_count": 6
     },
     "docs/hardware/boards/stm/g4.mdx": {
       "title": "STM32G4（NUCLEO-G474RE）",
@@ -2676,12 +2834,38 @@
       "claim_score": 197,
       "desc_len": 144,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 20,
+      "fixes": 5,
+      "sources": [
+        {
+          "title": "STMicroelectronics，*STM32G474xB/xC/xE Datasheet*（DS12288 Rev 6）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32g474re.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*STM32G431x6/x8/xB Datasheet*（DS12589 Rev 6）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32g431rb.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*RM0440 Reference manual*（STM32G4 系列，含 CORDIC / FMAC / TIM 章节）",
+          "url": "https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*UM2505 — STM32G4 Nucleo-64 boards (MB1367)*（Rev 7）",
+          "url": "https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo-64-boards-mb1360-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*AN5346 — STM32G4 ADC use tips and recommendations*（Table 1）",
+          "url": "https://www.st.com/resource/en/application_note/an5346-stm32g4-series-adc-and-analog-peripherals-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，*AN5093 — Hardware and layout guidelines for STM32G4 Series*（电源与布局）",
+          "url": "https://www.st.com/resource/en/application_note/an5093-hardware-and-layout-guidelines-for-stm32g4-series-stmicroelectronics.pdf"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "按 DS12288/DS12589、RM0440、UM2505、AN5346/AN5093 核对 20 条：正确 14、已改正 4、无法核实并降级 2。TIM20/TIM15 定时器归类、HRTIM 结构、B1=PC13、ST-LINK 占用脚已改正；CoreMark 与 163 µA/MHz 降级。",
+      "source_count": 6
     },
     "docs/hardware/boards/stm/h7.mdx": {
       "title": "STM32H7（NUCLEO-H743ZI2）",
@@ -3621,7 +3805,7 @@
       "notes": "从 65 行扩到 351 非空行：补地址语法、保留地址、冲突五形态、TCA9548A、总线恢复、扫描代码与 i2cdetect 验证。"
     },
     "docs/hardware/index.mdx": {
-      "title": "硬件开发",
+      "title": "硬件开发（板块首页）",
       "section": "hardware",
       "lines": 82,
       "status": "polished",
@@ -3631,11 +3815,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 3,
+      "fixes": 4,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "板块首页专题计数与专题表补齐，工业现场总线栏目可从首页进入。"
+      "notes": "硬件板块首页把横向专题数从「六个」改为「七个」，并在专题表尾补「测量与仪器」入口，指向 ./measurement/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -5712,8 +5897,8 @@
       "claim_score": 393,
       "desc_len": 70,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 5,
+      "claims_checked": 31,
+      "fixes": 12,
       "sources": [
         {
           "url": "https://www.ti.com/lit/an/scea044/scea044.pdf",
@@ -5730,11 +5915,28 @@
         {
           "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
           "title": "ESP32-S3 数据手册"
+        },
+        {
+          "title": "Texas Instruments，*PCA9306 双通道双向 I²C/SMBus 电压电平转换器数据手册*",
+          "url": "https://www.ti.com/lit/ds/symlink/pca9306.pdf"
+        },
+        {
+          "title": "Espressif，*ESP32-S3 Schematic Checklist*（ESP Hardware Design Guidelines）",
+          "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+        },
+        {
+          "title": "Microchip，*ATmega48A/PA/88A/PA/168A/PA/328/P Datasheet*（DS40002061B）第 29.1 节",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf"
+        },
+        {
+          "title": "Espressif，*Arduino-ESP32 GPIO API*",
+          "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/gpio.html"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 64 行扩到 431 行：3.3V/5V 互连与分压、电平转换方案、开漏上拉 Rp 区间、噪声容限、ESD 与烧片路径。"
+      "notes": "按 ESP32-S3 数据手册 v2.2、TI SCEA044/SLVA689/PCA9306 核对 31 条：正确 20、已改正 5、无法核实并降级 4、换源 1、保留并补可复核来源 1。绝对最大电压符号、两格逻辑电平、WiFi/BLE 峰值电流已改正；AN10441 失效后 MOS 段改引 TI 原文。",
+      "source_count": 8
     },
     "docs/hardware/rf/01-antenna-basics.mdx": {
       "title": "天线基础：波长、增益与驻波",
@@ -12924,10 +13126,36 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Keysight，《Understanding Oscilloscope Frequency Response and Its Effect on Rise-Time Accuracy》应用报告 5988-8008EN",
+          "url": "https://helpfiles.keysight.com/sp/PD1000A/Content/PD1500A%20DPT%20Tests/5988-8008en.pdf"
+        },
+        {
+          "title": "Rohde & Schwarz，《Oscilloscope and probe fundamentals》（R&S Essentials 示波器选购指南）",
+          "url": "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html"
+        },
+        {
+          "title": "Tektronix，《Fundamentals of Floating Measurements and Isolated Input Oscilloscopes》应用报告 3AW_19134_2",
+          "url": "https://download.tek.com/document/3AW_19134_2.pdf"
+        },
+        {
+          "title": "Yokogawa Test & Measurement，《701946 Miniature Passive Probe 400V / 500MHz》产品页",
+          "url": "https://tmi.yokogawa.com/bx/solutions/products/data-acquisition-equipment/scopecorders/voltage-probes/701946-miniature-passive-probe/"
+        },
+        {
+          "title": "Analog Devices，《MT-003：Understand SINAD, ENOB, SNR, THD, THD+N, and SFDR》",
+          "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-003.pdf"
+        },
+        {
+          "title": "Espressif，《ESP-IDF LED Controller (LEDC)》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/ledc.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "新页 299 行：带宽与上升时间（0.35/tr、系统 tr 合成）、采样率与混叠、8 位与 ENOB、探头与补偿、接地与安全、纹波与上电时序、常见误判；1 个 mermaid、10 张表、9 段带语言代码、6 条厂商原文。",
+      "source_count": 6
     },
     "docs/hardware/measurement/02-current-logic.mdx": {
       "title": "电流测量与逻辑分析仪",
@@ -12941,13 +13169,35 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "TI，《INA226 36V, 16-Bit, Ultra-Precise I2C Output Current, Voltage, and Power Monitor》",
+          "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf"
+        },
+        {
+          "title": "TI，《INA219 Zero-Drift, Bidirectional Current/Power Monitor With I2C Interface》",
+          "url": "https://www.ti.com/lit/ds/symlink/ina219.pdf"
+        },
+        {
+          "title": "Allegro MicroSystems，《ACS712 Fully Integrated, Hall-Effect-Based Linear Current Sensor IC》",
+          "url": "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf"
+        },
+        {
+          "title": "sigrok 项目，《Protocol decoders》",
+          "url": "https://sigrok.org/wiki/Protocol_decoders"
+        },
+        {
+          "title": "Rohde & Schwarz，《Oscilloscope and probe fundamentals》",
+          "url": "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "新页 289 行：万用表 burden voltage、分流电阻选型与功耗、高/低侧与 INA219/INA226 共模、µA 级睡眠电流、逻辑分析仪采样率/门限/解码；1 个 mermaid、14 张表、6 段带语言代码、5 条厂商原文。",
+      "source_count": 5
     },
     "docs/hardware/measurement/index.mdx": {
-      "title": "测量与仪器",
+      "title": "测量与仪器：先能看见，再谈调通",
       "section": "hardware/measurement",
       "lines": 55,
       "status": "created",
@@ -12961,20 +13211,11 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "新栏目首页 55 行：这一栏解决什么问题、仪器分工表、两页阅读顺序、安全边界、与 power/driver-timing 的分工、相邻栏目入口；按站内 index 口径不写 id、不设参考资料。",
+      "source_count": 0
     }
   },
   "backlog": [
-    {
-      "slug": "hardware/measurement",
-      "title": "测量与仪器：示波器、探头、逻辑分析仪与电流测量",
-      "priority": 2,
-      "why": "54 页出现「示波器」、21 页出现「逻辑分析仪」，但都只在具体任务里顺带一句（driver-timing、bus-timing、profiler 等）。缺一页讲带宽与采样率怎么选、1×/10× 探头与补偿、地环路与差分测量、分流电阻与电流探头、逻辑分析仪的协议解码边界与触发设置。",
-      "sources": [
-        "https://www.tek.com/en/documents/whitepaper/xyzs-oscilloscopes",
-        "https://www.tek.com/en/documents/whitepaper/abcs-probes-primer"
-      ]
-    },
     {
       "slug": "software/rust-embedded",
       "title": "嵌入式 Rust：no_std、cortex-m-rt 与 embassy",
@@ -13390,5 +13631,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T12:14:22.065Z"
+  "updated_at": "2026-12-13T12:21:33.666Z"
 }
