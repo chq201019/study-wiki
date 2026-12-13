@@ -34,13 +34,13 @@ sidebar_position: 1
 | --- | --- | --- |
 | 板型尺寸 | 85 × 56 mm | 85 × 56 mm（与 4B 同尺寸） |
 | 主控 | BCM2711，四核 Cortex-A72 | BCM2712，四核 Cortex-A76 + **RP1 南桥** |
-| 供电接口 | USB-C，官方要求 **5 V / 3 A（15 W）** | USB-C，官方要求 **5 V / 5 A（27 W）USB PD** |
+| 供电接口 | USB-C，官方要求 **5 V / 3 A（15 W）** | USB-C，官方 **27 W 电源（5.1 V / 5 A）**；板子按 5 V / 5 A 档识别 |
 | USB 口 | 2 × USB 3.0（蓝色）+ 2 × USB 2.0（黑色） | 2 × USB 3.0（蓝色）+ 2 × USB 2.0（黑色） |
 | 有线网络 | 千兆以太网 | 千兆以太网 |
 | 视频输出 | 2 × micro-HDMI（最高 4Kp60） | 2 × micro-HDMI（双 4Kp60） |
 | 3.5 mm 音频 / AV 孔 | **有**（模拟音频 + 复合视频） | **没有**（改为仅 HDMI / USB 音频） |
-| 摄像头 / 显示排线 | 15-way、1 mm 间距（CSI 一条、DSI 一条） | 22-way、0.5 mm 间距（**两条都是 4-lane MIPI，可任意接摄像头或屏**） |
-| PCIe | 无 | 有，PCIe 2.0 ×1，16-pin FPC 引出（接 NVMe 用 M.2 HAT） |
+| 摄像头 / 显示排线 | 15-way、1 mm 间距（CSI 一条、DSI 一条） | 22-pin mini（0.5 mm 间距，**两条都是 4-lane MIPI，可任意接摄像头或屏**） |
+| PCIe | 无 | 有，PCIe 2.0 ×1，16-pin FFC（0.5 mm 间距）引出（接 NVMe 用 M.2 HAT） |
 | 风扇接口 | 无专用座（风扇直接插 40 针的 5 V / GND） | 4-pin JST-SH 风扇座（PWM 调速 + 转速反馈） |
 | 电源按键 | 无（只能拔电） | **有**，短按开机 / 关机 |
 | RTC 电池座 | 无 | 有 2-pin 座，**不接电池断电就丢时间** |
@@ -70,7 +70,7 @@ sidebar_position: 1
 | 板边 | 两颗 LED：红色 PWR、绿色 ACT | 见第三节的 LED 表 |
 | 4B 板边 | 3.5 mm 四段 AV 孔 | **Pi 5 上没有这个孔**，这是最快的肉眼区分点之一 |
 | Pi 5 板边 | 电源按键 + 4-pin 风扇座 + RTC 电池座 | 4B 上一个都没有 |
-| Pi 5 板边 | PCIe FPC 座（16-pin） | 一条扁平排线插座，接 M.2 HAT |
+| Pi 5 板边 | PCIe FFC 座（16-pin，0.5 mm 间距） | 一条扁平排线插座，接 M.2 HAT |
 | 背面 | 丝印版本号、CE / FCC / UKCA 标识、产地 | 二手板重点看这里 |
 
 ### 30 秒认出是 4B 还是 5
@@ -80,7 +80,7 @@ sidebar_position: 1
 | 有没有 3.5 mm 耳机孔 | **有** | 没有 |
 | 有没有电源按键 | 没有 | 有（板边一个轻触键） |
 | 有没有 4-pin 风扇座 | 没有 | 有 |
-| 摄像头排线座宽度 | 15-way（1 mm 间距） | 22-way（0.5 mm 间距），**两条都是** |
+| 摄像头排线座宽度 | 15-way（1 mm 间距） | 22-pin mini（0.5 mm 间距），**两条都是** |
 | 有没有 PCIe 排线座 | 没有 | 有 |
 | 丝印上的型号 | `Raspberry Pi 4 Model B` | `Raspberry Pi 5` |
 
@@ -115,7 +115,7 @@ sidebar_position: 1
 | 树莓派 4B | 国产替代板（Orange Pi、Radxa 等） | 40 针**物理位置相同、功能定义不同**；丝印没有 Raspberry Pi 字样；HAT 插上去可能出问题 |
 | 官方 5 V / 5 A 电源 | 标着 5 A 实际只有 3 A 档的 PD 充电器 | 见第七节，看系统是否报欠压、用 `vcgencmd pmic_read_adc` 读实测电压 |
 | 原装 micro-HDMI 线 | micro-HDMI 与 mini-HDMI 混发 | micro 头比 mini 更窄更扁；插不进去就是买错了 |
-| Pi 5 的 22-way 摄像头线 | 老的 15-way 线 | 宽度不同，强插会顶坏座子 |
+| Pi 5 的 22-pin 摄像头线 | 老的 15-way 线 | 宽度不同，强插会顶坏座子 |
 | 全新板 | 二手矿机 / 拆机板 | 看排针焊点是否重焊、卡槽弹簧是否松、USB 口是否发黑 |
 
 ## 三、板载资源清单
@@ -124,7 +124,7 @@ sidebar_position: 1
 | --- | --- | --- |
 | **USB 3.0 × 2**（蓝色） | 5 Gbps | 移动硬盘、固态、高速采集卡插这里 |
 | **USB 2.0 × 2**（黑色） | 480 Mbps | 键鼠、串口模块、低速设备 |
-| **USB 总电流** | 受电源与 PMIC 限制 | 4B 用 3 A 电源、5 用 5 A PD 时才有余量；Pi 5 不在 5 A 档位时下游 USB 合计被压到约 600 mA，见第七节 |
+| **USB 总电流** | 受电源与 PMIC 限制 | 4B 四个口合计 1.2 A；Pi 5 在 5 A 档位时下游 USB 合计 1.6 A，不在 5 A 档位时被压到 600 mA，见第七节 |
 | **千兆以太网** | RJ45，带链路灯 | 带宽与通道复用方式以官方文档为准 |
 | **Wireless 模块** | 双频 802.11ac + 蓝牙 5.0，带金属屏蔽罩 | 屏蔽罩被撬过、丝印磨掉要警惕 |
 | **红色 PWR LED** | 上电常亮 | **不可编程**，只表示电源轨有电 |
@@ -134,7 +134,7 @@ sidebar_position: 1
 | **RTC 电池座**（只有 5 有） | 2-pin，接纽扣电池 | **不接电池断电就丢时间**；日期错乱会让 HTTPS 校验失败 |
 | **40 针排针** | 2 × 20，2.54 mm，出厂未焊 | 28 个用户 GPIO；焊接建议见第八节 |
 | **存储** | microSD 卡槽（无板载 eMMC） | 卡的质量直接决定系统寿命，见 [SD 卡](../../sd-card) |
-| **PCIe**（只有 5 有） | PCIe 2.0 ×1，16-pin FPC | 接 NVMe 需另买 M.2 HAT，见第六节 |
+| **PCIe**（只有 5 有） | PCIe 2.0 ×1，16-pin FFC（0.5 mm 间距） | 接 NVMe 需另买 M.2 HAT，见第六节 |
 | **调试串口**（5 有独立座） | 3-pin JST-SH | 40 针的 GPIO14 / 15 仍是主串口 |
 | **板载传感器 / 调试器** | **都没有** | 没有 IMU，没有板载调试器，5 的 RTC 也需另配电池 |
 | **尺寸与安装孔** | 85 × 56 mm，四角 M2.5 螺丝孔 | 孔位符合 HAT 规范；**具体孔径与孔距以官方 HAT 规范为准** |
@@ -181,11 +181,11 @@ Pi 5 的风扇座是**专为官方主动散热件设计的 4-pin**，其中包�
 | 16 | GPIO23 | 23 | 普通 I/O |
 | 17 | 3V3 | — | 3.3 V 电源输出 |
 | 18 | GPIO24 | 24 | 普通 I/O |
-| 19 | GPIO10 / MOSI1 | 10 | SPI1 |
+| 19 | GPIO10 / MOSI0 | 10 | SPI0 |
 | 20 | GND | — | 地 |
-| 21 | GPIO9 / MISO1 | 9 | SPI1 |
+| 21 | GPIO9 / MISO0 | 9 | SPI0 |
 | 22 | GPIO25 | 25 | 普通 I/O |
-| 23 | GPIO11 / SCLK1 | 11 | SPI1 |
+| 23 | GPIO11 / SCLK0 | 11 | SPI0 |
 | 24 | GPIO8 / CE0 | 8 | SPI0 片选 0 |
 | 25 | GND | — | 地 |
 | 26 | GPIO7 / CE1 | 7 | SPI0 片选 1 |
@@ -197,12 +197,12 @@ Pi 5 的风扇座是**专为官方主动散热件设计的 4-pin**，其中包�
 | 32 | GPIO12 / PWM0 | 12 | 硬件 PWM |
 | 33 | GPIO13 / PWM1 | 13 | 硬件 PWM |
 | 34 | GND | — | 地 |
-| 35 | GPIO19 / MISO0 | 19 | SPI0 / PCM |
+| 35 | GPIO19 / MISO1 | 19 | SPI1 / PCM |
 | 36 | GPIO16 | 16 | 普通 I/O |
 | 37 | GPIO26 | 26 | 普通 I/O |
-| 38 | GPIO20 / MOSI0 | 20 | SPI0 / PCM |
+| 38 | GPIO20 / MOSI1 | 20 | SPI1 / PCM |
 | 39 | GND | — | 地 |
-| 40 | GPIO21 / SCLK0 | 21 | SPI0 / PCM |
+| 40 | GPIO21 / SCLK1 | 21 | SPI1 / PCM |
 
 **记住三组默认位置：** I2C1 在 3 / 5 针（BCM2 / BCM3），SPI0 在 19 / 21 / 23 / 24 / 26 针，UART 在 8 / 10 针。绝大多数模块按这三组接就不会错。硬件 PWM 只有极少数脚能做，具体是哪几个、和老式音频功能怎么抢，看 [树莓派芯片页](./raspberry-pi) 第五节。
 
@@ -210,7 +210,7 @@ Pi 5 的风扇座是**专为官方主动散热件设计的 4-pin**，其中包�
 
 | 引脚 | 被谁占用 | 你还能怎么用 |
 | --- | --- | --- |
-| **GPIO0 / GPIO1**（27 / 28 针） | HAT ID EEPROM 总线，板上有 **1.8 kΩ 上拉** | 官方口径是保留给 HAT 识别；当普通 I/O 会和在位 HAT 抢总线，接了 HAT 就别动 |
+| **GPIO0 / GPIO1**（27 / 28 针） | HAT ID EEPROM 总线；HAT 规范要求 HAT 侧提供 **3.9 kΩ 上拉** | 官方口径是保留给 HAT 识别；当普通 I/O 会和在位 HAT 抢总线，接了 HAT 就别动 |
 | **GPIO14 / GPIO15**（8 / 10 针） | 默认是**串口控制台**，登录信息从这输出 | 要用作普通串口，先在 `sudo raspi-config` 里关掉串口控制台并打开串口硬件 |
 | **GPIO2 / GPIO3**（3 / 5 针） | I2C1 总线 + 板载 1.8 kΩ 上拉 | 外接 I2C 模块可直接并联；但模块自带强上拉时总线会拉不高 |
 | **GPIO18 / GPIO19** | 与 PCM 音频功能复用 | 4B 上走 3.5 mm 音频孔时容易被系统音频占用；Pi 5 无此孔 |
@@ -227,7 +227,7 @@ Pi 5 的风扇座是**专为官方主动散热件设计的 4-pin**，其中包�
 | 引出点 | 位置 | 能做什么 | 不能做什么 |
 | --- | --- | --- | --- |
 | **5V** | 2、4 针 | 给 5 V 外设取电；也可从外部 5 V 供电 | 与 USB-C 同时供电会互相推电流 |
-| **3V3** | 1、17 针 | 给传感器、OLED、逻辑芯片 | **舵机、电机、继电器、灯带绝不能接**（3.3 V 轨合计只有约 50 mA 余量） |
+| **3V3** | 1、17 针 | 给传感器、OLED、逻辑芯片 | **舵机、电机、继电器、灯带绝不能接**（3.3 V 针的可用电流取决于板载 3.3 V 稳压器，官方未给单独上限；GPIO 驱动合计 50 mA、单脚 16 mA 是另一回事） |
 | **GND** | 6、9、14、20、25、30、34、39 针（共 8 个） | 所有外设必须共地 | — |
 
 **任何「会动」的东西（舵机、电机、继电器、电磁阀、大功率灯带）都从独立电源取电，只与板子共地。** 完整接法见 [舵机控制](../../servo) 与 [电源与电池](../../power-battery)。
@@ -397,8 +397,8 @@ Windows 上更省事的是直接用 Imager 的图形界面；`dd` 用错盘没�
 | 型号 | 官方要求 | 接口 | 不是这个规格会怎样 |
 | --- | --- | --- | --- |
 | **Pi 4 Model B** | **5 V / 3 A（15 W）** | USB-C | 欠压：彩虹屏、黄闪电、USB 设备掉线、无线不稳 |
-| **Pi 5** | **5 V / 5 A（27 W）USB PD** | USB-C | 协商不到 5 A 档位时，**下游 USB 设备合计电流被限制到约 600 mA**，硬盘 / 摄像头频繁掉线 |
-| Zero 2 W（对照） | 5 V / 2.5 A | micro USB | 无线高负载时重启 |
+| **Pi 5** | **官方 27 W 电源（5.1 V / 5 A）** | USB-C | 协商不到 5 A 档位时，**下游 USB 设备合计电流被限制到 600 mA**，硬盘 / 摄像头频繁掉线 |
+| Zero 2 W（对照） | 5 V / 2 A | micro USB | 无线高负载时重启 |
 
 表里是**官方推荐值**。Pi 5 只接键鼠、不挂硬盘时用 3 A 也能跑；但只要挂存储，就该上 5 A。
 
@@ -436,14 +436,14 @@ Pi 5 需要电源在 USB PD 协商里**明确提供 5 V / 5 A 这一档**。市�
 | 配件 | 必买？ | 说明 | 价格量级 |
 | --- | --- | --- | --- |
 | **microSD 卡（≥ 32 GB，A1/A2）** | **必买** | 系统和你的所有文件都在上面；劣质卡是系统损坏的头号原因 | 30 ～ 80 元 |
-| **官方 / 达标电源** | **必买** | 4B：5 V/3 A；5：5 V/5 A PD 27 W | 4B 约 40 ～ 70 元；5 约 90 ～ 140 元 |
+| **官方 / 达标电源** | **必买** | 4B：5 V/3 A；5：官方 27 W（5.1 V/5 A） | 4B 约 40 ～ 70 元；5 约 90 ～ 140 元 |
 | **micro-HDMI 转 HDMI 线** | 接显示器则必买 | 注意 micro ≠ mini | 15 ～ 40 元 |
 | **散热片 / 官方风扇** | 强烈建议 | Pi 5 用官方主动散热件最省心 | 10 ～ 80 元 |
 | **外壳** | 建议 | 4B 与 5 的壳**不通用**（开孔位置不同） | 30 ～ 150 元 |
 | **40 针排针 + 电烙铁** | 要用 GPIO 则必买 | 出厂未焊；也可买已代焊的版本 | 排针 2 ～ 5 元；烙铁 50 ～ 150 元 |
 | **面包板 + 杜邦线（母对公）** | 强烈建议 | 排针是公针，模块引脚也是公针，要买**母对公** | 15 ～ 40 元 |
 | **万用表** | 建议 | 量 5 V / 3.3 V、查短路，救板省一半时间 | 30 ～ 100 元 |
-| **22-way 转 15-way 排线**（只有 Pi 5 需要） | 接老摄像头 / 老屏则必买 | Pi 5 换了座型 | 15 ～ 40 元 |
+| **22-pin 转 15-pin 排线**（只有 Pi 5 需要） | 接老摄像头 / 老屏则必买 | Pi 5 换了座型 | 15 ～ 40 元 |
 | **M.2 HAT + NVMe 硬盘**（只有 Pi 5 能上） | 可选 | 系统盘提速、寿命远好于 SD 卡 | HAT 80 ～ 200 元；硬盘另计 |
 | **RTC 纽扣电池**（只有 Pi 5 有座） | 建议 | 不接电池断电就丢时间，会让 HTTPS 校验失败 | 5 ～ 20 元 |
 
@@ -461,7 +461,7 @@ Pi 5 需要电源在 USB PD 协商里**明确提供 5 V / 5 A 这一档**。市�
 | **早期 4B 用某根 USB-C 线插上完全没反应** | rev 1.1 及更早的 USB-C CC 电阻设计缺陷，带 e-mark 的线不给电 | 换普通 USB-C 线；或换 rev 1.2 之后的板子 |
 | **一串硬盘就掉盘 / 系统卡死** | Pi 5 没用 5 V/5 A PD 电源，USB 电流被限到约 600 mA | 换达标电源；硬盘改独立供电或上 NVMe |
 | **代码里 `LED(17)` 亮的不是第 17 针** | 混淆了物理针号与 BCM 号 | 用 BCM 号：第 11 针 = BCM17；跑 `pinout` 对照 |
-| **接了 I2C 模块后 HAT 上的 EEPROM 读不出来 / 总线异常** | GPIO0 / GPIO1 是 HAT ID 总线（27 / 28 针），带 1.8 kΩ 上拉 | 接 HAT 时不要用这两个脚；I2C 用 3 / 5 针 |
+| **接了 I2C 模块后 HAT 上的 EEPROM 读不出来 / 总线异常** | GPIO0 / GPIO1 是 HAT ID 总线（27 / 28 针），HAT 侧要求 3.9 kΩ 上拉 | 接 HAT 时不要用这两个脚；I2C 用 3 / 5 针 |
 | **串口模块接上第 8 / 10 针，收到一堆乱码登录信息** | 这两个脚默认是**串口控制台** | `sudo raspi-config` 关掉串口控制台，再打开串口硬件 |
 | **接 5 V 传感器后某个脚彻底失灵** | GPIO 无 5 V 容忍，输入保护被打穿 | 加电平转换或电阻分压；坏脚不要再用 |
 | **想读电位器，怎么写都读不到模拟值** | 40 针上**没有 ADC** | 外挂 SPI / I2C 的 ADC 芯片，或换数字传感器 |
@@ -469,7 +469,7 @@ Pi 5 需要电源在 USB PD 协商里**明确提供 5 V / 5 A 这一档**。市�
 | **Pi 5 上老教程的 `import RPi.GPIO` 直接挂** | 用户 GPIO 在 RP1 南桥后面，老库的内存映射够不到 | 改用 gpiozero + lgpio；细节见 [树莓派芯片页](./raspberry-pi) 第七节 |
 | **Pi 5 插耳机没声音** | **Pi 5 取消了 3.5 mm 音频孔** | 用 HDMI 音频或 USB 声卡 |
 | **Pi 5 每次断电时间就乱，`apt` 报证书错误** | 没接 RTC 电池 | 接上纽扣电池，或开 NTP 同步 |
-| **老摄像头插不进 Pi 5** | Pi 5 是 22-way 0.5 mm 座，老是 15-way 1 mm | 买 mini-to-standard 转接线；摄像头线与屏线不互换 |
+| **老摄像头插不进 Pi 5** | Pi 5 是 22-pin mini 0.5 mm 座，老是 15-pin 1 mm | 买 mini-to-standard 转接线；摄像头线与屏线不互换 |
 | **排针自己焊歪了，插面包板接触不良** | 40 个点一次焊完，容易歪 | 先焊四角两个定位，逐针焊；或买代焊版本 |
 | **系统用几个月后突然只读、文件丢失** | microSD 卡写坏了（Linux 频繁写日志） | 换 A1/A2 卡；重要数据上 USB / NVMe，见 [SD 卡](../../sd-card) |
 
@@ -501,29 +501,28 @@ Pi 5 需要电源在 USB PD 协商里**明确提供 5 V / 5 A 这一档**。市�
 
 ### 一句话总结
 
-**树莓派 4B / 5 = 一块 85 × 56 mm、40 针十年不变的信用卡大小电脑：4 个 USB（2 蓝 2 黑）、1 个千兆网口、2 个 micro-HDMI（认准 `HDMI0`）、microSD 装系统；4B 要 5 V/3 A 且带 3.5 mm 音频孔，5 要 5 V/5 A PD 且把音频孔换成了 PCIe、风扇座、电源键和 RTC 座。**
+**树莓派 4B / 5 = 一块 85 × 56 mm、40 针十年不变的信用卡大小电脑：4 个 USB（2 蓝 2 黑）、1 个千兆网口、2 个 micro-HDMI（认准 `HDMI0`）、microSD 装系统；4B 要 5 V/3 A 且带 3.5 mm 音频孔，5 要官方 27 W 电源（5.1 V/5 A）且把音频孔换成了 PCIe、风扇座、电源键和 RTC 座。**
 
 拿到手先做四件事：**烧一张好卡、配一只达标电源、认准第 11 针是 BCM17、跑一次 `pinout` 和 `get_throttled`。** 这四件过了，剩下的都是 Linux 问题，不是硬件问题。
 
 ---
 
-**外部资料来源**
+## 参考资料
 
-| 内容 | 来源 |
-| --- | --- |
-| 4B 与 5 的板型尺寸 85 × 56 mm、USB 口配置、双 micro-HDMI、千兆网口、40 针排针规格 | Raspberry Pi 4 Model B Product Brief（RP-008344-DS-5）与 Raspberry Pi 5 Product Brief（RP-008348-DS-3），Specification 节 |
-| Pi 5 的 PCIe 2.0 ×1、4-pin 风扇座、电源按键、RTC 电池座、3-pin 调试口、22-way 0.5 mm MIPI 座、取消 3.5 mm 音频孔 | 同上 Pi 5 Product Brief；Raspberry Pi Documentation 的 Raspberry Pi 5 硬件章节 |
-| 4B 的 15-way CSI / DSI、3.5 mm AV 孔、PoE 针座 | Raspberry Pi 4 Model B Product Brief，Interfaces 节 |
-| 官方推荐电源 5 V / 3 A（4B，15 W）与 5 V / 5 A USB PD（5，27 W）；Pi 5 未协商到 5 A 时下游 USB 限约 600 mA | Raspberry Pi Documentation，Getting started / Power supply；USB Power Delivery on Raspberry Pi 5（RP-009856-WP-1） |
-| 40 针的物理针号、名称与 BCM 号映射（I2C1 在 3/5、SPI0 在 19/21/23/24/26、UART 在 8/10、GPIO0/1 为 HAT ID 总线并带 1.8 kΩ 上拉、8 个 GND） | Raspberry Pi Documentation 的 GPIO 与 pinout 章节；官方 `pinout` 工具输出 |
-| GPIO 3.3 V 逻辑、无 5 V 容忍、无 ADC、单脚 16 mA 与合计约 50 mA | Raspberry Pi Documentation，Raspberry Pi hardware：Voltage specifications、Safe current 节；GPIO 白皮书（RP-006553-WP-2） |
-| 软降频 80 ～ 85 ℃、85 ℃ 硬降频 | 同上，Frequency management and thermal control 节 |
-| 4B 早期批次 USB-C CC 电阻缺陷与后续修订 | Raspberry Pi 官方对 Pi 4 USB-C 供电问题的公开说明；**具体板卡修订对照以官方文档为准** |
-| `Revision` 码可读出内存档位与板卡版本 | Raspberry Pi Documentation，Raspberry Pi revision codes |
-| Raspberry Pi Imager 的设备 / 系统 / 存储选择与高级选项（预设主机名、用户、WiFi、SSH） | Raspberry Pi Documentation，Getting started / Installing images；Imager 官方文档 |
-| Bookworm 之后网络由 NetworkManager 管理、旧的 `wpa_supplicant.conf` 方式不适用 | Raspberry Pi Documentation，Bookworm 迁移说明 |
-| 启动顺序 `BOOT_ORDER`、USB 与 NVMe 启动、`rpi-eeprom-update`、PCIe Gen3 为非保证特性 | Raspberry Pi Documentation 的 Raspberry Pi bootloader 与 PCIe 章节 |
-| ACT LED 启动失败告警闪码、`vcgencmd get_throttled` 位掩码 | Raspberry Pi Documentation，LED warning flash codes 与 `vcgencmd` 章节 |
-| gpiozero 的 `LED` 接口、Pi 5 上仅 lgpio 后端可用、`Device.pin_factory` | gpiozero 2.0.x 官方文档，API - Output Devices 与 Pi 5 兼容性说明 |
-| HAT 规范的安装孔位置与尺寸 | Raspberry Pi HAT 规范，机械尺寸节 |
-| 价格量级 | 站内口径，非官方报价，仅作量级参考，随渠道与批次波动 |
+1. Raspberry Pi Ltd，《Raspberry Pi 5 Product Brief》（RP-008348-DS），Specification 节——BCM2712、双 4Kp60、2 × USB 3.0 5 Gbps、2 × 4-lane MIPI、PCIe 2.0 ×1、5 V/5 A DC、RTC、电源键。[https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf)
+2. Raspberry Pi Ltd，《Raspberry Pi 4 Model B Product Brief》（RP-008344-DS），Specification 节——BCM2711、5 V/3 A、2 × micro-HDMI、2-lane CSI/DSI、3.5 mm AV 孔、PoE。[https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf)
+3. Raspberry Pi Ltd，《BCM2711 ARM Peripherals》——BCM2711 的外设与 GPIO 寄存器。[https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf)
+4. Raspberry Pi Documentation，"Power supply"——4B 推荐 3 A、Pi 5 推荐 27 W、Pi 5 在 5 A 电源下 USB 合计 1.6 A、其他电源下 600 mA、GPIO 单脚 16 mA 与合计 50 mA。[https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc](https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc)
+5. Raspberry Pi Documentation，"Universal Serial Bus (USB)"——Pi 5 的 3 A/5 A 电源与 600 mA/1.6 A 下游电流限制。[https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/usb-bus-on-raspberry-pi.adoc](https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/usb-bus-on-raspberry-pi.adoc)
+6. Raspberry Pi Documentation，"GPIO"——40 针编号、GPIO0/1 保留给 HAT、GPIO2/3 的 1.8 kΩ 上拉、单脚 16 mA 与合计 50 mA、无 5 V 容忍。[https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc](https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc)
+7. Raspberry Pi Documentation，"Frequency management and thermal control"——80～85 ℃ 软降频、85 ℃ 硬降频、Pi 5 的 4-pin JST-SH 风扇座。[https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc](https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc)
+8. Raspberry Pi Documentation，"Raspberry Pi revision codes"——4B 的 1.1/1.2/1.4/1.5 修订码与内存档位。[https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/revision-codes.adoc](https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/revision-codes.adoc)
+9. Raspberry Pi Documentation，"Camera"——4B 及更早用 15-pin，Pi 5/Zero/CM IO 用 22-pin mini（兼容 Amphenol F32Q-1A7H1-11022），Pi 5 两个口都是 4-lane、可接摄像头或屏。[https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/accessories/camera/install.adoc](https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/accessories/camera/install.adoc)
+10. Raspberry Pi Documentation，"Raspberry Pi connector for PCIe"——Pi 5 的 PCIe Gen 2.0 ×1、Gen 3 为非保证特性、`BOOT_ORDER` 与 NVMe 启动。[https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/pcie.adoc](https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/pcie.adoc)
+11. Raspberry Pi Documentation，"Real Time Clock (RTC)"——Pi 5 的 J5 电池座、2-pin JST-SH、无电池时 RTC 仍可用但主电源断开后不保持。[https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/rtc.adoc](https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/rtc.adoc)
+12. Raspberry Pi Ltd，《HAT+ Specification》——ID_SC/ID_SD 只允许接 ID EEPROM 与 3.9 kΩ 上拉、安装孔与机械尺寸。[https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf](https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf)
+13. Raspberry Pi，《Introducing: Raspberry Pi 5!》——RTC 2-pin、调试/UART 3-pin、风扇 4-pin JST、两路 4-lane MIPI、PCIe FPC。[https://www.raspberrypi.com/news/introducing-raspberry-pi-5/](https://www.raspberrypi.com/news/introducing-raspberry-pi-5/)
+14. gpiozero 官方文档——`LED` 接口、`Device.pin_factory` 与 Pi 5 上的 lgpio 后端。[https://gpiozero.readthedocs.io/en/stable/](https://gpiozero.readthedocs.io/en/stable/)
+15. Raspberry Pi Ltd，《Raspberry Pi Connector for PCIe》（RP-008298-DS）—— 第 1 章：Pi 5 的 PCIe 连接器是 16-pin、0.5 mm 间距 FFC。[https://pip.raspberrypi.com/documents/RP-008298-DS](https://pip.raspberrypi.com/documents/RP-008298-DS)
+16. Raspberry Pi Documentation 官方源仓库——Imager 写入与预设、Bookworm 之后的 NetworkManager、ACT LED 闪码、`vcgencmd get_throttled` 等章节的原文都在这里。[https://github.com/raspberrypi/documentation](https://github.com/raspberrypi/documentation)
+17. 价格量级为站内口径，非官方报价，仅作量级参考，随渠道与批次波动。

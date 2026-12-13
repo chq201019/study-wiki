@@ -1,6 +1,6 @@
 ---
 title: STM32F103C8T6 蓝板（Blue Pill）
-description: 手上这块十几块钱的蓝色小板怎么用：板载 PC13 灯低电平点亮还只能灌 3 mA、Micro-USB 口只供电永远烧不了程序、BOOT0/BOOT1 两个跳线帽的三种启动模式与位置、ST-Link V2 四根线怎么对、假芯片与翻新片怎么认出来、哪些批次的丝印和晶振不一样、少了 ST-Link 和 USB-TTL 会卡在哪一步
+description: 蓝板 STM32F103C8T6 怎么用：PC13 低电平点灯、Micro-USB 只供电、BOOT0/BOOT1 三种启动模式、ST-Link 四线接法、假芯片辨认与常见坑。
 sidebar_position: 1
 ---
 
@@ -22,7 +22,7 @@ sidebar_position: 1
 | 时钟树、ADC 精度、DMA 通道冲突 | [STM32F103 芯片系列页](./f103) 与 [STM32 深水区](../../../chips/stm32/) |
 
 :::tip[本页数字的口径]
-凡是 ST 芯片本身的能力（GPIO 数量、3 mA 限流、Flash 容量、bootloader 支持哪些接口），本页给的是**能查到出处的确定值**，出处写在文末「资料来源」表里；凡是**随批次变化**的（LDO 型号、限流电阻阻值、丝印内容、有没有焊 32.768 kHz 晶振），本页明确写"以你手上实物为准"。
+凡是 ST 芯片本身的能力（GPIO 数量、3 mA 限流、Flash 容量、bootloader 支持哪些接口），本页给的是**能查到出处的确定值**，出处写在文末「参考资料」里；凡是**随批次变化**的（LDO 型号、限流电阻阻值、丝印内容、有没有焊 32.768 kHz 晶振），本页明确写"以你手上实物为准"。
 
 拿不到确定值的，一律写**以官方文档 / 数据手册为准**，不编。
 :::
@@ -115,7 +115,7 @@ WeAct 的 Blue Pill Plus 用的是 **Type-C 口**，而且**引脚排列和蓝�
 :::danger[Flash 读到 128 KB 不一定是好事]
 正品 C8T6 标称 **64 KB**。市面上不少片子实测能读到 128 KB——这种情况通常是"晶圆等级更高、但按低容量出售"，属于**未承诺的余量**，能用但别依赖。
 
-**但如果你买的是"C8T6"却读到 128 KB，同时 Device ID 又不是 0x410，那多半是兼容片。** 学习时可以在工具里忽略 ID 检查继续用，做产品别赌。具体判定口径以 ST 数据手册 DS5319 与你手上工具的提示为准。
+**但如果你买的是"C8T6"却读到 128 KB，同时 Device ID 又不是 0x410，那多半是兼容片。** 学习时可以在工具里忽略 ID 检查继续用，做产品别赌。具体判定口径以 RM0008 的 DBGMCU_IDCODE（中容量 0x410）与你手上工具的提示为准。
 :::
 
 ### 一段能跑的最小自检程序
@@ -158,13 +158,14 @@ void loop() {
 | 项目 | 具体是什么 | 关键说明 |
 | --- | --- | --- |
 | **主控芯片** | STM32F103C8T6，**LQFP48**，Cortex-M3 @ 72 MHz | 芯片本身的规格看 [F103 芯片页](./f103)，本页不重复 |
+| **Flash / SRAM** | **64 KB Flash / 20 KB SRAM**（芯片内部） | 变量、栈、堆都在 SRAM 里；具体分配看链接脚本，不信"蓝板有 128 KB"的传言 |
 | **Micro-USB 座** | 1 个，5 脚（VBUS / D− / D+ / ID / GND） | **只供电**。D− 接 PA11、D+ 接 PA12，ID 悬空 |
 | **USB 转串口芯片** | **没有** | 想要串口必须外接 USB-TTL，见第五节 |
 | **板载调试器** | **没有** | 必须外接 ST-Link，见第六节 |
 | **复位按键** | 1 个，接 NRST（丝印 `R`，板上有 1 针引出） | 低电平复位；按下就重启，不能编程读取 |
 | **BOOT0 跳线** | 3 针 + 跳线帽，接芯片的 BOOT0 脚 | 决定从哪块存储器启动，见第六节 |
 | **BOOT1 跳线** | 3 针 + 跳线帽，接 **PB2** | **注意：它同时是 PB2 这个 GPIO**，见第八节 |
-| **用户 LED** | 1 颗贴片 LED，接 **PC13**，**低电平点亮** | **只能灌 3 mA**，见下面的红框 |
+| **用户 LED** | 1 颗贴片 LED，接 **PC13**，**低电平点亮** | **灌/拉都限 ±3 mA**，见下面的红框 |
 | **电源指示灯** | 1 颗红色贴片 LED，接 3.3 V 电源轨 | **不可编程**，只表示稳压器有输出 |
 | **高速晶振（HSE）** | **8 MHz** 无源晶振 + 2 颗负载电容 | CubeMX 里 HSE 必须填 8 MHz，填错全盘错 |
 | **低速晶振（LSE）** | 32.768 kHz，**部分批次不焊** | 影响 RTC 精度；没有就只能用内部 LSI |
@@ -175,11 +176,11 @@ void loop() {
 | **板载传感器 / EEPROM / Flash** | **全都没有** | 只有芯片内部 64 KB Flash |
 | **尺寸** | 约 **53 × 23 mm**，厚 1.6 mm | 无安装孔，靠排针插在面包板上固定 |
 
-:::danger[PC13 的灯：低电平点亮，而且只能灌 3 mA]
+:::danger[PC13 的灯：低电平点亮，而且灌/拉都限 ±3 mA]
 **两件事必须同时记住：**
 
 1. **写 `LOW` 才亮，写 `HIGH` 是灭。** 板载 LED 一端接 3.3 V，另一端接 PC13——PC13 拉低时电流从 3.3 V 流过 LED 灌进芯片。
-2. **PC13 挂在"电源开关"供电的域上，规格上限只有 3 mA。** 这是 ST 数据手册对 PC13 / PC14 / PC15 的专门限制（见 [F103 芯片页](./f103) 第五节的引脚表脚注）。
+2. **PC13 挂在"电源开关"供电的域上，灌/拉都限制在 ±3 mA，而且不能拿它当电流源。** 这是 ST 数据手册对 PC13 / PC14 / PC15 的专门限制（见 [F103 芯片页](./f103) 第五节的引脚表脚注）。
 
 点这颗板载 LED 完全没问题（它自己串了限流电阻，本来就设计成 3 mA 以内）。**但你要拿 PC13 去驱动继电器、高亮 LED、蜂鸣器，一定出事**——轻则灯暗，重则芯片行为异常。要驱动负载，换 PA0～PA7、PB0、PB1 这些正常脚，再加三极管或驱动模块。
 :::
@@ -372,7 +373,7 @@ F103 有很多脚是 **FT（5 V tolerant）**，但**不是全部**。哪些脚�
 :::danger[USB 口烧不了程序，这不是设置问题，是芯片没有这个功能]
 蓝板的 Micro-USB 口**只供电**。而且更根本的一层是：
 
-**STM32F103 中容量芯片的出厂 bootloader 只支持 USART1 一个接口。** ST 应用笔记 AN2606 第 2.1 节的原话是 "The bootloader embedded in STM32F10xxx devices supports only one interface: the USART1."
+**STM32F103 中容量芯片的出厂 bootloader 只支持 USART1 一个接口。** ST 应用笔记 AN2606（Rev 71）的 STM32F10xxx 配置表里，中容量一行只列 USART1；USART1 用 PA9 / PA10，固定 8 位数据 + 偶校验 + 1 停止位，系统存储器从 `0x1FFFF000` 起占 2 KB。
 
 也就是说，**把 BOOT0 拉到 1、插上 USB，电脑上也不会出现任何能烧录的 USB 设备**——F103 的 bootloader 里没有 USB DFU。网上那些"蓝板 USB 烧录教程"要么是给别的芯片（F105 / F107 或 F4 系列有 USB DFU），要么是让你先烧一个 USB bootloader 进去，那本身还是得先用 ST-Link 烧。
 
@@ -423,7 +424,7 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
 | 7 | **烧完把 BOOT0 拨回 0**，再复位一次，程序才会跑 |
 
 :::warning[串口 ISP 的串口参数是"怪"的：8E1]
-bootloader 里的 USART1 固定配置成 **8 位数据 + 偶校验 + 1 位停止位**，波特率靠自动侦测（AN2606 第 2.1 节表 3）。
+bootloader 里的 USART1 固定配置成 **8 位数据 + 偶校验 + 1 位停止位**，波特率靠自动侦测（AN2606 Rev 71 第 21.1 节 Table 46）。
 
 **STM32CubeProgrammer 的 UART 模式已经按这个口径配好了**，你不用管。但如果你是拿自己写的串口工具、或者某些第三方下载器去连，**开成常规的 8N1 就连不上**——这是"串口 ISP 明明接对了却一直失败"最常见的原因。
 :::
@@ -459,7 +460,7 @@ bootloader 里的 USART1 固定配置成 **8 位数据 + 偶校验 + 1 位停止
 
 | 型号 | 封装 | 标称输出 | 出处 / 说明 |
 | --- | --- | --- | --- |
-| **TX6211B** | SOT23-5 | **3.3 V / 300 mA**，输入 3.6～5.5 V | stm32-base 对蓝板的记录（含 `DE=A1D` 丝印） |
+| **TX6211B** | SOT23-5 | **3.3 V / 300 mA**，输入 3.6～5.5 V | 常见蓝板批次的记录（非 ST 官方），以实物丝印和数据手册为准 |
 | **AMS1117-3.3** | SOT-223 | 厂商标称 1 A 量级 | **不同厂商标注有差异，以你手上那颗丝印型号的数据手册为准** |
 
 **不管哪一颗，都要算散热：** 从 5 V 降到 3.3 V，压差 1.7 V。输出 300 mA 就有约 0.5 W 变成热，输出 500 mA 就是 0.85 W——SOT23-5 那种小封装早就烫手了。
@@ -565,18 +566,15 @@ bootloader 里的 USART1 固定配置成 **8 位数据 + 偶校验 + 1 位停止
 
 ---
 
-**外部资料来源**
+## 参考资料
 
-| 内容 | 来源 |
-| --- | --- |
-| 两排各 20 针的完整针序与丝印名称（VB / C13 / C14 / C15 / PA0～PA7 / PB0 / PB1 / PB10 / PB11 / NRST / 3.3 / GND；3.3 / GND / 5V / PB9～PB3 / PA15 / PA12 / PA11 / PA10 / PA9 / PA8 / PB15～PB12）、SWD 4 针顺序 `3V3 / DIO(PA13) / CLK(PA14) / GND`、USB 座 5 脚对应（VBUS / D−=PA11 / D+=PA12 / ID 悬空 / GND）、板载元件（BOOT0 跳线、BOOT1 跳线接 PB2、PWR 灯、PC13 用户灯 sink 接法）、尺寸 53 × 23 mm、稳压器 TX6211B（SOT23-5，3.6～5.5 V 输入，3.3 V / 300 mA）、HSE 8 MHz 与 LSE 32.768 kHz、"5 V 针与 USB VBUS 直连无保护"警告、"D+ 上拉电阻被贴成 10 kΩ 或 4.7 kΩ 而非 1.5 kΩ"警告 | STM32-base project 蓝板页（stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html），其数据源为该板原始原理图 original-schematic-STM32F103C8T6-Blue_Pill.pdf |
-| **STM32F10xxx 出厂 bootloader 只支持 USART1 一个接口**（原文 "The bootloader embedded in STM32F10xxx devices supports only one interface: the USART1."）、系统存储器起始 `0x1FFF F000` 占 2 KB、bootloader 里 USART1 为 **8 位 + 偶校验 + 1 停止位**并自动侦测波特率、进入系统存储器需 **BOOT0 高 + BOOT1 低** | ST 应用笔记 **AN2606**《STM32 微控制器系统存储器启动模式》第 2.1 节与 Table 3（本页核对的是 Doc ID 13801 Rev 10 版本；新版 AN2606 章节号有变，以你下载的那一版为准） |
-| 37 个 GPIO、PC0～PC12 在 48 脚封装上不存在、ADC 外部通道只有 10 个（PA0～PA7、PB0、PB1）、Device ID 0x410（中容量）、Flash 64 KB、PC13 / PC14 / PC15 只能灌 3 mA、FT（5 V 容忍）脚需逐脚查表 | 站内 [STM32F103 芯片系列页](./f103)，其数字核对自 ST 数据手册 **DS5319 Rev 20**（Table 2、Table 5 及脚注、Table 6）、参考手册 **RM0008** |
-| 三种启动模式的组合（主 Flash / 系统存储器 / 内置 SRAM）与 BOOT1 = PB2 | ST 参考手册 **RM0008** 的 Boot modes 一节；蓝板侧依据同上的 stm32-base 记录 |
-| ST-Link V2 四线接法、`Connect under Reset` 救砖、`STM32_Programmer_CLI -c port=SWD` / `st-flash` / `openocd ... stm32f1x.cfg` 的用法 | ST **STM32CubeProgrammer** 用户手册与 stlink-tools、OpenOCD 官方文档，**具体选项名与默认值以各自官方文档为准** |
-| 兼容片型号举例（GD32F103、CKS32F103、CS32F103、APM32F103、MM32F103） | 市场通称，非 ST 官方口径；**实际型号以芯片表面激光丝印为准** |
-| 排针上共 32 个 GPIO、PA13 / PA14 只在 SWD 排针、PD0 / PD1 被晶振占用 | 由上述针序表与 DS5319 引脚定义表逐脚核对得出 |
-| 价格量级 | 站内口径，非官方报价，仅作量级参考 |
+1. STMicroelectronics，《STM32F103x8/STM32F103xB Datasheet》（DS5319 Rev 20）—— LQFP48 封装、37 个 GPIO、64 KB Flash、20 KB SRAM、2.0～3.6 V 工作电压、PC13/PC14/PC15 的 ±3 mA 限制、引脚复用表、ADC 通道。[https://www.st.com/resource/en/datasheet/stm32f103c8.pdf](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf)
+2. STMicroelectronics，《AN2586: STM32F10xxx hardware development》—— 电源、复位、晶振、去耦与 BOOT0 的硬件设计建议。[https://www.st.com/resource/en/application_note/an2586-stm32f10xxx-hardware-development-stmicroelectronics.pdf](https://www.st.com/resource/en/application_note/an2586-stm32f10xxx-hardware-development-stmicroelectronics.pdf)
+3. STMicroelectronics，《AN2606: STM32 microcontroller system memory boot mode》（Rev 71）—— 第 21.1 节 Table 46：STM32F10xxx 中容量只列 USART1，PA9/PA10，8 位 + 偶校验 + 1 停止位，系统存储器 2 KB @ `0x1FFFF000`；启动模式组合。[https://www.st.com/resource/en/application_note/cd00167594-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf](https://www.st.com/resource/en/application_note/cd00167594-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf)
+4. STMicroelectronics，《RM0008: STM32F101xx/102xx/103xx/105xx/107xx reference manual》（Rev 21）—— 第 31.6.1 节 DBGMCU_IDCODE：中容量 Device ID 为 0x410；启动模式与引脚复用。[https://www.st.com/resource/en/reference_manual/cd00171190-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/cd00171190-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf)
+5. **板级数据说明**：两排针序与丝印、53 × 23 mm 尺寸、稳压器型号（TX6211B / AMS1117）、5 V 针与 VBUS 直连、D+ 上拉阻值、LSE 是否焊接，均来自常见蓝板原理图与实物记录，**不是 ST 官方文档**；这些一律按「以你手上实物为准」处理，不要拿本页当板厂规格书。
+6. 兼容片型号举例（GD32F103、CKS32F103、CS32F103、APM32F103、MM32F103）为市场通称，非 ST 官方口径；实际型号以芯片表面激光丝印为准。
+7. ST-Link V2 四线接法、`Connect under Reset` 救砖、`STM32_Programmer_CLI` / `st-flash` / `openocd` 的具体选项以各自官方文档为准。
 
 :::note[本页哪些地方写的是"以官方文档 / 数据手册为准"]
 - 稳压器的**实际可持续输出电流**：官方（ST 与各 LDO 厂商）都没有"板级可持续电流"这个指标，本页只给压差与散热方向
