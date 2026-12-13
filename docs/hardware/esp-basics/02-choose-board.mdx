@@ -280,7 +280,7 @@ esptool.py --port COM5 flash_id
 
 **"用模组而不是自己画芯片"的最大好处就在这里**：射频认证、天线匹配、屏蔽这些麻烦事，模组厂已经做完了。
 
-经典 ESP32 的 `ESP32-WROOM-32` 模组数据手册封面上就标着 NRND（不推荐新设计）；`ESP32-D0WDR2-V3` 芯片也已经 EOL。**新设计别从这两个开始。**
+经典 ESP32 的 `ESP32-WROOM-32` 模组数据手册（v3.8）每页页脚都印着 NRND（不推荐新设计）；`ESP32-D0WDR2-V3` 在 ESP32 数据手册封面的型号状态表里标为 EOL（升级到 `ESP32-D0WDRH2-V3`）。**新设计别从这两个开始。**
 
 ## 一起要买的东西
 
@@ -383,7 +383,9 @@ esptool.py --port COM5 flash_id
 | --- | --- |
 | [ESP32-S3-WROOM-1 模组数据手册（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | 订购表（N4/N8/N16、R2/R8/R16V、H4、U 后缀）与温度范围、PSRAM ECC 说明 |
 | [ESP32-S3 Series Datasheet v2.2（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf) | S3 的 SRAM、GPIO、USB、ADC 数量 |
-| [ESP32 Series Datasheet v5.3（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) | 经典 ESP32 的 520 KB SRAM、34 GPIO、型号命名 |
+| [ESP32 Series Datasheet v5.3（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) | 经典 ESP32 的 520 KB SRAM、34 GPIO、型号命名，以及封面的 NRND/EOL 型号状态表 |
+| [ESP32-WROOM-32 模组数据手册 v3.8（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf) | 经典 ESP32 模组的 NRND 水印、供电与引脚 |
+| [ESP32-S2 Series Datasheet v1.9（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-s2_datasheet_en.pdf) | S2 的 43 GPIO、320 KB SRAM、单核 240 MHz、无蓝牙 |
 | [ESP32-C3 Series Datasheet v2.5（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf) | C3 的 400 KB SRAM（含 16 KB cache）、22 GPIO、160 MHz |
 | [ESP32-C6 Series Datasheet v1.6（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf) | C6 的 512 KB HP SRAM、30/22 GPIO（按封装）、Wi-Fi 6 + 802.15.4 |
 | [ESP32-C5 Series Datasheet v1.5（PDF）](https://www.espressif.com/sites/default/files/documentation/esp32-c5_datasheet_en.pdf) | C5 的双频 Wi-Fi 6、29 GPIO、240 MHz |

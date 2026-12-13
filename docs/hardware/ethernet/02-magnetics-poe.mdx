@@ -121,7 +121,7 @@ Bob Smith 端接是网口 EMC 的常用手段：把变压器电缆侧的中心�
 
 （AN-1469 §2.3）
 
-原因很直接：PoE 要把 48 V 从中心抽头送进来，而 75 Ω 对 48 V 来说就是约 0.6 A 的持续负载——既会让 PSE 的检测/分级失败，也会把电阻烧热。**做 PoE 的板子不能照抄 Bob Smith 端接**，中心抽头要留给电源路径；共模抑制改由共模扼流圈和 TVS 承担。
+原因很直接：PoE 要把 48 V 从中心抽头送进来，而 Bob Smith 的 75 Ω 正好横在电源路径上。百兆口是一去一回各过一只 75 Ω（共 150 Ω），48 V ÷ 150 Ω ≈ 0.32 A，是持续的直流泄放；千兆四对并联时才接近 0.6 A。这股电流既会让 PSE 的检测/分级失败，也会把电阻烧热。**做 PoE 的板子不能照抄 Bob Smith 端接**，中心抽头要留给电源路径；共模抑制改由共模扼流圈和 TVS 承担。
 
 | 场景 | 要不要 Bob Smith | 说明 |
 | --- | --- | --- |
@@ -149,6 +149,8 @@ RJ45 的八根针不是随便接的，10/100 与 1000BASE-T 用的对数不同�
 | 5 | 对 1 | 未用 | BI_DC- | — | 供电 |
 | 7 | 对 4 | 未用 | BI_DD+ | — | 供电 |
 | 8 | 对 4 | 未用 | BI_DD- | — | 供电 |
+
+表中的引脚与线对编号按 IEEE 802.3 Clause 40 的 BI_DA～BI_DD 定义；PoE 的方式 A/B 引脚划分见 TPS2378 Table 2 正文（数据对 1–2/3–6，空闲对 4–5/7–8）。
 
 几个要点：
 
@@ -184,7 +186,7 @@ PoE（Power over Ethernet）把供电和数据放在同一根网线上。它用 
 | 分级 | Class 0～3 | Class 4（可两轮分级） |
 | 用到的线对 | 2 对（数据对或空闲对） | 2 对；千兆时四对都用 |
 
-数据来自 TPS2378 数据手册 Table 1 与 Table 2（802.3at 的 PD 控制器），其中 Class 4 的 PD 最大功率 25.5 W 写在 Table 1，PSE 30 W / 50 V 写在 Table 2。
+数据来自 TPS2378 数据手册 Table 1 与 Table 2（802.3at 的 PD 控制器），其中 Class 4 的 PD 最大功率 25.5 W 写在 Table 1，PSE 30 W / 50 V 写在 Table 2。Type 1 的 PD 最大输入功率在 TPS2378 Table 2 里写作 13 W（Rev C 起由 12.95 W 取整），与 802.3af 的 12.95 W 是同一档。
 
 注意 42.5 V 这个下限只适用于**功率大于 13 W** 的 Type 2 PD；功率不超过 13 W 时，37～57 V 就够（TPS2378 Table 2 的分档）。
 
@@ -192,8 +194,8 @@ PoE（Power over Ethernet）把供电和数据放在同一根网线上。它用 
 
 PSE 不会一插上线就送 48 V，它按固定顺序来：
 
-1. **检测**：PSE 加一个低压（PD 端 2.7～10.1 V），看签名电阻是不是 25 kΩ。IEEE 802.3at 规定的范围是 23.75～26.25 kΩ，TI 建议用 24.9 kΩ ±1%（TPS2378 §7.3.4）。签名不对，PSE 就不上电。
-2. **分级**：PSE 把电压升到 14.5～20.5 V，读 PD 抽的电流，判断它要多少功率。
+1. **检测**：PSE 加一个低压（PD 端 2.7～10.1 V，TPS2378 Figure 17 的 PI 电压分区），看签名电阻是不是 25 kΩ。IEEE 802.3at 规定的范围是 23.75～26.25 kΩ，TI 建议用 24.9 kΩ ±1%（TPS2378 §7.3.4）。签名不对，PSE 就不上电。
+2. **分级**：PSE 把电压升到 14.5～20.5 V（同一张图的 Classify 区间），读 PD 抽的电流，判断它要多少功率。
 3. **UVLO**：电压继续升到门限以上，PD 才接通。TPS2375 的 802.3af 版本是 **39.3 V 开、30.5 V 关**（TPS2375 AVAILABLE OPTIONS 表：上限 39.3 V 是开启门限，下限 30.5 V 是关断门限）。
 4. **浪涌限流**：给 PD 的大电容充电时，内部 MOSFET 限流，避免把线电压拉塌。
 5. **PG 释放**：电容充满、限流结束后，PG 脚释放，通知后级 DC/DC 启动。
@@ -208,7 +210,7 @@ TPS2375 的 CLASS 脚外接电阻决定分级：
 | 3 | 6.49～12.95 W | 357 Ω ±1% | 26～30 mA |
 | 4 | 12.95～25.5 W | 255 Ω ±1% | 36～44 mA |
 
-（TPS2375 Table 1。Class 4 在 802.3af 里是保留值，802.3at 才启用。）
+（TPS2375 Table 1；Class 4 的 PD 功率 25.5 W 与 63.4 Ω 见 TPS2378 Table 1，TPS2375 表里该行的 PD 功率是「—」。Class 4 在 802.3af 里是保留值，802.3at 才启用。）
 
 注意：**不同 PD 控制器的分级电阻算法不同**。TPS2378 是在 CLS 脚上加约 2.5 V、量电流，所以它的电阻值是 1270/243/137/90.9/63.4 Ω（TPS2378 Table 1），和 TPS2375 完全不一样。换芯片就要按那颗芯片的 Table 重算，不能照抄。
 
@@ -323,7 +325,7 @@ PoE 板子的隔离边界比普通网口复杂：**变压器是数据隔离边�
 
 ## 9. 代码 1：读 BMSR 判断速率与双工
 
-链路起来后，第一件事是确认「到底是 100M 全双工，还是 10M 半双工」。BMSR（0x01）的 bit14/13/11/10 直接给出能力与当前状态，接着 [01 页](./01-phy-rmii) 的 `mdio_read()` 就能读：
+链路起来后，第一件事是确认「到底是 100M 全双工，还是 10M 半双工」。BMSR（0x01）的 bit14/13/12/11 分别对应 100BASE-TX 全/半双工与 10BASE-T 全/半双工，接着 [01 页](./01-phy-rmii) 的 `mdio_read()` 就能读：
 
 ```c
 /* 读 BMSR，解出链路、速率、双工。mdio_read() 见 01 页。 */
@@ -335,7 +337,7 @@ void phy_report_link(uint8_t phy)
     uint16_t bmsr = mdio_read(phy, 0x01);
     int link_up  = (bmsr >> 2) & 1;
     int speed100 = ((bmsr >> 14) & 1) || ((bmsr >> 13) & 1);
-    int full     = ((bmsr >> 14) & 1) || ((bmsr >> 11) & 1);
+    int full     = ((bmsr >> 14) & 1) || ((bmsr >> 12) & 1);
 
     printf("link=%s speed=%s duplex=%s (BMSR=0x%04X)\n",
            link_up ? "up" : "down",
@@ -384,7 +386,7 @@ PSE output = 30.0 W
 ## 11. 常见问题
 
 **Q：网口能通，但一插 PoE 交换机就断，为什么？**
-先查 Bob Smith。如果中心抽头还接着 75 Ω 到机壳地，48 V 会持续泄放约 0.6 A，PSE 可能因此判定检测/分级失败而不上电。PoE 板要去掉这组端接，把中心抽头留给电源路径。
+先查 Bob Smith。如果中心抽头还接着 75 Ω 到机壳地，48 V 会经两只 75 Ω（百兆一去一回共 150 Ω）持续泄放约 0.32 A，PSE 可能因此判定检测/分级失败而不上电。PoE 板要去掉这组端接，把中心抽头留给电源路径。
 
 **Q：变压器必须用带共模扼流圈的吗？**
 AN-1469 的建议是「优先选带集成共模扼流圈的型号」。没有也能工作，但辐射发射和抗扰度会差一截，过认证时更痛苦。
@@ -393,7 +395,7 @@ AN-1469 的建议是「优先选带集成共模扼流圈的型号」。没有也
 三个常见原因：磁件只有两对、四对中心抽头被连在一起、RGMII 的延迟档位不对。前两个是硬件，最后一个是寄存器。
 
 **Q：PoE 的 PD 端一定要整流桥吗？**
-要。PSE 可能用方式 A 或方式 B，极性也可能不同，整流桥让 PD 做到极性无关。TPS2375 的检测电阻范围就是按「两个硅整流器」的压降留了余量（TPS2375 的 DET 引脚说明）。
+要。PSE 可能用方式 A 或方式 B，极性也可能不同，整流桥让 PD 做到极性无关。TPS2375 的 DET 检测电压窗口（1.4～11.3 V）就是按「两个硅整流器」的压降留的余量（TPS2375 的 DET 引脚说明）。
 
 **Q：网口灯不亮，但 ping 能通，是什么问题？**
 LED 通常由 PHY 的 LED 脚直接驱动，或由 RJ45 内置的 LED 引出。先查 LED 极性有没有接反、限流电阻是否合适，再查 PHY 的 LED 模式 strap；某些模式下只有链路没有活动时才亮，和「能不能通」无关。
@@ -416,9 +418,10 @@ DP83848C 的特性表写「无差错传输可达 150 米」（DP83848C Features�
 
 ## 参考资料
 
-1. [TI DP83848C/DP83848I/DP83848VYB/DP83848YB 数据手册（SNLS266E）](https://www.ti.com/lit/ds/symlink/dp83848c.pdf) — §5.2 ESD、§7.2.1.1 典型网络电路、§7.2.1.4 磁性件、Table 7-4 变压器参数、Figure 7-2 中心抽头接 VDD。
+1. [TI DP83848C/DP83848I/DP83848VYB/DP83848YB 数据手册（SNLS266E）](https://www.ti.com/lit/ds/symlink/dp83848c.pdf) — §5.2 ESD、§7.2.1.1 典型网络电路、§7.2.1.4 磁性件、Table 7-4 变压器参数、Figure 7-2 中心抽头接 VDD、Table 6-10 BMSR 的 bit14/13/12/11 定义。
 2. [TI DP83867IR/DP83867CR 数据手册（SNLS484J）](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf) — §6.2 ESD（MDI ±8 kV）、§9.2.1.1 集成终端与中心抽头、Figure 9-2 四对磁件连接。
-3. [TI TPS2375 数据手册（SLVS525B）](https://www.ti.com/lit/ds/symlink/tps2375.pdf) — AVAILABLE OPTIONS 表（30.5 V / 39.3 V UVLO）、Table 1 分级电阻与 PD 功率、DET 检测电阻 24.9 kΩ、ILIM 公式。
-4. [TI TPS2378 数据手册（SLVSB99C）](https://www.ti.com/lit/ds/symlink/tps2378.pdf) — §7.3.3 分级、§7.3.4 检测（23.75～26.25 kΩ）、Table 1、Table 2（15.4 W / 30 W、37～57 V / 42.5～57 V）。
+3. [TI TPS2375 数据手册（SLVS525B）](https://www.ti.com/lit/ds/symlink/tps2375.pdf) — AVAILABLE OPTIONS 表（30.5 V / 39.3 V UVLO）、Table 1 分级电阻与 PD 功率、Figure 18 的 PI 电压分区（2.7/10.1/14.5/20.5 V）、DET 检测电阻 24.9 kΩ、ILIM 公式。
+4. [TI TPS2378 数据手册（SLVSB99C）](https://www.ti.com/lit/ds/symlink/tps2378.pdf) — §7.3.3 分级、§7.3.4 检测（23.75～26.25 kΩ）、Table 1、Table 2（15.4 W / 30 W、37～57 V / 42.5～57 V）、Figure 17 的 PI 电压分区。
 5. [TI AN-1469 PHYTER Design & Layout Guide（SNLA079D）](https://www.ti.com/lit/an/snla079/snla079.pdf) — §2.3 变压器隔离、Bob Smith 75 Ω + 1000 pF/2 kV、PoE 不适用；§2.4 MDI 的 EMI 建议；§10.2 磁性件要求。
 6. [Espressif ESP-IDF Ethernet 驱动文档](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html) — PHY 复位与链路检查的软件侧流程。
+7. [IEEE 802.3 标准](https://standards.ieee.org/ieee/802.3/) — Clause 40 的 1000BASE-T 线对定义（BI_DA～BI_DD）与 PoE 的引脚划分。标准本身收费，线序与寄存器位以 PHY 手册的对应表为准。

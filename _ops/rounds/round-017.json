@@ -85,6 +85,7 @@
       "id": "V-eth-phy",
       "lane": "V",
       "path": "docs/hardware/ethernet/01-phy-rmii.mdx",
+      "verify": {"claims": 50, "correct": 47, "fixed": 3, "downgraded": 0, "report": "_ops/rounds/round-017-verify.md", "summary": "3 处改正：示例枚举 ETH_DUPLEX_FULL（原 ETH_LINK_FULL_DUPLEX 不存在）、EMAC 引脚表出处改为附录 A.3 Table 6-3（p.68）、RMII 计数口径（RX_ER 另计）"},
       "title": "PHY 与 RMII：MAC 到变压器之间的那段",
       "strict": true,
       "lines_before": 319,
@@ -99,6 +100,7 @@
       "id": "V-eth-magnetics",
       "lane": "V",
       "path": "docs/hardware/ethernet/02-magnetics-poe.mdx",
+      "verify": {"claims": 52, "correct": 48, "fixed": 4, "downgraded": 0, "report": "_ops/rounds/round-017-verify.md", "summary": "4 处改正：Bob Smith 泄放改 0.32 A（百兆 150 Ω，千兆才 0.6 A）、BMSR 全双工位 bit11→bit12、Class 4 出处补 TPS2378 Table 1、DET 电压窗口（1.4～11.3 V）表述"},
       "title": "变压器、RJ45 与 PoE：隔离与供电",
       "strict": true,
       "lines_before": 302,
@@ -113,6 +115,7 @@
       "id": "V-adc-esp",
       "lane": "V",
       "path": "docs/hardware/esp-basics/35-adc-esp.mdx",
+      "verify": {"claims": 42, "correct": 42, "fixed": 0, "downgraded": 0, "report": "_ops/rounds/round-017-verify.md", "summary": "全对；补 adc_types.h 来源（ADC_ATTEN_DB_11 废弃、type1/type2），现有 /adc/ 路径是正文页正确形式"},
       "title": "35 ESP32 ADC 实战",
       "strict": true,
       "lines_before": 326,
@@ -127,6 +130,7 @@
       "id": "V-choose-board",
       "lane": "V",
       "path": "docs/hardware/esp-basics/02-choose-board.mdx",
+      "verify": {"claims": 40, "correct": 39, "fixed": 1, "downgraded": 0, "report": "_ops/rounds/round-017-verify.md", "summary": "NRND/EOL 出处精确化（WROOM-32 v3.8 页脚、ESP32 DS 封面型号表）；补 S2 v1.9 与 WROOM-32 v3.8 两份来源"},
       "title": "02 型号怎么选",
       "strict": true,
       "lines_before": 286,
@@ -261,6 +265,7 @@
     "E2 选 GNSS（3 页）：全站 GNSS/NMEA 0 处，u-blox NEO-M8 数据手册、产品简介、接收机协议规范三份 PDF 全部 200；旧路径（带 %28UBX-...%29 的 URL）已 404，正确形式是不带括号的 UBX-15031086.pdf。",
     "Q 只有一条：hardware/index.mdx 十一→十二 + 定位与 GNSS 专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（以太网硬件之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200（AN1709 已实测）；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；Nordic/silabs/JEDEC 403；u-blox 旧 PDF 路径 404。",
-    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-017.json。"
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-017.json。本步提交只含 _ops/rounds/round-017.json。",
+    "第 17 轮 V 线完成：4 页 184 条断言（50/52/42/40），正确 176 / 已改正 8 / 无法核实并降级 0；逐条证据（型号+文档+章节/表号）在 _ops/rounds/round-017-verify.md。8 处改正：① 01 页示例代码 ETH_LINK_FULL_DUPLEX→ETH_DUPLEX_FULL（esp_eth 只有 ETH_DUPLEX_FULL/HALF）；② 01 页引脚表出处 §4.10 p.49→附录 A.3 Table 6-3 p.68；③ 01 页 RMII「7（RX_ER 可选）」→「7（RX_ER 另计，可选）」；④ 02 页 Bob Smith 48 V/75 Ω 由 0.6 A 改为百兆一去一回 150 Ω 的 0.32 A（千兆四对并联才 0.6 A）；⑤ 02 页 BMSR 判全双工由 bit11 改为 bit12（Table 6-10）；⑥ 02 页 Class 4 的 25.5 W 与 63.4 Ω 出处补 TPS2378 Table 1；⑦ 02 页「检测电阻范围按两个硅整流器留余量」改为「检测电压窗口 1.4～11.3 V」；⑧ 02-choose-board 的 NRND/EOL 表述精确化并补 S2 v1.9、WROOM-32 v3.8 来源。另：02 页补 IEEE 802.3 Clause 40 线对来源，35-adc 页补 adc_types.h 来源。本机实测：gate --round（只含 4 个 V 任务的临时 round）4 页 0 错 0 警 exit 0；sources 25 个 URL 失败 0/25；临时下载目录 _ops/rounds/v17 与临时 round 已删。未碰 sidebars.ts、未改 E1/E2 页，docs 仍 718 页。"
   ]
 }
