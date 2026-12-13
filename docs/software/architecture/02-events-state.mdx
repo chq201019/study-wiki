@@ -1,0 +1,400 @@
+---
+id: 02-events-state
+title: "事件驱动与状态机：把并发和时序写清楚"
+sidebar_position: 2
+description: "轮询、中断加标志、RTOS 队列三种事件模型怎么选；有界队列与背压、发布订阅与回调表、状态机三种写法，以及超时、重入、看门狗和事件日志。"
+---
+
+# 事件驱动与状态机：把并发和时序写清楚
+
+**这页解决什么问题**：程序用 `vTaskDelay()` 和几个全局 `volatile` 标志串起来，平时能跑，忙起来就丢事件；状态一多，`if-else` 嵌套到第五层，改一个分支就碰坏另一个；看门狗偶尔复位，复位后现场什么都没留下。
+
+这类问题的根子通常不在某个函数写错，而在**事件怎么进来、放在哪、由谁按什么顺序处理**没有定清楚。这一页先比较三种事件模型，再讲有界队列与背压，最后把状态机写成可检查、可追踪的形式。
+
+## 一、三种事件模型：先选对骨架
+
+同样是「按键按下后开始采样」，三种写法的时间行为完全不同。
+
+| 模型 | 事件怎么到 | 最坏延迟 | 抖动来源 | RAM | 适合 |
+| --- | --- | --- | --- | --- | --- |
+| 前台轮询 | 主循环每圈查一次 | 一圈耗时 + 处理耗时 | 最慢分支 | 最低 | 逻辑简单、实时性要求低 |
+| 中断 + 标志 | ISR 置标志，主循环消费 | ISR 延迟 + 一圈耗时 | 主循环里最长分支 | 低 | 单生产者、事件不密集 |
+| RTOS 任务 + 队列 | ISR/任务投递，任务阻塞等 | ISR + 调度 + 队列 | 优先级与临界区 | 中 | 多生产者、要阻塞等待 |
+
+```mermaid
+flowchart TD
+  A["事件从哪里来?"] --> B{"只有中断<br/>且处理很短?"}
+  B -->|是| C["ISR 里置标志<br/>主循环消费"]
+  B -->|否| D{"有多个生产者<br/>或需要阻塞等待?"}
+  D -->|是| E["有界队列<br/>任务消费"]
+  D -->|否| F["前台轮询<br/>时间片轮转"]
+  C --> G{"事件会丢吗?"}
+  G -->|会| E
+```
+
+三条硬规则，三种模型都适用：
+
+1. **ISR 只做最少的事**。Zephyr 文档的措辞是「ISR 应快速执行以保证系统行为可预测」，耗时处理应交给线程；很多内核 API 也只能在线程里调用。
+2. **共享数据的修改要有明确归属**。要么只有一个任务写，要么用临界区/原子操作保护；`volatile` 只保证「每次都从内存读」，不保证原子性。
+3. **事件要带时间**。没有时间戳的日志，事后无法判断是「延迟到达」还是「根本没发生」。
+
+这三条听着像常识，但每一条都对应一类真实故障：ISR 里等信号量把系统拖死、共享计数器少加一次、日志里两条事件谁先谁后说不清。先把模型选对，后面的队列和状态机才有意义。
+
+## 二、有界队列：长度、背压与丢弃策略
+
+队列的第一条设计决定是**有界**。无界队列在 MCU 上等于把 OOM 推迟到最坏时刻；有界队列则把「满了怎么办」提前变成一行业务代码。
+
+FreeRTOS 的队列在创建时固定长度和元素大小，数据是**按值拷贝**进队列的，不是保存指针；`xQueueSend()` 在队列满时可以阻塞到指定 tick 数，ISR 里必须用 `xQueueSendFromISR()`，且不能阻塞。Zephyr 的消息队列同样是固定大小元素的环形缓冲，ISR 可以投递但不能等待；队列满时由发送方选择等待或返回错误。
+
+```c
+typedef enum {
+    EVT_SENSOR_READY,
+    EVT_BUTTON_PRESS,
+    EVT_TIMEOUT,
+    EVT_FAULT,
+} event_id_t;
+
+typedef struct {
+    event_id_t id;
+    uint32_t tick;
+    union { int16_t value; uint32_t code; } data;
+} event_t;
+
+static QueueHandle_t s_evt_q;
+
+void events_init(void)
+{
+    /* 长度 8、元素大小 sizeof(event_t)，创建后不能改 */
+    s_evt_q = xQueueCreate(8, sizeof(event_t));
+}
+
+bool events_post(const event_t *ev)
+{
+    /* 任务上下文：最多等 5 ms，满了返回 pdFALSE */
+    return xQueueSend(s_evt_q, ev, pdMS_TO_TICKS(5)) == pdTRUE;
+}
+
+void sensor_isr(void *arg)
+{
+    event_t ev = {
+        .id = EVT_SENSOR_READY,
+        .tick = xTaskGetTickCountFromISR(),
+    };
+    BaseType_t woken = pdFALSE;
+    xQueueSendFromISR(s_evt_q, &ev, &woken);
+    portYIELD_FROM_ISR(woken);
+}
+
+void event_task(void *arg)
+{
+    event_t ev;
+    for (;;) {
+        if (xQueueReceive(s_evt_q, &ev, portMAX_DELAY) == pdTRUE) {
+            dispatch(&ev);
+        }
+    }
+}
+```
+
+队列长度不要拍脑袋。一个够用的估算：
+
+```text
+N ≥ 平均到达率 λ × 消费者最长阻塞时间 T + 1
+```
+
+例如 λ = 200 事件/秒、T = 50 ms，则 N ≥ 200 × 0.05 + 1 = 11，向上取 16。这个例子里的 λ 和 T 是假设值，真实项目要用日志或示波器量；公式本身只是把「队列该多长」变成两个可测的数。
+
+### 满了怎么办：四种背压
+
+| 策略 | 行为 | 丢什么 | 代价 | 适用 |
+| --- | --- | --- | --- | --- |
+| 阻塞等待 | 生产者睡到有空位 | 不丢 | 生产者被拖慢，可能连锁超时 | 事件不能丢、生产者可阻塞 |
+| 丢最新 | 满时直接返回失败 | 新事件 | 实现最简单 | 旧数据更重要、可容忍丢新 |
+| 丢最旧 | 先取出一个再放入 | 最旧事件 | 需要出队，多个生产者要加锁 | 只要最新状态 |
+| 覆盖最新 | 队列长度 1，原地覆盖 | 被覆盖的旧值 | 只适合「最新值」语义 | 传感器最新读数 |
+
+FreeRTOS 的 `queueOVERWRITE` 有一条硬限制：`queue.c` 里的断言要求队列长度必须为 1，所以「覆盖最新」不是通用队列策略，而是长度为 1 的特殊队列。Zephyr 的消息队列提供 `k_msgq_purge()` 清空全部，没有逐条丢最旧的 API，需要自己取出再放。
+
+```c
+/* 丢最旧：仅适用于单生产者，否则出队与入队之间会有竞态 */
+bool events_post_latest(const event_t *ev)
+{
+    if (xQueueSend(s_evt_q, ev, 0) == pdTRUE) {
+        return true;
+    }
+    event_t dropped;
+    if (xQueueReceive(s_evt_q, &dropped, 0) != pdTRUE) {
+        return false;
+    }
+    return xQueueSend(s_evt_q, ev, 0) == pdTRUE;
+}
+```
+
+:::warning[队列里放指针要写清所有权]
+放结构体是按值拷贝，安全但费 RAM；放指针省拷贝，但指针指向的内存在消费前不能释放。Zephyr 文档明确提醒：大元素用指针传递，代价是生命周期要自己管。团队里至少要约定一句：**谁分配、谁释放、消费完之前不许复用。**
+:::
+
+| 队列元素 | 每次投递拷贝 | 生命周期风险 | 适用 |
+| --- | --- | --- | --- |
+| 小结构体（几个到十几个字节） | 全部字段 | 无 | 绝大多数事件 |
+| 指针 + 静态/池化对象 | 一个指针 | 生产者复用内存会踩数据 | 大块采样数据、零拷贝 |
+| 事件 ID + 少量参数 | 最小 | 无 | 纯信号型事件 |
+
+选择顺序建议是：先按值放小结构体，量出拷贝开销确实影响实时性，再改成「池化对象 + 指针」，并把归还时机写进接口注释。不要一上来就零拷贝，指针的生命周期 bug 比几微秒的拷贝难查得多。
+
+## 三、发布订阅与回调表：解耦生产者与消费者
+
+当一件事件有多个消费者（日志、状态机、上报、界面），让生产者逐个调用会把生产者变成「知道所有人」的中心。更稳的做法是维护一张订阅表：消费者注册「我对哪个事件感兴趣」，生产者只发布。
+
+```c
+#define MAX_SUBS 8
+
+typedef void (*event_handler_t)(const event_t *ev, void *ctx);
+
+typedef struct {
+    event_id_t id;
+    event_handler_t fn;
+    void *ctx;
+} subscription_t;
+
+static subscription_t s_subs[MAX_SUBS];
+static size_t s_sub_count;
+
+bool event_subscribe(event_id_t id, event_handler_t fn, void *ctx)
+{
+    if (fn == NULL || s_sub_count >= MAX_SUBS) {
+        return false;
+    }
+    s_subs[s_sub_count++] = (subscription_t){.id = id, .fn = fn, .ctx = ctx};
+    return true;
+}
+
+void event_publish(const event_t *ev)
+{
+    for (size_t i = 0; i < s_sub_count; ++i) {
+        if (s_subs[i].id == ev->id && s_subs[i].fn != NULL) {
+            s_subs[i].fn(ev, s_subs[i].ctx);
+        }
+    }
+}
+```
+
+这张表有三个必须写进注释的约束：
+
+1. **发布在哪个上下文执行**。如果发布在事件任务里，回调也在事件任务里，回调里就不能阻塞；如果回调要阻塞，应该只投递到另一个队列。
+2. **回调里不能随意订阅/退订**。边遍历边删除会让索引失效；简单做法是置空 `fn` 并延迟压缩，或者用「代际计数器 + 下一轮生效」。
+3. **订阅表本身要保护**。多个任务同时订阅时，`s_sub_count++` 不是原子操作；初始化阶段一次性注册最省事，运行期动态注册就要加锁。
+
+和直接函数调用相比，回调表多一次间接调用、多一张表，但换来的是：新增消费者不改生产者；测试时可以只注册一个记录回调，把事件序列打印出来断言。
+
+## 四、状态机：三种写法与各自代价
+
+状态机不是「用 switch 写状态」这么简单，它要求三件事显式：**状态集合、事件集合、迁移规则**。三者写清楚，才谈得上检查「有没有漏掉的事件」。
+
+```mermaid
+stateDiagram-v2
+  [*] --> IDLE
+  IDLE --> WARMUP: EVT_BUTTON_PRESS
+  WARMUP --> MEASURE: EVT_TIMEOUT
+  MEASURE --> IDLE: EVT_SENSOR_READY
+  MEASURE --> FAULT: EVT_FAULT
+  FAULT --> IDLE: EVT_BUTTON_PRESS
+```
+
+### 写法一：switch
+
+```c
+typedef enum { ST_IDLE, ST_WARMUP, ST_MEASURE, ST_FAULT } state_t;
+static state_t s_state = ST_IDLE;
+
+void sm_dispatch(const event_t *ev)
+{
+    switch (s_state) {
+    case ST_IDLE:
+        if (ev->id == EVT_BUTTON_PRESS) { power_on(); s_state = ST_WARMUP; }
+        break;
+    case ST_WARMUP:
+        if (ev->id == EVT_TIMEOUT) { start_measure(); s_state = ST_MEASURE; }
+        break;
+    case ST_MEASURE:
+        if (ev->id == EVT_SENSOR_READY) { publish(ev); s_state = ST_IDLE; }
+        else if (ev->id == EVT_FAULT) { log_fault(); s_state = ST_FAULT; }
+        break;
+    case ST_FAULT:
+        if (ev->id == EVT_BUTTON_PRESS) { reset(); s_state = ST_IDLE; }
+        break;
+    }
+}
+```
+
+优点是零依赖、看得懂、编译器能查重复 `case`；缺点是迁移规则散在控制流里，状态一多就难看出「某个事件在当前状态没被处理」。它适合状态不超过五六个、迁移简单的场景。
+
+### 写法二：表驱动
+
+把「从哪个状态、收到什么事件、去哪个状态、做什么动作」写成一张 `const` 表。表在 Flash，迁移一眼可数，漏处理的事件可以统一记录。
+
+```c
+typedef void (*action_t)(const event_t *ev);
+
+typedef struct {
+    state_t from;
+    event_id_t event;
+    state_t to;
+    action_t action;
+} rule_t;
+
+static const rule_t k_rules[] = {
+    {ST_IDLE,    EVT_BUTTON_PRESS, ST_WARMUP,  action_power_on},
+    {ST_WARMUP,  EVT_TIMEOUT,      ST_MEASURE, action_start_measure},
+    {ST_MEASURE, EVT_SENSOR_READY, ST_IDLE,    action_publish},
+    {ST_MEASURE, EVT_FAULT,        ST_FAULT,   action_log_fault},
+    {ST_FAULT,   EVT_BUTTON_PRESS, ST_IDLE,    action_reset},
+};
+
+void sm_dispatch(const event_t *ev)
+{
+    for (size_t i = 0; i < sizeof(k_rules) / sizeof(k_rules[0]); ++i) {
+        if (k_rules[i].from == s_state && k_rules[i].event == ev->id) {
+            if (k_rules[i].action != NULL) {
+                k_rules[i].action(ev);
+            }
+            s_state = k_rules[i].to;
+            return;
+        }
+    }
+    trace_unhandled(ev, s_state);  /* 未处理的事件不静默吞掉 */
+}
+```
+
+线性扫描在规则少时没问题；规则上百条时改成二维索引表 `[状态][事件]`，用一个 `UINT16_MAX` 之类的哨兵表示「无迁移」，查询从 O(n) 变成 O(1)，代价是表变大、事件 ID 必须连续。
+
+### 写法三：QP 主动对象与层次状态机
+
+QP/C 把「事件队列 + 状态机 + 运行到完成」打包成主动对象（Active Object）：每个主动对象有自己的事件队列和执行上下文，事件按到达顺序逐个处理，处理完一个才取下一个（run-to-completion）；主动对象之间只通过事件通信，不共享数据，因此不需要互斥锁。它的状态机支持层次嵌套，子状态只描述与父状态不同的行为，公共行为放在父状态里。
+
+举个层次状态机的例子：`CONNECTED` 父状态统一处理「链路断开」事件，`STREAMING` 与 `IDLE` 两个子状态只处理各自的数据事件。用平铺状态机写，两个状态都要重复一份「断开处理」；用层次状态机写，这份处理只在父状态出现一次，新增子状态也不会漏掉。
+
+| 写法 | 代码尺寸 | RAM | 迁移可读性 | 层次状态 | 适合 |
+| --- | --- | --- | --- | --- | --- |
+| switch | 最小 | 一个状态变量 | 中 | 不支持 | 状态少、逻辑短 |
+| 表驱动 | 中（表在 Flash） | 一个状态变量 | 高 | 不支持 | 状态/事件多、要审查 |
+| QP 主动对象 | 较大（框架） | 每对象一个队列 | 高（可建模） | 支持 | 复杂行为、要追溯与测试 |
+
+QP 不是「更高级的 switch」，它换的是并发模型：主动对象不阻塞、不共享，代价是每个对象一个队列、框架的 RAM/Flash 开销和学习曲线。状态机规模小的时候上 QP，属于用框架解决不存在的问题。
+
+## 五、超时、重入与临界区
+
+### 5.1 超时：用无符号减法，别用加法比较
+
+状态机等一个事件，通常要带超时。常见错误是 `if (now > deadline)`：计数器回绕后就永远不成立。正确写法是无符号减法再转有符号比较：
+
+```c
+static uint32_t s_deadline;
+
+static inline bool deadline_reached(uint32_t now, uint32_t deadline)
+{
+    return (int32_t)(now - deadline) >= 0;
+}
+
+/* 设置：s_deadline = xTaskGetTickCount() + pdMS_TO_TICKS(500); */
+```
+
+这个写法成立的前提是两次比较之间的时间差小于 2 的 31 次方个 tick。按 1 ms tick 算约 24.8 天；如果超时可能跨过这个跨度，就要用 64 位计数或额外的回绕计数。`TickType_t` 的位宽由移植层配置决定，不能假设它一定是 32 位。
+
+### 5.2 重入：可重入函数不碰静态状态
+
+可重入函数只使用参数和局部变量，不写全局/静态变量，不调用不可重入的库函数。事件回调里最常踩的坑是「为了省参数，把中间结果放进 `static`」：单任务时没事，一旦同一回调被两个任务调用，数据就串了。
+
+### 5.3 临界区：越短越好，且不要在里面阻塞
+
+```c
+taskENTER_CRITICAL();
+s_overflow_count++;
+taskEXIT_CRITICAL();
+```
+
+临界区里只放「必须原子」的几行：计数器自增、链表指针交换、状态与事件的同时更新。不要在里面 `vTaskDelay()`、打印日志、等信号量；ESP-IDF 的中断看门狗专门抓「中断被屏蔽太久」，文档建议把非关键计算移到临界区外。多核平台上还要用自旋锁（ESP-IDF 的 `portMUX_TYPE`），单纯关本核中断不够。
+
+如果共享资源是一段较长的操作（例如整帧写入 Flash），不要用临界区硬包，改用带优先级继承的互斥锁：低优先级任务持锁时，高优先级任务等锁会临时把持有者抬到自己的优先级，避免被中等优先级任务插队造成无界延迟。原则是**临界区保护几行，互斥锁保护一段**，两者都不要跨阻塞调用持有。
+
+## 六、看门狗：只喂「真的还活着」
+
+看门狗的价值不在「复位」，而在**复位前能证明哪个任务没跑**。ESP-IDF 的任务看门狗（TWDT）默认监视每个核的 IDLE 任务，也可以显式订阅业务任务；被订阅的任务必须周期性 `esp_task_wdt_reset()`，否则超时。超时默认打印警告和回溯，也可以配置成 panic 复位。
+
+| 喂狗位置 | 实际含义 | 风险 |
+| --- | --- | --- |
+| 定时器 ISR 里喂 | 只证明中断还在跑 | 主循环死了也照喂，看门狗失效 |
+| 每个任务各自喂 | 证明该任务还在调度 | 任务空转也会喂，需配合进度检查 |
+| 监控任务汇总后喂 | 证明所有关键任务都报活 | 监控任务本身要可信 |
+
+推荐第三种：每个关键任务在完成一轮工作后更新自己的心跳计数，监控任务检查所有计数都前进了才喂狗。这样「任务卡在等一个永远不会来的事件」也会被抓住，而不是只要任务还能被调度就算活着。
+
+喂狗周期要和超时时间一起定：监控周期取超时时间的 1/3 到 1/2，留出两次漏检的余量；超时时间则要大于「最长的一次合法占用 CPU」——例如擦除一大片 Flash、做一次批量校准。ESP-IDF 文档对 TWDT 的建议也是超时至少覆盖单个任务最长的一次 CPU 独占，否则正常业务也会被误杀。
+
+## 七、调试：事件日志与状态快照
+
+偶发问题靠 `printf` 很难抓，因为打印本身改变时序。更有效的是在 RAM 里留一圈固定大小的事件日志，出问题后 dump。
+
+```c
+#define TRACE_DEPTH 64
+
+typedef struct {
+    uint32_t tick;
+    uint16_t event;
+    uint8_t state;
+} trace_entry_t;
+
+static trace_entry_t s_trace[TRACE_DEPTH];
+static uint32_t s_trace_count;
+
+void trace_event(const event_t *ev, state_t state)
+{
+    trace_entry_t *slot = &s_trace[s_trace_count % TRACE_DEPTH];
+    slot->tick = xTaskGetTickCount();
+    slot->event = (uint16_t)ev->id;
+    slot->state = (uint8_t)state;
+    s_trace_count++;
+}
+```
+
+三个注意点：写入必须是单生产者，或者放在临界区里；dump 时最好先停调度器，避免边读边写；日志里存事件 ID 而不是字符串，省 RAM，解码放到 PC 端做。QP/C 自带的 QS 软件追踪就是把这件事做成框架能力：状态进入/退出、事件投递、时间事件都有预定义记录，可以通过串口送到主机端解码。
+
+日志区建议放在启动代码不清零的段（例如链接脚本里的 `.noinit`），否则复位后现场就没了；同时把复位原因寄存器一起读出来，才能区分「看门狗复位」和「掉电复位」。事件日志与状态快照要一起看：只看事件不知道当时在哪个状态，只看状态不知道是怎么走到那里的。
+
+| 现象 | 优先记录什么 | 常见根因 |
+| --- | --- | --- |
+| 偶发丢事件 | 队列满次数、投放失败返回码 | 队列太短、消费者阻塞 |
+| 状态卡死 | 当前状态、最后三个事件、超时时刻 | 漏迁移、超时未处理 |
+| 看门狗复位 | 各任务心跳计数、复位前状态 | 某任务长时间不 yield |
+| 事件顺序错乱 | 时间戳、生产者 ID | 多生产者无锁、队列放指针被复用 |
+
+## 八、常见坑与自检
+
+| 坑 | 现象 | 改法 |
+| --- | --- | --- |
+| ISR 里调用阻塞 API | 断言/死机/看门狗 | 改用 `FromISR` 版本，只投递 |
+| 队列放栈上变量的指针 | 数据随机错乱 | 按值拷贝，或明确所有权 |
+| `volatile` 当原子用 | 计数偶尔少一 | 临界区或原子操作 |
+| 回调里退订自己 | 遍历越界/跳过 | 延迟删除或代际标记 |
+| 状态机静默忽略事件 | 卡死无日志 | 统一记录未处理事件 |
+| 用 `now > deadline` | 回绕后超时失效 | 无符号减法转有符号 |
+| 看门狗在 ISR 喂 | 主循环死了也不复位 | 汇总心跳后再喂 |
+| 事件日志无时间戳 | 无法判断先后 | 每条带 tick |
+
+**自检清单**：每个事件的生产者是谁、在哪个上下文执行？队列满了的代码路径是什么？状态机对「未处理事件」有记录吗？超时比较跨回绕正确吗？临界区里有没有阻塞调用？看门狗喂的是「进度」还是「心跳」？六问都能答上来，事件驱动这部分才算写清楚。
+
+## 下一步
+
+- 回到 [嵌入式软件架构](../architecture/) 看这一栏的阅读顺序与三原则。
+- 如果接口边界还没定，先读 [分层与接口](./01-layers)：事件要投递给谁、谁会替换谁，取决于层怎么分。
+- 队列与信号量的语义细节，见 [FreeRTOS 同步机制](../../chips/stm32/freertos-sync)。
+
+## 参考资料
+
+1. Quantum Leaps，《QP/C Reference Manual 8.1.7》之 Conceptual Model：主动对象、事件队列、run-to-completion、层次状态机与无阻塞设计。[https://www.state-machine.com/qpc/conc-qp.html](https://www.state-machine.com/qpc/conc-qp.html)
+2. FreeRTOS，《Tasks and Co-routines》：任务、优先级与调度模型。[https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines](https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines)
+3. FreeRTOS，《xQueueSend》与《xQueueCreate》API 参考：固定长度、按值拷贝、阻塞超时与 ISR 版本。[https://www.freertos.org/Documentation/02-Kernel/04-API-references/06-Queues/03-xQueueSend](https://www.freertos.org/Documentation/02-Kernel/04-API-references/06-Queues/03-xQueueSend)
+4. FreeRTOS-Kernel 源码 `queue.c`：`queueOVERWRITE` 仅允许长度为 1 的队列；`xQueueSendFromISR()` 的 `pxHigherPriorityTaskWoken` 参数。[https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/main/queue.c](https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/main/queue.c)
+5. Zephyr Project，《Message Queues》：环形缓冲、固定元素大小、ISR 不等待、`k_msgq_purge()` 与大元素用指针的建议。[https://docs.zephyrproject.org/latest/kernel/services/data_passing/message_queues.html](https://docs.zephyrproject.org/latest/kernel/services/data_passing/message_queues.html)
+6. Zephyr Project，《Interrupts》：ISR 应短小、耗时处理下沉到线程，以及中断上下文的限制。[https://docs.zephyrproject.org/latest/kernel/services/interrupts.html](https://docs.zephyrproject.org/latest/kernel/services/interrupts.html)
+7. Espressif，ESP-IDF Programming Guide v6.1.1，《Watchdogs》：任务看门狗、订阅/喂狗、超时行为与临界区过长的处理建议。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html)
