@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 13,
+  "round": 14,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1092,9 +1092,9 @@
       "title": "电源与电源树",
       "section": "course/l1-hardware",
       "lines": 294,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 10,
+      "status": "verified",
+      "lane": "V",
+      "round": 14,
       "claim_score": 163,
       "desc_len": 81,
       "issues": [],
@@ -1134,7 +1134,7 @@
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_oneshot.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "L1 电源课从 83 行扩到 294 行：电源树预算、LDO/DC-DC 取舍（LM1117 与 TPS5430 手册数字）、去耦与上电时序、电池寿命算例、USB 供电边界、测量方法，含 2 个 mermaid、12 张表、python/c 两段代码、8 条参考资料。"
     },
@@ -1689,9 +1689,9 @@
       "title": "ESP-MESH 与 ESP-NOW",
       "section": "course/l5-wireless",
       "lines": 100,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 14,
       "claim_score": 3,
       "desc_len": 43,
       "issues": [],
@@ -1699,7 +1699,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l5-wireless/index.mdx": {
@@ -1812,9 +1812,9 @@
       "title": "图形界面 LVGL",
       "section": "course/l6-system",
       "lines": 111,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 14,
       "claim_score": 10,
       "desc_len": 55,
       "issues": [],
@@ -1822,7 +1822,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l6-system/index.mdx": {
@@ -2754,9 +2754,9 @@
       "title": "Arduino UNO R3（板卡页）",
       "section": "hardware/boards/mcu",
       "lines": 341,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "verified",
+      "lane": "V",
+      "round": 14,
       "claim_score": 138,
       "desc_len": 170,
       "issues": [
@@ -2765,8 +2765,8 @@
       "claims_checked": 0,
       "fixes": 0,
       "sources": [],
-      "last_verified": null,
-      "last_edited": null,
+      "last_verified": "2026-12-13",
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/boards/mcu/atmega328p.mdx": {
@@ -4189,7 +4189,7 @@
       "lines": 84,
       "status": "polished",
       "lane": "Q",
-      "round": 13,
+      "round": 14,
       "claim_score": 3,
       "desc_len": 49,
       "issues": [],
@@ -5106,9 +5106,9 @@
       "title": "Socket 编程陷阱",
       "section": "hardware/linux",
       "lines": 127,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 14,
       "claim_score": 3,
       "desc_len": 68,
       "issues": [],
@@ -5116,7 +5116,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/linux/ssh.mdx": {
@@ -13854,9 +13854,9 @@
       "title": "保护与 MOS：过充、过放、过流与短路",
       "section": "hardware/bms",
       "lines": 303,
-      "status": "created",
-      "lane": "E2",
-      "round": 13,
+      "status": "verified",
+      "lane": "V",
+      "round": 14,
       "claim_score": 159,
       "desc_len": 66,
       "issues": [],
@@ -13888,7 +13888,7 @@
           "url": "https://webstore.iec.ch/en/publication/32662"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 303 行（id 01-protection）：过充/过放/过流/短路判据、保护板与 MOS 选型（RDSON、VDS、SOA）、单节与多节拓扑、TVS 与保险丝、恢复策略与常见误判；≥2 段代码、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -13897,9 +13897,9 @@
       "title": "电量计与均衡：SOC 估算与串联一致性",
       "section": "hardware/bms",
       "lines": 300,
-      "status": "created",
-      "lane": "E2",
-      "round": 13,
+      "status": "verified",
+      "lane": "V",
+      "round": 14,
       "claim_score": 131,
       "desc_len": 66,
       "issues": [],
@@ -13927,7 +13927,7 @@
           "url": "https://www.ti.com/lit/ds/symlink/bq76952.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 300 行（id 02-fuel-gauge-balancing）：SOC 估算（库仑计、OCV、阻抗跟踪）、电量计选型、被动/主动均衡、串联一致性、老化与温度补偿；≥2 段代码、≥3 张表、≥3 条来源。",
       "source_count": 5
@@ -14398,7 +14398,28 @@
         "/docs/hardware/bms/02-fuel-gauge-balancing",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 14,
+      "started_at": "2026-12-14T01:00:00+08:00",
+      "closed_at": "2026-12-13T18:06:53.346Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "8c642e9",
+      "live": [
+        "/docs/course/l1-hardware/02-power",
+        "/docs/hardware/bms/01-protection",
+        "/docs/hardware/bms/02-fuel-gauge-balancing",
+        "/docs/hardware/boards/mcu/arduino-uno",
+        "/docs/course/l5-wireless/esp-mesh-now",
+        "/docs/course/l6-system/gui-lvgl",
+        "/docs/hardware/linux/sockets",
+        "/docs/hardware/canopen-lin",
+        "/docs/hardware/canopen-lin/01-canopen",
+        "/docs/hardware/canopen-lin/02-lin",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T16:55:40.871Z"
+  "updated_at": "2026-12-13T18:06:53.392Z"
 }
