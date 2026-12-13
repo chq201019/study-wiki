@@ -1,0 +1,263 @@
+{
+  "round": 21,
+  "started_at": "2026-12-14T07:40:00+08:00",
+  "goal": "第 21 轮：backlog 仍为空，先提 3 个候选主题再选一个（本轮选嵌入式软件架构：分层、事件驱动与状态机）；复核上一轮的 4 页（三条总线课、ADC/DAC、codec 两页）；把 STM32 底层三课（链接脚本、内存池、功耗与耗时测量）补到 280 行以上；软件板块首页加架构入口",
+  "state_before": {
+    "pages": 730,
+    "status": {"baseline": 401, "expanded": 32, "verified": 67, "polished": 186, "created": 44},
+    "backlog_before": 0,
+    "last_commit": "a1f21b1",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 20 轮已上线并回写台账（730 页，TODO/占位 0，backlog 0）。本轮按 handover 要求先提候选主题、再选 E2；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 12",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "backlog_note": "backlog 为 0，按 handover 要求先提候选主题。本轮提 3 个：嵌入式软件架构（选中）、精密时间同步 PTP（资料可访问但受众窄）、EMC 预兼容测试（与 pcb/05 重叠）。",
+    "candidate_topics": [
+      {
+        "slug": "software/architecture",
+        "title": "嵌入式软件架构：分层、事件驱动与状态机",
+        "picked": true,
+        "why_gap": "全站「软件架构」0 处、「事件驱动」1 处；「状态机」80 处都散在具体项目里。没有一页讲分层与依赖方向（app/service/driver/HAL/board）、接口怎么定义、组件化边界、轮询/中断/RTOS 任务三种事件模型的取舍、消息队列与发布订阅、状态机的三种写法（switch/表驱动/QP 主动对象）、重入与超时、架构怎么让 HAL 可 mock。代码越写越大时，读者只能靠感觉拆文件。",
+        "sources": [
+          "https://www.state-machine.com/qpc/",
+          "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+          "https://docs.zephyrproject.org/latest/kernel/index.html",
+          "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html"
+        ]
+      },
+      {
+        "slug": "hardware/ptp-time",
+        "title": "精密时间同步：PTP/IEEE 1588 与硬件时间戳",
+        "picked": false,
+        "why_gap": "「IEEE 1588」全站 0 处、「PTP」1 处；时间同步只有 NTP 一页，没有硬件时间戳、PTP 主从与 TSN。",
+        "existing_coverage": "linuxptp 与 kernel timestamping 文档可访问（200），但受众窄，且与 GNSS 的 PPS 授时页部分重叠，排后。"
+      },
+      {
+        "slug": "hardware/emc-testing",
+        "title": "EMC 预兼容测试：近场探头、LISN 与 ESD/EFT",
+        "picked": false,
+        "why_gap": "有预兼容测试的方法缺口。",
+        "existing_coverage": "pcb/05-emc-basics（234 行）与 rf/04-certification（243 行）已覆盖原理与认证，重复一半；ST AN1709 可访问。"
+      }
+    ],
+    "handover_directions_check": {
+      "emc": "部分覆盖：pcb/05-emc-basics + rf/04-certification。",
+      "manufacturing": "已覆盖：manufacturing 4 页（262/291/297/256 行）。",
+      "linux_driver_dt": "已覆盖：linux/kernel-01～04（216/72/209/228 行）。",
+      "motor_foc": "已覆盖：motor/01-foc-basics 304 行 + 02-foc-tuning 321 行。"
+    },
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "板级数据源不在红线"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "缺厂商数据手册"},
+      {"path": "docs/hardware/boards/mcu/nrf52.mdx", "assertion_density": 136, "picked": false, "reason": "Nordic 站点 403"},
+      {"path": "docs/hardware/boards/esp/esp32-cam-board.mdx", "assertion_density": 134, "picked": false, "reason": "安信可裸板无官方手册"},
+      {"path": "docs/hardware/boards/linux/allwinner.mdx", "assertion_density": 133, "picked": false, "reason": "社区资料为主"},
+      {"path": "docs/course/l4-peripherals/i2c-spi-uart.mdx", "lines": 351, "picked": true, "note": "第 20 轮扩写、从未过 V"},
+      {"path": "docs/course/l4-peripherals/adc-dac.mdx", "lines": 306, "picked": true, "note": "第 20 轮扩写、从未过 V"},
+      {"path": "docs/hardware/audio-codec/01-codec-chip.mdx", "lines": 326, "picked": true, "note": "第 20 轮新建、从未过 V"},
+      {"path": "docs/hardware/audio-codec/02-codec-driver.mdx", "lines": 312, "picked": true, "note": "第 20 轮新建、从未过 V"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/chips/stm32/link-script.mdx", "lines": 183, "picked": true},
+      {"path": "docs/chips/stm32/pool-allocator.mdx", "lines": 152, "picked": true},
+      {"path": "docs/chips/stm32/profiling-embedded.mdx", "lines": 109, "picked": true},
+      {"path": "docs/course/l4-peripherals/audio.mdx", "lines": 130, "picked": false, "reason": "与 audio-i2s 和 codec 栏目重叠"},
+      {"path": "docs/hardware/linux/testing-strategy.mdx", "lines": 142, "picked": false, "reason": "与 software/testing 的分层重叠"},
+      {"path": "docs/course/l3-arduino/framework-nature.mdx", "lines": 129, "picked": false, "reason": "与 esp-basics 框架课重叠"}
+    ],
+    "e1_rationale": "STM32 底层三课是「能从零写工程」的三块地基：链接脚本（183，内存布局与段）、内存池（152，动态分配的替代）、功耗与耗时测量（109，DWT 与电流）。三页都低于 280，且都在 chips/stm32 线里，补完后 STM32 主线从「外设」到「工程底层」闭环。",
+    "e2_rationale": "选软件架构：缺口最实（软件架构 0 处、事件驱动 1 处）、权威源最稳（QP/C、FreeRTOS、Zephyr kernel、ESP-IDF build system 全部 200）、与现有页互补（testing 讲怎么测、cpp 讲语言特性、freertos-deep 讲内核，本栏讲怎么把代码组织起来）。"
+  },
+  "tasks": [
+    {
+      "id": "V-i2c-spi-uart",
+      "lane": "V",
+      "path": "docs/course/l4-peripherals/i2c-spi-uart.mdx",
+      "title": "I2C / SPI / UART：三条总线怎么选",
+      "strict": true,
+      "lines_before": 351,
+      "focus": "第 20 轮扩写、首次 V，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 第 22～130 行 I2C 协议原理、写寄存器字节分解、开漏上拉、S3 硬件能力、新驱动（IDF 5.5）、五个坑、地址扫描器；② 第 131～201 行 SPI 的三种主机、四根线、主机配置、CPOL/CPHA；③ 第 202～239 行 UART 帧、波特率、环回；④ 第 240～245 行 USB-Serial-JTAG；⑤ 第 246～287 行三种总线怎么选与总线调试；⑥ 三张对比表的数值（路数、速率、引脚）能否指到 ESP32-S3 数据手册/ESP-IDF 文档；⑦ 参考资料逐条验证。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2c.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/uart.html"
+      ]
+    },
+    {
+      "id": "V-adc-dac",
+      "lane": "V",
+      "path": "docs/course/l4-peripherals/adc-dac.mdx",
+      "title": "ADC 与 DAC：把模拟量读准、写出去",
+      "strict": true,
+      "lines_before": 306,
+      "focus": "第 20 轮扩写、首次 V，逐条核对（每条给结论）：① 第 15～65 行 ADC 原理与逐次逼近；② 第 66～89 行衰减档与量程；③ 第 90～136 行校准（S 曲线）与滤波三板斧；④ 第 137～189 行单次采样新驱动；⑤ 第 190～198 行 ADC2 与 WiFi；⑥ 第 199～247 行连续采样+DMA；⑦ 第 248～276 行模拟输出两条路（PWM+RC、外接 DAC）；⑧ 第 277～287 行常见故障；⑨ 代码里的 API 名称/参数与量程换算；⑩ 参考资料逐条验证。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_oneshot.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_continuous.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_calibration.html"
+      ]
+    },
+    {
+      "id": "V-codec-chip",
+      "lane": "V",
+      "path": "docs/hardware/audio-codec/01-codec-chip.mdx",
+      "title": "Codec 芯片：内部结构、时钟与寄存器",
+      "strict": true,
+      "lines_before": 326,
+      "focus": "第 20 轮新建、首次 V，逐条核对（每条给结论）：① codec 内部框图（ADC/DAC、PGA、ALC、混音、耳放、mic bias、PLL）；② MCLK/BCLK/LRCK 的比与来源、256fs 这类说法；③ I2S/左对齐/右对齐/DSP/TDM 的模式与字长；④ 寄存器模型与 I2C 地址、读写时序；⑤ 上电与初始化顺序、TLV320AIC3104 的寄存器序列（每个寄存器地址/值要能指到数据手册）；⑥ mic bias/PGA/ALC/耳放与 pop 抑制；⑦ 采样率切换与时钟重配；⑧ 布局建议；⑨ 参考资料逐条验证。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf",
+        "https://docs.espressif.com/projects/esp-adf/en/latest/",
+        "https://docs.kernel.org/sound/soc/index.html"
+      ]
+    },
+    {
+      "id": "V-codec-driver",
+      "lane": "V",
+      "path": "docs/hardware/audio-codec/02-codec-driver.mdx",
+      "title": "Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF",
+      "strict": true,
+      "lines_before": 312,
+      "focus": "第 20 轮新建、首次 V，逐条核对（每条给结论）：① ASoC 三层（platform/codec/machine）与 dai_link；② simple-card/audio-graph-card 的 DTS 写法（属性名要对）；③ DAPM 的 widget/route 类型与上电顺序；④ ALSA 用户态命令（aplay/arecord/amixer）与 /proc/asound、dmesg 排查；⑤ ESP-ADF 的 pipeline 与 board 配置；⑥ 采样率/位深切换时驱动的行为；⑦ 常见问题（时钟没出、format 不匹配、underrun、pop、底噪）；⑧ 代码/DTS 片段可执行性；⑨ 参考资料逐条验证。",
+      "sources": [
+        "https://docs.kernel.org/sound/soc/index.html",
+        "https://docs.kernel.org/sound/soc/dapm.html",
+        "https://docs.kernel.org/sound/soc/machine.html",
+        "https://docs.espressif.com/projects/esp-adf/en/latest/"
+      ]
+    },
+    {
+      "id": "E1-link-script",
+      "lane": "E1",
+      "path": "docs/chips/stm32/link-script.mdx",
+      "title": "链接脚本：把代码和数据放到对的位置",
+      "strict": true,
+      "lines_before": 183,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留段层次、MEMORY、SECTIONS、KEEP、指定位置、DMA 缓冲、检查布局、坑）：① 编译产物到镜像的过程（编译/汇编/链接/objcopy）；② 段的层次与常见段（.text/.rodata/.data/.bss/.heap/.stack）；③ MEMORY 的 ORIGIN/LENGTH 与多块 Flash/RAM；④ SECTIONS 的 VMA/LMA、AT>、对齐；⑤ KEEP 与 --gc-sections 的交互；⑥ 把变量/函数放到指定段与地址（__attribute__((section))）；⑦ DMA 缓冲的对齐与非缓存区；⑧ 用 map 文件与 nm/size 检查布局；⑨ 代码 ≥3 段（ld 片段、attribute、size 命令）；⑩ mermaid：镜像布局；⑪ 表格 ≥3；⑫ `## 参考资料` ≥3 条（GNU ld 文档、RM0008 存储器映射、DS5319）。",
+      "sources": [
+        "https://sourceware.org/binutils/docs/ld/",
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+      ]
+    },
+    {
+      "id": "E1-pool-allocator",
+      "lane": "E1",
+      "path": "docs/chips/stm32/pool-allocator.mdx",
+      "title": "内存分配器与对象池",
+      "strict": true,
+      "lines_before": 152,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留 malloc 三问题、固定块池、slab、arena、不该用池、坑）：① 堆碎片是怎么产生的（首次适配/最佳适配、外部碎片 vs 内部碎片）；② 固定块池的实现（free list、块大小、O(1) 分配/释放）；③ slab 的多尺寸分级与 cache line 对齐；④ arena 的一次性分配与重置；⑤ 与 RTOS 的 heap_1..heap_5 对比（FreeRTOS）；⑥ 内存水位监控与 OOM 处理；⑦ MISRA/安全编码的约束（禁止动态分配的场景）；⑧ 代码 ≥3 段（池实现、使用、水位统计）；⑨ mermaid：分配流程；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（FreeRTOS 内存管理、GNU libc malloc 文档、CMSIS）。",
+      "sources": [
+        "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+        "https://sourceware.org/binutils/docs/ld/",
+        "https://arm-software.github.io/CMSIS_5/Core/html/index.html"
+      ]
+    },
+    {
+      "id": "E1-profiling-embedded",
+      "lane": "E1",
+      "path": "docs/chips/stm32/profiling-embedded.mdx",
+      "title": "功耗与耗时的实测方法",
+      "strict": true,
+      "lines_before": 109,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留测电流、读功耗曲线、DWT、GPIO 翻转、测不准、坑）：① 为什么万用表不够（平均电流 vs 脉冲电流、采样率、 Burden 电压）；② 电流测量的四种手段（万用表、USB 功率计、源表、专用分析仪）与量程/带宽；③ 功耗曲线的读法（睡眠/唤醒/射频脉冲）与平均电流计算；④ DWT 周期计数器测代码耗时（CYCCNT、溢出、中断影响）；⑤ GPIO 翻转 + 示波器/逻辑分析仪的精度与开销；⑥ 三个测不准的原因（编译器优化、Cache、中断抖动）；⑦ 低功耗模式的测量布置；⑧ 代码 ≥3 段（DWT 初始化/计时、GPIO 翻转、平均电流脚本）；⑨ mermaid：测量链路；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（CMSIS-Core 的 DWT、RM0008、ESP32 数据手册的电流参数）。",
+      "sources": [
+        "https://arm-software.github.io/CMSIS_5/Core/html/index.html",
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+      ]
+    },
+    {
+      "id": "E2-arch-index",
+      "lane": "E2",
+      "path": "docs/software/architecture/index.mdx",
+      "title": "嵌入式软件架构：分层、事件驱动与状态机",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（main.c 越写越长、驱动和业务缠在一起、换个传感器要改十处、HAL 没法 mock、状态一多就乱）；② 三句话原则：依赖单向、接口收窄、状态显式；③ 两页目录与阅读顺序（01 分层与接口 → 02 事件驱动与状态机）；④ 与站内分工（testing 讲怎么测、cpp 讲语言特性、freertos-deep 讲内核、rust 讲所有权）；⑤ 什么时候不该上架构（一次性脚本、极小固件）；⑥ 代价：抽象层数、RAM/Flash、调试难度。",
+      "sources": [
+        "https://www.state-machine.com/qpc/",
+        "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html"
+      ],
+      "links_required": ["docs/software/architecture/01-layers.mdx", "docs/software/architecture/02-events-state.mdx"]
+    },
+    {
+      "id": "E2-arch-layers",
+      "lane": "E2",
+      "path": "docs/software/architecture/01-layers.mdx",
+      "title": "分层与接口：让驱动可替换、HAL 可 mock",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-layers）：① 五层模型（app/service/driver/HAL/board）与依赖方向（只向下依赖、依赖倒置）；② 接口怎么定义（函数指针表、句柄、返回码、不透明指针），给 sensor 驱动的两种写法对比；③ 板级支持包（board.c）与引脚/时钟集中管理；④ 组件化边界（ESP-IDF components、Zephyr modules、CMake target）与头文件可见性；⑤ 错误处理与日志的落点（谁负责重试、谁负责上报）；⑥ 配置项分层（Kconfig/宏/运行时）；⑦ 可测试性：HAL 打桩、host 侧编译、CI 里的 mock；⑧ 代码 ≥3 段（接口定义、board 映射、mock）；⑨ mermaid：分层与依赖；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ESP-IDF build system、Zephyr kernel/架构、QP/C）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+        "https://docs.zephyrproject.org/latest/kernel/index.html",
+        "https://www.state-machine.com/qpc/"
+      ],
+      "links_required": ["docs/software/architecture/index.mdx", "docs/software/architecture/02-events-state.mdx", "docs/software/testing/01-unit-test.mdx"]
+    },
+    {
+      "id": "E2-arch-events",
+      "lane": "E2",
+      "path": "docs/software/architecture/02-events-state.mdx",
+      "title": "事件驱动与状态机：把并发和时序写清楚",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-events-state）：① 三种事件模型（前台轮询、中断+标志、RTOS 任务+队列）的延迟/抖动/复杂度对比；② 事件循环与队列的设计（有界队列、背压、丢事件策略）；③ 发布/订阅与观察者模式在 MCU 上的实现（回调表、事件 ID）；④ 状态机的三种写法：switch、表驱动（状态×事件矩阵）、QP 主动对象/层次状态机；⑤ 状态机与超时、重入、可重入函数、临界区；⑥ 看门狗与状态机的配合；⑦ 调试：事件日志、状态快照；⑧ 代码 ≥3 段（事件队列、表驱动状态机、QP 风格）；⑨ mermaid：状态迁移；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（QP/C、FreeRTOS 任务/队列、Zephyr kernel）。",
+      "sources": [
+        "https://www.state-machine.com/qpc/",
+        "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+        "https://docs.zephyrproject.org/latest/kernel/index.html"
+      ],
+      "links_required": ["docs/software/architecture/index.mdx", "docs/software/architecture/01-layers.mdx", "docs/chips/stm32/freertos-sync.mdx"]
+    },
+    {
+      "id": "Q-software-index",
+      "lane": "Q",
+      "path": "docs/software/index.mdx",
+      "title": "软件编程（板块首页）",
+      "strict": false,
+      "lines_before": 90,
+      "focus": "① 在「嵌入式 DSP 专线」tip 之后加一个 :::tip[嵌入式软件架构专线] 块（2～3 句：分层/事件驱动/状态机，入口 ./architecture/，先修课是 C 指针与 RTOS 基础）；② 在「## 下一步」加一条「代码越写越长、驱动和业务缠在一起 → [嵌入式软件架构](./architecture/)」；③ 不动 mermaid、学习路径表与其它段落。"
+    }
+  ],
+  "sidebar_notes": [
+    "softwareSidebar 在「嵌入式 DSP（3 篇）」分类之后、「嵌入式 Rust（3 篇）」之前插入嵌入式软件架构分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: '嵌入式软件架构（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'software/architecture/index'},\n  items: [\n    'software/architecture/index',\n    'software/architecture/01-layers',\n    'software/architecture/02-events-state',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-021.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-021.json 无 4xx/5xx；ST 要带浏览器 UA",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 730 → 733 页，build/**/index.html ≥ 735",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-021.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 仍为 0，未新增条目）。",
+    "backlog 为 0，按 handover 要求先提 3 个候选：软件架构（选中）、PTP 时间同步（资料可访问但受众窄、与 GNSS PPS 页部分重叠）、EMC 预兼容测试（与 pcb/05、rf/04 重叠）。handover 四个方向前几轮已核：量产/Linux/FOC 已覆盖、EMC 部分覆盖。",
+    "V 四页全部是上一轮新建/扩写、从未过 V：l4/i2c-spi-uart（351）、l4/adc-dac（306）、audio-codec/01（326）、audio-codec/02（312）。l4 已核过，stm32-minimum-board/nrf52/esp32-cam/allwinner/servo 因数据源不在红线或不可访问跳过。",
+    "E1 选 STM32 底层三课：link-script（183）、pool-allocator（152）、profiling-embedded（109）。三页是「能从零写工程」的地基；L4 audio 与 audio-i2s/codec 重叠跳过。",
+    "E2 选软件架构（3 页）：全站「软件架构」0 处、「事件驱动」1 处；QP/C、FreeRTOS、Zephyr kernel、ESP-IDF build-system 文档全部 200。",
+    "Q 只有一条：software/index.mdx 加架构专线 tip 与下一步入口；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（嵌入式 DSP 之后）。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）。",
+    "本轮教训（handover 记）：发布前清掉工作区临时验证脚本/导出文件，避免被 publish 的 git add 带进提交；本步临时脚本已删，只提交 _ops/rounds/round-021.json。"
+  ]
+}
