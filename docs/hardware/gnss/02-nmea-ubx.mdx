@@ -1,0 +1,426 @@
+---
+id: 02-nmea-ubx
+title: "NMEA 与 UBX：把定位数据读出来"
+sidebar_position: 2
+description: "GNSS 模块吐出来的两种协议：NMEA 的帧结构、校验和与逐字段含义，度分换算，UBX 的二进制帧与 NAV-PVT，以及用 PPS 授时、识别静止漂移的具体做法。"
+---
+
+# NMEA 与 UBX：把定位数据读出来
+
+模块一上电，串口就开始吐 `$GPGGA,092725.00,4717.11399,N,00833.91590,E,1,08,1.01,499.6,M,48.0,M,,*5B`。这行文本里藏着时间、坐标、定位质量、卫星数、HDOP、海拔，但**字段位置错一个，经纬度就会差几十公里**；校验和不算、空字段不判，遇到没定位时就会把空字符串当成 0。这一页把 NMEA 的帧与字段、度分换算、UBX 二进制协议、PPS 授时和静止漂移讲清楚。
+
+模块与天线怎么接在 [01 模块与天线](./01-module-antenna)，栏目总览见 [定位与 GNSS](./)。
+
+## 1. 两种协议，各有各的用处
+
+模块默认同时开着两种协议（数据手册 §8 Table 15：UART 输入自动接受 UBX、NMEA、RTCM，输出默认是 NMEA）：
+
+| 项 | NMEA 0183 | UBX |
+| --- | --- | --- |
+| 格式 | ASCII 文本，逗号分隔 | 二进制 |
+| 可读性 | 串口助手直接能看 | 要解析器 |
+| 精度 | 经纬度到小数点后 5 位分（约 1.8 cm） | 经纬度 1e-7 度（约 1.1 cm），高度到毫米 |
+| 信息量 | 固定字段，够用但不全 | 完整：精度估计、速度、DOP、卫星详情 |
+| 带宽 | 大（一行几十到上百字节） | 小 |
+| 典型用途 | 快速验证、兼容老设备 | 产品固件、授时、高更新率 |
+
+一句话：**调试用 NMEA，产品用 UBX**。两者可以在同一端口交错输出，模块支持同时开（数据手册 §8）。
+
+```mermaid
+flowchart LR
+  A["模块"] -->|"NMEA 文本行<br/>$xxYYY,...,*hh"| B["解析器：切分 + 校验"]
+  A -->|"UBX 二进制帧<br/>B5 62 cls id len payload ck"| C["解析器：找帧头 + 长度 + 校验"]
+  B --> D["经纬度 / 时间 / 质量"]
+  C --> D
+  D --> E["应用：轨迹、授时、围栏"]
+```
+
+## 2. NMEA 的帧结构
+
+一帧 NMEA 由五段组成，**以 `$` 开头、以 `*` 加两位十六进制校验和结尾、再跟 CRLF**：
+
+```text
+$GPGGA,092725.00,4717.11399,N,00833.91590,E,1,08,1.01,499.6,M,48.0,M,,*5B
+```
+
+| 段 | 示例 | 说明 |
+| --- | --- | --- |
+| 起始符 | `$` | 每帧开头 |
+| 地址字段 | `GPGGA` | 前两个字母是 Talker ID，后三个是语句名 |
+| 数据段 | `092725.00,4717.11399,...` | 逗号分隔，空字段表示"暂无有效值" |
+| 校验和 | `*5B` | `$` 与 `*` 之间所有字符的异或，两位十六进制 |
+| 结尾 | CRLF | 回车换行 |
+
+几条规则（协议规范 §31.1.1～§31.1.3）：
+
+- **地址字段的前两个字母是 Talker ID**：`GP` = GPS/SBAS/QZSS，`GL` = GLONASS，`GA` = Galileo，`GB` = 北斗（u-blox 扩展，NMEA 4.11 才定义 GB），`GN` = 多系统组合。
+- **校验和是 `$` 与 `*` 之间所有字符的异或**，两位十六进制大写。
+- **一帧最长 82 字符**：u-blox 的 Limit82 模式就是强制这个上限（§31.1.3 的 NMEA flags 表），超长的帧老设备会直接丢。
+- **字段可以为空**，空字段表示"这项现在没有有效值"，不是 0。
+
+NMEA 的版本也要注意：模块默认 4.10，可以切到 4.00、2.3、2.1，但**用北斗或 Galileo 必须 4.10**，因为更早的版本里没有这两个系统（§31.1.3）。
+
+### 2.1 校验和与切分
+
+```c
+#include <stdint.h>
+#include <string.h>
+#include <stdio.h>
+
+/* 计算 $ 与 * 之间所有字符的异或；返回 1 表示校验通过 */
+static int nmea_checksum_ok(const char *line)
+{
+    if (line[0] != '$') return 0;
+    const char *star = strchr(line, '*');
+    if (!star || star - line < 2) return 0;
+
+    uint8_t sum = 0;
+    for (const char *p = line + 1; p < star; p++) sum ^= (uint8_t)*p;
+
+    unsigned int want = 0;
+    if (sscanf(star + 1, "%2x", &want) != 1) return 0;
+    return sum == (uint8_t)want;
+}
+
+/* 把一帧切成字段，返回字段数；line 会被就地修改（逗号换成 \0） */
+static int nmea_split(char *line, char **fields, int max_fields)
+{
+    int n = 0;
+    char *p = line;
+    if (*p == '$') p++;
+    fields[n++] = p;
+    while (*p && n < max_fields) {
+        if (*p == ',') {
+            *p++ = '\0';
+            fields[n++] = p;      /* 空字段也占一个位置，*p 可能是 ',' 或 '*' */
+        } else if (*p == '*') {
+            *p = '\0';
+            break;
+        } else {
+            p++;
+        }
+    }
+    return n;
+}
+```
+
+**空字段必须占位**。协议规范 §31.1.8 给的例子很直白：没有定位但有时间时输出 `$GPGLL,,,,,124924.00,V,N*42`，冷启动连时间都没有时输出 `$GPGLL,,,,,,V,N*64`。按逗号数位置、跳过空字段不占位的解析器，就会把时间当成纬度。
+
+## 3. 五条常用语句逐字段
+
+NMEA 语句很多，真正每天用到的只有五条。Class/ID 是配置输出时用的（协议规范 §31.1.9）。
+
+### 3.1 GGA：定位质量与海拔
+
+`$xxGGA,time,lat,NS,lon,EW,quality,numSV,HDOP,alt,altUnit,sep,sepUnit,diffAge,diffStation*cs`
+
+| 序号 | 字段 | 含义 | 注意 |
+| --- | --- | --- | --- |
+| 1 | time | UTC 时间 `hhmmss.ss` | 精确到 0.01 s |
+| 2 | lat | 纬度 `ddmm.mmmmm` | 度分格式，不是十进制度 |
+| 3 | NS | 南北 | `N` / `S` |
+| 4 | lon | 经度 `dddmm.mmmmm` | 经度三位整数部分 |
+| 5 | EW | 东西 | `E` / `W` |
+| 6 | quality | 定位质量 | 0 无定位，1 单点，2 差分，4 RTK 固定，5 RTK 浮动，6 推算 |
+| 7 | numSV | 参与解算的卫星数 | 文档标注范围 0～12 |
+| 8 | HDOP | 水平精度因子 | 越小越好 |
+| 9 | alt | 海拔（米） | 相对平均海面 |
+| 10 | altUnit | 单位 | 固定 `M` |
+| 11 | sep | 大地水准面差距（米） | 椭球高与海拔之差 |
+| 12 | sepUnit | 单位 | 固定 `M` |
+| 13 | diffAge | 差分龄期（秒） | 不用差分时为空 |
+| 14 | diffStation | 差分站 ID | 不用差分时为空 |
+
+字段定义见协议规范 §31.2.4.1（17 个字段，含校验和与 CRLF）。**两个容易读错的点**：
+
+- `quality` 是定位质量，不是卫星数；`numSV` 才是星数。
+- `alt` 是海拔（平均海面），不是椭球高。要椭球高得加回 `sep`。
+
+### 3.2 RMC：时间、日期、速度、航向
+
+`$xxRMC,time,status,lat,NS,lon,EW,spd,cog,date,mv,mvEW,posMode,navStatus*cs`
+
+| 序号 | 字段 | 含义 |
+| --- | --- | --- |
+| 1 | time | UTC 时间 |
+| 2 | status | `A` 有效 / `V` 无效 |
+| 7 | spd | 地面速度，单位节（knots） |
+| 8 | cog | 地面航向，单位度 |
+| 9 | date | 日期 `ddmmyy` |
+| 12 | posMode | 定位模式（NMEA 2.3 起） |
+
+注意 RMC 的速度单位是**节**，1 节 = 1.852 km/h；VTG 才同时给节和 km/h。字段见协议规范 §31.2.14.1。
+
+### 3.3 GSA：DOP 与参与解算的卫星
+
+`$xxGSA,opMode,navMode{,svid},PDOP,HDOP,VDOP,systemId*cs`
+
+- `opMode`：`M` 手动固定 2D/3D，`A` 自动切换。
+- `navMode`：1 无定位，2 2D，3 3D。
+- 卫星号最多 12 个，不足补空；超过 12 个只输出前 12 个。
+- **多系统时 GSA 会输出多条，每个系统一条**（协议规范 §31.2.11.1）。
+
+### 3.4 GSV：可见卫星与信噪比
+
+`$xxGSV,numMsg,msgNum,numSV{,svid,elv,az,cno},signalId*cs`
+
+- 一条最多 4 颗星的详情，所以星多时会有多条（`numMsg` 是总条数，`msgNum` 是第几条）。
+- `cno` 是载噪比（C/N0，单位 dBHz），**空表示没在跟踪**，不是 0。
+- **GSV 的 Talker ID 是系统相关的**：主 Talker 是 `GN` 时，GSV 仍然按 GPS/GLONASS 分开输出，所以不能只认 `$GNGGA` 就以为 GSV 也是 `GN`（协议规范 §31.2.13.1）。
+
+### 3.5 VTG 与 GLL：速度与最短定位句
+
+- `VTG` 给航向与速度，两种单位同时给（节与 km/h），字段 9 是定位模式。
+- `GLL` 是最短的一条，只有经纬度、时间、状态、模式；**很多低功耗设备只开 GLL 就是为了省带宽**。
+
+## 4. 度分换算与 WGS84
+
+NMEA 的经纬度是「度 + 分」，不是十进制度。协议规范 §31.1.5 给的换算例子：
+
+```text
+纬度 4717.112671 N = 47 度 17.112671 分 = 47.28521118 度
+经度 00833.914843 E =  8 度 33.914843 分 =  8.56524738 度
+```
+
+公式很简单，但**符号与半球方向要单独处理**：
+
+```python
+def nmea_to_deg(value: str, hemi: str) -> float:
+    """NMEA 的 ddmm.mmmm / dddmm.mmmm 转十进制度。value 为空时返回 None。"""
+    if not value:
+        return None
+    dot = value.index(".")
+    deg = int(value[:dot - 2])          # 整数部分去掉最后两位（分）
+    minutes = float(value[dot - 2:])   # 最后两位整数 + 小数 = 分
+    dec = deg + minutes / 60.0
+    if hemi in ("S", "W"):
+        dec = -dec
+    return dec
+
+lat = nmea_to_deg("4717.11399", "N")   # 47.2852332
+lon = nmea_to_deg("00833.91590", "E")  # 8.5652650
+print(f"{lat:.7f}, {lon:.7f}")
+```
+
+输出 `47.2852332, 8.5652650`（本机复算，输入取自本页开头的示例帧）。**只取前两位小数分钟**是常见错误：`4717.11` 与 `4717.11399` 差了 0.00399 分，约 7.4 米。
+
+### 4.1 精度与坐标系
+
+- **1e-5 分约 1.85 cm**，1e-7 度约 1.1 cm（按 1 度纬度约 111.3 km 估算，本机复算）。所以 NMEA 的 5 位小数分与 UBX 的 1e-7 度在定位精度上不是一个量级的问题，但 UBX 少一层字符串转换。
+- **默认基准是 WGS84**（数据手册 §1.16、协议规范 §31.1.5）。想直接输出本地坐标（如 CGCS2000、PZ90），可以用 UBX-CFG-DAT 换基准，但**多数应用应该保持 WGS84，在应用层做投影转换**，否则不同设备的数据没法对齐。
+- 各家 GNSS 的参考框架略有差异（GPS 用 WGS84、GLONASS 用 PZ90、Galileo 用 GTRF、北斗用 CGCS2000），差异一般是亚厘米级（协议规范 §8.7），做米级应用可以忽略。
+
+## 5. 时间：为什么 NMEA 的时间不能直接用
+
+协议规范 §9.6 讲得很清楚：
+
+- **NMEA 的 UTC 时间四舍五入到 0.01 秒**，所以字段就是两位小数（`092725.00`）。
+- UBX 里时间被拆成 `year/month/day/hour/min/sec/nano`，前六个字段也是四舍五入到 0.01 秒的结果，`nano` 是修正量，**范围可以到 −5 ms 到 +995 ms**。
+- 所以 `nano` 为负时，秒（甚至分、时、日、月、年）是被"进位"过的，要减回去。规范给的极端例子：2011-12-31 23:59:59.9993 会被输出成 2012-01-01 00:00:00 加 `nano = −700000`。
+- **闰秒**：UTC 可能出现 23:59:60，解析器要允许秒等于 60（协议规范 §9.7）。
+
+这几条对授时应用是致命的：**直接取 NMEA 的秒字段做时间同步，误差上限就是 5 ms**，比 PPS 的 30 ns 差了五个数量级。要微秒级以上，必须用 PPS 加 UBX 的 `iTOW`/`nano`（见 §6、§8）。
+
+## 6. UBX：二进制帧与校验
+
+UBX 是 u-blox 的私有二进制协议，帧结构固定（协议规范 §32.2）：
+
+| 段 | 长度 | 内容 |
+| --- | --- | --- |
+| 同步头 | 2 | 固定 `0xB5 0x62` |
+| Class | 1 | 消息类别，如 `0x01` = NAV，`0x06` = CFG |
+| ID | 1 | 消息号，如 NAV-PVT 是 `0x07` |
+| Length | 2 | **仅载荷长度**，小端 |
+| Payload | N | 载荷 |
+| CK_A / CK_B | 2 | 8 位 Fletcher 校验 |
+
+**校验算法是 8 位 Fletcher**，覆盖范围是「Class 起到载荷结束」，不含同步头和校验本身（§32.4）：
+
+```c
+/* UBX 的 8 位 Fletcher 校验：对 class、id、len、payload 逐字节累加 */
+static void ubx_checksum(const uint8_t *buf, int len, uint8_t *ck_a, uint8_t *ck_b)
+{
+    uint8_t a = 0, b = 0;
+    for (int i = 0; i < len; i++) {
+        a = (uint8_t)(a + buf[i]);
+        b = (uint8_t)(b + a);
+    }
+    *ck_a = a;
+    *ck_b = b;
+}
+```
+
+它和 NMEA 的异或校验完全不是一回事，**两套校验不能混用**。
+
+### 6.1 NAV-PVT：一条消息拿到全部结果
+
+NAV-PVT 是产品固件最该用的一条：位置、速度、时间、精度估计都在里面，长度固定 92 字节（§32.17.17.1）。
+
+| 偏移 | 类型 | 缩放 | 字段 | 含义 |
+| --- | --- | --- | --- | --- |
+| 0 | U4 | ms | iTOW | GPS 周内时刻 |
+| 4～10 | — | — | year…sec | UTC 年月日时分秒 |
+| 16 | I4 | ns | nano | 秒的小数修正 |
+| 20 | U1 | — | fixType | 0 无定位、2 2D、3 3D、4 GNSS+推算、5 仅时间 |
+| 23 | U1 | — | numSV | 参与解算的卫星数 |
+| 24 | I4 | 1e-7 度 | lon | 经度 |
+| 28 | I4 | 1e-7 度 | lat | 纬度 |
+| 32 | I4 | mm | height | 椭球高 |
+| 36 | I4 | mm | hMSL | 海拔 |
+| 40 | U4 | mm | hAcc | 水平精度估计 |
+| 44 | U4 | mm | vAcc | 垂直精度估计 |
+| 60 | I4 | mm/s | gSpeed | 地面速度 |
+| 76 | U2 | 0.01 | pDOP | 位置精度因子 |
+
+**这是把 NMEA 换成 UBX 最大的收益**：NMEA 没有 `hAcc` 字段，只能靠 HDOP/VDOP 或 GST 的标准差间接判断；UBX 直接给毫米级的精度估计。
+
+## 7. 配置：关掉 NMEA，打开 NAV-PVT
+
+### 7.1 用 UBX-CFG-MSG 控制输出
+
+CFG-MSG 的载荷是 `msgClass, msgID, rate[6]`，8 个字节，`rate` 对应六个端口（§32.10.18.2）。NMEA 的 Class 固定是 `0xF0`，语句 ID 见下表：
+
+| 语句 | Class/ID | 作用 |
+| --- | --- | --- |
+| GGA | `0xF0 0x00` | 定位质量与海拔 |
+| GLL | `0xF0 0x01` | 最短定位句 |
+| GSA | `0xF0 0x02` | DOP 与卫星 |
+| GSV | `0xF0 0x03` | 可见卫星 |
+| RMC | `0xF0 0x04` | 时间/日期/速度 |
+| VTG | `0xF0 0x05` | 航向与速度 |
+| GST | `0xF0 0x07` | 误差统计 |
+
+把六条 NMEA 全关、只留 UBX-NAV-PVT 的组帧代码：
+
+```c
+static void ubx_send(uint8_t cls, uint8_t id, const uint8_t *payload, uint16_t len)
+{
+    uint8_t frame[64];
+    int n = 0;
+    frame[n++] = 0xB5;
+    frame[n++] = 0x62;
+    frame[n++] = cls;
+    frame[n++] = id;
+    frame[n++] = (uint8_t)(len & 0xFF);        /* 小端 */
+    frame[n++] = (uint8_t)(len >> 8);
+    for (int i = 0; i < len; i++) frame[n++] = payload[i];
+    ubx_checksum(&frame[2], (int)len + 4, &frame[n], &frame[n + 1]);
+    n += 2;
+    uart_write_bytes(GNSS_UART, frame, n);
+}
+
+/* 关掉 NMEA 的 GGA/GLL/GSA/GSV/RMC/VTG（六个端口全部置 0） */
+void gnss_disable_nmea(void)
+{
+    const uint8_t ids[] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05};
+    for (int k = 0; k < 6; k++) {
+        uint8_t pl[8] = {0xF0, ids[k], 0, 0, 0, 0, 0, 0};
+        ubx_send(0x06, 0x01, pl, sizeof(pl));   /* UBX-CFG-MSG */
+    }
+}
+
+/* 打开 NAV-PVT：六个端口的 rate 都置 1，省得踩端口下标的坑 */
+void gnss_enable_pvt(void)
+{
+    uint8_t pl[8] = {0x01, 0x07, 1, 1, 1, 1, 1, 1};
+    ubx_send(0x06, 0x01, pl, sizeof(pl));
+}
+```
+
+写完要等模块回 `UBX-ACK-ACK`（Class `0x05`、ID `0x01`），收到 `UBX-ACK-NAK` 就说明配置被拒（§32.5.1）。
+
+### 7.2 其它几条常用配置
+
+| 消息 | 作用 | 关键参数 |
+| --- | --- | --- |
+| **UBX-CFG-PRT** | 改端口波特率与协议 | 载荷 20 字节，`baudRate` 在偏移 8，`inProtoMask` 在 12、`outProtoMask` 在 14 |
+| **UBX-CFG-RATE** | 改测量率与导航率 | 载荷 6 字节：`measRate`（ms，最小 25 ms）、`navRate`（1～127）、`timeRef` |
+| **UBX-CFG-GNSS** | 开关星座 | 长度 `4 + 8×块数`；至少开一个系统，每个系统至少 4 个跟踪通道 |
+| **UBX-CFG-CFG** | 保存/清除配置 | 把当前配置写进备份 RAM 或 Flash（§32.10.3）；量产烧配置就靠它 |
+
+改波特率有个坑：**CFG-PRT 本身会改变传输参数**，模块可能在回 ACK 之前就切换了速率，所以要么先收 ACK 再切，要么改完直接按新速率重连（§32.10.25.2 的说明）。改完星座配置后要等 ACK，再等 0.5 秒才能发下一条；如果开了 Galileo，还要用 CFG-CFG 保存到备份 RAM 并做一次硬件复位才生效（§32.10.13）。
+
+## 8. PPS 授时：把秒对齐到 30 ns
+
+TIMEPULSE 的输出与 GNSS 时间网格对齐，精度 RMS 30 ns、99% 在 60 ns 内（数据手册 §1.3 Table 1）。要用好它，有四件事必须做：
+
+1. **选对时间基准**。时间脉冲可以对齐 GPS 时间、UTC 或其它系统时间；**选哪个基准，就要有对应的卫星信号**（协议规范 §19.2）。只开 GPS 却把脉冲配成 GLONASS 时间，是没有意义的。
+2. **校准线缆延迟**。天线到模块的同轴线有传播延迟，几十米的线缆就是几十到上百纳秒。协议规范 §19.2 明确要求：做精密授时时要**用参考时间源校准线缆延迟**，并把值写进配置。
+3. **给一个固定且准确的位置**。§19.2 原文：要拿到最好的授时精度，接收机需要一个固定且准确的位置。固定站可以用 survey-in 自动测出位置，或直接把已知坐标写进去（协议规范 §25）。
+4. **UTC 网格要等 UTC 数据**。GPS 的 UTC 参数每 12.5 分钟才播发一次（§19.3 原文），所以冷启动后配成 UTC 网格的 PPS 可能要等很久才开始输出。**要快就用 GPS 时间网格**。
+
+```mermaid
+sequenceDiagram
+  participant S as 卫星
+  participant M as 模块
+  participant H as 主控
+  S->>M: 星历与 UTC 参数（UTC 每 12.5 min 一次）
+  M->>H: TIMEPULSE 上升沿（对齐整秒）
+  M->>H: UBX-NAV-PVT 或 UBX-TIM-TP（本秒的时间与量化误差）
+  H->>H: 用 PPS 边沿时刻校正本地时钟
+```
+
+常用的配置是 UBX-CFG-TP5：把 `time pulse frequency` 与测量率都设成 1 Hz，并打开 `align to TOW`（对齐整秒）、选好 `grid UTC/GPS`（§19.5 的字段说明与 §19.2 的建议）。注意脉冲的高电平与低电平时长都不能短于 50 ns。
+
+## 9. 定位质量与静止漂移
+
+### 9.1 HDOP/VDOP 说明什么
+
+DOP 是**卫星几何**的稀释因子：同样的测距误差，卫星分布越差，位置误差被放大得越多。它和精度不是一回事：
+
+| 指标 | 含义 | 从哪来 |
+| --- | --- | --- |
+| PDOP / HDOP / VDOP | 三维/水平/垂直的几何稀释因子 | GSA，或 NAV-PVT 的 pDOP |
+| stdLat / stdLong / stdAlt | 解算器估计的纬度/经度/高度标准差（米） | GST |
+| rangeRms | 测距残差的 RMS（米） | GST |
+| hAcc / vAcc | 水平/垂直精度估计（毫米） | UBX-NAV-PVT |
+
+**HDOP 小不等于准**：多径环境下 DOP 可能很好，但测距本身有偏差。反过来，DOP 大时即使信号很强，位置也会跳。判断定位质量要同时看 DOP、星数、`hAcc`、以及**定位点是否在动**。
+
+### 9.2 静止时为什么一直漂
+
+静止漂移有三个来源，模块也给了三种对策：
+
+| 来源 | 表现 | 对策 |
+| --- | --- | --- |
+| 多径（建筑、车顶、金属反射） | 位置在几米内随机跳 | 换安装位置、加地平面、用 Static Hold |
+| 卫星几何变化 | 一段时间内单向缓慢偏移 | 看 HDOP 与 `hAcc`，必要时过滤 |
+| 解算噪声 | 每次更新都变，方向随机、幅度小 | 卡尔曼滤波或简单滑动平均 |
+
+模块自带的手段（协议规范 §8.4～§8.6）：
+
+- **Static Hold**：速度低于阈值时，把位置钉住、速度置零，直到检测到真实运动。**默认关闭**，要显式开（UBX-CFG-NAV5 的 `staticHoldThreshold`、`staticHoldMaxDist`）。
+- **航向冻结**：速度低于 0.1 m/s 时算不出可靠航向，模块会保留上一个值并随时间降级（§8.5）。所以静止时不要拿 COG 当罗盘。
+- **2D 定位**：只剩三颗星时，解算器用"高度不变"补第四个未知数（§8.6.1）。所以 2D 定位的高度是假的，别用。
+
+:::tip[追踪器该怎么处理漂移]
+静止判定不要只看速度：用「连续 N 次位置都在半径 R 内、且 hAcc 小于阈值」来判定停车，再决定是否上报。这样既不依赖模块的 Static Hold（不同固件行为不同），也不会因为一次跳点误报移动。
+:::
+
+## 10. 排查表
+
+| 现象 | 先查什么 | 结论 |
+| --- | --- | --- |
+| 校验和一直不对 | 有没有把 `$` 与 `*` 算进去 | 两者都不算，只算中间 |
+| 经纬度差几十公里 | 度分有没有换算、空字段有没有占位 | 用本页 §2.1 的切分方式 |
+| 时间差 5 ms 以内但总是差一点 | 是不是直接用了 NMEA 的秒字段 | NMEA 只到 0.01 s |
+| 时间差几百纳秒到几微秒 | 线缆延迟、PPS 中断延迟 | 校准线缆延迟、提高中断优先级 |
+| 收到 `$GNGGA` 但 GSV 是 `$GPGSV` | 多系统时 GSV 按系统分开输出 | 不要只匹配 `GN` |
+| UBX 解析偶尔错位 | 找帧头后有没有按 Length 跳过载荷 | 必须按长度跳，不能按固定长度 |
+| 改了波特率就再也收不到 | CFG-PRT 立即生效 | 按新速率重连，或先收 ACK |
+| 关了 NMEA 之后 NAV-PVT 也不来 | CFG-MSG 的 rate 数组下标 | 数组按端口排，置错端口等于没开；拿不准就六个端口全置 1 |
+
+## 11. 自检
+
+1. `$GPGGA,...,1,08,1.01,...` 里的 `1` 和 `08` 分别是什么？`1.01` 又是什么？
+2. 为什么「冷启动时 GLL 全是空字段」是正常现象？解析器该怎么处理？
+3. NMEA 的校验和与 UBX 的校验和，算法与覆盖范围各是什么？
+4. 要把时间精度做到微秒级，为什么必须用 PPS 而不能只用 NMEA 或 NAV-PVT？
+5. 静止漂移的三类来源分别对应模块的哪个功能？
+
+## 参考资料
+
+1. [u-blox 8 / M8 接收机描述与协议规范（UBX-13003221 R28）](https://www.u-blox.com/sites/default/files/products/documents/u-blox8-M8_ReceiverDescrProtSpec_UBX-13003221.pdf) — §8.4 Static Hold、§8.5 航向冻结、§8.6 降级导航、§8.7 坐标框架、§9.6 UTC 表示、§9.7 闰秒、§19 时间脉冲、§31 NMEA（§31.1 概述、§31.2 各语句字段表）、§32 UBX（§32.2 帧结构、§32.4 校验、§32.10 配置消息、§32.17.17 NAV-PVT）。
+2. [u-blox NEO-M8 数据手册（UBX-15031086 R14）](https://www.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf) — §1.3 Table 1 时间脉冲精度、§1.16 协议表、§8 Table 15 默认消息与波特率。
+3. [u-blox NEO-M8 产品简介（UBX-16000345 R11）](https://www.u-blox.com/sites/default/files/products/documents/NEO-M8_ProductSummary_UBX-16000345.pdf) — 协议与接口汇总、时间脉冲 0.25 Hz～10 MHz。
+4. [u-blox MAX-M10S 数据手册（UBX-20035208 R08）](https://www.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf) — §1.4 Table 7 支持的 NMEA 版本（默认 4.11）、§1.2 时间脉冲精度。

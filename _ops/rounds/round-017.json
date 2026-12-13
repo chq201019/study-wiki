@@ -262,5 +262,56 @@
     "Q 只有一条：hardware/index.mdx 十一→十二 + 定位与 GNSS 专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（以太网硬件之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200（AN1709 已实测）；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；Nordic/silabs/JEDEC 403；u-blox 旧 PDF 路径 404。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-017.json。"
-  ]
+  ],
+  "e2_result": {
+    "branch": "kettu/session-c92b70-expand-new-9",
+    "new_section": "docs/hardware/gnss（3 页，hardware 板块第 12 个专题）",
+    "page_stats": [
+      {
+        "path": "docs/hardware/gnss/index.mdx",
+        "lines": 61,
+        "mermaid": 1,
+        "tables": 3,
+        "code_blocks": 2,
+        "desc": 64
+      },
+      {
+        "path": "docs/hardware/gnss/01-module-antenna.mdx",
+        "lines": 313,
+        "mermaid": 3,
+        "tables": 17,
+        "code_blocks": 8,
+        "desc": 114
+      },
+      {
+        "path": "docs/hardware/gnss/02-nmea-ubx.mdx",
+        "lines": 322,
+        "mermaid": 2,
+        "tables": 11,
+        "code_blocks": 8,
+        "desc": 83
+      }
+    ],
+    "q_task": "Q-hardware-index 已在本线一并执行：docs/hardware/index.mdx 十一→十二（3 处），专题表尾加「定位与 GNSS」行；十二=3、十一=0、./gnss/=1。",
+    "topics": [
+      "NEO-M8 四变体与 M8/M10 对比、电源与 V_BCKP 备份域、UART/DDC/SPI/USB 接口、有源天线馈电与增益预算、冷温热启动与 TTFF、CEP 与 HDOP、低功耗模式、布局与 ESD",
+      "NMEA 0183 帧与校验和、Talker ID、GGA/RMC/GSA/GSV/VTG/GLL 字段、度分换算与 WGS84、UTC 舍入与闰秒、UBX 帧与 Fletcher 校验、NAV-PVT、CFG-MSG/PRT/RATE/GNSS/CFG/TP5、PPS 授时、静止漂移与 Static Hold"
+    ],
+    "sources": [
+      "https://www.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf",
+      "https://www.u-blox.com/sites/default/files/products/documents/NEO-M8_ProductSummary_UBX-16000345.pdf",
+      "https://www.u-blox.com/sites/default/files/products/documents/u-blox8-M8_ReceiverDescrProtSpec_UBX-13003221.pdf",
+      "https://www.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+    ],
+    "sources_checked": 4,
+    "sources_failed": 0,
+    "sidebar": "未改 sidebars.ts；按 sidebar_notes[0] 由复核步骤插入「定位与 GNSS（3 篇）」分类（以太网硬件之后、传感器与执行器之前）。",
+    "verification": {
+      "gate": "只含本线 4 个任务的临时 round 跑 gate --round --strict：4 页，错误 0，告警 0（临时任务单已删）",
+      "checks": "check_docid / check_links / check_mdx_all / check_frontmatter / check_jsx_safe 全过；check_sidebar 借主工作区 typescript 跑为 OK（本 worktree 无 node_modules，sidebars.ts 未改）",
+      "mdx": "@mdx-js/mdx 3.1.1 + remark-gfm/math/directive + rehype-katex 编译 4 个文件 4/4 OK",
+      "docs_pages": "718 → 721"
+    },
+    "notes": "按 PIPELINE 阶段 0 第 5 条，Q-hardware-index 并入本线执行；未改 sidebars.ts、未改 V/E1 页面。"
+  }
 }
