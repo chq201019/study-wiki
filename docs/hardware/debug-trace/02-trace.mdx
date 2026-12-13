@@ -73,7 +73,7 @@ flowchart LR
 (gdb) monitor dap info
 ```
 
-输出会列出 ROM Table 里每一项的地址与组件 ID。**如果 ROM Table 内容不对、或被时钟门控挡住，OpenOCD 可能找不到调试组件**；手册给的办法是用 `-dbgbase` 直接指定调试控制器的基地址，绕过 ROM Table 解析（OpenOCD 用户指南 §11）。这也是为什么有些芯片在低功耗模式下连不上：不是 SWD 坏了，是组件所在的电源域被关了。
+输出会列出 ROM Table 里每一项的地址与组件 ID。**如果 ROM Table 内容不对、或被时钟门控挡住，OpenOCD 可能找不到调试组件**；这时先看 `dap info` 的输出与连接日志里的 MEM-AP BASE，再查是不是时钟门控或低功耗把组件所在的电源域关了（OpenOCD 用户指南 §10）。这也是为什么有些芯片在低功耗模式下连不上：不是 SWD 坏了，是组件所在的电源域被关了。
 
 ### 2.2 STM32F103 的内核里已经有一套
 
@@ -353,7 +353,7 @@ ESP32 的 apptrace 有几个很具体的设计（ESP-IDF Tracing 文档）：
 - **两种模式**：post-mortem 默认模式，不跟主机握手，写满就覆盖旧数据；streaming 模式在主机连上后等主机读，超时就丢数据。
 - **16 KB 块**：JTAG 模式下 trace 数据按 16 KB 块暴露给主机；post-mortem 覆盖也以 16 KB 为粒度。所以崩溃前不足一块的关键数据可能刚好被丢掉。
 - **4 字节块头**：每个用户数据块前有 2 字节分配大小 + 2 字节实际写入长度，主机据此判断有没有写完整。
-- **JTAG 与 UART 可同时用**：JTAG 吞吐更高、支持主机控制开始/停止/dump；UART 不需要调试探针，但吞吐低。
+- **JTAG 与 UART 二选一，编译成 All 后可在运行时切换**：JTAG 吞吐更高、支持主机控制开始/停止/dump；UART 不需要调试探针，但吞吐低（`APPTRACE_DEST_ALL`）。
 
 ESP-IDF 的 trace 不止 apptrace 一种，按问题选入口：
 
@@ -458,7 +458,7 @@ flowchart TD
 
 1. [Linux Kernel：CoreSight - HW Assisted Tracing on ARM](https://docs.kernel.org/trace/coresight/coresight.html) — source/link/sink 分类、ATB 与 APB 分工、ETM/ITM/ETB/TPIU 的职责、ETB 数据解码示例。
 2. [OpenOCD User's Guide：Architecture and Core Commands](https://openocd.org/doc/html/Architecture-and-Core-Commands.html) — §16.1 ETM 配置与 `etm tracemode`、§16.1.3 ETB 驱动与 `etb trigger_percent`、§16.6.3 TPIU/SWO 配置、§16.6.4 `itm port`。
-3. [OpenOCD User's Guide：TAP Declaration](https://openocd.org/doc/html/TAP-Declaration.html) — `dap info` 读取 ROM Table、`-dbgbase` 绕过 ROM Table 解析。
+3. [OpenOCD User's Guide：TAP Declaration](https://openocd.org/doc/html/TAP-Declaration.html) — §10 `dap info` 读取 ROM Table、MEM-AP BASE 的含义。
 4. [CMSIS-Core（Cortex-M）Register Mapping](https://arm-software.github.io/CMSIS_5/latest/Core/html/regMap_pg.html) — DWT 的 COMP0～3/MASK0～3/FUNCTION0～3、CYCCNT、PCSR、ITM 的 PORT/TER/TCR、TPIU 寄存器，以及 M0/M0+ 没有 DWT/ITM 的说明。
 5. [CMSIS-Core：DWT_Type Struct Reference](https://arm-software.github.io/CMSIS_5/latest/Core/html/structDWT__Type.html) — DWT 各寄存器的偏移与读写属性。
 6. [SEGGER：J-Link RTT](https://www.segger.com/products/debug-probes/j-link/technology/about-real-time-transfer/) — RTT 的 1.1 MB/s 与 3.5 MB/s、500 字节 ROM、24 字节控制块、阻塞/非阻塞模式。
