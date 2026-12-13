@@ -2,7 +2,7 @@
 id: power
 title: 功耗管理
 sidebar_position: 3
-description: 电池预算算术、esp_pm 自动省电、三种睡眠模式、唤醒源、深睡眠数据持久化与完整的低功耗项目模板。
+description: 从续航倒推平均电流、esp_pm 与电源锁、light/deep sleep 的保留域与唤醒源、RTC 内存与 NVS、低功耗项目模板与电流测量闭环。
 ---
 
 # 功耗管理
@@ -13,183 +13,394 @@ description: 电池预算算术、esp_pm 自动省电、三种睡眠模式、唤
 
 | 单位 | 意思 | 类比 |
 | --- | --- | --- |
-| mA / µA（毫安 / 微安） | 此刻的"耗电速度"。1mA = 1000µA | 水流速度 |
-| mAh（毫安时） | 电池的"存水量"。1000mAh = 以 1mA 放 1000 小时 | 水桶容量 |
+| mA / µA | 此刻的"耗电速度"，1 mA = 1000 µA | 水流速度 |
+| mAh | 电池的"存水量"，1000 mAh = 以 1 mA 放 1000 小时 | 水桶容量 |
 | 续航 | 水桶容量 ÷ 平均水流速度 | |
 
-**核心公式只有一个**：`续航 = 电池容量 × 0.8 ÷ 平均电流`。0.8 是安全系数（电压转换损耗、电池自放电、老化）。
+**核心公式只有一个**：
+
+```text
+续航(小时) = 电池标称容量(mAh) × 可用系数 ÷ 平均电流(mA)
+```
+
+可用系数不是手册参数，是你对"电压转换损耗、自放电、老化、低温"的合并估计。本章算例统一取 0.8，**它是假设，不是保证**；产品定型前要用实际测量的平均电流替换它。
 
 ## 1. 先算账，再优化
 
 做低功耗之前，先算清楚需要多少续航，再倒推"平均电流必须压到多少"：
 
-| 平均电流 | CR2032 纽扣电池（220mAh） | 锂聚合物 500mAh | 18650（2600mAh） |
+| 平均电流 | CR2032（220 mAh） | 锂聚合物（500 mAh） | 18650（2600 mAh） |
 | --- | --- | --- | --- |
-| 50 µA | 约 5 个月 | 约 11 个月 | 约 4.8 年 |
+| 50 µA | 约 4.8 个月 | 约 11 个月 | 约 4.7 年 |
 | 200 µA | 约 1.2 个月 | 约 2.8 个月 | 约 14 个月 |
 | 5 mA | 约 1.5 天 | 约 3.3 天 | 约 17 天 |
 | 50 mA | 约 3.5 小时 | 约 8 小时 | 约 1.7 天 |
 
-（按 `容量 × 0.8 ÷ 平均电流` 计算，未计 WiFi/蓝牙发射的瞬时峰值。）
+（按 `容量 × 0.8 ÷ 平均电流` 计算，未计 WiFi 发射的瞬时峰值。电池容量是标称值，低温与老化会让实际可用容量更低。）
 
-这张表能告诉你两个残酷事实：
+这张表给出两个残酷事实：
 
-1. **"一直开着"在电池上活不了多久**——哪怕只有 5mA 平均电流，18650 也撑不过三周。想用几个月，平均电流必须压到百微安级，唯一的办法是"深睡眠 + 定时醒来干活"（本章第 3 节）
-2. **WiFi/蓝牙的发射瞬间要 100～500mA**，比平均电流高几个数量级。平均电流是"高峰和睡眠加权平均"的结果，所以"睡眠够深、醒着够短"比"醒着的时候省一点"重要得多
+1. **"一直开着"在电池上活不了多久**。哪怕只有 5 mA 平均电流，18650 也撑不过三周。想用几个月，平均电流必须压到百微安级，唯一的办法是"深睡眠 + 定时醒来干活"。
+2. **WiFi 发射瞬间是几百毫安**（S3 数据手册表 5-7：802.11b 21 dBm 峰值 340 mA），比平均电流高几个数量级。平均电流是"高峰和睡眠加权平均"的结果，所以"睡眠够深、醒着够短"比"醒着的时候省一点"重要得多。
 
-**低功耗设计的正确顺序**：定续航目标 → 算允许的平均电流 → 决定睡眠策略 → 测量验证。跳过第一步直接"优化"，往往在错误的层面抠 1µA。
+## 2. 平均电流是算出来的，不是猜的
 
-## 2. 运行中的省电：esp_pm
+占空比模型：
 
-设备"醒着"的阶段也有省电手段——**动态频率 + 自动浅睡**：
+```text
+I_avg = (t_on × I_on + t_sleep × I_sleep) ÷ (t_on + t_sleep)
+```
+
+以 S3 深睡眠 7 µA（数据手册表 5-10，只保留 RTC 内存）、醒来平均 80 mA（连接 WiFi + TLS + 发送的粗估）为例：
+
+| 周期 | 醒着时间 | 平均电流 | 18650 续航 |
+| --- | --- | --- | --- |
+| 5 分钟 | 4 秒 | 1.07 mA | 约 81 天 |
+| 5 分钟 | 1 秒 | 274 µA | 约 317 天 |
+| 1 小时 | 4 秒 | 96 µA | 约 2.5 年 |
+| 1 小时 | 1 秒 | 29 µA | 理论 8 年，实际被自放电主导 |
+
+**这张表纠正一个常见误解**："5 分钟上报一次、每次 4 秒"并不是百微安级，而是 **1 mA 级**，18650 只能撑两个多月。要把平均压到 100 µA，只有两条路：
+
+- 醒着的时间压到 0.4 秒以内（例如用缓存连接、减少 TLS 握手）；
+- 或者把上报周期拉到 1 小时左右。
+
+**先做这张表，再决定优化哪里。** 跳过这一步直接抠睡眠电流，往往在错误的层面省 1 µA。
+
+## 3. 运行中的省电：esp_pm
+
+设备"醒着"的阶段也有省电手段：**动态调频（DFS）+ 空闲自动浅睡**。
 
 ```c
 #include "esp_pm.h"
 
-#if CONFIG_FREERTOS_USE_TICKLESS_IDLE     // menuconfig 里先开 tickless idle
+void pm_init(void)
+{
     esp_pm_config_t pm = {
         .max_freq_mhz       = 240,
-        .min_freq_mhz       = 40,           // 没活干时降到 40MHz（省电约 5 倍）
-        .light_sleep_enable = true,         // ★ 空闲时自动进 Light Sleep
+        .min_freq_mhz       = 40,      /* 没活干时降到 40 MHz */
+        .light_sleep_enable = true,    /* 空闲时自动进 Light-sleep */
     };
     ESP_ERROR_CHECK(esp_pm_configure(&pm));
-#endif
-```
-
-开了 tickless idle 后，CPU 空闲时自动降频甚至进 Light Sleep。代价是唤醒有延迟、外设时序可能受影响——所以叫"免费但有代价的省电"。**联网常态的设备（充电款）开它就够了；电池款还得靠深睡眠。**
-
-其他运行期省电手段：
-
-| 手段 | 效果 |
-| --- | --- |
-| 关掉 LED（电源指示灯常亮能吃 1mA） | 很大——1mA 就够把 500mAh 电池的续航砍半 |
-| 用 GPIO 切断外设电源（load switch） | 传感器常开能吃几 mA |
-| 减少日志输出 | 串口每个字节都是电 |
-| 降低主频 | 性能换电 |
-
-## 3. 三种睡眠模式
-
-| 模式 | 电流 | 唤醒时间 | 内存保留 | 唤醒源 |
-| --- | --- | --- | --- | --- |
-| Modem Sleep | mA 级 | 快 | 全保留 | WiFi 活动 |
-| Light Sleep | ～100µA | 1ms 以内 | 全保留 | GPIO、UART、定时器 |
-| Deep Sleep | ～10µA | ～250ms（唤醒后要重跑初始化） | **只剩 RTC 域** | GPIO（限 RTC 脚）、定时器、触摸 |
-
-**Deep Sleep 的机理**：断掉 CPU、内存、绝大多数外设的电源，只留"RTC 域"（一个小的常电区）维持定时器和少量记忆——相当于设备"假死"，醒来等于重新上电、从头跑 app_main。
-
-**Deep Sleep 只有 RTC 域引脚能唤醒**（S3 上是 GPIO0～21 的一部分）——这是最常踩的坑：把唤醒按键接到 GPIO35 想当然，实际根本唤不醒。**这个范围也是按型号变的**：经典 ESP32 是 0/2/4/12-15/25-27/32-39，C3 只有 GPIO0～5——换型号先查[移植指南](../../reference/porting)。
-
-```c
-#include "esp_sleep.h"
-
-// 配置唤醒源（睡前配置）
-esp_sleep_enable_ext0_wakeup(GPIO_NUM_0, 0);              // GPIO0 低电平唤醒
-esp_sleep_enable_ext1_wakeup(BIT(1) | BIT(5), ESP_EXT1_WAKEUP_ANY_LOW);
-esp_sleep_enable_timer_wakeup(60ULL * 1000000ULL);        // 60 秒定时唤醒（单位微秒）
-esp_sleep_enable_touch_wakeup();                          // 电容触摸唤醒（L4 的触摸）
-
-// 进睡（这行之后程序不再执行——唤醒后从 app_main 重新开始）
-esp_deep_sleep_start();
-```
-
-## 4. 数据持久化：深睡眠的关键
-
-深睡眠会丢掉普通 RAM——**"睡前的状态"必须存下来，醒来才接得上**：
-
-⚠️ RTC 内存（`RTC_SLOW_ATTR` 标记的变量）虽然睡后保留，但只有几 KB 且不可靠，只放"唤醒次数"这种小计数：
-
-```c
-static RTC_SLOW_ATTR int wake_count = 0;   // 深睡眠后还在（但别放重要数据）
-```
-
-**正规做法是进睡眠前把数据写进 NVS**（[上一章](./storage)）：
-
-```c
-// 睡眠前
-nvs_set_u32(h, "sample_count", count);
-nvs_commit(h);
-esp_deep_sleep_start();
-
-// 唤醒后（app_main 里）
-nvs_get_u32(h, "sample_count", &count);    // 接上睡前的状态
-```
-
-## 5. 一个完整的低功耗项目模板
-
-周期上报设备的完整骨架——"醒、干、存、睡"四拍：
-
-```mermaid
-flowchart TD
-  A[唤醒] --> B[读 NVS<br/>取上次状态]
-  B --> C[初始化外设]
-  C --> D[采集 + 上传]
-  D --> E[写 NVS 存本次数据]
-  E --> F[配置唤醒源]
-  F --> G[esp_deep_sleep_start]
-  G -->|定时到| A
-```
-
-```c
-void app_main(void) {
-    nvs_flash_init();
-    nvs_handle_t h; nvs_open("app", NVS_READWRITE, &h);
-
-    // 1. 接上前世
-    uint32_t count = 0;
-    nvs_get_u32(h, "count", &count);
-    ESP_LOGI(TAG, "第 %lu 次唤醒", (unsigned long)count);
-
-    // 2. 干活：采集 + 上传
-    init_sensor();
-    float v = read_voltage();
-    publish_to_cloud(v);              // 连网 + 发送 + 断开
-
-    // 3. 存今生
-    count++;
-    nvs_set_u32(h, "count", count);
-    nvs_commit(h);
-    nvs_close(h);
-
-    // 4. 睡
-    esp_sleep_enable_timer_wakeup(300ULL * 1000000ULL);    // 5 分钟
-    esp_deep_sleep_start();
 }
 ```
 
-**每次唤醒约 3～5 秒**（重连 WiFi + TLS + 发送），5 分钟一次的话，一天 288 次唤醒 × 4 秒 ≈ 19 分钟醒着——占空比 1.3%，平均电流被压到百微安级，电池能撑几个月。**把这段骨架跑通，你就掌握了低功耗设计的核心模式。**
+前提是 menuconfig 里打开 `CONFIG_PM_ENABLE`，自动浅睡还要求 `CONFIG_FREERTOS_USE_TICKLESS_IDLE`。**没开 tickless 就调 `esp_pm_configure()` 会返回 `ESP_ERR_NOT_SUPPORTED`**，不是配置写错了。
 
-## 6. 测量：不测就是瞎猜
+电源管理锁决定"谁不让降频/睡觉"：
 
-优化前后都要测：
+| 锁 | 作用 | 典型持有者 |
+| --- | --- | --- |
+| `ESP_PM_CPU_FREQ_MAX` | CPU 锁在 `max_freq_mhz` | 计算密集任务、中断延迟敏感代码 |
+| `ESP_PM_APB_FREQ_MAX` | APB 锁在最高频率（ESP32 为 80 MHz） | 外设寄存器访问、SPI/I2S 传输 |
+| `ESP_PM_NO_LIGHT_SLEEP` | 禁止自动浅睡 | 需要连续响应的 GPIO/外设 |
 
 ```c
-// 软件侧：打印各睡眠状态的时间统计
-#include "esp_pm.h"
-esp_pm_dump_locks(stdout);       // 看是谁"锁着"不让睡觉（电源锁）
+static esp_pm_lock_handle_t s_cpu_lock;
+
+void burst_init(void)
+{
+    /* 锁只创建一次，通常放在初始化阶段 */
+    ESP_ERROR_CHECK(esp_pm_lock_create(ESP_PM_CPU_FREQ_MAX, 0, "burst", &s_cpu_lock));
+}
+
+void burst_begin(void)
+{
+    ESP_ERROR_CHECK(esp_pm_lock_acquire(s_cpu_lock));
+}
+
+void burst_end(void)
+{
+    ESP_ERROR_CHECK(esp_pm_lock_release(s_cpu_lock));
+}
 ```
 
-外部测量：
+锁是**计数**语义：acquire 几次就要 release 几次。忘了 release，系统就永远不降频——这类 bug 用 `esp_pm_dump_locks(stdout)` 查，它会列出当前所有锁和持有状态。
 
-| 工具 | 测什么 |
-| --- | --- |
-| USB 电流表（十几块） | 粗看运行/睡眠的电流档位 |
-| 万用表 µA 档串联 | 睡眠电流的精确值（µA 级要四位半表） |
-| 电流波形仪 / 功耗分析仪 | 完整的"醒睡波形"——优化利器 |
+:::warning[DFS 的代价是延迟与定时精度]
+打开 DFS 后，中断响应会多出切换时间（文档给的量级：最小 0.2 µs，40 MHz 切到 80 MHz 时最大约 40 µs）。**外设时钟源要选不受 APB 影响的 REF_TICK/XTAL**，否则 UART 波特率、定时器计数都会随主频变。
 
-**常见测量陷阱**：睡眠电流测出来几 mA 而不是 10µA？——逐个排查：LED 没关、某个传感器没断电、上拉电阻在往地漏电、没真正进深睡（某个 esp_pm 锁挂着）。
+自动浅睡还会用定时器唤醒，**不要再手动配置 timer wakeup 源**，两者会打架。
+:::
 
-## 7. 常见陷阱
+## 4. 三种睡眠：modem、light、deep
 
-| 陷阱 | 表现 |
-| --- | --- |
-| 唤醒源接到非 RTC 引脚 | 永远不唤醒 |
-| 深睡眠里没保存数据 | 唤醒后数据全丢、从头再来 |
-| 唤醒后立刻又睡 | 没等外设稳定，采集到无效值 |
-| 电源指示灯一直亮 | 续航算错一个数量级 |
-| RTC_SLOW_ATTR 存太多 | RTC 内存就那么点，链接失败 |
-| 忘了 WiFi 的"善后" | 上传完没断开/没关射频，电流降不下去 |
-| 电流表测不准 µA | 表的量程/精度不够，或没串进主回路 |
+| 模式 | 保持什么 | 电流（S3 数据手册） | 唤醒后 | 唤醒源 |
+| --- | --- | --- | --- | --- |
+| Modem-sleep | CPU 运行，WiFi 连接保持 | 13.2 ～ 107.9 mA（表 5-9） | 继续执行 | WiFi/BT 事件 |
+| Light-sleep | 数字外设、大部分 RAM、CPU 状态保留 | 240 µA（表 5-10） | 从暂停处继续 | 定时器、GPIO、UART、触摸 |
+| Deep-sleep | 只剩 RTC 控制器、ULP、RTC FAST/SLOW | 7 µA（只保留 RTC 内存） | **从复位向量重新启动** | 定时器、ext0/ext1、触摸、ULP |
+| Power off | 全关 | 1 µA | 上电复位 | CHIP_PU |
+
+**Light-sleep 是"暂停"，Deep-sleep 是"假死"**：前者醒来接着执行，全局变量还在；后者醒来等于重新上电，普通 RAM 全丢，`app_main` 从头跑。
+
+:::danger[睡眠期间 WiFi/BT 连接不保持]
+ESP-IDF 文档明确：进入 Light-sleep 或 Deep-sleep 前必须关掉 WiFi/蓝牙（`esp_wifi_stop()` 等），**连接不会在睡眠中维持**。想让连接不断，只能用 Modem-sleep + 自动浅睡，让驱动在需要收包时把芯片叫醒。
+:::
+
+**Deep-sleep 的唤醒时间没有手册保证值**：它等于一次复位启动（bootloader + Flash + 初始化），几十到几百毫秒都有可能，取决于 Flash 型号、分区和初始化代码。**要用就自己测**，不要照抄网上的"250 ms"。
+
+## 5. 唤醒源：定时、引脚、触摸、UART
+
+| 唤醒源 | API | Light | Deep | 说明 |
+| --- | --- | --- | --- | --- |
+| 定时器 | `esp_sleep_enable_timer_wakeup()` | 是 | 是 | 单位微秒，最常用 |
+| ext0 | `esp_sleep_enable_ext0_wakeup()` | 是 | 是 | 单个 RTC GPIO，按电平触发 |
+| ext1 | `esp_sleep_enable_ext1_wakeup_io()` | 是 | 是 | 多个 RTC GPIO，可任意高/任意低 |
+| 触摸 | `esp_sleep_enable_touchpad_wakeup()` | 是 | 是 | 需要触摸通道配置 |
+| UART | `esp_sleep_enable_uart_wakeup()` | 是 | 否 | 仅浅睡，靠 RXD 翻转唤醒 |
+| GPIO | `esp_sleep_enable_gpio_wakeup()` | 是 | 视芯片 | 浅睡常用；深睡用 ext0/ext1 |
+
+```c
+#include "esp_sleep.h"
+#include "esp_bit_defs.h"
+
+void sleep_now(void)
+{
+    esp_sleep_enable_timer_wakeup(300ULL * 1000000ULL);   /* 5 分钟 */
+    esp_sleep_enable_ext0_wakeup(GPIO_NUM_0, 0);          /* 按键低电平 */
+
+    /* 多引脚：S3 支持 ANY_LOW；经典 ESP32 只有 ALL_LOW / ANY_HIGH */
+    esp_sleep_enable_ext1_wakeup_io(BIT64(GPIO_NUM_2) | BIT64(GPIO_NUM_3),
+                                    ESP_EXT1_WAKEUP_ANY_LOW);
+
+    esp_deep_sleep_start();                               /* 不再返回 */
+}
+
+void print_wakeup_reason(void)
+{
+    switch (esp_sleep_get_wakeup_cause()) {
+    case ESP_SLEEP_WAKEUP_TIMER:  ESP_LOGI(TAG, "wake: timer");  break;
+    case ESP_SLEEP_WAKEUP_EXT0:   ESP_LOGI(TAG, "wake: ext0");   break;
+    case ESP_SLEEP_WAKEUP_EXT1:   ESP_LOGI(TAG, "wake: ext1");   break;
+    default:                      ESP_LOGI(TAG, "wake: cold boot"); break;
+    }
+}
+```
+
+:::danger[只有 RTC GPIO 能唤醒深睡]
+深睡时普通 GPIO 的电源域已经关了。**把唤醒按键接到非 RTC 脚，永远唤不醒**，而且不会报错。经典 ESP32 的 RTC GPIO 是 0/2/4/12 ～ 15/25 ～ 27/32 ～ 39；S3 是 GPIO0 ～ 21。换芯片先查数据手册的 RTC GPIO 表，或站内的[移植指南](../../reference/porting)。
+
+另外，`esp_sleep_enable_ext1_wakeup()` 在 IDF v6 起会废弃，新代码用 `esp_sleep_enable_ext1_wakeup_io()`。
+:::
+
+多个按键共用一个 ext1 唤醒源时，醒来后要知道"是哪个键按的"：`esp_sleep_get_ext1_wakeup_status()` 返回一个 64 位掩码，第 n 位对应 GPIO n。**先读掩码再清中断/重新配置**，否则第二个键按下时状态已经被覆盖。
+
+```c
+uint64_t status = esp_sleep_get_ext1_wakeup_status();
+for (int gpio = 0; gpio < 64; gpio++) {
+    if (status & BIT64(gpio)) {
+        ESP_LOGI(TAG, "woken by GPIO%d", gpio);
+    }
+}
+```
+
+如果按键是"按一下、松手后系统才启动"，还要考虑**消抖与长按**：深睡醒来时按键可能仍被按住，代码要等释放或超时，否则会立刻又进睡眠。
+
+## 6. 数据持久化：RTC 内存与 NVS
+
+深睡会丢普通 RAM，"睡前的状态"必须存下来。两条路：
+
+| 存储 | 掉电保留 | 深睡保留 | 容量 | 写入代价 | 适合 |
+| --- | --- | --- | --- | --- | --- |
+| `RTC_DATA_ATTR` | 是（RTC 域） | 是 | 几 KB 量级 | 无 Flash 擦写 | 计数器、状态标志、最近一次读数 |
+| NVS | 是 | 是 | 由分区决定 | Flash 擦写，毫秒级 | 配置、校准值、累计量 |
+| 文件系统 | 是 | 是 | 大 | Flash 擦写 | 日志、离线数据 |
+
+正确写法是 `RTC_DATA_ATTR`，不是 `RTC_SLOW_ATTR`：
+
+```c
+#include "esp_attr.h"
+
+RTC_DATA_ATTR static uint32_t s_wake_count;
+RTC_DATA_ATTR static float s_last_temp;
+
+void app_main(void)
+{
+    s_wake_count++;          /* 冷启动时为 0，之后每次唤醒递增 */
+    ESP_LOGI(TAG, "wake #%lu, last temp %.2f",
+             (unsigned long)s_wake_count, s_last_temp);
+    /* ... 采集 ... */
+    s_last_temp = read_temp();
+    /* ... 睡 ... */
+}
+```
+
+:::tip[RTC 变量只在冷启动初始化]
+`RTC_DATA_ATTR` 变量的初值只在**上电/复位**时写入；从深睡唤醒时它保留的是睡前值，不会重新执行初始化。所以"计数器从 0 开始"只在第一次上电成立。
+
+`RTC_SLOW_ATTR` 是给 ULP 程序访问的慢速内存标记，普通变量用它语义不对；`RTC_FAST_ATTR` 则放在 RTC 快速内存，访问更快但容量更小。
+:::
+
+**NVS 不要每次唤醒都写**：一次 commit 是 Flash 写入（可能触发扇区擦除），耗电、耗时，还有寿命问题。累计量可以攒 N 次再写，或者只在"状态变化"时写。NVS 的用法见 [存储](./storage)。
+
+## 7. 一个完整的低功耗项目模板
+
+"醒、干、存、睡"四拍，加上失败重试：
+
+```mermaid
+stateDiagram-v2
+  [*] --> BOOT
+  BOOT --> LOAD: 读 NVS / RTC 状态
+  LOAD --> MEASURE: 初始化外设
+  MEASURE --> UPLOAD: 采集完成
+  UPLOAD --> PERSIST: 发送成功
+  UPLOAD --> RETRY: 失败
+  RETRY --> UPLOAD: 未超上限
+  RETRY --> PERSIST: 超上限，存本地
+  PERSIST --> SLEEP: 写 NVS / RTC
+  SLEEP --> BOOT: 定时或按键唤醒
+```
+
+```c
+typedef enum {
+    ST_LOAD, ST_MEASURE, ST_UPLOAD, ST_PERSIST, ST_SLEEP,
+} state_t;
+
+void app_main(void)
+{
+    state_t st = ST_LOAD;
+    int retry = 0;
+
+    while (1) {
+        switch (st) {
+        case ST_LOAD:
+            nvs_flash_init();
+            s_wake_count++;
+            st = ST_MEASURE;
+            break;
+        case ST_MEASURE:
+            init_sensor();
+            s_last_temp = read_temp();
+            st = ST_UPLOAD;
+            break;
+        case ST_UPLOAD:
+            if (wifi_connect_and_publish(s_last_temp) == ESP_OK) {
+                retry = 0;
+                st = ST_PERSIST;
+            } else if (++retry < 3) {
+                vTaskDelay(pdMS_TO_TICKS(2000));
+            } else {
+                st = ST_PERSIST;      /* 失败也要存，下次补传 */
+            }
+            break;
+        case ST_PERSIST:
+            nvs_save_uint("count", s_wake_count);
+            nvs_save_float("temp", s_last_temp);
+            st = ST_SLEEP;
+            break;
+        case ST_SLEEP:
+            esp_wifi_stop();          /* 睡前必须关射频 */
+            esp_sleep_enable_timer_wakeup(300ULL * 1000000ULL);
+            esp_deep_sleep_start();
+            break;
+        }
+    }
+}
+```
+
+**四个容易漏的点**：
+
+1. 上传失败也要落盘，否则这次数据白采。
+2. 睡前 `esp_wifi_stop()`，否则射频残留电流能到毫安级。
+3. 重试要有上限，别在一个唤醒周期里死磕到电池耗尽。
+4. 醒来先读"上次状态"，再决定这次做什么（补传、校准、进配网）。
+
+**批量上报**是压低平均电流的另一个杠杆：与其每次醒来都连一次网，不如把 N 次采样攒在 NVS/文件里，每 N 次唤醒才连一次。
+
+| 策略 | 平均电流 | 数据延迟 | 适合 |
+| --- | --- | --- | --- |
+| 每次唤醒都上报 | 高（连接开销占大头） | 最低 | 告警、实时控制 |
+| 攒 N 次上报 | 降为约 1/N 的连接开销 | 增加 (N-1) 个周期 | 温湿度、水表、环境监测 |
+| 事件触发 + 定时兜底 | 取决于事件频率 | 事件即时、平时低 | 门磁、振动、漏水 |
+
+攒批时注意：**NVS 写入次数也会随 N 增长**，别把"省连接"换成"写爆 Flash"。可以把一批数据放在一个 blob 里，一次 `nvs_set_blob` 写入。
+
+## 8. 测量：不测就是瞎猜
+
+| 工具 | 测什么 | 局限 |
+| --- | --- | --- |
+| USB 电流表 | 运行/睡眠的档位 | 分辨率与采样率都不够看 µA 脉冲 |
+| 万用表 µA 档 | 睡眠电流的平均值 | 负担电压高，量程切换会中断供电 |
+| 示波器 + 分流电阻 | 完整的醒睡波形 | 需要会算平均，探头地要接对 |
+| 功耗分析仪 | 长时间统计与平均 | 贵 |
+
+**分流电阻要按量程切换**：
+
+| 目标电流 | 分流电阻 | 满量程负担电压 | 注意 |
+| --- | --- | --- | --- |
+| 100 mA 级 | 1 Ω | 100 mV | 3.3 V 系统可接受，但别长时间串着 |
+| 10 mA 级 | 10 Ω | 100 mV | 通用档 |
+| 1 mA 级 | 100 Ω | 100 mV | 睡眠电流常用 |
+| 10 µA 级 | 1 kΩ | 10 mV | 需要 µV 级表或低噪声放大 |
+
+**平均电流要对整个周期积分，不能只读睡眠那一小段**。用示波器抓 10 个完整周期，对电流波形做积分：
+
+```python
+import numpy as np
+
+t = np.array([...])          # 秒
+i = np.array([...])          # 毫安
+q = np.sum((i[:-1] + i[1:]) / 2 * np.diff(t))   # mAs
+avg = q / (t[-1] - t[0])                        # mA
+print("average = %.3f mA" % avg)
+print("18650 life = %.1f days" % (2080 / avg / 24))
+```
+
+**测量闭环**：先算目标平均电流 → 用分流+示波器测一个完整周期 → 与预算对比 → 改占空比或睡眠深度 → 再测。只测"睡眠电流 7 µA"没有意义，因为决定续航的是平均值。
+
+**唤醒时间怎么测**：在 `app_main` 第一行拉高一个空闲 GPIO，进睡前沿再拉低；示波器测"从睡眠电流跌落到 GPIO 翻转"的时间，就是唤醒开销。这个值直接进入你的占空比预算——**唤醒 200 ms、每 5 分钟一次，光唤醒就占 0.067% 的占空比**，比很多传感器的静态电流还大。
+
+## 9. 电源路径也会吃掉你的预算
+
+| 方案 | 效率 | 静态电流 | 适合 |
+| --- | --- | --- | --- |
+| LDO | 约 Vout/Vin（线性） | 几 µA 到几百 µA | 压差小、电流小、怕噪声 |
+| DC-DC（ buck） | 典型 85% ～ 95% | 几 µA 到几十 µA | 压差大、电流大 |
+| 电池直供 | 100%（无转换） | 0 | 电压范围匹配的芯片 |
+
+**深睡 7 µA 的系统，最怕一颗静态电流 50 µA 的 LDO**：芯片睡着了，稳压器还在耗电，整机睡眠电流被它主导。选型时把"静态电流"当第一指标，而不是只看最大输出电流。
+
+**测量点要放在电池端**，不要放在 LDO 输出端。LDO 后的电流不包含转换损耗，也不包含 LDO 自己的静态电流，算出来的续航会偏乐观。
+
+## 10. 常见陷阱
+
+| 陷阱 | 表现 | 解决 |
+| --- | --- | --- |
+| 唤醒源接到非 RTC 引脚 | 永远不唤醒 | 查 RTC GPIO 表，换脚 |
+| 深睡没保存状态 | 唤醒后数据全丢 | `RTC_DATA_ATTR` 或 NVS |
+| 用 `RTC_SLOW_ATTR` 存普通变量 | 语义不对、难排查 | 改 `RTC_DATA_ATTR` |
+| 睡前没关 WiFi | 睡眠电流毫安级 | `esp_wifi_stop()` |
+| 电源指示灯常亮 | 续航算错一个数量级 | 关灯或改用 GPIO 控制 |
+| LDO 静态电流大 | 睡眠电流降不到 µA | 换低 Iq LDO 或 DC-DC |
+| 只测睡眠电流 | 预算与实际不符 | 对完整周期积分 |
+| 万用表 µA 档串在回路里 | 负担电压导致欠压复位 | 用 1 Ω 分流 + 差分测量 |
+| 自动浅睡和手动 timer 打架 | 唤醒时间不可预测 | 只留一种唤醒配置 |
+| 每次唤醒都写 NVS | Flash 磨损、功耗高 | 攒批写、状态变化才写 |
+
+## 本课自检
+
+- [ ] 会用 `容量 × 0.8 ÷ 平均电流` 估算续航，知道 0.8 是假设
+- [ ] 会用占空比公式算平均电流，知道"5 分钟 4 秒"是 1 mA 级而不是 100 µA
+- [ ] 知道 esp_pm 的三个配置项与三种电源锁
+- [ ] 知道自动浅睡要求 tickless idle，且不能与手动 timer 唤醒混用
+- [ ] 能说清 Modem/Light/Deep 三种睡眠保留什么、谁能唤醒
+- [ ] 知道深睡唤醒等于复位启动，唤醒时间必须自己测
+- [ ] 知道只有 RTC GPIO 能唤醒深睡，经典 ESP32 与 S3 的范围不同
+- [ ] 会用 `RTC_DATA_ATTR` 和 NVS，知道 RTC 变量只在冷启动初始化
+- [ ] 会用分流电阻 + 示波器测完整周期，而不是只读睡眠电流
+- [ ] 知道 LDO 静态电流会主导 µA 级睡眠预算
 
 ## 下一步
 
-[安全](./security)
+- 数据要存下来：[存储](./storage)
+- 设备要防住：[安全](./security)
+- 测电流的具体接法：[电流测量与逻辑分析仪](../../hardware/measurement/02-current-logic)
+- ESP32 侧的睡眠 API：[31 低功耗与深度睡眠](../../hardware/esp-basics/31-lowpower) 与 [23 睡眠模式](../../hardware/esp-basics/23-sleep)
+
+## 参考资料
+
+1. Espressif，ESP-IDF Programming Guide，Power Management（DFS、三种电源锁、中断延迟）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/power_management.html
+2. Espressif，ESP-IDF Programming Guide，Sleep Modes（唤醒源、RTC 内存、WiFi/BT 与睡眠）：https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html
+3. Espressif，ESP32 Series Datasheet v5.3，Table 4-2 电源模式、Table 5-4 射频电流：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+4. Espressif，ESP32-S3 Series Datasheet v2.2，Table 5-9 Modem-sleep、Table 5-10 低功耗模式电流：https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
