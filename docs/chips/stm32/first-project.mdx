@@ -281,6 +281,77 @@ stm32flash -b 115200 -w build/firmware.bin -v -g 0x0 COM3
 
 想知道时钟**真的**是 72 MHz 而不是"看着像 72 MHz"，两个办法：调试时在 `main` 里看 `SystemCoreClock` 变量的值（HAL 在 `HAL_RCC_ClockConfig` 里算好它）；或者把 MCO 引脚配成输出 SYSCLK，用示波器直接量（做法见[时钟系统深入](./clock-deep)的"把时钟输出到引脚"一节）。波特率不对、`HAL_Delay` 慢一倍这类"玄学问题"，用这两个办法十分钟就能定位。
 
+## 8. 工程目录与编译产物速查
+
+CubeMX 生成的工程不是"一堆文件"，而是有固定分工。以 F103C8T6 + CubeIDE 为例：
+
+```text
+Blink/
+├── Blink.ioc                  ← CubeMX 的"唯一真相"：引脚、时钟、外设配置
+├── .mxproject                 ← CubeMX 的缓存元数据
+├── Core/
+│   ├── Inc/                   ← main.h、stm32f1xx_hal_conf.h、stm32f1xx_it.h
+│   ├── Src/                   ← main.c、stm32f1xx_it.c、stm32f1xx_hal_msp.c、system_stm32f1xx.c
+│   └── Startup/               ← startup_stm32f103xb.s（向量表与复位入口）
+├── Drivers/
+│   ├── CMSIS/                 ← Cortex-M 内核头文件与设备头文件
+│   └── STM32F1xx_HAL_Driver/  ← HAL 的 Inc/ 与 Src/
+├── Middlewares/               ← 勾了 FreeRTOS/USB 才有
+├── STM32F103C8TX_FLASH.ld     ← 链接脚本：Flash/RAM 起止、栈堆大小
+└── build/（CubeIDE 常叫 Debug/）← 编译产物，不该进 git
+```
+
+四个产物分别给谁用：
+
+| 产物 | 是什么 | 给谁用 | 注意 |
+| --- | --- | --- | --- |
+| `.elf` | 带符号与调试信息的可执行文件 | ST-Link/CubeIDE 调试、`arm-none-eabi-size` | 调试必须用它；不是唯一可烧录格式 |
+| `.hex` | Intel HEX，带地址记录 | STM32CubeProgrammer、ST-Link Utility、串口 bootloader | 地址已包含，工具不用再问起始地址 |
+| `.bin` | 纯二进制，没有地址信息 | `stm32flash`、IAP/OTA、量产夹具 | 烧录时必须显式给起始地址（F103 是 `0x08000000`） |
+| `.map` | 链接器生成的"每个字节去了哪" | 人看：Flash/RAM 余量、栈堆、被裁掉的段 | 不烧进芯片 |
+
+`arm-none-eabi-size` 的三个数怎么读：
+
+| 列 | 包含什么 | 落在哪 | 计入 Flash？ | 计入 RAM？ |
+| --- | --- | --- | --- | --- |
+| `text` | `.text`（代码）+ `.rodata`（常量、字符串）+ 向量表这类只读段 | Flash | 是 | 否 |
+| `data` | 已初始化的全局/静态变量 | Flash 存初值，运行时拷到 RAM | 是（初值） | 是 |
+| `bss` | 未初始化或初值为 0 的全局/静态变量 | RAM，启动时清零 | 否 | 是 |
+
+所以估算口径是：
+
+```text
+Flash ≈ text + data
+RAM   ≈ data + bss + 栈 + 堆
+```
+
+`.data` 之所以在两边都出现，是因为启动文件要把它的初值从 Flash 拷到 RAM；`.bss` 不占 Flash，但启动时要把对应 RAM 清零。栈和堆不在 `size` 的 `bss` 里，它们由链接脚本的 `_Min_Stack_Size`、`_Min_Heap_Size` 预留，看 `.map` 里的 `_estack` 与 `_ebss` 之差最直接。
+
+编译选项对体积的影响，别背结论、用 `size` 量：
+
+| 选项 | 典型用途 | 对体积/调试的影响 |
+| --- | --- | --- |
+| `-Og` | CubeIDE 默认的 Debug | 保留较多调试信息，代码比 `-O2` 大、比 `-O0` 小 |
+| `-O2` | Release | 内联、循环优化后可能更大也可能更小，必须实测 |
+| `-Os` | Flash 紧张 | 优先压体积，速度让位 |
+| `-flto` | 跨文件优化 | 常能再压一点，但调试体验变差、链接要带 LTO 插件 |
+| `--specs=nano.specs` | newlib-nano | 换掉体积大的 `printf`/`scanf`，浮点格式化默认被裁 |
+| `-Wl,--gc-sections` | 配合 `-ffunction-sections -fdata-sections` | 删掉没被引用的函数/数据；被向量表或函数指针引用的不会被删 |
+
+最后一张表：哪些文件该进 git。
+
+| 文件/目录 | 进 git？ | 理由 |
+| --- | --- | --- |
+| `.ioc` | **要** | 它是工程的"源文件"，没有它就没法重新生成 |
+| `Core/Inc`、`Core/Src` | **要** | 你的代码和 CubeMX 生成的初始化都在这里 |
+| `Core/Startup`、`*.ld` | **要** | 启动文件与内存布局是工程的一部分 |
+| `Drivers/` | 建议要 | 保证换机器能直接编译；团队统一用 CubeMX 重新生成时可省 |
+| `Middlewares/` | 建议要 | 同上；用包管理器拉取的除外 |
+| `build/`、`Debug/`、`*.o`、`*.d` | **不要** | 可再生产物，进 git 只会制造冲突 |
+| `*.elf`、`*.hex`、`*.bin`、`*.map` | **不要** | 发布产物单独归档，不跟源码混在一起 |
+
+一条实用纪律：**改配置只改 `.ioc`，然后重新生成；改代码只改 `USER CODE` 区**。两者混着改，下一次 Generate Code 就会把手工修改覆盖掉。
+
 ## 常见坑
 
 | 症状 | 病根 |
@@ -307,4 +378,8 @@ stm32flash -b 115200 -w build/firmware.bin -v -g 0x0 COM3
 - ST《PM0056 — STM32F10xxx/20xxx/21xxx/L1xxxx Cortex-M3 编程手册》——向量表、NVIC 与异常模型：[PDF](https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf)
 - ST《AN2586 — STM32F10xxx hardware development: getting started》——供电、复位、时钟与启动配置的硬件要求：[PDF](https://www.st.com/resource/en/application_note/an2586-stm32f10xxx-hardware-development-stmicroelectronics.pdf)
 - ST《AN2606 — STM32 microcontroller system memory boot mode》——内置 bootloader 支持的接口、USART1（PA9/PA10）与串口协议参数：[PDF](https://www.st.com/resource/en/application_note/cd00167594-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf)
+- ST《UM1718 — STM32CubeMX 用户手册》——工程创建、`.ioc` 配置文件与代码生成流程：[PDF](https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf)
+- GNU Binutils《size》——Berkeley 格式的 `text`/`data`/`bss` 口径（只读数据计入 `text`）：[size](https://sourceware.org/binutils/docs/binutils/size.html)
+- GNU ld《Options》——`--gc-sections` 按符号与重定位回收未引用输入段：[ld Options](https://sourceware.org/binutils/docs/ld/Options.html)
+- GCC《Options That Control Optimization》——`-Og`、`-O2`、`-Os` 的取舍与 `-ffunction-sections`/`-fdata-sections` 的用途：[Optimize Options](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)
 - `stm32flash` 的用法（`-b/-w/-v/-g` 参数）以工具自带帮助为准：`stm32flash -h`

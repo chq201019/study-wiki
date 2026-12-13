@@ -285,6 +285,52 @@ flowchart TD
 | 中断服务函数里做了太多事 | ESP32 推荐 ISR 入队、任务处理（`xQueueSendFromISR`），STM32 习惯同样适用 |
 | ISR 一跑就崩 | 没加 `IRAM_ATTR`，cache 关闭期间取指失败 |
 
+## 附录：双体系 API 速查表
+
+把常用动作压成一张表，换芯片时先在这里找对应项，再去查具体页。表中 STM32 列以 HAL + CMSIS-RTOS v2 为准（CubeMX 勾 FreeRTOS 后生成的就是这一套）。
+
+| 功能 | ESP-IDF | STM32 HAL / CMSIS-RTOS | 一句话差异 |
+| --- | --- | --- | --- |
+| GPIO 输出 | `gpio_set_level` | `HAL_GPIO_WritePin` | ESP32 传引脚号，STM32 传端口 + 引脚宏 |
+| GPIO 输入 | `gpio_get_level` | `HAL_GPIO_ReadPin` | 同上 |
+| GPIO 配置 | `gpio_config` | `HAL_GPIO_Init`（CubeMX 生成） | ESP32 运行期填结构体，STM32 编译期定死 |
+| GPIO 中断注册 | `gpio_install_isr_service` + `gpio_isr_handler_add` | `HAL_NVIC_EnableIRQ` + `HAL_GPIO_EXTI_Callback` | ESP32 有统一 ISR 服务，STM32 走 NVIC + 弱回调 |
+| UART 发送 | `uart_write_bytes` | `HAL_UART_Transmit` | ESP32 写入驱动缓冲（缓冲为 0 时阻塞到发完），STM32 阻塞到发完或超时 |
+| UART 接收 | `uart_read_bytes` | `HAL_UART_Receive` | 都要给超时；ESP32 还可走事件队列 |
+| UART 中断接收 | `uart_driver_install` + 事件队列 | `HAL_UART_Receive_IT` + `HAL_UART_RxCpltCallback` | ESP32 是"驱动 + 队列"，STM32 是"启动一次收一个" |
+| PWM 占空比 | `ledc_set_duty` + `ledc_update_duty` | `__HAL_TIM_SET_COMPARE` | ESP32 要提交才生效，STM32 写比较寄存器即生效 |
+| ADC 单次 | `adc_oneshot_read` | `HAL_ADC_Start` + `PollForConversion` + `GetValue` | ESP32 一步读，STM32 三步走 |
+| I2C 写 | `i2c_master_transmit` | `HAL_I2C_Master_Transmit` | ESP32 传 7 位地址，STM32 传左移后的 8 位地址 |
+| I2C 读 | `i2c_master_receive` | `HAL_I2C_Master_Receive` | 同上 |
+| SPI 收发 | `spi_device_transmit` / `spi_device_receive` | `HAL_SPI_Transmit` / `HAL_SPI_Receive` | ESP32 先加设备再收发，STM32 直接操作外设 |
+| 定时器周期中断 | `esp_timer_start_periodic` | `HAL_TIM_Base_Start_IT` + `HAL_TIM_PeriodElapsedCallback` | ESP32 是软件定时器，STM32 是硬件定时器 |
+| 看门狗喂狗 | `esp_task_wdt_reset` | `HAL_IWDG_Refresh` | ESP32 看任务，STM32 看硬件计数器 |
+| 低功耗睡眠 | `esp_light_sleep_start` | `HAL_PWR_EnterSTOPMode` | ESP32 唤醒源多，STM32 醒来后要重配时钟 |
+| 日志 | `ESP_LOGI` | `printf` + `fputc` 重定向 | ESP32 自带分级日志，STM32 要自己接串口 |
+| 任务创建 | `xTaskCreate` | `osThreadNew` | 栈单位不同：字 vs 字节 |
+| 任务延时 | `vTaskDelay(pdMS_TO_TICKS(n))` | `osDelay(n)` | ESP32 必须自己换算 tick，CMSIS 直接给毫秒 |
+| 队列发送 | `xQueueSend` | `osMessageQueuePut` | 语义相同，超时参数单位不同 |
+| 信号量获取 | `xSemaphoreTake` | `osSemaphoreAcquire` | 同上 |
+| 事件组 | `xEventGroupSetBits` | `osEventFlagsSet` | 位宽与 API 名不同 |
+| 临界区 | `portENTER_CRITICAL` | `__disable_irq` / `taskENTER_CRITICAL` | STM32 裸机常用关中断，RTOS 下用任务临界区 |
+| ISR 属性 | `IRAM_ATTR` | 无对应物 | ESP32 要防 cache 关闭，STM32 ISR 本就在 Flash |
+| 复位原因 | `esp_reset_reason` | `__HAL_RCC_GET_FLAG` + `__HAL_RCC_CLEAR_RESET_FLAGS` | ESP32 一个枚举，STM32 逐位查标志 |
+| Flash 分区 | `esp_partition_find_first` / `esp_partition_read` | 链接脚本 + 直接地址 | ESP32 有分区表，STM32 靠 `.ld` 划地盘 |
+| OTA / IAP | `esp_ota_begin` / `esp_ota_write` / `esp_ota_end` | 自写 bootloader + 改 `VTOR` | ESP32 是基础设施，STM32 是作业 |
+| 参数存储 | `nvs_set_blob` / `nvs_get_blob` | 无对应物（Flash 页 / 外挂 EEPROM） | ESP32 有 NVS，STM32 要自己管擦写寿命 |
+| 芯片温度 | `temperature_sensor_get_celsius` | ADC 内部通道 + 出厂校准值 | 都要先看手册的校准系数 |
+| 唯一 ID | `esp_efuse_mac_get_default` | `HAL_GetUIDw0/1/2` | ESP32 用 MAC，STM32 用 96 位 UID |
+
+表里的函数名按 ESP-IDF v5.x 与 STM32CubeF1 的常见版本写；换大版本时以本地头文件为准，别把旧函数名硬套到新库上。
+
+三条最容易踩的差异：
+
+1. **引脚是变量还是宏**。ESP-IDF 的驱动函数普遍带 `gpio_num` 参数，所以能写"传引脚号"的通用驱动；STM32 的 `GPIO_TypeDef*` + `Pin` 是编译期常量，驱动通常把这两个打包成句柄。把 ESP32 的驱动直接搬到 STM32，第一件事就是把"运行时引脚"改成"宏 + 句柄"。
+2. **RTOS 栈的单位**。FreeRTOS 原生 `xTaskCreate` 的栈深度按"字"（word）算，CMSIS-RTOS v2 的 `stack_size` 按"字节"算。同样写 `512`，STM32 侧只有 ESP32 侧的四分之一，任务一大就溢出。
+3. **ISR 能做什么**。ESP32 的 ISR 默认在 Flash，Flash 操作期间 cache 关闭，所以**需要在 Flash 操作期间也能跑的 ISR**必须加 `IRAM_ATTR`，并在 `esp_intr_alloc` 时带 `ESP_INTR_FLAG_IRAM`；STM32 的 ISR 在片内 Flash 原地执行，没有这个属性，但同样不能阻塞、不能调用非 ISR 安全的函数。两边都该"ISR 只置标志/入队，任务里干活"。
+
+这张表不替代手册：函数名对上之后，仍要回各自页面确认参数顺序、超时单位与返回值语义——**迁移事故大多不是"找不到函数"，而是"函数找到了、语义按老习惯用"**。
+
 ## 9. 收束：学完两颗之后
 
 到这里你已经踩过两个大厂的完整体系，可以抽象出**"任何 MCU 通用学习模板"**：
@@ -314,6 +360,11 @@ flowchart TD
 - Espressif《ESP-IDF Programming Guide — ADC Oneshot》——衰减档与位宽配置：[ADC oneshot](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc_oneshot.html)
 - Espressif《ESP-IDF Programming Guide — Interrupt Allocation》——`ESP_INTR_FLAG_IRAM` 与 ISR 的 IRAM 约束：[Interrupt Allocation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/intr_alloc.html)
 - Espressif《ESP-IDF Programming Guide — FreeRTOS (IDF)》——任务创建与优先级配置：[FreeRTOS](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/freertos_idf.html)
+- Espressif《ESP-IDF Programming Guide — I2C Master》——`i2c_master_transmit`/`i2c_master_receive` 与 7 位地址：[I2C](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html)
+- Espressif《ESP-IDF Programming Guide — SPI Master》——`spi_device_transmit` 与设备句柄模型：[SPI](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/spi_master.html)
+- Espressif《ESP-IDF Programming Guide — ESP Timer》——`esp_timer_start_periodic` 与软件定时器：[ESP Timer](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/esp_timer.html)
+- Espressif《ESP-IDF Programming Guide — Watchdog》——任务看门狗与 `esp_task_wdt_reset`：[WDT](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/wdts.html)
+- Espressif《ESP-IDF Programming Guide — Sleep Modes》——`esp_light_sleep_start` 与唤醒源：[Sleep](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/sleep_modes.html)
 - ST《RM0008 — STM32F10xxx 参考手册》——第 7 章 RCC（APB1 ≤ 36 MHz、APB2 ≤ 72 MHz）、§3.3.3 读访问延迟、ADC 与 USB 预分频：[PDF](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
 - ST《PM0056 — Cortex-M3 编程手册》——NVIC 优先级分组与异常模型：[PDF](https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf)
 - Arm《CMSIS-RTOS v2 文档》——`osThreadNew`、`osDelay` 与栈大小的字节单位：[CMSIS-RTOS2](https://arm-software.github.io/CMSIS_5/RTOS2/html/index.html)
