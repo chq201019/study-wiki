@@ -244,7 +244,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: '射频与天线（4 篇）',
+      label: '射频与天线（5 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/rf/index'},
       items: [
@@ -253,6 +253,18 @@ const sidebars: SidebarsConfig = {
         'hardware/rf/02-impedance-matching',
         'hardware/rf/03-2g4-layout',
         'hardware/rf/04-certification',
+        'hardware/rf/05-lora',
+      ],
+    },
+    {
+      type: 'category',
+      label: '工业现场总线（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/fieldbus/index'},
+      items: [
+        'hardware/fieldbus/index',
+        'hardware/fieldbus/01-rs485',
+        'hardware/fieldbus/02-modbus',
       ],
     },
     {
