@@ -1716,11 +1716,41 @@
       "desc_len": 65,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif, ESP-IDF Programming Guide — Bluetooth LE Overview（两个主机栈的差异、S3 支持矩阵）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/ble/overview.html"
+        },
+        {
+          "title": "Espressif, BLE Getting Started — Device Discovery（40 个信道、31 字节、扩展广播、广播间隔 20 ms～10.24 s、包结构）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/ble/get-started/ble-device-discovery.html"
+        },
+        {
+          "title": "Espressif, BLE Getting Started — Connection（连接间隔 7.5 ms～4 s、从机延迟、监督超时、MTU 23/247）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/ble/get-started/ble-connection.html"
+        },
+        {
+          "title": "Espressif, BLE Getting Started — Data Exchange（GATT 服务/特征/描述符、CCCD）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/ble/get-started/ble-data-exchange.html"
+        },
+        {
+          "title": "Espressif, ESP-IDF Programming Guide — SMP（配对、绑定、认证、MITM）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/ble/smp.html"
+        },
+        {
+          "title": "Espressif, ESP-IDF API Reference — NimBLE-based Host APIs（初始化顺序、`nimble_port_freertos_init`）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/bluetooth/nimble/index.html"
+        },
+        {
+          "title": "Espressif, ESP32-S3 Series Datasheet v2.2（Table 5-8 BLE 发射/接收电流、特性表 Deep-sleep 7 µA、BLE 5 特性）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 167 行补到 285 行：广播包布局、连接参数取舍、GATT 与 MTU、配对绑定与隐私、NimBLE/Bluedroid、功耗预算、手机调试；≥3 段代码、连接状态 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 7
     },
     "docs/course/l5-wireless/esp-mesh-now.mdx": {
       "title": "ESP-MESH 与 ESP-NOW",
@@ -1792,11 +1822,37 @@
       "desc_len": 83,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif, ESP-IDF Programming Guide — lwIP（Supported APIs、Netconn API、Limitations、Performance Optimization、…",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/lwip.html"
+        },
+        {
+          "title": "Espressif, ESP-IDF API Reference — esp_http_client（`timeout_ms`、`crt_bundle_attach`、`keep_alive_` 默认值）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_http_client.html"
+        },
+        {
+          "title": "Espressif, ESP-MQTT 文档（Broker URI 与端口、Session、Outbox、Events、`publish` 返回值）",
+          "url": "https://docs.espressif.com/projects/esp-mqtt/en/latest/"
+        },
+        {
+          "title": "Espressif, ESP-IDF API Reference — ESP-TLS（服务器校验、TLS 1.2/1.3 会话复用）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html"
+        },
+        {
+          "title": "Espressif, ESP-IDF v6.1.1 `components/lwip/Kconfig`（本文所有 `CONFIG_LWIP_` 默认值）",
+          "url": "https://github.com/espressif/esp-idf/blob/v6.1.1/components/lwip/Kconfig"
+        },
+        {
+          "title": "Espressif, Wi-Fi Performance and Power Save — Wi-Fi Buffer Usage（TCP 窗口与 WiFi 动态缓冲的匹配关系）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 150 行补到 372 行：lwIP 在 ESP-IDF 的位置与两套 API、TCP/UDP 骨架、HTTP/TLS 边界、内存与连接数估算、MQTT 与重连、故障表；≥3 段代码、数据路径 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/course/l5-wireless/ota.mdx": {
       "title": "OTA 升级",
@@ -1847,11 +1903,41 @@
       "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 2,
+      "sources": [
+        {
+          "title": "Espressif, ESP-IDF Programming Guide — Wi-Fi Driver",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/overview.html"
+        },
+        {
+          "title": "Espressif, Wi-Fi Driver",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/station-scenarios.html"
+        },
+        {
+          "title": "Espressif, Wi-Fi Driver",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html"
+        },
+        {
+          "title": "Espressif, Wi-Fi Driver",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-mac-protocols.html"
+        },
+        {
+          "title": "Espressif, Wi-Fi Driver",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/security-and-roaming.html"
+        },
+        {
+          "title": "Espressif, ESP32 Series Datasheet v5.3（Table 5-4 发射电流 240 mA、Table 5-6 灵敏度与 HT40 差 3 dB）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif, ESP-IDF API Reference — esp_wifi（`esp_wifi_set_ps`、`esp_wifi_set_inactive_time`、`wifi_config_t` 字段）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 169 行补到 330 行：扫描/认证/关联/四次握手、安全模式与 PMF、省电三模式与 DTIM、RSSI/信道/MCS、brownout、AP+STA、重连退避；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 7
     },
     "docs/course/l6-system/ai.mdx": {
       "title": "AI 能力",
@@ -3754,8 +3840,8 @@
       "claim_score": 101,
       "desc_len": 53,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 40,
+      "fixes": 4,
       "sources": [
         {
           "title": "订购表（N4/N8/N16、R2/R8/R16V、H4、U 后缀）与温度范围、PSRAM ECC 说明",
@@ -3804,11 +3890,20 @@
         {
           "title": "家族一览与产品状态",
           "url": "https://www.espressif.com/en/products/socs/esp32"
+        },
+        {
+          "title": "经典 ESP32 模组的 NRND 水印、供电与引脚",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf"
+        },
+        {
+          "title": "S2 的 43 GPIO、320 KB SRAM、单核 240 MHz、无蓝牙",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s2_datasheet_en.pdf"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 119 行补到 286 行：选型决策树、全家族参数表、Flash/PSRAM 后缀读法、开发板形态、采购坑、价格量级；决策树 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 Espressif 各型号数据手册与 WROOM-32 v3.8 核对 40 条：正确 39、已改正 1。NRND/EOL 出处精确化（WROOM-32 v3.8 页脚、ESP32 DS 封面型号表），补 S2 v1.9 与 WROOM-32 v3.8 两份来源。",
+      "source_count": 14
     },
     "docs/hardware/esp-basics/03-hardware.mdx": {
       "title": "03 硬件准备与接线",
@@ -4377,7 +4472,7 @@
       "claim_score": 106,
       "desc_len": 51,
       "issues": [],
-      "claims_checked": 0,
+      "claims_checked": 42,
       "fixes": 3,
       "sources": [
         {
@@ -4399,11 +4494,16 @@
         {
           "title": "Espressif，ESP32-S3 Series Datasheet v2.2，Table 5-5 ADC Characteristics、Table 5-6 ADC Calibration Results",
           "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，ESP-IDF v5.3.5 的 `adc_types.h`（`ADC_ATTEN_DB_11` 已标废弃、取值等同 `ADC_ATTEN_DB_12`；`adc_digi_output_data…",
+          "url": "https://github.com/espressif/esp-idf/blob/v5.3.5/components/hal/include/hal/adc_types.h"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "从 121 行补到 326 行：衰减档与量程、两代校准 API 与芯片差异、oneshot 与 continuous/DMA、过采样与输入阻抗、raw→电压→物理量换算；≥3 段代码、采样链路 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 ESP-IDF ADC oneshot/calibration/continuous 文档、ESP32 DS Table 4-3/4-4 与 ESP32-S3 DS Table 5-5/5-6 核对 42 条：42 条全对；补 adc_types.h 来源（ADC_ATTEN_DB_11 废弃、type1/type2）。",
+      "source_count": 6
     },
     "docs/hardware/esp-basics/36-ble.mdx": {
       "title": "36 BLE 入门",
@@ -4622,11 +4722,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 8,
+      "fixes": 9,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「十个」改为「十一个」，并在专题表尾补「以太网硬件」入口，指向 ./ethernet/；其余段落未动。"
+      "notes": "硬件板块首页把横向专题数从「十一个」改为「十二个」，并在专题表尾补「定位与 GNSS」入口，指向 ./gnss/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -14736,8 +14837,8 @@
       "claim_score": 105,
       "desc_len": 94,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 50,
+      "fixes": 3,
       "sources": [
         {
           "title": "TI DP83848C/DP83848I/DP83848VYB/DP83848YB 数据手册（SNLS266E） — §4.5 时钟接口、§4.8 复位、§4.9 strapping、§5.6 AC 时序（T2.1.…",
@@ -14766,7 +14867,8 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 319 行（id 01-phy-rmii）：MAC 与 PHY 分工、RMII 引脚与时序（50 MHz REF_CLK）、MDIO/MDC、自协商与链路状态、常见 PHY 选型、时钟与复位、链路调试；≥2 段代码、≥3 张表、≥3 条来源。"
+      "notes": "对 DP83848/DP83867 数据手册、ESP-IDF Ethernet 驱动、ESP32 DS 与 IEEE 802.3 核对 50 条：正确 47、已改正 3。示例枚举 ETH_DUPLEX_FULL、EMAC 引脚表出处（附录 A.3 Table 6-3）与 RMII 计数口径已改。",
+      "source_count": 6
     },
     "docs/hardware/ethernet/02-magnetics-poe.mdx": {
       "title": "变压器、RJ45 与 PoE：隔离与供电",
@@ -14778,8 +14880,8 @@
       "claim_score": 137,
       "desc_len": 91,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 52,
+      "fixes": 4,
       "sources": [
         {
           "title": "TI DP83848C/DP83848I/DP83848VYB/DP83848YB 数据手册（SNLS266E） — §5.2 ESD、§7.2.1.1 典型网络电路、§7.2.1.4 磁性件、Table 7-4 变…",
@@ -14804,11 +14906,16 @@
         {
           "title": "Espressif ESP-IDF Ethernet 驱动文档 — PHY 复位与链路检查的软件侧流程。",
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html"
+        },
+        {
+          "title": "IEEE 802.3 标准 — Clause 40 的 1000BASE-T 线对定义（BI_DA～BI_DD）与 PoE 的引脚划分。标准本身收费，线序与寄存器位以 PHY 手册的对应表为准。",
+          "url": "https://standards.ieee.org/ieee/802.3/"
         }
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "新页 302 行（id 02-magnetics-poe）：变压器与共模扼流、RJ45 与 Bob Smith 端接、隔离耐压与爬电、PoE（802.3af/at）检测/分级/供电、PD 接口与散热、链路不通常见原因；≥2 段代码、≥3 张表、≥3 条来源。"
+      "notes": "对 DP83848/DP83867、TPS2375/TPS2378、AN-1469 与 ESP-IDF 驱动核对 52 条：正确 48、已改正 4。Bob Smith 泄放 0.32 A、BMSR 全双工 bit12、Class 4 出处与 DET 窗口已改。",
+      "source_count": 7
     },
     "docs/hardware/ethernet/index.mdx": {
       "title": "以太网硬件：PHY、RMII、变压器与 PoE",
@@ -14839,10 +14946,28 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "u-blox NEO-M8 数据手册（UBX-15031086 R14） — §1.2 特性表、§1.3 Table 1 性能、§1.6 A-GNSS、§1.14 EXTINT、§1.15 TIMEPULSE、§1.…",
+          "url": "https://www.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf"
+        },
+        {
+          "title": "u-blox 8 / M8 接收机描述与协议规范（UBX-13003221 R28） — §13 电源管理（PSMCT/PSMOO）、§14 冷/温/热启动定义、§19.2 时间脉冲建议、§32.10.1 UBX-C…",
+          "url": "https://www.u-blox.com/sites/default/files/products/documents/u-blox8-M8_ReceiverDescrProtSpec_UBX-13003221.pdf"
+        },
+        {
+          "title": "u-blox NEO-M8 产品简介（UBX-16000345 R11） — 变体对照、灵敏度与 TTFF 汇总、备份电压 1.4～3.6 V。",
+          "url": "https://www.u-blox.com/sites/default/files/products/documents/NEO-M8_ProductSummary_UBX-16000345.pdf"
+        },
+        {
+          "title": "u-blox MAX-M10S 数据手册（UBX-20035208 R08） — §1.2 Table 1/Table 2 性能、§3 引脚、天线监控与备份模式。",
+          "url": "https://www.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 313 行（id 01-module-antenna）：GNSS 星座与频点、模块选型（单模/多模、更新率）、有源天线与馈电、冷/温/热启动与 TTFF、灵敏度与遮挡、PCB 天线与接地、功耗与备份电池。",
+      "source_count": 4
     },
     "docs/hardware/gnss/02-nmea-ubx.mdx": {
       "title": "NMEA 与 UBX：把定位数据读出来",
@@ -14856,10 +14981,28 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "u-blox 8 / M8 接收机描述与协议规范（UBX-13003221 R28） — §8.4 Static Hold、§8.5 航向冻结、§8.6 降级导航、§8.7 坐标框架、§9.6 UTC 表示、§9.7…",
+          "url": "https://www.u-blox.com/sites/default/files/products/documents/u-blox8-M8_ReceiverDescrProtSpec_UBX-13003221.pdf"
+        },
+        {
+          "title": "u-blox NEO-M8 数据手册（UBX-15031086 R14） — §1.3 Table 1 时间脉冲精度、§1.16 协议表、§8 Table 15 默认消息与波特率。",
+          "url": "https://www.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf"
+        },
+        {
+          "title": "u-blox NEO-M8 产品简介（UBX-16000345 R11） — 协议与接口汇总、时间脉冲 0.25 Hz～10 MHz。",
+          "url": "https://www.u-blox.com/sites/default/files/products/documents/NEO-M8_ProductSummary_UBX-16000345.pdf"
+        },
+        {
+          "title": "u-blox MAX-M10S 数据手册（UBX-20035208 R08） — §1.4 Table 7 支持的 NMEA 版本（默认 4.11）、§1.2 时间脉冲精度。",
+          "url": "https://www.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 322 行（id 02-nmea-ubx）：NMEA 0183 语句（GGA/RMC/GSA/GSV/VTG）逐字段、校验和、UBX 二进制帧与配置、PPS 授时与漂移、解析代码与常见错误、多系统与坐标转换。",
+      "source_count": 4
     },
     "docs/hardware/gnss/index.mdx": {
       "title": "定位与 GNSS：模块、天线与 NMEA 解析",
@@ -14875,8 +15018,9 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新栏目首页 61 行（不写 id、sidebar_position 0）：为什么需要 GNSS、模块/天线/解析三段分工、两页顺序、与电源/热设计/测量的关系、室内定位与多系统安全边界。",
+      "source_count": 0
     }
   },
   "backlog": [],
@@ -15401,5 +15545,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T21:05:20.462Z"
+  "updated_at": "2026-12-13T21:07:20.707Z"
 }
