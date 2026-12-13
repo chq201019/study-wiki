@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 17,
+  "round": 18,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1709,9 +1709,9 @@
       "title": "BLE 深度",
       "section": "course/l5-wireless",
       "lines": 285,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 17,
+      "status": "verified",
+      "lane": "V",
+      "round": 18,
       "claim_score": 85,
       "desc_len": 65,
       "issues": [],
@@ -1747,7 +1747,7 @@
           "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 167 行补到 285 行：广播包布局、连接参数取舍、GATT 与 MTU、配对绑定与隐私、NimBLE/Bluedroid、功耗预算、手机调试；≥3 段代码、连接状态 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 7
@@ -1815,9 +1815,9 @@
       "title": "lwIP 与网络栈",
       "section": "course/l5-wireless",
       "lines": 372,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 17,
+      "status": "verified",
+      "lane": "V",
+      "round": 18,
       "claim_score": 10,
       "desc_len": 83,
       "issues": [],
@@ -1849,7 +1849,7 @@
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 150 行补到 372 行：lwIP 在 ESP-IDF 的位置与两套 API、TCP/UDP 骨架、HTTP/TLS 边界、内存与连接数估算、MQTT 与重连、故障表；≥3 段代码、数据路径 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -4717,7 +4717,7 @@
       "lines": 87,
       "status": "polished",
       "lane": "Q",
-      "round": 17,
+      "round": 18,
       "claim_score": 3,
       "desc_len": 49,
       "issues": [],
@@ -7149,9 +7149,9 @@
       "title": "01 STM32 是什么",
       "section": "hardware/stm-basics",
       "lines": 129,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 18,
       "claim_score": 29,
       "desc_len": 49,
       "issues": [],
@@ -7159,7 +7159,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/stm-basics/02-vs-esp32.mdx": {
@@ -7183,9 +7183,9 @@
       "title": "03 型号怎么选",
       "section": "hardware/stm-basics",
       "lines": 126,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 18,
       "claim_score": 13,
       "desc_len": 49,
       "issues": [],
@@ -7193,7 +7193,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/stm-basics/04-hardware.mdx": {
@@ -7217,9 +7217,9 @@
       "title": "05 装工具链",
       "section": "hardware/stm-basics",
       "lines": 161,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 18,
       "claim_score": 4,
       "desc_len": 54,
       "issues": [],
@@ -7227,7 +7227,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/hardware/stm-basics/06-first-project.mdx": {
@@ -14938,9 +14938,9 @@
       "title": "GNSS 模块与天线：从冷启动到定位",
       "section": "hardware/gnss",
       "lines": 313,
-      "status": "created",
-      "lane": "E2",
-      "round": 17,
+      "status": "verified",
+      "lane": "V",
+      "round": 18,
       "claim_score": 81,
       "desc_len": 114,
       "issues": [],
@@ -14964,7 +14964,7 @@
           "url": "https://www.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 313 行（id 01-module-antenna）：GNSS 星座与频点、模块选型（单模/多模、更新率）、有源天线与馈电、冷/温/热启动与 TTFF、灵敏度与遮挡、PCB 天线与接地、功耗与备份电池。",
       "source_count": 4
@@ -14973,9 +14973,9 @@
       "title": "NMEA 与 UBX：把定位数据读出来",
       "section": "hardware/gnss",
       "lines": 322,
-      "status": "created",
-      "lane": "E2",
-      "round": 17,
+      "status": "verified",
+      "lane": "V",
+      "round": 18,
       "claim_score": 23,
       "desc_len": 83,
       "issues": [],
@@ -14999,7 +14999,7 @@
           "url": "https://www.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 322 行（id 02-nmea-ubx）：NMEA 0183 语句（GGA/RMC/GSA/GSV/VTG）逐字段、校验和、UBX 二进制帧与配置、PPS 授时与漂移、解析代码与常见错误、多系统与坐标转换。",
       "source_count": 4
@@ -15543,7 +15543,28 @@
         "/docs/hardware/gnss/02-nmea-ubx",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 18,
+      "started_at": "2026-12-14T05:10:00+08:00",
+      "closed_at": "2026-12-13T21:54:56.614Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "2c9963c",
+      "live": [
+        "/docs/hardware/gnss/01-module-antenna",
+        "/docs/hardware/gnss/02-nmea-ubx",
+        "/docs/course/l5-wireless/lwip",
+        "/docs/course/l5-wireless/ble",
+        "/docs/hardware/stm-basics/01-what-is-stm32",
+        "/docs/hardware/stm-basics/03-choose-board",
+        "/docs/hardware/stm-basics/05-toolchain",
+        "/docs/hardware/debug-trace",
+        "/docs/hardware/debug-trace/01-swd-jtag",
+        "/docs/hardware/debug-trace/02-trace",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T21:07:20.707Z"
+  "updated_at": "2026-12-13T21:54:56.660Z"
 }
