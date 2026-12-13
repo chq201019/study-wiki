@@ -112,6 +112,17 @@ const sidebars: SidebarsConfig = {
         'software/rust-embedded/02-embassy',
       ],
     },
+    {
+      type: 'category',
+      label: '嵌入式 DSP（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'software/mcu-dsp/index'},
+      items: [
+        'software/mcu-dsp/index',
+        'software/mcu-dsp/01-filters',
+        'software/mcu-dsp/02-fft',
+      ],
+    },
   ],
   hardwareSidebar: [
     'hardware/index',
