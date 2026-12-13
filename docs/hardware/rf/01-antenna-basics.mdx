@@ -372,6 +372,8 @@ FSPL(dB) = 32.44 + 20 log10(f_MHz) + 20 log10(d_km)
 
 天线只是链路的第一环。匹配怎么做、S11 怎么调，见 [阻抗匹配：50 欧姆不是玄学](./02-impedance-matching)；PCB 上的馈线、过孔、地平面怎么画，见 [2.4G 射频布局](./03-2g4-layout)。协议层的连接与省电，见 [WiFi 深度](../../course/l5-wireless/wifi)；模组选型和引脚，见 [ESP32-S3](../boards/esp/esp32-s3)。
 
+sub-GHz 的 LoRa 把这些结论放大了一号（波长更长、净空要求更大），参数怎么算、怎么入网见 [LoRa 与 LoRaWAN：扩频因子、链路预算与入网](./05-lora)。
+
 ## 参考资料
 
 1. Espressif, *ESP Hardware Design Guidelines — ESP32-S3*，PCB Layout Design 一章。支撑本文：天线周围各方向至少 15 mm 净空、IPEX 座下方所有层挖空、RF 走线 50 Ω 与 CLC 匹配、天线馈点靠板边：[https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html)

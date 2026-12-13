@@ -129,7 +129,7 @@
       "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
       "focus": "新栏目首页：① 这一栏解决什么问题（PLC/电表/变频器/传感器只给 RS-485 口，接上去读不出数）；② 与 CAN/以太网/Modbus TCP 的分工表（距离、速率、节点数、典型场景）；③ 本栏两页目录表与阅读顺序（01 RS-485 物理层 → 02 Modbus 协议）；④ 接线与安全边界（共地、隔离、终端电阻、带电插拔）；⑤ 链接相邻栏目（../pcb/、../power/、../../chips/stm32/can）。不写正文细节，细节交给两篇正文页。",
       "sources": [
-        "https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf",
+        "https://www.modbus.org/file/secure/modbusprotocolspecification.pdf",
         "https://www.ti.com/lit/an/slla070d/slla070d.pdf"
       ],
       "links_required": ["docs/hardware/fieldbus/01-rs485.mdx", "docs/hardware/fieldbus/02-modbus.mdx"]
@@ -145,7 +145,7 @@
       "focus": "① 差分信号与共模范围（−7～+12 V）、接收器门限 ±200 mV、驱动器差分输出；② 单位负载与 32 节点上限、双绞线特性阻抗 120 Ω、终端电阻与失效安全偏置的取值计算（含电源电流估算）；③ 速率与距离的权衡（长度-速率表）；④ RE/DE 时序与总线争用，半双工收发切换要等最后一字节移出（TC 中断）；⑤ 隔离方案（ADM2483/光耦/隔离电源）与 TVS、共模电感、地环路、屏蔽层单点接地；⑥ 星形/菊花链/支线长度禁忌；⑦ 收发器选型表（MAX3485/SP3485/ADM2483/THVD1450）；⑧ 验证：差分探头看波形、终端电阻实测 60 Ω、空闲态偏置电压；⑨ ≥2 段带语言代码（STM32 HAL 的 DE 控制 + UART 中断发送、ESP-IDF 的 RS-485 半双工模式）；⑩ mermaid：总线拓扑与收发时序。",
       "sources": [
         "https://www.ti.com/lit/an/slla070d/slla070d.pdf",
-        "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX3485.pdf",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX3483-MAX3491.pdf",
         "https://www.analog.com/media/en/technical-documentation/data-sheets/ADM2483.pdf",
         "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/uart.html"
       ]
@@ -160,10 +160,10 @@
       "target_lines": "300~450",
       "focus": "① 协议栈分层：应用层 PDU、RTU ADU（地址+PDU+CRC）、TCP ADU（MBAP+PDU，端口 502）；② 功能码 01/02/03/04/05/06/0F/10 的请求/响应字节布局与广播；③ 寄存器编号惯例：协议 0-based 与 4xxxx/3xxxx 的对应，站内常见「地址差一」坑；④ 字节序（大端）与 32 位量（两个寄存器）拼接顺序；⑤ 异常码 01/02/03/04/06/0B 的含义与排查；⑥ CRC16（多项式 0xA001）算法与查表实现；⑦ RTU 帧间隔 3.5 字符 / 1.5 字符与波特率对应表；⑧ 主站轮询策略：超时、重试、批量读（一次最多 125 个寄存器）、寄存器映射表设计；⑨ 从站实现要点（保持寄存器区、异常返回、广播不回复）；⑩ 调试：USB-RS485 + mbpoll/pymodbus/Modbus Poll 抓包、A/B 反接与 120 Ω 缺失的典型现象；⑪ mermaid 时序图 + ≥2 段带语言代码（CRC16 C 实现、pymodbus 主站脚本）。",
       "sources": [
-        "https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf",
-        "https://modbus.org/docs/Modbus_over_serial_line_V1_02.pdf",
-        "https://modbus.org/docs/Modbus_Messaging_Implementation_Guide_V1_0b.pdf",
-        "https://libmodbus.org/documentation/"
+        "https://www.modbus.org/file/secure/modbusprotocolspecification.pdf",
+        "https://www.modbus.org/file/secure/modbusoverserial.pdf",
+        "https://www.modbus.org/file/secure/messagingimplementationguide.pdf",
+        "https://pymodbus.readthedocs.io/en/latest/"
       ]
     },
     {
@@ -177,8 +177,10 @@
       "focus": "① CSS 调制原理（chirp、SF 与符号时长、处理增益）与 SF7～SF12 的取舍；② 空中时间计算（含公式，SF×BW 的空中时间表）与占空比法规（EU 1%、CN 470 MHz 频段限制）；③ 灵敏度与链路预算：发射功率、天线增益、馈线损耗、衰落余量，给一张预算算例；④ SX1262：SPI 命令流（SetStandby→SetPacketType→SetRfFrequency→SetModulationParams→SetPacketParams→SetTx）、DIO1 中断、TCXO 控制、RF 开关与 PA 配置；⑤ LoRaWAN 帧结构（MHDR/DevAddr/FCtrl/FCnt/MIC）与 OTAA/ABP 入网、Class A/B/C 与两个接收窗口；⑥ 与 WiFi/BLE/NB-IoT 的分工表；⑦ 天线匹配、净空与接地，模组选型（Ra-01/Ra-02、SX1262 模块）；⑧ 验证：RSSI/SNR 读数、丢包率统计、空中时间核对；⑨ mermaid：入网与收发时序；⑩ ≥2 段带语言代码（SX1262 初始化片段、LoRaWAN/点对点收发示例）。",
       "sources": [
         "https://www.semtech.com/products/wireless-rf/lora-connect/sx1262",
-        "https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-4/",
-        "https://www.semtech.com/uploads/documents/LoraDesignGuide_STD.pdf"
+        "https://www.st.com/resource/en/reference_manual/rm0453-stm32wl55xx-stm32wl54xx-arm-cortexm4-with-subghz-radio-solution-mcu-stmicroelectronics.pdf",
+        "https://resources.lora-alliance.org/technical-specifications/ts001-1-0-4-lorawan-l2-1-0-4-specification",
+        "https://resources.lora-alliance.org/technical-specifications/rp002-1-0-5-lorawan-regional-parameters",
+        "https://lora-developers.semtech.com/documentation/tech-papers-and-guides/lora-and-lorawan/"
       ],
       "links_required": ["docs/hardware/rf/index.mdx", "docs/hardware/rf/01-antenna-basics.mdx", "docs/software/iot-protocols.mdx"]
     },
@@ -218,6 +220,7 @@
   },
   "notes": [
     "本轮只选页、不改正文：除 _ops/wiki_state.json 的 backlog 外未改动任何 docs/ 文件。",
+    "E2 四条任务的 sources 已按 2026-12-13 实测可访问的官方链接更新：modbus.org 的 /docs/*.pdf 已 404，改用 /file/secure/{modbusprotocolspecification,modbusoverserial,messagingimplementationguide}.pdf；LoRaWAN 规范改用 resources.lora-alliance.org 的 TS001-1.0.4 与 RP002-1.0.5 页面；SX126x 命令集、SF/SNR 门限（Table 30）与 BUSY 时序改引 ST RM0453（第 5 章 Sub-GHz radio）；LoRa 空中时间公式按 Semtech 公式自行推算，正文标注为计算值。",
     "backlog 由 0 扩到 7 条候选（fieldbus / lora / measurement / rust-embedded / thermal / bms / canopen-lin），选走 p1 fieldbus 与 p2 lora，余 5 条留给后续轮次。",
     "E2 的栏目首页用 strict:false（沿用第 4、5 轮 E2-*-index 口径），因为站内 53 个 index.mdx 一律不写 id、篇幅 24～30 行，写 250 行会与既有栏目首页风格冲突；两篇正文页仍走 strict:true 的 250 行门槛。",
     "E2 两页正文与栏目首页均由写作步骤新建目录 docs/hardware/fieldbus/，不触碰 sidebars.ts。",
