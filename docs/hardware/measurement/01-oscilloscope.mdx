@@ -50,10 +50,10 @@ Keysight 的应用报告给了这个公式，并注明理论值是 0.339/带宽�
 
 注意"能看清"这三个字。**示波器的上升时间不是它能准确测量的最快边沿**，而是它对一个理想阶跃能产生的最快沿（Keysight 5988-8008EN，第 3 页脚注）。被测信号的沿越接近这个值，你读到的数字离真实值越远。
 
-那么要留多少余量？两条常用的经验规则都出自厂商文档，口径不同：
+那么要留多少余量？两条常用的经验口径不同：
 
-- R&S 的规则是带宽取最快时钟或数据率的 **3～5 倍**（R&S 基础文档，Bandwidth 节）；
-- 按边沿算更准：信号的主要频率成分到 `0.5/tr`（Keysight 5988-8008EN，第 6 页），带宽取它的 3～5 倍。
+- 按最快时钟或数据率给一个粗口径：带宽取它的 **3～5 倍**（这是工程经验，不是某一份厂商规范的硬性指标）；
+- 按边沿算更准：信号的主要频率成分到 `0.5/tr`（Keysight 5988-8008EN，第 6 页）。带宽取它的 3～5 倍只是把“余量”和“可接受的上升时间误差”绑在一起的经验做法，真正要多少取决于你能接受多大的误差。
 
 两者可以互相验算。设信号 tr = 10 ns，则主要频率到 50 MHz；取 5 倍带宽即 250 MHz，此时示波器 tr = 0.35/250 MHz = 1.4 ns，与 10 ns 合成后是 10.1 ns，误差约 1%；取 3 倍带宽即 150 MHz，示波器 tr = 2.33 ns，合成后 10.27 ns，误差约 2.7%。这就是为什么"5 倍"被当作准确测量的门槛。
 
@@ -147,15 +147,15 @@ R&S 的文档提到其部分机型有 HD 模式，用带宽换 ADC 分辨率（R
 
 ### 探头：10:1 的代价与补偿
 
-无源探头是最常用的一种。10:1 探头在探针端是 10 MΩ 并联几个到十几个 pF，在示波器端被 1 MΩ 输入阻抗分压。Yokogawa 的 701946 无源探头页面给出的一组参数很有代表性：衰减比 10:1、输入阻抗 10 MΩ、输入电容 9.5 pF、补偿范围 10～25 pF、CAT II 300 Vrms（Yokogawa 701946 产品页，规格表）。同系列对比表里，10:1 探头的输入电容分布在 9.5～18 pF 之间。
+无源探头是最常用的一种。10:1 探头在探针端是 10 MΩ 并联几个到十几个 pF，在示波器端被 1 MΩ 输入阻抗分压。Yokogawa 的 701946 无源探头规格书给出的一组参数很有代表性：衰减比 10:1、输入阻抗 10 MΩ（±1%）、输入电容 9.5 pF（典型）、最大输入 400 Vrms、带宽 500 MHz（Yokogawa 701946 规格书 LF701946-01EN）。同系列对比表里，10:1 探头的输入电容分布在 9.5～18 pF 之间。
 
 这几个数字要连起来读：
 
 - **10 MΩ 是直流负载**，对绝大多数节点可以忽略；
-- **10 pF 是交流负载**，频率一高它就变成主导；
-- **补偿范围 10～25 pF** 说明示波器输入电容也在这个量级，探头里的可调电容就是用来抵消它的。
+- **9.5 pF 是交流负载**，频率一高它就变成主导；
+- 示波器输入端通常还有十几 pF 的输入电容，探头里的可调电容就是用来抵消这部分差异的，所以换通道、换示波器都要重新补偿。
 
-10 pF 在什么频率上开始"咬人"，算一下容抗：
+按 10 pF（9.5 pF 取整）算一下它在什么频率上开始“咬人”：
 
 | 频率 | 10 pF 的容抗 | 100 pF（1× 探头量级）的容抗 |
 | --- | --- | --- |
@@ -190,7 +190,7 @@ R&S 的文档提到其部分机型有 HD 模式，用带宽换 ADC 分辨率（R
 | 输入 50 Ω | 低阻匹配，配同轴与有源探头 | 直接测 3.3 V 电源会灌入 66 mA |
 | 带宽限制 | 20 MHz 低通 | 开着它测边沿，tr 变成 17.5 ns |
 
-50 Ω 档那一行值得展开：3.3 V 加在 50 Ω 上就是 66 mA、109 mW，而多数示波器的 50 Ω 输入有明确的最大电压限制（查你的手册），超了就是一次维修。它只适合配 50 Ω 同轴与有源探头，不是"更准的 1 MΩ"。
+50 Ω 档那一行值得展开：3.3 V 加在 50 Ω 上就是 66 mA、218 mW（P = U²/R = 3.3²/50），而多数示波器的 50 Ω 输入有明确的最大电压限制（查你的手册），超了就是一次维修。它只适合配 50 Ω 同轴与有源探头，不是"更准的 1 MΩ"。
 
 ### 地线：最短的回流路径
 
@@ -205,7 +205,7 @@ R&S 的文档提到其部分机型有 HD 模式，用带宽换 ADC 分辨率（R
 浮地测量有三条正路：隔离输入示波器、差分探头、或者用"两通道相减"（A−B）的数学运算。Tektronix 的文档把这几条各自的优缺点列了出来，并定义了共模范围与 CMRR：共模范围是差分放大器能承受的对地电压上限，CMRR 是它抑制共模的能力，且 CMRR 随频率升高而下降（Tektronix 3AW_19134_2，词汇表）。最后一句很关键：**直流共模指标好看，不代表高频共模也压得住。**
 
 :::danger[地夹就是大地]
-把地夹夹到 220 V 电路的任意一点，等于把这一点通过示波器接到大地。轻则跳闸，重则炸探头、烧示波器、伤人。要测市电或半桥高侧，用差分探头或隔离通道，并且确认探头的 CAT 等级覆盖被测电压（上文的 701946 是 CAT II 300 Vrms，不能拿去测配电柜）。
+把地夹夹到 220 V 电路的任意一点，等于把这一点通过示波器接到大地。轻则跳闸，重则炸探头、烧示波器、伤人。要测市电或半桥高侧，用差分探头或隔离通道，并且确认探头的额定电压覆盖被测电压（上文的 701946 是 400 Vrms 量级的板级探头，不是给配电柜/市电配电测量用的）。
 :::
 
 ### 触发与死区
@@ -415,8 +415,8 @@ void test_signal_init(void)
 ## 参考资料
 
 - Keysight，《Understanding Oscilloscope Frequency Response and Its Effect on Rise-Time Accuracy》应用报告 5988-8008EN：高斯响应 tr = 0.35/BW（理论 0.339）、系统带宽倒数平方和、读数 tr 的平方和合成、10%～90% 定义、平坦响应系数 0.4～0.5、最大信号频率 0.5/tr、上升时间误差 15% 门槛、混叠误差。https://helpfiles.keysight.com/sp/PD1000A/Content/PD1500A%20DPT%20Tests/5988-8008en.pdf
-- Rohde & Schwarz，《Oscilloscope and probe fundamentals》（R&S Essentials 示波器选购指南）：带宽 −3 dB 与约 30% 幅度衰减、3～5 倍时钟规则、0.35/tr 估算、采样率 ≥ 2.5 倍带宽、8 位 256 级、HD 模式、触发类型与死区、波形更新率、探头类型（无源/有源/差分/霍尔电流探头）。https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html
+- Rohde & Schwarz，《Oscilloscope and probe fundamentals》（R&S Essentials 示波器选购指南）：带宽 −3 dB 与约 30% 幅度衰减、采样率 ≥ 2.5 倍带宽、20 MHz 带宽限制、HD 模式、触发类型与死区、波形更新率、探头类型（无源/有源/差分/霍尔电流探头）。https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/digital-oscilloscopes/buyers-guide-oscilloscopes_256699.html
 - Tektronix，《Fundamentals of Floating Measurements and Isolated Input Oscilloscopes》应用报告 3AW_19134_2：示波器参考端接保护地、普通无源探头不得用于浮地测量（参考线可能熔断）、地环路定义、差分探头与隔离输入、共模范围与 CMRR 定义及随频率下降。https://download.tek.com/document/3AW_19134_2.pdf
-- Yokogawa Test & Measurement，《701946 Miniature Passive Probe 400V / 500MHz》产品页：10:1、输入阻抗 10 MΩ、输入电容 9.5 pF、补偿范围 10～25 pF、400 Vrms、CAT II 300 Vrms，以及同系列 10:1 探头 9.5～18 pF 的对比表。https://tmi.yokogawa.com/bx/solutions/products/data-acquisition-equipment/scopecorders/voltage-probes/701946-miniature-passive-probe/
+- Yokogawa Test & Measurement，《701946 Miniature Passive Probe 400V / 500MHz》产品页与规格书 LF701946-01EN：10:1、输入阻抗 10 MΩ（±1%）、输入电容 9.5 pF（典型）、带宽 500 MHz、最大输入 400 Vrms；产品页同系列对比表列出 10:1 探头输入电容 9.5～18 pF。https://tmi.yokogawa.com/bx/solutions/products/oscilloscopes/voltage-probes/701946-miniature-passive-probe/ · https://cdn.tmi.yokogawa.com/1/2585/files/LF701946-01EN.pdf
 - Analog Devices，《MT-003：Understand SINAD, ENOB, SNR, THD, THD+N, and SFDR》：SNR = 6.02N + 1.76 dB、SINAD 与 ENOB 的定义与换算、量化噪声。https://www.analog.com/media/en/training-seminars/tutorials/MT-003.pdf
 - Espressif，《ESP-IDF LED Controller (LEDC)》：定时器频率与占空比分辨率相互制约、APB_CLK 80 MHz 源、`ledc_timer_config` 与 `ledc_channel_config` 用法、占空比数值范围由分辨率决定。https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/ledc.html
