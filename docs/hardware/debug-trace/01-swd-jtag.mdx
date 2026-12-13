@@ -144,7 +144,7 @@ JTAG 的核心是 TAP 状态机：TCK 上升沿采样 TMS 决定下一个状态�
 | **软件复位** | 内核 `SYSRESETREQ` / `VECTRESET` | 不接 NRST 的板子 | Cortex-M0/M0+/M1 不支持 `VECTRESET`，只能用 `SYSRESETREQ`（OpenOCD 手册 §16.6.5） |
 | **Connect under Reset** | 复位保持期间连 SWD，再释放 | 固件把 SWD 脚复用成 GPIO、或一上电就进低功耗 | 需要 NRST；OpenOCD 用 `connect_assert_srst` |
 
-OpenOCD 的 `reset_config` 就是描述这块板子到底接了哪些复位信号：`srst_only`、`trst_only`、`srst_and_trst`，以及 `connect_assert_srst`（连接前先拉低 SRST）。手册明确说 `connect_assert_srst` **只有部分目标支持，STM32 与 STR9 是例子**；所以「Connect under Reset」不是万能钥匙，但 STM32 上通常可用（OpenOCD 用户指南 §9.3）。
+OpenOCD 的 `reset_config` 就是描述这块板子到底接了哪些复位信号：`srst_only`、`trst_only`、`trst_and_srst`，以及 `connect_assert_srst`（连接前先拉低 SRST）。手册明确说 `connect_assert_srst` **只有部分目标支持，STM32 与 STR9 是例子**；所以「Connect under Reset」不是万能钥匙，但 STM32 上通常可用（OpenOCD 用户指南 §9.3）。
 
 :::tip[救砖的顺序]
 1. 先试普通连接；2. 不行就加 NRST，用 Connect under Reset；3. 还不行就把 BOOT0 拉高，让芯片从系统存储器启动，此时 SWD 通常可用，再全片擦除；4. 最后才考虑读保护/选项字节。具体到 STM32F103 的 BOOT0 与串口 ISP，见 [bootloader 专题](../../chips/stm32/bootloader)。
@@ -165,7 +165,7 @@ OpenOCD 对 CMSIS-DAP 的支持写得很清楚：**v1 走 USB HID，v2 走 USB b
 
 - **GDB** 说「源码级」的话：在第 42 行下断点、单步、打印 `counter`、查看调用栈。
 - **OpenOCD** 说「芯片级」的话：目标是什么型号、Flash 多大、断点资源有几个、复位怎么拉、SWD 时钟多快。
-- 两者之间是 **GDB remote 协议**，默认端口 **3333**；OpenOCD 的 telnet 控制台默认 **4444**，可以直接敲 `reset halt`、`flash banks`、`mdw` 一类命令（OpenOCD 用户指南 §20.1；ESP-IDF JTAG 文档也用 4444）。
+- 两者之间是 **GDB remote 协议**，默认端口 **3333**；OpenOCD 的 telnet 控制台默认 **4444**，可以直接敲 `reset halt`、`flash banks`、`mdw` 一类命令（OpenOCD 用户指南 §15；ESP-IDF JTAG 文档也用 4444）。
 
 所以看到 `monitor reset halt` 这种写法不要奇怪：`monitor` 后面的命令是发给 OpenOCD 的，不是 GDB 自己的。
 
@@ -183,7 +183,7 @@ OpenOCD 启动时要回答三个问题：**用哪个探针、走哪种传输、�
 
 一个常见的误区是**把 `-f` 的顺序写反**：先 source `target/` 再 `transport select swd`，OpenOCD 会按默认的 JTAG 去连，结果就是 `no target`。正确顺序是「interface → transport → target」，或者直接用 `board/` 配置一次搞定。
 
-版本差异也要注意：OpenOCD 0.12 以后常见的是 `interface/stlink.cfg`，老版本可能是 `interface/stlink-v2.cfg`；`target/stm32f1x.cfg` 这个名字多年没变，但不同版本里对 Flash 大小的探测方式可能不同。**配置文件名以你本机 `scripts/` 目录为准，不要照抄博客里的路径。**
+版本差异也要注意：OpenOCD 0.12 常见的是 `interface/stlink.cfg`，老版本还有 `interface/stlink-v2.cfg`；目标文件在 0.12 是 `tcl/target/stm32f1x.cfg`，新版 master 按厂商分子目录，变成 `tcl/target/st/stm32f1x.cfg`。**配置文件名以你本机 `scripts/` 目录为准，不要照抄博客里的路径。**
 
 ## 5. 速率：先连上，再提速
 
@@ -470,3 +470,5 @@ arm-none-eabi-gdb build/app.elf
 9. [SEGGER：Unlimited Flash Breakpoints](https://www.segger.com/products/debug-probes/j-link/technology/flash-breakpoints/) — 硬件断点用完后自动切换 flash 断点。
 10. [ESP-IDF：JTAG Debugging](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html) — ESP32 JTAG 引脚、OpenOCD 配置、GDB 启动、Secure Boot 对 JTAG 的影响。
 11. [ESP-IDF：Tips and Quirks](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/tips-and-quirks.html) — 2 个硬件断点/2 个观察点、32 flash + 32 IRAM 软件断点、JTAG 20/26 MHz 上限、`next` 退化为 `step`。
+12. [TI：IEEE 1149.1 (JTAG) Testability Primer（SSYA002C）](https://www.ti.com/lit/an/ssya002c/ssya002c.pdf) — TAP 状态机：TMS 保持高电平并给 5 个以上 TCK 即进入 Test-Logic-Reset。
+13. [OpenOCD User's Guide：General Commands](https://openocd.org/doc/html/General-Commands.html) — telnet 默认端口 4444、GDB 默认端口 3333、`reset halt` 等交互命令。

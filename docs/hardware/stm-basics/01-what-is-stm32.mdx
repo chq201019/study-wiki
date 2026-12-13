@@ -55,7 +55,7 @@ flowchart TD
   A --> C["L：低功耗<br/>电池供电"]
   A --> D["H：高性能<br/>大算力、大 RAM"]
   A --> E["G：主流模拟<br/>电机、电源"]
-  A --> F["U：超低功耗 M33<br/>TrustZone"]
+  A --> F["U：超低功耗<br/>U0 / U5"]
   A --> G["W：无线<br/>WB：BLE / WL：Sub-GHz"]
   B --> B1["F0 / F1 / F3"]
   C --> C1["L0 / L1 / L4 / L5"]
@@ -214,7 +214,7 @@ CPU 不是"插上电就 72 MHz"。F103 内部有几路时钟源，经过 PLL 和
 - **SYSCLK 最高 72 MHz**，AHB 也最高 72 MHz。
 - **APB1 最高 36 MHz，APB2 最高 72 MHz**。挂错总线，外设就跑不到标称速度。
 - **USB 需要 48 MHz**，且必须由 HSE 经 PLL 提供；用 HSI 当 PLL 输入时系统最高只有 64 MHz。
-- **ADC 想要 1 µs 转换**，APB2 要配成 14、28 或 56 MHz，再经 ADC 预分频。
+- **ADC 想要 1 µs 转换**，ADCCLK 必须是 14 MHz（采样 1.5 个周期，1.5 + 12.5 = 14 个周期 = 1 µs）；ADCCLK 由 PCLK2 经 /2、/4、/6、/8 分频得到，所以 APB2 要配成 28 MHz（÷2）或 56 MHz（÷4）。
 
 :::warning[时钟配错，所有外设一起错]
 串口波特率不对、定时器周期不对、ADC 采样率不对，经常是同一个根因：**时钟树某一级算错了**。CubeMX 的 Clock Configuration 页会实时算频率，先用它把每一级对一遍，再怀疑代码。
@@ -369,12 +369,14 @@ CubeMX 生成的 `main.c` 有几百行初始化，一开始完全看不懂是正
 2. STMicroelectronics，RM0008 参考手册 Rev 21（STM32F101/102/103/105/107）：https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
 3. STMicroelectronics，STM32F401xD/xE 数据手册，DS10086 Rev 5：https://www.st.com/resource/en/datasheet/stm32f401re.pdf
 4. STMicroelectronics，STM32F411xC/xE 数据手册，DS10314 Rev 8：https://www.st.com/resource/en/datasheet/stm32f411re.pdf
-5. STMicroelectronics，STM32H742/743 数据手册，DS12110 Rev 11：https://www.st.com/resource/en/datasheet/stm32h743zi.pdf
-6. STMicroelectronics，STM32U575 数据手册，DS13737 Rev 10：https://www.st.com/resource/en/datasheet/stm32u575zi.pdf
-7. STMicroelectronics，STM32L051x6/x8 数据手册，DS10184 Rev 10：https://www.st.com/resource/en/datasheet/stm32l051c8.pdf
-8. Arduino，UNO R3 产品数据手册（ATmega328P，16 MHz、32 KB Flash、2 KB SRAM）：https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
-9. Espressif，ESP32 Series Datasheet v5.3（双核 240 MHz、520 KB SRAM、448 KB ROM）：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
-10. PlatformIO，ST STM32 平台文档：https://docs.platformio.org/en/latest/platforms/ststm32.html
+5. STMicroelectronics，STM32G431x6/x8/xB 数据手册，DS12589 Rev 6：https://www.st.com/resource/en/datasheet/stm32g431cb.pdf
+6. STMicroelectronics，STM32L431xx 数据手册，DS11453 Rev 3：https://www.st.com/resource/en/datasheet/stm32l431cc.pdf
+7. STMicroelectronics，STM32H742/743 数据手册，DS12110 Rev 11：https://www.st.com/resource/en/datasheet/stm32h743zi.pdf
+8. STMicroelectronics，STM32U575 数据手册，DS13737 Rev 10：https://www.st.com/resource/en/datasheet/stm32u575zi.pdf
+9. STMicroelectronics，STM32L051x6/x8 数据手册，DS10184 Rev 10：https://www.st.com/resource/en/datasheet/stm32l051c8.pdf
+10. Arduino，UNO R3 产品数据手册（ATmega328P，16 MHz、32 KB Flash、2 KB SRAM）：https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
+11. Espressif，ESP32 Series Datasheet v5.3（双核 240 MHz、520 KB SRAM、448 KB ROM）：https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+12. PlatformIO，ST STM32 平台文档：https://docs.platformio.org/en/latest/platforms/ststm32.html
 
 ## 下一步
 
