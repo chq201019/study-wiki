@@ -255,7 +255,7 @@ inet_pton(AF_INET, "192.168.1.100", &to.sin_addr);
 sendto(sock, buf, len, 0, (struct sockaddr *)&to, sizeof(to));   // 每包自带地址
 ```
 
-**广播要显式打开 `SO_BROADCAST`**，否则 `sendto` 返回 `EACCES`；目标地址用受限广播 `255.255.255.255`，或按子网算出的广播地址（如 `192.168.1.255`）。
+目标地址用受限广播 `255.255.255.255`，或按子网算出的广播地址（如 `192.168.1.255`）。**`SO_BROADCAST` 建议显式打开**：Linux 这类 POSIX 系统不设会返回 `EACCES`；ESP-IDF 的 lwIP 默认没有开 `IP_SOF_BROADCAST`（`lwip/opt.h` 默认 0，`lwipopts.h` 未覆盖），不设也能发出去，但设上更可移植。
 
 ```c
 int yes = 1;
@@ -446,7 +446,7 @@ keepalive 默认 **120 秒**，客户端实际按一半（60 秒）发 PINGREQ�
 | MQTT 重连后收不到命令 | 没在 `MQTT_EVENT_CONNECTED` 里重订阅 | 每次连上都重新 subscribe |
 | 内存不足开不了连接 | 窗口/缓冲默认值偏大，或 socket 泄漏 | 调小 `TCP_WND`/`TCP_SND_BUF`，检查 close |
 | 多任务同时用 socket 出错 | 同一 socket 多线程同时读或同时写不支持 | 加锁，或每任务一个 socket |
-| UDP 广播发不出去 | 没开 `SO_BROADCAST` | `setsockopt` 打开再 `sendto` |
+| UDP 广播发不出去 | 目标地址不是广播地址，或网卡/路由不对 | 先用 `255.255.255.255` 或子网广播地址；ESP-IDF 不强制 `SO_BROADCAST`，但设上更可移植 |
 | 服务端重启后 bind 失败 | 端口还在 TIME_WAIT | 设 `SO_REUSEADDR` |
 | DNS 解析慢 | 每次连接都重新解析 | 缓存结果，或用 IP 直连 |
 
@@ -465,3 +465,5 @@ keepalive 默认 **120 秒**，客户端实际按一半（60 秒）发 PINGREQ�
 4. Espressif, *ESP-IDF API Reference — ESP-TLS*（服务器校验、TLS 1.2/1.3 会话复用）：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html)
 5. Espressif, *ESP-IDF v6.1.1 `components/lwip/Kconfig`*（本文所有 `CONFIG_LWIP_*` 默认值）：[https://github.com/espressif/esp-idf/blob/v6.1.1/components/lwip/Kconfig](https://github.com/espressif/esp-idf/blob/v6.1.1/components/lwip/Kconfig)
 6. Espressif, *Wi-Fi Performance and Power Save — Wi-Fi Buffer Usage*（TCP 窗口与 WiFi 动态缓冲的匹配关系）：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/wifi-performance-and-power-save.html)
+7. Espressif, *ESP-IDF v6.0 Migration Guide — Protocols*（ESP-MQTT 从 IDF 移出，改为托管组件 `espressif/mqtt`）：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/migration-guides/release-6.x/6.0/protocols.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/migration-guides/release-6.x/6.0/protocols.html)
+8. Espressif, *esp-lwip `opt.h`（`IP_SOF_BROADCAST` 默认为 0）与 ESP-IDF `lwipopts.h`（未覆盖该宏）*：[https://github.com/espressif/esp-lwip/blob/master/src/include/lwip/opt.h](https://github.com/espressif/esp-lwip/blob/master/src/include/lwip/opt.h) 、[https://github.com/espressif/esp-idf/blob/v6.1.1/components/lwip/port/include/lwipopts.h](https://github.com/espressif/esp-idf/blob/v6.1.1/components/lwip/port/include/lwipopts.h)

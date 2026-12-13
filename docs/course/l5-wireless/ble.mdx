@@ -143,7 +143,7 @@ static void start_advertising(void) {
 | 从机延迟（Latency） | 个连接事件，0～499 | 从机可跳过更多事件，省电 | 从机更勤快，费电 |
 | 监督超时（Supervision Timeout） | 10 ms，0x000A～0x0C80（100 ms～32 s） | 抗短暂断链，发现掉线慢 | 掉线发现快，容易误断 |
 
-监督超时有一个硬约束：**必须大于 2 × 连接间隔 ×（延迟 + 1）**。否则从机睡过头，主机会先判定掉线。
+监督超时有一个硬约束：**必须大于 2 × 连接间隔 ×（延迟 + 1）**。否则从机睡过头，主机会先判定掉线。这几个参数的取值范围与约束见 Bluetooth Core Specification Vol 6 Part B §4.5.1～§4.5.2。
 
 ```mermaid
 sequenceDiagram
@@ -318,7 +318,7 @@ I_avg = (t_event × I_active + (T_interval - t_event) × I_sleep) / T_interval
 | --- | --- | --- |
 | 只广播，间隔 1 s | 每次事件 1.6 ms，活动 176 mA，其余 7 µA | 约 289 µA |
 | 保持连接，间隔 100 ms | 每次事件 1 ms，活动平均 150 mA，其余 7 µA | 约 1.5 mA |
-| 保持连接，间隔 1 s | 每次事件 1 ms，活动平均 150 mA，其余 7 µA | 约 150 µA |
+| 保持连接，间隔 1 s | 每次事件 1 ms，活动平均 150 mA，其余 7 µA | 约 157 µA |
 
 算一遍第一行：`1.6 ms × 176 mA = 0.2816 mA·s`，睡眠 `998.4 ms × 0.007 mA = 0.00699 mA·s`，合计 `0.2886 mA·s / 1 s ≈ 0.289 mA`。**活动时间占主导**，所以"把事件缩短"比"把间隔拉长"更有效；而事件长度又由广播包大小和 PHY 速率决定（2M PHY 能把空口时间减半）。
 
@@ -373,3 +373,4 @@ I_avg = (t_event × I_active + (T_interval - t_event) × I_sleep) / T_interval
 5. Espressif, *ESP-IDF Programming Guide — SMP*（配对、绑定、认证、MITM）：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/ble/smp.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/ble/smp.html)
 6. Espressif, *ESP-IDF API Reference — NimBLE-based Host APIs*（初始化顺序、`nimble_port_freertos_init`）：[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/bluetooth/nimble/index.html)
 7. Espressif, *ESP32-S3 Series Datasheet v2.2*（Table 5-8 BLE 发射/接收电流、特性表 Deep-sleep 7 µA、BLE 5 特性）：[https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)
+8. Bluetooth SIG, *Core Specification 6.0 — Vol 6 Part B: Link Layer Specification*（§4.5.1 连接间隔、从机延迟与 §4.5.2 监督超时的范围与约束）：[https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/link-layer-specification.html](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/link-layer-specification.html)
