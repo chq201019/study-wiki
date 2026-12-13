@@ -346,6 +346,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '定位与 GNSS（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/gnss/index'},
+      items: [
+        'hardware/gnss/index',
+        'hardware/gnss/01-module-antenna',
+        'hardware/gnss/02-nmea-ubx',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
