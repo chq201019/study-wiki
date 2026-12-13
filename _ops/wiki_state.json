@@ -319,11 +319,49 @@
       "desc_len": 83,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "命令行三种模式（§3.3.2）、脚本命令与 `project toolchain` 取值（表 1）、生成目录结构",
+          "url": "https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf"
+        },
+        {
+          "title": "GNU/LLVM 工具链、GDB server、SWV/ITM、Build Analyzer、64 位系统要求",
+          "url": "https://www.st.com/resource/en/user_manual/um2609-stm32cubeide-user-guide-stmicroelectronics.pdf"
+        },
+        {
+          "title": "功能定位与\"生成前检查冲突\"的说明",
+          "url": "https://www.st.com/en/development-tools/stm32cubemx.html"
+        },
+        {
+          "title": "Eclipse 版（2019）与 VS Code 版（2025）的差异与 ST 的资源方向",
+          "url": "https://www.st.com/en/development-tools/stm32cubeide.html"
+        },
+        {
+          "title": "GUI/CLI、ST-LINK 与 J-Link、S19/HEX/ELF/bin、选项字节与外部存储器",
+          "url": "https://www.st.com/en/development-tools/stm32cubeprog.html"
+        },
+        {
+          "title": "命令行工具集包含 GCC、GDB、Programmer、SVD",
+          "url": "https://www.st.com/en/development-tools/stm32cubeclt.html"
+        },
+        {
+          "title": "`-f` 配置文件、`program` 命令、GDB server 用法",
+          "url": "https://openocd.org/doc/html/index.html"
+        },
+        {
+          "title": "`cmake -B build`、`cmake --build` 的标准用法",
+          "url": "https://cmake.org/cmake/help/latest/manual/cmake.1.html"
+        },
+        {
+          "title": "`target extended-remote`、`monitor`、断点与 watchpoint",
+          "url": "https://sourceware.org/gdb/current/onlinedocs/gdb"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 96 行补到 317 行：工具链逐件与版本、CLI 流程（CMake + gcc + OpenOCD）、HAL/LL 取舍、SWD/SWO/GDB、工程结构与版本管理、与 Arduino/PlatformIO/Zephyr 关系、环境错误表；≥3 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 9
     },
     "docs/chips/stm32/first-project.mdx": {
       "title": "第一个工程：蓝板点灯全流程",
@@ -2776,12 +2814,78 @@
       "claim_score": 139,
       "desc_len": 144,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 42,
+      "fixes": 7,
+      "sources": [
+        {
+          "title": "Raspberry Pi Ltd，《Raspberry Pi 5 Product Brief》（RP-008348-DS），Specification 节",
+          "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf"
+        },
+        {
+          "title": "Raspberry Pi Ltd，《Raspberry Pi 4 Model B Product Brief》（RP-008344-DS），Specification 节",
+          "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf"
+        },
+        {
+          "title": "Raspberry Pi Ltd，《BCM2711 ARM Peripherals》",
+          "url": "https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf"
+        },
+        {
+          "title": "Raspberry Pi Documentation，\"Power supply\"",
+          "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc"
+        },
+        {
+          "title": "Raspberry Pi Documentation，\"Universal Serial Bus (USB)\"",
+          "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/usb-bus-on-raspberry-pi.adoc"
+        },
+        {
+          "title": "Raspberry Pi Documentation，\"GPIO\"",
+          "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc"
+        },
+        {
+          "title": "Raspberry Pi Documentation，\"Frequency management and thermal control\"",
+          "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc"
+        },
+        {
+          "title": "Raspberry Pi Documentation，\"Raspberry Pi revision codes\"",
+          "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/revision-codes.adoc"
+        },
+        {
+          "title": "Raspberry Pi Documentation，\"Camera\"",
+          "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/accessories/camera/install.adoc"
+        },
+        {
+          "title": "Raspberry Pi Documentation，\"Raspberry Pi connector for PCIe\"",
+          "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/pcie.adoc"
+        },
+        {
+          "title": "Raspberry Pi Documentation，\"Real Time Clock (RTC)\"",
+          "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/rtc.adoc"
+        },
+        {
+          "title": "Raspberry Pi Ltd，《HAT+ Specification》",
+          "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf"
+        },
+        {
+          "title": "Raspberry Pi，《Introducing: Raspberry Pi 5!》",
+          "url": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/"
+        },
+        {
+          "title": "gpiozero 官方文档",
+          "url": "https://gpiozero.readthedocs.io/en/stable/"
+        },
+        {
+          "title": "Raspberry Pi Ltd，《Raspberry Pi Connector for PCIe》（RP-008298-DS）",
+          "url": "https://pip.raspberrypi.com/documents/RP-008298-DS"
+        },
+        {
+          "title": "Raspberry Pi Documentation 官方源仓库",
+          "url": "https://github.com/raspberrypi/documentation"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "对 Pi 5/4B Product Brief、官方 Power/USB/GPIO/Revision/Camera/PCIe/HAT+ 文档与 connector DS 核对 42 条：正确 33、已改正 7、无法核实并降级 2。板级接口、电源档位、40 针映射、修订码全部对得上；Pi 5 电源写法、PCIe FFC、SPI0/SPI1 两组、HAT 上拉、3.3V 轨、Zero 2 W 2A 已改。",
+      "source_count": 16
     },
     "docs/hardware/boards/linux/rpi-zero.mdx": {
       "title": "树莓派 Zero / Zero 2 W（小尺寸板）",
@@ -3149,12 +3253,30 @@
       "claim_score": 147,
       "desc_len": 88,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 32,
+      "fixes": 6,
+      "sources": [
+        {
+          "title": "STMicroelectronics，《STM32F103x8/STM32F103xB Datasheet》（DS5319 Rev 20）",
+          "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+        },
+        {
+          "title": "STMicroelectronics，《AN2586: STM32F10xxx hardware development》",
+          "url": "https://www.st.com/resource/en/application_note/an2586-stm32f10xxx-hardware-development-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，《AN2606: STM32 microcontroller system memory boot mode》（Rev 71）",
+          "url": "https://www.st.com/resource/en/application_note/cd00167594-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，《RM0008: STM32F101xx/102xx/103xx/105xx/107xx reference manual》（Rev 21）",
+          "url": "https://www.st.com/resource/en/reference_manual/cd00171190-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "对 DS5319 Rev 20、AN2586、AN2606 Rev 71、RM0008 Rev 21 核对 32 条：正确 24、已改正 2、无法核实并降级 6。48/37/32、64KB/20KB、PC13 ±3mA、JTAG/SWD、ADC 10 通道、Device ID 0x410、bootloader 8E1 与 2KB 全部对得上；PC13 与 AN2606 假引文已改，6 条板级数据改为以实物为准。",
+      "source_count": 4
     },
     "docs/hardware/boards/stm/f103.mdx": {
       "title": "STM32F103（C8T6 蓝板）",
@@ -3470,11 +3592,33 @@
       "desc_len": 67,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "经典 ESP32 特性列表（第 3～5 页）、型号命名与对照表（第 1 章）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "S3 特性列表（第 3～5 页）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "`idf.py` 三连、目标芯片与工具链安装",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html"
+        },
+        {
+          "title": "片上 SRAM、外部 PSRAM 与堆能力标志",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/memory-types.html"
+        },
+        {
+          "title": "家族型号一览与产品状态",
+          "url": "https://www.espressif.com/en/products/socs/esp32"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 104 行补到 290 行：家族与命名、内部框图、模组/开发板/芯片三层、与 AVR/STM32/树莓派对比、四种开发方式、应用与局限、三个常见误解；芯片→模组→开发板 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 5
     },
     "docs/hardware/esp-basics/02-choose-board.mdx": {
       "title": "02 型号怎么选",
@@ -3487,11 +3631,61 @@
       "desc_len": 53,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "订购表（N4/N8/N16、R2/R8/R16V、H4、U 后缀）与温度范围、PSRAM ECC 说明",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
+        },
+        {
+          "title": "S3 的 SRAM、GPIO、USB、ADC 数量",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "经典 ESP32 的 520 KB SRAM、34 GPIO、型号命名",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "C3 的 400 KB SRAM（含 16 KB cache）、22 GPIO、160 MHz",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf"
+        },
+        {
+          "title": "C6 的 512 KB HP SRAM、30/22 GPIO（按封装）、Wi-Fi 6 + 802.15.4",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf"
+        },
+        {
+          "title": "C5 的双频 Wi-Fi 6、29 GPIO、240 MHz",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c5_datasheet_en.pdf"
+        },
+        {
+          "title": "C61 的 320 KB SRAM、30 GPIO",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c61_datasheet_en.pdf"
+        },
+        {
+          "title": "H2 的 96 MHz、320 KB SRAM、19 GPIO、无 Wi-Fi",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-h2_datasheet_en.pdf"
+        },
+        {
+          "title": "P4 的 400 MHz 双核、768 KB L2MEM、55 GPIO、无无线",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf"
+        },
+        {
+          "title": "`idf.py set-target`、烧录与串口监视",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html"
+        },
+        {
+          "title": "`idf.py --list-targets` 查可用目标",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html"
+        },
+        {
+          "title": "家族一览与产品状态",
+          "url": "https://www.espressif.com/en/products/socs/esp32"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "从 119 行补到 286 行：选型决策树、全家族参数表、Flash/PSRAM 后缀读法、开发板形态、采购坑、价格量级；决策树 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 12
     },
     "docs/hardware/esp-basics/03-hardware.mdx": {
       "title": "03 硬件准备与接线",
@@ -6081,12 +6275,34 @@
       "claim_score": 167,
       "desc_len": 81,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 40,
+      "fixes": 10,
+      "sources": [
+        {
+          "title": "STMicroelectronics，《L298 Dual Full-Bridge Driver》（DS0218 Rev 5）",
+          "url": "https://www.st.com/resource/en/datasheet/l298.pdf"
+        },
+        {
+          "title": "Toshiba，《TB6612FNG Driver IC for Dual DC Motor》",
+          "url": "https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf"
+        },
+        {
+          "title": "Texas Instruments，《DRV8833 Dual H-Bridge Motor Driver》（SLVSAR1E）",
+          "url": "https://www.ti.com/lit/ds/symlink/drv8833.pdf"
+        },
+        {
+          "title": "Espressif，《ESP32 Series Datasheet》（v5.3）",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Espressif，《Arduino-ESP32 LEDC API》",
+          "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "对 ST L298 DS0218 Rev 5、Toshiba TB6612FNG、TI DRV8833 SLVSAR1E、ESP32 DS v5.3 与 Arduino-ESP32 LEDC 核对 40 条：正确 26、已改正 10、无法核实并降级 4。电压/电流/压降/使能门限/PWM 频率全部有原文；L298 电压电流压降与功耗、TB6612 峰值条件与门限、DRV8833 PWM 上限、ESP32 40mA、堵转倍数已改。",
+      "source_count": 5
     },
     "docs/hardware/pcb/01-schematic-to-pcb.mdx": {
       "title": "从原理图到 PCB：一份能打样的检查单",
@@ -6217,12 +6433,26 @@
       "claim_score": 152,
       "desc_len": 97,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "claims_checked": 38,
+      "fixes": 4,
+      "sources": [
+        {
+          "title": "Texas Instruments，《LM1117 800-mA Low-Dropout Linear Regulator》（SNOS412Q）",
+          "url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf"
+        },
+        {
+          "title": "Texas Instruments，《TPS7A02 200-nA Quiescent Current LDO》（SBVS178）",
+          "url": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf"
+        },
+        {
+          "title": "Texas Instruments，《Semiconductor and IC Package Thermal Metrics》（SPRA953C）",
+          "url": "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
+        }
+      ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": ""
+      "notes": "对 SLVA079 §4、AN-140、LM1117 SNOS412Q、TPS7A02 SBVS178 与 SPRA953C §1 核对 38 条：正确 31、已改正 4、无法核实并降级 3。效率公式、压差、热阻、噪声与 PSRR 定义全部对得上；噪声量级、PSRR 20 dB、噪声带宽、100% 以上效率已改；C/Python 代码均编译运行且与正文一致。",
+      "source_count": 3
     },
     "docs/hardware/power/02-battery-charging.mdx": {
       "title": "电池与充电管理：从 CC/CV 到保护板",
@@ -10522,11 +10752,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 1,
+      "fixes": 2,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "软件板块首页加「第四条线：嵌入式 Rust」提示块与「下一步」入口，指向 ./rust-embedded/，三条主线叙述与 mermaid 未动。"
+      "notes": "软件板块首页加「嵌入式 DSP 专线」提示块与「下一步」入口，指向 ./mcu-dsp/，三条主线叙述与 mermaid 未动。",
+      "source_count": 0
     },
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
@@ -14188,10 +14419,36 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "CMSIS-DSP Filtering Functions — 滤波器功能分类",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__groupFilters.html"
+        },
+        {
+          "title": "CMSIS-DSP FIR Filters — 支撑「系数按时间反序存放」「状态长度 `numTaps + blockSize - 1`」「q15 用 64 位累加器、fast 版只有 1 个保护位」「q15 `nu…",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__FIR.html"
+        },
+        {
+          "title": "CMSIS-DSP Biquad Cascade DF1 — 支撑「每节 5 个系数、4 个状态」「系数顺序 `{b0,b1,b2,a1,a2}`」「a1/a2 用加号，部分工具需取反」「q15 每节 6 个系数、中…",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__BiquadCascadeDF1.html"
+        },
+        {
+          "title": "CMSIS-DSP Window Functions — 支撑 Hann/Hamming/Blackman-Harris/Flat-top 的函数名、峰值旁瓣、等效噪声带宽、3 dB 带宽、平坦度与推荐重叠。",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__groupWindow.html"
+        },
+        {
+          "title": "Analog Devices MT-002",
+          "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-002.pdf"
+        },
+        {
+          "title": "ST AN4841",
+          "url": "https://www.st.com/resource/en/application_note/an4841-digital-signal-processing-for-stm32f7-microcontrollers-using-arm-cortexm7-stmicroelectronics.pdf"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 315 行（id 01-filters）：FIR/IIR 结构与差分方程、定点 Q 格式与饱和、CMSIS-DSP 函数与状态缓冲、窗函数法设计、系数生成、群延迟与相位、实时性与 MIPS 估算；≥2 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 6
     },
     "docs/software/mcu-dsp/02-fft.mdx": {
       "title": "FFT 实战：窗函数、分辨率与频谱读数",
@@ -14205,10 +14462,44 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "CMSIS-DSP Transform Functions — 支撑「CFFT 支持 16～4096 点、RFFT 支持 32～4096 点」「固定点数初始化便于链接器裁剪表」「Helium/Neon 的 API 差…",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__groupTransforms.html"
+        },
+        {
+          "title": "CMSIS-DSP Real FFT F32 — 支撑「实数 FFT 输入长度 32～4096」「输入缓冲区会被修改」「输出 N 个 float 的打包方式」「Nyquist 打包进第一个复数的虚部」。",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__RealFFTF32.html"
+        },
+        {
+          "title": "CMSIS-DSP Window Functions — 支撑 Hann/Hamming/Blackman-Harris/Flat-top 的函数名与「测幅度优先 Flat-top」的建议。",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__groupWindow.html"
+        },
+        {
+          "title": "CMSIS-DSP HFT90D Window — 支撑 Flat-top 的峰值旁瓣 90.2 dB、ENBW 3.8832 bins、平坦度 -0.0039 dB、推荐重叠 76 %。",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__WindowHFT90D.html"
+        },
+        {
+          "title": "CMSIS-DSP Complex Magnitude — 支撑 `arm_cmplx_mag_f32` 的交错输入与 `sqrt(re²+im²)`，以及 q15 版本输出 2.14 格式。",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__cmplx__mag.html"
+        },
+        {
+          "title": "CMSIS-DSP Complex FFT Q15 — 支撑 q15 CFFT 的点数、原位运算、输入 1.15 / 输出格式随点数变化（16 点 5.11、1024 点 11.5）与 upscale 位数。",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__ComplexFFTQ15.html"
+        },
+        {
+          "title": "Analog Devices MT-002",
+          "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-002.pdf"
+        },
+        {
+          "title": "ST AN4841",
+          "url": "https://www.st.com/resource/en/application_note/an4841-digital-signal-processing-for-stm32f7-microcontrollers-using-arm-cortexm7-stmicroelectronics.pdf"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新页 323 行（id 02-fft）：DFT/FFT 与蝶形、实序列 rfft、窗函数与泄漏、分辨率与补零、频谱幅值/相位读数、CMSIS-DSP 调用与位反转、噪声底与动态范围；≥2 段代码、≥3 张表、≥3 条来源。",
+      "source_count": 8
     },
     "docs/software/mcu-dsp/index.mdx": {
       "title": "MCU 上的数字信号处理",
@@ -14222,10 +14513,24 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "CMSIS-DSP Overview — 支撑「面向 Cortex-M/Cortex-A」「按 q7/q15/q31/f32/f64 分套件」「可只包含单个头文件」「建议 `-Ofast`，避免 `-fno-buil…",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/index.html"
+        },
+        {
+          "title": "CMSIS-DSP Filtering Functions — 滤波器分类",
+          "url": "https://arm-software.github.io/CMSIS-DSP/main/group__groupFilters.html"
+        },
+        {
+          "title": "ST AN4841",
+          "url": "https://www.st.com/resource/en/application_note/an4841-digital-signal-processing-for-stm32f7-microcontrollers-using-arm-cortexm7-stmicroelectronics.pdf"
+        }
+      ],
       "last_verified": null,
-      "last_edited": "2026-12-14",
-      "notes": ""
+      "last_edited": "2026-12-13",
+      "notes": "新栏目首页 58 行（不写 id、sidebar_position 0）：为什么 MCU 要做 DSP、滤波/FFT/CMSIS-DSP 三块分工、两页顺序、与采样/定点数先修课和 measurement 栏目的关系、算力与精度边界。",
+      "source_count": 3
     }
   },
   "backlog": [],
@@ -14708,5 +15013,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T19:20:04.524Z"
+  "updated_at": "2026-12-13T19:22:15.046Z"
 }
