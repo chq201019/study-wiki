@@ -12601,7 +12601,60 @@
       "notes": "新建 140 行栏目首页：内存/算力/功耗三条边界、TFLM 与 CMSIS-NN 分工、量化与算子支持、阅读顺序。"
     }
   },
-  "backlog": [],
+  "backlog": [
+    {
+      "slug": "hardware/measurement",
+      "title": "测量与仪器：示波器、探头、逻辑分析仪与电流测量",
+      "priority": 2,
+      "why": "54 页出现「示波器」、21 页出现「逻辑分析仪」，但都只在具体任务里顺带一句（driver-timing、bus-timing、profiler 等）。缺一页讲带宽与采样率怎么选、1×/10× 探头与补偿、地环路与差分测量、分流电阻与电流探头、逻辑分析仪的协议解码边界与触发设置。",
+      "sources": [
+        "https://www.tek.com/en/documents/whitepaper/xyzs-oscilloscopes",
+        "https://www.tek.com/en/documents/whitepaper/abcs-probes-primer"
+      ]
+    },
+    {
+      "slug": "software/rust-embedded",
+      "title": "嵌入式 Rust：no_std、cortex-m-rt 与 embassy",
+      "priority": 3,
+      "why": "软件线只有 Python/C/C++ 三个 sidebar，Rust 仅在 10 页被顺带提及（nrf52、rpi-zero、secure-boot 等），没有入门页。embassy/RTIC/cortex-m 生态已可用于量产固件，站点缺这条线。",
+      "sources": [
+        "https://docs.rust-embedded.org/book/",
+        "https://docs.rust-embedded.org/embedonomicon/",
+        "https://embassy.dev/book/"
+      ]
+    },
+    {
+      "slug": "hardware/thermal",
+      "title": "热设计：结温、热阻与散热路径",
+      "priority": 4,
+      "why": "13 页提到「热设计」，多是一两句「注意散热」。缺独立页讲 θJA/θJC/θJB、结温计算、散热器与导热界面材料、PCB 铜箔与过孔散热、温升实测与降额。量产与可靠性栏目缺这一块。",
+      "sources": [
+        "https://www.jedec.org/standards-documents/docs/jesd51-1",
+        "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
+      ]
+    },
+    {
+      "slug": "hardware/bms",
+      "title": "电池管理与 BMS：保护、电量计与均衡",
+      "priority": 4,
+      "why": "电源栏目有 02-battery-charging 与 06-protection，但 BMS 关键词全站 0 命中：缺保护 IC 与 MOS 选型、库仑计与电压法电量计、SOC 估算误差、被动/主动均衡、多节串并联的安全边界。",
+      "sources": [
+        "https://www.ti.com/product/BQ34Z100-G1",
+        "https://www.ti.com/lit/ds/symlink/bq25895.pdf",
+        "https://www.analog.com/en/products/ltc6811.html"
+      ]
+    },
+    {
+      "slug": "hardware/canopen-lin",
+      "title": "CAN 上层协议：CANopen 与 LIN",
+      "priority": 5,
+      "why": "chips/stm32/can.mdx 只讲 STM32 CAN 外设（位时序、过滤器、收发）。缺对象字典与 PDO/SDO/NMT 的 CANopen，也缺单线 LIN 的主从调度、帧类型与休眠唤醒。车规与工控项目会直接问到。",
+      "sources": [
+        "https://www.can-cia.org/can-knowledge/canopen/",
+        "https://www.lin-subbus.org/"
+      ]
+    }
+  ],
   "rounds": [
     {
       "round": 1,
