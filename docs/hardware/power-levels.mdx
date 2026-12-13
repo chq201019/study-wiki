@@ -46,8 +46,8 @@ description: 3.3V 与 5V 互连的判据、四种电平转换方案的取舍、�
 | VIL | 输入判为低 | ≤ 0.25 × VDD = **0.825 V** | 数据手册表 5-4 |
 | VOH | 输出为高（高阻负载） | ≥ 0.8 × VDD = **2.64 V** | 数据手册表 5-4 |
 | VOL | 输出为低 | ≤ 0.1 × VDD = **0.33 V** | 数据手册表 5-4 |
-| 绝对最大 | 输入电源引脚允许的电压 | **0.3 ～ 3.6 V** | 数据手册表 5-1 |
-| IOH / IOL | 单脚拉/灌电流（PAD_DRIVER = 3） | **40 mA / 28 mA** | 数据手册表 5-4 |
+| 绝对最大 | 输入电源引脚允许的电压 | **−0.3 ～ 3.6 V** | 数据手册表 5-1 |
+| IOH / IOL | 单脚拉/灌电流（PAD_DRIVER = 3，**典型值**） | **40 mA / 28 mA**（VOH ≥ 2.64 V / VOL = 0.495 V 时） | 数据手册表 5-4 |
 | 内部上拉/下拉 | RPU / RPD 典型值 | **45 kΩ** | 数据手册表 5-4 |
 
 :::warning[2.475 V 不是 2.0 V]
@@ -66,16 +66,21 @@ flowchart LR
 
 ### 五套标准，阈值差一倍
 
-同样是"高电平"，不同逻辑标准的门限能差一倍。TI 的电压转换应用报告把常用标准画在同一张图上，
-下表是它 Figure 1 的数值整理：
+同样是"高电平"，不同逻辑标准的门限能差一倍。TI 的电压转换应用报告把常用标准画在同一张图上
+（SCEA044 的 Figure 1，原图共 7 组：5V CMOS、5V TTL、3.3V LVTTL、2.5V CMOS、1.8V CMOS，
+外加 1.5V 与 1.2V CMOS），下表取最常用的五组，数值逐个照原图抄：
 
 | 标准 | VIH（判高） | VIL（判低） | VOH（输出高，最小） | VOL（输出低，最大） |
 | --- | --- | --- | --- | --- |
-| 5V CMOS | 0.7 × VCC = **3.5 V** | 0.3 × VCC = 1.5 V | 4.44 V | 0.4 V |
+| 5V CMOS | 0.7 × VCC = **3.5 V** | 0.3 × VCC = 1.5 V | 4.44 V | 0.5 V |
 | 5V TTL | **2.0 V** | 0.8 V | 2.4 V | 0.4 V |
 | 3.3V LVTTL | **2.0 V** | 0.8 V | 2.4 V | 0.4 V |
 | 2.5V CMOS | 1.7 V | 0.7 V | 2.0 V | 0.4 V |
-| 1.8V CMOS | 0.65 × VCC = 1.17 V | 0.35 × VCC = 0.63 V | — | 0.45 V |
+| 1.8V CMOS | 0.65 × VCC = 1.17 V | 0.35 × VCC = 0.63 V | VCC − 0.45 V = 1.35 V | 0.45 V |
+
+> 五组数值按 VCC 折算成常见电压，方便对照；原图给的是 VCC 的倍数与绝对值混合口径（例如 5V CMOS 的
+> VOH 直接写 4.44 V、VOL 写 0.5 V，1.8V CMOS 的 VOH 写 VCC − 0.45 V）。真做设计时按对端器件手册的
+> 那一行为准，别用这张表代替手册。
 
 三条结论直接决定接线方式：
 
@@ -140,17 +145,23 @@ flowchart LR
 
 ### 双向电平转换：一颗 MOS 管就够
 
-NXP 的 AN10441 给的方案简单到不像话：每条总线一只 N 沟道 MOS 管。
+最省器件的双向方案是每条总线一只 N 沟道 MOS 管——它和 TI TXS 系列内部的 pass-gate 是同一个原理：
+**一只被栅极偏置的 N 沟道管跨接在两侧总线之间，谁拉低都能把另一侧带下去**（TI SCEA044 第 2.1 节与
+Figure 3 给了这根管子的转移特性：VGS > VT 时导通，输入升高到 VGATE − VT 时关断，两侧再各自被上拉
+电阻拉到自己的电源）。
+
+离散做法（栅极直接接到低压侧电源）的接法与三个工作状态：
 
 - **栅极 G 接低压侧电源 VDD1**，**源极 S 接低压侧总线**，**漏极 D 接高压侧总线**。
 - 没有器件拉低时，G 和 S 都是 VDD1，Vgs 低于阈值，管子截止，两侧各自被自己的上拉拉到 VDD1 / VDD2。
 - 低压侧拉低时，S 变低而 G 仍是 VDD1，Vgs 超过阈值，管子导通，把高压侧也拉低。
 - 高压侧拉低时，先经漏-衬底二极管把低压侧拉低一点，Vgs 随即超过阈值，管子导通，两侧一起到低。
 
-关键点：**栅极被钳在 VDD1，所以低压侧永远看不到高于 VDD1 的电压**，这就是它天然保护低压侧的原因。
-AN10441 同时说明：适用于标准模式（≤100 kbit/s）与快速模式（≤400 kbit/s），**不适用于 Hs 模式**；
-VDD2 正常工作时必须 ≥ VDD1（上电/掉电切换过程中允许短暂反过来）；
-VDD1/VDD2 不限于 3.3V/5V，文档举例 2V/10V 也可行。
+关键点：**栅极被钳在 VDD1 附近，所以低压侧永远看不到高于 VDD1 的电压**，这就是它天然保护低压侧的原因。
+这颗管子的门槛与两侧电压关系，可以拿 TI 的集成版 PCA9306 数据手册对照着看：PCA9306 内部就是
+VREF1/VREF2 之间的一只 NFET，手册写明 **Vth 约 0.6 V（室温），VREF2 必须落在 VREF1 + 0.6 V 到 5.5 V 之间**，
+并且只覆盖标准模式与快速模式（≤ 400 kHz）的 I²C。离散方案完全照这个关系取 VDD1/VDD2 即可；
+高速模式（Hs，3.4 MHz）不在 pass-gate 方案的适用范围内，必须换专用器件。
 
 ```mermaid
 flowchart TB
@@ -206,7 +217,7 @@ TI 的 SCEA044 把自动方向识别的转换器分成两类，选型时别混�
 | **arduino-uno-r3** | **5V** | USB / DC 7-12V | 是 | 接 3.3V 模块要分压 |
 | **arduino-nano** | **5V** | USB / VIN 7-12V | 是 | 同上 |
 | **arduino-mega2560** | **5V** | USB / DC 7-12V | 是 | 4 路硬件串口 |
-| esp8266-nodemcu | 3.3V | USB 5V | 否 | A0 最大 1.0V（板载分压） |
+| esp8266-nodemcu | 3.3V | USB 5V | 否 | A0 走板载分压，量程很小（以板子说明与 ESP8266 数据手册的 TOUT 量程为准） |
 
 > **一句话记法**：Arduino AVR 三兄弟是 5V 世界，其余全是 3.3V。
 > 3.3V 主控接 5V 输出会烧；5V 主控接 3.3V 模块通常能跑（但模块输出只有 3.3V，
@@ -227,7 +238,7 @@ flowchart TD
   B -->|"3.3V 输出 进 5V 输入"| F{"对端 VIH"}
   F -->|"5V TTL 2.0 V"| G["可直连 核对 VOH 余量"]
   F -->|"5V CMOS 3.5 V"| H["MOS 双向 或 专用芯片"]
-  B -->|"双向 I2C 1-Wire"| I["MOS 双向 AN10441 或 TXS"]
+  B -->|"双向 I2C 1-Wire"| I["MOS 双向（pass-gate）或 TXS"]
 ```
 
 | 场景 | 首选 | 能用但有代价 | 不要用 |
@@ -236,7 +247,7 @@ flowchart TD
 | 5V 开漏输出 → 3.3V 输入 | 分压，并确认上拉改到 3.3V | MOS 双向 | 直连 |
 | 3.3V 推挽 → 5V TTL 输入 | 直连 | 串 100 Ω 抑制振铃 | 无谓地加分压（把余量吃光） |
 | 3.3V 推挽 → 5V CMOS 输入 | MOS 双向或专用芯片 | 三极管反相（逻辑取反，易错） | 直连 |
-| I2C 跨电平 | MOS 双向（AN10441）或 TXS | 分压（只能单向，会破坏双向） | 上拉到 5V |
+| I2C 跨电平 | MOS 双向（pass-gate）或 TXS | 分压（只能单向，会破坏双向） | 上拉到 5V |
 | SPI / 高速（1 MHz 以上） | TXB 或 TXS0108E | 降低速率 | 电阻分压（RC 拖慢边沿） |
 
 ### 步骤三：分压电阻怎么算
@@ -308,25 +319,37 @@ Espressif 的 ESP32-S3 原理图检查单给的做法可以直接照抄：
 
 ### 步骤七：供电预算（选电源时用）
 
-| 负载 | 典型电流 | 注意 |
+先说清这张表的**可信度分级**，别把它当手册用：
+
+- 标「数据手册」的行，数字来自厂商文档，可以引用；
+- 标「量级」的行是舵机/模块的常见档位，**没有逐项核到厂商规格书**，只用来估电源大小，
+  做产品时必须按你买到那一批的规格书核（同一型号不同厂家能差一倍）。
+
+| 负载 | 典型电流 | 出处 / 可信度 |
 | --- | --- | --- |
-| ESP32 WiFi 发射峰值 | 250-500mA | USB 口只给 500mA，发射瞬间会掉压重启 |
-| ESP8266 峰值 | 300mA | 同上 |
-| SG90 舵机 | 空载 100mA，堵转 ～1A | 必须独立 5V |
-| MG996R 舵机 | 空载 200mA，堵转 2.5A | 独立 5-6V，电源 ≥3A |
-| 28BYJ-48 步进 | 240mA（每相 90mA） | 外部 5V |
-| WS2812B | 每颗全亮 ～60mA | N 颗 ×60mA + 20% 余量 |
-| MQ-2 加热丝 | ～150mA | 需要持续供电预热 |
-| 继电器线圈 | 70-100mA | 与主控分开供电更稳 |
-| SD 卡写入 | 100mA 瞬态 | 电源并 100µF |
-| HuskyLens 1 代 | 峰值 ～300mA | 5V 独立供电 |
-| HuskyLens 2 | 1.5-3W（峰值可达 800mA） | 5V 独立供电，别从主控取 |
-| MaixCAM | 5V/1A 起 | 摄像头+屏幕全开更高 |
-| MaixCAM2 | 5V/2A | 4K 编码时更高 |
+| ESP32-S3 WiFi 发射峰值 | **340 mA**（802.11b 1 Mbps @21 dBm）；802.11n HT40 约 286 mA；接收 88～91 mA | 数据手册 Table 5-7（3.3 V、25 ℃） |
+| ESP32-S3 BLE 发射峰值 | **335 mA**（@21 dBm） | 数据手册 Table 5-8 |
+| ESP8266 峰值 | 300 mA 量级 | 量级，未核厂商手册 |
+| SG90 舵机 | 空载 100 mA 量级，堵转 ～1 A | 量级，必须独立 5V |
+| MG996R 舵机 | 空载 200 mA 量级，堵转 2.5 A | 量级，独立 5～6V、电源 ≥3A |
+| 28BYJ-48 步进 | 240 mA 量级（每相 90 mA） | 量级，外部 5V |
+| WS2812B | 每颗全亮 ～60 mA | 量级，N 颗 ×60mA + 20% 余量 |
+| MQ-2 加热丝 | ～150 mA | 量级，需要持续供电预热 |
+| 继电器线圈 | 70～100 mA | 量级，与主控分开供电更稳 |
+| SD 卡写入 | 100 mA 瞬态 | 量级，电源并 100µF |
+| HuskyLens 1 代 | 峰值 ～300 mA | 量级（厂商页未在本轮核对） |
+| HuskyLens 2 | 1.5～3 W（峰值可达 800 mA） | 量级（同上） |
+| MaixCAM | 5V/1A 起 | 量级（同上） |
+| MaixCAM2 | 5V/2A | 量级（同上） |
 
 **估算法**：把所有负载的峰值电流加起来 ×1.2，再选电源。
 一个"ESP32 + OLED + DHT22"约 600mA（WiFi 峰值占大头），5V/1A 够；
 一旦加了舵机或电机，就必须单独的 5V/2A 以上电源。
+
+:::tip[USB 口的 500 mA 是硬边界]
+USB 2.0 对一个端口的最低供电能力定义是 **500 mA**（单位负载 100 mA × 5），未枚举时只保证 100 mA。
+ESP32-S3 单是 WiFi 发射峰值就 340 mA，再加屏幕和传感器就到顶了——这就是"USB 供电时一发射就重启"的算术原因。
+:::
 
 ### 步骤八：共地与隔离
 
@@ -334,7 +357,9 @@ Espressif 的 ESP32-S3 原理图检查单给的做法可以直接照抄：
   否则信号没有参考电平，表现为"代码没错但完全没反应"。
 - 电机、继电器等感性负载：驱动输出要并续流二极管（L298N 内置），
   电机端子并 0.1µF 电容吸收火花。
-- 强电（220V）侧与低压侧保持 ≥6mm 爬电距离；调试时断电操作。
+- 强电（220V）侧与低压侧之间的**爬电距离与电气间隙不能凭"≥6mm"这种口诀**：它由工作电压、污染等级、
+  材料组、绝缘类型共同决定，必须按 IEC 60664-1（或整机安规标准，如 IEC 62368-1）的表查。
+  本页不给单一数字，只给做法：先在标准里查出你这一档要求的爬电/间隙，再在布局上留出余量，调试时断电操作。
 
 ## 代码
 
@@ -402,7 +427,7 @@ void od_assert(void)  { gpio_set_level(PIN_OD, 0); }
 VDD_ESP32 = 3.3      # ESP32-S3 推荐供电 3.0～3.6 V
 VIH_RATIO = 0.75     # 数据手册 5.4 节：VIH >= 0.75 x VDD
 VIL_RATIO = 0.25     # VIL <= 0.25 x VDD
-ABS_MAX = 3.6        # 表 5-1：输入电源引脚允许 0.3～3.6 V
+ABS_MAX = 3.6        # 表 5-1：输入电源引脚允许 −0.3～3.6 V
 
 
 def divider(vin, r1, r2):
@@ -479,7 +504,7 @@ R1=2000 R2=3300 Vin=5.25V -> 3.269V  VIH:OK  absmax:OK
 | 分压节点，模块输出低时 | 低于 0.4 V | ≤ 0.825 V（VIL），越低越好 |
 | 5V 模块的 SDA/SCL 静态电平 | 3.3 V | 若是 5 V，说明上拉还在 5V，正在灌电流 |
 | 总线上升沿（示波器，10%～90%） | 小于 tr 限值 | 100 kHz ≤ 1000 ns、400 kHz ≤ 300 ns |
-| 上电瞬间的 IO 波形 | 看有没有毛刺 | ESP32-S3 的 GPIO1～GPIO14 上电有约 60 µs 低电平毛刺，不能拿来做使能信号 |
+| 上电瞬间的 IO 波形 | 看有没有毛刺 | ESP32-S3 的 GPIO1～GPIO14 上电有约 60 µs 低电平毛刺（数据手册 Table 2-2），不能拿来做使能信号 |
 | 热插拔瞬间 | GND 先接触 | 反了就要改接线顺序或换连接器 |
 
 ### 3. I2C 扫描：确认上拉真的生效
@@ -533,24 +558,27 @@ R1=2000 R2=3300 Vin=5.25V -> 3.269V  VIH:OK  absmax:OK
 ## 参考资料
 
 1. Texas Instruments，*A Guide to Voltage Translation With TXS-Type Translators*（SCEA044，2010）——
-   支撑本页"五套逻辑标准的 VIH/VIL/VOH/VOL 数值表"（Figure 1）、TXS 与 TXB 的分工、
-   TXS 内部 10 kΩ 与 4 kΩ/40 kΩ 上拉、60 Mbps 速率、外部驱动阻抗需小于 50 Ω、串联电阻典型 150 Ω。
+   支撑本页"五套逻辑标准的 VIH/VIL/VOH/VOL 数值表"（Figure 1 共 7 组标准，本页取常用 5 组）、
+   pass-gate 的导通/关断机理（第 2.1 节与 Figure 3：VGS > VT 导通、输入升到 VGATE − VT 关断）、
+   TXS 与 TXB 的分工、TXS 内部 10 kΩ 与 4 kΩ/40 kΩ 上拉、60 Mbps 速率、外部驱动阻抗需小于 50 Ω、
+   串联电阻典型 150 Ω、容性负载 < 70 pF 时 TXB 更合适。
    [SCEA044](https://www.ti.com/lit/an/scea044/scea044.pdf)
-2. NXP Semiconductors，*Level shifting techniques in I2C-bus design*（AN10441，2007）——
-   支撑"一颗 N 沟道 MOS 做双向转换"的接线（G 接 VDD1、S 接低压侧、D 接高压侧）、
-   三种工作状态、VDD2 ≥ VDD1、适用标准/快速模式而不适用 Hs 模式。
-   [AN10441](https://www.nxp.com/docs/en/application-note/AN10441.pdf)
-3. Texas Instruments，*I2C Bus Pullup Resistor Calculation*（SLVA689）——
-   支撑 `Rp(min) = (VCC − VOL)/IOL` 与 `Rp(max) = tr/(0.8473 × Cb)` 两个公式，
-   以及 tr（1000/300/120 ns）与 Cb（400/400/550 pF）的规范值、VOL 0.4V@3mA。
+2. Texas Instruments，*PCA9306 双通道双向 I²C/SMBus 电压电平转换器数据手册*——
+   支撑"一颗 N 沟道 MOS 做双向转换"这颗管子的工程边界：内部 NFET 跨接 VREF1/VREF2、Vth 约 0.6 V（室温）、
+   VREF2 必须落在 VREF1 + 0.6 V 到 5.5 V 之间、只覆盖标准模式与快速模式（≤ 400 kHz）的 I²C。
+   [PCA9306](https://www.ti.com/lit/ds/symlink/pca9306.pdf)
+3. Texas Instruments，*I2C Bus Pullup Resistor Calculation*（SLVA689A）——
+   支撑 `Rp(min) = (VCC − VOL)/IOL` 与 `Rp(max) = tr/(0.8473 × Cb)` 两个公式（式 1、式 6），
+   以及 tr（1000/300/120 ns）与 Cb（400/400/550 pF）的规范值、VOL 0.4 V @ 3 mA（Table 2-1）。
    [SLVA689](https://www.ti.com/lit/an/slva689/slva689.pdf)
-4. Espressif，*ESP32-S3 Series Datasheet*（v2.2）——支撑表 5-1 绝对最大额定（输入电源引脚 0.3～3.6V、
+4. Espressif，*ESP32-S3 Series Datasheet*（v2.2）——支撑表 5-1 绝对最大额定（输入电源引脚 −0.3～3.6 V、
    累计 IO 输出电流 1500 mA）、表 5-4 的 VIH 0.75×VDD / VIL 0.25×VDD / VOH 0.8×VDD / VOL 0.1×VDD、
-   IOH 40 mA 与 IOL 28 mA、RPU/RPD 45 kΩ，以及 ESD HBM ±2000 V（JS-001）。
+   IOH 40 mA 与 IOL 28 mA（典型值）、RPU/RPD 45 kΩ、表 2-2 上电毛刺（GPIO1～GPIO14 各约 60 µs 低电平）、
+   表 5-7/5-8 的 WiFi 与 BLE 发射峰值电流，以及 ESD HBM ±2000 V（JS-001，表 5-13）。
    [ESP32-S3 Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)
 5. Espressif，*ESP32-S3 Schematic Checklist*（ESP Hardware Design Guidelines）——支撑 3.3V/500 mA 供电建议、
-   电源入口 ESD 二极管 + 至少 10 µF、VDD3P3 并 10 µF、CHIP_PU 的 10 kΩ/1 µF RC 与 tSTBL ≥ 50 µs、
-   GPIO1～GPIO14 上电约 60 µs 毛刺、U0TXD 串 499 Ω、USB D+/D− 预留 22/33 Ω。
+   电源入口 ESD 二极管 + 至少 10 µF、VDD3P3 并 10 µF（与 1 µF 配合）、CHIP_PU 的 10 kΩ/1 µF RC 与
+   tSTBL ≥ 50 µs、U0TXD 串 499 Ω、USB D+/D− 预留 22/33 Ω。
    [Schematic Checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
 6. Microchip，*ATmega48A/PA/88A/PA/168A/PA/328/P Datasheet*（DS40002061B）第 29.1 节 ——
    支撑 5V 侧的绝对最大额定：任一引脚相对地 −0.5V ～ VCC+0.5V、单脚直流 40.0 mA、VCC/GND 合计 200.0 mA。

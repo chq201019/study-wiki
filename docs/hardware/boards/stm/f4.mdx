@@ -1,6 +1,6 @@
 ---
 title: STM32F4（探索者 STM32F407ZGT6）
-description: 168 MHz Cortex-M4F 带硬件浮点与 DSP，192 KB SRAM 里 64 KB CCM 不能被 DMA 访问，VCAP1/VCAP2 必须各挂一颗 2.2 µF 电容否则起振不稳；3 个 12 位 ADC、2 路 12 位 DAC、有以太网与 FSMC，但没有 LCD-TFT 控制器也不能接 SDRAM
+description: 168 MHz Cortex-M4F 带硬件浮点与 DSP；192 KB SRAM 中 64 KB CCM 不能被 DMA 访问；VCAP1/VCAP2 各需一颗 2.2 µF 电容；3 个 12 位 ADC、2 路 DAC、有以太网与 FSMC，但无 LTDC 也不能接 SDRAM
 sidebar_position: 2
 ---
 
@@ -24,9 +24,9 @@ STM32F4 是意法半导体（ST）在 2011 年前后推出的 **32 位通用单�
 下面按「它是什么 → 规格 → 选型 → 买什么 → 引脚 → 上电 → 环境 → 代码 → 外设 → 电气 → 坑 → 自检 → 下一步」十三节讲完。
 
 :::tip[本页数字的可信度说明]
-这一页的主频、内存分区、外设数量、引脚数量、ADC 速率、电容容量、电流数字，都是逐个核对 **ST 官方数据手册 DS8626 Rev 10**（STM32F405xx / STM32F407xx）、**参考手册 RM0090**，以及 **STM32CubeF4 v1.29.0** 固件包里的 HAL 头文件（stm32f4xx-hal-driver v1.8.5）得到的；F401 / F411 / F446 的对比数字分别核对 DS10086、DS9405、DS10689 对应产品页口径。
+这一页的主频、内存分区、外设数量、引脚数量、ADC 速率、电容容量、电流数字，都是逐个核对 **ST 官方数据手册 DS8626 Rev 12**（2026 年 3 月版，STM32F405xx / STM32F407xx）、**参考手册 RM0090**，以及 **STM32CubeF4 固件包**里的 HAL 头文件（本页编写时为 v1.29.0 / stm32f4xx-hal-driver v1.8.5）得到的；F401 / F411 / F446 的对比数字分别核对 DS10086、DS10314、DS10693 对应数据手册口径。文末 `## 参考资料` 给了原文链接。
 
-数据手册的具体出处写在对应表格下面，例如"Table 3""Table 16""Table 20"。凡是没法核实到确定值的，本页明确写 **"以数据手册为准"** 并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
+数据手册的具体出处写在对应表格下面，例如"Table 2""Table 16""Table 20"。凡是没法核实到确定值的，本页明确写 **"以数据手册为准"** 并给出章节号。**宁可少写一个数，也不给你一个编出来的数。**
 :::
 
 ## 一、它是什么
@@ -112,7 +112,7 @@ F407 内核最高跑 **168 MHz**，DS8626 标注的整数性能为 **210 DMIPS**
 
 ### 核心规格
 
-下表以 **STM32F405xx / STM32F407xx** 为主线，数字来自 **DS8626 Rev 10** 的特性列表与 Table 3（Features and peripheral counts），取资源最全的 176 脚那一列；64/100/144 脚引出的 GPIO 和外设数量更少，见第五节的分封装表。
+下表以 **STM32F405xx / STM32F407xx** 为主线，数字来自 **DS8626 Rev 12** 的特性列表与 Table 2（Features and peripheral counts），取资源最全的 176 脚那一列；64/100/144 脚引出的 GPIO 和外设数量更少，见第五节的分封装表。
 
 | 项目 | 参数 | 备注 |
 | --- | --- | --- |
@@ -146,7 +146,7 @@ F407 内核最高跑 **168 MHz**，DS8626 标注的整数性能为 **210 DMIPS**
 | 封装 | LQFP64 / 100 / 144 / 176，另有 UFBGA176、WLCSP90 | 0.5 mm 脚距（BGA 除外） |
 
 :::warning[这张表最容易看错的一列：外设数量按引脚数分档]
-DS8626 的 Table 3 是一张按封装分档的表。同一个"STM32F407"名字下，LQFP64 只引出 51 个 GPIO，通信外设也被砍掉一部分；LQFP176 才是 140 个 GPIO、全量外设。**买板子、写代码前先确认封装，别拿 176 脚的教程往 64 脚上套。**
+DS8626 的 Table 2 是一张按封装分档的表。同一个"STM32F407"名字下，LQFP64 只引出 51 个 GPIO，通信外设也被砍掉一部分；LQFP176 才是 140 个 GPIO、全量外设。**买板子、写代码前先确认封装，别拿 176 脚的教程往 64 脚上套。**
 :::
 
 ### 192 KB SRAM 到底怎么分的
@@ -200,7 +200,7 @@ F4 不是一颗芯片，是一串定位不同的型号。下表按各自主线�
 | 以太网 MAC | 无 | 无 | 有（10/100，MII/RMII） | 无 |
 | 外部存储器控制器 | 无 | 无 | FSMC（静态存储器） | FMC，**支持 SDRAM/LPSDR** |
 | 其他特色 | 精简、便宜 | 动态能效线、BAM 批采集 | 外设最全、资料最多 | 双 QSPI、SAI、SPDIF-Rx、20 个通信接口 |
-| 数据手册 | DS10086 | DS9405 | DS8626 | DS10689 |
+| 数据手册 | DS10086 | DS10314 | DS8626 | DS10693 |
 
 :::warning[F446 有 SDRAM 控制器，不代表 F407 也有]
 F446 的 FMC 支持 SDRAM/LPSDR SDRAM；**F407 的 FSMC 只支持 SRAM、PSRAM、NOR、NAND 这类静态存储器**。想外贴 SDRAM，要选 F446 或更高的 F429/F439，不能在 F407 上硬接。
@@ -269,7 +269,7 @@ NUCLEO 板板载了 ST-Link 和 USB 转串口，插一根 USB 线就能下载、
 
 ### 先记住封装与 GPIO 数量
 
-DS8626 Table 3 的分封装 GPIO 数：
+DS8626 Table 2 的分封装 GPIO 数：
 
 | 封装 | GPIO 数量 | 常见型号后缀 |
 | --- | --- | --- |
@@ -390,12 +390,18 @@ F407 的 3 个 ADC 共享外部通道 **ADC123_IN0 ～ IN15**（在 PA0～PA7、
 
 | 项 | 值 |
 | --- | --- |
-| 固件包 | **STM32CubeF4 v1.29.0** |
-| HAL 驱动 | **stm32f4xx-hal-driver v1.8.5** |
+| 固件包 | **STM32CubeF4 v1.29.0**（本页编写时的口径） |
+| HAL 驱动 | **stm32f4xx-hal-driver v1.8.5**（同上） |
 | CMSIS（F4 器件层） | V2.6.11；CMSIS Core V5.9.0 |
 | 编译器 | GNU Arm Embedded Toolchain（随 CubeIDE 安装） |
 | C 标准 | C11 |
-| 本页代码核对方式 | 逐个核对 HAL 头文件里用到的宏和函数原型，见文末资料来源表 |
+| 本页代码核对方式 | 逐个核对 HAL 头文件里用到的宏和函数原型，见文末 `## 参考资料` |
+
+:::warning[版本号怎么用]
+上表的固件包与 HAL 版本是**本页编写时**的口径，不是"最新版"的承诺；ST 每季度都在发新包，本页没有把它们
+当成可长期引用的数字。开工前先看你自己 `STM32Cube_FW_F4_V*` 目录名和 `stm32f4xx_hal.c` 里的版本宏，
+以手上的包为准。
+:::
 
 :::warning[版本差异会直接影响你的代码]
 HAL 库不是"一次写完全网通用"的。同一个 HAL_ADC_Init，F1 和 F4 的结构体字段就不同；F4 的 ADC 也不需要像 F1 那样调 `HAL_ADCEx_Calibration_Start` 做校准。**看到教程里的函数调用跟你手上的头文件对不上，先查它写的是哪颗芯片、哪个 HAL 版本，别硬改。**
@@ -950,26 +956,31 @@ F4 的 DMA 分 DMA1、DMA2 两组，每组 8 个流；哪个外设请求接哪�
 
 ### 电流消耗（数据手册口径）
 
-DS8626 Table 20 给出 Run 模式、代码从 Flash 运行、ART 开启、外设关闭条件下的典型/最大电流：
+DS8626 的 **Table 20**（Run 模式、代码从 Flash 运行、ART 加速开启）把电流分成"外设全开"和"外设全关"两档，
+而且给了 25 ℃ / 85 ℃ / 105 ℃ 三个温度的最大值：
 
-| 运行条件 | 典型电流 | 备注 |
+| 运行条件（TA = 25 ℃） | 典型电流 | 备注 |
 | --- | --- | --- |
-| Run @168 MHz，Flash 运行，ART 开启 | **87 mA（典型）** | Table 20；最大值随电压、温度、负载变化，以手册表内数值为准 |
-| Run @160 MHz 以下各档 | 按 Table 20 分档 | 频率越低电流越小 |
+| Run @168 MHz，**外设全开**（all peripherals enabled） | **87 mA** | Table 20；同条件最大值 102 mA（85 ℃）/ 109 mA（105 ℃） |
+| Run @168 MHz，**外设全关**（all peripherals disabled） | **40 mA** | 同上；最大值 54 mA（85 ℃）/ 61 mA（105 ℃） |
+| Run @144 / 120 / 90 / 60 MHz（外设全开） | 67 / 56 / 44 / 30 mA | Table 20 分档，频率越低电流越小 |
 | Sleep / Stop / Standby | 以 DS8626 电流特性表为准 | Stop 保留 SRAM 与寄存器内容，Standby 掉电最深 |
 
 :::warning[电流数字的前提条件]
-上面 87 mA 是"外设全关、代码跑 Flash、ART 开"的口径。实际板子把以太网、USB、ADC、屏幕都挂起来后，电流会明显高于这个数；估算供电时按最坏情况留余量。各 Stop/Standby 具体微安级数值，**以 DS8626 第 6.3.6 节 Supply current characteristics 为准**，本页不替手册估数。
+上面 87 mA 是**外设全开、代码跑 Flash、ART 开、25 ℃**的口径；同一个 168 MHz 下把外设全关只有 40 mA。
+所以引用这个数字时一定要带上条件：把"87 mA"当成"最小电流"会低估散热，当成"最大电流"又会高估电源。
+实际板子还要再加以太网 PHY、USB、外接 ADC、屏幕的电流；各 Stop/Standby 的微安级数值，
+**以 DS8626 第 6.3.6 节 Supply current characteristics（Table 23、Table 24）为准**，本页不替手册估数。
 :::
 
 ### 热设计
 
-| 封装 | 结到环境热阻 ΘJA（量级） | 备注 |
+| 封装 | 结到环境热阻 ΘJA | 备注 |
 | --- | --- | --- |
-| LQFP64 | 约 46 °C/W | DS8626 热阻表 |
-| LQFP100 | 约 43 °C/W | 同上 |
-| LQFP144 | 约 40 °C/W | 同上 |
-| LQFP176 | 约 38 °C/W | 同上 |
+| LQFP64 | **46 °C/W** | DS8626 Rev 12 Table 98（Package thermal characteristics） |
+| LQFP100 | **43 °C/W** | 同上 |
+| LQFP144 | **40 °C/W** | 同上 |
+| LQFP176 | **38 °C/W** | 同上 |
 
 满载跑 168 MHz、外设全开时，芯片温升不小；全功能板一般把芯片铺在大面积铜面上散热。长期高负载使用时，用温度计或内部温度传感器看下结温，别把芯片捂在封闭外壳里。
 
@@ -1108,19 +1119,37 @@ F4 内部稳压器靠 VCAP 上的电容稳定环路。电容缺失或容量偏�
 
 ---
 
-**外部资料来源**
+## 参考资料
+
+下表是本页每个数字对应的原文位置；能直接打开的原文链接在表后。
 
 | 内容 | 来源 |
 | --- | --- |
-| 内核、168 MHz 主频、210 DMIPS、Flash 最大 1 MB、SRAM 192 KB（112+16+64 CCM）、4 KB 备份 SRAM、GPIO 最多 140、3 ADC 2.4 MSPS / 7.2 MSPS 三重交错、2 DAC、定时器 2 高级 + 10 通用 + 2 基本、DMA 16 流、通信接口数量、USB OTG FS/HS、以太网 10/100 MII/RMII、FSMC、DCMI、工作电压 1.8～3.6 V、封装列表 | **ST 数据手册 DS8626 Rev 10**（STM32F405xx / STM32F407xx），特性列表与 Table 3 "Features and peripheral counts" |
-| 分封装 GPIO 数：LQFP64=51、LQFP100=82、LQFP144=114、LQFP176=140；FT（5 V 容忍）标记；引脚复用功能；VREF+ 引出条件 | **DS8626 Rev 10**，Table 7 "STM32F40xxx pin and ball definitions" 及脚注 |
-| VCAP_1/VCAP_2 外接电容 2.2 µF、ESR 低于 2 Ω；旁路模式换 100 nF；稳压器 V12 条件 | **DS8626 Rev 10**，Table 16 "VCAP_1/VCAP_2 operating conditions" 与 Figure 21 电源方案 |
-| Run 模式 @168 MHz 典型 87 mA（ART 开启、代码从 Flash 运行、外设关闭）；各主频分档电流；Sleep/Stop/Standby 条件 | **DS8626 Rev 10**，Table 20 "Typical and maximum current consumption in Run mode"，第 6.3.6 节 Supply current characteristics |
+| 内核、168 MHz 主频、210 DMIPS、Flash 最大 1 MB、SRAM 192 KB（112+16+64 CCM）、4 KB 备份 SRAM、GPIO 最多 140、3 ADC 2.4 MSPS / 7.2 MSPS 三重交错、2 DAC、定时器 2 高级 + 10 通用 + 2 基本、DMA 16 流、通信接口数量、USB OTG FS/HS、以太网 10/100 MII/RMII、FSMC、DCMI、工作电压 1.8～3.6 V、封装列表 | **ST 数据手册 DS8626 Rev 12**（STM32F405xx / STM32F407xx），特性列表与 Table 2 "Features and peripheral counts" |
+| 分封装 GPIO 数：LQFP64=51、LQFP100=82、LQFP144=114、LQFP176=140；FT（5 V 容忍）标记；引脚复用功能；VREF+ 引出条件 | **DS8626 Rev 12**，Table 7 "STM32F40xxx pin and ball definitions" 及脚注 |
+| VCAP_1/VCAP_2 外接电容 2.2 µF、ESR 低于 2 Ω；旁路模式换 100 nF；稳压器 V12 条件 | **DS8626 Rev 12**，Table 16 "VCAP_1/VCAP_2 operating conditions" 与 Figure 21 电源方案 |
+| Run 模式 @168 MHz 典型 87 mA（ART 开启、代码从 Flash 运行、**外设全开**、25 ℃）/ 40 mA（**外设全关**）；各主频分档电流；Sleep/Stop/Standby 条件 | **DS8626 Rev 12**，Table 20 "Typical and maximum current consumption in Run mode"，第 6.3.6 节 Supply current characteristics（Table 23/24） |
+| 封装热阻 ΘJA：LQFP64 46、LQFP100 43、LQFP144 40、LQFP176 38 °C/W | **DS8626 Rev 12**，Table 98 "Package thermal characteristics" |
 | Flash 等待周期分档（0～30 MHz 0 等待、30～60 MHz 1 等待、60～90 MHz 2 等待、90～120 MHz 3 等待）；Flash 扇区布局；PLL 与时钟树；APB 预分频下定时器时钟 ×2 | **ST 参考手册 RM0090**（STM32F405/415、F407/417、F427/437、F429/439），Embedded Flash interface、RCC、DMA 章节 |
 | SRAM1 112 KB @`0x2000 0000`、SRAM2 16 KB、CCM 64 KB @`0x1000 0000` 仅 CPU 通过 D-bus 访问、不在总线矩阵、DMA 不可达 | **RM0090**，Memory and bus architecture / Embedded SRAM 章节 |
 | DMA2 Stream0 通道 0 对应 ADC1；DMA 请求与流/通道固定映射 | **RM0090**，DMA controller 请求映射表 |
-| F401：84 MHz、SRAM 64/96 KB、1 ADC、无 DAC、OTG FS；F411：100 MHz、128 KB SRAM、512 KB Flash、1 ADC、OTG FS；F446：180 MHz、128 KB SRAM、3 ADC、2 DAC、FMC 支持 SDRAM、双 QSPI | **DS10086**（F401）、**DS9405**（F411）、**DS10689**（F446）对应产品页与数据手册，对比表数字以各手册最新版为准 |
-| HAL 函数原型、结构体字段、宏名（`HAL_GPIO_TogglePin`、`HAL_ADC_Start_DMA`、`__HAL_LINKDMA`、`ADC_CLOCK_SYNC_PCLK_DIV4`、`ADC_SAMPLETIME_15CYCLES`、`FLASH_LATENCY_5`、`PWR_REGULATOR_VOLTAGE_SCALE1`、`GPIO_AF7_USART2` 等） | **ST 官方 stm32f4xx-hal-driver v1.8.5**（STM32CubeF4 v1.29.0）Inc/ 头文件逐个核对；CMSIS F4 V2.6.11 |
-| Flash 扇区容量、ADC 精度（INL/DNL/失调）、I/O 交流特性、ESD 等级、通信接口时序、Stop/Standby 微安级电流 | **DS8626 Rev 10** 对应电气特性 Table 与章节，本页未逐项给数，**以数据手册为准** |
+| F401：84 MHz、SRAM 64/96 KB、1 ADC、无 DAC、OTG FS；F411：100 MHz、128 KB SRAM、512 KB Flash、1 ADC、OTG FS；F446：180 MHz、128 KB SRAM、3 ADC、2 DAC、FMC 支持 SDRAM、双 QSPI | **DS10086**（F401）、**DS10314**（F411）、**DS10693**（F446）特性列表，对比表数字以各手册最新版为准 |
+| HAL 函数原型、结构体字段、宏名（`HAL_GPIO_TogglePin`、`HAL_ADC_Start_DMA`、`__HAL_LINKDMA`、`ADC_CLOCK_SYNC_PCLK_DIV4`、`ADC_SAMPLETIME_15CYCLES`、`FLASH_LATENCY_5`、`PWR_REGULATOR_VOLTAGE_SCALE1`、`GPIO_AF7_USART2` 等） | **ST 官方 stm32f4xx-hal-driver**（本页编写时为 v1.8.5 / STM32CubeF4 v1.29.0）Inc/ 头文件逐个核对；CMSIS F4 V2.6.11。**固件包版本号属编写口径，本轮未能从 ST 发布页复核，以你本机固件包为准** |
+| Flash 扇区容量、ADC 精度（INL/DNL/失调）、I/O 交流特性、ESD 等级、通信接口时序、Stop/Standby 微安级电流 | **DS8626 Rev 12** 对应电气特性 Table 与章节，本页未逐项给数，**以数据手册为准** |
 | 价格区间（全功能板 300～400 元量级、核心板 30～70 元、NUCLEO 100～150 元、ST-Link 15～25 元） | 站内口径，非官方报价，仅作量级参考 |
 | 型号定位与选型口径 | 站内 [STM32 基础课 · 型号怎么选](../../stm-basics/03-choose-board)、[图鉴总览](../) |
+
+原文链接（2026 年 12 月逐一打开确认可访问）：
+
+1. STMicroelectronics，*STM32F405xx STM32F407xx Datasheet*（DS8626 Rev 12，2026-03）——
+   [stm32f407zg.pdf](https://www.st.com/resource/en/datasheet/stm32f407zg.pdf)
+2. STMicroelectronics，*RM0090 Reference manual*（STM32F405/415、F407/417、F427/437、F429/439）——
+   [rm0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+3. STMicroelectronics，*AN4488 — Getting started with STM32F4xxxx MCU hardware development*（电源方案与最小系统口径）——
+   [an4488](https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf)
+4. STMicroelectronics，*STM32F401xD/xE Datasheet*（DS10086 Rev 5）——
+   [stm32f401re.pdf](https://www.st.com/resource/en/datasheet/stm32f401re.pdf)
+5. STMicroelectronics，*STM32F411xC/xE Datasheet*（DS10314）——
+   [stm32f411re.pdf](https://www.st.com/resource/en/datasheet/stm32f411re.pdf)
+6. STMicroelectronics，*STM32F446xC/E Datasheet*（DS10693）——
+   [stm32f446ze.pdf](https://www.st.com/resource/en/datasheet/stm32f446ze.pdf)
