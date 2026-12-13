@@ -1,0 +1,407 @@
+---
+id: 02-codec-driver
+title: "Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF"
+sidebar_position: 2
+description: "Linux ASoC 三层与 dai_link、simple-audio-card 设备树、DAPM 的 widget/route 排查、aplay 与 proc 定位、ESP-ADF v2 与 v3 的 pipeline 与板级配置。"
+---
+
+# Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF
+
+**这页解决什么问题**：设备树写了、驱动也加载了，`aplay` 却一声不响；`amixer` 里翻不到你想调的那个音量；换个采样率就报 `Invalid argument`；录音能录但全是底噪。上一页 [01 Codec 芯片](./01-codec-chip) 讲的是芯片里每个寄存器怎么配，这一页讲**谁在替你配、配错了该去哪查**。
+
+同一个 codec，在 Linux 上由 ASoC 管，在 ESP32 上由 ESP-ADF 管。两套框架解决的是同一个问题：把「codec 的寄存器序列」和「SoC 的 I2S/DMA」解耦，让换板子不用重写全部代码。**看懂其中一套，另一套只是换名字。**
+
+## 一、ASoC 把一件事拆成三层
+
+```mermaid
+flowchart TD
+  A["应用：aplay / arecord / PulseAudio"] --> B["ALSA 用户态 API<br/>/dev/snd/pcmC0D0p"]
+  B --> C["ASoC core<br/>snd_soc_card / dai_link / DAPM"]
+  C --> D["platform<br/>SoC 的 I2S 控制器 + DMA"]
+  C --> E["codec<br/>寄存器、控件、DAPM 图"]
+  C --> F["machine<br/>board 的接线、时钟、功放 GPIO"]
+  F -.->|"dai_link 把两边的 DAI 接起来"| D
+  F -.->|"同一个 dai_link"| E
+```
+
+| 层 | 负责什么 | 代码在哪 | 你通常改什么 |
+| --- | --- | --- | --- |
+| codec 类 | 寄存器读写、ALSA 控件、DAPM 图、DAI 能力（速率/格式） | `sound/soc/codecs/` | 一般不动，用现成驱动；不支持的芯片才自己写 |
+| platform 类 | 音频 DMA、DAI（I2S/AC97/PCM） | `sound/soc/<厂商>/` | 不动，SoC 厂商提供 |
+| machine 类 | 把 codec 与 platform 的 DAI 配对，配时钟、功放、插孔检测 | `sound/soc/generic/` 或板级目录 | **主要改这里**，或者干脆只用设备树 |
+
+这套拆法的官方理由写在 ASoC 概览里：以前 codec 驱动和 SoC 绑死，同一个 WM8731 在四个平台上要四份驱动；而且驱动习惯在播放时把整颗 codec 上电，便携设备受不了。ASoC 的五个设计目标是 **codec 独立、I2S/PCM 接口自动匹配、DAPM 自动省电、pop/click 抑制、machine 级控件**（Linux 内核文档《ALSA SoC Layer Overview》）。
+
+:::tip[只写设备树也算写 machine]
+内核里有通用 machine 驱动：`simple-audio-card` 和 `audio-graph-card`。绝大多数板子不需要写 C 代码，只要在设备树里描述「哪个 CPU DAI 接哪个 codec DAI、谁当时钟主、MCLK 是几倍」。
+:::
+
+## 二、dai_link：把两个 DAI 接起来
+
+`struct snd_soc_dai_link` 是三层之间的合同：CPU 侧 DAI、codec 侧 DAI、platform（DMA）各自用名字或设备树节点指定，**不能同时给名字和节点**（内核文档《ASoC Machine Driver》）。
+
+| 字段 | 作用 | 典型值 |
+| --- | --- | --- |
+| `.name` | 这条链路的内部名字 | `"AIC3104"` |
+| `.stream_name` | 出现在 `/proc/asound` 里的流名 | `"AIC3104 HiFi"` |
+| `.cpu_dai_name` | SoC 侧 DAI（老写法） | `"i2s@0"` |
+| `.codec_dai_name` | codec 侧 DAI，必须和驱动里注册的一致 | `"tlv320aic3x-hifi"` |
+| `.platform_name` | DMA 引擎 | `"i2s@0"` |
+| `.dai_fmt` | 格式 + 时钟主从 | `SND_SOC_DAIFMT_I2S \| NB_NF \| CBC_CFC` |
+| `.init` | 板级初始化回调（配 MCLK、开功放） | 函数指针 |
+
+`dai_fmt` 是最容易写错的一项，它由三段按位或起来：
+
+| 段 | 取值 | 含义 |
+| --- | --- | --- |
+| 格式 | `SND_SOC_DAIFMT_I2S` / `LEFT_J` / `RIGHT_J` / `DSP_A` / `DSP_B` | 数据在帧里的对齐方式，必须和 codec 的 R9 一致 |
+| 时钟沿 | `SND_SOC_DAIFMT_NB_NF` / `IB_NF` / `NB_IF` / `IB_IF` | 正常/反相位时钟与帧 |
+| 主从 | `SND_SOC_DAIFMT_CBP_CFP` / `CBC_CFC` / `CBP_CFC` / `CBC_CFP` | codec 是时钟提供者（provider）还是消费者（consumer） |
+
+主从这一项的名字改过：老代码里的 `CBM_CFM`（codec 是 bit/frame master）现在写作 `CBP_CFP`，`CBM_CFS` 写作 `CBP_CFC`，`CBS_CFS` 写作 `CBC_CFC`。旧宏在当前内核里**没有保留**——`include/sound/soc-dai.h` 只有 CBP/CBC 四个组合和 BP/BC 四个别名，照抄老教程会编译不过。
+
+```c
+/* 一个最小的 machine 驱动：只描述接线，不做别的 */
+#include <sound/soc.h>
+#include <sound/soc-dai.h>
+
+SND_SOC_DAILINK_DEFS(aic3104,
+    DAILINK_COMP_ARRAY(COMP_CPU("i2s@0")),                       /* SoC 侧 */
+    DAILINK_COMP_ARRAY(COMP_CODEC("1-0018", "tlv320aic3x-hifi")),/* I2C 1 上 0x18 */
+    DAILINK_COMP_ARRAY(COMP_PLATFORM("i2s@0")));                 /* DMA */
+
+static struct snd_soc_dai_link my_links[] = {
+    {
+        .name        = "AIC3104",
+        .stream_name = "AIC3104 HiFi",
+        /* I2S + 正常时钟沿 + codec 是 BCLK/LRCK 的消费者 */
+        .dai_fmt     = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF |
+                       SND_SOC_DAIFMT_CBC_CFC,
+        SND_SOC_DAILINK_REG(aic3104),
+    },
+};
+
+static struct snd_soc_card my_card = {
+    .name      = "my-aic3104-board",
+    .owner     = THIS_MODULE,
+    .dai_link  = my_links,
+    .num_links = ARRAY_SIZE(my_links),
+};
+
+static int my_probe(struct platform_device *pdev)
+{
+    my_card.dev = &pdev->dev;
+    /* 注册成功后，ASoC 会依次 probe codec、CPU DAI、platform */
+    return devm_snd_soc_register_card(&pdev->dev, &my_card);
+}
+```
+
+`COMP_CODEC("1-0018", ...)` 里的 `1-0018` 是 I2C 客户端名（总线号-地址），`tlv320aic3x-hifi` 是 codec 驱动注册的 DAI 名——写错任何一个，probe 就会以 `-EPROBE_DEFER` 或 `no backend DAIs enabled` 之类的方式失败。
+
+## 三、设备树：simple-audio-card 与 audio-graph-card
+
+| 项 | simple-audio-card | audio-graph-card |
+| --- | --- | --- |
+| compatible | `simple-audio-card` | `audio-graph-card` |
+| 连接方式 | `simple-audio-card,cpu` 与 `simple-audio-card,codec` 子节点 | 各自 `port`/`endpoint`，用 `remote-endpoint` 互指 |
+| 格式写在哪 | `simple-audio-card,format = "i2s"` | endpoint 的 `dai-format = "i2s"` |
+| 多链路 | `simple-audio-card,dai-link@N` | 多组 `dais` 与 port |
+| 适合 | 一块板一条或几条固定链路 | 复杂拓扑、可复用子卡、graph 语法 |
+
+`simple-audio-card` 的格式字符串只认这九个值：`i2s`、`right_j`、`left_j`、`dsp_a`、`dsp_b`、`ac97`、`pdm`、`msb`、`lsb`（内核绑定文档 `simple-card.yaml` 的 `format` 枚举）。`mclk-fs` 是「采样率 × 几 = MCLK」，和上一页算的 256·fS 是同一个数；`widgets`/`routing` 直接把 DAPM 的端点和连线写进设备树。
+
+下面是一块「SoC 的 I2S0 + I2C1 上的 AIC3104 + 耳机 + 驻极体麦克风」的完整写法：
+
+```dts
+#include <dt-bindings/gpio/gpio.h>
+
+&i2c1 {
+    clock-frequency = <400000>;
+
+    codec: audio-codec@18 {
+        compatible = "ti,tlv320aic3104";
+        reg = <0x18>;                       /* 7 位地址 0011000 */
+        #sound-dai-cells = <0>;
+
+        reset-gpios = <&gpio2 12 GPIO_ACTIVE_LOW>;
+
+        /* 属性名是大写，按绑定文档 ti,tlv320aic3x.yaml 写 */
+        AVDD-supply  = <&vdd_3v3>;          /* 2.7 ～ 3.6 V */
+        IOVDD-supply = <&vdd_3v3>;          /* 1.1 ～ 3.6 V */
+        DRVDD-supply = <&vdd_3v3>;
+        DVDD-supply  = <&vdd_1v8>;          /* 1.525 ～ 1.95 V */
+
+        ai3x-micbias-vg = <2>;              /* 1 = 2.0 V，2 = 2.5 V，3 = AVDD */
+        ai3x-ocmv = <0>;                    /* 0 = 1.35 V，1 = 1.5 V，2 = 1.65 V，3 = 1.8 V */
+    };
+};
+
+sound {
+    compatible = "simple-audio-card";
+    simple-audio-card,name = "my-aic3104";
+    simple-audio-card,format = "i2s";
+    simple-audio-card,mclk-fs = <256>;      /* MCLK = 256 × fS，48 kHz 时 12.288 MHz */
+    simple-audio-card,bitclock-master = <&dailink0_master>;
+    simple-audio-card,frame-master = <&dailink0_master>;
+
+    simple-audio-card,widgets =
+        "Headphone", "Headphone Jack",
+        "Microphone", "Mic Jack";
+
+    /* 每对是「接收端, 来源」，方向不能反 */
+    simple-audio-card,routing =
+        "Headphone Jack", "HPLOUT",
+        "Headphone Jack", "HPROUT",
+        "MIC2L", "Mic Jack",
+        "MIC2R", "Mic Jack";
+
+    simple-audio-card,cpu {
+        sound-dai = <&i2s0>;
+    };
+
+    dailink0_master: simple-audio-card,codec {
+        sound-dai = <&codec>;
+        clocks = <&audio_clock>;            /* 由 machine 按 mclk-fs 设频 */
+    };
+};
+```
+
+:::danger[mclk-fs 和 bitclock-master 是两件事]
+`mclk-fs` 只说「MCLK 该是采样率的几倍」，它不会让 SoC 去当时钟主。谁产生 BCLK/LRCK 由 `bitclock-master` 和 `frame-master` 决定：把两个 phandle 都指向 codec，就是 codec 主、SoC 从；都不写，默认 SoC 主。两边都以为自己是主（或都以为自己是从），现象是**时钟脚上没有波形，或者两个器件对着输出打架**。用示波器量 BCLK：没波形先查这两个属性。
+:::
+
+## 四、DAPM：没声音的第一嫌疑
+
+DAPM（Dynamic Audio Power Management）用一张图决定每一段电路什么时候上电。它只有两个概念（内核文档《Dynamic Audio Power Management》）：
+
+- **widget**：任何能被软件开关的硬件单元（PGA、混音器、DAC、输出脚、外部功放、麦克风偏置）；
+- **route**：两个 widget 之间「声音能流过去」的连接。
+
+**DAPM 只在一条完整路径上的所有 widget 都打开时才给电。** 这条路是「播放流 → DAC → 混音器 → 输出脚 → 耳机插孔」；你在 `amixer` 里少开一个开关，路径就断了，DAPM 会把整条链断电——于是寄存器看起来都配了，就是没声。
+
+| 电源域 | 管什么 | 谁触发 |
+| --- | --- | --- |
+| codec bias | VREF、VMID 这类基准 | codec probe 或流事件 |
+| platform / machine | 板上真实存在的输入输出（功放、插孔） | machine 驱动、插拔事件 |
+| path | 芯片内部信号路径 | 用户改 mixer/mux（alsamixer、amixer） |
+| stream | ADC、DAC | 开流/停流（aplay、arecord） |
+
+```mermaid
+flowchart LR
+  P["PCM 播放流"] --> D["DAC"]
+  D --> M["输出混音器<br/>DACL1 Switch"]
+  M --> H["HPLOUT 输出级"]
+  H --> J["Headphone Jack"]
+  J --> O["耳机"]
+  Q["Mic Jack"] --> I["MIC2L 输入脚"]
+  I --> G["PGA<br/>Mic2L Switch"]
+  G --> A["ADC"]
+  A --> C["PCM 采集流"]
+```
+
+排查 DAPM 最有效的工具是 debugfs（需要 `CONFIG_DEBUG_FS`）：
+
+```bash
+# 每张声卡一个目录，下面是 dapm 子目录（widget 状态）和各个 component
+ls /sys/kernel/debug/asoc/
+ls /sys/kernel/debug/asoc/my-aic3104/
+ls /sys/kernel/debug/asoc/my-aic3104/dapm/
+
+# 每个 widget 一个只读文件，内容是它的上电状态
+cat /sys/kernel/debug/asoc/my-aic3104/dapm/HPLOUT
+
+# codec 的 bias 等级
+cat /sys/kernel/debug/asoc/my-aic3104/dapm/bias_level
+
+# pop 抑制的全局参数（微秒），调大可压住上电爆音
+cat /sys/kernel/debug/asoc/dapm_pop_time
+```
+
+路径里卡名来自 `simple-audio-card,name` 或 `snd_soc_card.name`；widget 文件名就是驱动里的 widget 名（例如 `HPLOUT`、`Left HP Mixer`），不同内核对目录层级略有调整，先 `ls` 再读。
+
+## 五、驱动里到底有什么：以 tlv320aic3x 为例
+
+AIC3104 在 Linux 主线里由 `sound/soc/codecs/tlv320aic3x.c` 支持，同一份代码覆盖 AIC3x、AIC33、AIC3007、AIC3104、AIC3106。几个必须知道的事实：
+
+| 项 | 值 | 出处 |
+| --- | --- | --- |
+| I2C 驱动名 | `tlv320aic3x` | `tlv320aic3x-i2c.c` |
+| 设备树 compatible | `ti,tlv320aic3104` | 同上与绑定文档 |
+| DAI 名 | `tlv320aic3x-hifi` | `aic3x_dai.name` |
+| 播放/采集通道 | 各 2 声道 | `aic3x_dai` |
+| 采样率对称 | `symmetric_rate = 1`，播放与采集必须同速率 | `aic3x_dai` |
+| 支持的格式 | I2S、右对齐、左对齐、DSP_A/DSP_B | `aic3x_selectable_formats` |
+| MICBIAS 设备树属性 | `ai3x-micbias-vg`，1/2/3 对应 2.0 V / 2.5 V / AVDD | 绑定文档 `ti,tlv320aic3x.yaml` |
+
+用户态能看到的控件名来自驱动里的 `SOC_*` 宏，常用的几个是：
+
+| 控件名 | 作用 | 对应寄存器 |
+| --- | --- | --- |
+| `PCM Playback Volume` | DAC 数字音量（0 ～ -63.5 dB，0.5 dB 步进） | R43/R44 |
+| `HP DAC Playback Volume` | 输出混音级：DAC 到耳放的音量（0 ～ -78.3 dB） | R47（左）/ R64（右） |
+| `HP Playback Volume` | 输出脚音量（0 ～ 9 dB，1 dB 步进） | R51/R65 的 D7:D4 |
+| `Output Driver Power-On time` | 上电延时，压爆音 | R42 的 D7:D4 |
+| `ADC HPF Cut-off` | 录音高通截止频率 | R12 |
+| `Left AGC Target level` | AGC 目标电平 | R26 起 |
+| `Left PGA Mixer Line1L Switch` | 把 LINE1L 接进左 PGA（DAPM 开关） | R19 |
+
+:::warning[控件的「全名」带 widget 前缀]
+DAPM 的开关控件会被自动加上 widget 名，所以 `amixer` 里看到的是 `Left PGA Mixer Line1L Switch`，不是 `Line1L Switch`。用 `amixer -c 0 controls | grep -i mixer` 先列出真实名字，再 `sset`；名字写错时 amixer 的报错是 `Unable to find simple control`。
+:::
+
+## 六、ALSA 用户态排查
+
+排查顺序固定：**先看卡和 PCM 有没有出来，再看流参数，最后看 DAPM 路径**。反过来做会白忙。
+
+| 命令 | 回答什么问题 |
+| --- | --- |
+| `aplay -l` | 声卡与播放设备编号（`card 0: xxx [name], device 0: ...`） |
+| `arecord -l` | 采集设备编号 |
+| `amixer -c 0 controls` | 这张卡有哪些控件（名字必须一字不差） |
+| `amixer -c 0 contents` | 每个控件的当前值与取值范围 |
+| `cat /proc/asound/cards` | 卡序与驱动名，确认加载的是你以为的驱动 |
+| `cat /proc/asound/card0/pcm0p/sub0/hw_params` | **开流期间**的实际采样率、格式、period |
+| `dmesg \| grep -i asoc` | dai_link 匹配、时钟、probe 失败的原因 |
+
+```bash
+# 一次完整的播放排查：从设备到波形
+aplay -l                                            # 有没有 card 0 / device 0
+amixer -c 0 sset 'PCM' 80% unmute                   # 数字音量
+amixer -c 0 sset 'HP DAC Playback Volume' 80%       # 耳放前级
+speaker-test -D hw:0,0 -c 2 -r 48000 -t sine -l 1   # 绕过 PulseAudio 直接开 hw
+# 另开一个终端，在出声的那几秒里读参数：
+cat /proc/asound/card0/pcm0p/sub0/hw_params
+```
+
+`hw_params` 里的 `rate` 和 `format` 是你和驱动**实际谈成**的参数。如果 `aplay -r 44100` 之后这里显示 48000，说明中间有插件（dmix、PulseAudio、PipeWire）做了重采样，你听到的不是原始采样率——排查时钟问题时要 `-D hw:0,0` 绕过它们。
+
+## 七、ESP-ADF：pipeline 与 board
+
+ESP-ADF 是乐鑫在 ESP-IDF 之上的音频框架，思路和 ASoC 平行：**element**（相当于 component）+ **pipeline**（把 element 用 ringbuffer 串起来）+ **board/audio_hal**（板级 codec 抽象）。
+
+:::danger[先确认你看的是 v2 还是 v3 的文档]
+ESP-ADF 现在有两条不兼容的线：`master` 是 **v3.0**，媒体管线换成了 ESP-GMF，板级配置换成 ESP Board Manager（`idf.py bmgr`），要求 ESP-IDF v5.5.2 以上；`release/v2.x` 是维护分支，只修 bug。官方 README 的原话是 v3.0「completely redesigned and incompatible」with ADF v2.x。网上绝大多数 `audio_pipeline_init` + `audio_board_init` 的例程都是 v2 的，直接搬到 v3 上编译不过——先看你 clone 的是哪个分支。
+:::
+
+v2 的骨架是这样（API 名与参数来自 ESP-ADF v2.x 的 API Reference）：
+
+```c
+#include "audio_pipeline.h"
+#include "i2s_stream.h"
+
+static audio_pipeline_handle_t pipeline;
+static audio_element_handle_t  i2s_writer;
+
+void player_pipeline_start(audio_element_handle_t reader,
+                           audio_element_handle_t decoder)
+{
+    /* 1. 建管线 */
+    audio_pipeline_cfg_t pipe_cfg = DEFAULT_AUDIO_PIPELINE_CONFIG();
+    pipeline = audio_pipeline_init(&pipe_cfg);
+
+    /* 2. 建 I2S 输出 element：44.1 kHz / 16 bit / 写方向 */
+    i2s_stream_cfg_t i2s_cfg = I2S_STREAM_CFG_DEFAULT_WITH_PARA(
+            I2S_NUM_0, 44100, 16, AUDIO_STREAM_WRITER);
+    i2s_writer = i2s_stream_init(&i2s_cfg);
+
+    /* 3. 注册：名字必须唯一，顺序按「输入 → 处理 → 输出」 */
+    audio_pipeline_register(pipeline, reader,   "file");
+    audio_pipeline_register(pipeline, decoder,  "dec");
+    audio_pipeline_register(pipeline, i2s_writer, "i2s");
+
+    /* 4. 按名字连成链，再跑 */
+    const char *link_tag[3] = {"file", "dec", "i2s"};
+    audio_pipeline_link(pipeline, link_tag, 3);
+    audio_pipeline_run(pipeline);
+
+    /* 5. 运行中换采样率：先停流，改时钟，再恢复 */
+    audio_pipeline_stop(pipeline);
+    audio_pipeline_wait_for_stop(pipeline);
+    i2s_stream_set_clk(i2s_writer, 48000, 16, 2);
+    audio_pipeline_resume(pipeline);
+}
+```
+
+| 概念 | ESP-ADF v2 | Linux ASoC |
+| --- | --- | --- |
+| 数据搬运单元 | audio_element（每个 element 一个任务） | DAI + DMA |
+| 连接方式 | `audio_pipeline_link()` 按名字串 | `dai_link` |
+| 板级 codec | `audio_hal_init()` + `audio_hal_codec_config_t` | machine 驱动或 simple-card |
+| 音量 | `audio_hal_set_volume()`，0～100 百分比 | `amixer` 控件，dB 或原始值 |
+| 静音 | `audio_hal_set_mute()` | `amixer ... mute` |
+| 功放使能 | `audio_hal_enable_pa()` | machine 的 GPIO widget |
+| 接口参数 | `audio_hal_codec_iface_config()` | `hw_params` 回调 |
+
+`audio_hal_set_volume()` 的 0～100 是**百分比**，不是 dB；它内部按 codec 的寄存器范围换算。传 100 不等于 0 dB 增益——很多 codec 的 100% 对应的是 0 dB 数字音量加某个模拟增益，具体看驱动实现。要精确复现，用 `audio_hal_get_volume()` 读回再比对。
+
+### v3 的板级配置怎么做
+
+v3 把板级外设交给 ESP Board Manager，不再由应用手写 codec 初始化：
+
+```bash
+pip install esp-bmgr-assist          # 只装一次
+idf.py bmgr -l                       # 列出支持的板子
+idf.py bmgr -b esp32_s3_korvo_2_3    # 选板子，自动拉取 esp_board_manager 组件
+idf.py build flash monitor
+```
+
+监控日志里会依次出现 `Device fs_sdcard initialized`、`Device audio_dac initialized` 这类行（ESP-ADF v3《Get Started》第 9 步的示例输出）。这说明板级设备已经由 board manager 建好，应用只需要通过设备名拿句柄——和 v2 里自己调 `audio_board_init()`、自己填 `audio_hal_codec_config_t` 是两种写法。
+
+## 八、采样率与位深切换
+
+| 场景 | Linux ASoC | ESP-ADF v2 |
+| --- | --- | --- |
+| 开流前定参数 | 用户态 `hw_params`（`aplay -r`）匹配 `dai` 支持的 rates | `i2s_stream_set_clk()` 或 `i2s_stream_cfg_t` |
+| 播放中换速率 | **不支持**，必须关流重开 | 先 `audio_pipeline_stop()`，改时钟，再 `audio_pipeline_resume()` |
+| 播放与采集同时 | `symmetric_rate = 1` 时两者必须同速率 | 两个 element 各自设，硬件共享 BCLK/LRCK |
+| codec 侧动作 | 驱动在 `hw_params` 里改 R2/R3 | `audio_hal_codec_iface_config()` 改 codec 分频 |
+| 位深 | 格式由 `S16_LE/S24_LE/S32_LE` 决定 | `i2s_stream_set_clk(rate, bits, ch)` 的 bits |
+
+:::warning[「换采样率失败」多半不是 codec 的错]
+`aplay` 报 `Invalid argument` 时，先看 `aplay --dump-hw-params` 打印的硬件区间——设备的 rate 列表可能只有 48000。这不是 codec 不支持的证据，而是 machine 的 `dai_link` 或 CPU DAI 只声明了 48 kHz；改设备树或 machine 驱动的 `rates` 才有用，改 codec 寄存器没用。
+:::
+
+## 九、常见问题
+
+| 现象 | 多半原因 | 怎么确认 | 处理 |
+| --- | --- | --- | --- |
+| 卡都没出来 | dai_link 名字对不上、codec probe 失败 | `dmesg \| grep -i asoc` | 对齐 `codec_dai_name` 与 I2C 客户端名 |
+| 有卡、没声、控件都正常 | DAPM 路径断（少开一个 switch） | 读 debugfs 里 DAC/输出 widget 状态 | 打开对应 mixer 开关 |
+| 有卡、没声、控件列表里没有音量 | codec 没被正确识别，走了 fallback | `cat /proc/asound/cards` 看驱动名 | 查 compatible 与 reg |
+| 声音有但很小 | codec 的 PGA 或输出音量默认值 | `amixer -c 0 contents` | 显式设 `PCM` 与 `HP DAC` |
+| 开流报 `Invalid argument` | 请求的 rate/format 不在硬件区间 | `aplay --dump-hw-params` | 改 dai 支持列表或换参数 |
+| 录音全是噪声 | MCLK 与采样率不成 256 倍，或 MICBIAS 没开 | 示波器量 MCLK，读 R25 的 MICBIAS 位 | 按 01 页算时钟，开 MICBIAS |
+| 上电「啪」一声 | 输出级上电顺序 / pop time 太短 | 读 debugfs 的 `dapm_pop_time` | 加大 pop time，先配通路再上电 |
+| 两个 codec 抢总线 | TDM 没设偏移或 DOUT 没进高阻 | 示波器看 DOUT 是否重叠 | 配 R10 偏移 + R8 的 D5 高阻位 |
+| ESP-ADF 编译报 `audio_board_init` 未定义 | 用的是 v3 分支 | `git branch` 看是不是 `release/v2.x` | 换分支，或改用 `idf.py bmgr` |
+| `amixer` 报 `Unable to find simple control` | 控件名带 widget 前缀，或这张卡根本没有该控件 | `amixer -c 0 controls` 看全名 | 用完整名字，或用 `contents` 按编号改 |
+| 播放正常、录音没数据 | 采集 dai_link 没建，或 PGA 输入没接 | `arecord -l` 有没有 capture 设备 | 补 dai_link，开 `Mic2L Switch` |
+
+## 十、验证
+
+一层一层往上验，每层都有独立判据：
+
+1. **驱动层**：`dmesg` 里能看到 codec probe 成功、card 注册成功，没有 `-EPROBE_DEFER` 反复重试。
+2. **设备层**：`aplay -l` 有卡有设备；`/proc/asound/cards` 的驱动名是你预期的那个。
+3. **参数层**：开流时 `hw_params` 的 rate/format 与你请求的一致（绕过插件才有意义）。
+4. **通路层**：debugfs 里从 DAC 到输出脚的所有 widget 都是 `On`。
+5. **声学层**：`speaker-test` 的白噪声或 1 kHz 正弦能在示波器上看到干净波形，静音时底噪低于你的验收线。
+
+## 下一步
+
+- 寄存器和时钟还没搞明白 → [01 Codec 芯片：内部结构、时钟与寄存器](./01-codec-chip)
+- 还在用模块（INMP441/MAX98357A） → [语音输入输出（I2S）](../audio-i2s)
+- 想自己写一个内核模块 → [03 写一个完整的内核模块](../linux/kernel-03)
+- 录下来的数据要做滤波与频谱 → [FIR 与 IIR：把滤波器放到单片机上](../../software/mcu-dsp/01-filters)
+- 回到 [音频编解码器](./) 或 [硬件开发](../)
+
+---
+
+## 参考资料
+
+1. Linux 内核文档，《ALSA SoC Layer Overview》：codec/platform/machine 三层拆分的原因与职责，DAPM 与 pop/click 抑制的设计目标。[https://docs.kernel.org/sound/soc/overview.html](https://docs.kernel.org/sound/soc/overview.html)
+2. Linux 内核文档，《Dynamic Audio Power Management for Portable Devices》：widget 与 route 的定义、四个电源域、widget 类型表、route 的「接收端/路径/来源」写法、debugfs 与 `dapm_pop_time`。[https://docs.kernel.org/sound/soc/dapm.html](https://docs.kernel.org/sound/soc/dapm.html)
+3. Linux 内核文档，《ASoC Machine Driver》：`snd_soc_card` 与 `snd_soc_dai_link` 的字段、`SND_SOC_DAILINK_DEFS`、`devm_snd_soc_register_card`、时钟由 machine 驱动负责。[https://docs.kernel.org/sound/soc/machine.html](https://docs.kernel.org/sound/soc/machine.html)
+4. Linux 内核绑定文档，`Documentation/devicetree/bindings/sound/simple-card.yaml`（`simple-audio-card` 的 format 枚举、mclk-fs、widgets/routing、dai-link 子节点）与 `ti,tlv320aic3x.yaml`（compatible 列表、`ai3x-micbias-vg`、`ai3x-ocmv`、四个电源属性、AIC3104 可用的引脚名）。[simple-card.yaml](https://raw.githubusercontent.com/torvalds/linux/master/Documentation/devicetree/bindings/sound/simple-card.yaml)、[ti,tlv320aic3x.yaml](https://raw.githubusercontent.com/torvalds/linux/master/Documentation/devicetree/bindings/sound/ti,tlv320aic3x.yaml)
+5. Linux 内核源码，`sound/soc/codecs/tlv320aic3x.c` 与 `tlv320aic3x-i2c.c`：DAI 名 `tlv320aic3x-hifi`、`symmetric_rate = 1`、compatible 与 I2C 驱动名、用户态控件名。[tlv320aic3x.c](https://raw.githubusercontent.com/torvalds/linux/master/sound/soc/codecs/tlv320aic3x.c)
+6. 乐鑫，《ESP-ADF》文档：v3.0 与 v2.x 的分支与不兼容说明、ESP Board Manager 的 `idf.py bmgr` 用法；v2.x API Reference 的 `audio_pipeline_init`/`audio_pipeline_link`、`i2s_stream_init`/`i2s_stream_set_clk`、`audio_hal_init`/`audio_hal_set_volume`（0～100）与 `audio_hal_codec_config_t` 字段。[v3 文档](https://docs.espressif.com/projects/esp-adf/en/latest/)、[v2.x API](https://docs.espressif.com/projects/esp-adf/en/release-v2.x/api-reference/index.html)

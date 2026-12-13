@@ -1,0 +1,91 @@
+---
+title: "音频编解码器：寄存器、时钟与 ASoC/ESP-ADF"
+sidebar_position: 0
+description: "从 codec 芯片内部到 Linux ASoC 与 ESP-ADF：ADC/DAC/PGA/AGC/耳放与 mic bias、MCLK/BCLK/LRCK 与 PLL、寄存器初始化序列、DAPM 通路与驱动排查。"
+---
+
+# 音频编解码器：寄存器、时钟与 ASoC/ESP-ADF
+
+**这一栏解决什么问题**：接上一颗 codec，I2C 能读到芯片、寄存器也写了，却**没声音**；或者有声音但**采样率不对**、录音**全是底噪**、插耳机**「啪」一声**；更常见的是——驱动报了个错，你不知道该改设备树、改 machine 驱动，还是改 codec 寄存器。
+
+这一栏讲的是**芯片**和**驱动**，不是模块接线。两页读完，你应该能拿着数据手册从头配一颗 codec，并且在 Linux 或 ESP32 上定位「没声」到底断在哪一段。
+
+```mermaid
+flowchart LR
+  S["症状：没声 / 采样率不对 / 底噪 / 爆音"] --> A["先看芯片<br/>哪一段没上电、时钟对不对"]
+  A --> B["再看寄存器<br/>页、地址、默认值"]
+  B --> C["再看通路<br/>DAPM 或 pipeline 断在哪"]
+  C --> D["最后看用户态<br/>aplay / amixer / proc"]
+```
+
+## codec 芯片和 I2S 模块差在哪
+
+| | I2S 模块（INMP441、MAX98357A、PCM5102） | codec 芯片（ES8388、TLV320AIC3104、WM8960） |
+| --- | --- | --- |
+| 里面有什么 | 只有一段：ADC 或 DAC 或功放 | ADC + DAC + PGA + AGC + 混音 + 耳放 + mic bias + 时钟 |
+| 要不要配置 | 接上就能用，最多几个跳线 | 必须按顺序写几十个寄存器 |
+| 时钟 | 通常只需要 BCLK/LRCK | 可能还要 MCLK，内部有 PLL 和分频 |
+| 录音增益 | 固定或硬件跳线 | 0～59.5 dB 可编程，带 AGC |
+| 典型问题 | 接线错、声道选错 | 时钟不对、通路没开、默认值没改 |
+
+模块是 codec 的一段，codec 是模块的全体。**先用模块把 I2S 跑通，再上 codec**，这样出问题时能确定不是接线和 I2S 参数的问题。
+
+## 两页怎么读
+
+1. [01 Codec 芯片：内部结构、时钟与寄存器](./01-codec-chip)：内部框图、MCLK/BCLK/LRCK 与 PLL 的算法、I2S/左对齐/右对齐/DSP/TDM、两页寄存器与 I2C、上电初始化序列、mic bias/PGA/AGC/耳放、采样率切换、布局。这一页回答「芯片里发生了什么」。
+2. [02 Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF](./02-codec-driver)：Linux 的 platform/codec/machine 三层与 dai_link、simple-audio-card 设备树、DAPM 的 widget/route、aplay/amixer/proc 排查、ESP-ADF 的 pipeline 与板级配置。这一页回答「谁在替你配、配错了去哪查」。
+
+顺序不要反：**不懂寄存器就看驱动，只会在设备树里瞎改属性**。
+
+## 和站内其他页的分工
+
+- [语音输入输出（I2S）](../audio-i2s)：INMP441、MAX98357A、PCM5102 三个模块的接线与 I2S 参数，是这一栏的前置。
+- [FIR 与 IIR：把滤波器放到单片机上](../../software/mcu-dsp/01-filters) 与 [FFT 实战](../../software/mcu-dsp/02-fft)：拿到 PCM 之后怎么处理，是这一栏的后置。
+- [03 写一个完整的内核模块](../linux/kernel-03)：想自己写 codec 驱动之前，先把内核模块的编译与加载走一遍。
+- [电源完整性](../power/05-power-integrity)：codec 的底噪有一半来自供电与地，不在本栏重复。
+
+## 最小可用链路
+
+一条能出声、能录音的最小系统，从麦克风到耳机是五段：
+
+1. **模拟前端**：麦克风 → 隔直电容 → codec 的 MIC 输入（偏置由 MICBIAS 给）；
+2. **控制通道**：I2C（7 位地址，AIC3104 是 0x18）写寄存器；
+3. **时钟**：MCLK（256·fS 或经 PLL）+ BCLK + LRCK；
+4. **数据通道**：I2S 的 DIN/DOUT；
+5. **模拟输出**：耳放 → 隔直电容 → 耳机，或线路输出 → 有源音箱。
+
+五段里任何一段断，现象都是「没声」。所以排查顺序永远是**先量时钟、再看寄存器、最后看软件通路**。
+
+## 三分钟自检
+
+```bash
+# 1. 芯片在不在总线上（AIC3104 的 7 位地址是 0x18）
+i2cdetect -y 1 | grep 18
+
+# 2. Linux 上卡与 PCM 设备有没有出来
+aplay -l && arecord -l
+
+# 3. 出问题时先看内核日志里的 ASoC 报错，再看寄存器
+dmesg | grep -i -E 'asoc|codec' | tail -20
+```
+
+## 三条安全边界
+
+1. **音量先调小再插耳机。** codec 的耳放能输出 30 mW 级功率（16 Ω 负载），满幅突然上电对耳朵是实打实的伤害；调试时先把数字音量设到 -20 dB 以下。
+2. **MICBIAS 的电压要匹配麦克风。** 2 V 与 2.5 V 是给驻极体的偏置，接错电压或直接接 AVDD 可能损坏麦克风；不确定就先用 2.0 V。
+3. **爆音是电路问题，不是「正常现象」。** 上电「啪」一声说明输出级上电顺序或耦合方式配错了，长期会损伤耳机，也会在录音里留下脉冲。
+
+## 下一步
+
+- 芯片寄存器与时钟 → [01 Codec 芯片](./01-codec-chip)
+- Linux 或 ESP32 上的驱动 → [02 Codec 驱动](./02-codec-driver)
+- 还没接通过 I2S → [语音输入输出（I2S）](../audio-i2s)
+- 回到 [硬件开发](../)
+
+---
+
+## 参考资料
+
+1. Texas Instruments，TLV320AIC3104 数据手册 SLAS510G：内部框图、时钟树与式 (1)(2)、I2C 与寄存器表、MICBIAS 与耳放参数。[https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf](https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf)
+2. Linux 内核文档，《ALSA SoC Layer Overview》与《Dynamic Audio Power Management》：三层拆分、widget/route 与 DAPM 上电策略。[https://docs.kernel.org/sound/soc/index.html](https://docs.kernel.org/sound/soc/index.html)
+3. 乐鑫，ESP-ADF 文档：pipeline 与 audio_hal，以及 v3 与 v2 的分支差异。[https://docs.espressif.com/projects/esp-adf/en/latest/](https://docs.espressif.com/projects/esp-adf/en/latest/)
