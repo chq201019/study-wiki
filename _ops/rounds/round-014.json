@@ -418,5 +418,34 @@
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 全站 PDF 404 但数据手册页可访问；Nordic/silabs 403；JEDEC 403。",
     "来源实测补充：LVGL 文档已迁到 lvgl.io/docs/open/（旧 docs.lvgl.io/master/porting/* 全部 404），本任务单已改用新站 integration / main-modules/display / main-modules/indev；LIN 官网 lin-subbus.org 在本机 node fetch 下 TLS 失败（curl 200），改用 Microchip 托管的 LIN 2.2A 规范原文（fetch 200）与 NXP AN3756，避免 sources 门禁误报。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-014.json。"
-  ]
+  ],
+  "e2_result": {
+    "lane": "E2",
+    "round": 14,
+    "pages": [
+      {"path": "docs/hardware/canopen-lin/index.mdx", "title": "CAN 上层协议：CANopen 与 LIN", "lines": 50, "mermaid": 1, "tables": 3, "code_blocks": 1, "refs": 3, "desc_len": 78, "id": null},
+      {"path": "docs/hardware/canopen-lin/01-canopen.mdx", "title": "CANopen：对象字典、PDO/SDO 与 NMT", "lines": 320, "mermaid": 1, "tables": 18, "code_blocks": 7, "refs": 18, "desc_len": 90, "id": "01-canopen"},
+      {"path": "docs/hardware/canopen-lin/02-lin.mdx", "title": "LIN：单线主从总线与调度表", "lines": 303, "mermaid": 3, "tables": 15, "code_blocks": 9, "refs": 14, "desc_len": 77, "id": "02-lin"}
+    ],
+    "sidebar_note": "按 sidebar_notes[0] 在 hardwareSidebar 的「工业现场总线（3 篇）」之后插入「CAN 上层协议（3 篇）」分类；本步未改 sidebars.ts，由复核步骤统一改。",
+    "interlinks": {
+      "index": ["./01-canopen", "./02-lin", "../../chips/stm32/can", "../fieldbus/", "../bms/", "../power/06-protection", "../boards/stm/f103", "../pcb/"],
+      "01": ["./", "./02-lin", "../../chips/stm32/can", "../bms/", "../power/06-protection"],
+      "02": ["./", "./01-canopen", "../fieldbus/02-modbus", "../../chips/stm32/can", "../power/06-protection"]
+    },
+    "source_policy": "正文数字只取 CiA 官方知识库、Microchip/TI/ST 芯片文档、ICP DAS 与 NI 的厂商手册；LIN 规范原文（Microchip 托管的 LIN 2.2A PDF）本机不可达，改用 Microchip TB2076 与 dsPIC33A 参考手册的 LIN 章节、TI TLIN1029-Q1/SPRUJ79、NI-XNET 与 ST RM0008。",
+    "checks": {
+      "gate": "0 错 0 警（3 页）",
+      "sources": "16 个 URL 全部 200",
+      "mdx_compile": "3/3 OK",
+      "six_checks": "check_sidebar/check_docid/check_jsx_safe/check_links/check_mdx_all/check_frontmatter 全过"
+    },
+    "notes": [
+      "新建栏目而不塞进 fieldbus：fieldbus 定位是 RS-485/Modbus，混在一起会让栏目首页与互链变脏。",
+      "CAN 物理层与仲裁不重复讲，链接到 chips/stm32/can；本栏只做上层协议。",
+      "LIN 规范原文在本机 curl 为 000（TLS/网络不可达），未写入参考资料；改用可访问的 Microchip TB2076 + dsPIC33A 参考手册、TI TLIN1029-Q1/SPRUJ79、NI-XNET 与 ST RM0008。",
+      "NXP AN3756/TJA1021 直链 404，未引用；TJA1021 只在正文作为同类器件提及。",
+      "sidebars.ts 未改，docs/ 只新增本栏目 3 个文件。"
+    ]
+  }
 }

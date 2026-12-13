@@ -1,0 +1,75 @@
+---
+title: "CAN 上层协议：CANopen 与 LIN"
+sidebar_position: 0
+description: "CAN 只负责把帧可靠发出去；伺服、电机、电池包和车用设备上面还跑着 CANopen 或 LIN。这一栏讲对象字典、PDO/SDO/NMT 与单线主从调度。"
+---
+
+# CAN 上层协议：CANopen 与 LIN
+
+**这一栏解决什么问题**：你已经能让两块板子通过 CAN 收发数据了，但接上一台伺服驱动器、一个电池包或一辆车的车门模块，对方给的是一份 EDS 文件、一张 PDO 映射表，或者一张 LIN 调度表。CAN 只规定了「一帧怎么发、谁先发、出错怎么办」，没有规定「0x181 这一帧里的 8 个字节哪个是控制字、哪个是位置」。把这些字节的含义约定下来，就是 CANopen 和 LIN 这类上层协议做的事。
+
+这一栏只讲**CAN 之上的那一层**：CANopen 的对象字典、SDO/PDO、NMT 状态机，以及 LIN 的单线物理层、帧结构和主从调度。位时序、仲裁、过滤器这些 CAN 控制器本身的内容在 [CAN 总线](../../chips/stm32/can) 已经讲透，这里不重复。
+
+## 两条路线
+
+```mermaid
+flowchart LR
+    APP["应用<br/>位置 / 力矩 / 车门 / 车窗"] --> CO["CANopen<br/>对象字典 + PDO/SDO/NMT"]
+    APP --> LIN["LIN<br/>调度表 + 帧头 / 响应"]
+    CO --> CAN["CAN / CAN FD<br/>差分、仲裁、CRC"]
+    LIN --> PHY["单线 12 V<br/>1～20 kbit/s"]
+```
+
+CANopen 和 LIN 不是竞争关系，而是按**成本与实时性**分工：需要多主、对等、毫秒级同步、几十个节点的场合用 CANopen；一个主机带几个便宜的执行器、几十毫秒响应就够的场合用 LIN。
+
+| | CANopen | LIN |
+| --- | --- | --- |
+| 数据速率 | 10 kbit/s～1 Mbit/s（CiA 301 规定可调） | 1～20 kbit/s |
+| 物理层 | CAN_H / CAN_L 差分双绞线，两端 120 Ω | 单线 + 地，12 V 电平，主节点 1 kΩ 上拉 |
+| 拓扑 | 多主对等，节点 ID 1～127 | 1 个主节点 + 最多 15 个从节点 |
+| 上层机制 | 对象字典、SDO、PDO、NMT、SYNC、EMCY | 调度表、帧头/响应、LDF、诊断帧 |
+| 典型设备 | 伺服、变频器、电机、电池包、电梯 | 车门、车窗、座椅、雨刷、车灯、简单传感器 |
+| 成本 | 收发器 + 协议栈，较高 | 单线收发器 + 小 MCU，很低 |
+
+## 什么时候不该用
+
+- **要传图片、日志、固件**：LIN 20 kbit/s、CAN 1 Mbit/s 都扛不住，走以太网或 USB。
+- **要求微秒级同步**：CANopen 的 SYNC 与 PDO 周期是毫秒级；需要更硬的同步，看 EtherCAT 一类。
+- **节点要主动抢占总线**：LIN 只有主节点能发起通信；从节点有事件只能等主节点来问。
+- **功能安全等级高**：CANopen 和 LIN 本身不提供安全认证，安全相关信号要按 ISO 13849 / IEC 61508 另做冗余与校验。
+
+## 这一栏不做什么
+
+不教 CAN 控制器寄存器怎么配，也不教 LIN 收发器的 PCB 布局；这两件事分别在 [CAN 总线](../../chips/stm32/can) 和 [PCB 与 EMC](../pcb/) 里。本栏只回答「字节是什么意思、状态机怎么走、调度表怎么排」。
+
+## 两页正文怎么读
+
+| # | 页面 | 解决什么 |
+| --- | --- | --- |
+| 1 | [CANopen：对象字典、PDO/SDO 与 NMT](./01-canopen) | 11 位 ID 怎么划分功能、对象字典怎么查、SDO 怎么读写一个参数、PDO 怎么映射、NMT 状态机怎么启动节点 |
+| 2 | [LIN：单线主从总线与调度表](./02-lin) | 一帧的 break/sync/PID/数据/校验怎么构成、PID 奇偶怎么算、主节点怎么排调度表、睡眠与唤醒怎么处理 |
+
+先读 CANopen 再读 LIN：两者都要回答「这 8 个字节是什么」，CANopen 用对象字典回答，LIN 用 LDF 和调度表回答，先建立「描述文件决定字节含义」的习惯。
+
+## 和站内其他页的分工
+
+| 你想学的 | 去哪一页 |
+| --- | --- |
+| CAN 的位时序、仲裁、过滤器、错误计数器 | [CAN 总线](../../chips/stm32/can) |
+| RS-485 接线、终端、Modbus 功能码 | [工业现场总线](../fieldbus/) |
+| 电池包内部的保护、计量与均衡 | [电池管理与 BMS](../bms/) |
+| CAN/LIN 端口的浪涌、反接、ESD 保护 | [保护电路](../power/06-protection) |
+| 用哪块 STM32 板子做 CAN 节点 | [STM32F103 最小系统](../boards/stm/f103) |
+
+## 安全边界
+
+- **CAN 的 60 Ω 是量出来的**：断电测 CAN_H 到 CAN_L，两端各 120 Ω 时约 60 Ω。多接一个终端，幅值变小、长线更容易出错。
+- **LIN 不是「一根线随便接」**：主节点必须有 1 kΩ 上拉加二极管，从节点靠收发器内部上拉；两边不共地时，12 V 会从 LIN 线找地。
+- **协议层没有安全机制**：CANopen 的 SDO 可以读写对象字典，LIN 的帧没有认证。不要把「能通信」当成「可信」，安全相关动作要在应用层另做校验。
+- **不要带电插拔总线**：CAN/LIN 端子带电插拔会打火，收发器是第一牺牲品。
+
+## 本栏依据
+
+- CAN in Automation（CiA），*CANopen CC: the standardized embedded network*：CANopen 的分层、对象字典范围与通信对象总览。[can-knowledge/canopen](https://www.can-cia.org/can-knowledge/canopen/)
+- CiA，*CiA 402 series: CANopen device profile for drives and motion control*：伺服驱动的位置/速度/力矩模式与状态机。[cia-402](https://www.can-cia.org/can-knowledge/cia-402-series-canopen-device-profile-for-drives-and-motion-control)
+- CiA / LIN，*LIN standards and specifications*：LIN 2.2A 与 ISO 17987 系列的关系、速率与标准化现状。[lin-cia.org/standards](https://www.lin-cia.org/standards/)

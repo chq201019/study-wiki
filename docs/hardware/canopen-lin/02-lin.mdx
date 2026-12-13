@@ -1,0 +1,405 @@
+---
+id: 02-lin
+title: "LIN：单线主从总线与调度表"
+sidebar_position: 2
+description: "一根 12 V 单线怎么传 8 个字节：break、sync 0x55、PID 奇偶、两种校验和、主节点调度表、帧类型与睡眠唤醒，以及和 CAN 的取舍。"
+---
+
+# LIN：单线主从总线与调度表
+
+**这页解决什么问题**：车门模块、车窗、座椅、雨刷这类执行器，一个车上几十个，给每个都配 CAN 收发器和双绞线太贵。LIN 用一根 12 V 线加一个地带起最多 15 个从节点，速率只有 1～20 kbit/s，但足够传「车窗上升」「门锁状态」这种几字节的命令。这一页讲清一帧的每个字段、主节点怎么排调度表、从节点怎么在正确的时隙应答，以及睡眠唤醒怎么处理。
+
+## 和 CAN / CANopen 的分工
+
+| | LIN | CAN / CANopen |
+| --- | --- | --- |
+| 线数 | 1 根信号线 + 地 | 2 根差分线 + 地 |
+| 速率 | 1～20 kbit/s | 10 kbit/s～1 Mbit/s |
+| 拓扑 | 1 主 + 最多 15 从，主节点发所有帧头 | 多主对等，CANopen 再叠节点号 |
+| 仲裁 | 没有，靠主节点调度表分配时隙 | 非破坏性仲裁，ID 小优先 |
+| 成本 | 单线收发器 + 小 MCU，很低 | 收发器 + 协议栈，较高 |
+| 典型 | 车门、车窗、座椅、雨刷、车灯 | 伺服、电机、电池包、底盘 |
+
+LIN 的可靠性来自**确定性调度**：主节点按表发帧头，帧 ID 决定由哪个节点应答，不会撞车。代价是所有通信都由主节点发起，从节点不能主动发数据。
+
+## 物理层：一根线怎么表示 0 和 1
+
+LIN 是**显性低**的总线：显性（dominant）接近 0 V，隐性（recessive）接近电池电压 VSUP。判定门限按 VSUP 的比例给：
+
+| 状态 | 电平 | 逻辑 |
+| --- | --- | --- |
+| 显性 | ≤ 0.4 × VSUP | 0 |
+| 隐性 | ≥ 0.6 × VSUP | 1 |
+
+VSUP 标称 7～18 V（12 V 系统），收发器本身能工作在更宽的范围，例如 TLIN1029-Q1 的 VSUP 是 4～36 V。
+
+```mermaid
+flowchart LR
+    BAT["VBAT / VSUP"] --> R["主节点 1 kΩ + 二极管"]
+    R --> BUS["LIN 单线"]
+    BUS --> M["主节点收发器<br/>TXD / RXD"]
+    BUS --> S1["从节点 1<br/>内部上拉"]
+    BUS --> S2["从节点 2<br/>内部上拉"]
+    M --> GND["共地"]
+    S1 --> GND
+    S2 --> GND
+```
+
+- **主节点**必须外接 1 kΩ 上拉电阻串一个二极管到 VSUP，这是 LIN 规范规定的端接；
+- **从节点**靠收发器内部上拉，规范值是 30 kΩ 量级，现代收发器（如 TLIN1029-Q1 内部 45 kΩ 级）已经集成，不用外接；
+- 所有节点必须共地。地偏移超过收发器的共模范围，LIN 线会通过内部二极管找地，烧收发器。
+
+| 收发器 | 速率 | 上拉 | 备注 |
+| --- | --- | --- | --- |
+| TI TLIN1029-Q1 | 2.4～20 kbit/s | 内部 45 kΩ 级，主机外接 1 kΩ + 二极管 | 4～36 V，集成唤醒与保护 |
+| NXP TJA1021 一类 | 1～20 kbit/s | 内部从节点端接，主机外接 1 kΩ | 车规单线收发器 |
+
+## 位时序与波特率
+
+LIN 没有独立的时钟线，从节点靠 sync 字节 0x55 的方波边沿测出位宽，所以**同一集群里所有节点的波特率必须一致**，误差通常要求不超过 ±2%，具体以所用 LIN 版本的物理层规范为准。
+
+| 波特率 | 1 位时间 | 0x55 的 8 个数据位 | 典型用途 |
+| --- | --- | --- | --- |
+| 1 kbit/s | 1 ms | 8 ms | 长线、慢速执行器 |
+| 9.6 kbit/s | 约 104 µs | 约 833 µs | 车身模块 |
+| 19.2 kbit/s | 约 52 µs | 约 417 µs | 最常用的档位 |
+| 20 kbit/s | 50 µs | 400 µs | LIN 2.x 上限 |
+
+调波特率时先抓 0x55：8 个位应该等宽，上升沿和下降沿干净；如果边沿变缓、位宽忽长忽短，先查总线电容和上拉，而不是改波特率寄存器。
+
+## 版本差异
+
+现场设备不会都标同一个 LIN 版本，接之前先确认这三件事：
+
+| 版本 | 校验和 | 诊断帧 | 备注 |
+| --- | --- | --- | --- |
+| LIN 1.3 | 只有 classic | 没有标准的 0x3C/0x3D | 老执行器，别按 2.x 的 LDF 配 |
+| LIN 2.0 | 普通帧 enhanced，诊断帧 classic | 0x3C/0x3D | 引入节点配置与诊断 |
+| LIN 2.1 | 同 2.0 | 同 2.0 | 细化了容差与一致性测试 |
+| LIN 2.2A | 同 2.0 | 同 2.0 | 修正了唤醒信号的定义 |
+
+混用版本最常见的后果是「数据都对，校验和总差一个值」：1.3 的从节点按 classic 算，2.x 的主节点按 enhanced 算。先确认校验和类型，再查 LDF。
+
+## 一帧的结构
+
+一帧分两段：**帧头**由主节点发，**响应**由某个从节点（或主节点自己）发。
+
+```mermaid
+sequenceDiagram
+    participant M as 主节点
+    participant S as 从节点
+    M->>S: Break（≥13 位显性）+ 分隔位
+    M->>S: Sync 0x55
+    M->>S: PID（6 位 ID + 2 位奇偶）
+    S->>M: 数据 1～8 字节
+    S->>M: Checksum
+```
+
+| 字段 | 长度 | 发送者 | 作用 |
+| --- | --- | --- | --- |
+| Break | ≥13 位显性 | 主节点 | 帧起始，从节点据此复位并准备同步 |
+| Delimiter | ≥1 位隐性 | 主节点 | 把 break 和 sync 分开 |
+| Sync | 1 字节，固定 0x55 | 主节点 | 01010101，从节点用它测位宽、对齐波特率 |
+| PID | 1 字节 | 主节点 | 6 位帧 ID + 2 位奇偶，从节点据此决定是否应答 |
+| Data | 1～8 字节 | 应答节点 | 实际信号，长度由 LDF 规定 |
+| Checksum | 1 字节 | 应答节点 | classic 或 enhanced 校验 |
+
+Break 至少 13 个显性位，接收端允许检测到 11 位就算 break（STM32 的 USART LIN 模式用 LBDL 位选 10 或 11 位检测）。Sync 固定 0x55，因为它的方波最规整，从节点可以量出 8 个位的宽度。
+
+### PID：6 位 ID 加 2 位奇偶
+
+PID 的低 6 位是帧 ID（0～63），高 2 位是奇偶校验：
+
+```text
+P0 = ID0 ⊕ ID1 ⊕ ID2 ⊕ ID4        （偶校验，放在 bit6）
+P1 = ¬(ID1 ⊕ ID3 ⊕ ID4 ⊕ ID5)     （奇校验，放在 bit7）
+```
+
+| 帧 ID | 二进制（ID5..ID0） | PID | 用途 |
+| --- | --- | --- | --- |
+| 0x00 | 000000 | 0x80 | 第一个无条件帧 |
+| 0x01 | 000001 | 0xC1 | 常用命令帧 |
+| 0x02 | 000010 | 0x42 | 常用状态帧 |
+| 0x3C | 111100 | 0x3C | 诊断请求（主节点发） |
+| 0x3D | 111101 | 0x7D | 诊断响应（从节点发） |
+
+0x00～0x3B 是普通帧 ID，0x3C/0x3D 固定给诊断，0x3E/0x3F 保留。奇偶位不是「凑数」：它让从节点在 ID 被干扰时直接丢弃这一帧，而不是按错误的 ID 应答。
+
+## 信号在字节里怎么排
+
+LDF 不按「第几个字节」描述信号，而是按**起始位 + 位宽**把信号打进数据区，低位先发（LSB first）。一个字节里可以塞好几个信号，也可以一个 16 位信号跨两个字节。
+
+举例：车窗位置 0～100%，用 7 位表示，放在 data[0] 的 bit0～bit6；方向（上升/下降）用 1 位，放在 bit7。
+
+| 信号 | 起始位 | 位宽 | 范围 | 编码 |
+| --- | --- | --- | --- | --- |
+| WindowPosition | 0 | 7 | 0～100 | 1% = 1 |
+| WindowDirection | 7 | 1 | 0 = 下降，1 = 上升 | 布尔 |
+| WindowStatus | 8 | 2 | 0 = 停止，1 = 运动中，2 = 堵转 | 枚举 |
+
+打包和解包必须用同一份 LDF。手工写代码时最容易错的是「起始位」：有的工具写的是信号最低位在字节里的位置，有的写的是 LDF 的 bit offset，两者差一位就会把相邻信号搅在一起。
+
+## 校验和：classic 与 enhanced
+
+LIN 有两种校验和：
+
+- **classic**：只累加数据字节，LIN 1.3 的老设备用；
+- **enhanced**：把 PID 也累加进去，LIN 2.x 的普通帧用。
+
+两种都是「带进位的累加，再取反」：每加一个字节，如果超过 0xFF，就把进位加回低字节，最后按位取反。注意不是简单的 `sum & 0xFF`。
+
+```python
+def pid_of(frame_id: int) -> int:
+    """6 位 ID -> 带奇偶的 PID"""
+    assert 0 <= frame_id <= 0x3F
+    b = [(frame_id >> i) & 1 for i in range(6)]
+    p0 = b[0] ^ b[1] ^ b[2] ^ b[4]
+    p1 = 1 ^ b[1] ^ b[3] ^ b[4] ^ b[5]
+    return frame_id | (p0 << 6) | (p1 << 7)
+
+
+def lin_checksum(pid: int, data: bytes, enhanced: bool = True) -> int:
+    s = pid if enhanced else 0
+    for byte in data:
+        s += byte
+        while s > 0xFF:
+            s = (s & 0xFF) + (s >> 8)
+    return (~s) & 0xFF
+
+
+# 自检：PID 0x01 → 0xC1，0x3C → 0x3C
+assert pid_of(0x01) == 0xC1
+assert pid_of(0x3C) == 0x3C
+
+# Microchip 文档里的例子：4 个数据字节 4A 55 93 E5，classic 校验为 0xE6
+assert lin_checksum(0x00, bytes([0x4A, 0x55, 0x93, 0xE5]), enhanced=False) == 0xE6
+print("PID 与校验和计算正确")
+```
+
+## 调度表与帧类型
+
+主节点维护一张**调度表**（schedule table），规定每个时隙发哪个帧头、间隔多久。表来自 LDF，运行时可切换（例如正常模式表、诊断模式表、睡眠前表）。
+
+| 时隙 | 帧 ID | 应答者 | 周期 | 内容 |
+| --- | --- | --- | --- | --- |
+| 0 | 0x01 | 主节点 | 10 ms | 车窗命令 |
+| 1 | 0x02 | 从节点 A | 10 ms | 车窗状态 |
+| 2 | 0x03 | 从节点 B | 20 ms | 门锁状态 |
+| 3 | 0x3C | 主节点 | 100 ms | 诊断请求 |
+
+四个时隙循环，每个时隙里主节点发完帧头就放手，等待应答或超时。时隙长度必须大于「帧头 + 最长响应 + 余量」，否则下一个帧头会打断上一个响应。
+
+| 帧类型 | ID 范围 | 行为 |
+| --- | --- | --- |
+| 无条件帧 | 0x00～0x3B | 每个调度周期都发，最常用 |
+| 事件触发帧 | 0x00～0x3B | 从节点只在数据变化时应答；多个同时应答会冲突，主节点切到无条件帧逐个读 |
+| 偶发帧 | 0x00～0x3B | 主节点有数据更新时才用这个时隙发自己的帧 |
+| 诊断帧 | 0x3C / 0x3D | 0x3C 主节点请求，0x3D 从节点响应 |
+
+## 主节点状态机
+
+主节点在「睡眠、唤醒、运行」之间切换，切换条件决定了从节点什么时候能收到帧头：
+
+```mermaid
+flowchart LR
+    SLEEP["Sleep"] -->|"唤醒脉冲 250 µs～5 ms"| WAKE["Wakeup"]
+    WAKE -->|"100 ms 内发帧头"| RUN["Running"]
+    RUN -->|"0x3C + 0x00 + 0xFF×7"| SLEEP
+    RUN -->|"总线静默 4 s"| SLEEP
+```
+
+进入 Running 后，主节点按调度表循环；需要发诊断请求时临时切到诊断表，诊断完再切回。不要在 Running 里长时间停发帧头——从节点会按静默超时自动睡眠。
+
+## 睡眠与唤醒
+
+主节点发一帧 **go-to-sleep**：ID 0x3C，第 1 个数据字节 0x00，其余 7 个字节 0xFF。所有从节点看到后进入睡眠；总线静默超过 4 s，从节点也会自动睡眠。
+
+任何节点都能唤醒总线：把 LIN 拉成显性并保持 250 µs～5 ms。这个宽度对应 5 个显性位：发 0xF0 时，起始位加上 4 个数据位正好是 5 个显性位；1 kbit/s 时是 5 ms，20 kbit/s 时是 250 µs。节点检测到唤醒后要在 100 ms 内准备好接收帧头。
+
+```c
+/* 主节点：20 kbit/s 下发 0xF0，起始位 + 4 个数据位构成 250 µs 显性脉冲 */
+void lin_wakeup(void)
+{
+    uart_write_byte(0xF0);          /* 阻塞到发送完成，约 500 µs（10 位） */
+}
+```
+
+睡眠不是「断电」：收发器进入低功耗，MCU 可以保留 RAM，靠 LIN 总线上的显性脉冲或本地 EN 引脚唤醒。
+
+## LDF、诊断与节点配置
+
+**LDF**（LIN Description File）是一个 ASCII 文件，描述这个 LIN 集群有哪些节点、每个帧的 ID/长度/发布者、信号在字节里的起始位与位宽、调度表、信号编码。LDF 解析工具用它生成主从节点的配置代码。
+
+诊断走 0x3C/0x3D：
+
+| 帧 ID | 方向 | 内容 |
+| --- | --- | --- |
+| 0x3C | 主节点 → 从节点 | 诊断请求，第一个数据字节是 NAD（节点地址） |
+| 0x3D | 从节点 → 主节点 | 诊断响应 |
+
+诊断报文用类似 UDS 的传输层：第一个数据字节是 NAD，第二个字节的高 4 位是 PCI 类型。
+
+| PCI 高 4 位 | 类型 | 作用 |
+| --- | --- | --- |
+| 0x0 | 单帧（SF） | 数据不超过 6 字节，一个帧装完 |
+| 0x1 | 首帧（FF） | 长报文的第一段，低 4 位 + 后续字节给总长度 |
+| 0x2 | 连续帧（CF） | 后续数据，序号递增 |
+| 0x3 | 流控帧（FC） | 接收方告诉发送方还能收多少 |
+
+普通信号帧和诊断帧不要混在同一张调度表里：诊断时隙通常单独一张表，由主节点在需要时切换。
+
+节点身份用 5 字节 product identification：前 2 字节是 LIN Supplier ID（由 CiA 代 ISO 分配），后面是功能 ID 和变体号，用于诊断时确认「这是哪家的哪个零件」。
+
+## 怎么做：从零起一个 LIN 节点
+
+| 步骤 | 做什么 | 检查点 |
+| --- | --- | --- |
+| 1 | 确定角色：主节点还是从节点 | 主节点要外接 1 kΩ + 二极管；从节点用内部上拉 |
+| 2 | 选波特率并全集群统一 | 常见 19200 bit/s；用示波器量 0x55 的位宽 |
+| 3 | 写 LDF：帧 ID、长度、发布者、信号位置、调度表 | 主从两端用同一份 LDF |
+| 4 | 主节点实现调度表定时器 | 每个时隙按周期发 break + 0x55 + PID |
+| 5 | 从节点实现 PID 过滤与应答 | 只对自己发布的 ID 回应，其余忽略 |
+| 6 | 加睡眠/唤醒与诊断 | 发 0x3C 睡眠命令，再用 0xF0 唤醒 |
+
+```c
+/* 主节点调度骨架：1 ms 节拍里推进时隙，每个时隙发一个帧头 */
+typedef struct {
+    uint8_t  id;
+    uint16_t period_ms;
+    uint16_t elapsed_ms;
+} lin_slot_t;
+
+static lin_slot_t slots[] = {
+    {0x01, 10, 0},
+    {0x02, 10, 0},
+    {0x03, 20, 0},
+    {0x3C, 100, 0},
+};
+
+void lin_tick_1ms(void)
+{
+    for (unsigned i = 0; i < sizeof(slots) / sizeof(slots[0]); i++) {
+        if (++slots[i].elapsed_ms >= slots[i].period_ms) {
+            slots[i].elapsed_ms = 0;
+            lin_send_header(slots[i].id);   /* break + 0x55 + PID */
+        }
+    }
+}
+```
+
+真实的调度表是「一个时隙接一个时隙」串行执行的，上面这个骨架只演示周期；产品代码要把「发帧头 → 等响应 → 超时」做成状态机，避免两个时隙重叠。
+
+```c
+/* STM32 USART 的 LIN 模式：RM0008 里 LINEN 使能，SBK 发 13 个 0 位 */
+void lin_send_break(void)
+{
+    USART1->CR2 |= USART_CR2_LINEN;     /* 使能 LIN 模式 */
+    USART1->CR1 |= USART_CR1_SBK;       /* 发送 break */
+    while (!(USART1->SR & USART_SR_TC)) {
+        /* 等发送完成 */
+    }
+    USART1->CR1 &= ~USART_CR1_SBK;
+}
+
+/* 从节点：LBD 置位说明检测到 break，LBDL 选 10 或 11 位 */
+void USART1_IRQHandler(void)
+{
+    if (USART1->SR & USART_SR_LBD) {
+        USART1->SR &= ~USART_SR_LBD;
+        lin_rx_begin();                 /* 复位接收状态，准备 0x55 */
+    }
+}
+```
+
+从节点收到一帧后，先验 sync、再验 PID 奇偶、再验校验和，三步都过才更新信号：
+
+```python
+LEN_BY_ID = {0x01: 2, 0x02: 4, 0x03: 2}      # 来自 LDF
+
+
+def parse_frame(raw: bytes, pid_expected=None) -> dict:
+    """raw 从 sync 0x55 开始；break 已由 USART 的 LBD 检测剥离"""
+    if raw[0] != 0x55:
+        raise ValueError("sync 不是 0x55")
+    pid = raw[1]
+    fid = pid & 0x3F
+
+    if pid != pid_of(fid):
+        raise ValueError(f"PID 奇偶错：0x{pid:02X}")
+    if pid_expected is not None and pid != pid_expected:
+        raise ValueError("PID 不是本时隙期望的帧")
+
+    n = LEN_BY_ID[fid]
+    data = raw[2:2 + n]
+    chk = raw[2 + n]
+    if chk != lin_checksum(pid, data, enhanced=True):
+        raise ValueError("校验和错")
+
+    return {
+        "id": fid,
+        "data": data,
+        "position": data[0] & 0x7F,          # 7 位车窗位置
+        "direction": (data[0] >> 7) & 0x01,  # 1 位方向
+    }
+
+
+data = bytes([0x32, 0x00, 0x01, 0x00])
+pid = pid_of(0x02)
+frame = parse_frame(bytes([0x55, pid]) + data + bytes([lin_checksum(pid, data)]))
+print(frame["position"])       # 50（%）
+```
+
+## 验证
+
+1. **量电平**：空闲时 LIN 对地接近 VSUP（隐性），主节点发 break 时拉到 0 V 附近并保持 ≥13 位。显性电平应低于 0.4 × VSUP，隐性高于 0.6 × VSUP。
+2. **量位宽**：抓 0x55，8 个数据位应等宽；20 kbit/s 时每位 50 µs，8 个数据位共 400 µs（不含起始/停止位）。
+3. **验 PID**：用上面的 `pid_of()` 算出的 PID 与示波器/分析仪显示的一致，奇偶错时从节点不应答。
+4. **验调度**：每个帧按调度表周期出现，抖动在毫秒级；某个从节点不应答时，主节点要能超时并继续下一个时隙，而不是卡死。
+5. **验睡眠**：发 0x3C + 0x00 + 7 个 0xFF，从节点进入低功耗；发 0xF0 后 100 ms 内能重新收到帧头。
+
+## 用示波器三步定位
+
+LIN 的毛病大多能在示波器上看出来，按顺序做三步：
+
+1. **看空闲电平**：总线空闲应为隐性（接近 VSUP）。如果一直是 0 V，说明有节点在拉显性，或者主节点上拉没接。
+2. **看 break 和 0x55**：触发在下降沿，break 应是一段 ≥13 位的低电平；后面的 0x55 应是 1-0-1-0 交替的方波。位宽不均，查波特率和总线电容。
+3. **看响应和校验**：帧头结束后，应答节点应在时隙内拉低数据位；如果数据正常但主节点报校验错，重点查 classic/enhanced 和 LDF 的字节序。
+
+| 波形现象 | 最可能的原因 |
+| --- | --- |
+| 空闲一直是 0 V | 主节点上拉缺失，或某从节点 TXD 卡在显性 |
+| break 宽度不够 13 位 | 主节点波特率与从节点不一致，或 SBK 没发完 | 量主节点 TX 引脚，确认 13 位低电平 |
+| 0x55 位宽不均 | 从节点没同步上，或总线电容过大 |
+| 响应迟到 | 从节点软件响应慢，时隙留得不够 |
+| 校验错但数据对 | classic/enhanced 用错，或 PID 没算对 |
+
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 所有从节点都不应答 | 主节点没接 1 kΩ 上拉，或 break 不够 13 位 | 补上拉；量 break 宽度 |
+| 只有第一个帧正常 | 时隙太短，下一个帧头打断了响应 | 时隙长度按「帧头 + 最长响应 + 余量」留够，或降低波特率 |
+| PID 对但数据错位 | LDF 里信号起始位/位宽与代码不一致 | 用同一份 LDF 生成两端配置 |
+| 校验和总差 1 | 用了 `sum & 0xFF`，漏了进位和取反 | 用带进位累加再取反，确认 classic/enhanced |
+| 事件触发帧偶发丢数据 | 两个从节点同时应答，冲突 | 主节点检测冲突后切无条件帧逐个读 |
+| 睡眠后叫不醒 | 唤醒脉冲太短，或从节点没使能总线唤醒 | 用 0xF0 发满 5 个显性位，检查收发器 EN/WAKE 引脚 |
+| 长线通信不稳 | 没共地、地偏移大，或线太长 | 共地、加 TVS、降波特率；LIN 一般不超过 40 m |
+| 诊断读不到 | 0x3C 的数据字节没按 NAD + PCI 排 | 先发单帧诊断请求，确认 NAD 和 SID |
+
+## 下一步
+
+- 回到栏目首页：[CAN 上层协议：CANopen 与 LIN](./)
+- 回到多主、高速的那条线：[CANopen：对象字典、PDO/SDO 与 NMT](./01-canopen)
+- CAN 的位时序与仲裁：[CAN 总线](../../chips/stm32/can)
+- 同样是一问一答的现场总线：[Modbus RTU / TCP](../fieldbus/02-modbus)
+- 端口保护与共地：[保护电路](../power/06-protection)
+
+## 参考资料
+
+- Microchip，*LIN Protocol Support on UART Modules*（TB2076）：break、sync、PID、classic/enhanced 校验和、16 节点与 1～20 kbit/s。[https://ww1.microchip.com/downloads/en/DeviceDoc/LIN-Protocol-Support-on-UART-Modules-40002076A.pdf](https://ww1.microchip.com/downloads/en/DeviceDoc/LIN-Protocol-Support-on-UART-Modules-40002076A.pdf)
+- Microchip，*dsPIC33AK128MC106 Family Reference Manual, 18.4.2.2 LIN/J2602*：PID 奇偶公式与校验和例子的芯片实现。[https://onlinedocs.microchip.com/oxy/GUID-04B5982F-17EC-4A6E-B7FE-72DF0A5463B9-en-US-3/GUID-AFBB27D1-0D1C-44AC-88E7-779B443C263E.html](https://onlinedocs.microchip.com/oxy/GUID-04B5982F-17EC-4A6E-B7FE-72DF0A5463B9-en-US-3/GUID-AFBB27D1-0D1C-44AC-88E7-779B443C263E.html)
+- TI，*TLIN1029-Q1 Local Interconnect Network Transceiver*：显性/隐性门限、VSUP 范围、主节点 1 kΩ 上拉与从节点内部上拉。[https://www.ti.com/lit/ds/symlink/tlin1029-q1.pdf](https://www.ti.com/lit/ds/symlink/tlin1029-q1.pdf)
+- TI，*TMS570LC43x Technical Reference Manual*（SPRUJ79）：LIN 唤醒信号 0.25～5 ms、0xF0 五个显性位、睡眠命令。[https://www.ti.com/lit/ug/spruj79/spruj79.pdf](https://www.ti.com/lit/ug/spruj79/spruj79.pdf)
+- NI，*NI-XNET User Manual: LIN Sleep and Wakeup*：0x3C 睡眠命令的字节格式、4 s 静默超时与唤醒时间。[https://docs-be.ni.com/bundle/ni-xnet/page/lin-sleep-and-wakeup.html](https://docs-be.ni.com/bundle/ni-xnet/page/lin-sleep-and-wakeup.html)
+- CiA / LIN，*LIN standards and specifications*：LIN 2.2A 与 ISO 17987 系列、SAE J2602 的关系。[https://www.lin-cia.org/standards/](https://www.lin-cia.org/standards/)
+- ST，*RM0008 Reference manual*：USART 的 LIN 模式、LINEN/SBK/LBD/LBDL 位与 break 检测。[https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
