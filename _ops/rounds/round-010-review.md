@@ -105,3 +105,59 @@ build/**/index.html = 702（第 9 轮 699，+3 页；与验收预期 702 一致�
 - 三个 E1 页非空行数 300 / 286 / 294，落在「目标 280～400」内（第 9 轮同类页为 244/236/242，本轮口径更实）。
 - 三个 E2 页 / index 页非空行 305 / 295 / 60，符合 new_pages 口径（正文 ≥250、index 50～80）。
 - 本轮 V 页未出现新的「实测」类无据断言（f4 为 0 处；02-power 的 2 处均为「必须实测校准」的方法表述）。
+
+---
+
+# 第 10 轮复检（第 2 次，集中修复后）
+
+- 复检时间：2026-12-13
+- 复检对象：`2b1de4e`（集中修复，第 1 次不通过后的修复提交）
+- 结论：**通过**
+
+## R1. 唯一未通过项核销
+
+| 位置 | 修复内容 | 核销 |
+| --- | --- | --- |
+| `docs/hardware/index.mdx:50` | 「## 六个横向专题」→「## 七个横向专题」 | 是 |
+| `docs/hardware/index.mdx:52` | 「下面六个专题…」→「下面七个专题…」 | 是 |
+| `docs/hardware/index.mdx:62` | 专题表尾新增「测量与仪器 `./measurement/`」一行 | 是 |
+| `docs/hardware/index.mdx:65` | 「这六个专题…」→「这七个专题…」 | 是 |
+
+结构化核对：页面现在有 7 个横向专题行（电源与功耗、PCB 与 EMC、射频与天线、传感器与执行器、量产与可靠性、工业现场总线、测量与仪器），另有 3 个芯片系列行共 10 行；全文「六个」0 处、「七个」3 处（标题 + 两处正文）。
+
+改动面：`git show --stat 2b1de4e` 只含 `docs/hardware/index.mdx`（+4/−3）、`_ops/rounds/round-010-fix.md`、`_ops/rounds/round-010.json`（notes 追加）；未碰 `sidebars.ts`、测量三页与 V/E1 页；`scripts/` 无改动。
+
+## R2. 门禁、来源与六项检查（全部 exit 0）
+
+```
+gate --round round-010.json --strict → 11 页，错误 0，告警 0
+sources --round round-010.json       → 56 个 URL，失败 0 / 56
+check_sidebar.js  → sidebars.ts OK
+check_docid.py    → 700 文件 id 与文件名一致
+check_jsx_safe.py → 无参 20 文件 OK；全仓 700 文件复算 0 处
+check_links.py    → 所有相对链接有效（新增 ./measurement/ 通过）
+check_mdx_all.py  → 700 文件 0 问题
+check_frontmatter.py → 700 文件 0 问题
+```
+
+## R3. 构建
+
+```
+npm run build → [SUCCESS]，exit 0，postbuild OK
+build/**/index.html = 702（与第 1 次复核持平，未回退）
+```
+
+产物直读 `build/docs/hardware/index.html`：
+
+| 匹配项 | 命中 |
+| --- | --- |
+| `href=/docs/hardware/measurement/` | 2（正文表格 + 侧边栏） |
+| 「七个横向专题」 | 7 |
+| 「这七个专题」 | 1 |
+| 「六个横向专题」 | 0 |
+| 测量栏目三个产物 | 3/3 存在 |
+
+## R4. 复检结论
+
+第 1 次不通过的唯一原因（Q-hardware-index 未执行）已消除：板块首页标题、两处正文与专题表都改到「七」，测量与仪器在板块首页与侧边栏都有入口。门禁 0 错 0 警、来源 56/56、六项检查全过、构建 702 页未回退，抽查三页结论沿用第 1 次复核（本轮修复未触碰这三页），**通过**，可进入发布上线。
+
