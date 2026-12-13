@@ -379,6 +379,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '音频编解码器（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/audio-codec/index'},
+      items: [
+        'hardware/audio-codec/index',
+        'hardware/audio-codec/01-codec-chip',
+        'hardware/audio-codec/02-codec-driver',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
