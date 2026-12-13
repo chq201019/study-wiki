@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 16,
+  "round": 17,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1709,9 +1709,9 @@
       "title": "BLE 深度",
       "section": "course/l5-wireless",
       "lines": 167,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 17,
       "claim_score": 14,
       "desc_len": 48,
       "issues": [],
@@ -1719,7 +1719,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l5-wireless/esp-mesh-now.mdx": {
@@ -1785,9 +1785,9 @@
       "title": "lwIP 与网络栈",
       "section": "course/l5-wireless",
       "lines": 150,
-      "status": "polished",
-      "lane": "Q",
-      "round": 8,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 17,
       "claim_score": 2,
       "desc_len": 55,
       "issues": [],
@@ -1840,9 +1840,9 @@
       "title": "WiFi 深度",
       "section": "course/l5-wireless",
       "lines": 169,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 17,
       "claim_score": 1,
       "desc_len": 48,
       "issues": [],
@@ -1850,7 +1850,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-13",
       "notes": ""
     },
     "docs/course/l6-system/ai.mdx": {
@@ -3752,9 +3752,9 @@
       "title": "02 型号怎么选",
       "section": "hardware/esp-basics",
       "lines": 286,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 15,
+      "status": "verified",
+      "lane": "V",
+      "round": 17,
       "claim_score": 98,
       "desc_len": 53,
       "issues": [],
@@ -3810,7 +3810,7 @@
           "url": "https://www.espressif.com/en/products/socs/esp32"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 119 行补到 286 行：选型决策树、全家族参数表、Flash/PSRAM 后缀读法、开发板形态、采购坑、价格量级；决策树 mermaid、≥3 张表、≥3 条来源。"
     },
@@ -4375,9 +4375,9 @@
       "title": "35 ESP32 ADC 实战",
       "section": "hardware/esp-basics",
       "lines": 326,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 13,
+      "status": "verified",
+      "lane": "V",
+      "round": 17,
       "claim_score": 106,
       "desc_len": 51,
       "issues": [],
@@ -4405,7 +4405,7 @@
           "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "从 121 行补到 326 行：衰减档与量程、两代校准 API 与芯片差异、oneshot 与 continuous/DMA、过采样与输入阻抗、raw→电压→物理量换算；≥3 段代码、采样链路 mermaid、≥3 张表、≥3 条来源。"
     },
@@ -4622,7 +4622,7 @@
       "lines": 86,
       "status": "polished",
       "lane": "Q",
-      "round": 16,
+      "round": 17,
       "claim_score": 3,
       "desc_len": 49,
       "issues": [],
@@ -14738,9 +14738,9 @@
       "title": "PHY 与 RMII：MAC 到变压器之间的那段",
       "section": "hardware/ethernet",
       "lines": 319,
-      "status": "created",
-      "lane": "E2",
-      "round": 16,
+      "status": "verified",
+      "lane": "V",
+      "round": 17,
       "claim_score": 105,
       "desc_len": 94,
       "issues": [],
@@ -14772,7 +14772,7 @@
           "url": "https://standards.ieee.org/ieee/802.3/"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 319 行（id 01-phy-rmii）：MAC 与 PHY 分工、RMII 引脚与时序（50 MHz REF_CLK）、MDIO/MDC、自协商与链路状态、常见 PHY 选型、时钟与复位、链路调试；≥2 段代码、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -14781,9 +14781,9 @@
       "title": "变压器、RJ45 与 PoE：隔离与供电",
       "section": "hardware/ethernet",
       "lines": 302,
-      "status": "created",
-      "lane": "E2",
-      "round": 16,
+      "status": "verified",
+      "lane": "V",
+      "round": 17,
       "claim_score": 130,
       "desc_len": 91,
       "issues": [],
@@ -14815,7 +14815,7 @@
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
       "notes": "新页 302 行（id 02-magnetics-poe）：变压器与共模扼流、RJ45 与 Bob Smith 端接、隔离耐压与爬电、PoE（802.3af/at）检测/分级/供电、PD 接口与散热、链路不通常见原因；≥2 段代码、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -15338,7 +15338,28 @@
         "/docs/hardware/ethernet/02-magnetics-poe",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 17,
+      "started_at": "2026-12-14T04:20:00+08:00",
+      "closed_at": "2026-12-13T21:04:51.782Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "b601438",
+      "live": [
+        "/docs/hardware/ethernet/01-phy-rmii",
+        "/docs/hardware/ethernet/02-magnetics-poe",
+        "/docs/hardware/esp-basics/35-adc-esp",
+        "/docs/hardware/esp-basics/02-choose-board",
+        "/docs/course/l5-wireless/lwip",
+        "/docs/course/l5-wireless/ble",
+        "/docs/course/l5-wireless/wifi",
+        "/docs/hardware/gnss",
+        "/docs/hardware/gnss/01-module-antenna",
+        "/docs/hardware/gnss/02-nmea-ubx",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T20:16:09.221Z"
+  "updated_at": "2026-12-13T21:04:51.829Z"
 }
