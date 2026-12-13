@@ -2,7 +2,7 @@
 id: ota
 title: OTA 升级
 sidebar_position: 5
-description: 对比 HTTP、MQTT、USB 三种升级通道，写回滚自检与固件签名校验，规划批量升级，并避开升级期间最容易踩的坑。
+description: 三种升级通道的实现细节、esp_https_ota 最小代码、分区表布局、回滚状态机、固件签名与灰度发布，以及失败模式排查。
 ---
 
 # OTA 升级
@@ -10,6 +10,17 @@ description: 对比 HTTP、MQTT、USB 三种升级通道，写回滚自检与固
 分区表原理见 [分区表与 OTA](../l2-programming-model/partition-ota)，本章讲升级通道的设计与实现细节。
 
 先回顾 OTA（Over-The-Air，无线升级）为什么是产品刚需：设备出货后你一定会改 bug、加功能——总不能让用户拆壳接数据线。OTA 让设备像手机一样"收到推送、自己升级"。但它有一套安全逻辑要理解：**升级过程中如果断电、如果新固件本身是坏的，设备还能不能活？** 这正是双 app 分区 + 回滚机制存在的意义，本章反复围绕这个问题展开。
+
+## 0. 目标
+
+读完这一章，你应该能：
+
+- 画出一张能安全 OTA 的分区表，并说清 `otadata` 为什么必须存在、为什么是 0x2000
+- 用 `esp_https_ota_begin/perform/finish` 写出带进度与失败清理的最小实现
+- 打开回滚开关，写出"自检通过才确认、失败就回滚"的启动逻辑
+- 说清 Secure Boot v2 的信任链从哪开始、私钥应该放在哪
+- 设计分批灰度与失败率观测，知道什么情况下必须停止发布
+- 把 ESP32 的 OTA 与 STM32 的 IAP 对上号
 
 ## 1. 三种通道
 
@@ -27,32 +38,257 @@ flowchart TD
 | **MQTT 推送** | 服务器通过 MQTT 发命令"你有新版了"，设备再走 HTTP 下载 | 设备已经连着云平台的场景（MQTT 只当"门铃"，固件还是走 HTTP） |
 | **USB / 串口** | 工厂或售后现场直烧 | 量产烧录、救砖 |
 
-## 2. 回滚保护：必做
+三种通道最终都落到同一套底层：**把镜像写进非当前运行的 app 分区，再改 otadata 让 bootloader 下次从新分区启动**。区别只在"镜像从哪来"。所以先把地基（分区表）讲清楚。
 
-（双分区与回滚的原理在 [L2 分区表](../l2-programming-model/partition-ota)讲过，这里讲工程落地。）
+## 2. 分区表：OTA 的地基
 
-```mermaid
-flowchart TD
-  A[新固件启动] --> B{标记过 app_valid?}
-  B -->|没有| C[说明上次升级后没验证通过]
-  C --> D[esp_ota_mark_app_invalid_rollback_and_reboot]
-  D --> E[回到旧固件]
-  B -->|有| F[正常运行<br/>完成自检后标记有效]
+### 2.1 三个必要条件
+
+ESP-IDF 的 OTA 文档把要求写得很直白：一个用 OTA 的工程，分区表里必须有
+
+1. **至少两个 OTA app 分区**（`ota_0`、`ota_1`），因为不能"原地覆盖正在运行的固件"
+2. **一个 OTA data 分区**（`otadata`），记录下次从哪个 slot 启动
+3. 可选的 `factory` 分区：出厂固件。没有 factory 时，bootloader 启动第一个可用的 OTA slot（通常是 `ota_0`）
+
+`otadata` 必须是 **0x2000 字节（两个 flash 扇区）**：两个扇区独立擦写、写入相同数据，断电导致不一致时用计数字段判断哪个更新。分区表本身在 0x8000，长度 0xC00，占满一个 0x1000 扇区，所以它后面的分区至少从 0x9000 开始。
+
+### 2.2 一张 4 MB Flash 的实例
+
+```csv
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x4000,
+otadata,  data, ota,     0xd000,   0x2000,
+phy_init, data, phy,     0xf000,   0x1000,
+ota_0,    app,  ota_0,   0x10000,  0x180000,
+ota_1,    app,  ota_1,   0x190000, 0x180000,
+storage,  data, spiffs,  0x310000, 0xF0000,
 ```
 
+几个必须遵守的规则（来自分区表文档）：
+
+| 规则 | 原因 |
+| --- | --- |
+| app 分区的偏移必须按 0x10000（64 KB）对齐 | bootloader 按 64 KB 映射与跳转 |
+| app 分区大小按 4 KB 扇区对齐 | Flash 擦除单位是扇区 |
+| 分区偏移必须是 4 KB 的倍数 | 扇区是 0x1000 |
+| `otadata` 固定 0x2000 | 双扇区冗余，防断电写坏 |
+| 所有分区加起来不超过 Flash 容量 | 超了 `idf.py partition-table` 会报错 |
+
+两个 app 分区各 1.5 MB，加上前面的系统区与后面的存储区，正好 4 MB。**分区大小要在项目初期就规划**：新固件超过 slot 大小，OTA 一定失败；而改分区表意味着老设备必须重新烧录，没法靠 OTA 自愈。
+
+### 2.3 怎么确认分区表真的生效
+
+```bash
+idf.py partition-table                 # 打印当前工程的分区表摘要（名字/类型/偏移/大小）
+idf.py partition-table-flash           # 只烧分区表
+idf.py size                            # 看 app 镜像总大小，和 slot 大小对比
+```
+
+设备端运行时也能查：
+
 ```c
-void verify_and_mark(void) {
-    // 1. 自检：关键外设能工作、能连上服务器
-    if (!self_test_ok()) {
-        esp_ota_mark_app_invalid_rollback_and_reboot();
-        return;
-    }
-    // 2. 确认有效，取消回滚计时
-    esp_ota_mark_app_valid_cancel_rollback();
+const esp_partition_t *running = esp_ota_get_running_partition();
+ESP_LOGI(TAG, "running: %s @0x%" PRIx32, running->label, running->address);
+const esp_partition_t *next = esp_ota_get_next_update_partition(NULL);
+if (next == NULL) {
+    ESP_LOGE(TAG, "没有可写的 OTA 分区：分区表只配了一个 app slot");
 }
 ```
 
-### 自检标准：回滚机制的灵魂
+`esp_ota_get_next_update_partition(NULL)` 返回 NULL 是最常见的"分区表没配双 slot"信号，比等到 `esp_ota_begin` 报错更早暴露问题。
+
+### 2.4 版本号、设备分组放哪
+
+服务器要决定"这台设备该不该升"，设备自己也要知道"我现在是什么版本、属于哪个灰度组"。这些元数据放 NVS 最合适（掉电不丢、OTA 不影响）：
+
+| 键（namespace `ota`） | 类型 | 用途 |
+| --- | --- | --- |
+| `ver` | string | 当前运行版本，升级成功后写入 |
+| `group` | u8 | 灰度分组（0 = 稳定组，1 = 灰度组） |
+| `last_err` | u8 | 上次 OTA 失败的 `esp_err_t` 低 8 位，供上报 |
+| `retry` | u8 | 连续失败次数，用于指数退避 |
+
+```c
+static void ota_save_result(esp_err_t err)
+{
+    nvs_handle_t h;
+    if (nvs_open("ota", NVS_READWRITE, &h) != ESP_OK) return;
+    if (err == ESP_OK) {
+        nvs_set_str(h, "ver", esp_app_get_description()->version);
+        nvs_set_u8(h, "retry", 0);
+    } else {
+        nvs_set_u8(h, "last_err", (uint8_t)(err & 0xFF));
+        uint8_t r = 0;
+        nvs_get_u8(h, "retry", &r);
+        nvs_set_u8(h, "retry", r < 255 ? r + 1 : 255);
+    }
+    nvs_commit(h);
+    nvs_close(h);
+}
+```
+
+版本号本身来自 `esp_app_desc_t`（镜像头里的 256 字节结构，含 `version`、`project_name`、编译时间、IDF 版本与 ELF 的 SHA-256）。**比较版本不要用字符串直接比大小**，"1.10.0" 按字典序小于 "1.9.0"；要么用语义化版本逐段比数字，要么让服务器下发一个单调递增的 build 号。
+
+## 3. esp_https_ota：最小实现
+
+### 3.1 配置
+
+`esp_https_ota_config_t` 的核心只有一个字段：`http_config`（指向 `esp_http_client_config_t`）。其余按需：
+
+| 字段 | 作用 | 什么时候用 |
+| --- | --- | --- |
+| `http_config.url` | 固件地址 | 必填 |
+| `http_config.cert_pem` | 服务器根证书（PEM 字符串） | 自签证书或固定服务器 |
+| `http_config.crt_bundle_attach` | 用 ESP-IDF 内置证书包 | 公共 CA 证书的服务器，需要开 `CONFIG_MBEDTLS_CERTIFICATE_BUNDLE` |
+| `http_config.timeout_ms` | 网络超时 | 弱网环境要放大，默认 5 秒偏短 |
+| `http_config.keep_alive_enable` | 复用连接 | 下载大固件时减少握手开销 |
+| `http_config.buffer_size` | 接收缓冲 | 适当加大可提升吞吐 |
+| `bulk_flash_erase` | 一次性擦除整个分区 | 大分区可缩短总时间，但要同步放大看门狗超时 |
+
+**证书不能省**：不配 `cert_pem` 也不挂证书包，`esp_https_ota_begin` 会以 `ESP_ERR_INVALID_ARG` 失败。这是好事——它强迫你面对"我在跟谁下载固件"。
+
+### 3.2 完整流程
+
+`esp_https_ota` 有一个"一把梭"的阻塞版本，但它不给你进度和中断的机会。生产代码用三段式：
+
+```c
+static esp_err_t ota_update(const char *url)
+{
+    esp_http_client_config_t http = {
+        .url = url,
+        .timeout_ms = 20000,
+        .keep_alive_enable = true,
+        .crt_bundle_attach = esp_crt_bundle_attach,   /* 用内置证书包 */
+    };
+    esp_https_ota_config_t cfg = { .http_config = &http };
+
+    esp_https_ota_handle_t ota = NULL;
+    esp_err_t err = esp_https_ota_begin(&cfg, &ota);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "begin failed: %s", esp_err_to_name(err));
+        return err;
+    }
+
+    while (1) {
+        err = esp_https_ota_perform(ota);             /* 每次读一块、写一块 */
+        if (err != ESP_ERR_HTTPS_OTA_IN_PROGRESS) break;
+        int done  = esp_https_ota_get_image_len_read(ota);
+        int total = esp_https_ota_get_image_size(ota); /* chunked 编码时返回 -1 */
+        ESP_LOGI(TAG, "ota %d/%d", done, total);
+    }
+
+    if (err != ESP_OK || !esp_https_ota_is_complete_data_received(ota)) {
+        esp_https_ota_abort(ota);                     /* 失败必须 abort，别 finish */
+        return (err == ESP_OK) ? ESP_FAIL : err;
+    }
+
+    err = esp_https_ota_finish(ota);                  /* 校验镜像 + 切换启动分区 */
+    if (err == ESP_OK) {
+        ESP_LOGI(TAG, "ota ok, rebooting");
+        esp_restart();
+    }
+    return err;
+}
+```
+
+几个关键点：
+
+- **`esp_https_ota_perform` 返回 `ESP_ERR_HTTPS_OTA_IN_PROGRESS` 就继续**，这是唯一表示"还没完"的返回值；返回 `ESP_OK` 才是下载完成。
+- **下载完不等于数据完整**：`esp_https_ota_is_complete_data_received` 检查实际收到的大小是否与镜像头声明一致。网络中断时 `perform` 可能返回 `ESP_OK`，但数据是半截的。
+- **`esp_https_ota_finish` 成功后才切换分区**。它内部会调用 `esp_ota_end` 校验镜像（含签名），失败就返回错误、分区不会切。
+- **`finish` 之后必须 `esp_restart()`**，否则新固件不会运行。
+- **不要同时用一把梭版本和三段式 API**，头文件明确写了二者不能混用。
+
+### 3.3 失败清理与重试
+
+OTA 失败后设备必须还能正常跑旧固件。三条纪律：
+
+1. **任何错误路径都调 `esp_https_ota_abort`**（除非已经 `finish`），释放 HTTP 连接与 OTA 句柄
+2. **失败后不要立刻重试**：加指数退避，避免服务器故障时全网设备同时重连打垮服务
+3. **把失败原因写进 NVS 或日志上报**：`esp_err_to_name(err)` 加上 HTTP 状态码（`esp_https_ota_get_status_code`）才能定位是 404、证书错还是写 Flash 失败
+
+### 3.4 服务器端：最小托管与自测
+
+固件就是一个静态文件，但有几个细节决定 OTA 稳不稳：
+
+| 要求 | 原因 |
+| --- | --- |
+| 正确的 `Content-Length`（或合法的 chunked 编码） | 设备靠它判断是否收全；chunked 下 `get_image_size` 返回 -1，进度只能显示已下载量 |
+| 不要缓存旧固件 | CDN/反向代理缓存会让设备反复下到同一版 |
+| 支持 Range 请求 | 断点续传（`ota_resumption`）依赖它 |
+| 版本化 URL | `firmware-1.2.3.bin` 比固定名 `firmware.bin` 更容易排查"下到旧文件" |
+
+本机联调可以先用 Python 起一个静态服务器（**仅测试**，正式环境必须 HTTPS）：
+
+```bash
+# 1. 编译产物目录里就有 app 镜像
+ls build/*.bin
+
+# 2. 起一个静态服务器（http 只在测试时用）
+python3 -m http.server 8070 --directory build
+
+# 3. 用 curl 确认能下、大小对、头部正确（没有写协议时 curl 默认按 http 处理）
+curl -I "192.168.1.10:8070/hello_world.bin"
+curl -o /tmp/fw.bin "192.168.1.10:8070/hello_world.bin"
+sha256sum /tmp/fw.bin build/hello_world.bin
+```
+
+设备端要临时允许 http，需要在 menuconfig 打开 `CONFIG_ESP_HTTPS_OTA_ALLOW_HTTP`；正式固件务必关掉它。
+
+生产环境用 nginx 托管时，关键是别让缓存和 MIME 类型坏事：
+
+```nginx
+location /firmware/ {
+    root /srv/www;
+    add_header Cache-Control "no-store";
+    types { application/octet-stream bin; }
+}
+```
+
+## 4. 回滚：升级失败还能活
+
+### 4.1 先打开开关
+
+回滚不是默认行为。menuconfig 里打开 **`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`** 后，bootloader 才会跟踪新固件的首次启动：
+
+| 状态 | 含义 | 谁来设置 |
+| --- | --- | --- |
+| `ESP_OTA_IMG_NEW` | 刚切过来，还没启动过 | `esp_ota_set_boot_partition`（开关打开时） |
+| `ESP_OTA_IMG_PENDING_VERIFY` | 首次启动，等应用确认 | bootloader |
+| `ESP_OTA_IMG_VALID` | 应用确认可用 | `esp_ota_mark_app_valid_cancel_rollback` |
+| `ESP_OTA_IMG_INVALID` | 应用自检失败 | `esp_ota_mark_app_invalid_rollback_and_reboot` |
+| `ESP_OTA_IMG_ABORTED` | 没确认就重启了 | bootloader（下次启动时） |
+
+**新固件只有一次机会**：进入 `PENDING_VERIFY` 后如果没调用确认函数就发生复位（崩溃、掉电、看门狗），下次启动会被标成 `ABORTED`，自动回滚到旧固件。
+
+### 4.2 应用侧代码
+
+```c
+void app_rollback_check(void)
+{
+    const esp_partition_t *running = esp_ota_get_running_partition();
+    esp_ota_img_states_t state;
+    if (esp_ota_get_state_partition(running, &state) != ESP_OK) return;
+
+    if (state == ESP_OTA_IMG_PENDING_VERIFY) {
+        if (self_test_ok()) {                  /* WiFi、外设、云端连通性、关键任务 */
+            esp_ota_mark_app_valid_cancel_rollback();
+            ESP_LOGI(TAG, "new firmware confirmed");
+        } else {
+            ESP_LOGE(TAG, "self-test failed, rolling back");
+            esp_ota_mark_app_invalid_rollback_and_reboot();   /* 不返回 */
+        }
+    }
+}
+```
+
+两个边界条件：
+
+- **自检要快**。官方文档建议尽快完成自检，否则自检期间掉电会被判为未确认而回滚。
+- **回滚可能失败**。如果另一个 OTA 分区里没有可启动的固件，`esp_ota_mark_app_invalid_rollback_and_reboot` 会返回 `ESP_ERR_OTA_ROLLBACK_FAILED` 并停在 `PENDING_VERIFY`。代码要处理这个返回值，别假设它一定重启。
+- **factory 分区不参与回滚**。能回滚的只有 OTA 分区。
+
+### 4.3 自检标准：回滚机制的灵魂
 
 自检太松（只判"跑到了 app_main"）等于没保护；太严（服务器忙一次就判失败）会把好固件误杀。推荐的自检清单：
 
@@ -61,37 +297,68 @@ void verify_and_mark(void) {
 - [ ] 能连上云端并拿到时间（SNTP 同步成功）
 - [ ] 连续运行 N 分钟无 panic（可以在自检期内埋一个延迟标记）
 
-**前提**：menuconfig 打开 `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`，这段代码才生效。
+## 5. 安全：固件签名与 Secure Boot v2
 
-## 3. 安全：必须校验固件来源
-
-HTTPS 只保护传输过程，服务器被攻破后推恶意固件照样中招。生产环境要做固件签名：
+HTTPS 只保护传输过程，服务器被攻破后推恶意固件照样中招。生产环境要做固件签名。ESP32 的 Secure Boot v2 用 **RSA-PSS（RSA-3072）**：镜像尾部附一个签名块，块里带签名和公钥，eFuse 里只存公钥的 SHA-256 摘要。
 
 ```mermaid
 flowchart LR
-  A[编译机] -->|私钥签名| B[firmware.bin + 签名]
+  A[编译机] -->|私钥签名| B[firmware.bin + 签名块]
   B --> C[服务器]
-  C -->|下发| D[设备<br/>用公钥验签]
-  D --> E{签名有效?}
+  C -->|下发| D[设备<br/>用 eFuse 里的公钥摘要验签]
+  D --> E{摘要与签名都对?}
   E -->|是| F[写入 OTA 分区]
   E -->|否| G[拒绝升级]
 ```
 
-签名流程：
+私钥保管的三条边界：
+
+1. **私钥不进仓库、不进构建机镜像**。量产用远程签名或 HSM，构建机只拿签名后的二进制。
+2. **公钥摘要烧进 eFuse 后不可逆**。eFuse 位只能从 0 写 1，烧错就是换芯片。
+3. **Secure Boot 要和 Flash 加密一起用**。只开签名，攻击者可以在验签之后把 Flash 内容换掉。
+
+签名命令（`idf.py secure-*` 是 `espsecure` 的封装；app 与 bootloader 在 `idf.py build` 时自动签名，私钥路径写进 menuconfig 的 Secure Boot signing key）：
 
 ```bash
-# 1. 生成签名密钥（私钥务必妥善保管，丢了只能换全部设备）
-espsecure.py generate_signing_key --version 2 --keyfile signing_key.pem
+# 生成 RSA-3072 私钥（官方文档给的就是这条 OpenSSL 命令；私钥离线保管，丢了只能换全部设备）
+openssl genrsa -out signing_key.pem 3072
 
-# 2. 对固件签名
-espsecure.py sign_data --version 2 --input firmware.bin --output signed.bin --keyfile signing_key.pem
+# 手动给数据分区或独立二进制签名
+idf.py secure-sign-data --keyfile signing_key.pem --output signed_data.bin data.bin
+
+# 验证签名
+idf.py secure-verify-signature --keyfile signing_key.pem signed_data.bin
 ```
 
-设备端开 `CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME` 后，`esp_ota_end()` 会自动验签，签名不对直接返回错误——OTA 写入被拒绝。
+设备端只要开了 Secure Boot（ESP32 上是 `CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME` 加 `CONFIG_SECURE_BOOT`），`esp_ota_end()` 在结束写入时会验签，签名不对直接返回错误，`esp_https_ota_finish` 随之失败、分区不切换。
 
 **不要自己发明签名方案**，用 ESP-IDF 官方的 Secure Boot v2 + espsecure 体系，它和 OTA、Flash 加密是一套完整的机制（详见 [安全章节](../l6-system/security)）。
 
-## 4. 批量升级
+### 5.1 反降级（anti-rollback）：反方向的保护
+
+回滚防的是"新固件是坏的"，反降级防的是"攻击者把设备刷回有漏洞的旧版本"。做法是在镜像里带一个单调递增的 `secure_version`，并把它烧进 eFuse：
+
+- `secure_version` 存在 `esp_app_desc_t` 里，编译时由 `CONFIG_BOOTLOADER_APP_SECURE_VERSION` 决定
+- eFuse 里记录芯片见过的最高的 secure version；**新固件的 secure version 比它小，升级直接失败**（`esp_ota_set_boot_partition` 返回错误并擦除新镜像）
+- 计数器只有 32 位，也就是**最多 32 次反降级**；可以用 `CONFIG_BOOTLOADER_APP_SEC_VER_SIZE_EFUSE_FIELD` 缩短字段
+- 只在 eFuse 编码方案为 NONE 时有效；`factory` 与 `test` 分区不参与反降级
+
+下载前先比较，避免白下几十兆：
+
+```c
+/* begin 之后、perform 之前：读新固件头里的 secure_version */
+esp_app_desc_t new_info;
+if (esp_https_ota_get_img_desc(ota, &new_info) == ESP_OK) {
+    if (!esp_efuse_check_secure_version(new_info.secure_version)) {
+        esp_https_ota_abort(ota);
+        return ESP_ERR_OTA_SMALL_SEC_VER;      /* 比芯片里的版本还旧，拒绝 */
+    }
+}
+```
+
+确认新固件可用（`esp_ota_mark_app_valid_cancel_rollback`）时，芯片的 secure version 才会同步抬高。**所以反降级和回滚是配套的**：确认动作既取消回滚，也把版本台阶焊死。
+
+## 6. 批量升级：灰度与观测
 
 设备数量多时，一台台烧不现实。两种方案：
 
@@ -102,43 +369,66 @@ espsecure.py sign_data --version 2 --input firmware.bin --output signed.bin --ke
 
 **分批发布是产品纪律**：新固件先推 1% 的设备（灰度），观察 24 小时崩溃率，没问题再推 10%、50%、100%。一次全推 = 一行坏代码毁掉所有设备。
 
+灰度要观测的指标：
+
+| 指标 | 怎么采 | 危险信号 |
+| --- | --- | --- |
+| 升级成功率 | 设备上报 `ota_result`（成功/下载失败/校验失败/回滚） | 低于 95% 停止扩量 |
+| 回滚率 | 设备下次启动上报 `esp_ota_get_state_partition` 结果 | 出现回滚立即停 |
+| 启动崩溃率 | 每次启动上报复位原因，统计新版本分组 | 明显高于旧版本 |
+| 在线率 | 心跳丢失比例 | 升级后掉线不回来 |
+| 网络消耗 | 下载字节数 / 设备 | 远超镜像大小说明在反复重试 |
+
 批量烧录时强烈建议把设备身份、密钥、证书预置进 NVS 分区，出厂烧录和后续 OTA 升级的流程能省掉大量人工。
 
-## 5. 升级时不能做的事
+## 7. 和 STM32 IAP 对照
 
-OTA 写 Flash 的那几十秒，系统处于特殊状态——**升级任务是"排他"的**：
+做过 STM32 的 IAP（In-Application Programming）再来看 OTA，会发现概念一一对应，只是 ESP32 把脏活做进了 bootloader：
 
-| 约束 | 原因 |
-| --- | --- |
-| 不能访问 Flash（读数据、写 NVS、读文件系统） | OTA 正在写 Flash，并发访问会损坏固件——**Flash 同一时间只有一个主人** |
-| 不能长时间阻塞 | 网络事件循环要活着，否则超时后连接断开，升级失败 |
-| 内存占用要控制 | 大文件不能整包进 RAM（2MB 固件 > 内存量），必须分块流式写 |
-| 看门狗要喂 | 下载+写入可能超过 WDT 超时，升级任务里记得喂 |
+| 维度 | ESP32 OTA | STM32 IAP |
+| --- | --- | --- |
+| 分区 | 分区表 CSV，偏移与大小显式声明 | 手写 Flash 布局（`0x08000000` 起划分） |
+| 引导 | 二级 bootloader 读 otadata 选 slot | 自写 bootloader 读标志位跳转 |
+| 向量表 | 镜像头带入口地址，启动代码设 VTOR | 必须在跳转前 `SCB->VTOR = APP_ADDR` |
+| 回滚 | otadata 状态 + 自动回滚 | 自己实现（双 bank 或备份区 + 版本号） |
+| 传输 | HTTPS / MQTT | 串口 / CAN / USB / 无线模块 |
+| 校验 | SHA-256 + 可选签名块 | CRC32 + 可选签名 |
+| 断电保护 | 双 slot + otadata 双扇区 | 看写入顺序：先写备份区再改标志 |
 
-流式写的正确写法（esp_https_ota 内部已经这么干了，自己手写时照这个模式）：
+最关键的一条经验是共通的：**先确认新固件能启动，再让它成为唯一的启动目标**。STM32 上这一步是"改标志位"，ESP32 上是"写 otadata"，本质相同。
 
-```c
-uint8_t buf[1024];
-esp_ota_handle_t ota;
-esp_ota_begin(target, OTA_SIZE_UNKNOWN, &ota);
-int len;
-while ((len = esp_http_client_read(client, buf, sizeof(buf))) > 0) {
-    esp_ota_write(ota, buf, len);      // 边收边写，不全部缓存
-}
-esp_ota_end(ota);
-```
+## 8. 失败模式与排查
 
-## 6. 常见故障
+| 现象 | 原因 | 排查 |
+| --- | --- | --- |
+| OTA 中途断电变砖 | 分区表没配双 app 分区（单 factory 没有退路） | `idf.py partition-table` 确认有 ota_0/ota_1 |
+| 升级后反复重启 | 自检没过触发回滚，或新固件分区放不下 | 看串口日志里的回滚原因；`idf.py size` 对比 slot |
+| `esp_ota_begin` 返回 `ESP_ERR_INVALID_SIZE` | 镜像比目标分区大 | 减小固件或放大 slot |
+| `esp_ota_begin` 返回 `ESP_ERR_OTA_PARTITION_CONFLICT` | 想写正在运行的分区 | 用 `esp_ota_get_next_update_partition` 取目标 |
+| 升级时死机 | 升级任务里访问了 Flash（NVS/文件系统） | 升级期间暂停写 Flash 的任务 |
+| 签名校验失败 | 公钥没烧进 eFuse，或用了不同的 secure boot 版本 | 确认 eFuse 摘要与签名私钥配对 |
+| 下载总是不完整 | 网络不稳 + 没做断点续传；或服务器超时太短 | 开 `ota_resumption` 或调大 timeout，核对 `is_complete_data_received` |
+| `esp_https_ota_begin` 返回 `ESP_ERR_INVALID_ARG` | 没配证书 / 配了 http:// 地址 | 挂 `crt_bundle_attach` 或 `cert_pem`，确认是 https |
+| 升级成功但版本号没变 | 服务器返回了 304 或缓存了旧文件 | 看 `esp_https_ota_get_status_code`，给 URL 加版本参数 |
 
-| 现象 | 原因 |
-| --- | --- |
-| OTA 中途断电变砖 | 分区表没配双 app 分区（单 factory 没有退路） |
-| 升级后反复重启 | 自检没过触发回滚，或新固件分区放不下 |
-| `esp_ota_begin` 返回 `ESP_ERR_NOT_ENOUGH_SPACE` | app 分区太小，`idf.py size` 确认 |
-| 升级时死机 | 升级任务里访问了 Flash（NVS/文件系统） |
-| 签名校验失败 | 公钥没烧进 eFuse，或用了不同的 secure boot 版本 |
-| 下载总是不完整 | 网络不稳 + 没做断点续传；或服务器超时太短 |
+## 9. 验证清单
+
+OTA 不像点灯，写完必须主动演练这五件事：
+
+- [ ] **版本确认**：`esp_app_get_description()->version` 与服务器上的版本号一致；升级前后各打印一次
+- [ ] **分区确认**：升级后 `esp_ota_get_running_partition()->label` 从 `ota_0` 变成 `ota_1`（或反向）
+- [ ] **回滚演练**：故意让自检失败（比如把服务器地址改错），确认设备两次启动内回到旧版本
+- [ ] **断电演练**：下载到一半拔电，重新上电应仍能启动旧固件，且能再次发起升级
+- [ ] **签名负例**：用另一把密钥签的固件应被拒绝，`esp_ota_end` 返回校验失败
 
 ## 下一步
 
 [ESP-MESH 与 ESP-NOW](./esp-mesh-now)
+
+## 参考资料
+
+- Espressif, *ESP-IDF Programming Guide: Over The Air Updates (OTA)*：进程概览、otadata 双扇区、回滚状态机与 `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`、性能调优。https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html
+- Espressif, *ESP-IDF Programming Guide: Partition Tables*：分区表位置 0x8000 与长度 0xC00、otadata 0x2000、app 分区 0x10000 对齐规则、`idf.py partition-table`。https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html
+- Espressif, *ESP-IDF Programming Guide: Secure Boot v2*：RSA-PSS 签名块、eFuse 公钥摘要、`idf.py secure-*` 签名与验签流程。https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html
+- Espressif, *ESP-IDF API Reference: ESP HTTPS OTA*：`esp_https_ota_config_t` 字段、`esp_https_ota_begin/perform/finish/abort` 的三段式用法、进度与完整性检查接口。https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/esp_https_ota.html
+- MCUboot, *Design*：bootloader 与镜像槽位、交换式升级的设计参考。https://docs.mcuboot.com/design.html

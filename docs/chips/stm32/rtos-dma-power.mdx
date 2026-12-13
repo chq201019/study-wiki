@@ -1,67 +1,223 @@
 ---
 title: STM32 进阶：DMA、FreeRTOS 与低功耗
 sidebar_position: 5
-description: DMA 的本质与 STM32 通道模型、CubeMX 移植 FreeRTOS（CMSIS-RTOS v2）、Sleep/Stop/Standby 三级低功耗。
+description: F1 的 DMA 通道映射与循环收发、CubeMX 移植 FreeRTOS 的配置清单与栈溢出钩子、Sleep/Stop/Standby 的数据手册口径与唤醒恢复。
 ---
 
 # STM32 进阶：DMA、FreeRTOS 与低功耗
 
 项目一复杂就会撞上三堵墙：串口/ADC 数据流大，CPU 光搬砖没空干活（**DMA**）；逻辑分好几路要并发（**FreeRTOS**）；电池供电撑不过三天（**低功耗模式**）。这三大件在 ESP32 上你已被动享受过（IDF 驱动内部全是 DMA，FreeRTOS 默认开着），STM32 上它们是**显式配置出来的**——配过一遍，才算真正理解它们是什么。
 
+## 0. 目标与边界
+
+读完这一页，你应该能：
+
+- 看着 RM0008 表 78 说清某个外设"只能走哪个 DMA 通道"，并配出循环接收与内存到内存搬运
+- 用 CubeMX 起一个 FreeRTOS 工程，说清 `FreeRTOSConfig.h` 里六个关键项各自管什么
+- 在 20 KB SRAM 的 F103C8 上把任务栈、FreeRTOS 堆和外设缓冲算明白
+- 让芯片进 Stop 模式、被 EXTI 或 RTC 叫醒、醒后把 72 MHz 时钟恢复回来
+- 用电流表确认"到底进没进低功耗"，而不是看代码觉得进了
+
+原理层面不在这里重复：DMA 的控制器结构见 [DMA 深入](./dma-deep)，RTOS 调度与内存方案见 [FreeRTOS 深入](./freertos-deep)，队列/信号量/事件组的取舍见 [RTOS 同步](./freertos-sync)，三种低功耗模式的电路级差异见[低功耗深入](./lowpower-deep)。这一页只补它们没覆盖的**工程落地**：寄存器表号、配置项、可跑代码、验证手段。
+
 ## 1. DMA：让搬运工替 CPU 干活
 
-### 本质回顾
+### 1.1 本质回顾
 
-外设和内存之间的每个字节都要人搬。没有 DMA 时 CPU 亲自搬（轮询或中断，每字节一次打断）；DMA（Direct Memory Access，直接内存访问）是一个**独立于 CPU 的搬运控制器**：你告诉它"从 A 搬到 B，搬 N 个，搬完叫我"，它用总线自己搬，CPU 该干嘛干嘛。原理在[本站存储一节](../../course/l6-system/storage)提过，STM32 上它显式可见。
+外设和内存之间的每个字节都要人搬。没有 DMA 时 CPU 亲自搬（轮询或中断，每字节一次打断）；DMA 是一个**独立于 CPU 的搬运控制器**：你告诉它"从 A 搬到 B，搬 N 个，搬完叫我"，它用总线自己搬，CPU 该干嘛干嘛。原理在[本站存储一节](../../course/l6-system/storage)提过，STM32 上它显式可见。
 
-### STM32 的 DMA 通道模型
+### 1.2 F1 的通道是"专线"，不是"通用"
 
-F1 的 DMA1 有 **7 个通道**，每个通道固定"服务"一组外设（DMA 请求映射表写死在手册里）——这是和 ESP32 最大的方言差异：**ESP32 的 GDMA 是通用的，外设随便挑；F1 的 DMA 通道是"专线"**，USART1_RX 只能走 DMA1 通道 5。CubeMX 里选外设 DMA 设置时下拉框只给你合法选项，就是这张映射表在起作用。
+这是和 ESP32 最大的方言差异：**ESP32 的 GDMA 是通用的，外设随便挑；F1 的 DMA 通道固定服务一组外设**。CubeMX 里选外设 DMA 设置时下拉框只给你合法选项，就是 RM0008 表 78 在起作用。
 
-### 实战：UART 接收用 DMA + 空闲中断
+| DMA1 请求 | 固定通道 | 典型用途 |
+| --- | --- | --- |
+| ADC1 | 通道 1 | 多通道规则组扫描 |
+| SPI1_RX / SPI1_TX | 通道 2 / 通道 3 | SPI 全双工 |
+| USART1_TX / USART1_RX | 通道 4 / 通道 5 | 串口收发 |
+| USART2_RX / USART2_TX | 通道 6 / 通道 7 | 第二路串口 |
+| USART3_TX / USART3_RX | 通道 2 / 通道 3 | 与 SPI1 冲突，二选一 |
+| I2C1_TX / I2C1_RX | 通道 6 / 通道 7 | 硬件 I2C |
+| I2C2_TX / I2C2_RX | 通道 4 / 通道 5 | 与 USART1 冲突 |
+| TIM2_CH3 / TIM2_UP / TIM2_CH1 | 通道 1 / 2 / 5 | 定时器触发 |
 
-串口收不定长数据包的经典方案，值得完整理解（I2S/ADC/DAC 同思路）：
+完整七通道表在 [DMA 深入](./dma-deep)里，这里只列最常用的。**同一时刻一个通道只能服务一个外设**：USART3 和 SPI1 都要通道 2/3，同时开就会有一个收不到数据。遇到"两个外设单独都正常、一起开就有一个不工作"，先查这张表。
+
+```mermaid
+flowchart LR
+  U1RX[USART1_RX] --> CH5[DMA1 通道 5]
+  U1TX[USART1_TX] --> CH4[DMA1 通道 4]
+  SPI1RX[SPI1_RX] --> CH2[DMA1 通道 2]
+  SPI1TX[SPI1_TX] --> CH3[DMA1 通道 3]
+  ADC1[ADC1 规则组] --> CH1[DMA1 通道 1]
+  CH1 --> BUF1[SRAM: adc_raw]
+  CH5 --> BUF2[SRAM: rx_buf]
+  CH2 --> BUF3[SRAM: spi_rx]
+```
+
+### 1.3 三种用法：M2M、循环、半传输"伪双缓冲"
+
+**内存到内存（M2M）**是唯一不需要外设请求的模式，靠 `DMA_CCR` 的 `MEM2MEM` 位软件触发。RM0008 明确写了：**内存模式和循环模式不能同时使用**。
 
 ```c
-// CubeMX：USART1 → DMA Settings → Add USART1_RX（Circular 模式）
-// 并使能 USART1 的 IDLE（空闲线）中断
-HAL_UART_Receive_DMA(&huart1, rxBuf, sizeof(rxBuf));  // DMA 在后台持续收
-
-void USART1_IRQHandler(UART_HandleTypeDef *huart) {
-  if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE)) {   // 总线空闲 = 一包结束
-    __HAL_UART_CLEAR_IDLEFLAG(huart);
-    size_t pos = sizeof(rxBuf) - __HAL_DMA_GET_COUNTER(huart->hdmarx);
-    packet_done(rxBuf, pos);                          // 本次包长 = 缓冲 - 剩余计数
-  }
+/* 把 src 搬到 dst：DMA1 通道 1，内存到内存，搬完一次就停 */
+void dma_memcpy(void *dst, const void *src, uint16_t n)
+{
+  DMA1_Channel1->CCR   = 0;                       /* 先关通道才能改配置 */
+  DMA1_Channel1->CPAR  = (uint32_t)src;
+  DMA1_Channel1->CMAR  = (uint32_t)dst;
+  DMA1_Channel1->CNDTR = n;
+  /* PSIZE/MSIZE 都是 00 = 8 位；M2M 模式下 DIR 位不参与方向判断 */
+  DMA1_Channel1->CCR   = DMA_CCR_MEM2MEM | DMA_CCR_MINC | DMA_CCR_PINC;
+  DMA1_Channel1->CCR  |= DMA_CCR_EN;
+  while (DMA1_Channel1->CNDTR != 0) { }           /* 教学写法，实用请用中断 */
+  DMA1_Channel1->CCR  &= ~DMA_CCR_EN;
 }
 ```
 
-思路：DMA 循环收字节进缓冲，**"一包发完了"由 IDLE 中断判断**（线上超过一个字节时间没新数据）——CPU 只在包结束时被叫醒一次处理整包，而不是每字节打断一次。这就是"事件驱动数据流"的标准范式。
+**循环模式（CIRC）**让 `CNDTR` 在归零后自动重装，适合作 ADC 连续采样和串口后台接收。**F1 的 DMA 没有双缓冲（DBM）**——那是 F2/F4 起才有的位。想在 F1 上达到"一边收一边处理"，就用**半传输中断 + 传输完成中断**把缓冲区切成两半：前半满时处理前半，后半满时处理前半的副本，效果等价。
 
-**占空比对照**：ESP32 里 `uart_driver_install` 内部就是这套（DMA + 事件队列），你拿到的是现成抽象；STM32 上亲手配一遍后，回头看 IDF 驱动参数会突然全懂。
+```c
+/* 半传输 + 传输完成：各处理一半，互不打架 */
+void HAL_DMA_XferHalfCpltCallback(DMA_HandleTypeDef *hdma) { process(buf, HALF); }
+void HAL_DMA_XferCpltCallback(DMA_HandleTypeDef *hdma)     { process(buf + HALF, HALF); }
+```
+
+**中断标志**有三个：传输完成 `TC`、半传输 `HT`、传输错误 `TE`。HAL 对应三个回调 `XferCpltCallback` / `XferHalfCpltCallback` / `XferErrorCallback`。**半传输中断默认是开的**，这就是为什么很多人用 `HAL_ADC_Start_DMA` 后回调进了两次——一次半满、一次全满，取数逻辑要能区分。
+
+### 1.4 UART 接收：DMA + IDLE 的分工
+
+串口收不定长帧的标准方案在这里只讲分工，完整代码与 HAL API 在[外设实战](./peripherals)的 UART 一节：
+
+1. DMA 循环（或 ReceiveToIdle）把每个字节搬进缓冲，CPU 不参与
+2. IDLE 中断在"线上安静了一个字符时间"时触发，告诉你一帧结束
+3. 中断里用 `缓冲大小 − DMA 剩余计数` 算出本帧长度，把整帧交给协议解析
+
+CPU 从"每字节打断一次"变成"每帧打断一次"，波特率越高收益越大。代价是**缓冲必须是全局/静态的**：DMA 在后台写，栈上的局部数组函数一返回就失效。
+
+### 1.5 UART 发送：DMA 发长包，别让 CPU 等
+
+```c
+static uint8_t tx_buf[128];          /* 必须是静态或堆上的，回调前不能释放 */
+
+void uart_send_async(const uint8_t *p, uint16_t n)
+{
+  if (HAL_UART_GetState(&huart1) != HAL_UART_STATE_READY) return;  /* 上一包没发完 */
+  memcpy(tx_buf, p, n);              /* 拷进自己的长期缓冲 */
+  HAL_UART_Transmit_DMA(&huart1, tx_buf, n);
+}
+
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+{
+  if (huart->Instance == USART1) { /* RS485 在这里拉低 DE，或释放信号量 */ }
+}
+```
+
+两个坑：**调用返回不等于发送完成**（DMA 还在搬），所以 `HAL_UART_Transmit_DMA` 之后立刻改缓冲会把数据发花；**发送完成回调里不能再调 `HAL_UART_Transmit_DMA`** 除非状态已回到 READY。
+
+### 1.6 数据宽度不一致时，数据会被"改造"
+
+F1 的 DMA 没有 FIFO，源和目标的数据宽度（`PSIZE` / `MSIZE`）不一致时，硬件按 RM0008 §13.3.4 与表 76 自动补齐或截断：
+
+| 源 → 目标 | 硬件行为 | 典型事故 |
+| --- | --- | --- |
+| 8 位 → 8 位 | 原样搬 | 正常 |
+| 8 位 → 16 位 | 高字节补 0，目标地址每次 +2 | 字节流按 `uint16_t` 数组收，长度翻倍、后一半是 0 |
+| 16 位 → 8 位 | 只保留低字节 | ADC 缓冲按字节配，读数只剩 0～255 |
+| 16 位 → 16 位 | 原样搬 | ADC 多通道的标准配置 |
+| 32 位 → 16 位 | 只保留低 16 位 | 把指针当地址搬，高位移丢失 |
+
+配置口诀：**外设寄存器多少位，PSIZE 就配多少位；内存变量多少位，MSIZE 就配多少位**。ADC 的 `DR` 是 16 位、`uint16_t` 也是 16 位，所以两边都选 Half Word；串口 `DR` 是 8 位，两边都选 Byte。配错的症状不是报错，而是"数据看起来有，但全不对"。
 
 ## 2. FreeRTOS：第二次装 RTOS
 
-### CubeMX 一键移植
+### 2.1 CubeMX 一键移植
 
-ESP32 出厂就带 FreeRTOS（[L2 讲过](../../course/l2-programming-model/freertos)任务/队列/信号量），**概念完全复用，一行不用重学**。STM32 侧在 CubeMX 勾 Middleware → FREERTOS（选 CMSIS-RTOS v2 接口）→ 生成后：
+ESP32 出厂就带 FreeRTOS（[L2 讲过](../../course/l2-programming-model/freertos)任务/队列/信号量），**概念完全复用，一行不用重学**。STM32 侧在 CubeMX 勾 Middleware → FREERTOS（选 CMSIS-RTOS v2 接口）→ 生成后主循环由 RTOS 接管：
 
 ```c
 osThreadId_t t1;
-void StartTask1(void *argument) {          // 任务函数，签名与 IDF 略异、逻辑全同
+
+void StartTask1(void *argument)          /* 任务函数，签名与 IDF 略异、逻辑全同 */
+{
   for (;;) {
     HAL_GPIO_TogglePin(GPIOC, LED_Pin);
-    osDelay(500);                          // ★ 带阻塞延时，等价 vTaskDelay
+    osDelay(500);                        /* 带阻塞延时，等价 vTaskDelay */
   }
 }
-int main(void) { /* CubeMX 生成的初始化之后 */ 
+
+/* CubeMX 在 main() 里生成的调用顺序：外设初始化 → MX_FREERTOS_Init() → osKernelStart() */
+void MX_FREERTOS_Init(void)
+{
+  const osThreadAttr_t attr1 = {
+    .name = "task1",
+    .stack_size = 512,                   /* 单位是字节，见 2.4 */
+    .priority = (osPriority_t)osPriorityNormal,
+  };
   t1 = osThreadNew(StartTask1, NULL, &attr1);
-  osKernelStart();                          // 注意：main 不会往下走了
-  for (;;) {}
 }
 ```
 
-### 两生态 API 对照（核心五个）
+`osKernelStart()` 之后 `main()` 不会再往下走，`for (;;)` 是死代码——原页面的示例里留着它容易被误认为"主循环还在跑"。真正的空闲任务是 RTOS 自己创建的。
+
+### 2.2 FreeRTOSConfig.h：六个必须懂的项
+
+CubeMX 生成的 `FreeRTOSConfig.h` 有几十项，真正会咬人的是这六个。下表"模板值"一列取自 FreeRTOS-Kernel 官方模板 `examples/template_configuration/FreeRTOSConfig.h`，你的工程值可能不同，但语义一样。
+
+| 配置项 | 模板值 | 含义与在 20 KB SRAM 上的取舍 |
+| --- | --- | --- |
+| `configUSE_PREEMPTION` | 1 | 1 = 抢占式，高优先级任务就绪立刻切走当前任务；0 = 协作式，必须自己让出 |
+| `configMAX_PRIORITIES` | 5 | 可用优先级是 0 到 N−1，**0 最低**。每多一级只是多一个就绪链表，不占大内存，但优先级数量要和你的调度设计匹配 |
+| `configMINIMAL_STACK_SIZE` | 128 | 空闲任务的栈，**单位是字不是字节**（Cortex-M 上 128 字 = 512 字节）。它不限制其他任务 |
+| `configTOTAL_HEAP_SIZE` | 4096 | `heap_4` 管理的堆总大小。任务栈、队列、信号量都从这里分配，20 KB 的芯片上这是最紧的一项 |
+| `configCHECK_FOR_STACK_OVERFLOW` | 2 | 1 = 只查栈指针越界，快但漏；2 = 查栈末尾的填充图案是否被覆盖，慢但能抓住大多数溢出 |
+| `configMAX_SYSCALL_INTERRUPT_PRIORITY` | 0 | 中断优先级数值**大于等于**它才允许调用 `FromISR` API；优先级比它高的中断不会被 RTOS 临界区屏蔽 |
+
+最后一项是 F1 上最容易配错的。Cortex-M 的优先级数值越小越高，而 `configMAX_SYSCALL_INTERRUPT_PRIORITY` 是一个"分界线"：**数值小于它的中断不允许调用任何 FreeRTOS API**，否则临界区保护不了它，会偶发死机。CubeMX 生成工程时这个值和 NVIC 优先级分组是配套的，**手动改 NVIC 优先级前先回来看这一行**。优先级分组本身见 PM0056 表 45：F1 只实现 4 个优先级位，HAL 默认分成 16 个抢占级、没有子优先级。
+
+按 20 KB SRAM 做一份预算，比"编译过了就行"靠谱得多（下表数字是示例，按你的工程改）：
+
+| 项目 | 示例占用 | 说明 |
+| --- | --- | --- |
+| `.data` + `.bss`（全局/静态变量） | 约 1 KB | 编译产物里直接读 `.map`，别猜 |
+| FreeRTOS 堆（`configTOTAL_HEAP_SIZE`） | 6 KB | 任务栈、队列、信号量都从这里分配 |
+| 主栈 MSP | 1 KB | 中断和启动代码用，链接脚本里 `_estack` 以下 |
+| HAL 句柄与外设缓冲 | 约 2 KB | UART/ADC/DMA 缓冲，按实际数组算 |
+| 剩余 | 约 10 KB | 留给 `pvPortMalloc` 的动态对象和库函数 |
+
+堆给大了浪费 RAM，给小了会在运行到某个功能时才 `pvPortMalloc` 失败——**上线前把每个任务都跑一遍，再看 `xPortGetFreeHeapSize()` 的余量**，而不是编译通过就发货。
+
+### 2.3 栈溢出钩子：出问题时至少知道是谁
+
+打开 `configCHECK_FOR_STACK_OVERFLOW` 后，**必须自己提供这个函数**，否则链接报未定义：
+
+```c
+/* 签名固定，参数是出事的任务句柄和任务名（FreeRTOS task.h 里的原型） */
+void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)
+{
+  (void)xTask;
+  taskDISABLE_INTERRUPTS();
+  for (;;) {
+    /* 调试时在这里打断点，看 pcTaskName；产品里点亮红灯或写 Flash 日志 */
+  }
+}
+```
+
+它只在**任务切换时**检查，所以任务刚溢出就死循环（还没来得及切走）是抓不到的。真正的防线是给每个任务留足栈：把 `uxTaskGetStackHighWaterMark()` 的返回值打到日志里，跑满业务后看还剩多少字。
+
+### 2.4 队列、信号量、事件组、任务通知怎么选
+
+| 你要做的事 | 用哪个 | CMSIS-RTOS2 API | 关键区别 |
+| --- | --- | --- | --- |
+| 任务间传数据 | 队列 | `osMessageQueueNew/Put/Get` | 拷贝数据，有长度和超时 |
+| 中断通知任务"有事了" | 二值信号量 | `osSemaphoreNew/Acquire/Release` | 只传"有/无"，最轻 |
+| 保护共享外设/I2C 总线 | 互斥量 | `osMutexNew/Acquire/Release` | 带优先级继承，防优先级反转 |
+| 等多个条件都满足 | 事件组 | `osEventFlagsNew/Set/Wait` | 一个 32 位标志位集合，可等"任意/全部" |
+| 一对一、追求最快 | 任务通知 | `osThreadFlagsSet/Wait` | 不经过内核对象，省 RAM 省时间 |
+
+更细的机制差异、死锁场景与完整生产者-消费者例子在 [RTOS 同步](./freertos-sync)。这里只强调容量：**队列的每个元素都占 FreeRTOS 堆**，`osMessageQueueNew(8, sizeof(frame_t), NULL)` 就是 8 × sizeof(frame_t) 字节，在 20 KB 的芯片上要算进预算。
+
+### 2.5 两生态 API 对照（核心五个）
 
 | 概念 | FreeRTOS 原生（IDF 直接用） | CMSIS-RTOS v2（CubeMX 默认） |
 | --- | --- | --- |
@@ -71,36 +227,163 @@ int main(void) { /* CubeMX 生成的初始化之后 */
 | 信号量 | `xSemaphoreTake/Give` | `osSemaphoreAcquire/Release` |
 | 互斥量 | `xSemaphoreCreateMutex` | `osMutexNew/Acquire` |
 
-CMSIS-RTOS v2 是 FreeRTOS 上面的一层薄封装（Arm 定的统一接口）。**底层内核参数（优先级含义、抢占规则、临界区）一模一样**。
+CMSIS-RTOS v2 是 FreeRTOS 上面的一层薄封装（Arm 定的统一接口，当前文档版本 2.1.3）。**底层内核参数（优先级含义、抢占规则、临界区）一模一样**。
 
-### 三个 F1 特有的坑（ESP32 上不存在）
+### 2.6 三个 F1 特有的坑（ESP32 上不存在）
 
-1. **RAM 预算按字节抠**：F103C8 只有 **20KB SRAM**，RTOS 每个任务栈至少几百字节、FreeRTOS 堆默认还要吃几 KB。20KB 里跑 5 个任务已经很挤——任务栈用 `osThreadAttr_t.stack_size` 精确给，别学 ESP32 的"开 8KB 无所谓"
-2. **中断优先级分组与 `configMAX_SYSCALL_INTERRUPT_PRIORITY`**：FreeRTOS 要求"会调用 FromISR API 的中断"优先级必须落在一个区间内，设错了（尤其默认优先级分组的坑）触发 `configASSERT` 卡死。ESP32 也管这个但脚手架全替你搭好了；CubeMX 生成的工程已配对默认值，**手动改 NVIC 优先级时先回来读这条**
-3. **`HAL_Delay` 在 RTOS 下不能用**：它基于 SysTick 死等且 SysTick 被 RTOS 接管——任务里一律 `osDelay`，否则等于忙等占满 CPU
+1. **RAM 预算按字节抠**：F103C8 只有 **20 KB SRAM**，RTOS 每个任务栈至少几百字节，`configTOTAL_HEAP_SIZE` 默认还要吃 4 KB。20 KB 里跑 5 个任务已经很挤——任务栈用 `osThreadAttr_t.stack_size` 精确给（**字节**，与 FreeRTOS 原生 `xTaskCreate` 的"字"差 4 倍），别学 ESP32 的"开 8 KB 无所谓"。
+2. **中断优先级与 `configMAX_SYSCALL_INTERRUPT_PRIORITY`**：会调用 `FromISR` API 的中断，优先级必须落在分界线的"低"侧。设错了触发 `configASSERT` 卡死。ESP32 也管这个但脚手架全替你搭好了；CubeMX 生成的工程已配对默认值。
+3. **`HAL_Delay` 在 RTOS 下不能用**：它基于 SysTick 死等，而 SysTick 已被 RTOS 接管——任务里一律 `osDelay`，否则等于忙等占满 CPU，还会让低优先级任务饿死。
+
+### 2.7 一个双任务骨架：采集与上报解耦
+
+把前面的零件拼起来：ADC 采完一帧 → 中断只发事件 → 采集任务投队列 → 上报任务取队列慢发。这样网络慢、串口忙都不会拖慢采样节拍。
+
+```c
+typedef struct { uint16_t ch[4]; uint32_t tick; } sample_t;
+
+static osMessageQueueId_t q_samples;
+static osEventFlagsId_t   evt_adc;
+
+/* ADC 转换完成（DMA 全满）回调：只发事件，不做重活 */
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+  osEventFlagsSet(evt_adc, 0x01);          /* 允许在 ISR 里调用 */
+}
+
+void TaskAcquire(void *argument)
+{
+  sample_t s;
+  for (;;) {
+    osEventFlagsWait(evt_adc, 0x01, osFlagsWaitAny, osWaitForever);
+    for (int i = 0; i < 4; i++) s.ch[i] = adc_raw[i];
+    s.tick = osKernelGetTickCount();
+    if (osMessageQueuePut(q_samples, &s, 0, 0) != osOK) {
+      sample_t drop;
+      osMessageQueueGet(q_samples, &drop, NULL, 0);   /* 队列满：丢最旧，不阻塞 */
+      osMessageQueuePut(q_samples, &s, 0, 0);
+    }
+  }
+}
+
+void TaskUpload(void *argument)
+{
+  sample_t s;
+  for (;;) {
+    osMessageQueueGet(q_samples, &s, NULL, osWaitForever);
+    proto_send_sample(&s);                 /* 内部走 UART DMA，发送完成再释放缓冲 */
+  }
+}
+```
+
+三个设计点：**中断里只做 `osEventFlagsSet`**（CMSIS-RTOS2 允许在 ISR 中调用它）；**队列满时丢最旧而不是等**，否则采集任务被上报任务反压，采样周期就乱了；**`proto_send_sample` 内部必须用异步发送**，同步发送会让上报任务卡在波特率上。
 
 ## 3. 低功耗：三级模式与"谁叫得醒"
 
-ESP32 的深睡眠模型（RTC 域守着定时器/触摸唤醒，见 [L6 功耗一节](../../course/l6-system/power)）到 STM32 换成一套更简单的三级体系：
+ESP32 的深睡眠模型（RTC 域守着定时器/触摸唤醒，见 [L6 功耗一节](../../course/l6-system/power)）到 STM32 换成一套更简单的三级体系。先看数据手册的口径——**别用"几微安"这种模糊说法做续航估算**，DS5319 表 15 与表 16 给了明确条件与数值：
 
-| 模式 | 关了什么 | 电流典型值（F103） | 唤醒源 | RAM/寄存器 |
-| --- | --- | --- | --- | --- |
-| **Sleep** | 只停 CPU 内核 | ～几 mA | 任意中断 | 全保留 |
-| **Stop** | 停 1.8V 域所有时钟（HSI/HSE/PLL 全关） | ～十几 μA | **EXTI 线**（引脚）、RTC | SRAM 保留，时钟配置重配 |
-| **Standby** | 连 SRAM 供电都断 | ～几 μA | WKUP 引脚(PA0)、RTC 闹钟、IWDG 复位 | **SRAM 不保留**，唤醒=复位重启 |
+| 模式 | 条件 | 典型值 @3.3 V | 最大值 @85 ℃ | 唤醒源 | RAM/寄存器 |
+| --- | --- | --- | --- | --- | --- |
+| **Sleep** | 72 MHz、外设全开 | —（表 15 只给最大值：30 mA） | 30 mA | 任意中断 | 全保留 |
+| **Sleep** | 72 MHz、外设全关 | —（最大值 7.5 mA） | 7.5 mA | 任意中断 | 全保留 |
+| **Stop** | 主稳压器、内部 RC 与 HSE 全关 | 24 µA | 200 µA | **任意 EXTI 线**、RTC | SRAM 保留，时钟要重配 |
+| **Stop** | 低功耗稳压器（LPDS=1） | 14 µA | 180 µA | 同上 | 同上 |
+| **Standby** | LSI + IWDG 开 | 3.4 µA | — | WKUP 引脚、RTC 闹钟、NRST、IWDG 复位 | **SRAM 不保留**，唤醒=复位重启 |
+| **Standby** | LSI/IWDG/LSE/RTC 全关 | 2 µA | 4 µA | 同上 | 同上 |
+
+（典型值条件是 TA = 25 ℃、VDD = 3.3 V；最大值条件是 TA = 85 ℃。停止模式下 `VDD = 2.4 V` 时典型值是 23.5 µA / 13.5 µA，比 3.3 V 略低。）
+
+三级模式的取舍很清楚：**Stop 与 Standby 差一个数量级，代价是 Standby 丢 RAM、醒了等于重启**。需要毫秒级响应 → Sleep；秒级/事件触发 → Stop；一天只醒几次上报 → Standby 配 RTC 闹钟。
+
+### 3.1 进 Stop 之前，四件事缺一不可
+
+RM0008 的电源控制章节有一条很容易被忽略的注记：**进 Stop 前必须清掉所有 EXTI 挂起位、所有外设中断挂起位和 RTC 闹钟标志，否则这次进入会被忽略，程序继续往下跑**。很多人"明明调了 `HAL_PWR_EnterSTOPMode` 却没省电"，就是被这条挡在门外。
 
 ```c
-// Stop 模式示例：进睡前配好 EXTI 唤醒
-HAL_SuspendTick();                          // SysTick 停了，HAL 计时失效
-HAL_PWR_EnterSTOPMode(PWR_LOWPOWERREGULATOR_ON, PWR_STOPENTRY_WFI);
-// ---- 唤醒后从这里继续，但此时主频回落到 8MHz HSI ----
-SystemClock_Config();                       // ★ 必须重新配时钟树！
-HAL_ResumeTick();
+void enter_stop_with_exti(void)
+{
+  /* ① 清掉可能立刻唤醒的挂起源 */
+  __HAL_GPIO_EXTI_CLEAR_IT(KEY_Pin);
+  __HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
+  /* ② 关掉 1 ms 心跳，否则 SysTick 每秒把 Stop 叫醒 1000 次 */
+  HAL_SuspendTick();
+  /* ③ 未用的 GPIO 配成模拟输入，避免上拉/浮空漏电 */
+  gpio_analog_all_unused();
+  /* ④ 进 Stop，用 WFI 等待中断 */
+  HAL_PWR_EnterSTOPMode(PWR_LOWPOWERREGULATOR_ON, PWR_STOPENTRY_WFI);
+  /* ---- 唤醒后从这里继续：此时主频已回落到 8 MHz HSI ---- */
+  SystemClock_Config();          /* ★ 必须重配时钟树 */
+  HAL_ResumeTick();
+}
 ```
 
-**最容易翻车的点**：从 Stop 唤醒后系统时钟**自动回落到内部 8MHz**（PLL 关了），不重配时钟树的话程序还在跑，但主频只有原来的 1/9——串口乱码、定时全错。这对应 ESP32 深睡眠唤醒后"一切重新初始化"的经验，只是 STM32 的 Stop 模式是**从断点继续执行**而非重启，一半状态活着，容易让人忘记时钟已死。
+### 3.2 唤醒后为什么必须重配时钟
 
-**设计口诀**：需要毫秒级响应 → Sleep；秒级/事件触发 → Stop；一天只醒几次上报 → Standby（配合 RTC 闹钟）。再往上抠功耗就是关外设时钟（`__HAL_RCC_XXX_CLK_DISABLE`）、GPIO 配成模拟输入防漏电——思路与 ESP32 的"睡眠前把外设逐个收拾干净"完全一致。
+Stop 模式把 HSI、HSE、PLL 全关了。唤醒后硬件自动切回 **8 MHz 的内部 HSI**，`SystemClock_Config()` 里配的 72 MHz PLL 不会自己恢复。现象很典型：程序"还在跑"，但串口全是乱码、定时器慢 9 倍、`HAL_Delay` 变成 9 倍长。
+
+这和 ESP32 深睡眠唤醒后"一切重新初始化"是同一类问题，只是 STM32 的 Stop 是**从断点继续执行**——一半状态活着，更容易让人忘记时钟已经没了。
+
+### 3.3 Tickless idle：让 RTOS 也肯睡
+
+FreeRTOS 默认每秒有 `configTICK_RATE_HZ` 次 tick 中断（常见 1000 次/秒），每次都会把 Stop 叫醒。要让 RTOS 和低功耗共存，开 `configUSE_TICKLESS_IDLE`：空闲时内核把 tick 中断关掉、算出"下一个任务几点到期"、让 MCU 睡到那个时刻，醒来再补 tick。
+
+- **不是所有 port 都支持**：官方模板的注释写得很直白，"Not all FreeRTOS ports support tickless mode"
+- 开启后必须提供低功耗定时器作为唤醒源（STM32 上常用 RTC 或一个 32 位 TIM），否则睡下去没人叫
+- 调试时先关掉 tickless，确认 Stop 本身能进能出，再打开——两层问题叠在一起很难定位
+
+### 3.4 怎么验证"真的进了低功耗"
+
+| 手段 | 做法 | 能看出什么 |
+| --- | --- | --- |
+| 串联电流表 | 电池与板子之间串 µA 档万用表（注意 burden voltage 会拉低供电） | 静态电流是否落在数据手册量级 |
+| 示波器 + 采样电阻 | 10 Ω 采样电阻，差分/单端测压降 | 唤醒脉冲宽度、占空比、是否有周期性"假醒" |
+| GPIO 翻转 | 进 Stop 前拉高一个引脚，唤醒后拉低 | 睡眠时长与占空比，最直观 |
+| 调试器读寄存器 | 唤醒后读 `RCC_CSR` 的复位标志 | Standby 唤醒到底是 WKUP、RTC 还是 NRST |
+
+**别只用万用表**：万用表的采样率抓不到毫秒级唤醒脉冲，你看到的是平均值，容易得出"已经 2 µA 了"的错误结论——实际可能每秒醒 1000 次。
+
+### 3.5 定时唤醒：RTC 闹钟 + EXTI 线 17
+
+Stop 模式下只有 EXTI 线能叫醒 CPU，而按键是"人来了才醒"。要"睡 10 分钟自己醒"，得让 RTC 闹钟接到 EXTI 线 17 上。RM0008 的电源控制章节把两步写得很明确：
+
+1. **把 EXTI 线 17 配成上升沿触发**
+2. **让 RTC 产生闹钟事件**
+
+（同一段还注明：从 Standby 唤醒不需要配 EXTI 17，因为 Standby 的唤醒是复位级的。）
+
+F1 的 HAL 在 `HAL_RTC_SetAlarm_IT` 里已经替你打开了 EXTI 17 的上升沿与中断，所以代码只需要设时刻、开 NVIC：
+
+```c
+/* CubeMX: 打开 RTC，时钟源选 LSE 或 LSI，开 RTC Alarm 中断 */
+void rtc_wakeup_at(uint8_t h, uint8_t m, uint8_t s)
+{
+  RTC_AlarmTypeDef alarm = {0};
+  alarm.AlarmTime.Hours   = h;          /* F1 的闹钟只比较时/分/秒 */
+  alarm.AlarmTime.Minutes = m;
+  alarm.AlarmTime.Seconds = s;
+  alarm.Alarm             = RTC_ALARM_A;
+  HAL_RTC_SetAlarm_IT(&hrtc, &alarm, RTC_FORMAT_BIN);
+
+  HAL_NVIC_SetPriority(RTC_Alarm_IRQn, 6, 0);   /* 必须低于 configMAX_SYSCALL 分界线 */
+  HAL_NVIC_EnableIRQ(RTC_Alarm_IRQn);
+}
+```
+
+两个容易忽略的点：
+
+- **F1 的 RTC 闹钟是"时刻"不是"倒计时"**。要"60 秒后醒"，得先读当前时间再加 60 秒并处理进位；跨天还要处理 23:59:59 → 00:00:00。
+- **LSI 的精度远不如晶振**。用 LSI 做 RTC 时钟源，长时间累积的误差不可忽视；要准就上 32.768 kHz 的 LSE 晶振。精度要求不高的定时上报用 LSI 足够，还省一个晶振。
+
+### 3.6 低功耗上线前的检查清单
+
+- [ ] 进 Stop 前清了 EXTI/外设挂起位和 RTC 闹钟标志（否则进入被忽略）
+- [ ] `HAL_SuspendTick()` 已调用，SysTick 不会每秒叫醒
+- [ ] 未使用的 GPIO 配成模拟输入，外部上拉/下拉都拆掉
+- [ ] 唤醒源（EXTI 线、RTC 闹钟、WKUP）至少有一个已使能
+- [ ] 唤醒后调用了 `SystemClock_Config()`，串口/定时器重新初始化
+- [ ] DMA 发送完成后再进 Stop，否则最后一包被截断
+- [ ] 用采样电阻 + 示波器量过唤醒占空比，而不是只看万用表平均值
+- [ ] 开 tickless idle 前，先确认不开也能正常进出 Stop
 
 ## 4. 三大件组合拳：一个典型框架
 
@@ -114,20 +397,33 @@ flowchart TD
   U --> M
 ```
 
-电池传感器节点（Stop 打盹 → 定时唤醒 → DMA 采一批数据 → DMA 发出去 → 继续睡）把三大件全用上了——这也是 STM32 面试的经典综合题。
+电池传感器节点（Stop 打盹 → 定时唤醒 → DMA 采一批数据 → DMA 发出去 → 继续睡）把三大件全用上了——这也是 STM32 面试的经典综合题。真正落地时还要加两件事：**发送完成后再睡**（DMA 还在搬就进 Stop 会把最后一包截断），**队列满时丢最旧而不是阻塞**（阻塞会让睡眠周期失控）。
 
-## 常见坑
+## 5. 常见坑
 
 | 症状 | 病根 |
 | --- | --- |
 | DMA 配置下拉框里找不到目标外设 | F1 通道专线映射，该外设只能走指定通道 |
-| 硬fault 进 HardFault_Handler 死循环 | 任务栈开太小 / 中断里调用了非 FromISR API / 数组越界——SWD 断在 HardFault 看调用栈 |
-| 进 Stop 后唤醒串口乱码 | 唤醒后没重配时钟树，主频回落 8MHz |
+| 两个外设单独都正常，一起开就有一个不工作 | 抢同一个 DMA 通道（如 USART3 与 SPI1 都要通道 2/3） |
+| DMA 收了但数据是上一次的 | 缓冲在栈上，函数返回后失效；DMA 要静态/全局缓冲 |
+| 硬 fault 进 HardFault_Handler 死循环 | 任务栈开太小 / 中断里调用了非 FromISR API / 数组越界——SWD 断在 HardFault 看调用栈 |
+| 进 Stop 后唤醒串口乱码 | 唤醒后没重配时钟树，主频回落 8 MHz |
+| 调了 EnterSTOPMode 但电流没降 | EXTI/外设挂起位没清，进入被忽略；或 SysTick 没关 |
 | RTOS 下偶发死机且难复现 | 中断优先级越过 `configMAX_SYSCALL_INTERRUPT_PRIORITY` 红线 |
-| 20KB RAM 编译能过运行 OOM | FreeRTOS 堆 + 任务栈 + HAL 缓冲挤爆 SRAM；用 `xPortGetFreeHeapSize` 查 |
+| 20 KB RAM 编译能过运行 OOM | FreeRTOS 堆 + 任务栈 + HAL 缓冲挤爆 SRAM；用 `xPortGetFreeHeapSize` 查 |
 | Standby 醒来代码"从 main 重跑" | 这是 Standby 的定义（SRAM 断电=复位级唤醒），需要保存的状态提前写 Backup SRAM/RTC 寄存器 |
+| 链接报 `vApplicationStackOverflowHook` 未定义 | 开了 `configCHECK_FOR_STACK_OVERFLOW` 却没提供钩子函数 |
 
-## 下一步
+## 6. 下一步
 
+- [外设实战](./peripherals)——每个外设的 HAL 最小实现与验证表
 - [ESP32↔STM32 迁移对照](./from-esp32)——把两边体系正式对账
 - [L7 工程化](../../course/l7-engineering/)——测试、剖析、项目模板（大部分方法直接通用）
+
+## 参考资料
+
+- STMicroelectronics, *RM0008 Reference manual*, Rev 21：§5.3 低功耗模式与进入条件（Stop 前必须清挂起位）、§7.2 定时器时钟规则、§13.3 DMA 通道与模式（表 78、内存模式不能与循环模式同用）。https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+- STMicroelectronics, *DS5319 Datasheet: STM32F103x8/B*, Rev 20：表 15 Sleep 最大电流、表 16 Stop/Standby 典型与最大电流。https://www.st.com/resource/en/datasheet/stm32f103c8.pdf
+- FreeRTOS, *Customisation*（官方配置项说明页：`configUSE_TICKLESS_IDLE`、`configCHECK_FOR_STACK_OVERFLOW`、`configMAX_SYSCALL_INTERRUPT_PRIORITY`、`configTOTAL_HEAP_SIZE` 等；具体默认值以工程里的 `FreeRTOSConfig.h` 为准）。https://www.freertos.org/a00110.html
+- Arm, *CMSIS-RTOS2 文档*：线程管理与 `osThreadAttr_t.stack_size`（单位为字节）。https://arm-software.github.io/CMSIS_5/RTOS2/html/group__CMSIS__RTOS__ThreadMgmt.html
+- Arm, *PM0056 Programming manual*, Rev 7：§4.4.5 SCB_AIRCR、表 45 优先级分组。https://www.st.com/resource/en/programming_manual/pm0056-stm32f10xxx-20xxx-21xxx-30xxx-31xxx-35xxx-37xxx-cortexm3-programming-manual-stmicroelectronics.pdf
