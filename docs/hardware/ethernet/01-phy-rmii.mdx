@@ -1,0 +1,417 @@
+---
+id: 01-phy-rmii
+title: "PHY 与 RMII：MAC 到变压器之间的那段"
+sidebar_position: 1
+description: "把 MAC 到变压器之间这段接对：MII/RMII/RGMII 的区别、RMII 九根线与 50 MHz 参考时钟、MDIO 读写与 PHY 地址、复位与自协商、选型与布局、上电调试顺序。"
+---
+
+# PHY 与 RMII：MAC 到变压器之间的那段
+
+板子焊好、网线插上，灯不亮；或者灯亮了，`ping` 不通；再或者能通，但跑几分钟就断。这三种现象里，真正出在 TCP/IP 协议栈的概率很低——**大多数问题在 MAC 到变压器之间那几根线上**：参考时钟没起振、PHY 地址读错、复位时序不够、TX/RX 接反、自协商还没完成就急着发数据。
+
+这一页只讲这一段：MAC 与 PHY 怎么分工、RMII 的九根线怎么接、50 MHz 参考时钟谁出、MDIO 怎么读写、PHY 地址与复位怎么定、怎么选型、怎么布局、上电后按什么顺序排查。变压器、RJ45 与 PoE 在 [02 变压器、RJ45 与 PoE](./02-magnetics-poe)，栏目总览见 [以太网硬件](./)。
+
+## 1. 先认四层：MAC 不是网口
+
+以太网帧从主控内存到网线，要经过四层，每层只做自己的事：
+
+| 层 | 典型实现 | 负责 | 不负责 |
+| --- | --- | --- | --- |
+| **MAC** | 主控片内（ESP32、STM32F4/F7/H7、i.MX 等） | 成帧与拆帧、CRC 生成与校验、地址过滤、DMA 搬运、半双工 CSMA/CD | 电缆上的电平与编码 |
+| **PHY** | 独立芯片（DP83848C、DP83867IR 等） | 4B/5B 与 MLT-3（100M）、PAM-5（1000M）编解码、自协商、链路建立、MDI 差分驱动 | 帧内容、MAC 地址 |
+| **变压器** | 分立磁性件或 RJ45 内置 | 电气隔离、共模抑制、阻抗匹配、中心抽头送电 | 数据本身 |
+| **RJ45** | 连接器 | 机械触点与屏蔽 | 任何电气处理 |
+
+```mermaid
+flowchart LR
+  A["应用与 TCP/IP 栈"] --> B["MAC<br/>成帧、CRC、地址过滤、DMA"]
+  B -->|"RMII：2 bit @ 50 MHz"| C["PHY<br/>编解码、自协商、MDI 驱动"]
+  C -->|"MDI 差分对"| D["变压器"]
+  D --> E["RJ45 → 网线"]
+  B -.->|"MDC / MDIO"| C
+```
+
+**关键认识**：MAC 是纯数字逻辑，它只认「时钟沿上的比特」；PHY 是模数混合芯片，它把比特变成双绞线上的差分电平。两者之间的接口（MII/RMII/RGMII）是标准化的，所以同一颗 MAC 可以配不同厂家的 PHY，同一颗 PHY 也可以配不同厂家的 MAC。
+
+反过来，**没有 MAC 就谈不上接 RMII PHY**。ESP32 经典款片内有 MAC，数据手册写明「需要外部 PHY，通过 17 根 MII 或 9 根 RMII 信号连接」（ESP32 数据手册 §4.8.13）；而 ESP32-S3 的特性列表与功能框图里没有 EMAC，只能用 SPI 网卡。选型第一步永远是翻主控数据手册找「Ethernet MAC」这一章。
+
+## 2. MII、RMII、RGMII 怎么选
+
+三种接口的本质区别是「用几根线换多少带宽」：
+
+| 接口 | 数据位宽 | 时钟 | 数据信号数 | 含管理线 | 速率 | 典型场景 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **MII** | 4 bit 单沿 | 25 MHz（100M）/ 2.5 MHz（10M） | 15（含 TX_ER 为 16） | 17（含 TX_ER 为 18） | 10/100 Mb/s | 引脚富裕的 MCU、FPGA |
+| **RMII** | 2 bit 单沿 | 50 MHz | 7（RX_ER 可选） | 9 | 10/100 Mb/s | 引脚紧张的 MCU，ESP32 只支持这个 |
+| **GMII** | 8 bit 单沿 | 125 MHz | 24 | 26 | 10/100/1000 Mb/s | 千兆 MAC 与 PHY 直连 |
+| **RGMII** | 4 bit 双沿 | 125 MHz | 12 | 14 | 10/100/1000 Mb/s | 千兆主流，引脚少一半 |
+
+几个容易记错的点：
+
+- **MII 是 4 位 @ 25 MHz**，100 Mb/s 正好是 4 × 25；10 Mb/s 时时钟降到 2.5 MHz。
+- **RMII 是 2 位 @ 50 MHz**，100 Mb/s 是 2 × 50。10 Mb/s 时时钟仍是 50 MHz，但**每 10 个时钟才采一次数据**（DP83848C §6.4.2），所以 10M 模式下 RMII 的时钟并不会变慢。
+- **RGMII 用双沿**：4 位数据在 125 MHz 的上升沿和下降沿都传，合起来 8 位 × 125 MHz = 1000 Mb/s。DP83867 的数据手册明确写 RGMII 用 12 根线，而 GMII 要 24 根（DP83867 §7.4.1.1）。
+- **RGMII 有时钟偏斜问题**：TX/RX 时钟与数据的相位要调。DP83867 提供 16 档可编程延迟，每档 0.25 ns，收发独立可调（DP83867 §7.4.1.1.2）。这是千兆比百兆难调的主要原因。
+
+对大多数 MCU 项目，**RMII 是性价比最高的选择**：9 根线就能跑满 100 Mb/s，ESP32 的 EMAC 也只支持 RMII（ESP-IDF Ethernet 文档明确写「ESP-IDF only supports the RMII interface」）。
+
+## 3. RMII 的九根线
+
+RMII 的信号分两组：7 根数据面 + 2 根管理面。数据面的引脚由 IO_MUX 固定，管理面可以映射到任意 GPIO。
+
+| 信号 | 方向 | 作用 | ESP32 经典款引脚（IO_MUX） |
+| --- | --- | --- | --- |
+| **REF_CLK** | PHY → MAC，或 MAC → PHY | 50 MHz 参考时钟，收发共用 | GPIO0（输入） |
+| **TX_EN** | MAC → PHY | 发送使能，高有效 | GPIO21 |
+| **TXD0** | MAC → PHY | 发送数据 bit0 | GPIO19 |
+| **TXD1** | MAC → PHY | 发送数据 bit1 | GPIO22 |
+| **RXD0** | PHY → MAC | 接收数据 bit0 | GPIO25 |
+| **RXD1** | PHY → MAC | 接收数据 bit1 | GPIO26 |
+| **CRS_DV** | PHY → MAC | 载波检测与接收数据有效复用 | GPIO27 |
+| **MDC** | MAC → PHY | 管理时钟 | 任意 GPIO（常用 GPIO23） |
+| **MDIO** | 双向 | 管理数据 | 任意 GPIO（常用 GPIO18） |
+| RX_ER（可选） | PHY → MAC | 接收错误指示，MAC 可不用 | GPIO13（MTCK） |
+
+引脚表来自 ESP32 数据手册 §4.10 的 IO_MUX 表（第 49 页）；ESP-IDF 文档也说明数据面信号「固定到特定 GPIO，不能改」，控制面信号「可以通过 Matrix 路由到任意空闲 GPIO」。
+
+:::warning[三根线最容易接错]
+1. **TX 与 RX 不交叉**：MAC 的 TXD 接 PHY 的 TXD，MAC 的 RXD 接 PHY 的 RXD。这里是同名相连，不是 UART 的交叉接法。
+2. **CRS_DV 不是 RX_DV**：RMII 把「载波检测」和「接收数据有效」合并成一根 CRS_DV，别拿 MII 的 RX_DV 思路去接。
+3. **REF_CLK 要短**：它是 50 MHz 方波，走长了就是一根天线。ESP-IDF 文档专门提醒「尽量短、远离射频器件与电感」。
+:::
+
+## 4. 50 MHz 参考时钟：三种来源与四个坑
+
+RMII 的所有收发都以 50 MHz 的 REF_CLK 为基准，这个时钟的精度直接决定链路能不能稳住。DP83848C 要求 50 MHz 时钟源的精度是 **0.005%（±50 ppm）**，而且明确写「RMII 模式必须用 50 MHz 振荡器接 X1，**不支持 50 MHz 晶振**」（DP83848C §4.5、§6.4.2）。
+
+三种常见方案：
+
+| 方案 | 谁出 50 MHz | ESP-IDF 配置 | 优点 | 风险 |
+| --- | --- | --- | --- | --- |
+| **A. PHY 出时钟** | PHY 用 25 MHz 晶振并在内部倍频出 50 MHz，从 CLK_OUT 送给 MAC | `EMAC_CLK_EXT_IN`，`clock_gpio = 0` | 最常用，MAC 侧不用管时钟 | 依赖 PHY 的 PLL；DP83848C 不支持这种，必须直接给 50 MHz |
+| **B. 独立有源晶振** | 一颗 50 MHz 有源晶振，同时给 PHY 的 X1 和 MAC 的 REF_CLK | `EMAC_CLK_EXT_IN` | 时钟质量最好，PHY 复位不影响 MAC；DP83848C 的标准做法 | 多一颗器件、多一处布局 |
+| **C. MAC 出时钟** | ESP32 用内部 APLL 出 50 MHz，送到 PHY | `EMAC_CLK_OUT`，`clock_gpio = 0` 或 16/17 | 省一颗晶振 | 占用 APLL；与 Wi-Fi、I2S 冲突 |
+
+```mermaid
+flowchart TD
+  A["RMII 需要 50 MHz REF_CLK"] --> B{"PHY 有没有 50 MHz 输出？"}
+  B -->|"有"| C["方案 A：PHY 出，接 MAC 的 REF_CLK 输入"]
+  B -->|"没有"| D{"板上有 50 MHz 有源晶振吗？"}
+  D -->|"有"| E["方案 B：晶振同时给 PHY 与 MAC"]
+  D -->|"没有"| F["方案 C：MAC 的 APLL 出 50 MHz 给 PHY"]
+  F --> G{"同时用 Wi-Fi 或 I2S 吗？"}
+  G -->|"是"| H["改用方案 A 或 B"]
+  G -->|"否"| I["可用，但注意 GPIO0 的启动 strapping"]
+```
+
+对 DP83848C 来说 **方案 A 不成立**：它在 RMII 模式下要求 X1 直接接 50 MHz 振荡器，25 MHz 晶振只在 MII 模式下用（DP83848C §4.5、§6.4.2）。所以配 DP83848C 只有 B、C 两条路；只有自带 50 MHz 时钟输出的 PHY 才能用 A，具体看所选型号的手册。
+
+四个真实的坑：
+
+1. **GPIO0 是启动 strapping 脚**。用方案 A 或 C 时，50 MHz 会出现在 GPIO0 上；如果上电瞬间 GPIO0 被拉低，ESP32 会进下载模式而不是正常启动。ESP-IDF 文档给的解法是「硬件上默认关掉 REF_CLK，等驱动安装时再打开」，或者让 PHY 在复位期间不输出时钟。
+2. **Wi-Fi 与 RMII 抢时钟**。ESP-IDF 明确说「如果要以太网和 Wi-Fi/蓝牙同时工作，不要让 ESP32 作为 REF_CLK 源，否则时钟不稳」。
+3. **APLL 与 I2S 冲突**。方案 C 用的是内部 Audio PLL，ESP-IDF 文档提醒它可能和 I2S 配置打架。
+4. **时钟精度不是随便的事**。±50 ppm 是 DP83848C 的硬要求；用普通晶振的 MCU 分频凑 50 MHz，精度和抖动都可能不达标。
+
+## 5. MDIO/MDC：唯一能跟 PHY 说话的总线
+
+MAC 通过 MDC/MDIO 读写 PHY 内部的 32 个 16 位寄存器。它只有两根线，却能挂 32 颗 PHY。
+
+**帧格式**（DP83848C Table 6-4）：
+
+| 字段 | 长度 | 读操作 | 写操作 | 说明 |
+| --- | --- | --- | --- | --- |
+| 前导 | 32 bit | 全 1 | 全 1 | 让 PHY 同步；上电或出错后要重新发 |
+| 起始 | 2 bit | 01 | 01 | 必须与空闲态不同 |
+| 操作码 | 2 bit | 10 | 01 | 读 / 写 |
+| PHY 地址 | 5 bit | AAAAA | AAAAA | 0～31 |
+| 寄存器地址 | 5 bit | RRRRR | RRRRR | 0～31 |
+| 转向 | 2 bit | Z0 | 10 | 读时第一拍释放总线，第二拍 PHY 拉低 |
+| 数据 | 16 bit | 由 PHY 驱动 | 由 MAC 驱动 | 高字节在前 |
+
+**电气与时序**（DP83848C §6.4.3.2、§5.6）：
+
+- MDIO 需要 **1.5 kΩ 上拉**到 3.3 V，空闲和转向期间靠它保持高电平。
+- MDC 最高 **25 MHz**；正文说没有最低频率，AC 表 T2.3.4 给的范围是 2.5～25 MHz。实际用 1 MHz 左右最稳。
+- MDC 到 MDIO 的输出延迟 0～30 ns，MDIO 输入的建立/保持时间各 10 ns（T2.3.1～T2.3.3）。
+- 上电后 PHY 需要 **167 ms** 稳定时间才能访问寄存器；RMII 模式下这个最小值是 **84 ms**（T2.1.1 脚注）。
+
+**寄存器地图**（DP83848C Table 6-7）：
+
+| 地址 | 名称 | 关键位 |
+| --- | --- | --- |
+| 0x00 | BMCR | bit15 复位、bit12 自协商使能、bit9 重启自协商 |
+| 0x01 | BMSR | bit2 链路状态；该位是 latched-low，读一次会清，连读两次才可靠 |
+| 0x02 / 0x03 | PHYIDR1 / PHYIDR2 | PHY 的 OUI、型号与版本 |
+| 0x04 / 0x05 | ANAR / ANLPAR | 本端/对端自协商能力 |
+| 0x19 | PHYCR | PHY 地址（bit4:0）、Auto-MDIX 控制 |
+
+### 代码 1：用 GPIO 模拟 MDIO 读寄存器
+
+没有现成 MAC 驱动、或者只想确认 PHY 活着时，可以用两个 GPIO 手动发帧。下面这段是「能读就行」的最小实现，MDC 频率靠空循环压低：
+
+```c
+/* 最小 MDIO：MDC 用 GPIO 推挽，MDIO 读时切输入。
+   真实项目请按 PHY 手册的 10 ns 建立/保持时间留够延时。 */
+#include <stdint.h>
+
+#define PIN_MDC   23
+#define PIN_MDIO  18
+
+static void mdc_delay(void)
+{
+    for (volatile int i = 0; i < 8; i++) { }
+}
+
+static void mdio_write_bit(int bit)
+{
+    gpio_set_level(PIN_MDIO, bit);
+    gpio_set_level(PIN_MDC, 1);
+    mdc_delay();
+    gpio_set_level(PIN_MDC, 0);
+    mdc_delay();
+}
+
+static int mdio_read_bit(void)
+{
+    int bit;
+    gpio_set_level(PIN_MDC, 1);
+    mdc_delay();
+    bit = gpio_get_level(PIN_MDIO);
+    gpio_set_level(PIN_MDC, 0);
+    mdc_delay();
+    return bit;
+}
+
+uint16_t mdio_read(uint8_t phy, uint8_t reg)
+{
+    uint16_t data = 0;
+
+    gpio_set_direction(PIN_MDIO, GPIO_MODE_OUTPUT);
+    for (int i = 0; i < 32; i++) mdio_write_bit(1);   /* 前导 32 个 1 */
+    mdio_write_bit(0); mdio_write_bit(1);             /* 起始 01 */
+    mdio_write_bit(1); mdio_write_bit(0);             /* 操作码 10 = 读 */
+    for (int i = 4; i >= 0; i--) mdio_write_bit((phy >> i) & 1);
+    for (int i = 4; i >= 0; i--) mdio_write_bit((reg >> i) & 1);
+
+    gpio_set_direction(PIN_MDIO, GPIO_MODE_INPUT);    /* 转向：释放总线 */
+    mdio_read_bit();                                  /* TA 第一拍，PHY 不驱动 */
+    mdio_read_bit();                                  /* TA 第二拍，PHY 拉低 */
+
+    for (int i = 0; i < 16; i++) data = (uint16_t)((data << 1) | mdio_read_bit());
+    return data;
+}
+```
+
+读回来的值怎么判断：
+
+- **0xFFFF**：总线上没有 PHY 应答，MDIO 被上拉拉满。先查 PHY 供电、复位、PHY 地址。
+- **0x0000**：MDIO 被拉死在地，或者时钟没动。查短路与 MDC 配置。
+- **0x0000 与 0xFFFF 以外的值**：说明有 PHY 应答，可以继续读 0x03 拿型号与版本，再和手册的 PHY Identifier 对。
+
+### 代码 1.1：写 BMCR，重启自协商
+
+只读不写还不够：链路卡在错误的速度/双工上时，要能写 BMCR 让 PHY 重新协商。写帧和读帧的区别只有操作码（01）和转向（10），补一个 `mdio_write()` 就能用：
+
+```c
+/* 写 MDIO：操作码 01，转向写 10。mdio_write_bit() 见上一段。 */
+static void mdio_write(uint8_t phy, uint8_t reg, uint16_t value)
+{
+    gpio_set_direction(PIN_MDIO, GPIO_MODE_OUTPUT);
+    for (int i = 0; i < 32; i++) mdio_write_bit(1);   /* 前导 32 个 1 */
+    mdio_write_bit(0); mdio_write_bit(1);             /* 起始 01 */
+    mdio_write_bit(0); mdio_write_bit(1);             /* 操作码 01 = 写 */
+    for (int i = 4; i >= 0; i--) mdio_write_bit((phy >> i) & 1);
+    for (int i = 4; i >= 0; i--) mdio_write_bit((reg >> i) & 1);
+    mdio_write_bit(1); mdio_write_bit(0);             /* 转向 10 */
+    for (int i = 15; i >= 0; i--) mdio_write_bit((value >> i) & 1);
+}
+
+/* 重启自协商：BMCR bit12 = 自协商使能，bit9 = 重启（自清零）。 */
+void phy_restart_autoneg(uint8_t phy)
+{
+    uint16_t bmcr = mdio_read(phy, 0x00);
+
+    bmcr |= (1u << 12);        /* 使能自协商，否则 bit9 无效 */
+    mdio_write(phy, 0x00, bmcr);
+    bmcr |= (1u << 9);         /* 重启；该位由 PHY 自己清掉 */
+    mdio_write(phy, 0x00, bmcr);
+}
+```
+
+两个注意点：**写 BMCR 的 bit15 会触发软件复位**，别在只想改速度时误写；**重启自协商后要等 2～3 秒**再读 BMSR，轮询太密只会读到「还在协商」。
+
+## 6. PHY 地址、复位与自协商
+
+**PHY 地址**：DP83848C 用 5 根 strapping 脚（与 RXD[3:0]、COL 复用）定地址，范围 0～31，默认值是 **0x01**（PHYAD0 内部弱上拉，PHYAD[4:1] 弱下拉）。地址 **0 会把芯片打进 MII Isolate 模式**，所以量产板不要用 0。改地址要用 **2.2 kΩ** 电阻拉高或拉低，不能直接接 VCC 或 GND（DP83848C §4.9、§6.4.5）。
+
+ESP-IDF 的 `eth_phy_config_t::phy_addr` 取值范围写的是 0～15，只挂一颗 PHY 时可以填 **-1** 让驱动自动探测（ESP-IDF Ethernet 文档）。这和 IEEE 的 5 位地址不矛盾：驱动层只暴露了常用的一段。
+
+**复位**：RESET_N 拉低至少 **1 µs** 就能触发复位，复位后所有寄存器和 strapping 都回到默认值（DP83848C §4.8）。复位释放后要等 **3 µs** 才能访问 MDIO（T2.2.1）。ESP-IDF 的 `reset_timeout_ms` 典型值按 100 ms 以内配置（文档原话是「PHY reset should be finished within 100 ms」），因为大多数 PHY 的复位完成时间远大于 3 µs。
+
+**自协商**：AN_EN、AN0、AN1 三个 strap 决定「开不开自协商」和「广告什么能力」；三者全默认（内部上拉）时是「10M/100M、半双工/全双工都广告」。自协商完成需要 **约 2～3 秒**（DP83848C §6.3.1.6），这不是故障，是协议本身的耗时。Auto-MDIX 默认开启，但**在强制模式下不工作**（DP83848C §6.3.2）。
+
+| 参数 | 数值 | 出处 |
+| --- | --- | --- |
+| 复位脉冲宽度 | ≥ 1 µs | DP83848C T2.2.4 |
+| 复位后访问 MDIO 的等待 | 3 µs | DP83848C T2.2.1 |
+| 上电到可访问 | 167 ms（RMII 84 ms） | DP83848C T2.1.1 及脚注 |
+| 自协商完成 | 约 2～3 s | DP83848C §6.3.1.6 |
+| strapping 电阻 | 2.2 kΩ | DP83848C §4.9 |
+| PHY 地址默认值 | 0x01 | DP83848C §6.4.5 |
+
+## 7. 选型：DP83848C 与 DP83867IR
+
+| 项目 | DP83848C | DP83867IR |
+| --- | --- | --- |
+| 速率 | 10/100 Mb/s | 10/100/1000 Mb/s |
+| MAC 接口 | MII、RMII（Rev 1.2） | RGMII、GMII、MII（MII 仅 PAP 封装） |
+| 供电 | 3.3 V ± 0.3 V | 2.5 V + 1.1 V（PAP）/ 1.0 V（RGZ）+ VDDIO 3.3/2.5/1.8 V |
+| 功耗（典型） | 267 mW | 490 mW（PAP）、457 mW（RGZ） |
+| 封装 | LQFP 48，7 mm × 7 mm | HTQFP 64，12 mm × 12 mm；VQFN 48，7 mm × 7 mm |
+| 温度 | 0～70 ℃（C）、-40～85 ℃（I）、-40～105 ℃（VYB）、-40～125 ℃（YB） | -40～85 ℃（IR）、0～70 ℃（CR） |
+| 参考时钟 | 25 MHz 晶振，或 50 MHz 振荡器（RMII） | 25 MHz 晶振或振荡器 |
+| 终端 | 外部 49.9 Ω + 中心抽头上拉 | 集成终端，中心抽头电容下地 |
+| 典型用途 | 百兆工业设备、ESP32 网口 | 千兆网关、工业相机、边缘服务器 |
+
+选型先问四个问题：
+
+1. **主控 MAC 支持什么接口？** 只支持 RMII 就别选只有 RGMII 的 QFN 封装。
+2. **要不要千兆？** 千兆必须四对线、四对变压器，PCB 也要按 100 Ω 差分重新算。
+3. **供电有几路？** DP83867 要 2.5 V 和 1.1 V（或 1.0 V），比 DP83848C 的单 3.3 V 复杂。
+4. **温度等级够不够？** 工业现场选 I 或 VYB，商业级 0～70 ℃ 在机柜里容易翻车。
+
+## 8. 上电与链路调试顺序
+
+链路不通时，**按顺序量，不要跳步**：
+
+```mermaid
+flowchart TD
+  A["1. 量 3.3 V 与 PHY 各电源轨"] --> B["2. 示波器看 25 MHz 晶振 / 50 MHz REF_CLK"]
+  B --> C["3. 确认 RESET_N 已释放，且低电平 ≥ 1 µs"]
+  C --> D["4. MDIO 读 0x02/0x03，确认不是 0xFFFF/0x0000"]
+  D --> E["5. 读 BMSR bit2，确认链路已建立"]
+  E --> F["6. 等自协商完成（2～3 s），读速度和双工"]
+  F --> G["7. MAC 侧发 ping，抓包看有没有 ARP"]
+```
+
+| 步骤 | 正常现象 | 不正常时先查 |
+| --- | --- | --- |
+| 电源 | 在手册推荐范围内（DP83848C 是 3.0～3.6 V），纹波小 | 供电顺序、LDO 能力、去耦 |
+| 时钟 | 25 MHz 或 50 MHz 正弦/方波干净 | 晶振负载电容、振荡器使能脚、REF_CLK 走线 |
+| 复位 | 上电后为高，低脉冲够宽 | 复位 RC、复位脚被其它电路拉低 |
+| PHY ID | 0x02/0x03 非全 0/全 1 | PHY 地址、MDIO 上拉、MDC 频率 |
+| 链路 | BMSR bit2 = 1 | 网线、变压器中心抽头、对端设备 |
+| 自协商 | 2～3 s 内完成，速度和双工正确 | 对端强制模式、线序、Auto-MDIX |
+| 数据 | ARP 有请求有应答 | MAC 配置、RMII 引脚、DMA 描述符 |
+
+### 代码 2：ESP-IDF 侧的链路检查
+
+ESP-IDF 的 `esp_eth` 用事件回调报告链路变化，速度和双工用 `esp_eth_ioctl` 读：
+
+```c
+#include "esp_eth.h"
+#include "esp_event.h"
+
+static void eth_event_handler(void *arg, esp_event_base_t base,
+                              int32_t event_id, void *event_data)
+{
+    switch (event_id) {
+    case ETHERNET_EVENT_CONNECTED: {
+        esp_eth_handle_t hdl = *(esp_eth_handle_t *)event_data;
+        eth_speed_t speed;
+        eth_duplex_t duplex;
+        int mbps;
+        esp_eth_ioctl(hdl, ETH_CMD_G_SPEED, &speed);
+        esp_eth_ioctl(hdl, ETH_CMD_G_DUPLEX_MODE, &duplex);
+        mbps = (speed == ETH_SPEED_1000M) ? 1000 : (speed == ETH_SPEED_100M ? 100 : 10);
+        printf("link up: %d Mbps, %s duplex\n", mbps,
+               duplex == ETH_LINK_FULL_DUPLEX ? "full" : "half");
+        break;
+    }
+    case ETHERNET_EVENT_DISCONNECTED:
+        printf("link down\n");
+        break;
+    default:
+        break;
+    }
+}
+
+void eth_watch_link(void)
+{
+    ESP_ERROR_CHECK(esp_event_handler_register(ETH_EVENT, ESP_EVENT_ANY_ID,
+                                               &eth_event_handler, NULL));
+}
+```
+
+**MAC 与 PHY 的初始化顺序**是：填 `eth_esp32_emac_config_t`（MDC/MDIO 引脚、RMII、时钟模式）→ 创建 MAC → 填 `eth_phy_config_t`（PHY 地址、复位脚）→ 创建 PHY → `esp_eth_driver_install()`。任何一步返回错误都别继续往下走，先打日志。
+
+### 代码 3：Linux 侧看链路
+
+Linux 板子（树莓派、RK3568 一类）的 PHY 由内核驱动管，用户态这样确认：
+
+```bash
+# 看链路是否 up、速率与双工
+ip -s link show eth0
+
+# 看 PHY 自协商结果与支持的速率
+ethtool eth0
+
+# 看内核有没有报 PHY 超时、MDIO 错误
+dmesg | grep -i -E 'eth|phy|mdio'
+```
+
+`ethtool eth0` 里 `Speed: 100Mb/s`、`Duplex: Full`、`Link detected: yes` 三行是最直接的判据。如果 `Link detected: no`，先换网线和对端端口，再查 PHY 供电与复位。
+
+## 9. 布局：差分对、终端与地
+
+以太网的布局规则不复杂，但每一条都直接对应一种故障：
+
+| 项目 | 要求 | 出处 |
+| --- | --- | --- |
+| MDI 差分阻抗 | 单端 50 Ω 对地、差分 100 Ω 受控 | DP83867 §9.2.2.2.1 |
+| MDI 走线 | 走同一层，不换层不打孔 | DP83867 §9.2.2.2.1 |
+| MII 输出串阻 | 50 Ω，靠近 PHY 放 | DP83848C §7.2.2.1.1 |
+| MII/RMII 总线阻抗 | 68 Ω | DP83848C §7.2.2.1 |
+| 信号线长度 | 尽量短，理想小于 6 英寸 | DP83848C §7.2.2.1.2 |
+| 长度匹配 | MII/RMII 总线内差 2.0 英寸以内 | DP83848C §7.2.2.1.2 |
+| RGMII 走线 | 建议小于 2 英寸，最大 6 英寸 | DP83867 §9.2.2.1.1 |
+| RGMII 组内偏斜 | 小于 11 ps，约 60 mil（FR4） | DP83867 §9.2.2.1.1 |
+| 磁件下方 | 不走信号、挖空电源与地平面 | DP83848C §7.2.1.4 |
+| 机壳地与信号地 | 不重叠，连接器处留缝，用 1206 的 0 Ω 或电容桥接 | AN-1469 §2.4 |
+
+DP83848C 的典型电路里，MDI 的 49.9 Ω 电阻是 **±1%**，中心抽头通过 0.1 µF 拉到 VDD（Figure 7-2）；DP83867 则把 PHY 侧的每个中心抽头用 0.1 µF 单独下地，终端已经集成在片内（§9.2.1.1）。**这两种接法不能混抄**，一定按所选 PHY 手册的图来。
+
+晶振与复位也要给位置：25 MHz 晶振尽量靠近 X1/X2，负载电容按晶振规格选；复位 RC 的电容别太大，否则上电复位释放太慢，PHY 一直不工作。
+
+## 10. 常见坑
+
+| 现象 | 最可能的原因 | 检查方法 |
+| --- | --- | --- |
+| PHY ID 读回 0xFFFF | PHY 没供电、复位没释放、PHY 地址错 | 量电源与 RESET_N；换地址 0～31 扫一遍 |
+| PHY ID 读回 0x0000 | MDIO 短路或 MDC 没动 | 示波器看 MDC 有无波形；量 MDIO 对地电阻 |
+| 灯不亮，BMSR bit2 一直 0 | 网线/变压器中心抽头/对端端口 | 换线换端口；量中心抽头电压 |
+| 能通但几分钟断一次 | 50 MHz 时钟抖动、REF_CLK 走线太长 | 示波器看 REF_CLK 眼图；缩短走线 |
+| 自协商一直不完成 | 对端强制 100M 全双工、本端强制半双工 | 两端都设自协商，或两端都强制同一模式 |
+| 只能跑 10M | 线序错、变压器只接了 2 对、CRS_DV 接错 | 查 RJ45 线序与变压器引脚 |
+| ESP32 上电进下载模式 | GPIO0 被 REF_CLK 或外部电路拉低 | 按 ESP-IDF 建议，硬件默认关 REF_CLK |
+| 千兆只跑百兆 | RGMII 延迟档位不对、只接了 2 对线 | 调 RGMIIDCTL；确认 4 对线全接 |
+
+## 11. 自检清单
+
+- [ ] 我能说出 MAC 与 PHY 各自负责什么，以及为什么 ESP32-S3 接不了 RMII PHY。
+- [ ] 我能画出 RMII 的九根线，并说清 REF_CLK 的三种来源。
+- [ ] 我知道 MDIO 帧的七个字段，能手动读一次 PHY ID。
+- [ ] 我能解释 PHY 地址 0 为什么不能用，以及 2.2 kΩ strapping 电阻的作用。
+- [ ] 我知道复位后要等 3 µs、上电要等 167 ms（RMII 84 ms）、自协商要 2～3 s。
+- [ ] 我能按「电源→时钟→复位→PHY ID→链路→自协商→ping」的顺序排查。
+- [ ] 我知道 MDI 要 100 Ω 差分、MII 输出要 50 Ω 串阻、磁件下方要挖空。
+
+## 参考资料
+
+1. [TI DP83848C/DP83848I/DP83848VYB/DP83848YB 数据手册（SNLS266E）](https://www.ti.com/lit/ds/symlink/dp83848c.pdf) — §4.5 时钟接口、§4.8 复位、§4.9 strapping、§5.6 AC 时序（T2.1.1、T2.2.1、T2.2.4、T2.3.4）、§6.3.1.6 自协商时间、§6.3.2 Auto-MDIX、§6.4.2 RMII、§6.4.3.2 MDIO 帧、§6.4.5 PHY 地址、Table 6-4、Table 6-7、§7.2.1.4 磁性件、§7.2.2 布局。
+2. [TI DP83867IR/DP83867CR 数据手册（SNLS484J）](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf) — §6.3 供电与温度、§7.3.3 时钟输出、§7.4.1.1 RGMII（12 根线、125 MHz、16 档 0.25 ns 延迟）、§9.2.1.1 集成终端、§9.2.2.1.1 RGMII 布局、§9.2.2.2.1 MDI 布局。
+3. [Espressif ESP-IDF Ethernet 驱动文档](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html) — 只支持 RMII、REF_CLK 三种模式、GPIO0 strapping、Wi-Fi/APLL 冲突、`phy_addr` 与复位超时、`esp_eth_ioctl` 命令表。
+4. [Espressif ESP32 系列数据手册（v5.3）](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) — §4.8.13 片内 MAC（17 根 MII / 9 根 RMII）、§4.10 EMAC 的 IO_MUX 引脚表（第 49 页）。
+5. [TI AN-1469 PHYTER Design & Layout Guide（SNLA079D）](https://www.ti.com/lit/an/snla079/snla079.pdf) — §2.3 变压器与 Bob Smith、§2.4 MDI 的 EMI 建议、§5.1 MII 终端、§10.2 磁性件。
+6. [IEEE 802.3 标准](https://standards.ieee.org/ieee/802.3/) — Clause 22 的 MII 寄存器定义（BMCR、BMSR、PHYIDR）与 MDIO 帧格式。标准本身收费，报文格式与寄存器位定义以 PHY 手册的对应表为准。

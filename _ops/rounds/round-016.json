@@ -255,5 +255,120 @@
     "Q 只有一条：hardware/index.mdx 十→十一 + 以太网硬件专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（CAN 上层协议之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；Nordic/silabs/JEDEC 403；LVGL 文档已迁 lvgl.io/docs/open；CMSIS-DSP 用 group__groupFilters 形式。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件，发布时只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-016.json。"
-  ]
+  ],
+  "e2_result": {
+    "lane": "E2",
+    "round": 16,
+    "completed_at": "2026-12-14T04:12:00+08:00",
+    "branch": "kettu/session-c92b70-expand-new-8",
+    "column": "hardware/ethernet",
+    "pages": [
+      {
+        "path": "docs/hardware/ethernet/index.mdx",
+        "title": "以太网硬件：PHY、RMII、变压器与 PoE",
+        "id": null,
+        "sidebar_position": 0,
+        "lines": 61,
+        "mermaid": 1,
+        "tables": 3,
+        "code_blocks": 1,
+        "refs": 4,
+        "desc_len": 74
+      },
+      {
+        "path": "docs/hardware/ethernet/01-phy-rmii.mdx",
+        "title": "PHY 与 RMII：MAC 到变压器之间的那段",
+        "id": "01-phy-rmii",
+        "sidebar_position": 1,
+        "lines": 319,
+        "mermaid": 3,
+        "tables": 11,
+        "code_blocks": 4,
+        "refs": 6,
+        "desc_len": 94
+      },
+      {
+        "path": "docs/hardware/ethernet/02-magnetics-poe.mdx",
+        "title": "变压器、RJ45 与 PoE：隔离与供电",
+        "id": "02-magnetics-poe",
+        "sidebar_position": 2,
+        "lines": 302,
+        "mermaid": 2,
+        "tables": 12,
+        "code_blocks": 3,
+        "refs": 6,
+        "desc_len": 91
+      }
+    ],
+    "q_task": {
+      "id": "Q-hardware-index",
+      "path": "docs/hardware/index.mdx",
+      "done": true,
+      "changes": [
+        "第 50 行「## 十个横向专题」→「## 十一个横向专题」",
+        "第 52 行「下面十个专题」→「下面十一个专题」",
+        "专题表尾（CAN 上层协议行之后）新增以太网硬件行：| [**以太网硬件**](./ethernet/) | MAC/PHY 分工、RMII 接线、变压器与 RJ45、PoE 取电与链路调试 | 要给板子加有线网口或排查链路不通时 |",
+        "第 69 行「这十个专题」→「这十一个专题」；其余段落未动"
+      ],
+      "verify": {
+        "shiyige_count": 3,
+        "shige_count": 0,
+        "ethernet_link_count": 1,
+        "note": "表格由 10 个专题行变为 11 个；未改 sidebars.ts，未动学习路径与 mermaid。"
+      }
+    },
+    "sidebar_note": "本步未改 sidebars.ts，按 round 的 sidebar_notes[0]：hardwareSidebar 在「CAN 上层协议（3 篇）」之后、「传感器与执行器（4 篇）」之前插入分类，label「以太网硬件（3 篇）」，collapsed: true，link id hardware/ethernet/index，items 为 hardware/ethernet/index、01-phy-rmii、02-magnetics-poe；由复核步骤统一改。",
+    "interlinks": {
+      "index": [
+        "./01-phy-rmii",
+        "./02-magnetics-poe",
+        "../esp-idf-peripherals",
+        "../linux/network",
+        "../pcb/02-layout-rules",
+        "../pcb/05-emc-basics",
+        "../power/06-protection",
+        "../boards/esp/esp32-classic"
+      ],
+      "01": [
+        "./",
+        "./02-magnetics-poe"
+      ],
+      "02": [
+        "./",
+        "./01-phy-rmii",
+        "../power/06-protection",
+        "../pcb/05-emc-basics"
+      ],
+      "q": [
+        "./ethernet/"
+      ]
+    },
+    "sources": [
+      "https://www.ti.com/lit/ds/symlink/dp83848c.pdf",
+      "https://www.ti.com/lit/ds/symlink/dp83867ir.pdf",
+      "https://www.ti.com/lit/ds/symlink/tps2375.pdf",
+      "https://www.ti.com/lit/ds/symlink/tps2378.pdf",
+      "https://www.ti.com/lit/an/snla079/snla079.pdf",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html",
+      "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+      "https://standards.ieee.org/ieee/802.3/"
+    ],
+    "source_policy": "只用芯片数据手册（TI DP83848C/DP83867IR/TPS2375/TPS2378）、厂商应用笔记（TI AN-1469/SNLA079D）、官方文档（Espressif ESP-IDF Ethernet、ESP32 数据手册）与标准（IEEE 802.3 入口页）。不引 CSDN/博客园/知乎/百度百科/内容农场；正文数字均能指到「型号 + 文档 + 章节/表号」，本机复算的 PoE 功率预算已标注「本机复算」并实际跑过。",
+    "verification": {
+      "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-016-e2.json --strict（只含 E2 三页与 Q）：4 页，错误 0，告警 0，exit 0。整轮 gate 会因本轮 V/E1 尚未合并而报错，属预期。",
+      "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-016-e2.json：4 页去重 8 个 URL，全部 200，失败 0/8。",
+      "checks": "六项固定检查全过：check_sidebar「sidebars.ts OK」（用主工作区 node_modules 的 typescript）；check_docid 718 文件 id 与文件名一致；check_jsx_safe 20 文件 0 处风险 <；check_links 全部有效；check_mdx_all 718 文件 0 问题；check_frontmatter 718 文件 0 问题。",
+      "mdx": "用主工作区 @mdx-js/mdx 3.1.1 + remark-gfm 4.0.1 + remark-directive 3.0.1 + remark-math 6.0.0 + rehype-katex 7.0.1 编译 4 个文件（三新页 + hardware/index）：4/4 OK。",
+      "python": "02 页 Python 代码块原样运行，输出与正文逐字一致：I = 0.600 A、V_pd = 42.5 V、line loss = 4.5 W、PSE output = 30.0 W。",
+      "lines_note": "行数为 frontmatter 之后的非空行（gate 口径）：index 61（目标 50～80）、01 319（目标 300～420）、02 302（目标 300～420）。"
+    },
+    "notes": [
+      "本栏三页 + hardware/index.mdx 共 4 个文件改动；未新增/删除其它页面，docs 由 715 增至 718 页；sidebars.ts 未改，留给复核步骤。",
+      "新页严格项：index.mdx 不写 id（sidebar_position: 0），两篇正文显式 id 与文件名一致；三页 description 分别 74/94/91 字；01 有 3 个 mermaid、11 张表、4 段带语言代码、6 条来源，02 有 2 个 mermaid、12 张表、3 段带语言代码、6 条来源。",
+      "互链：index → 01/02 与 5 个站内相关页；01 → 栏目首页 ./ 与 02；02 → 栏目首页 ./ 与 01，并链到保护电路与 EMC 基础；Q 在 hardware/index 的专题表加 ./ethernet/。",
+      "ESP32-S3 没有 EMAC 是本轮写页时确认的硬事实：S3 数据手册全文检索无 Ethernet/EMAC 条目；ESP32 经典款数据手册 §4.8.13 明确「需要外部 PHY，17 根 MII 或 9 根 RMII」。",
+      "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；本 worktree 无 node_modules，npm run build 留给「复核门禁与构建」；临时目录 _ops/rounds/v16（PDF、抽取文本、count/compile 脚本）与临时 round 文件已删除，未入库。",
+      "发布提醒：发布时只 git add 本轮 4 个具体文件与 round 文件，不要 git add docs 整目录。"
+    ]
+  }
 }

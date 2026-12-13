@@ -1,0 +1,91 @@
+---
+title: "以太网硬件：PHY、RMII、变压器与 PoE"
+sidebar_position: 0
+description: "给板子加有线网口的一整条链路：MAC 与 PHY 怎么分工、RMII 的时钟与 MDIO 怎么接、变压器和 RJ45 怎么选、PoE 怎么安全取电。"
+---
+
+# 以太网硬件：PHY、RMII、变压器与 PoE
+
+**这一栏解决什么问题**：你要给一块单片机板加个网口，翻遍资料只看到「外挂一颗 PHY」四个字。真正动手时问题才来：PHY 选哪颗、RMII 的 50 MHz 时钟谁出、MDIO 为什么读不到 ID、变压器中心抽头往哪里接、想用网线供电又该怎么改电路。这一栏把 MAC 到 RJ45 之间这段讲完。
+
+先澄清一个最常见的误会：**「网口」不是一颗芯片**。以太网从芯片到网线要经过四层，每层负责的事完全不同：
+
+| 层 | 谁来做 | 负责什么 | 不负责什么 |
+| --- | --- | --- | --- |
+| **MAC** | 主控芯片内部，或 FPGA 里的软核 | 成帧与拆帧、CRC 生成与校验、地址过滤、DMA 搬数据 | 电缆上的电平和编码 |
+| **PHY** | 独立芯片，如 DP83848C、DP83867IR | 编解码、自协商、链路建立、MDI 差分驱动 | 帧内容与地址 |
+| **变压器（磁性件）** | 分立变压器或 RJ45 内置 | 电气隔离、共模抑制、阻抗匹配、中心抽头送电 | 数据本身 |
+| **RJ45** | 连接器 | 机械触点与屏蔽 | 任何电气处理 |
+
+```mermaid
+flowchart LR
+  A["主控芯片<br/>MAC：成帧、CRC、DMA"] -->|"RMII<br/>9 根线"| B["PHY<br/>DP83848C / DP83867"]
+  B -->|"MDI 差分对"| C["网络变压器<br/>隔离、共模抑制"]
+  C --> D["RJ45"]
+  D --> E["网线 → 交换机"]
+  A -->|"MDC / MDIO<br/>读写 PHY 寄存器"| B
+```
+
+这条链路上，**只有 MAC 是「数字逻辑」**：它按位收发帧，时序由 25 MHz 或 50 MHz 的参考时钟决定。PHY 是模数混合芯片，它把 MAC 给的比特变成双绞线上的差分电平，再把对端的差分电平还原成比特。变压器不传直流，只传交流信号，同时把板子的地和网线的地隔开。RJ45 只是把这些差分对引到插座上。
+
+## 什么时候买模块，什么时候自己画
+
+不是所有项目都值得自己画 PHY。三条路各有明确的适用边界：
+
+| 方案 | 主控要求 | 优点 | 代价 |
+| --- | --- | --- | --- |
+| **SPI 以太网模块**（W5500、DM9051 一类） | 任意带 SPI 的板子 | 不挑主控、驱动简单、模块现成 | 带宽受 SPI 限制；多一层模块成本 |
+| **RMII PHY**（本栏重点） | 主控必须自带 MAC | 引脚少、成本低、能跑满 100 Mb/s | 要自己处理时钟、复位、变压器与布局 |
+| **核心板板载 PHY** | 厂家已设计好 | 插网线就能用 | 只能确认 PHY 地址与复位脚，改不了硬件 |
+
+判断方法很简单：**先查主控数据手册里有没有「Ethernet MAC」这一章**。有 MAC 才谈得上接 RMII PHY；没有 MAC 就只能走 SPI 网卡或换主控。
+
+如果你手上已经是一块 Linux 板子，先用两条命令确认内核认没认出 PHY：
+
+```bash
+dmesg | grep -i -E 'phy|eth'   # 看 PHY 驱动、MDIO 总线、链路状态
+ip link show                   # 看有没有 eth0 之类的网口
+```
+
+:::warning[ESP32-S3 没有以太网 MAC]
+ESP32 经典款片内有 MAC，外挂 PHY 即可（ESP32 数据手册 §4.8.13）。但 **ESP32-S3 的特性列表与功能框图里没有 EMAC**，它的「以太网」只能通过 SPI 网卡（如 DM9051）实现。买板子前先确认这一点，能省掉一轮选型返工。
+:::
+
+## 两页怎么读
+
+| 页 | 讲什么 | 什么时候读 |
+| --- | --- | --- |
+| [01 PHY 与 RMII](./01-phy-rmii) | MAC 与 PHY 分工、MII/RMII/RGMII、50 MHz 参考时钟、MDIO 读写、PHY 地址与复位、选型与布局、上电调试顺序 | 画原理图、选 PHY、调不通链路时 |
+| [02 变压器、RJ45 与 PoE](./02-magnetics-poe) | 变压器四个作用与关键参数、中心抽头两种接法、Bob Smith 端接、RJ45 集成磁性件、802.3af/at 与 TPS2375、隔离与浪涌 | 选磁性件、做 PoE 取电、过 EMC 时 |
+
+建议按顺序读：先把 MAC 到 PHY 的一段接对（01），再决定变压器和供电（02）。**跳过 01 直接抄 PoE 电路，最常见的后果是变压器中心抽头接错，链路时通时断。**
+
+## 和站内其他页的分工
+
+- **软件栈**：ESP-IDF 的 `esp_eth` 驱动、PHY 地址配置、链路状态读取，见 [ESP-IDF 外设](../esp-idf-peripherals) 与 [ESP-IDF 官方 Ethernet 文档](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html)
+- **Linux 用户态**：`ip`、`ethtool`、`ping` 与抓包，见 [Linux 网络](../linux/network)
+- **PCB 布局**：差分对、地平面、回流路径的通用规则，见 [布局布线规则](../pcb/02-layout-rules)
+- **保护与认证**：TVS、浪涌、隔离边界，见 [保护电路](../power/06-protection)；辐射发射见 [EMC 基础](../pcb/05-emc-basics)
+- **板卡实例**：ESP32 经典款接 LAN8720 的引脚，见 [ESP32 经典款](../boards/esp/esp32-classic)
+
+## 四条安全边界
+
+1. **变压器不是安规隔离**。DP83848C 要求磁性件耐压 1500 Vrms（Table 7-4），这是元件级的 Hi-Pot 试验值，不等于整机可以用它做人身安全隔离。
+2. **PoE 是 48 V 左右，但电流足以烧板**。802.3at 的 PSE 输出 30 W，PD 端要按 25.5 W 设计（TI TPS2378 Table 1、Table 2），别拿杜邦线随手短接。
+3. **RJ45 的屏蔽壳接机壳地，不接信号地**。两者在连接器处留缝，需要时用 1206 的 0 Ω 或电容桥接（AN-1469 §2.4）。
+4. **雷击浪涌按产品认证要求做**，测试波形与等级在 IEC 61000-4-5 里；保护器件怎么选见 [保护电路](../power/06-protection)。
+
+## 下一步
+
+- 要画原理图、选 PHY、排查「网口灯不亮」→ [01 PHY 与 RMII](./01-phy-rmii)
+- 要选变压器、做 PoE 取电、过 EMC → [02 变压器、RJ45 与 PoE](./02-magnetics-poe)
+- 还没有板子，只想先联网 → [ESP32 经典款](../boards/esp/esp32-classic) 或 [Linux 网络](../linux/network)
+
+---
+
+**参考资料**
+
+1. [TI DP83848C/DP83848I/DP83848VYB/DP83848YB 数据手册（SNLS266E）](https://www.ti.com/lit/ds/symlink/dp83848c.pdf) — §1.1 特性（10/100 PHY、MII/RMII）、§6.4.2 RMII 接口、§7.2.1.4 磁性件要求、Table 7-4 变压器参数。
+2. [TI AN-1469 PHYTER Design & Layout Guide（SNLA079D）](https://www.ti.com/lit/an/snla079/snla079.pdf) — §2.3 变压器隔离与 Bob Smith 端接、§2.4 MDI 的 EMI 建议。
+3. [Espressif ESP-IDF Ethernet 驱动文档](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_eth.html) — ESP-IDF 只支持 RMII、REF_CLK 三种来源、`phy_addr` 与复位超时。
+4. [Espressif ESP32 系列数据手册（v5.3）](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) — §4.8.13 片内 MAC 与 17/9 根信号、§4.10 EMAC 的 IO_MUX 引脚表。
