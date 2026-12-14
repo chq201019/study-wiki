@@ -1,0 +1,95 @@
+---
+title: "Matter 与 Thread：802.15.4 网状网、边界路由器与数据模型"
+sidebar_position: 0
+description: "智能家居设备怎么互联：Matter 与 Thread 各管什么、802.15.4 网状网怎么组、边界路由器与控制器在做什么，以及两页怎么读。"
+---
+
+# Matter 与 Thread：802.15.4 网状网、边界路由器与数据模型
+
+**这一栏解决什么问题**：家里已经有二十多个 Wi-Fi 灯泡和插座，路由器开始掉线；换一个品牌的传感器，App 里就是加不进来；想把灯接进苹果家庭、又把同一盏灯接进谷歌，厂商说"要刷固件"。这三个问题分别对应三件事：**无线链路扛不住**、**应用层各说各话**、**配网与多管理员没有统一模型**。
+
+Matter 与 Thread 就是为这三件事设计的：Thread 把 802.15.4 做成一张 IPv6 网状网，设备之间逐跳转发、断了一条路自己找另一条；Matter 在 IP 之上定义统一的数据模型与配网流程，让不同品牌的灯、锁、温控器用同一套"属性/命令"被控制。两者不是一回事，也不是二选一：**Matter 是应用层，Thread 是它可选的一条传输**——Thread 自己跑在 802.15.4 上，另一条传输是 Wi-Fi；以太网不常见，但规范同样支持。
+
+```mermaid
+flowchart TB
+  subgraph APP["应用层：Matter"]
+    DM["数据模型<br/>Node / Endpoint / Cluster / Attribute / Command"]
+    IM["交互模型<br/>read / write / subscribe / invoke"]
+  end
+  subgraph NET["网络层：IP"]
+    IP["IPv6"]
+  end
+  subgraph LINK["传输与链路：三选一"]
+    TH["Thread<br/>802.15.4 网状网"]
+    WF["Wi-Fi"]
+    ETH["Ethernet"]
+  end
+  BLE["BLE<br/>只用于配网引导"]
+  APP --> IP
+  IP --> TH
+  IP --> WF
+  IP --> ETH
+  BLE -. "commissioning" .-> APP
+  OTBR["边界路由器 OTBR<br/>Thread ↔ Wi-Fi/Ethernet"] --- TH
+  OTBR --- WF
+```
+
+## 四个名词，各管一段
+
+| 名词 | 管哪一层 | 一句话职责 | 不管什么 |
+| --- | --- | --- | --- |
+| **IEEE 802.15.4** | 物理层与 MAC | 2.4 GHz、250 kbps、16 个信道、CSMA/CA，一帧很小 | 不管 IP、不管设备是什么 |
+| **Thread** | 网络层与路由 | 在 802.15.4 上跑 IPv6，选 Leader、维护网状路由、自愈 | 不管灯怎么开关、属性叫什么 |
+| **Matter** | 应用层与数据模型 | 定义设备类型、Cluster、Attribute、Command 与配网/多管理员 | 不管无线电怎么发、路由怎么选 |
+| **OTBR / 控制器** | 边界与生态 | OTBR 把 Thread 接到家里 IP 网；控制器（手机、音箱、Hub）发起配网并读写属性 | 不负责定义设备能力 |
+
+把这张表记住，后面就不会把"Thread 配网失败"和"Matter 属性写不进去"混成同一个问题：前者是链路和凭据，后者是数据模型与会话。
+
+## 两页怎么读
+
+1. [01 Thread 与 802.15.4](./01-thread)：先看无线电。2.4 GHz 的 16 个信道怎么分、一帧为什么只有 127 字节、6LoWPAN 怎么把 IPv6 塞进去；再看 Thread 的角色（Leader、Mesh Extender、REED、Child、SED）、MLE 入网与路由表、边界路由器、commissioner 与 joiner，最后用 `ot-cli` 真的建一张网并诊断它。
+2. [02 Matter：数据模型、配网与控制器](./02-matter)：再看应用层。Matter 的七层结构、Node/Endpoint/Cluster/Attribute/Command 到底怎么落在一个灯上、read/write/subscribe/invoke 的路径与订阅参数、BLE 引导与 Thread/Wi-Fi 入网、fabric 与多管理员、ESP-Matter 工程与认证。
+
+顺序建议不要反：**先懂链路，再懂模型**。否则配网一失败就只能反复重启，分不清是射频、边界路由器还是凭据的问题。
+
+## 最小系统长什么样
+
+| 角色 | 典型硬件 | 在本栏哪页 |
+| --- | --- | --- |
+| Thread 设备（灯、传感器、开关） | ESP32-H2 / ESP32-C6 这类带 802.15.4 的 SoC | [01](./01-thread)、[02](./02-matter) |
+| 边界路由器 | 一路 802.15.4 RCP + 一路 Wi-Fi/以太网的主机（ESP32-S3 + H2、树莓派 + RCP） | [01](./01-thread) |
+| 控制器 | 手机 App、音箱、`chip-tool`、树莓派上的控制器 | [02](./02-matter) |
+| 开发主机 | Linux 或 WSL2，装 ESP-IDF 与 ESP-Matter | [02](./02-matter) |
+
+一个常见误解是"买了 Thread 设备就能直接上网"。不能：Thread 网络需要一个边界路由器把它接到家里的 IPv6 网络；没有 OTBR，设备只能在同一张 Thread 网里互相通信。另一个误解是"BLE 也是 Matter 的传输"——BLE 只在配网阶段用来建立最初的会话，配网完成后数据走 Thread 或 Wi-Fi。
+
+## 和站内其他页的分工
+
+- [Wi-Fi](../../course/l5-wireless/wifi) 与 [BLE](../../course/l5-wireless/ble)：讲两种无线链路本身（速率、连接、功耗、协议栈），本栏讲它们之上怎么组网、怎么被 Matter 使用。
+- [LoRa](../../hardware/rf/05-lora)：低功耗广域网的另一种取舍，和 Thread 的短距网状网不是同一类问题。
+- [物联网通信协议](../iot-protocols)：MQTT、CoAP、HTTP 这些"设备到云"的协议；Matter 是"设备到设备/控制器"的协议，两者可以并存。
+- [ESP32 零基础完整教程](../../hardware/esp-basics/)：ESP-IDF 的工程结构、烧写与日志；本栏假设你已经会建工程、看串口日志。
+
+## 认证与生态边界
+
+Matter 不是"写完代码就能互联"：产品要通过 CSA 的认证，拿到 Vendor ID，用授权的测试机构跑 Test Harness，证书与固件版本要登记到 DCL；做 Matter over Thread 的产品，还要有 Thread 的产品认证。反过来，**认证也不保证体验**：多管理员、订阅、OTA 的坑都在实现里，认证只画了下限。
+
+:::warning[本栏的边界]
+本栏讲原理、命令与工程结构，所有数字都尽量指到"型号 + 文档 + 章节/表号"。但 Matter 规范本身是 CSA 的受控文档，Thread 规范由 Thread Group 发布，部分条款需要会员或购买；遇到本栏没写死的判据，以你手上那份规范的条文和认证工具的输出为准，不要拿本栏当认证依据。
+:::
+
+## 下一步
+
+- 想先搞懂射频、角色与路由 → [01 Thread 与 802.15.4](./01-thread)
+- 想直接看数据模型、配网与控制器 → [02 Matter：数据模型、配网与控制器](./02-matter)
+- 补无线链路基础 → [Wi-Fi](../../course/l5-wireless/wifi)、[BLE](../../course/l5-wireless/ble)
+- 回到 [软件编程](../)
+
+---
+
+## 参考资料
+
+1. Connectivity Standards Alliance，Matter 官方页面：Matter 的定位、IP 基础与认证入口。[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)
+2. Espressif，ESP-Matter Programming Guide：Matter 支持 Wi-Fi、Thread 与 Ethernet，以及 ESP32 系列的 Matter 开发流程。[https://docs.espressif.com/projects/esp-matter/en/latest/](https://docs.espressif.com/projects/esp-matter/en/latest/)
+3. OpenThread，Guides / Thread Primer：Thread 基于 IPv6、802.15.4 网状网的角色、地址与路由。[https://openthread.io/guides](https://openthread.io/guides)
+4. Thread Group，Thread Benefits：Thread 的 IP 基础、自愈与"不需要专有网关"的定位。[https://www.threadgroup.org/What-is-Thread/Thread-Benefits](https://www.threadgroup.org/What-is-Thread/Thread-Benefits)

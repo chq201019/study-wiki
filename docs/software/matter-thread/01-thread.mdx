@@ -1,0 +1,487 @@
+---
+id: 01-thread
+title: "Thread 与 802.15.4：角色、路由与边界路由器"
+sidebar_position: 1
+description: "802.15.4 的 16 个信道与 127 字节小帧、6LoWPAN 怎么装下 IPv6、Thread 的五种角色与 MLE 入网、路由表与自愈、OTBR 与 commissioner，附可复现的 ot-cli 命令。"
+---
+
+# Thread 与 802.15.4：角色、路由与边界路由器
+
+一盏电池供电的门磁，两节 AAA 想撑两年；一个楼道里的二十盏灯，要能互相转发；一栋楼里几十个传感器，不能每个都连家里的 Wi-Fi。这三件事指向同一种链路：**IEEE 802.15.4**。它慢、帧小、发射功率低，但正因如此，一颗纽扣电池能撑很久，一张网能挂几百个节点。
+
+Thread 做的事，是把这种"又慢又小"的链路变成一张**真正的 IPv6 网络**：每个节点有自己的 IPv6 地址，逐跳转发，断了一条路自动找另一条，再通过一个边界路由器接到家里的 Wi-Fi/以太网。这一页按"无线电 → IPv6 → 角色 → 入网 → 路由 → 边界 → 安全 → 动手 → 诊断"的顺序讲，命令都可以在 `ot-cli` 或 `ot-ctl` 里照着敲。
+
+## 一、先看无线电：802.15.4 的取舍
+
+### 1.1 物理层的几个硬数字
+
+| 项 | 值 | 依据 |
+| --- | --- | --- |
+| 频段 | 2.4 GHz ISM，信道中心频率 2405～2480 MHz | ESP32-C6 数据手册 v1.6 §6.3 Table 6-16 |
+| 信道数 | 16 个，信道 11～26，间隔 5 MHz | 同上，Table 6-16 脚注 1 |
+| 调制 | OQPSK，直接序列扩频（DSSS） | 同上，§1.3 特性表 |
+| 速率 | 250 kbps | 同上，§1.3 与 Table 6-17 |
+| PHY 帧上限 | 127 字节（aMaxPHYPacketSize） | RFC 4944 §4 |
+| 信道接入 | CSMA/CA，带随机退避；逐跳 ACK | IEEE 802.15.4-2015（MAC/PHY 规范） |
+
+2.4 GHz 的 16 个信道不是平均铺满 83.5 MHz，而是每 5 MHz 一个中心频点，每个信道占用约 2 MHz。实际布网时只用其中一个信道，路由器不会像 Wi-Fi 那样绑 40 MHz 带宽；这也意味着 802.15.4 和 Wi-Fi、BLE 挤在同一段频谱里，**共存**是必须考虑的问题。ESP32-C6 这类芯片把 Wi-Fi、BLE、802.15.4 做进同一个射频前端、共用天线，靠时分与仲裁共存（数据手册 §1.3）。
+
+| 信道 | 中心频率 | 常见用途 |
+| --- | --- | --- |
+| 11 | 2405 MHz | 与 Wi-Fi 1 信道重叠，干扰大 |
+| 15 | 2425 MHz | 常用的"避让"信道之一 |
+| 20 | 2450 MHz | 与 Wi-Fi 10 信道附近重叠 |
+| 25 | 2475 MHz | 高端信道，Wi-Fi 13/14 附近 |
+| 26 | 2480 MHz | 频段边缘，部分国家/地区限制 |
+
+信道怎么选没有万能答案：用 `ot-ctl channel` 看当前信道，用能量扫描（`scan energy`）看底噪，再用 `scan` 看附近有哪些 PAN。**不要只看"哪个信道空闲"**，还要看 Wi-Fi 主信道和邻居的 Thread 网络：一个楼道里两张 Thread 网挤在同一个信道，比邻频 Wi-Fi 更难受。
+
+### 1.2 一帧为什么只有 127 字节
+
+这是理解 Thread 的关键一步。RFC 4944 §4 把账算得很清楚：
+
+```text
+802.15.4 PHY 最大包        127 字节
+减去最大帧开销             -25 字节
+= MAC 层最大帧             102 字节
+再减 AES-CCM-128 链路安全  -21 字节
+= 留给上层                 81 字节
+```
+
+而 IPv6 要求链路层至少能传 **1280 字节**（RFC 4944 §4 原文：The MTU size for IPv6 packets over IEEE 802.15.4 is 1280 octets）。81 字节对 1280 字节，差了十几倍。所以 Thread 不能"直接把 IPv6 包塞进 802.15.4 帧"，必须在 IP 和 MAC 之间加一层适配：**6LoWPAN**。
+
+:::tip[小帧不是缺陷，是设计]
+把帧做小，收发时间短、功耗低、冲突窗口小，适合几百个节点、每秒只发几个字节的场景。代价是头部开销占比极高，所以 6LoWPAN 的第一任务不是"传数据"，是"把 40 字节的 IPv6 头压到几个字节"。
+:::
+
+### 1.3 CSMA/CA 与逐跳 ACK
+
+802.15.4 的 MAC 不是 Wi-Fi 那种"先关联、再竞争"，而是更简单的一套：
+
+1. 发送前先听信道，空闲则等一个随机退避，再发。
+2. 接收方在很短的时间内回一个 ACK；没有 ACK 就重传。
+3. 每次重传重新退避，避免两个节点同时撞上。
+
+这套机制只保证**一跳**的可靠，不保证端到端。端到端由 Thread 的网状路由负责：每一跳各自重传、各自选下一跳，中间某条链路断了，路由表会更新。也正因为如此，**链路质量（LQI/RSSI）比"信号满格"更重要**：一条质量 1 的链路即使能收到包，也会拖慢整条路径。
+
+## 二、IPv6 怎么塞进小帧：6LoWPAN
+
+### 2.1 三层适配，各解决一件事
+
+| 文档 | 解决什么 | 在本页对应的现象 |
+| --- | --- | --- |
+| RFC 4944 | IPv6 包在 802.15.4 上的封装、分片与基本头压缩 | 一个 1280 字节的包被切成多个小片 |
+| RFC 6282 | IPv6 头压缩（IPHC），利用共享上下文压缩前缀与地址 | 40 字节基本头压到几个字节 |
+| RFC 6775 | 低功耗网络的邻居发现优化，减少多播与周期性 RA | 几百个节点不会把信道灌满 ND 报文 |
+
+RFC 6282 的压缩依赖"共享上下文"：同一张 Thread 网里的节点都知道 mesh-local 前缀、知道自己和邻居的地址，所以很多字段可以省略，只在上下文变化时传完整值。压缩不是无损压缩，它依赖双方对上下文的共同理解；**上下文不同步，包就会解错**，这也是 Thread 网络里"换了数据集之后老设备收不到"的一类原因。
+
+分片则更直接：IPv6 的 1280 字节 MTU 被切成若干片，每片带一个 6LoWPAN 分片头，接收端重组。分片丢失一片，整个包重传；所以 Thread 网络里**大包比小包更容易丢**，应用层应尽量把上报做小、把批量查询拆开。
+
+### 2.2 一个节点有五个地址
+
+Thread 的地址体系是初学最容易混的地方。一个节点同时拥有多种 IPv6 地址，各有各的用途（OpenThread《IPv6 Addressing》）：
+
+| 地址类型 | 形式 | 作用域 | 会随拓扑变吗 | 应用该用吗 |
+| --- | --- | --- | --- | --- |
+| LLA（链路本地） | `fe80::` 开头 | Link-Local | 不变 | 不用于应用 |
+| ML-EID（Mesh-Local EID） | mesh-local 前缀 + 随机 IID | Mesh-Local | **不变** | **应用应该用这个** |
+| RLOC | mesh-local 前缀 + `0000:00ff:fe00:RLOC16` | Mesh-Local | **会变** | 不用于应用 |
+| ALOC | mesh-local 前缀 + `0000:00ff:fe00:fcXX` | Mesh-Local | 随角色变 | 不用于应用 |
+| GUA（全局） | `2000::/3` 前缀 | Global | 随前缀变 | 需要公网访问时用 |
+
+**RLOC 是"位置"，ML-EID 是"身份"。** 设备换一个父节点，RLOC 会变；应用如果缓存了 RLOC，过一会儿就连不上了。所以 OpenThread 的文档明确写：应用应该用 ML-EID，RLOC 只用于网络内部投递。
+
+### 2.3 RLOC16 是可以手算的
+
+RLOC16 是 16 位：高 6 位是 Router ID，低 10 位是 Child ID。所以：
+
+```python
+def rloc16(router_id, child_id):
+    return (router_id << 10) | child_id
+
+for rid, cid in [(1, 1), (22, 0), (49, 0), (62, 1023)]:
+    v = rloc16(rid, cid)
+    print(f"Router ID {rid:>2}, Child ID {cid:>4} -> RLOC16 0x{v:04x}")
+```
+
+本机实跑输出：
+
+```text
+Router ID  1, Child ID    1 -> RLOC16 0x0401
+Router ID 22, Child ID    0 -> RLOC16 0x5800
+Router ID 49, Child ID    0 -> RLOC16 0xc400
+Router ID 62, Child ID 1023 -> RLOC16 0xfbff
+```
+
+拿这个去对 `router table` 的输出：Router ID 22 的 RLOC16 正是 `0x5800`，Router ID 49 是 `0xc400`（OpenThread CLI 参考的示例表）。Mesh Extender 的 Child ID 恒为 0，所以它的 RLOC16 低 10 位全 0；Child 的 Router ID 等于它父节点的 Router ID。这就是为什么"换父节点 → RLOC 变"。
+
+### 2.4 多播与 Anycast
+
+| 地址 | 作用域 | 谁会收到 |
+| --- | --- | --- |
+| `ff02::1` | Link-Local | 所有 FTD 与 MED |
+| `ff02::2` | Link-Local | 所有 FTD（Mesh Extender 用它发 Link Request） |
+| `ff03::1` | Mesh-Local | 所有 FTD 与 MED |
+| `ff03::2` | Mesh-Local | 所有 FTD |
+
+SED（休眠终端）不在上面的多播表里，Thread 用基于 mesh-local 前缀的"All Thread Nodes"多播地址来覆盖它们（OpenThread《IPv6 Addressing》）。Anycast 则用于"知道角色、不知道具体位置"的场景：ALOC16 的 `0xfc00` 是 Leader，`0xfc01`～`0xfc0f` 是 DHCPv6 Agent，`0xfc10`～`0xfc2f` 是 Service，`0xfc30`～`0xfc37` 是 Commissioner，`0xfc40`～`0xfc4e` 是 Neighbor Discovery Agent。
+
+## 三、Thread 的角色：谁转发，谁睡觉
+
+### 3.1 两种转发角色，四种设备类型
+
+较新的 OpenThread 文档把旧称 Router 改成了 **Mesh Extender**，把 REED 改成了 **standby ECD**；`ot-cli` 里的命令和日志仍然用 `router`。读文档时看到两套词，指的是同一件事。
+
+| 角色/类型 | 转发别人的包 | 收发器常开 | 上限 | 说明 |
+| --- | --- | --- | --- | --- |
+| Leader | 是 | 是 | 每个分区 1 个 | 管理 Mesh Extender 集合、分发网络数据 |
+| Mesh Extender（旧称 Router） | 是 | 是 | 32 个 | 维护路由、给 Child 当父节点 |
+| standby ECD（旧称 REED） | 暂时不 | 是 | 不单独限 | 有资格升级成 Mesh Extender，平时当 Child |
+| FED（Full End Device） | 否 | 是 | 每个父节点 511 个 | 订阅 all-routers 多播、维护地址映射 |
+| MED（Minimal End Device） | 否 | 是 | 同上 | 不订阅 all-routers，所有报文交给父节点 |
+| SED（Sleepy End Device） | 否 | **否** | 同上 | 平时关射频，定期 poll 父节点 |
+
+OpenThread 的《Node Roles and Types》给了一张明确的限额表：Leader 1、Mesh Extender 32、每个 Mesh Extender 最多 511 个 End Device；并且 Thread 会尽量把 Mesh Extender 的数量维持在 **16～23** 个。低于 16 时，有资格的 ECD 会自动升级；高于 23 时，多余的会评估降级。
+
+### 3.2 一张图看清拓扑
+
+```mermaid
+flowchart TD
+  L["Leader<br/>Mesh Extender #1"] --- R2["Mesh Extender #2"]
+  L --- R3["Mesh Extender #3"]
+  R2 --- REED["standby ECD<br/>有资格，暂时当 Child"]
+  R2 --- C1["FED / MED<br/>常开 Child"]
+  R3 --- SED["SED<br/>休眠，定期 poll"]
+  R3 --- C2["Child"]
+  OTBR["边界路由器 OTBR"] --- L
+  OTBR --- INFRA["Wi-Fi / Ethernet<br/>家里 IP 网"]
+```
+
+这张图里有两个容易看漏的点：
+
+1. **Leader 不是"中心服务器"**。它只是负责管理 Mesh Extender 集合、分发网络数据；数据包不必经过它，任何两个 Mesh Extender 之间都可以直接转发。
+2. **OTBR 不必是 Leader**。边界路由器可以是任何一个节点，只要它同时接在 Thread 网和 IP 网上；一个 Thread 网可以有多个边界路由器。
+
+### 3.3 升级与降级：CDS 在背后调度
+
+Mesh Extender 必须构成一个 **Connected Dominating Set（CDS，连通支配集）**：任意两个 Mesh Extender 之间存在一条只经过 Mesh Extender 的路径；每个 End Device 都直接连在一个 Mesh Extender 上（OpenThread《Mesh Extender Selection》）。这张集合由分布式算法维护：
+
+- 网络里 Mesh Extender 少于 16 个 → 增加，提升覆盖与路径冗余。
+- 超过 32 个 → 减少，控制路由状态。
+- 某个 Child 想升级 → 先向 Leader 发 **Address Solicit** 请求 Router ID；Leader 同意后，它拿到 Router ID，再向 `ff02::2` 发 **Link Request**，与邻居建立 Mesh Extender 链路。
+- 一个 Mesh Extender 没有 Child 了 → 可以降级成 standby ECD，断开 Mesh Extender 链路，重新走 MLE Attach 当 Child。
+
+这套机制让网络在"设备移动、断电、加新设备"时自动调整，不需要人工指定谁当路由器。代价是**拓扑会变**：今天的 Leader 明天可能不是，今天的 RLOC 明天可能失效。应用层因此必须用 ML-EID，而不是 RLOC。
+
+## 四、入网：扫描、MLE 与 Router ID
+
+### 4.1 三个网络标识
+
+| 标识 | 长度 | 作用 |
+| --- | --- | --- |
+| PAN ID | 2 字节 | 同一信道上的网络标识，例如 `0x1444` |
+| XPAN ID | 8 字节 | 扩展 PAN ID，跨信道唯一标识一张网 |
+| Network Name | 人类可读 | 例如 `OpenThread-1444`，方便人看，不参与路由 |
+
+一个设备要加入网络，先做 **active scan**：在每个信道上发 802.15.4 Beacon Request，附近有资格的 ECD 回 Beacon，Beacon 里带 PAN ID、XPAN ID、Network Name。扫完所有信道，设备才知道附近有哪些网、用哪个信道（OpenThread《Network Discovery and Formation》）。
+
+### 4.2 MLE Attach 的四步
+
+```mermaid
+sequenceDiagram
+  participant C as 新设备（Child）
+  participant P as 邻居 Mesh Extender
+  participant L as Leader
+  C->>P: Parent Request（多播，含 Mode / Challenge / Scan Mask）
+  P-->>C: Parent Response（Link Margin / Connectivity / Leader Data）
+  C->>P: Child ID Request（含 Timeout、地址注册）
+  P-->>C: Child ID Response（分配 RLOC16、下发 Network Data）
+  Note over C,P: 链路建立，设备成为 Child
+  C->>L: Address Solicit（想升级成 Mesh Extender 时）
+  L-->>C: Router ID
+  C->>P: Link Request（多播到 ff02::2）
+  P-->>C: Link Accept / Link Accept and Request
+```
+
+几个关键点：
+
+- **所有设备一开始都是 Child**，包括有资格当 Mesh Extender 的 ECD。先当 Child，再决定是否升级。
+- Parent Request 里的 **Scan Mask** 决定只找 Mesh Extender，还是连 standby ECD 一起找；Challenge 用来防重放。
+- Parent Response 里的 **Link Margin** 是新设备选父节点的依据之一；选谁不只看信号强度，还要看对方的 Connectivity（有没有足够的 Child 容量、路由质量）。
+- 升级成 Mesh Extender 必须拿到 **Router ID**；没有 Router ID，设备只能继续当 Child。
+
+### 4.3 分区：同一张网，两个 Leader
+
+如果两组设备还能各自通信，但彼此听不到，Thread 会把它们当成两个 **partition**：每个分区有自己的 Leader、Router ID 分配和 Network Data，但**安全凭据相同**。等两组重新连上，分区会自动合并（OpenThread《Node Roles and Types》）。
+
+这解释了一个常见现象：两个设备"明明在一个网里"，却互相 ping 不通。不是配网失败，是中间没有路由，形成了两个分区。诊断时看 `state` 和 `leaderdata` 的 Partition ID：两个节点的 Partition ID 不同，就是两个分区；相同才是同一张网。
+
+## 五、路由与自愈
+
+### 5.1 距离向量，像 RIP
+
+Thread 的路由传播"类似 RIP"（OpenThread《Network Discovery and Formation》原文：Route propagation in Thread works similar to the Routing Information Protocol）。每个 Mesh Extender 维护一张路由表，表项包含目的 Router ID、下一跳、路径代价、链路质量、年龄。路径代价越小越优先；链路质量（LQ In/LQ Out，0～3）影响代价。
+
+`ot-ctl router table` 的真实输出长这样（OpenThread CLI 参考）：
+
+```text
+> router table
+| ID | RLOC16 | Next Hop | Path Cost | LQ In | LQ Out | Age | Extended MAC     | Link |
++----+--------+----------+-----------+-------+--------+-----+------------------+------+
+| 22 | 0x5800 |       63 |         0 |     0 |      0 |   0 | 0aeb8196c9f61658 |    0 |
+| 49 | 0xc400 |       63 |         0 |     3 |      3 |   0 | faa1c03908e2dbf2 |    1 |
+Done
+```
+
+`Next Hop` 是到该目的路由器的下一跳 Router ID，`Path Cost` 是路径代价，`LQ In/Out` 是链路质量，`Age` 是多久没有更新，`Link` 表示链路是否可用。看路由表时重点看三件事：目的 Router ID 是否齐全、Path Cost 是否突然变大、Age 是否在增长（增长说明很久没有更新，链路可能断了）。
+
+### 5.2 自愈不是"瞬间切换"
+
+链路断了之后，邻居会通过 MLE Advertisement 超时发现，更新路由，再把新的 Network Data 传开。这个过程需要时间（取决于 advertisement 周期与拓扑），不是毫秒级。对灯控这类应用无所谓，对"不能断"的控制回路，Thread 不是实时总线，不要把它当 EtherCAT 用。
+
+| 现象 | 可能原因 | 先看什么 |
+| --- | --- | --- |
+| 两个节点 ping 不通 | 分成两个 partition | 两边的 `leaderdata` Partition ID |
+| 路由表缺目的 | 路径断了，或对方降级成 Child | `router table`、`neighbor table` |
+| Path Cost 突然变大 | 中间节点降级/断电 | `router table` 的 Next Hop 与 Age |
+| 时通时不通 | 链路质量差、信道干扰 | `neighbor table` 的 RSSI/LQ、`scan energy` |
+
+## 六、边界路由器：Thread 接到 IP 网的那一跳
+
+Thread 网络本身是一个 IPv6 网段，但它**不直接连到家里的 Wi-Fi/以太网**。边界路由器（Border Router）负责这一跳。OpenThread 的 OTBR 至少提供四件事（OpenThread《Border Router》）：
+
+1. Thread 与 Wi-Fi/以太网之间的**双向 IP 连通**。
+2. **双向服务发现**：Wi-Fi/以太网侧用 mDNS，Thread 侧用 SRP（Service Registration Protocol）。
+3. **Thread-over-infrastructure（TREL）**：用 IP 链路把被隔开的 Thread 分区重新连起来。
+4. **外部配网（External Commissioning）**：让手机通过 Border Agent 把新设备拉进 Thread 网。
+
+在此之上还有几个常见能力：**NAT64**（让只有 IPv6 的 Thread 设备访问 IPv4 云端）、**DHCPv6 Prefix Delegation**（从上游路由器要一个 IPv6 前缀给 Thread 网）、**Border Agent**（外部 commissioner 的入口）、**PSKc 生成器**。OTBR 还用 `iptables` 与 `ipset` 做入口过滤：丢弃源地址是 on-link 前缀的入站包、丢弃目的地址不是 OMR 或 DUA 的单播包、丢弃源/目的为链路本地的包（最后一条由内核处理）。
+
+### 6.1 RCP 还是 SoC 单芯片
+
+| 方案 | 结构 | 优点 | 缺点 |
+| --- | --- | --- | --- |
+| SoC 单芯片 | 应用 + Thread 协议栈 + 射频都在一颗带 802.15.4 的芯片上 | 简单、成本低、体积小 | 资源受限，调试工具少 |
+| RCP + 主机 | 射频芯片只跑 PHY/MAC 的一部分，协议栈跑在主机（Linux/ESP32） | 主机资源多、调试方便、射频固件稳定 | 多一颗芯片、多一条 SPI/UART |
+
+OpenThread 的 OTBR 支持 RCP 设计，并列出这些好处：主机资源多、可以跑完整的 Linux 网络栈、调试工具成熟；RCP 只实现 sub-MAC 与 PHY，固件更新频率低。ESP-IDF 的 OpenThread 指南把模式分成三种：
+
+| 模式 | 跑在哪 | 适用芯片 | 说明 |
+| --- | --- | --- | --- |
+| Standalone Node | 应用与协议栈同一颗芯片 | ESP32-H2、ESP32-C6、ESP32-C5 | 设备端最常见 |
+| RCP | 只做射频协处理器 | ESP32-H2、ESP32-C6 | 通过 SPI 或 UART 接主机，SPI 延迟更低 |
+| OpenThread Host | 协议栈在主机，射频用 RCP | ESP32、S2、S3、C3 等无 15.4 的芯片 | 主机模式，需要外接 RCP |
+
+### 6.2 没有 IPv6 前缀怎么办
+
+OTBR 需要从上游拿到一个可用的 IPv6 前缀（通常通过路由器的 RA/PD），才能给 Thread 设备分配全局地址。很多家庭宽带只给 IPv4，或者路由器不转发 RA，这时：
+
+- 用 **NAT64** 把 Thread 的 IPv6 访问转到 IPv4 云端；
+- 或者只用 **mesh-local 地址**在本地控制，不追求公网可达；
+- 或者在 OTBR 上开 **DHCPv6 PD**，向上游要前缀。
+
+这三种做法对应不同的网络环境，没有一种是"万能"的。判断方法很直接：在 OTBR 上 `ip -6 addr` 看有没有全局前缀，在 Thread 节点上 `ipaddr` 看有没有 GUA。没有 GUA，就别指望公网直连。
+
+## 七、安全与 commissioner
+
+### 7.1 三把"钥匙"
+
+| 凭据 | 长度 | 谁持有 | 用途 |
+| --- | --- | --- | --- |
+| Network Key | 16 字节 | 网内所有设备 | 802.15.4 链路层加密（AES-CCM-128） |
+| PSKc | 16 字节 | 边界路由器/ commissioner | 外部 commissioner 与 Border Agent 之间的认证 |
+| PSKd（Joiner Credential） | 6～32 字符 | 待入网设备与 commissioner | Joiner 入网时的口令 |
+
+Network Key 出现在 Operational Dataset 里。`dataset` 命令会把它打印出来，例如 `Network Key: 731ab6a60a64a0a0b14b259b86b2be01`（32 个十六进制字符 = 16 字节）。PSKc 同样是 16 字节，例如 `54e7f18d2575014da94db09df29c5df0`。这两个值**不能写进固件镜像**：一张网一个密钥，设备出厂时不应该知道用户家的网络密钥。
+
+Joiner Credential 的字符集有约束：全大写字母与数字，长度 6～32，去掉容易看错的 `I`、`O`、`Q`、`Z`（OpenThread ESP32 codelab 原文）。例如 `J01NME`。这是一次性口令，入网成功后就不再用它。
+
+### 7.2 commissioning 的两种方式
+
+| 方式 | 需要什么 | 命令 | 适用 |
+| --- | --- | --- | --- |
+| 直接下发 Network Key | 知道 Network Key | `dataset networkkey ...` + `dataset commit active` | 开发/测试，快但不安全 |
+| 安全 commissioning | Commissioner + Joiner Credential | `commissioner start`、`commissioner joiner add ...`、`joiner start ...` | 产品，推荐 |
+
+安全 commissioning 的流程：
+
+```bash
+# 边界路由器 / commissioner 侧
+> commissioner start
+Commissioner: petitioning
+Done
+Commissioner: active
+> commissioner joiner add 4831b7fffec02be1 J01NME
+Done
+
+# 待入网设备侧
+> ifconfig up
+Done
+> joiner start J01NME
+Done
+Join success
+```
+
+`commissioner joiner add` 的第一个参数是设备的 EUI-64（`eui64` 命令查），第二个是 Joiner Credential。设备侧 `joiner start` 之后，会通过 Border Agent 与 commissioner 完成认证，拿到 Network Key 与网络参数，再走 MLE Attach 成为 Child。
+
+Thread Commissioner 通过 Border Agent 连接网络，能做三件事：发现并引导新设备、读写 Operational Dataset、管理 Joiner（OpenThread《Commissioner》）。它和 Matter 的 commissioner 不是同一个东西：Thread commissioner 管"把设备拉进 Thread 网"，Matter commissioner 管"把设备拉进 Matter fabric"。一个 Matter over Thread 的设备，通常要先后经过这两层。
+
+## 八、动手：从零建一张 Thread 网
+
+以下命令在 `ot-cli`（设备串口）或 `ot-ctl`（OTBR 主机）里执行，输出是 OpenThread ESP32 codelab 的示例；**你的随机值会不同**，不要照抄 Network Key。
+
+```bash
+> dataset init new
+Done
+> dataset
+Active Timestamp: 1
+Channel: 21
+Channel Mask: 0x07fff800
+Ext PAN ID: 151975d11bea97b5
+Mesh Local Prefix: fd6a:b54b:d6a3:b05a::/64
+Network Key: 731ab6a60a64a0a0b14b259b86b2be01
+Network Name: OpenThread-1444
+PAN ID: 0x1444
+PSKc: 54e7f18d2575014da94db09df29c5df0
+Security Policy: 672 onrc 0
+Done
+> dataset commit active
+Done
+> ifconfig up
+Done
+> thread start
+Done
+> state
+leader
+Done
+```
+
+`Channel Mask: 0x07fff800` 对应信道 11～26：`0x7fff800` 的第 11～26 位为 1。这个掩码告诉设备"允许在哪些信道上建网/扫描"，不是"同时用 16 个信道"。
+
+建好网之后，看地址：
+
+```bash
+> ipaddr
+fd6a:b54b:d6a3:b05a:0:ff:fe00:fc00
+fd6a:b54b:d6a3:b05a:0:ff:fe00:2c00
+fd6a:b54b:d6a3:b05a:a8df:eb43:63d8:bda0
+fe80:0:0:0:687c:7248:cc14:9c4d
+Done
+```
+
+第一行是 Leader 的 ALOC（`fc00`），第二行是 RLOC（`2c00`），第三行是 ML-EID，第四行是链路本地地址。`ping` 对方的 ML-EID 就能验证端到端连通：
+
+```bash
+> ping fd6a:b54b:d6a3:b05a:d7dc:8e90:9bc9:ecbc
+16 bytes from fd6a:b54b:d6a3:b05a:d7dc:8e90:9bc9:ecbc: icmp_seq=1 hlim=255 time=123ms
+1 packets transmitted, 1 packets received. Packet loss = 0.0%.
+Done
+```
+
+在 ESP-IDF 里，OpenThread 的初始化顺序是固定的（ESP-IDF v6.1《OpenThread》）：先注册 eventfd、初始化 NVS、初始化 netif 与事件循环，再 `esp_openthread_init()`，然后创建 Thread netif、`esp_openthread_netif_glue_init()`、`esp_netif_attach()`，最后 `esp_openthread_launch_mainloop()`。主循环是忙循环，不会返回；其他任务调用 OpenThread API 时必须先 `esp_openthread_lock_acquire()`。
+
+```cpp
+// 初始化骨架：省略了 platform_config 的具体字段，调用顺序按 ESP-IDF 指南
+esp_vfs_eventfd_register(&eventfd_config);
+ESP_ERROR_CHECK(nvs_flash_init());
+ESP_ERROR_CHECK(esp_netif_init());
+ESP_ERROR_CHECK(esp_event_loop_create_default());
+
+esp_openthread_platform_config_t config = {};
+// config.radio_config / config.host_config / config.port_config 按硬件填写
+ESP_ERROR_CHECK(esp_openthread_init(&config));
+
+esp_netif_t *netif = esp_netif_new(&netif_config);
+void *glue = esp_openthread_netif_glue_init(&config);
+ESP_ERROR_CHECK(esp_netif_attach(netif, glue));
+esp_openthread_launch_mainloop();   // 不返回
+```
+
+这段代码不是"复制就能跑"：`config` 的字段取决于你用 RCP 还是 SoC、UART 还是 SPI，`netif_config` 也要按 `ESP_NETIF_DEFAULT_OPENTHREAD` 填。它值钱的地方是**顺序**：NVS 必须在 OpenThread 之前，netif glue 必须在 attach 之前，mainloop 必须最后。
+
+## 九、诊断：先问对问题，再敲命令
+
+| 你想知道 | 命令 | 看什么 |
+| --- | --- | --- |
+| 我现在是什么角色 | `state` | `disabled` / `detached` / `child` / `router` / `leader` |
+| 我在哪个分区 | `leaderdata` | Partition ID、Weighting、Leader Router ID |
+| 有哪些 Mesh Extender | `router table` | ID、Next Hop、Path Cost、LQ、Age |
+| 我的子节点 | `child table` | Timeout、Age、LQ、RSSI、Extended MAC |
+| 我的邻居链路 | `neighbor table` | Role、Avg RSSI、LQ In |
+| 网络里下发了什么 | `netdata show` | 前缀、路由、服务、是否 stable |
+| 我有哪些地址 | `ipaddr` | LLA / ML-EID / RLOC / ALOC / GUA |
+| 收发包错在哪 | `counters mac`、`counters mle`、`counters ip` | 重传、无 ACK、丢包计数 |
+
+`child table` 的典型输出：
+
+```text
+> child table
+| ID  | RLOC16 | Timeout | Age | LQ In | C_VN |R|D|N|Ver|CSL|QMsgCnt| Extended MAC     |
++-----+--------+---------+-----+-------+------+-+-+-+---+---+-------+------------------+
+|   1 | 0xc801 |     240 |  24 |     3 |  131 |1|0|0|  3| 0 |     0 | 4ecede68435358ac |
+Done
+```
+
+`R/D/N` 三个标志分别表示"是不是 Mesh Extender 请求的设备""是不是全功能设备""是不是休眠设备"；`C_VN` 是子节点看到的网络数据版本，和父节点的版本差太多，说明网络数据还没同步。`Timeout` 是父节点多久没听到子节点就把它移除；SED 的 Timeout 通常比常开设备大。
+
+想抓空口包，可以用 802.15.4 sniffer（例如 pyspinel + Wireshark）。注意：**只抓到加密后的帧是看不到应用层内容的**，要输入 Network Key 才能解密；而没有 Network Key 时，至少还能看 MAC 地址、帧类型、信道、重传行为，这些已经足够判断"是不是根本没发出去"。
+
+## 十、和 Zigbee 比：同一段无线电，两种网络观
+
+| 维度 | Thread | Zigbee |
+| --- | --- | --- |
+| 底层无线电 | IEEE 802.15.4，2.4 GHz | IEEE 802.15.4，2.4 GHz |
+| 网络层 | **IPv6**，每个节点有 IP 地址 | 自有网络层，不直接跑 IPv6 |
+| 接到 IP 网 | 边界路由器做路由，不需要应用层翻译 | 通常要网关做协议转换 |
+| 角色 | Leader / Mesh Extender / Child / SED | Coordinator / Router / End Device |
+| 应用层 | 不绑定；Matter 是常见选择 | Zigbee 应用层（cluster/endpoint） |
+| 多管理员 | Matter fabric 层解决 | 取决于应用层/厂商 |
+| 适合 | 要 IP 端到端、要和 Matter 生态互通 | 已有 Zigbee 生态、成本敏感、应用简单 |
+
+两者都跑在 802.15.4 上，所以**物理层经验可以复用**：信道选择、干扰、天线、功耗。但网络层完全不同：Thread 的包从设备到云端可以一直是 IPv6，Zigbee 的包到网关就"下车"了，网关再做一次应用层翻译。
+
+Matter 不能直接跑在 Zigbee 上。要让 Zigbee 设备进 Matter 生态，需要 **Matter-Zigbee Bridge**：一颗芯片接 Zigbee，另一颗（或同一颗的双核）跑 Matter，把 Zigbee 设备映射成 Matter 的 bridged endpoint（ESP-Matter《Introduction》）。这也是为什么"买一个 Matter 网关就能收所有 Zigbee 设备"不成立：网关要专门做桥接，不是协议自带的。
+
+## 十一、验证清单与常见坑
+
+做完一张网，按这六条验收：
+
+1. `state` 在 Leader 上显示 `leader`，在两个 Child 上显示 `child`，不是 `detached`。
+2. `router table` 里能看到所有 Mesh Extender，Path Cost 合理，Age 不持续增长。
+3. 两个 Child 的 ML-EID 能互相 `ping` 通，丢包率 0%。
+4. `ipaddr` 里同时有 ML-EID 和 RLOC；如果要有公网访问，还要有 GUA。
+5. `netdata show` 里有预期的前缀/路由；`dataset active -x` 能导出完整数据集。
+6. 拔掉一个 Mesh Extender，等几秒，`router table` 的 Next Hop 自动改到另一条路。
+
+| 坑 | 现象 | 原因 | 处理 |
+| --- | --- | --- | --- |
+| 把 RLOC 写进应用 | 过一会儿就连不上 | 拓扑变，RLOC 变 | 改用 ML-EID |
+| 两个网用同一个 Network Key | 设备"串网" | 安全凭据定义网络，不是物理位置 | 一张网一个密钥，重新 commissioning |
+| 信道和 Wi-Fi 撞 | 丢包、重传高 | 2.4 GHz 共存 | `scan energy` 换信道，或开共存 |
+| 用 `state router` 强行升级 | 网络不稳定 | 没有 Router ID / 超过 32 个 | 让 CDS 自己调度，别硬来 |
+| 以为 Leader 是单点 | 不敢重启 Leader | 数据不经过 Leader，Leader 可重选 | 正常重启，等分区重选 |
+| 没有 OTBR 就想上云 | Thread 内能 ping，外部不通 | Thread 网没有接到 IP 网 | 加 OTBR，检查 GUA/前缀 |
+| 把 Network Key 写进固件 | 出厂设备全用同一个密钥 | 密钥是每张网/每次配网的 | 用 commissioning 下发，不固化 |
+| 抓包看不到应用层 | Wireshark 只有加密帧 | 没有 Network Key | 输入密钥，或只看 MAC 层 |
+
+:::danger[不要把 Thread 当 Wi-Fi 用]
+250 kbps 是共享的，一个 Mesh Extender 下面挂几百个节点时，带宽是按"所有节点分"算的。传图片、传音频、跑 HTTP 大文件都不合适；Thread 适合状态、控制、传感器读数这类小包。要传大文件，用 Wi-Fi 或以太网，Thread 只负责控制面。
+:::
+
+---
+
+## 参考资料
+
+1. OpenThread，Thread Primer《Node Roles and Types》：Leader / Mesh Extender / End Device / FTD / MTD 的定义、升级降级，以及 Leader 1、Mesh Extender 32、每父节点 511 的限额表。[https://openthread.io/guides/thread-primer/node-roles-and-types](https://openthread.io/guides/thread-primer/node-roles-and-types)
+2. OpenThread，Thread Primer《IPv6 Addressing》：LLA、ML-EID、RLOC、ALOC、GUA 的区别，RLOC16 的构成，多播与 Anycast 地址表。[https://openthread.io/guides/thread-primer/ipv6-addressing](https://openthread.io/guides/thread-primer/ipv6-addressing)
+3. OpenThread，Thread Primer《Network Discovery and Formation》：PAN ID / XPAN ID / Network Name、active scan、MLE Attach 四步与消息内容。[https://openthread.io/guides/thread-primer/network-discovery](https://openthread.io/guides/thread-primer/network-discovery)
+4. OpenThread，Thread Primer《Mesh Extender Selection》：CDS 的三条规则、16/32 阈值、Address Solicit 与 MLE Link Request。[https://openthread.io/guides/thread-primer/mesh-extender-selection](https://openthread.io/guides/thread-primer/mesh-extender-selection)
+5. OpenThread，OpenThread Border Router：OTBR 的四项基本功能、NAT64、DHCPv6 PD、Border Agent、mDNS/SRP、TREL 与入口过滤规则。[https://openthread.io/guides/border-router](https://openthread.io/guides/border-router)
+6. OpenThread，Build a Thread Network with the ESP32H2 and ESP Thread Border Router Board：`dataset`、`commissioner`、`joiner`、`state router` 的真实命令与输出，PSKd 字符集约束。[https://openthread.io/codelabs/esp-openthread-hardware](https://openthread.io/codelabs/esp-openthread-hardware)
+7. OpenThread，CLI Command Reference：`state`、`router table`、`child table`、`neighbor table`、`ipaddr`、`counters`、`netdata show` 的输出格式。[https://openthread.io/reference/cli/commands](https://openthread.io/reference/cli/commands)
+8. Espressif，ESP32-C6 Series Datasheet v1.6：802.15.4-2015、2.4 GHz OQPSK、250 Kbps、16 信道（11～26，5 MHz 间隔）、2405～2480 MHz（§1.3、§6.3 Table 6-16/6-17）。[https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf](https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf)
+9. IETF，RFC 4944《Transmission of IPv6 Packets over IEEE 802.15.4 Networks》§4：1280 字节 MTU、127 字节 PHY 包、102 字节 MAC 帧、AES-CCM-128 开销 21 字节。[https://www.rfc-editor.org/rfc/rfc4944](https://www.rfc-editor.org/rfc/rfc4944)
+10. IETF，RFC 6282《Compression Format for IPv6 Datagrams over IEEE 802.15.4-Based Networks》：IPHC 头压缩与共享上下文。[https://www.rfc-editor.org/rfc/rfc6282](https://www.rfc-editor.org/rfc/rfc6282)
+11. Espressif，ESP-IDF v6.1《OpenThread》：Standalone / RCP / Host 三种模式、初始化顺序、`esp_openthread_lock_acquire()` 的线程约束。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/openthread.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/openthread.html)
+12. OpenThread，OpenThread Commissioner：Commissioner 通过 Border Agent 连接网络、引导新设备、读写 Operational Dataset、管理 Joiner。[https://openthread.io/guides/commissioner](https://openthread.io/guides/commissioner)

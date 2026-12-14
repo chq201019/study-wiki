@@ -1,0 +1,438 @@
+---
+id: 02-matter
+title: "Matter：数据模型、配网与控制器"
+sidebar_position: 2
+description: "Matter 的七层结构、数据模型怎么落在一盏灯上、read/write/subscribe/invoke 与订阅参数、BLE 与 Thread 配网、fabric 多管理员、ESP-Matter 工程与认证。"
+---
+
+# Matter：数据模型、配网与控制器
+
+上一页讲的是"包怎么从 A 跳到 B"。这一页讲的是另一个问题：**A 和 B 怎么知道对方是什么、能做什么、现在是什么状态**。一个灯有开关、亮度、色温；一个温控器有当前温度、设定点、运行模式；一个门锁有锁状态、电量、用户表。如果每家厂商都自定义一套 JSON，控制器就要为每个品牌写一套适配——这正是 Matter 要消灭的东西。
+
+Matter 的做法不是定义一种新的无线电，而是在 IP 之上定义三样东西：**数据模型**（设备长什么样）、**交互模型**（怎么读写/订阅/调用）、**配网与安全模型**（怎么把设备拉进一个受信任的 fabric）。这一页按这四块讲，最后落到 ESP-Matter 工程和 CSA 认证。
+
+## 一、Matter 的位置：应用层标准，不是无线技术
+
+Matter 官方文档的第一句定义是：Matter 是一个统一的、开源的**应用层**连接标准，基于 IP，兼容 Thread 与 Wi-Fi 两种网络传输（Matter SDK 文档首页）。ESP-Matter 的文档补了一句：Matter 支持 Wi-Fi、Thread 与 Ethernet（ESP-Matter《Programming Guide》）。所以：
+
+- **Matter 不定义无线电。** 它不规定 2.4 GHz 怎么调、帧多长、怎么退避；这些由 Wi-Fi 或 802.15.4/Thread 负责。
+- **Matter 不定义云端。** 本地控制器可以直接控制设备；云是可选的。
+- **Matter 定义的是"契约"。** 同一个设备类型，不管谁做，控制器都应该能用同一套 Cluster/Attribute/Command 去读和控。
+
+| Matter 管 | Matter 不管 |
+| --- | --- |
+| 设备类型、Cluster、Attribute、Command、Event 的语义 | 无线信道、调制、路由 |
+| read / write / subscribe / invoke 的报文与路径 | App 的 UI、场景、自动化规则 |
+| 配网流程、fabric、多管理员、访问控制 | 云端 API、账号体系 |
+| 设备证明（DAC/PAI/PAA）与认证 | 具体产品的硬件设计 |
+
+**"基于 IP"是 Matter 最重要的设计选择。** 它意味着 Matter 设备不需要一个"协议翻译网关"才能被手机访问：手机和灯都在 IPv6 网络上，路由器负责转发。Thread 的边缘路由器把 802.15.4 网接到家里的 IP 网，之后 Matter 的报文就是普通的 IPv6 报文。相比之下，Zigbee 设备到网关就"下车"了，网关必须做应用层翻译；Matter 把这一层翻译省掉了。
+
+## 二、七层结构：从应用到无线电
+
+Matter SDK 的《Architecture Overview》把协议栈分成七层，这个划分比"TCP/IP 四层"更适合理解 Matter：
+
+| 层 | 职责 | 出了问题看哪里 |
+| --- | --- | --- |
+| Application | 业务逻辑：灯怎么亮、锁怎么开 | 你的 `app_main.cpp` / 驱动 |
+| Data Model | 设备与能力的抽象：Node/Endpoint/Cluster/Attribute/Command | 数据模型定义、ZAP/PICS |
+| Interaction Model | read / write / subscribe / invoke 的语义 | 路径、权限、订阅参数 |
+| Action Framing | 把交互序列化成紧凑的二进制 TLV | 编解码、TLV 长度 |
+| Security | 加密与签名，保证双方认证 | PASE/CASE、证书、fabric |
+| Message Framing & Routing | 报文头、交换号、重传、路由信息 | 会话、MRP、消息计数器 |
+| IP Framing & Transport | 把报文交给 IPv6 传输 | Thread/Wi-Fi、MTU、分片 |
+
+```mermaid
+flowchart TB
+  A["Application<br/>业务逻辑"] --> B["Data Model<br/>设备与能力"]
+  B --> C["Interaction Model<br/>read/write/subscribe/invoke"]
+  C --> D["Action Framing<br/>TLV 编码"]
+  D --> E["Security<br/>PASE / CASE / 证书"]
+  E --> F["Message Framing & Routing<br/>会话 / 重传 / 路由"]
+  F --> G["IP Framing & Transport<br/>IPv6 over Thread / Wi-Fi / Ethernet"]
+```
+
+这张图解释了一个常见困惑：**"属性写不进去"可能发生在任何一层**。可能是 Interaction Model 的权限不够（ACL），可能是 Security 的会话没建起来（CASE 失败），可能是 Message 层重传超时，也可能是 IP 层根本没通。分层排查，比反复重启有效。
+
+## 三、数据模型：从 Node 到 Attribute
+
+### 3.1 六个名词
+
+| 名词 | 是什么 | 灯的例子里 |
+| --- | --- | --- |
+| **Node** | 一个 Matter 设备实例，在 fabric 内有唯一的 Node ID | 这盏灯 |
+| **Endpoint** | Node 里的一个功能单元，从 0 开始编号 | endpoint 0 是根节点，endpoint 1 是灯 |
+| **Device Type** | Endpoint 的"模板"，规定必须有哪些 Cluster | 0x010C Color Temperature Light |
+| **Cluster** | 一组相关的属性和命令，有 32 位 ID（常用值都在 0xFFFF 以内） | 0x0006 On/Off、0x0008 Level Control |
+| **Attribute** | Cluster 里的一个状态，有 ID、类型、访问权限 | OnOff 的 `OnOff` 属性（0x0000） |
+| **Command** | Cluster 里的一个动作 | On/Off 的 `Toggle`、`On`、`Off` |
+| **Event** | Cluster 里的历史记录，可按时间读/订阅 | 门锁的锁舌卡住事件 |
+
+一个 Node 至少有一个 endpoint 0（Root Node），它承载 Basic Information、Network Commissioning、Operational Credentials、Group Key Management 等"管理类" Cluster；应用功能放在 endpoint 1 及以后。**控制器读一个灯的开关状态，路径是 endpoint 1 → cluster 0x0006 → attribute 0x0000**，这三个数字合起来就是"属性路径"。
+
+```mermaid
+flowchart TD
+  N["Node（这盏灯）"] --> E0["Endpoint 0<br/>Root Node"]
+  N --> E1["Endpoint 1<br/>Color Temperature Light 0x010C"]
+  E0 --> B["Basic Information 0x0028"]
+  E0 --> NC["Network Commissioning 0x0031"]
+  E0 --> OC["Operational Credentials 0x003E"]
+  E1 --> I["Identify 0x0003"]
+  E1 --> O["On/Off 0x0006"]
+  E1 --> L["Level Control 0x0008"]
+  E1 --> C["Color Control 0x0300"]
+  O --> OA["Attribute 0x0000 OnOff"]
+  O --> OCmd["Command Toggle / On / Off"]
+```
+
+### 3.2 常用 Cluster 与 Device Type 的 ID
+
+这些 ID 不是厂商自定义的，是规范分配的。下表摘自 Matter SDK 自动生成的 Cluster/Device Type 列表；写代码时用名字，抓包和 `chip-tool` 里用十六进制。
+
+| Cluster | ID | 典型用途 |
+| --- | --- | --- |
+| Identify | 0x0003 | 让设备闪灯/响一声，配网时确认"是哪一台" |
+| Groups | 0x0004 | 分组控制 |
+| On/Off | 0x0006 | 开关 |
+| Level Control | 0x0008 | 亮度/位置 |
+| Descriptor | 0x001D | 描述 endpoint 上有哪些 Cluster/Device Type |
+| Binding | 0x001E | 把开关绑定到灯 |
+| Access Control | 0x001F | ACL，谁能读写 |
+| Basic Information | 0x0028 | 厂商、型号、序列号、固件版本 |
+| General Commissioning | 0x0030 | 配网状态机、法规信息 |
+| Network Commissioning | 0x0031 | 扫描/加入 Wi-Fi 或 Thread 网络 |
+| Thread Network Diagnostics | 0x0035 | Thread 链路与路由统计 |
+| Administrator Commissioning | 0x003C | 打开/关闭配网窗口 |
+| Operational Credentials | 0x003E | NOC、fabric、可信根 |
+| Group Key Management | 0x003F | 组密钥 |
+| ICD Management | 0x0046 | 间歇连接设备（低功耗） |
+| Thermostat | 0x0201 | 温控 |
+| Color Control | 0x0300 | 色相/饱和度/色温 |
+| Temperature Measurement | 0x0402 | 温度测量 |
+| Occupancy Sensing | 0x0406 | 人在传感器 |
+
+| Device Type | ID | 典型产品 |
+| --- | --- | --- |
+| On/Off Light | 0x0100 | 只能开关的灯 |
+| Dimmable Light | 0x0101 | 可调光灯 |
+| Color Temperature Light | 0x010C | 可调色温灯 |
+| Extended Color Light | 0x010D | 全彩灯 |
+| On/Off Plug-in Unit | 0x010A | 智能插座 |
+| Contact Sensor | 0x0015 | 门磁 |
+| Occupancy Sensor | 0x0107 | 人在传感器 |
+| Thermostat | 0x0301 | 温控器 |
+| Temperature Sensor | 0x0302 | 温度传感器 |
+| Humidity Sensor | 0x0307 | 湿度传感器 |
+
+**Device Type 决定"必须实现什么"。** 例如 Color Temperature Light 要求 On/Off、Level Control、Color Control（色温部分）、Identify 等 Cluster；只实现 On/Off 就宣称自己是 0x010C，认证会失败，控制器也会读不到该有的属性。选 Device Type 是产品定义的第一步，不是最后一步。
+
+### 3.3 用 ESP-Matter 定义一个灯
+
+ESP-Matter 把数据模型封装成 C++ 对象：先建 Node，再在 Node 上建 Endpoint，Endpoint 上自动带出该 Device Type 的默认 Cluster，再按需加 Attribute/Command。
+
+```cpp
+// 摘自 ESP-Matter《Developing with the SDK》的 Color Temperature Light 示例
+// 回调通常声明在头文件里；这里先给声明，避免在 create 之前没有原型
+esp_err_t app_attribute_update_cb(callback_type_t type, uint16_t endpoint_id,
+                                  uint32_t cluster_id, uint32_t attribute_id,
+                                  esp_matter_attr_val_t *val, void *priv_data);
+esp_err_t app_identification_cb(identification::callback_type_t type,
+                                uint16_t endpoint_id, uint8_t effect_id,
+                                uint8_t effect_variant, void *priv_data);
+
+node::config_t node_config;
+node_t *node = node::create(&node_config, app_attribute_update_cb,
+                            app_identification_cb, nullptr);
+
+color_temperature_light::config_t light_config;
+light_config.on_off.on_off = DEFAULT_POWER;
+light_config.level_control.current_level = DEFAULT_BRIGHTNESS;
+endpoint_t *endpoint = color_temperature_light::create(
+    node, &light_config, ENDPOINT_FLAG_NONE, nullptr);
+
+// 控制器写属性时，先走这个回调；PRE_UPDATE 里更新驱动，成功后才写数据库
+esp_err_t app_attribute_update_cb(callback_type_t type, uint16_t endpoint_id,
+                                  uint32_t cluster_id, uint32_t attribute_id,
+                                  esp_matter_attr_val_t *val, void *priv_data)
+{
+    if (type == PRE_UPDATE) {
+        return app_driver_attribute_update(endpoint_id, cluster_id, attribute_id, val);
+    }
+    return ESP_OK;
+}
+```
+
+这段代码的关键不是 API 名字，而是**回调的语义**：`PRE_UPDATE` 在属性写入数据库之前调用，驱动更新失败就返回错误，属性值不会被改；`POST_UPDATE` 在写入之后调用，适合做上报或持久化。把硬件动作放在 `PRE_UPDATE`，才能保证"控制器读到的状态"和"灯实际的状态"一致。
+
+## 四、交互模型：read / write / subscribe / invoke
+
+### 4.1 四个动作
+
+| 动作 | 语义 | 典型用途 | 路径 |
+| --- | --- | --- | --- |
+| **read** | 读一个或多个属性/事件 | 打开 App 时拉一次状态 | endpoint / cluster / attribute |
+| **write** | 写一个属性 | 设置亮度、设定温度 | endpoint / cluster / attribute |
+| **subscribe** | 订阅，服务端在变化或到期时上报 | App 实时显示状态 | endpoint / cluster / attribute 或 event |
+| **invoke** | 调用命令 | 开灯、关灯、切换 | endpoint / cluster / command |
+
+read 和 write 是"请求-响应"，subscribe 是"长会话"：控制器发一次订阅，服务端在属性变化时上报，即使没变化，到了最大间隔也会发一次"心跳"报告。App 在前台或后台保活时，订阅一直在维持，所以切回来状态还是对的；进程被杀之后，重连时要重新订阅。
+
+### 4.2 订阅的两个时间参数
+
+`chip-tool` 的订阅命令长这样：
+
+```bash
+# 订阅门锁状态：最小间隔 5 秒，最大间隔 10 秒
+>>> doorlock subscribe lock-state 5 10 1 1
+
+# 订阅温度：最小 1 秒，最大 60 秒
+>>> temperaturemeasurement subscribe measured-value 1 60 1 1
+```
+
+- **min-interval**：距离上一次报告至少经过多少秒，服务端才可以再发。设太小会刷爆网络。
+- **max-interval**：距离上一次报告最多经过多少秒，服务端必须再发一次，哪怕值没变。它是"我还活着"的心跳。
+
+两个参数都是秒。订阅还有一个 `--keepSubscriptions` 选项：重新订阅时保留旧订阅，还是替换。多控制器场景下这个选项很关键——一个控制器不该悄悄把另一个控制器的订阅顶掉。
+
+### 4.3 通配符与按 ID 读写
+
+`chip-tool` 支持用 `0xFFFF` 通配 endpoint、`0xFFFFFFFF` 通配 cluster/attribute：
+
+```bash
+# 读 endpoint 1 上所有 cluster 的所有属性
+$ ./chip-tool any read-by-id 0xFFFFFFFF 0xFFFFFFFF 1 1
+
+# 读所有 endpoint 上 doorlock cluster 的所有属性
+$ ./chip-tool doorlock read-by-id 0xFFFFFFFF 1 0xFFFF
+
+# 按 cluster/attribute 数字 ID 读（适合脚本）
+$ ./chip-tool any read-by-id 0x101 0x0 1 1
+```
+
+通配符是排查"这个设备到底实现了什么"的最快方法：先读一遍，再对照 Device Type 的必选 Cluster，缺什么一目了然。
+
+### 4.4 会话：PASE 与 CASE
+
+Matter 的交互都跑在安全会话上，分两种：
+
+- **PASE**（Password-Authenticated Session Establishment）：配网时用，基于 SPAKE2+ 和设备上的 setup passcode。`chip-tool` 连上设备后打印的 `Secure Session to Device Established` 就是 PASE 建立成功（chip-tool 指南）。
+- **CASE**（Certificate-Authenticated Session Establishment）：配网完成后用，双方用 NOC/证书互相认证。之后所有 read/write/subscribe/invoke 都走 CASE。
+
+所以"配网成功"和"能控制"是两件事：PASE 成功只说明 passcode 对、链路通；CASE 成功才说明 fabric 与证书对。CASE 建起来之后，具体能不能读某个属性，还要看 ACL。控制失败时先看 CASE 有没有建起来，再看 ACL 有没有放行，而不是重新配网。
+
+## 五、配网：BLE 引导、Thread/Wi-Fi 入网、fabric
+
+### 5.1 一张图看清顺序
+
+```mermaid
+sequenceDiagram
+  participant C as 控制器（手机 / chip-tool）
+  participant D as Matter 设备
+  participant BR as Thread 边界路由器
+  participant N as Thread / Wi-Fi 网络
+  C->>D: BLE 广播发现（discriminator）
+  C->>D: PASE / SPAKE2+（setup passcode）
+  C->>D: 读 Basic Information、开配网窗口
+  C->>D: Network Commissioning：下发 Thread dataset 或 Wi-Fi 凭据
+  D->>BR: Thread 入网（commissioning）
+  BR-->>D: 分配 IPv6 地址
+  C->>D: 下发 NOC，加入 fabric
+  C->>D: CASE 会话
+  C->>D: read / write / subscribe / invoke
+```
+
+### 5.2 配网方式与命令
+
+| 方式 | 命令 | 什么时候用 |
+| --- | --- | --- |
+| BLE + Wi-Fi | `chip-tool pairing ble-wifi <node> <ssid> <pass> <pin> <disc>` | Wi-Fi 设备首次配网 |
+| BLE + Thread | `chip-tool pairing ble-thread <node> hex:<dataset> <pin> <disc>` | Thread 设备首次配网 |
+| 仅 IP（onnetwork） | `chip-tool pairing onnetwork <node> <pin>` | 设备已经在 IP 网上（例如 Wi-Fi 已配好） |
+| QR / 手动码 | `chip-tool pairing code <node> <payload>` | 有二维码或 11 位手动码 |
+| 指定 fabric | 加 `--commissioner-name <name>` | 多管理员 |
+
+ESP-Matter 文档的示例里常用 node ID `0x7283`（由控制器自己选），设备侧的默认 setup passcode 是 `20202021`、discriminator 是 `3840`，对应的手动码是 `34970112332`，二维码是 `MT:Y.K9042C00KA0648G00`。这些值只用于开发板，量产必须用 `esp-matter-mfg-tool` 生成每台设备自己的 passcode、discriminator、证书。
+
+```bash
+# 用 BLE 把设备配进 Thread 网
+$ ./chip-tool pairing ble-thread 1 hex:0e080000000000010000000300001335060004001fffe002084fe76e9a8b5edaf50708fde46f999f0698e20510d47f5027a414ffeebaefa92285cc84fa030f4f70656e5468726561642d653439630102e49c0410b92f8c7fbb4f9f3e08492ee3915fbd2f0c0402a0fff8 20202021 3840
+
+# 配网后控制：开灯、调亮度、调色温
+$ ./chip-tool onoff on 1 1
+$ ./chip-tool levelcontrol move-to-level 128 0 0 0 1 1
+$ ./chip-tool colorcontrol move-to-color-temperature 250 0 0 0 1 1
+```
+
+### 5.3 fabric 与多管理员
+
+**fabric 是一组共享同一套信任根的设备与控制器。** 一个设备可以同时加入多个 fabric：苹果家庭的 fabric、谷歌的 fabric、厂商自己的 fabric，各自有独立的 NOC、ACL 和 fabric index。控制器只能看自己 fabric 内的设备，不能跨 fabric 读别人的属性。
+
+多管理员的流程（chip-tool 指南）：
+
+1. 第一个管理员已经配好设备。
+2. 第一个管理员执行 `pairing open-commissioning-window`，打开一个有超时的配网窗口，拿到新的手动码/二维码。
+3. 第二个管理员用 `pairing code ... --commissioner-name beta` 把设备加入自己的 fabric。
+4. 两个 fabric 各自控制，互不干扰；设备上的 ACL 决定谁能读写哪些 endpoint。
+
+```bash
+# 打开配网窗口：node 1，Enhanced 方式，300 秒，PBKDF 1000 次，discriminator 2365
+$ ./chip-tool pairing open-commissioning-window 1 1 300 1000 2365
+
+# 第二个管理员用输出里的手动码加入
+$ ./chip-tool pairing code 1 36281602573 --commissioner-name beta
+```
+
+这解释了一个常见现象："设备在苹果家庭里能用，在谷歌家庭里加不进去"。不是设备坏了，是第一个 fabric 没有打开配网窗口，或者窗口超时了。多管理员不是"再配一次网"，是"在已配网的设备上开一个临时窗口"。
+
+## 六、控制器与生态：谁在发现谁
+
+Matter 的控制器不止手机：音箱、Hub、树莓派、`chip-tool` 都可以是控制器。控制器要做四件事：
+
+1. **发现**：配网阶段用 BLE 或 mDNS `_matterc._udp` 找"可配网设备"；配网后用 mDNS `_matter._tcp` 找"已配网节点"。
+2. **建会话**：PASE 配网，CASE 控制。
+3. **读写/订阅**：按数据模型路径操作。
+4. **管 fabric**：开配网窗口、发 NOC、写 ACL。
+
+Thread 网络里的服务发现走 **SRP**（Service Registration Protocol）：设备把自己的服务注册到边界路由器，边界路由器再通过 mDNS 发布到 Wi-Fi/以太网侧。这样手机在 Wi-Fi 上也能发现 Thread 里的灯，不需要手机自己进 Thread 网。
+
+| 角色 | 做什么 | 不做什么 |
+| --- | --- | --- |
+| Matter 设备 | 暴露数据模型、响应读写、执行命令 | 不决定谁能控制（ACL 决定） |
+| 控制器 | 发现、配网、读写、订阅、管 fabric | 不转发别人的报文 |
+| 边界路由器 | Thread ↔ IP 的路由、SRP/mDNS、外部配网 | 不解析 Matter 数据模型 |
+| 生态云 | 远程访问、自动化、语音 | 本地控制不依赖它 |
+
+**本地控制不依赖云**是 Matter 的卖点之一：手机和灯在同一张 IP 网上，CASE 会话直接建到灯上，云断了灯还能开关。但"本地可控"不等于"一定能本地可控"——如果控制器和灯在不同的 IPv6 网段、边界路由器没配好、或者 ACL 没给权限，照样不通。
+
+## 七、ESP-Matter 工程：从示例到产品
+
+### 7.1 工程结构
+
+ESP-Matter 是 Espressif 在开源 Matter SDK（connectedhomeip）之上封装的 SDK，提供简化的 API、常用外设、生产工具与文档（ESP-Matter《Introduction》）。常用示例：
+
+| 示例 | 作用 | 对应 Device Type |
+| --- | --- | --- |
+| `examples/light` | 一个可调光/调色温的灯 | Color Temperature Light / Extended Color Light |
+| `examples/light_switch` | 一个开关，绑定并控制灯 | On/Off Light Switch / Dimmer Switch |
+| `examples/zigbee_bridge` | 把 Zigbee 设备桥接成 Matter 设备 | Bridge / Aggregator |
+| `examples/zap_light` | 用 ZAP 生成数据模型的灯 | Color Temperature Light |
+
+一个 ESP-Matter 应用通常包含：`app_main.cpp`（建 Node/Endpoint/Cluster）、`app_driver.cpp`（硬件驱动与属性回调）、`app_attribute_update_cb`（属性写入回调）、`partitions.csv`（factory/NVS 分区）、`sdkconfig.defaults`（编译配置）。数据模型可以手写，也可以用 ZAP 生成；生成的代码放在 `components/esp_matter/data_model/generated/`。
+
+### 7.2 编译、烧写、看日志
+
+```bash
+# 主机侧：装好 ESP-IDF 与 ESP-Matter，导出环境
+cd esp-idf && source ./export.sh && cd .. && cd esp-matter && source ./export.sh && cd ..
+
+# 选目标（以 ESP32-C6 为例，带 802.15.4）
+idf.py set-target esp32c6
+
+# 编译、烧写、看日志
+idf.py build
+idf.py -p /dev/ttyACM0 flash monitor
+```
+
+设备端控制台（ESP-Matter 默认开启）可以直接读写属性，不用控制器：
+
+```bash
+# 读 endpoint 1 / cluster 0x0006 / attribute 0x0000（OnOff）
+matter esp attribute get 0x1 0x6 0x0
+
+# 写同一个属性为 1（开）
+matter esp attribute set 0x1 0x6 0x0 1
+
+# 看配网码、恢复出厂
+matter onboardingcodes
+matter esp factoryreset
+```
+
+这几条命令是排查"数据模型对不对"的最短路径：如果设备端能读写、控制器读不到，问题在会话/发现/ACL；如果设备端也读不到，问题在数据模型本身。
+
+### 7.3 一个容易忽略的细节：属性是"谁的值"
+
+ESP-Matter 有两类 Cluster 实现：传统实现把属性值放在 esp-matter 的属性存储里，代码驱动（code-driven）实现把值放在 Cluster 实例里。对后者调用 `esp_matter::attribute::update()` 更新一个不可写属性，会返回 `ESP_ERR_NOT_SUPPORTED`——因为写入落在旧存储里，永远到不了控制器（ESP-Matter FAQ A1.19）。正确做法是拿到 Cluster 实例，调用它的 setter，例如：
+
+```cpp
+#include <app/clusters/temperature-measurement-server/TemperatureMeasurementCluster.h>
+
+auto *cluster = esp_matter::data_model::provider::get_instance().registry().Get(
+    ConcreteClusterPath(endpoint_id, TemperatureMeasurement::Id));
+if (cluster) {
+    static_cast<TemperatureMeasurementCluster *>(cluster)->SetMeasuredValue(
+        DataModel::MakeNullable<int16_t>(2550) /* 25.50 °C */);
+}
+```
+
+这段代码还带出另一个约束：**所有数据模型访问都要在 Matter 线程里，或者持有 chip stack lock**。否则会触发 `Chip stack locking error ... Code is unsafe/racy` 并 abort（FAQ A1.11）。从别的任务里改属性，用 `lock::ScopedChipStackLock` 或 `PlatformMgr().ScheduleWork()`。
+
+## 八、常见问题：按层排查
+
+| 现象 | 最可能的原因 | 处理 |
+| --- | --- | --- |
+| BLE 配网连不上 | passcode/discriminator 不对、主机蓝牙没开、适配器不对 | 核对配网码；`chip-tool pairing ble-wifi --help`；换 `--ble-controller` |
+| 配网成功但控制无响应 | node/endpoint 写错、CASE 没建起来、ACL 不允许 | 先 read Basic Information，再 read 目标属性；看 ACL |
+| mDNS 广告失败，日志 `3000008` | ESP-IDF mDNS 与 CHIP Minimal mDNS 抢 5353 端口 | 二选一：`CONFIG_USE_MINIMAL_MDNS=n` 或不用 ESP-IDF mDNS |
+| `attribute::update()` 返回 `ESP_ERR_NOT_SUPPORTED` | 属性属于 code-driven cluster，不可写 | 用 Cluster 实例的 setter（见 7.3） |
+| 断言 `Code is unsafe/racy` | 在非 Matter 线程访问数据模型 | `ScopedChipStackLock` 或 `ScheduleWork` |
+| 认证 TC-SC-4.9 失败 | Wi-Fi 侧没装 RIO 路由，或路由器不转发 RA | 开 LwIP RIO 支持，换能转发 RA 的路由器 |
+| OTA 升级不生效 | 新固件版本号没有变大 | 版本号必须严格递增，回滚也一样 |
+| 组密钥测试 TC-RR-1.1 失败 | NVS 太小，组表放不下 | 单 endpoint + group cluster 至少 48 KB NVS |
+| 配网后可用 RAM 变多 | BLE 在配网完成后被释放 | 正常现象；要继续用 BLE 就关 `CONFIG_USE_BLE_ONLY_FOR_COMMISSIONING` |
+
+:::warning[配网失败先分三层]
+1. **BLE 层**：手机/主机能不能看到设备广播？看不到，查天线、广播、passcode。
+2. **网络层**：设备有没有拿到 IP？Thread 设备看 `ipaddr` 有没有 ML-EID/RLOC，Wi-Fi 设备看有没有 GUA。
+3. **Matter 层**：CASE 有没有建立？fabric 里有没有这个节点？ACL 给没给权限？
+
+三层依次排查，比"删掉重配"快得多。删掉重配会把已经好的网络配置也一起清掉，反而引入新变量。
+:::
+
+## 九、认证：从代码到证书
+
+Matter 认证不是"跑通示例"，是一套有明确输入输出的流程（ESP-Matter《Matter Certification》）：
+
+1. **成为 CSA 会员，申请 Vendor ID**。没有 VID，后面的证书和 DCL 都无从谈起。
+2. **准备证书链**：PAA（Product Attestation Authority）→ PAI（Intermediate）→ DAC（Device Attestation Certificate），每台设备一个 DAC 和私钥。
+3. **生成 CD（Certification Declaration）**：测试阶段用 `--certification-type 1`（provisional），通过后 CSA 发 `--certification-type 2`（official）的正式 CD。
+4. **准备 PICS**：PICS 文件列出产品支持的 endpoint、device type、cluster、attribute、command；测试机构按 PICS 决定跑哪些用例。
+5. **用对应版本的 Test Harness 自测**：Matter 版本与 TH 版本必须匹配，例如 1.4 用 v2.11+fall2024，1.4.2 用 v2.13+summer2025，1.5 用 v2.14+fall2025，1.6 用 v2.15+spring2026（ESP-Matter 认证文档的映射表）。
+6. **送授权测试机构**，通过后把产品信息登记到 **DCL**（Distributed Compliance Ledger）。
+
+做 Matter over Thread 的产品还有一条额外要求：**要有 Thread 的产品认证**，并把 Thread 证书作为外部证书上传（ESP-Matter 认证文档）。也就是说，Matter 认证和 Thread 认证是两张证，不能互相替代。
+
+| 产物 | 谁生成 | 用途 |
+| --- | --- | --- |
+| PAA 证书/私钥 | 厂商（测试链，用 `chip-cert`） | 信任根 |
+| PAI 证书 | 厂商，用 PAA 签 | 中间 CA |
+| DAC 证书/私钥 | 厂商，用 PAI 签，每台设备一份 | 设备身份 |
+| CD | 厂商生成测试 CD，CSA 发正式 CD | 合规声明 |
+| PICS | 厂商，可用 PICS-generator 辅助 | 测试范围 |
+| Factory 分区 | `esp-matter-mfg-tool` | passcode、discriminator、证书、设备信息 |
+
+**认证只证明"下限"。** 通过认证的设备，在它声明的 PICS 范围内能被标准控制器发现、配网、读写；但订阅稳定性、OTA 回滚、多管理员体验、断网恢复，这些是实现质量，认证不保证。选型时除了看证书，还要看实际生态里的表现。
+
+## 十、验证清单
+
+1. 设备能被 `chip-tool` 用 BLE 配网，日志出现 `Secure Session to Device Established`（PASE 成功）。
+2. 配网后 `chip-tool` 能 read 到 Basic Information 的 Vendor ID/Product ID/Software Version。
+3. 目标 endpoint 的 Device Type 与产品定义一致，必选 Cluster 齐全（用通配符 read 一遍对照）。
+4. On/Off、Level、Color 等命令能改变硬件，设备端 `matter esp attribute get` 读到的值与控制器一致。
+5. 订阅在属性变化时能上报，max-interval 到期能收到心跳；控制器断开后订阅能恢复。
+6. 多管理员：第二个控制器能通过 commissioning window 加入，两个 fabric 都能控制。
+7. OTA：新固件版本号更大，升级后 Software Version 属性变化；若设计了回滚，失败能回滚。
+8. 认证材料齐全：PAA/PAI/DAC、CD、PICS、Test Harness 报告、DCL 记录。
+
+---
+
+## 参考资料
+
+1. Matter SDK 文档，Home《What is Matter?》与《Architecture Overview》：Matter 的应用层定位、基于 IP、Wi-Fi/Thread 传输，以及七层协议栈的职责划分。[https://project-chip.github.io/connectedhomeip-doc/](https://project-chip.github.io/connectedhomeip-doc/)
+2. Matter SDK 文档，《List of currently defined spec clusters》：Cluster 名称与十六进制 ID（On/Off 0x0006、Level Control 0x0008、Color Control 0x0300、Temperature Measurement 0x0402 等）。[https://project-chip.github.io/connectedhomeip-doc/ids_and_codes/spec_clusters.html](https://project-chip.github.io/connectedhomeip-doc/ids_and_codes/spec_clusters.html)
+3. Matter SDK 文档，《List of currently defined spec device types》：Device Type 名称与 ID（On/Off Light 0x0100、Color Temperature Light 0x010C、Thermostat 0x0301 等）。[https://project-chip.github.io/connectedhomeip-doc/ids_and_codes/spec_device_types.html](https://project-chip.github.io/connectedhomeip-doc/ids_and_codes/spec_device_types.html)
+4. Matter SDK 文档，《Working with the CHIP Tool》：BLE-WiFi / BLE-Thread / onnetwork / code 配网、read/write/subscribe/invoke、通配符、多管理员与 commissioning window。[https://project-chip.github.io/connectedhomeip-doc/development_controllers/chip-tool/chip_tool_guide.html](https://project-chip.github.io/connectedhomeip-doc/development_controllers/chip-tool/chip_tool_guide.html)
+5. Espressif，ESP-Matter《Developing with the SDK》：ESP-Matter 工程结构、chip-tool 默认配网值、设备控制台命令、数据模型与属性回调代码。[https://docs.espressif.com/projects/esp-matter/en/latest/esp32/developing.html](https://docs.espressif.com/projects/esp-matter/en/latest/esp32/developing.html)
+6. Espressif，ESP-Matter《Matter Certification》：CSA 会员与 VID、PAA/PAI/DAC、CD 的 provisional/official、PICS、Test Harness 版本映射、DCL、Thread 产品证书。[https://docs.espressif.com/projects/esp-matter/en/latest/esp32/certification.html](https://docs.espressif.com/projects/esp-matter/en/latest/esp32/certification.html)
+7. Espressif，ESP-Matter《FAQs》：mDNS 5353 冲突、code-driven cluster 的 `ESP_ERR_NOT_SUPPORTED`、chip stack lock、RIO、OTA 版本号、NVS 大小等。[https://docs.espressif.com/projects/esp-matter/en/latest/esp32/faq.html](https://docs.espressif.com/projects/esp-matter/en/latest/esp32/faq.html)
+8. OpenThread，OpenThread Border Router：Thread 与 IP 网之间的双向连通、mDNS/SRP、TREL、外部配网与入口过滤。[https://openthread.io/guides/border-router](https://openthread.io/guides/border-router)
+9. Connectivity Standards Alliance，Matter 官方页面：Matter 的定位、认证与生态入口。[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)
