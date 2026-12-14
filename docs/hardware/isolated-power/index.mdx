@@ -1,0 +1,89 @@
+---
+title: "隔离电源与反激：变压器、RCD 钳位与安规"
+sidebar_position: 0
+description: "为什么 220 V 供电、隔离 CAN/RS-485 和强弱电共地必须用隔离电源；反激为什么是小功率主力，两页怎么读，安全边界在哪。"
+---
+
+# 隔离电源与反激：变压器、RCD 钳位与安规
+
+**这一栏解决什么问题**：你的板子要接 220 V，或者要和大功率电机、变频器、雷电浪涌共处一个柜子；又或者两块板隔着几十米，地电位差能把 RS-485 收发器打坏。这时候「加一个 DC-DC 模块」不够——你需要的是**电气隔离**：输入和输出之间没有直流通路，能量靠磁场或光传过去。可一旦做了隔离，变压器怎么设计、爬电距离留多少、Y 电容选多大、耐压测试怎么过，就全来了。
+
+这一栏讲的是**小功率隔离电源**，重点是 220 V 输入的离线反激，也覆盖 5～48 V 输入的隔离辅助电源。它不教你怎么画开关电源芯片的外围（那是数据手册和参考设计的事），而是教你在换功率、换磁芯、换安规等级时**还能自己算**。
+
+```mermaid
+flowchart TD
+  A["需要一路电源"] --> B{"输入和输出之间<br/>允许有直流通路吗"}
+  B -- "允许" --> C["非隔离：LDO / buck / boost"]
+  B -- "不允许" --> D{"为什么隔离"}
+  D -- "人身安全 / 安规" --> E["离线反激<br/>变压器 + 光耦或 PSR"]
+  D -- "地电位差 / 共模噪声" --> F["隔离 DC-DC<br/>推挽 / 反激 / 模块"]
+  D -- "雷击浪涌 / 故障隔离" --> G["隔离 + TVS + 爬电距离"]
+  E --> H["01 反激与变压器"]
+  F --> H
+  G --> I["02 隔离、反馈与安规"]
+  H --> I
+```
+
+## 什么时候必须隔离
+
+| 场景 | 要不要隔离 | 原因 | 去哪页 |
+| --- | --- | --- | --- |
+| 220 V 市电给低压控制板供电 | 必须 | 人身安全，安规强制 | [01 反激](./01-flyback) → [02 安规](./02-isolation-safety) |
+| 隔离 CAN、RS-485、隔离串口 | 通常要 | 两端地电位差、共模电压 | [02 安规](./02-isolation-safety)、[RS-485](../fieldbus/01-rs485) |
+| 电机驱动、变频器旁边的控制板 | 通常要 | 开关噪声、共模干扰、故障隔离 | [02 安规](./02-isolation-safety) |
+| 电池供电的低压板 | 通常不要 | 没有安规隔离要求，共地即可 | [电源拓扑](../power/01-topology) |
+| 同一块板上的 5 V 转 3.3 V | 不要 | 共地，非隔离 buck/LDO 更便宜 | [电源拓扑](../power/01-topology) |
+| 以太网口 | 变压器隔离 | 网口变压器本身就是隔离边界 | [以太网硬件](../ethernet/02-magnetics-poe) |
+
+「隔离」不等于「安全」：功能隔离只是让电路正常工作，不保证人身安全；基本隔离、加强隔离才是安规概念。这几类怎么分、爬电距离怎么查，见 [02](./02-isolation-safety)。
+
+## 反激为什么是小功率隔离的主力
+
+隔离拓扑不止反激：正激、推挽、半桥、全桥都能隔离。但 100 W 以下、单路或多路输出、成本敏感的场景，反激几乎是默认答案：
+
+- **一个开关管**：不需要半桥/全桥的上下管和死区，驱动最简单；
+- **变压器兼做储能电感**：不需要额外的输出电感，元件少；
+- **多路输出容易**：加一个绕组就是一路，交叉调整率靠耦合和假负载控制；
+- **宽压输入**：85～265 Vac 全范围，靠占空比和峰值电流调节。
+
+代价是：变压器要留气隙、漏感会产生电压尖峰、输出纹波比正激大、CCM 下有右半平面零点。这些代价怎么算、怎么压，就是 [01](./01-flyback) 的内容。
+
+## 两页怎么读
+
+1. [01 反激变换器：从拓扑到变压器](./01-flyback)：先讲能量怎么存、怎么送，DCM 与 CCM 怎么判，反射电压与开关管耐压怎么算；再给一套 5 V/1 A、85～265 Vac 的完整算例（Lp、Np、Ns、Ipk、气隙、磁芯、Bmax），最后讲 RCD 钳位、输出整流、光耦加 TL431 与 PSR 两条反馈路线。这一页回答「电路怎么工作、变压器怎么定」。
+2. [02 隔离、反馈与安规：爬电距离、Y 电容与认证](./02-isolation-safety)：功能/基本/加强隔离的区别，爬电距离与电气间隙怎么查表，变压器怎么做出安全挡墙，Y 电容的容值与漏电流，光耦 CTR 与 TL431 的老化，IEC 62368-1 与 hipot，共模路径与高压布局。这一页回答「怎么做到能过安规、能长期可靠」。
+
+顺序不要反：**先懂工作过程，再谈安规间距**。不懂反激的人做安规，只会把间距堆得很大，却不知道变压器内部和 Y 电容才是最容易出问题的地方。
+
+## 和站内其他页的分工
+
+- [电源拓扑](../power/01-topology)：LDO、buck、boost 这些非隔离拓扑的选型与损耗计算，是本栏的前置。
+- [保护电路](../power/06-protection)：TVS、保险丝、反接保护、浪涌，是隔离电源输入端的配套。
+- [PCB 与 EMC](../pcb/05-emc-basics) 与 [地平面与回流](../pcb/03-ground-return)：隔离带怎么布、共模电流怎么回流，本栏只讲原理，布局细节在那两页。
+- [以太网硬件](../ethernet/02-magnetics-poe)：网口变压器与 PoE 的隔离边界，是隔离技术在数据接口上的另一个例子。
+- [RS-485](../fieldbus/01-rs485)：隔离收发器为什么还需要隔离电源，本栏的 02 有专门一节。
+
+## 安全边界
+
+:::danger[220 V 不是「小心一点」就能碰的]
+1. **断电不等于没电**：母线电容可能存着 375 V、数焦耳到数十焦耳的能量（100 μF/375 V 约 7 J，足以致命），断电后要等放电电阻把电压降下来，或用万用表确认低于安全值再动手。
+2. **普通探头不能测初级**：无源探头的地夹接市电热地会短路、炸探头、炸板子；测初级 `Vds` 必须用差分探头或隔离变压器。
+3. **上电先串灯泡或限流**：第一次上电用隔离变压器加白炽灯/限流电阻，炸管时能限住能量。
+4. **认证只认实测**：爬电距离、耐压、漏电流、温升都要按整机标准在实验室测，本栏给的数值是设计起点，不是认证结论。
+:::
+
+## 下一步
+
+- 从反激的工作过程开始 → [01 反激变换器](./01-flyback)
+- 直接看安规与变压器结构 → [02 隔离、反馈与安规](./02-isolation-safety)
+- 还没定拓扑 → [电源拓扑：LDO 与 DCDC 怎么选](../power/01-topology)
+- 输入端要加保护 → [保护电路](../power/06-protection)
+- 回到 [硬件开发](../)
+
+---
+
+## 参考资料
+
+1. STMicroelectronics，TN0023《Discontinuous flyback transformer description and design parameters》，Doc ID 12864 Rev 2：DCM 反激变压器的设计流程与算例。[https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf](https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf)
+2. STMicroelectronics，AN1897《VIPower: low-cost universal input DVD supply with the VIPer22A-E》，DocID10240 Rev 2：85～265 Vac 输入、TL431 加光耦反馈、RCD/稳压管钳位与变压器规格。[https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf](https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf)
+3. Texas Instruments，SLUP419《Demystifying Clearance and Creepage Distance for High-Voltage End Equipment》：爬电距离、电气间隙、污染等级、材料组与 IEC 62368-1 的查表方法。[https://www.ti.com/lit/ml/slup419/slup419.pdf](https://www.ti.com/lit/ml/slup419/slup419.pdf)
