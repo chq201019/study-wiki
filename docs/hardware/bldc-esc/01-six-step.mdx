@@ -49,7 +49,7 @@ flowchart LR
 电角度 = 机械角度 × 极对数
 ```
 
-常见电机有 2～8 对极（AN885 第 3 页）。一对极的电机转一圈是一个电周期；七对极的电机转一圈是七个电周期。控制器只关心电角度，因为换相只跟电角度有关。
+常见电机有 2～8 对极（AN885 第 4 页）。一对极的电机转一圈是一个电周期；七对极的电机转一圈是七个电周期。控制器只关心电角度，因为换相只跟电角度有关。
 
 一个电周期 360 电角度，按 60 度切成六段，就是六个扇区。每个扇区里 **两相通电、一相悬空**：一相接到母线上桥，一相接到地下桥，第三相的两个开关都关断。每走过一个扇区，换一次相，所以一个电周期换六次，这就是「六步」的来源。
 
@@ -111,7 +111,7 @@ flowchart LR
 
 | 安装方式 | 一个电周期内的霍尔状态 | 000 / 111 | 典型现象 |
 | --- | --- | --- | --- |
-| 120° | 001、101、100、110、010、011 六个 | 不出现，出现即为故障 | 每个状态对应一个 60° 扇区，最常用 |
+| 120° | 001、011、010、110、100、101 六个 | 不出现，出现即为故障 | 每个状态对应一个 60° 扇区，最常用 |
 | 60° | 六个状态中夹着 000 和 111 | 会出现 | 三个霍尔有重叠区，换相表与 120° 不同 |
 
 AN885 的 Table 3 就是 60° 安装的例子，表里能直接看到 000 和 111 两种输入。120° 安装如果读到 000 或 111，说明霍尔线断了、磁钢掉了、或者接线顺序错了。Microchip 的 dsPIC33AK 数据手册里专门有一个 Hall State Error 中断：检测到 000 或 111 就置位，就是这个道理。工程上不要「猜一个状态继续转」，正确做法是立刻关断输出并报故障。
@@ -202,14 +202,14 @@ void hall_isr(void)
 
 ### 分压与虚拟中性点
 
-无感方案不装霍尔，靠悬空相的反电势判断位置。反电势的绝对值随转速上升，但控制器只能测端电压，端电压里还叠着中性点电压。TI 的 SPRABQ7 给出的做法是：三个端电压各用电阻分压送到 ADC，另外用三个等值电阻造一个「虚拟中性点」，或者直接用软件算：
+无感方案不装霍尔，靠悬空相的反电势判断位置。反电势的绝对值随转速上升，但控制器只能测端电压，端电压里还叠着中性点电压。TI 的 SPRABQ7A 给出的做法是：三个端电压各用电阻分压送到 ADC，另外用三个等值电阻造一个「虚拟中性点」，或者直接用软件算：
 
 ```text
 Vn = (Va + Vb + Vc) / 3
 Ec = Vc - Vn
 ```
 
-其中 Vn 是中性点电压，Ec 是 C 相的反电势。三相平衡、只有两相有电流时，这两个式子是成立的；SPRABQ7 还提醒，在过零点处三相反电势之和为零，所以 `Va + Vb + Vc = 3Vn`。分压电阻要按 ADC 量程选，滤波电容只需要 nF 级，用来滤掉 PWM 的斩波频率，不能大到把换相边沿也滤平。
+其中 Vn 是中性点电压，Ec 是 C 相的反电势。三相平衡、只有两相有电流时，这两个式子是成立的；SPRABQ7A 还提醒，在过零点处三相反电势之和为零，所以 `Va + Vb + Vc = 3Vn`。分压电阻要按 ADC 量程选，滤波电容只需要 nF 级，用来滤掉 PWM 的斩波频率，不能大到把换相边沿也滤平。
 
 算例：24 V 母线、3.3 V ADC，分压比至少 24 / 3.3 ≈ 7.3，工程上取 10:1 留余量；三个分压电阻用 1% 精度，否则虚拟中性点会偏，过零点跟着偏。电阻取大一点可以减小对电机的负载，但太大又容易被 ADC 输入阻抗和噪声影响，通常几十 kΩ 量级，按 ADC 手册的输入阻抗核算。
 
@@ -232,7 +232,7 @@ flowchart TD
   H --> A
 ```
 
-SPRABQ7 把 30 度的延迟写得很具体：设上一次电周期内采样计数为 `v_timer`，则 30 度对应的采样周期数是 `v_timer / 12`（因为 30/360 = 1/12）。工程上更简单的等价做法是：**过零事件之间的间隔就是 60 度，取它的一半就是 30 度**。下面这段代码按这个思路写，并留出滤波延迟的扣减。
+SPRABQ7A 把 30 度的延迟写得很具体：设上一次整转（一整圈）内的采样计数为 `v_timer`，则 30 度对应的采样周期数是 `v_timer / 12`（因为 30/360 = 1/12）。注意这里的 360 度是一整圈，不是电周期；多对极电机上两者差一个极对数。工程上更简单的等价做法是：**过零事件之间的间隔就是 60 电角度，取它的一半就是 30 电角度**。下面这段代码按这个思路写，并留出滤波延迟的扣减。
 
 ```c
 typedef struct {
@@ -279,8 +279,8 @@ void zc_on_edge(uint32_t now)
 
 两个细节：
 
-- **消隐**。每次换相瞬间，母线上会有很大的 dV/dt 和 dI/dt，采样点会被毛刺带偏。SPRABQ7 的做法是换相后丢弃最初几次扫描，代码里叫 `NOISE_WIN`，窗口长度跟功率管、母排电感和电流有关，低速时可以设长一点，高速时随时间缩短。
-- **超前角**。AN1160 提到，换相延迟可以写成「30 度减去滤波时间，再减去相位超前角」。适当超前能补偿滤波延迟和绕组时间常数，让电流更早建立；超前太多会让定子磁场跑到转子前面太远，出现反向转矩和电流尖峰。先从 0 度开始，用示波器看相电流与反电势是否对齐，再一点点加。
+- **消隐**。每次换相瞬间，母线上会有很大的 dV/dt 和 dI/dt，采样点会被毛刺带偏。SPRABQ7A 的做法是换相后丢弃最初几次扫描，代码里叫 `NOISE_WIN`，窗口长度跟功率管、母排电感和电流有关，低速时可以设长一点，高速时随时间缩短。
+- **超前角**。AN1160 提到，过零之后到换相之前的那段等待可以写成「30 电角度加上多数表决滤波器引入的延迟，再减去相位超前角」。适当超前能补偿滤波延迟和绕组时间常数，让电流更早建立；超前太多会让定子磁场跑到转子前面太远，出现反向转矩和电流尖峰。先从 0 度开始，用示波器看相电流与反电势是否对齐，再一点点加。
 
 ### 有感与无感怎么选
 
@@ -295,7 +295,7 @@ void zc_on_edge(uint32_t now)
 
 ## PWM 调制与死区
 
-六步换相只决定「哪两相通电」，通电多少由 PWM 决定。SPRABQ7 把斩波方式分成两类：
+六步换相只决定「哪两相通电」，通电多少由 PWM 决定。SPRABQ7A 把斩波方式分成两类：
 
 - **硬斩波（hard chopping）**：同一时刻把上下两个导通管一起开关。功率板只需要三路脉冲，硬件简单；缺点是电流纹波大。
 - **软斩波（soft chopping）**：下桥在整个 120 度里保持导通，只斩上桥。功率板要处理六路 PWM，但电流纹波小。
@@ -353,6 +353,7 @@ typedef enum {
 
 static start_state_t g_start = START_IDLE;
 static uint32_t g_t0;
+static uint32_t g_ramp_t0;          /* 进入 RAMP 的时刻，用于整体超时 */
 static uint32_t g_ramp_us = 2000;   /* 初始换相间隔，按电机调 */
 
 void start_task(uint32_t now)
@@ -365,6 +366,7 @@ void start_task(uint32_t now)
         if (now - g_t0 >= 200000u) {   /* AN1160 示例：200 ms */
             g_start = START_RAMP;
             g_t0 = now;
+            g_ramp_t0 = now;           /* 超时基准单独记，不能被步进间隔刷新 */
             g_ramp_us = 2000;
         }
         break;
@@ -380,7 +382,7 @@ void start_task(uint32_t now)
             g_start = START_RUN;
             zc_enable();
         }
-        if (now - g_t0 > 2000000u) {    /* 2 s 还没切过去 */
+        if (now - g_ramp_t0 > 2000000u) {    /* 2 s 还没切过去 */
             g_start = START_FAULT;
             fault_raise(FAULT_START_TIMEOUT);
         }
@@ -421,7 +423,7 @@ void start_task(uint32_t now)
 
 不要只看「电机转了」。按下面顺序测，每一步都能定位到具体环节：
 
-1. **手动慢转**：断开功率电，用手转电机，串口打印三个霍尔状态。应该看到 001→101→100→110→010→011 循环；出现 000/111 就是接线或霍尔问题。
+1. **手动慢转**：断开功率电，用手转电机，串口打印三个霍尔状态。按正转方向应该看到 001→011→010→110→100→101 循环（反转则是相反顺序）；出现 000/111 就是接线或霍尔问题。
 2. **相电压**：示波器三路差分探头看相电压，确认每个扇区只有两相在斩波，第三相是悬空的反电势梯形波。
 3. **过零对齐**：同时看悬空相反电势和换相信号，过零点应该在换相后 30 电角度，误差大说明延迟或滤波没算对。
 4. **相电流**：电流探头看相电流，平顶应该基本平直；换相点有明显尖峰说明死区或续流有问题。
@@ -452,8 +454,8 @@ void start_task(uint32_t now)
 
 ## 参考资料
 
-- Microchip，AN885《Brushless DC (BLDC) Motor Fundamentals》，DS00885A：反电势公式、霍尔 60°/120° 安装、Table 3 的 60° 换相表。[AN885](https://ww1.microchip.com/downloads/en/Appnotes/00885a.pdf)
-- Microchip，AN1160《Sensorless BLDC Control with Back-EMF Filtering Using a Majority Function》，DS01160B：过零在换相后 30°、虚拟中性点、消隐与滤波、200 ms 对齐。[AN1160](https://ww1.microchip.com/downloads/en/AppNotes/01160b.pdf)
-- Texas Instruments，SPRABQ7A《Sensorless Trapezoidal Control of BLDC Motors》：硬/软斩波、单电阻采样、NOISE_WIN、30° 延迟 v_timer/12。[SPRABQ7A](https://www.ti.com/lit/an/sprabq7a/sprabq7a.pdf)
+- Microchip，AN885《Brushless DC (BLDC) Motor Fundamentals》，DS00885A：反电势公式（第 12 页）、2～8 对极（第 4 页）、霍尔 60°/120° 安装、Table 3 的 60° 换相表。[AN885](https://ww1.microchip.com/downloads/en/Appnotes/00885a.pdf)
+- Microchip，AN1160《Sensorless BLDC Control with Back-EMF Filtering Using a Majority Function》，DS01160B：过零在换相后 30°、虚拟中性点、消隐与滤波、200 ms 对齐（第 15 页）、30° + 滤波延迟 − 超前角。[AN1160](https://ww1.microchip.com/downloads/en/AppNotes/01160b.pdf)
+- Texas Instruments，SPRABQ7A《Sensorless Trapezoidal Control of BLDC Motors》：硬/软斩波、单电阻采样、NOISE_WIN、30° 延迟 `v_timer/12`（第 10 页，`v_timer` 为一整圈的采样计数）。[SPRABQ7A](https://www.ti.com/lit/an/sprabq7a/sprabq7a.pdf)
 - Texas Instruments，DRV8308 数据手册 SLVSCF7B，Table 2 Standard 120° Commutation：120° 三霍尔换相表与非法状态 1X/2X。[DRV8308](https://www.ti.com/lit/ds/symlink/drv8308.pdf)
 - Microchip，dsPIC33AK256MPS306 数据手册 20.7.1 Hall State Error：000/111 视为非法霍尔状态。[Hall State Error](https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-D2200056-E6D2-42A7-9368-AD030724D356.html)

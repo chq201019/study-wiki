@@ -50,9 +50,13 @@ MySensor/
 ```ini
 name=MySensor
 version=1.2.0
-author=chennet
+author=chennet <chennet@example.com>
+maintainer=chennet <chennet@example.com>
+sentence=Read temperature and humidity from a DHT sensor.
+paragraph=Reads DHT22 temperature and humidity with checksum verification.
+category=Sensors
+url=https://example.com/
 architectures=esp32
-depends=Wire
 includes=MySensor.h
 ```
 
@@ -85,12 +89,12 @@ includes=MySensor.h
 
 | 顺序 | 位置 | 说明 |
 | --- | --- | --- |
-| 1 | 当前 sketch 目录 | 自己写的同名头文件优先 |
-| 2 | 库目录（`libraries/`） | 多个库有同名头文件时**按字母序取第一个** |
-| 3 | 核心包目录 | `packages/esp32/hardware/esp32/x.x.x/` |
-| 4 | 工具链 include | 标准 C/C++ 头 |
+| 1 | 当前 sketch 目录 | 编译器默认加进搜索路径，自己写的同名头文件优先 |
+| 2 | 核心库目录与 variant 目录 | `{build.core}`、`{build.variant}`，`Arduino.h` 就在这里 |
+| 3 | 工具链标准头 | 如 avr-gcc 的 `avr/include` |
+| 4 | 已安装的库（`libraries/`） | 前三个位置都没有，才到库里找 |
 
-**所以两个库都提供 `config.h` 时会撞车**，且报错信息完全看不出原因。判断方法：编译时打开"显示详细输出"，看 `-I` 参数里的路径顺序。
+**所以两个库都提供 `config.h` 时会撞车**，且报错信息完全看不出原因。`arduino-cli` 不会把两个库都加进来，而是按优先级规则选一个：`--library` 显式指定 > 架构兼容 > 库名与文件夹名和 include 的匹配程度 > 架构优化 > 位置优先级 > 最近匹配，最后才是字母序。判断方法：编译时打开"显示详细输出"，看 `-I` 参数里的路径顺序。
 
 **ESP32 库目录位置**（Windows）：
 
@@ -124,7 +128,7 @@ flowchart LR
 
 ## 5. 写一个库的骨架：头文件与 `begin()` 契约
 
-目标：把"读 DHT11 温湿度"封装成一个能交付的库。三条设计约定先立好：
+目标：把"读 DHT 温湿度"封装成一个能交付的库。下面的示例按常见 DHT22 的 16 位格式解码；换别的型号要对照它的数据手册，必要时另写分支。三条设计约定先立好：
 
 | 约定 | 原因 |
 | --- | --- |
@@ -142,7 +146,7 @@ class MyDHT {
 public:
   enum class Err : uint8_t { Ok = 0, NoResponse, BadChecksum };
 
-  explicit MyDHT(uint8_t pin, uint8_t type = 11);
+  explicit MyDHT(uint8_t pin, uint8_t type = 22);
 
   /* 返回 false 时 err() 给出原因；重复调用是安全的 */
   bool begin();
@@ -402,5 +406,6 @@ MyProject/
 - Arduino，《Library specification（1.5 格式，rev. 2.2）》：`library.properties` 全部字段与必填规则、根目录名 63 字符上限、`src/` 递归编译且只有它在 include 路径、`examples` 小写约定、`keywords.txt` 四字段与 tab 分隔、`precompiled`/`dot_a_linkage`、`.development` 与索引器——https://arduino.github.io/arduino-cli/1.6/library-specification/
 - Espressif，《Arduino as an ESP-IDF component》：`idf.py add-dependency "espressif/arduino-esp32^4.0.0"`、`CONFIG_FREERTOS_HZ` 必须为 1000、`Autostart Arduino setup and loop on boot` 与 `initArduino()`、给库加 `idf_component_register(REQUIRES arduino-esp32)`——https://docs.espressif.com/projects/arduino-esp32/en/latest/esp-idf_component.html
 - Espressif，ESP-IDF《Build System》：组件目录与 `idf_component_register()` 的 `SRCS`/`INCLUDE_DIRS`/`PRIV_REQUIRES`/`REQUIRES` 参数、`COMPONENT_LIB` 目标——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html
+- Arduino，《Sketch build process（arduino-cli 1.6 文档）》：`.ino` 按文件夹名优先、其余按字母序拼接，核心库/variant/工具链标准头的预定义搜索路径，以及同名头文件的库优先级链（`--library`、架构兼容、名称匹配、位置、最近匹配、字母序）——https://arduino.github.io/arduino-cli/1.6/sketch-build-process/
 - Semantic Versioning 2.0.0：主/次/补丁号的含义与兼容性规则——https://semver.org/
 - Arduino，`arduino/library-registry`：Library Manager 的收录条件与索引流程——https://github.com/arduino/library-registry

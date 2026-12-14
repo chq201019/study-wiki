@@ -257,5 +257,71 @@
     "Q 只有一条：hardware/index.mdx 十九→二十 + 步进电机专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（无刷电机之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常；publish 挂在 push 之后先查 git ls-remote 再用 --skip-build。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-028.json。"
-  ]
+  ],
+  "verify": {
+    "pages": 4,
+    "claims": 195,
+    "correct": 177,
+    "fixed": 18,
+    "downgraded": 0,
+    "per_page": {
+      "docs/course/l2-programming-model/state-machine.mdx": {
+        "claims": 45,
+        "correct": 42,
+        "fixed": 3,
+        "lines_after": 408
+      },
+      "docs/course/l3-arduino/02-library.mdx": {
+        "claims": 48,
+        "correct": 44,
+        "fixed": 4,
+        "lines_after": 311
+      },
+      "docs/course/l6-system/storage.mdx": {
+        "claims": 52,
+        "correct": 46,
+        "fixed": 6,
+        "lines_after": 290
+      },
+      "docs/hardware/bldc-esc/01-six-step.mdx": {
+        "claims": 50,
+        "correct": 45,
+        "fixed": 5,
+        "lines_after": 335
+      }
+    },
+    "sources": [
+      "https://docs.zephyrproject.org/latest/services/smf/index.html",
+      "https://www.state-machine.com/qpc/",
+      "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html",
+      "https://arduino.github.io/arduino-cli/1.6/library-specification/",
+      "https://arduino.github.io/arduino-cli/1.6/sketch-build-process/",
+      "https://docs.espressif.com/projects/arduino-esp32/en/latest/esp-idf_component.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+      "https://semver.org/",
+      "https://github.com/arduino/library-registry",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/nvs_flash.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/fatfs.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/wear-levelling.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/spiffs.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html",
+      "https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md",
+      "https://components.espressif.com/components/joltwallet/littlefs",
+      "https://ww1.microchip.com/downloads/en/Appnotes/00885a.pdf",
+      "https://ww1.microchip.com/downloads/en/AppNotes/01160b.pdf",
+      "https://www.ti.com/lit/an/sprabq7a/sprabq7a.pdf",
+      "https://www.ti.com/lit/ds/symlink/drv8308.pdf",
+      "https://www.ti.com/lit/ds/symlink/drv8353.pdf",
+      "https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-D2200056-E6D2-42A7-9368-AD030724D356.html"
+    ],
+    "source_check": "23/23 返回 200，失败 0",
+    "record": "_ops/rounds/round-028-verify.md",
+    "tested": "gate --round（仅 V 4 页）--strict 0 错 0 警；check_docid/check_jsx_safe/check_links/check_mdx_all/check_frontmatter/check_sidebar 全过；btn_fsm 断言 clang -std=c11 -Wall -Wextra 重跑 exit 0",
+    "notes": [
+      "本步只改 4 个 V 页，未动 sidebars.ts、E1/E2/Q 页与 wiki_state.json。",
+      "主要改正：library.properties 必填字段、include 搜索顺序与同名头文件裁决、NVS 两个内置分区尺寸、WL 默认扇区 4096、esp_littlefs 已移除 max_files、SPIFFS/FAT 掉电表述降级、AN885 页码、120° 霍尔状态顺序、SPRABQ7A 的 v_timer 口径、AN1160 超前角符号、启动 2 s 超时基准、手动慢转顺序。",
+      "本步按流程未跑 npm run build，留给复核步骤统一构建。"
+    ]
+  }
 }
