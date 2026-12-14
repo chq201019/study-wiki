@@ -1505,8 +1505,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ESP-IDF v6.1.1 构建系统文档与源码核对 40 条：正确 33、已改正 7（含 1 处降级）。组件注册、依赖、Kconfig 大体正确；SRC_DIRS 不递归、COMPONENT_LIB 变量语义、soc_caps.h 路径、require: no 语义、dependencies.lock 提交边界已改。",
-      "source_count": 6
+      "notes": "对 ESP-IDF v6.1.1 构建系统文档与源码核对 40 条：正确 33、已改正 7（含 1 处降级）。组件注册、依赖、Kconfig 大体正确；SRC_DIRS 不递归、COMPONENT_LIB 变量语义、soc_caps.h 路径、require: no 语义、dependencies.lock 提交边界已改。"
     },
     "docs/course/l2-programming-model/freertos.mdx": {
       "title": "FreeRTOS 多任务",
@@ -1588,8 +1587,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ESP-IDF 日志/Fatal Errors/Core Dump/IDF Monitor 文档与源码核对 46 条：正确 39、已改正 7（含 1 处降级）。日志分级、panic handler、core dump 流程大体正确；Task WDT 默认只警告、打印内容、RTC WDT 作用阶段、默认分区不带 coredump、openocd/gdb 两条命令已改。",
-      "source_count": 7
+      "notes": "对 ESP-IDF 日志/Fatal Errors/Core Dump/IDF Monitor 文档与源码核对 46 条：正确 39、已改正 7（含 1 处降级）。日志分级、panic handler、core dump 流程大体正确；Task WDT 默认只警告、打印内容、RTC WDT 作用阶段、默认分区不带 coredump、openocd/gdb 两条命令已改。"
     },
     "docs/course/l2-programming-model/partition-ota.mdx": {
       "title": "分区表与 OTA",
@@ -1631,8 +1629,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ESP-IDF 分区表/OTA/HTTPS OTA/Core Dump 文档与源码核对 48 条：正确 37、已改正 11（含 2 处降级）。分区布局、otadata、回滚大体正确；fat 子类型、bootloader 偏移、otadata 0x2000、PARTITION_TABLE_FILENAME、otadata 双记录、esp_https_ota 组件归属、target_add_binary_data、HTTP 威胁模型、菜单路径已改。",
-      "source_count": 6
+      "notes": "对 ESP-IDF 分区表/OTA/HTTPS OTA/Core Dump 文档与源码核对 48 条：正确 37、已改正 11（含 2 处降级）。分区布局、otadata、回滚大体正确；fat 子类型、bootloader 偏移、otadata 0x2000、PARTITION_TABLE_FILENAME、otadata 双记录、esp_https_ota 组件归属、target_add_binary_data、HTTP 威胁模型、菜单路径已改。"
     },
     "docs/course/l2-programming-model/ring-buffer.mdx": {
       "title": "环形缓冲：中断与任务之间怎么传数据",
@@ -1654,12 +1651,12 @@
     "docs/course/l2-programming-model/state-machine.mdx": {
       "title": "状态机：把 loop 里的 if 拆干净",
       "section": "course/l2-programming-model",
-      "lines": 196,
+      "lines": 408,
       "status": "expanded",
       "lane": "E1",
       "round": 27,
-      "claim_score": 5,
-      "desc_len": 61,
+      "claim_score": 17,
+      "desc_len": 76,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1671,12 +1668,12 @@
     "docs/course/l3-arduino/02-library.mdx": {
       "title": "Arduino 库是怎么工作的",
       "section": "course/l3-arduino",
-      "lines": 181,
+      "lines": 306,
       "status": "expanded",
       "lane": "E1",
       "round": 27,
-      "claim_score": 0,
-      "desc_len": 76,
+      "claim_score": 2,
+      "desc_len": 118,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1846,7 +1843,7 @@
       "status": "verified",
       "lane": "V",
       "round": 27,
-      "claim_score": 38,
+      "claim_score": 39,
       "desc_len": 102,
       "issues": [],
       "claims_checked": 0,
@@ -1875,8 +1872,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 177 行补到 341 行：GPIO 矩阵与 IO_MUX、复用与 AF 编号、上下拉/驱动强度/开漏、中断类型与 ISR 纪律、ESP32/STM32 差异、strapping、电平转换、按键去抖与电气坑；≥3 段代码、矩阵 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 177 行补到 341 行：GPIO 矩阵与 IO_MUX、复用与 AF 编号、上下拉/驱动强度/开漏、中断类型与 ISR 纪律、ESP32/STM32 差异、strapping、电平转换、按键去抖与电气坑；≥3 段代码、矩阵 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l4-peripherals/i2c-spi-uart.mdx": {
       "title": "I2C / SPI / UART",
@@ -1986,8 +1982,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 122 行补到 294 行：电容触摸原理与基线跟踪、触摸中断/低功耗、DVP/MIPI 接口与像素时钟、一帧图像的通路、DMA/双缓冲、曝光/白平衡、花屏与丢帧排查；≥3 段代码、数据通路 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 4
+      "notes": "从 122 行补到 294 行：电容触摸原理与基线跟踪、触摸中断/低功耗、DVP/MIPI 接口与像素时钟、一帧图像的通路、DMA/双缓冲、曝光/白平衡、花屏与丢帧排查；≥3 段代码、数据通路 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l5-wireless/ble.mdx": {
       "title": "BLE 深度",
@@ -2389,12 +2384,12 @@
     "docs/course/l6-system/storage.mdx": {
       "title": "存储",
       "section": "course/l6-system",
-      "lines": 164,
+      "lines": 289,
       "status": "expanded",
       "lane": "E1",
       "round": 27,
-      "claim_score": 19,
-      "desc_len": 53,
+      "claim_score": 34,
+      "desc_len": 74,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -5092,7 +5087,7 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 93,
+      "lines": 94,
       "status": "polished",
       "lane": "Q",
       "round": 27,
@@ -5104,8 +5099,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "硬件板块首页把横向专题数从「十七个」改为「十八个」，并在专题表尾补「NFC 与 RFID」入口，指向 ./nfc/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「十七个」改为「十八个」，并在专题表尾补「NFC 与 RFID」入口，指向 ./nfc/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -16784,8 +16778,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 Bluetooth SIG Mesh Protocol v1.1.1、Assigned Numbers、ESP-IDF BLE Mesh 文档与 Zephyr/BlueZ 核对 46 条：正确 40、已改正 6。配网流程、角色、密钥分发大体正确；Provisioning Failed 方向、地址保留区间、TTL 语义、Beacon 使能时机、事件名全称、错误码表号已改。",
-      "source_count": 8
+      "notes": "对 Bluetooth SIG Mesh Protocol v1.1.1、Assigned Numbers、ESP-IDF BLE Mesh 文档与 Zephyr/BlueZ 核对 46 条：正确 40、已改正 6。配网流程、角色、密钥分发大体正确；Provisioning Failed 方向、地址保留区间、TTL 语义、Beacon 使能时机、事件名全称、错误码表号已改。"
     },
     "docs/software/ble-mesh/02-models.mdx": {
       "title": "模型与网关：让灯真的亮起来",
@@ -16874,7 +16867,7 @@
       "status": "verified",
       "lane": "V",
       "round": 27,
-      "claim_score": 71,
+      "claim_score": 72,
       "desc_len": 119,
       "issues": [],
       "claims_checked": 0,
@@ -16907,8 +16900,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 300 行（id 01-reader-antenna）：13.56 MHz 读卡器芯片（RC522/PN532/ST25R）、天线调谐与 Q 值、寻卡与防冲突、ISO 14443A/B 与 ISO 15693、场强与距离、PCB 天线布局与 EMC。",
-      "source_count": 6
+      "notes": "新页 300 行（id 01-reader-antenna）：13.56 MHz 读卡器芯片（RC522/PN532/ST25R）、天线调谐与 Q 值、寻卡与防冲突、ISO 14443A/B 与 ISO 15693、场强与距离、PCB 天线布局与 EMC。"
     },
     "docs/hardware/nfc/02-cards-ndef.mdx": {
       "title": "卡片与标签：内存结构、NDEF 与克隆风险",
@@ -16917,7 +16909,7 @@
       "status": "verified",
       "lane": "V",
       "round": 27,
-      "claim_score": 38,
+      "claim_score": 36,
       "desc_len": 97,
       "issues": [],
       "claims_checked": 0,
@@ -16966,8 +16958,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 305 行（id 02-cards-ndef）：MIFARE Classic/Ultralight/NTAG 的内存结构、扇区与密钥、NDEF 记录与 TLV、读写命令流、UID/防克隆与安全边界、卡片选型。",
-      "source_count": 10
+      "notes": "新页 305 行（id 02-cards-ndef）：MIFARE Classic/Ultralight/NTAG 的内存结构、扇区与密钥、NDEF 记录与 TLV、读写命令流、UID/防克隆与安全边界、卡片选型。"
     },
     "docs/hardware/nfc/index.mdx": {
       "title": "NFC 与 RFID：13.56 MHz、读卡器与卡片/标签",
@@ -16997,8 +16988,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新栏目首页 54 行（不写 id、sidebar_position 0）：NFC 与 RFID 的频段/距离/协议分层、读卡器与卡片/标签两页分工、两页顺序、与 BLE/WiFi、安全与门禁场景的关系、克隆与资金安全边界。",
-      "source_count": 3
+      "notes": "新栏目首页 54 行（不写 id、sidebar_position 0）：NFC 与 RFID 的频段/距离/协议分层、读卡器与卡片/标签两页分工、两页顺序、与 BLE/WiFi、安全与门禁场景的关系、克隆与资金安全边界。"
+    },
+    "docs/hardware/bldc-esc/01-six-step.mdx": {
+      "title": "六步换相：换相表、霍尔与无感启动",
+      "section": "hardware/bldc-esc",
+      "lines": 333,
+      "status": "created",
+      "lane": "E2",
+      "round": 27,
+      "claim_score": 45,
+      "desc_len": 80,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/bldc-esc/02-esc-hardware.mdx": {
+      "title": "栅极驱动与保护：把三相桥做稳",
+      "section": "hardware/bldc-esc",
+      "lines": 354,
+      "status": "created",
+      "lane": "E2",
+      "round": 27,
+      "claim_score": 153,
+      "desc_len": 80,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/bldc-esc/index.mdx": {
+      "title": "无刷电机六步换相与 ESC：换相表、无感启动与栅极驱动",
+      "section": "hardware/bldc-esc",
+      "lines": 65,
+      "status": "created",
+      "lane": "E2",
+      "round": 27,
+      "claim_score": 6,
+      "desc_len": 66,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -17732,5 +17773,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T07:19:23.016Z"
+  "updated_at": "2026-12-14T07:20:05.621Z"
 }
