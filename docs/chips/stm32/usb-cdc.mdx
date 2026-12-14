@@ -7,7 +7,14 @@ description: USB 描述符是什么、CDC 虚拟串口怎么做到免驱、时�
 
 # 14 USB 设备：CDC 虚拟串口
 
-**本课目标**：让 STM32 插上电脑就是一个免驱串口。
+:::tip[本课目标]
+学完这一课，你应该能：
+
+1. 说清全速 USB 的电气与编码规则，知道 D+ 上拉、48 MHz 时钟、90Ω 差分阻抗各自解决什么问题；
+2. 看懂设备描述符、配置描述符、接口描述符、端点描述符这棵树，以及 CDC 为什么占两个接口；
+3. 算清 512 字节包缓冲区怎么分给端点，知道它和 CAN 共用；
+4. 写出不会丢数据的收发代码，并能按顺序排查枚举失败。
+:::
 
 ## 为什么用 USB 而不是串口
 
@@ -26,26 +33,68 @@ description: USB 描述符是什么、CDC 虚拟串口怎么做到免驱、时�
 :::danger[三个硬性条件]
 **① D+ 需要 1.5kΩ 上拉到 3.3V**
 
-这告诉主机"我是个全速设备"。
+这告诉主机"我是个全速设备"。USB 2.0 规定全速设备在 D+ 上有 1.5 kΩ 上拉，低速设备则在 D- 上拉；主机靠这个电平判断有没有设备插入、是哪种速度（USB 2.0 规范第 7.1.5 节）。
 
 **STM32F103 的部分型号内置了这个上拉**（可以用软件控制），但**很多开发板还是外置一个 1.5k 电阻**。
 
 **② 时钟必须是准 48 MHz**
 
-USB 全速要求 48 MHz ±0.25%。F103 的做法是 **PLL 输出 72MHz ÷ 1.5**。
+USB 全速的位速率是 12.000 Mb/s ±0.25%（±2500 ppm，USB 2.0 规范第 7.1.11 节），USB 外设自己需要固定的 48 MHz 时钟（RM0008 第 23.4.2 节）。F103 的做法是 **PLL 输出 72MHz ÷ 1.5**。
 
 **所以用 USB 时 SYSCLK 必须是 72MHz**（[第 02 课](./clock-deep)讲过）。
 
 **③ D+/D- 是差分对，要走 90Ω 差分阻抗**
 
-短距离（`<10cm`）飞线一般能工作，产品必须按差分规则布线。
+USB 2.0 规定全速电缆的差分特征阻抗为 90Ω ±15%，共模阻抗 30Ω ±30%，单程延迟不超过 26 ns（规范第 7.1.1.1 节）。短距离（`<10cm`）飞线一般能工作，产品必须按差分规则布线。
 :::
 
 :::warning[USB 不能直接接 5V]
 **D+/D- 是 3.3V 电平**，不能接到 5V 的 USB 信号线上。
 
 **VBUS（5V）只用来检测"是否插入"**，需要分压到 3.3V 以下再进 GPIO，或者用专门的 VBUS 检测引脚。
+
+ST 的 USB 硬件设计指南给了一组常用分压：3.0～3.6V 供电时，VBUS 到 GPIO 用 33kΩ、GPIO 到地用 82kΩ（AN4879 第 5 节）。分压比算下来约 0.71，5V 进来约 3.55V，仍要在引脚耐压范围内。
 :::
+
+## 原理：全速 USB 是怎么传数据的
+
+### 一条差分线怎么表示 0 和 1
+
+USB 不是"高电平是 1、低电平是 0"，而是用 D+ 和 D- 的**差分状态**表示 J、K 两个符号，再规定：
+
+- **J 到 K 或 K 到 J 表示 0**，电平不变表示 1，这叫 **NRZI**（不归零反转）编码；
+- 连续 6 个 1 之后，发送方强制插入一个 0，接收方再把它去掉，这叫**位填充**。没有它，长串 1 会让接收方失去位同步（USB 2.0 规范第 7.1.9 节）；
+- 每个包以 SYNC 字段开头，接收方用它对齐时钟；
+- 包尾用 CRC 校验：令牌包用 CRC5，数据包用 CRC16；接收方用 ACK、NAK、STALL 三种握手回应。
+
+| 握手 | 含义 | 典型场景 |
+| --- | --- | --- |
+| **ACK** | 收到了，CRC 正确 | 数据成功送达 |
+| **NAK** | 现在没空，请重试 | 端点缓冲还没准备好 |
+| **STALL** | 这个请求不支持 | 控制传输里的非法请求 |
+
+**这些全由 USB 外设硬件完成**，软件看到的是"传输完成中断"和端点状态位，不需要自己算 CRC 或插 0。
+
+### 四种传输类型
+
+| 类型 | 用途 | 全速最大包长 | 有没有重传 |
+| --- | --- | --- | --- |
+| **控制传输** | 枚举、配置、类请求 | 8 / 16 / 32 / 64 字节 | 有 |
+| **批量传输** | 大量数据，不保证延迟 | 8 / 16 / 32 / 64 字节 | 有 |
+| **中断传输** | 小数据、要保证轮询间隔 | 最多 64 字节 | 有 |
+| **同步传输** | 音频等实时流 | 最多 1023 字节 | **没有** |
+
+CDC 虚拟串口用的是**批量传输**传数据、**中断传输**传串口控制信号（波特率、DTR 等）。所以它天生没有"固定波特率"的概念，主机每 1 ms 来取一次数据。
+
+### 1 ms 一帧
+
+主机每 **1.000 ms ±500 ns** 发一个 SOF 令牌，这就是一帧（USB 2.0 规范第 7.1.12 节）。一帧里主机按调度表轮询各个端点：
+
+- 批量端点不保证带宽，忙的时候会被排在后面；
+- 中断端点按描述符里的 `bInterval` 定期轮询；
+- 设备不能主动发数据，只能等主机来取（IN 令牌）。
+
+**这解释了一个常见误解**：CDC 的"波特率"设置对实际吞吐没有影响，真正限制你的是主机调度和每包 64 字节。
 
 ## 描述符是什么
 
@@ -77,18 +126,38 @@ flowchart TD
 
 **关键描述符的作用**：
 
-| 描述符 | 内容 |
-| --- | --- |
-| **设备描述符** | VID/PID、USB 版本、设备类 |
-| **配置描述符** | 供电方式、接口数量 |
-| **接口描述符** | 接口类（CDC = 0x02）、子类、协议 |
-| **端点描述符** | 端点号、方向、类型、最大包长 |
+| 描述符 | bLength | 关键字段 | CDC 里的典型值 |
+| --- | --- | --- | --- |
+| **设备描述符** | 18 | VID/PID、USB 版本、设备类 | VID 由 ST 分配，PID 自定 |
+| **配置描述符** | 9 | 供电方式、接口数量 | 2 个接口、总线供电 |
+| **接口描述符** | 9 | 接口类、子类、协议 | 0x02/0x02/0x01 与 0x0A/0x00/0x00 |
+| **端点描述符** | 7 | 端点号、方向、类型、包长 | 批量 64 字节、中断 16 字节 |
 
-:::tip[CDC 的两个接口]
-CDC-ACM 设备在 USB 层面是**两个接口**：
+### CDC 的两个接口与三个端点
 
-- **通信接口**（Communication Class）：控制线，走中断端点
-- **数据接口**（Data Class）：真正收发数据，走两个批量端点
+CDC-ACM 在 USB 层面不是"一个串口"，而是**两个接口**：
+
+```mermaid
+flowchart TD
+    D["设备描述符 VID PID"] --> C["配置描述符 2 个接口"]
+    C --> I0["接口 0 通信接口 class 0x02"]
+    C --> I1["接口 1 数据接口 class 0x0A"]
+    I0 --> E2["端点 0x82 中断 IN 16 字节 通知"]
+    I1 --> E1["端点 0x81 批量 IN 64 字节 设备到主机"]
+    I1 --> E3["端点 0x01 批量 OUT 64 字节 主机到设备"]
+```
+
+| 接口 | 类/子类/协议 | 端点 | 作用 |
+| --- | --- | --- | --- |
+| 通信接口 | 0x02 / 0x02 / 0x01 | 0x82 中断 IN | 串口状态通知，如线路编码、DTR |
+| 数据接口 | 0x0A / 0x00 / 0x00 | 0x81 批量 IN、0x01 批量 OUT | 真正的收发数据 |
+
+**注意端点号是"地址 + 方向"**：0x81 和 0x01 是同一个端点 1 的两个方向，0x82 是端点 2 的 IN 方向。
+
+:::tip[为什么 Windows 10 以后免驱]
+Windows 自带 `usbser.sys`，它按 CDC 的类码 0x02 自动绑定；Linux 的 `cdc_acm` 驱动也一样。所以只要描述符里的类码正确，插上就是一个 COM 口或 `/dev/ttyACM0`。
+
+如果换了自定义类码，系统不会自动绑定，就得自己写 INF 或改用 WinUSB。
 :::
 
 ## CubeMX 配置步骤
@@ -98,9 +167,44 @@ CDC-ACM 设备在 USB 层面是**两个接口**：
 2. **Connectivity → USB** → Device (FS)
 3. **Middleware → USB_DEVICE** → Class 选 **Communication Device Class (Virtual Port Com)**
 4. 确认 `PA11 (DM)` / `PA12 (DP)` 已分配
-5. **USBD_CDC** 参数里设缓冲区大小（默认 512 字节够用）
+5. 生成后看 `usbd_cdc_if.c` 里的 `APP_RX_DATA_SIZE` / `APP_TX_DATA_SIZE`（默认 2048 字节），按你的最大帧长调整
 6. 生成代码
 :::
+
+:::warning[2048 字节不是 USB 的包缓冲区]
+CubeMX 生成的 `APP_RX_DATA_SIZE` / `APP_TX_DATA_SIZE` 是**应用层环形缓冲**，和 USB 外设里那 512 字节 PMA 是两回事。
+
+PMA 只有 512 字节，还要和 CAN 共用；`APP_*_DATA_SIZE` 再大也不会让 USB 变快，只是让你一次能排队更多数据。
+:::
+
+## 端点缓冲：512 字节是 USB 和 CAN 共用的
+
+:::danger[F103 的 USB 和 CAN 不能同时用]
+RM0008 第 23.2 节明确写着：在低、中、高、XL 容量器件里，USB 和 CAN **共用一块 512 字节的 SRAM**，两者不能并发使用（这块 RAM 由 CAN 和 USB 独占访问）。同一份固件里可以都初始化，但不能同时收发。
+
+**做 USB 转 CAN 的板子，F103 单芯片做不到"同时"**，要么分时切换，要么换带独立 USB/CAN 缓冲的型号。
+:::
+
+这块 512 字节叫 **PMA（Packet Memory Area）**，首地址 `0x4000 6000`，按 16 位字组织（RM0008 第 23.3 节）。它的分配由 **BTABLE** 描述：
+
+- BTABLE 放在 PMA 里（由 `USB_BTABLE` 指定，通常放在开头），起始地址必须 8 字节对齐（`USB_BTABLE` 的低 3 位恒为 0）；
+- 每个端点占 4 个 16 位单元：`ADDRn_TX`、`COUNTn_TX`、`ADDRn_RX`、`COUNTn_RX`；
+- 批量/同步端点可以开双缓冲，此时 TX 和 RX 各有两套地址与计数；
+- 应用访问 PMA 时地址要乘以 2（APB 按 32 位对齐访问，USB 内部按 16 位编址）。
+
+一个 CDC 设备的典型分法（3 个端点、单缓冲）：
+
+| 区域 | PMA 偏移 | 大小 | 用途 |
+| --- | --- | --- | --- |
+| BTABLE | 0x00 ～ 0x17 | 24 字节 | 3 个端点 × 8 字节 |
+| EP0 TX | 0x18 | 64 字节 | 控制传输数据阶段 |
+| EP0 RX | 0x58 | 64 字节 | 控制传输 SETUP/OUT |
+| EP1 TX | 0x98 | 64 字节 | 批量 IN，设备到主机 |
+| EP1 RX | 0xD8 | 64 字节 | 批量 OUT，主机到设备 |
+| EP2 TX | 0x118 | 16 字节 | 中断 IN，串口通知 |
+| 合计 |  | **0x128 = 296 字节** | 还剩 216 字节 |
+
+**这也是为什么 CDC 的批量端点最大包长是 64 字节**：全速批量端点允许 8/16/32/64，64 已经是上限；再大也放不进这点 PMA。
 
 ## 收发代码
 
@@ -154,6 +258,60 @@ static int8_t CDC_TransmitCplt_FS(uint8_t *Buf, uint32_t *Len, uint8_t epnum)
 
 **要连续发大量数据，必须用这个回调串起来，不能靠延时猜。**
 :::
+
+### 一个够用的发送队列
+
+阻塞等待只适合"偶尔发一包"。要连续上报数据，做一个单生产者单消费者的环形队列，在完成回调里推下一包：
+
+```c
+#define TXQ_SIZE 1024U                 /* 必须是 2 的幂 */
+
+static uint8_t  txq[TXQ_SIZE];
+static volatile uint32_t tx_head, tx_tail;
+static volatile uint8_t  tx_busy;
+
+/* 主循环调用：能塞多少塞多少，返回实际入队字节数 */
+uint32_t usb_write(const uint8_t *data, uint32_t len)
+{
+    uint32_t n = 0;
+    while (n < len && ((tx_head + 1U) & (TXQ_SIZE - 1U)) != tx_tail) {
+        txq[tx_head] = data[n++];
+        tx_head = (tx_head + 1U) & (TXQ_SIZE - 1U);
+    }
+    usb_kick();                        /* 尝试启动一次发送 */
+    return n;
+}
+
+/* 从队列里取一段连续数据启动传输；完成回调里再调用它 */
+void usb_kick(void)
+{
+    uint32_t head = tx_head, tail = tx_tail;
+    uint32_t len;
+
+    if (tx_busy || head == tail) return;
+
+    if (head > tail) {
+        len = head - tail;             /* 一段连续区 */
+    } else {
+        len = TXQ_SIZE - tail;         /* 回绕到数组尾 */
+    }
+    if (len > 64U) len = 64U;          /* 全速批量端点每包最多 64 字节 */
+
+    if (CDC_Transmit_FS(&txq[tail], (uint16_t)len) == USBD_OK) {
+        tx_busy = 1;
+        tx_tail = (tail + len) & (TXQ_SIZE - 1U);
+    }}
+
+/* usbd_cdc_if.c 的完成回调里调用 */
+static int8_t CDC_TransmitCplt_FS(uint8_t *Buf, uint32_t *Len, uint8_t epnum)
+{
+    tx_busy = 0;
+    usb_kick();
+    return USBD_OK;
+}
+```
+
+**这段代码的关键点**：`CDC_Transmit_FS` 只发一包，长度不超过端点最大包长；发完必须等回调才能发下一包，否则返回 `USBD_BUSY`。
 
 ### 接收
 
@@ -213,6 +371,12 @@ USBD_CDC_ReceivePacket(&hUsbDeviceFS);
 - 数据被覆盖（处理太慢）
 :::
 
+:::warning[枚举时有一个 10 ms 的硬期限]
+RM0008 第 23.4.2 节要求：收到 USB 复位中断后，软件必须在 **10 ms 内**重新使能默认端点 0、把地址设回 0。超时主机就会认为设备无响应。
+
+所以复位中断里不要做耗时的事，也不要被更高优先级的中断长时间挡住。
+:::
+
 :::warning[Linux 下用 dmesg 看得最清楚]
 ```bash
 dmesg -w            # 插上设备时实时输出
@@ -221,6 +385,52 @@ ls /dev/ttyACM*     # CDC 设备节点
 ```
 
 **Windows 下设备管理器 → 属性 → 事件 里也能看到详细的枚举失败原因。**
+:::
+
+## 验证：插上电脑之后怎么确认真的通了
+
+写完枚举代码只是第一步，要证明"描述符对、端点通、数据不丢"，按下面四层验证：
+
+| 层次 | 命令或工具 | 期望结果 |
+| --- | --- | --- |
+| 电气 | 万用表量 D+ 对 3.3V | 约 1.5kΩ；插上主机后 D+ 被拉高 |
+| 枚举 | `lsusb`、`lsusb -v -d VID:PID` | 出现设备；`bNumInterfaces` 为 2；两个接口类码 0x02 与 0x0A |
+| 驱动 | `dmesg`、`ls /dev/ttyACM*` | 出现 `cdc_acm ... ttyACM0` |
+| 数据 | 回环测试 | 发 N 字节收 N 字节，CRC 一致 |
+
+Linux 下看描述符细节：
+
+```bash
+# 只看关键字段，比整份 lsusb -v 好读
+lsusb -v -d 0483:5740 2>/dev/null | \
+  grep -E "idVendor|idProduct|bNumInterfaces|bInterfaceClass|bInterfaceSubClass|bMaxPacketSize0|wMaxPacketSize"
+
+# 期望看到：bNumInterfaces 2
+# 接口 0：bInterfaceClass 2（CDC）、SubClass 2（ACM）、Protocol 1（AT）
+# 接口 1：bInterfaceClass 10（CDC Data）
+```
+
+用一个 Python 脚本做回环（设备端把收到的原样发回）：
+
+```python
+import serial, hashlib
+
+with serial.Serial("/dev/ttyACM0", 115200, timeout=2) as p:
+    payload = bytes(range(256)) * 40          # 10240 字节
+    p.write(payload)
+    got = p.read(len(payload))
+    print(len(got), hashlib.sha256(got).hexdigest() == hashlib.sha256(payload).hexdigest())
+```
+
+**判定标准**：
+
+- 长度必须等于发送长度，不能少一截；
+- SHA-256 必须一致，不能只看"有回显"；
+- 连续跑 100 次不失败，才算收发队列稳定；
+- 拔插 20 次都能重新枚举，说明复位/挂起回调处理正确。
+
+:::tip[Windows 下看描述符]
+装一个 **USB Device Tree Viewer**（或微软的 USBView），能看到和 `lsusb -v` 等价的描述符树，还能看到每个端点的 `wMaxPacketSize` 和当前配置。设备管理器里"端口（COM 和 LPT）"出现 `USB 串行设备` 只说明绑定了驱动，不说明描述符全对。
 :::
 
 ## 常见坑
@@ -236,6 +446,9 @@ ls /dev/ttyACM*     # CDC 设备节点
 | **休眠后连不上** | 进了低功耗模式 | USB 需要保持时钟 |
 | 换个电脑就不行 | 差分线太长 / 没屏蔽 | 缩短线、用屏蔽线 |
 | 拔插几次后死机 | 没处理 USB 复位/挂起回调 | 实现 `USBD_Reset`/`USBD_Suspend` |
+| **一开 CAN 就掉 USB** | 两者共用 512 字节 PMA | 不要同时使用 |
+| 描述符长度多 1 字节 | 结构体没 `__packed`，编译器补了对齐 | 描述符数组加 `__attribute__((packed))` |
+| 枚举时好时坏 | 复位后 10ms 内没重新使能 EP0 | 精简复位中断，别被高优先级中断挡住 |
 
 :::danger[USB 和低功耗是冲突的]
 **USB 需要 48MHz 时钟持续运行**，而这在 Stop 模式下是没有的。
@@ -252,14 +465,23 @@ ls /dev/ttyACM*     # CDC 设备节点
 - [ ] **知道 USB 全速要求 48MHz，F103 必须 SYSCLK = 72MHz**
 - [ ] 知道 D+/D- 是 3.3V 差分信号，不能接 5V
 - [ ] 理解描述符是"设备递名片"的过程
-- [ ] 知道 CDC 在 USB 层面是两个接口（通信 + 数据）
+- [ ] **知道 CDC 在 USB 层面是两个接口（通信 + 数据）**
+- [ ] **知道 USB 和 CAN 共用 512 字节 PMA，不能同时用**
+- [ ] 会算端点缓冲，知道批量端点每包最多 64 字节
 - [ ] **知道 `CDC_Transmit_FS` 返回 `USBD_BUSY` 时必须处理**
 - [ ] **知道 `CDC_Transmit_FS` 只是启动传输，完成在回调里**
 - [ ] **知道 `CDC_Receive_FS` 里必须重新武装接收**
 - [ ] 能按四步排查枚举失败
-- [ ] 会用 `dmesg -w` 和 `lsusb` 在 Linux 下诊断
+- [ ] 会用 `lsusb -v`、`dmesg -w` 和回环脚本验证
 - [ ] **知道 USB 与低功耗基本冲突**
 
 ## 下一步
 
 [15 FreeRTOS 深入](./freertos-deep) —— 调度器到底怎么选下一个任务。
+
+## 参考资料
+
+1. STMicroelectronics, **RM0008 Rev 21**《STM32F10xxx 参考手册》第 23 章 USB 全速设备接口：第 23.2 节（512 字节 USB/CAN 共用 SRAM、1～8 个端点、双缓冲）、第 23.3 节（PMA 与 BTABLE）、第 23.4.2 节（48 MHz 时钟、复位后 10 ms 内使能 EP0）、第 23.5.3 节（缓冲区描述表）。[RM0008 PDF](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+2. USB Implementers Forum, **Universal Serial Bus Specification Revision 2.0**：第 7.1.1.1 节（全速差分阻抗 90Ω ±15%、共模 30Ω、单程延迟 26 ns）、第 7.1.5 节（D+ 1.5 kΩ 上拉）、第 7.1.9 节（位填充）、第 7.1.11 节（12.000 Mb/s ±0.25%）、第 7.1.12 节（帧间隔 1.000 ms ±500 ns）、第 9.6 节（标准描述符）。[USB 2.0 规范](https://www.usb.org/document-library/usb-20-specification)
+3. STMicroelectronics, **AN4879**《USB hardware and PCB guidelines using STM32 MCUs》第 5 节：VBUS 检测分压（3.0～3.6V 供电时 33 kΩ / 82 kΩ）与 ESD 保护。[AN4879 PDF](https://www.st.com/resource/en/application_note/an4879-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.pdf)
+4. USB Implementers Forum, **USB Class Codes**：CDC 通信设备类码 0x02、数据接口类码 0x0A 的定义。[USB Class Codes](https://www.usb.org/defined-class-codes)
