@@ -259,5 +259,79 @@
     "Q 只有一条：hardware/index.mdx 二十→二十一 + 模拟前端专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（步进电机之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常；INA333 首次 curl 000、复跑 200。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-029.json。"
+  ],
+  "verify": {
+  "pages": 4,
+  "claims": 201,
+  "correct": 184,
+  "fixed": 17,
+  "downgraded": 0,
+  "per_page": {
+    "docs/course/l0-basics/c-lang-06-pointer.mdx": {
+      "claims": 48,
+      "correct": 43,
+      "fixed": 5,
+      "lines_after": 415
+    },
+    "docs/course/l0-basics/c-lang-07-struct.mdx": {
+      "claims": 50,
+      "correct": 46,
+      "fixed": 4,
+      "lines_after": 362
+    },
+    "docs/course/l0-basics/c-lang-08-bit.mdx": {
+      "claims": 50,
+      "correct": 47,
+      "fixed": 3,
+      "lines_after": 290
+    },
+    "docs/hardware/stepper/01-driver-microstep.mdx": {
+      "claims": 53,
+      "correct": 48,
+      "fixed": 5,
+      "lines_after": 328
+    }
+  },
+  "sources": [
+    "https://clang.llvm.org/docs/DiagnosticsReference.html",
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html",
+    "https://en.cppreference.com/w/c/algorithm/qsort",
+    "https://en.cppreference.com/w/c/io/fprintf",
+    "https://en.cppreference.com/w/c/language/array",
+    "https://en.cppreference.com/w/c/language/behavior",
+    "https://en.cppreference.com/w/c/language/bit_field",
+    "https://en.cppreference.com/w/c/language/conversion",
+    "https://en.cppreference.com/w/c/language/object",
+    "https://en.cppreference.com/w/c/language/operator_arithmetic",
+    "https://en.cppreference.com/w/c/language/operator_precedence",
+    "https://en.cppreference.com/w/c/language/pointer",
+    "https://en.cppreference.com/w/c/language/storage_duration",
+    "https://en.cppreference.com/w/c/language/string_literal",
+    "https://en.cppreference.com/w/c/language/struct",
+    "https://en.cppreference.com/w/c/language/union",
+    "https://en.cppreference.com/w/c/language/volatile",
+    "https://en.cppreference.com/w/c/string/byte/strncpy",
+    "https://en.cppreference.com/w/c/types/offsetof",
+    "https://gcc.gnu.org/onlinedocs/gcc/Common-Variable-Attributes.html",
+    "https://gcc.gnu.org/onlinedocs/gcc/Structure-Layout-Pragmas.html",
+    "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html",
+    "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf",
+    "https://www.analog.com/en/products/tmc2209.html",
+    "https://www.analog.com/en/resources/app-notes/an-001.html",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1952.txt",
+    "https://www.ti.com/lit/ds/symlink/drv8825.pdf"
+  ],
+  "source_check": "28/28 返回 200，失败 0",
+  "record": "_ops/rounds/round-029-verify.md",
+  "tested": "gate --round（仅 V 四页）--strict 0 错 0 警、exit 0；sources 28/28 200；check_sidebar/check_docid/check_jsx_safe/check_links/check_mdx_all/check_frontmatter 全 exit 0；clang 23.1.1 复跑四页代码与 ARM _Static_assert",
+  "notes": [
+    "本步只改 4 个 V 页，未动 sidebars.ts、E1/E2/Q 页与 wiki_state.json；docs 仍 754，未新增/删除页面。",
+    "17 处改正：06 五处（数组不退化漏 _Alignof/typeof、空指针解引用\"必崩\"降级为 UB、坏指针表同步降级、esp_wifi_get_config 的 if 关键字改为 WIFI_IF_STA、-Wreturn 补 clang 诊断名）；07 四处（首个完整示例补 stdint.h、GCC 对齐\"至少\"补正、柔性数组结构体表述、malloc(8) 越界说法纠正）；08 三处（uint8_t 提升不必然是 32 位、~v 结果限定位宽、rotl8 n=0 并非 UB）；stepper 五处（慢衰减电压公式补绕组电阻、1.5 V 估算依据、A4988 ROSC 拉低全程混合、TMC2209 STEP 100 ns 改为 12 MHz 典型值/公式为最小值、DRV8825 nENBL 悬空为输出使能而非关断）。",
+    "TMC2209 13.1 时序表用 PDF 第 63 页渲染逐格核对：tSL/tSH 的 Min 列是 max(tFILTSD,tCLK+20)、Typ 100 ns；tDSU 20 ns、tDSH 20 ns，故原页 100 ns 应标为典型值。",
+    "本机实测：gate 0 错 0 警；sources 28/28 200；六项检查全 exit 0；git diff --check 通过；四文件无 BOM。",
+    "本步未跑 npm run build（留给复核步）。check_sidebar 用临时 junction 借主工作区 node_modules，跑完已 rmdir。",
+    "发布抽检关键词建议：06「WIFI_IF_STA」、07「malloc(sizeof(pkt_t) + 8)」、08「v >> 8」、stepper「nENBL」。"
   ]
+}
 }

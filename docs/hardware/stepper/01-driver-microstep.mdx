@@ -85,7 +85,7 @@ flowchart TD
 
 电流到阈值后，桥臂怎么关，决定了电流下降的快慢，也决定了电流波形跟不跟得上细分的正弦。
 
-- **慢衰减（slow decay）**：两个下桥导通，电流在两个低边 MOSFET 和采样电阻里打圈。绕组两端电压约等于 I × (2 × Rds(on) + RS)，电流下降很慢。
+- **慢衰减（slow decay）**：两个下桥导通，电流在绕组、两个低边 MOSFET 和采样电阻里打圈。绕组两端的电压约等于 I × (R_winding + 2 × Rds(on) + RS)；绕组电阻通常占大头，所以电流下降很慢。
 - **快衰减（fast decay）**：桥臂反向导通，绕组两端加上接近 -VM 的电压，电流迅速下降到零。
 - **混合衰减（mixed decay）**：先快衰减一段时间，再切慢衰减，兼顾跟踪速度和纹波。
 
@@ -99,14 +99,14 @@ flowchart LR
 
 算一下量级就明白为什么需要混合衰减。仍用 L = 2 mH、R = 1.2 Ω、电流 1 A、关断 30 µs：
 
-- 慢衰减时绕组电压约 1.5 V，30 µs 内电流只降约 1.5 × 30e-6 / 0.002 = 22.5 mA；
+- 慢衰减时绕组电压约 1.5 V（按 R_winding = 1.2 Ω、FET 与采样电阻合计约 0.3 Ω 估算），30 µs 内电流只降约 1.5 × 30e-6 / 0.002 = 22.5 mA；
 - 快衰减时绕组电压约 -24 V，30 µs 内电流会降约 24 × 30e-6 / 0.002 = 360 mA，足以把电流打到零甚至反向。
 
 所以电流需要快速下降时用混合衰减，其余时间用慢衰减，既跟得上波形，又不引入过大的纹波。两颗老驱动对「混合」的定义并不一样：
 
 | 驱动 | 慢衰减 | 快衰减 | 混合衰减 | 自动选择 |
 | --- | --- | --- | --- | --- |
-| A4988 | ROSC 决定关断时间 | 桥臂反向 | 先快衰减 31.25% 关断时间，再慢衰减 | 新 DAC 值低于旧值时用混合，否则慢衰减 |
+| A4988 | ROSC 决定关断时间 | 桥臂反向 | 先快衰减 31.25% 关断时间，再慢衰减 | 新 DAC 值低于旧值时用混合，否则慢衰减；ROSC 拉低则全程混合 |
 | DRV8825 | DECAY 拉低 | DECAY 拉高 | DECAY 悬空：先快衰减 75% PWM 周期，再慢衰减 | 只在电流下降时混合；上升时慢衰减 |
 | TMC2209 | SpreadCycle 内含慢衰减相 | SpreadCycle 内含快衰减相 | StealthChop 自动调节 PWM 幅度，不暴露衰减脚 | 由 chopper 模式与 TPWMTHRS 决定 |
 
@@ -244,14 +244,14 @@ Step/Dir 接口看着简单，时序不满足时表现是「偶尔丢一步」�
 
 | 参数 | A4988 | DRV8825 | TMC2209 |
 | --- | --- | --- | --- |
-| STEP 高电平最小 | 1 µs | 1.9 µs | 100 ns |
-| STEP 低电平最小 | 1 µs | 1.9 µs | 100 ns |
+| STEP 高电平最小 | 1 µs | 1.9 µs | ≥ max(tFILTSD, tCLK+20)，12 MHz 约 100 ns |
+| STEP 低电平最小 | 1 µs | 1.9 µs | ≥ max(tFILTSD, tCLK+20)，12 MHz 约 100 ns |
 | DIR 建立（到 STEP 上升沿） | 200 ns | 650 ns | 20 ns |
 | DIR 保持（STEP 上升沿之后） | 200 ns | 650 ns | 20 ns |
 | 使能到接受 STEP | 未给 | 650 ns | 未给 |
 | 睡眠唤醒到接受 STEP | 1 ms | 1.7 ms | 未给 |
 
-A4988 的 1 µs 意味着 STEP 频率理论上限 500 kHz，但真正限制你的是电机和电流环，不是这个数。DRV8825 的 1.9 µs 把上限压到约 260 kHz；TMC2209 的 100 ns 很宽，但它的 MicroPlyer 要求步频稳定，频率抖动比脉冲宽度更容易出问题。
+A4988 的 1 µs 意味着 STEP 频率理论上限 500 kHz，但真正限制你的是电机和电流环，不是这个数。DRV8825 的 1.9 µs 把上限压到约 260 kHz；TMC2209 在 12 MHz 时钟下约 100 ns，很宽，但它的 MicroPlyer 要求步频稳定，频率抖动比脉冲宽度更容易出问题。
 
 ```c
 /* 1 MHz 定时器，半周期翻转一次 STEP：f_step = 500000 / half_ticks */
@@ -295,7 +295,7 @@ void step_start(uint32_t f_step_hz, int32_t steps, int dir) {
 | 复位 | RESET 低有效，复位译码器 | nRESET 低有效，复位步序表 | 无硬件复位脚，靠 UART 重写寄存器 |
 | 故障输出 | 无 | nFAULT 低有效（开漏） | DIAG 高电平表示故障或堵转 |
 
-A4988 的 RESET 和 SLEEP 都是低有效，很多模块把这两个脚用一根线连在一起，靠一个上拉电阻保持高电平；如果你自己画板，记得给它们独立的上拉，否则调试时没法单独复位译码器。DRV8825 的 nRESET 和 nENBL 内部有约 100 kΩ 下拉，nSLEEP 约 1 MΩ 下拉——也就是说，悬空时它们默认是「复位/关断/睡眠」，必须主动拉高才能工作。
+A4988 的 RESET 和 SLEEP 都是低有效，很多模块把这两个脚用一根线连在一起，靠一个上拉电阻保持高电平；如果你自己画板，记得给它们独立的上拉，否则调试时没法单独复位译码器。DRV8825 的 nRESET 和 nENBL 内部有约 100 kΩ 下拉，nSLEEP 约 1 MΩ 下拉。注意三个脚的低电平含义不同：nRESET 悬空=复位，nENBL 悬空=输出使能（低有效），nSLEEP 悬空=睡眠——所以 nRESET 和 nSLEEP 必须主动拉高，nENBL 反而默认就是开的，要关输出才把它拉高。
 
 ## TMC2209 的 UART 配置
 
@@ -428,8 +428,8 @@ TMC2209 的 RDS(on) 典型值是 170 mΩ（25 °C），按同样的 4 × RDS(on)
 
 ## 参考资料
 
-- Allegro MicroSystems，A4988 DMOS Microstepping Driver with Translator and Overcurrent Protection，Rev. 8（4988-DS）：[A4988 数据手册](https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf)
-- Texas Instruments，DRV8825 Stepper Motor Controller IC，SLVSA73F（2014 年修订）：[DRV8825 数据手册](https://www.ti.com/lit/ds/symlink/drv8825.pdf)
-- Analog Devices / Trinamic，TMC2209 Step/Dir Drivers for Two-Phase Bipolar Stepper Motors，Rev. 1.09：[TMC2209 数据手册](https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf)
-- Analog Devices，TMC2209 产品页（供电范围、电流等级与功能列表）：[TMC2209 产品页](https://www.analog.com/en/products/tmc2209.html)
+- Allegro MicroSystems，A4988 DMOS Microstepping Driver with Translator and Overcurrent Protection，Rev. 8（4988-DS）：电气特性表（VREF 0～4 V、tOFF 20/30/40 µs、STEP 1 µs、DIR 200 ns）、Table 1/2、Thermal Characteristics（RθJA = 32 °C/W）：[A4988 数据手册](https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf)
+- Texas Instruments，DRV8825 Stepper Motor Controller IC，SLVSA73F（2014 年修订）：7.3 推荐工作条件（8.2～45 V、VREF 0～3.5 V）、7.6 时序（STEP 1.9 µs、DIR 650 ns、tWAKE 1.7 ms）、8.3.3 衰减（DECAY 130 kΩ/80 kΩ、75%）、8.3.5 细分、8.3.6 nRESET/nENBL/nSLEEP、11.3.1 功耗：[DRV8825 数据手册](https://www.ti.com/lit/ds/symlink/drv8825.pdf)
+- Analog Devices / Trinamic，TMC2209 Step/Dir Drivers for Two-Phase Bipolar Stepper Motors，Rev. 1.09：4.1/4.2（UART 帧与 CRC）、8（RSENSE 表）、13.1（STEP/DIR 时序）、20（电气特性、RDS(on) 170 mΩ）：[TMC2209 数据手册](https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf)
+- Analog Devices，TMC2209 产品页（4.75～29 V、2.8 A 峰值 / 2 A 有效值、功能列表）：[TMC2209 产品页](https://www.analog.com/en/products/tmc2209.html)
 - Analog Devices，AN-001《Parameterization of spreadCycle》：SpreadCycle 斩波参数的调整方法：[AN-001](https://www.analog.com/en/resources/app-notes/an-001.html)

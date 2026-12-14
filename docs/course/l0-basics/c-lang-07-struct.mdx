@@ -22,6 +22,7 @@ description: 结构体的对齐与填充、offsetof、位域与联合体、柔�
 
 ```c
 #include <stdio.h>
+#include <stdint.h>
 
 typedef struct {              // 造一个新类型
     uint32_t timestamp;       //   里面有哪些字段
@@ -70,7 +71,7 @@ int main(void) {
 
 ### 9.2 内存布局：对齐、填充与 `offsetof`
 
-CPU 访问多字节数据时有**对齐要求（alignment）**：4 字节的 `uint32_t` 最好落在 4 的倍数地址上。为了让每个成员都对齐，编译器会在成员之间**插入填充（padding）**。cppreference 的 struct 条目写得很直接：**There may be unnamed padding between any two members of a struct or after the last member, but not before the first member. The size of a struct is at least as large as the sum of the sizes of its members.** GCC 文档补上了另一半规则：结构体类型的对齐值，必须是它所有成员对齐值的**最小公倍数的整数倍**（这些对齐值都是 2 的幂，所以实际上就等于其中最大的那个）。
+CPU 访问多字节数据时有**对齐要求（alignment）**：4 字节的 `uint32_t` 最好落在 4 的倍数地址上。为了让每个成员都对齐，编译器会在成员之间**插入填充（padding）**。cppreference 的 struct 条目写得很直接：**There may be unnamed padding between any two members of a struct or after the last member, but not before the first member. The size of a struct is at least as large as the sum of the sizes of its members.** GCC 文档补上了另一半规则：结构体类型的对齐值，至少是它所有成员对齐值的**最小公倍数的整数倍**（这些对齐值都是 2 的幂，所以通常就等于其中最大的那个）。
 
 两条规则就足够画出任何布局：
 
@@ -236,7 +237,7 @@ sizeof(pkt_t)=2
 len=8 data[0]=0 data[7]=7
 ```
 
-cppreference 的 struct 条目给了三条硬限制：`sizeof` **不包含**柔性数组（但可能有尾部填充）；它**不能**出现在数组元素或别的结构体成员里；用初始化器给它赋值会直接报错。
+cppreference 的 struct 条目给了三条硬限制：`sizeof` **不包含**柔性数组（但可能有尾部填充）；含柔性数组的**结构体本身不能**作为数组元素或别的结构体的成员；用初始化器给柔性数组赋值会直接报错。
 
 | 做法 | 内存开销 | 释放次数 | 适用 |
 | --- | --- | --- | --- |
@@ -244,7 +245,7 @@ cppreference 的 struct 条目给了三条硬限制：`sizeof` **不包含**柔�
 | 指针 + 单独分配 | 两次分配、两次释放 | 2 次 | 数据可共享、长度差异大 |
 | 柔性数组 | 一次分配，正好够用 | 1 次 | 网络包、日志记录、变长帧 |
 
-柔性数组的坑在"忘记加 `sizeof(pkt_t)`"：只 `malloc(8)` 写 `pk->len` 就已经越界了。
+柔性数组的坑在"忘记加 `sizeof(pkt_t)`"：`pkt_t` 本身占 2 字节，`malloc(8)` 只够 6 字节 `data`；若按 8 字节去写 `data[6]`、`data[7]`，就已经越界了。正确写法是 `malloc(sizeof(pkt_t) + 8)`。
 
 ### 9.6 传参与返回：整包复印的代价
 
