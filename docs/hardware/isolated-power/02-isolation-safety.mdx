@@ -161,7 +161,7 @@ PCB 上实在放不下 8 mm 时，常见做法是在两个导体之间**铣一�
 - **三重绝缘线（triple insulated wire）**：次级用带三层绝缘的线，线本身就能提供加强绝缘，减少挡墙宽度；
 - **骨架挡墙/隔板**：有些骨架自带挡墙，或者加塑料隔板。
 
-AN1897 的 5 V/1.5 A 变压器给了具体例子（§4）：EER28L 磁芯、EER28 骨架（6+9 针）、初级 65 匝分 2 层、0.3 mm 线、**挡墙 3 mm**、初级电感 2.8 mH ±15%、漏感不大于 28 μH。这个 3 mm 就是为 85～265 Vac 的隔离要求服务的，不是随便定的。
+AN1897 的 5 V/1.5 A 变压器给了具体例子（§4）：EER28L 磁芯、EER28 骨架（6+9 针）、初级 65 匝分 2 层、0.3 mm 线、**挡墙 3 mm**、初级电感 2.8 mH（原文只给标称值，未给公差）、漏感不大于 28 μH。这个 3 mm 就是为 85～265 Vac 的隔离要求服务的，不是随便定的。
 
 | 构造 | 作用 | 常见错误 |
 | --- | --- | --- |
@@ -186,7 +186,7 @@ AN1897 的 5 V/1.5 A 变压器给了具体例子（§4）：EER28L 磁芯、EER2
 | 耐压 | 按整机安规，初→次 | 决定绝缘材料厚度 |
 | 引脚 | 初级一侧、次级另一侧 | 决定 PCB 上的爬电 |
 
-AN1897 的规格书就是一个好模板：它把 `Lp = 2.8 mH ±15% @ 1 kHz, 0.3 V`、`Lk ≤ 28 μH`、`EER28L`、`65 匝 / 2 层 / 0.3 mm`、`3 mm barrier` 全部写清楚（§4 Table 5、Figure 13）。打样前把这张表填满，比在板子上反复改间距省时间。
+AN1897 的规格书就是一个好模板：它把 `Lp = 2.8 mH @ 1 kHz, 0.3 V`、`Lk ≤ 28 μH`、`EER28L`、`65 匝 / 2 层 / 0.3 mm`、`3 mm barrier` 全部写清楚（§4 Figure 12、Table 5、Figure 13）；原文没有给 Lp 公差，表中的 ±15% 这类公差要自己补进打样文件。打样前把这张表填满，比在板子上反复改间距省时间。
 
 ### 3.3 芯片引脚也是隔离带的一部分
 
@@ -263,7 +263,7 @@ Vo = 2.495 × (1 + 2.43/2.49) + 24 μA × 2.43 kΩ
 3. 确认 `Ic` 大于控制器 COMP/FB 引脚需要的电流，并留 30%～50% 余量；
 4. 算限流电阻 `Rled = (Vo − Vf_led − Vka) / If`。
 
-假设 LED 压降 1.2 V、TL431 阴极 2.5 V、`If = 5 mA`，则 `Rled ≈ 260 Ω`；`CTR_min = 50%` 时 `Ic = 2.5 mA`。这些假设要按你选的光耦手册替换。
+假设 LED 压降 1.2 V、TL431 阴极 2.5 V、`If = 5 mA`，按上面的 4.988 V 算，则 `Rled ≈ 258 Ω`（标称取 260 Ω）；`CTR_min = 50%` 时 `Ic = 2.5 mA`。这些假设要按你选的光耦手册替换。
 
 光耦本身也是隔离器件：它的爬电距离、电气间隙、绝缘等级要满足整机要求。普通 DIP 光耦的引脚间距有限，做加强隔离要选宽体、加挡墙或选带安规认证的型号；**不要只看 CTR 和价格**。
 
@@ -379,7 +379,7 @@ AN1897 §1.2 给了几条很实用的绕法建议：
 | 放电电阻 | 跨母线电容，功率足够 | 断电后残压伤人 |
 | 保险丝 | 初级火线，分断能力足够 | 故障时切断 |
 
-AN1897 §2 的布局建议很直接：**高电流回路的面积要最小**；如果用散热器，散热器要接地以降低共模发射；控制地和功率地要分开，最后在母线电容的返回点单点汇合。这些和 [PCB 与 EMC](../pcb/05-emc-basics)、[地平面与回流](../pcb/03-ground-return) 讲的是同一件事。
+AN1897 §2 的布局建议很直接：**高电流回路的面积要最小**；如果用散热器，散热器要接地以降低共模发射（它靠近悬浮的漏极散热片）；控制地和功率地要分开。原文没有规定两地在哪一点汇合，“在母线电容的返回点单点汇合”是通用做法，不是 AN1897 的原文。这些和 [PCB 与 EMC](../pcb/05-emc-basics)、[地平面与回流](../pcb/03-ground-return) 讲的是同一件事。
 
 ### 8.2 放电电阻：断电后多久才安全
 
@@ -462,7 +462,7 @@ C =  1.0 nF:  0.072 mA @50Hz,  0.087 mA @60Hz
 C =  2.2 nF:  0.159 mA @50Hz,  0.191 mA @60Hz
 C =  4.7 nF:  0.340 mA @50Hz,  0.408 mA @60Hz
 Vo = 4.988 V, Idiv = 1014 uA
-Rled = 260 ohm, Ic(min) = 2.5 mA
+Rled = 258 ohm, Ic(min) = 2.5 mA
 ```
 
 第二段脚本按 SLUP419 的表 3 查爬电距离，并单独按海拔修正电气间隙。它只覆盖 400 V、PD2 的三个材料组，够用来做 230 V 适配器的初步估算；其它电压要按标准原表查。
@@ -535,7 +535,7 @@ print(f"clearance @5000m = {clearance(3.6, 5000):.2f} mm")
 ## 参考资料
 
 1. STMicroelectronics，VIPer31 数据手册 DS13285 Rev 6，Table 1 与 §4.3～§4.10：800 V 雪崩 MOSFET、SO16N 引脚间距（9～12 脚悬空以保证安全间隙）、抖频、软启动与保护。[https://www.st.com/resource/en/datasheet/viper31.pdf](https://www.st.com/resource/en/datasheet/viper31.pdf)
-2. STMicroelectronics，AN1897《VIPower: low-cost universal input DVD supply with the VIPer22A-E》，DocID10240 Rev 2，§1.1.4、§1.2、§2、§4：TL431 加光耦反馈、3 mm 挡墙、EER28L 变压器规格（Lp 2.8 mH、65 匝、Lk ≤ 28 μH、Y1 2200 pF、X2 0.1 μF）、布局建议。[https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf](https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf)
+2. STMicroelectronics，AN1897《VIPower: low-cost universal input DVD supply with the VIPer22A-E》，DocID10240 Rev 2，§1.1.4、§1.2、§2、§4、§5（Table 6 BOM）：TL431 加光耦反馈、3 mm 挡墙、EER28L 变压器规格（Lp 2.8 mH、65 匝、Lk ≤ 28 μH）、BOM 中的 Y1 2200 pF 与 X2 0.1 μF、布局建议。[https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf](https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf)
 3. Texas Instruments，SLUP419《Demystifying Clearance and Creepage Distance for High-Voltage End Equipment》，2024：爬电/间隙定义、材料组 CTI、污染等级、IEC 60664-1 与 IEC 62368-1 查表、海拔修正、开槽宽度、hipot 规则（2 × Vworking + 1000 V）。[https://www.ti.com/lit/ml/slup419/slup419.pdf](https://www.ti.com/lit/ml/slup419/slup419.pdf)
 4. Texas Instruments，TL431/TL432 数据手册 SLVS543S，§6.5：2.495 V 参考、24 μA 参考输入电流、0.4～1 mA 最小阴极电流。[https://www.ti.com/lit/ds/symlink/tl431.pdf](https://www.ti.com/lit/ds/symlink/tl431.pdf)
 5. Texas Instruments，LM25180 数据手册 SNVSB79B，§9.2：42 V 输入 PSR 反激、65 V/0.4 Ω 内置开关、5 V/1 A 参考设计，隔离带上只需要变压器。[https://www.ti.com/lit/ds/symlink/lm25180.pdf](https://www.ti.com/lit/ds/symlink/lm25180.pdf)

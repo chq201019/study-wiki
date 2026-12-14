@@ -257,5 +257,215 @@
     "Q 只有一条：hardware/index.mdx 十六→十七 + EMC 测试专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（隔离电源之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-023.json。"
-  ]
+  ],
+  "verify": {
+    "lane": "V",
+    "step": "校验线 V",
+    "pages": 4,
+    "assertions": 203,
+    "correct": 176,
+    "fixed": 26,
+    "downgraded": 0,
+    "annotated": 1,
+    "per_page": [
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "lines": 363,
+        "assertions": 64,
+        "correct": 48,
+        "fixed": 16,
+        "downgraded": 0,
+        "annotated": 0
+      },
+      {
+        "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+        "lines": 391,
+        "assertions": 62,
+        "correct": 56,
+        "fixed": 6,
+        "downgraded": 0,
+        "annotated": 0
+      },
+      {
+        "path": "docs/hardware/linux/tcp-ip.mdx",
+        "lines": 287,
+        "assertions": 45,
+        "correct": 43,
+        "fixed": 1,
+        "downgraded": 0,
+        "annotated": 1
+      },
+      {
+        "path": "docs/hardware/linux/ebpf.mdx",
+        "lines": 291,
+        "assertions": 32,
+        "correct": 29,
+        "fixed": 3,
+        "downgraded": 0,
+        "annotated": 0
+      }
+    ],
+    "fixes": [
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "650 V 行「留给尖峰的余量」100 V 改为真实预算：Vin+Vfl=475 V（73%）、到额定剩 175 V、80% 降额后 45 V",
+        "evidence": "算术：375+100=475；650-475=175；650×0.8-475=45"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "700 V 行同理改为 495 V（71%）、205 V、65 V",
+        "evidence": "算术：375+120=495；700-495=205；700×0.8-495=65"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "800 V 行同理改为 525 V（66%）、275 V、115 V",
+        "evidence": "算术：375+150=525；800-525=275；800×0.8-525=115"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "表下「按额定 75%～80% 留裕量」改为 65%～75% + 80% 降额后的尖峰预算",
+        "evidence": "三行实际比例 73%/71%/66%；与原文句子矛盾"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "「八个公式」改为 TN0023 §1.2 的七步流程（第 6 步含 Ns 与 Naux，表拆两行）",
+        "evidence": "TN0023 §1.2/§1.5：procedure 1～7 步，Equation 1～7"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "4π×10⁻⁸ 的来历由「cm-gauss 磁导率」改为 μ0=4π×10⁻⁷ H/m 与 mm/cm² 换算合成，并给出推导",
+        "evidence": "lg=Gin×25.4×10⁻³ m、Ae(m²)=Ae(cm²)×10⁻⁴ 代入 Lp=μ0Np²Ae/lg"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "气隙合理范围 0.005～0.03 in 的出处补「§1.2」",
+        "evidence": "TN0023 §1.1 只给起点 0.010～0.020 in；§1.2 给合理范围 0.005～0.03 in"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "Bmax 884 G 改为 880 G（表、正文、代码输出统一），884 G 标为未取整估值",
+        "evidence": "取整后 Lp_real=1.510 mH、Ipk=0.249 A：1.510e-3×0.249×1e8/(107×0.40)=880 G"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "代码输出块 Ipk 0.250→0.249、Bmax 884→880",
+        "evidence": "本机实跑 python 代码：0.249 A、880 G"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "「EF25 量级 Ae≈0.40」改为示例假设 Ae=0.40，并注明 EF25/E25 实际 Ae=0.525 cm²",
+        "evidence": "TDK E 25/13/7 数据手册（B66317）：Ae=52.5 mm²"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "删去「107 匝分 3 层、每层 36 匝、能放下」的结论",
+        "evidence": "TDK B66208 骨架绕线宽度 9.4 mm，不是 12～14 mm；9.4/0.28=33 匝/层，107 匝要 4 层"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "骨架宽度改为 9.4 mm（TDK B66208）、每层 33 匝、4 层、绕线高约 1.1 mm",
+        "evidence": "TDK E 25/13/7 数据手册 B66208 骨架尺寸图 9.4±0.25 mm"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "tON_MIN「是 350 ns」改为「最大 350 ns（典型 300 ns）」",
+        "evidence": "DS13285 Rev 6 Table 7：tON_MIN 250/300/350 ns"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "删去「AN1897 的变压器规格就是 ±15%」，改为 ±15% 是本文建议的打样公差",
+        "evidence": "AN1897 §4 Figure 12 只给 Lp=2.8 mH @1 kHz, 0.3 V，未给公差"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "参考资料 2 补 §5（Table 6 BOM），把 Y1 2200 pF/X2 0.1 μF 从 §4 移出",
+        "evidence": "AN1897 §5 PCB layout 的 Table 6 BOM 列 C1/C2 Y1 2200 pF、C3 X2 0.1 μF"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "what": "参考资料 3 的 Table 3/6/7 改为 Table 4/5/7",
+        "evidence": "DS13285：800 V 在 Table 5 Power section；限流/频率/tSS 在 Table 7；Table 3 是 Thermal data"
+      },
+      {
+        "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+        "what": "AN1897 的 Lp 2.8 mH ±15% 改为「原文只给标称值，未给公差」",
+        "evidence": "AN1897 §4 Figure 12：Primary inductance Lp = 2.8 mH 1 kHz, 0.3V（无公差）"
+      },
+      {
+        "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+        "what": "规格书模板句去 ±15%、补 Figure 12 出处，并说明公差要自己加",
+        "evidence": "同上；Table 5/Figure 13 只给绕线与挡墙"
+      },
+      {
+        "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+        "what": "Rled ≈260 Ω 改为按 4.988 V 算的 258 Ω（标称取 260）",
+        "evidence": "(4.988-1.2-2.5)/0.005=257.6 Ω"
+      },
+      {
+        "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+        "what": "「最后在母线电容的返回点单点汇合」不再归因 AN1897 §2",
+        "evidence": "AN1897 §2 原文只有回路面积最小、散热器接地、控制地/功率地分开，无汇合点"
+      },
+      {
+        "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+        "what": "代码输出 Rled 260 ohm→258 ohm",
+        "evidence": "本机实跑：258 ohm"
+      },
+      {
+        "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+        "what": "参考资料 2 补 §5（Table 6 BOM）",
+        "evidence": "Y1/X2 在 §5 Table 6，不在 §4"
+      },
+      {
+        "path": "docs/hardware/linux/tcp-ip.mdx",
+        "what": "tcp_tw_reuse 默认值由「0/默认关闭」改为 tcp(7) disabled 与 ip-sysctl/源码 2（仅回环）两说并列，并补一段说明",
+        "evidence": "tcp(7) default disabled；ip-sysctl「Default: 2」；内核 net/ipv4/tcp_ipv4.c sysctl_tcp_tw_reuse = 2"
+      },
+      {
+        "path": "docs/hardware/linux/ebpf.mdx",
+        "what": "「bpftool prog load 也能指定日志级别」改为 bpftool 加载时打开内核日志、失败用 prog tracelog 读",
+        "evidence": "bpftool-prog.rst 的 load 语法无 log_level；prog.c 内部设置 ctx->log_level；tracelog 有文档"
+      },
+      {
+        "path": "docs/hardware/linux/ebpf.mdx",
+        "what": "read 延迟脚本 delete(@start[tid]) 改为 delete(@start, tid)",
+        "evidence": "bpftrace language 文档示例：delete(@start, tid)"
+      },
+      {
+        "path": "docs/hardware/linux/ebpf.mdx",
+        "what": "futex 脚本 delete(@s[tid]) 改为 delete(@s, tid)",
+        "evidence": "同上"
+      }
+    ],
+    "downgrades": [],
+    "annotations": [
+      {
+        "path": "docs/hardware/linux/tcp-ip.mdx",
+        "what": "tcp_max_syn_backlog 表内补「介于 32～128 MB 时 256」",
+        "evidence": "tcp(7)：default 256，≥128 MB 升 1024，≤32 MB 降 128"
+      }
+    ],
+    "sources_verified": 20,
+    "sources_failed": 0,
+    "checks": {
+      "gate": "4 页，错误 0，告警 0，exit 0",
+      "sources": "20 个去重 URL 全部 200，失败 0/20",
+      "check_sidebar": "sidebars.ts OK",
+      "check_docid": "736 文件 id 与文件名一致",
+      "check_jsx_safe": "指定 4 页 0 处",
+      "check_links": "全部有效",
+      "check_mdx_all": "736 文件 0 问题",
+      "check_frontmatter": "736 文件 0 问题",
+      "mdx_compile": "@mdx-js/mdx 3.1.1 编译 4/4 OK",
+      "build": "npm run build [SUCCESS]，build/**/index.html = 738（docs 736），四页产物齐全",
+      "diff_check": "git diff --check 通过"
+    },
+    "report": "_ops/rounds/round-023-verify.md",
+    "notes": [
+      "只改 4 个归档页，未改 sidebars.ts、未新增/删除页面、未改 E1/E2/Q 页面。",
+      "新增 1 条参考（TDK E 25/13/7），其余 19 条为原有来源，整轮复验 200。",
+      "本步不发布；发布门禁与线上抽检在发布步骤。",
+      "第 24 条的 tcp_tw_reuse 默认值是 tcp(7) 与内核文档不一致，按两说并列处理，未降级。"
+    ]
+  }
 }

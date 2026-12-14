@@ -48,13 +48,13 @@ Vfl = n × (Vout + Vf)          n = Np / Ns
 
 这三个量互相牵制：匝比 `n` 越大，同样输出下 `Vfl` 越高，开关管应力越大；`n` 越小，次级电流越大、整流管和输出电容的损耗越大。设计的第一步不是算匝比，而是**先定开关管的耐压，再反推允许的 `Vfl`**。
 
-| 器件耐压 | 265 Vac 时的 Vin | 建议 Vfl 上限 | 留给尖峰的余量 | 典型应用 |
-| --- | --- | --- | --- | --- |
-| 650 V | 375 V | 约 100 V | 约 100 V | 小功率、成本敏感、RCD 做得好 |
-| 700 V | 375 V | 约 120 V | 约 120 V | 通用适配器 |
-| 800 V | 375 V | 约 150 V | 约 150 V | 宽压输入、雷击浪涌要求高 |
+| 器件耐压 | 265 Vac 时的 Vin | 建议 Vfl 上限 | Vin + Vfl（占额定） | 到额定值剩余 | 按 80% 降额后留给尖峰 | 典型应用 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 650 V | 375 V | 约 100 V | 475 V（73%） | 约 175 V | 约 45 V | 小功率、成本敏感、RCD 钳得住 |
+| 700 V | 375 V | 约 120 V | 495 V（71%） | 约 205 V | 约 65 V | 通用适配器 |
+| 800 V | 375 V | 约 150 V | 525 V（66%） | 约 275 V | 约 115 V | 宽压输入、雷击浪涌要求高 |
 
-上表的“建议上限”是按额定电压的 75%～80% 留裕量估的，不是器件手册的保证值；实际要按你选的开关管 SOA、雪崩能量和钳位实测波形确认。VIPer31 这类集成了 800 V 雪崩 MOSFET 的器件，就是为了在 265 Vac 下仍有足够余量，同时把 RCD 做小。
+上表的“建议上限”是让 `Vin + Vfl` 落在额定电压的 65%～75%，剩下的再按 80% 降额算出可给尖峰的预算——650 V 器件在 265 Vac 下只剩约 45 V，RCD 必须钳得很紧，所以宽压输入更常用 700 V 或 800 V。这不是器件手册的保证值；实际要按你选的开关管 SOA、雪崩能量和钳位实测波形确认。VIPer31 这类集成了 800 V 雪崩 MOSFET 的器件，就是为了在 265 Vac 下仍有足够余量，同时把 RCD 做小。
 
 ### 1.3 DCM 与 CCM：看次级电流有没有归零
 
@@ -111,9 +111,9 @@ Vin_min = Vac_min × √2 − 20 V
 
 85 Vac 代入得 `85 × 1.414 − 20 ≈ 100 V`。减掉的 20 V 是母线纹波的余量，不是精确值；电容越小、功率越大，这个余量越不够，要按实际纹波重新算。
 
-### 2.3 八个公式：从占空比到磁感应强度
+### 2.3 七步公式：从占空比到磁感应强度
 
-下面这组式子来自 ST TN0023《Discontinuous flyback transformer description and design parameters》§1.2，顺序就是设计顺序：
+下面这组式子来自 ST TN0023《Discontinuous flyback transformer description and design parameters》§1.2 的七步流程（第 6 步同时给出 `Ns` 与 `Naux`，下表拆成两行），顺序就是设计顺序：
 
 ```text
 1) Vfl   = Vin_min                          取反射电压等于最低母线电压
@@ -126,9 +126,9 @@ Vin_min = Vac_min × √2 − 20 V
 8) Bmax  = Lp × Ipk × 10⁸ / (Np × Ae)
 ```
 
-单位必须统一：`Gin` 是气隙（英寸），`Ae` 是磁芯有效面积（cm²），`Lp` 是亨利，`Bmax` 是高斯。第 5 步里的 `Gin × 25.4` 把英寸换成毫米，`4π × 10⁻⁸` 是真空磁导率在 cm-gauss 单位制下的写法；这两个常数漏一个，圈数就会差一个数量级。
+单位必须统一：`Gin` 是气隙（英寸），`Ae` 是磁芯有效面积（cm²），`Lp` 是亨利，`Bmax` 是高斯。第 5 步里的 `Gin × 25.4` 把英寸换成毫米；`4π × 10⁻⁸` 不是“另一种单位制下的磁导率”，而是 μ0 = 4π × 10⁻⁷ H/m 与「Ae 用 cm²、气隙用 mm」两次换算合成的系数：把 `lg = Gin × 25.4 × 10⁻³ m`、`Ae(m²) = Ae(cm²) × 10⁻⁴` 代进 `Lp = μ0 × Np² × Ae / lg`，整理即得第 5 步。这两个常数漏一个，圈数就会差一个数量级。
 
-气隙 `Gin` 的起点按 TN0023 §1.1 取 0.015 in（约 0.38 mm），合理范围 0.005～0.03 in。气隙太小，磨床公差和批次一致性难保证，磁芯容易饱和；气隙太大，边缘磁通会烤热绕组，EMI 也变差。
+气隙 `Gin` 的起点按 TN0023 §1.1 取 0.015 in（约 0.38 mm），合理范围 0.005～0.03 in（§1.2）。气隙太小，磨床公差和批次一致性难保证，磁芯容易饱和；气隙太大，边缘磁通会烤热绕组，EMI 也变差。
 
 ### 2.4 用 TN0023 的 35 W 例子验一遍
 
@@ -160,17 +160,17 @@ Vin_min = Vac_min × √2 − 20 V
 | 占空比 | 100.2 / (100.2 + 100.2) | — | 0.500 |
 | 峰值电流 | 2 × 5 / (0.8 × 100.2 × 0.5) | — | 0.250 A |
 | 初级电感 | 100.2 × 0.5 / (0.250 × 132 k) | — | 1.52 mH |
-| 磁芯 | EF25 量级，Ae ≈ 0.40 cm²（假设，按磁芯手册填实际值） | — | — |
+| 磁芯 | Ae ≈ 0.40 cm²（示例假设，按磁芯手册填实际值；EF25/E25 的实际 Ae 是 0.525 cm²） | — | — |
 | 初级匝数 | √(0.015 × 25.4 × 1.52 m / (0.40 × 4π × 10⁻⁸)) | — | 107.4 → 107 匝 |
 | 次级匝数 | 107 × (5 + 0.6) / 100.2 | — | 6.0 → 6 匝 |
 | 辅助匝数 | 107 × (15 + 0.6) / 100.2 | — | 16.7 → 17 匝 |
-| 磁感应强度 | 1.52 m × 0.250 × 10⁸ / (107 × 0.40) | — | 约 884 G |
+| 磁感应强度 | 1.51 m（取整后）× 0.249 × 10⁸ / (107 × 0.40) | — | 约 880 G |
 
 取整后要回头验算，不能直接把 107 匝当成 107.4：
 
 - 实际匝比 `n = 107 / 6 = 17.83`，反射电压 `Vfl = 17.83 × 5.6 = 99.9 V`，与 100.2 V 只差 0.3%，占空比仍是 0.499；
 - 气隙 0.015 in（0.381 mm）时，`Lp = μ0 × Np² × Ae / lg = 1.51 mH`，与目标 1.52 mH 一致；
-- 磁感应强度 `Bmax = 884 G = 88 mT`，对常见功率铁氧体（100 °C 下饱和磁密通常在 300 mT 以上）有足够余量；
+- 磁感应强度 `Bmax ≈ 880 G = 88 mT`（用取整后的 107 匝与 1.51 mH 算；用未取整的 1.52 mH、0.250 A 估则是 884 G），对常见功率铁氧体（100 °C 下饱和磁密通常在 300 mT 以上）有足够余量；
 - 265 Vac 时理想 `Vds = 375 + 99.9 = 475 V`，把尖峰钳到 150 V 左右，峰值约 625 V，对 800 V 的 VIPer31 仍有约 20% 余量。
 
 如果换成 EF20（Ae = 0.315 cm²，TN0023 §1.4 的例子），同样 1.52 mH 需要约 121 匝，层数和分布电容都会增加；放不放得下要按骨架的绕线宽度和高度算，不能只看圈数。这就是为什么**先估磁芯、再算圈数、最后校核窗口**，顺序不能反。
@@ -201,11 +201,11 @@ Lp = μ0 × Np² × Ae / lg
 
 ```text
 每层圈数 = 绕线宽度 / 最大线径
-层数     = 总圈数 / 每层圈数
+层数     = 总圈数 / 每层圈数（向上取整）
 总高度   = 层数 × 最大线径 + 绝缘胶带厚度
 ```
 
-107 匝 0.25 mm 线（带漆皮约 0.28 mm）分 3 层，每层约 36 匝，占宽约 10 mm；常见 EF25 骨架的绕线宽度在 12～14 mm 量级，能放下。若是 121 匝、4 层，每层约 31 匝，占宽约 8.7 mm，但绕线高度、分布电容和绕线工时都上去了，还要给挡墙和绝缘胶带留位置。**窗口不够时，优先提高频率或降低 `Lp`（提高 `Ipk`），不要硬减绝缘**。
+107 匝 0.25 mm 线（带漆皮约 0.28 mm）。以 TDK B66208（E25/13/7，即 EF25）骨架为例，绕线宽度是 9.4 mm（数据手册的骨架尺寸图），每层约 33 匝，107 匝要 4 层，绕线高度约 `4 × 0.28 ≈ 1.1 mm`，再加层间胶带；常见 25 mm 级骨架的绕线宽度在 9～14 mm 之间，具体按你选的骨架重算。若是 121 匝、同样 9.4 mm 宽，每层 33 匝也要 4 层，绕线高度接近，但分布电容和绕线工时都上去了，还要给挡墙和绝缘胶带留位置。**窗口不够时，优先提高频率或降低 `Lp`（提高 `Ipk`），不要硬减绝缘**。
 
 ## 三、RCD 钳位与输出整流
 
@@ -342,7 +342,7 @@ PSR 不是“便宜版光耦”，它适合**输出精度要求不高、成本�
 | 60 kHz | 中 | 中 | 较容易 | 通用适配器 |
 | 132 kHz | 小 | 高 | 高频段要处理 | 小体积、宽压 |
 
-频率还受控制器的最小导通时间限制。VIPer31 的 `tON_MIN` 是 350 ns（DS13285 Table 7）；本设计在 265 Vac、满载时 `ton = Lp × Ipk / Vin ≈ 1 μs`，还有余量。如果为了缩小变压器把 `Lp` 降得很低、`Ipk` 提得很高，`ton` 会跟着缩短，逼近 350 ns 时轻载可能进入脉冲跳过，输出纹波变差。
+频率还受控制器的最小导通时间限制。VIPer31 的 `tON_MIN` 最大 350 ns（典型 300 ns，DS13285 Table 7）；本设计在 265 Vac、满载时 `ton = Lp × Ipk / Vin ≈ 1 μs`，还有余量。如果为了缩小变压器把 `Lp` 降得很低、`Ipk` 提得很高，`ton` 会跟着缩短，逼近 350 ns 时轻载可能进入脉冲跳过，输出纹波变差。
 
 ## 六、怎么做：从规格到能上电的十步
 
@@ -420,10 +420,10 @@ print(f"Vds(ideal) = {Vds_max:.0f} V, Vr(diode) = {Vr:.1f} V")
 
 ```text
 Vin_min = 100.2 V, Vfl = 100.2 V, Dmax = 0.500
-Ipk = 0.250 A, Lp = 1.52 mH
+Ipk = 0.249 A, Lp = 1.52 mH
 Np = 107.4 -> 107, Ns = 6, Naux = 17, n = 17.83
 Vfl_real = 99.9 V, Lp_real = 1.51 mH
-Bmax = 884 G, Ipk_real = 0.250 A
+Bmax = 880 G, Ipk_real = 0.250 A
 Vds(ideal) = 475 V, Vr(diode) = 26.0 V
 ```
 
@@ -454,7 +454,7 @@ for D in (0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50):
 | 检查 | 方法 | 通过标准 |
 | --- | --- | --- |
 | 变压器极性 | 电感表或低压方波看同名端 | 开关管关断期间次级二极管导通，导通期间截止 |
-| 初级电感 | LCR 表 1 kHz 测 | 与设计值偏差在 ±15% 内（AN1897 的变压器规格就是 ±15%） |
+| 初级电感 | LCR 表 1 kHz 测 | 与设计值偏差在 ±15% 内（±15% 是本文建议的打样公差；AN1897 原文只给标称值，未给公差） |
 | 匝比 | 低压交流法测 | 与 `Np/Ns` 偏差在 ±5% 内 |
 | 绝缘 | 兆欧表或 hipot | 按整机安规要求，见 [02](./02-isolation-safety) |
 | 母线电容 | 放电电阻确认 | 断电后电压按预期下降，不残留高压 |
@@ -498,8 +498,9 @@ for D in (0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50):
 ## 参考资料
 
 1. STMicroelectronics，TN0023《Discontinuous flyback transformer description and design parameters》，Doc ID 12864 Rev 2，§1.1～§1.5：DCM 反激的输入、占空比、峰值电流、初级电感、匝数、气隙与磁密公式，以及 35 W/EF20 的算例。[https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf](https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf)
-2. STMicroelectronics，AN1897《VIPower: low-cost universal input DVD supply with the VIPer22A-E》，DocID10240 Rev 2，§1.1.4～§1.2、§4：TL431 加光耦反馈、RCD 与稳压管钳位的取舍、漏感 1%～3%、EER28L 变压器规格（Lp 2.8 mH、65 匝、3 mm 挡墙、Y1 2200 pF）。[https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf](https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf)
-3. STMicroelectronics，VIPer31 数据手册 DS13285 Rev 6，Table 3/6/7 与 §4.3～§4.10：800 V 雪崩 MOSFET、710/850/990 mA 限流、30/60/132 kHz 抖频、8 ms 软启动、PFM 与脉冲跳过。[https://www.st.com/resource/en/datasheet/viper31.pdf](https://www.st.com/resource/en/datasheet/viper31.pdf)
+2. STMicroelectronics，AN1897《VIPower: low-cost universal input DVD supply with the VIPer22A-E》，DocID10240 Rev 2，§1.1.4～§1.2、§4、§5（Table 6 BOM）：TL431 加光耦反馈、RCD 与稳压管钳位的取舍、漏感 1%～3%、EER28L 变压器规格（Lp 2.8 mH、65 匝、3 mm 挡墙）、BOM 中的 Y1 2200 pF 与 X2 0.1 μF。[https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf](https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf)
+3. STMicroelectronics，VIPer31 数据手册 DS13285 Rev 6，Table 4/5/7 与 §4.3～§4.10：800 V 雪崩 MOSFET、710/850/990 mA 限流、30/60/132 kHz 抖频、8 ms 软启动、PFM 与脉冲跳过。[https://www.st.com/resource/en/datasheet/viper31.pdf](https://www.st.com/resource/en/datasheet/viper31.pdf)
 4. Texas Instruments，UCC28700 数据手册 SLUSB41A，§9.2：5 V/1 A PSR 反激参考设计、105 kHz、76% 效率、13～15 匝比、DCM 谷底开通、最小导通与退磁时间。[https://www.ti.com/lit/ds/symlink/ucc28700.pdf](https://www.ti.com/lit/ds/symlink/ucc28700.pdf)
 5. Texas Instruments，LM25180 数据手册 SNVSB79B，§9.2.1：42 V 输入 PSR 反激、65 V/0.4 Ω 内置开关、5 V/1 A 参考设计（3:1、30 μH、24 V 稳压管钳位、100 Ω + 22 pF 缓冲）。[https://www.ti.com/lit/ds/symlink/lm25180.pdf](https://www.ti.com/lit/ds/symlink/lm25180.pdf)
 6. Texas Instruments，TL431/TL432 数据手册 SLVS543S，§6.5：2.495 V 参考（2.440～2.550 V）、24 μA 参考输入电流、0.4～1 mA 最小阴极电流。[https://www.ti.com/lit/ds/symlink/tl431.pdf](https://www.ti.com/lit/ds/symlink/tl431.pdf)
+7. TDK Electronics，E 25/13/7（EF 25）磁芯与 B66208 骨架数据手册，2025：Ae = 52.5 mm²、B66208 骨架绕线宽度 9.4 mm，用于本文的窗口校核。[https://www.tdk-electronics.tdk.com/inf/80/db/fer/e_25_13_7.pdf](https://www.tdk-electronics.tdk.com/inf/80/db/fer/e_25_13_7.pdf)
