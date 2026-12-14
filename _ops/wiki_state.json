@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 27,
+  "round": 28,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1044,9 +1044,9 @@
       "title": "06 字符串与指针",
       "section": "course/l0-basics",
       "lines": 192,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 28,
       "claim_score": 4,
       "desc_len": 40,
       "issues": [],
@@ -1054,16 +1054,16 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l0-basics/c-lang-07-struct.mdx": {
       "title": "07 结构体与四个关键字",
       "section": "course/l0-basics",
       "lines": 127,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 28,
       "claim_score": 4,
       "desc_len": 53,
       "issues": [],
@@ -1071,16 +1071,16 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l0-basics/c-lang-08-bit.mdx": {
       "title": "08 位运算与函数指针",
       "section": "course/l0-basics",
       "lines": 100,
-      "status": "polished",
-      "lane": "Q",
-      "round": 4,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 28,
       "claim_score": 25,
       "desc_len": 54,
       "issues": [],
@@ -1088,7 +1088,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l0-basics/c-lang-09-ref.mdx": {
@@ -1652,9 +1652,9 @@
       "title": "状态机：把 loop 里的 if 拆干净",
       "section": "course/l2-programming-model",
       "lines": 408,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 27,
+      "status": "verified",
+      "lane": "V",
+      "round": 28,
       "claim_score": 17,
       "desc_len": 76,
       "issues": [],
@@ -1678,7 +1678,7 @@
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 196 行补到 408 行：switch/表驱动/状态模式三种写法、状态与事件建模、转移表与 guard、进入/退出动作、分层状态机、超时与看门狗、可测试性、代码生成；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 4
@@ -1687,9 +1687,9 @@
       "title": "Arduino 库是怎么工作的",
       "section": "course/l3-arduino",
       "lines": 306,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 27,
+      "status": "verified",
+      "lane": "V",
+      "round": 28,
       "claim_score": 2,
       "desc_len": 118,
       "issues": [],
@@ -1717,7 +1717,7 @@
           "url": "https://github.com/arduino/library-registry"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 181 行补到 306 行：库目录结构与 library.properties、头文件与命名空间、示例与 keywords.txt、版本与依赖、API 设计、跨平台兼容、发布到 Library Manager 与 GitHub、常见坑；≥3 段代码、库结构 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 5
@@ -2427,9 +2427,9 @@
       "title": "存储",
       "section": "course/l6-system",
       "lines": 289,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 27,
+      "status": "verified",
+      "lane": "V",
+      "round": 28,
       "claim_score": 34,
       "desc_len": 74,
       "issues": [],
@@ -2461,7 +2461,7 @@
           "url": "https://components.espressif.com/components/joltwallet/littlefs"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 164 行补到 289 行：NVS 键值存储、LittleFS/SPIFFS/FAT 取舍、分区与挂载、掉电安全与日志结构、磨损均衡、写放大、CRC 与原子替换、容量估算、坏块与恢复；≥3 段代码、存储层次 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -5158,7 +5158,7 @@
       "lines": 94,
       "status": "polished",
       "lane": "Q",
-      "round": 27,
+      "round": 28,
       "claim_score": 8,
       "desc_len": 49,
       "issues": [],
@@ -17065,9 +17065,9 @@
       "title": "六步换相：换相表、霍尔与无感启动",
       "section": "hardware/bldc-esc",
       "lines": 333,
-      "status": "created",
-      "lane": "E2",
-      "round": 27,
+      "status": "verified",
+      "lane": "V",
+      "round": 28,
       "claim_score": 45,
       "desc_len": 80,
       "issues": [],
@@ -17095,7 +17095,7 @@
           "url": "https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-D2200056-E6D2-42A7-9368-AD030724D356.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 333 行（id 01-six-step）：三相桥与六步换相表、霍尔换相与安装角、反电动势过零与无感启动（三段式/爬坡）、PWM 调制与死区、堵转与限流、调试与波形。",
       "source_count": 5
@@ -17904,7 +17904,28 @@
         "/docs/hardware/bldc-esc/02-esc-hardware",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 28,
+      "started_at": "2026-12-14T15:30:00+08:00",
+      "closed_at": "2026-12-14T08:37:35.930Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "7e88535",
+      "live": [
+        "/docs/course/l2-programming-model/state-machine",
+        "/docs/course/l3-arduino/02-library",
+        "/docs/course/l6-system/storage",
+        "/docs/hardware/bldc-esc/01-six-step",
+        "/docs/course/l0-basics/c-lang-06-pointer",
+        "/docs/course/l0-basics/c-lang-07-struct",
+        "/docs/course/l0-basics/c-lang-08-bit",
+        "/docs/hardware/stepper",
+        "/docs/hardware/stepper/01-driver-microstep",
+        "/docs/hardware/stepper/02-motion-stall",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-14T07:23:42.755Z"
+  "updated_at": "2026-12-14T08:37:35.986Z"
 }
