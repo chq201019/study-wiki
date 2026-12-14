@@ -1,0 +1,101 @@
+---
+title: "BLE Mesh：配网、节点角色与模型"
+sidebar_position: 0
+description: "几十上百个灯和传感器怎么组网：BLE Mesh 与 BLE GATT、Zigbee、Thread/Matter 的定位差别，最小系统由谁组成，以及两页正文怎么读。"
+---
+
+# BLE Mesh：配网、节点角色与模型
+
+**这一栏解决什么问题**：一个房间两盏灯，手机直连就够了；一栋楼三百盏灯、几十个传感器，手机就连不过来了。Wi-Fi 能连，但每盏灯一个 IP、一个 DHCP 租约，路由器先扛不住；Zigbee 能组网，但通常要专用网关，手机也插不进去。BLE Mesh 是第三条路：**用 BLE 的广播把消息一跳一跳传下去**，不需要每盏灯都连路由器，也不需要专用芯片。
+
+它不是「BLE 的升级版」，而是建在 BLE 之上的**网络协议**：底下还是 2.4 GHz 广播与连接，上面多了配网、地址、密钥、中继、发布订阅和一套标准模型。看懂这一层，才能把「买来的灯能亮」变成「知道自己为什么能亮」。
+
+```mermaid
+flowchart TB
+  subgraph APP["应用与生态"]
+    M["Matter<br/>跨品牌数据模型"]
+    V["厂商 App / 云"]
+  end
+  subgraph NET["组网方式"]
+    BM["BLE Mesh<br/>广播 + 中继 + 发布订阅"]
+    ZB["Zigbee<br/>802.15.4 网状网"]
+    TH["Thread<br/>IPv6 网状网"]
+    WF["Wi-Fi<br/>每设备一个 IP"]
+  end
+  subgraph LINK["无线链路"]
+    BLE["BLE 广播/连接"]
+    P154["IEEE 802.15.4"]
+    WIFI["Wi-Fi"]
+  end
+  BM --> BLE
+  ZB --> P154
+  TH --> P154
+  WF --> WIFI
+  M --> TH
+  M --> WF
+  V --> BM
+```
+
+## 四种方案，各管一段
+
+| 方案 | 要不要专用网关 | 手机能不能直接控 | 典型节点数 | 适合什么 |
+| --- | --- | --- | --- | --- |
+| **BLE GATT（点对点）** | 不要 | 能，连上就能读写 | 1～几个 | 手环、体重秤、单个传感器 |
+| **BLE Mesh** | 控制要网关或 Proxy 节点 | 配网可以，控制要经 Proxy | 几十～几百 | 灯控、开关、传感器网络 |
+| **Zigbee** | 通常要 | 要网关转 | 几十～几百 | 老牌智能家居生态 |
+| **Thread + Matter** | 要边界路由器 | 要控制器 | 几百 | 跨品牌、IP 原生、Matter 生态 |
+
+这张表只说明定位，不说明优劣。BLE Mesh 的强项是**手机生态好、配网成本低、协议简单**；弱项是没有 IP、跨品牌互操作靠模型规范而不是 Matter 那种统一数据模型。做灯控这类「开关 + 调光 + 分组」的场景，它非常合适；要做「一盏灯同时接苹果家庭、谷歌、涂鸦」，那该看 [Matter 与 Thread](../matter-thread/)。
+
+## 两页怎么读
+
+1. [01 配网与角色](./01-provisioning)：先看「节点怎么进来」。五步配网、PB-ADV 与 PB-GATT、四种 OOB、NetKey/AppKey/DeviceKey、地址与序列号、Relay/Proxy/Friend/LPN 四种角色，最后用 ESP-IDF 的节点与配网器代码把流程跑一遍。
+2. [02 模型与网关](./02-models)：再看「进来之后能干什么」。Element/Model/State、Composition Data、SIG 模型的 ID 与 opcode、发布订阅、Scene/Scheduler、厂商模型，以及手机/网关/云端三种形态和 MQTT 桥接。
+
+顺序不要反：**先懂怎么进网，再懂怎么控制**。否则「配网成功但灯不亮」时，你分不清是密钥、地址还是模型绑定。
+
+## 最小系统长什么样
+
+| 角色 | 典型硬件 | 在本栏哪页 |
+| --- | --- | --- |
+| 节点（灯、开关、传感器） | ESP32、ESP32-C3、nRF52 这类支持 BLE 的 SoC | [01](./01-provisioning)、[02](./02-models) |
+| 配网器 | 手机 App，或一块跑 Provisioner 固件的开发板 | [01](./01-provisioning) |
+| Proxy 节点 | 常供电、打开 Proxy 功能的节点 | [01](./01-provisioning) |
+| 网关 | 一路 BLE Mesh、一路 Wi-Fi/以太网的主机 | [02](./02-models) |
+| 调试工具 | nRF Mesh、串口日志、nRF Sniffer | [02](./02-models) |
+
+一个常见误解是「配网器就是网关」。配网器只负责把设备拉进网、发钥匙；网关负责把 Mesh 消息转成 MQTT/HTTP。两者可以跑在同一块板子上，但职责要分开，否则换网关时会把整张网的密钥一起换掉。
+
+## 和站内其他页的分工
+
+- [BLE 深度](../../course/l5-wireless/ble)：讲 BLE 本身的广播、连接、GATT、功耗与 NimBLE 代码；本栏讲它之上的 Mesh 组网。
+- [Matter 与 Thread](../matter-thread/)：讲 802.15.4 上的 IPv6 网状网与 Matter 数据模型；BLE Mesh 不走 IP，也不属于 Matter。
+- [物联网通信协议](../iot-protocols)：MQTT、CoAP、HTTP 这些「设备到云」的协议；本栏的网关负责把 Mesh 消息桥到这些协议上。
+- [ESP32 零基础完整教程](../../hardware/esp-basics/)：ESP-IDF 工程、烧写、日志；本栏假设你已经会建工程、看串口输出。
+
+## 认证与生态边界
+
+BLE Mesh 不是「写完代码就能互操作」：产品要过 Bluetooth SIG 的 Mesh 认证，模型行为要符合 Mesh Model Specification，配网要用规范定义的 PDU 与密钥派生。ESP-BLE-MESH 自己是通过 Mesh Profile v1.0.1 认证的，同时又实现了 PB-Remote、Directed Forwarding 等 1.1 特性；**认证基线与实现特性不是一回事**，选型时要看你需要的那条特性在不在认证范围内。
+
+反过来，认证也不保证体验：组控订阅、TID 去重、序列号持久化、网关重连这些工程问题，规范只画了下限。本栏尽量把「规范怎么说」和「工程怎么做」分开写，遇到没写死的判据，以你手上那份规范和芯片厂商的认证文档为准。
+
+:::warning[本栏的边界]
+本栏讲原理、消息格式与工程结构，数字尽量指到「文档 + 章节/表号」。但 Mesh 规范是 Bluetooth SIG 的受控文档，部分章节需要登录或购买；遇到本栏没写死的条款，以规范原文和认证工具的输出为准，不要拿本栏当认证依据。
+:::
+
+## 下一步
+
+- 想把第一盏灯配进网络 → [01 配网与角色](./01-provisioning)
+- 想搞懂模型、组控与网关 → [02 模型与网关](./02-models)
+- 补 BLE 广播与连接的基础 → [BLE 深度](../../course/l5-wireless/ble)
+- 想做跨品牌、IP 原生的智能家居 → [Matter 与 Thread](../matter-thread/)
+- 回到 [软件编程](../)
+
+---
+
+## 参考资料
+
+1. Bluetooth SIG，Mesh Protocol Specification v1.1.1：配网、地址、密钥、发布订阅与中继的规范条文。[https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html](https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html)
+2. Bluetooth SIG，Mesh Model Specification v1.1：Generic OnOff、Light Lightness、Sensor、Scene、Scheduler 等标准模型。[https://www.bluetooth.com/specifications/specs/mesh-model-1-1/](https://www.bluetooth.com/specifications/specs/mesh-model-1-1/)
+3. Espressif，ESP-IDF v6.1《ESP-BLE-MESH》：PB-ADV/PB-GATT、Proxy/Relay/Friend/Low Power 特性，以及基于 Mesh Profile v1.0.1 的认证说明。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html)
+4. Zephyr Project，《Bluetooth Mesh Profile》：Mesh Protocol v1.1.1 的实现、配网与模型 API。[https://docs.zephyrproject.org/latest/services/connectivity/bluetooth/api/mesh.html](https://docs.zephyrproject.org/latest/services/connectivity/bluetooth/api/mesh.html)

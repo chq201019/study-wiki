@@ -50,8 +50,8 @@ Rust 不是 C/C++ 的替代品：先会用 C 看懂寄存器与启动流程，�
 当项目从「一个文件跑通」长到「驱动、业务、协议缠在一起」，走 [嵌入式软件架构](./architecture/) 这条线：五层模型与依赖方向、接口与组件边界、事件队列与状态机，目标是把代码拆到可替换、可 mock、可追踪。先修课是 [C 语言的指针与结构体](./c/pointers) 和 [FreeRTOS 基础](../chips/stm32/freertos-sync)。
 :::
 
-:::tip[智能家居专线]
-要做跨品牌互联的智能家居，走 [Matter 与 Thread](./matter-thread/) 这条线：Thread 把 802.15.4 做成 IPv6 网状网，Matter 在其上定义统一的数据模型与配网。先修课是 [Wi-Fi](../course/l5-wireless/wifi) 与 [BLE](../course/l5-wireless/ble) 的基本概念，以及 [物联网通信协议](./iot-protocols) 里的 IP 与 MQTT/CoAP 分工。
+:::tip[智能家居与无线组网专线]
+要做跨品牌互联的智能家居，走 [Matter 与 Thread](./matter-thread/) 这条线：Thread 把 802.15.4 做成 IPv6 网状网，Matter 在其上定义统一的数据模型与配网。如果是几十上百个灯、开关和传感器，只需要开关、调光与分组，走 [BLE Mesh](./ble-mesh/) 这条线：用 BLE 广播组网，配网、节点角色、模型与网关都在里面。先修课是 [Wi-Fi](../course/l5-wireless/wifi) 与 [BLE](../course/l5-wireless/ble) 的基本概念，以及 [物联网通信协议](./iot-protocols) 里的 IP 与 MQTT/CoAP 分工。
 :::
 
 :::tip[什么时候读横向主线]
@@ -126,6 +126,7 @@ Rust 不是 C/C++ 的替代品：先会用 C 看懂寄存器与启动流程，�
 - 要在 MCU 上做滤波或频谱 → [嵌入式 DSP](./mcu-dsp/)
 - 代码越写越长、驱动和业务缠在一起 → [嵌入式软件架构](./architecture/)
 - 要做跨品牌智能家居、Wi-Fi 设备太多 → [Matter 与 Thread](./matter-thread/)
+- 几十上百个灯或传感器要组网、又不想拉专用网关 → [BLE Mesh](./ble-mesh/)
 - 想学板子怎么开发 → [硬件开发](../hardware/)
 
 ---
