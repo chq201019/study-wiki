@@ -2,194 +2,394 @@
 id: chrono
 title: 时间库 chrono
 sidebar_position: 21
-description: duration 与 time_point 的类型陷阱、整数除法截断、steady_clock 为什么不能用来报日期、格式化与解析的 C++20 方案。
+description: duration 与 time_point 的类型陷阱、整数截断、steady_clock 为什么不能报日期、嵌入式时间源怎么接，以及 C++20 日历与格式化的可用边界。
 ---
 
 # 时间库 chrono
 
-**本课目标**：不再写出"计时得到 0"或"日期差一天"的代码。
+**本课目标**：让「计时得到 0」「日期差一天」「日志时间倒退」这三类问题不再出现；同时知道在 32 位 MCU 上，chrono 的哪些能力可以直接用、哪些需要自己接一个 clock。
 
-## 三个核心概念
+## 为什么时间要单独讲
 
-| 类型 | 含义 | 例子 |
+时间代码短，但错得隐蔽。下面四种写法都能编译、都能跑，只有在对的场合才会暴露：
+
+| 写法 | 表面结果 | 实际后果 |
 | --- | --- | --- |
-| **`duration`** | 一段时间 | `seconds(5)` |
-| **`time_point`** | 一个时刻 | `system_clock::now()` |
-| **`clock`** | 时间的来源 | `system_clock` / `steady_clock` |
+| 用 `duration_cast` 转毫秒 | 耗时 0 | 亚毫秒操作永远测不出差别 |
+| 用 `system_clock` 测耗时 | 大多数时候正常 | NTP 校时那一秒，耗时可能是负数 |
+| 手工做日期加减 | 平时正确 | 跨月、跨年、闰年差一天 |
+| 秒和毫秒混用 | 单机正常 | 对接 JS 或数据库时差 1000 倍 |
 
-## duration 的单位陷阱
+chrono 的设计目标就是让**单位进类型系统**：`seconds` 和 `milliseconds` 是不同的类型，混用会在编译期被拦住，而不是在线上被用户发现。
 
-:::danger[整数除法会截断到 0]
+## 理论：三个类型和它们的关系
+
+```mermaid
+flowchart LR
+  C["clock 时间源"] -->|"now()"| TP["time_point 时刻"]
+  TP -->|"time_since_epoch()"| D["duration 时长"]
+  D -->|"count()"| R["rep 整数或浮点"]
+  D -->|"period"| RA["ratio 单位比例"]
+```
+
+`duration` 是「计数 + 单位」，`time_point` 是「某个 clock 上的一个点」，`clock` 提供 `now()`。三者都模板化，单位信息在类型里，不靠变量名。
+
+### duration：类型里带着单位
+
+`duration` 的签名是 `template<class Rep, class Period = ratio<1>> class duration`：`Rep` 是计数用什么类型存，`Period` 是一个刻度等于多少秒。
+
+| 类型别名 | Rep | Period | 说明 |
+| --- | --- | --- | --- |
+| `nanoseconds` | 至少 64 位有符号整数 | `ratio<1, 1000000000>` | 纳秒 |
+| `microseconds` | 同上 | `ratio<1, 1000000>` | 微秒 |
+| `milliseconds` | 同上 | `ratio<1, 1000>` | 毫秒 |
+| `seconds` | 同上 | `ratio<1>` | 秒 |
+| `minutes` | 同上 | `ratio<60>` | 分 |
+| `hours` | 同上 | `ratio<3600>` | 时 |
+| `days` | 同上 | `ratio<86400>` | 天（C++20 起） |
+
+`count()` 返回 `Rep`，不返回 `double`。所以 `seconds(3).count()` 是 `3`，不是 `3.0`。
+
+:::danger[整数 duration_cast 会截断]
 ```cpp
 auto start = std::chrono::steady_clock::now();
 do_work();
 auto end = std::chrono::steady_clock::now();
 
-/* ❌ 如果 do_work 只花 500 微秒，这里得到 0 */
+/* ❌ do_work 只花 500 微秒时，这里得到 0 */
 auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
 ```
 
-**`duration_cast` 是截断，不是四舍五入。**
+`duration_cast` 的规则在 cppreference 上写得很直白：整数结果按 `static_cast` 到整数类型的方式截断，不做四舍五入（cppreference，`std::chrono::duration_cast`，Notes）。
 
-**要微秒就转微秒，或保留原始精度**：
+**所以要微秒就转微秒，要小数就用浮点 `duration`**：
 
 ```cpp
 auto us = std::chrono::duration_cast<std::chrono::microseconds>(end - start).count();
-auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
-```
-:::
-
-:::tip[浮点 duration 能保留小数]
-```cpp
 std::chrono::duration<double, std::milli> ms = end - start;
 std::cout << ms.count() << " ms\n";        // 0.512 ms
 ```
-
-**要小数就用浮点 `duration`，别用整数 `duration_cast`。**
 :::
 
-## 两种 clock 的用途
+C++17 起还有三个显式的取整函数，比 `duration_cast` 更好读：
 
-| clock | 单调递增 | 用途 |
-| --- | --- | --- |
-| **`steady_clock`** | ✅ **保证** | **测量耗时** |
-| `system_clock` | ❌（NTP 会调） | 报日期时间 |
-| `high_resolution_clock` | 视实现 | **不推荐直接用** |
+| 函数 | 方向 | 1400 ms 转秒 | -1400 ms 转秒 |
+| --- | --- | --- | --- |
+| `duration_cast` | 向零截断 | 1 | -1 |
+| `floor` | 向负无穷 | 1 | -2 |
+| `round` | 取最近 | 1 | -1 |
+| `ceil` | 向正无穷 | 2 | -1 |
 
-:::danger[用 `system_clock` 测耗时会被 NTP 坑]
+:::tip[隐式转换只在无精度损失时发生]
+`seconds` 能隐式转成 `milliseconds`（变细，不丢精度），反过来必须写 `duration_cast`（变粗，会丢精度）。`Rep` 是浮点时不受这条限制，可以自由换算。
+
+cppreference 的示例把这三类写在注释里：整数换算无精度损失时不需 cast、有精度损失时需 cast、浮点换算不需 cast。读库代码时看到别人直接赋值，先确认方向对不对。
+:::
+
+### rep 选窄了会溢出
+
+`Rep` 不一定是 `int64_t`。有些平台的 `duration` 用 32 位有符号整数存毫秒，那么这个 `duration` 的最大值只有约 24.8 天（`2^31` 毫秒），一旦用来表示「开机以来的时间」就会溢出。
+
 ```cpp
-/* ❌ 系统时间被 NTP 校正时，耗时可能是负数或巨大值 */
-auto t0 = std::chrono::system_clock::now();
-do_work();
-auto dt = std::chrono::system_clock::now() - t0;
+using ms32 = std::chrono::duration<std::int32_t, std::milli>;
+/* ms32::max() 约等于 2147483647 ms，也就是 24.8 天 */
 ```
 
-**测耗时一律用 `steady_clock`。**
+判断方法很简单：用 `duration::max()` 和你的最长运行时间比一比。日志时间戳、开机计时这类「会一直涨」的量，一律用 64 位 rep；只有「一次操作的耗时」才适合用窄类型省内存。
+
+### time_point：时钟加时长
+
+`time_point<Clock, Duration>` 只存一个 `Duration`，含义是「距离该 clock 纪元多久」，用 `time_since_epoch()` 取出来。它支持加减 `duration`、两个 `time_point` 相减得到 `duration`。
+
+:::warning[不同 clock 的 time_point 不能直接相减]
+`system_clock::now()` 和 `steady_clock::now()` 是两个不同的类型，相减编译不过。这是好事：它拦住的就是「拿墙上时钟的差值当耗时」这类错误。C++20 提供了 `clock_cast`，但只有在时钟之间语义明确时才该用。
 :::
 
-:::warning[`high_resolution_clock` 是 `system_clock` 的别名]
-**在很多实现上（GCC/libstdc++），`high_resolution_clock` 就是 `system_clock`** —— 不单调。
+### clock：三个标准时钟
 
-**所以它"看起来更精确"，但测耗时同样会被 NTP 坑。**
+| clock | 单调 | 与墙上时钟的关系 | 该用来做什么 |
+| --- | --- | --- | --- |
+| `steady_clock` | ✅ 保证 | 无关，可能是开机以来的时间 | **测耗时、做超时** |
+| `system_clock` | ❌ 可能被调整 | 系统实时钟 | 报日期、打日志、存时间戳 |
+| `high_resolution_clock` | 视实现 | 视实现 | 不推荐直接用 |
 
-**测耗时用 `steady_clock`，别用 `high_resolution_clock`。**
+cppreference 对 `steady_clock` 的定义是：单调时钟，时间点不会随物理时间前进而减小，刻度间隔恒定，与墙上时钟无关，「最适合测量间隔」。它的 `is_steady` 恒为 `true`。
+
+对 `system_clock`，cppreference 写的是「可能不单调：在多数系统上，系统时间随时可能被调整」，并且 C++20 起它明确表示 Unix Time。
+
+:::warning[high_resolution_clock 可能是 system_clock 的别名]
+标准允许它是 `system_clock`、`steady_clock` 或第三个独立时钟。cppreference 记录了各家的现状：libstdc++ 把它别名到 `system_clock`（注释原话是「直到比纳秒更高的定义变得可行」），MSVC 用 `steady_clock`，libc++ 在有单调时钟时用 `steady_clock`。
+
+**所以它「看起来更精确」，但在 libstdc++ 上测耗时同样会被校时坑。测耗时就用 `steady_clock`，不要用 `high_resolution_clock`。**
 :::
 
-## C++20 的日历与格式化
+## 用法一：正确地测量耗时
+
+最小可用模板如下。要点有三个：用 `steady_clock`、用浮点 `duration` 保留小数、重复多次取中位数抵消调度抖动。
+
+```cpp
+#include <algorithm>
+#include <chrono>
+#include <vector>
+
+template <typename F>
+std::chrono::duration<double, std::micro> bench(F&& f, int rounds = 9) {
+    std::vector<double> samples;
+    samples.reserve(rounds);
+    for (int i = 0; i < rounds; ++i) {
+        const auto t0 = std::chrono::steady_clock::now();
+        f();
+        const auto t1 = std::chrono::steady_clock::now();
+        samples.push_back(
+            std::chrono::duration<double, std::micro>(t1 - t0).count());
+    }
+    std::sort(samples.begin(), samples.end());
+    return std::chrono::duration<double, std::micro>{samples[samples.size() / 2]};
+}
+```
+
+:::danger[没有副作用的代码会被优化掉]
+`-O2` 下，如果被测量的函数结果没人用，编译器可以把它整个删掉，你测到的是 0。Google Benchmark 为此提供了 `benchmark::DoNotOptimize()`，其文档的说法是「防止一个值或表达式被编译器优化掉」。
+
+自己写时用内联汇编做一个假的使用（GCC/Clang）：
+
+```cpp
+template <typename T>
+inline void keep(T const& value) {
+    asm volatile("" : : "r,m"(value) : "memory");
+}
+```
+
+**它不是万能的**：只能保证这个值被「用过」，不能阻止编译器把整段逻辑移到计时区间之外。真要严谨，用 Google Benchmark 的框架，或者把计时放进被测函数内部。
+:::
+
+:::tip[取最小值还是中位数]
+中位数抗偶发调度；最小值最接近「纯计算时间」，适合比较两版优化。两者都别用平均值——一次 10 ms 的调度会把均值彻底带偏。把采样数、优化等级、CPU 频率一起写进结论，否则数字没有可比性。
+:::
+
+## 用法二：超时与定时器
+
+超时的正确形状是「先算 deadline，再在循环里比一次」，不要每次循环减一个固定值：
+
+```cpp
+#include <chrono>
+#include <thread>
+
+bool wait_frame(int timeout_ms) {
+    const auto deadline =
+        std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout_ms);
+
+    while (std::chrono::steady_clock::now() < deadline) {
+        if (try_read_frame()) return true;
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    return false;
+}
+```
+
+这样写有三个好处：循环体耗时不会累积误差；`timeout_ms` 为 0 时行为明确（一次都不进循环）；换成 `sleep_until(deadline)` 也不用改结构。
+
+| 需求 | 用什么 | 注意 |
+| --- | --- | --- |
+| 至少等一段时间 | `sleep_for` | 实际可能更长，不保证精确 |
+| 等到某个时刻 | `sleep_until` | 传 `steady_clock` 的 time_point |
+| 周期性执行 | `deadline += period` | 别用 `now() + period`，否则误差累积 |
+| 等待条件变量 | `wait_until(lock, deadline)` | 会被虚假唤醒，要配合谓词 |
+
+:::warning[裸机上没有 std::this_thread]
+`<thread>` 是宿主环境（hosted）的头文件。在 MCU 上把 `sleep_for` 换成 RTOS 的延时或空转，其他部分（`steady_clock`、`duration`、deadline 比较）可以原样保留——前提是你把 `steady_clock` 接到了真实的计时源上，见下一节。
+:::
+
+## 用法三：嵌入式上的时间源
+
+标准库的 `steady_clock::now()` 最终要落到系统调用（如 `clock_gettime`）上，裸机没有这层，所以常见做法是**自己实现一个 clock**。标准对 clock 的要求（TrivialClock）是：提供 `rep`、`period`、`duration`、`time_point`、`is_steady`，并且 `now()` 不抛异常。
+
+```cpp
+#include <chrono>
+#include <cstdint>
+
+extern "C" volatile std::uint32_t g_tick_ms;   /* 由定时器中断每毫秒加一 */
+
+struct tick_clock {
+    using rep        = std::int64_t;
+    using period     = std::milli;
+    using duration   = std::chrono::duration<rep, period>;
+    using time_point = std::chrono::time_point<tick_clock>;
+    static constexpr bool is_steady = true;
+
+    static time_point now() noexcept {
+        const std::uint32_t v = g_tick_ms;   /* 32 位读在 Cortex-M 上是单条指令，不会撕裂 */
+        return time_point{duration{static_cast<rep>(v)}};
+    }
+};
+```
+
+:::danger[32 位毫秒计数 49.7 天回绕]
+`2^32` 毫秒约等于 49.7 天。回绕之后 `now()` 变小，单调性被破坏，所有 deadline 比较都会出错。两条出路：中断里直接维护 64 位计数（读的时候要么关中断，要么用「读高、读低、再读高」的序列校验），或者在 `now()` 里把 32 位展开成 64 位。
+:::
+
+计时源不止一种，选哪个取决于你要的精度和掉电行为：
+
+| 时间源 | 精度量级 | 掉电后 | 典型用途 |
+| --- | --- | --- | --- |
+| MCU 内部 RTC + 外部晶振 | 取决于晶振，通常 ppm 级 | 保持（有纽扣电池） | 日历时间、日志时间戳 |
+| 外部 I2C/SPI RTC 芯片 | 同上 | 保持 | 同上，精度更好 |
+| RTOS tick | 一个 tick（常见 1 ms） | 丢失 | 任务延时、软件定时器 |
+| 硬件定时器计数 | 微秒到纳秒 | 丢失 | 测耗时、PWM、输入捕获 |
+| GPS 的 PPS 秒脉冲 | 微秒以内，无长期漂移 | 丢失 | 授时、多设备同步 |
+| NTP/SNTP | 取决于网络往返 | 丢失 | 联网设备的日历时间 |
+
+:::tip[chrono 头在裸机上不一定齐全]
+标准规定的 freestanding 头文件清单里没有 `<chrono>`（cppreference，「Freestanding and hosted」，Headers required for a freestanding implementation 表）。`<ratio>` 是 C++23 起才进这张表，`<type_traits>` 自 C++11 起全量提供。
+
+实际能不能用取决于工具链：能编过就用，编不过的最小替代是只借 `std::chrono::duration` 的语义（自己写一个 `duration` 别名 + 定点换算函数），不要把整个时间库拖进来。
+:::
+
+### 与 RTC 对接：日历时间转时间戳
+
+C++20 的日历类型可以把年月日直接变 `sys_days`，再取秒数：
+
+```cpp
+#include <chrono>
+#include <cstdint>
+
+std::int64_t epoch_seconds_from_rtc(int y, unsigned m, unsigned d) {
+    using namespace std::chrono;
+    const year_month_day ymd{year{y}, month{m}, day{d}};
+    if (!ymd.ok()) return -1;                       /* 例如 2 月 30 日 */
+    return duration_cast<seconds>(sys_days{ymd}.time_since_epoch()).count();
+}
+```
+
+`ymd.ok()` 会检查日期是否真实存在，这是手工 `mktime` 方案最容易漏的一步。C++20 日历在 libstdc++ 上自 GCC 11.1 起可用（GCC 手册 C++20 状态表，Note 2），更老的编译器只能退回 `std::mktime`，注意它的入参是本地时间。
+
+## 用法四：日历、格式化与解析
+
+`std::format` 支持 chrono 类型，但支持得比 `std::format` 本身晚：
 
 ```cpp
 #include <chrono>
 #include <format>
+#include <iostream>
 
-auto now = std::chrono::system_clock::now();
-std::cout << std::format("{:%Y-%m-%d %H:%M:%S}", now);
+int main() {
+    auto now = std::chrono::system_clock::now();
+    std::cout << std::format("{:%Y-%m-%d %H:%M:%S}", now) << '\n';
+}
 ```
 
-:::danger[`std::format` 的时间支持需要较新的标准库]
-**GCC 13+ / Clang 17+ / MSVC 19.29+。**
+| 能力 | 标准 | libstdc++ 起始版本 |
+| --- | --- | --- |
+| 日历类型（`year_month_day` 等） | C++20（P0355R7） | 11.1 |
+| 时区与 UTC 时钟 | C++20（P0355R7） | 13.1 |
+| chrono 与 format 集成 | C++20（P1361R2） | 13.1 |
+| `chrono::parse` | C++20（P0355R7） | 14.1 |
 
-**降级方案**：
-
+:::danger[老标准库上的降级方案]
 ```cpp
 /* C++17：转 time_t 再用 strftime */
 std::time_t t = std::chrono::system_clock::to_time_t(now);
-std::tm tm = *std::localtime(&t);
+std::tm tm_buf{};
+localtime_r(&t, &tm_buf);                 /* POSIX；Windows 用 localtime_s(&tm_buf, &t) */
 char buf[64];
-std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", &tm);
+std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", &tm_buf);
 ```
 
-**`localtime` 不是线程安全的** —— 多线程用 `localtime_r`（POSIX）/ `localtime_s`（Windows）。
+`std::localtime` 返回指向静态缓冲区的指针，多线程同时调用会互相覆盖。要线程安全就用 `localtime_r`；在某些实现上它还要额外链接 `libpthread` 之外的运行时支持，嵌入式工具链要先确认 `time.h` 的可用性。
 :::
 
-```cpp
-/* C++20 日历类型 */
-using namespace std::chrono;
-year_month_day ymd{year{2026}, month{1}, day{15}};
-
-/* 日期加减 */
-auto next_week = sys_days{ymd} + days{7};
-```
-
-## 常用换算
+### 时间戳：10 位与 13 位
 
 ```cpp
-using namespace std::chrono;
-
-/* 秒 → 毫秒 */
-auto ms = duration_cast<milliseconds>(seconds(3));     // 3000
-
-/* 毫秒 → 秒（会截断） */
-auto s = duration_cast<seconds>(milliseconds(3500));   // 3
-
-/* time_point → 时间戳 */
-auto ts = duration_cast<seconds>(system_clock::now().time_since_epoch()).count();
+const auto now = std::chrono::system_clock::now();
+const auto ts_s  = duration_cast<seconds>(now.time_since_epoch()).count();          /* 10 位 */
+const auto ts_ms = duration_cast<milliseconds>(now.time_since_epoch()).count();     /* 13 位 */
 ```
 
-:::warning[时间戳的秒/毫秒混淆]
-```cpp
-auto ts_ms = duration_cast<milliseconds>(
-    system_clock::now().time_since_epoch()).count();      // 13 位
-auto ts_s  = duration_cast<seconds>(
-    system_clock::now().time_since_epoch()).count();      // 10 位
-```
+对接 JS 的 `Date.now()`、数据库的 `datetime`、MQTT 报文里的时间戳之前，先确认对方要秒还是毫秒。最省事的防错方法是**在接口上写清单位**：变量名带 `_ms`、返回 `duration` 而不是裸整数、协议文档里标明单位。
 
-**对接 JS（毫秒）和 Unix（秒）时要格外小心。**
+:::tip[日历运算不要自己做]
+`sys_days{ymd} + days{7}` 会自动跨月跨年；手工写 `if (day > 31) { day = 1; month++; }` 迟早会在二月和闰年上出错。要「加一个月」就用 `year_month_day` 的 `+= months{1}`，它会落在不存在的日期上（比如 1 月 31 日加一个月），再用 `ok()` 判断。
 :::
 
-## 测量耗时的正确模板
+## 验证：用 static_assert 把语义钉住
+
+时间代码的正确性可以用编译期断言固定下来，改坏了直接编不过：
 
 ```cpp
-template <typename F>
-auto time_it(F&& f) {
-    auto t0 = std::chrono::steady_clock::now();
-    f();
-    auto dt = std::chrono::steady_clock::now() - t0;
-    return std::chrono::duration<double, std::milli>(dt).count();
-}
+#include <chrono>
+using namespace std::chrono;
 
-std::cout << time_it([]{ do_work(); }) << " ms\n";
+static_assert(seconds(1) == milliseconds(1000));
+static_assert(duration_cast<seconds>(milliseconds(1500)).count() == 1);
+static_assert(duration_cast<seconds>(milliseconds(-1500)).count() == -1);   /* 向零截断 */
+static_assert(floor<seconds>(milliseconds(-1500)).count() == -2);           /* 向负无穷 */
+static_assert(ceil<seconds>(milliseconds(1400)).count() == 2);
+static_assert(std::ratio_divide<std::milli, std::micro>::num == 1000);     /* 1 ms = 1000 us */
 ```
 
-:::tip[要不要 `DoNotOptimize`]
-**`do_work()` 如果没有副作用，`-O2` 可能把它整个删掉** —— 测出 0 ms。
+再配一个运行时检查，确认你的 clock 真的在走：
 
-**Google Benchmark 提供 `DoNotOptimize()` 来阻止优化**；自己写时可以用 `volatile` 或把结果输出。
+```cpp
+const auto a = tick_clock::now();
+delay_ms(10);
+const auto b = tick_clock::now();
+assert(b > a);                                     /* 单调 */
+assert(b - a >= tick_clock::duration{9});          /* 至少走了 9 ms，留 1 ms 容差 */
+```
+
+:::tip[验证清单]
+1. 同一个表达式分别用 `duration_cast` 与浮点 `duration` 打印，看是否一个为 0、一个有值。
+2. 跑一次 `time_it`，把一个空函数和一个真实函数对比，确认空函数不是「0 ms」而是几百纳秒。
+3. 把系统时间往回调一秒（或在虚拟机里改时间），确认耗时统计没出现负数。
+4. 跨零点、跨月末各跑一次日期计算，确认没有差一天。
 :::
 
 ## 常见坑
 
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
-| 计时得到 0 | `duration_cast` 截断 | 转更小单位或浮点 duration |
+| 计时得到 0 | `duration_cast` 截断 | 转更小单位或用浮点 duration |
 | 耗时是负数 | 用了 `system_clock` | 改 `steady_clock` |
-| 测不出时间 | 代码被优化掉 | 用 `DoNotOptimize` 或 volatile |
-| 日期差一天 | 时区/夏令时 | 用 `sys_days` 而非手工加减 |
-| `strftime` 结果错乱 | `localtime` 非线程安全 | 用 `localtime_r` |
-| 格式化编译不过 | 标准库太旧 | 用 `strftime` 降级 |
-| 时间戳差 1000 倍 | 秒/毫秒混淆 | 明确定义单位 |
+| 测不出时间 | 代码被优化掉 | `DoNotOptimize` 或内联汇编假使用 |
+| 日期差一天 | 时区/夏令时/手工加减 | 用 `sys_days` 与日历类型 |
+| `strftime` 结果错乱 | `localtime` 非线程安全 | `localtime_r` 或 `localtime_s` |
+| 格式化编译不过 | 标准库版本不够 | 查编译器状态表，退回 `strftime` |
+| 时间戳差 1000 倍 | 秒/毫秒混淆 | 在类型里定死单位，禁止裸整数传参 |
+| 49 天后定时全乱 | 32 位 tick 回绕 | 维护 64 位计数或展开回绕 |
+| 周期性任务越跑越慢 | 用 `now() + period` 累加 | 用 `deadline += period` |
 
-:::danger[`duration_cast` 对负值会向零取整]
-```cpp
-auto d = duration_cast<seconds>(milliseconds(-1500));
-/* 结果是 -1 秒（不是 -2） */
-```
-
-**这会影响"时间差"的边界计算，金融/计费场景要特别注意。**
+:::danger[负值截断在计费场景会出事]
+`duration_cast` 对负值是向零截断：-1500 ms 转秒得 -1，而「向上取整到秒」的语义通常想要 -2。凡是「不足一秒按一秒算」的地方（计费、配额、超时计数），一律显式写 `ceil`，不要靠 `duration_cast` 的默认行为。
 :::
 
 ## 本课自检
 
-- [ ] 能区分 `duration` / `time_point` / `clock`
+- [ ] 能说清 `duration`、`time_point`、`clock` 三者的关系
 - [ ] **知道 `duration_cast` 是截断，测短代码会得到 0**
-- [ ] **知道用浮点 `duration` 保留小数**
-- [ ] **知道测耗时必须用 `steady_clock`**
-- [ ] **知道 `high_resolution_clock` 可能在实现上就是 `system_clock`**
-- [ ] 知道 C++20 的 `std::format` 时间支持需要新标准库
-- [ ] 知道 `localtime` 非线程安全
-- [ ] 会换算秒/毫秒/微秒，知道时间戳 10 位 vs 13 位
-- [ ] **知道代码被优化掉会测出 0，需要 `DoNotOptimize`**
-- [ ] **知道 `duration_cast` 对负值向零取整**
+- [ ] 知道 `floor`/`ceil`/`round` 与 `duration_cast` 的区别
+- [ ] **知道测耗时必须用 `steady_clock`，报日期才用 `system_clock`**
+- [ ] **知道 `high_resolution_clock` 在 libstdc++ 上就是 `system_clock`**
+- [ ] 能写出一个满足 TrivialClock 要求的自定义 clock
+- [ ] **知道 32 位毫秒计数 49.7 天回绕会破坏单调性**
+- [ ] 知道 `<chrono>` 不在 freestanding 头文件清单里
+- [ ] 知道 C++20 日历在 libstdc++ 上自 11.1 起、chrono 格式化自 13.1 起
+- [ ] 知道 `localtime` 非线程安全，要换 `localtime_r`
+- [ ] 会用 `static_assert` 把单位换算和截断行为钉在编译期
+
+## 参考资料
+
+- cppreference：`std::chrono::duration`，`Rep`/`Period` 定义、常见别名与三类换算示例，https://en.cppreference.com/w/cpp/chrono/duration
+- cppreference：`std::chrono::duration_cast`，整数结果按 `static_cast` 截断的原文，https://en.cppreference.com/w/cpp/chrono/duration/duration_cast
+- cppreference：`std::chrono::duration::floor`，`floor`/`ceil`/`round` 的取整方向，https://en.cppreference.com/w/cpp/chrono/duration/floor
+- cppreference：`std::chrono::steady_clock`，单调性与「最适合测量间隔」的原文，https://en.cppreference.com/w/cpp/chrono/steady_clock
+- cppreference：`std::chrono::system_clock`，可能被调整、C++20 起表示 Unix Time，https://en.cppreference.com/w/cpp/chrono/system_clock
+- cppreference：`std::chrono::high_resolution_clock`，可能是别名以及各家实现的取舍，https://en.cppreference.com/w/cpp/chrono/high_resolution_clock
+- cppreference：`TrivialClock` 命名要求，自定义 clock 需要提供的成员，https://en.cppreference.com/w/cpp/named_req/TrivialClock
+- cppreference：Freestanding and hosted，freestanding 实现必须提供的头文件清单，https://en.cppreference.com/w/cpp/freestanding
+- GCC 手册：libstdc++ 的 C++20 状态表，日历 11.1、时区 13.1、chrono 格式化 13.1、`chrono::parse` 14.1，https://gcc.gnu.org/onlinedocs/libstdc++/manual/status.html
+- Google Benchmark 用户指南：`DoNotOptimize` 的用途与用法，https://github.com/google/benchmark/blob/main/docs/user_guide.md
 
 ## 下一步
 
-[STL 容器选型实战](./container-choice) 或 [C++ 并发](./thread)。
+理论到此为止，接下来把它用在真实代码里：[STL 容器选型实战](./container-choice) 讲怎么选容器并测量插入删除的代价；[C++ 并发](./thread) 讲 `wait_until`、条件变量与超时取消。
