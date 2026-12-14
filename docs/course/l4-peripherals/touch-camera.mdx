@@ -2,61 +2,186 @@
 id: touch-camera
 title: 触摸与摄像头
 sidebar_position: 7
-description: 电容触摸原理与事件用法、摄像头完整链路（配置逐字段、帧缓冲管理、引脚规划）、AI 推理的接入与内存预算。
+description: S3 电容触摸的充放电测量、基准与阈值、防水与近距感应、休眠唤醒；摄像头的 DVP 链路、配置逐字段、帧缓冲与内存换算、帧率与带宽的取舍。
 ---
 
 # 触摸与摄像头
 
-这是 S3「AIoT」定位的落点：触摸交互 + 图像输入 + AI 推理。两样东西都和"模拟量"打交道——触摸靠测量极微小的电容变化，摄像头靠一行行搬运像素数据，所以它们都比 GPIO 复杂，也都对内存规划敏感。
+这是 S3「AIoT」定位的落点：触摸交互 + 图像输入 + AI 推理。两样东西都和"模拟量"打交道——触摸靠测量极微小的电容变化，摄像头靠一行行搬运像素数据，所以它们都比 [GPIO](./gpio) 复杂，也都对内存规划敏感。
+
+这一章只讲**芯片与外设这一层**：触摸的测量原理、驱动怎么配、摄像头的数据怎么进来、一帧占多少内存。摄像头模块的选型、排线、供电、推流方案在硬件板块的[摄像头专题](../../hardware/camera-esp32)里，不在这里重复。
+
+:::tip[这一课的目标]
+读完你应该能：
+
+- 用"充放电周期变长"解释电容触摸为什么能被测出来，说清基准（benchmark）与阈值的关系；
+- 用 ESP-IDF 的新触摸驱动（`esp_touch_sens`）把一路触摸按键跑起来，并知道防水、近距感应、降噪通道分别解决什么问题；
+- 画出摄像头一帧数据从 sensor 到 PSRAM 的完整路径，说清哪一段是控制面、哪一段是数据面；
+- 按分辨率算出 RGB565 一帧占多少内存，判断你的 PSRAM 够不够、帧率上限大概在哪；
+- 在引脚规划阶段就避开摄像头与 Flash、USB、触摸通道的冲突。
+:::
 
 ## 1. 电容触摸
 
-### 原理：用"充电时间"测手指
+### 原理：手指让充放电变慢
 
-普通按键靠机械触点，**电容触摸**靠的是：任何导体（包括你的手指）靠近导电片时，会让导电片对地的**寄生电容**变大——芯片反复给触摸通道充电放电，测量"充放电特征"的变化，就能判断"有没有手指"。
+普通按键靠机械触点，**电容触摸**靠的是：任何导体（包括你的手指）靠近导电片时，会让导电片对地的**寄生电容**变大。
 
-```text
-无手指：充放电时间 = T
-有手指：充放电时间 = T + ΔT（ΔT 只有人体几 pF 的量级，极微小）
-       ↑ 芯片内部的高灵敏度电路把这微小变化放大成可判断的数
+ESP-IDF 文档把测量过程写得很具体：触摸外设用内部电流或电压偏置反复给通道充放电，由于引脚本身的电容和电路里的杂散电容，引脚上的波形是一串锯齿；**手指靠近时通道电容变大，充放电变慢，锯齿周期变长**。芯片数的是"固定多少次充放电总共花了多少个时钟周期"，这个计数就是原始数据（raw data）——所以**触摸时计数变大**（S3 属于 V2 版本，方向和经典 ESP32 相反）。
+
+```mermaid
+flowchart LR
+  C[内部电流源] --> P[触摸焊盘 / 引脚]
+  P --> G[对地寄生电容 Cp]
+  P --> S[比较器 + 计数器]
+  F[手指靠近] -.->|Cp 变大| P
+  S --> R[raw data<br/>充放电变慢 → 计数变大]
 ```
 
-S3 有 14 个触摸通道，映射在 GPIO1～GPIO14（**触摸外设只在经典 ESP32 / S2 / S3 上有**，C3/C6/H2 没有）。接线极简：**触摸引脚直接接一块导电极（铜箔、焊盘、硬币）即可，不需要任何外部电路**——甚至隔着 2mm 以内的玻璃/塑料面板也能感应（做"防水面板按键"的原理）。
+两个参数决定了测量节奏，也直接决定功耗和响应速度：
 
-### S3 的新触摸驱动
+| 参数 | 含义 | 调大的后果 |
+| --- | --- | --- |
+| `charge_duration_ms`（单次测量的充放电时长） | 一次测量里充放电做多久 | 更稳、更灵敏，更费电、更慢 |
+| `meas_interval_us`（两次测量的间隔） | 扫描周期 | 更省电，但响应变慢 |
 
-S3 的触摸驱动在 IDF 5.x 里是新一代驱动（`esp_driver_touch`），API 和老款 ESP32 的 `touch_pad_*` 不同。完整用法以官方示例 `examples/peripherals/touch` 为准，流程骨架：
+### 通道与引脚：14 路，GPIO1～14
+
+S3 有 **14 个电容触摸通道**，映射在 GPIO1～GPIO14 上。这是一条硬约束：**触摸通道号不是随便选的**，通道号决定引脚号。
+
+| 通道 | 引脚 | 备注 |
+| --- | --- | --- |
+| CH0 | 内部通道（不引出） | 用作降噪（denoise）参考通道 |
+| CH1～CH14 | GPIO1～GPIO14 | 常规触摸通道；**只有 GPIO14 能驱动屏蔽电极** |
+
+最后那句话很关键：做防水时，屏蔽（shield）电极必须接在 **GPIO14** 上，不是随便挑一个通道。选型时如果触摸按键很多、又要防水，先把 GPIO14 留给屏蔽。
+
+触摸外设不是每个型号都有。按 ESP-IDF 的触摸版本表，V1 是经典 ESP32，V2 是 ESP32-S2 / S3，V3 是 ESP32-P4 / H4 / S31；**C3 / C6 / H2 不在表里**，做触摸项目别选这几颗。
+
+:::caution[S3 的触摸有一个官方限制]
+硬件设计指南在 Touch Sensor 一节明确写着：**ESP32-S3 的触摸传感器目前尚未通过传导抗扰度（CS）测试，因此应用场景受限**。这不是"不能用"，而是"别在强干扰、要过认证的产品上想当然"——真要做认证产品，先按这条限制评估风险。
+:::
+
+### 新驱动：控制器 → 通道 → 滤波器 → 回调
+
+S3 的触摸驱动在 IDF 5.x 之后换成了 `esp_driver_touch_sens`（头文件 `driver/touch_sens.h`），和老款 ESP32 的 `touch_pad_*` 完全不是一套 API。它的对象模型分四层，理解了层次就不会被一长串 API 绕晕：
+
+1. **控制器（controller）**：`touch_sensor_new_controller()`，管采样配置、扫描节奏；
+2. **通道（channel）**：`touch_sensor_new_channel()`，一个通道对应一个引脚；
+3. **滤波器（filter）**：`touch_sensor_config_filter()`，所有通道共用，分别配置"基准怎么更新"和"读数怎么滤"；
+4. **回调（callbacks）**：`touch_sensor_register_callbacks()`，`on_active` / `on_inactive` 在越限时被调用。
 
 ```c
 #include "driver/touch_sens.h"
 
-// 1. 创建触摸控制器（配置充放电参数、内部滤波、灵敏度）
-// 2. 在控制器上创建触摸通道（选通道号 = 选 GPIO）
-// 3. 两种用法二选一：
-//    a) 轮询：定期 touch_channel_read_data() 读测量值，
-//       与"基线值"（无触摸时的基准）比较，差值超阈值即判定触摸
-//    b) 事件：注册回调，硬件检测到越限时自动通知你（推荐，又是回调模式）
+touch_sensor_handle_t sens = NULL;
+touch_channel_handle_t chan = NULL;
+
+// 1. 控制器：用默认采样配置起步（S3 只支持一组采样配置，不能跳频）
+touch_sensor_sample_config_t sample_cfg[1] = {
+    {
+        .charge_times = 500,   // 单次测量的充放电次数：越多越稳、越费电
+    },
+};
+touch_sensor_config_t sens_cfg = TOUCH_SENSOR_DEFAULT_BASIC_CONFIG(1, sample_cfg);
+ESP_ERROR_CHECK(touch_sensor_new_controller(&sens_cfg, &sens));
+
+// 2. 通道：通道号 = 引脚号，CH5 就是 GPIO5
+touch_channel_config_t chan_cfg = {
+    .active_threshold = 2000,   // 相对基准的门槛，按实测噪声调（见下一节）
+};
+ESP_ERROR_CHECK(touch_sensor_new_channel(sens, 5, &chan_cfg, &chan));
+
+// 3. 启用并使能连续扫描（数据会在每次扫描后自动更新）
+ESP_ERROR_CHECK(touch_sensor_enable(sens));
+ESP_ERROR_CHECK(touch_sensor_start_continuous_scanning(sens));
+
+// 4. 读数据：拿到的 smooth 值要和 benchmark 比
+uint32_t smooth[1] = {};
+ESP_ERROR_CHECK(touch_channel_read_data(chan, TOUCH_CHAN_DATA_TYPE_SMOOTH, smooth));
 ```
 
-### 实战要点
+字段名以你手上 IDF 版本的 `touch_sens.h` 为准（这个驱动还在演进，不同小版本的宏名有差异）；流程骨架是稳定的：**建控制器 → 建通道 → 配滤波器 → 注册回调 → enable → 连续扫描**。
 
-| 参数 | 说明 |
-| --- | --- |
-| 灵敏度 | 导电片面积越大、导线越短越灵敏；隔面板感应会衰减 |
-| 基线漂移 | 温湿度变化会让"无触摸基准"慢慢偏移——新驱动内置自动基线校准，事件模式下不用手工处理 |
-| 干扰 | 附近有开关电源、长导线捡拾噪声都会误触发，滤波次数调高可缓解 |
-| 独特优势 | 深睡眠时触摸仍可工作（作为唤醒源）——"摸一下就醒"的电池设备标配 |
+### 基准、阈值与迟滞：为什么"按下"要三个参数
+
+触摸最难的不是"测到变化"，而是"在温湿度漂移、电源波动、人手汗渍的情况下仍然只认真正的手指"。驱动里对应三个概念：
+
+- **benchmark（基准）**：无触摸时的慢速平均值，由硬件滤波器自动跟踪。手指按下时它**不能**跟着跑，否则按久了会被当成"松开"；
+- **active_threshold（阈值）**：读数超过 `benchmark + threshold` 判为按下；
+- **active_hysteresis（迟滞）与 debounce_cnt（去抖计数）**：防止在阈值附近反复触发/释放。
+
+```mermaid
+flowchart TD
+  A[每次扫描得到 raw data] --> B[减去基准 benchmark]
+  B --> C{差值 > 阈值 + 迟滞?}
+  C -- 否 --> D[判定松开<br/>on_inactive]
+  C -- 是 --> E[连续 N 次都超限?<br/>debounce_cnt]
+  E -- 否 --> A
+  E -- 是 --> F[判定按下<br/>on_active]
+  F --> G[基准暂停跟踪<br/>避免按久了漂移]
+```
+
+调参的经验顺序是：**先把阈值设成噪声峰值的 2～3 倍，再看误触和漏触往哪边调**。噪声峰值可以从"盖着面板不碰、连续读 10 秒 smooth 值"里看最大值。
+
+### 四个"产品化"功能
+
+这四个功能是触摸从"能玩"到"能用"的分水岭，S3 都支持：
+
+| 功能 | 解决什么问题 | 怎么用 |
+| --- | --- | --- |
+| 防水（immersion） | 面板被水淹没时全部误触发 | `guard_chan` 接一圈包围所有焊盘的环形电极，触发即暂停全部测量 |
+| 防水（moisture） | 面板上有水滴，局部误触发 | `shield_chan` 接覆盖整面的网格电极，与当前通道同步充放电，按扰动重配阈值 |
+| 近距感应（proximity） | 手还没碰到就要亮屏 | 用大面积铜箔 + `scan_times` 多轮累加，读 `TOUCH_CHAN_DATA_TYPE_PROXIMITY` |
+| 降噪通道（denoise） | 电源/开关噪声整体抬高读数 | 打开内部 CH0 作参考，各通道读数减去它 |
+
+降噪通道有一个容易踩的坑：**它会同时把有用信号一起衰减**。文档给的例子很直观：正常通道真实读数 10000、噪声读数 100，8 位分辨率下最终得到 10000 − 100 = 9900；把分辨率提到 12 位（满量程 4095，是 8 位的 16 倍），噪声读数变成约 100 × 16 = 1600，最终得到 8400。抑制更强，但灵敏度余量更小——所以开了降噪之后阈值要重调。
+
+### 低功耗：触摸也能当唤醒源
+
+触摸是**比较费电的外设**（一直在充放电），但它在睡眠里也能工作，这正是"摸一下就亮"的电池设备需要的能力：
+
+- **Light-sleep 唤醒**：任何已注册通道都能唤醒，`slp_wakeup_lvl = TOUCH_LIGHT_SLEEP_WAKEUP`；
+- **Deep-sleep 唤醒**：除了设置 `TOUCH_DEEP_SLEEP_WAKEUP`，还要指定 `deep_slp_chan`——因为深睡时可能关掉 RTC_PERIPH 域，只有指定的那一路能唤醒；
+- **睡眠期间读不到数据**：采样和唤醒由硬件完成，驱动跑在主核上，睡下去之后**不能读也不能配**。要在睡眠中读，得走 ULP 协处理器的触摸驱动。
+
+省电的六个手段（来自文档的 Power Consumption 一节，按收益从大到小）：减少通道数（一个通道复用短按/长按/双击）、拉长 `meas_interval_us`、减少 `charge_times`、改用 self-bias、降低充放电电压幅度、降低 `charge_speed`。
+
+### 硬件上还差一步：串联电阻
+
+触摸焊盘到芯片之间**建议串一个电阻**（470Ω～2kΩ，官方推荐 510Ω），作用是抑制耦合噪声、加强 ESD 防护。这个值要按整机实测调，不是抄一个就完事。焊盘本身的设计（面积、间距、面板厚度）在[原理图检查单](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)的 Touch Sensor 一节有完整要求。
 
 ## 2. 摄像头
 
-### 链路总览：一帧图像怎么进来
+### 链路：一帧图像怎么进来
 
-S3 通过并行接口（DVP）接 CMOS 摄像头，一帧图像的旅程：
+S3 用**并口（DVP）**接 CMOS 摄像头。这条链路上有两种性质完全不同的信号，一定要分开看：
 
-```text
-传感器曝光 → 逐行输出像素（8 根数据线并行） → S3 的 DMA 搬进帧缓冲（PSRAM）
-→ 你从缓冲池里"取帧"处理 → 用完"还回去"
+- **控制面**：SCCB（可以理解成"摄像头的 I2C"），两根线 SDA/SCL，用来读写 sensor 内部寄存器——分辨率、曝光、白平衡、翻转全是这么配的；
+- **数据面**：8 根数据线 D0～D7 + 像素时钟 PCLK + 行同步 HREF + 帧同步 VSYNC，sensor 自己往外"吐"像素，主控只负责按 PCLK 采样。
+
+```mermaid
+flowchart LR
+  S[Sensor<br/>OV2640 / OV5640] -->|D0~D7 + PCLK| D[DVP 并口接收]
+  S -->|HREF / VSYNC| D
+  D -->|DMA| FB[帧缓冲<br/>PSRAM]
+  FB --> APP[esp_camera_fb_get]
+  APP --> P[显示 / 识别 / 上传]
+  P -->|esp_camera_fb_return| FB
+  M[主控] -->|XCLK 20MHz| S
+  M -->|SCCB: SDA/SCL| S
 ```
+
+四根时钟/同步线的分工，混了任何一根都会"有数据但图像是歪的"：
+
+| 信号 | 方向 | 管什么 | 配错的表现 |
+| --- | --- | --- | --- |
+| XCLK | 主控 → sensor | sensor 的主时钟（`xclk_freq_hz`，常用 20 MHz） | 完全不工作，SCCB 读不到 ID |
+| PCLK | sensor → 主控 | 每个字节的采样节拍 | 花屏、斜纹、颜色错位 |
+| HREF | sensor → 主控 | 一行有效数据的起止 | 图像错行、左边多一条黑边 |
+| VSYNC | sensor → 主控 | 一帧的起止 | 帧撕裂、上下半帧错位 |
+
+注意 **XCLK 不等于 PCLK**：XCLK 是主控给的主时钟，PCLK 是 sensor 按自己的寄存器分频后输出的像素时钟。PCLK 到底多少，要查 sensor 手册里你配置的那个模式。
 
 常用驱动是乐鑫维护的 **esp32-camera** 组件：
 
@@ -64,112 +189,219 @@ S3 通过并行接口（DVP）接 CMOS 摄像头，一帧图像的旅程：
 idf.py add-dependency "espressif/esp32-camera"
 ```
 
-| 传感器 | 分辨率 | 备注 |
-| --- | --- | --- |
-| OV2640 | 640×480 VGA | 最常见、最便宜，首选 |
-| OV5640 | 1600×1200 | 更高分辨率，帧率换内存 |
-| GC2145 | 1600×1200 | 常见于成品屏板 |
+安装时有两件事必须做（否则初始化直接失败）：**在 menuconfig 里打开 PSRAM**，并把 Flash 与 PSRAM 的频率都设到 80 MHz。
 
-### 初始化（真实字段，逐段讲解）
+组件支持的 sensor 不少，常用的这几颗先有个概念（最高分辨率与光学尺寸来自组件 README 的 Supported Sensor 表）：
 
-摄像头一次性占用十几个引脚（8 根数据线 + 时钟 + 同步线），不同厂家板子的引脚分配不同——**下面数值要按你手上的板子丝印改**：
+| sensor | 最高分辨率 | 光学尺寸 | 输出格式里的关键项 | 适合 |
+| --- | --- | --- | --- | --- |
+| OV2640 | 1600 × 1200 | 1/4" | YUV422/420、RGB565/555、压缩数据 | 最便宜、资料最多，首选 |
+| OV3660 | 2048 × 1536 | 1/5" | RGB565/555/444、CCIR656、压缩 | 想要更高分辨率又不想换板 |
+| OV5640 | 2592 × 1944 | 1/4" | RAW、RGB、YUV、压缩，部分模组带自动对焦 | 高分辨率、需对焦 |
+| GC2145 | 1600 × 1200 | 1/5" | YUV422、RAW Bayer、RGB565 | 不少成品屏板用它 |
+
+选 sensor 时看三件事就够：**最高分辨率够不够、能不能直接出 JPEG（省内存的关键）、你的板子有没有对应的初始化配置**。esp32-camera 内部为每颗 sensor 准备了寄存器配置表，不在表里的型号要自己移植。
+
+### 配置：逐字段读一遍 `camera_config_t`
+
+下面这份配置来自 esp32-camera 官方示例的结构，**引脚数值必须按你手上板子的丝印改**——不同厂家的 S3 摄像头板，D0～D7 的分配完全不同：
 
 ```c
 #include "esp_camera.h"
 
 camera_config_t config = {
-    // SCCB（I2C 的摄像头版）控制线：读写传感器寄存器
+    // 控制面：SCCB（摄像头的 I2C）
     .pin_sccb_sda = GPIO_NUM_4,
     .pin_sccb_scl = GPIO_NUM_5,
-    // 数据线 D0～D7 + 三根同步/时钟线
+    // 数据面：8 根数据线 + 三根同步/时钟线
     .pin_d0 = GPIO_NUM_11, .pin_d1 = GPIO_NUM_12,
     .pin_d2 = GPIO_NUM_13, .pin_d3 = GPIO_NUM_14,
     .pin_d4 = GPIO_NUM_15, .pin_d5 = GPIO_NUM_16,
     .pin_d6 = GPIO_NUM_17, .pin_d7 = GPIO_NUM_18,
-    .pin_xclk  = GPIO_NUM_2,        // 芯片给摄像头的基准时钟
-    .pin_pclk  = GPIO_NUM_7,        // 摄像头回给的像素时钟
-    .pin_vsync = GPIO_NUM_6,        // 帧同步（一帧开始的信号）
-    .pin_href  = GPIO_NUM_8,        // 行同步（一行开始的信号）
-    .pin_pwdn  = -1, .pin_reset = -1,
+    .pin_xclk  = GPIO_NUM_2,        // 芯片给 sensor 的主时钟
+    .pin_pclk  = GPIO_NUM_7,        // sensor 回给的像素时钟
+    .pin_vsync = GPIO_NUM_6,        // 帧同步：一帧开始
+    .pin_href  = GPIO_NUM_8,        // 行同步：一行开始
+    .pin_pwdn  = -1, .pin_reset = -1,   // 不复位、不控制掉电
 
-    .xclk_freq_hz = 20000000,       // 20MHz 起步，太高会花屏
-    .pixel_format = PIXFORMAT_RGB565,  // 或 PIXFORMAT_JPEG（省内存，见下）
+    .xclk_freq_hz = 20000000,          // 20 MHz 起步
+    .pixel_format = PIXFORMAT_JPEG,    // 先出 JPEG，最省内存
     .frame_size   = FRAMESIZE_QVGA,    // 320×240
-    .jpeg_quality = 12,                // 仅 JPEG 格式有效，越小越清晰
-
-    .fb_count    = 2,                  // 双缓冲：采集和消费交替
-    .fb_location = CAMERA_FB_IN_PSRAM, // ★ 帧缓冲放 PSRAM，必须开
-    .grab_mode   = CAMERA_GRAB_LATEST, // 处理不过来时丢弃旧帧、保最新
+    .jpeg_quality = 12,                // 0～63，数字越小越清晰
+    .fb_count     = 2,                 // 双缓冲
+    .fb_location  = CAMERA_FB_IN_PSRAM,// 帧缓冲必须放 PSRAM
+    .grab_mode    = CAMERA_GRAB_LATEST,// 处理不过来就丢旧帧
+    .jpeg_buffer_size = 0,             // 0 = 按 frame_size 用默认大小
 };
 ESP_ERROR_CHECK(esp_camera_init(&config));
 ```
 
-**关键字段的理解**：
+几个字段的含义值得单独说清，因为它们直接决定"能不能跑"和"跑多快"：
 
-- **帧缓冲池（fb_count）**：DMA 把帧往池子里放，你从池子里取。2 个 = "一边在拍新的，一边在处理旧的"（L2 双缓冲思想）
-- **RGB565 vs JPEG**：RGB565 每像素 2 字节（红 5 位 + 绿 6 位 + 蓝 5 位），直接可用；JPEG 压缩几十倍但用前要解码。**显示选 RGB565（省解码），AI/网络传输选 JPEG（省内存带宽）**
-- **grab_mode**：`CAMERA_GRAB_LATEST`（处理不过来丢旧帧保最新）适合"看实时画面"；`CAMERA_GRAB_WHEN_EMPTY`（不丢帧排队）适合"一帧都不能少"的录像
-
-### ⚠️ 三个必须注意的点
-
-1. **JPEG 省内存**：RGB565 一帧 320×240 要 150KB（640×480 要 600KB），而 JPEG 只要几十 KB。做 AI 场景强烈建议 JPEG，用之前再解码
-2. **帧缓冲必须归还**：`esp_camera_fb_get()` 从有限的缓冲池里拿帧，**用完必须 `esp_camera_fb_return(fb)` 还回去**。不还的话几帧之后 `fb_get` 返回 NULL，表现为"跑几秒图像就卡死"——这是摄像头最常见的 bug
-3. **PCLK 别拉太高**：`xclk_freq_hz` 从 20MHz 起步，画面出现斜纹花屏先降频（杜邦线接的摄像头尤其要降）
-
-### 帧率参考
-
-| 分辨率 | RGB565 | JPEG |
+| 字段 | 取值 | 影响 |
 | --- | --- | --- |
-| 160×120 | 60+ fps | 60+ fps |
-| 320×240 | 30～50 fps | 60+ fps |
-| VGA 640×480 | 15～25 fps | 30+ fps |
-| 1600×1200 | 勉强 | 15～20 fps |
+| `pixel_format` | JPEG / RGB565 / YUV422 / GRAYSCALE | 决定内存与后续处理成本（见下节） |
+| `frame_size` | QQVGA～UXGA | 决定一帧的像素数，**和内存是平方关系** |
+| `jpeg_quality` | 0～63 | 只对 JPEG 有效；**数字越小质量越高、字节越多**（OV 系列惯例） |
+| `fb_count` | 1 / 2 / 更多 | 1 = 单缓冲逐帧取；≥2 = 连续模式（见下） |
+| `fb_location` | PSRAM / DRAM | 放 DRAM 会瞬间吃光片内 SRAM，大分辨率必须 PSRAM |
+| `grab_mode` | `CAMERA_GRAB_LATEST` / `CAMERA_GRAB_WHEN_EMPTY` | 丢旧帧保最新 / 不丢帧排队 |
+| `jpeg_buffer_size` | 字节数或 0 | 0 表示按 `frame_size`（或 `CONFIG_CAMERA_JPEG_MODE_FRAME_SIZE`）推导 |
 
-## 3. 帧的正确用法
+**`fb_count` 的差别不是"多一个缓冲"这么简单**，驱动行为完全不同（官方 README 原文口径）：
+
+- **1 个缓冲**：驱动等当前帧结束（VSYNC），才启动 DMA；拿到一帧后停掉 DMA 把缓冲交给你。控制更精细，但**取一帧的等待时间更长**；
+- **2 个及以上**：DMA 连续跑，每帧推进一个队列，帧率大约翻倍，但更吃 CPU 和内存带宽——README 明确建议**这种模式只在 JPEG 下用**。
+
+### 内存：先算清楚再选分辨率
+
+RGB565 每像素 2 字节，所以一帧的字节数 = 宽 × 高 × 2。把常见分辨率算出来，PSRAM 够不够一眼就知道：
+
+| 分辨率 | 像素数 | RGB565 一帧 | 8 MB PSRAM 理论可放（仅帧） |
+| --- | --- | --- | --- |
+| QQVGA 160×120 | 19,200 | 37.5 KB | 约 218 帧 |
+| QVGA 320×240 | 76,800 | 150 KB | 约 54 帧 |
+| CIF 352×288 | 101,376 | 198 KB | 约 41 帧 |
+| VGA 640×480 | 307,200 | 600 KB | 约 13 帧 |
+| SVGA 800×600 | 480,000 | 937.5 KB | 约 8 帧 |
+| UXGA 1600×1200 | 1,920,000 | 3.75 MB | 约 2 帧 |
+
+（8 MB = 8,388,608 字节，未扣除程序、WiFi、LVGL 等其他占用。）
+
+这张表解释了两件事：
+
+1. **为什么大分辨率必须 PSRAM**：UXGA 一帧 3.75 MB，片内 SRAM 只有几百 KB，连半帧都放不下；
+2. **为什么 AI 场景推荐 JPEG**：压缩后的字节数取决于画面复杂度与 quality，通常比 RGB565 小一个数量级，宽高翻倍时不会线性爆掉。
+
+驱动文档还写了一条硬约束：**除了 CIF 及以下分辨率配 JPEG 的情况，其余都必须有 PSRAM**。以及一条实践建议：**要 RGB 数据时，优先"拍 JPEG 再转 RGB"**（`fmt2rgb888` / `frame2bmp`），而不是让 sensor 直接吐 RGB/YUV——后者对 PSRAM 写入压力大，容易出现丢数据，开了 WiFi 更明显。
+
+### 帧率：先算带宽上限，再谈实测
+
+帧率不是拍脑袋定的，先算链路的理论上限。8 位并口**每个 PCLK 传 1 字节**，RGB565 每像素 2 字节，所以：
+
+```text
+像素吞吐上限 = PCLK ÷ 每像素字节数
+以 PCLK = 20 MHz、RGB565 为例：
+  像素吞吐 = 20 MHz ÷ 2 = 10 Mpx/s
+  QVGA 一帧 76,800 px  →  上限约 130 fps
+  VGA  一帧 307,200 px  →  上限约 32 fps
+  UXGA 一帧 1,920,000 px → 上限约 5 fps
+```
+
+这些都是**只顾并口带宽的理想值**，真实帧率还要被三件事拉低：PSRAM 的写入带宽（文档反复强调它不快）、sensor 的曝光时间（暗光下自动加长）、以及你处理一帧花的时间。所以正确的做法是：
+
+1. 按上表算出"内存放得下几帧"；
+2. 按上面的公式算出"带宽允许多少 fps"；
+3. 从两者较小的那个往下取，再按实际画面调 `xclk_freq_hz` 与 `jpeg_quality`。
+
+还有一个容易被忽略的开关：`CONFIG_CAMERA_PSRAM_DMA`（S2 / S3 / S31 支持）默认是**关**的，打开后 DMA 可以直接写 PSRAM；运行期也可以用 `esp_camera_set_psram_mode()` 切换。带宽紧张时值得试。
+
+### 用一帧：借了必须还
 
 ```c
 camera_fb_t *fb = esp_camera_fb_get();
-if (fb == NULL) { /* 缓冲耗尽，跳过这帧 */ }
+if (fb == NULL) {
+    // 缓冲耗尽：通常是上一帧没还，或者 fb_count 太小
+    return;
+}
 
-// fb->buf 是像素数据指针，fb->len 是字节数，fb->width/height 是尺寸
-// 想送去显示、AI 推理或上传，都在这里处理
+// fb->buf 像素/JPEG 数据，fb->len 字节数，fb->width/height 尺寸，fb->format 格式
+// 显示、推理、上传都在这里做
 
-esp_camera_fb_return(fb);          // ★ 用完必须还回去
+esp_camera_fb_return(fb);      // ★ 用完必须还，否则几帧之后 fb_get 返回 NULL
 ```
 
-如果要接到 LVGL 显示（见 [L6 图形界面](../l6-system/gui-lvgl)），把 `fb->buf` 交给 LVGL 的图片控件即可，注意 LVGL 不复制数据——**显示完成前不能归还 fb**，时序上通常用双缓冲轮转解决。
+"借了不还"是摄像头代码的第一号 bug：缓冲池是有限的，泄漏几帧之后 `esp_camera_fb_get()` 就一直返回 NULL，表现是"跑几秒图像卡死"。写代码时可以把"每个 `fb_get` 必须有配对的 `fb_return`"当成硬规则，用代码走查保证。
 
-**处理一帧的耗时预算**：10fps = 每帧 100ms。解码 JPEG ～10ms、推理 30～150ms、显示刷写 20ms——加起来很容易超预算，所以 AI 场景的帧率通常定 5～10fps，别贪 30fps。
+要接到 LVGL 显示（见 [L6 图形界面](../l6-system/gui-lvgl)），把 `fb->buf` 交给图片控件即可，但注意**LVGL 不复制数据**——显示完成前不能归还 fb。想要 RGB565 而又拍的是 JPEG，先转换：
 
-## 4. 加一层 AI
-
-```mermaid
-flowchart LR
-  A[摄像头 JPEG] --> B[解码为 RGB565]
-  B --> C[缩放到模型输入尺寸<br/>如 96x96]
-  C --> D[量化到 int8]
-  D --> E[TensorFlow Lite Micro<br/>或 ESP-DL]
-  E --> F[分类结果/置信度]
-  F --> G[阈值判断 → GPIO/网络]
+```c
+// JPEG → RGB888：目标缓冲由调用方按 宽 × 高 × 3 字节自己分配
+uint8_t *rgb = malloc(fb->width * fb->height * 3);
+if (rgb && fmt2rgb888(fb->buf, fb->len, fb->format, rgb)) {
+    // rgb 里就是 RGB888 数据，可以交给显示或识别
+}
+free(rgb);
 ```
 
-| 工具 | 特点 |
-| --- | --- |
-| ESP-DL | 乐鑫官方，开箱即用，含人脸、唤醒词、人体检测模型 |
-| TFLM + esp-tflite-micro | 生态最全，自己训练模型导出 quantized tflite |
-| esp-video | 3.x 新增，视频编解码流水线 |
+异步显示 + 双缓冲的时序问题，和 [L2 双缓冲](../l2-programming-model/)的思路是同一个：**生产者（DMA）和消费者（显示/推理）各自持有一个缓冲，交接时交换指针**。
 
-**内存预算**：8MB PSRAM 的分配大致是——帧缓冲 300KB、模型 200～500KB、推理中间层 200～500KB、留 2MB 余量。模型加载进 PSRAM 的方法：把 `.tflite` 文件用 `target_add_binary_data` 塞进固件、启动时指针引用。
+### 处理一帧的耗时预算
 
-## 5. 引脚规划的坑
+一帧的处理时间是"解码 + 缩放 + 推理 + 显示"的总和，任何一段超预算都会掉帧。做预算的方法很朴素：**先量再定帧率**。
 
-摄像头一次性占掉 15+ 个引脚，很容易和别的模块撞车。规划原则：
+| 环节 | 量级 | 怎么省 |
+| --- | --- | --- |
+| JPEG 解码 | 毫秒级，随分辨率上升 | 降分辨率、只在需要时解码 |
+| 缩放到模型输入（如 96×96） | 毫秒级 | 用整数倍降采样（隔点取）代替浮点插值 |
+| 推理 | 取决于模型，通常最贵 | 换小模型、量化到 int8、降输入尺寸 |
+| 显示刷写 | 与屏幕分辨率和总线有关 | 只刷变化区域、用 DMA |
 
-1. **先固定摄像头的引脚，再排剩下的**——它是引脚预算的大头
-2. **摄像头数据线（D0～D7、PCLK、VSYNC、HREF）不要和 SPI/I2C 混排**，走线远了会有信号完整性问题
-3. PCLK 走线尽量短，远离 XCLK
-4. 数据线尽量连号分配（D0～D7 用 GPIO11～18 这种连续段），布线整齐也少出错
+结论很直接：**AI 场景别贪 30 fps**。5～10 fps 足够做人形检测、二维码识别这类任务，帧率让给分辨率或模型精度更划算。推理侧怎么选模型、怎么量化，见 [L6 端侧 AI](../l6-system/ai)。
+
+### 初始化顺序：摄像头在前，WiFi 在后
+
+esp32-camera 除了帧缓冲放在 PSRAM，还需要在**内部 SRAM** 里分配 DMA 描述符和驱动结构体；而 WiFi 启动会先占掉一大块内部 SRAM。所以推荐顺序是：
+
+```c
+// 1. 先初始化摄像头（此时内部 SRAM 最宽裕）
+ESP_ERROR_CHECK(esp_camera_init(&config));
+// 2. 再连 WiFi、开 HTTP 服务、起 LVGL
+wifi_init_sta();
+```
+
+如果业务上必须先连 WiFi（比如按网络状况决定分辨率），就连上之后 `esp_camera_deinit()` 再按新参数 `esp_camera_init()` 一次。反过来做，最常见的结果是 `esp_camera_init()` 返回 `ESP_ERR_NO_MEM`，或者在低分辨率下勉强成功、一抓大图就重启。
+
+## 3. 引脚规划：先把冲突排掉
+
+触摸和摄像头都是"抢引脚"的大户，规划顺序建议是：**先定摄像头（15 根）→ 再定触摸（1 根/键 + 屏蔽）→ 剩下的给通信外设**。
+
+| 冲突对象 | 具体冲突 | 处理 |
+| --- | --- | --- |
+| Flash / PSRAM | GPIO26～32 恒占；八线 PSRAM 再占 GPIO33～37 | 这些脚一个都别碰 |
+| USB-JTAG | GPIO19 / 20 | 用原生 USB 调试/下载时不能用 |
+| UART0 | GPIO43 / 44 | 调试口，尽量保留 |
+| strapping | GPIO0 / 3 / 45 / 46 | 复位瞬间被采样：接在它们上的外设不能在上电时把电平拖反 |
+| 触摸屏蔽电极 | 只有 GPIO14 能驱动 | 要防水就先锁 GPIO14 |
+| 触摸焊盘 | 占 GPIO1～14 中的一路 | 占掉就是占掉了，别再排给别的外设 |
+| SD 卡（SPI） | 与摄像头数据线撞车 | 成品板一般已做切换，自己接线要错开 |
+| ADC 模拟输入 | ADC1 就是 GPIO1～10 | 触摸用掉的那几路不能再做模拟采样 |
+
+摄像头那 15 根线还有信号完整性要求：**D0～D7、PCLK、VSYNC、HREF 尽量短、连号分配、远离 XCLK**，杜邦线超过 10 cm 基本就开始花屏。这些是"能做到就别省"的布线习惯，具体翻[摄像头专题](../../hardware/camera-esp32)的引脚一节。
+
+## 4. 常见故障
+
+| 现象 | 可能原因 | 先查什么 |
+| --- | --- | --- |
+| 触摸一直"按着" | 基准没建好，或阈值低于噪声 | 读 smooth 值看噪声峰峰值，阈值设成 2～3 倍 |
+| 触摸没反应 | 通道号与引脚对不上（通道号 = 引脚号） | 确认 `touch_sensor_new_channel()` 传的通道号 |
+| 手还没碰到就误触发 | 灵敏度太高，或误开了近距感应 | 降灵敏度，检查 `scan_times` |
+| 一沾水就乱触 | 没配 guard / shield 电极 | 加环形 guard，屏蔽接 GPIO14 |
+| 隔一段时间自己误触一次 | 温湿度漂移 + 无迟滞 | 开 `active_hysteresis` 与 `debounce_cnt` |
+| 休眠后触摸叫不醒 | 深睡没指定 `deep_slp_chan`，或 RTC_PERIPH 被关 | 检查 `touch_sleep_config_t` |
+| `esp_camera_init()` 返回无内存 | 没开 PSRAM、或帧缓冲落在片内 SRAM | menuconfig 开 PSRAM，`fb_location` 设 PSRAM |
+| 拍几秒后图像卡住 | 忘了 `esp_camera_fb_return()` | 每个 `fb_get` 找配对的 return |
+| 画面斜纹、花屏、颜色错位 | PCLK 太快 / 杜邦线太长 / 数据线顺序错 | 降 `xclk_freq_hz`、缩短走线、核对 D0～D7 |
+| 大分辨率一抓图就重启 | 内存不够（RGB565 一帧太大） | 改 JPEG，或降分辨率 |
+| 单独跑正常，一开 WiFi 就丢帧 | PSRAM 带宽被抢 | 用 JPEG、降分辨率、`CAMERA_GRAB_LATEST` 丢旧帧 |
+
+## 5. 验证清单
+
+1. **触摸**：盖上面板静置 10 秒，记录 smooth 的最大/最小值，噪声峰峰值应远小于阈值；
+2. **触摸**：连续按 100 次，`on_active` / `on_inactive` 计数应各为 100，没有多余事件；
+3. **触摸**：往面板上滴水、整块面板浸水，确认 guard/shield 生效（不误报）；
+4. **触摸**：设定 30 秒自动休眠，用触摸唤醒 20 次，确认每次都醒且读数正常；
+5. **摄像头**：`esp_camera_init()` 之后打印 `esp_camera_sensor_get()->id`，和实物丝印对得上；
+6. **摄像头**：连续取 200 帧，每一帧都 return，观察 `fb_get` 是否始终非 NULL（验证没有泄漏）；
+7. **摄像头**：把分辨率从 QVGA 提到 VGA，记录帧率变化，和上面的带宽估算对一对——对不上说明瓶颈不在并口，而在 PSRAM 或处理。
 
 ## 下一步
 
 [L5 无线与网络](../l5-wireless/)
+
+## 参考资料
+
+- Espressif，ESP-IDF v6.1.1《Capacitive Touch Sensor（ESP32-S3）》：测量原理、通道表（CH0 内部通道、CH1～14 对应 GPIO1～14）、FSM、滤波器、防水、近距感应、休眠唤醒、降噪通道示例、功耗优化——https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/cap_touch_sens.html
+- Espressif，《ESP Hardware Design Guidelines（ESP32-S3）》Schematic Checklist：Touch Sensor 一节（14 路触摸、仅 GPIO14 可驱动屏蔽电极、串联电阻 470Ω～2kΩ 推荐 510Ω、CS 测试限制）——https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html
+- Espressif，esp32-camera 组件官方仓库 README：支持的 sensor 与最高分辨率、PSRAM 要求、`fb_count` 行为、JPEG 优先的建议、`CONFIG_CAMERA_PSRAM_DMA`、初始化与取帧示例——https://github.com/espressif/esp32-camera
+- Espressif，ESP-IDF v6.1.1《GPIO & RTC GPIO（ESP32-S3）》：45 个 GPIO 的占用说明（SPI0/1、八线 PSRAM、USB-JTAG）——https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html
