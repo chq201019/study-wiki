@@ -616,7 +616,7 @@
       "status": "verified",
       "lane": "V",
       "round": 22,
-      "claim_score": 15,
+      "claim_score": 22,
       "desc_len": 104,
       "issues": [],
       "claims_checked": 0,
@@ -661,8 +661,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 183 行补到 340 行：MEMORY/REGION、段与段属性、向量表与启动文件、CCM/RAM 分区、对齐、.map 与 size 读法、堆栈与 _estack、bootloader/APP 偏移、常见链接错误；≥3 段代码、内存布局 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 9
+      "notes": "从 183 行补到 340 行：MEMORY/REGION、段与段属性、向量表与启动文件、CCM/RAM 分区、对齐、.map 与 size 读法、堆栈与 _estack、bootloader/APP 偏移、常见链接错误；≥3 段代码、内存布局 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/chips/stm32/lowpower-deep.mdx": {
       "title": "07 低功耗模式深入",
@@ -735,7 +734,7 @@
     "docs/chips/stm32/pool-allocator.mdx": {
       "title": "内存分配器与对象池",
       "section": "chips/stm32",
-      "lines": 340,
+      "lines": 342,
       "status": "verified",
       "lane": "V",
       "round": 22,
@@ -776,8 +775,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 152 行补到 340 行：固定块池/环形缓冲/位图分配器对比、碎片与最坏执行时间、对齐与线程安全、FreeRTOS heap_1～5、中断/临界区、泄漏与越界检测；≥3 段代码、分配流程 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "从 152 行补到 340 行：固定块池/环形缓冲/位图分配器对比、碎片与最坏执行时间、对齐与线程安全、FreeRTOS heap_1～5、中断/临界区、泄漏与越界检测；≥3 段代码、分配流程 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/chips/stm32/profiler.mdx": {
       "title": "嵌入式性能测量：DWT 与 GPIO 翻转",
@@ -832,8 +830,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "从 109 行补到 283 行：DWT 周期计数与 GPIO 翻转、示波器/逻辑分析仪采样、功耗测量与平均/峰值、测量误差、Cache/中断影响、优化前后对比；≥3 段代码、测量链路 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 109 行补到 283 行：DWT 周期计数与 GPIO 翻转、示波器/逻辑分析仪采样、功耗测量与平均/峰值、测量误差、Cache/中断影响、优化前后对比；≥3 段代码、测量链路 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/chips/stm32/rtos-dma-power.mdx": {
       "title": "STM32 进阶：DMA、FreeRTOS 与低功耗",
@@ -1703,8 +1700,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ESP-IDF ADC oneshot/calibration、ESP32-S3 DS 表 5-5/5-6 与 MCP4725 核对 99 条：正确 97、已改正 2。量程、ENOB、过采样、DAC 建立时间全部对上；S3 分辨率只支持 12 位、校准 API 名称已改。",
-      "source_count": 7
+      "notes": "对 ESP-IDF ADC oneshot/calibration、ESP32-S3 DS 表 5-5/5-6 与 MCP4725 核对 99 条：正确 97、已改正 2。量程、ENOB、过采样、DAC 建立时间全部对上；S3 分辨率只支持 12 位、校准 API 名称已改。"
     },
     "docs/course/l4-peripherals/audio.mdx": {
       "title": "I2S 与音频",
@@ -1818,8 +1814,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ESP-IDF v6.1、ESP32-S3 DS v2.2、SLVA689 与 RM0008 核对 98 条：正确 91、已改正 7。三总线对比、上拉表、SPI 四模式、UART 帧与流控大体正确；SPI2/SPI3 的 80 MHz 口径、40 MHz 边界、UART 5～8 位、GPIO19/20 毛刺出处与 I2C 800 kbit/s 已改。",
-      "source_count": 6
+      "notes": "对 ESP-IDF v6.1、ESP32-S3 DS v2.2、SLVA689 与 RM0008 核对 98 条：正确 91、已改正 7。三总线对比、上拉表、SPI 四模式、UART 帧与流控大体正确；SPI2/SPI3 的 80 MHz 口径、40 MHz 边界、UART 5～8 位、GPIO19/20 毛刺出处与 I2C 800 kbit/s 已改。"
     },
     "docs/course/l4-peripherals/index.mdx": {
       "title": "L4 外设深度",
@@ -4975,11 +4970,11 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 90,
+      "lines": 91,
       "status": "polished",
       "lane": "Q",
       "round": 22,
-      "claim_score": 5,
+      "claim_score": 6,
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
@@ -5315,12 +5310,12 @@
     "docs/hardware/linux/ebpf.mdx": {
       "title": "eBPF 与可观测性",
       "section": "hardware/linux",
-      "lines": 152,
+      "lines": 291,
       "status": "expanded",
       "lane": "E1",
       "round": 22,
-      "claim_score": 0,
-      "desc_len": 50,
+      "claim_score": 3,
+      "desc_len": 77,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -5723,12 +5718,12 @@
     "docs/hardware/linux/secrets.mdx": {
       "title": "配置与密钥管理",
       "section": "hardware/linux",
-      "lines": 158,
+      "lines": 291,
       "status": "expanded",
       "lane": "E1",
       "round": 22,
-      "claim_score": 1,
-      "desc_len": 50,
+      "claim_score": 3,
+      "desc_len": 93,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -6113,12 +6108,12 @@
     "docs/hardware/linux/tcp-ip.mdx": {
       "title": "TCP/IP 协议深入",
       "section": "hardware/linux",
-      "lines": 151,
+      "lines": 286,
       "status": "expanded",
       "lane": "E1",
       "round": 22,
-      "claim_score": 7,
-      "desc_len": 58,
+      "claim_score": 26,
+      "desc_len": 86,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -11442,8 +11437,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "软件板块首页加「嵌入式软件架构专线」提示块与「下一步」入口，指向 ./architecture/，三条主线叙述与 mermaid 未动。",
-      "source_count": 0
+      "notes": "软件板块首页加「嵌入式软件架构专线」提示块与「下一步」入口，指向 ./architecture/，三条主线叙述与 mermaid 未动。"
     },
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
@@ -15736,8 +15730,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 TLV320AIC3104 SLAS510G、ESP-IDF I2S、ESP-ADF 与 ASoC 文档核对 128 条：正确 119、已改正 8、降级 1。MCLK/BCLK/LRCK、寄存器页、上电时序大体正确；音分换算、44 100.0/44 100.3、切页读回建议、爆音电阻位号、NADC/NDAC、TDM D3、R14 互斥与代码输出已改。",
-      "source_count": 4
+      "notes": "对 TLV320AIC3104 SLAS510G、ESP-IDF I2S、ESP-ADF 与 ASoC 文档核对 128 条：正确 119、已改正 8、降级 1。MCLK/BCLK/LRCK、寄存器页、上电时序大体正确；音分换算、44 100.0/44 100.3、切页读回建议、爆音电阻位号、NADC/NDAC、TDM D3、R14 互斥与代码输出已改。"
     },
     "docs/hardware/audio-codec/02-codec-driver.mdx": {
       "title": "Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF",
@@ -15791,8 +15784,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 Linux ASoC 文档、simple-card/tlv320aic3x 绑定与驱动源码核对 104 条：正确 102、已改正 2。ASoC 三层、DAPM、DTS 属性全部对上；dai_link 旧字段警告与 HP 音量 TLV 范围已改。",
-      "source_count": 9
+      "notes": "对 Linux ASoC 文档、simple-card/tlv320aic3x 绑定与驱动源码核对 104 条：正确 102、已改正 2。ASoC 三层、DAPM、DTS 属性全部对上；dai_link 旧字段警告与 HP 音量 TLV 范围已改。"
     },
     "docs/hardware/audio-codec/index.mdx": {
       "title": "音频编解码器：寄存器、时钟与 ASoC/ESP-ADF",
@@ -15827,7 +15819,7 @@
     "docs/software/architecture/01-layers.mdx": {
       "title": "分层与接口：让驱动可替换、HAL 可 mock",
       "section": "software/architecture",
-      "lines": 367,
+      "lines": 368,
       "status": "verified",
       "lane": "V",
       "round": 22,
@@ -15864,8 +15856,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 367 行（id 01-layers）：分层（app/service/driver/HAL）与依赖方向、接口与回调、可替换驱动与 mock、编译期与链接期解耦、目录与命名、跨层错误处理；≥2 段代码、分层图 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "新页 367 行（id 01-layers）：分层（app/service/driver/HAL）与依赖方向、接口与回调、可替换驱动与 mock、编译期与链接期解耦、目录与命名、跨层错误处理；≥2 段代码、分层图 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/software/architecture/02-events-state.mdx": {
       "title": "事件驱动与状态机：把并发和时序写清楚",
@@ -15911,8 +15902,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 300 行（id 02-events-state）：事件队列与状态机（switch/表驱动/状态模式）、并发与重入、超时与看门狗、事件风暴与背压、可测试性；≥2 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "新页 300 行（id 02-events-state）：事件队列与状态机（switch/表驱动/状态模式）、并发与重入、超时与看门狗、事件风暴与背压、可测试性；≥2 段代码、状态机 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/software/architecture/index.mdx": {
       "title": "嵌入式软件架构：分层、事件驱动与状态机",
@@ -15946,8 +15936,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新栏目首页 61 行（不写 id、sidebar_position 0）：为什么 MCU 代码也要讲架构、分层/接口与事件驱动/状态机两页分工、两页顺序、与 C/C++、RTOS、chips/stm32 页的关系、过度设计的边界。",
-      "source_count": 4
+      "notes": "新栏目首页 61 行（不写 id、sidebar_position 0）：为什么 MCU 代码也要讲架构、分层/接口与事件驱动/状态机两页分工、两页顺序、与 C/C++、RTOS、chips/stm32 页的关系、过度设计的边界。"
+    },
+    "docs/hardware/isolated-power/01-flyback.mdx": {
+      "title": "反激变换器：从拓扑到变压器",
+      "section": "hardware/isolated-power",
+      "lines": 362,
+      "status": "created",
+      "lane": "E2",
+      "round": 22,
+      "claim_score": 196,
+      "desc_len": 88,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/isolated-power/02-isolation-safety.mdx": {
+      "title": "隔离、反馈与安规：爬电距离、Y 电容与认证",
+      "section": "hardware/isolated-power",
+      "lines": 391,
+      "status": "created",
+      "lane": "E2",
+      "round": 22,
+      "claim_score": 124,
+      "desc_len": 95,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/isolated-power/index.mdx": {
+      "title": "隔离电源与反激：变压器、RCD 钳位与安规",
+      "section": "hardware/isolated-power",
+      "lines": 61,
+      "status": "created",
+      "lane": "E2",
+      "round": 22,
+      "claim_score": 17,
+      "desc_len": 66,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -16577,5 +16617,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T01:07:31.920Z"
+  "updated_at": "2026-12-14T01:08:04.473Z"
 }
