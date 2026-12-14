@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 24,
+  "round": 25,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1469,9 +1469,9 @@
       "title": "组件模型与构建",
       "section": "course/l2-programming-model",
       "lines": 193,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 25,
       "claim_score": 2,
       "desc_len": 61,
       "issues": [],
@@ -1479,7 +1479,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l2-programming-model/freertos.mdx": {
@@ -1522,9 +1522,9 @@
       "title": "日志与崩溃定位",
       "section": "course/l2-programming-model",
       "lines": 197,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 25,
       "claim_score": 2,
       "desc_len": 56,
       "issues": [],
@@ -1532,16 +1532,16 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l2-programming-model/partition-ota.mdx": {
       "title": "分区表与 OTA",
       "section": "course/l2-programming-model",
       "lines": 181,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 25,
       "claim_score": 14,
       "desc_len": 40,
       "issues": [],
@@ -1549,7 +1549,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l2-programming-model/ring-buffer.mdx": {
@@ -9988,9 +9988,9 @@
       "title": "01 进阶特性",
       "section": "software/cpp",
       "lines": 317,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 24,
+      "status": "verified",
+      "lane": "V",
+      "round": 25,
       "claim_score": 0,
       "desc_len": 79,
       "issues": [],
@@ -10018,7 +10018,7 @@
           "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 143 行补到 317 行：异常安全四等级、RAII 与拷贝/移动、noexcept 语义与误用、强保证实现、构造/析构异常、copy-and-swap、标准库约定、-fno-exceptions 取舍；≥3 段代码、传播 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 5
@@ -10044,9 +10044,9 @@
       "title": "03 vtable：多态的实现原理",
       "section": "software/cpp",
       "lines": 322,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 24,
+      "status": "verified",
+      "lane": "V",
+      "round": 25,
       "claim_score": 17,
       "desc_len": 73,
       "issues": [],
@@ -10074,7 +10074,7 @@
           "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 142 行补到 322 行：对象布局与对齐、空基类优化、vtable/vptr 位置与开销、多继承/虚继承布局、RTTI、ABI 边界、offsetof/sizeof 验证；≥3 段代码、布局 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 5
@@ -10151,9 +10151,9 @@
       "title": "03 让工具帮你找 bug",
       "section": "software/cpp",
       "lines": 326,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 24,
+      "status": "verified",
+      "lane": "V",
+      "round": 25,
       "claim_score": 0,
       "desc_len": 92,
       "issues": [],
@@ -10197,7 +10197,7 @@
           "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 135 行补到 326 行：警告等级与 -Werror、UBSan/ASan/TSan 的适用与开销、clang-tidy/cppcheck、CI 分级、误报与抑制、sanitizer 运行时配置、与优化等级的关系；≥3 段命令、流程 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 9
@@ -11707,7 +11707,7 @@
       "lines": 91,
       "status": "polished",
       "lane": "Q",
-      "round": 24,
+      "round": 25,
       "claim_score": 0,
       "desc_len": 49,
       "issues": [],
@@ -16467,9 +16467,9 @@
       "title": "Thread 与 802.15.4：角色、路由与边界路由器",
       "section": "software/matter-thread",
       "lines": 356,
-      "status": "created",
-      "lane": "E2",
-      "round": 24,
+      "status": "verified",
+      "lane": "V",
+      "round": 25,
       "claim_score": 50,
       "desc_len": 110,
       "issues": [],
@@ -16525,7 +16525,7 @@
           "url": "https://openthread.io/guides/commissioner"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 356 行（id 01-thread）：802.15.4 与 Thread 的角色（Leader/Router/REED/SED）、Mesh-Link-Establishment、路由与多跳、边界路由器与 Commissioner、地址与安全、抓包与调试。",
       "source_count": 12
@@ -17288,7 +17288,28 @@
         "/docs/software/matter-thread/02-matter",
         "/docs/software"
       ]
+    },
+    {
+      "round": 25,
+      "started_at": "2026-12-14T11:50:00+08:00",
+      "closed_at": "2026-12-14T04:38:11.208Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "beb87d4",
+      "live": [
+        "/docs/software/cpp/build-03",
+        "/docs/software/cpp/advanced-01",
+        "/docs/software/cpp/advanced-03",
+        "/docs/software/matter-thread/01-thread",
+        "/docs/course/l2-programming-model/component-cmake",
+        "/docs/course/l2-programming-model/logging-backtrace",
+        "/docs/course/l2-programming-model/partition-ota",
+        "/docs/software/ble-mesh",
+        "/docs/software/ble-mesh/01-provisioning",
+        "/docs/software/ble-mesh/02-models",
+        "/docs/software"
+      ]
     }
   ],
-  "updated_at": "2026-12-14T03:44:50.599Z"
+  "updated_at": "2026-12-14T04:38:11.264Z"
 }
