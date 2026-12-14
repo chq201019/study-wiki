@@ -1,0 +1,439 @@
+---
+id: 02-fix-cases
+title: "整改案例：从超标的频点找到那个环路"
+sidebar_position: 2
+description: "四个场景式案例：辐射、传导、ESD、EFT。从近场探头与电流探头定位，到算衰减、选器件、改布局，再到复测余量与常见误区，附可运行脚本与固件兜底代码。"
+---
+
+# 整改案例：从超标的频点找到那个环路
+
+整改最贵的不是元件，是时间。加一个电容两毛钱，但如果你不知道它该加在哪、加了有没有用，一轮改版就是两周。
+
+这一页给四个案例，每个都按同一条线走：**现象 → 定位 → 算一遍 → 改法 → 复测**。四个案例分别是辐射（电缆共模与开关振铃）、传导（共模与差模）、ESD（打挂与 TVS）、EFT（通信中断与固件兜底）。
+
+:::warning[先说明数字的性质]
+这一页的测量值、板级参数是**为了讲清算法而设定的示例**，不是某个具体产品的实测记录；标准限值、器件与波形参数都标了出处。自己整改时，把自己的读数代进同样的步骤，结论才属于你。
+:::
+
+## 一、定位：先找到"是谁在辐射"
+
+```mermaid
+flowchart TD
+  A["某个频点超标"] --> B{"拔掉外部线缆<br/>频点还在吗"}
+  B -- "消失或明显下降" --> C["电缆共模<br/>屏蔽、共模扼流、连接器地"]
+  B -- "仍在" --> D{"关掉某路外设<br/>频点变吗"}
+  D -- "变" --> E["那一路的时钟或电源<br/>回路面积、去耦、边沿"]
+  D -- "不变" --> F{"是时钟谐波吗<br/>间隔等于时钟频率"}
+  F -- "是" --> G["时钟源：串阻、包地、展频"]
+  F -- "不是" --> H["开关电源：振铃、功率回路、缓冲"]
+  C --> I["电流探头夹线缆<br/>近场探头扫出口"]
+  E --> J["近场探头扫板面热点"]
+  G --> J
+  H --> J
+```
+
+### 1.1 三个定位工具
+
+| 工具 | 测什么 | 怎么读 | 局限 |
+| --- | --- | --- | --- |
+| 近场 H 环 | 电流环产生的磁场 | 沿板面移动，读数最大处就是回路面积最大处 | 只做相对比较，不能换算场强 |
+| 近场 E 棒 | 高 dv/dt 节点（开关节点、时钟线） | 靠近即变强，可判断哪根线在"发射" | 同样只做相对比较 |
+| 电流探头 | 线缆上的共模电流 | 夹住整束线，读数与辐射趋势一致 | 需要足够大的钳口与带宽 |
+
+近场探头的读数和远场场强没有固定换算关系（TI SLYY208 第 4 章明确说近场与远场要分开看）。它的价值是"哪里最脏"，不是"超了多少"。用它找到热点，再用正式设备验证。
+
+### 1.2 定位的三个原则
+
+1. **先记录基线**：改之前把超标频点、幅度、工况、线缆布置记全，否则改完不知道有没有用。
+2. **一次只改一处**：同时改三处，即使过了也不知道哪一处起了作用，下一版很可能又超。
+3. **用对照做判断**：拔线缆、关外设、换工况，每一次只变一个条件，看频点怎么动。
+
+## 二、案例一：96 MHz 与 160 MHz 的辐射超标
+
+### 2.1 现象（示例设定）
+
+一台 32 MHz 主时钟的控制器，3 m 场地、Class B，限值 40.5 dBµV/m（30～230 MHz）：
+
+- 96.0 MHz 读 45.8 dBµV/m，超 5.3 dB；
+- 160.0 MHz 读 44.5 dBµV/m，超 4.0 dB；
+- 拔掉 1.5 m 的传感器排线：96 MHz 降 12 dB，160 MHz 只降 3 dB。
+
+结论很清楚：**96 MHz 走的是排线共模，160 MHz 是板内的事**。一条 1.5 m 的排线在 96 MHz 上正好接近半波谐振（λ = 3.125 m，λ/2 = 1.56 m），它不只是"把噪声带出去"，而是自己成了一个高效天线。
+
+### 2.2 算一遍：谐波、谐振、振铃
+
+32 MHz 时钟的谐波与自由空间四分之一波长：
+
+```text
+n= 1    32.0 MHz   lambda/4 =  2.34 m
+n= 2    64.0 MHz   lambda/4 =  1.17 m
+n= 3    96.0 MHz   lambda/4 =  0.78 m
+n= 4   128.0 MHz   lambda/4 =  0.59 m
+n= 5   160.0 MHz   lambda/4 =  0.47 m
+n= 6   192.0 MHz   lambda/4 =  0.39 m
+n= 7   224.0 MHz   lambda/4 =  0.33 m
+```
+
+160 MHz 从哪来？它同时是两个东西：32 MHz 的 5 次谐波，和开关节点振铃的谐振频率。看振铃周期：**6.25 ns 对应 160 MHz**（TI SLYY208 第 4 章用一个 6.25 ns 的振铃周期算出 160 MHz 的谐振频率，并用 H 探头在功率回路上验证）。拔掉排线只降 3 dB，说明这个频点的主导是板内振铃与谐波叠加，不是电缆。**两个机制落在同一个频点上时，光处理一个不够。**
+
+### 2.3 改法一：把排线的共模电流压下去
+
+共模扼流圈在 100 MHz 的阻抗是 600 Ω（TI SLAAET8A Table 3-2 给了这个量级的例子）。放在 50 Ω 系统里估算插入损耗：
+
+$$
+IL=20\log_{10}\frac{Z+2Z_0}{2Z_0}=20\log_{10}\frac{600+100}{100}\approx 16.9\ \text{dB}
+$$
+
+这 16.9 dB 是"理想 50 Ω 系统"的估算，实际因为扼流圈的寄生电容、绕组的差模分量、线缆阻抗不是 50 Ω，能拿到 10～12 dB 就算不错。需要降 11.3 dB 才够 6 dB 余量，所以**光靠一个扼流圈刚好卡在边缘**，还要配合缩短排线与双绞。
+
+### 2.4 改法二：把振铃压下去
+
+开关节点振铃是功率回路的寄生电感与电容在振。三条路：
+
+| 手段 | 做什么 | 预期效果 | 代价 |
+| --- | --- | --- | --- |
+| 缩小功率回路 | 输入电容贴近开关管，回路短而宽 | 抬高谐振频率、降低幅值 | 改布局，越晚越贵 |
+| RC 缓冲 | 10 Ω 串 1 nF 跨在开关节点与地之间 | 转折 15.9 MHz，160 MHz 处一阶衰减约 20 dB | 增加损耗，效率下降 |
+| 增大栅极电阻 | 放慢边沿 | 高频分量下降 | 开关损耗增加，可能影响效率与死区 |
+
+RC 缓冲的转折频率是 $f_c=1/(2\pi RC)$：10 Ω 与 1 nF 得 15.9 MHz，在 160 MHz 处约为 20 dB 的一阶衰减。代价是每个开关周期都把缓冲电容充放电一次，损耗随频率上升，1 nF 在几百 kHz 下还能接受，再大就要算效率。
+
+### 2.5 改法三：时钟线上的串阻
+
+时钟线串电阻是最便宜的手段，但它只对**边沿**有效，对已经振起来的功率回路无效。以 10 pF 负载电容估算：
+
+| 串阻 | 转折频率 | 160 MHz 处一阶衰减 |
+| --- | --- | --- |
+| 33 Ω | 482.3 MHz | 0.5 dB |
+| 100 Ω | 159.2 MHz | 3.0 dB |
+| 220 Ω | 72.3 MHz | 7.7 dB |
+
+这张表说明一个常被忽略的事实：**串 33 Ω 在 160 MHz 几乎没用**。要让串阻在高频段起作用，转折频率必须远低于目标频点；而转折频率压得越低，边沿越慢，时序裕量越小。所以串阻适合压"时钟自身的高次谐波"，不适合压功率回路的振铃。
+
+### 2.6 复测
+
+| 频点 | 改前 | 改后 | 余量 | 用了什么 |
+| --- | --- | --- | --- | --- |
+| 96.0 MHz | 45.8 | 33.8 | +6.7 dB | 排线加共模扼流、缩短到 0.8 m、双绞 |
+| 160.0 MHz | 44.5 | 37.5 | +3.0 dB | 输入电容贴近开关管、RC 缓冲 |
+| 192.0 MHz | 41.0 | 40.2 | +0.3 dB | 未专门处理，随功率回路改善略降 |
+
+160 MHz 的余量只有 3 dB，还不够。下一步是继续缩小功率回路、在开关节点加铜面屏蔽，或者换振铃更小的器件。**复测表要一直留着**，它告诉你哪一招有效、哪一招是白花钱。
+
+## 三、案例二：500 kHz 传导超标
+
+### 3.1 现象（示例设定）
+
+100 kHz 开关电源，5 次谐波落在 500 kHz。LISN 读数：L 线 62.0 dBµV、N 线 54.0 dBµV；报告给的限值线在 500 kHz 是 56 dBµV（准峰值，示例值，实际以报告为准）。
+
+先拆共模与差模（拆法见 [01 的 9.2](./01-precompliance)）：
+
+```text
+ 0.5 MHz  L  62.0  N  54.0 dBuV  ->  CM  58.9 dBuV  DM  51.6 dBuV
+```
+
+共模 58.9 dBµV 比限值高 2.9 dB，差模 51.6 dBµV 还有 4.4 dB 余量。**先打共模**，但要留 6 dB 余量，共模需要再降 8.9 dB。
+
+### 3.2 算一遍：滤波器的理论值与现实
+
+共模滤波器：10 mH 共模扼流 + 两颗 2.2 nF 的 Y 电容。
+
+```text
+Lcm = 10 mH, 2 x 2.2 nF -> fc = 23994 Hz
+     150 kHz: ideal 2nd-order attenuation   31.8 dB
+     500 kHz: ideal 2nd-order attenuation   52.8 dB
+    1000 kHz: ideal 2nd-order attenuation   64.8 dB
+leakage current at 230 V/50 Hz: 0.318 mA
+```
+
+理论值 52.8 dB，实际只拿到 12 dB，差 40 dB。差距来自四个地方：
+
+- **扼流圈的寄生电容**：绕组之间、绕组对磁芯的电容在高频把扼流圈"短路"，阻抗在某个频率之后不再上升。
+- **Y 电容的引线电感**：电容的接地引线长了，高频阻抗下不去，等于没接。
+- **差模分量没有处理**：共模滤波器对差模几乎无效，而实测里差模还有 51.6 dBµV。
+- **近场耦合**：滤波器输入侧和输出侧挨得太近，噪声绕过器件直接耦合过去。
+
+所以滤波器的设计不是"算一个转折频率"，而是**算完转折频率，再为寄生参数留 20～40 dB 的余量**，并且用布局把旁路堵住。
+
+### 3.3 差模那一段
+
+差模用 X 电容加差模电感。100 µH 与 0.1 µF 的转折频率是 50.3 kHz，在 500 kHz 处二阶 LC 的理论衰减约 39.9 dB（按 40 dB/decade 估算）：
+
+| 元件 | 值 | 作用 | 注意 |
+| --- | --- | --- | --- |
+| X 电容 | 0.1 µF | 差模低阻抗通路 | 必须用有安全等级的自愈型，失效不能起火 |
+| 差模电感 | 100 µH | 串在单条线上挡差模 | 有直流压降与饱和问题，只适合小电流 |
+| Y 电容 | 2 × 2.2 nF | 共模回流 | 漏电流受安规限制，2.2 nF 在 230 V/50 Hz 下约 0.318 mA |
+| 共模扼流 | 10 mH | 共模高阻抗 | 注意寄生电容与额定电流 |
+
+Y 电容的漏电流是硬约束：$I=2\pi fCV$，2.2 nF 两颗在 230 V/50 Hz 下 0.318 mA。想加大 Y 电容降噪声，先确认安规限值还够不够，否则整改过了 EMC、卡在安规。
+
+### 3.4 改法与复测
+
+| 措施 | 针对 | 代价 | 效果（示例） |
+| --- | --- | --- | --- |
+| 共模扼流 10 mH | 共模 | 体积、成本 | 单独约 12 dB |
+| Y 电容 2 × 2.2 nF，引线缩短到 5 mm 以内 | 共模 | 布局 | 再 3～5 dB |
+| X 0.1 µF + 差模 100 µH | 差模 | 压降、体积 | 差模约 15 dB |
+| 滤波器贴近入口，输入输出分开走 | 旁路耦合 | 布局 | 再 5～10 dB |
+| 阻尼电阻 | 防 LC 谐振 | 少量损耗 | 避免某个频点反而抬高 |
+
+复测：500 kHz 从 58.9（共模）降到 40.9，余量 15.1 dB。**注意最后一项**：LC 滤波器不加阻尼会在转折频率附近谐振，可能把 20～30 kHz 的传导抬高，整改要全频段复扫，不能只看一个点。
+
+## 四、案例三：8 kV 接触放电打挂
+
+### 4.1 现象（示例设定）
+
+- 4 kV 接触放电：功能正常，A 类；
+- 6 kV 接触放电：复位，B 类；
+- 8 kV 接触放电：死机，需要断电重启，D 类。
+
+判据按 ST AN1709 Table 5 的行为类别：A 无异常、B 异常自恢复、C 需人为干预、D 不能恢复。D 类不可接受。
+
+### 4.2 算一遍：电流、能量、走线电感
+
+```text
+ESD 8 kV contact: peak 24.2 A, di/dt 24.2 A/ns over a 1 ns front, stored energy 4.8 mJ
+```
+
+- 峰值电流：$I=V/R=8000/330\approx 24.2$ A；
+- 上升时间 0.7～1.0 ns（ST AN1709 图 2），按 1 ns 算，电流变化率约 24.2 A/ns；
+- 储能：$E=\frac{1}{2}CV^2=0.5\times150\text{ pF}\times(8\text{ kV})^2\approx4.8$ mJ。
+
+4.8 mJ 听起来不大，但它的上升沿只有 1 ns 量级，峰值电流二十多安。**走线电感才是关键**：按 1 nH/mm 的经验值，TVS 到地之间 10 mm 的走线就是 10 nH，在 24.2 A/ns 下产生
+
+$$
+V=L\frac{di}{dt}=10\text{ nH}\times24.2\text{ A/ns}\approx242\text{ V}
+$$
+
+也就是说，**TVS 选得再好，只要它离连接器 10 mm，被保护引脚上就会先出现两百多伏的尖峰**，芯片可能在 TVS 动作之前就闩锁或击穿。这就是为什么 ESD 整改的第一条永远是"把 TVS 放到入口，把地做短"。
+
+### 4.3 改法
+
+| 措施 | 作用 | 注意 |
+| --- | --- | --- |
+| TVS 放在连接器入口，地过孔短而多 | 缩短 L·di/dt 的路径 | 反接保护、TVS、滤波的顺序要想清楚 |
+| 串阻或磁珠限流 | 限制流入芯片的电流 | 会影响信号速率与压降 |
+| 完整地平面、连接器外壳 360 度接地 | 给放电电流一条短回路 | 只焊一根线等于没接 |
+| 结构缝隙控制在 λ/20 以内 | 减少缝隙泄漏与二次放电 | 螺钉间距决定缝隙长度 |
+| 固件：看门狗、复位原因、状态机恢复 | 把 D 类变成 B 类 | 不能代替硬件整改 |
+| 外壳接大地 | 让放电电流走外壳 | 接地阻抗要低 |
+
+TVS 选型三条硬指标（TI SLAAET8A Table 3-2 给了选型原则）：
+
+1. **反向 standoff 电压高于工作电压**，该表建议留 20% 余量；
+2. **钳位电压低于被保护引脚的绝对最大额定值**，并且要在 ESD 的峰值电流下看钳位，不是看数据手册里小电流下的那个值；
+3. **结电容与信号速率匹配**，高速接口要选低电容型号。
+
+### 4.4 固件兜底
+
+硬件只能把能量挡到某个程度，剩下的靠固件把"被打了一下"变成可恢复事件。下面这段按 STM32 的复位标志写，思路可以搬到任何 MCU：
+
+```c
+#include "stm32f1xx_hal.h"
+
+extern IWDG_HandleTypeDef hiwdg;
+
+static volatile uint32_t g_reset_cause;
+
+/* 上电先记录复位原因，再清标志，否则下次看不出来 */
+static void record_reset_cause(void)
+{
+    uint32_t csr = RCC->CSR;
+    if (csr & RCC_CSR_IWDGRSTF)      g_reset_cause |= (1u << 0); /* 独立看门狗 */
+    if (csr & RCC_CSR_WWDGRSTF)      g_reset_cause |= (1u << 1); /* 窗口看门狗 */
+    if (csr & RCC_CSR_PORRSTF)       g_reset_cause |= (1u << 2); /* 上电/掉电 */
+    if (csr & RCC_CSR_SFTRSTF)       g_reset_cause |= (1u << 3); /* 软件复位 */
+    if (csr & RCC_CSR_PINRSTF)       g_reset_cause |= (1u << 4); /* NRST 引脚 */
+    __HAL_RCC_CLEAR_RESET_FLAGS();
+}
+
+int main(void)
+{
+    HAL_Init();
+    record_reset_cause();
+    MX_IWDG_Init();              /* CubeMX 生成，超时设 500 ms */
+    app_init_from_safe_state();
+    while (1) {
+        app_poll();
+        HAL_IWDG_Refresh(&hiwdg); /* 所有可能阻塞的路径都要能走到这里 */
+    }
+}
+```
+
+两个要点：**复位原因必须在上电时读、读完就清**，否则永远只看到"上一次的原因"；**看门狗要在所有可能卡死的路径上都能喂到**，包括通信等待与 Flash 擦写。
+
+### 4.5 复测
+
+| 等级 | 改前 | 改后 | 判定 |
+| --- | --- | --- | --- |
+| 接触 6 kV | 复位，B 类 | 正常，A 类 | 通过 |
+| 接触 8 kV | 死机，D 类 | 复位后自恢复，B 类 | 达到目标 |
+| 空气 15 kV | 未测 | 复位后自恢复，B 类 | 达到目标 |
+
+目标定在 B 类而不是 A 类，是成本与风险的平衡：要做到 8 kV 接触 A 类，往往要改结构、加屏蔽、换连接器，代价远大于"允许复位但必须自恢复"。
+
+## 五、案例四：EFT 一打就通信中断
+
+### 5.1 现象（示例设定）
+
+2 kV EFT 打在电源线上，RS-485 通信中断，约 10 秒后恢复；4 kV 时直接死机。
+
+EFT 的时序是：单脉冲 5/50 ns，重复 5 kHz，每 15 ms 一串、间隔 300 ms，一串 75 个，持续至少 1 分钟（ST AN1709 图 4）。**"等它过去"没有用**，因为它会持续打一分钟。
+
+### 5.2 分析：为什么恢复要 10 秒
+
+- 应用层重试周期是 10 秒，一帧丢了要等 10 秒才重发；
+- 中断服务里没有清接收状态，串口收到半个字节后一直等；
+- 看门狗超时 8 秒，但主循环在等通信，喂狗在通信之后，于是反复复位。
+
+三个问题叠在一起，表现就是"通信断很久"。EFT 只是把这三个问题同时暴露出来。
+
+### 5.3 改法
+
+| 措施 | 针对 | 说明 |
+| --- | --- | --- |
+| 电源入口共模扼流 + Y 电容 | 共模注入 | 与案例二同理 |
+| RS-485 隔离收发器 + 总线 TVS | 传导路径 | 隔离两侧地，TVS 放在连接器侧 |
+| 屏蔽双绞、屏蔽层单端或双端按标准 | 线缆耦合 | 两端接地要看共模回路，别形成地环 |
+| 通信重试从 10 s 改到 200 ms，指数退避 | 恢复时间 | 一串爆发 15 ms、间隔 285 ms，200 ms 的重试能落进静默窗口 |
+| 接收状态机加超时复位 | 半帧卡死 | 空闲超时就复位到接收起始态 |
+| 看门狗在所有阻塞路径上可喂 | 死机 | 通信等待期间也要喂，或分段等待 |
+
+### 5.4 复测
+
+| 等级 | 改前 | 改后 | 判定 |
+| --- | --- | --- | --- |
+| 电源线 2 kV | 通信断 10 s | 丢 2～3 帧，200 ms 内恢复 | B 类，可接受 |
+| 电源线 4 kV | 死机 | 复位后自恢复，通信 1 s 内恢复 | B 类 |
+| 耦合夹 2 kV（信号线） | 未测 | 丢帧，不中断 | B 类 |
+
+## 六、改完怎么验证
+
+| 验证项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 余量 | 逐频点算限值减读数 | 关键频点大于 6 dB |
+| 可复现 | 同一布置连测三次 | 峰值频率不变，幅度差在 2 dB 以内 |
+| 无新问题 | 全频段复扫，不只看改的那个点 | 没有新的频点被抬起来 |
+| 工况覆盖 | 满载、待机、无线发射、充电 | 最坏工况也满足 |
+| 抗扰判定 | 按等级逐项打，记录行为类别 | 至少 B 类 |
+| 批量一致性 | 三台样机各测一次 | 台间差异在预期内，不是挑了一台好的 |
+| 回归 | 改完把之前通过的项再测一次 | 没有把别的项改坏 |
+
+加器件最常见的副作用是**引入新的谐振**：加磁珠、加电容都可能把某个频点抬起来。所以每次改完都要全频段复扫，不能只盯原来那个点。
+
+## 七、常见误区
+
+| 误区 | 为什么不对 | 正确做法 |
+| --- | --- | --- |
+| 超标就加电容 | 电容只在特定频段低阻抗，加错位置还会谐振 | 先定位源与路径，再选元件 |
+| 加屏蔽罩一定有用 | 挡得住空间耦合，挡不住顺着线缆跑的共模电流 | 先处理线缆与连接器地 |
+| 改完不复测 | 可能只是把问题挪到另一个频点 | 每次改完全频段复扫 |
+| 一次改五处 | 过了也不知道哪一处有效，下一版无法复现 | 一次只改一处 |
+| 只看峰值不看准峰值 | 峰值超、准峰值不超是常见情况，判定用准峰值 | 用与限值同口径的检波器 |
+| 忽略线缆 | 长线缆就是天线，1.5 m 在 96 MHz 接近半波谐振 | 线缆长度、走向、屏蔽都算设计参数 |
+| 只测一个工况 | 最坏情况往往不是满载 | 满载、待机、发射、充电都测 |
+| 把认证当整改 | 认证只给结论，不给定位 | 先在预兼容阶段定位并改到有余量 |
+
+## 八、两个可运行的小脚本
+
+### 8.1 谐波、振铃与串阻
+
+```python
+import math
+
+f_clock = 32e6
+print("harmonics of 32 MHz clock:")
+for n in range(1, 8):
+    f = n * f_clock
+    if f <= 300e6:
+        print(f"  n={n:2d}  {f/1e6:6.1f} MHz   lambda/4 = {300e6/f/4:5.2f} m")
+
+t_ring = 6.25e-9
+print(f"\nringing period {t_ring*1e9:.2f} ns -> {1/t_ring/1e6:.1f} MHz")
+
+for r in (33, 100, 220):
+    c = 10e-12
+    fc = 1 / (2 * math.pi * r * c)
+    att = 20 * math.log10(math.sqrt(1 + (160e6 / fc) ** 2))
+    print(f"R = {r:3d} ohm, C = 10 pF -> fc = {fc/1e6:6.1f} MHz, attenuation at 160 MHz = {att:4.1f} dB")
+
+z = 600
+print(f"\nCM choke 600 ohm at 100 MHz, 50 ohm system insertion loss = {20*math.log10((z+100)/100):.1f} dB")
+```
+
+输出：
+
+```text
+harmonics of 32 MHz clock:
+  n= 1    32.0 MHz   lambda/4 =  2.34 m
+  n= 2    64.0 MHz   lambda/4 =  1.17 m
+  n= 3    96.0 MHz   lambda/4 =  0.78 m
+  n= 4   128.0 MHz   lambda/4 =  0.59 m
+  n= 5   160.0 MHz   lambda/4 =  0.47 m
+  n= 6   192.0 MHz   lambda/4 =  0.39 m
+  n= 7   224.0 MHz   lambda/4 =  0.33 m
+
+ringing period 6.25 ns -> 160.0 MHz
+R =  33 ohm, C = 10 pF -> fc =  482.3 MHz, attenuation at 160 MHz =  0.5 dB
+R = 100 ohm, C = 10 pF -> fc =  159.2 MHz, attenuation at 160 MHz =  3.0 dB
+R = 220 ohm, C = 10 pF -> fc =   72.3 MHz, attenuation at 160 MHz =  7.7 dB
+
+CM choke 600 ohm at 100 MHz, 50 ohm system insertion loss = 16.9 dB
+```
+
+### 8.2 滤波器的理论值、漏电流与 ESD 能量
+
+```python
+import math
+
+L = 10e-3
+Cy = 2 * 2.2e-9
+fc = 1 / (2 * math.pi * math.sqrt(L * Cy))
+print(f"Lcm = 10 mH, 2 x 2.2 nF -> fc = {fc:.0f} Hz")
+for f in (150e3, 500e3, 1e6):
+    att = 40 * math.log10(f / fc)
+    print(f"  {f/1e3:6.0f} kHz: ideal 2nd-order attenuation {att:6.1f} dB")
+i_leak = 2 * math.pi * 50 * Cy * 230
+print(f"leakage current at 230 V/50 Hz: {i_leak*1e3:.3f} mA")
+
+V, R, C = 8000.0, 330.0, 150e-12
+i_peak = V / R
+print(f"\nESD 8 kV contact: peak {i_peak:.1f} A, "
+      f"di/dt {i_peak:.1f} A/ns over a 1 ns front, "
+      f"stored energy {0.5*C*V*V*1e3:.1f} mJ")
+```
+
+输出：
+
+```text
+Lcm = 10 mH, 2 x 2.2 nF -> fc = 23994 Hz
+     150 kHz: ideal 2nd-order attenuation   31.8 dB
+     500 kHz: ideal 2nd-order attenuation   52.8 dB
+    1000 kHz: ideal 2nd-order attenuation   64.8 dB
+leakage current at 230 V/50 Hz: 0.318 mA
+
+ESD 8 kV contact: peak 24.2 A, di/dt 24.2 A/ns over a 1 ns front, stored energy 4.8 mJ
+```
+
+理论衰减 52.8 dB 与实测 12 dB 的差距，就是这一页最想说的那句话：**算出来的是上限，布局决定你能拿到多少**。
+
+## 九、下一步
+
+- 测试怎么布置、报告怎么读 → [01 预兼容测试](./01-precompliance)
+- EMC 的物理原理与整改顺序 → [PCB 与 EMC](../pcb/05-emc-basics)
+- TVS、保险丝、浪涌器件怎么选 → [保护电路](../power/06-protection)
+- ESD 与浪涌的安规边界 → [隔离电源](../isolated-power/)
+- 回到 [EMC 测试与整改](./)
+
+---
+
+## 参考资料
+
+1. Texas Instruments，SLYY208《An Engineer's Guide to EMI in DC/DC Regulators》：近场 H 探头定位功率回路谐振（6.25 ns 对应 160 MHz）、近场与远场的区别、辐射限值与检波器。[https://www.ti.com/lit/eb/slyy208/slyy208.pdf](https://www.ti.com/lit/eb/slyy208/slyy208.pdf)
+2. Texas Instruments，SLAAET8A《EMC Improvement Guide for MSPM0》，2025：TVS 选型原则（standoff 电压留 20% 余量）、共模扼流 600 Ω @ 100 MHz 的量级。[https://www.ti.com/lit/an/slaaet8/slaaet8.pdf](https://www.ti.com/lit/an/slaaet8/slaaet8.pdf)
+3. STMicroelectronics，AN1709《EMC design guide for STM8, STM32 and legacy MCUs》，Rev 5：ESD 波形与发生器参数（图 2、图 3）、行为类别（Table 5）、EFT 的 5/50 ns 与 15 ms/300 ms 时序（图 4）。[https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-and-stm32-microcontrollers-stmicroelectronics.pdf](https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-and-stm32-microcontrollers-stmicroelectronics.pdf)
+4. Texas Instruments，SNVA489C《Simple Success With Conducted EMI From DC-DC Converters》：LISN 测量、差模与共模分解、输入滤波器的衰减与转折频率计算。[https://www.ti.com/lit/an/snva489c/snva489c.pdf](https://www.ti.com/lit/an/snva489c/snva489c.pdf)
+5. STMicroelectronics，AN3353《IEC 61000-4-2 standard testing》，Doc ID 018527 Rev 1：接触放电与空气放电的区别、level 4 的 8 kV/15 kV、耦合板与泄放电阻。[https://www.st.com/resource/en/application_note/an3353-iec-61000-4-2-standard-testing-stmicroelectronics.pdf](https://www.st.com/resource/en/application_note/an3353-iec-61000-4-2-standard-testing-stmicroelectronics.pdf)
+6. Texas Instruments，SZZA009《PCB Design Guidelines For Reduced EMI》：回路面积、时钟与去耦的布局建议，是案例一"缩小功率回路"的依据。[https://www.ti.com/lit/an/szza009/szza009.pdf](https://www.ti.com/lit/an/szza009/szza009.pdf)
+7. Espressif，Certificates 文档页：模组认证与整机测试的分工实例。[https://www.espressif.com/en/support/documents/certificates](https://www.espressif.com/en/support/documents/certificates)
