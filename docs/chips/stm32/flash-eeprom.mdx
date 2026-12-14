@@ -7,7 +7,15 @@ description: F103 没有内部 EEPROM、Flash 的擦写规则与寿命、用两�
 
 # 11 Flash 读写与 EEPROM 模拟
 
-**本课目标**：知道怎么可靠地在 Flash 里存参数。
+:::tip[本课目标]
+学完这一课，你应该能：
+
+1. 说清 Flash 为什么只能整页擦、为什么写之前必须擦；
+2. 按 RM0008 的页表算准参数区地址，不误擦程序；
+3. 写出解锁、擦除、编程、校验的完整序列，并看懂 `FLASH_SR` 的错误位；
+4. 用两页乒乓加 CRC 做出掉电安全的参数存储，并算清它能用多久；
+5. 判断什么时候该换外部 EEPROM 或 FRAM。
+:::
 
 ## 先说个坏消息
 
@@ -20,7 +28,7 @@ description: F103 没有内部 EEPROM、Flash 的擦写规则与寿命、用两�
 | --- | --- | --- |
 | 擦除粒度 | **字节** | **整页（1KB 或 2KB）** |
 | 写入粒度 | 字节 | **半字（16 位，F103）** |
-| 擦写寿命 | 100 万次 | **1 万次** |
+| 擦写寿命 | 10 万～100 万次量级 | **1 万次** |
 | 写入时的读取 | 可以 | **整个 Flash 停住**（程序会暂停） |
 
 **"改一个字节"这件事在 Flash 上做不到** —— 必须把整页 1KB 读出来、改一个字节、擦整页、再写回去。
@@ -38,6 +46,82 @@ description: F103 没有内部 EEPROM、Flash 的擦写规则与寿命、用两�
 **所以"每次变化就存 Flash"是绝对不能接受的**，必须做优化（见下文）。
 :::
 
+## 原理：Flash 为什么只能整页擦
+
+Flash 的存储单元是浮栅 MOS。擦除是把电子从浮栅上赶走，单元回到"1"；编程是把电子注入浮栅，单元变成"0"。由此得到三条硬规则：
+
+1. **编程只能把 1 写成 0**，不能把 0 写回 1；要把 0 变回 1，只能整页擦除；
+2. **擦除的最小单位是一页**，没有"擦一个字节"这种操作；
+3. 擦除和编程都由 **FPEC**（Flash 程序/擦除控制器）执行，执行期间 CPU 取指会被暂停。
+
+| 操作 | 粒度 | 时间（DS5319 表 28） | 说明 |
+| --- | --- | --- | --- |
+| 读 | 字节/半字/字 | 约 35 ns（AN2594 表 1） | 直接取指或读数据 |
+| 编程 | **16 位半字** | 40 / 52.5 / 70 µs（最小/典型/最大） | 只能 1 变 0 |
+| 页擦除 | **1 页** | 20～40 ms（最小/最大） | 整页变 0xFF |
+| 整片擦除 | 全部用户页 | 20～40 ms（最小/最大） | 信息块不受影响 |
+
+时间数据来自 DS5319 Rev 20 表 28（Flash memory characteristics），页大小来自 RM0008 表 5～表 7。
+
+:::danger[擦写期间 CPU 会停住]
+FPEC 忙的时候（`FLASH_SR.BSY = 1`），对 Flash 的取指会被硬件插入等待，程序实际上停住。擦一页 20～40 ms，意味着这期间所有中断都被延迟，串口可能丢字节。
+
+**解决**：把擦写放在"本来就没活干"的时刻，擦写前关掉非必要中断；或者把执行代码搬到 RAM（F103 没有 Flash 双存储体，不能一边擦一边从 Flash 取指）。
+:::
+
+## 页与地址：先算清楚再写
+
+F103 的页大小随容量变化，**算错页大小会误擦代码**：
+
+| 器件类别 | Flash 容量 | 页大小 | 页数 | 最后一页起始地址 |
+| --- | --- | --- | --- | --- |
+| 小容量 | 16～32 KB | 1 KB | 16～32 | 0x0800 3C00 / 0x0800 7C00 |
+| **中容量（F103C8）** | **64～128 KB** | **1 KB** | **64～128** | **0x0800 FC00** / 0x0801 FC00 |
+| 大容量 | 256～512 KB | 2 KB | 128～256 | 0x0803 F800 / 0x0807 F800 |
+| 互联型 | 64～256 KB | 2 KB | 32～128 | 0x0800 F800 / 0x0801 F800 |
+| XL 容量 | 768 KB～1 MB | 2 KB | 384～512（双 Bank） | 0x080F F800 |
+
+**确认方法**：查对应型号的参考手册（RM0008 第 3.3.3 节的表 4～表 8），或看 CubeMX 的 Flash 视图。F103C8T6 是 64 KB、1 KB 页，最后一页从 `0x0800FC00` 开始。
+
+:::warning[把参数区放在最后两页的理由]
+乒乓方案要**两页**，所以链接脚本要减掉 2 KB，不是 1 KB：
+
+```ld
+/* 64 KB 的 F103C8：留出最后两页（A、B）做参数区 */
+FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 62K
+```
+
+**只减 1 KB 是常见错误**：代码长到 63 KB 时，正好压到第二页参数区，擦参数时把代码擦掉。链接脚本改完，最好再加一个编译期断言或 `ASSERT`，让越界在构建时就报出来。
+:::
+
+## 等待周期：72 MHz 必须 2 个等待周期
+
+Flash 的读取速度跟不上 72 MHz 的 CPU，必须插入等待周期。RM0008 第 3.3.3 节给出对应关系：
+
+| SYSCLK | `FLASH_ACR.LATENCY` | 等待周期 |
+| --- | --- | --- |
+| 0 < f ≤ 24 MHz | 0b000 | 0 |
+| 24 < f ≤ 48 MHz | 0b001 | 1 |
+| 48 < f ≤ 72 MHz | 0b010 | 2 |
+
+**顺序不能反**：先把 `LATENCY` 改成 2，再把 PLL 切到 72 MHz。反过来做，切换瞬间 CPU 会用 0 等待周期去取指，直接跑飞。HAL 的 `HAL_RCC_ClockConfig()` 会自动处理，裸机代码要自己写。
+
+```c
+/* 裸机：升到 72 MHz 之前，先设 2 个等待周期并开预取 */
+FLASH->ACR = FLASH_ACR_PRFTBE | FLASH_ACR_LATENCY_2;
+while ((FLASH->ACR & FLASH_ACR_LATENCY) != FLASH_ACR_LATENCY_2) { }
+
+/* 另外：RM0008 要求编程/擦除期间 HSI 必须开着 */
+RCC->CR |= RCC_CR_HSION;
+while (!(RCC->CR & RCC_CR_HSIRDY)) { }
+```
+
+:::danger[HSI 被关掉时擦写会失败]
+RM0008 第 3.3.3 节明确：写/擦操作期间内部 RC 振荡器（HSI）必须保持开启。有些低功耗配置会在切到 HSE 后关掉 HSI，结果 `HAL_FLASHEx_Erase()` 一直返回错误。
+
+**排查**：看 `RCC_CR` 的 `HSION` 位，别只看主时钟源。
+:::
+
 ## 基本操作
 
 ```c
@@ -50,13 +134,13 @@ __HAL_FLASH_CLEAR_FLAG(FLASH_FLAG_EOP | FLASH_FLAG_PGERR | FLASH_FLAG_WRPRTERR);
 /* ③ 擦除一页（必须整页） */
 FLASH_EraseInitTypeDef er = {
     .TypeErase   = FLASH_TYPEERASE_PAGES,
-    .PageAddress = 0x0800FC00,       /* 最后一页（1KB 页） */
+    .PageAddress = 0x0800F800,       /* 倒数第二页（1KB 页） */
     .NbPages     = 1,
 };
 uint32_t page_err = 0;
 if (HAL_FLASHEx_Erase(&er, &page_err) != HAL_OK) { /* 失败 */ }
 
-/* ④ 写半字 */
+/* ④ 写半字（len 必须是偶数） */
 for (uint32_t i = 0; i < len; i += 2) {
     uint16_t hw = data[i] | (data[i + 1] << 8);
     HAL_FLASH_Program(FLASH_TYPEPROGRAM_HALFWORD, addr + i, hw);
@@ -71,22 +155,108 @@ HAL_FLASH_Lock();
 Flash 只能把 1 写成 0。要写新内容必须先把整页擦成 `0xFF`。
 
 **② 不能写到非 `0xFF` 的位置**
-对已经写过的位置再写一遍，结果会是"与"（只能变 0），不是覆盖。
+如果目标不是 `0xFF`，FPEC 会跳过这次编程并置 `PGERR`（PM0075 第 2.3.3 节）；只有写 `0x0000` 是例外。就算硬件不跳过，写 1 也只能把 1 变成 0，效果是"与"，不是覆盖。
 
 **③ 擦写期间 CPU 会停住**
-F103 的 Flash 没有双存储体，擦写时取指会暂停（**程序靠 RAM 里的代码继续跑**）。
-
-**实际影响**：擦一页约 20～40ms，期间**所有中断都被延迟**。串口可能丢字节。
+见上一节。擦一页约 20～40ms，代码还在 Flash 里取指时，期间**所有中断都被延迟**。串口可能丢字节。
 
 **解决**：擦写期间关掉非必要中断，或者把擦写放在"本来就没活干"的时刻。
+:::
+
+### 直接写寄存器：看清 FPEC 的每一步
+
+HAL 把细节包起来了，但调试时要知道每一步在等什么。下面这段不依赖 HAL：
+
+```c
+#define FLASH_KEY1  0x45670123U
+#define FLASH_KEY2  0xCDEF89ABU
+
+static void flash_wait_idle(void)
+{
+    while (FLASH->SR & FLASH_SR_BSY) { }
+}
+
+/* 解锁：连续写两个固定键；写错会锁到下一次复位 */
+static int flash_unlock(void)
+{
+    if (!(FLASH->CR & FLASH_CR_LOCK)) return 0;
+
+    FLASH->KEYR = FLASH_KEY1;
+    FLASH->KEYR = FLASH_KEY2;
+    return (FLASH->CR & FLASH_CR_LOCK) ? -1 : 0;
+}
+
+/* 擦一页：PER 置位 → 写 AR → STRT → 等 BSY 清零 → 读回校验 */
+int flash_erase_page(uint32_t page_addr)
+{
+    if (flash_unlock() != 0) return -1;
+
+    flash_wait_idle();
+    FLASH->CR |= FLASH_CR_PER;
+    FLASH->AR  = page_addr;
+    FLASH->CR |= FLASH_CR_STRT;
+    flash_wait_idle();
+
+    FLASH->CR &= ~FLASH_CR_PER;
+
+    /* 校验：整页应该都是 0xFF */
+    for (uint32_t p = page_addr; p < page_addr + 0x400U; p += 4U) {
+        if (*(volatile uint32_t *)p != 0xFFFFFFFFU) return -2;
+    }
+    return 0;
+}
+
+/* 写一个半字：PG 置位 → 写地址 → 等 BSY → 读回校验 */
+int flash_program_halfword(uint32_t addr, uint16_t value)
+{
+    if (flash_unlock() != 0) return -1;
+
+    flash_wait_idle();
+    FLASH->CR |= FLASH_CR_PG;
+    *(volatile uint16_t *)addr = value;
+    flash_wait_idle();
+    FLASH->CR &= ~FLASH_CR_PG;
+
+    if (*(volatile uint16_t *)addr != value) return -1;
+    return 0;
+}
+```
+
+**错误位怎么读**：
+
+| 位 | 含义 | 常见原因 |
+| --- | --- | --- |
+| `BSY` | 控制器忙 | 等待即可，不要重复发命令 |
+| `PGERR` | 编程目标不是 0xFF | 忘了擦除，或重复写同一地址 |
+| `WRPRTERR` | 目标页被写保护 | 选项字节的 WRP 生效 |
+| `EOP` | 操作结束 | 正常完成标志，需软件清零 |
+
+## 写保护与选项字节
+
+片内 Flash 还有一层"锁"，配置在**选项字节**里。PM0075 第 2.3.5 节说明：F103 的选项字节一共 8 个（4 个写保护、1 个读保护、1 个配置、2 个用户数据），每个选项字节和它的反码一起存储，FPEC 会自动补反码。
+
+| 选项 | 作用 | 风险 |
+| --- | --- | --- |
+| **RDP** | 读保护，阻止调试器读 Flash | **解除时触发整片擦除**，参数和代码全没 |
+| **WRP** | 写保护，按页组锁住 | 锁错组会连参数区一起写不进去 |
+| nRST_STOP / nRST_STDBY | 低功耗唤醒是否复位 | 影响低功耗调试 |
+| 用户数据字节 | 两个自由字节 | 可存版本号、校验 |
+
+:::danger[写保护的粒度是 4 页]
+PM0075 第 2.4.1 节：小容量和中容量器件的写保护粒度是 **4 页**，大容量和互联型是 2 页。
+
+F103C8 有 64 页、每页 1 KB，所以一个 WRP 位管 4 KB，16 个 WRP 位刚好覆盖 64 KB。**参数区在最后两页，只要锁住最后那一组就行，不要把整片都锁上。**
+
+另外，一旦开启 RDP，**页 0～3 会被自动写保护**；解除 RDP 会先整片擦除再重写选项字节。这个操作不可逆，别拿唯一的板子试。
 :::
 
 ## 存在哪里
 
 :::info[F103C8T6（64KB Flash）的布局建议]
 ```text
-0x08000000 ~ 0x0800FBFF   程序（63 KB）
-0x0800FC00 ~ 0x0800FFFF   参数区（1 页 1KB = 0x400）
+0x08000000 ~ 0x0800F7FF   程序（62 KB）
+0x0800F800 ~ 0x0800FBFF   参数页 A（1 页 1KB）
+0x0800FC00 ~ 0x0800FFFF   参数页 B（1 页 1KB）
 ```
 
 **注意**：F103 中容量型号页大小 **1KB**，大容量型号（256KB 以上）是 **2KB**。
@@ -94,16 +264,6 @@ F103 的 Flash 没有双存储体，擦写时取指会暂停（**程序靠 RAM �
 **算错页大小，会误擦掉代码** —— 这是非常危险的操作。
 
 **确认方法**：查对应型号的参考手册（RM0008 的 Flash 章节）或看 CubeMX 的 Flash 视图。
-:::
-
-:::warning[把参数区放在最后一页的理由]
-- 链接脚本的 LENGTH 也要相应减掉这一页，避免代码长过去
-- 最后一页在地址上是"最高处"，改起来直观
-- 但要防止代码增长后越界覆盖 → 在链接脚本里把 LENGTH 减掉
-
-```ld
-FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 63K     /* 原来是 64K */
-```
 :::
 
 ## EEPROM 模拟：两页乒乓
@@ -123,6 +283,16 @@ FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 63K     /* 原来是 64K */
 2. **每次只需写一小段**（不用读整页-改-写整页）
 3. 突然掉电只丢最后一条记录
 :::
+
+ST 的 AN2594 把这个思路标准化了：每页开头第一个 16 位半字是**页头**，有三种状态：
+
+| 页头状态 | 含义 | 上电时怎么处理 |
+| --- | --- | --- |
+| `ERASED` | 空页 | 可以接收数据 |
+| `RECEIVE_DATA` | 正在从另一页搬数据 | **掉电过，搬了一半**，需要恢复 |
+| `VALID_PAGE` | 数据有效 | 正常读取 |
+
+**记录格式**：AN2594 的示例是 4 字节一条（16 位虚拟地址 + 16 位数据），1 KB 页能放 256 条。本课的实现多加了 CRC 和长度，一条 12 字节，1 KB 页能放 85 条。
 
 下图是一次 `param_save()` 的判断路径，页写满才切到另一页并擦掉旧的。
 
@@ -152,45 +322,40 @@ typedef struct {
 
 static uint32_t cur_page = PAGE_A;
 
-/* 找到当前页里最后一条有效记录的位置 */
+/* 找到当前页里第一个空位置 */
 static uint32_t find_write_pos(uint32_t page)
 {
     uint32_t p = page;
     while (p < page + PAGE_SZ) {
         uint32_t k = *(volatile uint32_t *)p;
-        if (k == 0xFFFFFFFF) break;    /* 空位置 */
+        if (k == 0xFFFFFFFFU) break;   /* 空位置 */
         p += sizeof(record_t);
     }
     return p;
 }
 
-/* 写入一条 */
+/* 写一条；返回 0 成功，-1 页满，-2 参数非法 */
 int param_save(uint16_t key, uint32_t value)
 {
     uint32_t pos = find_write_pos(cur_page);
 
     if (pos + sizeof(record_t) > cur_page + PAGE_SZ) {
-        /* 当前页满了 → 切到另一页 */
+        /* 当前页满了 → 切到另一页，先搬最后一条有效记录（page_transfer 的实现省略）*/
         uint32_t other = (cur_page == PAGE_A) ? PAGE_B : PAGE_A;
 
-        /* 把当前页最后一条有效记录搬到新页 */
-        /* ... 这里省略读-校验-搬的细节 ... */
-
-        HAL_FLASH_Unlock();
-        erase_page(other);
-        HAL_FLASH_Lock();
-
+        if (page_transfer(cur_page, other) != 0) return -1;
         cur_page = other;
         pos = cur_page;
     }
 
-    record_t r = { key, sizeof(value), value, crc32_of(&r, 8) };
+    record_t r;
+    r.key   = key;
+    r.len   = sizeof(value);
+    r.value = value;
+    r.crc   = 0;                       /* 先清零，CRC 不覆盖自己 */
+    r.crc   = crc32_of(&r, 8);         /* 只算前 8 字节 */
 
-    HAL_FLASH_Unlock();
-    write_record(pos, &r);
-    HAL_FLASH_Lock();
-
-    return 0;
+    return write_record(pos, &r);
 }
 ```
 
@@ -204,6 +369,38 @@ if (record.crc != calc_crc(&record)) {
 ```
 
 **没有 CRC 的话，掉电瞬间写坏的记录会被当作有效数据读出来**——可能是一个完全错误的参数值。
+:::
+
+:::warning[记录的顺序决定掉电时丢什么]
+一条记录分两次写半字时，**先写数据、最后写 CRC**。这样掉电只会留下"数据新、CRC 旧"的废记录，校验时能识别出来；如果先写 CRC 再写数据，废记录可能碰巧通过校验。
+
+页头也一样：搬数据前先把新页写成 `RECEIVE_DATA`，搬完最后一条才改成 `VALID_PAGE`。上电时看到 `RECEIVE_DATA` 就知道上次搬到一半，应该丢掉新页、保留旧页。
+:::
+
+## 寿命算术：把 1 万次变成几年
+
+先算最坏情况：一页 1 KB、记录 12 字节，能放 85 条；写满 85 条才擦一次。
+
+| 方案 | 每次擦除前能写多少条 | 1 万次擦除总共能写多少条 | 每秒写 1 次的寿命 |
+| --- | --- | --- | --- |
+| 每次改完重写整页 | 1 | 1 万 | 2.8 小时 |
+| 两页乒乓、追加写 | 85 | 170 万 | 约 19.7 天 |
+| 四页乒乓、追加写 | 85 | 340 万 | 约 39 天 |
+
+算式：`10 000 次 × 85 条/页 × 2 页 = 1 700 000 条`；按每秒 1 条，`1 700 000 / 86 400 ≈ 19.7 天`。
+
+**这是上界**：页切换时要把仍然有效的变量搬到新页，这些搬移也占记录位置。假设有 10 个变量，每轮 85 条里有 10 条是搬移、只有 75 条是新数据，两页 2 万次擦除总共约 150 万条新数据，寿命约 17.4 天。
+
+**所以"每秒写一次"这种需求，片内 Flash 怎么优化都撑不过两个月**，必须降频写、加超级电容掉电保存，或者换 FRAM。
+
+:::tip[数据能放多久]
+DS5319 表 29 给出保持时间：
+
+- 擦写 1 000 次后，85 ℃ 下至少 **30 年**；
+- 擦写 1 000 次后，105 ℃ 下至少 **10 年**；
+- 擦写 10 000 次后，55 ℃ 下至少 **20 年**。
+
+**温度越高、擦写次数越多，保持时间越短**。105 ℃ 的汽车舱内应用要特别小心。
 :::
 
 ## 减少写入次数的实用技巧
@@ -225,12 +422,13 @@ if (now - last_save_ms > 300000) { save_all(); last_save_ms = now; }
 /* 检测到 3.3V 降到 3.0V（LVD 中断或 ADC 监测）→ 立刻保存 */
 void save_before_power_loss(void) { save_all(); }
 ```
+注意：擦一页要 20～40 ms，检测到掉电后未必来得及；要算储能电容能撑多久。
 
-**④ 关键参数放备份寄存器**（BKP，寿命无限）
+**④ 关键参数放备份寄存器**（BKP）
 ```c
 HAL_RTCEx_BKUPWrite(&hrtc, RTC_BKP_DR1, checksum);
 ```
-**前提**：有 VBAT 或 VDD 不断电。
+BKP 是 VBAT 供电的 SRAM，**没有擦写寿命限制**，但 VBAT 和 VDD 都断就丢，而且只有 16 位宽。
 
 **⑤ 换器件**
 参数频繁变化的应用，**外挂 EEPROM 或 FRAM 才是正解**（见下节）。
@@ -248,9 +446,11 @@ HAL_RTCEx_BKUPWrite(&hrtc, RTC_BKP_DR1, checksum);
 :::info[三种常见外挂方案对比]
 | 器件 | 接口 | 寿命 | 写速度 | 价格量级 |
 | --- | --- | --- | --- | --- |
-| **AT24C02**（EEPROM） | I2C | 100 万次 | 慢（5ms/字节页） | 很低 |
-| **AT24C256**（EEPROM） | I2C | 100 万次 | 较慢 | 很低 |
-| **FM24C02**（FRAM） | I2C | **10¹² 次以上** | **快（无等待）** | 中 |
+| **AT24C02**（EEPROM） | I2C | 100 万次量级 | 慢（页写后要等 5～10 ms） | 很低 |
+| **AT24C256**（EEPROM） | I2C | 100 万次量级 | 较慢 | 很低 |
+| **FM24C02**（FRAM） | I2C | 远高于 EEPROM | **快（无等待）** | 中 |
+
+上表的"量级"只是选型参考，**具体寿命、页大小、写周期以所选型号的数据手册为准**；AN2594 表 1 也给出了外部 EEPROM 与片内 Flash 的寿命区间对比。
 
 **FRAM 是"内存式的 EEPROM"**：写进去立刻生效，不需要等待，几乎不会磨损。
 
@@ -259,7 +459,7 @@ HAL_RTCEx_BKUPWrite(&hrtc, RTC_BKP_DR1, checksum);
 
 :::warning[EEPROM 写入必须等（不像 RAM）]
 ```c
-/* AT24C 系列写完一页后需要 5ms 左右内部烧写时间 */
+/* AT24C 系列写完一页后需要几毫秒内部烧写时间（看手册） */
 i2c_write_page(addr, buf, len);
 HAL_Delay(5);                  /* 必须等，否则下次写会被 NAK */
 ```
@@ -267,6 +467,36 @@ HAL_Delay(5);                  /* 必须等，否则下次写会被 NAK */
 **这叫"应答轮询"（Acknowledge Polling）**：写完立刻发地址，如果器件返回 NAK 就说明还在忙，重试直到 ACK。比固定延时不浪费时间。
 
 **FRAM 完全不需要等**——写进去就完成了。
+:::
+
+## 验证：怎么证明参数真的存住了
+
+烧进去能读出来不算验证。按下面四层做：
+
+| 层次 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 擦除 | 擦完整页逐字读 | 全是 `0xFFFFFFFF` |
+| 编程 | 写已知图案再逐字读 | 与写入完全一致 |
+| 掉电 | 写入后立即断电，重复 100 次 | 每次上电都能读到上一条有效记录 |
+| 寿命 | 记录擦除次数，循环写 | 计数与理论值一致，不提前报 `PGERR` |
+
+校验函数可以直接复用擦除/编程的读回逻辑：
+
+```c
+/* 逐字节比较，返回第一个不一致的偏移；全对返回 -1 */
+int flash_verify(uint32_t addr, const uint8_t *expect, uint32_t len)
+{
+    for (uint32_t i = 0; i < len; i++) {
+        if (*(volatile uint8_t *)(addr + i) != expect[i]) return (int)i;
+    }
+    return -1;
+}
+```
+
+**掉电测试怎么做**：让固件每隔随机 0～50 ms 写一条递增的计数器，主机用继电器或 MOSFET 随机切断 3.3V，重复 100 次。每次上电打印读到的计数器和 CRC 结果，要求"要么是上一条，要么是新一条，不能是乱值"。
+
+:::tip[没有继电器也能测]
+用调试器在 `HAL_FLASH_Program()` 前后下断点，手动复位，观察下一次上电的恢复路径。虽然不如真实掉电狠，但能覆盖"页头是 RECEIVE_DATA"和"最后一条 CRC 坏"这两种关键状态。
 :::
 
 ## 常见坑
@@ -281,6 +511,10 @@ HAL_Delay(5);                  /* 必须等，否则下次写会被 NAK */
 | 几个月就把 Flash 写坏 | 频繁写同一页 | 乒乓页 + 减少写入次数 |
 | 读参数读到旧值 | 没找最后一条 | 从头扫描找最后有效记录 |
 | 写返回 HAL_ERROR | 标志没清 | `__HAL_FLASH_CLEAR_FLAG` |
+| 72 MHz 下擦写必失败 | `LATENCY` 还是 0 | 先把 `FLASH_ACR` 设为 2 等待周期 |
+| 切到 HSE 后擦写失败 | HSI 被关 | 擦写前打开 HSI |
+| 代码长到 63KB 后参数乱 | 链接脚本只减了 1 页 | 乒乓要减 2 页 |
+| 解除读保护后全没了 | RDP 解除触发整片擦除 | 这是芯片行为，不是 bug |
 
 :::danger[调试时不要把参数区擦到地址 0 附近]
 **误擦 `0x08000000` 会把向量表擦掉** → 一复位就死，只能重新烧。
@@ -288,8 +522,8 @@ HAL_Delay(5);                  /* 必须等，否则下次写会被 NAK */
 **保护措施**：
 
 ```c
-/* 在擦除前加断言 */
-assert_param(page_addr >= 0x0800F000);
+/* 在擦除前加断言，把参数区限制在最后两页 */
+assert_param(page_addr >= 0x0800F800U && page_addr <= 0x0800FC00U);
 ```
 :::
 
@@ -300,7 +534,9 @@ assert_param(page_addr >= 0x0800F000);
 - [ ] **知道 F103 中容量型号页大小 1KB、大容量 2KB**
 - [ ] **知道 Flash 寿命约 1 万次，每秒写一次三小时就坏**
 - [ ] 记住三条铁律：先擦后写、不能重复写非 0xFF、擦写期间 CPU 停
-- [ ] 会算参数区在链接脚本里要减掉多少
+- [ ] 会算参数区在链接脚本里要减掉多少（乒乓是 2 页）
+- [ ] 知道 72 MHz 下必须设 2 个等待周期，擦写时 HSI 要开
+- [ ] 能读懂 `PGERR`、`WRPRTERR`、`EOP`
 - [ ] **理解乒乓两页的磨损均衡原理**
 - [ ] **知道记录必须带 CRC 才能扛掉电**
 - [ ] 能说出五种减少写入次数的方法
@@ -311,3 +547,10 @@ assert_param(page_addr >= 0x0800F000);
 ## 下一步
 
 [12 性能优化与代码尺寸](./performance) —— 让代码跑得更快、塞得更小。
+
+## 参考资料
+
+1. STMicroelectronics, **RM0008 Rev 21**《STM32F10xxx 参考手册》第 3.3.3 节：Flash 模块组织（表 4～表 8 的页大小与地址）、读等待周期（0/1/2）、编程 16 位、擦除粒度、编程/擦除期间 HSI 必须开启。[RM0008 PDF](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+2. STMicroelectronics, **PM0075 Rev 2**《STM32F10xxx Flash memory microcontrollers》：第 2.3.1 节（KEY1/KEY2）、第 2.3.2 节（解锁与错误序列）、第 2.3.3 节（半字编程与 PGERR）、第 2.3.4 节（页擦除/整片擦除）、第 2.3.5 节（选项字节）、第 2.4.1 节（读保护与 4 页写保护粒度）。[PM0075 PDF](https://www.st.com/resource/en/programming_manual/pm0075-stm32f10xxx-flash-memory-microcontrollers-stmicroelectronics.pdf)
+3. STMicroelectronics, **DS5319 Rev 20**《STM32F103x8/xB 数据手册》：表 28（16 位编程 40/52.5/70 µs、页擦除 20/40 ms）、表 29（10 kcycles 擦写寿命、85 ℃/105 ℃/55 ℃ 的数据保持时间）。[DS5319 PDF](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf)
+4. STMicroelectronics, **AN2594 Rev 3**《EEPROM emulation in STM32F10x microcontrollers》：第 2.1 节（两页、页头三状态、4 字节记录与 1 KB 页 256 条）、第 3.2 节（每页约 1 万次擦写与磨损均衡）、表 1（外部 EEPROM 与片内 Flash 的寿命区间）。[AN2594 PDF](https://www.st.com/resource/en/application_note/an2594-eeprom-emulation-in-stm32f10x-microcontrollers-stmicroelectronics.pdf)
