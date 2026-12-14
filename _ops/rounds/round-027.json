@@ -1,0 +1,262 @@
+{
+  "round": 27,
+  "started_at": "2026-12-14T14:20:00+08:00",
+  "goal": "第 27 轮：backlog 仍为空，先提 3 个候选主题再选一个（本轮选无刷电机六步换相与 ESC：换相表、无感启动与栅极驱动）；复核上一轮的 4 页（GPIO、触摸摄像头、NFC 两页）；把 L2 状态机、L3 库、L6 存储三课补到 280 行以上；硬件板块首页加无刷电机入口",
+  "state_before": {
+    "pages": 748,
+    "status": {"baseline": 390, "expanded": 34, "verified": 91, "polished": 180, "created": 53},
+    "backlog_before": 0,
+    "last_commit": "d01701f",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 26 轮已上线并回写台账（748 页，TODO/占位 0，backlog 0）。本轮按 handover 要求先提候选主题、再选 E2；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 12",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "backlog_note": "backlog 为 0，按 handover 要求先提候选主题。本轮提 3 个：无刷电机六步换相与 ESC（选中）、机器视觉（缺传感器手册）、功能安全（付费标准）。",
+    "candidate_topics": [
+      {
+        "slug": "hardware/bldc-esc",
+        "title": "无刷电机六步换相与 ESC：换相表、无感启动与栅极驱动",
+        "picked": true,
+        "why_gap": "motor 栏目只有 FOC 两页（304/321 行），而实际项目里风扇、泵、无人机电调大量用六步换相：全站「六步换相」6 处、「无刷」3 处，没有一页讲六步换相表、霍尔与无感（反电势过零）的取舍、H-PWM/L-PWM 与死区、预定位与开环加速、换相时机与失步、栅极驱动与自举、采样电阻与过流保护、DShot/PWM 输入。想做电调的人只能从 FOC 页里猜。",
+        "sources": [
+          "https://www.ti.com/lit/ds/symlink/drv8353.pdf",
+          "https://ww1.microchip.com/downloads/en/Appnotes/00885a.pdf",
+          "https://ww1.microchip.com/downloads/en/Appnotes/01078B.pdf",
+          "https://simplefoc.com/"
+        ]
+      },
+      {
+        "slug": "hardware/vision",
+        "title": "机器视觉入门：摄像头接口、传感器与图像处理",
+        "picked": false,
+        "why_gap": "「机器视觉」「图像处理」各 1 处，没有一页讲 DVP/MIPI、传感器、ISP、曝光/白平衡与基础算法。",
+        "existing_coverage": "已有 L4 touch-camera（294 行，第 26 轮刚补），单开栏目需要 OV2640/OV5640 的厂商手册，本轮仍未核到稳定直链，排后。"
+      },
+      {
+        "slug": "hardware/functional-safety",
+        "title": "功能安全：ISO 26262 / IEC 61508 与安全机制",
+        "picked": false,
+        "why_gap": "「功能安全」1 处、「ASIL」0 处、「锁步」0 处、「FMEDA」0 处。",
+        "existing_coverage": "ASIL/SIL、诊断覆盖率、FMEDA 的判据在付费标准里，厂商页只到器件级，按红线不做。"
+      }
+    ],
+    "handover_directions_check": {
+      "manufacturing": "已覆盖：manufacturing 4 页（262/291/297/256 行）。",
+      "linux_driver_dt": "已覆盖：linux/kernel-01～04（216/72/209/228 行）。",
+      "motor_foc": "FOC 已覆盖（304+321 行），但六步换相/ESC 是缺口，本轮补上。",
+      "functional_safety": "缺口真实但判据在付费标准里，继续排后。"
+    },
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "板级数据源不在红线"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "缺厂商数据手册"},
+      {"path": "docs/hardware/boards/mcu/nrf52.mdx", "assertion_density": 136, "picked": false, "reason": "Nordic 站点 403"},
+      {"path": "docs/hardware/boards/esp/esp32-cam-board.mdx", "assertion_density": 134, "picked": false, "reason": "安信可裸板无官方手册"},
+      {"path": "docs/hardware/boards/linux/allwinner.mdx", "assertion_density": 133, "picked": false, "reason": "社区资料为主"},
+      {"path": "docs/course/l4-peripherals/gpio.mdx", "lines": 341, "picked": true, "note": "第 26 轮扩写、从未过 V"},
+      {"path": "docs/course/l4-peripherals/touch-camera.mdx", "lines": 294, "picked": true, "note": "第 26 轮扩写、从未过 V"},
+      {"path": "docs/hardware/nfc/01-reader-antenna.mdx", "lines": 300, "picked": true, "note": "第 26 轮新建、从未过 V"},
+      {"path": "docs/hardware/nfc/02-cards-ndef.mdx", "lines": 305, "picked": true, "note": "第 26 轮新建、从未过 V"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/course/l2-programming-model/state-machine.mdx", "lines": 196, "picked": true},
+      {"path": "docs/course/l3-arduino/02-library.mdx", "lines": 181, "picked": true},
+      {"path": "docs/course/l6-system/storage.mdx", "lines": 164, "picked": true},
+      {"path": "docs/course/l4-peripherals/audio.mdx", "lines": 130, "picked": false, "reason": "与 audio-i2s（272 行）和 codec 栏目重叠"},
+      {"path": "docs/course/l3-arduino/framework-nature.mdx", "lines": 129, "picked": false, "reason": "与 esp-basics 框架课重叠"},
+      {"path": "docs/hardware/linux/testing-strategy.mdx", "lines": 142, "picked": false, "reason": "与 software/testing 的分层重叠"}
+    ],
+    "e1_rationale": "本轮恢复 11 条任务、E1 做 3 页：L2 状态机（196，三种写法与落地）、L3 库（181，从写库到发布）、L6 存储（164，NVS/LittleFS/掉电/磨损）。三页都是「从会用到能交付」的应用课，且都在 280 以下。",
+    "e2_rationale": "选无刷电机六步换相与 ESC：FOC 已有两页，六步换相是另一半真实世界（风扇/泵/电调）；TI DRV8353、Microchip AN885、AN1078、SimpleFOC 全部 200，能覆盖换相表、无感启动、栅极驱动与保护。"
+  },
+  "tasks": [
+    {
+      "id": "V-gpio",
+      "lane": "V",
+      "path": "docs/course/l4-peripherals/gpio.mdx",
+      "title": "GPIO：矩阵、复用与中断",
+      "strict": true,
+      "lines_before": 341,
+      "focus": "第 26 轮扩写、首次 V，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① GPIO 矩阵与 IO MUX 的区别；② 引脚限制清单（strapping、启动打印、PSRAM/Flash 占用）；③ 上下拉阻值与开漏/推挽；④ 按键系统（消抖、长按/双击、低功耗唤醒）；⑤ ISR 五条铁律与 IRAM_ATTR；⑥ 故障表；⑦ 代码 ≥3 段可编译性；⑧ 参考资料（ESP-IDF GPIO、S3 数据手册、原理图检查单）逐条验证。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+        "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+      ]
+    },
+    {
+      "id": "V-touch-camera",
+      "lane": "V",
+      "path": "docs/course/l4-peripherals/touch-camera.mdx",
+      "title": "触摸与摄像头：从电容到一帧图像",
+      "strict": true,
+      "lines_before": 294,
+      "focus": "第 26 轮扩写、首次 V，逐条核对（每条给结论）：① 电容触摸的充电时间原理与基线/阈值校准；② 防水/手套/误触场景；③ 摄像头链路（sensor→DVP/MIPI→ISP→DMA→帧缓冲）；④ sensor 初始化字段与时钟（XCLK/PCLK/VSYNC/HSYNC）；⑤ 帧格式（RGB565/JPEG/YUV）与内存占用；⑥ 帧率与分辨率/带宽的取舍；⑦ 引脚规划冲突；⑧ 代码 ≥3 段；⑨ 参考资料（ESP-IDF 触摸、S3 数据手册、原理图检查单）逐条验证。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/touch_element.html",
+        "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+        "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+      ]
+    },
+    {
+      "id": "V-nfc-reader",
+      "lane": "V",
+      "path": "docs/hardware/nfc/01-reader-antenna.mdx",
+      "title": "读卡器与天线：寻卡、防冲突与调谐",
+      "strict": true,
+      "lines_before": 300,
+      "focus": "第 26 轮新建、首次 V，逐条核对（每条给结论）：① MFRC522 的 SPI 接口与寄存器页；② ST25R3911B 的 SPI/I2C 与收发链路；③ 13.56 MHz 天线线圈电感、匹配电容、Q 值与场强；④ 调谐与失谐现象；⑤ ISO 14443A 寻卡流程（REQA/WUPA、ATQA、防冲突、SELECT、SAK、UID）；⑥ 14443B 与 15693 差异；⑦ MIFARE Classic 认证与 Crypto1 已知弱点；⑧ 低功耗寻卡；⑨ 布局与 ESD；⑩ 代码 ≥3 段；⑪ 参考资料（MFRC522、ST25R3911B、NTAG）逐条验证。",
+      "sources": [
+        "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf",
+        "https://www.st.com/resource/en/datasheet/st25r3911b.pdf",
+        "https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf"
+      ]
+    },
+    {
+      "id": "V-nfc-cards",
+      "lane": "V",
+      "path": "docs/hardware/nfc/02-cards-ndef.mdx",
+      "title": "卡片与标签：内存结构、NDEF 与克隆风险",
+      "strict": true,
+      "lines_before": 305,
+      "focus": "第 26 轮新建、首次 V，逐条核对（每条给结论）：① MIFARE Classic 1K/4K、NTAG213/215/216、DESFire 的容量与安全等级；② NTAG 内存页结构与 UID/锁定位；③ NDEF 记录（TNF、类型、payload、URI/Text）与写入流程；④ 手机读写与 HCE；⑤ Crypto1 与克隆风险、DESFire AES；⑥ 卡片选型表；⑦ 金属/液体贴附影响；⑧ 代码 ≥3 段；⑨ 参考资料（NTAG、MFRC522、ST25R3911B）逐条验证。",
+      "sources": [
+        "https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf",
+        "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf",
+        "https://www.st.com/resource/en/datasheet/st25r3911b.pdf"
+      ]
+    },
+    {
+      "id": "E1-state-machine",
+      "lane": "E1",
+      "path": "docs/course/l2-programming-model/state-machine.mdx",
+      "title": "状态机：三种写法与落地",
+      "strict": true,
+      "lines_before": 196,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留何时上状态机、if 反例、switch、表驱动、状态模式、怎么选、落地、完整例子、坑）：① 状态与事件的建模（状态图→表）；② switch 写法的骨架与状态转移宏；③ 表驱动（状态×事件矩阵）与函数指针；④ C++ 状态模式与多态开销；⑤ 进入/退出动作、守卫条件、层次状态；⑥ 超时与看门狗配合；⑦ 完整例子（按键长按/短按）的可测试性；⑧ 代码 ≥3 段；⑨ mermaid：状态迁移；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（QP/C、architecture/02 页、FreeRTOS 文档）。",
+      "sources": [
+        "https://www.state-machine.com/qpc/",
+        "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+        "https://docs.zephyrproject.org/latest/kernel/index.html"
+      ]
+    },
+    {
+      "id": "E1-arduino-library",
+      "lane": "E1",
+      "path": "docs/course/l3-arduino/02-library.mdx",
+      "title": "写一个 Arduino 库：从 .h 到发布",
+      "strict": true,
+      "lines_before": 181,
+      "target_lines": "280~340",
+      "focus": "补成完整一课：① 库的目录结构与 library.properties 的每个字段；② 头文件设计（include guard、extern \"C\"、命名）；③ 类的构造/begin/可用性检查；④ 与 ESP-IDF 组件的关系（Arduino as component）；⑤ 示例（examples/）与 keywords.txt；⑥ 版本号与发布（GitHub tag、Library Manager 收录）；⑦ 兼容性矩阵与 CI；⑧ 代码 ≥3 段；⑨ mermaid：库的生命周期；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（Arduino 库规范、Arduino CLI 文档、ESP-IDF Arduino 组件文档）。",
+      "sources": [
+        "https://arduino.github.io/arduino-cli/latest/library-specification/",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+        "https://cmake.org/documentation/"
+      ]
+    },
+    {
+      "id": "E1-storage",
+      "lane": "E1",
+      "path": "docs/course/l6-system/storage.mdx",
+      "title": "存储与文件系统：NVS、LittleFS 与掉电安全",
+      "strict": true,
+      "lines_before": 164,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留选型、NVS、LittleFS、掉电安全、磨损均衡、SD 卡、故障）：① NVS 的键值模型、命名空间、类型与配额；② NVS 的磨损与垃圾回收；③ LittleFS 的日志结构、目录/文件 API 与性能；④ 掉电安全的写入模式（双缓冲、原子重命名、CRC）；⑤ 磨损均衡的算术（擦写次数、写放大）；⑥ SD 卡（SPI/SDIO）与 FAT 的边界；⑦ 故障表（挂载失败、数据损坏、空间不足）；⑧ 代码 ≥3 段；⑨ mermaid：写入路径；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ESP-IDF NVS、文件系统、分区表文档）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/nvs_flash.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/index.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html"
+      ]
+    },
+    {
+      "id": "E2-bldc-index",
+      "lane": "E2",
+      "path": "docs/hardware/bldc-esc/index.mdx",
+      "title": "无刷电机六步换相与 ESC：换相表、无感启动与栅极驱动",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（风扇/泵/无人机电调为什么不用 FOC、六步换相怎么换、无感怎么启动、栅极驱动怎么选）；② 六步换相 vs FOC 的取舍（成本、算力、噪声、低速性能）；③ 两页目录与阅读顺序（01 换相与启动 → 02 栅极驱动与保护）；④ 最小系统：MCU + 栅极驱动 + 三相 MOSFET + 采样；⑤ 与站内分工（motor 栏目讲 FOC、power 讲电源、pcb 讲布局）；⑥ 安全边界（母线电压、制动回馈、堵转）。",
+      "sources": [
+        "https://ww1.microchip.com/downloads/en/Appnotes/00885a.pdf",
+        "https://www.ti.com/lit/ds/symlink/drv8353.pdf",
+        "https://simplefoc.com/"
+      ],
+      "links_required": ["docs/hardware/bldc-esc/01-six-step.mdx", "docs/hardware/bldc-esc/02-esc-hardware.mdx"]
+    },
+    {
+      "id": "E2-six-step",
+      "lane": "E2",
+      "path": "docs/hardware/bldc-esc/01-six-step.mdx",
+      "title": "六步换相：换相表、霍尔与无感启动",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-six-step）：① BLDC 的结构与反电势波形（梯形波、平顶）；② 六步换相表（六个扇区、三相上下桥的组合）与「哪一相通、哪一相悬空测反电势」；③ 霍尔传感器换相（120°/60° 安装、真值表）与无感反电势过零检测（比较器/ADC、滤波与延迟角）；④ PWM 调制方式（H-PWM/L-PWM、互补与死区、刹车）；⑤ 启动：预定位、开环加速、切闭环的时机；⑥ 限流与退磁、换相超前角；⑦ 失步与堵转的表现；⑧ 代码 ≥3 段（换相表、过零检测、启动状态机）；⑨ mermaid：换相时序；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（Microchip AN885、AN1078、SimpleFOC）。",
+      "sources": [
+        "https://ww1.microchip.com/downloads/en/Appnotes/00885a.pdf",
+        "https://ww1.microchip.com/downloads/en/Appnotes/01078B.pdf",
+        "https://simplefoc.com/"
+      ],
+      "links_required": ["docs/hardware/bldc-esc/index.mdx", "docs/hardware/bldc-esc/02-esc-hardware.mdx", "docs/hardware/motor/01-foc-basics.mdx"]
+    },
+    {
+      "id": "E2-esc-hardware",
+      "lane": "E2",
+      "path": "docs/hardware/bldc-esc/02-esc-hardware.mdx",
+      "title": "栅极驱动与保护：把三相桥做稳",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-esc-hardware）：① 三相桥的拓扑与 MOSFET 选型（Vds、Rds(on)、Qg、并联）；② 栅极驱动（DRV8353 一类）的 bootstrap/charge pump、驱动电流与死区设置；③ 电流采样（低边电阻/相电流/母线）与运放/比较器；④ 母线电容与去耦、制动与回馈；⑤ 保护：过流/短路/过温/欠压/失步；⑥ 布局：功率回路面积、开尔文连接、地分割、散热；⑦ ESC 固件结构（PWM/DShot 输入、换相中断、故障处理）；⑧ 代码 ≥3 段（死区配置、过流保护、DShot 解析）；⑨ mermaid：功率链路；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（TI DRV8353、Microchip AN885、SimpleFOC）。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/drv8353.pdf",
+        "https://ww1.microchip.com/downloads/en/Appnotes/00885a.pdf",
+        "https://simplefoc.com/"
+      ],
+      "links_required": ["docs/hardware/bldc-esc/index.mdx", "docs/hardware/bldc-esc/01-six-step.mdx", "docs/hardware/motor-driver.mdx"]
+    },
+    {
+      "id": "Q-hardware-index",
+      "lane": "Q",
+      "path": "docs/hardware/index.mdx",
+      "title": "硬件开发（板块首页）",
+      "strict": false,
+      "lines_before": 93,
+      "focus": "① 第 50 行标题「十八个横向专题」→「十九个横向专题」；② 第 52 行「下面十八个专题」与第 65 行「这十八个专题」同步改成十九；③ 专题表尾（NFC 与 RFID 行之后）加一行：| [**无刷电机**](./bldc-esc/) | 六步换相表、霍尔与无感反电势启动、PWM 调制与死区、栅极驱动与过流保护 | 做风扇/泵/电调、FOC 太重或成本敏感时 |。其余段落不动。"
+    }
+  ],
+  "sidebar_notes": [
+    "hardwareSidebar 在「NFC 与 RFID（3 篇）」分类之后、「传感器与执行器（4 篇）」之前插入无刷电机分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: '无刷电机（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'hardware/bldc-esc/index'},\n  items: [\n    'hardware/bldc-esc/index',\n    'hardware/bldc-esc/01-six-step',\n    'hardware/bldc-esc/02-esc-hardware',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-027.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-027.json 无 4xx/5xx；ST 要带浏览器 UA",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 748 → 751 页，build/**/index.html ≥ 753",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净；若 publish 挂在 push 之后，按 HANDOVER 用 --skip-build 补部署"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-027.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 仍为 0，未新增条目）。",
+    "backlog 为 0，按 handover 要求先提 3 个候选：无刷电机六步换相/ESC（选中）、机器视觉（缺传感器手册）、功能安全（付费标准）。handover 的量产/Linux 驱动已覆盖，FOC 已覆盖但六步换相是缺口。",
+    "本轮恢复 11 条任务、E1 做 3 页（handover 明确建议恢复 11 条）：state-machine（196）、02-library（181）、storage（164）。",
+    "V 四页全部是上一轮新建/扩写、从未过 V：gpio（341）、touch-camera（294）、nfc/01（300）、nfc/02（305）。l4 已核过，stm32-minimum-board/nrf52/esp32-cam/allwinner/servo 因数据源不在红线或不可访问跳过。",
+    "E2 选无刷电机六步换相与 ESC（3 页）：motor 栏目只有 FOC 两页，六步换相/无感启动/栅极驱动全站没有；DRV8353、AN885、AN1078、SimpleFOC 全部 200。",
+    "Q 只有一条：hardware/index.mdx 十八→十九 + 无刷电机专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（NFC 之后）。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常；publish 挂在 push 之后先查 git ls-remote 再用 --skip-build。",
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-027.json。"
+  ]
+}
