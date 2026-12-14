@@ -34,7 +34,8 @@ flowchart LR
 
 | 等级 | 承诺 | 典型例子 | 怎么验证 |
 | --- | --- | --- | --- |
-| nothrow / nofail | 不抛异常；nofail 还要求一定成功 | 析构、`swap`、移动构造 | `static_assert(std::is_nothrow_...)` |
+| nothrow | 不抛异常（错误用其他方式报告或隐藏） | 析构、栈展开期间调用的函数 | `static_assert(std::is_nothrow_...)` |
+| nofail | 不抛异常，而且一定成功 | `swap`、移动构造 | `static_assert(std::is_nothrow_...)` 加语义审查 |
 | strong | 抛异常时回滚到调用前 | copy-and-swap 的拷贝赋值、`vector::push_back`（可拷贝元素） | 注入一个会抛的拷贝，检查原对象 |
 | basic | 不泄漏资源，所有对象仍满足不变量 | 大多数容器操作 | 异常后继续使用对象，检查不变量 |
 | 无保证 | 可能泄漏、可能破坏不变量 | 手写的裸资源管理 | 代码审查 |
@@ -188,7 +189,7 @@ g++ -std=c++23 -O1 -o noexcept_throw.exe noexcept_throw.cpp
 本机编译时已经给出警告（`-Wexceptions`）：
 
 ```text
-noexcept_throw.cpp:2:21: warning: 'f' has a non-throwing exception specification but can still throw [-Wexceptions]
+noexcept_throw.cpp:3:21: warning: 'f' has a non-throwing exception specification but can still throw [-Wexceptions]
 ```
 
 运行时输出（libc++abi；GCC 的 libstdc++ 会打印 `terminate called after throwing an instance of 'int'`）：
@@ -296,7 +297,7 @@ libc++abi: terminating due to uncaught exception of type int
 
 ## 嵌入式取舍：`-fno-exceptions` 与错误码
 
-GCC 的 `-fno-exceptions` 会让 `throw`、`try`、`catch` 直接编译失败：
+`-fno-exceptions` 会让 `throw`、`try`、`catch` 直接编译失败（下面是 Clang 的提示；GCC 也会拒绝编译，措辞不同）：
 
 ```text
 noexc.cpp:3:11: error: cannot use 'throw' with exceptions disabled
@@ -336,6 +337,7 @@ std::optional<Device> open_device(int id) {
 GCC 手册对 `-fexceptions` 的说明是：C 默认不生成异常传播所需的栈展开信息；**当 C 代码需要与 C++ 的异常处理器正确互操作时，需要用 `-fexceptions` 编译 C 代码**。实践上更稳妥的规则是：不要让异常穿过 `extern "C"` 边界，在边界处 `catch (...)` 并转换成错误码。
 
 ```cpp
+#include <cstddef>
 #include <cstdio>
 #include <exception>
 
