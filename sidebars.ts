@@ -401,6 +401,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '隔离电源（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/isolated-power/index'},
+      items: [
+        'hardware/isolated-power/index',
+        'hardware/isolated-power/01-flyback',
+        'hardware/isolated-power/02-isolation-safety',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
