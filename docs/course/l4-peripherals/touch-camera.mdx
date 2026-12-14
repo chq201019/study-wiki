@@ -107,7 +107,7 @@ ESP_ERROR_CHECK(touch_channel_read_data(chan, TOUCH_CHAN_DATA_TYPE_SMOOTH, smoot
 
 触摸最难的不是"测到变化"，而是"在温湿度漂移、电源波动、人手汗渍的情况下仍然只认真正的手指"。驱动里对应三个概念：
 
-- **benchmark（基准）**：无触摸时的慢速平均值，由硬件滤波器自动跟踪。手指按下时它**不能**跟着跑，否则按久了会被当成"松开"；
+- **benchmark（基准）**：无触摸时的慢速平均值，由滤波器 `benchmark` 配置决定更新方式。手指按下期间它不应跟着跑（否则按久了会被当成"松开"）；驱动是否暂停更新、以多快的速度跟踪，取决于 `touch_sensor_filter_config_t::benchmark` 的具体配置；
 - **active_threshold（阈值）**：读数超过 `benchmark + threshold` 判为按下；
 - **active_hysteresis（迟滞）与 debounce_cnt（去抖计数）**：防止在阈值附近反复触发/释放。
 
@@ -341,7 +341,7 @@ free(rgb);
 
 ### 初始化顺序：摄像头在前，WiFi 在后
 
-esp32-camera 除了帧缓冲放在 PSRAM，还需要在**内部 SRAM** 里分配 DMA 描述符和驱动结构体；而 WiFi 启动会先占掉一大块内部 SRAM。所以推荐顺序是：
+esp32-camera 除了帧缓冲放在 PSRAM，还需要在**内部 SRAM** 里分配 DMA 描述符和驱动结构体；而 WiFi 启动会先占掉一大块内部 SRAM。所以推荐的顺序是（工程经验，组件文档没有强制要求）：
 
 ```c
 // 1. 先初始化摄像头（此时内部 SRAM 最宽裕）
@@ -401,7 +401,7 @@ wifi_init_sta();
 
 ## 参考资料
 
-- Espressif，ESP-IDF v6.1.1《Capacitive Touch Sensor（ESP32-S3）》：测量原理、通道表（CH0 内部通道、CH1～14 对应 GPIO1～14）、FSM、滤波器、防水、近距感应、休眠唤醒、降噪通道示例、功耗优化——https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/cap_touch_sens.html
+- Espressif，ESP-IDF v6.1.1《Capacitive Touch Sensor（ESP32-S3）》：测量原理（充放电变慢、计数变大）、版本表（V1/V2/V3）、通道表（CH0 内部通道、CH1～14 对应 GPIO1～14）、FSM、滤波器与 benchmark、防水（guard/shield）、近距感应（scan_times）、休眠唤醒（deep_slp_chan、RTC_PERIPH 掉电）、降噪通道算例、功耗优化六条——https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/cap_touch_sens.html
 - Espressif，《ESP Hardware Design Guidelines（ESP32-S3）》Schematic Checklist：Touch Sensor 一节（14 路触摸、仅 GPIO14 可驱动屏蔽电极、串联电阻 470Ω～2kΩ 推荐 510Ω、CS 测试限制）——https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html
 - Espressif，esp32-camera 组件官方仓库 README：支持的 sensor 与最高分辨率、PSRAM 要求、`fb_count` 行为、JPEG 优先的建议、`CONFIG_CAMERA_PSRAM_DMA`、初始化与取帧示例——https://github.com/espressif/esp32-camera
 - Espressif，ESP-IDF v6.1.1《GPIO & RTC GPIO（ESP32-S3）》：45 个 GPIO 的占用说明（SPI0/1、八线 PSRAM、USB-JTAG）——https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html

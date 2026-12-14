@@ -76,7 +76,7 @@ flowchart LR
 
 ### 出问题时先 dump 一下
 
-不用猜配置对不对，ESP-IDF 提供了 `gpio_dump_io_configuration()`，直接把当前状态打出来。下面是**官方文档给出的样例输出**（不是本机实测），注意 `IO[26]` 上的 `**RESERVED**`——它被 Flash 占着：
+不用猜配置对不对，ESP-IDF 提供了 `gpio_dump_io_configuration()`，直接把当前状态打出来。下面是**官方文档给出的样例输出**（不是本机实测；为省篇幅只留了 GPIO4 与 GPIO26 两段，原文还有 GPIO18 一段），注意 `IO[26]` 上的 `**RESERVED**`——它被 Flash 占着：
 
 ```text
 ================IO DUMP Start================
@@ -109,8 +109,8 @@ ESP32-S3 有 **45 个物理 GPIO**：GPIO0～21 和 GPIO26～48（中间没有 2
 | 类别 | 引脚 | 限制 |
 | --- | --- | --- |
 | 普通 IO | GPIO0～21、38～48（除下述占用） | 常规使用，**首选** |
-| SPI0/1（Flash） | GPIO26～32 | **恒被 Flash 占用**，不要用 |
-| 八线 PSRAM / Flash | GPIO33～37 | 用 R8 / R16V 这类八线 PSRAM 模组时被占，**不要用** |
+| SPI0/1（Flash/PSRAM） | GPIO26～32 | 通常接 Flash 与 PSRAM，官方明确不建议他用 |
+| 八线 PSRAM / Flash | GPIO33～37 | 八线（Octal）Flash/PSRAM 下接 SPIIO4～7 与 SPIDQS，R8 / R16V 模组被占，**不要用** |
 | USB-JTAG | GPIO19 / 20 | 默认是 USB D- / D+；改作普通 IO 会关掉 USB-JTAG |
 | UART0 | GPIO43 / 44 | 调试口，烧日志用，尽量别动 |
 | strapping | GPIO0 / 3 / 45 / 46 | 复位瞬间被采样，外设慎接 |
@@ -129,7 +129,7 @@ strapping 脚是芯片在复位释放后读取启动配置的入口，读完就�
 | GPIO0 | 输入使能 + **内部弱上拉** | 与 GPIO46 组合决定启动模式 |
 | GPIO46 | 输入使能 + **内部弱下拉** | 与 GPIO0 组合决定启动模式 |
 | GPIO45 | 输入使能 + **内部弱下拉** | 决定 VDD_SPI 电压（3.3V / 1.8V） |
-| GPIO3 | 输入使能 | JTAG 信号源选择 |
+| GPIO3 | 输入使能（**没有内部上下拉**，必须由外部电路给定电平） | JTAG 信号源选择 |
 
 启动模式的组合关系（来自硬件设计指南的 Boot Mode Control 表）：GPIO0 = 1 且 GPIO46 任意值 → 正常从 Flash 启动；GPIO0 = 0 且 GPIO46 = 0 → 进入下载模式。
 
@@ -140,7 +140,7 @@ strapping 脚是芯片在复位释放后读取启动配置的入口，读完就�
 
 ### 上电毛刺：还没跑代码，脚上已经有脉冲了
 
-这是最容易被忽略的一类"灵异现象"。硬件设计指南给了一张 Power-Up Glitches 表：GPIO1～14、GPIO17～20 在上电过程中都会出现约 **60 µs** 的低电平毛刺；GPIO19 / GPIO20 还各有两次约 60 µs 的高电平毛刺（两次毛刺的总时长与延迟分别是 3.2 ms 和 2 ms）。
+这是最容易被忽略的一类"灵异现象"。硬件设计指南给了一张 Power-Up Glitches 表：GPIO1～14、GPIO17～19 在上电过程中会出现约 **60 µs** 的低电平毛刺（GPIO18 同时还有高电平毛刺）；GPIO20 这一行不是输出低电平，而是约 60 µs 的**内部弱下拉**毛刺。GPIO19 / GPIO20 另各有两次约 60 µs 的高电平毛刺，这两次毛刺的总时长与延迟分别约 3.2 ms 与 2 ms。
 
 如果你的外设对"上电瞬间的窄脉冲"敏感（继电器、电机驱动、别人的复位脚），要么换脚，要么在外部加 RC 或施密特触发器把它滤掉。
 
@@ -188,7 +188,7 @@ strapping 脚是芯片在复位释放后读取启动配置的入口，读完就�
 | 大（100kΩ 级，"弱"上拉） | 拴得松 | 省电 | 容易被噪声拽动，长线上恢复慢 |
 | 常用 4.7kΩ～47kΩ | 适中 | 两者平衡 | |
 
-ESP32 内部上拉属于**弱上拉**（几十 kΩ 量级，精确值见数据手册的直流特性表）——**短线的按键、低速场合足够**；线长超过 30cm、或环境干扰大（电机旁），就要外接 10kΩ 级强上拉。I2C 总线推荐 4.7kΩ，原因见下一节。
+ESP32 内部上拉属于**弱上拉**（ESP32-S3 数据手册 Table 5-4 给的典型值是 **45 kΩ**，只给典型值、没有上下限）——**短线的按键、低速场合足够**；线长超过 30cm、或环境干扰大（电机旁），就要外接 10kΩ 级强上拉。I2C 总线常见取值是 4.7kΩ，原因见下一节。
 
 ### 开漏输出：为什么 I2C 必须上拉
 
@@ -247,7 +247,7 @@ ESP_ERROR_CHECK(gpio_new_pin_glitch_filter(&filter_cfg, &filter));
 ESP_ERROR_CHECK(gpio_glitch_filter_enable(filter));   // 默认是关的，别忘了开
 ```
 
-注意：它滤的是"窄脉冲"，不是"抖动"。机械按键的弹跳有几十毫秒宽，滤波器管不了，还是得靠下面的软件消抖。
+注意：它滤的是"窄脉冲"，不是"抖动"。机械按键的弹跳是毫秒级宽度，比两个采样周期宽得多，滤波器管不了，还是得靠下面的软件消抖。
 
 ## 5. 输入实战：一个完整可靠的按键系统
 
@@ -458,7 +458,7 @@ static void IRAM_ATTR good_isr(void *arg) {
 ## 参考资料
 
 - Espressif，ESP-IDF v6.1.1《GPIO & RTC GPIO（ESP32-S3）》：GPIO Summary 引脚表与注释、IO Configuration、GPIO Glitch Filter、`gpio_dump_io_configuration()` 样例——https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html
-- Espressif，《ESP Hardware Design Guidelines（ESP32-S3）》Schematic Checklist：Strapping Pins 表、Boot Mode Control 表、Power-Up Glitches on Pins 表、IO Pin Default Configuration 表——https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html
+- Espressif，《ESP Hardware Design Guidelines（ESP32-S3）》Schematic Checklist：Strapping Pins 一节、Boot Mode Control 表、IO Pin Default Configuration 表、Power-Up Glitches on Pins 表（含 GPIO18/19/20 的高低电平与下拉毛刺脚注）、Touch Sensor 一节——https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html
 - Espressif，ESP-IDF v6.1.1《Sleep Modes（ESP32-S3）》：GPIO Wakeup from Light-sleep / Deep-sleep、EXT0/EXT1 的 RTC GPIO 范围与 3 个慢时钟周期要求、RTC_PERIPH 掉电与 HOLD——https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/sleep_modes.html
 - Espressif，ESP-IDF v6.1.1《Dedicated GPIO（ESP32-S3）》：用 CPU 指令直接翻转 GPIO 的场合，与普通 GPIO 的差别——https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/dedic_gpio.html
-- Espressif，《ESP32-S3 Series Datasheet》：引脚定义、Boot Configurations、直流特性（内部上拉/下拉阻值与驱动电流）——https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
+- Espressif，《ESP32-S3 Series Datasheet》v2.2：§3.3 Chip Boot Mode Control、§3.4 JTAG Signal Source Control（Table 3-5，GPIO3 无内部上下拉）、§5.4 DC Characteristics 的 Table 5-4（内部弱上拉/下拉典型 45 kΩ）、引脚定义——https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf

@@ -26,7 +26,7 @@ description: "MIFARE Classic 的扇区与访问位、NTAG213/215/216 的页结�
 | NTAG213/215/216 | 144/504/888 B 用户区 | ISO 14443A，NFC Forum Type 2 Tag | 无密码学，32 位密码 + 锁定 | 网址标签、防伪查询、一次性标签 |
 | MIFARE DESFire | 按型号 | ISO 14443A，ISO 14443-4（Type 4 Tag） | 对称密钥多轮认证与加密通信 | 公交、门禁、需要密码学的场景 |
 
-Classic 的容量与扇区结构见 MF1S50（1K）与 MF1S70（4K）数据手册；SAK 值见 AN10833 Table 4；NTAG 的容量与页数见 NTAG213/215/216 数据手册 §8.5；DESFire 作为 Type 4 Tag 的 NDEF 容器见 AN11004。DESFire 的具体算法与密钥长度随型号不同，选型时查对应型号的数据手册，不要拿一篇应用笔记当全部型号的规格书。
+Classic 的容量与扇区结构见 MF1S50（1K）与 MF1S70（4K）数据手册；SAK 值见 AN10833 Table 6；NTAG 的容量与页数见 NTAG213/215/216 数据手册 §8.5；DESFire 作为 Type 4 Tag 的 NDEF 容器见 AN11004。DESFire 的具体算法与密钥长度随型号不同，选型时查对应型号的数据手册，不要拿一篇应用笔记当全部型号的规格书。
 
 ## MIFARE Classic：扇区、块与 sector trailer
 
@@ -54,7 +54,7 @@ Classic 的容量与扇区结构见 MF1S50（1K）与 MF1S70（4K）数据手册
 
 访问位每个块 3 位，控制「用 Key A 还是 Key B、能读还是能写、是不是值块」。这 3 位在 trailer 里存两份：原码和反码，卡会检查两者是否互补，不互补就把整个扇区锁死。这也是为什么改访问位比改数据危险——写错一次，这个扇区就废了。
 
-认证是三轮互认证：读卡器指定扇区和 Key A 或 Key B，双方完成挑战-响应，之后所有命令与数据用 Crypto1 加密（MF1S50 §8.2.4）。读 trailer 时密钥不回传，读回全 0（§8.6.3）。所以「读出 Key A」这件事本身不成立，除非你已经知道它。
+认证是三轮互认证：读卡器指定扇区和 Key A 或 Key B，双方完成挑战-响应，之后所有命令与数据用 Crypto1 加密（MF1S50 §8.2.4）。读 trailer 时 Key A 一律回逻辑 0，不会把密钥送出来；Key B 只有在该扇区访问位把它配成可读时才会回数据（§8.6.3）。所以「读出 Key A」这件事本身不成立，除非你已经知道它。
 
 :::danger[改访问位之前先备份]
 访问位写坏会让整个扇区不可逆地锁死，卡上其他扇区的数据也救不回来。做个人化（personalization）时，先在一张废卡上把访问位方案跑通，再批量写。
@@ -70,7 +70,7 @@ Classic 的容量与扇区结构见 MF1S50（1K）与 MF1S70（4K）数据手册
 | NTAG215 | 504 B | 135 页（0～134） | `04h`～`81h` | `83h`～`86h`（131～134） |
 | NTAG216 | 888 B | 231 页（0～230） | `04h`～`E1h` | `E3h`～`E6h`（227～230） |
 
-每页 4 字节。页地址从 0 开始，`00h`～`01h` 和 `02h` 的第一个字节放 7 字节 UID 与两个校验字节；`02h` 的字节 2～3 是静态锁定位；`03h` 是 Capability Container（CC）。这些结构在数据手册 §8.5 的 Figure 5～7 里画得很清楚。
+每页 4 字节。页地址从 0 开始：`00h`～`01h` 放 7 字节 UID；两个校验字节分别落在 `00h` 的字节 3（BCC0）和 `02h` 的字节 0（BCC1）；`02h` 的字节 2～3 是静态锁定位；`03h` 是 Capability Container（CC）。这些结构在数据手册 §8.5 的 Figure 8～9 里画得很清楚。
 
 ### 页 0～3 的细节
 
@@ -81,7 +81,7 @@ Classic 的容量与扇区结构见 MF1S50（1K）与 MF1S70（4K）数据手册
 | `02h` | BCC1 | 内部数据 | 静态锁位 0 | 静态锁位 1 |
 | `03h` | CC0 | CC1 | CC2 | CC3 |
 
-UID 是 7 字节，`BCC0 = CT ⊕ UID0 ⊕ UID1 ⊕ UID2`，`BCC1 = UID3 ⊕ UID4 ⊕ UID5 ⊕ UID6`（§8.5.1）。BCC 不是给你做业务判断的，它是防冲突时给读卡器做校验的；自己算错 BCC 去改 UID，卡会直接不回话。
+UID 是 7 字节，`BCC0 = CT ⊕ UID0 ⊕ UID1 ⊕ UID2`（CT 是级联标记 `0x88`），`BCC1 = UID3 ⊕ UID4 ⊕ UID5 ⊕ UID6`（§8.5.1）。BCC 不是给你做业务判断的，它是防冲突时给读卡器做校验的；自己算错 BCC 去改 UID，卡会直接不回话。
 
 ### CC 字节与 NDEF 容量
 
@@ -118,8 +118,8 @@ NTAG213 的 NDEF 容量是 144 B，但真正能放数据的空间要扣掉三层
 
 ### 锁定位、配置页与密码
 
-- **静态锁位**（页 2 字节 2～3）：按页锁定，锁了就不能再写。
-- **动态锁位**：NTAG213 在页 40、215 在页 130、216 在页 226，按块锁定用户区。
+- **静态锁位**（页 2 字节 2～3）：按页锁定 `03h`～`0Fh`，锁了就不能再写。
+- **动态锁位**：分别在页 `28h`（40）、`82h`（130）、`E2h`（226），按块锁定用户区；NTAG213 的粒度是 2 页，215/216 是 16 页（§8.5.3）。
 - **配置页**：`AUTH0` 指定从哪一页开始需要密码，`PROT` 决定只保护写还是读写都保护，`PWD` 是 32 位密码，`PACK` 是 16 位应答，`AUTHLIM` 限制连续输错的次数。
 - **PWD_AUTH**（命令 `1Bh`）：把 4 字节密码作为参数发出去，卡验证通过后回 `PACK`。密码是明文传输的，它挡的是「不知道密码的人」，不是「会抓包的人」。
 
@@ -258,13 +258,13 @@ flowchart TD
 
 ## 用 GET_VERSION 识别卡型
 
-ATQA 与 SAK 只能粗略区分，遇到多张卡还会碰撞。NXP 在 AN10833 里明确建议：**用 `GET_VERSION` 精确识别**。NTAG 的 `GET_VERSION`（`60h`）无参数，回 8 字节：
+ATQA 与 SAK 只能粗略区分，遇到多张卡还会碰撞。NXP 的 AN10833 给出的做法是：MIFARE 用 SAK 的**位**来判断（不要拿整字节比），NTAG21x 则**用 `GET_VERSION` 精确识别**。NTAG 的 `GET_VERSION`（`60h`）无参数，回 8 字节：
 
 | 字节 | 含义 | NTAG213/215/216 的值 |
 | --- | --- | --- |
 | 0 | 固定头 | `00h` |
 | 1 | 厂商 | `04h`（NXP） |
-| 2 | 产品类型 | `04h`（NTAG）；低 4 位 `03h` 是 Ultralight、`01h` 是 DESFire |
+| 2 | 产品类型 | `04h` = NTAG（`03h` 是 MIFARE Ultralight、`01h` 是 DESFire） |
 | 3～5 | 产品版本 | 随型号 |
 | 6 | 存储大小 | 随型号 |
 | 7 | 协议类型 | `03h` 表示 ISO 14443-3 |
@@ -285,7 +285,7 @@ static void ntag_get_version(void)
 }
 ```
 
-`GET_VERSION` 的响应格式在 NTAG 数据手册 §10.1 Table 28；产品类型的低 4 位含义在 AN10833 §2.1 Table 1。注意：MIFARE Classic 不支持 `GET_VERSION`，它只能靠 SAK 区分 1K（`08h`）与 4K（`18h`）。
+`GET_VERSION` 的响应格式在 NTAG 数据手册 §10.1 Table 28；产品类型字节的取值见 AN10833 Table 1。注意：MIFARE Classic 不支持 `GET_VERSION`，它只能靠 SAK 位区分 1K（`08h`）与 4K（`18h`）。
 
 ## 擦写寿命与数据保持
 
@@ -375,7 +375,7 @@ HCE 不是「手机变成任意卡」：它模拟的是 ISO 14443-4 的 APDU 交
 - 维护老系统时，至少把「只读 UID」升级成「读卡 + 服务器校验」，并接受 Classic 可以被复制的现实。
 - 做一次性防伪标签，用带 ECC 签名或厂商原创性签名的芯片，把验证放在服务器，不要放在离线读卡器里。
 
-NXP 在 AN10833 里也明确说过：不要用 ATQA/SAK 去判断卡型，它们可能碰撞、可能被配置；要精确识别，用 `GET_VERSION` 之类的命令。这个建议同样适用于「靠 UID 前几位判断卡类型」的写法。
+NXP 在 AN10833 里也提醒：ATQA 与 SAK 都可能发生碰撞，SAK 必须**按位**解读、不能整字节比对；要精确识别，NTAG21x 用 `GET_VERSION`，MIFARE 按 SAK 的位判断。这个思路同样适用于「靠 UID 前几位判断卡类型」的写法。
 
 ## 故障表
 
@@ -397,14 +397,14 @@ NXP 在 AN10833 里也明确说过：不要用 ATQA/SAK 去判断卡型，它们
 3. 改一页用户数据，读回一致；确认没有误碰锁定位与配置页。
 4. 设一次 `PWD_AUTH`，验证错误密码被拒、正确密码返回 `PACK`。
 5. 把卡贴到金属、液体、手机背面再测一遍，记录距离变化。
-6. 用 `GET_VERSION` 确认卡型，不用 ATQA/SAK 猜。
+6. 用 `GET_VERSION` 确认 NTAG 型号；MIFARE 按 SAK 的位判断，不拿整字节或 UID 前缀猜。
 
 ## 参考资料
 
-- NXP，NTAG213/215/216 数据手册 Rev 3.2：[NTAG213_215_216.pdf](https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf)，§8.5、§8.5.4、§8.5.7、§8.8、§10。
-- NXP，MF1S50YYX_V1 数据手册 Rev 3.2：[MF1S50YYX_V1.pdf](https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf)，§8.5、§8.6.3、§8.7、§9.1。
+- NXP，NTAG213/215/216 数据手册 Rev 3.2（2015）：[NTAG213_215_216.pdf](https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf)，§8.5（Figure 5～7）、§8.5.1（UID/BCC）、§8.5.2（静态锁位）、§8.5.3（动态锁位）、§8.5.4（CC 与 Table 4）、§8.5.7（配置页 Table 8）、§8.8（密码保护）、§10.1（GET_VERSION，Table 28）。
+- NXP，MF1S50YYX_V1 数据手册 Rev 3.0（2014）：[MF1S50YYX_V1.pdf](https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf)，§8.2.4、§8.6.3、§8.7、§9.1。
 - NXP，MF1S70YYX_V1 数据手册：[MF1S70YYX_V1.pdf](https://www.nxp.com/docs/en/data-sheet/MF1S70YYX_V1.pdf)，§8.5、§8.6.2。
-- NXP，AN10833《MIFARE type identification procedure》：[AN10833.pdf](https://www.nxp.com/docs/en/application-note/AN10833.pdf)，§2.2、§2.4、Table 4。
+- NXP，AN10833《MIFARE type identification procedure》：[AN10833.pdf](https://www.nxp.com/docs/en/application-note/AN10833.pdf)，§4（Type Identification Coding）、Table 1（产品类型）、Table 5、Table 6（SAK 编码）。
 - NFC Forum，NDEF 1.0 技术规范：[NDEF Technical Specification](https://nfc-forum.org/build/specifications/data-exchange-format-ndef-technical-specification)，§3.2、Table 1。
 - NFC Forum，URI Record Type Definition 1.0：[URI RTD](https://nfc-forum.org/build/specifications/uri-record-type-definition-technical-specification)，§3.2、Table 3、附录 A.1。
 - TI，SLOA227B《NFC/HF RFID reader/writer using the TRF7970A》：[SLOA227B.pdf](https://www.ti.com/lit/an/sloa227b/sloa227b.pdf)，§5.2.1。

@@ -258,5 +258,50 @@
     "Q 只有一条：hardware/index.mdx 十八→十九 + 无刷电机专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（NFC 之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常；publish 挂在 push 之后先查 git ls-remote 再用 --skip-build。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-027.json。"
-  ]
+  ],
+  "verify": {
+    "lane": "V",
+    "pages": 4,
+    "claims": 192,
+    "correct": 165,
+    "fixed": 27,
+    "downgraded": 7,
+    "per_page": [
+      {"path": "docs/course/l4-peripherals/gpio.mdx", "lines": 341, "claims": 42, "fixed": 7, "downgraded": 2},
+      {"path": "docs/course/l4-peripherals/touch-camera.mdx", "lines": 294, "claims": 48, "fixed": 2, "downgraded": 2},
+      {"path": "docs/hardware/nfc/01-reader-antenna.mdx", "lines": 300, "claims": 50, "fixed": 7, "downgraded": 3},
+      {"path": "docs/hardware/nfc/02-cards-ndef.mdx", "lines": 305, "claims": 52, "fixed": 11, "downgraded": 0}
+    ],
+    "sources": [
+      "https://developer.android.com/develop/connectivity/nfc/hce",
+      "https://developer.android.com/develop/connectivity/nfc/nfc",
+      "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/cap_touch_sens.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/dedic_gpio.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/sleep_modes.html",
+      "https://github.com/espressif/esp32-camera",
+      "https://nfc-forum.org/build/specifications/data-exchange-format-ndef-technical-specification",
+      "https://nfc-forum.org/build/specifications/uri-record-type-definition-technical-specification",
+      "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+      "https://www.nxp.com/docs/en/application-note/AN10833.pdf",
+      "https://www.nxp.com/docs/en/application-note/AN11004.pdf",
+      "https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf",
+      "https://www.nxp.com/docs/en/data-sheet/MF1S70YYX_V1.pdf",
+      "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf",
+      "https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf",
+      "https://www.st.com/resource/en/application_note/an4974-antenna-matching-for-st25r3911bst25r391x-devices-stmicroelectronics.pdf",
+      "https://www.st.com/resource/en/application_note/dm00591454.pdf",
+      "https://www.st.com/resource/en/datasheet/st25r3911b.pdf",
+      "https://www.ti.com/lit/an/sloa227b/sloa227b.pdf"
+    ],
+    "evidence_extra": [
+      "https://raw.githubusercontent.com/espressif/esp32-camera/master/README.md",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/esp_driver_touch_sens/include/driver/touch_sens.h",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/esp_driver_touch_sens/include/driver/touch_sens_types.h"
+    ],
+    "report": "_ops/rounds/round-027-verify.md",
+    "gate": "4 页 0 错 0 警，exit 0；sources 21/21 200；六项固定检查全过",
+    "commit_base": "052bade"
+  }
 }
