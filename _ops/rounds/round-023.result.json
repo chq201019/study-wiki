@@ -1,0 +1,348 @@
+{
+  "round": 23,
+  "generated_at": "2026-12-14T02:07:25.191Z",
+  "method": "lines 取 frontmatter 之后的非空行数（_ops/pipeline.mjs gate 的 stats.lines 同口径）；claims_checked 取 _ops/rounds/round-023-verify.md 顶部汇总表（64/62/45/32），fixes 取各页「已改正」行；sources 从各页 `## 参考资料` 实取，并与基线 b0d27b4 的旧版逐 URL 相减，只记本轮新增（本轮 sources --round 全部 200）",
+  "tasks": [
+    {
+      "path": "docs/hardware/isolated-power/01-flyback.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 363,
+      "claims_checked": 64,
+      "fixes": [
+        "650 V 器件行：Vfl 被复制成「尖峰余量」，与下文 75～80% 降额矛盾 → Vin+Vfl=475 V（73%）、剩 175 V、80% 降额后尖峰预算 45 V",
+        "700 V 行同理 → 495 V（71%）、剩 205 V、80% 降额后 65 V",
+        "800 V 行同理 → 525 V（66%）、剩 275 V、80% 降额后 115 V",
+        "表下「建议上限按额定 75%～80%」→ 三行实际 65%～75%，改为按 65%～75% 留 Vin+Vfl、再按 80% 降额算尖峰预算",
+        "「八个公式」→ §1.2 的七步流程（第 6 步同时给 Ns/Naux，下表拆两行）",
+        "`4π×10⁻⁸` 的 cm-gauss 说法改正：由 μ0=4π×10⁻⁷ H/m 与 mm/cm² 两次换算合成，已补推导",
+        "范围归因 §1.1 → §1.2",
+        "5 V/1 A 的 Bmax 884 G → 880 G（Lp_real=1.51 mH、Ipk=0.249 A），884 G 标为未取整估值",
+        "代码输出 Ipk 0.250 A / Bmax 884 G → 0.249 A / 880 G（本机实跑）",
+        "「EF25 量级 Ae≈0.40 cm²」→ TDK E 25/13/7 数据手册 Ae=52.5 mm²=0.525 cm²；0.40 是示例假设",
+        "107 匝 0.28 mm 分 3 层、每层 36 匝、占宽 10 mm → 基于错误骨架宽度，结论「3 层放得下」不成立",
+        "EF25 骨架绕线宽度 12～14 mm → TDK B66208 尺寸图 9.4 mm；每层 33 匝、107 匝要 4 层",
+        "VIPer31 `tON_MIN` 350 ns → 最大 350 ns（典型 300 ns，Table 7）",
+        "「AN1897 的变压器规格就是 ±15%」→ Figure 12 只给标称值 Lp=2.8 mH，未给公差；±15% 是本文建议的打样公差",
+        "参考资料 2 的章节补 §5（Y1 2200 pF、X2 0.1 µF 在 §5 Table 6 BOM，不在 §4）",
+        "参考资料 3 的 Table 3/6/7 → Table 4/5/7（800 V 在 Table 5，限流/频率/tSS 在 Table 7）"
+      ],
+      "summary": "对 ST TN0023/AN1897/VIPer31 DS、TI UCC28700/LM25180/TL431 与 TDK 磁芯/骨架数据核对 64 条：正确 48、已改正 16。反激拓扑、CCM/DCM、RCD、Ap 法、同步整流大体正确；尖峰预算表、七步流程、4π×10⁻⁸ 换算、Bmax 880 G、EF25 的 Ae 与骨架宽度、VIPer31 tON_MIN、AN1897 公差与章节号已改。",
+      "sources": [
+        {
+          "title": "TDK Electronics，E 25/13/7（EF 25）磁芯与 B66208 骨架数据手册，2025",
+          "url": "https://www.tdk-electronics.tdk.com/inf/80/db/fer/e_25_13_7.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 391,
+      "claims_checked": 62,
+      "fixes": [
+        "AN1897 的 Lp 2.8 mH「±15%」→ 原文未给公差（Figure 12 只给标称值）",
+        "「AN1897 把 Lp=2.8 mH ±15% 全部写清楚」→ 去掉 ±15%，补 Figure 12 出处",
+        "Rled ≈ 260 Ω → 用 4.988 V 算是 258 Ω（正文 258、标称取 260）",
+        "「最后在母线电容返回点单点汇合」也归给 AN1897 §2 → §2 全文无此句；改为「原文没有规定汇合点，单点汇合是通用做法」",
+        "代码输出 `Rled = 260 ohm` → 本机实跑 258 ohm",
+        "参考资料 2 的章节补 §5（Y1/X2 在 §5 Table 6 BOM）"
+      ],
+      "summary": "对 VIPer31 DS、AN1897、TI SLUP419、TL431、LM25180、UCC28700 核对 62 条：正确 56、已改正 6。爬电/电气间隙、IEC 60664-1/62368-1、Y 电容、光耦反馈与补偿大体正确；AN1897 公差、Rled 258 Ω、单点汇合归属与章节号已改。",
+      "sources": []
+    },
+    {
+      "path": "docs/hardware/linux/tcp-ip.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 287,
+      "claims_checked": 45,
+      "fixes": [
+        "`tcp_tw_reuse` 默认值：表/说法表/正文一律改为两说并列——tcp(7) 写 disabled，ip-sysctl 与内核源码默认 2（仅回环），以本机 `cat` 为准"
+      ],
+      "summary": "对 RFC 9293、man-pages、内核 ip-sysctl 与 `include/net/tcp.h` 核对 45 条：正确 43、已改正 1、补注 1。状态机、握手/挥手、拥塞控制、RTO、Nagle/延迟 ACK 全部对上；`tcp_tw_reuse` 默认值改为 tcp(7) 与内核源码两说并列。",
+      "sources": []
+    },
+    {
+      "path": "docs/hardware/linux/ebpf.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 291,
+      "claims_checked": 32,
+      "fixes": [
+        "「`bpftool prog load` 也能指定日志级别」→ 当前 bpftool CLI 没有 log_level 选项；改为「加载时打开内核日志，失败用 `bpftool prog tracelog` 读」",
+        "`delete(@start[tid])` → `delete(@start, tid)`（官方语法 `delete(@map, key)`）",
+        "`delete(@s[tid])` → `delete(@s, tid)`"
+      ],
+      "summary": "对内核 BPF/verifier 文档、man-pages、bpftrace 文档核对 32 条：正确 29、已改正 3。程序类型、map、helper、CO-RE、bpftrace 用法大体正确；bpftool log_level、`delete(@map, key)` 两处语法已改。",
+      "sources": []
+    },
+    {
+      "path": "docs/software/cpp/chrono.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 294,
+      "claims_checked": 0,
+      "fixes": [
+        "从 141 行扩到 294 行：duration/time_point/clock 三件套、ratio 与编译期单位换算、steady_clock 与 system_clock 的取舍",
+        "C++20 的日历与时区（year_month_day、zoned_time）、格式化与解析、溢出与精度、嵌入式上的 chrono 与 tick",
+        "≥3 段代码、时间类型关系 mermaid、≥3 张表、≥3 条参考资料"
+      ],
+      "summary": "从 141 行补到 294 行：duration/time_point/clock、ratio 与编译期换算、steady_clock vs system_clock、C++20 日历与时区、格式化/解析、溢出与精度、嵌入式 tick；≥3 段代码、类型关系 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/chrono/duration"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/chrono/duration/duration_cast"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/chrono/duration/floor"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/chrono/steady_clock"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/chrono/system_clock"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/chrono/high_resolution_clock"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/named_req/TrivialClock"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/freestanding"
+        },
+        {
+          "title": "GCC 手册：libstdc++ 的 C++20 状态表，日历 11.1、时区 13.1、chrono 格式化 13.1、`chrono::parse` 14.1",
+          "url": "https://gcc.gnu.org/onlinedocs/libstdc++/manual/status.html"
+        },
+        {
+          "title": "Google Benchmark 用户指南",
+          "url": "https://github.com/google/benchmark/blob/main/docs/user_guide.md"
+        }
+      ]
+    },
+    {
+      "path": "docs/software/cpp/type-traits-in-practice.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 317,
+      "claims_checked": 0,
+      "fixes": [
+        "从 145 行扩到 317 行：type_traits 的分类（is_*/remove_*/decay/enable_if/conditional）、SFINAE 与 if constexpr",
+        "检测惯用法（void_t/detection idiom）、concepts 的替代、重载决议与错误信息、常见误用",
+        "≥3 段代码、traits 分类 mermaid、≥3 张表、≥3 条参考资料"
+      ],
+      "summary": "从 145 行补到 317 行：type_traits 分类、SFINAE 与 if constexpr、void_t/detection idiom、concepts 替代、重载决议与错误信息、常见误用；≥3 段代码、分类 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/header/type_traits"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/types/decay"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/types/remove_cvref"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/types/void_t"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/language/sfinae"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/language/constraints"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/language/if"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/freestanding"
+        },
+        {
+          "title": "C++ Core Guidelines",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+        },
+        {
+          "title": "GCC 手册：C++ 方言选项，`-ftemplate-backtrace-limit` 默认为 10",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
+        }
+      ]
+    },
+    {
+      "path": "docs/software/cpp/templates-04.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 336,
+      "claims_checked": 0,
+      "fixes": [
+        "从 138 行扩到 336 行：CRTP 的静态多态、混入与接口注入、编译期计数/单例、对象切片与构造顺序",
+        "CRTP vs 虚函数 vs concepts 的取舍、代码体积与内联、调试与错误信息、常见坑",
+        "≥3 段代码、CRTP 关系 mermaid、≥3 张表、≥3 条参考资料"
+      ],
+      "summary": "从 138 行补到 336 行：CRTP 静态多态、混入与接口注入、编译期计数/单例、对象切片与构造顺序、CRTP vs 虚函数 vs concepts、代码体积与调试；≥3 段代码、关系 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/language/crtp"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/language/class_template"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/language/partial_specialization"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/language/dependent_name"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/w/cpp/language/constraints"
+        },
+        {
+          "title": "GCC 手册：C++ 方言选项，`-ftemplate-depth` 默认 900、标准建议的 1024 与 `-ftemplate-backtrace-limit` 默认 10",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
+        },
+        {
+          "title": "C++ Core Guidelines",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/emc-testing/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 64,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新栏目首页 64 行（不写 id、sidebar_position 0）：EMC 是「先测再改」、预兼容与整改两页分工、两页顺序、与 PCB/EMC、隔离电源、电源页的关系、暗室/市电与安全边界。",
+      "sources": [
+        {
+          "title": "STMicroelectronics，AN1709《EMC design guide for STM8, STM32 and legacy MCUs》，Rev 5",
+          "url": "https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-and-stm32-microcontrollers-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLAAET8A《EMC Improvement Guide for MSPM0》，2025",
+          "url": "https://www.ti.com/lit/an/slaaet8/slaaet8.pdf"
+        },
+        {
+          "title": "Espressif，Certificates 文档页",
+          "url": "https://www.espressif.com/en/support/documents/certificates"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/emc-testing/01-precompliance.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 315,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新页 315 行（id 01-precompliance）：辐射/传导发射与抗扰度、暗室与 LISN、近场探头、IEC 61000-4-2/4/5/6/11 的口径、预兼容测试布置、限值与判据、测试计划。",
+      "sources": [
+        {
+          "title": "Texas Instruments，SDAA168《Passing CISPR 32 Class-B Radiated Emissions With Ease Using ISOW6441》，2026",
+          "url": "https://www.ti.com/lit/an/sdaa168/sdaa168.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLYY208《An Engineer's Guide to EMI in DC/DC Regulators》",
+          "url": "https://www.ti.com/lit/eb/slyy208/slyy208.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLAAET8A《EMC Improvement Guide for MSPM0》，2025",
+          "url": "https://www.ti.com/lit/an/slaaet8/slaaet8.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN1709《EMC design guide for STM8, STM32 and legacy MCUs》，Rev 5",
+          "url": "https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-and-stm32-microcontrollers-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN3353《IEC 61000-4-2 standard testing》，Doc ID 018527 Rev 1",
+          "url": "https://www.st.com/resource/en/application_note/an3353-iec-61000-4-2-standard-testing-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLYY152《Demystifying surge protection》",
+          "url": "https://www.ti.com/lit/wp/slyy152/slyy152.pdf"
+        },
+        {
+          "title": "Espressif，Certificates 文档页",
+          "url": "https://www.espressif.com/en/support/documents/certificates"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/emc-testing/02-fix-cases.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 314,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新页 314 行（id 02-fix-cases）：从超标频点反推环路（差模/共模、开关节点、二极管反向恢复）、Y 电容/共模电感/RC 吸收/屏蔽与布局整改、改前改后对比、常见无效整改。",
+      "sources": [
+        {
+          "title": "Texas Instruments，SLYY208《An Engineer's Guide to EMI in DC/DC Regulators》",
+          "url": "https://www.ti.com/lit/eb/slyy208/slyy208.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLAAET8A《EMC Improvement Guide for MSPM0》，2025",
+          "url": "https://www.ti.com/lit/an/slaaet8/slaaet8.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN1709《EMC design guide for STM8, STM32 and legacy MCUs》，Rev 5",
+          "url": "https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-and-stm32-microcontrollers-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Texas Instruments，SNVA489C《Simple Success With Conducted EMI From DC-DC Converters》",
+          "url": "https://www.ti.com/lit/an/snva489c/snva489c.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN3353《IEC 61000-4-2 standard testing》，Doc ID 018527 Rev 1",
+          "url": "https://www.st.com/resource/en/application_note/an3353-iec-61000-4-2-standard-testing-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Texas Instruments，SZZA009《PCB Design Guidelines For Reduced EMI》",
+          "url": "https://www.ti.com/lit/an/szza009/szza009.pdf"
+        },
+        {
+          "title": "Espressif，Certificates 文档页",
+          "url": "https://www.espressif.com/en/support/documents/certificates"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/index.mdx",
+      "lane": "Q",
+      "status": "polished",
+      "lines": 92,
+      "claims_checked": 0,
+      "fixes": [
+        "标题与两处正文「十六个横向专题」→「十七个横向专题」，专题表尾新增「EMC 测试与整改 ./emc-testing/」一行，其余段落未动"
+      ],
+      "summary": "硬件板块首页把横向专题数从「十六个」改为「十七个」，并在专题表尾补「EMC 测试与整改」入口，指向 ./emc-testing/；其余段落未动。",
+      "sources": []
+    }
+  ]
+}
