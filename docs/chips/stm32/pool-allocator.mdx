@@ -2,210 +2,439 @@
 id: pool-allocator
 title: 内存分配器与对象池
 sidebar_position: 26
-description: 对象池解决什么、三种实现（固定块/slab/arena）、与 malloc 的实测差异、以及什么时候不该用池。
+description: 堆碎片从哪来、固定块池与空闲链表怎么写、slab 分级与 arena 的取舍、FreeRTOS heap_1 到 heap_5 的差别，以及水位监控与不该用池的场景。
 ---
 
 # 内存分配器与对象池
 
-**本课目标**：知道什么时候该自己管内存，能写出可用的池。
+**本课目标**：
 
-## malloc 在嵌入式里的三个问题
+- 说清 `malloc` 在嵌入式里为什么会「慢一下」和「越用越碎」
+- 能写一个 O(1) 的固定块池，并加上越界、重复释放、水位统计
+- 知道 slab 分级与 arena 各自解决什么问题、代价是什么
+- 能按场景在 `heap_1` ～ `heap_5` 之间选一个，并看懂堆的统计数字
+
+**先修**：[链接脚本与内存布局](./link-script) 讲 `.bss`/`.heap` 是怎么划出来的；[C 动态内存](../../software/c/memory) 讲 `malloc`/`free` 的语言层规则。本课只讲「自己管内存」的工程做法。
+
+## 一、`malloc` 在嵌入式里的三个问题
+
+标准库的 `malloc` 是为「有操作系统、有虚拟内存、失败了大不了返回 NULL」的环境设计的。放到 MCU 上，有三个绕不过去的问题。
 
 :::danger[① 耗时不确定]
-**`malloc` 可能要遍历空闲链表** —— 最坏情况耗时无法预估。
+通用分配器要维护空闲块链表或分箱，分配时间取决于当前堆的状态：空闲块多、碎片多时就要多走几步。**最坏情况没有上界**，而硬实时系统要求「这段代码最多跑多少微秒」可证明。
 
-**硬实时系统不能接受这种不确定性。**
+同一个 `malloc(64)`，第一次可能 2 µs，跑一天后可能 20 µs，这不是 bug，是设计使然。
 :::
 
 :::danger[② 碎片]
 ```text
-总量还有 60KB 空闲，但最大连续块只有 200 字节
-→ malloc(1KB) 失败
+堆里总共还有 60 KB 空闲，但最大连续块只有 200 字节
+→ 请求 1 KB 失败
 ```
 
-**长时间运行的系统几乎必然会碎片化。**
+这就是**外部碎片**：空闲总量够，连续性不够。长时间运行、频繁分配释放不同大小对象的系统，几乎必然走到这一步。
 :::
 
-:::danger[③ 不可重入 / 有锁]
-**多数实现的 `malloc` 有全局锁** —— 多线程下会竞争；中断里调用更是灾难。
+:::danger[③ 锁与中断]
+`malloc` 要保证多线程安全（man7 把 `malloc`/`free` 标为 MT-Safe），实现里因此有锁或原子操作。在中断里调用会与主线程争同一把锁；如果主线程正持有锁，中断里就会死等或者破坏堆状态。
+
+**结论：中断里不分配，启动后尽量不分配。**
 :::
 
-## 固定块池：最简单也最常用
+| 问题 | 表现 | 后果 |
+| --- | --- | --- |
+| 耗时不确定 | 同一调用在不同时刻差一个数量级 | 实时性无法证明 |
+| 外部碎片 | 总量够、连续块不够 | 运行几天后突然分配失败 |
+| 内部碎片 | 分配器给的块比请求的大 | RAM 利用率低，但不报错 |
+| 无失败处理 | 返回值没检查 | 空指针写入，HardFault |
 
-```c
-#define BLK_SZ   64
-#define BLK_CNT  32
+## 二、碎片是怎么产生的
 
-static uint8_t pool[BLK_SZ * BLK_CNT];
-static uint8_t used[BLK_CNT];
-static size_t  n_used;
+用一个最小例子看清楚。假设堆里依次分配 A、B、C、D 四块，然后释放 B 和 D：
 
-void *pool_alloc(void) {
-    if (n_used >= BLK_CNT) return NULL;
-    for (size_t i = 0; i < BLK_CNT; i++) {
-        if (!used[i]) {
-            used[i] = 1;
-            n_used++;
-            return &pool[i * BLK_SZ];
-        }
-    }
-    return NULL;
-}
-
-void pool_free(void *p) {
-    size_t i = ((uint8_t *)p - pool) / BLK_SZ;
-    if (i < BLK_CNT && used[i]) { used[i] = 0; n_used--; }
-}
+```mermaid
+flowchart LR
+    A["分配 A 1KB"] --> B["分配 B 2KB"]
+    B --> C["分配 C 1KB"]
+    C --> D["分配 D 2KB"]
+    D --> E["释放 B 与 D"]
+    E --> F["空闲总量 4KB<br/>最大连续块 2KB"]
+    F --> G["再请求 3KB 连续块<br/>失败"]
 ```
 
-:::warning[上面这个实现的分配是 O(n)]
-**每次都要线性扫描找空位。**
+- **外部碎片**：空闲块被已分配块隔开，单个都不够大。上面这个例子就是。
+- **内部碎片**：分配器按固定尺寸或对齐向上取整，给出去的块比要的大。请求 100 字节拿到 128 字节的块，浪费的 28 字节就是内部碎片。
 
-**改进：用空闲链表**（把空闲块的第一个字节当作 next 指针）。
+两种碎片无法同时消除：块分得越粗，内部碎片越多、外部碎片越少；分得越细，反过来。分配器的设计就是在这两者之间选一个点。
+
+:::warning[「内存泄漏」和「碎片」症状很像]
+两者都会表现为「跑一段时间后分配失败」。区别是：泄漏时**空闲总量持续下降**；纯碎片时**空闲总量基本不变，但最大连续块持续下降**。
+
+所以监控不能只看「还剩多少」，还要看「最大的空闲块多大」——FreeRTOS 的 `vPortGetHeapStats` 正是为此提供了 `xSizeOfLargestFreeBlockInBytes`。
 :::
 
-```c
-/* 空闲链表版：O(1) 分配 */
-static void *free_list;
+## 三、固定块池：把分配变成两条指令
 
-void pool_init(void) {
-    free_list = NULL;
-    for (int i = BLK_CNT - 1; i >= 0; i--) {
-        void *blk = &pool[i * BLK_SZ];
-        *(void **)blk = free_list;
-        free_list = blk;
-    }
+固定块池的思路：**所有块一样大，块之间用空闲链表串起来**。分配就是从链表头摘一个，释放就是挂回链表头，都是 O(1)，且时间恒定。
+
+```c
+#include <stdint.h>
+#include <stdbool.h>
+
+#define POOL_BLK_SIZE   64u          /* 每块 64 字节，必须是 2 的幂且 >= 指针大小 */
+#define POOL_BLK_COUNT  32u          /* 共 32 块，池总大小 2048 字节 */
+
+typedef struct pool_blk {
+    struct pool_blk *next;           /* 空闲时指向下一块；分配出去后这块内存归用户 */
+} pool_blk_t;
+
+_Static_assert(POOL_BLK_SIZE >= sizeof(void *), "块必须放得下一个指针");
+
+/* 块内存必须是原始字节数组：写成 pool_blk_t g_pool[32] 只占 128 字节，不是 2048 */
+static uint8_t g_pool[POOL_BLK_COUNT * POOL_BLK_SIZE] __attribute__((aligned(8)));
+static uint8_t g_inuse[(POOL_BLK_COUNT + 7u) / 8u];   /* 每块 1 bit，用于重复释放检测 */
+static pool_blk_t *g_free_head;
+static uint32_t    g_used;
+static uint32_t    g_peak;
+static uint32_t    g_fail;
+
+/* 临界区：裸机用关中断，RTOS 下换成 taskENTER_CRITICAL / 互斥量 */
+static inline void pool_lock(void)   { /* __disable_irq(); */ }
+static inline void pool_unlock(void) { /* __enable_irq();  */ }
+
+static inline bool inuse_test(uint32_t i)
+{
+    return ((g_inuse[i >> 3] >> (i & 7u)) & 1u) != 0u;
 }
 
-void *pool_alloc(void) {
-    void *blk = free_list;
-    if (blk) free_list = *(void **)blk;
+static inline void inuse_set(uint32_t i, bool on)
+{
+    uint8_t mask = (uint8_t)(1u << (i & 7u));
+
+    if (on) g_inuse[i >> 3] |=  mask;
+    else    g_inuse[i >> 3] &= (uint8_t)~mask;
+}
+
+void pool_init(void)
+{
+    pool_lock();
+    g_free_head = NULL;
+    for (uint32_t i = POOL_BLK_COUNT; i-- > 0; ) {
+        pool_blk_t *blk = (pool_blk_t *)&g_pool[i * POOL_BLK_SIZE];
+
+        blk->next = g_free_head;
+        g_free_head = blk;
+        inuse_set(i, false);
+    }
+    g_used = g_peak = g_fail = 0;
+    pool_unlock();
+}
+
+void *pool_alloc(void)
+{
+    pool_blk_t *blk;
+
+    pool_lock();
+    blk = g_free_head;
+    if (blk != NULL) {
+        uint32_t idx = (uint32_t)(((uint8_t *)blk - g_pool) / POOL_BLK_SIZE);
+
+        g_free_head = blk->next;
+        blk->next = NULL;
+        inuse_set(idx, true);
+        g_used++;
+        if (g_used > g_peak) g_peak = g_used;
+    } else {
+        g_fail++;
+    }
+    pool_unlock();
     return blk;
 }
 
-void pool_free(void *blk) {
-    *(void **)blk = free_list;
-    free_list = blk;
+bool pool_free(void *p)
+{
+    uintptr_t base = (uintptr_t)g_pool;
+    uintptr_t addr = (uintptr_t)p;
+    uint32_t  idx;
+
+    /* ① 范围检查：指针必须落在池内 */
+    if (addr < base || addr >= base + sizeof(g_pool)) {
+        return false;
+    }
+    /* ② 边界检查：必须正好是某一块的起点，否则算出的块号是错的 */
+    if ((addr - base) % POOL_BLK_SIZE != 0u) {
+        return false;
+    }
+    idx = (uint32_t)((addr - base) / POOL_BLK_SIZE);
+
+    pool_lock();
+    /* ③ 重复释放检查：位图为 0 说明这块本来就是空闲的 */
+    if (!inuse_test(idx)) {
+        pool_unlock();
+        return false;
+    }
+    inuse_set(idx, false);
+    ((pool_blk_t *)p)->next = g_free_head;
+    g_free_head = (pool_blk_t *)p;
+    g_used--;
+    pool_unlock();
+    return true;
 }
 ```
 
-:::danger[空闲链表版要求块大小至少等于一个指针]
-**`BLK_SZ` 必须大于等于 `sizeof(void*)`**（64 位上是 8）。
+这个版本比「用一个 `used[]` 数组线性扫描」好在三点：分配与释放都是 O(1)，重复释放靠位图判断（不依赖「`next` 是否为空」这种脆弱条件），峰值与失败次数都是常数开销。位图每块只花 1 bit，32 块共 4 字节。
 
-**而且这个实现不是线程安全的** —— 多线程要加锁或用原子操作。
+:::warning[固定块池的四个硬约束]
+1. **`POOL_BLK_SIZE >= sizeof(void *)`**：空闲链表把指针存在块里，块比指针还小就写越界。32 位 MCU 上至少 4 字节。
+2. **块内存要是原始字节数组**：`uint8_t g_pool[N * SIZE]` 才是每块 `SIZE` 字节；写成 `pool_blk_t g_pool[N]` 每块只有一个指针那么大，块之间会重叠。
+3. **块大小要是 2 的幂**：`p - base` 能否整除块大小，取决于块大小是否对齐；同时保证每个块的起始地址按块大小对齐，用户拿到的指针也自然满足常见对齐要求。
+4. **释放必须校验归属**：只判断「在池范围内」不够，还要判断「正好在块边界上」，否则一个指向块中间的指针会被当成合法块，链表立刻被破坏。
 :::
 
-## slab：多尺寸分级
+### 用起来是什么样
 
-:::info[解决"固定块浪费"的问题]
-**固定块池的问题是：所有块一样大**，要 1KB 的对象会浪费 15/16。
-
-**slab 按尺寸分级**：8/16/32/64/128/256/512/1024 字节各一个池。
-
-**分配时向上取整到最近的尺寸级别**。
-:::
-
-```text
-请求 100 字节 → 分配 128 字节的块（浪费 28 字节，可接受）
-请求 1000 字节 → 分配 1024 字节的块
-请求 5000 字节 → 超过最大级别，回退到 malloc
-```
-
-**这是 Linux 内核的 slab 和多数 RTOS 堆实现的思路。**
-
-## arena：一次性分配，一次性释放
+池适合「同类对象很多、生命周期短」的场景，比如传感器采样帧、协议报文、DMA 描述符：
 
 ```c
-/* 适合"一个请求周期"的内存 */
+typedef struct {
+    uint32_t ts_ms;
+    int16_t  temp_c_x100;
+    uint16_t humi_rh_x100;
+} sample_t;
+
+void on_sample(int16_t t, uint16_t h)
+{
+    sample_t *s = pool_alloc();
+    if (s == NULL) {
+        /* 池满：丢弃本帧并计数，绝不阻塞等待 */
+        return;
+    }
+    s->ts_ms = HAL_GetTick();
+    s->temp_c_x100 = t;
+    s->humi_rh_x100 = h;
+
+    if (!queue_push(s)) {          /* 下游队列也满：谁分配谁释放 */
+        pool_free(s);
+    }
+}
+```
+
+## 四、slab：多尺寸分级
+
+固定块池的问题是「所有块一样大」：块按最大的对象定，小对象就浪费。比如块做成 1 KB 来放下大报文，一个 32 字节的读数只能用掉 1/32，其余 31/32 都空着。slab 的做法是**按尺寸分级，每一级一个固定块池**，分配时向上取整到最近的级别。
+
+```text
+请求 100 字节  → 128 字节级，内部碎片 28 字节（21.9%）
+请求 1000 字节 → 1024 字节级，内部碎片 24 字节（2.3%）
+请求 5000 字节 → 超过最大级别，回退到 malloc 或直接失败
+```
+
+| 尺寸级 | 典型请求 | 内部浪费 | 说明 |
+| --- | --- | --- | --- |
+| 8 | 链表节点、小结构体 | 0～7 B | 最小级，元数据占比高 |
+| 32 | 传感器读数、命令包 | 0～31 B | 最常用的一级 |
+| 64 | 采样帧、DMA 描述符 | 0～63 B | |
+| 128 | 网络小包 | 0～127 B | |
+| 256 | 中等报文 | 0～255 B | |
+| 1024 | 大报文、文件块 | 0～1023 B | 再大就回退 |
+
+Linux 内核的 `kmalloc` 就是这类思路：小对象走 `kmalloc`（由 slab/slub 的固定尺寸缓存服务），需要专门缓存时用 `kmem_cache_alloc`；`/proc/slabinfo` 与 `slabinfo` 工具能看每类缓存的对象数与利用率。这套机制的代价是：每个尺寸级都要预留下界、都有元数据，级数越多浪费越大，所以 MCU 上常见做法是只留 3～5 级。
+
+## 五、arena：一次性分配，一次性释放
+
+arena（也叫 region、bump allocator）只做指针加法，不维护空闲链表。它适合「一个请求周期」的内存：请求开始时重置，期间随便分配，结束时整块丢弃。
+
+```c
 typedef struct {
     uint8_t *base;
     size_t   size;
     size_t   used;
 } arena_t;
 
-void *arena_alloc(arena_t *a, size_t n) {
-    n = (n + 7) & ~7u;              /* 8 字节对齐 */
-    if (a->used + n > a->size) return NULL;
+void arena_init(arena_t *a, void *buf, size_t n)
+{
+    a->base = (uint8_t *)buf;
+    a->size = n;
+    a->used = 0;
+}
+
+void *arena_alloc(arena_t *a, size_t n)
+{
+    size_t aligned = (n + 7u) & ~(size_t)7u;      /* 8 字节对齐 */
+
+    if (aligned > a->size - a->used) {            /* 先减后比，避免溢出 */
+        return NULL;
+    }
     void *p = a->base + a->used;
-    a->used += n;
+    a->used += aligned;
     return p;
 }
 
-void arena_reset(arena_t *a) { a->used = 0; }
+void arena_reset(arena_t *a)
+{
+    a->used = 0;                                  /* 一次全清，O(1) */
+}
 ```
 
-:::tip[arena 的适用场景]
-**处理一个 HTTP 请求**：请求开始时 reset，请求期间随意分配，请求结束整块丢弃。
+- **分配 O(1)**：一次加法、一次比较。
+- **零外部碎片**：没有单独释放，就不会产生空洞。
+- **批量释放**：`reset` 一次回收全部。
+- **限制**：不能单独释放某一块；一旦有指针「活过了 reset」，就是悬空指针。
 
-**好处**：
+| 分配器 | 分配耗时 | 外部碎片 | 能单独释放 | 典型场景 |
+| --- | --- | --- | --- | --- |
+| `malloc` | 不确定 | 会 | 能 | 启动阶段、对象少 |
+| 固定块池 | O(1) 恒定 | 无 | 能 | 同类对象多、生命周期短 |
+| slab 分级 | O(1) 恒定 | 无 | 能 | 多种尺寸混合 |
+| arena | O(1) 恒定 | 无 | **不能** | 一个请求/一帧内临时用 |
 
-- **分配是 O(1)**（只是指针加法）
-- **零碎片**（不需要 free）
-- **批量释放**（reset 一次全清）
+## 六、FreeRTOS 的 `heap_1` ～ `heap_5`
 
-**限制**：不能单独释放某一块。
-:::
+FreeRTOS 把内存分配放在可移植层：内核要内存时调 `pvPortMalloc`，释放时调 `vPortFree`，具体实现由你选 `heap_x.c`。五个实现的差别都能在源码注释里读到：
 
-## 什么时候不该用池
+| 方案 | 能释放 | 合并相邻空闲块 | 多块不连续 RAM | 适用 |
+| --- | --- | --- | --- | --- |
+| `heap_1` | **不能** | — | 不能 | 只创建、不删除；最确定 |
+| `heap_2` | 能 | **不合并** | 不能 | 不推荐新设计：长时间运行会碎片 |
+| `heap_3` | 能 | 交给 C 库 | 不能 | 需要链接脚本提供 heap 区 |
+| `heap_4` | 能 | **合并** | 不能 | 通用首选 |
+| `heap_5` | 能 | **合并** | **能** | 内部 SRAM + 外部 SRAM/CCM 拼成一个堆 |
 
-:::danger[三个明确的信号]
-**① 对象大小差异极大**
+几个容易踩的实现细节：
 
-要 16 字节又有 100KB 的对象 —— 固定块池要么浪费，要么需要很多级。
+- `heap_1` 是 bump 分配器，`vPortFree` 里直接 `configASSERT(pv == NULL)`，**传非空指针会断言**。
+- `heap_2` 按地址顺序首次适配，**不合并相邻块**，所以会碎片。
+- `heap_3` 只是给 C 库的 `malloc`/`free` 加挂起调度器，前提是链接脚本里有可用的 heap 区。
+- `heap_4` 首次适配 + 释放时向前向后合并；块头结构占用 `xHeapStructSize`，最小块大小是它的两倍。
+- `heap_5` 用 `HeapRegion_t` 数组描述多个不连续区域，**必须在任何 `pvPortMalloc` 之前调用 `vPortDefineHeapRegions`**，区域要按地址从低到高排列，并以 `{NULL, 0}` 结尾。
 
-**② 生命周期复杂**
-
-如果用 arena 就得小心"这块内存活得比我以为的久"。
-
-**③ 对象数量本来就不多**
-
-**十几个对象的场景，用 malloc 完全没问题** —— 池的复杂度不值得。
-:::
-
-:::warning[池会掩盖泄漏]
-**"池没满"不等于"没泄漏"** —— 泄漏会慢慢吃掉池容量，最终在一次分配时突然失败。
-
-**要加计数**：
 ```c
-static int g_alloc_count;      /* 在 alloc/free 里加减 */
+#include "FreeRTOS.h"
+#include "task.h"
+
+/* heap_5：把内部 SRAM 的一段和 CCM 的一段拼成一个堆 */
+HeapRegion_t xHeapRegions[] =
+{
+    { (uint8_t *)0x20000000UL, 0x3000 },   /* SRAM 12 KB，地址低，放前面 */
+    { (uint8_t *)0x10000000UL, 0x4000 },   /* CCM 16 KB，地址高，放后面 */
+    { NULL, 0 }                            /* 结束标记，不能省 */
+};
+
+void app_heap_init(void)
+{
+    vPortDefineHeapRegions(xHeapRegions);  /* 必须在创建任何任务/队列之前 */
+}
 ```
-**并把它暴露到监控里。**
+
+:::danger[`heap_5` 的区域顺序不能乱]
+源码注释明确要求区域「按地址从低到高」排列。顺序错了不会编译报错，但空闲链表会乱序，表现为分配返回的地址跳来跳去、合并失效，最后莫名失败。
+
+另外，CCM 只连 CPU（见 [链接脚本与内存布局](./link-script) 第七节），把 CCM 放进 FreeRTOS 堆之后，**从堆里分配到的缓冲区不能直接给 DMA 用**。要 DMA 安全，就单独留一块普通 RAM 做 DMA 池。
 :::
 
-## 常见坑
+### 看堆的统计
+
+`heap_4`/`heap_5` 提供 `vPortGetHeapStats`，一次拿到七个数字：
+
+| 字段 | 含义 | 用法 |
+| --- | --- | --- |
+| `xAvailableHeapSpaceInBytes` | 当前空闲总字节 | 看还剩多少 |
+| `xMinimumEverFreeBytesRemaining` | 历史最低空闲值 | **真正的余量指标** |
+| `xSizeOfLargestFreeBlockInBytes` | 最大空闲块 | 碎片指标：它远小于总空闲就是碎片了 |
+| `xSizeOfSmallestFreeBlockInBytes` | 最小空闲块 | 判断碎片粒度 |
+| `xNumberOfFreeBlocks` | 空闲块个数 | 个数持续增长说明在碎 |
+| `xNumberOfSuccessfulAllocations` | 累计分配次数 | 估算分配频率 |
+| `xNumberOfSuccessfulFrees` | 累计释放次数 | 与分配次数差值是「仍存活」的对象数 |
+
+`heap_1`/`heap_2`/`heap_3` 没有这个函数，只能用 `xPortGetFreeHeapSize()`。
+
+配合 `configUSE_MALLOC_FAILED_HOOK = 1` 和 `vApplicationMallocFailedHook()`，分配失败时能立刻停在那里看现场，比返回 NULL 后被上层忽略好查得多。
+
+## 七、水位监控与 OOM 处理
+
+池和堆都必须有「水位」概念：**当前用了多少、历史最高多少、失败多少次**。没有这三个数，OOM 只能靠猜。
+
+```c
+typedef struct {
+    uint32_t used;
+    uint32_t peak;
+    uint32_t fail;
+} pool_stats_t;
+
+void pool_get_stats(pool_stats_t *out)
+{
+    pool_lock();
+    out->used = g_used;
+    out->peak = g_peak;
+    out->fail = g_fail;
+    pool_unlock();
+}
+
+/* 周期性上报：串口、RTT 或调试变量都行 */
+void pool_report(void)
+{
+    pool_stats_t s;
+    pool_get_stats(&s);
+    printf("pool: used=%lu/%u peak=%lu fail=%lu\n",
+           (unsigned long)s.used, POOL_BLK_COUNT,
+           (unsigned long)s.peak, (unsigned long)s.fail);
+}
+```
+
+OOM 的策略必须提前定，不能「返回 NULL 让上层自己看着办」：
+
+| 策略 | 做法 | 适用 |
+| --- | --- | --- |
+| 快速失败 | 返回 NULL，调用者丢弃本帧并计数 | 采样、日志等可丢数据 |
+| 丢最旧 | 队列满时覆盖最旧的元素 | 实时显示、最新值优先 |
+| 背压 | 阻塞等待，带超时 | 有流控的生产者/消费者 |
+| 复位 | 记录现场后重启相关子系统 | 无法降级的致命路径 |
+
+## 八、什么时候不该用池
+
+三个明确信号：
+
+1. **对象大小差异极大**：既要 16 字节又要 100 KB，固定块池要么浪费，要么得做很多级，复杂度超过收益。
+2. **生命周期复杂**：对象可能活过多个周期、跨模块传递，arena 的「整块重置」会变成悬空指针制造机。
+3. **对象本来就不多**：十几个对象、只在启动阶段创建，用 `malloc` 完全没问题，池的复杂度不值得。
+
+还有一类是**规范约束**：功能安全或高完整性项目常禁止或限制动态分配（要求所有内存静态确定）。这类项目不是「选一个池」，而是「全部静态分配 + 编译期算好上限」，池只作为受控的替代方案。具体条款以项目采用的标准版本为准，不要凭印象引用条款号。
+
+## 九、常见坑
 
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
-| 池里有块但分配失败 | `used` 数组没正确复位 | 检查 free 的索引计算 |
-| 空闲链表版崩溃 | `BLK_SZ` 小于指针大小 | 保证至少 8 字节 |
-| 多线程下数据错乱 | 池不是线程安全的 | 加锁或原子操作 |
-| 分配越来越慢 | 用了 O(n) 扫描版 | 改空闲链表 |
-| 明明 free 了还失败 | free 的指针不是池里的 | 校验范围 |
-| 内存越用越少 | 泄漏被池掩盖 | 加分配计数 |
+| 池里有块但分配失败 | 空闲链表断了（重复释放/越界写） | 加位图与块边界校验 |
+| 释放后链表成环 | 同一块被释放两次 | 释放前查位图，已空闲就拒绝 |
+| 多线程下数据错乱 | 池不是线程安全的 | 临界区或原子操作 |
+| 明明 free 了还失败 | 传入的指针不属于池 | 范围 + 边界双重校验 |
+| 从堆拿的缓冲 DMA 不工作 | 堆里含 CCM | 单独划 DMA 安全区 |
+| `heap_5` 分配地址乱跳 | 区域没按地址升序 | 按低到高重排数组 |
+| `heap_1` 里调 `vPortFree` | 该方案不支持释放 | 换 `heap_4`/`heap_5` |
 
-:::danger[`pool_free` 必须校验指针范围]
-```c
-size_t i = ((uint8_t *)p - pool) / BLK_SZ;
-if (i < BLK_CNT && used[i]) { ... }
-```
+## 十、本课自检
 
-**如果传进来的指针不属于池，`i` 会是巨大值或负数** —— 越界写会静默破坏内存。
+- [ ] 能说出 `malloc` 的三个问题，以及为什么中断里不能分配
+- [ ] 能区分外部碎片与内部碎片，知道两者此消彼长
+- [ ] 会写固定块池的空闲链表版，分配/释放都是 O(1)
+- [ ] **知道释放要做范围 + 边界 + 重复释放三重校验**
+- [ ] 理解 slab 的分级思路与多尺寸混合的取舍
+- [ ] **理解 arena 的适用场景与「不能单独释放」的限制**
+- [ ] 能说出 `heap_1` ～ `heap_5` 的关键差别
+- [ ] **知道 `heap_5` 必须先 `vPortDefineHeapRegions` 且区域按地址升序**
+- [ ] 会用 `vPortGetHeapStats` 的七个字段判断碎片与泄漏
+- [ ] 知道三个不该用池的信号，以及规范约束下的静态分配做法
 
-**还要检查 `p` 是否正好落在块边界上**（否则计算出的 `i` 可能意外合法）。
-:::
+## 参考资料
 
-## 本课自检
-
-- [ ] **知道 malloc 在嵌入式里的三个问题（耗时/碎片/锁）**
-- [ ] 会写固定块池
-- [ ] **知道 O(n) 扫描版可以改进成空闲链表（O(1)）**
-- [ ] **知道空闲链表要求块大小至少等于指针大小**
-- [ ] 理解 slab 的多尺寸分级思路
-- [ ] **理解 arena 的适用场景（一个请求周期）与限制（不能单独释放）**
-- [ ] **知道三个不该用池的信号**
-- [ ] **知道池会掩盖泄漏，要加分配计数**
-- [ ] **知道 pool_free 必须校验指针范围**
+- FreeRTOS 官方文档，堆内存管理（五种 heap 实现的定位与选择）：[https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/01-Memory-management](https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/01-Memory-management)
+- FreeRTOS-Kernel 源码 `heap_1.c`（bump 分配、`vPortFree` 断言 `pv == NULL`）：[https://raw.githubusercontent.com/FreeRTOS/FreeRTOS-Kernel/main/portable/MemMang/heap_1.c](https://raw.githubusercontent.com/FreeRTOS/FreeRTOS-Kernel/main/portable/MemMang/heap_1.c)
+- FreeRTOS-Kernel 源码 `heap_4.c`（首次适配、相邻合并、`vPortGetHeapStats` 的七个字段）：[https://raw.githubusercontent.com/FreeRTOS/FreeRTOS-Kernel/main/portable/MemMang/heap_4.c](https://raw.githubusercontent.com/FreeRTOS/FreeRTOS-Kernel/main/portable/MemMang/heap_4.c)
+- FreeRTOS-Kernel 源码 `heap_5.c`（`HeapRegion_t`、`vPortDefineHeapRegions` 的调用时机与区域顺序要求）：[https://raw.githubusercontent.com/FreeRTOS/FreeRTOS-Kernel/main/portable/MemMang/heap_5.c](https://raw.githubusercontent.com/FreeRTOS/FreeRTOS-Kernel/main/portable/MemMang/heap_5.c)
+- Linux man-pages，`malloc(3)`（线程安全属性与分配器行为）：[https://man7.org/linux/man-pages/man3/malloc.3.html](https://man7.org/linux/man-pages/man3/malloc.3.html)
+- Linux 内核文档，Memory Allocation Guide（`kmalloc` 与 `kmem_cache_alloc` 的分工）：[https://docs.kernel.org/core-api/memory-allocation.html](https://docs.kernel.org/core-api/memory-allocation.html)
+- Linux 内核文档，slab 分配器用户指南（slab 调试与 `slabinfo` 统计）：[https://docs.kernel.org/admin-guide/mm/slab.html](https://docs.kernel.org/admin-guide/mm/slab.html)
 
 ## 下一步
 
-[动态内存管理](../../software/c/memory) 或 [内存分配器对比](./link-script)。
+[链接脚本与内存布局](./link-script) 看 `.heap` 区是怎么被链接脚本划出来的；[FreeRTOS 深入](./freertos-deep) 讲任务、队列与堆的配合；[C 动态内存](../../software/c/memory) 回到语言层看 `malloc`/`free` 的规则。

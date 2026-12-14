@@ -2,244 +2,442 @@
 id: link-script
 title: 链接脚本与内存布局
 sidebar_position: 24
-description: 段与节的映射、MEMORY 与 SECTIONS 的写法、把变量放到指定地址、CCM RAM 与 DMA 缓冲区的正确放置。
+description: 从目标文件到烧录镜像的四步、节与段的层次、MEMORY 与 SECTIONS、VMA 与 LMA、KEEP 与 gc-sections、指定段与 DMA 缓冲区对齐，以及用 size/nm/map 验证布局。
 ---
 
 # 链接脚本与内存布局
 
-**本课目标**：能修改链接脚本把数据放到指定位置。
+**本课目标**：
 
-## 段的层次
+- 说清 `.c` 到 `.bin` 中间经过哪四步，链接脚本只影响哪一步
+- 能读、能改 `MEMORY` 与 `SECTIONS`，并解释同一个节的 VMA 与 LMA
+- 会把变量、函数、DMA 缓冲区放到指定段与地址，并知道为什么要对齐
+- 会用 `size`、`nm`、`readelf`、`.map` 验证布局是否符合预期
 
-```text
-C 源码里的东西          →  节(section)      →  段(segment)
-函数、常量              →  .text / .rodata  →  LOAD
-有初值的全局变量        →  .data            →  LOAD
-无初值/零初值全局变量   →  .bss             →  LOAD
-局部变量                →  栈（运行时）
-动态分配                →  堆（运行时）
+**先修**：[启动流程与链接脚本](./startup-linker) 讲上电到 `main()` 的流程、启动文件怎么用链接脚本里的符号、栈和堆的大小在哪配。本课接着往下讲链接脚本本身，不重复启动流程。
+
+## 一、从源码到镜像：四个工具，四类文件
+
+很多人把「改链接脚本」和「改启动文件」混在一起。先看工具链到底分几步，就知道每步该改谁。
+
+```mermaid
+flowchart LR
+    A["app.c 与 startup.s"] --> B["gcc -c / as<br/>生成 .o 目标文件"]
+    B --> C["ld + app.ld<br/>生成 .elf"]
+    C --> D["objcopy -O binary<br/>生成 .bin"]
+    C --> E["objcopy -O ihex<br/>生成 .hex"]
+    C --> F["size / nm / readelf<br/>检查布局"]
 ```
 
-:::info[`.data` 在 Flash 和 RAM 里各有一份]
-**加载地址（LMA）在 Flash，运行地址（VMA）在 RAM。**
+| 阶段 | 命令（以 `arm-none-eabi-` 为例） | 输入 | 输出 | 链接脚本管不管 |
+| --- | --- | --- | --- | --- |
+| 编译 | `arm-none-eabi-gcc -c app.c` | `.c` | `.o` | 不管 |
+| 汇编 | `arm-none-eabi-gcc -c startup.s` | `.s` | `.o` | 不管 |
+| 链接 | `arm-none-eabi-gcc app.o startup.o -T app.ld` | `.o`、`.a` | `.elf` | **只管这一步** |
+| 转换 | `arm-none-eabi-objcopy -O binary app.elf app.bin` | `.elf` | `.bin` / `.hex` | 不管，但按 LMA 展开 |
 
-启动代码负责把 Flash 里的初值拷到 RAM：
+`objcopy` 生成的 binary 不是「ELF 文件去掉头」，而是**按加载地址展开的内存转储**。GNU objcopy 手册的原话是：memory dump 从「被复制进输出的最低节的加载地址」开始，符号与重定位信息全部丢弃。所以链接脚本里的 LMA 写错，`.bin` 里就会出现错位或空洞，烧进去必然跑飞。
 
-```asm
-ldr r0, =_sidata      /* Flash 里的初值起始 */
-ldr r1, =_sdata       /* RAM 里的目标起始 */
-ldr r2, =_edata
-/* 循环拷贝 */
-```
+:::tip[节（section）与段（segment）不是一回事]
+**节**是链接器处理的对象：`.text`、`.rodata`、`.data`、`.bss` 这些输入节被收进同名输出节。`readelf -S` 看的是节表。
+
+**段**是加载器看的：`PT_LOAD` 带权限（R/W/E）和地址。`readelf -l` 看的是段表。
+
+链接脚本写的是「输入节 → 输出节 → 内存区域」的映射：`>REGION` 定 VMA，`AT>REGION` 定 LMA。
 :::
 
-下图把这些节和它们在 Flash 与 RAM 里的落点对应起来。
+## 二、段的层次：为什么 `.data` 需要两个地址
+
+C 源码里的东西先被编译器分到不同的输入节，再由链接脚本收进输出节：
+
+| 节 | 放什么 | 初值 | 运行时在哪 | 占不占 Flash |
+| --- | --- | --- | --- | --- |
+| `.isr_vector` | 向量表 | 各中断入口地址 | Flash | 占 |
+| `.text` | 函数、内联汇编 | 指令 | Flash，CPU 直接取指 | 占 |
+| `.rodata` | `const` 变量、字符串字面量 | 常量 | Flash | 占 |
+| `.data` | 有非零初值的全局/静态变量 | 非零 | **RAM** | **占（存初值）** |
+| `.bss` | 无初值或初值为 0 的全局/静态变量 | 0 | RAM | 不占 |
+| `.noinit` | 复位后要保留的变量 | 不初始化 | RAM | 不占 |
+| `.heap` / `.stack` | 运行时才用的区域 | 无 | RAM | 不占 |
+
+`.text` 和 `.rodata` 的 VMA 就是 LMA（都在 Flash）。`.data` 特殊：程序运行时按 RAM 地址访问它，但 RAM 掉电就丢，初值只能存在 Flash 里，启动时再拷过去。
 
 ```mermaid
 flowchart TD
-    A["函数与常量 放进 text 与 rodata"] --> B["段 LOAD 留在 FLASH 由 CPU 直接取指"]
-    C["有初值的全局变量 放进 data"] --> D["加载地址 LMA 在 FLASH"]
-    D --> E["运行地址 VMA 在 RAM"]
-    E --> F["启动代码把 FLASH 里的初值拷到 RAM"]
-    G["无初值与零初值全局变量 放进 bss"] --> H["段 LOAD 直接放在 RAM"]
+    A["FLASH: .isr_vector"] --> B["FLASH: .text 与 .rodata"]
+    B --> C["FLASH: .data 的初值（LMA）"]
+    C -->|"Reset_Handler 循环拷贝"| D["RAM: .data（VMA）"]
+    D --> E["RAM: .bss 由启动代码清零"]
+    E --> F["RAM: heap 与 stack"]
 ```
 
-## MEMORY：声明可用区域
+GNU ld 手册对这两个地址的定义很直白：VMA 是「输出文件运行时该节所在的地址」，LMA 是「该节被装载到的地址」；大多数情况两者相同，典型的不同就是「数据节装载进 ROM、启动时再拷到 RAM」。
+
+启动代码里那段循环靠的就是链接脚本定义的三个符号：
+
+```asm
+ldr r0, =_sidata      /* Flash 里初值的起始地址，= LOADADDR(.data) */
+ldr r1, =_sdata       /* RAM 里的目标起始地址 */
+ldr r2, =_edata       /* RAM 里的目标结束地址 */
+copy:
+    cmp r1, r2
+    bcs  done
+    ldr r3, [r0], #4
+    str r3, [r1], #4
+    b   copy
+done:
+```
+
+符号名不是魔法，就是链接脚本里 `_sidata = LOADADDR(.data);` 这类赋值语句。改名可以，但启动文件与链接脚本必须一起改，否则链接时报 `undefined reference to _sidata`。
+
+:::danger[`.data` 少了 `AT> FLASH` 就错]
+```ld
+  .data : { ... } >RAM              /* 错：初值没地方存，启动代码拷的是垃圾 */
+  .data : { ... } >RAM AT> FLASH    /* 对：VMA=RAM，LMA=Flash */
+```
+
+现象是「全局变量初值不对」：有时是 0，有时是随机值，取决于 Flash 那一块原来是什么。
+:::
+
+`NOLOAD` 常被误解。ld 手册的定义是「该节标记为不可装载，程序运行时不会被装载进内存」；对 ELF 输出，运行时地址空间**仍然会分配**。所以 `.noinit (NOLOAD)` 的效果是：**不占 Flash、不产生文件内容**，启动代码也不会去拷它；但它的地址空间是真实存在的，值能跨复位保留（只要没被别的代码覆盖）。
+
+## 三、MEMORY：先声明有哪些区域
+
+链接脚本的第一部分告诉链接器「这块芯片有哪些内存、各从哪开始、多长」。STM32F103C8T6 是 64 KB Flash + 20 KB SRAM（DS5319 Rev 20 第 1 页 Features），Flash 起始地址 `0x0800 0000`（RM0008 Rev 21 §3.3.3 与 Table 5「中容量器件的 Flash 组织」，Page 0 即从 `0x0800 0000` 开始），SRAM 起始地址 `0x2000 0000`（RM0008 §3.3.1）。
 
 ```ld
 MEMORY
 {
-  /* 名字  属性    起始地址      长度 */
-  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 512K
-  RAM   (xrw) : ORIGIN = 0x20000000, LENGTH = 128K
-  CCMRAM (rw) : ORIGIN = 0x10000000, LENGTH = 64K
+  /* 名字    属性        起始地址        长度 */
+  FLASH  (rx)  : ORIGIN = 0x08000000, LENGTH = 64K
+  RAM    (xrw) : ORIGIN = 0x20000000, LENGTH = 20K
+  /* 举例：只有 F4 的部分型号有 CCM；F103 上没有这块，实际项目里删掉 */
+  CCMRAM (rw)  : ORIGIN = 0x10000000, LENGTH = 64K
 }
 ```
 
-| 属性 | 含义 |
-| --- | --- |
-| `r` | 可读 |
-| `w` | 可写 |
-| `x` | 可执行 |
-| `a` | 可分配 |
-| `l` | 已初始化 |
+| 属性 | 含义 | 备注 |
+| --- | --- | --- |
+| `R` | 只读节 | 手册里大写，脚本里小写也接受 |
+| `W` | 可写节 | |
+| `X` | 可执行节 | |
+| `A` | 可分配节 | |
+| `I` / `L` | 已初始化节 | 两个字母同义 |
+| `!` | 对后面列出的属性取反 | 如 `!rx` 表示「非只读且非可执行」 |
 
-## SECTIONS：把节放到区域
+属性不是「权限」，而是**兜底放置规则**：没有在任何 `SECTIONS` 里被显式映射的输入节，链接器按这些属性挑一个区域放进去。显式写了 `>FLASH` 的节不受属性约束。
+
+`ORIGIN` 和 `LENGTH` 必须是常量表达式，不能引用符号。反过来可以在表达式里用 `ORIGIN(区域名)` 和 `LENGTH(区域名)`：
+
+```ld
+_estack = ORIGIN(RAM) + LENGTH(RAM);   /* 栈顶 = RAM 末尾，满减栈从这往下长 */
+```
+
+区域放不下时链接器直接报错（而不是悄悄挪到别处），这是好事：`region 'RAM' overflowed by 1234 bytes` 比运行时随机死机好查得多。
+
+## 四、SECTIONS：把输入节收进输出节
+
+`SECTIONS` 是链接脚本的主体。它按顺序处理每个输出节，位置计数器 `.` 记录当前地址；`ALIGN(n)` 把计数器向上对齐到 n 的倍数，给符号赋值就是把当前地址记下来给 C 代码用。
 
 ```ld
 SECTIONS
 {
+  /* ① 向量表必须放在最前面，且不能被 gc 删掉 */
+  .isr_vector :
+  {
+    . = ALIGN(4);
+    KEEP(*(.isr_vector))
+    . = ALIGN(4);
+  } >FLASH
+
+  /* ② 代码与只读数据 */
   .text :
   {
-    KEEP(*(.isr_vector))        /* 向量表必须最前 */
+    . = ALIGN(4);
+    *(.text)
     *(.text*)
+    *(.rodata)
     *(.rodata*)
     . = ALIGN(4);
     _etext = .;
   } >FLASH
 
+  /* ③ 有初值的变量：VMA 在 RAM，LMA 在 Flash */
+  _sidata = LOADADDR(.data);
   .data :
   {
+    . = ALIGN(4);
     _sdata = .;
+    *(.data)
     *(.data*)
     . = ALIGN(4);
     _edata = .;
-  } >RAM AT> FLASH              /* 关键：运行在 RAM，加载自 FLASH */
+  } >RAM AT> FLASH
 
+  /* ④ 零初值变量：只占 RAM */
   .bss :
   {
+    . = ALIGN(4);
     _sbss = .;
+    *(.bss)
     *(.bss*)
     *(COMMON)
     . = ALIGN(4);
     _ebss = .;
   } >RAM
+
+  /* ⑤ 复位后保留的变量：不装载、不占 Flash */
+  .noinit (NOLOAD) :
+  {
+    . = ALIGN(4);
+    *(.noinit)
+    . = ALIGN(4);
+  } >RAM
+
+  /* ⑥ 栈与堆的保留区，只推进计数器，不产生内容 */
+  ._user_heap_stack :
+  {
+    . = ALIGN(8);
+    _end = .;
+    PROVIDE(end = .);
+    . = . + _Min_Heap_Size;
+    . = . + _Min_Stack_Size;
+    . = ALIGN(8);
+  } >RAM
 }
 ```
 
-:::danger[`.data` 少了 `AT> FLASH` 就错]
+几个容易忽略的细节：
+
+- **`*(.text*)` 的星号**：`-ffunction-sections` 会给每个函数生成 `.text.函数名`，不带星号只能收到 `.text` 本身，剩下的会变成孤儿节。
+- **`*(COMMON)`**：暂定定义（`int x;` 写在多个文件里）在旧工具链或 `-fcommon` 下会进 COMMON；较新的 GCC 默认 `-fno-common`，这类变量多进 `.bss`。保留这一行是为了兼容库里仍然存在的 COMMON 符号。
+- **`PROVIDE`**：只在符号未被定义时才定义，适合 `end` 这类可能被 C 库引用的名字，避免重复定义报错。
+- **`ALIGN` 与文件偏移**：对齐会往 `.bin` 里填 0，所以对齐值越大，镜像越大。别给整个 `.text` 加 32 字节对齐。
+
+:::danger[`>RAM AT> FLASH` 的两个箭头分工不同]
+- `>RAM` 决定 **VMA**：程序运行时用这个地址。
+- `AT> FLASH` 决定 **LMA**：链接器在 FLASH 区域里找下一个空闲地址放初值，并按该节的对齐要求对齐。
+
+ld 手册还规定了不写 `AT`/`AT>` 时的启发式规则：有显式 VMA 就用它当 LMA；不可分配的节 LMA 等于 VMA；否则尽量让本节与「同区域内上一节」的 VMA-LMA 差值保持一致；都找不到就 LMA=VMA。**正因为有这条启发式，`.data` 偶尔「看起来能跑」**，但一旦加了 `.ramfunc` 或改了节的顺序，差值就变了。显式写 `AT>` 才稳。
+:::
+
+### 把 `.ramfunc` 放到 RAM 执行
+
+Flash 取指在低主频下没问题，但 STM32F1 的 Flash 访问要按主频插等待周期：RM0008 的 `FLASH_ACR` 里 `LATENCY` 位规定 0～24 MHz 零等待、24～48 MHz 一个、48～72 MHz 两个。72 MHz 下从 RAM 执行就绕开了这两周期取指等待，做法是「VMA 在 RAM、LMA 在 Flash」，启动时再拷一次：
+
 ```ld
-  .data : { ... } >RAM              /* 错：初值没地方存 */
-  .data : { ... } >RAM AT> FLASH    /* 对：VMA=RAM, LMA=FLASH */
+  .ramfunc :
+  {
+    . = ALIGN(4);
+    _sramfunc = .;
+    *(.ramfunc)
+    *(.ramfunc*)
+    . = ALIGN(4);
+    _eramfunc = .;
+  } >RAM AT> FLASH
 ```
 
-**没有 LMA 时，启动代码拷的是垃圾数据**，表现为"全局变量初值不对"。
+```c
+__attribute__((section(".ramfunc")))
+__attribute__((noinline))
+void delay_cycles(uint32_t n)
+{
+    while (n--) __asm volatile ("nop");
+}
+```
+
+启动代码里要像拷 `.data` 一样把 `_sidata` 那一段换成 `LOADADDR(.ramfunc)`，拷到 `_sramfunc`。**链接脚本加了节、启动代码没加拷贝，函数就在 Flash 里跑**，测出来的时间和预期对不上时先查这里。
+
+## 五、`KEEP()` 与 `--gc-sections`
+
+`--gc-sections` 打开后，链接器从入口点与显式保留的符号出发，沿重定位关系标记可达的输入节，把没人引用的节整个丢掉（ld 手册：Enable garbage collection of unused input sections）。它有个前提：**你得先用 `-ffunction-sections -fdata-sections` 让每个函数/变量各占一节**，否则一个 `.text` 里只要有一个函数被引用，整个 `.text` 都留下。
+
+问题是有些节「看起来没人引用」：
+
+- 向量表 `.isr_vector`：只被硬件读，代码里没有调用点
+- 中断处理函数：只在向量表里出现一次地址
+- `__attribute__((constructor))` 的初始化函数：只在 `.init_array` 里
+- 命令表、配置表、字模表：只被查表代码按索引访问
+
+这些都要用 `KEEP()` 包住：
+
+```ld
+KEEP(*(.isr_vector))
+KEEP(*(SORT(.init_array.*)))
+KEEP(*(.shell_cmd))
+```
+
+:::danger[`used` 属性救不了被 gc 的节]
+`__attribute__((used))` 只阻止**编译器**删除，管不了**链接器**的 `--gc-sections`。两件事发生在不同阶段。
+
+向量表被删的症状是「一上电就 HardFault」；中断函数被删的症状是「中断进来跳到错误地址」。两个都极难从源码看出来，所以向量表的 `KEEP` 不要省。
 :::
 
-## `KEEP()` 为什么必须加
+副作用也要知道：`KEEP` 一个 archive 成员会把它的依赖一起拉进来，Flash 反而变大。只想保留符号时，用 `-u symbol` 或只 `KEEP` 具体输入节，别 `KEEP(*(.text*))` 一把梭。
 
-:::danger[链接器的垃圾回收会删掉"没人引用"的节]
-**向量表、中断处理函数、`__attribute__((used))` 之外的初始化函数，在代码里都没有显式调用点。**
+## 六、把变量与函数放到指定段
 
-**`--gc-sections` 会把它们当垃圾删掉。**
-
-- **向量表被删** → 一上电就 HardFault
-- **中断函数被删** → 中断进来跳到错误地址
-
-**所以要 `KEEP(*(.isr_vector))`。**
-:::
-
-## 把变量放到指定位置
+GCC 的 `section` 属性把变量或函数放进指定节，`aligned` 属性给最小对齐（必须是 2 的幂）。两者都只是「编译期声明」，**链接脚本不接收就白写**：
 
 ```c
-/* 放到 CCM RAM（F4 才有，不参与 DMA，但 CPU 访问更快） */
-__attribute__((section(".ccmram"))) uint32_t fast_buf[1024];
+/* 放进 CCM（只有部分型号有），CPU 访问快，但 DMA 到不了 */
+__attribute__((section(".ccmram"))) static uint32_t fast_buf[256];
 
-/* 放到"不掉电清除"的段 */
+/* 复位后保留：不装载、启动不清零 */
 __attribute__((section(".noinit"))) uint32_t boot_count;
 
-/* 放到 RAM 执行（加速热点循环） */
-__attribute__((section(".ramfunc"))) void hot_loop(void) { }
+/* DMA 缓冲区：按 32 字节对齐，便于将来上 Cache 维护 */
+__attribute__((section(".dma_buffer")))
+__attribute__((aligned(32)))
+uint8_t dma_buf[4096];
 ```
 
 ```ld
   .ccmram :
   {
+    . = ALIGN(4);
     *(.ccmram)
+    *(.ccmram*)
   } >CCMRAM
 
-  .noinit (NOLOAD) :
+  .dma_buffer (NOLOAD) :
   {
-    *(.noinit)
-  } >RAM              /* NOLOAD：启动时不初始化，保留上次的值 */
-
-  .ramfunc :
-  {
-    *(.ramfunc)
-  } >RAM AT> FLASH    /* 需要从 Flash 拷贝到 RAM */
+    . = ALIGN(32);
+    *(.dma_buffer)
+    . = ALIGN(32);
+  } >RAM
 ```
 
-:::warning[`section` 属性只是"声明"，还得链接脚本接收]
-**如果 `.ccmram` 在链接脚本里没有被任何输出节收集，它会被丢弃或放到默认位置。**
+| 需求 | 手段 | 验证方法 |
+| --- | --- | --- |
+| 变量放 CCM | `section(".ccmram")` + 输出节 `>CCMRAM` | `nm` 看地址是否在 `0x1000 0000` 段 |
+| 复位后保留 | `section(".noinit")` + 输出节 `(NOLOAD)` | 读两次复位值，看是否保持 |
+| 函数在 RAM 跑 | `section(".ramfunc")` + `>RAM AT> FLASH` + 启动拷贝 | `nm` 地址在 RAM，`objdump -d` 看指令 |
+| 变量固定在某个地址 | 输出节直接给地址：`.mysec 0x20001000 : { ... }` | `nm` 看符号地址 |
+| DMA 缓冲区对齐 | `aligned(n)` + 输出节里 `ALIGN(n)` | `nm` 看地址低若干位是否为 0 |
 
-**两边必须配套。**
+:::warning[`section` 属性只是「声明」，还得链接脚本接收]
+如果 `.ccmram` 在链接脚本里没有被任何输出节收集，它不会报错，而是按 `MEMORY` 的属性被丢进某个区域，或者变成孤儿节被放到最后。**位置不对但不报错**，这是最难受的一类问题。
+
+反过来，链接脚本里写了 `*(.ccmram)` 但代码里没人用这个节，也不会报错，只是该输出节大小为 0。
 :::
 
-## DMA 缓冲区的位置
+## 七、DMA 缓冲区：对齐、区域、Cache
 
-:::danger[F4/F7 上 DMA 不能访问 CCM RAM]
-**CCM RAM（0x10000000）只连到 CPU 的 D-bus，DMA 控制器访问不到。**
+DMA 缓冲区的位置有三个独立约束，任何一个不满足都可能「不报错但数据不对」。
 
-**如果把 DMA 缓冲区放进 CCM：**
+**① 地址按传输宽度对齐。** RM0008 Rev 21 §13.2 的 DMA 主要特性里写明：源地址与目的地址必须按数据宽度对齐（byte / half-word / word 分别对应 1 / 2 / 4 字节）。用 word 传输却给了奇地址，轻则数据错位，重则传输错误标志置位。
 
-- **不报错**（链接通过）
-- **DMA 传输静默失败或搬垃圾**
-:::
+**② 缓冲区必须在 DMA 能访问的 RAM 里。** 以 STM32F4 为例，RM0090 Rev 23 §2.3.1 写明 CCM 映射在 `0x1000 0000`、**只能由 CPU 经 D-bus 访问**；§2.1 又说明 64 KB 的 CCM 不属于总线矩阵。DMA 控制器挂在总线矩阵上，自然到不了 CCM。把 DMA 缓冲放进 CCM 的典型现象是：链接通过、`HAL_DMA_Start` 返回 OK、传输完成中断也来了，但缓冲区里是旧数据。
 
-:::warning[H7 上还有 Cache 一致性问题]
-**H7 的 RAM 有 D-Cache** —— DMA 和 CPU 看到的数据可能不一致。
-
-**两种解法**：
-
-1. 把 DMA 缓冲放到**不可 Cache 的 RAM 区**（链接脚本里标 `(NOLOAD)` 并用 MPU 配 non-cacheable）
-2. 每次传输前 `SCB_CleanDCache_by_Addr` / `InvalidateDCache_by_Addr`
-:::
+**③ 有 D-Cache 的型号要处理一致性。** F7/H7 的 CPU 写先落 Cache，DMA 读的是内存。维护时机与三种解法见 [DMA 深入](./dma-deep)，本课不重复。
 
 ```c
-/* 方案 1：放到链接脚本指定的非 Cache 区 */
-__attribute__((section(".dma_buffer"))) uint8_t dma_buf[4096];
+/* 编译期把「对齐」这件事钉死，别等运行才发现 */
+_Static_assert(sizeof(dma_buf) % 4 == 0, "DMA 长度必须是传输宽度的整数倍");
 
-/* 方案 2：手动维护 Cache */
-SCB_CleanDCache_by_Addr((uint32_t *)dma_buf, sizeof(dma_buf));
-HAL_ADC_Start_DMA(&hadc, (uint32_t *)dma_buf, len);
+/* 运行期再查一次地址对齐（HAL 不会替你查） */
+if (((uint32_t)dma_buf & 0x3u) != 0u) {
+    return -1;                      /* word 传输要求 4 字节对齐 */
+}
 ```
 
-## 检查内存布局
+## 八、验证：四个工具各回答什么
+
+改完链接脚本不要靠「烧进去试试」。下面四个工具从粗到细，几秒钟就能确认布局对不对。
+
+| 工具 | 命令 | 回答什么问题 |
+| --- | --- | --- |
+| `size` | `arm-none-eabi-size -A app.elf` | 每个节多大、放在哪个地址、Flash/RAM 各用掉多少 |
+| `nm` | `arm-none-eabi-nm -n app.elf` | 某个符号最终落在哪个地址，顺序对不对 |
+| `readelf` | `arm-none-eabi-readelf -S` / `-l` | 节表（地址、大小、标志）与段表（VMA、LMA、FileSiz、MemSiz） |
+| `.map` | 链接时加 `-Wl,-Map=build/app.map` | 每个 `.o` 贡献多少字节、哪些节被 gc、区域剩多少 |
 
 ```bash
-# 看各段大小
+# 1) 各节大小与地址
 arm-none-eabi-size -A build/app.elf
 
-# 看所有符号地址（找变量落在哪个区域）
-arm-none-eabi-nm -n build/app.elf | grep my_var
+# 2) 符号地址（按地址排序，方便看 .data / .bss 边界）
+arm-none-eabi-nm -n build/app.elf | grep -E "_sdata|_edata|_sbss|_ebss|dma_buf"
 
-# 看生成的 map 文件（最详细）
-# 链接时加 -Wl,-Map=build/app.map
+# 3) 段表：重点看第二个 LOAD 的 VMA 与 LMA 是否不同
+arm-none-eabi-readelf -l build/app.elf
+
+# 4) 地图文件：找 "Linker script and memory map" 与 "Discarded input sections"
 ```
 
+`size -A` 的示例输出（数值只用于说明格式，你的工程不会一样）：
+
+```text
+build/app.elf  :
+section              size        addr
+.isr_vector           268   0x8000000
+.text               18320   0x800010c
+.rodata              1420   0x800489c
+.data                 312  0x20000000
+.bss                 2240  0x20000138
+._user_heap_stack    1536  0x20000a00
+```
+
+怎么读：
+
+- `.text` 的地址紧接 `.isr_vector` 之后（`0x8000000 + 0x10c = 0x800010c`），说明向量表确实排在最前。
+- `.data` 的地址在 `0x2000 0000` 段，说明 VMA 在 RAM；它的 LMA 要去 `readelf -l` 或 map 里看，应该落在 Flash 内。
+- `.bss` 不占 Flash：`readelf -l` 里对应 LOAD 的 `FileSiz` 会明显小于 `MemSiz`。
+- `.data + .bss + 堆栈` 的总和必须小于 RAM 长度，超了链接器会报 region overflow。
+
 :::tip[`.map` 文件是排查链接问题的唯一真相]
-**它能告诉你**：
+它能告诉你：每个目标文件贡献了多少字节、每个符号的最终地址、哪些节被垃圾回收了、每个内存区域还剩多少。
 
-- 每个目标文件贡献了多少字节
-- 每个符号的最终地址
-- 哪些节被垃圾回收了
-- 内存区域还剩多少
-
-**"Flash 突然不够了"这类问题，答案一定在 map 文件里。**
+「Flash 突然不够了」这类问题，答案一定在 map 里：先搜 `Discarded input sections` 看有没有误删，再搜 `Linker script and memory map` 看哪个库突然变胖。
 :::
 
-## 常见坑
+## 九、常见坑
 
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
-| 全局变量初值不对 | `.data` 少了 `AT> FLASH` | 补上 |
-| 一上电就 HardFault | 向量表被 gc 删了 | `KEEP()` |
-| 中断跳错地址 | 中断函数被优化掉 | 加 `KEEP()` 或 `used` |
-| 变量没在指定位置 | 链接脚本没接收该节 | 补输出节 |
-| DMA 失败但无报错 | 缓冲区在 CCM RAM | 移到普通 RAM |
-| H7 上数据不一致 | Cache 没维护 | Clean/Invalidate 或非 Cache 区 |
-| `.noinit` 变量被清零 | 缺 `(NOLOAD)` | 加上 |
-| Flash 不够用 | 不知道谁占的 | 看 `.map` 文件 |
+| 全局变量初值不对 | `.data` 少了 `AT> FLASH` | 补上，并确认 `_sidata` 用了 `LOADADDR` |
+| 一上电就 HardFault | 向量表被 gc 删了 | `KEEP(*(.isr_vector))` |
+| 中断跳错地址 | 中断函数被 gc 删了 | `KEEP` 对应节，或 `-u` 指定符号 |
+| 变量没在指定位置 | 链接脚本没接收该节 | 补输出节，并用 `nm` 验证 |
+| `region RAM overflowed` | 堆栈保留区太大或 `.bss` 太大 | 减小 `_Min_Heap_Size` / 查大数组 |
+| `.noinit` 变量被清零 | 它被放进了 `.bss` 输出节 | 单独输出节 + `(NOLOAD)`，启动代码别清 |
+| DMA 静默失败 | 缓冲区在 CCM | 移到普通 RAM（F4 见 RM0090 §2.3.1） |
+| word 传输数据错位 | 缓冲区地址没按 4 字节对齐 | `aligned(4)` + 输出节 `ALIGN(4)` |
+| `.bin` 比 `.elf` 小很多 | `objcopy` 按 LMA 展开，中间有洞 | 检查各节 LMA 是否连续 |
+| `undefined reference to _sidata` | 改了符号名但启动文件没改 | 两边一起改，或保留原名 |
 
-:::danger[改链接脚本前先备份]
-**链接脚本写错会导致"编译通过但运行全错"**，而且症状千奇百怪。**
-
-**建议**：先用 `arm-none-eabi-size` 记录当前各段大小，改完对比。
+:::danger[改链接脚本前先备份并记录基线]
+链接脚本写错会导致「编译通过但运行全错」，症状千奇百怪。改之前先跑一次 `size -A` 把各节大小记下来，改完逐项对比：Flash 增量应该约等于新增代码，RAM 增量应该约等于新增变量，对不上就说明有节放错地方了。
 :::
 
-## 本课自检
+## 十、本课自检
 
-- [ ] 能说出 `.text` / `.data` / `.bss` 分别放什么
-- [ ] **知道 `.data` 的 LMA 在 Flash、VMA 在 RAM**
-- [ ] 会写 `MEMORY` 与 `SECTIONS`
-- [ ] **知道 `.data` 必须 `AT> FLASH`**
-- [ ] **知道 `KEEP()` 不加会被 gc 删掉向量表**
-- [ ] 会用 `__attribute__((section())) ` 放变量到指定段
-- [ ] 知道 `NOLOAD` 让启动时不初始化
-- [ ] **知道 F4 的 DMA 不能访问 CCM RAM**
-- [ ] 知道 H7 有 Cache 一致性问题
-- [ ] 会用 `size -A` / `nm` / `.map` 检查布局
+- [ ] 能说出 `.c` 到 `.bin` 的四步，以及链接脚本只影响哪一步
+- [ ] 能区分节（section）与段（segment），知道 `readelf -S` 与 `-l` 各看什么
+- [ ] **知道 `.data` 的 LMA 在 Flash、VMA 在 RAM，靠启动代码拷贝**
+- [ ] 会写 `MEMORY`，知道属性只是兜底放置规则
+- [ ] 会写 `SECTIONS`，会用 `.`、`ALIGN`、`LOADADDR`、`PROVIDE`
+- [ ] **知道 `KEEP()` 不加会被 `--gc-sections` 删掉向量表**
+- [ ] 知道 `--gc-sections` 需要 `-ffunction-sections -fdata-sections` 配合
+- [ ] 会用 `section` 与 `aligned` 属性，并知道链接脚本必须接收
+- [ ] **知道 F4 的 DMA 到不了 CCM（RM0090 §2.3.1）**
+- [ ] 知道 DMA 地址要按传输宽度对齐（RM0008 §13.2）
+- [ ] 会用 `size -A` / `nm` / `readelf` / `.map` 检查布局
+- [ ] 知道 `(NOLOAD)` 是「不装载」，不是「不清零」
+
+## 参考资料
+
+- GNU ld 手册，MEMORY 命令（区域、属性、`ORIGIN`/`LENGTH`）：[https://sourceware.org/binutils/docs/ld/MEMORY.html](https://sourceware.org/binutils/docs/ld/MEMORY.html)
+- GNU ld 手册，Output Section LMA（`AT` 与 `AT>` 的语义、无 `AT` 时的启发式）：[https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html](https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html)
+- GNU ld 手册，Input Section and Garbage Collection（`KEEP` 与 `--gc-sections`）：[https://sourceware.org/binutils/docs/ld/Input-Section-Keep.html](https://sourceware.org/binutils/docs/ld/Input-Section-Keep.html)
+- GNU ld 手册，Output Section Type（`NOLOAD` 的确切含义）：[https://sourceware.org/binutils/docs/ld/Output-Section-Type.html](https://sourceware.org/binutils/docs/ld/Output-Section-Type.html)
+- GNU objcopy 手册（`-O binary` 是按 LMA 的内存转储）：[https://sourceware.org/binutils/docs/binutils/objcopy.html](https://sourceware.org/binutils/docs/binutils/objcopy.html)
+- GCC 14.2 手册，Common Variable Attributes（`section`、`aligned`）：[https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Common-Variable-Attributes.html](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Common-Variable-Attributes.html)
+- ST RM0008 Rev 21，§3.3.1 嵌入式 SRAM（起始地址 `0x2000 0000`）、§3.3.3 与 Table 5（Flash 起始地址 `0x0800 0000`）、`FLASH_ACR` 的 `LATENCY` 位（48～72 MHz 两个等待周期）、§13.2 DMA 主要特性（地址按数据宽度对齐）：[https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- ST RM0090 Rev 23，§2.1 与 §2.3.1（CCM 在 `0x1000 0000`，只能由 CPU 经 D-bus 访问，不属于总线矩阵）：[https://www.st.com/resource/en/reference_manual/dm00031020-stm32f405-415-stm32f407-417-stm32f427-437-and-stm32f429-439-advanced-arm-based-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/dm00031020-stm32f405-415-stm32f407-417-stm32f427-437-and-stm32f429-439-advanced-arm-based-32bit-mcus-stmicroelectronics.pdf)
+- ST DS5319 Rev 20，第 1 页 Features（64 KB Flash / 20 KB SRAM）：[https://www.st.com/resource/en/datasheet/stm32f103c8.pdf](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf)
 
 ## 下一步
 
-[启动流程与链接脚本](./startup-linker) 或 [Bootloader 与 IAP](./bootloader)。
+[启动流程与链接脚本](./startup-linker) 补齐上电到 `main()` 的另一半；[Bootloader 与 IAP](./bootloader) 讲怎么用链接脚本把 Flash 切成两半；[DMA 深入](./dma-deep) 讲 Cache 一致性与双缓冲。
