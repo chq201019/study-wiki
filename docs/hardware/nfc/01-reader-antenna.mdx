@@ -23,13 +23,13 @@ description: "从 MFRC522 与 ST25R3911B 的接口和寄存器，到 13.56 MHz �
 | 支持协议 | ISO/IEC 14443 A/MIFARE、NTAG | ISO 14443A/B、ISO 15693、ISO 18092（NFCIP-1）、FeliCa |
 | 主机接口 | SPI 最高 10 Mbit/s、I2C、UART | SPI 最高 6 Mbit/s |
 | FIFO | 64 字节 | 96 字节 |
-| 供电 | 2.5～3.3 V | 2.4～5.5 V |
+| 供电 | 2.5～3.6 V（典型 3.3 V） | 2.4～5.5 V |
 | 发射能力 | 外部匹配网络，典型测试条件为 TX1–TX2 之间 40 Ω 天线 | 差分输出最高 1.4 W，带自动天线调谐（AAT） |
 | 晶振 | 27.12 MHz | 13.56 MHz 或 27.12 MHz |
 | 读卡距离 | 读/写典型可达 50 mm，取决于天线尺寸与调谐 | 取决于天线、功率与匹配 |
 | 适合谁 | 入门、成本敏感、只做 14443A 的项目 | 多协议、需要更大功率或自动调谐的项目 |
 
-数据来自两份数据手册：MFRC522 的接口、电源、FIFO、距离与 40 Ω 条件见其 Features 与 Table 1；ST25R3911B 的协议、功率、SPI 速率、FIFO 与 AAT 见其 Features。MFRC522 的数据手册最后一版是 2016 年的 Rev 3.9，新设计如果只需要 14443A，它仍然够用；要读 15693 或 14443B，就得换 ST25R3911B 这类多协议前端。
+数据来自两份数据手册：MFRC522 的接口、电源、FIFO、距离与 40 Ω 条件见其 Features 与 Table 1；ST25R3911B 的协议、功率、SPI 速率、FIFO 与 AAT 见其 Features。MFRC522 的数据手册我核对到的是 2016 年的 Rev 3.9，新设计如果只需要 14443A，它仍然够用；要读 15693 或 14443B，就得换 ST25R3911B 这类多协议前端。
 
 :::tip[先确认卡的类型，再选芯片]
 MFRC522 只做到 ISO 14443A/MIFARE；拿它去读 ISO 15693 的标签，协议层就不匹配，怎么调天线都没用。卡的类型看包装或 `GET_VERSION`，不要靠猜。
@@ -87,7 +87,7 @@ bool rc522_probe(void)
 }
 ```
 
-`VersionReg` 在地址 `0x37`，v1.0 返回 `0x91`、v2.0 返回 `0x92`（数据手册 §9.3.4.8）。读不到这两个值，先查 SPI 模式（MFRC522 要求 CPOL=0、CPHA=0）、片选和 3.3 V 供电，不要急着怀疑天线。
+`VersionReg` 在地址 `0x37`，v1.0 返回 `0x91`、v2.0 返回 `0x92`（数据手册 §9.3.4.8）。读不到这两个值，先查 SPI 模式（多数移植用模式 0；具体以数据手册的 SPI 时序图为准）、片选和 3.3 V 供电，不要急着怀疑天线。
 
 ### ST25R3911B 的 SPI 帧
 
@@ -153,7 +153,7 @@ print(f"C_ext   = {C_ext * 1e12:.2f} pF")
 print(f"Q       = {Q:.1f}")
 ```
 
-输出是 `C_total = 148.76 pF`、`C_ext = 141.80 pF`、`Q = 34.8`。也就是说，除了线圈自己的 6.96 pF，还要并大约 142 pF 的电容。实际板上会用 `C0 + C1 + C2` 几个位置拼出来，留一个可调的位置。
+输出是 `C_total = 148.77 pF`、`C_ext = 141.81 pF`、`Q = 35.0`（AN4974 原文按它的实测值算得 `Q = 34.8`，差别只在舍入）。也就是说，除了线圈自己的 6.96 pF，还要并大约 142 pF 的电容。实际板上会用 `C0 + C1 + C2` 几个位置拼出来，留一个可调的位置。
 
 Q 值不是越高越好。Q 越高，谐振越尖锐、场越强，但载波包络的上升/下降越慢。ISO 14443A 的 106 kbit/s 用的是 100% ASK，包络必须在规定时间内完成跳变；AN4974 §4 按带宽时间积算出，106 kbit/s 下 Q 的**上限是 41**。超过这个值，波形就不符合标准，表现为读卡时好时坏。Q 太高时在天线两端并一个阻尼电阻，按 `RT = Q · 2πfL` 估算：AN4974 的算例把 Q 从 34.8 降到 8，取 `RT = 631 Ω`，实际用 820 Ω 的电阻并在天线两端。
 
@@ -264,7 +264,7 @@ static int rc522_transceive(const uint8_t *send, uint8_t len,
                             uint8_t *back, uint8_t *back_len,
                             uint8_t tx_last_bits)
 {
-    rc522_write(RC522_REG_COMMAND, 0x0F);        /* Idle */
+    rc522_write(RC522_REG_COMMAND, 0x00);        /* Idle */
     rc522_write(RC522_REG_COMIRQ, 0x7F);         /* 清中断标志 */
     rc522_write(RC522_REG_FIFO_LEVEL, 0x80);     /* FlushBuffer */
     rc522_write(RC522_REG_BITFRAMING, tx_last_bits);
@@ -300,7 +300,7 @@ if (rc522_transceive(&reqa, 1, atqa, &n, 7) == 0 && n == 2) {
 }
 ```
 
-多张卡同时在场时，`ATQA` 可能发生位冲突，`CollReg` 会记录第一个冲突位。真正的防冲突要按位逐级筛选，不能只读一次 `ATQA` 就认为只有一张卡。AN10833 也明确提醒：不要用 `ATQA` 判断卡型，它可能被冲突污染。
+多张卡同时在场时，`ATQA` 可能发生位冲突，`CollReg` 会记录第一个冲突位。真正的防冲突要按位逐级筛选，不能只读一次 `ATQA` 就认为只有一张卡。AN10833 的识别流程也是先用 ATQA/SAK 缩小范围再逐级确认：ATQA 的编码只反映 UID 长度与协议信息，单看它不足以定卡型。
 
 ## 14443B 与 15693：换协议不是换天线
 
@@ -324,7 +324,7 @@ MIFARE Classic 1K 的存储是 16 个扇区，每扇区 4 个块，每块 16 字
 static bool mifare_auth(uint8_t block, uint8_t key_type,
                         const uint8_t key[6], const uint8_t uid[4])
 {
-    rc522_write(RC522_REG_COMMAND, 0x0F);        /* Idle */
+    rc522_write(RC522_REG_COMMAND, 0x00);        /* Idle */
     rc522_write(RC522_REG_COMIRQ, 0x7F);
     rc522_write(RC522_REG_FIFO_LEVEL, 0x80);
     rc522_write(RC522_REG_FIFO_DATA, 0x0E);      /* MFAuthent */
@@ -388,9 +388,9 @@ Crypto1 是厂商专有算法，认证只证明「双方知道同一把密钥」
 
 ## 参考资料
 
-- NXP，MFRC522 数据手册 Rev 3.9（2016）：[MFRC522.pdf](https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf)，§2、§3、Table 1、§8.1.2.3、§9.3.4.8、Table 20。
+- NXP，MFRC522 数据手册 Rev 3.9（2016）：[MFRC522.pdf](https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf)，§2、§3、Table 1、§8.1.2.3、§9.3.4.8、§10.3 Table 149（命令码：Idle 0x00、Transceive 0x0C、MFAuthent 0x0E、SoftReset 0x0F）、Table 20。
 - ST，ST25R3911B 数据手册：[st25r3911b.pdf](https://www.st.com/resource/en/datasheet/st25r3911b.pdf)，Features、Table 6、Anticollision 一节。
 - ST，AN4974《Antenna matching for ST25R3911B/ST25R391x devices》：[AN4974.pdf](https://www.st.com/resource/en/application_note/an4974-antenna-matching-for-st25r3911bst25r391x-devices-stmicroelectronics.pdf)，§4、§5。
 - ST，AN5276《Antenna design for ST25R3916/16B family》：[AN5276.pdf](https://www.st.com/resource/en/application_note/dm00591454.pdf)，§5.2。
-- NXP，MF1S50YYX_V1 数据手册 Rev 3.2：[MF1S50YYX_V1.pdf](https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf)，Table 9、§8.2.4、§8.6.3。
-- NXP，AN10833《MIFARE type identification procedure》：[AN10833.pdf](https://www.nxp.com/docs/en/application-note/AN10833.pdf)，§2.3、§2.4、Table 4。
+- NXP，MF1S50YYX_V1 数据手册 Rev 3.0（2014）：[MF1S50YYX_V1.pdf](https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf)，Table 9（命令码）、§8.2.4（三轮认证）、§8.6.3（sector trailer）。
+- NXP，AN10833《MIFARE type identification procedure》：[AN10833.pdf](https://www.nxp.com/docs/en/application-note/AN10833.pdf)，§4（Type Identification Coding）、Table 5、Table 6（SAK 编码）。
