@@ -66,7 +66,7 @@ stateDiagram-v2
 | 参数 | 默认值 | 说明 |
 | --- | --- | --- |
 | `net.core.somaxconn` | 4096（Linux 5.4 起；之前是 128） | `listen()` 的 backlog 超过它会被静默截断 |
-| `net.ipv4.tcp_max_syn_backlog` | ≥128 MB 内存时 1024，≤32 MB 时 128 | 每个 `SYN_RECV` 请求约占 304 字节 |
+| `net.ipv4.tcp_max_syn_backlog` | ≥128 MB 内存时 1024，≤32 MB 时 128，介于两者之间时 256 | 每个 `SYN_RECV` 请求约占 304 字节 |
 | `net.ipv4.tcp_syncookies` | 1 | 0 关闭；1 仅在 SYN 队列溢出时发；2 无条件发 |
 
 ```bash
@@ -137,7 +137,7 @@ A: ACK          "知道了"
 | 说法 | 事实 |
 | --- | --- |
 | “`tcp_fin_timeout` 控制 TIME_WAIT 时长” | 不对。它控制 orphan 的 `FIN_WAIT2` 超时，默认 60 秒；TIME_WAIT 的 60 秒是内核常量 |
-| “TIME_WAIT 多了就要开 `tcp_tw_reuse`” | `tcp_tw_reuse` 只影响**主动发起连接**的一方，且默认关闭；`tcp(7)` 说不要在没有专家建议时改它 |
+| “TIME_WAIT 多了就要开 `tcp_tw_reuse`” | `tcp_tw_reuse` 只影响**主动发起连接**的一方；`tcp(7)` 记为默认关闭，而当前内核文档 `ip-sysctl` 与源码的默认值是 2（只对回环流量生效），以本机 `cat` 到的值为准；`tcp(7)` 说不要在没有专家建议时改它 |
 | “`tcp_tw_recycle` 能加速回收” | 它在 Linux 4.12 已被移除，NAT 环境下会破坏连接；老系统里还设着就删掉 |
 | “TIME_WAIT 是服务端的问题” | TIME_WAIT 出现在主动关闭方。HTTP/1.0 短连接里服务端主动关，它就在服务端 |
 
@@ -158,6 +158,8 @@ ss -tan | awk 'NR>1 {print $1}' | sort | uniq -c | sort -rn
 1. 只作用于**主动发起连接**的一方，被动接受连接的服务端用不上；
 2. 新连接的序列号必须大于旧连接最后一个序列号，避免旧报文被新连接误收；
 3. Linux 实现还依赖时间戳选项来判断旧报文是否已经过期，所以它不是纯粹的“端口开关”。
+
+还有一个容易抄错的默认值：`tcp(7)` 写的是 disabled，但当前内核文档 `ip-sysctl` 和内核源码把默认值设为 **2**，含义是只对回环流量启用；0/1/2 分别是关闭、全局启用、仅回环。所以“新机器上默认没开”这句话不一定成立，判断前先 `cat /proc/sys/net/ipv4/tcp_tw_reuse`。
 
 如果目标是“客户端短连接太多”，优先做连接复用、长连接或连接池；只有在确实无法改应用、且理解上述前提时，才考虑 `tcp_tw_reuse`。服务端出现大量 TIME_WAIT，正确做法是让客户端主动关、或改成短连接以外的模型，而不是在服务端调这个参数。
 
@@ -272,7 +274,7 @@ TCP 头里的窗口字段只有 16 位，不启用窗口缩放时最大 64 kB；
 | `net.core.somaxconn` | 4096 | `listen()` backlog 上限 | accept 队列溢出且应用已及时 `accept()` |
 | `net.ipv4.tcp_max_syn_backlog` | 1024（内存充足时） | 半连接队列 | SYN 队列溢出且不是攻击 |
 | `net.ipv4.tcp_syncookies` | 1 | SYN 洪水防护 | 一般保持 1，不拿来当常规扩容 |
-| `net.ipv4.tcp_tw_reuse` | 0 | 复用 TIME_WAIT 做出向连接 | 仅客户端短连接多，且理解时间戳前提 |
+| `net.ipv4.tcp_tw_reuse` | `tcp(7)` 记为 disabled；`ip-sysctl` 与当前源码为 2（仅回环） | 复用 TIME_WAIT 做出向连接 | 仅客户端短连接多，且理解时间戳前提 |
 | `net.ipv4.tcp_fin_timeout` | 60 | orphan `FIN_WAIT2` 超时 | 确实有大量 orphan 的 FIN_WAIT2 |
 | `net.ipv4.tcp_keepalive_time` | 7200 | 空闲多久开始探活 | 长连接需要更快发现死对端 |
 | `net.ipv4.tcp_keepalive_intvl` | 75 | 探活间隔 | 配合上一个参数 |
