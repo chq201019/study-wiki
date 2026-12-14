@@ -467,6 +467,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '步进电机（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/stepper/index'},
+      items: [
+        'hardware/stepper/index',
+        'hardware/stepper/01-driver-microstep',
+        'hardware/stepper/02-motion-stall',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
