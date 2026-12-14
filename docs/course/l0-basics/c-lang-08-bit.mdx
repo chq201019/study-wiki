@@ -130,7 +130,7 @@ uint32_t write_field(uint32_t reg, uint32_t v) {
 
 ### 11.4 整数提升与有符号右移
 
-C 在做算术前会把窄于 `int` 的类型**提升（integer promotion）**成 `int`。cppreference 的转换规则：能装下原类型所有值的 `int` 就转 `int`，否则转 `unsigned int`。所以 `uint8_t` 一参与运算就变成了 32 位 `int`：
+C 在做算术前会把窄于 `int` 的类型**提升（integer promotion）**成 `int`。cppreference 的转换规则：能装下原类型所有值的 `int` 就转 `int`，否则转 `unsigned int`。所以 `uint8_t` 一参与运算就变成 `int`——在 ESP32、Cortex-M 这类 32 位 `int` 平台上就是 32 位；在 `int` 只有 16 位的 AVR 上则是 16 位：
 
 ```c
 uint8_t v = 0x0F;
@@ -142,7 +142,7 @@ printf("~v 在表达式里 = 0x%X；截回 uint8_t = 0x%X\n",
 ~v 在表达式里 = 0xFFFFFFF0；截回 uint8_t = 0xF0
 ```
 
-`~v` 不是 `0xF0` 而是 `0xFFFFFFF0`，因为 `v` 先被提升成 `int`，取反把高 24 位也翻了。赋值回 `uint8_t` 时截断，结果才对；可一旦写成 `if (~v == 0xF0)`，比较的就是 32 位值，永远不成立。
+在 32 位 `int` 平台上，`~v` 不是 `0xF0` 而是 `0xFFFFFFF0`，因为 `v` 先被提升成 `int`，取反把高 24 位也翻了。赋值回 `uint8_t` 时截断，结果才对；可一旦写成 `if (~v == 0xF0)`，比较的就是 32 位值，永远不成立。
 
 移位还有三条硬规则（cppreference 的算术运算符条目）：
 
@@ -176,7 +176,7 @@ printf("~v 在表达式里 = 0x%X；截回 uint8_t = 0x%X\n",
 
 ### 11.6 循环移位与 CRC
 
-C 没有循环移位运算符，得自己拼：左移 n 位、右移 `位宽 − n` 位，再或起来。**n 为 0 时要单独返回**，否则会算出"右移 8 位"，那是未定义行为：
+C 没有循环移位运算符，得自己拼：左移 n 位、右移 `位宽 − n` 位，再或起来。n 为 0 时 `8 − n = 8`：`uint8_t` 先提升成 `int`，`v >> 8` 在 32 位 `int` 上其实合法（得 0），结果仍然是 `v`。所以下面单独返回不是为了躲 UB，而是为了不依赖"提升后位宽一定大于 8"——把同一个模板换成 32 位类型时，n=0 就会算出右移 32 位，那才是未定义行为：
 
 ```c
 static uint8_t rotl8(uint8_t v, unsigned n) {

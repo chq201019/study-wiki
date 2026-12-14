@@ -380,7 +380,7 @@ int main(void) {
 p 是空的，不能顺它找值
 ```
 
-**NULL** 是一个约定的"空地址"常量，专门用来表示"这张卡不指向任何房间"。`NULL` 本身是实现定义的**空指针常量**：可能是 `0`、`0L` 或 `(void *)0`；C23 起标准还提供了关键字 `nullptr`（类型 `nullptr_t`）。拿 `*NULL` 找值，程序会当场崩溃（这其实是好事——把错误亮出来，好过悄悄搞坏数据）。
+**NULL** 是一个约定的"空地址"常量，专门用来表示"这张卡不指向任何房间"。`NULL` 本身是实现定义的**空指针常量**：可能是 `0`、`0L` 或 `(void *)0`；C23 起标准还提供了关键字 `nullptr`（类型 `nullptr_t`）。拿 `*NULL` 找值属于**未定义行为**：桌面系统上通常立刻段错误，但地址 0 在有些 MCU 上可能映射到有效存储，读到的只是垃圾值——别指望它一定崩，判空才是正解。
 
 ### 8.6 指针的类型决定"一步跨多远"
 
@@ -427,7 +427,7 @@ printf("sizeof(a)=%zu sizeof(a+0)=%zu sizeof(&a)=%zu\n",
 sizeof(a)=20 sizeof(a+0)=8 sizeof(&a)=8
 ```
 
-数组名**不退化**的场合只有三个：`sizeof` 的操作数、`&` 的操作数、以及用字符串字面量初始化字符数组。其余时候它就是首元素地址。
+数组名**不退化**的场合只有四类：`sizeof` 的操作数、`_Alignof` 的操作数（C11 起）、`&` 的操作数，以及用字符串字面量初始化字符数组；C23 还多了 `typeof`/`typeof_unqual`。其余时候它就是首元素地址。
 
 这也解释了函数参数的老问题：`void f(int a[5])` 和 `void f(int *a)` 是**同一个签名**，方括号里的 5 编译器根本不看。所以函数里 `sizeof(a)` 得到的是指针大小，数组长度必须另外传：
 
@@ -463,7 +463,7 @@ const char * const r = "abc"; // 两个都锁死
 
 | 名字 | 怎么来的 | 症状 | 怎么防 |
 | --- | --- | --- | --- |
-| 空指针 | 显式赋 `NULL`，或函数返回失败 | 解引用立即崩溃（好事） | 用前判空，失败路径早返回 |
+| 空指针 | 显式赋 `NULL`，或函数返回失败 | 桌面通常段错误；MCU 上不一定，属未定义行为 | 用前判空，失败路径早返回 |
 | 野指针 | 声明了没初始化 | 随机崩溃、改坏无关内存 | **声明即初始化**为 `NULL` 或真实地址 |
 | 悬空指针 | 指向的对象已失效 | 时好时坏，改完看不出来 | 作用域/`free` 之后立刻置 `NULL` |
 
@@ -506,7 +506,7 @@ char *end = NULL;
 long baud = strtol(num, &end, 10);   // 传 &end（char **），函数把停下的位置写进 end
 ```
 
-这里不能传 `end` 本身：那样函数只拿到一个副本，改不到你的变量。传 `&end` 才是"把 end 这个盒子的地址递进去"。ESP-IDF 里 `esp_wifi_get_config(if, &cfg)` 是同一个模式。
+这里不能传 `end` 本身：那样函数只拿到一个副本，改不到你的变量。传 `&end` 才是"把 end 这个盒子的地址递进去"。ESP-IDF 里 `esp_wifi_get_config(WIFI_IF_STA, &cfg)` 是同一个模式：第二个参数要的是 `wifi_config_t *`，所以递 `&cfg`。
 
 **返回指针**只有三种合法来源：
 
@@ -514,7 +514,7 @@ long baud = strtol(num, &end, 10);   // 传 &end（char **），函数把停下�
 2. 调用方传进来的缓冲区；
 3. 堆上分配的内存（谁分配谁释放，必须写清楚）。
 
-返回局部变量的地址是 100% 的 bug，编译器一般会给 `-Wreturn-local-addr` 警告，务必当错误处理。
+返回局部变量的地址是 100% 的 bug：GCC 会给 `-Wreturn-local-addr`，clang 给 `-Wreturn-stack-address`，务必当错误处理。
 
 ### 8.11 一张表收尾
 
@@ -567,3 +567,5 @@ long baud = strtol(num, &end, 10);   // 传 &end（char **），函数把停下�
 - cppreference，《printf / snprintf》：`snprintf` 最多写 bufsz−1 个字符、返回值是"忽略 bufsz 时本应写入"的长度——https://en.cppreference.com/w/c/io/fprintf
 - cppreference，《Undefined behavior》：解引用空指针、越界访问、修改字面量等情形——https://en.cppreference.com/w/c/language/behavior
 - GCC，《Warning Options》：`-Wwrite-strings`、`-Wsizeof-array-decay` 等警告的语义——https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html
+- Clang，《Diagnostics Reference》：`-Wreturn-stack-address`、`-Wsizeof-array-decay` 等诊断的语义——https://clang.llvm.org/docs/DiagnosticsReference.html
+- Espressif，《ESP-IDF Wi-Fi 编程指南》：`esp_wifi_get_config()` 的签名、`WIFI_IF_STA` 与 `wifi_config_t`——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html
