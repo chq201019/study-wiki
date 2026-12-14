@@ -1,0 +1,263 @@
+{
+  "round": 29,
+  "started_at": "2026-12-14T16:45:00+08:00",
+  "goal": "第 29 轮：backlog 仍为空，先提 3 个候选主题再选一个（本轮选模拟前端：电桥、RTD、热电偶与 4-20 mA）；复核上一轮的 4 页（L0 三课、步进驱动页）；从 chips/stm32 抽三页（USB CDC、Flash/EEPROM、CAN）补到 280 行以上；硬件板块首页加模拟前端入口",
+  "state_before": {
+    "pages": 754,
+    "status": {"baseline": 387, "expanded": 35, "verified": 99, "polished": 177, "created": 56},
+    "backlog_before": 0,
+    "last_commit": "7aaafb8",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 28 轮已上线并回写台账（754 页，TODO/占位 0，backlog 0）。本轮按 handover 要求先提候选主题、再选 E2；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 12",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "backlog_note": "backlog 为 0，按 handover 要求先提候选主题。本轮提 3 个：模拟前端（选中，上一轮已列为下一轮首选）、机器视觉（缺传感器手册）、功能安全（付费标准）。",
+    "candidate_topics": [
+      {
+        "slug": "hardware/analog-frontend",
+        "title": "模拟前端：电桥、RTD、热电偶与 4-20 mA",
+        "picked": true,
+        "why_gap": "全站「信号调理」「仪表放大器」「4-20mA」0 处，「电桥」3 处、「RTD」12 处、「热电偶」28 处都散在传感器页里；没有一页讲惠斯通电桥与激励、RTD 两线/三线/四线消除引线电阻、热电偶冷端补偿、仪表放大器与 PGA 的取舍、比例式测量、4-20 mA 环路与隔离、抗混叠滤波与地/保护环、误差预算。传感器栏目讲了选型和 I2C/ADC 校准，但「小信号怎么放大到 ADC」这一层是空的。",
+        "sources": [
+          "https://www.ti.com/lit/ds/symlink/ads124s08.pdf",
+          "https://www.analog.com/media/en/technical-documentation/data-sheets/AD7124-8.pdf",
+          "https://www.ti.com/lit/ds/symlink/ina333.pdf",
+          "https://www.analog.com/media/en/technical-documentation/data-sheets/AD8422.pdf"
+        ]
+      },
+      {
+        "slug": "hardware/vision",
+        "title": "机器视觉入门：摄像头接口、传感器与图像处理",
+        "picked": false,
+        "why_gap": "「机器视觉」「图像处理」各 1 处。",
+        "existing_coverage": "已有 L4 touch-camera（294 行，第 26 轮刚补）；单开栏目需要 OV2640/OV5640 的厂商手册，仍未核到稳定直链。"
+      },
+      {
+        "slug": "hardware/functional-safety",
+        "title": "功能安全：ISO 26262 / IEC 61508 与安全机制",
+        "picked": false,
+        "why_gap": "「功能安全」1 处、「ASIL」0 处、「锁步」0 处、「FMEDA」0 处。",
+        "existing_coverage": "ASIL/SIL、诊断覆盖率、FMEDA 的判据在付费标准里，厂商页只到器件级，按红线不做。"
+      }
+    ],
+    "handover_directions_check": {
+      "manufacturing": "已覆盖：manufacturing 4 页（262/291/297/256 行）。",
+      "linux_driver_dt": "已覆盖：linux/kernel-01～04（216/72/209/228 行）。",
+      "motor_foc": "步进与六步换相已完成；FOC 已有 01-foc-basics（304 行）与 02-foc-tuning（321 行），本轮不再加。",
+      "functional_safety": "缺口真实但判据在付费标准里，继续排后。"
+    },
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "板级数据源不在红线"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "缺厂商数据手册"},
+      {"path": "docs/hardware/boards/mcu/nrf52.mdx", "assertion_density": 136, "picked": false, "reason": "Nordic 站点 403"},
+      {"path": "docs/hardware/boards/esp/esp32-cam-board.mdx", "assertion_density": 134, "picked": false, "reason": "安信可裸板无官方手册"},
+      {"path": "docs/hardware/boards/linux/allwinner.mdx", "assertion_density": 133, "picked": false, "reason": "社区资料为主"},
+      {"path": "docs/course/l0-basics/c-lang-06-pointer.mdx", "lines": 413, "picked": true, "note": "第 28 轮扩写、从未过 V"},
+      {"path": "docs/course/l0-basics/c-lang-07-struct.mdx", "lines": 361, "picked": true, "note": "第 28 轮扩写、从未过 V"},
+      {"path": "docs/course/l0-basics/c-lang-08-bit.mdx", "lines": 290, "picked": true, "note": "第 28 轮扩写、从未过 V"},
+      {"path": "docs/hardware/stepper/01-driver-microstep.mdx", "lines": 328, "picked": true, "note": "第 28 轮新建、从未过 V"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/chips/stm32/usb-cdc.mdx", "lines": 193, "picked": true},
+      {"path": "docs/chips/stm32/flash-eeprom.mdx", "lines": 234, "picked": true},
+      {"path": "docs/chips/stm32/can.mdx", "lines": 220, "picked": true},
+      {"path": "docs/chips/stm32/dma-deep.mdx", "lines": 247, "picked": false, "reason": "离 280 只差 33 行，收益小，排后"},
+      {"path": "docs/chips/stm32/interrupt-deep.mdx", "lines": 252, "picked": false, "reason": "同上"},
+      {"path": "docs/chips/stm32/clock-deep.mdx", "lines": 237, "picked": false, "reason": "同上"}
+    ],
+    "e1_rationale": "handover 要求本轮从 chips/software 抽页。chips/stm32 里最薄的三页恰好是三条常用外设：USB CDC（193，描述符/枚举/收发）、Flash/EEPROM（234，擦写/模拟 EEPROM/寿命）、CAN（220，位时序/过滤器/收发）。三页都在 280 以下且互补，补到 280 后 STM32 外设线完整。",
+    "e2_rationale": "选模拟前端：缺口最实（信号调理/仪表放大器/4-20mA 全站 0 处）、权威源最稳（TI ADS124S08/INA333、ADI AD7124-8/AD8422 四份全部 200）、与现有页互补（sensors 讲选型、adc-dac 讲采样，本栏讲小信号怎么放大到 ADC）。"
+  },
+  "tasks": [
+    {
+      "id": "V-pointer",
+      "lane": "V",
+      "path": "docs/course/l0-basics/c-lang-06-pointer.mdx",
+      "title": "字符串与指针",
+      "strict": true,
+      "lines_before": 413,
+      "focus": "第 28 轮扩写、首次 V，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 字符串字面量存储与只读性、`\\0` 与 strlen 边界；② string.h 与 snprintf/strncpy 的坑；③ 指针类型/算术、数组退化、`&arr` 与 `arr`；④ const 四种位置；⑤ 空/野/悬空指针与防御写法；⑥ 指针与结构体（`->`、offsetof）；⑦ 传值与传指针；⑧ 代码 ≥3 段可编译性；⑨ 参考资料（cppreference C 指针/数组、GCC、Core Guidelines）逐条验证。",
+      "sources": [
+        "https://en.cppreference.com/w/c/language/pointer",
+        "https://en.cppreference.com/w/c/language/array",
+        "https://gcc.gnu.org/onlinedocs/"
+      ]
+    },
+    {
+      "id": "V-struct",
+      "lane": "V",
+      "path": "docs/course/l0-basics/c-lang-07-struct.mdx",
+      "title": "结构体与四个关键字",
+      "strict": true,
+      "lines_before": 361,
+      "focus": "第 28 轮扩写、首次 V，逐条核对（每条给结论）：① 结构体布局与对齐/填充、offsetof；② 位域布局、可移植性与寄存器映射；③ union 的用法（寄存器视图/字节序）；④ typedef/static/extern/volatile 的准确含义；⑤ 大结构体传参与返回的拷贝代价；⑥ 柔性数组；⑦ 代码 ≥3 段；⑧ 参考资料（cppreference C 结构体/位域、GCC、Core Guidelines）逐条验证。",
+      "sources": [
+        "https://en.cppreference.com/w/c/language/struct",
+        "https://en.cppreference.com/w/c/language/bit_field",
+        "https://gcc.gnu.org/onlinedocs/"
+      ]
+    },
+    {
+      "id": "V-bit-fnptr",
+      "lane": "V",
+      "path": "docs/course/l0-basics/c-lang-08-bit.mdx",
+      "title": "位运算与函数指针",
+      "strict": true,
+      "lines_before": 290,
+      "focus": "第 28 轮扩写、首次 V，逐条核对（每条给结论）：① 六个位运算符与优先级；② 置位/清位/取反/测位宏；③ 有符号右移、整数提升与移位 UB；④ 位域 vs 掩码；⑤ 循环移位与 CRC 的位运算实现；⑥ 函数指针声明/赋值/调用与回调表；⑦ 函数指针在状态机/驱动表/中断向量的用法；⑧ 代码 ≥3 段；⑨ 参考资料（cppreference 优先级/位域、GCC、Core Guidelines）逐条验证。",
+      "sources": [
+        "https://en.cppreference.com/w/c/language/operator_precedence",
+        "https://en.cppreference.com/w/c/language/bit_field",
+        "https://gcc.gnu.org/onlinedocs/"
+      ]
+    },
+    {
+      "id": "V-stepper-driver",
+      "lane": "V",
+      "path": "docs/hardware/stepper/01-driver-microstep.mdx",
+      "title": "驱动与细分：电流斩波、衰减模式与 Vref",
+      "strict": true,
+      "lines_before": 328,
+      "focus": "第 28 轮新建、首次 V，逐条核对（每条给结论）：① 两相结构与单极/双极接法；② H 桥与电流斩波、慢/快/混合衰减；③ 细分与微步精度、转矩波动；④ A4988/DRV8825/TMC2209 的电压/电流/细分/接口对比；⑤ Vref 公式、RSense 与相电流有效值/峰值；⑥ Step/Dir 时序与使能/睡眠；⑦ TMC2209 UART 与 StallGuard；⑧ 散热与布局；⑨ 代码 ≥3 段；⑩ 参考资料（A4988、DRV8825、TMC2209）逐条验证。",
+      "sources": [
+        "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf",
+        "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+        "https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_datasheet_rev1.17.pdf"
+      ]
+    },
+    {
+      "id": "E1-usb-cdc",
+      "lane": "E1",
+      "path": "docs/chips/stm32/usb-cdc.mdx",
+      "title": "USB CDC：把 STM32 变成串口",
+      "strict": true,
+      "lines_before": 193,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留为什么用 USB、硬件要求、描述符、CubeMX、收发、枚举排查、坑）：① USB 2.0 全速的电气与 D+/D- 上拉；② 描述符树（device/config/interface/endpoint/string）与 CDC 的类描述符；③ 端点缓冲与 FIFO、双缓冲；④ 收发 API（CDC_Transmit_FS/CDC_Receive_FS）与阻塞/非阻塞；⑤ 枚举失败的排查顺序（供电、时钟 48 MHz、描述符长度、字符串编码）；⑥ 与 VCP 驱动、WinUSB 的差别；⑦ 代码 ≥3 段；⑧ mermaid：枚举流程；⑨ 表格 ≥3；⑩ `## 参考资料` ≥3 条（RM0008 的 USB 章节、USB 2.0 规范、ST 的 USB 应用笔记）。",
+      "sources": [
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://usb.org/document-library/usb-20-specification",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+      ]
+    },
+    {
+      "id": "E1-flash-eeprom",
+      "lane": "E1",
+      "path": "docs/chips/stm32/flash-eeprom.mdx",
+      "title": "Flash 与 EEPROM：擦写、寿命与模拟 EEPROM",
+      "strict": true,
+      "lines_before": 234,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留坏消息、基本操作、存在哪里、EEPROM 模拟、减少写入、换器件、坑）：① Flash 的页/扇区结构与擦除粒度；② 解锁/擦除/编程/校验的寄存器序列与等待周期；③ 写前擦除、写保护与选项字节；④ EEPROM 模拟（两页乒乓、日志式、掉电安全）；⑤ 寿命算术（擦写次数、写放大、磨损均衡）；⑥ 何时换 FRAM/MRAM/外部 EEPROM；⑦ 代码 ≥3 段；⑧ mermaid：写入流程；⑨ 表格 ≥3；⑩ `## 参考资料` ≥3 条（RM0008 的 Flash 章节、DS5319、ST 的 EEPROM 模拟应用笔记）。",
+      "sources": [
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+        "https://www.st.com/resource/en/application_note/an2592-stm32f10xxx-flash-memory-microcontrollers-stmicroelectronics.pdf"
+      ]
+    },
+    {
+      "id": "E1-can",
+      "lane": "E1",
+      "path": "docs/chips/stm32/can.mdx",
+      "title": "CAN：bxCAN 的位时序、过滤器与收发",
+      "strict": true,
+      "lines_before": 220,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留仲裁、位时序、过滤器、中断、发送）：① CAN 2.0A/B 的帧格式与仲裁；② 位时序与采样点计算（BRP、TS1/TS2、SJW），给 500 kbit/s 算例；③ bxCAN 的过滤器组（屏蔽/列表、32/16 位、FIFO 分配）；④ 发送邮箱与优先级、回读；⑤ 中断与错误处理（TEC/REC、bus-off 恢复）；⑥ 环回/静默模式自测；⑦ 与 CAN FD 的边界；⑧ 代码 ≥3 段；⑨ mermaid：收发路径；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（RM0008 的 bxCAN 章节、ISO 11898-1 概述、TJA1051 数据手册）。",
+      "sources": [
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.nxp.com/docs/en/data-sheet/TJA1051.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+      ]
+    },
+    {
+      "id": "E2-afe-index",
+      "lane": "E2",
+      "path": "docs/hardware/analog-frontend/index.mdx",
+      "title": "模拟前端：电桥、RTD、热电偶与 4-20 mA",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（称重漂、温度跳、4-20 mA 读不准、小信号被噪声淹没）；② 信号链五段（传感器→激励→放大→滤波→ADC）；③ 三种典型信号（电桥 mV、RTD 电阻、热电偶 µV）与 4-20 mA 的差别；④ 两页目录与阅读顺序（01 电桥/RTD/热电偶 → 02 4-20 mA 与隔离）；⑤ 与站内分工（sensors 讲选型、adc-dac 讲采样、power 讲电源、pcb 讲地）；⑥ 安全边界（隔离、共模电压、热电偶浮空）。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/ads124s08.pdf",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/AD7124-8.pdf",
+        "https://www.ti.com/lit/ds/symlink/ina333.pdf"
+      ],
+      "links_required": ["docs/hardware/analog-frontend/01-bridge-rtd-tc.mdx", "docs/hardware/analog-frontend/02-4-20ma-isolation.mdx"]
+    },
+    {
+      "id": "E2-bridge-rtd-tc",
+      "lane": "E2",
+      "path": "docs/hardware/analog-frontend/01-bridge-rtd-tc.mdx",
+      "title": "电桥、RTD 与热电偶：把微伏放大到 ADC",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-bridge-rtd-tc）：① 惠斯通电桥的输出公式、灵敏度与非线性；② 激励方式（恒压/恒流、比例式测量消除激励误差）；③ RTD 的 2/3/4 线接法与引线电阻误差、Pt100/Pt1000 的 Callendar-Van Dusen；④ 热电偶的 Seebeck 效应、冷端补偿（冰点/PT100/芯片补偿）与断线检测；⑤ 仪表放大器 vs PGA 的取舍（INA333/AD8422 的增益、CMRR、失调）；⑥ 滤波与抗混叠（RC、工频陷波）；⑦ 误差预算表（失调、增益、噪声、量化）；⑧ 代码/算例 ≥2（增益与分辨率、误差合成）；⑨ mermaid：信号链；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ADS124S08、AD7124-8、INA333、AD8422）。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/ads124s08.pdf",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/AD7124-8.pdf",
+        "https://www.ti.com/lit/ds/symlink/ina333.pdf",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/AD8422.pdf"
+      ],
+      "links_required": ["docs/hardware/analog-frontend/index.mdx", "docs/hardware/analog-frontend/02-4-20ma-isolation.mdx", "docs/hardware/sensors/03-adc-calibration.mdx"]
+    },
+    {
+      "id": "E2-4-20ma",
+      "lane": "E2",
+      "path": "docs/hardware/analog-frontend/02-4-20ma-isolation.mdx",
+      "title": "4-20 mA 与隔离：工业环路的读与写",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-4-20ma-isolation）：① 4-20 mA 环路的原理（电流传输抗压降/抗干扰、活零点）；② 两线/三线/四线变送器与环路供电；③ 接收端（采样电阻 + 高共模放大器/ADC、24 V 环路与功耗）；④ 发送端（XTR 类芯片/运放 + 晶体管）与校准；⑤ 隔离（数字隔离器/光耦、隔离电源）与地环流；⑥ 保护（反接、浪涌、TVS）与环路完整性；⑦ 精度与温漂、长线影响；⑧ 代码/算例 ≥2（采样电阻与量程、功耗预算）；⑨ mermaid：两线环路；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ADS124S08、AD7124-8、INA333）。",
+      "sources": [
+        "https://www.ti.com/lit/ds/symlink/ads124s08.pdf",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/AD7124-8.pdf",
+        "https://www.ti.com/lit/ds/symlink/ina333.pdf"
+      ],
+      "links_required": ["docs/hardware/analog-frontend/index.mdx", "docs/hardware/analog-frontend/01-bridge-rtd-tc.mdx", "docs/hardware/isolated-power/index.mdx"]
+    },
+    {
+      "id": "Q-hardware-index",
+      "lane": "Q",
+      "path": "docs/hardware/index.mdx",
+      "title": "硬件开发（板块首页）",
+      "strict": false,
+      "lines_before": 95,
+      "focus": "① 第 50 行标题「二十个横向专题」→「二十一个横向专题」；② 第 52 行「下面二十个专题」与第 65 行「这二十个专题」同步改成二十一；③ 专题表尾（步进电机行之后）加一行：| [**模拟前端**](./analog-frontend/) | 惠斯通电桥与激励、RTD 两/三/四线、热电偶冷端补偿、仪表放大器、4-20 mA 环路与隔离 | 称重/测温跳、4-20 mA 读不准、小信号被噪声淹没时 |。其余段落不动。"
+    }
+  ],
+  "sidebar_notes": [
+    "hardwareSidebar 在「步进电机（3 篇）」分类之后、「传感器与执行器（4 篇）」之前插入模拟前端分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: '模拟前端（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'hardware/analog-frontend/index'},\n  items: [\n    'hardware/analog-frontend/index',\n    'hardware/analog-frontend/01-bridge-rtd-tc',\n    'hardware/analog-frontend/02-4-20ma-isolation',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-029.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-029.json 无 4xx/5xx；ST 要带浏览器 UA",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 754 → 757 页，build/**/index.html ≥ 759",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净；若 publish 挂在 push 之后，按 HANDOVER 用 --skip-build 补部署"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-029.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 仍为 0，未新增条目）。",
+    "backlog 为 0，按 handover 要求先提 3 个候选：模拟前端（选中，上一轮已列为下一轮首选）、机器视觉（仍缺传感器手册）、功能安全（付费标准）。",
+    "V 四页全部是上一轮新建/扩写、从未过 V：pointer（413）、struct（361）、bit（290）、stepper/01（328）。l4 已核过，stm32-minimum-board/nrf52/esp32-cam/allwinner/servo 因数据源不在红线或不可访问跳过。",
+    "E1 按 handover 从 chips 抽三页：usb-cdc（193）、flash-eeprom（234）、can（220）。dma/interrupt/clock 三页离 280 只差 30～40 行，收益小，排后。",
+    "E2 选模拟前端（3 页）：信号调理/仪表放大器/4-20mA 全站 0 处；ADS124S08、AD7124-8、INA333、AD8422 四份数据手册全部 200。",
+    "Q 只有一条：hardware/index.mdx 二十→二十一 + 模拟前端专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（步进电机之后）。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常；INA333 首次 curl 000、复跑 200。",
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-029.json。"
+  ]
+}
