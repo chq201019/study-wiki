@@ -79,7 +79,7 @@ components/my_driver/
 | 参数 | 作用 | 要点 |
 | --- | --- | --- |
 | `SRCS` | 逐个列出源文件（`.c` `.cpp` `.S`） | 首选写法，新增文件不需要重跑 CMake |
-| `SRC_DIRS` | 递归收集目录下所有源文件 | 内部是 glob；新增文件后要 `idf.py reconfigure` |
+| `SRC_DIRS` | 收集目录**下一层**的源文件（不递归子目录） | 内部是 `file(GLOB ...)`；新增文件后要 `idf.py reconfigure` |
 | `EXCLUDE_SRCS` | 从 glob 结果里剔除文件 | 只和 `SRC_DIRS` 配合用 |
 | `INCLUDE_DIRS` | 公开头文件目录 | 会加进所有依赖者的搜索路径 |
 | `PRIV_INCLUDE_DIRS` | 私有头文件目录 | 只对本组件源文件可见，必须是相对路径 |
@@ -91,7 +91,7 @@ components/my_driver/
 | `WHOLE_ARCHIVE` | 整个静态库强制链入 | 插件式注册表（靠构造期自动注册）常用 |
 | `KCONFIG` / `KCONFIG_PROJBUILD` | 改 Kconfig 文件名 | 默认就是组件根目录的 `Kconfig` |
 
-不写任何源文件、只调 `idf_component_register()` 的组件叫**纯配置组件**：它只贡献 Kconfig 菜单，不产生库。
+不写任何源文件、只调 `idf_component_register()` 的组件叫**纯配置组件**：它只贡献 Kconfig 菜单，不产生静态库（构建系统为它建一个接口库）。
 
 ### 2.2 四步写一个组件
 
@@ -100,7 +100,7 @@ components/my_driver/
 ```cmake
 # components/my_driver/CMakeLists.txt
 idf_component_register(
-    SRC_DIRS "src"                     # 源文件目录：src/ 下所有 .c 都编译
+    SRC_DIRS "src"                     # 只编译 src/ 目录里的 .c（子目录要逐个列出）
     INCLUDE_DIRS "include"             # 对外暴露的头文件目录
     REQUIRES driver esp_timer          # 依赖的其它组件（公开依赖）
     PRIV_REQUIRES esp_hw_support       # 私有依赖：只有我自己用，不传给依赖我的组件
@@ -109,7 +109,7 @@ idf_component_register(
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wall)
 ```
 
-两个顺序上的硬规矩：`idf_component_register` 要**直接写在 CMakeLists 里**（不能包进函数或宏），并且尽量放在其它命令之前；`target_compile_options` 这类命令必须写在它**之后**，因为 `COMPONENT_LIB` 要到注册时才存在。
+两条顺序规矩：`idf_component_register` 要**直接写在 CMakeLists 里**（不能包进函数或宏），官方建议放在其它命令之前；`target_compile_options` 这类作用于组件库目标的命令要写在它**之后**——`COMPONENT_LIB` 变量早在 `idf_build_component` 阶段就设好了，但名为 `${COMPONENT_LIB}` 的库目标要到注册时才创建。
 
 **第二步：对外接口头文件**
 
@@ -263,7 +263,7 @@ endif()
 | --- | --- | --- | --- |
 | `if(CONFIG_IDF_TARGET_xxx)` | CMake 配置期 | 选不同的源文件、不同的编译选项 | 每个目标都要有对应分支 |
 | `#if CONFIG_IDF_TARGET_xxx` | C 预处理期 | 少量平台相关代码 | 分支里的代码不参与语法检查 |
-| `SOC_xxx_SUPPORTED` | C 预处理期 | 判断某个外设/容量是否存在（如 `SOC_WIFI_SUPPORTED`） | 宏来自 `soc/xxx_caps.h`，名字随芯片变化 |
+| `SOC_xxx_SUPPORTED` | C 预处理期 | 判断某个外设/容量是否存在（如 `SOC_WIFI_SUPPORTED`） | 宏来自 `soc/soc_caps.h`，名字随芯片变化 |
 | `REQUIRED_IDF_TARGETS` | 组件注册期 | 整个组件只支持某几个芯片 | 目标不符时直接报错，不会静默降级 |
 
 ```cmake
@@ -272,7 +272,7 @@ idf_component_register(SRCS "src/radio.c"
     REQUIRED_IDF_TARGETS esp32c6 esp32c3)
 ```
 
-`soc/xxx_caps.h` 是 ESP-IDF 硬件抽象层的一部分，里面是"这颗芯片的外设有哪些能力"的宏（通道数、DMA、FIFO 深度等），所以它比 `CONFIG_IDF_TARGET_*` 更适合表达"有没有这个能力"，而不是"是不是这颗芯片"。
+`soc/soc_caps.h` 是 ESP-IDF 硬件抽象层的一部分（按芯片放在 `components/soc/<target>/include/soc/`），里面是"这颗芯片的外设有哪些能力"的宏（通道数、DMA、FIFO 深度等），所以它比 `CONFIG_IDF_TARGET_*` 更适合表达"有没有这个能力"，而不是"是不是这颗芯片"。
 
 ## 6. Kconfig：让配置出现在 menuconfig 里
 
@@ -366,7 +366,7 @@ dependencies:
 dependencies:
   espressif/esp_modem:
     version: "^1.0.0"
-    require: public          # 等价于 REQUIRES；默认 private 等价于 PRIV_REQUIRES；no 表示只下载不链接
+    require: public          # 等价于 REQUIRES；默认 private 等价于 PRIV_REQUIRES；no 表示只下载、不加进依赖（不参与编译链接）
     rules:                   # 全部条件为真才启用
       - if: "idf_version >=5.0"
       - if: target in ["esp32", "esp32s3"]
@@ -374,7 +374,7 @@ dependencies:
 
 `matches` 是"任一条件为真"，`rules` 是"全部条件为真"。条件里能用 `idf_version`、`target`、`$CONFIG{...}`。这些判断发生在依赖求解阶段，比在 `CMakeLists.txt` 里写 `if(CONFIG_...)` 更可靠。
 
-**`dependencies.lock` 的定位**：它由管理器自动生成、**不要手改**，记录了这次解析出的每个组件的确切版本和来源。把它提交到 git，别人 clone 下来才能装出同一套版本；`managed_components/` 则是下载缓存，不要提交。工程里一个 `idf_component.yml` 都没有时，管理器不会生成 lock 文件。
+**`dependencies.lock` 的定位**：它由管理器自动生成、**不要手改**，记录了这次解析出的每个组件的确切版本和来源。只依赖注册表/Git 组件时把它提交到 git，别人 clone 下来才能装出同一套版本；如果清单里有本地 `path` 依赖，官方明确建议**不要**提交（lock 文件会存下本机路径）。`managed_components/` 则是下载缓存，不要提交。工程里一个 `idf_component.yml` 都没有时，管理器通常不会生成 lock 文件。
 
 搜组件：去 components.espressif.com 按功能搜（"oled"、"mcp4725"……），README 里就有用法。
 
@@ -449,7 +449,7 @@ idf.py size-components        # 按组件看固件占用
 | 组件目录没有 `CMakeLists.txt` | 组件"消失"，头文件找不到 | 每个组件目录都要有 |
 | 组件名带大写或空格 | 链接目标名异常/路径报错 | 目录名用小写字母、数字、下划线 |
 | 直接改 `managed_components/` | 下次解析被覆盖 | 复制到 `components/` 再改，或用 `override_path` |
-| 提交了 `managed_components/` | 仓库巨大、版本冲突 | 只提交 `idf_component.yml` 与 `dependencies.lock` |
+| 提交了 `managed_components/` | 仓库巨大、版本冲突 | 只提交 `idf_component.yml`（以及无本地 `path` 依赖时的 `dependencies.lock`） |
 
 ## 参考资料
 
