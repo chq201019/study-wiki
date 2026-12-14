@@ -50,6 +50,10 @@ flowchart TD
 | `.dai_fmt` | 格式 + 时钟主从 | `SND_SOC_DAIFMT_I2S \| NB_NF \| CBC_CFC` |
 | `.init` | 板级初始化回调（配 MCLK、开功放） | 函数指针 |
 
+:::warning[6.x 的 dai_link 字段已经换了]
+上表里的 `.cpu_dai_name` / `.codec_dai_name` / `.platform_name` 是按名字填的老字段；当前内核的 `struct snd_soc_dai_link` 已经没有它们，改成 `cpus` / `codecs` / `platforms` 三个组件数组（`include/sound/soc.h`）。新代码照下面的 `SND_SOC_DAILINK_DEFS` + `SND_SOC_DAILINK_REG` 写，或者干脆只用设备树。
+:::
+
 `dai_fmt` 是最容易写错的一项，它由三段按位或起来：
 
 | 段 | 取值 | 含义 |
@@ -238,7 +242,7 @@ AIC3104 在 Linux 主线里由 `sound/soc/codecs/tlv320aic3x.c` 支持，同一�
 | 控件名 | 作用 | 对应寄存器 |
 | --- | --- | --- |
 | `PCM Playback Volume` | DAC 数字音量（0 ～ -63.5 dB，0.5 dB 步进） | R43/R44 |
-| `HP DAC Playback Volume` | 输出混音级：DAC 到耳放的音量（0 ～ -78.3 dB） | R47（左）/ R64（右） |
+| `HP DAC Playback Volume` | 输出混音级：DAC 到耳放的音量（ALSA TLV 报 0～-59 dB；寄存器低段实际到 -78.3 dB，再低按 mute） | R47（左）/ R64（右） |
 | `HP Playback Volume` | 输出脚音量（0 ～ 9 dB，1 dB 步进） | R51/R65 的 D7:D4 |
 | `Output Driver Power-On time` | 上电延时，压爆音 | R42 的 D7:D4 |
 | `ADC HPF Cut-off` | 录音高通截止频率 | R12 |
@@ -403,5 +407,6 @@ idf.py build flash monitor
 2. Linux 内核文档，《Dynamic Audio Power Management for Portable Devices》：widget 与 route 的定义、四个电源域、widget 类型表、route 的「接收端/路径/来源」写法、debugfs 与 `dapm_pop_time`。[https://docs.kernel.org/sound/soc/dapm.html](https://docs.kernel.org/sound/soc/dapm.html)
 3. Linux 内核文档，《ASoC Machine Driver》：`snd_soc_card` 与 `snd_soc_dai_link` 的字段、`SND_SOC_DAILINK_DEFS`、`devm_snd_soc_register_card`、时钟由 machine 驱动负责。[https://docs.kernel.org/sound/soc/machine.html](https://docs.kernel.org/sound/soc/machine.html)
 4. Linux 内核绑定文档，`Documentation/devicetree/bindings/sound/simple-card.yaml`（`simple-audio-card` 的 format 枚举、mclk-fs、widgets/routing、dai-link 子节点）与 `ti,tlv320aic3x.yaml`（compatible 列表、`ai3x-micbias-vg`、`ai3x-ocmv`、四个电源属性、AIC3104 可用的引脚名）。[simple-card.yaml](https://raw.githubusercontent.com/torvalds/linux/master/Documentation/devicetree/bindings/sound/simple-card.yaml)、[ti,tlv320aic3x.yaml](https://raw.githubusercontent.com/torvalds/linux/master/Documentation/devicetree/bindings/sound/ti,tlv320aic3x.yaml)
-5. Linux 内核源码，`sound/soc/codecs/tlv320aic3x.c` 与 `tlv320aic3x-i2c.c`：DAI 名 `tlv320aic3x-hifi`、`symmetric_rate = 1`、compatible 与 I2C 驱动名、用户态控件名。[tlv320aic3x.c](https://raw.githubusercontent.com/torvalds/linux/master/sound/soc/codecs/tlv320aic3x.c)
-6. 乐鑫，《ESP-ADF》文档：v3.0 与 v2.x 的分支与不兼容说明、ESP Board Manager 的 `idf.py bmgr` 用法；v2.x API Reference 的 `audio_pipeline_init`/`audio_pipeline_link`、`i2s_stream_init`/`i2s_stream_set_clk`、`audio_hal_init`/`audio_hal_set_volume`（0～100）与 `audio_hal_codec_config_t` 字段。[v3 文档](https://docs.espressif.com/projects/esp-adf/en/latest/)、[v2.x API](https://docs.espressif.com/projects/esp-adf/en/release-v2.x/api-reference/index.html)
+5. Linux 内核源码，`sound/soc/codecs/tlv320aic3x.c` 与 `tlv320aic3x-i2c.c`：DAI 名 `tlv320aic3x-hifi`、`symmetric_rate = 1`、compatible 与 I2C 驱动名、用户态控件名，以及 `output_stage_tlv` 的 0～-59 dB TLV 与 -78.3 dB 实际档位。[tlv320aic3x.c](https://raw.githubusercontent.com/torvalds/linux/master/sound/soc/codecs/tlv320aic3x.c)
+6. Linux 内核源码，`include/sound/soc.h`：`struct snd_soc_dai_link` 用 `cpus` / `codecs` / `platforms` 组件数组，不再有 `.cpu_dai_name` / `.codec_dai_name` / `.platform_name`。[soc.h](https://raw.githubusercontent.com/torvalds/linux/master/include/sound/soc.h)
+7. 乐鑫，《ESP-ADF》文档：v3.0 与 v2.x 的分支与不兼容说明、ESP Board Manager 的 `idf.py bmgr` 用法；v2.x API Reference 的 `audio_pipeline_init`/`audio_pipeline_link`、`i2s_stream_init`/`i2s_stream_set_clk`、`audio_hal_init`/`audio_hal_set_volume`（0～100）与 `audio_hal_codec_config_t` 字段。[v3 文档](https://docs.espressif.com/projects/esp-adf/en/latest/)、[v2.x API](https://docs.espressif.com/projects/esp-adf/en/release-v2.x/api-reference/index.html)
