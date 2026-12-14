@@ -1,0 +1,261 @@
+{
+  "round": 28,
+  "started_at": "2026-12-14T15:30:00+08:00",
+  "goal": "第 28 轮：backlog 仍为空，先提 3 个候选主题再选一个（本轮选步进电机：驱动 IC、细分与运动控制）；复核上一轮的 4 页（状态机、Arduino 库、存储、六步换相）；把 L0 的字符串与指针、结构体、位运算与函数指针三课补到 280 行以上；硬件板块首页加步进电机入口",
+  "state_before": {
+    "pages": 751,
+    "status": {"baseline": 389, "expanded": 35, "verified": 95, "polished": 178, "created": 54},
+    "backlog_before": 0,
+    "last_commit": "9ddf0e9",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 27 轮已上线并回写台账（751 页，TODO/占位 0，backlog 0）。本轮按 handover 要求先提候选主题、再选 E2；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 12",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "backlog_note": "backlog 为 0，按 handover 要求先提候选主题。本轮提 3 个：步进电机（选中）、模拟前端（真缺口但排后）、机器视觉（仍缺传感器手册）。",
+    "candidate_topics": [
+      {
+        "slug": "hardware/stepper",
+        "title": "步进电机：驱动 IC、细分与运动控制",
+        "picked": true,
+        "why_gap": "全站「步进电机」3 处、「细分」2 处、「A4988」1 处、「TMC2209」「DRV8825」0 处；电机栏目只有 FOC 两页与六步换相三页，没有一页讲两相步进电机的 H 桥与电流斩波、慢/快/混合衰减、细分与微步精度、A4988/DRV8825/TMC2209 的电流设定（Vref/RSense）、Step/Dir 接口与 UART 配置、矩频曲线与共振、梯形/S 曲线加减速、失步与 StallGuard 无感归零。3D 打印机、CNC、云台都要用。",
+        "sources": [
+          "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf",
+          "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+          "https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_datasheet_rev1.17.pdf"
+        ]
+      },
+      {
+        "slug": "hardware/analog-frontend",
+        "title": "模拟前端：电桥、RTD、热电偶与 4-20 mA",
+        "picked": false,
+        "why_gap": "「信号调理」「仪表放大器」「4-20mA」全站 0 处；传感器栏目有选型、I2C、ADC 校准、融合，但没有一页讲电桥激励、RTD 三线/四线、热电偶冷端补偿、4-20 mA 环路与隔离。",
+        "existing_coverage": "TI ADS124S08 与 ADI AD7124-8 数据手册都可访问（200），是下一轮 E2 的首选；本轮先做步进电机。"
+      },
+      {
+        "slug": "hardware/vision",
+        "title": "机器视觉入门：摄像头接口、传感器与图像处理",
+        "picked": false,
+        "why_gap": "「机器视觉」「图像处理」各 1 处。",
+        "existing_coverage": "已有 L4 touch-camera（294 行，第 26 轮刚补）；单开栏目需要 OV2640/OV5640 的厂商手册，仍未核到稳定直链。"
+      }
+    ],
+    "handover_directions_check": {
+      "manufacturing": "已覆盖：manufacturing 4 页（262/291/297/256 行）。",
+      "linux_driver_dt": "已覆盖：linux/kernel-01～04（216/72/209/228 行）。",
+      "motor_foc": "FOC 与六步换相均已覆盖（304/321/333/354 行）；本轮补步进，三者凑齐。",
+      "functional_safety": "缺口真实但判据在付费标准里，继续排后。"
+    },
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "板级数据源不在红线"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "缺厂商数据手册"},
+      {"path": "docs/hardware/boards/mcu/nrf52.mdx", "assertion_density": 136, "picked": false, "reason": "Nordic 站点 403"},
+      {"path": "docs/hardware/boards/esp/esp32-cam-board.mdx", "assertion_density": 134, "picked": false, "reason": "安信可裸板无官方手册"},
+      {"path": "docs/hardware/boards/linux/allwinner.mdx", "assertion_density": 133, "picked": false, "reason": "社区资料为主"},
+      {"path": "docs/course/l2-programming-model/state-machine.mdx", "lines": 408, "picked": true, "note": "第 27 轮扩写、从未过 V"},
+      {"path": "docs/course/l3-arduino/02-library.mdx", "lines": 306, "picked": true, "note": "第 27 轮扩写、从未过 V"},
+      {"path": "docs/course/l6-system/storage.mdx", "lines": 289, "picked": true, "note": "第 27 轮扩写、从未过 V"},
+      {"path": "docs/hardware/bldc-esc/01-six-step.mdx", "lines": 333, "picked": true, "note": "第 27 轮新建、从未过 V"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/course/l0-basics/c-lang-06-pointer.mdx", "lines": 192, "picked": true},
+      {"path": "docs/course/l0-basics/c-lang-07-struct.mdx", "lines": 127, "picked": true},
+      {"path": "docs/course/l0-basics/c-lang-08-bit.mdx", "lines": 100, "picked": true},
+      {"path": "docs/course/l4-peripherals/audio.mdx", "lines": 130, "picked": false, "reason": "与 audio-i2s（272 行）和 codec 栏目重叠"},
+      {"path": "docs/course/l3-arduino/framework-nature.mdx", "lines": 129, "picked": false, "reason": "与 esp-basics 框架课重叠"},
+      {"path": "docs/hardware/linux/testing-strategy.mdx", "lines": 142, "picked": false, "reason": "与 software/testing 的分层重叠"}
+    ],
+    "e1_rationale": "L0 是全书入口，但「字符串与指针」（192）、「结构体与四个关键字」（127）、「位运算与函数指针」（100）三课明显偏薄，而它们正是嵌入式 C 的分水岭。补到 280 后，L0 从「语法入门」变成「能读懂驱动代码」。",
+    "e2_rationale": "选步进电机：缺口最实（TMC2209/DRV8825 全站 0 处、A4988 仅 1 处）、权威源最稳（Allegro A4988、TI DRV8825、Trinamic TMC2209 三份数据手册全部 200）、与现有页互补（motor 讲 FOC、bldc-esc 讲六步，本栏讲开环位置控制）。"
+  },
+  "tasks": [
+    {
+      "id": "V-state-machine",
+      "lane": "V",
+      "path": "docs/course/l2-programming-model/state-machine.mdx",
+      "title": "状态机：三种写法与落地",
+      "strict": true,
+      "lines_before": 408,
+      "focus": "第 27 轮扩写、首次 V，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 状态/事件建模；② switch 写法的骨架与转移宏；③ 表驱动（状态×事件矩阵）与函数指针；④ C++ 状态模式与多态开销；⑤ 进入/退出动作、守卫、层次状态；⑥ 超时与看门狗；⑦ 按键长按/短按例子的可测试性；⑧ 代码 ≥3 段可编译性；⑨ 参考资料（QP/C、FreeRTOS、Zephyr）逐条验证。",
+      "sources": [
+        "https://www.state-machine.com/qpc/",
+        "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+        "https://docs.zephyrproject.org/latest/kernel/index.html"
+      ]
+    },
+    {
+      "id": "V-arduino-library",
+      "lane": "V",
+      "path": "docs/course/l3-arduino/02-library.mdx",
+      "title": "写一个 Arduino 库：从 .h 到发布",
+      "strict": true,
+      "lines_before": 306,
+      "focus": "第 27 轮扩写、首次 V，逐条核对（每条给结论）：① library.properties 每个字段；② 头文件设计（guard/extern C/命名）；③ 类构造与 begin()；④ 与 ESP-IDF 组件的关系；⑤ examples/keywords.txt；⑥ 版本与 Library Manager 收录；⑦ 兼容矩阵与 CI；⑧ 代码 ≥3 段；⑨ 参考资料（Arduino 库规范、ESP-IDF build system、CMake）逐条验证。",
+      "sources": [
+        "https://arduino.github.io/arduino-cli/latest/library-specification/",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+        "https://cmake.org/documentation/"
+      ]
+    },
+    {
+      "id": "V-storage",
+      "lane": "V",
+      "path": "docs/course/l6-system/storage.mdx",
+      "title": "存储与文件系统：NVS、LittleFS 与掉电安全",
+      "strict": true,
+      "lines_before": 289,
+      "focus": "第 27 轮扩写、首次 V，逐条核对（每条给结论）：① NVS 键值模型、命名空间、类型与配额；② NVS 磨损与垃圾回收；③ LittleFS 日志结构与 API；④ 掉电安全写入（双缓冲、原子重命名、CRC）；⑤ 磨损均衡算术（擦写次数、写放大）；⑥ SD 卡与 FAT 边界；⑦ 故障表；⑧ 代码 ≥3 段；⑨ 参考资料（NVS、storage、分区表）逐条验证。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/nvs_flash.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/index.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html"
+      ]
+    },
+    {
+      "id": "V-six-step",
+      "lane": "V",
+      "path": "docs/hardware/bldc-esc/01-six-step.mdx",
+      "title": "六步换相：换相表、霍尔与无感启动",
+      "strict": true,
+      "lines_before": 333,
+      "focus": "第 27 轮新建、首次 V，逐条核对（每条给结论）：① BLDC 结构与反电势（梯形波/平顶）；② 六步换相表六个扇区的上下桥组合；③ 霍尔 120°/60° 安装与真值表；④ 无感反电势过零检测（比较器/ADC、滤波、延迟角）；⑤ PWM 调制（H-PWM/L-PWM、互补、死区、刹车）；⑥ 预定位/开环加速/切闭环；⑦ 限流与退磁、超前角；⑧ 失步/堵转表现；⑨ 代码 ≥3 段；⑩ 参考资料（AN885、AN1078、SimpleFOC）逐条验证。",
+      "sources": [
+        "https://ww1.microchip.com/downloads/en/Appnotes/00885a.pdf",
+        "https://ww1.microchip.com/downloads/en/Appnotes/01078B.pdf",
+        "https://simplefoc.com/"
+      ]
+    },
+    {
+      "id": "E1-pointer",
+      "lane": "E1",
+      "path": "docs/course/l0-basics/c-lang-06-pointer.mdx",
+      "title": "字符串与指针",
+      "strict": true,
+      "lines_before": 192,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留字符串、指针五步）：① 字符串字面量的存储与只读性、`\\0` 与 strlen 的边界；② string.h 常用函数与安全版本（snprintf/strncpy 的坑）；③ 指针的类型、算术、数组退化与 `&arr`/`arr` 的区别；④ const 的四种位置与只读指针；⑤ 空指针/野指针/悬空指针与防御写法；⑥ 指针与结构体（`->`、成员偏移）；⑦ 函数参数传指针与传值；⑧ 代码 ≥3 段；⑨ mermaid：内存布局；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（cppreference C 指针/字符串、GCC 文档、Core Guidelines）。",
+      "sources": [
+        "https://en.cppreference.com/w/c/language/pointer",
+        "https://en.cppreference.com/w/c/language/array",
+        "https://gcc.gnu.org/onlinedocs/"
+      ]
+    },
+    {
+      "id": "E1-struct",
+      "lane": "E1",
+      "path": "docs/course/l0-basics/c-lang-07-struct.mdx",
+      "title": "结构体与四个关键字",
+      "strict": true,
+      "lines_before": 127,
+      "target_lines": "280~340",
+      "focus": "补成完整一课：① 结构体的内存布局与对齐/填充、`offsetof`；② 位域（bit-field）的布局、可移植性与寄存器映射；③ 联合体（union）的用法（寄存器视图、字节序检测）；④ `typedef`/`static`/`extern`/`volatile` 四个关键字的准确含义与嵌入式场景；⑤ 结构体传参与返回（大结构体的拷贝代价）；⑥ 柔性数组与变长结构；⑦ 代码 ≥3 段；⑧ mermaid：内存布局；⑨ 表格 ≥3；⑩ `## 参考资料` ≥3 条（cppreference C 结构体/位域、GCC 文档、Core Guidelines）。",
+      "sources": [
+        "https://en.cppreference.com/w/c/language/struct",
+        "https://en.cppreference.com/w/c/language/bit_field",
+        "https://gcc.gnu.org/onlinedocs/"
+      ]
+    },
+    {
+      "id": "E1-bit-fnptr",
+      "lane": "E1",
+      "path": "docs/course/l0-basics/c-lang-08-bit.mdx",
+      "title": "位运算与函数指针",
+      "strict": true,
+      "lines_before": 100,
+      "target_lines": "280~340",
+      "focus": "补成完整一课：① 位运算的六个运算符与优先级陷阱（& | ^ ~ << >>）；② 置位/清位/取反/测位的宏与「不要用魔法数」；③ 有符号右移与整数提升、移位超位宽的未定义行为；④ 位域 vs 掩码的取舍；⑤ 循环移位与 CRC 的位运算实现；⑥ 函数指针的声明、赋值、调用与回调表；⑦ 函数指针在状态机/驱动表/中断向量里的用法；⑧ 代码 ≥3 段；⑨ mermaid：回调分发；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（cppreference C 运算符优先级/位域、GCC 文档、Core Guidelines）。",
+      "sources": [
+        "https://en.cppreference.com/w/c/language/operator_precedence",
+        "https://en.cppreference.com/w/c/language/bit_field",
+        "https://gcc.gnu.org/onlinedocs/"
+      ]
+    },
+    {
+      "id": "E2-stepper-index",
+      "lane": "E2",
+      "path": "docs/hardware/stepper/index.mdx",
+      "title": "步进电机：驱动 IC、细分与运动控制",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（3D 打印机丢步、电机发热、噪声大、细分怎么设、归零不准）；② 步进 vs 有刷 vs 无刷/FOC 的定位；③ 两页目录与阅读顺序（01 驱动与细分 → 02 运动与失步）；④ 最小系统：MCU + 驱动 IC + 电机 + 电源；⑤ 与站内分工（motor 讲 FOC、bldc-esc 讲六步、power 讲电源）；⑥ 安全边界（电机反电动势、断电自由滑行、共振）。",
+      "sources": [
+        "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf",
+        "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+        "https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_datasheet_rev1.17.pdf"
+      ],
+      "links_required": ["docs/hardware/stepper/01-driver-microstep.mdx", "docs/hardware/stepper/02-motion-stall.mdx"]
+    },
+    {
+      "id": "E2-stepper-driver",
+      "lane": "E2",
+      "path": "docs/hardware/stepper/01-driver-microstep.mdx",
+      "title": "驱动与细分：电流斩波、衰减模式与 Vref",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-driver-microstep）：① 两相步进的结构（A+/A-/B+/B-）与单极/双极接法；② H 桥与电流斩波（PWM 恒流、慢/快/混合衰减模式的区别与选用）；③ 细分（全步/半步/1/16/1/32）与微步精度、转矩波动；④ 三款驱动 IC 的对比（A4988、DRV8825、TMC2209：电压/电流/细分/接口/静音）；⑤ 电流设定（Vref 公式、RSense、实际相电流的有效值与峰值）；⑥ Step/Dir 时序（脉冲宽度、方向建立时间）与使能/睡眠；⑦ TMC2209 的 UART 配置与 StallGuard；⑧ 散热与 PCB 布局（裸焊盘、地、电流回路）；⑨ 代码 ≥3 段（脉冲生成、Vref 计算、UART 配置）；⑩ mermaid：电流环；⑪ 表格 ≥3；⑫ `## 参考资料` ≥3 条（A4988、DRV8825、TMC2209）。",
+      "sources": [
+        "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf",
+        "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+        "https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_datasheet_rev1.17.pdf"
+      ],
+      "links_required": ["docs/hardware/stepper/index.mdx", "docs/hardware/stepper/02-motion-stall.mdx", "docs/hardware/motor-driver.mdx"]
+    },
+    {
+      "id": "E2-stepper-motion",
+      "lane": "E2",
+      "path": "docs/hardware/stepper/02-motion-stall.mdx",
+      "title": "运动与失步：加减速、共振与无感归零",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-motion-stall）：① 矩频曲线与「为什么高速没力」；② 共振与中频振荡（表现、避开方法、细分/阻尼）；③ 梯形与 S 曲线加减速的生成（离散化、定时器/步进规划）；④ 丢步的成因（加速太猛、电流不足、共振、负载突变）与诊断；⑤ StallGuard/CoolStep 无感归零与堵转检测；⑥ 闭环步进（编码器）的取舍；⑦ 噪声与振动（细分、电流、机械）；⑧ 固件结构（运动队列、限位、急停）；⑨ 代码 ≥3 段（S 曲线、归零、堵转检测）；⑩ mermaid：运动规划；⑪ 表格 ≥3；⑫ `## 参考资料` ≥3 条（TMC2209、DRV8825、A4988）。",
+      "sources": [
+        "https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_datasheet_rev1.17.pdf",
+        "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+        "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf"
+      ],
+      "links_required": ["docs/hardware/stepper/index.mdx", "docs/hardware/stepper/01-driver-microstep.mdx", "docs/hardware/bldc-esc/index.mdx"]
+    },
+    {
+      "id": "Q-hardware-index",
+      "lane": "Q",
+      "path": "docs/hardware/index.mdx",
+      "title": "硬件开发（板块首页）",
+      "strict": false,
+      "lines_before": 94,
+      "focus": "① 第 50 行标题「十九个横向专题」→「二十个横向专题」；② 第 52 行「下面十九个专题」与第 65 行「这十九个专题」同步改成二十；③ 专题表尾（无刷电机行之后）加一行：| [**步进电机**](./stepper/) | 两相步进与 H 桥斩波、细分与电流设定、矩频曲线与共振、加减速与失步检测 | 做 3D 打印机、CNC、云台或遇到丢步/发热时 |。其余段落不动。"
+    }
+  ],
+  "sidebar_notes": [
+    "hardwareSidebar 在「无刷电机（3 篇）」分类之后、「传感器与执行器（4 篇）」之前插入步进电机分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: '步进电机（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'hardware/stepper/index'},\n  items: [\n    'hardware/stepper/index',\n    'hardware/stepper/01-driver-microstep',\n    'hardware/stepper/02-motion-stall',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-028.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-028.json 无 4xx/5xx；ST 要带浏览器 UA",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 751 → 754 页，build/**/index.html ≥ 756",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净；若 publish 挂在 push 之后，按 HANDOVER 用 --skip-build 补部署"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-028.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 仍为 0，未新增条目）。",
+    "backlog 为 0，按 handover 要求先提 3 个候选：步进电机（选中）、模拟前端（4-20mA/仪表放大器/信号调理全站 0 处，ADS124S08/AD7124 可访问，排后）、机器视觉（仍缺传感器手册）。handover 的量产/Linux 驱动/FOC/六步换相均已覆盖。",
+    "V 四页全部是上一轮新建/扩写、从未过 V：state-machine（408）、02-library（306）、storage（289）、bldc/01-six-step（333）。l4 已核过，stm32-minimum-board/nrf52/esp32-cam/allwinner/servo 因数据源不在红线或不可访问跳过。",
+    "E1 选 L0 三课：c-lang-06-pointer（192）、c-lang-07-struct（127）、c-lang-08-bit（100）。三页是嵌入式 C 的分水岭，补齐后 L0 从语法入门变成能读懂驱动代码。",
+    "E2 选步进电机（3 页）：TMC2209/DRV8825 全站 0 处、A4988 仅 1 处；A4988、DRV8825、TMC2209 三份数据手册全部 200。",
+    "Q 只有一条：hardware/index.mdx 十九→二十 + 步进电机专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（无刷电机之后）。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常；publish 挂在 push 之后先查 git ls-remote 再用 --skip-build。",
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-028.json。"
+  ]
+}
