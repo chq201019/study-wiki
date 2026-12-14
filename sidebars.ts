@@ -145,6 +145,17 @@ const sidebars: SidebarsConfig = {
         'software/matter-thread/02-matter',
       ],
     },
+    {
+      type: 'category',
+      label: 'BLE Mesh（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'software/ble-mesh/index'},
+      items: [
+        'software/ble-mesh/index',
+        'software/ble-mesh/01-provisioning',
+        'software/ble-mesh/02-models',
+      ],
+    },
   ],
   hardwareSidebar: [
     'hardware/index',
