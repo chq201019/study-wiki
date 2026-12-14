@@ -21,9 +21,9 @@ struct Derived : Base<Derived> { };   /* 看起来很奇怪，但很有用 */
 
 | 代价 | 具体表现 | 何时明显 |
 | --- | --- | --- |
-| 每个对象多一个 vptr | 32 位目标多 4 字节，64 位多 8 字节 | 对象数量多、内存紧 |
-| 调用是间接跳转 | 编译器无法内联，也难做常量传播 | 热路径上的小函数 |
-| 每个多态类一张 vtable | 每个虚函数一个指针，外加 RTTI 指针 | 类很多、Flash 小 |
+| 每个对象多一个 vptr | 常见 ABI（Itanium C++ ABI、MSVC）上 32 位目标 4 字节、64 位 8 字节；标准不规定布局 | 对象数量多、内存紧 |
+| 调用是间接跳转 | 通常无法内联，也难做常量传播；编译器能证明动态类型时会去虚化（devirtualize），那时仍可内联 | 热路径上的小函数 |
+| 每个多态类一张 vtable | 常见 ABI 上每个虚函数一个指针，外加 RTTI 指针 | 类很多、Flash 小 |
 | 类型信息与 RTTI | `-fno-rtti` 时部分能力不可用 | 嵌入式通常关掉 |
 
 CRTP 做到**同样的接口复用，但零运行时开销**：基类在编译期就知道派生类是谁，`static_cast` 之后直接调用，能内联、能常量折叠，也不需要 vptr。
@@ -105,8 +105,8 @@ flowchart LR
 
 两个必须知道的前提：
 
-- `static_cast` 从基类转到派生类，要求**派生类类型完整**。所以在 `Derived` 的定义内部就实例化基类的成员函数会编不过。
-- 在**构造函数和析构函数**里调用 CRTP 接口能编过，但那时派生类成员还没构造或已经销毁，读到的是未初始化或已释放的值。这是逻辑错误，编译器不会拦你。
+- `static_cast` 从基类转到派生类，要求**派生类类型完整**。在 `Derived` 的类作用域里就用它（比如拿 `Derived` 做某个静态成员的初始化器），编译器会报 incomplete type；但构造函数体、默认实参、`noexcept` 说明符这些「complete-class context」里 `Derived` 已经算完整，能编过——所以别以为编过就说明时机安全。
+- 在**构造函数和析构函数**里调用 CRTP 接口能编过，但那时派生类成员还没构造或已经销毁，读到的是未初始化的值或已销毁的对象，属于**未定义行为**，编译器不会拦你。
 :::
 
 ## CRTP 的三个用途
@@ -376,23 +376,25 @@ CRTP 的关键性质都能用 `static_assert` 钉住：
 #include <type_traits>
 #include <utility>
 
-/* 沿用上文的 Shape<Derived> 基类；这里只补一个不成员初始化的最小版本 */
-class Circle : public Shape<Circle> {
+/* 接在上文 Shape<Derived> 与 Circle/Square 之后：再定义一个派生类，避免重名 */
+class Widget : public Shape<Widget> {
     double r_ = 1.0;
 public:
     double area_impl() const { return 3.14159265 * r_ * r_; }
 };
 
 /* 1. 没有虚函数，就不是多态类型 */
-static_assert(!std::is_polymorphic_v<Circle>);
-static_assert(!std::is_polymorphic_v<Shape<Circle>>);   /* 基类也没有虚函数 */
+static_assert(!std::is_polymorphic_v<Widget>);
+static_assert(!std::is_polymorphic_v<Shape<Widget>>);   /* 基类也没有虚函数 */
 
 /* 2. 对象里没有 vptr：大小就是成员大小 */
-static_assert(sizeof(Circle) == sizeof(double));
+static_assert(sizeof(Widget) == sizeof(double));
 
 /* 3. 接口能被调用（编译期就能验证） */
-static_assert(std::is_same_v<decltype(std::declval<Circle>().area()), double>);
+static_assert(std::is_same_v<decltype(std::declval<Widget>().area()), double>);
 ```
+
+这三条断言可以放进同一个 `.cpp`，接在第一段示例后面编（`Shape` 与 `Circle` 已经在上面定义过，所以这里换名 `Widget`，不重复定义 `Circle`）。
 
 如果哪天有人给 `Shape` 加了 `virtual`，第一条断言立刻失败，你会在提交前发现问题，而不是在板子上量到 RAM 少了 4 字节却不知道从哪来的。
 
