@@ -612,12 +612,12 @@
     "docs/chips/stm32/link-script.mdx": {
       "title": "链接脚本与内存布局",
       "section": "chips/stm32",
-      "lines": 183,
+      "lines": 340,
       "status": "expanded",
       "lane": "E1",
       "round": 21,
-      "claim_score": 0,
-      "desc_len": 62,
+      "claim_score": 15,
+      "desc_len": 104,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -697,12 +697,12 @@
     "docs/chips/stm32/pool-allocator.mdx": {
       "title": "内存分配器与对象池",
       "section": "chips/stm32",
-      "lines": 152,
+      "lines": 340,
       "status": "expanded",
       "lane": "E1",
       "round": 21,
-      "claim_score": 16,
-      "desc_len": 55,
+      "claim_score": 37,
+      "desc_len": 83,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -731,12 +731,12 @@
     "docs/chips/stm32/profiling-embedded.mdx": {
       "title": "嵌入式功耗与性能测量",
       "section": "chips/stm32",
-      "lines": 109,
+      "lines": 283,
       "status": "expanded",
       "lane": "E1",
       "round": 21,
-      "claim_score": 11,
-      "desc_len": 42,
+      "claim_score": 96,
+      "desc_len": 67,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1572,11 +1572,11 @@
     "docs/course/l4-peripherals/adc-dac.mdx": {
       "title": "ADC 与模拟信号",
       "section": "course/l4-peripherals",
-      "lines": 306,
+      "lines": 308,
       "status": "verified",
       "lane": "V",
       "round": 21,
-      "claim_score": 68,
+      "claim_score": 69,
       "desc_len": 67,
       "issues": [],
       "claims_checked": 0,
@@ -1609,8 +1609,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 210 行补到 306 行：ADC 采样保持/输入阻抗/参考源、ENOB 与噪声、过采样与平均、DAC 建立时间与滤波、raw→物理量换算与校准、误差预算、布局与验证；≥3 段代码、信号链 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "从 210 行补到 306 行：ADC 采样保持/输入阻抗/参考源、ENOB 与噪声、过采样与平均、DAC 建立时间与滤波、raw→物理量换算与校准、误差预算、布局与验证；≥3 段代码、信号链 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l4-peripherals/audio.mdx": {
       "title": "I2S 与音频",
@@ -1665,8 +1664,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "从 134 行补到 281 行：建立/保持/传播延迟、逻辑分析仪采样率与门限、探头负载、触发与解码、I2C/SPI/UART 时序判读、长线与反射、时序余量、常见误判；≥3 段命令、测量流程 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 134 行补到 281 行：建立/保持/传播延迟、逻辑分析仪采样率与门限、探头负载、触发与解码、I2C/SPI/UART 时序判读、长线与反射、时序余量、常见误判；≥3 段命令、测量流程 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l4-peripherals/gpio.mdx": {
       "title": "GPIO 与中断",
@@ -1688,11 +1686,11 @@
     "docs/course/l4-peripherals/i2c-spi-uart.mdx": {
       "title": "I2C / SPI / UART",
       "section": "course/l4-peripherals",
-      "lines": 351,
+      "lines": 352,
       "status": "verified",
       "lane": "V",
       "round": 21,
-      "claim_score": 68,
+      "claim_score": 80,
       "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
@@ -1725,8 +1723,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 214 行补到 351 行：三条总线的电气/速率/拓扑对比与选型决策、I2C 上拉与地址、SPI 四模式与多从机、UART 流控与 9 位、共享与仲裁、电平转换、故障对照与抓波方法；≥3 段代码、决策 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "从 214 行补到 351 行：三条总线的电气/速率/拓扑对比与选型决策、I2C 上拉与地址、SPI 四模式与多从机、UART 流控与 9 位、共享与仲裁、电平转换、故障对照与抓波方法；≥3 段代码、决策 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l4-peripherals/index.mdx": {
       "title": "L4 外设深度",
@@ -4553,8 +4550,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 UM10204、SLVA689A/SLVA704A、i2c-bus.org、ESP32 DS/TRM、DS5319 与 ESP-IDF 文档核对 96 条：正确 91、已改正 4、无法核实并降级 1。开漏电气、上拉算法与算例、时钟延展、9 时钟解卡全部对上；VIH/VIL 表号与「5 V 上拉」论述已改。",
-      "source_count": 10
+      "notes": "对 UM10204、SLVA689A/SLVA704A、i2c-bus.org、ESP32 DS/TRM、DS5319 与 ESP-IDF 文档核对 96 条：正确 91、已改正 4、无法核实并降级 1。开漏电气、上拉算法与算例、时钟延展、9 时钟解卡全部对上；VIH/VIL 表号与「5 V 上拉」论述已改。"
     },
     "docs/hardware/esp-basics/33-uart-deep.mdx": {
       "title": "33 UART 深入",
@@ -4596,8 +4592,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 ESP-IDF UART、ESP32 TRM/DS、RM0008 §27、DS5319 与 TI SLLA070D 核对 129 条：正确 125、已改正 4。帧结构、16x 三取二、波特率容限、DMA 与流控全部对上；8N1/8E1 错位、双停止位 FE、RS485 RTS/DTR 分工已改。",
-      "source_count": 6
+      "notes": "对 ESP-IDF UART、ESP32 TRM/DS、RM0008 §27、DS5319 与 TI SLLA070D 核对 129 条：正确 125、已改正 4。帧结构、16x 三取二、波特率容限、DMA 与流控全部对上；8N1/8E1 错位、双停止位 FE、RS485 RTS/DTR 分工已改。"
     },
     "docs/hardware/esp-basics/34-spi-deep.mdx": {
       "title": "34 SPI 深入",
@@ -4631,8 +4626,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 ESP-IDF SPI Master/Slave、ESP32 TRM/DS 与 RM0008 核对 74 条：**74 条全对，0 改动**（四种模式、CS 时序、DMA 对齐、事务/队列、总线锁全部有原文）。",
-      "source_count": 4
+      "notes": "对 ESP-IDF SPI Master/Slave、ESP32 TRM/DS 与 RM0008 核对 74 条：**74 条全对，0 改动**（四种模式、CS 时序、DMA 对齐、事务/队列、总线锁全部有原文）。"
     },
     "docs/hardware/esp-basics/35-adc-esp.mdx": {
       "title": "35 ESP32 ADC 实战",
@@ -4897,8 +4891,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "硬件板块首页把横向专题数从「十四个」改为「十五个」，并在专题表尾补「音频编解码器」入口，指向 ./audio-codec/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「十四个」改为「十五个」，并在专题表尾补「音频编解码器」入口，指向 ./audio-codec/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -11341,7 +11334,7 @@
     "docs/software/index.mdx": {
       "title": "软件编程",
       "section": "software",
-      "lines": 83,
+      "lines": 87,
       "status": "polished",
       "lane": "Q",
       "round": 21,
@@ -15524,8 +15517,7 @@
       ],
       "last_verified": "2026-12-13",
       "last_edited": "2026-12-13",
-      "notes": "对 ISO 16750-2、GB/T 28046.2、AN3361/AN4798、SNOAAA1、Microchip DS-00006186、Bourns SMBJ 与 LM74700-Q1 核对 147 条：正确 140、已改正 6、无法核实并降级 1。电压代码、抛负载、冷启动、TVS/反接全部对上；12 V/24 V 试验 A 能量、六/七种脉冲、发生器校验引用已改。",
-      "source_count": 8
+      "notes": "对 ISO 16750-2、GB/T 28046.2、AN3361/AN4798、SNOAAA1、Microchip DS-00006186、Bourns SMBJ 与 LM74700-Q1 核对 147 条：正确 140、已改正 6、无法核实并降级 1。电压代码、抛负载、冷启动、TVS/反接全部对上；12 V/24 V 试验 A 能量、六/七种脉冲、发生器校验引用已改。"
     },
     "docs/hardware/automotive-power/02-protection.mdx": {
       "title": "防护设计：TVS、反接 MOS 与布局",
@@ -15622,7 +15614,7 @@
       "status": "verified",
       "lane": "V",
       "round": 21,
-      "claim_score": 101,
+      "claim_score": 107,
       "desc_len": 113,
       "issues": [],
       "claims_checked": 0,
@@ -15647,13 +15639,12 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 326 行（id 01-codec-chip）：codec 内部结构（ADC/DAC/PGA/混音/耳机驱动）、I2S/PCM 接口与主从时钟、MCLK/BCLK/LRCK 关系、寄存器页与位域、上电/静音时序、典型芯片（ES8388/WM8960/TLV320）对比。",
-      "source_count": 4
+      "notes": "新页 326 行（id 01-codec-chip）：codec 内部结构（ADC/DAC/PGA/混音/耳机驱动）、I2S/PCM 接口与主从时钟、MCLK/BCLK/LRCK 关系、寄存器页与位域、上电/静音时序、典型芯片（ES8388/WM8960/TLV320）对比。"
     },
     "docs/hardware/audio-codec/02-codec-driver.mdx": {
       "title": "Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF",
       "section": "hardware/audio-codec",
-      "lines": 312,
+      "lines": 316,
       "status": "verified",
       "lane": "V",
       "round": 21,
@@ -15698,8 +15689,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 312 行（id 02-codec-driver）：Linux ASoC 三层（platform/codec/machine）、DAI 与 DAPM、设备树与时钟、ESP-ADF 的 codec 抽象与 I2S 流、调试（寄存器读写、时钟测量、爆音排查）；≥2 段代码、≥3 张表、≥3 条来源。",
-      "source_count": 8
+      "notes": "新页 312 行（id 02-codec-driver）：Linux ASoC 三层（platform/codec/machine）、DAI 与 DAPM、设备树与时钟、ESP-ADF 的 codec 抽象与 I2S 流、调试（寄存器读写、时钟测量、爆音排查）；≥2 段代码、≥3 张表、≥3 条来源。"
     },
     "docs/hardware/audio-codec/index.mdx": {
       "title": "音频编解码器：寄存器、时钟与 ASoC/ESP-ADF",
@@ -15729,8 +15719,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-13",
-      "notes": "新栏目首页 59 行（不写 id、sidebar_position 0）：为什么 codec 不是「接上 I2S 就响」、芯片/驱动/时钟三块分工、两页顺序、与 audio-i2s/audio 栏目和 Linux ASoC 的关系、爆音与时钟安全边界。",
-      "source_count": 3
+      "notes": "新栏目首页 59 行（不写 id、sidebar_position 0）：为什么 codec 不是「接上 I2S 就响」、芯片/驱动/时钟三块分工、两页顺序、与 audio-i2s/audio 栏目和 Linux ASoC 的关系、爆音与时钟安全边界。"
+    },
+    "docs/software/architecture/01-layers.mdx": {
+      "title": "分层与接口：让驱动可替换、HAL 可 mock",
+      "section": "software/architecture",
+      "lines": 367,
+      "status": "created",
+      "lane": "E2",
+      "round": 21,
+      "claim_score": 4,
+      "desc_len": 103,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/software/architecture/02-events-state.mdx": {
+      "title": "事件驱动与状态机：把并发和时序写清楚",
+      "section": "software/architecture",
+      "lines": 300,
+      "status": "created",
+      "lane": "E2",
+      "round": 21,
+      "claim_score": 5,
+      "desc_len": 68,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/software/architecture/index.mdx": {
+      "title": "嵌入式软件架构：分层、事件驱动与状态机",
+      "section": "software/architecture",
+      "lines": 61,
+      "status": "created",
+      "lane": "E2",
+      "round": 21,
+      "claim_score": 0,
+      "desc_len": 72,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -16339,5 +16379,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T00:20:56.080Z"
+  "updated_at": "2026-12-14T00:21:25.639Z"
 }
