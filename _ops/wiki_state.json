@@ -243,11 +243,11 @@
     "docs/chips/stm32/can.mdx": {
       "title": "13 CAN 总线",
       "section": "chips/stm32",
-      "lines": 220,
+      "lines": 431,
       "status": "expanded",
       "lane": "E1",
       "round": 29,
-      "claim_score": 23,
+      "claim_score": 101,
       "desc_len": 59,
       "issues": [],
       "claims_checked": 0,
@@ -419,11 +419,11 @@
     "docs/chips/stm32/flash-eeprom.mdx": {
       "title": "11 Flash 读写与 EEPROM 模拟",
       "section": "chips/stm32",
-      "lines": 234,
+      "lines": 415,
       "status": "expanded",
       "lane": "E1",
       "round": 29,
-      "claim_score": 21,
+      "claim_score": 86,
       "desc_len": 65,
       "issues": [],
       "claims_checked": 0,
@@ -907,11 +907,11 @@
     "docs/chips/stm32/usb-cdc.mdx": {
       "title": "14 USB 设备：CDC 虚拟串口",
       "section": "chips/stm32",
-      "lines": 193,
+      "lines": 358,
       "status": "expanded",
       "lane": "E1",
       "round": 29,
-      "claim_score": 31,
+      "claim_score": 100,
       "desc_len": 60,
       "issues": [],
       "claims_checked": 0,
@@ -1043,7 +1043,7 @@
     "docs/course/l0-basics/c-lang-06-pointer.mdx": {
       "title": "06 字符串与指针",
       "section": "course/l0-basics",
-      "lines": 413,
+      "lines": 415,
       "status": "verified",
       "lane": "V",
       "round": 29,
@@ -1084,17 +1084,16 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 192 行补到 413 行：指针与数组、字符串字面量与字符数组、const 的两种位置、指针运算与越界、参数衰减、返回局部指针、strcpy/snprintf 边界、NULL 与野指针、段错误定位；≥3 段代码、内存布局 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "从 192 行补到 413 行：指针与数组、字符串字面量与字符数组、const 的两种位置、指针运算与越界、参数衰减、返回局部指针、strcpy/snprintf 边界、NULL 与野指针、段错误定位；≥3 段代码、内存布局 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l0-basics/c-lang-07-struct.mdx": {
       "title": "07 结构体与四个关键字",
       "section": "course/l0-basics",
-      "lines": 361,
+      "lines": 362,
       "status": "verified",
       "lane": "V",
       "round": 29,
-      "claim_score": 35,
+      "claim_score": 38,
       "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
@@ -1139,8 +1138,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 127 行补到 361 行：结构体定义与初始化、typedef/struct/union/enum、位域、对齐与 padding、传值与传指针、柔性数组、offsetof/container_of、跨平台 ABI、常见坑；≥3 段代码、布局 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 9
+      "notes": "从 127 行补到 361 行：结构体定义与初始化、typedef/struct/union/enum、位域、对齐与 padding、传值与传指针、柔性数组、offsetof/container_of、跨平台 ABI、常见坑；≥3 段代码、布局 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l0-basics/c-lang-08-bit.mdx": {
       "title": "08 位运算与函数指针",
@@ -1149,7 +1147,7 @@
       "status": "verified",
       "lane": "V",
       "round": 29,
-      "claim_score": 31,
+      "claim_score": 37,
       "desc_len": 65,
       "issues": [],
       "claims_checked": 0,
@@ -1186,8 +1184,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 100 行补到 290 行：位运算与掩码、置位/清零/翻转、位域与寄存器、大小端、函数指针声明与调用、回调与跳转表、typedef 简化、与 void* 转换、常见坑；≥3 段代码、位操作/跳转表 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "从 100 行补到 290 行：位运算与掩码、置位/清零/翻转、位域与寄存器、大小端、函数指针声明与调用、回调与跳转表、typedef 简化、与 void* 转换、常见坑；≥3 段代码、位操作/跳转表 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l0-basics/c-lang-09-ref.mdx": {
       "title": "09 头文件、宏与速查表",
@@ -1778,8 +1775,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 Zephyr SMF、QP/C、FreeRTOS 与 ESP-IDF 看门狗文档核对 45 条：正确 42、已改正 3。三种写法、转移表、guard、分层状态机大体正确；兄弟切换的 entry/exit、代码节选说明、`esp_task_wdt_reset()` 语义已改。",
-      "source_count": 4
+      "notes": "对 Zephyr SMF、QP/C、FreeRTOS 与 ESP-IDF 看门狗文档核对 45 条：正确 42、已改正 3。三种写法、转移表、guard、分层状态机大体正确；兄弟切换的 entry/exit、代码节选说明、`esp_task_wdt_reset()` 语义已改。"
     },
     "docs/course/l3-arduino/02-library.mdx": {
       "title": "Arduino 库是怎么工作的",
@@ -1821,8 +1817,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 Arduino Library specification、Build 文档、ESP-IDF 构建系统与 SemVer 核对 48 条：正确 44、已改正 4。目录结构、API、发布流程大体正确；library.properties 必填字段、include 搜索顺序、同名头文件裁决、DHT 型号与解码已改。",
-      "source_count": 6
+      "notes": "对 Arduino Library specification、Build 文档、ESP-IDF 构建系统与 SemVer 核对 48 条：正确 44、已改正 4。目录结构、API、发布流程大体正确；library.properties 必填字段、include 搜索顺序、同名头文件裁决、DHT 型号与解码已改。"
     },
     "docs/course/l3-arduino/03-migrate.mdx": {
       "title": "从 Arduino 迁到 ESP-IDF",
@@ -2567,8 +2562,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ESP-IDF NVS/FAT/Wear Levelling/分区文档、littlefs DESIGN 与组件 README 核对 52 条：正确 46、已改正 6。NVS、LittleFS、掉电安全与磨损均衡大体正确；SPIFFS/FAT 掉电表述、默认分区偏移、`max_files`、速度措辞、WL 扇区默认值已改。",
-      "source_count": 7
+      "notes": "对 ESP-IDF NVS/FAT/Wear Levelling/分区文档、littlefs DESIGN 与组件 README 核对 52 条：正确 46、已改正 6。NVS、LittleFS、掉电安全与磨损均衡大体正确；SPIFFS/FAT 掉电表述、默认分区偏移、`max_files`、速度措辞、WL 扇区默认值已改。"
     },
     "docs/course/l6-system/usb.mdx": {
       "title": "USB",
@@ -5259,11 +5253,11 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 95,
+      "lines": 96,
       "status": "polished",
       "lane": "Q",
       "round": 29,
-      "claim_score": 8,
+      "claim_score": 10,
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
@@ -5271,8 +5265,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "硬件板块首页把横向专题数从「十九个」改为「二十个」，并在专题表尾补「步进电机」入口，指向 ./stepper/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「十九个」改为「二十个」，并在专题表尾补「步进电机」入口，指向 ./stepper/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -17199,8 +17192,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 Microchip AN885/AN1160/dsPIC DS、TI SPRABQ7A 与 DRV8308 DS 核对 50 条：正确 45、已改正 5。六步换相表、霍尔、无感启动、PWM 与死区大体正确；AN885 页码、120° 状态序列、v_timer 含义、超前角符号、启动超时基准已改。",
-      "source_count": 5
+      "notes": "对 Microchip AN885/AN1160/dsPIC DS、TI SPRABQ7A 与 DRV8308 DS 核对 50 条：正确 45、已改正 5。六步换相表、霍尔、无感启动、PWM 与死区大体正确；AN885 页码、120° 状态序列、v_timer 含义、超前角符号、启动超时基准已改。"
     },
     "docs/hardware/bldc-esc/02-esc-hardware.mdx": {
       "title": "栅极驱动与保护：把三相桥做稳",
@@ -17281,7 +17273,7 @@
       "status": "verified",
       "lane": "V",
       "round": 29,
-      "claim_score": 125,
+      "claim_score": 142,
       "desc_len": 99,
       "issues": [],
       "claims_checked": 0,
@@ -17310,8 +17302,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 328 行（id 01-driver-microstep）：A4988/DRV8825/TMC2209 对比、电流斩波与衰减模式（fast/slow/mixed）、Vref 与 Rsense 计算、细分与微步表、使能与休眠、散热与噪声。",
-      "source_count": 5
+      "notes": "新页 328 行（id 01-driver-microstep）：A4988/DRV8825/TMC2209 对比、电流斩波与衰减模式（fast/slow/mixed）、Vref 与 Rsense 计算、细分与微步表、使能与休眠、散热与噪声。"
     },
     "docs/hardware/stepper/02-motion-stall.mdx": {
       "title": "运动与失步：加减速、共振与无感归零",
@@ -17345,8 +17336,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新页 301 行（id 02-motion-stall）：加减速曲线（梯形/S 曲线）、步频与共振、失步与堵转检测、无感归零（StallGuard/TMC）、回零与限位、多轴联动与规划。",
-      "source_count": 4
+      "notes": "新页 301 行（id 02-motion-stall）：加减速曲线（梯形/S 曲线）、步频与共振、失步与堵转检测、无感归零（StallGuard/TMC）、回零与限位、多轴联动与规划。"
     },
     "docs/hardware/stepper/index.mdx": {
       "title": "步进电机：驱动 IC、细分与运动控制",
@@ -17380,8 +17370,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新栏目首页 56 行（不写 id、sidebar_position 0）：步进电机与直流/BLDC 的区别、驱动细分与运动控制两页分工、两页顺序、与 bldc-esc、电源、热设计页的关系、丢步与安全边界。",
-      "source_count": 4
+      "notes": "新栏目首页 56 行（不写 id、sidebar_position 0）：步进电机与直流/BLDC 的区别、驱动细分与运动控制两页分工、两页顺序、与 bldc-esc、电源、热设计页的关系、丢步与安全边界。"
+    },
+    "docs/hardware/analog-frontend/01-bridge-rtd-tc.mdx": {
+      "title": "电桥、RTD 与热电偶：把微伏放大到 ADC",
+      "section": "hardware/analog-frontend",
+      "lines": 338,
+      "status": "created",
+      "lane": "E2",
+      "round": 29,
+      "claim_score": 238,
+      "desc_len": 73,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/analog-frontend/02-4-20ma-isolation.mdx": {
+      "title": "4-20 mA 与隔离：工业环路的读与写",
+      "section": "hardware/analog-frontend",
+      "lines": 300,
+      "status": "created",
+      "lane": "E2",
+      "round": 29,
+      "claim_score": 294,
+      "desc_len": 73,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/analog-frontend/index.mdx": {
+      "title": "模拟前端：电桥、RTD、热电偶与 4-20 mA",
+      "section": "hardware/analog-frontend",
+      "lines": 54,
+      "status": "created",
+      "lane": "E2",
+      "round": 29,
+      "claim_score": 26,
+      "desc_len": 74,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -18157,5 +18197,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T09:41:27.924Z"
+  "updated_at": "2026-12-14T09:42:01.116Z"
 }
