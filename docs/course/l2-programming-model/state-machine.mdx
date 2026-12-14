@@ -2,12 +2,21 @@
 id: state-machine
 title: 状态机：把 loop 里的 if 拆干净
 sidebar_position: 5
-description: 为什么按键、菜单、联网流程写到后面必然崩，以及三种状态机写法（switch、表驱动、状态模式）在嵌入式里的取舍与落地代码。
+description: 从状态、事件、转移的建模讲到 switch、表驱动、状态模式三种写法，再补层次状态机的进入与退出顺序、超时与看门狗，以及把按键状态机拆成可单测的纯函数。
 ---
 
 # 状态机：把 loop 里的 if 拆干净
 
 `loop()` 里堆 `if` 是所有人的起点，也是所有"加一个功能就带出三个 bug"的根源。状态机不难，它是**把"现在处于什么阶段"变成显式变量**，让每段代码只关心自己那一步。
+
+:::tip[这一课的目标]
+读完你应该能：
+- 把一段"加一个功能就带出三个 bug"的流程，拆成**状态、事件、转移**三张清单；
+- 写出 switch、表驱动、状态模式三种可运行的骨架，并说清各自的时间与空间代价；
+- 给状态加上**进入/退出动作、守卫条件、超时**，并把超时和看门狗接起来；
+- 判断什么时候该上**层次状态机**，知道父状态与子状态的进入/退出顺序；
+- 把状态机从硬件和时钟里剥出来，写成**可单元测试的纯函数**。
+:::
 
 ## 1. 什么时候该上状态机
 
@@ -46,49 +55,117 @@ void loop() {
 | 用 `mode` 数字当状态 | 加一个阶段就要改所有分支 |
 | 状态隐含在变量组合里 | 无法枚举，无法打印调试 |
 
-## 3. 写法一：switch 状态机（够用 90% 的场景）
+## 3. 先建模：状态、事件、转移、动作
 
-把"阶段"定义成枚举，每个阶段只做一件事，并明确"什么条件下转到哪"。
+状态机不是"把 if 改成 switch"，而是先把流程想清楚。四样东西：
 
-下图是这段代码里四个状态的流转关系。
+| 概念 | 含义 | 按键例子里是什么 |
+| --- | --- | --- |
+| **状态**（state） | 系统此刻处于哪个阶段 | 空闲、消抖中、按住、长按已触发 |
+| **事件**（event） | 外界发生的一件有名字的事 | 按下、松开、消抖时间到、长按时间到 |
+| **转移**（transition） | 状态 + 事件 → 新状态 | 空闲 + 按下 → 消抖中 |
+| **动作**（action） | 转移时执行，或进入/退出状态时执行 | 切换模式、开配网、打日志 |
+
+建模三步：
+
+1. **画状态图**：方块是状态，箭头是转移，箭头上写"事件 [守卫] / 动作"。
+2. **给事件起名字**：事件是"发生了什么"（`Press`、`Release`、`Timeout`），不是"去干什么"。
+3. **列转移表**：一行一个（状态, 事件），填新状态和动作；填不出来的格子，就是"该事件在此状态被忽略"，要明确写进注释。
+
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Debounce: 按下
+  Debounce --> Idle: 20 ms 内已松开
+  Debounce --> Down: 20 ms 后仍按下
+  Down --> Idle: 松开（短按）
+  Down --> LongHeld: 按住满 1 s
+  LongHeld --> Idle: 松开
+```
+
+事件从哪来，决定了代码形状：
+
+| 事件源 | 典型场景 | 写法 |
+| --- | --- | --- |
+| 轮询 | 按键、ADC 阈值、定时检查 | 每轮调用一次 `poll()`，内部比较时间差 |
+| 中断 | 编码器、串口帧到达 | ISR 里只置标志/投队列，状态机在主循环里跑 |
+| 队列 | 多任务、网络应答 | `xQueueReceive()` 取事件，再分发 |
+
+**一条红线**：状态机本体不要放进 ISR。ISR 只负责记录"发生了什么"，判断和动作留给任务。
+
+## 4. 写法一：switch（够用 90% 的场景）
+
+把"阶段"定义成枚举，每个阶段只做一件事，并明确"什么条件下转到哪"。下面用充电流程举例：插入、预充、恒流、恒压、完成、故障。
 
 ```mermaid
 flowchart LR
-  IDLE["Idle 空闲"] -- "检测到按下" --> DEB["Debounce 消抖"]
-  DEB -- "20 ms 后仍按下" --> PRESSED["Pressed 确认按下"]
-  DEB -- "20 ms 后已松开" --> IDLE
-  PRESSED -- "执行动作一次" --> RELEASED["Released 等松开"]
-  RELEASED -- "检测到松开" --> IDLE
+  IDLE["Idle 未接"] -- "插入" --> TR["Trickle 预充"]
+  TR -- "电压抬起" --> CC["CC 恒流"]
+  CC -- "到恒压点" --> CV["CV 恒压"]
+  CV -- "电流收尾" --> DONE["Done 完成"]
+  TR -- "超时/异常" --> FAULT["Fault 故障"]
+  CC -- "过温" --> FAULT
+  CV -- "过温" --> FAULT
+  FAULT -- "拔插复位" --> IDLE
 ```
 
 ```cpp
-enum class State { Idle, Debounce, Pressed, Released };
+enum class Chg { Idle, Trickle, CC, CV, Done, Fault };
+static Chg  st = Chg::Idle;
+static uint32_t tState = 0;          // 进入当前状态的时刻
 
-State st = State::Idle;
-uint32_t tStamp = 0;
+static void onExit(Chg s) {
+  switch (s) {
+    case Chg::CC:   dacSetCurrent(0); break;   // 关掉恒流环路
+    case Chg::CV:   dacSetVoltage(0); break;
+    default: break;
+  }
+}
 
-void loop() {
-  bool btn = (digitalRead(BTN_PIN) == LOW);
-  uint32_t now = millis();
+static void onEnter(Chg s) {
+  switch (s) {
+    case Chg::Trickle: dacSetCurrent(PRECHG_MA); break;
+    case Chg::CC:      dacSetCurrent(FASTCHG_MA); break;
+    case Chg::CV:      dacSetVoltage(CV_MV); break;
+    case Chg::Fault:   fetOff(); break;
+    case Chg::Done:    fetOff(); break;
+    default: break;
+  }
+}
 
+static void goTo(Chg next) {          // 唯一的切换入口
+  onExit(st);
+  st = next;
+  tState = millis();                 // 进入时刻统一在这里刷新
+  onEnter(st);
+  ESP_LOGI(TAG, "chg -> %d", (int)st);
+}
+
+void chgPoll() {
+  const uint32_t now = millis();
   switch (st) {
-    case State::Idle:
-      if (btn) { st = State::Debounce; tStamp = now; }
+    case Chg::Idle:
+      if (vbusPresent()) goTo(Chg::Trickle);
       break;
 
-    case State::Debounce:                       // 等 20 ms 确认
-      if (now - tStamp >= 20) {
-        st = btn ? State::Pressed : State::Idle;
-      }
+    case Chg::Trickle:
+      if (now - tState > 30u * 60u * 1000u) { goTo(Chg::Fault); break; }  // 预充超时
+      if (batMv() > PRECHG_DONE_MV) goTo(Chg::CC);
       break;
 
-    case State::Pressed:                        // 确认按下，执行动作
-      onButtonPressed();                        // 只在这里做一次
-      st = State::Released;
+    case Chg::CC:
+      if (batMv() >= CV_MV) goTo(Chg::CV);
+      else if (ntcOverTemp()) goTo(Chg::Fault);
       break;
 
-    case State::Released:                       // 等松开，防连发
-      if (!btn) { st = State::Idle; }
+    case Chg::CV:
+      if (chgMa() < DONE_MA) goTo(Chg::Done);
+      else if (ntcOverTemp()) goTo(Chg::Fault);
+      break;
+
+    case Chg::Done:
+    case Chg::Fault:
+      if (!vbusPresent()) goTo(Chg::Idle);
       break;
   }
 
@@ -103,34 +180,40 @@ void loop() {
 | 要点 | 说明 |
 | --- | --- |
 | 每轮只走一个分支 | 天然非阻塞 |
-| 状态切换必须有条件 | 不要在一个 case 里连跳两个状态 |
-| 动作放在"进入状态"的时刻 | 避免重复执行 |
-| 时间用 `millis()` 差值 | 不用 `delay`，不怕溢出（无符号减法） |
+| 切换只走一个入口 | `goTo()` 统一做 exit/enter 和时间戳，避免"某个 case 忘了刷新 tStamp" |
+| 动作放在进入/退出时刻 | 只执行一次，不会因为轮询而重复 |
+| 时间用差值比较 | `now - tState` 用无符号 32 位减法，`millis()` 回绕也算得对 |
+| 超时写进每个等待状态 | 见第 8 节，等待状态没有超时就是隐患 |
 
-## 4. 写法二：表驱动（状态多的时候）
+## 5. 写法二：表驱动（状态多的时候）
 
-状态一多，`switch` 会变成几百行。这时把"状态 × 事件 → 新状态 + 动作"写成表：
+状态一多，`switch` 会变成几百行。这时把"状态 × 事件 → 新状态 + 动作"写成数据：
+
+| 状态 \ 事件 | `Press` | `Release` | `Timeout` | `Ok` | `Fail` |
+| --- | --- | --- | --- | --- | --- |
+| `Idle` | → Connecting | — | — | — | — |
+| `Connecting` | — | — | → Retry | → Online | → Retry |
+| `Retry` | — | — | → Idle | — | — |
+| `Online` | — | — | — | — | → Connecting |
+
+格子里的"—"表示"该事件在此状态被忽略"，这是明确决策，不是遗漏。
 
 ```cpp
 enum class Ev { None, Press, Release, Timeout, Ok, Fail };
+enum class St { Idle, Connecting, Retry, Online };
 
-struct Trans {
-  State from;
-  Ev    ev;
-  State to;
-  void (*action)();
-};
+struct Trans { St from; Ev ev; St to; void (*action)(); };
 
 const Trans TABLE[] = {
-  {State::Idle,     Ev::Press,   State::Connecting, &startConnect},
-  {State::Connecting, Ev::Ok,    State::Online,     &onOnline},
-  {State::Connecting, Ev::Fail,  State::Retry,      &onFail},
-  {State::Connecting, Ev::Timeout, State::Retry,    &onFail},
-  {State::Retry,    Ev::Timeout, State::Idle,       &giveUp},
-  {State::Online,   Ev::Fail,    State::Connecting, &startConnect},
+  {St::Idle,       Ev::Press,  St::Connecting, &startConnect},
+  {St::Connecting, Ev::Timeout, St::Retry,     &onFail},
+  {St::Connecting, Ev::Ok,     St::Online,     &onOnline},
+  {St::Connecting, Ev::Fail,   St::Retry,      &onFail},
+  {St::Retry,      Ev::Timeout, St::Idle,      &giveUp},
+  {St::Online,     Ev::Fail,   St::Connecting, &startConnect},
 };
 
-void dispatch(Ev ev) {
+void dispatchEv(Ev ev) {
   for (const auto &t : TABLE) {
     if (t.from == st && t.ev == ev) {
       st = t.to;
@@ -138,7 +221,7 @@ void dispatch(Ev ev) {
       return;
     }
   }
-  // 未定义的事件：忽略，或记日志
+  // 未定义的事件：忽略，或只在 debug 版本打日志
 }
 ```
 
@@ -146,11 +229,13 @@ void dispatch(Ev ev) {
 | --- | --- |
 | 逻辑集中，一眼看全 | 需要额外的事件分发 |
 | 加状态只加一行 | 动作函数要拆得很细 |
-| 可以做状态图导出、单元测试 | 表大了要按状态分组 |
+| 转移表可以直接导出成图、做单测 | 线性查表是 O(n)，转移特别多时要换二维索引 |
+
+**要不要二维数组**：把表改成 `Trans` 的二维数组 `TABLE[状态数][事件数]`，查表变 O(1)，但每个空单元都要占位，状态与事件数量大时 Flash 占用反而不划算。转移在一两百条以内，线性扫描够用；真到几千条，说明该拆成多个独立状态机了。
 
 **适合**：联网流程、UI 菜单、充电管理这类状态多且有明确事件源的场景。
 
-## 5. 写法三：状态模式（C++ 项目）
+## 6. 写法三：状态模式（C++ 项目）
 
 每个状态一个类，切换靠换对象。适合状态里带大量私有数据、状态各自有独立逻辑的项目。
 
@@ -160,99 +245,277 @@ struct Ctx;
 struct IState {
   virtual ~IState() = default;
   virtual void onEnter(Ctx &) {}
-  virtual void onEvent(Ctx &, Ev) {}
+  virtual void onEvent(Ctx &, int ev) {}
+  virtual void onExit(Ctx &) {}
+};
+
+struct Ctx {
+  IState *cur = nullptr;
+  void goTo(IState *next) {
+    if (cur) cur->onExit(*this);
+    cur = next;
+    if (cur) cur->onEnter(*this);
+  }
 };
 
 struct IdleState : IState {
-  void onEvent(Ctx &c, Ev e) override;
+  void onEvent(Ctx &c, int ev) override;
 };
+struct ConnectState : IState {
+  uint32_t retries = 0;                 // 每个状态自己的私有数据
+  void onEnter(Ctx &) override;
+  void onEvent(Ctx &c, int ev) override;
+};
+
+static IdleState    sIdle;              // 静态实例：不 new，不 delete
+static ConnectState sConnect;
+
+void IdleState::onEvent(Ctx &c, int ev) {
+  if (ev == EV_CONNECT) c.goTo(&sConnect);
+}
 ```
 
-**代价**：代码量翻倍，动态分配要注意（嵌入式里建议静态实例 + 指针切换）。**收益**：每个状态的逻辑互不干扰，好测试。
+**代价**：代码量翻倍；动态分配要注意（嵌入式里一律用静态实例 + 指针切换）；虚函数有一次间接调用，对状态机这种"每几毫秒一次"的频率完全无所谓。
+
+**收益**：每个状态的逻辑、数据、生命周期都独立，加状态不用动别的状态，单元测试可以直接构造一个状态对象。
 
 一般项目用不到，除非状态超过 8 个且各自复杂。
 
-## 6. 三种写法怎么选
+## 7. 层次状态机：把共享行为提到父状态
 
-| 条件 | 选 |
-| --- | --- |
-| 状态 ≤ 5，逻辑简单 | switch |
-| 状态 5～15，事件明确 | 表驱动 |
-| 状态各自有复杂逻辑、需单元测试 | 状态模式 |
-| 只是按键消抖、闪烁 | switch（甚至不必叫状态机） |
+扁平状态机的问题是"重复"：`Online`、`Connecting`、`Retry` 三个状态都要响应"断开"事件，每个 case 都要写一遍。
 
-## 7. 落地要点
+层次状态机（HSM）允许状态嵌套：子状态没处理的事件，**自动冒泡给父状态**。父状态里写一次，所有子状态共用。
 
-| 要点 | 做法 |
-| --- | --- |
-| 状态可观测 | 每次状态切换 `ESP_LOGI(TAG, "%d -> %d", from, to)` |
-| 超时保护 | 每个等待状态都带超时，避免永久挂住 |
-| 不阻塞 | 禁止在状态里 `delay`，要等待就"记住时间，下轮检查" |
-| 单一职责 | 一个状态只做一件事，动作函数独立 |
-| 可复位 | 提供 `reset()` 把状态机拉回初始态 |
-
-**超时写法**：
-
-```cpp
-case State::Connecting:
-  if (now - tStamp > 10000) { dispatch(Ev::Timeout); }
-  break;
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Connected: 收到连接命令
+  state Connected {
+    [*] --> Handshake
+    Handshake --> Online: 认证通过
+    Online --> Handshake: 掉线重连
+  }
+  Connected --> Idle: 断开
 ```
 
-## 8. 一个完整例子：按键长按/短按
+进入/退出顺序是最容易写错的地方，记住下面四条（UML 规则，Zephyr 的 SMF 文档把这些讲得最清楚）：
 
-需求：短按切换模式，长按 1 秒进配网。
+| 场景 | 顺序 |
+| --- | --- |
+| 进入子状态 | **先**执行父状态 `entry`，**再**执行子状态 `entry` |
+| 兄弟状态之间切换 | 共同祖先的 `entry`/`exit` **都不执行**（只在第一次进入时执行一次） |
+| 退出子状态 | **先**子状态 `exit`，**再**父状态 `exit` |
+| 父状态的 `run` | 只有子状态没处理该事件时，才轮到父状态的 `run` |
+
+Zephyr 的 SMF 用一个三函数状态表把这件事做成了数据：
+
+```c
+#include <zephyr/smf.h>
+
+/* SMF_CREATE_STATE(entry, run, exit, parent, initial) */
+static const struct smf_state conn_states[] = {
+  [ST_HANDSHAKE] = SMF_CREATE_STATE(NULL, hs_run, NULL, &conn_states[ST_CONNECTED], NULL),
+  [ST_ONLINE]    = SMF_CREATE_STATE(NULL, online_run, NULL, &conn_states[ST_CONNECTED], NULL),
+};
+
+static enum smf_state_result online_run(void *o) {
+  struct conn_obj *c = o;
+  if (c->events & EV_CONN_LOST) {
+    smf_set_state(SMF_CTX(c), &conn_states[ST_HANDSHAKE]);
+    return SMF_EVENT_HANDLED;      /* 已处理，不再冒泡 */
+  }
+  return SMF_EVENT_PROPAGATE;      /* 没处理，交给父状态 */
+}
+```
+
+**什么时候值得上 HSM**：状态里出现了成片的"同样几行代码"，或者你要表达"某状态下允许的事件集合"这种继承关系时。否则扁平的 switch/表驱动更省事——层次带来的调试成本是真实的。
+
+## 8. 超时、时间与看门狗
+
+三条纪律：
+
+1. **每个等待状态都有截止时间**。等待状态没有超时，等于把"卡住"变成永久故障。
+2. **时间只做减法比较**。`now - tMark >= N` 对 `uint32_t` 是回绕安全的；`now > tMark + N` 不是。
+3. **不要在状态里死等**。要等就"记下时间，下轮再看"。
 
 ```cpp
-enum class BtnState { Idle, Down, WaitLong };
-BtnState bs = BtnState::Idle;
-uint32_t tDown = 0;
+// 用「有符号差值」判断截止时间，跨度小于 2^31 ms（约 24.8 天）时都成立
+static inline bool expired(uint32_t now, uint32_t deadline) {
+  return (int32_t)(now - deadline) >= 0;
+}
 
-void btnTask() {
-  bool pressed = (digitalRead(BTN_PIN) == LOW);
-  uint32_t now = millis();
-
-  switch (bs) {
-    case BtnState::Idle:
-      if (pressed) { tDown = now; bs = BtnState::Down; }
+void waitPoll(uint32_t now) {
+  switch (st) {
+    case St::WaitAck:
+      if (expired(now, tAckDeadline)) goTo(St::Retry);   // 不再干等
       break;
-
-    case BtnState::Down:                       // 20 ms 后确认
-      if (now - tDown < 20) break;
-      if (!pressed) { bs = BtnState::Idle; break; }
-      bs = BtnState::WaitLong;
-      break;
-
-    case BtnState::WaitLong:
-      if (!pressed) {                          // 先松手 → 短按
-        nextMode();
-        bs = BtnState::Idle;
-      } else if (now - tDown >= 1000) {        // 一直按着 → 长按
-        startProvisioning();
-        while (digitalRead(BTN_PIN) == LOW) {  // 等松开，但要喂狗
-          vTaskDelay(pdMS_TO_TICKS(10));
-        }
-        bs = BtnState::Idle;
-      }
+    default:
       break;
   }
 }
 ```
 
-**注意**：长按触发后仍需处理"等松开"，否则一次长按会重复触发。这里用 `vTaskDelay` 而不是空 `while`，避免触发看门狗。
+**和看门狗的关系**：状态机把"等待"变成了每轮都能返回的轮询，这本身就避免了 `while` 卡死喂不上狗。但要注意反过来的坑——**ESP-IDF 的 Task Watchdog 默认行为是打印一条警告和回溯，并不复位芯片**；要它复位得打开 `CONFIG_ESP_TASK_WDT_PANIC`，或者在别处显式 `esp_task_wdt_reset()`。所以"有看门狗兜底"不能当成状态机超时的替代品：真正的兜底是每个等待状态里那个 deadline。
 
-## 9. 常见坑
+真有几秒以上的长动作（擦 Flash、OTA 校验），两种处理都行：把长动作拆成可重入的小步（推荐，状态机天然支持），或者在那段里显式喂狗并在旁边注释"此处会阻塞 N 秒"。
+
+## 9. 完整例子：短按/长按，且可单元测试
+
+需求：按下 20 ms 确认（消抖）；按住不到 1 s 松开算**短按**，切换模式；按住满 1 s 算**长按**，进配网，且只触发一次。
+
+难点不在逻辑，在**可测试性**：真机上你没有秒表，也复现不出"19 ms 松手"这种边界。解法是把"读引脚"和"取时间"从状态机里拿出去，状态机只接收 `(pressed, now_ms)`：
+
+```c
+/* btn_fsm.h —— 不 include 任何硬件头文件 */
+#include <stdbool.h>
+#include <stdint.h>
+
+typedef enum { BTN_NONE = 0, BTN_SHORT, BTN_LONG } btn_event_t;
+
+typedef struct {
+  uint8_t  state;
+  uint32_t t_edge;          /* 最近一次确认按下的时刻 */
+} btn_fsm_t;
+
+#define BTN_DEBOUNCE_MS 20u
+#define BTN_LONG_MS     1000u
+
+btn_event_t btn_feed(btn_fsm_t *b, bool pressed, uint32_t now_ms);
+```
+
+```c
+/* btn_fsm.c */
+enum { BS_IDLE = 0, BS_DEBOUNCE, BS_DOWN, BS_LONG_HELD };
+
+btn_event_t btn_feed(btn_fsm_t *b, bool pressed, uint32_t now_ms) {
+  switch (b->state) {
+    case BS_IDLE:
+      if (pressed) { b->state = BS_DEBOUNCE; b->t_edge = now_ms; }
+      return BTN_NONE;
+
+    case BS_DEBOUNCE:
+      if (!pressed) { b->state = BS_IDLE; return BTN_NONE; }
+      if (now_ms - b->t_edge >= BTN_DEBOUNCE_MS) b->state = BS_DOWN;
+      return BTN_NONE;
+
+    case BS_DOWN:
+      if (!pressed) { b->state = BS_IDLE; return BTN_SHORT; }
+      if (now_ms - b->t_edge >= BTN_LONG_MS) { b->state = BS_LONG_HELD; return BTN_LONG; }
+      return BTN_NONE;
+
+    case BS_LONG_HELD:                 /* 长按只报一次，这里只等松手 */
+      if (!pressed) b->state = BS_IDLE;
+      return BTN_NONE;
+
+    default:
+      b->state = BS_IDLE;
+      return BTN_NONE;
+  }
+}
+```
+
+因为它是纯函数，**每个输入序列都能写成一条断言**：
+
+| 调用 `(pressed, now_ms)` | 返回 | 说明 |
+| --- | --- | --- |
+| `(false, 0)` | `NONE` | 上电静止 |
+| `(true, 100)` | `NONE` | 进入消抖，记下 100 ms |
+| `(true, 119)` | `NONE` | 19 ms，还差 1 ms |
+| `(true, 120)` | `NONE` | 满 20 ms，确认按下 |
+| `(false, 400)` | `SHORT` | 按住 300 ms 松开 → 短按 |
+| `(false, 401)` | `NONE` | 已回 IDLE，不重复报 |
+| `(true, 1000)` | `NONE` | 第二次按下 |
+| `(true, 1020)` | `NONE` | 确认按下 |
+| `(true, 1999)` | `NONE` | 999 ms，还不到 1 s |
+| `(true, 2000)` | `LONG` | 满 1000 ms → 长按 |
+| `(true, 2500)` | `NONE` | 一直按着也不再报 |
+| `(false, 2600)` | `NONE` | 松开回 IDLE |
+
+```c
+/* test_btn.c —— 不需要板子，不需要 RTOS */
+#include <assert.h>
+#include "btn_fsm.h"
+
+static void test_short_press(void) {
+  btn_fsm_t b = {0};
+  assert(btn_feed(&b, false,    0) == BTN_NONE);
+  assert(btn_feed(&b, true,   100) == BTN_NONE);
+  assert(btn_feed(&b, true,   119) == BTN_NONE);
+  assert(btn_feed(&b, true,   120) == BTN_NONE);
+  assert(btn_feed(&b, false,  400) == BTN_SHORT);
+  assert(btn_feed(&b, false,  401) == BTN_NONE);
+}
+
+static void test_long_press(void) {
+  btn_fsm_t b = {0};
+  assert(btn_feed(&b, true,  1000) == BTN_NONE);
+  assert(btn_feed(&b, true,  1020) == BTN_NONE);
+  assert(btn_feed(&b, true,  1999) == BTN_NONE);
+  assert(btn_feed(&b, true,  2000) == BTN_LONG);
+  assert(btn_feed(&b, true,  2500) == BTN_NONE);
+  assert(btn_feed(&b, false, 2600) == BTN_NONE);
+}
+
+int main(void) { test_short_press(); test_long_press(); return 0; }
+```
+
+这两段代码（`btn_fsm.c` + `test_btn.c`）在本机用 `clang -std=c11 -Wall -Wextra` 编译，断言全部通过，上表 12 行就是它逐行跑出来的行为。
+
+真机上只剩一层薄薄的壳，负责采样和分派：
+
+```c
+void btnTask(void *arg) {
+  static btn_fsm_t b;
+  for (;;) {
+    const bool pressed = (gpio_get_level(BTN_GPIO) == 0);
+    const uint32_t now = (uint32_t)(esp_timer_get_time() / 1000);
+    switch (btn_feed(&b, pressed, now)) {
+      case BTN_SHORT: nextMode();          break;
+      case BTN_LONG:  startProvisioning(); break;
+      default: break;
+    }
+    vTaskDelay(pdMS_TO_TICKS(10));         /* 10 ms 采样，20 ms 消抖刚好两个点 */
+  }
+}
+```
+
+这样拆开以后，逻辑的正确性由主机上的断言保证，真机只验证"引脚电平读得对不对、任务节拍稳不稳"——两类问题不会混在一起。
+
+## 10. 验证清单
+
+状态机写完，按这几条验一遍：
+
+1. **转移可观测**：每次切换都打一行 `from -> to`（`goTo()` 或 `dispatchEv()` 里统一打），现场日志能直接还原状态轨迹。
+2. **边界有断言**：纯函数版本覆盖"差 1 ms"、"按住不放"、"抖动 2 次"三类边界，像第 9 节那样。
+3. **超时可注入**：把 `now` 当参数传进去，测试里直接跳到截止时间之后，验证走的是超时分支而不是继续等。
+4. **看门狗行为符合预期**：故意让某个等待状态卡住，确认它是按你预期的方式暴露（打警告、还是复位），而不是静默。
+5. **上电初始态正确**：状态机对象要能被清零初始化，`state=0` 必须是一个合法状态（第 9 节的 `BS_IDLE = 0` 就是为此）。
+6. **复位路径单一**：提供一个 `reset()` 把所有状态相关的字段拉回初值，重连、看门狗恢复都走它。
+
+## 11. 常见坑
 
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
-| 按键偶尔触发两次 | 状态里直接动作 + 没等松开 | 动作只在"进入状态"时执行一次 |
-| 长按把系统卡死 | `while` 死等没喂狗 | 用 `vTaskDelay` 轮询，或超时退出 |
-| 状态乱跳 | 一个 case 里改两次状态 | 每轮只允许一次切换 |
-| 超时永远不触发 | `tStamp` 没在进入状态时更新 | 进入状态时统一刷新 |
-| 调试看不出在哪个状态 | 没有日志 | 切换处打日志，带 from/to |
+| 按键偶尔触发两次 | 状态里直接动作 + 没等松开 | 动作只在"进入状态"时执行一次，长按后进 `LONG_HELD` 等松手 |
+| 长按把系统卡死 | `while` 死等没喂狗 | 用状态 + `vTaskDelay` 轮询，或超时退出 |
+| 状态乱跳 | 一个 case 里改两次状态 | 每轮只允许一次切换，切换只走一个入口函数 |
+| 超时永远不触发 | `tMark` 没在进入状态时更新 | 统一在 `goTo()` 里刷新 |
+| 调试看不出在哪个状态 | 没有日志 | 切换处打 from/to，不要打"进入某分支" |
+| 加了新状态后旧事件行为变了 | 事件在每个状态都重新判断 | 用转移表把"忽略"也写成明确决策 |
+| 父状态 `entry` 被执行了两次 | 兄弟状态切换被当成了"重新进入父状态" | 记住共同祖先不重复进入；必要时按第 7 节的规则表核对 |
+| 单元测试写不出来 | 状态机里直接读引脚、直接调 `millis()` | 把输入变成参数（第 9 节），硬件访问留在一层壳里 |
 
-## 10. 下一步
+## 12. 下一步
 
 - 任务与队列：[FreeRTOS](./freertos)
+- 环形缓冲：事件队列的底层结构：[环形缓冲](./ring-buffer)
 - 日志与回溯：[日志与回溯](./logging-backtrace)
 - 工程结构：[组件与 CMake](./component-cmake)
+
+## 参考资料
+
+- Zephyr Project，《State Machine Framework（SMF）》：entry/run/exit 三函数模型、`SMF_CREATE_STATE()` 参数、`SMF_EVENT_HANDLED` 与 `SMF_EVENT_PROPAGATE`、层次状态的进入/退出顺序、对 UML 规则的 3 处偏离、`smf_set_hooks()` 测试挂钩——https://docs.zephyrproject.org/latest/services/smf/index.html
+- Quantum Leaps，《QP/C Reference Manual（8.1.7）》：活动对象 + 层次状态机模型、QV/QK 内核、QM 图形建模与代码生成、GPLv3/商业双许可——https://www.state-machine.com/qpc/
+- FreeRTOS，《Tasks and Co-routines》：任务、tick、`vTaskDelay()` 与 `pdMS_TO_TICKS()`——https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines
+- Espressif，ESP-IDF v6.1.1《Watchdogs》：Task Watchdog 默认只打印警告与回溯，需要 `CONFIG_ESP_TASK_WDT_PANIC` 或显式 `esp_task_wdt_reset()`——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html
