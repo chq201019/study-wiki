@@ -1475,8 +1475,8 @@
       "claim_score": 0,
       "desc_len": 74,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 40,
+      "fixes": 10,
       "sources": [
         {
           "title": "ESP-IDF 构建系统（组件、注册参数、依赖与循环依赖）",
@@ -1505,7 +1505,8 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 193 行补到 339 行：ESP-IDF 组件模型（idf_component_register、REQUIRES/PRIV_REQUIRES、include 目录）、CMake 目标与作用域、依赖方向与循环依赖、接口头文件、Kconfig、可复用组件与单测；≥3 段代码、依赖 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 ESP-IDF v6.1.1 构建系统文档与源码核对 40 条：正确 33、已改正 7（含 1 处降级）。组件注册、依赖、Kconfig 大体正确；SRC_DIRS 不递归、COMPONENT_LIB 变量语义、soc_caps.h 路径、require: no 语义、dependencies.lock 提交边界已改。",
+      "source_count": 6
     },
     "docs/course/l2-programming-model/freertos.mdx": {
       "title": "FreeRTOS 多任务",
@@ -1553,8 +1554,8 @@
       "claim_score": 24,
       "desc_len": 76,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 46,
+      "fixes": 10,
       "sources": [
         {
           "title": "ESP-IDF 日志库（级别、最大级别、LOG_LOCAL_LEVEL、缓冲、性能与栈开销）",
@@ -1575,11 +1576,20 @@
         {
           "title": "GNU binutils addr2line 手册",
           "url": "https://sourceware.org/binutils/docs/binutils/addr2line.html"
+        },
+        {
+          "title": "ESP-IDF 看门狗（IWDT、TWDT 的默认行为与 CONFIG_ESP_TASK_WDT_PANIC、RTC WDT）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html"
+        },
+        {
+          "title": "ESP-IDF JTAG 调试（ESP32-S3 内置 USB-JTAG、OpenOCD 与 GDB 启动命令）",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/jtag-debugging/index.html"
         }
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 197 行补到 294 行：日志分级与模块标签、环形缓冲与脱机日志、panic handler 与 backtrace 解析、addr2line/xtensa 工具链、栈溢出与看门狗、core dump、日志开销与生产取舍；≥3 段命令、日志链路 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 ESP-IDF 日志/Fatal Errors/Core Dump/IDF Monitor 文档与源码核对 46 条：正确 39、已改正 7（含 1 处降级）。日志分级、panic handler、core dump 流程大体正确；Task WDT 默认只警告、打印内容、RTC WDT 作用阶段、默认分区不带 coredump、openocd/gdb 两条命令已改。",
+      "source_count": 7
     },
     "docs/course/l2-programming-model/partition-ota.mdx": {
       "title": "分区表与 OTA",
@@ -1591,8 +1601,8 @@
       "claim_score": 33,
       "desc_len": 64,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 48,
+      "fixes": 14,
       "sources": [
         {
           "title": "ESP-IDF 分区表（表结构、subtype、offset/size 约束、gen_esp32part.py）",
@@ -1613,11 +1623,16 @@
         {
           "title": "esp_delta_ota 组件（差分升级与 detools）",
           "url": "https://github.com/espressif/idf-extra-components/tree/master/esp_delta_ota"
+        },
+        {
+          "title": "ESP-IDF otatool.py（otadata 记录结构与 erase_otadata）",
+          "url": "https://github.com/espressif/esp-idf/blob/v6.1.1/components/app_update/otatool.py"
         }
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 181 行补到 301 行：分区表布局、factory/ota_0/ota_1/otadata、大小估算与对齐、NVS/phy 分区、OTA 流程与回滚、差分/压缩、版本号与防降级、失败恢复；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 ESP-IDF 分区表/OTA/HTTPS OTA/Core Dump 文档与源码核对 48 条：正确 37、已改正 11（含 2 处降级）。分区布局、otadata、回滚大体正确；fat 子类型、bootloader 偏移、otadata 0x2000、PARTITION_TABLE_FILENAME、otadata 双记录、esp_https_ota 组件归属、target_add_binary_data、HTTP 威胁模型、菜单路径已改。",
+      "source_count": 6
     },
     "docs/course/l2-programming-model/ring-buffer.mdx": {
       "title": "环形缓冲：中断与任务之间怎么传数据",
@@ -1835,11 +1850,33 @@
       "desc_len": 102,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF v6.1.1《GPIO & RTC GPIO（ESP32-S3）》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html"
+        },
+        {
+          "title": "Espressif，《ESP Hardware Design Guidelines（ESP32-S3）》Schematic Checklist",
+          "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1.1《Sleep Modes（ESP32-S3）》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/sleep_modes.html"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1.1《Dedicated GPIO（ESP32-S3）》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/dedic_gpio.html"
+        },
+        {
+          "title": "Espressif，《ESP32-S3 Series Datasheet》",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "从 177 行补到 341 行：GPIO 矩阵与 IO_MUX、复用与 AF 编号、上下拉/驱动强度/开漏、中断类型与 ISR 纪律、ESP32/STM32 差异、strapping、电平转换、按键去抖与电气坑；≥3 段代码、矩阵 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 5
     },
     "docs/course/l4-peripherals/i2c-spi-uart.mdx": {
       "title": "I2C / SPI / UART",
@@ -1928,11 +1965,29 @@
       "desc_len": 69,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Espressif，ESP-IDF v6.1.1《Capacitive Touch Sensor（ESP32-S3）》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/cap_touch_sens.html"
+        },
+        {
+          "title": "Espressif，《ESP Hardware Design Guidelines（ESP32-S3）》Schematic Checklist",
+          "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+        },
+        {
+          "title": "Espressif，esp32-camera 组件官方仓库 README",
+          "url": "https://github.com/espressif/esp32-camera"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1.1《GPIO & RTC GPIO（ESP32-S3）》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "从 122 行补到 294 行：电容触摸原理与基线跟踪、触摸中断/低功耗、DVP/MIPI 接口与像素时钟、一帧图像的通路、DMA/双缓冲、曝光/白平衡、花屏与丢帧排查；≥3 段代码、数据通路 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 4
     },
     "docs/course/l5-wireless/ble.mdx": {
       "title": "BLE 深度",
@@ -5045,11 +5100,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 14,
+      "fixes": 15,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "硬件板块首页把横向专题数从「十六个」改为「十七个」，并在专题表尾补「EMC 测试与整改」入口，指向 ./emc-testing/；其余段落未动。"
+      "notes": "硬件板块首页把横向专题数从「十七个」改为「十八个」，并在专题表尾补「NFC 与 RFID」入口，指向 ./nfc/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -16690,8 +16746,8 @@
       "claim_score": 33,
       "desc_len": 102,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 46,
+      "fixes": 6,
       "sources": [
         {
           "title": "Bluetooth SIG，Mesh Protocol Specification v1.1.1",
@@ -16728,7 +16784,8 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 402 行（id 01-provisioning）：PB-ADV/PB-GATT 配网、Provisioner 与节点角色（Relay/Proxy/Friend/LPN）、地址与元素、网络/应用密钥分发、配网流程与抓包。"
+      "notes": "对 Bluetooth SIG Mesh Protocol v1.1.1、Assigned Numbers、ESP-IDF BLE Mesh 文档与 Zephyr/BlueZ 核对 46 条：正确 40、已改正 6。配网流程、角色、密钥分发大体正确；Provisioning Failed 方向、地址保留区间、TTL 语义、Beacon 使能时机、事件名全称、错误码表号已改。",
+      "source_count": 8
     },
     "docs/software/ble-mesh/02-models.mdx": {
       "title": "模型与网关：让灯真的亮起来",
@@ -16822,10 +16879,36 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NXP，MFRC522 数据手册 Rev 3.9（2016）",
+          "url": "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf"
+        },
+        {
+          "title": "ST，ST25R3911B 数据手册",
+          "url": "https://www.st.com/resource/en/datasheet/st25r3911b.pdf"
+        },
+        {
+          "title": "ST，AN4974《Antenna matching for ST25R3911B/ST25R391x devices》",
+          "url": "https://www.st.com/resource/en/application_note/an4974-antenna-matching-for-st25r3911bst25r391x-devices-stmicroelectronics.pdf"
+        },
+        {
+          "title": "ST，AN5276《Antenna design for ST25R3916/16B family》",
+          "url": "https://www.st.com/resource/en/application_note/dm00591454.pdf"
+        },
+        {
+          "title": "NXP，MF1S50YYX_V1 数据手册 Rev 3.2",
+          "url": "https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf"
+        },
+        {
+          "title": "NXP，AN10833《MIFARE type identification procedure》",
+          "url": "https://www.nxp.com/docs/en/application-note/AN10833.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "新页 300 行（id 01-reader-antenna）：13.56 MHz 读卡器芯片（RC522/PN532/ST25R）、天线调谐与 Q 值、寻卡与防冲突、ISO 14443A/B 与 ISO 15693、场强与距离、PCB 天线布局与 EMC。",
+      "source_count": 6
     },
     "docs/hardware/nfc/02-cards-ndef.mdx": {
       "title": "卡片与标签：内存结构、NDEF 与克隆风险",
@@ -16839,10 +16922,52 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NXP，NTAG213/215/216 数据手册 Rev 3.2",
+          "url": "https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf"
+        },
+        {
+          "title": "NXP，MF1S50YYX_V1 数据手册 Rev 3.2",
+          "url": "https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf"
+        },
+        {
+          "title": "NXP，MF1S70YYX_V1 数据手册",
+          "url": "https://www.nxp.com/docs/en/data-sheet/MF1S70YYX_V1.pdf"
+        },
+        {
+          "title": "NXP，AN10833《MIFARE type identification procedure》",
+          "url": "https://www.nxp.com/docs/en/application-note/AN10833.pdf"
+        },
+        {
+          "title": "NFC Forum，NDEF 1.0 技术规范",
+          "url": "https://nfc-forum.org/build/specifications/data-exchange-format-ndef-technical-specification"
+        },
+        {
+          "title": "NFC Forum，URI Record Type Definition 1.0",
+          "url": "https://nfc-forum.org/build/specifications/uri-record-type-definition-technical-specification"
+        },
+        {
+          "title": "TI，SLOA227B《NFC/HF RFID reader/writer using the TRF7970A》",
+          "url": "https://www.ti.com/lit/an/sloa227b/sloa227b.pdf"
+        },
+        {
+          "title": "NXP，AN11004《MIFARE DESFire as Type 4 Tag》",
+          "url": "https://www.nxp.com/docs/en/application-note/AN11004.pdf"
+        },
+        {
+          "title": "Android Developers，NFC 基础",
+          "url": "https://developer.android.com/develop/connectivity/nfc/nfc"
+        },
+        {
+          "title": "Android Developers，HCE 概览",
+          "url": "https://developer.android.com/develop/connectivity/nfc/hce"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "新页 305 行（id 02-cards-ndef）：MIFARE Classic/Ultralight/NTAG 的内存结构、扇区与密钥、NDEF 记录与 TLV、读写命令流、UID/防克隆与安全边界、卡片选型。",
+      "source_count": 10
     },
     "docs/hardware/nfc/index.mdx": {
       "title": "NFC 与 RFID：13.56 MHz、读卡器与卡片/标签",
@@ -16856,10 +16981,24 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NXP，MFRC522 数据手册 Rev 3.9",
+          "url": "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf"
+        },
+        {
+          "title": "ST，ST25R3911B 数据手册",
+          "url": "https://www.st.com/resource/en/datasheet/st25r3911b.pdf"
+        },
+        {
+          "title": "NXP，NTAG213/215/216 数据手册 Rev 3.2",
+          "url": "https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "新栏目首页 54 行（不写 id、sidebar_position 0）：NFC 与 RFID 的频段/距离/协议分层、读卡器与卡片/标签两页分工、两页顺序、与 BLE/WiFi、安全与门禁场景的关系、克隆与资金安全边界。",
+      "source_count": 3
     }
   },
   "backlog": [],
@@ -17572,5 +17711,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T06:13:46.921Z"
+  "updated_at": "2026-12-14T06:16:40.867Z"
 }
