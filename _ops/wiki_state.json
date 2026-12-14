@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 21,
+  "round": 22,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -613,9 +613,9 @@
       "title": "链接脚本与内存布局",
       "section": "chips/stm32",
       "lines": 340,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 21,
+      "status": "verified",
+      "lane": "V",
+      "round": 22,
       "claim_score": 15,
       "desc_len": 104,
       "issues": [],
@@ -659,7 +659,7 @@
           "url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 183 行补到 340 行：MEMORY/REGION、段与段属性、向量表与启动文件、CCM/RAM 分区、对齐、.map 与 size 读法、堆栈与 _estack、bootloader/APP 偏移、常见链接错误；≥3 段代码、内存布局 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 9
@@ -736,9 +736,9 @@
       "title": "内存分配器与对象池",
       "section": "chips/stm32",
       "lines": 340,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 21,
+      "status": "verified",
+      "lane": "V",
+      "round": 22,
       "claim_score": 37,
       "desc_len": 83,
       "issues": [],
@@ -774,7 +774,7 @@
           "url": "https://docs.kernel.org/admin-guide/mm/slab.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 152 行补到 340 行：固定块池/环形缓冲/位图分配器对比、碎片与最坏执行时间、对齐与线程安全、FreeRTOS heap_1～5、中断/临界区、泄漏与越界检测；≥3 段代码、分配流程 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 7
@@ -4978,7 +4978,7 @@
       "lines": 90,
       "status": "polished",
       "lane": "Q",
-      "round": 20,
+      "round": 22,
       "claim_score": 5,
       "desc_len": 49,
       "issues": [],
@@ -4986,7 +4986,7 @@
       "fixes": 12,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_edited": "2026-12-14",
       "notes": "硬件板块首页把横向专题数从「十四个」改为「十五个」，并在专题表尾补「音频编解码器」入口，指向 ./audio-codec/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
@@ -5316,9 +5316,9 @@
       "title": "eBPF 与可观测性",
       "section": "hardware/linux",
       "lines": 152,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 22,
       "claim_score": 0,
       "desc_len": 50,
       "issues": [],
@@ -5326,7 +5326,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/hardware/linux/filesystem-01.mdx": {
@@ -5724,9 +5724,9 @@
       "title": "配置与密钥管理",
       "section": "hardware/linux",
       "lines": 158,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 22,
       "claim_score": 1,
       "desc_len": 50,
       "issues": [],
@@ -5734,7 +5734,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/hardware/linux/security.mdx": {
@@ -6114,9 +6114,9 @@
       "title": "TCP/IP 协议深入",
       "section": "hardware/linux",
       "lines": 151,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 22,
       "claim_score": 7,
       "desc_len": 58,
       "issues": [],
@@ -6124,7 +6124,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/hardware/linux/testing-strategy.mdx": {
@@ -15828,9 +15828,9 @@
       "title": "分层与接口：让驱动可替换、HAL 可 mock",
       "section": "software/architecture",
       "lines": 367,
-      "status": "created",
-      "lane": "E2",
-      "round": 21,
+      "status": "verified",
+      "lane": "V",
+      "round": 22,
       "claim_score": 4,
       "desc_len": 103,
       "issues": [],
@@ -15862,7 +15862,7 @@
           "url": "https://www.throwtheswitch.org/unity"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 367 行（id 01-layers）：分层（app/service/driver/HAL）与依赖方向、接口与回调、可替换驱动与 mock、编译期与链接期解耦、目录与命名、跨层错误处理；≥2 段代码、分层图 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -15871,9 +15871,9 @@
       "title": "事件驱动与状态机：把并发和时序写清楚",
       "section": "software/architecture",
       "lines": 300,
-      "status": "created",
-      "lane": "E2",
-      "round": 21,
+      "status": "verified",
+      "lane": "V",
+      "round": 22,
       "claim_score": 5,
       "desc_len": 68,
       "issues": [],
@@ -15909,7 +15909,7 @@
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 300 行（id 02-events-state）：事件队列与状态机（switch/表驱动/状态模式）、并发与重入、超时与看门狗、事件风暴与背压、可测试性；≥2 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 7
@@ -16554,7 +16554,28 @@
         "/docs/software/architecture/02-events-state",
         "/docs/software"
       ]
+    },
+    {
+      "round": 22,
+      "started_at": "2026-12-14T08:30:00+08:00",
+      "closed_at": "2026-12-14T01:07:31.867Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "a560a34",
+      "live": [
+        "/docs/software/architecture/01-layers",
+        "/docs/software/architecture/02-events-state",
+        "/docs/chips/stm32/link-script",
+        "/docs/chips/stm32/pool-allocator",
+        "/docs/hardware/linux/tcp-ip",
+        "/docs/hardware/linux/ebpf",
+        "/docs/hardware/linux/secrets",
+        "/docs/hardware/isolated-power",
+        "/docs/hardware/isolated-power/01-flyback",
+        "/docs/hardware/isolated-power/02-isolation-safety",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-14T00:23:42.357Z"
+  "updated_at": "2026-12-14T01:07:31.920Z"
 }
