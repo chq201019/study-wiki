@@ -257,5 +257,230 @@
     "Q 只有一条：software/index.mdx 把智能家居专线扩成「智能家居与无线组网专线」并加 BLE Mesh 入口；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（Matter 与 Thread 之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-025.json。"
-  ]
+  ],
+  "verify": {
+    "lane": "V",
+    "step": "校验线 V",
+    "pages": 4,
+    "assertions": 146,
+    "correct": 121,
+    "fixed": 25,
+    "downgraded": 3,
+    "annotated": 0,
+    "per_page": [
+      {
+        "path": "docs/software/cpp/build-03.mdx",
+        "lines": 326,
+        "lines_before": 326,
+        "assertions": 32,
+        "correct": 26,
+        "fixed": 6,
+        "downgraded": 0
+      },
+      {
+        "path": "docs/software/cpp/advanced-01.mdx",
+        "lines": 319,
+        "lines_before": 317,
+        "assertions": 31,
+        "correct": 27,
+        "fixed": 4,
+        "downgraded": 0
+      },
+      {
+        "path": "docs/software/cpp/advanced-03.mdx",
+        "lines": 322,
+        "lines_before": 322,
+        "assertions": 33,
+        "correct": 27,
+        "fixed": 6,
+        "downgraded": 1
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "lines": 357,
+        "lines_before": 356,
+        "assertions": 50,
+        "correct": 41,
+        "fixed": 9,
+        "downgraded": 2
+      }
+    ],
+    "fixes": [
+      {
+        "path": "docs/software/cpp/build-03.mdx",
+        "what": "-Wconversion 表行改为「C++ 中 signed/unsigned 默认不含」",
+        "evidence": "GCC Warning Options：warnings about signed/unsigned are disabled by default in C++ unless -Wsign-conversion is enabled"
+      },
+      {
+        "path": "docs/software/cpp/build-03.mdx",
+        "what": "-Wconversion tip 补 C++ 默认关闭，并在新项目 CXXFLAGS 加 -Wsign-conversion",
+        "evidence": "GCC 原文 + 本机 clang 23.1.1 实测只加 -Wconversion 不报 unsigned u = -1"
+      },
+      {
+        "path": "docs/software/cpp/build-03.mdx",
+        "what": "-Wsign-conversion 表行写明 C++ 需显式打开",
+        "evidence": "GCC Warning Options -Wsign-conversion"
+      },
+      {
+        "path": "docs/software/cpp/build-03.mdx",
+        "what": "LSan 行补 macOS detect_leaks=1 与「其他平台暂不支持」",
+        "evidence": "Clang ASan Memory leak detection；Clang LeakSanitizer Usage"
+      },
+      {
+        "path": "docs/software/cpp/build-03.mdx",
+        "what": "ASan 输出行号 asan.cpp:5:32 → 6:32",
+        "evidence": "本机重跑 heap-buffer-overflow 报 asan.cpp:6:32"
+      },
+      {
+        "path": "docs/software/cpp/build-03.mdx",
+        "what": "clang-tidy 输出行号 3:11 → 2:11（三行）；MSan 的 libc++ 改为 libc 与 C++ 标准库",
+        "evidence": "本机 clang-tidy 23.1.1 重跑；Clang MSan Handling external code"
+      },
+      {
+        "path": "docs/software/cpp/advanced-01.mdx",
+        "what": "nothrow/nofail 拆成两行，例子分别归位",
+        "evidence": "cppreference Exceptions：nothrow 期望于析构/栈展开，nofail 期望于 swap/移动构造"
+      },
+      {
+        "path": "docs/software/cpp/advanced-01.mdx",
+        "what": "-fno-exceptions 段去掉「GCC 的」归因，标注为 Clang 提示且 GCC 措辞不同",
+        "evidence": "本机 clang 实测 cannot use throw with exceptions disabled；GCC 文档未给同一句"
+      },
+      {
+        "path": "docs/software/cpp/advanced-01.mdx",
+        "what": "noexcept 警告行号 2:21 → 3:21",
+        "evidence": "本机 clang 23.1.1 重跑 nt2.cpp:3:21"
+      },
+      {
+        "path": "docs/software/cpp/advanced-01.mdx",
+        "what": "extern C 片段补 #include <cstddef>",
+        "evidence": "std::size_t 声明在 <cstddef>；原片段只含 <cstdio>/<exception>"
+      },
+      {
+        "path": "docs/software/cpp/advanced-03.mdx",
+        "what": "派生类 vtable 复用说法改为「即使不覆盖也有自己的 vtable，typeinfo 必须是派生类」",
+        "evidence": "本机 struct D : B 实测 vptr 不同、typeid(d)=1D；Itanium ABI typeinfo 指针规则"
+      },
+      {
+        "path": "docs/software/cpp/advanced-03.mdx",
+        "what": "EBO/offsetof 结论改为「EBO 强制，空基类可与首成员同址」",
+        "evidence": "cppreference offsetof Notes 原文；本机 sizeof(S)=4、offsetof(S,x)=0、is_standard_layout<S>=1"
+      },
+      {
+        "path": "docs/software/cpp/advanced-03.mdx",
+        "what": "-fno-rtti 绝对化改为「关掉 typeid 和需要 RTTI 的 dynamic_cast；void*/无歧义基类仍可」并同步表与坑表",
+        "evidence": "GCC C++ Dialect Options 原文；本机 clang -fno-rtti 编译 dynamic_cast<void*> 与向上转型通过"
+      },
+      {
+        "path": "docs/software/cpp/advanced-03.mdx",
+        "what": "虚调用「无法内联/无法常量传播」降级为「无法去虚化时通常不能」",
+        "evidence": "devirtualization 实践；同页 final+去虚拟化表"
+      },
+      {
+        "path": "docs/software/cpp/advanced-03.mdx",
+        "what": "EBO 输出标签 sizeof(NoUnique) → sizeof(HolderNoUnique)",
+        "evidence": "代码里的结构体名是 HolderNoUnique；本机输出 sizeof(HolderNoUnique)=4"
+      },
+      {
+        "path": "docs/software/cpp/advanced-03.mdx",
+        "what": "多重继承警告去掉不可复现的 multi_inherit.cpp:14:60 前缀",
+        "evidence": "页内只给 4 行类型定义片段；本机 clang 重跑同一诊断"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "调制行把 DSSS 依据从 §1.3 拆出，注明 IEEE 802.15.4",
+        "evidence": "ESP32-C6 数据手册 §1.3 只写 OQPSK；DSSS 见 802.15.4"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "删去无依据的 83.5 MHz / 每信道约 2 MHz，改为 2405～2480 MHz 与 5 MHz 间隔",
+        "evidence": "ESP32-C6 数据手册 Table 6-16 与脚注 1；802.15.4 标准原文付费未取到"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "共存依据 §1.3 → §1 Product Overview",
+        "evidence": "数据手册 §1 原文：Wi-Fi、Bluetooth、802.15.4 coexist and share the same antenna"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "SED 多播补 link-local/realm-local 两个 scope",
+        "evidence": "OpenThread IPv6 Addressing：link-local and realm-local scope prefix-based multicast"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "「必须用 ML-EID」改为「应该用」",
+        "evidence": "OpenThread IPv6 Addressing 用 should be used by applications"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "child table 的 R/D/N 改为 rx-on-when-idle / Full Thread Device / Full Network Data",
+        "evidence": "OpenThread CLI Mode 定义 r/d/n；cli.cpp 用 mRxOnWhenIdle/mFullThreadDevice/mFullNetworkData 填列"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "standby ECD 上限「不单独限」改为「计入 511/父节点」",
+        "evidence": "OpenThread Node Roles and Types：End Device 511 per Mesh Extender"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "Matter-Zigbee Bridge 改为 ESP32-H + 另一颗 Wi-Fi SoC，删去「同一颗双核」，新增 ESP-Matter 参考 13",
+        "evidence": "ESP-Matter Introduction：A Matter-Zigbee Bridge uses ESP32-H and another Wi-Fi SoC"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "验收第 6 条「等几秒」降级为「等一段时间（取决于 advertisement 周期与拓扑）」",
+        "evidence": "同页 5.2 已说明自愈耗时取决于 advertisement 周期与拓扑"
+      }
+    ],
+    "downgrades": [
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "删除「83.5 MHz」「每个信道约 2 MHz」两个无依据数字，只保留数据手册可核的 2405～2480 MHz 与 5 MHz 间隔",
+        "reason": "802.15.4 标准原文付费，未取到可打开原文；数据手册未给信道占用带宽"
+      },
+      {
+        "path": "docs/software/matter-thread/01-thread.mdx",
+        "what": "「拔掉 Mesh Extender 等几秒」改为「等一段时间（取决于 advertisement 周期与拓扑）」",
+        "reason": "原文未给依据，且同页 5.2 明确说不是毫秒级"
+      },
+      {
+        "path": "docs/software/cpp/advanced-03.mdx",
+        "what": "「虚调用无法内联、无法常量传播」改为「编译器无法去虚化时通常不能内联、也难做常量传播」",
+        "reason": "去虚化后仍可内联；原表述绝对化"
+      }
+    ],
+    "sources": [
+      "https://clang.llvm.org/docs/AddressSanitizer.html",
+      "https://clang.llvm.org/docs/MemorySanitizer.html",
+      "https://clang.llvm.org/docs/ThreadSanitizer.html",
+      "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+      "https://clang.llvm.org/extra/clang-tidy/",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/openthread.html",
+      "https://docs.espressif.com/projects/esp-matter/en/latest/esp32/introduction.html",
+      "https://en.cppreference.com/w/cpp/language/exceptions",
+      "https://en.cppreference.com/w/cpp/language/noexcept_spec",
+      "https://en.cppreference.com/w/cpp/language/object",
+      "https://en.cppreference.com/w/cpp/language/ub",
+      "https://en.cppreference.com/w/cpp/types/offsetof",
+      "https://en.cppreference.com/w/cpp/utility/move_if_noexcept",
+      "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html",
+      "https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html",
+      "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+      "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html",
+      "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+      "https://itanium-cxx-abi.github.io/cxx-abi/abi.html",
+      "https://openthread.io/codelabs/esp-openthread-hardware",
+      "https://openthread.io/guides/border-router",
+      "https://openthread.io/guides/commissioner",
+      "https://openthread.io/guides/thread-primer/ipv6-addressing",
+      "https://openthread.io/guides/thread-primer/mesh-extender-selection",
+      "https://openthread.io/guides/thread-primer/network-discovery",
+      "https://openthread.io/guides/thread-primer/node-roles-and-types",
+      "https://openthread.io/reference/cli/commands",
+      "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf",
+      "https://www.rfc-editor.org/rfc/rfc4944",
+      "https://www.rfc-editor.org/rfc/rfc6282"
+    ],
+    "notes": "四页均为第 24 轮新建/扩写、首次过 V。逐条证据在 _ops/rounds/round-025-verify.md。已改 25 处（含 3 处降级）：-Wconversion 的 C++ signed/unsigned 默认关闭、LSan 平台、ASan/tidy 输出行号、nothrow/nofail 拆行、-fno-exceptions 归因、EBO/offsetof 反向结论、派生类 vtable 复用、-fno-rtti 绝对化、虚调用内联绝对化、child table R/D/N 误读、Matter-Zigbee Bridge 双芯片方案。未改 sidebars.ts、未新增/删除页面、未动 E1/E2/Q 页面。gate 4 页 0 错 0 警；sources 30 个 URL 全部 200；六项固定检查全过；本步未跑 npm run build，留给复核步骤。"
+  }
 }

@@ -92,7 +92,7 @@ typeid(o1).name()        = 10OneVirtual
 
 1. 加虚函数后对象多 8 字节（64 位），这就是 vptr。
 2. 同一类的对象共享一张 vtable（`o1` 和 `o2` 的 vptr 相同）。
-3. 示例里 `Derived` 覆盖了 `f`，所以有不同 vtable；如果派生类不覆盖任何虚函数、也不新增，编译器可能直接复用基类的 vtable。
+3. 示例里 `Derived` 覆盖了 `f`，所以有不同 vtable；即使派生类不覆盖任何虚函数，它也会有一张自己的 vtable——`-1` 槽的 typeinfo 必须指向派生类的 RTTI（实测两者的 vptr 不同，`typeid` 也给出派生类名）。
 4. vptr 指向的地址**前面**还有两项：`-2` 是 offset-to-top，`-1` 是 typeinfo 指针。
 
 `10OneVirtual` 是 Itanium ABI 的名字改编（`10` 是长度前缀）。`typeid(o1).name()` 返回同一个字符串，说明 vtable 里的 typeinfo 就是 RTTI 用的那份。
@@ -161,14 +161,14 @@ struct HolderNoUnique { [[no_unique_address]] Empty e; int x; };
 sizeof(Empty)        = 1
 sizeof(HolderMember) = 8
 sizeof(HolderBase)   = 4
-sizeof(NoUnique)     = 4
+sizeof(HolderNoUnique) = 4
 ```
 
 - 空类大小至少是 1（主流实现就是 1），否则两个同类型对象会有相同地址，无法区分。
 - 作为**基类**时，空基类可以占 0 字节（empty base optimization，EBO），所以 `HolderBase` 只有 4 字节。
 - 作为**成员**时，空类仍占 1 字节并引入填充（`HolderMember` 8 字节）；C++20 的 `[[no_unique_address]]` 允许成员与相邻成员共享地址，`HolderNoUnique` 回到 4 字节。
 
-`offsetof` 的 Notes 还指出：standard-layout 类型的首成员偏移保证为 0，所以空基类不能占据首成员的地址。
+`offsetof` 的 Notes 还指出：standard-layout 类型的首成员偏移保证为 0，而且**空基类优化是强制的**（empty-base optimization is mandatory）；空基类可以和首成员同址，两者并不冲突（`struct S : Empty { int x; }` 实测 `sizeof(S)==4`、`offsetof(S,x)==0`）。
 
 ## vtable 的结构
 
@@ -190,7 +190,7 @@ Itanium ABI 第 2.5.2 节规定 vtable 各组件的相对顺序：vcall offsets�
 
 对象里的 vptr 指向**虚函数指针区的第一项**（ABI 称为 address point），所以 `-1`、`-2` 是负下标。ABI 同时说明：typeinfo 指针「总是存在」，对非多态类为零；offset-to-top「总是存在」，用于从任意基类子对象找回完整对象（`dynamic_cast<void*>` 需要它）。
 
-一次虚调用要做：读 vptr → 读 slot → 间接调用。它无法内联、无法常量传播，分支预测也可能失败。具体慢多少、`final` 能救回多少，见 [虚调用的代价](./advanced-04)。
+一次虚调用要做：读 vptr → 读 slot → 间接调用。它在编译器无法去虚化时通常不能内联、也难做常量传播，分支预测还可能失败。具体慢多少、`final` 能救回多少，见 [虚调用的代价](./advanced-04)。
 
 ## 多重继承：this 调整与 thunk
 
@@ -216,7 +216,7 @@ offset B via reinterpret = 0
 - 真正错的是 `reinterpret_cast<B*>(&c)`：它保持地址不变，得到一个「指向 A 子对象却当成 B」的指针，调用 `fb()` 就是未定义行为。Clang 对此有专门警告：
 
 ```text
-multi_inherit.cpp:14:60: warning: 'reinterpret_cast' from class 'C *' to its base at non-zero offset 'B *' behaves differently from 'static_cast' [-Wreinterpret-base-class]
+warning: 'reinterpret_cast' from class 'C *' to its base at non-zero offset 'B *' behaves differently from 'static_cast' [-Wreinterpret-base-class]
 ```
 
 :::danger[「C 风格强转在多重继承下会错」是不准确的]
@@ -336,14 +336,14 @@ dynamic_cast<X*> null = 1
 
 - `typeid(*p)` 对多态类型读 vtable 的 typeinfo 指针，不比较字符串，比较的是 `type_info` 对象地址。
 - `dynamic_cast` 需要沿继承图检查，比 `static_cast` 慢；失败时对指针返回 `nullptr`，对引用抛 `std::bad_cast`。
-- `-fno-rtti` 会同时关掉 `typeid` 和 `dynamic_cast`：
+- `-fno-rtti` 会关掉 `typeid` 和**需要运行时类型信息**的 `dynamic_cast`；转向 `void*` 或无歧义基类的 `dynamic_cast` 不需要 RTTI，仍可编译。Clang 的报错（GCC 的措辞不同）：
 
 ```text
 dyncast.cpp:3:37: error: use of dynamic_cast requires -frtti
 norrti.cpp:5:49: error: use of typeid requires -frtti
 ```
 
-GCC 手册补充：异常处理也会用到同样的类型信息，但 G++ 会按需生成；所以 `-fno-rtti` 不等于「异常也不能用」。
+GCC 手册补充：异常处理也会用到同样的类型信息，但 G++ 会按需生成；所以 `-fno-rtti` 不等于「异常也不能用」。GCC 手册还明确写了 `dynamic_cast` 到 `void*` 或无歧义基类不需要 RTTI——本机 clang 23 用 `-fno-rtti` 编译这两种转换也通过。
 
 ## 用工具验证布局
 
@@ -371,15 +371,15 @@ static_assert(!std::is_standard_layout_v<OneVirtual>);
 
 - 每个多态对象多一个 vptr：64 位 8 字节、32 位 4 字节；对象越多，RAM 越紧张。
 - 每个多态类一张 vtable，放在只读数据段（Flash）；类越多，Flash 越大。
-- 虚调用不能内联，热路径上可能比 `switch` 或模板静态分派慢；先用 [虚调用的代价](./advanced-04) 的方法量，再决定。
-- 不需要 RTTI 时用 `-fno-rtti` 省 typeinfo 与相关代码；但先确认没有 `dynamic_cast`/`typeid`。
+- 虚调用在无法去虚化时通常不能内联，热路径上可能比 `switch` 或模板静态分派慢；先用 [虚调用的代价](./advanced-04) 的方法量，再决定。
+- 不需要 RTTI 时用 `-fno-rtti` 省 typeinfo 与相关代码；但先确认没有需要 RTTI 的 `dynamic_cast`/`typeid`。
 - 不需要异常时用 `-fno-exceptions`；两者常一起开，但要逐项验证第三方库。
 - 想「零开销多态」用 CRTP 或 concepts，见 [CRTP：编译期多态](./templates-04)。
 
 | 手段 | 收益 | 风险 |
 | --- | --- | --- |
 | `final` + 去虚拟化 | 恢复内联与常量传播 | 依赖编译器，不保证 |
-| `-fno-rtti` | 去掉 RTTI 数据与代码 | `dynamic_cast` 编译失败 |
+| `-fno-rtti` | 去掉 RTTI 数据与代码 | 需要 RTTI 的 `dynamic_cast`/`typeid` 编译失败 |
 | `-fno-exceptions` | 去掉 unwind 表 | 不能再用 `throw` |
 | CRTP / concepts | 静态分派、可内联 | 代码体积、编译时间上升 |
 | 接口窄化（少虚函数） | vtable 小、缓存友好 | 设计要提前想清楚 |
@@ -396,7 +396,7 @@ static_assert(!std::is_standard_layout_v<OneVirtual>);
 | 以为所有基类子对象都在偏移 0 | 多重继承下第二个基类有偏移 | 用 `static_cast`，别假设地址相等 |
 | `memcpy` 多态对象 | 不是 trivially copyable | 禁止按字节拷贝 |
 | `#pragma pack` 套在多态类上 | vptr 可能未对齐 | 只对纯数据协议结构使用 |
-| `-fno-rtti` 后仍用 `dynamic_cast` | 编译失败 | 改设计或保留 RTTI |
+| `-fno-rtti` 后仍用需要 RTTI 的 `dynamic_cast`/`typeid` | 编译失败 | 改设计或保留 RTTI |
 | 跨 DLL/共享库比较 `type_info` | 可能不相等 | 避免跨边界比较 RTTI，边界只传枚举或字符串 |
 
 ## 下一步

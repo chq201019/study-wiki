@@ -48,15 +48,15 @@ GCC 手册对 `-Wall` 的定义是：打开「一些用户认为可疑、且容�
 | `-Wall` | 自身 | — | 未使用变量、返回类型、括号优先级、`switch` 缺分支等 |
 | `-Wextra` | — | 自身 | 未使用参数、缺失字段初始化、可疑的 `if` 空体等 |
 | `-Wpedantic` | — | — | 严格按 ISO 标准诊断扩展用法 |
-| `-Wconversion` | — | — | 可能改变值的隐式转换（含 signed/unsigned） |
-| `-Wsign-conversion` | — | — | 只查符号变化，可用 `-Wno-sign-conversion` 单独关掉 |
+| `-Wconversion` | — | — | 可能改变值的隐式转换；C++ 中 signed/unsigned 默认不含（见下） |
+| `-Wsign-conversion` | — | — | 只查符号变化；C++ 中需显式打开，`-Wno-sign-conversion` 可关掉 |
 | `-Wshadow` | — | — | 局部变量遮蔽外层变量 |
 | `-Wcast-qual` | — | — | 强转去掉 `const` 等限定符 |
 | `-Wold-style-cast` | — | — | C 风格强转（C++ 专用） |
 | `-Werror` | — | — | 把所有警告升级为错误 |
 
 :::tip[为什么 `-Wconversion` 值得单独打开]
-`int` 到 `char`、`double` 到 `int`、`unsigned` 到 `int` 这类窄化，默认通常不报，很多项目也就一直没看见。GCC 文档明确写了：`-Wconversion` 包括 signed/unsigned 之间的转换，可以用 `-Wno-sign-conversion` 单独关掉符号那一类。把它打开，隐式窄化就会在编译期暴露，而不是在设备上变成一个奇怪的读数。
+`int` 到 `char`、`double` 到 `int` 这类窄化，默认通常不报，很多项目也就一直没看见。GCC 文档明确写了：`-Wconversion` 包括 signed/unsigned 之间的转换，可以用 `-Wno-sign-conversion` 单独关掉符号那一类；但**在 C++ 里 signed/unsigned 这一类默认是关闭的，必须显式加 `-Wsign-conversion` 才会报**（Clang 也一样，本机实测只加 `-Wconversion` 不报 `unsigned u = -1`）。把两个都打开，窄化与符号变化才会在编译期暴露，而不是在设备上变成一个奇怪的读数。
 :::
 
 ### 实测：`-Wall -Wextra` 放过了窄化
@@ -102,7 +102,7 @@ warn.cpp:4:9: warning: unused variable 'unused' [-Wunused-variable]
 
 ```bash
 # 新项目基线（写进 CMake 的 target_compile_options 或 CXXFLAGS）
-CXXFLAGS="-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wcast-qual -Wold-style-cast -Werror"
+CXXFLAGS="-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wcast-qual -Wold-style-cast -Werror"
 
 # 老项目过渡
 CXXFLAGS="-Wall -Wextra -Werror -Wno-error=deprecated-declarations -Wno-error=sign-conversion"
@@ -117,7 +117,7 @@ Sanitizer 是**编译期插桩 + 运行时库**：编译器在每次内存访问
 | 工具 | 主要抓什么 | 官方给出的代价 | 官方支持平台 |
 | --- | --- | --- | --- |
 | ASan | 堆/栈/全局越界、use-after-free、double-free | 耗时约 2 倍；栈内存最多约 3 倍 | Linux、macOS、Android、FreeBSD、NetBSD、Windows 8.1+ |
-| LSan | 内存泄漏（随 ASan 提供） | 随 ASan | Linux 默认开启，其他平台受限 |
+| LSan | 内存泄漏（ASan 集成，也可独立运行） | 几乎无额外开销，进程结束时多一个检测阶段 | Linux 默认开启；macOS 需 `ASAN_OPTIONS=detect_leaks=1`；其他平台暂不支持 |
 | UBSan | 有符号溢出、非法移位、空指针解引用、对齐等 | 文档没有给统一数字，取决于开了哪些检查 | Linux、macOS、Windows、Android、BSD |
 | TSan | 数据竞争 | 耗时约 5～15 倍，内存约 5～10 倍 | Linux、macOS、FreeBSD、NetBSD（不含 Windows） |
 | MSan | 未初始化内存读 | 耗时约 3 倍，内存约 2 倍（带 origin 追踪 3 倍） | 仅 Linux、FreeBSD、NetBSD |
@@ -147,7 +147,7 @@ g++ -std=c++23 -fsanitize=address -g -O1 -o asan.exe asan.cpp
 ```text
 ==3676==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x1292fbda0044 at pc 0x7ff72d2e1647 bp 0x00aba677f820 sp 0x00aba677f868
 READ of size 4 at 0x1292fbda0044 thread T0
-    #0 0x7ff72d2e1646 in main C:/Users/chq20/AppData/Local/Temp/e1test/asan.cpp:5:32
+    #0 0x7ff72d2e1646 in main C:/Users/chq20/AppData/Local/Temp/e1test/asan.cpp:6:32
 0x1292fbda0044 is located 8 bytes after 12-byte region [0x1292fbda0030,0x1292fbda003c)
 allocated by thread T0 here:
     #0 0x7ff849b7f7e1 in operator new(unsigned long long)
@@ -207,7 +207,7 @@ ctest --output-on-failure
 ```
 
 - **ASan 与 TSan 不能同时开**，两者都要接管内存布局；分两条流水线。
-- **MSan 要求全程序插桩**（包括 libc++），混入未插桩的库就会误报；这也是它最难落地的原因。
+- **MSan 要求全程序插桩**（包括 libc 与 C++ 标准库），混入未插桩的库就会误报；这也是它最难落地的原因。
 - **静态链接不被支持**（ASan/MSan 文档都明确写了）；嵌入式里想「塞进固件」是行不通的。
 - 发布构建不要带 sanitizer：它会改变内存布局和时序。
 
@@ -290,9 +290,9 @@ clang-tidy tidy.cpp --checks="-*,bugprone-assignment-in-if-condition" -- -std=c+
 本机输出：
 
 ```text
-tidy.cpp:3:11: warning: an assignment within an 'if' condition is bug-prone [bugprone-assignment-in-if-condition]
-tidy.cpp:3:11: note: if it should be an assignment, move it out of the 'if' condition
-tidy.cpp:3:11: note: if it is meant to be an equality check, change '=' to '=='
+tidy.cpp:2:11: warning: an assignment within an 'if' condition is bug-prone [bugprone-assignment-in-if-condition]
+tidy.cpp:2:11: note: if it should be an assignment, move it out of the 'if' condition
+tidy.cpp:2:11: note: if it is meant to be an equality check, change '=' to '=='
 ```
 
 ### 配置：从一小撮检查开始

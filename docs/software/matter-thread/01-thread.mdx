@@ -19,12 +19,12 @@ Thread 做的事，是把这种"又慢又小"的链路变成一张**真正的 IP
 | --- | --- | --- |
 | 频段 | 2.4 GHz ISM，信道中心频率 2405～2480 MHz | ESP32-C6 数据手册 v1.6 §6.3 Table 6-16 |
 | 信道数 | 16 个，信道 11～26，间隔 5 MHz | 同上，Table 6-16 脚注 1 |
-| 调制 | OQPSK，直接序列扩频（DSSS） | 同上，§1.3 特性表 |
-| 速率 | 250 kbps | 同上，§1.3 与 Table 6-17 |
+| 调制 | OQPSK，直接序列扩频（DSSS） | §1.3 特性表（OQPSK）；DSSS 为 IEEE 802.15.4 规定 |
+| 速率 | 250 kbps | §1.3 与 Table 6-17 |
 | PHY 帧上限 | 127 字节（aMaxPHYPacketSize） | RFC 4944 §4 |
 | 信道接入 | CSMA/CA，带随机退避；逐跳 ACK | IEEE 802.15.4-2015（MAC/PHY 规范） |
 
-2.4 GHz 的 16 个信道不是平均铺满 83.5 MHz，而是每 5 MHz 一个中心频点，每个信道占用约 2 MHz。实际布网时只用其中一个信道，路由器不会像 Wi-Fi 那样绑 40 MHz 带宽；这也意味着 802.15.4 和 Wi-Fi、BLE 挤在同一段频谱里，**共存**是必须考虑的问题。ESP32-C6 这类芯片把 Wi-Fi、BLE、802.15.4 做进同一个射频前端、共用天线，靠时分与仲裁共存（数据手册 §1.3）。
+2.4 GHz 的 16 个信道从 2405 MHz 到 2480 MHz，每 5 MHz 一个中心频点（数据手册 Table 6-16 脚注 1），信道之间留有空隙。实际布网时只用其中一个信道，路由器不会像 Wi-Fi 那样绑 40 MHz 带宽；这也意味着 802.15.4 和 Wi-Fi、BLE 挤在同一段频谱里，**共存**是必须考虑的问题。ESP32-C6 这类芯片把 Wi-Fi、BLE、802.15.4 做进同一个射频前端、共用天线，靠时分与仲裁共存（数据手册 §1 Product Overview）。
 
 | 信道 | 中心频率 | 常见用途 |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Router ID 62, Child ID 1023 -> RLOC16 0xfbff
 | `ff03::1` | Mesh-Local | 所有 FTD 与 MED |
 | `ff03::2` | Mesh-Local | 所有 FTD |
 
-SED（休眠终端）不在上面的多播表里，Thread 用基于 mesh-local 前缀的"All Thread Nodes"多播地址来覆盖它们（OpenThread《IPv6 Addressing》）。Anycast 则用于"知道角色、不知道具体位置"的场景：ALOC16 的 `0xfc00` 是 Leader，`0xfc01`～`0xfc0f` 是 DHCPv6 Agent，`0xfc10`～`0xfc2f` 是 Service，`0xfc30`～`0xfc37` 是 Commissioner，`0xfc40`～`0xfc4e` 是 Neighbor Discovery Agent。
+SED（休眠终端）不在上面的多播表里，Thread 用基于 mesh-local 前缀的 link-local 与 realm-local 多播地址（All Thread Nodes）来覆盖它们（OpenThread《IPv6 Addressing》）。Anycast 则用于"知道角色、不知道具体位置"的场景：ALOC16 的 `0xfc00` 是 Leader，`0xfc01`～`0xfc0f` 是 DHCPv6 Agent，`0xfc10`～`0xfc2f` 是 Service，`0xfc30`～`0xfc37` 是 Commissioner，`0xfc40`～`0xfc4e` 是 Neighbor Discovery Agent。
 
 ## 三、Thread 的角色：谁转发，谁睡觉
 
@@ -137,7 +137,7 @@ SED（休眠终端）不在上面的多播表里，Thread 用基于 mesh-local �
 | --- | --- | --- | --- | --- |
 | Leader | 是 | 是 | 每个分区 1 个 | 管理 Mesh Extender 集合、分发网络数据 |
 | Mesh Extender（旧称 Router） | 是 | 是 | 32 个 | 维护路由、给 Child 当父节点 |
-| standby ECD（旧称 REED） | 暂时不 | 是 | 不单独限 | 有资格升级成 Mesh Extender，平时当 Child |
+| standby ECD（旧称 REED） | 暂时不 | 是 | 计入 511/父节点 | 有资格升级成 Mesh Extender，平时当 Child |
 | FED（Full End Device） | 否 | 是 | 每个父节点 511 个 | 订阅 all-routers 多播、维护地址映射 |
 | MED（Minimal End Device） | 否 | 是 | 同上 | 不订阅 all-routers，所有报文交给父节点 |
 | SED（Sleepy End Device） | 否 | **否** | 同上 | 平时关射频，定期 poll 父节点 |
@@ -172,7 +172,7 @@ Mesh Extender 必须构成一个 **Connected Dominating Set（CDS，连通支配
 - 某个 Child 想升级 → 先向 Leader 发 **Address Solicit** 请求 Router ID；Leader 同意后，它拿到 Router ID，再向 `ff02::2` 发 **Link Request**，与邻居建立 Mesh Extender 链路。
 - 一个 Mesh Extender 没有 Child 了 → 可以降级成 standby ECD，断开 Mesh Extender 链路，重新走 MLE Attach 当 Child。
 
-这套机制让网络在"设备移动、断电、加新设备"时自动调整，不需要人工指定谁当路由器。代价是**拓扑会变**：今天的 Leader 明天可能不是，今天的 RLOC 明天可能失效。应用层因此必须用 ML-EID，而不是 RLOC。
+这套机制让网络在"设备移动、断电、加新设备"时自动调整，不需要人工指定谁当路由器。代价是**拓扑会变**：今天的 Leader 明天可能不是，今天的 RLOC 明天可能失效。应用层因此应该用 ML-EID，而不是 RLOC。
 
 ## 四、入网：扫描、MLE 与 Router ID
 
@@ -423,7 +423,7 @@ esp_openthread_launch_mainloop();   // 不返回
 Done
 ```
 
-`R/D/N` 三个标志分别表示"是不是 Mesh Extender 请求的设备""是不是全功能设备""是不是休眠设备"；`C_VN` 是子节点看到的网络数据版本，和父节点的版本差太多，说明网络数据还没同步。`Timeout` 是父节点多久没听到子节点就把它移除；SED 的 Timeout 通常比常开设备大。
+`R/D/N` 是 MLE 模式位：`R` 表示 rx-on-when-idle（接收器常开）、`D` 表示 Full Thread Device（全功能设备）、`N` 表示 Full Network Data（请求完整网络数据）；`C_VN` 是子节点看到的网络数据版本，和父节点的版本差太多，说明网络数据还没同步。`Timeout` 是父节点多久没听到子节点就把它移除；SED 的 Timeout 通常比常开设备大。
 
 想抓空口包，可以用 802.15.4 sniffer（例如 pyspinel + Wireshark）。注意：**只抓到加密后的帧是看不到应用层内容的**，要输入 Network Key 才能解密；而没有 Network Key 时，至少还能看 MAC 地址、帧类型、信道、重传行为，这些已经足够判断"是不是根本没发出去"。
 
@@ -441,7 +441,7 @@ Done
 
 两者都跑在 802.15.4 上，所以**物理层经验可以复用**：信道选择、干扰、天线、功耗。但网络层完全不同：Thread 的包从设备到云端可以一直是 IPv6，Zigbee 的包到网关就"下车"了，网关再做一次应用层翻译。
 
-Matter 不能直接跑在 Zigbee 上。要让 Zigbee 设备进 Matter 生态，需要 **Matter-Zigbee Bridge**：一颗芯片接 Zigbee，另一颗（或同一颗的双核）跑 Matter，把 Zigbee 设备映射成 Matter 的 bridged endpoint（ESP-Matter《Introduction》）。这也是为什么"买一个 Matter 网关就能收所有 Zigbee 设备"不成立：网关要专门做桥接，不是协议自带的。
+Matter 不能直接跑在 Zigbee 上。要让 Zigbee 设备进 Matter 生态，需要 **Matter-Zigbee Bridge**：ESP-Matter 的方案用一颗 ESP32-H 接 Zigbee/Thread 射频，再用另一颗 Wi-Fi SoC 跑 Matter 与网络侧，把 Zigbee 设备映射成 Matter 的 bridged endpoint（ESP-Matter《Introduction》）。这也是为什么"买一个 Matter 网关就能收所有 Zigbee 设备"不成立：网关要专门做桥接，不是协议自带的。
 
 ## 十一、验证清单与常见坑
 
@@ -452,7 +452,7 @@ Matter 不能直接跑在 Zigbee 上。要让 Zigbee 设备进 Matter 生态，�
 3. 两个 Child 的 ML-EID 能互相 `ping` 通，丢包率 0%。
 4. `ipaddr` 里同时有 ML-EID 和 RLOC；如果要有公网访问，还要有 GUA。
 5. `netdata show` 里有预期的前缀/路由；`dataset active -x` 能导出完整数据集。
-6. 拔掉一个 Mesh Extender，等几秒，`router table` 的 Next Hop 自动改到另一条路。
+6. 拔掉一个 Mesh Extender，等一段时间（取决于 advertisement 周期与拓扑），`router table` 的 Next Hop 自动改到另一条路。
 
 | 坑 | 现象 | 原因 | 处理 |
 | --- | --- | --- | --- |
@@ -485,3 +485,4 @@ Matter 不能直接跑在 Zigbee 上。要让 Zigbee 设备进 Matter 生态，�
 10. IETF，RFC 6282《Compression Format for IPv6 Datagrams over IEEE 802.15.4-Based Networks》：IPHC 头压缩与共享上下文。[https://www.rfc-editor.org/rfc/rfc6282](https://www.rfc-editor.org/rfc/rfc6282)
 11. Espressif，ESP-IDF v6.1《OpenThread》：Standalone / RCP / Host 三种模式、初始化顺序、`esp_openthread_lock_acquire()` 的线程约束。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/openthread.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/openthread.html)
 12. OpenThread，OpenThread Commissioner：Commissioner 通过 Border Agent 连接网络、引导新设备、读写 Operational Dataset、管理 Joiner。[https://openthread.io/guides/commissioner](https://openthread.io/guides/commissioner)
+13. Espressif，ESP-Matter《Introduction》：Matter-Zigbee Bridge 用 ESP32-H 加另一颗 Wi-Fi SoC，Matter-BLE Mesh Bridge 可在单颗同时有 Wi-Fi 与 BLE 的 SoC 上实现。[https://docs.espressif.com/projects/esp-matter/en/latest/esp32/introduction.html](https://docs.espressif.com/projects/esp-matter/en/latest/esp32/introduction.html)
