@@ -2,151 +2,394 @@
 id: c-lang-08-bit
 title: 08 位运算与函数指针
 sidebar_position: 9
-description: 用移位和两个掩码模板精确读写寄存器的某一位，再把函数指针当参数传成回调——裸寄存器操作和事件回调的必备写法。
+description: 六个位运算符与优先级陷阱、置位清位测位宏、整数提升与移位未定义行为、循环移位与 CRC，再把函数指针用到回调表和 qsort 上。
 ---
 
 # 08 位运算与函数指针
 
+寄存器手册里写"bit 7: TX enable"，你要能把这一位单独置 1 而不碰其他位；系统说"WiFi 就绪时喊我"，你要能把"想干的事"打包成一个地址交给它。前者是位运算，后者是函数指针——这两样凑齐，才算能读懂驱动代码里的 `REG |= (1 << 7)` 和 `register_handler(cb)`。
+
+:::tip[这一课的目标]
+读完你应该能：
+- 背下 `&`、`|`、`^`、`~`、`<<`、`>>` 的优先级顺序，解释 `x & 1 == 0` 为什么不是你以为的意思；
+- 写出置位、清位、翻转、测位和多位字段读写的宏，并说清每个宏为什么要那对括号；
+- 说清整数提升如何让 `~(1 << 3)` 变成 `0xFFFFFFF7`，以及移位多少位算未定义行为；
+- 用位运算实现循环移位和 CRC-32，知道 CRC 的反射多项式从哪来；
+- 声明、赋值、调用函数指针，用回调表和 `qsort` 的比较函数各写一个能跑的例子；
+- 避开函数指针的五个经典坑（空指针、签名不匹配、做算术、乱转 `void *`）。
+:::
+
 ## 11. 位运算：直接操纵 0 和 1
 
-先热身二进制。回忆铺垫页：一个字节 = 8 个比特，每比特 0 或 1。十进制 10 的二进制是 `0000 1010`（8+2）。**十六进制（0x 开头）是二进制的缩写**——每 4 个比特折成 1 个十六进制位：`0xAB` = `1010 1011`（A=10=1010，B=11=1011）。嵌入式代码里十六进制满天飞，就是因为**它和二进制一眼能对上**。
+先热身二进制。一个字节 = 8 个比特，每比特 0 或 1。十进制 10 的二进制是 `0000 1010`（8 + 2）。**十六进制（0x 开头）是二进制的缩写**——每 4 个比特折成 1 个十六进制位：`0xAB` = `1010 1011`（A = 10 = 1010，B = 11 = 1011）。嵌入式代码里十六进制满天飞，就是因为**它和二进制一眼能对上**。
 
-### 移位：左移乘 2，右移除 2
+### 11.1 六个运算符
 
-```c
-1 << 3        // 1 左移 3 位：0000 0001 → 0000 1000 = 8
-12 >> 2       // 12 右移 2 位：0000 1100 → 0000 0011 = 3
-```
+| 运算符 | 名字 | 规则 | 例子（8 位） |
+| --- | --- | --- | --- |
+| `&` | 按位与 | 两位都是 1 才得 1 | `0xA3 & 0x0F` = `0x03` |
+| `\|` | 按位或 | 任一位是 1 就得 1 | `0xA0 \| 0x03` = `0xA3` |
+| `^` | 按位异或 | 两位不同得 1 | `0xAB ^ 0xFF` = `0x54` |
+| `~` | 按位取反 | 0 变 1、1 变 0 | `~0x0F` = `0xF0`（8 位视角） |
+| `<<` | 左移 | 整体左移，低位补 0 | `1 << 3` = `0x08` |
+| `>>` | 右移 | 整体右移，高位补 0（无符号） | `0x80 >> 3` = `0x10` |
 
-**手册里的 `BIT(3)` 就是 `1 << 3` 的宏**："第 3 位是 1、其他位是 0 的数"。"第 n 位"从 0 开始数，和数组下标一样。
-
-### 掩码操作：两个模板走天下
-
-**掩码（Mask）**= 一个精心设计的 0/1 图案，用来"遮住"某些位、操作另一些位。两个必须背熟的模板（以"操作 reg 的第 3 位"为例）：
+三个必须背熟的操作（以"操作第 3 位"为例，位号从 0 数，0 号是最低位）：
 
 ```c
 reg |=  (1 << 3);         // 置 1：或上"只有第 3 位是 1 的数"，其他位不动
 reg &= ~(1 << 3);         // 清 0：与上"只有第 3 位是 0 的数"（掩码取反）
+reg ^=  (1 << 3);         // 翻转：异或 1 会取反那一位，异或 0 不变
 ```
 
-为什么这样行？先弄懂两个位运算：
-
-**按位或 `|`**：两边有任一 1 就得 1。用它**无伤置位**——把第 3 位置 1，其他位保持：
+为什么这样行？把两种运算摊开看：
 
 ```text
-    reg    = 1010 0011
-    掩码   = 0000 1000     ← (1 << 3)
-    或起来 = 1010 1011     ← 第 3 位变 1，其他位原样保留
+    reg    = 1010 0011        置位：或上 0000 1000
+    掩码   = 0000 1000        → 1010 1011（第 3 位变 1，其他位原样）
+
+    reg    = 1010 1011        清位：与上 1111 0111（~0000 1000）
+    ~掩码  = 1111 0111        → 1010 0011（第 3 位变 0，其他位原样）
 ```
 
-**按位与 `&`**：两边都是 1 才得 1。用它**无伤清位**——掩码取反后第 3 位是 0、其他位是 1：
+### 11.2 优先级：最贵的一课
+
+位运算符里，`&`、`^`、`|` 的优先级**比比较运算符低**（移位反而更高）。cppreference 的优先级表给出的等级是：
+
+| 优先级 | 运算符 | 说明 |
+| --- | --- | --- |
+| 5 | `<<` `>>` | 移位，比加减低、比比较高 |
+| 6 | `<` `<=` `>` `>=` | 关系比较 |
+| 7 | `==` `!=` | 相等比较 |
+| 8 | `&` | 按位与 |
+| 9 | `^` | 按位异或 |
+| 10 | `\|` | 按位或 |
+
+于是 `x & 1 == 0` 会被解析成 `x & (1 == 0)`，也就是 `x & 0`，恒为 0：
+
+```c
+uint8_t reg = 0x10;
+printf("x & 1 == 0 得到 %d（想要的是 1）\n", (reg & 1 == 0) ? 1 : 0);
+printf("(x & 1) == 0 得到 %d\n", ((reg & 1) == 0) ? 1 : 0);
+```
 
 ```text
-    reg    = 1010 1011
-    ~掩码  = 1111 0111     ← ~(1 << 3)：只有第 3 位是 0
-    与起来 = 1010 0011     ← 第 3 位变 0，其他位原样保留
+x & 1 == 0 得到 0（想要的是 1）
+(x & 1) == 0 得到 1
 ```
 
-**读某一位**：
+编译器其实看出来了：本机 clang 23.1.1 加 `-Wall -Wextra` 会直接报 `warning: & has lower precedence than ==; == will be evaluated first [-Wparentheses]`。**看到这条警告不要关掉，加括号**。
+
+:::tip[一条保命规则]
+凡是有位运算参与的条件判断，**给每个位运算表达式加括号**：`if ((reg & MASK) != 0)`、`if ((flags & (A | B)) == 0)`。多打两个字符，省一下午调试。
+:::
+
+### 11.3 置位、清位、翻转、测位
+
+把模板写成宏，顺便把"魔法数"赶出代码：
 
 ```c
-bool bit = (reg >> 3) & 1;            // 先右移 3 位把目标位送到最右边，再 & 1 孤立它
-uint32_t field = (reg >> 8) & 0x1F;   // 取第 8～12 位共 5 个比特：先右移 8 对齐，再用 0x1F（0001 1111）掩出 5 位
+#define BIT(n)            (1u << (n))
+#define SET_BIT(reg, n)   ((reg) |= BIT(n))
+#define CLR_BIT(reg, n)   ((reg) &= ~BIT(n))
+#define TOG_BIT(reg, n)   ((reg) ^= BIT(n))
+#define GET_BIT(reg, n)   (((reg) >> (n)) & 1u)
 ```
 
-完整验证程序：
+```c
+uint8_t r1 = 0x00, r2 = 0xAB;
+SET_BIT(r1, 3);
+CLR_BIT(r2, 3);
+printf("BIT(3)=0x%02X SET=0x%02X CLR=0x%02X GET=%u\n",
+       (unsigned)BIT(3), (unsigned)r1, (unsigned)r2, (unsigned)GET_BIT(0xAB, 3));
+```
+
+```text
+BIT(3)=0x08 SET=0x08 CLR=0xA3 GET=1
+```
+
+三个细节，每个都对应一类真实 bug：
+
+1. **`1u` 而不是 `1`**：`1` 是有符号 `int`，在 32 位 `int` 平台上 `1 << 31` 会移进符号位（未定义行为）；`1u` 是无符号，`1u << 31` = `0x80000000`，合法。
+2. **参数全加括号**：`SET_BIT(reg, 3)` 展开成 `((reg) |= (1u << (3)))`，传表达式也安全；宏是纯文字替换，少一层括号就可能被运算符优先级拆散。
+3. **清位不要提前截断掩码**：`~(1u << 3)` 在 32 位下是 `0xFFFFFFF7`，与 `uint8_t` 寄存器做 `&=` 后赋值，高位在截断时被丢掉，结果正好是 `0xF7`。**别把掩码强转成 `uint8_t` 再与**——`(uint8_t)~BIT(3)` 只有低 8 位，是 `0xF7`，拿它去与一个 32 位寄存器，高 24 位会被一起清成 0。赋值给窄类型时的截断是安全的，手动提前截断才危险。
+
+**多位字段**（比如 bit 8～12 共 5 位）读和写要分开：
 
 ```c
-#include <stdio.h>
+#define FIELD_POS 8u
+#define FIELD_MSK (0x1Fu << FIELD_POS)          // 5 位掩码
 
-int main(void) {
-    unsigned char reg = 0b10100011;     // 二进制字面量写法（在线编译器一般支持）
-    printf("原始      %02X\n", reg);
-    reg |= (1 << 3);
-    printf("第3位置1  %02X\n", reg);     // 0xAB
-    reg &= (unsigned char)~(1 << 3);
-    printf("第3位清0  %02X\n", reg);     // 0xA3
-    printf("第1位是   %d\n", (reg >> 1) & 1);
-    return 0;
+uint32_t read_field(uint32_t reg)  { return (reg & FIELD_MSK) >> FIELD_POS; }
+uint32_t write_field(uint32_t reg, uint32_t v) {
+    return (reg & ~FIELD_MSK) | ((v << FIELD_POS) & FIELD_MSK);
 }
 ```
 
-### 理解了这些意味着什么
+写字段的口诀是"**先清后或**"：`reg & ~MASK` 把目标位清零，`| (v << POS)` 再填新值。忘了 `& MASK` 这一层，`v` 超出 5 位就会污染相邻字段——这是驱动里最常见的"改一个位、坏另一个功能"。
 
-`gpio_set_level(GPIO_NUM_4, 1)` 的底层本质是"把 0x10（第 4 位是 1）写进 GPIO 输出寄存器"——`digitalWrite` 之类的函数从此不是黑盒。寄存器手册里写"bit 7: TX enable"，你就能写出 `uart_reg |= (1 << 7);`。
+### 11.4 整数提升与有符号右移
 
-**试着改一改**：
-
-1. 把 0xF0 的高 4 位和低 4 位互换（提示：`(b >> 4) | ((b & 0x0F) << 4)`，练习册第 5 题详解）
-2. 写"切换"操作：第 3 位是 0 变 1、是 1 变 0（提示：异或 `reg ^= (1 << 3);`——两边不同得 1）
-
-## 12. 函数指针与回调：把"操作单章节"当参数传
-
-函数也有地址（它也是存在内存里的数据！），所以函数也能装进指针、当参数传。这在嵌入式里叫**回调（Callback）**：
+C 在做算术前会把窄于 `int` 的类型**提升（integer promotion）**成 `int`。cppreference 的转换规则：能装下原类型所有值的 `int` 就转 `int`，否则转 `unsigned int`。所以 `uint8_t` 一参与运算就变成了 32 位 `int`：
 
 ```c
-#include <stdio.h>
+uint8_t v = 0x0F;
+printf("~v 在表达式里 = 0x%X；截回 uint8_t = 0x%X\n",
+       (unsigned)(~v), (unsigned)(uint8_t)~v);
+```
 
-typedef void (*event_cb_t)(int event);    // 类型："指向收一个 int、不返回值的函数的指针"
+```text
+~v 在表达式里 = 0xFFFFFFF0；截回 uint8_t = 0xF0
+```
 
-void on_wifi_ready(int event) {
-    printf("WiFi 就绪，事件=%d\n", event);
+`~v` 不是 `0xF0` 而是 `0xFFFFFFF0`，因为 `v` 先被提升成 `int`，取反把高 24 位也翻了。赋值回 `uint8_t` 时截断，结果才对；可一旦写成 `if (~v == 0xF0)`，比较的就是 32 位值，永远不成立。
+
+移位还有三条硬规则（cppreference 的算术运算符条目）：
+
+- **右操作数为负，或不小于左操作数提升后的位宽，行为未定义**；
+- 有符号数左移，如果结果不能用该类型表示，行为未定义（`1 << 31` 就属于这种）；
+- 有符号负数右移是**实现定义**的（多数编译器做算术右移，补符号位）。
+
+| 写法 | 结果 | 说明 |
+| --- | --- | --- |
+| `1u << 31` | `0x80000000` | 无符号，合法 |
+| `1 << 31` | 未定义 | 移进 `int` 的符号位 |
+| `x << 32`（32 位 `int`） | 未定义 | 移位数等于位宽 |
+| `x >> -1` | 未定义 | 负移位数 |
+| `(int)-8 >> 1` | 实现定义（常见为 −4） | 依赖编译器，别写进协议 |
+
+处理寄存器时**统一用无符号类型**（`uint32_t`、`uint8_t`），上面三条坑基本都绕开了。真有符号扩展的需求，用显式的位判断写，别依赖负数右移。
+
+### 11.5 位域还是掩码
+
+上一课讲过位域的布局由编译器定。这里给一张取舍表：
+
+| 维度 | 位域 | 掩码 |
+| --- | --- | --- |
+| 可读性 | 高，像寄存器手册 | 中，要对照宏 |
+| 布局可移植性 | 低（顺序、符号、跨单元都由编译器定） | 高（完全由你算） |
+| 能否映射硬件寄存器 | **不要** | 可以 |
+| 取地址 | 不允许 | 可以（普通整数） |
+| 适合场景 | 模块内部标志 | 寄存器、协议、跨模块数据 |
+
+结论：**对外的一律掩码，内部标志可以用位域**。判断标准很简单——这块内存会不会被别的编译器、别的版本、别的设备看到？会，就用掩码。
+
+### 11.6 循环移位与 CRC
+
+C 没有循环移位运算符，得自己拼：左移 n 位、右移 `位宽 − n` 位，再或起来。**n 为 0 时要单独返回**，否则会算出"右移 8 位"，那是未定义行为：
+
+```c
+static uint8_t rotl8(uint8_t v, unsigned n) {
+    n &= 7u;
+    if (n == 0u) return v;                 // 避免移 8 位
+    return (uint8_t)((v << n) | (v >> (8u - n)));
 }
+```
 
-static event_cb_t s_callback = NULL;      // 存"到时候要喊的函数"
+```text
+rotl8(0x81,1)=0x03 rotl8(0xA5,4)=0x5A
+```
 
-void register_callback(event_cb_t cb) {   // 别人把函数"注册"进来
-    s_callback = cb;
-}
+CRC 是位运算最经典的应用。CRC-32 的算法出自 ISO 3309，RFC 1952 给了可直接抄的参考实现：反射多项式 `0xEDB88320`，初值 `0xFFFFFFFF`，末尾再异或 `0xFFFFFFFF`。逐位版本不需要查表，最适合理解：
 
-void wifi_ready_happens(void) {           // 假设系统某刻发现 WiFi 好了
-    if (s_callback != NULL) {
-        s_callback(1);                    // 通过指针"回调"你的函数
+```c
+static uint32_t crc32_bitwise(const uint8_t *p, size_t len) {
+    uint32_t crc = 0xFFFFFFFFu;            // 初值全 1
+    while (len--) {
+        crc ^= *p++;                       // 把当前字节异或进低 8 位
+        for (int i = 0; i < 8; i++) {      // 逐位处理 8 次
+            crc = (crc & 1u) ? ((crc >> 1) ^ 0xEDB88320u) : (crc >> 1);
+        }
     }
+    return crc ^ 0xFFFFFFFFu;              // 末尾再取反
+}
+```
+
+```text
+CRC-32("123456789")=0xCBF43926
+```
+
+这段代码值得逐行读：`crc & 1u` 取最低位，为 1 就右移后再异或多项式，为 0 就只右移——**本质上是在 GF(2) 上做除法求余**。查表版只是把"8 次循环"预计算成一张 256 项的 `uint32_t` 表，结果完全一样，省掉的是内层循环。
+
+```mermaid
+flowchart LR
+  D["当前字节"] --> X["crc ^= byte"]
+  X --> L{"8 次循环：<br/>最低位是 1？"}
+  L -->|是| R1["crc = (crc >> 1) ^ 0xEDB88320"]
+  L -->|否| R2["crc = crc >> 1"]
+  R1 --> N["下一位"]
+  R2 --> N
+  N --> L
+```
+
+:::warning[CRC 参数不止多项式]
+CRC 有五个参数：位宽、多项式、初值、是否反射输入/输出、末尾异或值。只对上多项式、其余对不上，算出来的值就完全不同。抄实现时把这五个都记下来，或者直接用芯片/协议规定的那一组。
+:::
+
+## 12. 函数指针与回调：把"到时候干什么"当参数传
+
+函数也有地址——它也是存在内存里的代码。所以函数也能装进指针、当参数传。这在嵌入式里叫**回调（Callback）**：系统只负责"到时候喊你"，你负责"喊的时候干什么"。
+
+### 12.1 函数指针的声明与调用
+
+```c
+int add_one(int x) { return x + 1; }
+
+int (*fp)(int) = add_one;     // fp 是指向"收 int、返回 int"的函数的指针
+printf("%d\n", fp(41));       // 调用：41 + 1 = 42
+printf("%d\n", (*fp)(41));    // 等价写法，解引用后仍然是函数
+```
+
+cppreference 对声明的读法给了一句标准解释：`int (*fp)(int);` 里 **fp is a pointer to function with type int(int)**。括号不能省——`int *fp(int)` 是"返回 `int *` 的函数"，完全不同的东西。
+
+同样因为"函数名会转换成函数指针"，`&add_one` 和 `add_one` 在初始化时等价，赋 `NULL` 表示"还没注册"。
+
+### 12.2 typedef 与回调注册
+
+每次写 `void (*)(int)` 太啰嗦，先给类型起名：
+
+```c
+typedef void (*event_cb_t)(int event);   // "收 int、不返回"的函数指针类型
+
+static event_cb_t s_cb = NULL;
+
+void register_cb(event_cb_t cb) { s_cb = cb; }
+
+void fire(int event) {
+    if (s_cb != NULL) s_cb(event);       // 注册过才调用
 }
 
+void on_ready(int event) { printf("handler A: event=%d\n", event); }
+
 int main(void) {
-    register_callback(on_wifi_ready);     // 登记
-    wifi_ready_happens();                 // 到点了，系统喊你
+    register_cb(on_ready);
+    fire(7);
+    register_cb(NULL);                   // 注销
+    fire(7);                             // 什么都不发生
     return 0;
 }
 ```
 
-输出：
-
 ```text
-WiFi 就绪，事件=1
+handler A: event=7
 ```
 
-### 逐层拆解
+流程图就是"控制反转"：平时你调系统，事件发生时系统调你。
 
-**typedef 那行的读法**（最难的一行，慢点）：
+```mermaid
+flowchart LR
+  APP["你的代码"] -->|"register_cb(on_ready)"| SYS["系统 / 驱动"]
+  SYS -->|"事件发生：s_cb(event)"| CB["on_ready()"]
+  CB --> APP
+```
+
+这也是 WiFi 事件、按键中断、MQTT 消息、LVGL 事件的标准结构。读代码看到 `register...`、`..._handler`、`..._callback`，就往这个模式上想。
+
+### 12.3 回调表：用名字或编号找函数
+
+一个"命令 → 处理函数"的表，本质是**结构体数组 + 函数指针**：
 
 ```c
-typedef void (*event_cb_t)(int event);
-//        ↑    ↑          ↑
-//        无    叫这样名字   这样的函数：
-//        返回  的指针类型    收一个 int、无返回
+typedef struct {
+    const char *name;
+    void (*handler)(void);
+} cmd_t;
+
+static void cmd_led(void)   { printf("led\n"); }
+static void cmd_adc(void)   { printf("adc\n"); }
+static void cmd_reset(void) { printf("reset\n"); }
+
+static const cmd_t table[] = {
+    {"led",   cmd_led},
+    {"adc",   cmd_adc},
+    {"reset", cmd_reset},
+};
+
+void run_cmd(const char *name) {
+    for (size_t i = 0; i < sizeof table / sizeof table[0]; i++) {
+        if (strcmp(name, table[i].name) == 0) {
+            table[i].handler();
+            return;
+        }
+    }
+    printf("unknown: %s\n", name);
+}
 ```
 
-整个意思是："造一个新类型叫 `event_cb_t`，它是'函数指针'，能指向任何'收一个 int、不返回值'的函数"。
+表放在 `const` 里，整个数组随 `.rodata` 进 Flash，RAM 里基本不占空间。这种"表驱动"写法比一长串 `if/else` 好维护：加一条命令只加一行数据，不改逻辑。更复杂的版本把"状态 + 事件 → 处理函数"做成二维表，就是 [状态机](../l2-programming-model/state-machine) 那一课的内容。
 
-**使用流程四步**：
+### 12.4 标准库里的函数指针：qsort
 
-1. 系统定义回调类型 + 提供 `register` 函数
-2. 你写一个**签名匹配**的函数（参数、返回值类型都对上）
-3. 把你的函数名传给 register（函数名本身就是地址，像数组名）
-4. 事件发生时系统顺指针调用你的函数
+`qsort` 的比较函数是函数指针最标准的用例：
 
-**为什么要这么绕？** 因为写系统的人不知道你想在 WiFi 就绪时干什么——有人点灯，有人联网。系统只负责"到时候喊你"，你把想干的事打包成函数登记进去。这就是**控制反转**：平时你调系统，此刻系统调你。
+```c
+typedef struct { uint16_t id; const char *name; } item_t;
 
-**WiFi 事件、按键中断、MQTT 消息，全是这个模式**。读代码看到 `register...` / `..._handler` / `..._callback`，就往这里想。
+static int cmp_by_name(const void *pa, const void *pb) {
+    const item_t *a = pa, *b = pb;
+    return strcmp(a->name, b->name);      // 负数在前、0 相等、正数在后
+}
 
-**试着改一改**：
+int main(void) {
+    item_t items[] = {{3, "wifi"}, {1, "adc"}, {2, "led"}};
+    qsort(items, 3, sizeof items[0], cmp_by_name);
+    for (int i = 0; i < 3; i++) printf("%s ", items[i].name);
+    return 0;
+}
+```
 
-1. 再写一个 `void on_other_event(int event)`，注册它代替第一个，运行看谁被喊
-2. 注册后把 `s_callback` 置回 NULL 再触发事件——没事发生。这就是第 8 节"用指针前查 NULL"的实际意义
+```text
+adc led wifi
+```
 
----
+三个参数必须对上：元素个数、单个元素大小、比较函数。比较函数收的是 `const void *`，所以第一件事是转回真实类型——**这个转换必须由你保证类型正确**，编译器帮不了。cppreference 对比较函数的要求是"第一个小于第二个返回负、相等返回 0、大于返回正"，不要为了省事返回 `a->id - b->id` 这种可能溢出的差值。
 
-**翻页**：[← 07 结构体与四个关键字](./c-lang-07-struct) · [09 头文件、宏与速查表 →](./c-lang-09-ref) · [返回目录](./)
+### 12.5 五个必须避开的坑
+
+| 坑 | 后果 | 正确做法 |
+| --- | --- | --- |
+| 没判空就调用 | 跳到地址 0，硬件异常 | `if (cb != NULL) cb(...)` |
+| 签名不匹配还强转 | 参数错位、栈被破坏 | 用 typedef 让编译器检查 |
+| 对函数指针做算术 | 未定义行为 | 只赋值、比较、调用 |
+| `void *` 与函数指针互转 | ISO C 不保证能转回 | 别转；POSIX 的 `dlsym` 是平台扩展 |
+| 注册了已被卸载的模块的函数 | 调到野地址 | 卸载前注销；或注册时带上下文指针 |
+
+最后一条值得展开：`typedef void (*cb_t)(void *ctx, int event);` 这种带 `ctx` 的签名，让回调能拿到自己的上下文，不必依赖全局变量。ESP-IDF 的事件处理带 `ctx` 参数，FreeRTOS 的任务函数也收一个 `void *`，LVGL 的回调带 `user_data`——签名各不相同，思路是同一个：**把自己的状态地址一起递进去，别用全局变量**。
+
+## 验证清单
+
+1. `printf("%d", (0x10 & 1 == 0))` 得 0，`printf("%d", ((0x10 & 1) == 0))` 得 1；编译时应该看到 `-Wparentheses` 警告。
+2. `BIT(3)` 是 `0x08`；对 `0xAB` 清第 3 位得 `0xA3`，测第 3 位得 1。
+3. `(unsigned)~(uint8_t)0x0F` 是 `0xFFFFFFF0`；`(uint8_t)~0x0F` 是 `0xF0`——亲手看一遍整数提升。
+4. `1u << 31` 打印成 `2147483648`；再写一个 `x << 32`（32 位 `int`），编译时应看到 `-Wshift-count-overflow`。`1 << 31` 很多编译器不吭声，但标准说它是未定义行为——别指望编译器提醒。
+5. `rotl8(0x81, 1)` 得 `0x03`，`rotl8(0xA5, 4)` 得 `0x5A`；`n = 0` 时直接返回原值。
+6. `crc32_bitwise("123456789", 9)` 得 `0xCBF43926`——这个值可以拿去和在线 CRC 计算器对。
+7. 注册回调后 `fire` 有输出，注册 `NULL` 后 `fire` 无输出；`qsort` 把 `wifi/adc/led` 排成 `adc led wifi`。
+
+## 常见坑
+
+| 坑 | 现象 | 正确做法 |
+| --- | --- | --- |
+| 位运算不加括号 | 条件永远为假/真 | `if ((x & M) != 0)` |
+| 用 `1` 左移 31 位 | 未定义行为，换平台就变 | `1u` 或 `UINT32_C(1)` |
+| 移位位数等于位宽 | 未定义行为 | 先判 `n < 位宽`；循环移位用 `n %= 位宽` 且 0 单独处理 |
+| 清位掩码提前截断 | 高位被一起清掉 | `(reg) &= ~BIT(n)`，不要强转成窄类型 |
+| 字段写入忘了先清 | 相邻字段被污染 | `(reg & ~MASK) \| (v << POS)` |
+| 函数指针没判空 | 跳到 0 地址 | 调用前检查 |
+| 比较函数返回值溢出 | 排序结果错乱 | 返回 −1/0/1，不返回差值 |
+
+## 下一步
+
+位运算和函数指针合起来，就是驱动里最常见的两种表：**寄存器位定义表**和**回调/命令表**。下一课 [09 头文件、宏与速查表](./c-lang-09-ref) 会把宏、头文件组织、`esp_err_t` 错误处理和语法速查表收尾。
+
+想补结构体与位域的布局，回 [07 结构体与四个关键字](./c-lang-07-struct)；想补指针基础，回 [06 字符串与指针](./c-lang-06-pointer)；想看回调表在状态机里的完整用法，看 [状态机：把 loop 里的 if 拆干净](../l2-programming-model/state-machine)。
+
+## 参考资料
+
+- cppreference，《Operator precedence》：位运算符的优先级等级（移位 5、关系 6、相等 7、与 8、异或 9、或 10）——https://en.cppreference.com/w/c/language/operator_precedence
+- cppreference，《Arithmetic operators》：移位与位运算的规则、移位位数越界是未定义行为、负数右移实现定义——https://en.cppreference.com/w/c/language/operator_arithmetic
+- cppreference，《Implicit conversions》：整数提升与通常算术转换——https://en.cppreference.com/w/c/language/conversion
+- cppreference，《Bit-field》：位域布局的实现定义属性——https://en.cppreference.com/w/c/language/bit_field
+- cppreference，《Pointer declaration》：指向函数的指针、`int (*fp)(int)` 的读法——https://en.cppreference.com/w/c/language/pointer
+- cppreference，《qsort》：比较函数的签名与返回值约定——https://en.cppreference.com/w/c/algorithm/qsort
+- IETF，《RFC 1952: GZIP file format specification》：CRC-32 按 ISO 3309 定义，参考实现使用反射多项式 `0xEDB88320` 与首尾异或——https://www.rfc-editor.org/rfc/rfc1952.txt
