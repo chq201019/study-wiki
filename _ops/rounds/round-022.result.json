@@ -1,0 +1,295 @@
+{
+  "round": 22,
+  "generated_at": "2026-12-14T01:09:57.498Z",
+  "method": "lines 取 frontmatter 之后的非空行数（_ops/pipeline.mjs gate 的 stats.lines 同口径）；claims_checked 取 _ops/rounds/round-022-verify.md 顶部汇总表（51/50/95/64），fixes 取各页「已改正」清单；sources 从各页 `## 参考资料` 实取，并与基线 245ffab 的旧版逐 URL 相减，只记本轮新增（本轮 sources --round 全部 200）",
+  "tasks": [
+    {
+      "path": "docs/software/architecture/01-layers.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 368,
+      "claims_checked": 51,
+      "fixes": [
+        "坏结构示例 `mqtt_publish(\"home/temp\", &t, sizeof(t))` → `esp_mqtt_client_publish(s_mqtt, \"home/temp\", (const char *)&t, sizeof(t), 0, 0)`，并注明 s_mqtt/cmd 定义省略",
+        "参考条目 5 的描述「BSP 只放硬件相关代码…」→「示例工程如何按开发板组织，以及同一份应用在主机与目标板两种方式下运行」（QP/C 原文没有 BSP 方法论）"
+      ],
+      "summary": "对 ESP-IDF Build System/Hardware Abstraction、Zephyr Modules、QP/C 与 Unity 文档核对 51 条：正确 49、已改正 2。分层、REQUIRES/PRIV_REQUIRES、循环依赖、CMock/模拟器全部对上；坏结构示例的 API 与 QP/C 描述已改。",
+      "sources": [
+        {
+          "title": "Espressif，ESP-MQTT 头文件 `mqtt_client.h",
+          "url": "https://github.com/espressif/esp-mqtt/blob/master/include/mqtt_client.h"
+        }
+      ]
+    },
+    {
+      "path": "docs/software/architecture/02-events-state.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 300,
+      "claims_checked": 50,
+      "fixes": [
+        "「主动对象只通过事件通信、不共享数据，因此不需要互斥锁」补前提：shared-nothing 是应用纪律，QP/C 明确说框架不强制",
+        "临界区说明改为：该代码是原生 FreeRTOS/单核写法；ESP-IDF SMP 用 `taskENTER_CRITICAL(&spinlock)` / `taskEXIT_CRITICAL(&spinlock)`，spinlock 为 portMUX_TYPE"
+      ],
+      "summary": "对 QP/C、FreeRTOS、Zephyr 与 ESP-IDF 看门狗文档核对 50 条：正确 48、已改正 2。事件队列、状态机、ISR、tick 回绕、看门狗全部对上；shared-nothing 的前提与 ESP-IDF SMP 临界区写法已改。",
+      "sources": []
+    },
+    {
+      "path": "docs/chips/stm32/link-script.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 340,
+      "claims_checked": 95,
+      "fixes": [
+        "FLASH_ACR.LATENCY 边界改为「≤24 MHz 零等待、24～48 MHz 一个、48～72 MHz 两个」（24 MHz 仍是 0 等待、48 MHz 是 1 个）",
+        "`PROVIDE` 的语义改为「只在符号被引用但未被定义时才定义」（ld 手册 3.5.3）",
+        "`.bin` 坑行改正：洞会让 `.bin` 变大；`.bin` 比 `.elf` 小是正常的（符号与调试信息被丢弃）",
+        "坑表「DMA 静默失败」→「DMA 传输失败或数据不更新」，与第 3 节降级后的表述一致",
+        "内存大小出处补精确：DS5319 第 1 页只给 64/128 KB 两档，C8 的 64 KB 指到 §7 订购信息（第 103 页）"
+      ],
+      "summary": "对 GNU ld/objcopy/GCC 手册、RM0008/RM0090/DS5319 核对 95 条：正确 89、已改正 5、降级 1、补注 1。MEMORY/段属性/LMA/KEEP/NOLOAD/.map 全部有原文；FLASH_ACR 边界、PROVIDE 语义、.bin 洞、DMA 坑与 C8 容量出处已改；CCM+DMA 的「传输完成却旧数据」降级。",
+      "sources": []
+    },
+    {
+      "path": "docs/chips/stm32/pool-allocator.mdx",
+      "lane": "V",
+      "status": "verified",
+      "lines": 342,
+      "claims_checked": 64,
+      "fixes": [
+        "`g_pool` 的 `aligned(8)` 与「每块按块大小对齐」矛盾 → `aligned(POOL_BLK_SIZE)`，并加 `_Static_assert` 要求块大小为 2 的幂",
+        "硬约束 3 的因果说反了：整除对任意块大小成立；取 2 的幂是为了 `aligned()` 合法与块起点自然对齐",
+        "slab 段「每个尺寸级都要预留下界」→「每个尺寸级都要预留一块缓存」",
+        "heap_2「不推荐新设计」→「源码注释明说会碎片；新设计用 heap_4」",
+        "heap_5 表格「内部 SRAM + 外部 SRAM/CCM」→「内部 SRAM + 外部 SRAM 或 CCM」（CCM 是片内）",
+        "heap_5 示例区域顺序写反，交换为 CCM 在前、SRAM 在后（heap_5.c 第 54～56 行）",
+        "heap_5「顺序错只乱序」补运行期行为：开 configASSERT 会命中「地址必须递增」断言，关掉才乱序（heap_5.c 第 611～614 行）",
+        "堆统计段改正：heap_1/heap_2 有 `xPortGetFreeHeapSize`；heap_3 两个都没有"
+      ],
+      "summary": "对 FreeRTOS heap_1/2/4/5 源码、GCC 属性与 Linux 分配器文档核对 64 条：正确 56、已改正 8。固定块池、对齐、碎片、heap_4/5 行为大体正确；aligned 属性、整除因果、slab 措辞、heap_2/5 顺序与统计函数已改。",
+      "sources": []
+    },
+    {
+      "path": "docs/hardware/linux/tcp-ip.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 286,
+      "claims_checked": 0,
+      "fixes": [
+        "从 151 行扩到 286 行：TCP 状态机与三次握手/四次挥手、TIME_WAIT/CLOSE_WAIT、拥塞控制与窗口、重传与 RTO、Nagle/延迟 ACK",
+        "Linux 调优参数（somaxconn、tcp_max_syn_backlog、rmem/wmem、tcp_tw_reuse）与观测（ss/netstat/tcpdump）、常见故障",
+        "≥3 段代码/命令、状态机 mermaid、≥3 张表、≥3 条参考资料"
+      ],
+      "summary": "从 151 行补到 286 行：TCP 状态机与握手/挥手、TIME_WAIT/CLOSE_WAIT、拥塞控制与窗口、重传/RTO、Nagle/延迟 ACK、Linux 调优参数与观测、常见故障；≥3 段命令、状态机 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "Linux man-pages",
+          "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+        },
+        {
+          "title": "Linux man-pages",
+          "url": "https://man7.org/linux/man-pages/man2/listen.2.html"
+        },
+        {
+          "title": "内核文档：IP Sysctl，`somaxconn`、`tcp_max_syn_backlog`、`tcp_fin_timeout` 等默认值与说明",
+          "url": "https://docs.kernel.org/networking/ip-sysctl.html"
+        },
+        {
+          "title": "内核源码：`include/net/tcp.h`，`TCP_TIMEWAIT_LEN`、`TCP_DELACK_MIN/MAX`、`TCP_RTO_MIN`、`TCP_INIT_CWND` 等常量",
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/include/net/tcp.h"
+        },
+        {
+          "title": "RFC 9293：TCP 状态机与序列号规则",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+        },
+        {
+          "title": "Linux man-pages",
+          "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/linux/ebpf.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 291,
+      "claims_checked": 0,
+      "fixes": [
+        "从 152 行扩到 291 行：eBPF 的加载/验证/JIT、程序类型与 hook（kprobe/tracepoint/XDP/cgroup）、map 与 ring buffer",
+        "bpftrace/bcc 的用法、CO-RE 与 BTF、观测示例（延迟/调用栈/网络丢包）、权限与安全边界",
+        "≥3 段代码、eBPF 数据流 mermaid、≥3 张表、≥3 条参考资料"
+      ],
+      "summary": "从 152 行补到 291 行：eBPF 加载/验证/JIT、程序类型与 hook、map 与 ring buffer、bpftrace/bcc、CO-RE 与 BTF、观测示例、权限与安全边界；≥3 段代码、数据流 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "内核文档：BPF Documentation，程序类型、map、helper 与验证器入口",
+          "url": "https://docs.kernel.org/bpf/index.html"
+        },
+        {
+          "title": "内核文档：eBPF verifier，寄存器/栈跟踪、路径模拟与验证日志",
+          "url": "https://docs.kernel.org/bpf/verifier.html"
+        },
+        {
+          "title": "Linux man-pages",
+          "url": "https://man7.org/linux/man-pages/man2/bpf.2.html"
+        },
+        {
+          "title": "Linux man-pages",
+          "url": "https://man7.org/linux/man-pages/man7/capabilities.7.html"
+        },
+        {
+          "title": "bpftrace 文档",
+          "url": "https://bpftrace.org/docs/release_027/language"
+        },
+        {
+          "title": "bpftrace 文档",
+          "url": "https://bpftrace.org/docs/release_027/cli"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/linux/secrets.mdx",
+      "lane": "E1",
+      "status": "expanded",
+      "lines": 291,
+      "claims_checked": 0,
+      "fixes": [
+        "从 158 行扩到 291 行：密钥与配置的分层（编译期/启动期/运行期）、TPM/安全启动、密钥派生与轮换",
+        "文件权限与环境变量、systemd credentials、HSM、泄露排查与审计、常见反模式",
+        "≥3 段代码/命令、密钥生命周期 mermaid、≥3 张表、≥3 条参考资料"
+      ],
+      "summary": "从 158 行补到 291 行：密钥与配置分层、TPM/安全启动、密钥派生与轮换、文件权限与环境变量、systemd credentials、HSM、泄露排查与审计、反模式；≥3 段命令、生命周期 mermaid、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "systemd：System and Service Credentials，凭据生命周期、权限、1M 上限与加密方式",
+          "url": "https://systemd.io/CREDENTIALS/"
+        },
+        {
+          "title": "systemd：`systemd-creds(1)`，`encrypt`/`decrypt`、AES256-GCM、TPM2 与主机密钥",
+          "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html"
+        },
+        {
+          "title": "Linux man-pages",
+          "url": "https://man7.org/linux/man-pages/man5/proc_pid_environ.5.html"
+        },
+        {
+          "title": "Linux man-pages",
+          "url": "https://man7.org/linux/man-pages/man7/keyrings.7.html"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        },
+        {
+          "title": "GitHub Docs",
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/isolated-power/index.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 61,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新栏目首页 61 行（不写 id、sidebar_position 0）：为什么需要隔离（安全/抗干扰/电平）、反激与隔离反馈/安规两页分工、两页顺序、与电源/变压器/安规页的关系、高压与认证的安全边界。",
+      "sources": [
+        {
+          "title": "STMicroelectronics，TN0023《Discontinuous flyback transformer description and design parameters》，Doc ID 12864 …",
+          "url": "https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN1897《VIPower: low-cost universal input DVD supply with the VIPer22A-E》，DocID10240 Rev 2",
+          "url": "https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLUP419《Demystifying Clearance and Creepage Distance for High-Voltage End Equipment》",
+          "url": "https://www.ti.com/lit/ml/slup419/slup419.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/isolated-power/01-flyback.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 362,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新页 362 行（id 01-flyback）：反激拓扑与工作模式（CCM/DCM/QR）、匝比与占空比、RCD 钳位与漏感、变压器设计（Ap 法、气隙、趋肤）、同步整流与输出纹波、常见故障。",
+      "sources": [
+        {
+          "title": "STMicroelectronics，TN0023《Discontinuous flyback transformer description and design parameters》，Doc ID 12864 …",
+          "url": "https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN1897《VIPower: low-cost universal input DVD supply with the VIPer22A-E》，DocID10240 Rev 2…",
+          "url": "https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf"
+        },
+        {
+          "title": "STMicroelectronics，VIPer31 数据手册 DS13285 Rev 6，Table 3/6/7 与 §4.3～§4.10",
+          "url": "https://www.st.com/resource/en/datasheet/viper31.pdf"
+        },
+        {
+          "title": "Texas Instruments，UCC28700 数据手册 SLUSB41A，§9.2",
+          "url": "https://www.ti.com/lit/ds/symlink/ucc28700.pdf"
+        },
+        {
+          "title": "Texas Instruments，LM25180 数据手册 SNVSB79B，§9.2.1",
+          "url": "https://www.ti.com/lit/ds/symlink/lm25180.pdf"
+        },
+        {
+          "title": "Texas Instruments，TL431/TL432 数据手册 SLVS543S，§6.5",
+          "url": "https://www.ti.com/lit/ds/symlink/tl431.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+      "lane": "E2",
+      "status": "created",
+      "lines": 391,
+      "claims_checked": 0,
+      "fixes": [],
+      "summary": "新页 391 行（id 02-isolation-safety）：隔离耐压与爬电/电气间隙、IEC 60664-1/62368-1 口径、Y 电容与共模、光耦/磁隔离反馈、TL431+光耦补偿、认证与测试（耐压/漏电流/EMC）；≥2 段代码、≥3 张表、≥3 条来源。",
+      "sources": [
+        {
+          "title": "STMicroelectronics，VIPer31 数据手册 DS13285 Rev 6，Table 1 与 §4.3～§4.10",
+          "url": "https://www.st.com/resource/en/datasheet/viper31.pdf"
+        },
+        {
+          "title": "STMicroelectronics，AN1897《VIPower: low-cost universal input DVD supply with the VIPer22A-E》，DocID10240 Rev 2…",
+          "url": "https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf"
+        },
+        {
+          "title": "Texas Instruments，SLUP419《Demystifying Clearance and Creepage Distance for High-Voltage End Equipment》，2024",
+          "url": "https://www.ti.com/lit/ml/slup419/slup419.pdf"
+        },
+        {
+          "title": "Texas Instruments，TL431/TL432 数据手册 SLVS543S，§6.5",
+          "url": "https://www.ti.com/lit/ds/symlink/tl431.pdf"
+        },
+        {
+          "title": "Texas Instruments，LM25180 数据手册 SNVSB79B，§9.2",
+          "url": "https://www.ti.com/lit/ds/symlink/lm25180.pdf"
+        },
+        {
+          "title": "Texas Instruments，UCC28700 数据手册 SLUSB41A，§9.2",
+          "url": "https://www.ti.com/lit/ds/symlink/ucc28700.pdf"
+        }
+      ]
+    },
+    {
+      "path": "docs/hardware/index.mdx",
+      "lane": "Q",
+      "status": "polished",
+      "lines": 91,
+      "claims_checked": 0,
+      "fixes": [
+        "标题与两处正文「十五个横向专题」→「十六个横向专题」，专题表尾新增「隔离电源 ./isolated-power/」一行，其余段落未动"
+      ],
+      "summary": "硬件板块首页把横向专题数从「十五个」改为「十六个」，并在专题表尾补「隔离电源」入口，指向 ./isolated-power/；其余段落未动。",
+      "sources": []
+    }
+  ]
+}
