@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 23,
+  "round": 24,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -9991,9 +9991,9 @@
       "title": "01 进阶特性",
       "section": "software/cpp",
       "lines": 143,
-      "status": "polished",
-      "lane": "Q",
-      "round": 5,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 24,
       "claim_score": 0,
       "desc_len": 67,
       "issues": [],
@@ -10001,7 +10001,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/software/cpp/advanced-02.mdx": {
@@ -10025,9 +10025,9 @@
       "title": "03 vtable：多态的实现原理",
       "section": "software/cpp",
       "lines": 142,
-      "status": "polished",
-      "lane": "Q",
-      "round": 5,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 24,
       "claim_score": 5,
       "desc_len": 69,
       "issues": [],
@@ -10035,7 +10035,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/software/cpp/advanced-04.mdx": {
@@ -10110,9 +10110,9 @@
       "title": "03 让工具帮你找 bug",
       "section": "software/cpp",
       "lines": 135,
-      "status": "polished",
-      "lane": "Q",
-      "round": 5,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 24,
       "claim_score": 1,
       "desc_len": 104,
       "issues": [],
@@ -10120,7 +10120,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/software/cpp/build.mdx": {
@@ -10144,9 +10144,9 @@
       "title": "时间库 chrono",
       "section": "software/cpp",
       "lines": 294,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 23,
+      "status": "verified",
+      "lane": "V",
+      "round": 24,
       "claim_score": 27,
       "desc_len": 86,
       "issues": [],
@@ -10194,7 +10194,7 @@
           "url": "https://github.com/google/benchmark/blob/main/docs/user_guide.md"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 141 行补到 294 行：duration/time_point/clock、ratio 与编译期换算、steady_clock vs system_clock、C++20 日历与时区、格式化/解析、溢出与精度、嵌入式 tick；≥3 段代码、类型关系 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 10
@@ -10849,9 +10849,9 @@
       "title": "04 CRTP：编译期多态",
       "section": "software/cpp",
       "lines": 336,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 23,
+      "status": "verified",
+      "lane": "V",
+      "round": 24,
       "claim_score": 7,
       "desc_len": 59,
       "issues": [],
@@ -10887,7 +10887,7 @@
           "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 138 行补到 336 行：CRTP 静态多态、混入与接口注入、编译期计数/单例、对象切片与构造顺序、CRTP vs 虚函数 vs concepts、代码体积与调试；≥3 段代码、关系 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 7
@@ -11015,9 +11015,9 @@
       "title": "类型萃取实战",
       "section": "software/cpp",
       "lines": 317,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 23,
+      "status": "verified",
+      "lane": "V",
+      "round": 24,
       "claim_score": 1,
       "desc_len": 78,
       "issues": [],
@@ -11065,7 +11065,7 @@
           "url": "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 145 行补到 317 行：type_traits 分类、SFINAE 与 if constexpr、void_t/detection idiom、concepts 替代、重载决议与错误信息、常见误用；≥3 段代码、分类 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 10
@@ -11620,7 +11620,7 @@
       "lines": 87,
       "status": "polished",
       "lane": "Q",
-      "round": 21,
+      "round": 24,
       "claim_score": 0,
       "desc_len": 49,
       "issues": [],
@@ -16258,9 +16258,9 @@
       "title": "预兼容测试：暗室、LISN 与 IEC 61000-4",
       "section": "hardware/emc-testing",
       "lines": 315,
-      "status": "created",
-      "lane": "E2",
-      "round": 23,
+      "status": "verified",
+      "lane": "V",
+      "round": 24,
       "claim_score": 74,
       "desc_len": 89,
       "issues": [],
@@ -16296,7 +16296,7 @@
           "url": "https://www.espressif.com/en/support/documents/certificates"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 315 行（id 01-precompliance）：辐射/传导发射与抗扰度、暗室与 LISN、近场探头、IEC 61000-4-2/4/5/6/11 的口径、预兼容测试布置、限值与判据、测试计划。",
       "source_count": 7
@@ -17026,7 +17026,28 @@
         "/docs/hardware/emc-testing/02-fix-cases",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 24,
+      "started_at": "2026-12-14T10:10:00+08:00",
+      "closed_at": "2026-12-14T03:42:21.176Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "c6f5de4",
+      "live": [
+        "/docs/software/cpp/chrono",
+        "/docs/software/cpp/type-traits-in-practice",
+        "/docs/software/cpp/templates-04",
+        "/docs/hardware/emc-testing/01-precompliance",
+        "/docs/software/cpp/build-03",
+        "/docs/software/cpp/advanced-01",
+        "/docs/software/cpp/advanced-03",
+        "/docs/software/matter-thread",
+        "/docs/software/matter-thread/01-thread",
+        "/docs/software/matter-thread/02-matter",
+        "/docs/software"
+      ]
     }
   ],
-  "updated_at": "2026-12-14T02:07:37.977Z"
+  "updated_at": "2026-12-14T03:42:21.231Z"
 }
