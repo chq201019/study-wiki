@@ -134,6 +134,17 @@ const sidebars: SidebarsConfig = {
         'software/architecture/02-events-state',
       ],
     },
+    {
+      type: 'category',
+      label: 'Matter 与 Thread（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'software/matter-thread/index'},
+      items: [
+        'software/matter-thread/index',
+        'software/matter-thread/01-thread',
+        'software/matter-thread/02-matter',
+      ],
+    },
   ],
   hardwareSidebar: [
     'hardware/index',
