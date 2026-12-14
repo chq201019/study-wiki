@@ -240,5 +240,62 @@
     "Q 只有一条：hardware/index.mdx 十七→十八 + NFC 与 RFID 专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（EMC 测试之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-026.json。"
-  ]
+  ],
+  "verify": {
+    "lane": "V",
+    "pages": 4,
+    "claims": 180,
+    "correct": 149,
+    "fixed": 31,
+    "downgraded": 4,
+    "per_page": [
+      {"path": "docs/course/l2-programming-model/component-cmake.mdx", "lines": 339, "claims": 40, "fixed": 7, "downgraded": 1},
+      {"path": "docs/course/l2-programming-model/logging-backtrace.mdx", "lines": 300, "claims": 46, "fixed": 7, "downgraded": 1},
+      {"path": "docs/course/l2-programming-model/partition-ota.mdx", "lines": 302, "claims": 48, "fixed": 11, "downgraded": 2},
+      {"path": "docs/software/ble-mesh/01-provisioning.mdx", "lines": 408, "claims": 46, "fixed": 6, "downgraded": 0}
+    ],
+    "sources": [
+      "https://cmake.org/documentation/",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/core_dump.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-faq.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-terminology.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/fatal-errors.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/kconfig/component-configuration-guide.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/idf-monitor.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/idf-py.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/esp_https_ota.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/log.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/jtag-debugging/index.html",
+      "https://docs.espressif.com/projects/idf-component-manager/en/latest/reference/manifest_file.html",
+      "https://docs.espressif.com/projects/idf-component-manager/en/latest/reference/versioning.html",
+      "https://docs.zephyrproject.org/latest/services/connectivity/bluetooth/api/mesh/provisioning.html",
+      "https://github.com/espressif/esp-idf/blob/v6.1.1/components/app_update/otatool.py",
+      "https://github.com/espressif/idf-extra-components/tree/master/esp_delta_ota",
+      "https://github.com/zephyrproject-rtos/zephyr/blob/main/include/zephyr/bluetooth/mesh/access.h",
+      "https://manpages.debian.org/trixie/bluez-meshd/meshctl.1.en.html",
+      "https://sourceware.org/binutils/docs/binutils/addr2line.html",
+      "https://www.bluetooth.com/specifications/assigned-numbers/",
+      "https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html"
+    ],
+    "evidence_extra": [
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/tools/cmake/component.cmake",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/tools/cmake/project_description.json.in",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/soc/esp32s3/include/soc/soc_caps.h",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/log/include/esp_log_level.h",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/log/Kconfig.level",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/esp_system/include/esp_task_wdt.h",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/bt/esp_ble_mesh/api/esp_ble_mesh_defs.h",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/bt/esp_ble_mesh/api/core/include/esp_ble_mesh_provisioning_api.h",
+      "https://raw.githubusercontent.com/espressif/esp-idf/v6.1.1/components/bt/esp_ble_mesh/api/models/include/esp_ble_mesh_config_model_api.h",
+      "https://raw.githubusercontent.com/zephyrproject-rtos/zephyr/main/subsys/bluetooth/mesh/prov.h"
+    ],
+    "report": "_ops/rounds/round-026-verify.md",
+    "gate": "4 页 0 错 0 警，exit 0；sources 26/26 200；六项固定检查全过",
+    "commit_base": "db4fe3c"
+  }
 }

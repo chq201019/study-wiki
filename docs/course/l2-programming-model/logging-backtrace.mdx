@@ -125,10 +125,10 @@ tag 是运行期过滤的唯一抓手，起名要满足三条：
 ### 格式化、缓冲与中断里的日志
 
 - `ESP_LOGx` 内部走 `vprintf` 系格式化，**任务栈至少留 2 KB**（Log 文档 · Performance 明确写了这条），否则格式化本身就可能把栈打穿。
-- 日志先写进内存缓冲再送 UART，所以多任务同时打印不会互相撕碎整行；但缓冲满时写 UART 会**阻塞**当前任务。高频日志会直接把任务周期拖长。
+- 日志先写进内存缓冲再送 UART，所以多任务同时打印不会互相撕碎整行；但缓冲满时写 UART 可能**阻塞**当前任务（取决于驱动与缓冲配置）。高频日志会直接把任务周期拖长。
 - 中断里不要用普通 `ESP_LOGx`：它可能拿锁、访问 Flash。中断和关缓存场景用 `ESP_EARLY_LOGx` 或 `ESP_DRAM_LOGx`，它们走 ROM 的 `printf`，不支持按 tag 调级别。
 
-官方在 ESP32 上测过单条日志的 CPU 开销（不含 UART 实际发送时间）：`ESP_LOGI` 约 **27 µs**，ESP32-C3 约 **12 µs**；`ESP_EARLY_LOGI` 在 ESP32 上约 15 µs。也就是说，一个 1 kHz 的控制环里每圈打一条 Info，光日志就吃掉 2.7% 的 CPU——还没算串口发送。
+官方在 ESP32 上测过单条日志的 CPU 开销（不含 UART 实际发送时间，默认 Log V1 配置）：`ESP_LOGI` 约 **27 µs**，ESP32-C3 约 **12 µs**；`ESP_EARLY_LOGI` 在 ESP32 上约 15 µs。开 Log V2 后 `ESP_LOGI` 在 ESP32 上约 77 µs——也就是说，一个 1 kHz 的控制环里每圈打一条 Info，光日志就吃掉 2.7% 的 CPU（V2 约 7.7%）——还没算串口发送。
 
 ## 2. 看门狗（Watchdog）
 
@@ -136,15 +136,15 @@ tag 是运行期过滤的唯一抓手，起名要满足三条：
 
 程序卡死的形式：任务死循环、死锁、等一个永远不来的信号。卡死的程序**看起来一切正常**——没有日志、没有崩溃，就是没反应。现场设备卡死了，用户只会拔电池。
 
-看门狗的思路：让程序定期"喂狗"（调用喂狗函数），狗饿了（超时没喂）就认为程序死了，**强制复位**——把"无声卡死"变成"有日志的重启"，你才有机会诊断。
+看门狗的思路：让程序定期"喂狗"（调用喂狗函数），狗饿了（超时没喂）就认为程序死了，**强制复位或至少留下现场**（IWDT/RTC WDT 直接复位，TWDT 默认只打印警告）——把"无声卡死"变成"有日志的重启"，你才有机会诊断。
 
 ### 三类看门狗，各管一段
 
 | 类型 | 监控对象 | 触发后果 |
 | --- | --- | --- |
 | **Interrupt WDT（中断看门狗）** | 关中断时间过长 | 复位（防止硬件层面跑飞） |
-| **Task WDT（任务看门狗）** | 登记在册的任务有没有按时喂 | 打印全部任务栈后复位 |
-| **RTC WDT** | bootloader/深度睡眠期间 | 复位 |
+| **Task WDT（任务看门狗）** | 登记在册的任务有没有按时喂 | 打印未喂狗的任务与 backtrace；默认只警告，开 panic 才复位 |
+| **RTC WDT** | 从 ROM bootloader 到 `app_main` 之前的启动阶段 | 复位 |
 
 你日常打交道的是 **Task WDT**。它最常咬人的场景是"忙碌循环里没有任何阻塞"：
 
@@ -153,7 +153,8 @@ void bad_task(void *arg) {
     while (1) {
         poll_something();      // 没有 vTaskDelay，也没有阻塞等待
     }
-    // 这个任务永远不喂狗 → 几秒后 Task WDT 咬人 → 全板复位
+    // 这个任务永远不喂狗 → 几秒后 Task WDT 咬人 → 打印警告；
+    // 只有开了 CONFIG_ESP_TASK_WDT_PANIC（或 trigger_panic）才会复位
 }
 ```
 
@@ -183,7 +184,7 @@ while (1) {
 
 ### 被咬之后怎么读现场
 
-Task WDT 咬人时会打印所有任务的调用栈——**这行信息极其有用**，直接看到是哪个任务、卡在哪一行：
+Task WDT 咬人时会打印没喂狗的任务清单、各 CPU 当前在跑的任务，以及一条 backtrace——**这行信息极其有用**，直接看到是哪个任务、卡在哪一行：
 
 ```text
 Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
@@ -197,7 +198,7 @@ Backtrace: 0x400d1234:0x3ffb0000 ...      ← 拿去 addr2line 解析（见下�
 
 ### panic：程序当场死亡的形态
 
-程序访问了不该访问的内存、除了零、跳到了非法地址——CPU 硬件层面立刻拦截，IDF 打印崩溃现场然后复位（或挂起），这个过程叫 **panic**。默认行为是 **Print registers and reboot**（`CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT`），另有 halt、silent reboot、GDB Stub 三种可选。
+程序访问了不该访问的内存、除零、跳到了非法地址——CPU 硬件层面立刻拦截，IDF 打印崩溃现场然后复位（或挂起），这个过程叫 **panic**。默认行为是 **Print registers and reboot**（`CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT`），另有 halt、silent reboot、GDB Stub 三种可选。
 
 典型 panic 原因与代码病的对照表：
 
@@ -292,7 +293,7 @@ core dump 有三种去向，由 `CONFIG_ESP_COREDUMP_TO_FLASH_OR_UART` 选择：
 
 Flash 模式的三个要点：
 
-1. **分区类型必须是 `data`、子类型必须是 `coredump`**（数值 0x03）。自定义分区表要自己加一行，默认分区表已经带。
+1. **分区类型必须是 `data`、子类型必须是 `coredump`**（数值 0x03）。默认的 `partitions_singleapp.csv` / `partitions_two_ota.csv` 都没有 coredump 分区，要自己加一行（或用官方的 `partitions_two_ota_coredump.csv` 模板）。
 2. **分区要够大**。官方给的估算公式是 `20 + 最大任务数 × (12 + TCB 大小 + 最大任务栈)` 字节：20 字节是文件头固定开销，12 字节是每个任务的额外开销，再加大约 1 KB 的 TCB 和每个任务的栈。
 3. **转储文件是 ELF 格式，带 SHA256 校验**，所以能确认拿到的是完整现场，不是传了一半的残片。
 
@@ -336,7 +337,10 @@ UART 模式输出的是 Base64 文本，`CONFIG_ESP_COREDUMP_DECODE` 可以让 m
 日志是"事后取证"，GDB 是"事发现场蹲守"——程序随时暂停、单步、看变量。S3 原生 USB 口就能当 JTAG 用（不用买调试器）：
 
 ```bash
-idf.py openocd gdb          # 或按官方文档配置 openocd
+# 终端 1：S3 内置 USB-JTAG，OpenOCD 用官方板级配置
+openocd -f board/esp32s3-builtin.cfg
+# 终端 2：GDB 连到 OpenOCD 的 3333 端口
+xtensa-esp32s3-elf-gdb -ex "target remote :3333" build/my_project.elf
 ```
 
 常用操作速查：
@@ -403,9 +407,11 @@ flowchart TD
 ## 参考资料
 
 - [ESP-IDF 日志库（级别、最大级别、LOG_LOCAL_LEVEL、缓冲、性能与栈开销）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/log.html)
+- [ESP-IDF 看门狗（IWDT、TWDT 的默认行为与 CONFIG_ESP_TASK_WDT_PANIC、RTC WDT）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html)
 - [ESP-IDF Fatal Errors（panic handler、寄存器转储、backtrace、解栈方式）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/fatal-errors.html)
 - [ESP-IDF Core Dump（Flash/UART、分区与大小估算、解析命令）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/core_dump.html)
 - [ESP-IDF IDF Monitor（自动解码 backtrace 与 addr2line 命令）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/idf-monitor.html)
+- [ESP-IDF JTAG 调试（ESP32-S3 内置 USB-JTAG、OpenOCD 与 GDB 启动命令）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/jtag-debugging/index.html)
 - [GNU binutils addr2line 手册](https://sourceware.org/binutils/docs/binutils/addr2line.html)
 
 ## 下一步

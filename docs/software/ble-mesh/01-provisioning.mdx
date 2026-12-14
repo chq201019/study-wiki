@@ -128,7 +128,7 @@ Device Key 不在这 25 字节里。它由双方从 ECDH 共享秘密和配网�
 | `0x06` | Provisioning Random | 双向 | 16 字节随机数 |
 | `0x07` | Provisioning Data | P → D | 25 字节入网数据 |
 | `0x08` | Provisioning Complete | D → P | 配网完成 |
-| `0x09` | Provisioning Failed | 双向 | 带错误码，排查时先看它 |
+| `0x09` | Provisioning Failed | D → P | 带错误码；配网器遇错直接断链路，由设备侧发它 |
 
 ## 三、PB-ADV 与 PB-GATT：两条承载怎么选
 
@@ -192,7 +192,8 @@ BLE Mesh 的地址是 16 位，但不同区间的含义完全不同（Mesh Proto
 | `0x0001`～`0x7FFF` | Unicast | 是 | 是 | 每个元素一个，全网唯一 |
 | `0x8000`～`0xBFFF` | Virtual | 否 | 是 | 128 位 Label UUID 的 14 位哈希 |
 | `0xC000`～`0xFEFF` | Group | 否 | 是 | 分组控制，通常由 Provisioner 分配 |
-| `0xFF00`～`0xFFFE` | Fixed Group | 否 | 是 | 固定组：all-proxies `0xFFFC`、all-friends `0xFFFD`、all-relays `0xFFFE` |
+| `0xFF00`～`0xFFF8` | Reserved | 否 | 否 | 保留值，不要自己分配 |
+| `0xFFF9`～`0xFFFE` | Fixed Group | 否 | 是 | 固定组：all-proxies `0xFFFC`、all-friends `0xFFFD`、all-relays `0xFFFE` 等 |
 | `0xFFFF` | All-nodes | 否 | 是 | 广播给所有节点 |
 
 ### 5.1 单播地址是按元素连续分配的
@@ -211,12 +212,14 @@ def addr_kind(a):
         return "virtual"
     if 0xc000 <= a <= 0xfeff:
         return "group"
-    if 0xff00 <= a <= 0xfffe:
+    if 0xff00 <= a <= 0xfff8:
+        return "reserved"
+    if 0xfff9 <= a <= 0xfffe:
         return "fixed group"
     return "all-nodes"
 
 for a in (0x0000, 0x0001, 0x7fff, 0x8000, 0xbfff,
-          0xc000, 0xfeff, 0xfffc, 0xffff):
+          0xc000, 0xfeff, 0xff00, 0xfff8, 0xfff9, 0xfffc, 0xffff):
     print(f"0x{a:04x} -> {addr_kind(a)}")
 
 base = 0x0005
@@ -234,6 +237,9 @@ for i in range(3):
 0xbfff -> virtual
 0xc000 -> group
 0xfeff -> group
+0xff00 -> reserved
+0xfff8 -> reserved
+0xfff9 -> fixed group
 0xfffc -> fixed group
 0xffff -> all-nodes
 element 0: 0x0005
@@ -269,7 +275,7 @@ TTL 是另一个 7 位字段，规范的定义很具体（Mesh Protocol v1.1.1 �
 | `0` | 没有被中继过，也不会被中继 |
 | `1` | 可能被中继过，但不再中继（只给本地元素） |
 | `2`～`126` | 还可以继续中继 |
-| `127` | 最大值 |
+| `127` | 还没有被中继过，但可以被中继（初始发送常用这个最大值） |
 
 ESP-IDF 的术语表写「消息最多 126 跳」，和这个字段是一致的：每中继一次减一，减到 1 就停。
 
@@ -374,7 +380,7 @@ static esp_err_t ble_mesh_node_init(void)
 }
 ```
 
-`esp_ble_mesh_init()` 之后，节点开始发 Unprovisioned Beacon；`esp_ble_mesh_node_prov_enable()` 决定开哪条承载。两个都开最省事，手机走 PB-GATT、网关走 PB-ADV 都能配。
+`esp_ble_mesh_init()` 完成协议栈初始化；调 `esp_ble_mesh_node_prov_enable()` 之后，节点才开始发 Unprovisioned Beacon，并由这个函数决定开哪条承载。两个都开最省事，手机走 PB-GATT、网关走 PB-ADV 都能配。
 
 ### 8.3 配网器：先定地址池，再收设备
 
@@ -473,7 +479,7 @@ idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 ```
 
-配网过程的日志里重点看四行：`PROV_LINK_OPEN_EVT`（走的哪条承载）、`PROV_COMPLETE_EVT`（net_idx / addr / iv_index）、`PROV_LINK_CLOSE_EVT`（reason）、以及后续 `CFG_CLIENT` 的 opcode 与 error_code。reason 不是 0 的时候，先查承载，再查 OOB。
+配网过程的日志里重点看四类事件：`ESP_BLE_MESH_NODE_PROV_LINK_OPEN_EVT`（设备侧，走的哪条承载）、`ESP_BLE_MESH_PROVISIONER_PROV_LINK_OPEN_EVT`（配网器侧同一件事）、`ESP_BLE_MESH_NODE_PROV_COMPLETE_EVT` / `ESP_BLE_MESH_PROVISIONER_PROV_COMPLETE_EVT`（net_idx / addr / iv_index）、`ESP_BLE_MESH_NODE_PROV_LINK_CLOSE_EVT` / `ESP_BLE_MESH_PROVISIONER_PROV_LINK_CLOSE_EVT`（reason），以及后续 `CFG_CLIENT` 的 opcode 与 error_code。reason 不是 0 的时候，先查承载，再查 OOB。
 
 如果你用 Linux 上的 BlueZ，`meshctl` 也能当配网器：它支持交互模式和 `--config` 目录下的 JSON 配置，`--monitor` 打开 HCI 监视。不同发行版打包的命令集不一样，进去先敲 `help` 看当前版本支持什么，不要照抄网上的旧命令表。
 
@@ -526,7 +532,7 @@ idf.py -p /dev/ttyUSB0 flash monitor
 
 ## 参考资料
 
-1. Bluetooth SIG，Mesh Protocol Specification v1.1.1：五步配网（§5.4.2）、Provisioning PDU 类型（Table 5.14）、错误码（Table 5.38）、地址与序列号（§3.4.2、§3.4.4）、PB-ADV 样例（§8.5、§8.7）。[https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html](https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html)
+1. Bluetooth SIG，Mesh Protocol Specification v1.1.1：五步配网（§5.4.2）、Provisioning PDU 类型（Table 5.14）、错误码（Table 5.41）、地址与序列号（§3.4.2、§3.4.4）、PB-ADV 样例（§8.5、§8.7）。[https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html](https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html)
 2. Bluetooth SIG，Assigned Numbers：Mesh Provisioning PDU 类型、Mesh Model ID、Mesh Opcode 与 GATT 服务 UUID。[https://www.bluetooth.com/specifications/assigned-numbers/](https://www.bluetooth.com/specifications/assigned-numbers/)
 3. Espressif，ESP-IDF v6.1《ESP-BLE-MESH》：PB-ADV/PB-GATT/PB-Remote、Proxy/Relay/Friend/Low Power 特性，以及基于 Mesh Profile v1.0.1 的认证说明。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html)
 4. Espressif，ESP-IDF v6.1《ESP-BLE-MESH Terminology》：NetKey/AppKey/DeviceKey、地址类型、Key Refresh、IV Update（32 位、至少 96 小时）、Relay/Proxy/Friend/LPN 的定义。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-terminology.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-terminology.html)
