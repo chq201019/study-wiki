@@ -478,6 +478,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '模拟前端（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/analog-frontend/index'},
+      items: [
+        'hardware/analog-frontend/index',
+        'hardware/analog-frontend/01-bridge-rtd-tc',
+        'hardware/analog-frontend/02-4-20ma-isolation',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
