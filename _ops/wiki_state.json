@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 25,
+  "round": 26,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1469,9 +1469,9 @@
       "title": "组件模型与构建",
       "section": "course/l2-programming-model",
       "lines": 339,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 25,
+      "status": "verified",
+      "lane": "V",
+      "round": 26,
       "claim_score": 0,
       "desc_len": 74,
       "issues": [],
@@ -1503,7 +1503,7 @@
           "url": "https://cmake.org/documentation/"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 193 行补到 339 行：ESP-IDF 组件模型（idf_component_register、REQUIRES/PRIV_REQUIRES、include 目录）、CMake 目标与作用域、依赖方向与循环依赖、接口头文件、Kconfig、可复用组件与单测；≥3 段代码、依赖 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -1548,9 +1548,9 @@
       "title": "日志与崩溃定位",
       "section": "course/l2-programming-model",
       "lines": 294,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 25,
+      "status": "verified",
+      "lane": "V",
+      "round": 26,
       "claim_score": 22,
       "desc_len": 76,
       "issues": [],
@@ -1578,7 +1578,7 @@
           "url": "https://sourceware.org/binutils/docs/binutils/addr2line.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 197 行补到 294 行：日志分级与模块标签、环形缓冲与脱机日志、panic handler 与 backtrace 解析、addr2line/xtensa 工具链、栈溢出与看门狗、core dump、日志开销与生产取舍；≥3 段命令、日志链路 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 5
@@ -1587,9 +1587,9 @@
       "title": "分区表与 OTA",
       "section": "course/l2-programming-model",
       "lines": 301,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 25,
+      "status": "verified",
+      "lane": "V",
+      "round": 26,
       "claim_score": 32,
       "desc_len": 64,
       "issues": [],
@@ -1617,7 +1617,7 @@
           "url": "https://github.com/espressif/idf-extra-components/tree/master/esp_delta_ota"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 181 行补到 301 行：分区表布局、factory/ota_0/ota_1/otadata、大小估算与对齐、NVS/phy 分区、OTA 流程与回滚、差分/压缩、版本号与防降级、失败恢复；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 5
@@ -1831,9 +1831,9 @@
       "title": "GPIO 与中断",
       "section": "course/l4-peripherals",
       "lines": 177,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 26,
       "claim_score": 24,
       "desc_len": 47,
       "issues": [],
@@ -1841,7 +1841,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l4-peripherals/i2c-spi-uart.mdx": {
@@ -1924,9 +1924,9 @@
       "title": "触摸与摄像头",
       "section": "course/l4-peripherals",
       "lines": 122,
-      "status": "polished",
-      "lane": "Q",
-      "round": 3,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 26,
       "claim_score": 18,
       "desc_len": 52,
       "issues": [],
@@ -1934,7 +1934,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l5-wireless/ble.mdx": {
@@ -5043,7 +5043,7 @@
       "lines": 92,
       "status": "polished",
       "lane": "Q",
-      "round": 23,
+      "round": 26,
       "claim_score": 6,
       "desc_len": 49,
       "issues": [],
@@ -16692,9 +16692,9 @@
       "title": "配网与角色：把节点拉进网络",
       "section": "software/ble-mesh",
       "lines": 402,
-      "status": "created",
-      "lane": "E2",
-      "round": 25,
+      "status": "verified",
+      "lane": "V",
+      "round": 26,
       "claim_score": 33,
       "desc_len": 102,
       "issues": [],
@@ -16734,7 +16734,7 @@
           "url": "https://manpages.debian.org/trixie/bluez-meshd/meshctl.1.en.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 402 行（id 01-provisioning）：PB-ADV/PB-GATT 配网、Provisioner 与节点角色（Relay/Proxy/Friend/LPN）、地址与元素、网络/应用密钥分发、配网流程与抓包。",
       "source_count": 8
@@ -17510,7 +17510,27 @@
         "/docs/software/ble-mesh/02-models",
         "/docs/software"
       ]
+    },
+    {
+      "round": 26,
+      "started_at": "2026-12-14T12:45:00+08:00",
+      "closed_at": "2026-12-14T06:13:15.229Z",
+      "tasks": 10,
+      "deployed": true,
+      "commit": "9121c9e",
+      "live": [
+        "/docs/course/l2-programming-model/component-cmake",
+        "/docs/course/l2-programming-model/logging-backtrace",
+        "/docs/course/l2-programming-model/partition-ota",
+        "/docs/software/ble-mesh/01-provisioning",
+        "/docs/course/l4-peripherals/gpio",
+        "/docs/course/l4-peripherals/touch-camera",
+        "/docs/hardware/nfc",
+        "/docs/hardware/nfc/01-reader-antenna",
+        "/docs/hardware/nfc/02-cards-ndef",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-14T04:41:32.900Z"
+  "updated_at": "2026-12-14T06:13:15.285Z"
 }
