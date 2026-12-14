@@ -2,7 +2,7 @@
 id: storage
 title: 存储
 sidebar_position: 2
-description: NVS 与文件系统的分工、NVS 完整用法、文件系统选型与掉电安全、Flash 磨损均衡的算术、SD 卡。
+description: NVS 的页与条目结构、配额与容量规划，LittleFS 的成对元数据与掉电保证，原子替换的写法，磨损均衡的算术，以及 SD 卡上 FAT 的边界。
 ---
 
 # 存储
@@ -15,6 +15,15 @@ description: NVS 与文件系统的分工、NVS 完整用法、文件系统选�
 - **成百上千条记录**（日志、缓存、离线数据）：用**文件系统**（LittleFS）或 SD 卡。它是"笔记本"，能按文件组织大量内容
 
 **新手最常见的错误是拿文件系统干 NVS 的活**——存三条配置却挂载一个文件系统，启动慢、代码多、还容易写坏。反过来，拿 NVS 存日志也会很快撑爆它（NVS 不适合存大块、频繁追加的数据）。
+
+:::tip[这一课的目标]
+读完你应该能：
+- 按"数据量 / 写入频率 / 掉电要求"三问，选对 NVS、LittleFS、FAT 中的哪一个；
+- 说清 NVS 的页、条目、命名空间结构，算出你的键值对要占多大分区；
+- 写出掉电不会丢配置、不会写坏文件系统的代码（追加 + `fsync`，或写临时文件 + 原子 `rename`）；
+- 用 Flash 手册里的 endurance 参数算出"这块分区能撑几年"，而不是凭感觉；
+- 说清 SD 卡上 FAT 的几条硬边界，知道哪些操作不能指望它。
+:::
 
 ## 1. 选型
 
@@ -30,23 +39,64 @@ flowchart TD
 
 | 方案 | 位置 | 掉电行为 | 适用 |
 | --- | --- | --- | --- |
-| NVS | 专用分区 | ✅ 追加写 + 旧值作废，断电最多丢正在写的那一条 | 配置、少量键值 |
-| **LittleFS** | 分区 | ✅ 元数据 copy-on-write，断电回退到上一个一致状态；**未 sync 的文件内容会丢** | 小型文件系统，新项目默认 |
-| **SPIFFS** | 分区 | ⚠️ 弱，掉电容易整卷损坏 | 只为兼容老项目 |
-| **FATFS** | SD 卡/分区 | ⚠️ **无事务**，FAT 表和目录区写到一半断电就会损坏 | 大容量、要与 PC 互通 |
+| NVS | 专用分区 | 追加写 + 旧值作废，断电最多丢正在写的那一条 | 配置、少量键值 |
+| **LittleFS** | 分区 | 元数据成对写（metadata pair）+ CRC，断电回退到上一个一致提交；**未 sync/close 的文件内容会丢** | 小型文件系统，新项目首选 |
+| **SPIFFS** | 分区 | 较弱，掉电容易整卷损坏 | 只为兼容老项目 |
+| **FATFS** | SD 卡/分区 | **无事务**，FAT 表和目录区写到一半断电就会损坏 | 大容量、要与 PC 互通 |
 
-## 2. NVS：必用的基础
+分区表里的 subtype 决定了工具链怎么认它，写错挂载就会失败：
 
-### 原理一分钟
+| 用途 | type | subtype | 谁提供的实现 |
+| --- | --- | --- | --- |
+| NVS | `data` | `nvs` (0x02) | ESP-IDF 核心（`nvs_flash`） |
+| NVS 密钥 | `data` | `nvs_keys` (0x04) | ESP-IDF 核心（开启 NVS 加密时） |
+| FAT | `data` | `fat` (0x81) | ESP-IDF 核心（`fatfs`） |
+| SPIFFS | `data` | `spiffs` (0x82) | ESP-IDF 核心（`spiffs`） |
+| LittleFS | `data` | `littlefs` (0x83) | 需要额外组件（见第 4 节） |
 
-NVS 把分区切成一页一页（4KB），**写新值 = 追加一条记录，旧值标记作废**——不做"原地修改"。这个设计的两个直接好处：
+## 2. NVS：键值模型、配额与开销
+
+### 2.1 原理：追加写，不做原地修改
+
+NVS 把分区切成一页一页（每页 4 KB），**写新值 = 追加一条记录，旧值标记作废**——不做"原地修改"。这个设计的两个直接好处：
 
 1. **掉电安全**：写到一半断电，旧记录还在，重启读到旧值——永远不会出现"配置写了一半"的中间态
 2. **顺带磨损均衡**：追加写天然把损耗摊开
 
 代价：空间要用两份（新的 + 作废的），所以 NVS 不适合存大块数据，也**不该一秒一次地高频写**（页会写满，擦写次数激增）。
 
-### 用法
+结构上是三级：
+
+| 层级 | 大小 | 里面有什么 |
+| --- | --- | --- |
+| 分区 | 默认 `0x6000`（24 KB），最小 `0x3000`（12 KB，3 页） | 一组页，页号越大越新 |
+| 页 | 4096 B | 页头 32 B（状态 4 + 序号 4 + 版本 1 + 保留 19 + CRC32 4）、条目状态位图 32 B、**126 条 × 32 B** |
+| 条目 | 32 B | 命名空间 1 + 类型 1 + 跨度 1 + 块号 1 + CRC32 4 + 键名 16 + 数据 8 |
+
+所以**一页能放 126 条**，写满才擦一次——官方文档把这件事说成"把擦写频率降低了 126 倍"。字符串和 blob 会跨多条（分块），整数类型一条就够。
+
+### 2.2 配额：写到这些上限之前先算
+
+| 项目 | 上限 | 说明 |
+| --- | --- | --- |
+| 键名长度 | 15 字符 | ASCII，不含结尾 `\0` |
+| 命名空间名长度 | 15 字符 | 规则与键名相同 |
+| 一个分区里的命名空间数 | 254 | 超了 `nvs_open()` 会失败 |
+| 字符串值 | 4000 B（含结尾 `\0`） | 更大的值官方建议改用 FAT |
+| blob 值 | 508 000 B，或"分区 97.6% − 4000 B"，取较小者 | 大 blob 建议放文件系统 |
+| 默认分区大小 | `0x6000` = 24 KB | 两个内置分区表都是这个值 |
+| 最小可用分区 | `0x3000` = 12 KB | 至少 3 页，且其中至少 1 页是空的 |
+| 只读 NVS 分区 | 可小到 `0x1000` = 4 KB | 出厂参数用 `readonly` 标志单独放一个分区 |
+
+### 2.3 开销：NVS 不是"免费"的
+
+| 开销项 | 量级 | 影响 |
+| --- | --- | --- |
+| RAM | 每 1 MB 分区约 22 KB，每 1000 个键约 5.5 KB | 大分区 + 多键会吃掉内部 RAM，模组带 PSRAM 时可改用 SPIRAM 缓存 |
+| 初始化时间 | 每 1000 个键约 0.5 s | 键特别多的老设备，启动时可能触发看门狗 |
+| PSRAM 模式代价 | 整数操作慢约 2.5 倍 | 换来的是不吃内部 RAM |
+
+## 3. NVS 用法
 
 ```c
 #include "nvs_flash.h"
@@ -78,7 +128,16 @@ if (err == ESP_ERR_NVS_NOT_FOUND) {
 nvs_close(h);
 ```
 
-支持的类型：`u8/u16/u32/u64/i8/.../str/blob`。**写和读的类型必须一致**（`nvs_set_u32` 写的用 `nvs_get_u16` 读会报类型错误）。
+支持的类型：`u8/u16/u32/u64/i8/.../str/blob`，新版本还支持 `float/double`（与 SoC 有没有 FPU 无关）。**写和读的类型必须一致**（`nvs_set_u32` 写的用 `nvs_get_u16` 读会报类型错误）。
+
+常见返回码，各对应一种处置：
+
+| 返回码 | 含义 | 该怎么办 |
+| --- | --- | --- |
+| `ESP_ERR_NVS_NOT_FOUND` | 键不存在（第一次启动的常态） | 走默认值分支，不要当错误上报 |
+| `ESP_ERR_NVS_NO_FREE_PAGES` | 分区里没有空页（分区被截断或写坏） | 备份能读的数据 → `nvs_flash_erase()` → 重新 init |
+| `ESP_ERR_NVS_NEW_VERSION_FOUND` | 分区格式比当前固件新（降级过固件） | 确认可丢数据后 erase，或升级回新固件 |
+| 其他 `esp_err_t` | 类型不匹配、长度不够、参数非法等 | 打日志并带上键名，别静默 `continue` |
 
 三个容易忽略的坑：
 
@@ -86,7 +145,37 @@ nvs_close(h);
 2. **第一次启动所有键都不存在**——每个读取都要有 `NOT_FOUND` 的默认值分支
 3. **键名和命名空间有长度限制**（键 15 字符内），起短名字
 
-## 3. 文件系统（LittleFS）
+读取大块数据时还要注意：`nvs_get_str/blob` 的 `length` 参数是**输入输出参数**——进函数时是你给的缓冲区大小，出函数时是实际长度。先传 `NULL` 拿长度、再分配、再读，是官方推荐的"两段式"读法，能避免猜缓冲区大小。
+
+**什么时候不该用 NVS**：日志（高频追加）、图片与音频（大块）、需要 PC 直接读的文件（用 FAT）。判断方法很简单——单条超过 4 KB 或每秒写一次，就该换文件系统。
+
+### 3.1 多分区与出厂默认值
+
+设备上一份 NVS 常常不够：WiFi 凭据最好跟业务配置分开（掉一个不影响另一个），出厂标定值还要能只读保护。NVS 支持按 label 初始化多个分区：
+
+```c
+// 分区表里再加一个 data/nvs 分区，label 叫 "cfg"
+ESP_ERROR_CHECK(nvs_flash_init_partition("cfg"));
+
+nvs_handle_t h;
+ESP_ERROR_CHECK(nvs_open_from_partition("cfg", "net", NVS_READONLY, &h));
+// ... 读完 nvs_close(h);
+```
+
+分区 label 最长 16 字符（含结尾 `\0`），起名短一点。
+
+出厂参数不必在第一次启动时逐条 `nvs_set_*` 写进去——更稳的做法是**构建时生成 NVS 镜像，和固件一起烧**：
+
+```cmake
+# 某个组件的 CMakeLists.txt 里：把 CSV 里的键值对打成 nvs 分区镜像
+nvs_create_partition_image(cfg partitions_cfg.csv FLASH_IN_PROJECT)
+```
+
+CSV 的列是 `key,type,encoding,value`（取值见《NVS Partition Generator Utility》）。分区在分区表里标上 `readonly` 之后，用 `NVS_READWRITE` 打开会返回 `ESP_ERR_NOT_ALLOWED`，应用只能读——出厂标定值就不会被运行时改掉。
+
+## 4. 文件系统：LittleFS
+
+先说清一件事：**LittleFS 不在 ESP-IDF 核心里**。IDF 只自带 SPIFFS 与 FATFS，要用 LittleFS 得装组件（ESP 组件注册表里的 `joltwallet/littlefs`），分区 subtype 仍然是 IDF 认得的 `littlefs`（0x83）。这也是新项目首选它的原因：接口是标准 POSIX 那一套，掉电行为比 SPIFFS 好得多。
 
 ```c
 #include "esp_littlefs.h"
@@ -114,21 +203,38 @@ if (f) {
 }
 ```
 
+| 挂载参数 | 作用 | 生产环境的取值 |
+| --- | --- | --- |
+| `base_path` | 挂载点，之后的路径都挂在它下面 | 固定，别在运行中改 |
+| `partition_label` | 用哪个分区（按 label 找） | 与分区表 CSV 里的名字逐字一致 |
+| `max_files` | 同时打开的文件数上限 | 按实际并发给，别贪大（每个文件占 RAM） |
+| `format_if_mount_failed` | 挂载失败是否格式化 | **一律 `false`** |
+
+LittleFS 为什么能扛掉电，值得知道三个机制：
+
+| 机制 | 做法 | 给你的保证 |
+| --- | --- | --- |
+| **成对元数据块**（metadata pair） | 目录等元数据放在两个块组成的日志里，先写新块再把旧块标记作废 | 每次元数据提交要么整个生效、要么回退，靠 CRC32 校验 |
+| **CObW 树**（copy-on-bounded-writes） | 只在积攒了 n 次写之后才向上复制，而不是每次写都冒泡 | 断电安全，同时把擦写摊开、RAM 占用有上界 |
+| **全局状态**（global state） | 把"正在搬移某文件"这类跨目录操作编码成可异或的增量 | `rename()` 跨目录也是原子的 |
+
+代价也真实存在：挂载后**第一次分配**时要扫一遍孤儿元数据块（O(n²) 的两两比较），文件系统越大、挂载越慢；元数据的存储开销也不是零——DESIGN 文档的原话是"小日志最坏情况下可能占到原数据的 4 倍"。
+
 LittleFS vs SPIFFS：
 
 | | LittleFS | SPIFFS |
 | --- | --- | --- |
-| 掉电恢复 | 元数据 COW，断电回退到上一个一致状态 | 较差，掉电容易整卷损坏 |
+| 掉电恢复 | 成对元数据 + CRC，回退到上一个一致提交 | 较弱，掉电容易整卷损坏 |
 | 目录支持 | 完整 | 有限（平铺） |
-| 大文件 | 好 | **单文件不能超 1/2 分区大小** |
+| 文件大小 | 受分区容量限制 | 受分区容量与页数限制 |
 | 速度 | 快 | 慢 |
-| 建议 | ✅ 新项目默认 | 只为兼容老项目 |
+| 建议 | ✅ 新项目首选 | 只为兼容老项目 |
 
-## 4. 掉电安全的写入
+## 5. 掉电安全的写入
 
 LittleFS 的保证要分清两层：
 
-- **文件系统不坏**：元数据用 copy-on-write，rename/remove 都是原子的，断电只会回退到上一个一致状态
+- **文件系统不坏**：元数据成对提交，`rename`/`remove` 都是原子的，断电只会回退到上一个一致状态
 - **文件内容不丢**：文件改动在 `sync()`/`close()` 之前**没有提交**，这期间断电，文件会回退到上次提交的内容
 
 日志类应用要这样做：
@@ -145,36 +251,59 @@ if (f) {
 
 `fflush()` 只是把 stdio 的用户态缓冲交给 VFS，**不等于写进 Flash**；要保证落盘必须 `fsync(fileno(f))`（VFS 层会调用底层 `fsync`）或 `f_sync()`（FatFs 原生 API）。
 
-更稳的做法（重要日志）：
+更稳的做法（重要日志、配置文件）：
 
-- **写新文件 → 成功后改名为正式名**（"原子替换"：rename 在 LittleFS 上是原子的）。断电要么是旧文件，要么是完整的新文件，不会出现半个
-- 日志按天/按大小滚动分文件，单个文件坏了损失有限
+```c
+/* 写临时文件 → fsync → 原子 rename 覆盖正式文件。
+   断电只有两种结果：旧文件完好，或新文件完整。 */
+static bool write_config_atomic(const char *path, const char *json) {
+  char tmp[64];
+  snprintf(tmp, sizeof(tmp), "%s.tmp", path);
 
-## 5. 磨损均衡（Flash 寿命的算术）
+  FILE *f = fopen(tmp, "w");
+  if (!f) return false;
+  if (fputs(json, f) < 0 || fflush(f) != 0) { fclose(f); remove(tmp); return false; }
+  fsync(fileno(f));
+  fclose(f);
 
-Flash 有个物理极限：**每个块的擦写寿命约 10 万次**——超过后块开始出错。磨损均衡（Wear Levelling）就是"把擦写均匀摊到所有块上"，避免某一块被写死。
+  return rename(tmp, path) == 0;   /* LittleFS 上 rename 是原子的 */
+}
+```
 
-**算账的正确姿势**：一块存储能承受的写入总量 ≈ 擦写寿命 × 分区容量；再除以每天实际写入量，才是寿命。
+| 场景 | 写法 | 为什么 |
+| --- | --- | --- |
+| 追加日志 | `"a"` + 每条 `fsync` | 丢掉最多最后一条，前面的都在 |
+| 覆盖配置 | 临时文件 + `fsync` + `rename` | 不会出现"半个配置文件" |
+| 小配置且要最快 | 直接存 NVS | NVS 的追加写本身就是原子的 |
+| 大批量数据 | 分文件 / 按天滚动 | 单文件坏了损失有限，也不会一次写很久 |
+
+## 6. 磨损均衡（Flash 寿命的算术）
+
+Flash 有个物理极限：**每个块的擦写次数**（endurance，记作 E）写在芯片数据手册里，超过就开始出错。磨损均衡（Wear Levelling）就是"把擦写均匀摊到所有块上"，避免某一块被写死。
+
+**算账的正确姿势**：一块存储能承受的写入总量 ≈ `E × 分区容量`；再除以每天实际写入量，才是寿命。E 必须从你板子上那颗 Flash 的数据手册里查，下面用 `E = 100 000` 作为示例代入。
 
 ```text
-【NVS】分区 24KB、耐久 10 万次 → 可写入总量 ≈ 10 万 × 24KB = 2.4GB
-NVS 是追加写：每次 set+commit 只追加一条约 32B 的条目，一页 4KB 能放 126 条，写满才擦一次
-每天改 100 次配置 ≈ 3.2KB/天
-2.4GB ÷ 3.2KB/天 ≈ 75 万天 —— 寿命瓶颈不在擦写次数，而在分区够不够大
+【NVS】分区 24 KB、E = 10 万次 → 可写入总量 ≈ 10 万 × 24 KB = 2.4 GB
+NVS 是追加写：每次 set+commit 只追加一条 32 B 的条目，一页 4 KB 能放 126 条，写满才擦一次
+每天改 100 次配置 ≈ 100 × 32 B = 3.2 KB/天
+2.4 GB ÷ 3.2 KB/天 ≈ 75 万天 —— 寿命瓶颈不在擦写次数，而在分区够不够大
 
-【文件日志】寿命天数 ≈ 10 万 × 分区容量 ÷ 每天写入量
-每秒 1KB 日志 = 84MB/天，1MB 分区
-10 万 × 1MB ÷ 84MB/天 ≈ 1200 天 ≈ 3 年   ← 不是"一天写死"
-1MB 分区撑 3 年，换成 8MB 分区就是 24 年
+【文件日志】寿命天数 ≈ E × 分区容量 ÷ 每天写入量
+每秒 1 KB 日志 = 84 MB/天，1 MB 分区
+10 万 × 1 MB ÷ 84 MB/天 ≈ 1200 天 ≈ 3 年   ← 不是"一天写死"
+1 MB 分区撑 3 年，换成 8 MB 分区就是 24 年
 ```
 
 **结论：真正写死 Flash 的是"写入量 ÷ 分区容量"这个比值**。降低手段：
 - 攒一批再写（内存缓冲 30～60 秒一次落盘），把写入量直接降一到两个数量级
 - 只写变化的字段，别整包重写
-- 日志分区给足容量，别用 1MB 分区存每秒一条的日志
+- 日志分区给足容量，别用 1 MB 分区存每秒一条的日志
 - 频繁追加的小数据先考虑 NVS（追加写 + 页内回收），而不是每毫秒 fwrite 一次
 
-## 6. SD 卡
+**如果想给 SPI Flash 分区加一层磨损均衡**，IDF 提供 `wear_levelling` 组件（`wl_mount()` / `wl_sector_size()` / `wl_write()`），FAT 挂载用的 `esp_vfs_fat_spiflash_mount_rw_wl()` 就是"FAT + WL"的组合。它的扇区大小默认 512 B，另有 4096 B 的模式（性能最好、更吃 RAM）；512 B 模式分"性能"与"安全"两种，区别正是**断电时那 4096 B 会不会丢**。给小分区的忠告：分区越小，磨损越集中，均衡效果越差，官方文档明确不建议用很小的分区。
+
+## 7. SD 卡与 FAT 的边界
 
 ```c
 #include "driver/sdmmc_host.h"
@@ -197,6 +326,17 @@ ESP_ERROR_CHECK(esp_vfs_fat_sdmmc_mount("/sdcard", &host, &slot, &mount, &card))
 只有**首次初始化一张确认是空白的新卡**时，才临时置 `true`，初始化完立刻改回 `false` 并重新编译。
 :::
 
+FAT 能干和不能干的事，最好一次记牢：
+
+| 你可能想当然 | FAT 上的真实行为 |
+| --- | --- |
+| "硬链接省空间" | `link()` 不支持硬链接，实际做的是**复制文件内容** |
+| "删除打开中的文件" | 开了 `CONFIG_FATFS_FS_LOCK` 时会返回 `EBUSY`；不开则行为未定义、可能损坏文件系统 |
+| "`.` 和 `..` 能用" | FAT 上不支持这两个特殊目录项 |
+| "写完就落盘了" | 默认不是；要每次 `write()` 后自动 `f_sync()`，得开 `CONFIG_FATFS_IMMEDIATE_FSYNC`（代价是频繁写盘） |
+| "分区随便给多大" | 带磨损均衡时有最小尺寸要求：4096 B 扇区约 32 KB、512 B 性能模式约 20 KB、512 B 安全模式约 28 KB |
+| "文件名随便长" | 长文件名最长 255 字符，且要用 `CONFIG_FATFS_LONG_FILENAMES` 打开 |
+
 （SPI 模式接 SD 卡用 `esp_vfs_fat_sdspi_mount`，引脚更省但慢。）
 
 SD 卡必配（和快速上手里说的一样，在 IDF 里同样适用）：
@@ -206,19 +346,42 @@ SD 卡必配（和快速上手里说的一样，在 IDF 里同样适用）：
 3. 3.3V 供电（不要 5V！）
 4. 用 SPI 模式时 MISO 线串 100Ω 电阻（保护 IO）
 
-## 7. 常见故障
+## 8. 验证清单
+
+存储这块"看起来能跑"和"掉电后还活着"是两件事，按下面几条验：
+
+1. **掉电测试**：写入过程中直接断电（拔电/复位），重启后确认数据要么是旧值要么是新值，绝不出现半条记录。
+2. **首次启动**：擦掉整个分区再上电，确认所有读取路径都走默认值分支，而不是返回错误或垃圾值。
+3. **配额边界**：用一个 20 字符的键名、一个 16 字符的命名空间各试一次，确认报错码符合预期（而不是崩溃）。
+4. **写满行为**：把分区写到没有空页，确认代码走的是"备份 + erase"路径，并且 erase 之后能正常重建。
+5. **挂载失败**：故意把 `partition_label` 写错、把卡拔掉，确认固件只报错、不格式化。
+6. **时间账**：按第 6 节的公式算一遍你的写入量与分区容量，把结果写进注释——换硬件时这行注释会救你。
+
+## 9. 常见故障
 
 | 现象 | 原因 |
 | --- | --- |
 | `nvs_flash_init` 报 no free pages | 分区损坏，erase 重来（代码里的标准分支就是干这个的） |
 | 挂载失败 | 分区不存在、subtype/label 写错，或卡接触不良；先查 label 和硬件，**不要**为了"自动恢复"去开 `format_if_mount_failed` |
 | 文件写进去是空的 | 忘了 `fclose()`，或写了但没 `fsync()` 就断电 |
-| 写到一半断电文件回退/损坏 | 没做"写新文件+改名"的原子替换，或没在关键点 `fsync()` |
+| 写到一半断电文件回退/损坏 | 没做"写新文件 + 改名"的原子替换，或没在关键点 `fsync()` |
 | 长时间后写入变慢/失败 | 磨损均衡没开，或超出 Flash 寿命（算上面的账） |
-| SPIFFS 单文件写不进去 | 超过分区一半大小，换 LittleFS |
+| 日志文件越写越慢 | 单文件太大、频繁 `fopen`/`fclose`；改用追加模式并滚动分文件 |
 | NVS 写了重启就丢 | 忘了 `nvs_commit()` |
 | 读配置拿到垃圾值 | 没处理 `ESP_ERR_NVS_NOT_FOUND`（第一次启动） |
+| 启动特别慢 | NVS 键太多（初始化时间随键数增长），或 LittleFS 在扫孤儿块 |
 
 ## 下一步
 
-[功耗管理](./power)
+- 分区表：[分区表与 OTA](../l2-programming-model/partition-ota)
+- 功耗：写 Flash 时电流与唤醒策略：[功耗管理](./power)
+- 安全：加密分区与 Flash 加密：[安全](./security)
+
+## 参考资料
+
+- Espressif，ESP-IDF v6.1.1《Non-Volatile Storage Library》：键名/命名空间 15 字符与 254 个命名空间、字符串 4000 B 与 blob 上限、页 4096 B / 条目 32 B / 每页 126 条、最小分区 12 KB 与只读 4 KB、RAM 与初始化开销、`NVS_READWRITE_PURGE`——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/nvs_flash.html
+- Espressif，ESP-IDF v6.1.1《FAT Filesystem Support》：`format_if_mount_failed`/`allocation_unit_size`/`use_one_fat`、`CONFIG_FATFS_IMMEDIATE_FSYNC`、`link()` 复制与 `unlink()` 的 `EBUSY`、`.`/`..` 不支持、长文件名 255 字符、带 WL 时的最小分区尺寸——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/fatfs.html
+- Espressif，ESP-IDF v6.1.1《Wear Levelling API》：`wl_mount()`/`wl_sector_size()`、默认 512 B 扇区与性能模式、性能/安全两种模式在断电时的差别——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/wear-levelling.html
+- Espressif，ESP-IDF v6.1.1《Partition Tables》：内置分区表的 nvs 0x9000/0x6000、subtype 列表（`nvs` 0x02、`nvs_keys` 0x04、`fat` 0x81、`spiffs` 0x82、`littlefs` 0x83）、`readonly` 标志——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html
+- littlefs 项目，《The design of littlefs（DESIGN.md）》：成对元数据块与 CRC32、CObW 树、孤儿与半孤儿、全局状态与原子 rename、小日志最坏 4 倍元数据开销——https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md
+- Espressif 组件注册表，`joltwallet/littlefs`：`esp_littlefs.h` 的 `esp_vfs_littlefs_register()` 与 `esp_vfs_littlefs_conf_t` 字段——https://components.espressif.com/components/joltwallet/littlefs
