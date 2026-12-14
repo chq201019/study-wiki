@@ -2,7 +2,7 @@
 id: logging-backtrace
 title: 日志与崩溃定位
 sidebar_position: 5
-description: ESP_LOG 五级体系、看门狗三类监控、panic 现场逐行解读、backtrace 解析工作流与调试流程图。
+description: ESP_LOG 两级开关与开销、panic 与 backtrace 逐行解读、addr2line、core dump 现场保存，以及日志对实时性的影响。
 ---
 
 # 日志与崩溃定位
@@ -11,14 +11,24 @@ description: ESP_LOG 五级体系、看门狗三类监控、panic 现场逐行�
 
 先解释本章的主角：
 
-- **ESP_LOG**：IDF 的日志系统，按严重程度分五级。它比 `printf` 强在：自动带时间戳和模块名、可以按级别开关
+- **ESP_LOG**：IDF 的日志系统，按严重程度分六级。它比 `printf` 强在：自动带时间戳和模块名、可以按级别和 tag 开关
 - **看门狗（Watchdog）**：一只"电子狗"，定时检查"程序还活着吗"。你定期"喂狗"，一旦忘记喂（程序卡死），它就让芯片复位。它不是麻烦，是**把"无声卡死"变成"有日志的重启"**的救星
-- **backtrace（回溯）**：程序崩溃时打印的一串地址，记录"它是从哪一行代码一步步走到崩溃点的"。配合小工具能把地址翻译成文件名和行号——定位崩溃最有效的手段
-- **GDB**：交互式调试器，可以在程序运行中暂停、单步、看变量。功能最强，但需要额外接 JTAG，前期用日志加 backtrace 就够
+- **backtrace（回溯）**：程序崩溃时打印的一串地址，记录"它是从哪一行代码一步步走到崩溃点的"。配合 `addr2line` 能把地址翻译成文件名和行号——定位崩溃最有效的手段
+- **core dump**：把崩溃瞬间的寄存器、任务栈打包存进 Flash 或从串口吐出，事后离线分析。设备在用户手里崩了，这是唯一能拿到现场的办法
+
+## 0. 这一课的目标
+
+1. 说清"日志级别"和"最大日志级别"的区别，知道发布版该关哪一级、怎么临时打开；
+2. 给日志定一套 tag 规范，让日志能按模块过滤；
+3. 从 panic 现场里读出死因、非法地址和调用链，并用 `addr2line` 还原到行；
+4. 配好 core dump，在设备复位后仍能拿到崩溃现场；
+5. 知道每条日志的时间与栈开销，能判断"这条日志该不该留在中断/实时任务里"。
+
+前置：[组件模型与构建](./component-cmake) 里"日志是 common 组件"的说明；本课的下一站是 [分区表与 OTA](./partition-ota)，core dump 正好要用一个独立分区。
 
 ## 1. ESP_LOG
 
-### 基本用法
+### 六级与基本用法
 
 ```c
 #include "esp_log.h"
@@ -31,7 +41,7 @@ ESP_LOGD(TAG, "原始值=%d 校准后=%d", raw, cal);                  // Debug 
 ESP_LOGV(TAG, "函数入口 arg=%p", arg);                           // Verbose 最啰嗦
 ```
 
-五个级别的使用纪律（全项目统一，日志才有可读性）：
+六个级别从高到低是 `Verbose > Debug > Info > Warning > Error > None`，枚举值依次是 5、4、3、2、1、0。使用纪律全项目统一，日志才有可读性：
 
 | 级别 | 什么时候打 | 频率 |
 | --- | --- | --- |
@@ -56,25 +66,69 @@ I (4182) MY_COMPONENT: 初始化完成, 共 3 个设备
 
 两个最有诊断价值的字段：**时间戳**（算两个事件间隔）、**TAG**（定位是哪个模块说的）。
 
-### 编译期 vs 运行期控制
+### 两级开关：编译期最大级别 vs 运行期级别
 
-**编译期**（决定哪些日志被编进固件）：
+这是本章最重要的一张表。ESP-IDF 的日志有**两个独立**的级别设置（Log 文档 · Log Level Settings）：
+
+| 设置 | Kconfig | 作用 | 默认 |
+| --- | --- | --- | --- |
+| **日志级别**（log level） | `CONFIG_LOG_DEFAULT_LEVEL` | 运行时**输出**到哪一级 | Info（3） |
+| **最大日志级别**（maximum log level） | `CONFIG_LOG_MAXIMUM_LEVEL` | 编译时**保留**到哪一级，超过的直接从固件里删掉 | 与默认级别相同 |
+
+默认两者都是 Info。于是 `ESP_LOGD` / `ESP_LOGV` 会被编译器整条删掉——省 Flash、省 CPU、省功耗。想在现场临时开 Debug，必须先把**最大级别**抬到 Debug；只改运行期级别是没用的，因为代码已经不在固件里了。
+
+```text
+默认级别 = Warning，最大级别 = Debug
+固件里保留：Error、Warning、Info、Debug
+开机输出：  Error、Warning
+调 esp_log_level_set("wifi", ESP_LOG_DEBUG) 后：wifi 的 Debug 才开始输出
+```
+
+**按文件放宽**：`LOG_LOCAL_LEVEL` 定义在 `#include "esp_log.h"` 之前，只影响本文件。**按组件放宽**：在组件的 `CMakeLists.txt` 里给整个组件加宏。
 
 ```c
-#define LOG_LOCAL_LEVEL ESP_LOG_DEBUG     // 放在文件顶部、#include 之前，本文件放宽到 DEBUG
+// my_file.c 顶部
+#define LOG_LOCAL_LEVEL ESP_LOG_VERBOSE
 #include "esp_log.h"
 ```
 
-全局设置在 menuconfig：`Component config → Log output → Default log verbosity`。**发布版把它设为 Info**，`ESP_LOGD/V` 直接被编译掉——省 flash、省 CPU、省功耗（每条日志都是串口字节的搬运）。
+```cmake
+# components/my_driver/CMakeLists.txt，放在 idf_component_register 之后
+target_compile_definitions(${COMPONENT_LIB} PUBLIC "-DLOG_LOCAL_LEVEL=ESP_LOG_VERBOSE")
+```
 
-**运行期**（不重编译临时开/关某模块）：
+**运行期控制**（只对应用有效，bootloader 不支持）：
 
 ```c
 esp_log_level_set("*", ESP_LOG_DEBUG);       // 全部模块放宽到 DEBUG
 esp_log_level_set("wifi", ESP_LOG_NONE);     // 关掉最吵的模块
 ```
 
-排错的黄金组合：**全局 Info + 出问题的模块临时 Debug**。`idf.py monitor` 里输入 `esp_log_level_set wifi DEBUG` 也能改（部分版本支持）。
+这依赖 `CONFIG_LOG_DYNAMIC_LEVEL_CONTROL`（默认开）。产品固件如果完全不需要现场调级别，关掉它能省一点代码和 RAM；需要现场排障的产品则应该保留，并把最大级别设成 Debug 或 Verbose。
+
+:::warning[改了最大级别要重新评估固件体积]
+把最大级别从 Info 抬到 Debug，等于把项目里所有 `ESP_LOGD` 的格式字符串和调用都编进固件。官方文档明确说这会增大固件。改完先跑 `idf.py size` 对比，别等到 OTA 时才发现分区装不下。
+:::
+
+### tag 规范
+
+tag 是运行期过滤的唯一抓手，起名要满足三条：
+
+| 规则 | 好例子 | 坏例子 | 原因 |
+| --- | --- | --- | --- |
+| 稳定、全大写、按模块 | `WIFI_MGR`、`SENSOR` | `wifi`、`Sensor1` | 大小写混用后过滤规则难写，改名会让现场脚本失效 |
+| 短，但能区分模块 | `OTA`、`NVS` | `MY_PROJECT_VERY_LONG_MODULE_NAME` | 每行日志都要重复它，占串口带宽 |
+| 不用变量拼 | `static const char *TAG = "APP";` | `char tag[16]; sprintf(tag, ...)` | 级别表按指针/字符串查，动态 tag 会拖慢并可能失效 |
+
+一个 tag 对应一个"逻辑模块"，不是对应一个文件。文件拆得再细，同一业务模块用同一个 tag，现场才能一把开关。
+
+### 格式化、缓冲与中断里的日志
+
+- `ESP_LOGx` 内部走 `vprintf` 系格式化，**任务栈至少留 2 KB**（Log 文档 · Performance 明确写了这条），否则格式化本身就可能把栈打穿。
+- 日志先写进内存缓冲再送 UART，所以多任务同时打印不会互相撕碎整行；但缓冲满时写 UART 会**阻塞**当前任务。高频日志会直接把任务周期拖长。
+- 中断里不要用普通 `ESP_LOGx`：它可能拿锁、访问 Flash。中断和关缓存场景用 `ESP_EARLY_LOGx` 或 `ESP_DRAM_LOGx`，它们走 ROM 的 `printf`，不支持按 tag 调级别。
+
+官方在 ESP32 上测过单条日志的 CPU 开销（不含 UART 实际发送时间）：`ESP_LOGI` 约 **27 µs**，ESP32-C3 约 **12 µs**；`ESP_EARLY_LOGI` 在 ESP32 上约 15 µs。也就是说，一个 1 kHz 的控制环里每圈打一条 Info，光日志就吃掉 2.7% 的 CPU——还没算串口发送。
 
 ## 2. 看门狗（Watchdog）
 
@@ -92,13 +146,12 @@ esp_log_level_set("wifi", ESP_LOG_NONE);     // 关掉最吵的模块
 | **Task WDT（任务看门狗）** | 登记在册的任务有没有按时喂 | 打印全部任务栈后复位 |
 | **RTC WDT** | bootloader/深度睡眠期间 | 复位 |
 
-你日常打交道的是 **Task WDT**。它最常咬人的场景：
+你日常打交道的是 **Task WDT**。它最常咬人的场景是"忙碌循环里没有任何阻塞"：
 
 ```c
 void bad_task(void *arg) {
     while (1) {
-        // 一个忙碌的循环，但没有任何延时/阻塞
-        poll_something();
+        poll_something();      // 没有 vTaskDelay，也没有阻塞等待
     }
     // 这个任务永远不喂狗 → 几秒后 Task WDT 咬人 → 全板复位
 }
@@ -142,9 +195,9 @@ Backtrace: 0x400d1234:0x3ffb0000 ...      ← 拿去 addr2line 解析（见下�
 
 ## 3. Panic 与 backtrace
 
-### panic：程序当场死亡的两种形态
+### panic：程序当场死亡的形态
 
-程序访问了不该访问的内存、除了零、跳到了非法地址——CPU 硬件层面立刻拦截，IDF 打印崩溃现场然后复位（或挂起），这个过程叫 **panic**。
+程序访问了不该访问的内存、除了零、跳到了非法地址——CPU 硬件层面立刻拦截，IDF 打印崩溃现场然后复位（或挂起），这个过程叫 **panic**。默认行为是 **Print registers and reboot**（`CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT`），另有 halt、silent reboot、GDB Stub 三种可选。
 
 典型 panic 原因与代码病的对照表：
 
@@ -159,68 +212,126 @@ Backtrace: 0x400d1234:0x3ffb0000 ...      ← 拿去 addr2line 解析（见下�
 
 **经验：七成 panic 是指针问题**——回到崩溃点检查所有 `*p`、`p->`、`a[i]`。
 
-### 打开 backtrace（默认开着，确认一下）
+### 寄存器现场：先看架构，再看字段
 
-```bash
-idf.py menuconfig
-# Component config → ESP System Settings → Panic handler behavior
-#   → Print registers and backtrace（默认）
-```
+Xtensa（ESP32/S2/S3）和 RISC-V（C3/C6/H2）的寄存器名不一样，**非法地址所在的寄存器也不同**，这是新手最容易看错的地方：
 
-### 一个完整的崩溃现场：逐段解读
+| 架构 | 崩溃指令地址 | 非法地址寄存器 | 常见通用寄存器 |
+| --- | --- | --- | --- |
+| Xtensa | `PC` | `EXCVADDR` | `A0`～`A15`、`PS`、`SAR` |
+| RISC-V | `MEPC` | `MTVAL` | `RA`、`SP`、`A0`～`A7`、`S0`～`S11` |
 
-程序崩了，串口打印：
+Xtensa 的现场长这样（摘自 Fatal Errors 文档的示例格式）：
 
 ```text
 Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
 
 Core  0 register dump:
-PC      : 0x42034abc  PS      : 0x00060c30    ← PC = 崩溃瞬间正在执行的指令地址
-A0      : 0x8203ab34  A1      : 0x3fce2a40    ← A1 是栈指针
-...（一堆寄存器）
-MTVAL   : 0x00000000                   ← ★ 导致崩溃的非法地址（这里是 NULL！）
+PC      : 0x400e14ed  PS      : 0x00060030  A0      : 0x800d0805  A1      : 0x3ffb5030
+EXCVADDR: 0x00000000  LBEG    : 0x4000c46c  LEND    : 0x4000c477  LCOUNT  : 0xffffffff
 
-Backtrace: 0x42034abc:0x3fce2a40 0x4203ab30:0x3fce2a60 0x4202f100:0x3fce2a80 0x4202e9c4:0x3fce2ab0
-ELF file SHA256: 3a7f...
+Backtrace: 0x400e14ed:0x3ffb5030 0x400d0802:0x3ffb5050
 ```
 
 | 字段 | 读法 |
 | --- | --- |
 | `panic'ed (LoadProhibited)` | 死因：读了非法地址 |
-| `MTVAL` | 非法地址本身。**`0x0` = 解引用了 NULL 指针**——秒判！如果是个奇怪的大数 = 野指针 |
-| `Backtrace` | 调用链：一串"函数地址:栈帧地址"对，从崩溃点一路往回排 |
-| `ELF file SHA256` | 固件指纹——确保你解析 backtrace 用的 elf 和板子上跑的是同一份 |
+| `PC` / `MEPC` | 崩溃瞬间正在执行的指令地址 |
+| `EXCVADDR` / `MTVAL` | 非法地址本身。**为 0 = 解引用了 NULL 指针**；是个接近 0 的小数 = 通过空结构体指针访问成员；是野值 = 指针未初始化或已被踩坏 |
+| `A1` / `SP` | 栈指针，用来判断栈是否越界 |
+| `Backtrace` | 调用链：一串"函数地址:栈帧地址"（PC:SP）对 |
+| `ELF file SHA256` | 固件指纹——确保解析用的 elf 和板子上跑的是同一份 |
 
-### 解析 Backtrace：两步走
+### backtrace 怎么读
 
-**第 1 步（最快）——monitor 自带解码**：`idf.py monitor` 检测到 backtrace 会**自动**解析并在下方打印：
+`Backtrace` 后面的每一对 `PC:SP` 是一层栈帧，**第一行就是出错位置**，越往后越是调用者。官方文档的原话是：fatal error 的位置看 `Backtrace` 行的第一条，后续行是调用栈。
+
+在 RISC-V 目标上，除了让 monitor 解析，还可以让固件自己解栈，两种编译选项的代价差很多：
+
+| 选项 | 原理 | 固件体积代价 | 能上量产吗 |
+| --- | --- | --- | --- |
+| `CONFIG_ESP_SYSTEM_USE_EH_FRAME` | 编译 DWARF 展开信息，panic 时自己解析 | 增加 20%～100% | 不建议（还带调试信息） |
+| `CONFIG_ESP_SYSTEM_USE_FRAME_POINTER` | 保留帧指针寄存器 | 约 +5%～6%，性能约 -1% | 可以 |
+
+Xtensa 目标默认就打印 PC:SP 对，由 `idf.py monitor` 在主机侧解码，不占固件体积。
+
+### 解析 Backtrace：monitor 自动 + addr2line 离线
+
+**第 1 步（最快）——monitor 自带解码**：`idf.py monitor` 检测到 backtrace 会**自动**调用 addr2line 并在下方打印源码位置：
 
 ```text
 0x42034abc: sensor_read at /home/me/proj/components/app_driver/app_driver.c:58
 0x4203ab30: poll_all at /home/me/proj/main/app_main.c:142
-...
 ```
 
-看到没有：**第 58 行 sensor_read 里解引用了 NULL**。定位完成。
-
-**第 2 步（离线）——addr2line**：如果日志是别人发给你的、你手上有对应的 .elf：
+**第 2 步（离线）——addr2line**：日志是别人发来的、你手上有对应的 `.elf` 时，手动跑同一条命令（IDF Monitor 文档给出的形式）：
 
 ```bash
 xtensa-esp32s3-elf-addr2line -pfiaC -e build/my_project.elf 0x42034abc 0x4203ab30
 ```
 
-输出：
-
-```text
-sensor_read() at .../components/app_driver/app_driver.c:58
-poll_all() at .../main/app_main.c:142
-```
+工具链前缀随目标变化：ESP32/S2/S3 用 `xtensa-esp32s3-elf-` 这类前缀，C3/C6 用 `riscv32-esp-elf-`。参数含义：`-p` 打印函数名、`-f` 显示函数、`-i` 展开内联、`-a` 显示地址、`-C` 还原 C++ 符号。
 
 **把这两个命令写进你的调试习惯**：崩溃 → 复制 Backtrace 行 → 解析 → 得到文件行号。整个过程 30 秒。
 
-⚠️ 解析的前提：**elf 和板上的固件是同一次编译的产物**——改过代码没重烧就去解析，行号全是错的。
+:::danger[elf 必须是同一次编译的产物]
+改过代码没重烧、或者拿的是同事机器上编的 elf，解析出来的行号全是错的，而且**看起来很像真的**。先核对日志里的 `ELF file SHA256` 与 `build/*.elf` 是否对应，再信行号。
+:::
 
-## 4. GDB 交互调试
+## 4. core dump：把现场存下来
+
+backtrace 只在串口连着的时候有用。设备装在墙上、用户家里，崩了没人看串口——这时要把现场**存进 Flash**，等设备下次联网或返修时再取。
+
+core dump 有三种去向，由 `CONFIG_ESP_COREDUMP_TO_FLASH_OR_UART` 选择：
+
+| 去向 | 需要什么 | 怎么取 | 适用 |
+| --- | --- | --- | --- |
+| Flash | 一个 `data/coredump` 分区 | `idf.py coredump-info` / `coredump-debug` | 现场设备，推荐 |
+| UART | 串口连着 | monitor 自动解码，或保存 Base64 再解 | 实验室 |
+| 关闭 | 无 | 无 | 资源极紧且不需要 |
+
+Flash 模式的三个要点：
+
+1. **分区类型必须是 `data`、子类型必须是 `coredump`**（数值 0x03）。自定义分区表要自己加一行，默认分区表已经带。
+2. **分区要够大**。官方给的估算公式是 `20 + 最大任务数 × (12 + TCB 大小 + 最大任务栈)` 字节：20 字节是文件头固定开销，12 字节是每个任务的额外开销，再加大约 1 KB 的 TCB 和每个任务的栈。
+3. **转储文件是 ELF 格式，带 SHA256 校验**，所以能确认拿到的是完整现场，不是传了一半的残片。
+
+```c
+// 触发一次 core dump 做验证（只在实验固件里这么干）
+#include "esp_system.h"
+void crash_for_test(void) {
+    volatile int *p = NULL;
+    *p = 42;                 // LoadProhibited，panic handler 会写 coredump
+}
+```
+
+```bash
+# 崩溃重启后，从 Flash 读出现场并解析
+idf.py coredump-info                 # 打印任务、寄存器、调用栈
+idf.py coredump-debug                # 直接进 GDB 看变量和内存
+```
+
+UART 模式输出的是 Base64 文本，`CONFIG_ESP_COREDUMP_DECODE` 可以让 monitor 自动解码。注意：如果开了 Flash 加密，用 `idf.py coredump-info` 直接读加密分区会失败，应该让设备自己读并解密后通过串口送出（`idf.py coredump-info -c <文件>`）。
+
+:::tip[core dump 也要进组件依赖]
+新版本 IDF 把 core dump 做成了可选组件：工程如果用了最小构建（`COMPONENTS`/`MINIMAL_BUILD`），要在 `REQUIRES` 或 `PRIV_REQUIRES` 里显式加 `espcoredump`，否则 menuconfig 里根本看不到 core dump 选项。
+:::
+
+## 5. 日志对实时性的影响
+
+日志不是"免费的旁路"，它至少花三笔钱：格式化时间、栈空间、UART 发送时间。1 kHz 控制环里一条 Info 可能是几十分之一的周期；115200 波特率下传 100 字节约 8.7 ms，足够让一个 1 ms 的控制周期崩掉。
+
+按场景选策略：
+
+| 场景 | 做法 | 原因 |
+| --- | --- | --- |
+| 高频控制环 | 不打日志，用 GPIO 翻转 + 逻辑分析仪 | 日志抖动会改变时序，测出来的不是真实性能 |
+| 状态切换、错误 | 打 Info/Warn，不在循环里打 | 频率低，信息密度高 |
+| 现场排障 | 最大级别留 Debug，运行期按 tag 打开 | 需要时才有开销 |
+| 中断/关缓存 | `ESP_EARLY_LOGx` / `ESP_DRAM_LOGx`，且只打关键一条 | 普通日志可能拿锁或访问 Flash |
+| 发布版 | 默认级别 Info，最大级别按需；关掉动态级别控制可省代码 | 体积与 CPU 都要算进 BOM |
+
+## 6. GDB 交互调试
 
 日志是"事后取证"，GDB 是"事发现场蹲守"——程序随时暂停、单步、看变量。S3 原生 USB 口就能当 JTAG 用（不用买调试器）：
 
@@ -235,25 +346,14 @@ break app_main              在函数下断点
 break sensor.c:58           在行号下断点
 continue                    放行到下一个断点
 print x                     打印变量
-print *ptr                  顺指针看值
 bt                          打印调用栈（GDB 版 backtrace）
 step / next / finish        单步（进函数 / 过一行 / 跑完当前函数）
 info registers              看寄存器
 ```
 
-**什么时候值得上 GDB**：日志看不出毛病的"薛定谔 bug"——时好时坏、与时序相关。断点单步会改变时序，有时 bug 反而不出现了（海森堡bug）——那就用 GDB 的硬件断点或回退到日志二分法。
+**什么时候值得上 GDB**：日志看不出毛病的"薛定谔 bug"——时好时坏、与时序相关。断点单步会改变时序，有时 bug 反而不出现了（海森堡 bug）——那就用 GDB 的硬件断点或回退到日志二分法。
 
-## 5. 其它实用手段
-
-| 工具 | 用途 |
-| --- | --- |
-| `coredump` 分区 + `espcoredump.py` | 崩溃现场转储到 Flash，事后离线解析——设备在用户手里崩了也能拿到现场 |
-| `heap_caps_check_integrity_all(true)` | 检测堆损坏（越界写把堆的管理数据踩坏了） |
-| `uxTaskGetStackHighWaterMark()` | 查每个任务的栈剩余（L2 讲过） |
-| 逻辑分析仪 | 看总线波形（I2C/SPI/UART），L4 的主力 |
-| GPIO 翻转打点 | 在关键路径开头结尾翻转一个 GPIO，逻辑分析仪/示波器量耗时 |
-
-## 6. 一个务实的调试流程
+## 7. 一个务实的调试流程
 
 ```mermaid
 flowchart TD
@@ -274,6 +374,40 @@ flowchart TD
 2. **二分法万岁**：没有崩溃现场时，在"出问题的路径"上隔几行加一条日志，跑一次缩小一半范围——十几次迭代内必然抓到
 3. **修完要复盘**：这次为什么没早点发现？加一条什么样的日志/断言能下次自动抓到？——**每个 bug 都要变成一份保险**
 
+## 8. 验证：日志与解析链路要自己走一遍
+
+别等真出事才第一次用这套工具。上线前按这张表各验一次：
+
+| 验证项 | 怎么做 | 通过标准 |
+| --- | --- | --- |
+| 日志级别生效 | 把默认级别设 Warning，代码里留一条 `ESP_LOGI` 和一条 `ESP_LOGW` | 只看到 W，看不到 I |
+| 最大级别生效 | 最大级别设 Debug，运行期 `esp_log_level_set("TAG", ESP_LOG_DEBUG)` | Debug 能打出来；不改最大级别时打不出来 |
+| panic 现场完整 | 故意空指针解引用一次 | 能看到 panic 类型、`EXCVADDR`/`MTVAL`、Backtrace |
+| addr2line 对得上 | 用日志里的地址跑一次 addr2line | 函数名与源码行号正确 |
+| core dump 可用 | 打开 Flash 模式，崩溃后跑 `idf.py coredump-info` | 能看到崩溃任务和调用栈 |
+| 实时性没被拖垮 | 高频任务里临时加日志，量 GPIO 翻转周期 | 去掉日志后周期恢复，说明日志是瓶颈 |
+
+## 9. 常见坑
+
+| 坑 | 现象 | 正确做法 |
+| --- | --- | --- |
+| 只调运行期级别，没抬最大级别 | `esp_log_level_set` 开了 Debug 却什么都没有 | 改 `CONFIG_LOG_MAXIMUM_LEVEL`，或按文件定义 `LOG_LOCAL_LEVEL` |
+| 用 `ESP_LOGI` 打循环 | 串口刷屏、任务周期变长 | 降级到 Debug 并加限流，或改 GPIO 打点 |
+| 中断里用普通 `ESP_LOGx` | 随机死机/看门狗 | 用 `ESP_EARLY_LOGx` / `ESP_DRAM_LOGx` |
+| tag 用局部变量拼 | 日志乱码或级别过滤失效 | `static const char *TAG` 固定字符串 |
+| 拿旧 elf 解析 | 行号指向不相干的代码 | 核对 `ELF file SHA256` |
+| 把 Xtensa 的 `MTVAL` 当非法地址 | 找不到寄存器、误判死因 | Xtensa 看 `EXCVADDR`，RISC-V 看 `MTVAL` |
+| 没有 coredump 分区 | `idf.py coredump-info` 报找不到分区 | 自定义分区表加 `data, coredump` 一行 |
+| 栈只留 1 KB 还打日志 | 格式化时栈溢出 | 打日志的任务至少留 2 KB 栈 |
+
+## 参考资料
+
+- [ESP-IDF 日志库（级别、最大级别、LOG_LOCAL_LEVEL、缓冲、性能与栈开销）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/log.html)
+- [ESP-IDF Fatal Errors（panic handler、寄存器转储、backtrace、解栈方式）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/fatal-errors.html)
+- [ESP-IDF Core Dump（Flash/UART、分区与大小估算、解析命令）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/core_dump.html)
+- [ESP-IDF IDF Monitor（自动解码 backtrace 与 addr2line 命令）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/idf-monitor.html)
+- [GNU binutils addr2line 手册](https://sourceware.org/binutils/docs/binutils/addr2line.html)
+
 ## 下一步
 
-[L3 Arduino 快速通道](../l3-arduino/)
+日志能看懂了，下一步让升级过程也能"出问题可回退"：[分区表与 OTA](./partition-ota)。如果你想先补齐工程结构，回到 [组件模型与构建](./component-cmake)。

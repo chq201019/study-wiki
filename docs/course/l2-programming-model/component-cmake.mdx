@@ -2,7 +2,7 @@
 id: component-cmake
 title: 组件模型与构建
 sidebar_position: 3
-description: ESP-IDF 组件机制、CMakeLists 逐行讲解、REQUIRES 报错对照、Kconfig 配置项与组件管理器。
+description: ESP-IDF 组件机制：CMakeLists 参数、REQUIRES 依赖传播、头文件可见性、Kconfig 与组件管理器版本约束，附报错对照表。
 ---
 
 # 组件模型与构建
@@ -11,9 +11,17 @@ ESP-IDF 把整个 SDK 拆成若干 **组件（component）**，每个组件有�
 
 先建立直觉：**组件就是"带说明书的工具箱"**。WiFi 是一个组件、GPIO 驱动是一个组件、你的传感器代码也可以是一个组件。每个工具箱有三样东西——`.h` 头文件是"工具清单"（别人能看见什么）、`.c` 源文件是"工具本体"、`CMakeLists.txt` 是"装箱单"（声明我有哪些货、我需要别的哪个箱子）。
 
-为什么要搞组件制？想象 500 人的 IDF 团队和你共用一份代码：GPIO 驱动组改他们的文件，WiFi 组改他们的，谁也不碰谁——**组件就是"各管各的文件"的边界**。你也享受同样的好处：自己的驱动封装成组件，主程序里一行 `REQUIRES` 就能用，删掉组件主程序照样编译。
+## 0. 这一课的目标
 
-本章解决三个实际问题：怎么把自己的代码拆成组件、`REQUIRES` 报错怎么解、怎么用别人发布的组件。
+读完并动手做完，你应该能：
+
+1. 说清组件从哪三个地方来、同名时谁覆盖谁；
+2. 独立写出一个能被 `main` 使用的组件（四个文件，不多不少）；
+3. 判断某个依赖该写 `REQUIRES` 还是 `PRIV_REQUIRES`，并解释"为什么它不能传染"；
+4. 用 Kconfig 暴露配置项、用组件管理器锁住第三方版本；
+5. 对着报错表，在五分钟内定位五类最常见的构建失败。
+
+前置：[状态机与事件驱动](./state-machine) 里"模块边界"的讨论；本课的下一站是 [分区表与 OTA](./partition-ota)。
 
 ## 1. 组件是什么
 
@@ -27,17 +35,21 @@ flowchart LR
   M --> W[esp_wifi<br/>官方]
   M --> N[nvs_flash<br/>官方]
   A --> H[hal 组件<br/>官方]
+  A -.私有依赖.-> T[esp_timer]
 ```
 
-三个来源的组件会被构建系统自动收纳：
+构建系统扫描 `COMPONENT_DIRS`，默认是三个地方：IDF 安装目录的 `components/`、工程的 `components/`、以及工程顶层 `CMakeLists.txt` 里用 `EXTRA_COMPONENT_DIRS` 追加的目录。组件管理器下载的东西放在 `managed_components/`。四类来源的覆盖优先级从高到低是：
 
-| 来源 | 位置 | 例 |
-| --- | --- | --- |
-| **官方组件** | IDF 安装目录 `$IDF_PATH/components/`（200+ 个） | driver、esp_wifi、lwip、nvs_flash |
-| **工程组件** | 你工程里的 `components/` 文件夹 | 你自己写的驱动 |
-| **第三方组件** | 组件管理器下载到 `managed_components/` | 社区发布的库 |
+| 优先级 | 来源 | 位置 | 典型用途 |
+| --- | --- | --- | --- |
+| 1 | 工程组件 | `PROJECT_DIR/components/` | 自己的驱动、业务模块 |
+| 2 | 额外目录组件 | `EXTRA_COMPONENT_DIRS` 指向的目录 | 多个工程共享的私有组件 |
+| 3 | 托管组件 | `PROJECT_DIR/managed_components/` | 组件管理器从注册表下载的库 |
+| 4 | IDF 组件 | `$IDF_PATH/components/`（200 多个） | driver、esp_wifi、lwip、nvs_flash |
 
-**构建系统的规矩**：编译时自动扫描这三处的每个组件目录，读各自的 CMakeLists.txt，按依赖关系排好编译顺序。**你把组件文件夹放进 `components/` 就自动生效，不需要在任何地方"注册"**。
+**同名覆盖是官方支持的用法**：把 `$IDF_PATH/components/xxx` 整个复制到工程 `components/xxx` 再改，构建系统会用你的版本，IDF 目录原封不动。改完路径后记得 `idf.py reconfigure`，否则 CMake 缓存还指着旧路径。
+
+**构建系统的规矩**：编译时自动扫描这些目录，读各自的 `CMakeLists.txt`，按依赖关系排好编译顺序。**你把组件文件夹放进 `components/` 就自动生效，不需要在任何地方"注册"**。
 
 ### 一个组件的解剖
 
@@ -52,11 +64,38 @@ components/my_driver/
 └── README.md            # 可选：给别人看的说明
 ```
 
-**`include/` 与 `src/` 的分离是硬性约定，也是组件封装的关键**：别的组件只能 `#include "my_driver.h"`（清单），拿不到 `my_driver.c`（本体）——它们**用你的功能，但看不到你的实现**。你以后随便重构内部实现，只要清单不变，谁也不受影响。这就是"接口与实现分离"，软件工程最核心的一条纪律。
+`include/` 与 `src/` 的分离是**约定，不是强制**——但它是组件封装的关键：别的组件只能 `#include "my_driver.h"`（清单），拿不到 `my_driver.c`（本体）。你以后随便重构内部实现，只要清单不变，谁也不受影响。这就是"接口与实现分离"，软件工程最核心的一条纪律。
 
-## 2. 写一个自己的组件
+:::tip[组件名就是目录名]
+构建系统用目录名当组件名，所以 `components/my_driver/` 的组件名就是 `my_driver`，`REQUIRES` 里写的也是它。目录里必须有 `CMakeLists.txt`，否则这个目录根本不算组件。
+:::
 
-### 第一步：装箱单 CMakeLists.txt
+## 2. 一个组件的最小 CMakeLists
+
+### 2.1 注册函数与它的全部参数
+
+组件的 `CMakeLists.txt` 只做一件事：调用 `idf_component_register` 把自己登记给构建系统。官方签名里常用的参数如下（ESP-IDF 构建系统文档 · Idf-component-commands）：
+
+| 参数 | 作用 | 要点 |
+| --- | --- | --- |
+| `SRCS` | 逐个列出源文件（`.c` `.cpp` `.S`） | 首选写法，新增文件不需要重跑 CMake |
+| `SRC_DIRS` | 递归收集目录下所有源文件 | 内部是 glob；新增文件后要 `idf.py reconfigure` |
+| `EXCLUDE_SRCS` | 从 glob 结果里剔除文件 | 只和 `SRC_DIRS` 配合用 |
+| `INCLUDE_DIRS` | 公开头文件目录 | 会加进所有依赖者的搜索路径 |
+| `PRIV_INCLUDE_DIRS` | 私有头文件目录 | 只对本组件源文件可见，必须是相对路径 |
+| `REQUIRES` | 公开依赖 | 本组件的**公开头文件**里 include 了谁 |
+| `PRIV_REQUIRES` | 私有依赖 | 只在 `.c` 里用、或链接需要但接口不暴露 |
+| `REQUIRED_IDF_TARGETS` | 声明只支持哪些芯片 | 目标不匹配时构建直接报错，而不是编到一半失败 |
+| `EMBED_FILES` / `EMBED_TXTFILES` | 把二进制/文本嵌进固件 | 证书、网页、模型文件常用 |
+| `LDFRAGMENTS` | 链接片段文件 | 需要精细控制段放置时用 |
+| `WHOLE_ARCHIVE` | 整个静态库强制链入 | 插件式注册表（靠构造期自动注册）常用 |
+| `KCONFIG` / `KCONFIG_PROJBUILD` | 改 Kconfig 文件名 | 默认就是组件根目录的 `Kconfig` |
+
+不写任何源文件、只调 `idf_component_register()` 的组件叫**纯配置组件**：它只贡献 Kconfig 菜单，不产生库。
+
+### 2.2 四步写一个组件
+
+**第一步：装箱单 CMakeLists.txt**
 
 ```cmake
 # components/my_driver/CMakeLists.txt
@@ -70,24 +109,15 @@ idf_component_register(
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wall)
 ```
 
-四个字段逐个讲：
+两个顺序上的硬规矩：`idf_component_register` 要**直接写在 CMakeLists 里**（不能包进函数或宏），并且尽量放在其它命令之前；`target_compile_options` 这类命令必须写在它**之后**，因为 `COMPONENT_LIB` 要到注册时才存在。
 
-| 字段 | 意思 | 要点 |
-| --- | --- | --- |
-| `SRC_DIRS` | 递归编译该目录下所有 .c | 也可以用 `SRCS "src/a.c" "src/b.c"` 逐个列 |
-| `INCLUDE_DIRS` | **公开**头文件目录，别的组件能 include | 只放 .h，别把 .c 混进去 |
-| `REQUIRES` | 公开依赖：我用了它，**并且**依赖我的组件可能间接也需要 | 链接错误先查这里 |
-| `PRIV_REQUIRES` | 私有依赖：我内部用，别人用不到 | 头文件里没用到、只在 .c 里用的，都归这类 |
-
-`REQUIRES` 和 `PRIV_REQUIRES` 的区别值得多想一步：依赖是有"传染性"的——A 依赖 B、你依赖 A，那 B 也会自动进入你的搜索路径。**用 PRIV_REQUIRES 声明"不传染"，能保持依赖图干净**。判断标准：我的 `.h` 里 include 了它的头文件 → `REQUIRES`；只在 `.c` 里用 → `PRIV_REQUIRES`。
-
-### 第二步：对外接口头文件
+**第二步：对外接口头文件**
 
 ```c
 // components/my_driver/include/my_driver.h
 #pragma once                    // 防重复包含（include 保护罩的单行版）
 #include <stdint.h>
-#include "esp_err.h"            // esp_err_t 的定义在这里
+#include "esp_err.h"            // esp_err_t 的定义在 esp_common 组件里（自动依赖）
 
 typedef struct {
     uint16_t addr;
@@ -98,16 +128,16 @@ esp_err_t my_driver_init(void);
 esp_err_t my_driver_read(sensor_reg_t *reg);
 ```
 
-头文件的纪律：**只放"清单"**——类型定义、函数声明、宏。不要在 .h 里写函数实现、不要定义全局变量（会重复定义）。每个 API 前面写两行注释说明用法——三个月后这是你唯一看得懂的文档。
+头文件的纪律：**只放"清单"**——类型定义、函数声明、宏。不要在 `.h` 里写函数实现、不要定义全局变量（每个包含它的 .c 都会得到一份，链接时重复定义）。每个 API 前面写两行注释说明用法——三个月后这是你唯一看得懂的文档。
 
-### 第三步：私有实现
+**第三步：私有实现**
 
 ```c
 // components/my_driver/src/my_driver.c
 #include "my_driver.h"
 #include "driver/i2c_master.h"      // 内部实现细节，外部看不到
 
-static const char *TAG = "MY_DRV";  // static = 本文件私有（L0 讲过）
+static const char *TAG = "MY_DRV";  // static = 本文件私有
 
 esp_err_t my_driver_init(void) {
     // ... I2C 初始化 ...
@@ -121,7 +151,7 @@ esp_err_t my_driver_read(sensor_reg_t *reg) {
 }
 ```
 
-### 第四步：在 main 里用
+**第四步：在 main 里用**
 
 ```c
 // main/app_main.c
@@ -139,32 +169,75 @@ idf_component_register(SRCS "app_main.c"
     REQUIRES my_driver)        # 声明用我自己的组件，和用官方组件写法一样
 ```
 
-**试着做一遍**：动手把上面四步连起来（新建文件夹、贴四个文件、`idf.py build`）。编译通过的那一刻，"组件"就从概念变成了你的技能。
+`main` 组件是个特例：它自动依赖构建里的所有组件，所以官方示例常常一个 `REQUIRES` 都不写。但**显式写出来更好读**，也方便以后跑最小构建。
 
-## 3. `REQUIRES` 与报错的对应关系
+**试着做一遍**：新建文件夹、贴四个文件、`idf.py build`。编译通过的那一刻，"组件"就从概念变成了你的技能。也可以让工具生成骨架：`idf.py create-component my_driver`。
 
-这是新手编译失败的头号来源，做成对照表：
+## 3. 依赖：REQUIRES 与 PRIV_REQUIRES
 
-```c
-#include "driver/gpio.h"      // 编译报错：fatal error: driver/gpio.h: No such file or directory
+依赖是有"传染性"的：A 依赖 B、你依赖 A，那 B 的公开头文件目录也会进入你的搜索路径。**`PRIV_REQUIRES` 的作用就是声明"不传染"**，让依赖图保持干净、编译命令行更短、编译更快。
+
+判断标准只有一条，来自官方文档（Component Requirements · When Writing a Component）：
+
+| 你用到对方的方式 | 写在哪 | 别人能不能间接看到 |
+| --- | --- | --- |
+| 自己的**公开头文件**里 `#include` 了对方 | `REQUIRES` | 能，递归展开 |
+| 只在 `.c` 里 `#include` | `PRIV_REQUIRES` | 不能 |
+| 没 include，但必须链接对方的符号 | `PRIV_REQUIRES` | 不能 |
+| 什么都没用 | 不写 | 自动获得 common 组件 |
+
+官方文档用一个三轮车的例子讲这件事，值得记住它的推理顺序：
+
+- `car.h` 里 `#include "engine.h"`，所以 `car` 的公开接口依赖 `engine` → `REQUIRES engine`；
+- `engine.c` 里 `#include "spark_plug.h"`，但 `engine.h` 没暴露 `spark_plug` → `PRIV_REQUIRES spark_plug`。
+
+```mermaid
+flowchart LR
+  car -->|REQUIRES 公开| engine
+  engine -.->|PRIV_REQUIRES 私有| spark_plug
+  main -->|REQUIRES| car
+  main -.->|看不到 spark_plug 的头文件| spark_plug
 ```
+
+如果 `engine` 错写成 `REQUIRES spark_plug`，那么所有依赖 `engine` 的组件都会把 `spark_plug` 的头文件目录加进搜索路径。功能上没错，但污染了接口、拖慢了编译，也让"谁真正依赖谁"变得看不清。
+
+还有两条例外规则：
+
+- **common 组件人人有**：`cxx`、`esp_libc`、`freertos`、`esp_hw_support`、`heap`、`log`、`soc`、`hal`、`esp_rom`、`esp_common`、`esp_system`、`xtensa/riscv` 由构建系统自动加入，不用写。
+- **依赖列表不能看配置**：`REQUIRES` / `PRIV_REQUIRES` 在配置加载之前就会被展开，所以它们**不能依赖 `CONFIG_xxx`**。需要按配置选依赖时，用组件管理器 `idf_component.yml` 的 `rules`/`matches`（见第 7 节）。
+
+### 循环依赖：能编，但别留着
+
+A 依赖 B、B 又依赖 A，官方文档明确说这是允许的：CMake 通常会把库名在链接命令行里重复两次，从而解开环。但环一大（A→B→C→D→A）就可能出现 `undefined reference`。文档给的临时解法是提高链接多重性：
 
 ```cmake
-idf_component_register(SRCS "x.c" REQUIRES driver)   # 加上即可
+# 放在 idf_component_register 之后
+set_property(TARGET ${COMPONENT_LIB} APPEND PROPERTY LINK_INTERFACE_MULTIPLICITY 3)
 ```
 
-| 报错 | 出现阶段 | 原因 | 解法 |
-| --- | --- | --- | --- |
-| `fatal error: driver/gpio.h: No such file` | 编译 | 没声明 `REQUIRES driver`，头文件搜索路径里没有它 | 补 `REQUIRES` |
-| `undefined reference to 'gpio_config'` | **链接** | 头文件能找到（声明在），但函数的实现没链接进来 | 同样补 `REQUIRES`——两者的区别见下 |
-| `undefined reference to xxx`（自己写的函数） | 链接 | 新 .c 文件没加进 SRCS | 检查 `SRC_DIRS`/`SRCS` |
-| build 目录相关的诡异报错 | 任意 | build 缓存与配置不同步 | `idf.py fullclean` |
+这会让链接命令行更长、链接更慢。**正确做法还是拆组件**：把两边共用的类型和接口抽到第三个组件里，让依赖变成单向。环是设计信号，不是编译问题。
 
-**编译错误 vs 链接错误的区别**（L0 的"欠条"比喻）：编译阶段发现的是"头文件里没这个声明"（连欠条都没开）；链接阶段发现的是"有欠条但找不到还钱的"（声明在、实现找不到）。**两者的解法几乎都是补 REQUIRES——因为 REQUIRES 同时提供头文件搜索路径和链接库**。
+## 4. 头文件可见性：include 与 private_include
 
-**查官方组件名**：`ls $IDF_PATH/components/`，或者报错信息里搜 "component"。常见对应关系：GPIO/PWM → `driver`，WiFi → `esp_wifi`，事件循环 → `esp_event`，NVS → `nvs_flash`，日志 → `log`（通常自带）。
+一个组件可以有两套头文件目录，这是很多"头文件找不到"与"实现细节泄漏"问题的根源：
 
-## 4. 条件编译：同一份代码适配不同芯片
+| 目录 | 谁看得见 | 放什么 |
+| --- | --- | --- |
+| `INCLUDE_DIRS`（如 `include/`） | 本组件 + 所有依赖者 | 公开 API、公开类型 |
+| `PRIV_INCLUDE_DIRS`（如 `private_include/`） | 只有本组件的源文件 | 内部寄存器定义、私有结构体 |
+
+```cmake
+idf_component_register(
+    SRCS "src/my_driver.c" "src/my_driver_regs.c"
+    INCLUDE_DIRS "include"
+    PRIV_INCLUDE_DIRS "private_include"
+    PRIV_REQUIRES driver
+)
+```
+
+`private_include/my_driver_regs.h` 里可以放心写寄存器地址和内部状态机；依赖你的组件根本加不到这个搜索路径，想 include 也找不到。官方文档还特别提醒：`PRIV_INCLUDE_DIRS` 必须是**相对组件目录**的路径，公开的 `INCLUDE_DIRS` 也建议统一写成相对路径，换机器、换工作目录都不会出问题。
+
+## 5. 条件编译：同一份代码适配不同芯片
 
 ```cmake
 # 同一组件针对不同芯片用不同实现
@@ -184,7 +257,24 @@ endif()
 
 这套机制的价值在跨芯片移植时爆发：你的业务代码一行不改，换芯片只改底层实现文件的编译选择。官方组件内部全是这个写法。
 
-## 5. Kconfig：让配置出现在 menuconfig 里
+三种手段各有适用面，别混用：
+
+| 手段 | 作用范围 | 适用场景 | 代价 |
+| --- | --- | --- | --- |
+| `if(CONFIG_IDF_TARGET_xxx)` | CMake 配置期 | 选不同的源文件、不同的编译选项 | 每个目标都要有对应分支 |
+| `#if CONFIG_IDF_TARGET_xxx` | C 预处理期 | 少量平台相关代码 | 分支里的代码不参与语法检查 |
+| `SOC_xxx_SUPPORTED` | C 预处理期 | 判断某个外设/容量是否存在（如 `SOC_WIFI_SUPPORTED`） | 宏来自 `soc/xxx_caps.h`，名字随芯片变化 |
+| `REQUIRED_IDF_TARGETS` | 组件注册期 | 整个组件只支持某几个芯片 | 目标不符时直接报错，不会静默降级 |
+
+```cmake
+# 整个组件只支持两种芯片，目标不符时构建直接失败
+idf_component_register(SRCS "src/radio.c"
+    REQUIRED_IDF_TARGETS esp32c6 esp32c3)
+```
+
+`soc/xxx_caps.h` 是 ESP-IDF 硬件抽象层的一部分，里面是"这颗芯片的外设有哪些能力"的宏（通道数、DMA、FIFO 深度等），所以它比 `CONFIG_IDF_TARGET_*` 更适合表达"有没有这个能力"，而不是"是不是这颗芯片"。
+
+## 6. Kconfig：让配置出现在 menuconfig 里
 
 第 2 节的组件想暴露"可调参数"给用户？写 Kconfig——menuconfig 菜单的"菜谱"：
 
@@ -220,9 +310,25 @@ uart_set_baudrate(port, CONFIG_MY_DRIVER_BAUD_RATE);   // 配置值直接当宏�
 
 **命名规范是 `CONFIG_` 前缀 + 组件名 + 参数名，全大写**——IDF 靠这个约定自动生成 `sdkconfig.h`。这就是你在官方代码里满眼 `CONFIG_ESP_WIFI_...` 的来源：**全部是 menuconfig 里能改的开关**。
 
-为什么这么麻烦，不在代码里写死？——同一个固件源码，编译出"调试版/发布版"、"带 WiFi 版/纯传感器版"、"16MB Flash 版/4MB 版"，**全靠配置开关组合，不用改一行代码**。
+`Kconfig` 和 `Kconfig.projbuild` 的区别只有一个，但很容易踩：
 
-## 6. 组件管理器：用别人发布的组件
+| 文件名 | 菜单位置 | 什么时候用 |
+| --- | --- | --- |
+| `Kconfig` | 收在 `Component configuration` 下面 | 普通组件的配置项 |
+| `Kconfig.projbuild` | 放在 menuconfig 的**顶层** | 面向整个工程的配置（如分区表文件名） |
+
+配置项改名等于改 API。官方给了兼容机制：在组件根目录放 `sdkconfig.rename`，每行一对旧名新名，`idf.py menuconfig` 会自动把旧值迁移过去：
+
+```text
+# 直接替换
+CONFIG_MY_DRIVER_BAUD CONFIG_MY_DRIVER_BAUD_RATE
+# 布尔值取反
+CONFIG_MY_DRIVER_OLD_SWITCH !CONFIG_MY_DRIVER_NEW_SWITCH
+```
+
+没有这个文件，用户 `sdkconfig` 里的旧值会被**静默忽略**——不报错，但配置悄悄回默认值，是最难查的一类"改了没生效"。
+
+## 7. 组件管理器：用别人发布的组件
 
 官方和社区维护着一个组件注册表（components.espressif.com），一条命令引入：
 
@@ -241,11 +347,38 @@ dependencies:
     path: "../components/my_local_lib"   # 也可以依赖本地路径
 ```
 
-下次 build 时管理器自动下载精确版本。**`dependencies.lock` 一定要提交到 git**——它锁定了每个组件的确切版本，保证别人（和三个月后的你）clone 下来能编出**一模一样**的固件；没有 lock 文件，组件更新后你的代码可能编不过。
+版本范围不是随便写的，它有明确语义（组件管理器文档 · Versioning）：
+
+| 写法 | 等价范围 | 允许升到哪 |
+| --- | --- | --- |
+| `1.2.3` | `==1.2.3` | 只能这个版本 |
+| `^1.2.3` | `>=1.2.3,<2.0.0` | 最左非零位不变，可升 minor/patch |
+| `~1.2.3` | `>=1.2.3,<1.3.0` | 只允许 patch |
+| `~=1.2.3` | `>=1.2.3,<1.3.0` | 同上；省略 patch 时语义不同（`~1.2` 允许 1.2.x，`~=1.2` 允许 1.x） |
+| `>=1.0` | 下限 | 上不封顶 |
+| `*` | 任意版本 | 不建议用于产品 |
+
+`^` 与 `~` 的差别在"敢不敢吃新功能"：库的 minor 版本按语义化版本约定只加功能、不改 API，所以 `^` 是常用默认；驱动类组件想更保守就用 `~`。
+
+依赖项还能声明可见性和生效条件：
+
+```yaml
+dependencies:
+  espressif/esp_modem:
+    version: "^1.0.0"
+    require: public          # 等价于 REQUIRES；默认 private 等价于 PRIV_REQUIRES；no 表示只下载不链接
+    rules:                   # 全部条件为真才启用
+      - if: "idf_version >=5.0"
+      - if: target in ["esp32", "esp32s3"]
+```
+
+`matches` 是"任一条件为真"，`rules` 是"全部条件为真"。条件里能用 `idf_version`、`target`、`$CONFIG{...}`。这些判断发生在依赖求解阶段，比在 `CMakeLists.txt` 里写 `if(CONFIG_...)` 更可靠。
+
+**`dependencies.lock` 的定位**：它由管理器自动生成、**不要手改**，记录了这次解析出的每个组件的确切版本和来源。把它提交到 git，别人 clone 下来才能装出同一套版本；`managed_components/` 则是下载缓存，不要提交。工程里一个 `idf_component.yml` 都没有时，管理器不会生成 lock 文件。
 
 搜组件：去 components.espressif.com 按功能搜（"oled"、"mcp4725"……），README 里就有用法。
 
-## 7. 官方组件地图
+## 8. 官方组件地图
 
 写代码前先扫一眼这张表——**"这功能官方已经有组件了"能省你几天**：
 
@@ -266,6 +399,67 @@ dependencies:
 
 完整清单见 [库与版本对照](../../reference/libraries)。
 
+## 9. 报错对照
+
+这是新手编译失败的头号来源，做成对照表：
+
+| 报错 | 出现阶段 | 原因 | 解法 |
+| --- | --- | --- | --- |
+| `fatal error: driver/gpio.h: No such file or directory` | 编译 | 没声明 `REQUIRES driver`，头文件搜索路径里没有它 | 补 `REQUIRES` |
+| `undefined reference to 'gpio_config'` | 链接 | 头文件能找到（声明在），但实现没链接进来 | 同样补 `REQUIRES` |
+| `undefined reference to 'my_func'`（自己写的） | 链接 | 新 `.c` 没加进 `SRCS`，或 `SRC_DIRS` 没扫到 | 检查 `SRCS` / `SRC_DIRS` |
+| `multiple definition of 'xxx'` | 链接 | 头文件里定义了变量/函数；同一个 `.c` 被两个组件编译 | 头文件只放声明，定义加 `extern` 或挪进 `.c` |
+| `Failed to resolve component 'xxx'` | 配置 | 组件名拼错，或目录不在 `COMPONENT_DIRS` 里 | `idf.py reconfigure` 后仍报就查目录与名字 |
+| `Component 'xxx' not found` 或依赖解析失败 | 配置 | `REQUIRES` 写了不存在的组件（常见于抄示例） | 删掉或改成真实组件名 |
+| 新增 `.c` 后行为没变 | 任意 | `SRC_DIRS` 是 glob，CMake 不会自动重跑 | `idf.py reconfigure`，或改用 `SRCS` |
+| 改了 `idf_component.yml` 没生效 | 配置 | 管理器没有重新解析 | `idf.py reconfigure`；仍不行删 `dependencies.lock` 重来 |
+
+**编译错误 vs 链接错误的区别**（L0 的"欠条"比喻）：编译阶段发现的是"头文件里没这个声明"（连欠条都没开）；链接阶段发现的是"有欠条但找不到还钱的"（声明在、实现找不到）。**两者的解法几乎都是补 REQUIRES——因为 REQUIRES 同时提供头文件搜索路径和链接库**。
+
+**查官方组件名**：`ls $IDF_PATH/components/`，或者报错信息里搜 "component"。常见对应关系：GPIO/PWM → `driver`，WiFi → `esp_wifi`，事件循环 → `esp_event`，NVS → `nvs_flash`，日志 → `log`（通常自带）。
+
+## 10. 验证：拆完组件后检查什么
+
+组件拆得对不对，不能只看"能编过"。按下面四项验一遍：
+
+| 检查项 | 命令/位置 | 通过标准 |
+| --- | --- | --- |
+| 组件真的被收进构建 | `build/project_description.json` 的 `build_components` | 列表里有你的组件名 |
+| 每个源文件用了哪些头文件路径 | `build/compile_commands.json` | 依赖者的命令行里出现你的 `include/` |
+| 体积没有意外膨胀 | `idf.py size-components` | 你的组件排在合理位置，没有重复符号 |
+| 配置项真的进了 menuconfig | `idf.py menuconfig` | 菜单层级与默认值都对 |
+
+```bash
+idf.py reconfigure            # 强制重跑 CMake，新增/删除文件后必做
+idf.py size-components        # 按组件看固件占用
+```
+
+:::warning[别用"能编过"当验收]
+组件边界错了通常不会编译失败，只会让依赖图越来越乱：私有头文件被别的组件 include、两个组件互相依赖、`main` 里塞了本应属于组件的实现。这些都要靠上面的检查项和代码评审发现，编译器不会替你管。
+:::
+
+## 11. 常见坑
+
+| 坑 | 现象 | 正确做法 |
+| --- | --- | --- |
+| 把 `.c` 放进 `include/` | 别的组件重复定义符号 | `include/` 只放 `.h` |
+| 头文件里定义变量 | `multiple definition` | 头文件写 `extern`，定义放 `.c` |
+| `REQUIRES` 里写芯片名 | 解析不到组件 | 芯片条件用 `REQUIRED_IDF_TARGETS` |
+| 用 `CONFIG_xxx` 决定 `REQUIRES` | 依赖展开时配置还没加载，结果随机 | 用 `idf_component.yml` 的 `rules` |
+| 组件目录没有 `CMakeLists.txt` | 组件"消失"，头文件找不到 | 每个组件目录都要有 |
+| 组件名带大写或空格 | 链接目标名异常/路径报错 | 目录名用小写字母、数字、下划线 |
+| 直接改 `managed_components/` | 下次解析被覆盖 | 复制到 `components/` 再改，或用 `override_path` |
+| 提交了 `managed_components/` | 仓库巨大、版本冲突 | 只提交 `idf_component.yml` 与 `dependencies.lock` |
+
+## 参考资料
+
+- [ESP-IDF 构建系统（组件、注册参数、依赖与循环依赖）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html)
+- [ESP-IDF 组件配置指南（Kconfig / Kconfig.projbuild / sdkconfig.rename）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/kconfig/component-configuration-guide.html)
+- [IDF 组件管理器：清单文件与依赖属性](https://docs.espressif.com/projects/idf-component-manager/en/latest/reference/manifest_file.html)
+- [IDF 组件管理器：版本号与版本范围](https://docs.espressif.com/projects/idf-component-manager/en/latest/reference/versioning.html)
+- [ESP-IDF idf.py 命令（create-component / reconfigure / size-components）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/idf-py.html)
+- [CMake 官方文档](https://cmake.org/documentation/)
+
 ## 下一步
 
-[分区表与 OTA](./partition-ota)
+组件拆好之后，下一步是让固件"出问题时能看见"：[日志与崩溃定位](./logging-backtrace)。再往后是把升级做成可回滚的：[分区表与 OTA](./partition-ota)。
