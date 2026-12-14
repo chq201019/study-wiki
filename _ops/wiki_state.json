@@ -1043,12 +1043,12 @@
     "docs/course/l0-basics/c-lang-06-pointer.mdx": {
       "title": "06 字符串与指针",
       "section": "course/l0-basics",
-      "lines": 192,
+      "lines": 413,
       "status": "expanded",
       "lane": "E1",
       "round": 28,
-      "claim_score": 4,
-      "desc_len": 40,
+      "claim_score": 16,
+      "desc_len": 65,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1060,12 +1060,12 @@
     "docs/course/l0-basics/c-lang-07-struct.mdx": {
       "title": "07 结构体与四个关键字",
       "section": "course/l0-basics",
-      "lines": 127,
+      "lines": 361,
       "status": "expanded",
       "lane": "E1",
       "round": 28,
-      "claim_score": 4,
-      "desc_len": 53,
+      "claim_score": 35,
+      "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1077,12 +1077,12 @@
     "docs/course/l0-basics/c-lang-08-bit.mdx": {
       "title": "08 位运算与函数指针",
       "section": "course/l0-basics",
-      "lines": 100,
+      "lines": 290,
       "status": "expanded",
       "lane": "E1",
       "round": 28,
-      "claim_score": 25,
-      "desc_len": 54,
+      "claim_score": 31,
+      "desc_len": 65,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1680,17 +1680,16 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 196 行补到 408 行：switch/表驱动/状态模式三种写法、状态与事件建模、转移表与 guard、进入/退出动作、分层状态机、超时与看门狗、可测试性、代码生成；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 4
+      "notes": "从 196 行补到 408 行：switch/表驱动/状态模式三种写法、状态与事件建模、转移表与 guard、进入/退出动作、分层状态机、超时与看门狗、可测试性、代码生成；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l3-arduino/02-library.mdx": {
       "title": "Arduino 库是怎么工作的",
       "section": "course/l3-arduino",
-      "lines": 306,
+      "lines": 311,
       "status": "verified",
       "lane": "V",
       "round": 28,
-      "claim_score": 2,
+      "claim_score": 3,
       "desc_len": 118,
       "issues": [],
       "claims_checked": 0,
@@ -1719,8 +1718,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 181 行补到 306 行：库目录结构与 library.properties、头文件与命名空间、示例与 keywords.txt、版本与依赖、API 设计、跨平台兼容、发布到 Library Manager 与 GitHub、常见坑；≥3 段代码、库结构 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 181 行补到 306 行：库目录结构与 library.properties、头文件与命名空间、示例与 keywords.txt、版本与依赖、API 设计、跨平台兼容、发布到 Library Manager 与 GitHub、常见坑；≥3 段代码、库结构 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l3-arduino/03-migrate.mdx": {
       "title": "从 Arduino 迁到 ESP-IDF",
@@ -1912,8 +1910,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ESP-IDF GPIO/Sleep/Dedicated GPIO 文档、ESP32-S3 DS v2.2 与硬件设计指南核对 42 条：正确 35、已改正 7（含 2 处降级）。GPIO 矩阵、复用、中断、上下拉大体正确；GPIO26～32 占用、GPIO3 无内部上下拉、上电毛刺表、45 kΩ、按键弹跳措辞已改。",
-      "source_count": 5
+      "notes": "对 ESP-IDF GPIO/Sleep/Dedicated GPIO 文档、ESP32-S3 DS v2.2 与硬件设计指南核对 42 条：正确 35、已改正 7（含 2 处降级）。GPIO 矩阵、复用、中断、上下拉大体正确；GPIO26～32 占用、GPIO3 无内部上下拉、上电毛刺表、45 kΩ、按键弹跳措辞已改。"
     },
     "docs/course/l4-peripherals/i2c-spi-uart.mdx": {
       "title": "I2C / SPI / UART",
@@ -2023,8 +2020,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ESP-IDF 触摸/GPIO 文档、硬件设计指南与 esp32-camera README 核对 48 条：正确 46、已改正 2（均为降级）。触摸原理、摄像头接口、DMA 通路大体正确；benchmark 更新策略与初始化顺序的绝对表述已改软。",
-      "source_count": 4
+      "notes": "对 ESP-IDF 触摸/GPIO 文档、硬件设计指南与 esp32-camera README 核对 48 条：正确 46、已改正 2（均为降级）。触摸原理、摄像头接口、DMA 通路大体正确；benchmark 更新策略与初始化顺序的绝对表述已改软。"
     },
     "docs/course/l5-wireless/ble.mdx": {
       "title": "BLE 深度",
@@ -2426,11 +2422,11 @@
     "docs/course/l6-system/storage.mdx": {
       "title": "存储",
       "section": "course/l6-system",
-      "lines": 289,
+      "lines": 290,
       "status": "verified",
       "lane": "V",
       "round": 28,
-      "claim_score": 34,
+      "claim_score": 36,
       "desc_len": 74,
       "issues": [],
       "claims_checked": 0,
@@ -2463,8 +2459,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 164 行补到 289 行：NVS 键值存储、LittleFS/SPIFFS/FAT 取舍、分区与挂载、掉电安全与日志结构、磨损均衡、写放大、CRC 与原子替换、容量估算、坏块与恢复；≥3 段代码、存储层次 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "从 164 行补到 289 行：NVS 键值存储、LittleFS/SPIFFS/FAT 取舍、分区与挂载、掉电安全与日志结构、磨损均衡、写放大、CRC 与原子替换、容量估算、坏块与恢复；≥3 段代码、存储层次 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l6-system/usb.mdx": {
       "title": "USB",
@@ -5155,7 +5150,7 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 94,
+      "lines": 95,
       "status": "polished",
       "lane": "Q",
       "round": 28,
@@ -5167,8 +5162,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "硬件板块首页把横向专题数从「十八个」改为「十九个」，并在专题表尾补「无刷电机与 ESC」入口，指向 ./bldc-esc/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「十八个」改为「十九个」，并在专题表尾补「无刷电机与 ESC」入口，指向 ./bldc-esc/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -16969,8 +16963,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 MFRC522 Rev 3.9、ST25R3911B DS、AN4974/AN5276、MF1S50、AN10833 核对 50 条：正确 43、已改正 7（含 3 处降级）。天线调谐、寻卡、防冲突大体正确；**Idle 命令码 0x0F→0x00**、供电上限 3.6 V、算例输出与 Q、SPI 模式措辞、AN10833 口径已改。",
-      "source_count": 6
+      "notes": "对 MFRC522 Rev 3.9、ST25R3911B DS、AN4974/AN5276、MF1S50、AN10833 核对 50 条：正确 43、已改正 7（含 3 处降级）。天线调谐、寻卡、防冲突大体正确；**Idle 命令码 0x0F→0x00**、供电上限 3.6 V、算例输出与 Q、SPI 模式措辞、AN10833 口径已改。"
     },
     "docs/hardware/nfc/02-cards-ndef.mdx": {
       "title": "卡片与标签：内存结构、NDEF 与克隆风险",
@@ -17028,8 +17021,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 NTAG21x、MF1S50/1S70、AN10833、NFC Forum NDEF/URI、TI SLOA227B、DESFire 与 Android NFC 文档核对 52 条：正确 41、已改正 11。内存结构、NDEF、读写命令流大体正确；UID/BCC 位置、CT=0x88、锁位页与粒度、trailer 读回、产品类型字节、SAK 表号与口径已改。",
-      "source_count": 10
+      "notes": "对 NTAG21x、MF1S50/1S70、AN10833、NFC Forum NDEF/URI、TI SLOA227B、DESFire 与 Android NFC 文档核对 52 条：正确 41、已改正 11。内存结构、NDEF、读写命令流大体正确；UID/BCC 位置、CT=0x88、锁位页与粒度、trailer 读回、产品类型字节、SAK 表号与口径已改。"
     },
     "docs/hardware/nfc/index.mdx": {
       "title": "NFC 与 RFID：13.56 MHz、读卡器与卡片/标签",
@@ -17064,11 +17056,11 @@
     "docs/hardware/bldc-esc/01-six-step.mdx": {
       "title": "六步换相：换相表、霍尔与无感启动",
       "section": "hardware/bldc-esc",
-      "lines": 333,
+      "lines": 335,
       "status": "verified",
       "lane": "V",
       "round": 28,
-      "claim_score": 45,
+      "claim_score": 50,
       "desc_len": 80,
       "issues": [],
       "claims_checked": 0,
@@ -17097,8 +17089,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 333 行（id 01-six-step）：三相桥与六步换相表、霍尔换相与安装角、反电动势过零与无感启动（三段式/爬坡）、PWM 调制与死区、堵转与限流、调试与波形。",
-      "source_count": 5
+      "notes": "新页 333 行（id 01-six-step）：三相桥与六步换相表、霍尔换相与安装角、反电动势过零与无感启动（三段式/爬坡）、PWM 调制与死区、堵转与限流、调试与波形。"
     },
     "docs/hardware/bldc-esc/02-esc-hardware.mdx": {
       "title": "栅极驱动与保护：把三相桥做稳",
@@ -17136,8 +17127,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新页 354 行（id 02-esc-hardware）：栅极驱动与自举、MOSFET 选型与并联、死区与直通、电流采样（分流/霍尔）、母线电容与吸收、过流/过温/欠压保护、PCB 布局与散热。",
-      "source_count": 5
+      "notes": "新页 354 行（id 02-esc-hardware）：栅极驱动与自举、MOSFET 选型与并联、死区与直通、电流采样（分流/霍尔）、母线电容与吸收、过流/过温/欠压保护、PCB 布局与散热。"
     },
     "docs/hardware/bldc-esc/index.mdx": {
       "title": "无刷电机六步换相与 ESC：换相表、无感启动与栅极驱动",
@@ -17171,8 +17161,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新栏目首页 65 行（不写 id、sidebar_position 0）：无刷电机为什么需要换相、六步换相与 ESC 硬件两页分工、两页顺序、与电机 FOC、电源、热设计页的关系、高压大电流与桨叶安全边界。",
-      "source_count": 4
+      "notes": "新栏目首页 65 行（不写 id、sidebar_position 0）：无刷电机为什么需要换相、六步换相与 ESC 硬件两页分工、两页顺序、与电机 FOC、电源、热设计页的关系、高压大电流与桨叶安全边界。"
+    },
+    "docs/hardware/stepper/01-driver-microstep.mdx": {
+      "title": "驱动与细分：H 桥斩波、衰减模式与 Vref 电流设定",
+      "section": "hardware/stepper",
+      "lines": 328,
+      "status": "created",
+      "lane": "E2",
+      "round": 28,
+      "claim_score": 125,
+      "desc_len": 99,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/stepper/02-motion-stall.mdx": {
+      "title": "运动与失步：加减速、共振与无感归零",
+      "section": "hardware/stepper",
+      "lines": 301,
+      "status": "created",
+      "lane": "E2",
+      "round": 28,
+      "claim_score": 14,
+      "desc_len": 78,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/stepper/index.mdx": {
+      "title": "步进电机：驱动 IC、细分与运动控制",
+      "section": "hardware/stepper",
+      "lines": 56,
+      "status": "created",
+      "lane": "E2",
+      "round": 28,
+      "claim_score": 2,
+      "desc_len": 86,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -17927,5 +17967,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T08:37:35.986Z"
+  "updated_at": "2026-12-14T08:38:09.037Z"
 }
