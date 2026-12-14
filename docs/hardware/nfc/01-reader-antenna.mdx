@@ -1,0 +1,396 @@
+---
+id: 01-reader-antenna
+title: "读卡器与天线：寻卡、防冲突与调谐"
+sidebar_position: 1
+description: "从 MFRC522 与 ST25R3911B 的接口和寄存器，到 13.56 MHz 线圈电感、Q 值与匹配电容，再到 ISO 14443A 的 REQA、防冲突、SELECT 与 MIFARE Classic 认证，把读卡器这一侧讲透。"
+---
+
+# 读卡器与天线：寻卡、防冲突与调谐
+
+**这一课解决什么问题**：读卡器焊好了，程序也跑了，卡片却要贴到天线上才偶尔读出一次；换一张卡又不行；示波器看波形挺正常，就是距离短。读卡器这一侧的问题，九成出在三处：**寄存器没配对、天线没调谐、防冲突没处理**。这一课按这三处的顺序讲。
+
+读完你应该能回答：
+
+- MFRC522 的 SPI 地址字节为什么长这样，`VersionReg` 读到什么值才算芯片活着；
+- 13.56 MHz 的天线线圈电感取多大、匹配电容怎么算、Q 值为什么不能无限高；
+- REQA、ATQA、防冲突、SELECT、SAK、UID 各自在做什么，多张卡同时进场时谁先说话；
+- MIFARE Classic 的认证到底认证了什么，为什么不能把 UID 当身份证。
+
+## 两颗代表芯片：先选型，再画板
+
+| 项 | MFRC522 | ST25R3911B |
+| --- | --- | --- |
+| 支持协议 | ISO/IEC 14443 A/MIFARE、NTAG | ISO 14443A/B、ISO 15693、ISO 18092（NFCIP-1）、FeliCa |
+| 主机接口 | SPI 最高 10 Mbit/s、I2C、UART | SPI 最高 6 Mbit/s |
+| FIFO | 64 字节 | 96 字节 |
+| 供电 | 2.5～3.3 V | 2.4～5.5 V |
+| 发射能力 | 外部匹配网络，典型测试条件为 TX1–TX2 之间 40 Ω 天线 | 差分输出最高 1.4 W，带自动天线调谐（AAT） |
+| 晶振 | 27.12 MHz | 13.56 MHz 或 27.12 MHz |
+| 读卡距离 | 读/写典型可达 50 mm，取决于天线尺寸与调谐 | 取决于天线、功率与匹配 |
+| 适合谁 | 入门、成本敏感、只做 14443A 的项目 | 多协议、需要更大功率或自动调谐的项目 |
+
+数据来自两份数据手册：MFRC522 的接口、电源、FIFO、距离与 40 Ω 条件见其 Features 与 Table 1；ST25R3911B 的协议、功率、SPI 速率、FIFO 与 AAT 见其 Features。MFRC522 的数据手册最后一版是 2016 年的 Rev 3.9，新设计如果只需要 14443A，它仍然够用；要读 15693 或 14443B，就得换 ST25R3911B 这类多协议前端。
+
+:::tip[先确认卡的类型，再选芯片]
+MFRC522 只做到 ISO 14443A/MIFARE；拿它去读 ISO 15693 的标签，协议层就不匹配，怎么调天线都没用。卡的类型看包装或 `GET_VERSION`，不要靠猜。
+:::
+
+## 主机接口：先让芯片回一句话
+
+### MFRC522 的 SPI 地址字节
+
+MFRC522 的 SPI 不是「先发地址、再发数据」的通用格式，而是把读写位和地址压在一个字节里：
+
+| 位 | 7 | 6～1 | 0 |
+| --- | --- | --- | --- |
+| 含义 | 1 = 读，0 = 写 | 寄存器地址（6 位） | 固定 0 |
+
+所以写寄存器 `reg` 的首字节是 `(reg << 1) & 0x7E`，读寄存器是 `((reg << 1) & 0x7E) | 0x80`。数据在后续字节里，MSB 先出。这个格式在数据手册 §8.1.2.3 的 Table 8 写得很清楚，但很多移植代码把它写错成「地址字节 + 读写位」，表现就是读什么都是 0x00 或 0xFF。
+
+```c
+#include "driver/spi_master.h"
+#include "esp_log.h"
+
+#define RC522_READ          0x80
+#define RC522_REG_COMMAND   0x01
+#define RC522_REG_COMIRQ    0x04
+#define RC522_REG_ERROR     0x06
+#define RC522_REG_FIFO_DATA 0x09
+#define RC522_REG_FIFO_LEVEL 0x0A
+#define RC522_REG_BITFRAMING 0x0D
+#define RC522_REG_VERSION   0x37
+
+static spi_device_handle_t s_rc522;
+
+static void rc522_write(uint8_t reg, uint8_t val)
+{
+    uint8_t tx[2] = {(uint8_t)((reg << 1) & 0x7E), val};
+    spi_transaction_t t = {.length = 16, .tx_buffer = tx};
+    ESP_ERROR_CHECK(spi_device_polling_transmit(s_rc522, &t));
+}
+
+static uint8_t rc522_read(uint8_t reg)
+{
+    uint8_t tx[2] = {(uint8_t)(((reg << 1) & 0x7E) | RC522_READ), 0x00};
+    uint8_t rx[2] = {0};
+    spi_transaction_t t = {.length = 16, .tx_buffer = tx, .rx_buffer = rx};
+    ESP_ERROR_CHECK(spi_device_polling_transmit(s_rc522, &t));
+    return rx[1];
+}
+
+/* 上电后先做这一件事：读版本号。0x91 = v1.0，0x92 = v2.0 */
+bool rc522_probe(void)
+{
+    uint8_t v = rc522_read(RC522_REG_VERSION);
+    ESP_LOGI("rc522", "VersionReg = 0x%02X", v);
+    return (v == 0x91) || (v == 0x92);
+}
+```
+
+`VersionReg` 在地址 `0x37`，v1.0 返回 `0x91`、v2.0 返回 `0x92`（数据手册 §9.3.4.8）。读不到这两个值，先查 SPI 模式（MFRC522 要求 CPOL=0、CPHA=0）、片选和 3.3 V 供电，不要急着怀疑天线。
+
+### ST25R3911B 的 SPI 帧
+
+ST25R3911B 的首字节高 2 位是操作模式：`00` 写寄存器、`01` 读寄存器、`10` FIFO 读写、`11` 直接命令；低 6 位在寄存器读写时是地址，在 FIFO/直接命令时是操作码（数据手册 Table 6）。所以写寄存器是 `0x00 | addr`，读是 `0x40 | addr`，发直接命令是 `0xC0 | cmd`。它没有 MFRC522 那种「地址左移一位」的怪癖，但模式位同样容易写反。
+
+```c
+#define ST25R_WRITE   0x00
+#define ST25R_READ    0x40
+#define ST25R_DIRECT  0xC0
+
+static void st25r_write(uint8_t reg, uint8_t val)
+{
+    uint8_t tx[2] = {(uint8_t)(ST25R_WRITE | (reg & 0x3F)), val};
+    /* 拉低 /SS -> 发送 2 字节 -> 拉高 /SS，SCLK 空闲低 */
+    spi_send(tx, 2);
+}
+
+static void st25r_cmd(uint8_t cmd)
+{
+    uint8_t tx = (uint8_t)(ST25R_DIRECT | (cmd & 0x3F));
+    spi_send(&tx, 1);          /* 直接命令没有参数，执行完发 IRQ */
+}
+```
+
+## 13.56 MHz 的天线：先算，再画，再调
+
+### 为什么是线圈，不是 dipole
+
+13.56 MHz 的自由空间波长是：
+
+```text
+λ = c / f = 3.0e8 / 13.56e6 ≈ 22.1 m
+```
+
+读卡器天线只有几厘米，尺寸远小于波长，所以它工作在**近场**，本质是一个**磁场线圈**，不是辐射天线。线圈里的交变电流产生交变磁场，卡片线圈从这个场里感应出电压。这也解释了为什么天线附近放金属、放电池、放人体都会让距离变短：它们改变了线圈的等效电感、损耗和自谐振频率。
+
+### 电感、谐振与 Q 值
+
+线圈的电感由几何决定：圈数、直径、线宽、线距。ST 的天线设计笔记给 13.56 MHz 读卡器的目标范围是 **200～1000 nH**（AN4974 §5）；ST25R3911B 这类直接驱动天线的芯片，配套匹配网络再把这个电感调到谐振。
+
+谐振频率由电感和电容决定：
+
+```text
+f0 = 1 / (2π√(L · C))
+```
+
+以 AN4974 §4.2 的实测天线为例：`L = 926 nH`、`Rp = 2.76 kΩ`、自谐振 `62.67 MHz`、寄生电容 `6.96 pF`。要把它调到 13.56 MHz，需要的总电容是：
+
+```python
+import math
+
+f = 13.56e6
+L = 926e-9
+Cp = 6.96e-12
+Rp = 2.76e3
+
+C_total = 1 / ((2 * math.pi * f) ** 2 * L)
+C_ext = C_total - Cp
+Q = Rp / (2 * math.pi * f * L)
+
+print(f"C_total = {C_total * 1e12:.2f} pF")
+print(f"C_ext   = {C_ext * 1e12:.2f} pF")
+print(f"Q       = {Q:.1f}")
+```
+
+输出是 `C_total = 148.76 pF`、`C_ext = 141.80 pF`、`Q = 34.8`。也就是说，除了线圈自己的 6.96 pF，还要并大约 142 pF 的电容。实际板上会用 `C0 + C1 + C2` 几个位置拼出来，留一个可调的位置。
+
+Q 值不是越高越好。Q 越高，谐振越尖锐、场越强，但载波包络的上升/下降越慢。ISO 14443A 的 106 kbit/s 用的是 100% ASK，包络必须在规定时间内完成跳变；AN4974 §4 按带宽时间积算出，106 kbit/s 下 Q 的**上限是 41**。超过这个值，波形就不符合标准，表现为读卡时好时坏。Q 太高时在天线两端并一个阻尼电阻，按 `RT = Q · 2πfL` 估算：AN4974 的算例把 Q 从 34.8 降到 8，取 `RT = 631 Ω`，实际用 820 Ω 的电阻并在天线两端。
+
+| 参数 | 目标或约束 | 依据 |
+| --- | --- | --- |
+| 工作频率 | 13.56 MHz | ISO/IEC 14443 |
+| 线圈电感 | 200～1000 nH | AN4974 §5.2 |
+| 天线自谐振 | 通常 50～250 MHz | AN4974 §4.1 |
+| Type A / 106 kbit/s 的 Q 上限 | 41 | AN4974 §4.3 |
+| MFRC522 典型天线阻抗 | TX1–TX2 之间 40 Ω | MFRC522 Table 1 注 [8] |
+
+### 发射与接收链路
+
+```mermaid
+flowchart LR
+  A["RFO1 / TX1"] --> B["EMC 滤波<br/>L0 + C0"]
+  B --> C["匹配网络<br/>C1 / C2 + 阻尼 R"]
+  C --> D["线圈 Lant<br/>13.56 MHz 谐振"]
+  D -->|"磁场"| E["卡片线圈"]
+  E --> F["卡片芯片<br/>整流 + 负载调制"]
+  F -->|"负载变化"| D
+  D --> G["RFI1 / RX<br/>电容分压"]
+  G --> H["接收解调<br/>AM / PM"]
+  H --> I["帧解析<br/>CRC / 奇偶"]
+```
+
+ST25R3911B 的接收端从 RFI1/RFI2 经过电容分压取信号，要求输入峰值不超过数据手册规定范围；MFRC522 则从 RX 引脚经 `R1/R2/Cvmid` 取信号。两家的分压比算法不同，但目的相同：**把天线上的高压衰减到接收链能接受的幅度**，同时不改谐振。
+
+## 调谐与测量：不要靠「感觉距离变远了」
+
+### 用 VNA 看 S11
+
+AN4974 §4.1 给的步骤可以直接照做：
+
+1. 网络分析仪设 S11 反射测量，Smith 圆图显示；
+2. 起始频率 1 MHz，终止频率 300 MHz（要高于天线第一个自谐振点，通常在 50～250 MHz）；
+3. 在 1 MHz 读串联电感与直流电阻，在自谐振点读并联电阻与频率；
+4. 回到 13.56 MHz，看阻抗是否落在目标匹配点附近。
+
+没有 VNA 时，至少用示波器看两件事：发射时天线两端的载波幅度是否稳定，以及发 `REQA` 时包络的下降/上升是否干净。天线失谐的典型现象是：空载时幅度很高，一放卡片幅度塌下去，读卡距离明显变短。
+
+### 两种调谐方式
+
+| 方式 | 代表芯片 | 怎么做 | 注意 |
+| --- | --- | --- | --- |
+| 手动 trim | MFRC522 | 改 `C0/C1/C2` 与 `L0`，用 VNA 或场强探头看谐振点 | 每一版 PCB 都要重调，外壳装上后还要复测 |
+| 自动调谐 | ST25R3911B | 片内 TRIM 电容阵列，发 `Calibrate antenna` 直接命令，按相位找谐振点 | 需要正确的目标相位寄存器与匹配网络初值 |
+
+ST25R3911B 的 AAT 不是「万能自适应」：它调的是片内补偿电容，前提是外部匹配网络已经把它带到谐振附近。外部电感、电容选错，AAT 也只能在有限范围内拉回来。
+
+### 失谐的三种常见来源
+
+| 来源 | 现象 | 处理 |
+| --- | --- | --- |
+| 匹配电容偏差 | 谐振点偏离 13.56 MHz，距离短、波形圆 | 用 VNA 复测 S11，按实测换电容，不要照参考设计抄 |
+| 金属、电池、人体靠近 | 等效电感与损耗变化，Q 下降 | 改布局、拉开距离、加隔磁片，装壳后重调 |
+| 外壳介质与装配应力 | 谐振频率下移，批量一致性差 | 用同一套外壳与装配方式做终测，留可调电容位置 |
+
+AN4974 §5.1 把「目标读距、卡型、使用环境」列为天线设计的前置边界条件，原因就在这里：同一套匹配参数，裸板和装壳后的表现可以差很多。
+
+## ISO 14443A：一张卡是怎么被选中的
+
+### 时序
+
+```mermaid
+sequenceDiagram
+  participant PCD as 读卡器
+  participant PICC as 卡片
+  PCD->>PICC: REQA 0x26（7 位）
+  PICC-->>PCD: ATQA（2 字节）
+  PCD->>PICC: ANTICOLLISION 0x93 0x20
+  PICC-->>PCD: UID CL1 + BCC
+  PCD->>PICC: SELECT 0x93 0x70 + UID + CRC
+  PICC-->>PCD: SAK
+  alt SAK 表示 UID 未完成
+    PCD->>PICC: ANTICOLLISION 0x95 0x20（CL2）
+    PICC-->>PCD: UID CL2 + BCC
+    PCD->>PICC: SELECT 0x95 0x70 + UID + CRC
+    PICC-->>PCD: SAK
+  end
+  opt 卡片支持 ISO 14443-4
+    PCD->>PICC: RATS 0xE0
+    PICC-->>PCD: ATS
+  end
+```
+
+### 命令与回复
+
+| 步骤 | 读卡器发 | 卡片回 | 说明 |
+| --- | --- | --- | --- |
+| 寻卡 | `REQA 0x26`（7 位） | `ATQA`（2 字节） | 只唤醒 IDLE 状态的卡 |
+| 唤醒 | `WUPA 0x52`（7 位） | `ATQA` | 连 HALT 状态的卡也能唤醒 |
+| 防冲突 CL1 | `0x93 0x20` | UID 前 4 字节 + BCC | 不带 CRC，冲突位在 `CollReg` 里 |
+| 选卡 CL1 | `0x93 0x70` + UID + BCC + CRC | `SAK` | `SAK` 值为 `0x04` 时表示 UID 未取完 |
+| 防冲突 CL2/CL3 | `0x95` / `0x97` | 后续 UID + BCC | 7 字节 UID 的卡会走到 CL2 |
+| 停卡 | `HLTA 0x50 0x00` | 无 | 卡片进入 HALT |
+| 进入 14443-4 | `RATS 0xE0` | `ATS` | `SAK` 带 `0x20` 位时表示支持 |
+
+命令码来自 MIFARE Classic 数据手册 Table 9 与 AN10833 的 SAK 表。注意 `REQA`/`WUPA` 是 **7 位短帧**，`BitFramingReg` 要设成只发 7 位；防冲突帧也不带 CRC，只有 `SELECT` 才带 CRC。这三处任何一处写错，现象都是「ATQA 读不到」或「UID 全 0」。
+
+如果连 ATQA 都收不到，先确认场已经开了：MFRC522 要在发命令前把 `TxControlReg` 的 `Tx1RFEn`、`Tx2RFEn` 置 1，否则芯片只在收、不发，卡片当然不会醒。
+
+### 用 MFRC522 发一帧
+
+```c
+/* 返回 0 表示成功；back 里是卡片回复，back_len 是字节数 */
+static int rc522_transceive(const uint8_t *send, uint8_t len,
+                            uint8_t *back, uint8_t *back_len,
+                            uint8_t tx_last_bits)
+{
+    rc522_write(RC522_REG_COMMAND, 0x0F);        /* Idle */
+    rc522_write(RC522_REG_COMIRQ, 0x7F);         /* 清中断标志 */
+    rc522_write(RC522_REG_FIFO_LEVEL, 0x80);     /* FlushBuffer */
+    rc522_write(RC522_REG_BITFRAMING, tx_last_bits);
+    for (uint8_t i = 0; i < len; i++)
+        rc522_write(RC522_REG_FIFO_DATA, send[i]);
+    rc522_write(RC522_REG_COMMAND, 0x0C);        /* Transceive */
+
+    uint32_t deadline = xTaskGetTickCount() + pdMS_TO_TICKS(50);
+    while (xTaskGetTickCount() < deadline) {
+        uint8_t irq = rc522_read(RC522_REG_COMIRQ);
+        if (irq & 0x30) break;                   /* RxIRq 或 IdleIRq */
+        vTaskDelay(1);
+    }
+    if (rc522_read(RC522_REG_ERROR) & 0x13)      /* BufferOvfl / ParityErr / ProtocolErr */
+        return -1;
+    uint8_t n = rc522_read(RC522_REG_FIFO_LEVEL) & 0x7F;
+    if (n > *back_len) n = *back_len;
+    for (uint8_t i = 0; i < n; i++)
+        back[i] = rc522_read(RC522_REG_FIFO_DATA);
+    *back_len = n;
+    return 0;
+}
+```
+
+有了这个函数，寻卡就是发一个字节：
+
+```c
+uint8_t atqa[2], n = sizeof(atqa);
+uint8_t reqa = 0x26;
+if (rc522_transceive(&reqa, 1, atqa, &n, 7) == 0 && n == 2) {
+    /* ATQA 是低字节在前：0x04 0x00 表示 4 字节 UID 的 1K 卡 */
+    ESP_LOGI("rc522", "ATQA = %02X %02X", atqa[0], atqa[1]);
+}
+```
+
+多张卡同时在场时，`ATQA` 可能发生位冲突，`CollReg` 会记录第一个冲突位。真正的防冲突要按位逐级筛选，不能只读一次 `ATQA` 就认为只有一张卡。AN10833 也明确提醒：不要用 `ATQA` 判断卡型，它可能被冲突污染。
+
+## 14443B 与 15693：换协议不是换天线
+
+| 协议 | 典型应用 | 和 14443A 的关键差别 | 谁支持 |
+| --- | --- | --- | --- |
+| ISO 14443A | MIFARE、NTAG、手机 NFC | 7 字节 UID、`REQA`/`ATQA`/`SAK` 流程 | MFRC522、ST25R3911B |
+| ISO 14443B | 身份证、部分交通卡 | 4 字节 PUPI、`ATTRIB` 进入协议态 | ST25R3911B |
+| ISO 15693 | 图书馆标签、工业标签 | 13.56 MHz 但帧格式与寻卡命令不同（Inventory） | ST25R3911B |
+| ISO 18092 | NFC 点对点 | 主动/被动通信，角色可切换 | ST25R3911B |
+
+这张表只说明「支不支持」，不展开 14443B 与 15693 的帧格式——它们的命令集与 14443A 完全不同，拿 14443A 的代码去套只会得到超时。选型时先看卡，再看芯片。
+
+## MIFARE Classic 的认证：它到底证明了什么
+
+MIFARE Classic 1K 的存储是 16 个扇区，每扇区 4 个块，每块 16 字节；4K 是 32 个扇区 × 4 块 + 8 个扇区 × 16 块。每个扇区的最后一个块是 **sector trailer**，里面放 Key A（6 字节）、访问位（4 字节）、Key B（6 字节）。读 trailer 时密钥不会回传，读回来是全 0。
+
+认证是**三轮互认证**（three pass mutual authentication）：读卡器指定扇区和 Key A 或 Key B，双方用密钥完成挑战-响应；认证成功后，后续命令和数据都用 Crypto1 加密。命令码是 `0x60`（Key A）和 `0x61`（Key B），读块 `0x30`、写块 `0xA0`（MF1S50 Table 9）。
+
+```c
+/* MFAuthent（0x0E）：块地址 + 密钥类型 + 6 字节密钥 + 4 字节 UID */
+static bool mifare_auth(uint8_t block, uint8_t key_type,
+                        const uint8_t key[6], const uint8_t uid[4])
+{
+    rc522_write(RC522_REG_COMMAND, 0x0F);        /* Idle */
+    rc522_write(RC522_REG_COMIRQ, 0x7F);
+    rc522_write(RC522_REG_FIFO_LEVEL, 0x80);
+    rc522_write(RC522_REG_FIFO_DATA, 0x0E);      /* MFAuthent */
+    rc522_write(RC522_REG_FIFO_DATA, block);
+    rc522_write(RC522_REG_FIFO_DATA, key_type);  /* 0x60 = Key A, 0x61 = Key B */
+    for (uint8_t i = 0; i < 6; i++) rc522_write(RC522_REG_FIFO_DATA, key[i]);
+    for (uint8_t i = 0; i < 4; i++) rc522_write(RC522_REG_FIFO_DATA, uid[i]);
+    rc522_write(RC522_REG_COMMAND, 0x0E);        /* MFAuthent */
+
+    uint32_t deadline = xTaskGetTickCount() + pdMS_TO_TICKS(50);
+    while (xTaskGetTickCount() < deadline) {
+        if (rc522_read(RC522_REG_COMIRQ) & 0x10) /* IdleIRq */
+            return (rc522_read(RC522_REG_ERROR) & 0x13) == 0;
+        vTaskDelay(1);
+    }
+    return false;
+}
+```
+
+:::warning[认证通过不等于安全]
+Crypto1 是厂商专有算法，认证只证明「双方知道同一把密钥」。密钥写死在固件里、或者用默认密钥（`FF FF FF FF FF FF`），认证就形同虚设。更根本的是：**UID 在防冲突阶段明文传输**，把 UID 当唯一凭据的系统，可以被一张 UID 相同的卡顶替。新项目不要把 MIFARE Classic 当安全边界；公开标签用 NTAG，需要密码学保护用 DESFire 系列。
+:::
+
+## 低功耗寻卡
+
+便携设备不能一直开着场。两条路：
+
+- **MFRC522**：软掉电时保留 RF 电平检测，数据手册 Table 1 给的软掉电电流最大值是 10 µA（硬掉电 5 µA）。芯片检测到场就拉中断，主控再唤醒发 `REQA`。
+- **ST25R3911B**：片内电容传感可以在**不发场**的情况下检测卡片接近，还有低功耗 RC 振荡器与唤醒定时器，适合电池供电的门锁、标签阅读器。
+
+注意「低功耗寻卡」和「读卡距离」是矛盾的：占空比越低越省电，但卡片必须在场里待够时间才能完成取电和回复。调试时先把场常开，确认能稳定读卡，再逐步降占空比。
+
+## 布局清单
+
+- **天线净空**：线圈下方与周围不要铺地，不要走信号线；外壳螺钉、电池、金属装饰件离线圈越远越好。
+- **匹配网络贴近天线**：`L0`、`C0/C1/C2` 放在天线焊盘旁边，走线短而宽，减少寄生电感。
+- **地回流**：读卡器 IC 的地与天线匹配网络的地单点连接，发射脉冲的回路面积要小。
+- **ESD**：天线是外露的，人手接触会打静电；在天线端加 TVS 或放电间隙，器件选型见 [保护电路](../power/06-protection)。
+- **晶振**：27.12 MHz 晶振靠近芯片，负载电容按晶振规格选，走线包地。
+
+## 故障表
+
+| 现象 | 先查什么 | 常见原因 |
+| --- | --- | --- |
+| `VersionReg` 读不到 0x91/0x92 | SPI 模式、片选、供电 | CPOL/CPHA 错、地址字节没左移、3.3 V 不足 |
+| 完全读不到卡 | 晶振、复位、天线波形 | 27.12 MHz 没起振、`NRSTPD` 没拉高、天线没谐振 |
+| 只能读 1～2 cm | 谐振点、Q 值、匹配 | 电容选错、Q 太低、天线下方铺了地 |
+| 读到 UID 但认证失败 | 密钥、块地址、UID 长度 | 用了默认密钥、块地址越界、7 字节 UID 只传了前 4 字节 |
+| 多张卡时读卡混乱 | 防冲突、`CollReg` | 只读一次 ATQA、没有逐级 SELECT |
+| 装壳后距离骤降 | 金属/电池/人体、失谐 | 外壳改变天线参数，需要重新调谐 |
+| 手机能读、读卡器不能 | 协议与卡型 | 卡是 15693/14443B，MFRC522 不支持 |
+
+## 验证清单
+
+1. `VersionReg` 返回 `0x91` 或 `0x92`，SPI 读写稳定。
+2. 示波器看天线两端：13.56 MHz 载波幅度稳定，发命令时包络干净。
+3. 单张卡：`REQA` 能拿到 `ATQA`，防冲突能拿到完整 UID，`SAK` 符合卡型。
+4. 两张卡同时进场：防冲突能分别选出，不出现「UID 一半来自 A、一半来自 B」。
+5. MIFARE Classic：认证成功后再读块，读出的数据与写入一致。
+6. 装壳、贴金属、放电池后再测一遍距离，记录变化。
+
+## 参考资料
+
+- NXP，MFRC522 数据手册 Rev 3.9（2016）：[MFRC522.pdf](https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf)，§2、§3、Table 1、§8.1.2.3、§9.3.4.8、Table 20。
+- ST，ST25R3911B 数据手册：[st25r3911b.pdf](https://www.st.com/resource/en/datasheet/st25r3911b.pdf)，Features、Table 6、Anticollision 一节。
+- ST，AN4974《Antenna matching for ST25R3911B/ST25R391x devices》：[AN4974.pdf](https://www.st.com/resource/en/application_note/an4974-antenna-matching-for-st25r3911bst25r391x-devices-stmicroelectronics.pdf)，§4、§5。
+- ST，AN5276《Antenna design for ST25R3916/16B family》：[AN5276.pdf](https://www.st.com/resource/en/application_note/dm00591454.pdf)，§5.2。
+- NXP，MF1S50YYX_V1 数据手册 Rev 3.2：[MF1S50YYX_V1.pdf](https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf)，Table 9、§8.2.4、§8.6.3。
+- NXP，AN10833《MIFARE type identification procedure》：[AN10833.pdf](https://www.nxp.com/docs/en/application-note/AN10833.pdf)，§2.3、§2.4、Table 4。

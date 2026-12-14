@@ -1,0 +1,413 @@
+---
+id: 02-cards-ndef
+title: "卡片与标签：内存结构、NDEF 与克隆风险"
+sidebar_position: 2
+description: "MIFARE Classic 的扇区与访问位、NTAG213/215/216 的页结构与锁定位、NDEF 记录与 Type 2 Tag 的 TLV、手机读写与 HCE，以及什么卡能用在什么地方。"
+---
+
+# 卡片与标签：内存结构、NDEF 与克隆风险
+
+**这一课解决什么问题**：读卡器已经能读出 UID 了，接下来要回答的是「卡里到底存了什么、我能不能写、写了手机能不能识别」。买错卡、写错页、把只读的 CC 写坏、把 UID 当身份证——这些坑都在卡片这一侧。
+
+读完你应该能回答：
+
+- MIFARE Classic 1K 与 4K 的扇区、块、sector trailer 各是什么，Key A/Key B 与访问位怎么配合；
+- NTAG213/215/216 的 45/135/231 个页分别放什么，CC 字节、锁定位、配置页怎么用；
+- 一条 NDEF 记录从 header 到 payload 怎么排，URI 记录为什么能缩短；
+- NDEF 消息放在 Type 2 Tag 上时，外面的 TLV 长什么样；
+- 手机读写、HCE 卡模拟分别走哪条路，什么时候该选哪种卡。
+
+## 先看全景：四类常见卡/标签
+
+| 类型 | 容量 | 协议与寻卡 | 安全机制 | 典型用途 |
+| --- | --- | --- | --- | --- |
+| MIFARE Classic 1K | 1024 B，16 扇区 × 4 块 | ISO 14443A，SAK `0x08` | Crypto1 认证，Key A/Key B + 访问位 | 老门禁、考勤、校园卡 |
+| MIFARE Classic 4K | 4096 B，32 扇区 × 4 块 + 8 扇区 × 16 块 | ISO 14443A，SAK `0x18` | 同上 | 一卡通、多应用卡 |
+| NTAG213/215/216 | 144/504/888 B 用户区 | ISO 14443A，NFC Forum Type 2 Tag | 无密码学，32 位密码 + 锁定 | 网址标签、防伪查询、一次性标签 |
+| MIFARE DESFire | 按型号 | ISO 14443A，ISO 14443-4（Type 4 Tag） | 对称密钥多轮认证与加密通信 | 公交、门禁、需要密码学的场景 |
+
+Classic 的容量与扇区结构见 MF1S50（1K）与 MF1S70（4K）数据手册；SAK 值见 AN10833 Table 4；NTAG 的容量与页数见 NTAG213/215/216 数据手册 §8.5；DESFire 作为 Type 4 Tag 的 NDEF 容器见 AN11004。DESFire 的具体算法与密钥长度随型号不同，选型时查对应型号的数据手册，不要拿一篇应用笔记当全部型号的规格书。
+
+## MIFARE Classic：扇区、块与 sector trailer
+
+### 1K 与 4K 的布局
+
+| 项 | Classic 1K | Classic 4K |
+| --- | --- | --- |
+| 总容量 | 1024 B | 4096 B |
+| 扇区 | 16 个 | 32 个 4 块扇区 + 8 个 16 块扇区 |
+| 每块 | 16 B | 16 B |
+| 每扇区块数 | 4（块 0～3） | 4（块 0～3）或 16（块 0～15） |
+| trailer 位置 | 块 3 | 4 块扇区为块 3，16 块扇区为块 15 |
+| 块 0 | 厂商块，含 UID，出厂只读 | 同左 |
+| 数据块 | 每扇区 3 块（扇区 0 只有 2 块） | 4 块扇区 3 块，16 块扇区 15 块 |
+
+块地址不是「扇区号 × 4」这么简单：4K 的后 8 个扇区每个占 16 个块，地址会跳。写驱动时用「扇区 → 首块地址」的查表，不要用乘法硬算。
+
+### sector trailer 里有什么
+
+每个扇区的最后一个块是 trailer，结构固定：
+
+| 字节 | 0～5 | 6～9 | 10～15 |
+| --- | --- | --- | --- |
+| 内容 | Key A | 访问位（含反码） | Key B（或当数据用） |
+
+访问位每个块 3 位，控制「用 Key A 还是 Key B、能读还是能写、是不是值块」。这 3 位在 trailer 里存两份：原码和反码，卡会检查两者是否互补，不互补就把整个扇区锁死。这也是为什么改访问位比改数据危险——写错一次，这个扇区就废了。
+
+认证是三轮互认证：读卡器指定扇区和 Key A 或 Key B，双方完成挑战-响应，之后所有命令与数据用 Crypto1 加密（MF1S50 §8.2.4）。读 trailer 时密钥不回传，读回全 0（§8.6.3）。所以「读出 Key A」这件事本身不成立，除非你已经知道它。
+
+:::danger[改访问位之前先备份]
+访问位写坏会让整个扇区不可逆地锁死，卡上其他扇区的数据也救不回来。做个人化（personalization）时，先在一张废卡上把访问位方案跑通，再批量写。
+:::
+
+## NTAG213/215/216：页结构
+
+### 三种容量的页数
+
+| 型号 | 用户区 | 总页数 | 用户页范围 | 配置页 |
+| --- | --- | --- | --- | --- |
+| NTAG213 | 144 B | 45 页（0～44） | `04h`～`27h` | `29h`～`2Ch`（41～44） |
+| NTAG215 | 504 B | 135 页（0～134） | `04h`～`81h` | `83h`～`86h`（131～134） |
+| NTAG216 | 888 B | 231 页（0～230） | `04h`～`E1h` | `E3h`～`E6h`（227～230） |
+
+每页 4 字节。页地址从 0 开始，`00h`～`01h` 和 `02h` 的第一个字节放 7 字节 UID 与两个校验字节；`02h` 的字节 2～3 是静态锁定位；`03h` 是 Capability Container（CC）。这些结构在数据手册 §8.5 的 Figure 5～7 里画得很清楚。
+
+### 页 0～3 的细节
+
+| 页 | 字节 0 | 字节 1 | 字节 2 | 字节 3 |
+| --- | --- | --- | --- | --- |
+| `00h` | UID0 | UID1 | UID2 | BCC0 |
+| `01h` | UID3 | UID4 | UID5 | UID6 |
+| `02h` | BCC1 | 内部数据 | 静态锁位 0 | 静态锁位 1 |
+| `03h` | CC0 | CC1 | CC2 | CC3 |
+
+UID 是 7 字节，`BCC0 = CT ⊕ UID0 ⊕ UID1 ⊕ UID2`，`BCC1 = UID3 ⊕ UID4 ⊕ UID5 ⊕ UID6`（§8.5.1）。BCC 不是给你做业务判断的，它是防冲突时给读卡器做校验的；自己算错 BCC 去改 UID，卡会直接不回话。
+
+### CC 字节与 NDEF 容量
+
+NTAG213 出厂时页 3 的默认值是 `E1 10 12 00`。其中字节 2 是 NDEF 容量编码：
+
+| 型号 | CC 字节 2 | NDEF 可用容量 |
+| --- | --- | --- |
+| NTAG213 | `12h` | 144 B |
+| NTAG215 | `3Eh` | 496 B |
+| NTAG216 | `6Dh` | 872 B |
+
+注意「用户区 504 B」和「NDEF 可用 496 B」不是一回事：CC、TLV、终止符都要占位置。写 NDEF 时按 NDEF 容量算，不要按用户区算。
+
+CC 的写入是**按位或**，只能把 0 写成 1，不能从 1 写回 0（§8.5.4）。所以 CC 一旦被写成只读状态，就不能再改回可写。误写 CC 是「标签变砖」最常见的原因之一，写之前先读出来确认。
+
+### 容量怎么算：一条网址占多少
+
+NTAG213 的 NDEF 容量是 144 B，但真正能放数据的空间要扣掉三层开销：
+
+| 层 | 字节数 | 说明 |
+| --- | --- | --- |
+| TLV | 3 | `03` + 1 字节长度 + 终止符 `FE` |
+| NDEF 记录头 | 4 | header、TYPE_LENGTH、PAYLOAD_LENGTH、TYPE |
+| URI 前缀码 | 1 | `0x00` 表示不加前缀 |
+
+所以一条 19 字符的完整网址（含协议头）的记录是 4 + 1 + 19 = 24 B，加 TLV 共 27 B，NTAG213 还剩 117 B。如果把前缀码换成 `0x04`（https 前缀），URI 字段只剩 `example.com`（11 字符），整条只要 19 B，省下 8 B：
+
+| 写法 | 记录字节 | 含 TLV | NTAG213 剩余 |
+| --- | --- | --- | --- |
+| 完整 URI，前缀 `0x00` | 24 | 27 | 117 B |
+| `example.com`，前缀 `0x04` | 16 | 19 | 125 B |
+
+容量紧张时，前缀码、短域名、少一层嵌套都能省字节；但不要为了省字节把 URI 拆成两条记录，解析器不保证按你的顺序拼。
+
+### 锁定位、配置页与密码
+
+- **静态锁位**（页 2 字节 2～3）：按页锁定，锁了就不能再写。
+- **动态锁位**：NTAG213 在页 40、215 在页 130、216 在页 226，按块锁定用户区。
+- **配置页**：`AUTH0` 指定从哪一页开始需要密码，`PROT` 决定只保护写还是读写都保护，`PWD` 是 32 位密码，`PACK` 是 16 位应答，`AUTHLIM` 限制连续输错的次数。
+- **PWD_AUTH**（命令 `1Bh`）：把 4 字节密码作为参数发出去，卡验证通过后回 `PACK`。密码是明文传输的，它挡的是「不知道密码的人」，不是「会抓包的人」。
+
+:::warning[密码不是加密]
+NTAG 的 32 位密码是访问控制，不是密码学保护。别把序列号、余额、防伪结论直接写在受密码保护的页里就当作安全；要防伪，用带密码学认证的芯片，或者在服务器侧做签名校验。
+:::
+
+## NDEF：一条记录长什么样
+
+### 分层
+
+```mermaid
+flowchart TD
+  A["NDEF 消息<br/>Message"] --> B["记录 1<br/>Record"]
+  A --> C["记录 2<br/>Record"]
+  B --> D["Header<br/>MB / ME / CF / SR / IL / TNF"]
+  B --> E["TYPE<br/>例如 U、T、MIME"]
+  B --> F["PAYLOAD<br/>实际数据"]
+  B --> G["ID<br/>可选"]
+  F --> H["URI 记录：前缀码 + URI"]
+  F --> I["Text 记录：状态字节 + 语言码 + 文本"]
+```
+
+NDEF 消息是一个或多个记录的顺序拼接。第一个记录的 `MB`（Message Begin）置 1，最后一个记录的 `ME`（Message End）置 1；分块传输时 `CF`（Chunk Flag）置 1，最后一块用 `TNF = 0x06`。这几个标志位错了，解析器会把两条消息粘成一条，或者读到一半就停。
+
+### 记录头与字段
+
+| 字段 | 长度 | 说明 |
+| --- | --- | --- |
+| Header | 1 B | bit7 MB、bit6 ME、bit5 CF、bit4 SR、bit3 IL、bit2～0 TNF |
+| TYPE_LENGTH | 1 B | TYPE 字段的字节数 |
+| PAYLOAD_LENGTH | 1 B 或 4 B | `SR=1` 时 1 字节（0～255），否则 4 字节 |
+| ID_LENGTH | 0 或 1 B | 只有 `IL=1` 时存在 |
+| TYPE | TYPE_LENGTH | 类型名，如 `U`、`T`、`text/plain` |
+| ID | ID_LENGTH | 可选标识 |
+| PAYLOAD | PAYLOAD_LENGTH | 数据本体 |
+
+TNF 的取值（NDEF 1.0 §3.2.6 Table 1）：
+
+| TNF | 含义 |
+| --- | --- |
+| `0x00` | Empty，无类型无负载 |
+| `0x01` | NFC Forum well-known type（如 `U`、`T`） |
+| `0x02` | MIME media type（如 `text/plain`） |
+| `0x03` | 绝对 URI |
+| `0x04` | NFC Forum external type |
+| `0x05` | Unknown |
+| `0x06` | Unchanged（分块用） |
+| `0x07` | Reserved，不得使用 |
+
+### 用 Python 生成一条 URI 记录
+
+URI 记录的类型是 `U`（`0x55`），payload 的第一个字节是前缀码，`0x00` 表示不加前缀、后面跟完整 URI；`0x01`～`0x04` 依次代表带 www 的 http、带 www 的 https、http、https 四种前缀（URI RTD 1.0 §3.2.2 Table 3）。
+
+```python
+def uri_record(uri: str, prefix: int = 0x00) -> bytes:
+    payload = bytes([prefix]) + uri.encode("utf-8")
+    return bytes([0xD1, 0x01, len(payload), 0x55]) + payload
+
+scheme = "https"
+rec = uri_record(f"{scheme}://example.com")
+print("record:", rec.hex(" "))
+print("length:", len(rec), "bytes")
+```
+
+`0xD1` 拆开是：`MB=1`、`ME=1`、`SR=1`、`TNF=0x01`。输出：
+
+```text
+record: d1 01 14 55 00 68 74 74 70 73 3a 2f 2f 65 78 61 6d 70 6c 65 2e 63 6f 6d
+length: 24 bytes
+```
+
+也可以把前缀码用上：`uri_record("example.com", 0x04)` 会生成 `D1 01 10 55 04 ...`，payload 少 8 个字节。标签容量紧张时这 8 个字节有意义。
+
+## NDEF 放在 Type 2 Tag 上：TLV
+
+NTAG 是 NFC Forum Type 2 Tag，NDEF 消息不能直接裸放在页 4，外面要包一层 TLV（Tag-Length-Value）：
+
+| TLV | Tag | 说明 |
+| --- | --- | --- |
+| NULL | `0x00` | 占位，解析时跳过 |
+| Lock Control | `0x01` | 锁位信息 |
+| Memory Control | `0x02` | 保留区信息 |
+| NDEF Message | `0x03` | 里面就是 NDEF 消息 |
+| Proprietary | `0xFD` | 厂商自定义 |
+| Terminator | `0xFE` | 数据区最后一个 TLV |
+
+长度字段有两种：小于 255 字节用 1 字节；否则第一字节写 `0xFF`，后跟 2 字节大端长度。TI 的 SLOA227B 给了一个完整的 Type 2 Tag 例子：CC 块是 `E1 10 06 00`，块 4 开始是 `03 19 D1 01 15 54 ...`，最后以 `FE` 结束。`03` 是 NDEF TLV，`19` 是长度 25，后面 `D1 01 15 54 ...` 就是一条 Text 记录。
+
+把上一节的 URI 记录包成 TLV：
+
+```python
+scheme = "https"
+rec = uri_record(f"{scheme}://example.com")
+tlv = bytes([0x03, len(rec)]) + rec + bytes([0xFE])
+print("tlv:", tlv.hex(" "))
+```
+
+输出 `03 18 d1 01 14 55 00 ... fe`。把它从页 4 开始按 4 字节一页写进去，页 4 的第 0 字节就是 `0x03`。
+
+### 写 NTAG 的一页
+
+```c
+/* 用 MFRC522 的 Transceive 发 NTAG WRITE（0xA2）：页地址 + 4 字节数据 */
+static bool ntag_write_page(const uint8_t page, const uint8_t data[4])
+{
+    uint8_t cmd[6] = {0xA2, page, data[0], data[1], data[2], data[3]};
+    uint8_t ack[1] = {0};
+    uint8_t n = sizeof(ack);
+
+    if (rc522_transceive(cmd, sizeof(cmd), ack, &n, 0) != 0)
+        return false;
+    return n >= 1 && (ack[0] & 0x0F) == 0x0A;   /* 4 位 ACK = 1010b */
+}
+```
+
+写之前先读：确认页地址、确认 CC 没有被写成只读、确认目标页不在锁定位覆盖范围。NTAG 的 `WRITE` 一次写一页 4 字节，不能跨页；跨页要分两次。
+
+### 一次完整的写入流程
+
+```mermaid
+flowchart TD
+  A["上电、寻卡、拿到 UID"] --> B["读页 0～3<br/>核对 UID / BCC / CC"]
+  B --> C{"CC 还可写吗"}
+  C -- "否" --> D["换一张卡<br/>或改用只读标签"]
+  C -- "是" --> E["组 NDEF 消息<br/>记录头 + TYPE + PAYLOAD"]
+  E --> F["包 TLV<br/>03 + 长度 + 消息 + FE"]
+  F --> G["按 4 字节分页<br/>从页 4 开始 WRITE A2"]
+  G --> H["回读校验<br/>FAST_READ 或逐页 READ"]
+  H --> I{"手机能识别吗"}
+  I -- "否" --> J["查 TLV 长度 / FE / CC"]
+  I -- "是" --> K["完成，记录卡型与容量"]
+```
+
+分页时最容易错的是「消息长度不是 4 的倍数」：最后一页要补 `0x00`，但 TLV 的长度字段仍然按真实长度写，不能把补位算进去。回读时用 `FAST_READ`（`3Ah`）一次读多页，比逐页 `READ` 快，但要注意它同样受密码保护与页边界限制。
+
+## 用 GET_VERSION 识别卡型
+
+ATQA 与 SAK 只能粗略区分，遇到多张卡还会碰撞。NXP 在 AN10833 里明确建议：**用 `GET_VERSION` 精确识别**。NTAG 的 `GET_VERSION`（`60h`）无参数，回 8 字节：
+
+| 字节 | 含义 | NTAG213/215/216 的值 |
+| --- | --- | --- |
+| 0 | 固定头 | `00h` |
+| 1 | 厂商 | `04h`（NXP） |
+| 2 | 产品类型 | `04h`（NTAG）；低 4 位 `03h` 是 Ultralight、`01h` 是 DESFire |
+| 3～5 | 产品版本 | 随型号 |
+| 6 | 存储大小 | 随型号 |
+| 7 | 协议类型 | `03h` 表示 ISO 14443-3 |
+
+```c
+static void ntag_get_version(void)
+{
+    uint8_t cmd = 0x60;
+    uint8_t resp[8] = {0};
+    uint8_t n = sizeof(resp);
+
+    if (rc522_transceive(&cmd, 1, resp, &n, 0) != 0 || n != 8)
+        return;
+    uint8_t family = resp[2] & 0x0F;
+    if (family == 0x04) {
+        /* NTAG：再看 resp[6] 与 resp[3..5] 区分 213/215/216 与版本 */
+    }
+}
+```
+
+`GET_VERSION` 的响应格式在 NTAG 数据手册 §10.1 Table 28；产品类型的低 4 位含义在 AN10833 §2.1 Table 1。注意：MIFARE Classic 不支持 `GET_VERSION`，它只能靠 SAK 区分 1K（`08h`）与 4K（`18h`）。
+
+## 擦写寿命与数据保持
+
+NTAG21x 的 EEPROM 在数据手册 Features 里给的是 **10 年数据保持**（22 ℃）与 **10 万次擦写**。这两个数字决定了它适合「写一次、读很多次」的标签，不适合当频繁改写的存储器：
+
+- 每次改一页都算一次擦写；循环写同一页会先把它写坏。
+- 需要频繁更新的数据放在主控的 Flash 或 FRAM 里，标签只存指针或版本号。
+- 批量个人化时，能一次写完就不要分多次写；写完用 `FAST_READ` 回读校验。
+
+## 手机这一侧：读标签与 HCE
+
+Android 的 NFC 有两套用法：
+
+| 用法 | 入口 | 适合什么 |
+| --- | --- | --- |
+| 读标签 | `NfcAdapter` + `Ndef` / `NdefMessage` | 手机读 NTAG、读网址、读自定义数据 |
+| 卡模拟（HCE） | `HostApduService` 处理 APDU | 手机当卡用：门禁、会员卡、票 |
+
+读标签的骨架：
+
+```java
+Ndef ndef = Ndef.get(tag);
+if (ndef != null) {
+    ndef.connect();
+    NdefMessage msg = ndef.getNdefMessage();
+    for (NdefRecord r : msg.getRecords()) {
+        byte[] payload = r.getPayload();
+        /* URI 记录还要看 payload[0] 的前缀码 */
+    }
+    ndef.close();
+}
+```
+
+卡模拟的骨架：
+
+```kotlin
+class CardService : HostApduService() {
+    override fun processCommandApdu(apdu: ByteArray, extras: Bundle?): ByteArray =
+        when {
+            apdu.contentEquals(SELECT_AID) -> SW_OK
+            else -> SW_UNKNOWN
+        }
+
+    override fun onDeactivated(reason: Int) { }
+
+    companion object {
+        private val SELECT_AID = byteArrayOf(
+            0x00, 0xA4.toByte(), 0x04, 0x00, 0x07,
+            0xF0.toByte(), 0x01, 0x02, 0x03, 0x04, 0x05, 0x06
+        )
+        private val SW_OK = byteArrayOf(0x90.toByte(), 0x00)
+        private val SW_UNKNOWN = byteArrayOf(0x6F, 0x00)
+    }
+}
+```
+
+HCE 不是「手机变成任意卡」：它模拟的是 ISO 14443-4 的 APDU 交换，手机厂商的 NFC 控制器负责底层时序。你要在 `processCommandApdu` 里自己实现 SELECT、认证、读写的 APDU 逻辑，而且手机必须支持 HCE、屏幕解锁状态也会影响可用性。
+
+:::tip[标签写好后先用手机验一遍]
+写完 NDEF，先用手机贴一下：能弹出网址，说明 CC、TLV、记录头、URI 前缀码四处都对。手机不弹、读卡器能读，通常是 TLV 长度或终止符 `FE` 的问题；手机和读卡器都不弹，先回去查 CC 和页地址。
+:::
+
+## 选型：什么场景用什么卡
+
+| 场景 | 推荐 | 理由 |
+| --- | --- | --- |
+| 网址标签、宣传页、一次性防伪查询 | NTAG213/215/216 | Type 2 Tag，手机原生支持，NDEF 写入简单 |
+| 需要 500 B 以上结构化数据 | NTAG216 或 DESFire | NTAG216 用户区 888 B；再大就要换 Type 4 |
+| 新做的门禁、考勤、支付 | DESFire 系列 | 对称密钥认证与加密通信，别再用 Classic |
+| 维护既有 MIFARE Classic 系统 | Classic 1K/4K | 兼容现有读卡器与密钥体系，但要接受它的安全边界 |
+| 需要手机模拟 | 支持 HCE 的手机 + 服务端 | 手机当卡，APDU 逻辑自己实现 |
+| 金属表面贴标签 | 抗金属标签（带隔磁片） | 普通标签贴金属会失谐、读不到 |
+
+「抗金属标签」不是玄学：金属会改变线圈的等效电感与损耗，把谐振点拉走；隔磁片（铁氧体）把磁场与金属隔开，让标签还能工作。具体能读多远，跟标签天线、读卡器功率、金属面积都有关，必须实测。
+
+## 克隆风险：哪些能复制，哪些不能
+
+先把三件事分开：
+
+1. **UID 是明文**。防冲突阶段卡片把 UID 直接回给读卡器，没有任何认证。一张能回相同 UID 的卡，就能骗过「只认 UID」的系统。
+2. **Classic 的密钥在卡里**。Key A/Key B 存在 sector trailer，认证只证明双方知道同一把密钥；密钥泄露（写死在固件、日志打印、默认密钥）之后，卡内数据可以被完整读出并写到另一张卡上。
+3. **NTAG 的密码是访问控制**。`PWD_AUTH` 的密码明文传输，能挡住不知道密码的人，挡不住抓包和暴力尝试（除非 `AUTHLIM` 限制次数）。
+
+所以：
+
+- 门禁、支付、防伪这类场景，**不要把 UID 或 NTAG 密码当唯一凭据**；要么用带密码学认证的卡（DESFire 系列），要么在服务器侧做挑战-响应或签名校验。
+- 维护老系统时，至少把「只读 UID」升级成「读卡 + 服务器校验」，并接受 Classic 可以被复制的现实。
+- 做一次性防伪标签，用带 ECC 签名或厂商原创性签名的芯片，把验证放在服务器，不要放在离线读卡器里。
+
+NXP 在 AN10833 里也明确说过：不要用 ATQA/SAK 去判断卡型，它们可能碰撞、可能被配置；要精确识别，用 `GET_VERSION` 之类的命令。这个建议同样适用于「靠 UID 前几位判断卡类型」的写法。
+
+## 故障表
+
+| 现象 | 先查什么 | 常见原因 |
+| --- | --- | --- |
+| 手机不弹网址 | CC、TLV、记录头 | CC 字节 2 容量错、TLV 长度用了 3 字节格式但写成 1 字节、缺 `FE` |
+| 读卡器能读 UID，读不到数据 | 认证、页地址 | 没认证就发读命令、页地址超出用户区 |
+| 写入返回成功，读回全 0 | 锁定位、页地址 | 目标页被静态/动态锁定、写到配置页 |
+| 只能读不能写 | CC 只读、锁定位 | CC 被按位或写成只读、动态锁位已锁 |
+| 密码认证一直失败 | 密码字节序、`AUTH0` | `PWD` 按 LSByte 先写、`AUTH0` 没设到目标页 |
+| 两张卡同时进场就乱 | 防冲突 | 只读一次 ATQA、没有逐级 SELECT |
+| 贴金属后读不到 | 天线失谐 | 没有隔磁片、标签天线被金属短路 |
+| 同一张卡在手机能读、读卡器不能 | 协议/天线 | 卡是 15693/14443B；读卡器只做 14443A |
+
+## 验证清单
+
+1. 读页 0～3，确认 UID、BCC、CC 与数据手册的默认值对得上。
+2. 写一条 URI NDEF，手机能弹出网址；再用读卡器读回，TLV 以 `03` 开头、`FE` 结尾。
+3. 改一页用户数据，读回一致；确认没有误碰锁定位与配置页。
+4. 设一次 `PWD_AUTH`，验证错误密码被拒、正确密码返回 `PACK`。
+5. 把卡贴到金属、液体、手机背面再测一遍，记录距离变化。
+6. 用 `GET_VERSION` 确认卡型，不用 ATQA/SAK 猜。
+
+## 参考资料
+
+- NXP，NTAG213/215/216 数据手册 Rev 3.2：[NTAG213_215_216.pdf](https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf)，§8.5、§8.5.4、§8.5.7、§8.8、§10。
+- NXP，MF1S50YYX_V1 数据手册 Rev 3.2：[MF1S50YYX_V1.pdf](https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf)，§8.5、§8.6.3、§8.7、§9.1。
+- NXP，MF1S70YYX_V1 数据手册：[MF1S70YYX_V1.pdf](https://www.nxp.com/docs/en/data-sheet/MF1S70YYX_V1.pdf)，§8.5、§8.6.2。
+- NXP，AN10833《MIFARE type identification procedure》：[AN10833.pdf](https://www.nxp.com/docs/en/application-note/AN10833.pdf)，§2.2、§2.4、Table 4。
+- NFC Forum，NDEF 1.0 技术规范：[NDEF Technical Specification](https://nfc-forum.org/build/specifications/data-exchange-format-ndef-technical-specification)，§3.2、Table 1。
+- NFC Forum，URI Record Type Definition 1.0：[URI RTD](https://nfc-forum.org/build/specifications/uri-record-type-definition-technical-specification)，§3.2、Table 3、附录 A.1。
+- TI，SLOA227B《NFC/HF RFID reader/writer using the TRF7970A》：[SLOA227B.pdf](https://www.ti.com/lit/an/sloa227b/sloa227b.pdf)，§5.2.1。
+- NXP，AN11004《MIFARE DESFire as Type 4 Tag》：[AN11004.pdf](https://www.nxp.com/docs/en/application-note/AN11004.pdf)，NDEF Tag Application 与 CC File。
+- Android Developers，NFC 基础：[NFC basics](https://developer.android.com/develop/connectivity/nfc/nfc)。
+- Android Developers，HCE 概览：[Host-based card emulation](https://developer.android.com/develop/connectivity/nfc/hce)。
