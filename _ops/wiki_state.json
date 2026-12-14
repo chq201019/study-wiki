@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 22,
+  "round": 23,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -4975,7 +4975,7 @@
       "lines": 91,
       "status": "polished",
       "lane": "Q",
-      "round": 22,
+      "round": 23,
       "claim_score": 6,
       "desc_len": 49,
       "issues": [],
@@ -5314,9 +5314,9 @@
       "title": "eBPF 与可观测性",
       "section": "hardware/linux",
       "lines": 291,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 22,
+      "status": "verified",
+      "lane": "V",
+      "round": 23,
       "claim_score": 3,
       "desc_len": 77,
       "issues": [],
@@ -5348,7 +5348,7 @@
           "url": "https://bpftrace.org/docs/release_027/cli"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 152 行补到 291 行：eBPF 加载/验证/JIT、程序类型与 hook、map 与 ring buffer、bpftrace/bcc、CO-RE 与 BTF、观测示例、权限与安全边界；≥3 段代码、数据流 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -6164,9 +6164,9 @@
       "title": "TCP/IP 协议深入",
       "section": "hardware/linux",
       "lines": 286,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 22,
+      "status": "verified",
+      "lane": "V",
+      "round": 23,
       "claim_score": 26,
       "desc_len": 86,
       "issues": [],
@@ -6198,7 +6198,7 @@
           "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 151 行补到 286 行：TCP 状态机与握手/挥手、TIME_WAIT/CLOSE_WAIT、拥塞控制与窗口、重传/RTO、Nagle/延迟 ACK、Linux 调优参数与观测、常见故障；≥3 段命令、状态机 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -10147,9 +10147,9 @@
       "title": "时间库 chrono",
       "section": "software/cpp",
       "lines": 141,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 23,
       "claim_score": 6,
       "desc_len": 76,
       "issues": [],
@@ -10157,7 +10157,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/software/cpp/classes-01.mdx": {
@@ -10810,9 +10810,9 @@
       "title": "04 CRTP：编译期多态",
       "section": "software/cpp",
       "lines": 138,
-      "status": "polished",
-      "lane": "Q",
-      "round": 5,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 23,
       "claim_score": 2,
       "desc_len": 61,
       "issues": [],
@@ -10820,7 +10820,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/software/cpp/templates.mdx": {
@@ -10946,9 +10946,9 @@
       "title": "类型萃取实战",
       "section": "software/cpp",
       "lines": 145,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 23,
       "claim_score": 0,
       "desc_len": 78,
       "issues": [],
@@ -10956,7 +10956,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/software/cpp-basics/01-what-is-cpp.mdx": {
@@ -16029,9 +16029,9 @@
       "title": "反激变换器：从拓扑到变压器",
       "section": "hardware/isolated-power",
       "lines": 362,
-      "status": "created",
-      "lane": "E2",
-      "round": 22,
+      "status": "verified",
+      "lane": "V",
+      "round": 23,
       "claim_score": 196,
       "desc_len": 88,
       "issues": [],
@@ -16063,7 +16063,7 @@
           "url": "https://www.ti.com/lit/ds/symlink/tl431.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 362 行（id 01-flyback）：反激拓扑与工作模式（CCM/DCM/QR）、匝比与占空比、RCD 钳位与漏感、变压器设计（Ap 法、气隙、趋肤）、同步整流与输出纹波、常见故障。",
       "source_count": 6
@@ -16072,9 +16072,9 @@
       "title": "隔离、反馈与安规：爬电距离、Y 电容与认证",
       "section": "hardware/isolated-power",
       "lines": 391,
-      "status": "created",
-      "lane": "E2",
-      "round": 22,
+      "status": "verified",
+      "lane": "V",
+      "round": 23,
       "claim_score": 124,
       "desc_len": 95,
       "issues": [],
@@ -16106,7 +16106,7 @@
           "url": "https://www.ti.com/lit/ds/symlink/ucc28700.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 391 行（id 02-isolation-safety）：隔离耐压与爬电/电气间隙、IEC 60664-1/62368-1 口径、Y 电容与共模、光耦/磁隔离反馈、TL431+光耦补偿、认证与测试（耐压/漏电流/EMC）；≥2 段代码、≥3 张表、≥3 条来源。",
       "source_count": 6
@@ -16768,7 +16768,28 @@
         "/docs/hardware/isolated-power/02-isolation-safety",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 23,
+      "started_at": "2026-12-14T09:15:00+08:00",
+      "closed_at": "2026-12-14T02:04:17.272Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "ad5005b",
+      "live": [
+        "/docs/hardware/isolated-power/01-flyback",
+        "/docs/hardware/isolated-power/02-isolation-safety",
+        "/docs/hardware/linux/tcp-ip",
+        "/docs/hardware/linux/ebpf",
+        "/docs/software/cpp/chrono",
+        "/docs/software/cpp/type-traits-in-practice",
+        "/docs/software/cpp/templates-04",
+        "/docs/hardware/emc-testing",
+        "/docs/hardware/emc-testing/01-precompliance",
+        "/docs/hardware/emc-testing/02-fix-cases",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-14T01:10:08.111Z"
+  "updated_at": "2026-12-14T02:04:17.325Z"
 }
