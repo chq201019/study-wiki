@@ -89,9 +89,10 @@ typedef struct pool_blk {
 } pool_blk_t;
 
 _Static_assert(POOL_BLK_SIZE >= sizeof(void *), "块必须放得下一个指针");
+_Static_assert((POOL_BLK_SIZE & (POOL_BLK_SIZE - 1u)) == 0u, "块大小必须是 2 的幂");
 
 /* 块内存必须是原始字节数组：写成 pool_blk_t g_pool[32] 只占 128 字节，不是 2048 */
-static uint8_t g_pool[POOL_BLK_COUNT * POOL_BLK_SIZE] __attribute__((aligned(8)));
+static uint8_t g_pool[POOL_BLK_COUNT * POOL_BLK_SIZE] __attribute__((aligned(POOL_BLK_SIZE)));
 static uint8_t g_inuse[(POOL_BLK_COUNT + 7u) / 8u];   /* 每块 1 bit，用于重复释放检测 */
 static pool_blk_t *g_free_head;
 static uint32_t    g_used;
@@ -187,7 +188,7 @@ bool pool_free(void *p)
 :::warning[固定块池的四个硬约束]
 1. **`POOL_BLK_SIZE >= sizeof(void *)`**：空闲链表把指针存在块里，块比指针还小就写越界。32 位 MCU 上至少 4 字节。
 2. **块内存要是原始字节数组**：`uint8_t g_pool[N * SIZE]` 才是每块 `SIZE` 字节；写成 `pool_blk_t g_pool[N]` 每块只有一个指针那么大，块之间会重叠。
-3. **块大小要是 2 的幂**：`p - base` 能否整除块大小，取决于块大小是否对齐；同时保证每个块的起始地址按块大小对齐，用户拿到的指针也自然满足常见对齐要求。
+3. **块大小取 2 的幂，且池基址按块大小对齐**：`p - base` 的整除判断对任意块大小都成立（所以边界校验本身不依赖这一点）；取 2 的幂是为了让 `aligned(POOL_BLK_SIZE)` 合法、每块起点自然按块大小对齐，用户拿到的指针也就满足常见对齐要求。块大小不是 2 的幂时 `aligned()` 直接编译不过，上面的 `_Static_assert` 提前把这条钉死。
 4. **释放必须校验归属**：只判断「在池范围内」不够，还要判断「正好在块边界上」，否则一个指向块中间的指针会被当成合法块，链表立刻被破坏。
 :::
 
@@ -238,7 +239,7 @@ void on_sample(int16_t t, uint16_t h)
 | 256 | 中等报文 | 0～255 B | |
 | 1024 | 大报文、文件块 | 0～1023 B | 再大就回退 |
 
-Linux 内核的 `kmalloc` 就是这类思路：小对象走 `kmalloc`（由 slab/slub 的固定尺寸缓存服务），需要专门缓存时用 `kmem_cache_alloc`；`/proc/slabinfo` 与 `slabinfo` 工具能看每类缓存的对象数与利用率。这套机制的代价是：每个尺寸级都要预留下界、都有元数据，级数越多浪费越大，所以 MCU 上常见做法是只留 3～5 级。
+Linux 内核的 `kmalloc` 就是这类思路：小对象走 `kmalloc`（由 slab/slub 的固定尺寸缓存服务），需要专门缓存时用 `kmem_cache_alloc`；`/proc/slabinfo` 与 `slabinfo` 工具能看每类缓存的对象数与利用率。这套机制的代价是：每个尺寸级都要预留一块缓存、都有元数据，级数越多浪费越大，所以 MCU 上常见做法是只留 3～5 级。
 
 ## 五、arena：一次性分配，一次性释放
 
@@ -295,10 +296,10 @@ FreeRTOS 把内存分配放在可移植层：内核要内存时调 `pvPortMalloc
 | 方案 | 能释放 | 合并相邻空闲块 | 多块不连续 RAM | 适用 |
 | --- | --- | --- | --- | --- |
 | `heap_1` | **不能** | — | 不能 | 只创建、不删除；最确定 |
-| `heap_2` | 能 | **不合并** | 不能 | 不推荐新设计：长时间运行会碎片 |
+| `heap_2` | 能 | **不合并** | 不能 | 源码注释明说会碎片；新设计用 `heap_4` |
 | `heap_3` | 能 | 交给 C 库 | 不能 | 需要链接脚本提供 heap 区 |
 | `heap_4` | 能 | **合并** | 不能 | 通用首选 |
-| `heap_5` | 能 | **合并** | **能** | 内部 SRAM + 外部 SRAM/CCM 拼成一个堆 |
+| `heap_5` | 能 | **合并** | **能** | 内部 SRAM + 外部 SRAM 或 CCM 拼成一个堆 |
 
 几个容易踩的实现细节：
 
@@ -312,11 +313,12 @@ FreeRTOS 把内存分配放在可移植层：内核要内存时调 `pvPortMalloc
 #include "FreeRTOS.h"
 #include "task.h"
 
-/* heap_5：把内部 SRAM 的一段和 CCM 的一段拼成一个堆 */
+/* heap_5：把 CCM 的一段和内部 SRAM 的一段拼成一个堆。
+   区域必须按地址从低到高排：0x1000_0000 在前，0x2000_0000 在后。 */
 HeapRegion_t xHeapRegions[] =
 {
-    { (uint8_t *)0x20000000UL, 0x3000 },   /* SRAM 12 KB，地址低，放前面 */
-    { (uint8_t *)0x10000000UL, 0x4000 },   /* CCM 16 KB，地址高，放后面 */
+    { (uint8_t *)0x10000000UL, 0x4000 },   /* CCM 16 KB，地址低，放前面 */
+    { (uint8_t *)0x20000000UL, 0x3000 },   /* SRAM 12 KB，地址高，放后面 */
     { NULL, 0 }                            /* 结束标记，不能省 */
 };
 
@@ -327,7 +329,7 @@ void app_heap_init(void)
 ```
 
 :::danger[`heap_5` 的区域顺序不能乱]
-源码注释明确要求区域「按地址从低到高」排列。顺序错了不会编译报错，但空闲链表会乱序，表现为分配返回的地址跳来跳去、合并失效，最后莫名失败。
+源码注释明确要求区域「按地址从低到高」排列。顺序错了不会编译报错；打开 `configASSERT` 时，`vPortDefineHeapRegions()` 里会命中「地址必须递增」的断言，关掉断言则空闲链表乱序，表现为分配返回的地址跳来跳去、合并失效，最后莫名失败。
 
 另外，CCM 只连 CPU（见 [链接脚本与内存布局](./link-script) 第七节），把 CCM 放进 FreeRTOS 堆之后，**从堆里分配到的缓冲区不能直接给 DMA 用**。要 DMA 安全，就单独留一块普通 RAM 做 DMA 池。
 :::
@@ -346,7 +348,7 @@ void app_heap_init(void)
 | `xNumberOfSuccessfulAllocations` | 累计分配次数 | 估算分配频率 |
 | `xNumberOfSuccessfulFrees` | 累计释放次数 | 与分配次数差值是「仍存活」的对象数 |
 
-`heap_1`/`heap_2`/`heap_3` 没有这个函数，只能用 `xPortGetFreeHeapSize()`。
+`heap_1`/`heap_2` 没有这个函数，但提供 `xPortGetFreeHeapSize()`；`heap_3` 两个都没有（堆归 C 库管，内核看不到），要统计只能自己包一层或借助平台工具。
 
 配合 `configUSE_MALLOC_FAILED_HOOK = 1` 和 `vApplicationMallocFailedHook()`，分配失败时能立刻停在那里看现场，比返回 NULL 后被上层忽略好查得多。
 

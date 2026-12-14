@@ -16,14 +16,14 @@ description: "把固件拆成 app/service/driver/HAL/board 五层：依赖只向
 坏结构通常不是一次写成，而是这样长出来的：
 
 ```c
-/* main.c：业务逻辑直接摸总线 */
+/* main.c：业务逻辑直接摸总线（s_mqtt 为已连接客户端句柄，cmd 为传感器命令字，定义省略） */
 while (1) {
     uint8_t raw[2];
     i2c_master_write_read_device(I2C_NUM_0, 0x44, cmd, 2, raw, 2, 100);
     int16_t t = (int16_t)((raw[0] << 8) | raw[1]);
     if (t > 3000) {
         gpio_set_level(GPIO_NUM_4, 1);
-        mqtt_publish("home/temp", &t, sizeof(t));
+        esp_mqtt_client_publish(s_mqtt, "home/temp", (const char *)&t, sizeof(t), 0, 0);
     }
     vTaskDelay(pdMS_TO_TICKS(1000));
 }
@@ -463,5 +463,6 @@ ESP-IDF 官方支持把应用编到 Linux 主机上跑：`idf.py --preview set-t
 2. Espressif，ESP-IDF Programming Guide v6.1.1，《Hardware Abstraction》：driver → HAL → LL → 寄存器头的逐层依赖，以及 HAL 不含 OS 原语、同步留给驱动层。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/hardware-abstraction.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/hardware-abstraction.html)
 3. Espressif，ESP-IDF Programming Guide v6.1.1，《Running ESP-IDF Applications on Host》：Linux 目标、CMock、`set(COMPONENTS main)` 与模拟的边界。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/host-apps.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/host-apps.html)
 4. Zephyr Project，《Modules (External projects)》：`zephyr/module.yml`、模块的 CMakeLists 与 Kconfig 如何纳入构建。[https://docs.zephyrproject.org/latest/develop/modules.html](https://docs.zephyrproject.org/latest/develop/modules.html)
-5. Quantum Leaps，《QP/C Reference Manual 8.1.7》：BSP 只放硬件相关代码，应用代码保持可移植、可测试。[https://www.state-machine.com/qpc/exa.html](https://www.state-machine.com/qpc/exa.html)
+5. Quantum Leaps，《QP/C Reference Manual 8.1.7》之 Example Projects：示例工程如何按开发板组织，以及同一份应用在主机（`examples/posix-win32`）与目标板两种方式下运行。[https://www.state-machine.com/qpc/exa.html](https://www.state-machine.com/qpc/exa.html)
 6. ThrowTheSwitch，Unity：轻量 C 单元测试框架的断言与测试运行器。[https://www.throwtheswitch.org/unity](https://www.throwtheswitch.org/unity)
+7. Espressif，ESP-MQTT 头文件 `mqtt_client.h`：`esp_mqtt_client_publish(client, topic, data, len, qos, retain)` 的签名、参数与返回码。[https://github.com/espressif/esp-mqtt/blob/master/include/mqtt_client.h](https://github.com/espressif/esp-mqtt/blob/master/include/mqtt_client.h)

@@ -258,6 +258,171 @@
     "E2 选隔离电源（3 页）：全站反激/flyback/变压器设计 0 处，隔离电源仅 7 处；ST TN0023、ST AN1897、ST VIPer31、TI UCC28700、TI LM25180 全部 200（ST 需带 UA）。",
     "Q 只有一条：hardware/index.mdx 十五→十六 + 隔离电源专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（音频编解码器之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）。",
-    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-022.json。"
-  ]
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-022.json。",
+    "校验线 V 完成：4 页 260 条断言（51/50/95/64），正确 242 / 已改正 17 / 无法核实并降级 1 / 补注 1。逐条证据在 _ops/rounds/round-022-verify.md；verify 块见本文件 verify。只改 4 个 docs 页，未碰 sidebars.ts、未新增/删除页面。"
+  ],
+  "verify": {
+    "lane": "V",
+    "step": "校验线 V",
+    "pages": 4,
+    "assertions": 260,
+    "correct": 242,
+    "fixed": 17,
+    "downgraded": 1,
+    "annotated": 1,
+    "per_page": [
+      {
+        "path": "docs/software/architecture/01-layers.mdx",
+        "assertions": 51,
+        "correct": 49,
+        "fixed": 2,
+        "downgraded": 0,
+        "annotated": 0
+      },
+      {
+        "path": "docs/software/architecture/02-events-state.mdx",
+        "assertions": 50,
+        "correct": 48,
+        "fixed": 2,
+        "downgraded": 0,
+        "annotated": 0
+      },
+      {
+        "path": "docs/chips/stm32/link-script.mdx",
+        "assertions": 95,
+        "correct": 89,
+        "fixed": 5,
+        "downgraded": 1,
+        "annotated": 1
+      },
+      {
+        "path": "docs/chips/stm32/pool-allocator.mdx",
+        "assertions": 64,
+        "correct": 56,
+        "fixed": 8,
+        "downgraded": 0,
+        "annotated": 0
+      }
+    ],
+    "fixes": [
+      {
+        "path": "docs/software/architecture/01-layers.mdx",
+        "what": "坏结构示例的 mqtt_publish() 换成 ESP-IDF 的 esp_mqtt_client_publish()",
+        "evidence": "esp-mqtt include/mqtt_client.h 第 594 行：int esp_mqtt_client_publish(client, topic, data, len, qos, retain)"
+      },
+      {
+        "path": "docs/software/architecture/01-layers.mdx",
+        "what": "参考资料 5 的描述改为 QP/C Example Projects 页真实内容（按板卡组织、posix-win32 主机运行）",
+        "evidence": "QP/C 8.1.7 Example Projects 全文；原描述 BSP 方法论在该页无原文"
+      },
+      {
+        "path": "docs/software/architecture/02-events-state.mdx",
+        "what": "主动对象「不共享数据所以不需要互斥锁」补前提：shared-nothing 由应用自己守、框架不强制",
+        "evidence": "QP/C Conceptual Model 的 Shared-Nothing Principle 段"
+      },
+      {
+        "path": "docs/software/architecture/02-events-state.mdx",
+        "what": "临界区代码说明补 ESP-IDF SMP 的 taskENTER_CRITICAL(&spinlock) 与 portMUX_TYPE",
+        "evidence": "ESP-IDF IDF FreeRTOS 的 Critical Sections 段"
+      },
+      {
+        "path": "docs/chips/stm32/link-script.mdx",
+        "what": "FLASH_ACR.LATENCY 边界改为 ≤24 MHz 0 等待、24～48 MHz 1 个、48～72 MHz 2 个（24/48 MHz 取低档）",
+        "evidence": "RM0008 Rev 21 FLASH_ACR 位 2:0"
+      },
+      {
+        "path": "docs/chips/stm32/link-script.mdx",
+        "what": "PROVIDE 补「被引用」条件",
+        "evidence": "GNU ld 手册 3.5.3 PROVIDE：\"only if it is referenced but not defined\""
+      },
+      {
+        "path": "docs/chips/stm32/link-script.mdx",
+        "what": ".bin 坑行改为：LMA 有洞会让 .bin 变大；.bin 比 .elf 小是符号与调试信息被丢弃",
+        "evidence": "GNU objcopy 手册：raw binary 丢弃全部符号与重定位；--gap-fill 作用于 LMA"
+      },
+      {
+        "path": "docs/chips/stm32/link-script.mdx",
+        "what": "坑表「DMA 静默失败」改为「DMA 传输失败或数据不更新」，与降级后的表述一致",
+        "evidence": "RM0090 Rev 23 §2.1/§2.3.1：CCM 只能 CPU 访问"
+      },
+      {
+        "path": "docs/chips/stm32/link-script.mdx",
+        "what": "F103C8 的 64 KB 出处补到 DS5319 §7 订购信息（第 103 页，8=64 KB、B=128 KB）",
+        "evidence": "DS5319 Rev 20 第 1 页 Features（64/128 两档）与 §7 Ordering information scheme"
+      },
+      {
+        "path": "docs/chips/stm32/pool-allocator.mdx",
+        "what": "g_pool 对齐从 aligned(8) 改为 aligned(POOL_BLK_SIZE)，并加块大小为 2 的幂的静态断言",
+        "evidence": "GCC 14.2 aligned 属性（必须是 2 的幂）；页面硬约束第 3 条要求块起点按块大小对齐"
+      },
+      {
+        "path": "docs/chips/stm32/pool-allocator.mdx",
+        "what": "硬约束 3 的因果改正：整除判断与块大小无关，取 2 的幂是为了 aligned() 与块起点对齐",
+        "evidence": "C 指针算术；GCC aligned 属性"
+      },
+      {
+        "path": "docs/chips/stm32/pool-allocator.mdx",
+        "what": "slab 段「每个尺寸级都要预留下界」改为「预留一块缓存」",
+        "evidence": "上下文语义（级数越多浪费越大）；Linux 内核 slab 文档"
+      },
+      {
+        "path": "docs/chips/stm32/pool-allocator.mdx",
+        "what": "heap_2 的「不推荐新设计」改为源码注释的原话：不合并、会碎片，新设计用 heap_4",
+        "evidence": "heap_2.c 头部注释；heap_4.c 头部注释"
+      },
+      {
+        "path": "docs/chips/stm32/pool-allocator.mdx",
+        "what": "heap_5 表格「外部 SRAM/CCM」改为「外部 SRAM 或 CCM」",
+        "evidence": "CCM 是片内 core-coupled memory（RM0090 §2.3.1）"
+      },
+      {
+        "path": "docs/chips/stm32/pool-allocator.mdx",
+        "what": "heap_5 示例区域顺序写反：改为 CCM 0x1000_0000 在前、SRAM 0x2000_0000 在后",
+        "evidence": "heap_5.c 第 54～56 行：区域必须按地址从低到高排列"
+      },
+      {
+        "path": "docs/chips/stm32/pool-allocator.mdx",
+        "what": "heap_5 顺序错的后果补运行期断言：configASSERT 会命中地址递增断言",
+        "evidence": "heap_5.c 第 611～614 行"
+      },
+      {
+        "path": "docs/chips/stm32/pool-allocator.mdx",
+        "what": "堆统计 API 改正：heap_1/heap_2 有 xPortGetFreeHeapSize，heap_3 两个都没有",
+        "evidence": "heap_1.c:162、heap_2.c:340、heap_3.c 全文无这两个 API"
+      }
+    ],
+    "downgrades": [
+      {
+        "path": "docs/chips/stm32/link-script.mdx",
+        "claim": "把 DMA 缓冲放进 CCM 会「链接通过、HAL_DMA_Start 返回 OK、传输完成中断也来了，但缓冲区里是旧数据」",
+        "reason": "资料只支持「CCM 只能 CPU 访问、DMA 到不了」，没有「传输完成却数据旧」这一具体现象的原文",
+        "after": "改为：链接不报错，但 DMA 访问不到该地址，传输以总线/传输错误收场、缓冲区不按预期更新；具体错误标志随型号与错误处理而异"
+      }
+    ],
+    "annotations": [
+      {
+        "path": "docs/chips/stm32/link-script.mdx",
+        "what": "NOLOAD 补注：ld 手册把 ELF 仍分配地址空间标为既成行为，并注明将来可能改"
+      }
+    ],
+    "sources_verified": 30,
+    "sources_failed": 0,
+    "checks": {
+      "gate": "4 页，错误 0，告警 0，exit 0",
+      "sources": "30 个去重 URL 全部 200，失败 0/30",
+      "check_sidebar": "sidebars.ts OK",
+      "check_docid": "所有 id 与文件名一致",
+      "check_jsx_safe": "指定 4 页 0 处",
+      "check_links": "全部有效",
+      "check_mdx_all": "733 文件 0 问题",
+      "check_frontmatter": "733 文件 0 问题",
+      "mdx_compile": "@mdx-js/mdx 3.1.1 编译 4/4 OK"
+    },
+    "report": "_ops/rounds/round-022-verify.md",
+    "notes": [
+      "本轮只改 4 个归档页，未改 sidebars.ts、未新增/删除页面、未改 E1/E2/Q 页面。",
+      "新增 1 条外链（esp-mqtt mqtt_client.h），其余 29 条为原有来源，整轮复验 200。",
+      "本步不构建、不发布；构建与线上抽检在复核/发布步骤。"
+    ]
+  }
 }
