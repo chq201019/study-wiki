@@ -1051,11 +1051,41 @@
       "desc_len": 65,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "cppreference，《Pointer declaration》",
+          "url": "https://en.cppreference.com/w/c/language/pointer"
+        },
+        {
+          "title": "cppreference，《Array declaration》",
+          "url": "https://en.cppreference.com/w/c/language/array"
+        },
+        {
+          "title": "cppreference，《String literal》",
+          "url": "https://en.cppreference.com/w/c/language/string_literal"
+        },
+        {
+          "title": "cppreference，《strncpy》",
+          "url": "https://en.cppreference.com/w/c/string/byte/strncpy"
+        },
+        {
+          "title": "cppreference，《printf / snprintf》",
+          "url": "https://en.cppreference.com/w/c/io/fprintf"
+        },
+        {
+          "title": "cppreference，《Undefined behavior》",
+          "url": "https://en.cppreference.com/w/c/language/behavior"
+        },
+        {
+          "title": "GCC，《Warning Options》",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "从 192 行补到 413 行：指针与数组、字符串字面量与字符数组、const 的两种位置、指针运算与越界、参数衰减、返回局部指针、strcpy/snprintf 边界、NULL 与野指针、段错误定位；≥3 段代码、内存布局 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 7
     },
     "docs/course/l0-basics/c-lang-07-struct.mdx": {
       "title": "07 结构体与四个关键字",
@@ -1068,11 +1098,49 @@
       "desc_len": 75,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "cppreference，《Struct declaration》",
+          "url": "https://en.cppreference.com/w/c/language/struct"
+        },
+        {
+          "title": "cppreference，《Bit-field》",
+          "url": "https://en.cppreference.com/w/c/language/bit_field"
+        },
+        {
+          "title": "cppreference，《Union declaration》",
+          "url": "https://en.cppreference.com/w/c/language/union"
+        },
+        {
+          "title": "cppreference，《offsetof》",
+          "url": "https://en.cppreference.com/w/c/types/offsetof"
+        },
+        {
+          "title": "cppreference，《Objects and alignment》",
+          "url": "https://en.cppreference.com/w/c/language/object"
+        },
+        {
+          "title": "cppreference，《Storage duration and linkage》",
+          "url": "https://en.cppreference.com/w/c/language/storage_duration"
+        },
+        {
+          "title": "cppreference，《volatile》",
+          "url": "https://en.cppreference.com/w/c/language/volatile"
+        },
+        {
+          "title": "GCC，《Structure-Layout Pragmas》",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Structure-Layout-Pragmas.html"
+        },
+        {
+          "title": "GCC，《Common Variable Attributes》",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Common-Variable-Attributes.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "从 127 行补到 361 行：结构体定义与初始化、typedef/struct/union/enum、位域、对齐与 padding、传值与传指针、柔性数组、offsetof/container_of、跨平台 ABI、常见坑；≥3 段代码、布局 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 9
     },
     "docs/course/l0-basics/c-lang-08-bit.mdx": {
       "title": "08 位运算与函数指针",
@@ -1085,11 +1153,41 @@
       "desc_len": 65,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "cppreference，《Operator precedence》",
+          "url": "https://en.cppreference.com/w/c/language/operator_precedence"
+        },
+        {
+          "title": "cppreference，《Arithmetic operators》",
+          "url": "https://en.cppreference.com/w/c/language/operator_arithmetic"
+        },
+        {
+          "title": "cppreference，《Implicit conversions》",
+          "url": "https://en.cppreference.com/w/c/language/conversion"
+        },
+        {
+          "title": "cppreference，《Bit-field》",
+          "url": "https://en.cppreference.com/w/c/language/bit_field"
+        },
+        {
+          "title": "cppreference，《Pointer declaration》",
+          "url": "https://en.cppreference.com/w/c/language/pointer"
+        },
+        {
+          "title": "cppreference，《qsort》",
+          "url": "https://en.cppreference.com/w/c/algorithm/qsort"
+        },
+        {
+          "title": "IETF，《RFC 1952: GZIP file format specification》",
+          "url": "https://www.rfc-editor.org/rfc/rfc1952.txt"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "从 100 行补到 290 行：位运算与掩码、置位/清零/翻转、位域与寄存器、大小端、函数指针声明与调用、回调与跳转表、typedef 简化、与 void* 转换、常见坑；≥3 段代码、位操作/跳转表 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 7
     },
     "docs/course/l0-basics/c-lang-09-ref.mdx": {
       "title": "09 头文件、宏与速查表",
@@ -1658,8 +1756,8 @@
       "claim_score": 17,
       "desc_len": 76,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 45,
+      "fixes": 6,
       "sources": [
         {
           "title": "Zephyr Project，《State Machine Framework（SMF）》",
@@ -1680,7 +1778,8 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 196 行补到 408 行：switch/表驱动/状态模式三种写法、状态与事件建模、转移表与 guard、进入/退出动作、分层状态机、超时与看门狗、可测试性、代码生成；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 Zephyr SMF、QP/C、FreeRTOS 与 ESP-IDF 看门狗文档核对 45 条：正确 42、已改正 3。三种写法、转移表、guard、分层状态机大体正确；兄弟切换的 entry/exit、代码节选说明、`esp_task_wdt_reset()` 语义已改。",
+      "source_count": 4
     },
     "docs/course/l3-arduino/02-library.mdx": {
       "title": "Arduino 库是怎么工作的",
@@ -1692,8 +1791,8 @@
       "claim_score": 3,
       "desc_len": 118,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 48,
+      "fixes": 7,
       "sources": [
         {
           "title": "Arduino，《Library specification（1.5 格式，rev. 2.2）》",
@@ -1714,11 +1813,16 @@
         {
           "title": "Arduino，`arduino/library-registry",
           "url": "https://github.com/arduino/library-registry"
+        },
+        {
+          "title": "Arduino，《Sketch build process（arduino-cli 1.6 文档）》",
+          "url": "https://arduino.github.io/arduino-cli/1.6/sketch-build-process/"
         }
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 181 行补到 306 行：库目录结构与 library.properties、头文件与命名空间、示例与 keywords.txt、版本与依赖、API 设计、跨平台兼容、发布到 Library Manager 与 GitHub、常见坑；≥3 段代码、库结构 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 Arduino Library specification、Build 文档、ESP-IDF 构建系统与 SemVer 核对 48 条：正确 44、已改正 4。目录结构、API、发布流程大体正确；library.properties 必填字段、include 搜索顺序、同名头文件裁决、DHT 型号与解码已改。",
+      "source_count": 6
     },
     "docs/course/l3-arduino/03-migrate.mdx": {
       "title": "从 Arduino 迁到 ESP-IDF",
@@ -2429,8 +2533,8 @@
       "claim_score": 36,
       "desc_len": 74,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 52,
+      "fixes": 9,
       "sources": [
         {
           "title": "Espressif，ESP-IDF v6.1.1《Non-Volatile Storage Library》",
@@ -2455,11 +2559,16 @@
         {
           "title": "Espressif 组件注册表，`joltwallet/littlefs",
           "url": "https://components.espressif.com/components/joltwallet/littlefs"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1.1《SPIFFS Filesystem》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/spiffs.html"
         }
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 164 行补到 289 行：NVS 键值存储、LittleFS/SPIFFS/FAT 取舍、分区与挂载、掉电安全与日志结构、磨损均衡、写放大、CRC 与原子替换、容量估算、坏块与恢复；≥3 段代码、存储层次 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 ESP-IDF NVS/FAT/Wear Levelling/分区文档、littlefs DESIGN 与组件 README 核对 52 条：正确 46、已改正 6。NVS、LittleFS、掉电安全与磨损均衡大体正确；SPIFFS/FAT 掉电表述、默认分区偏移、`max_files`、速度措辞、WL 扇区默认值已改。",
+      "source_count": 7
     },
     "docs/course/l6-system/usb.mdx": {
       "title": "USB",
@@ -5158,11 +5267,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 16,
+      "fixes": 17,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "硬件板块首页把横向专题数从「十八个」改为「十九个」，并在专题表尾补「无刷电机与 ESC」入口，指向 ./bldc-esc/；其余段落未动。"
+      "notes": "硬件板块首页把横向专题数从「十九个」改为「二十个」，并在专题表尾补「步进电机」入口，指向 ./stepper/；其余段落未动。",
+      "source_count": 0
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -17063,8 +17173,8 @@
       "claim_score": 50,
       "desc_len": 80,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 50,
+      "fixes": 5,
       "sources": [
         {
           "title": "Microchip，AN885《Brushless DC (BLDC) Motor Fundamentals》，DS00885A",
@@ -17089,7 +17199,8 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 333 行（id 01-six-step）：三相桥与六步换相表、霍尔换相与安装角、反电动势过零与无感启动（三段式/爬坡）、PWM 调制与死区、堵转与限流、调试与波形。"
+      "notes": "对 Microchip AN885/AN1160/dsPIC DS、TI SPRABQ7A 与 DRV8308 DS 核对 50 条：正确 45、已改正 5。六步换相表、霍尔、无感启动、PWM 与死区大体正确；AN885 页码、120° 状态序列、v_timer 含义、超前角符号、启动超时基准已改。",
+      "source_count": 5
     },
     "docs/hardware/bldc-esc/02-esc-hardware.mdx": {
       "title": "栅极驱动与保护：把三相桥做稳",
@@ -17175,10 +17286,32 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Allegro MicroSystems，A4988 DMOS Microstepping Driver with Translator and Overcurrent Protection，Rev. 8（4988-…",
+          "url": "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf"
+        },
+        {
+          "title": "Texas Instruments，DRV8825 Stepper Motor Controller IC，SLVSA73F（2014 年修订）",
+          "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf"
+        },
+        {
+          "title": "Analog Devices / Trinamic，TMC2209 Step/Dir Drivers for Two-Phase Bipolar Stepper Motors，Rev. 1.09",
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf"
+        },
+        {
+          "title": "Analog Devices，TMC2209 产品页（供电范围、电流等级与功能列表）",
+          "url": "https://www.analog.com/en/products/tmc2209.html"
+        },
+        {
+          "title": "Analog Devices，AN-001《Parameterization of spreadCycle》",
+          "url": "https://www.analog.com/en/resources/app-notes/an-001.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "新页 328 行（id 01-driver-microstep）：A4988/DRV8825/TMC2209 对比、电流斩波与衰减模式（fast/slow/mixed）、Vref 与 Rsense 计算、细分与微步表、使能与休眠、散热与噪声。",
+      "source_count": 5
     },
     "docs/hardware/stepper/02-motion-stall.mdx": {
       "title": "运动与失步：加减速、共振与无感归零",
@@ -17192,10 +17325,28 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Analog Devices / Trinamic，TMC2209 数据手册 Rev. 1.09，第 6.4 节（反电势与转矩常数）、第 11 章（StallGuard4）、第 12 章（CoolStep）、第 14…",
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf"
+        },
+        {
+          "title": "Texas Instruments，DRV8825 数据手册 SLVSA73F，第 8.3 节（电流调节与衰减）、第 9.2 节（应用设计）",
+          "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf"
+        },
+        {
+          "title": "Allegro MicroSystems，A4988 数据手册 Rev. 8，Table 2（微步电流序列）与 Mixed Decay 一节",
+          "url": "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf"
+        },
+        {
+          "title": "Analog Devices，TMC2209 产品页（StealthChop、SpreadCycle、StallGuard4、CoolStep 的功能说明）",
+          "url": "https://www.analog.com/en/products/tmc2209.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "新页 301 行（id 02-motion-stall）：加减速曲线（梯形/S 曲线）、步频与共振、失步与堵转检测、无感归零（StallGuard/TMC）、回零与限位、多轴联动与规划。",
+      "source_count": 4
     },
     "docs/hardware/stepper/index.mdx": {
       "title": "步进电机：驱动 IC、细分与运动控制",
@@ -17209,10 +17360,28 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Allegro MicroSystems，A4988 数据手册 Rev. 8",
+          "url": "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf"
+        },
+        {
+          "title": "Texas Instruments，DRV8825 数据手册 SLVSA73F",
+          "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf"
+        },
+        {
+          "title": "Analog Devices / Trinamic，TMC2209 数据手册 Rev. 1.09",
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf"
+        },
+        {
+          "title": "Analog Devices，TMC2209 产品页",
+          "url": "https://www.analog.com/en/products/tmc2209.html"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "新栏目首页 56 行（不写 id、sidebar_position 0）：步进电机与直流/BLDC 的区别、驱动细分与运动控制两页分工、两页顺序、与 bldc-esc、电源、热设计页的关系、丢步与安全边界。",
+      "source_count": 4
     }
   },
   "backlog": [],
@@ -17967,5 +18136,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T08:38:09.037Z"
+  "updated_at": "2026-12-14T08:41:14.033Z"
 }
