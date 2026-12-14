@@ -41,8 +41,8 @@ flowchart TD
 | --- | --- | --- | --- |
 | NVS | 专用分区 | 追加写 + 旧值作废，断电最多丢正在写的那一条 | 配置、少量键值 |
 | **LittleFS** | 分区 | 元数据成对写（metadata pair）+ CRC，断电回退到上一个一致提交；**未 sync/close 的文件内容会丢** | 小型文件系统，新项目首选 |
-| **SPIFFS** | 分区 | 较弱，掉电容易整卷损坏 | 只为兼容老项目 |
-| **FATFS** | SD 卡/分区 | **无事务**，FAT 表和目录区写到一半断电就会损坏 | 大容量、要与 PC 互通 |
+| **SPIFFS** | 分区 | 较弱：掉电可能损坏文件系统，需要用 `esp_spiffs_check()` 修复 | 只为兼容老项目 |
+| **FATFS** | SD 卡/分区 | **没有日志式事务**，FAT 表和目录项不是原子提交，断电可能留下不一致 | 大容量、要与 PC 互通 |
 
 分区表里的 subtype 决定了工具链怎么认它，写错挂载就会失败：
 
@@ -69,7 +69,7 @@ NVS 把分区切成一页一页（每页 4 KB），**写新值 = 追加一条记
 
 | 层级 | 大小 | 里面有什么 |
 | --- | --- | --- |
-| 分区 | 默认 `0x6000`（24 KB），最小 `0x3000`（12 KB，3 页） | 一组页，页号越大越新 |
+| 分区 | 内置示例 `0x6000`（24 KB）；最小 `0x3000`（12 KB，3 页） | 一组页，页号越大越新 |
 | 页 | 4096 B | 页头 32 B（状态 4 + 序号 4 + 版本 1 + 保留 19 + CRC32 4）、条目状态位图 32 B、**126 条 × 32 B** |
 | 条目 | 32 B | 命名空间 1 + 类型 1 + 跨度 1 + 块号 1 + CRC32 4 + 键名 16 + 数据 8 |
 
@@ -84,7 +84,7 @@ NVS 把分区切成一页一页（每页 4 KB），**写新值 = 追加一条记
 | 一个分区里的命名空间数 | 254 | 超了 `nvs_open()` 会失败 |
 | 字符串值 | 4000 B（含结尾 `\0`） | 更大的值官方建议改用 FAT |
 | blob 值 | 508 000 B，或"分区 97.6% − 4000 B"，取较小者 | 大 blob 建议放文件系统 |
-| 默认分区大小 | `0x6000` = 24 KB | 两个内置分区表都是这个值 |
+| 默认分区大小 | `0x6000` = 24 KB | “Single factory app, no OTA” 内置表是这个值；带两个 OTA 的内置表是 `0x4000`（16 KB） |
 | 最小可用分区 | `0x3000` = 12 KB | 至少 3 页，且其中至少 1 页是空的 |
 | 只读 NVS 分区 | 可小到 `0x1000` = 4 KB | 出厂参数用 `readonly` 标志单独放一个分区 |
 
@@ -183,8 +183,8 @@ CSV 的列是 `key,type,encoding,value`（取值见《NVS Partition Generator Ut
 esp_vfs_littlefs_conf_t fs_conf = {
     .base_path = "/data",               // 挂载后文件都出现在 /data/ 目录下
     .partition_label = "storage",       // 用分区表里哪个分区（见分区表章节）
-    .max_files = 4,                     // 同时最多打开几个文件
     .format_if_mount_failed = false,   // ★ 生产环境保持 false：挂载失败只报错，绝不清数据
+    .grow_on_mount = false,            // 需要把文件系统扩到整个分区时才置 true（只能长不能缩）
 };
 ESP_ERROR_CHECK(esp_vfs_littlefs_register(&fs_conf));
 
@@ -207,7 +207,7 @@ if (f) {
 | --- | --- | --- |
 | `base_path` | 挂载点，之后的路径都挂在它下面 | 固定，别在运行中改 |
 | `partition_label` | 用哪个分区（按 label 找） | 与分区表 CSV 里的名字逐字一致 |
-| `max_files` | 同时打开的文件数上限 | 按实际并发给，别贪大（每个文件占 RAM） |
+| `grow_on_mount` | 挂载时把文件系统扩到整个分区（只能长、不能缩） | 默认 `false`；分区改大后要扩容时临时置 `true` |
 | `format_if_mount_failed` | 挂载失败是否格式化 | **一律 `false`** |
 
 LittleFS 为什么能扛掉电，值得知道三个机制：
@@ -224,10 +224,10 @@ LittleFS vs SPIFFS：
 
 | | LittleFS | SPIFFS |
 | --- | --- | --- |
-| 掉电恢复 | 成对元数据 + CRC，回退到上一个一致提交 | 较弱，掉电容易整卷损坏 |
+| 掉电恢复 | 成对元数据 + CRC，回退到上一个一致提交 | 较弱：掉电可能损坏，需 `esp_spiffs_check()` 修复 |
 | 目录支持 | 完整 | 有限（平铺） |
 | 文件大小 | 受分区容量限制 | 受分区容量与页数限制 |
-| 速度 | 快 | 慢 |
+| 速度 | 通常更快 | 通常更慢（官方说明写入耗时不确定，不是实时栈） |
 | 建议 | ✅ 新项目首选 | 只为兼容老项目 |
 
 ## 5. 掉电安全的写入
@@ -285,7 +285,7 @@ Flash 有个物理极限：**每个块的擦写次数**（endurance，记作 E�
 
 ```text
 【NVS】分区 24 KB、E = 10 万次 → 可写入总量 ≈ 10 万 × 24 KB = 2.4 GB
-NVS 是追加写：每次 set+commit 只追加一条 32 B 的条目，一页 4 KB 能放 126 条，写满才擦一次
+NVS 是追加写：每次 set+commit 只追加一条 32 B 的条目（以 32 位整数为例），一页 4 KB 能放 126 条，写满才擦一次
 每天改 100 次配置 ≈ 100 × 32 B = 3.2 KB/天
 2.4 GB ÷ 3.2 KB/天 ≈ 75 万天 —— 寿命瓶颈不在擦写次数，而在分区够不够大
 
@@ -301,7 +301,7 @@ NVS 是追加写：每次 set+commit 只追加一条 32 B 的条目，一页 4 K
 - 日志分区给足容量，别用 1 MB 分区存每秒一条的日志
 - 频繁追加的小数据先考虑 NVS（追加写 + 页内回收），而不是每毫秒 fwrite 一次
 
-**如果想给 SPI Flash 分区加一层磨损均衡**，IDF 提供 `wear_levelling` 组件（`wl_mount()` / `wl_sector_size()` / `wl_write()`），FAT 挂载用的 `esp_vfs_fat_spiflash_mount_rw_wl()` 就是"FAT + WL"的组合。它的扇区大小默认 512 B，另有 4096 B 的模式（性能最好、更吃 RAM）；512 B 模式分"性能"与"安全"两种，区别正是**断电时那 4096 B 会不会丢**。给小分区的忠告：分区越小，磨损越集中，均衡效果越差，官方文档明确不建议用很小的分区。
+**如果想给 SPI Flash 分区加一层磨损均衡**，IDF 提供 `wear_levelling` 组件（`wl_mount()` / `wl_sector_size()` / `wl_write()`），FAT 挂载用的 `esp_vfs_fat_spiflash_mount_rw_wl()` 就是"FAT + WL"的组合。扇区大小可配：**默认 4096 B**（性能最好、更吃 RAM）；省 RAM 时选 512 B。512 B 模式再分"性能"与"安全"两种（默认安全），区别正是**断电时那 4096 B 会不会丢**：性能模式把数据放在 RAM 里，擦除中途断电会整块 4096 B 丢失；安全模式先写 Flash 再擦，断电后能恢复。给小分区的忠告：分区越小，磨损越集中，均衡效果越差，官方文档明确不建议用很小的分区。
 
 ## 7. SD 卡与 FAT 的边界
 
@@ -339,7 +339,7 @@ FAT 能干和不能干的事，最好一次记牢：
 
 （SPI 模式接 SD 卡用 `esp_vfs_fat_sdspi_mount`，引脚更省但慢。）
 
-SD 卡必配（和快速上手里说的一样，在 IDF 里同样适用）：
+SD 卡的常见做法（和快速上手里说的一样，在 IDF 里同样适用；具体以卡与板子的手册为准）：
 
 1. FAT32 格式（大卡用电脑格式化时选对）
 2. 电源上并联 100µF～1000µF 大电容（SD 卡写入瞬间电流尖峰很大）
@@ -381,7 +381,8 @@ SD 卡必配（和快速上手里说的一样，在 IDF 里同样适用）：
 
 - Espressif，ESP-IDF v6.1.1《Non-Volatile Storage Library》：键名/命名空间 15 字符与 254 个命名空间、字符串 4000 B 与 blob 上限、页 4096 B / 条目 32 B / 每页 126 条、最小分区 12 KB 与只读 4 KB、RAM 与初始化开销、`NVS_READWRITE_PURGE`——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/nvs_flash.html
 - Espressif，ESP-IDF v6.1.1《FAT Filesystem Support》：`format_if_mount_failed`/`allocation_unit_size`/`use_one_fat`、`CONFIG_FATFS_IMMEDIATE_FSYNC`、`link()` 复制与 `unlink()` 的 `EBUSY`、`.`/`..` 不支持、长文件名 255 字符、带 WL 时的最小分区尺寸——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/fatfs.html
-- Espressif，ESP-IDF v6.1.1《Wear Levelling API》：`wl_mount()`/`wl_sector_size()`、默认 512 B 扇区与性能模式、性能/安全两种模式在断电时的差别——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/wear-levelling.html
-- Espressif，ESP-IDF v6.1.1《Partition Tables》：内置分区表的 nvs 0x9000/0x6000、subtype 列表（`nvs` 0x02、`nvs_keys` 0x04、`fat` 0x81、`spiffs` 0x82、`littlefs` 0x83）、`readonly` 标志——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html
+- Espressif，ESP-IDF v6.1.1《Wear Levelling API》：`wl_mount()`/`wl_sector_size()`、默认 4096 B 扇区与 512 B 省 RAM 模式、性能/安全两种模式在断电时的差别——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/wear-levelling.html
+- Espressif，ESP-IDF v6.1.1《Partition Tables》：内置分区表的 nvs 0x9000/0x6000（单工厂）与 0x9000/0x4000（双 OTA）、subtype 列表（`nvs` 0x02、`nvs_keys` 0x04、`fat` 0x81、`spiffs` 0x82、`littlefs` 0x83）、`readonly` 标志——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html
 - littlefs 项目，《The design of littlefs（DESIGN.md）》：成对元数据块与 CRC32、CObW 树、孤儿与半孤儿、全局状态与原子 rename、小日志最坏 4 倍元数据开销——https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md
-- Espressif 组件注册表，`joltwallet/littlefs`：`esp_littlefs.h` 的 `esp_vfs_littlefs_register()` 与 `esp_vfs_littlefs_conf_t` 字段——https://components.espressif.com/components/joltwallet/littlefs
+- Espressif 组件注册表，`joltwallet/littlefs`：`esp_littlefs.h` 的 `esp_vfs_littlefs_register()` 与 `esp_vfs_littlefs_conf_t` 字段（当前版本已移除 `max_files`，新增 `grow_on_mount`）——https://components.espressif.com/components/joltwallet/littlefs
+- Espressif，ESP-IDF v6.1.1《SPIFFS Filesystem》：平铺目录结构、掉电可能损坏并用 `esp_spiffs_check()` 修复、不是实时栈——https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/spiffs.html
