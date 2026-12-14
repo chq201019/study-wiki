@@ -2,73 +2,140 @@
 id: type-traits-in-practice
 title: 类型萃取实战
 sidebar_position: 25
-description: decay 与 remove_cvref 的区别、declval 的用途、检测成员是否存在的三种方法、以及 C++20 之后哪些可以换成 concepts。
+description: 编译器怎么把 trait 算出来、decay 与 remove_cvref 的差别、检测成员的三代写法，以及 C++20 之后哪些该换成 concepts。
 ---
 
 # 类型萃取实战
 
-**本课目标**：能读懂库里那些 type_traits 代码，知道该用哪个。
+**本课目标**：读得懂库里那些 `enable_if` 与 `void_t`，知道每个 trait 该在什么场合用；新代码能用 `concepts` 就不用 SFINAE；在 MCU 上也清楚这些东西的编译期代价与运行期代价。
+
+## 理论：trait 是编译期的函数
+
+`<type_traits>` 里的每个 trait 都是一个类模板：输入一个类型（有时再加一个布尔条件），输出一个 `::value`（`bool` 或整数）、一个 `::type`（类型），或者两者都有。
+
+编译器算它的方式只有两条规则：**主模板**给出默认答案，**偏特化**给出匹配时的答案。没有运行时开销，因为结果全在类型系统里。
+
+```cpp
+/* 手写一个简化版 is_pointer：主模板 + 偏特化就是全部机制 */
+template <typename T>
+struct is_pointer_impl : std::false_type {};
+
+template <typename T>
+struct is_pointer_impl<T*> : std::true_type {};
+
+static_assert(is_pointer_impl<int*>::value);
+static_assert(!is_pointer_impl<int>::value);
+```
+
+编译器在候选里挑一个能匹配的偏特化，挑不到就用主模板：
+
+```mermaid
+flowchart TD
+  T["模板实参 T"] --> M{"匹配哪个偏特化"}
+  M -->|"匹配 T*"| P["特化：true_type / 变换后的类型"]
+  M -->|"匹配 const T"| C["特化：去 const"]
+  M -->|"都不匹配"| D["主模板：默认答案"]
+  P --> R["::value 或 ::type"]
+  C --> R
+  D --> R
+```
+
+标准库在这套机制上又加了两层糖（`_v` 和 `_t`），四种书写形式对照如下：
+
+| 形式 | 例子 | 起始标准 | 说明 |
+| --- | --- | --- | --- |
+| `::value` | `std::is_same<T, U>::value` | C++11 | 最原始的形式 |
+| `_v` 变量模板 | `std::is_same_v<T, U>` | C++17 | 省掉 `::value` |
+| `::type` | `std::decay<T>::type` | C++11 | 类型变换的结果 |
+| `_t` 别名模板 | `std::decay_t<T>` | C++14 | 省掉 `::type` |
+
+按用途可以把常用 trait 分成三类：
+
+| 类别 | 代表 | 回答的问题 |
+| --- | --- | --- |
+| 类型判断 | `is_integral`、`is_same`、`is_trivially_copyable` | 这个类型是不是某种东西 |
+| 类型变换 | `remove_cvref`、`decay`、`conditional`、`common_type` | 换个类型长什么样 |
+| 类型运算 | `enable_if`、`void_t`、`conjunction` | 用它来选重载或触发 SFINAE |
 
 ## 最常用的六个
 
 | 萃取 | 作用 | 例子 |
 | --- | --- | --- |
-| remove_cvref_t | 去掉 const 和引用 | const int& 变 int |
-| decay_t | 模拟按值传参的退化 | int 数组 变 int 指针 |
-| enable_if_t | SFINAE 开关 | 限制重载参与 |
-| conditional_t | 三元选择类型 | 条件选类型 |
-| is_same_v | 类型相同 | 编译期断言 |
-| void_t | 检测成员存在 | C++17 惯用法 |
+| `remove_cvref_t` | 去掉 const 和引用 | `const int&` 变 `int` |
+| `decay_t` | 模拟按值传参的退化 | `int[3]` 变 `int*` |
+| `enable_if_t` | SFINAE 开关 | 限制重载参与 |
+| `conditional_t` | 三元选择类型 | 条件选类型 |
+| `is_same_v` | 类型相同 | 编译期断言 |
+| `void_t` | 检测成员存在 | C++17 惯用法 |
 
-## decay 与 remove_cvref 的区别
-
-:::danger[它们不是同一个东西]
-```cpp
-remove_cvref_t<const int&>     // int（只去 const 和引用）
-decay_t<const int&>            // int（同上）
-
-remove_cvref_t<int[3]>         // int[3]（数组还是数组）
-decay_t<int[3]>                // int*（数组退化成指针）
-
-remove_cvref_t<int(int)>       // int(int)（函数类型）
-decay_t<int(int)>              // int(*)(int)（函数变指针）
-```
-
-**decay 额外做了数组到指针、函数到函数指针的退化** —— 它模拟的是按值传参会发生什么。
+:::tip[版本速查]
+`remove_cvref` 是 C++20；`void_t` 是 C++17；`decay`、`enable_if`、`conditional`、`is_same` 都是 C++11。写嵌入式代码时先看工具链的 `__cplusplus`，不要凭记忆用。
 :::
 
-:::tip[什么时候用哪个]
-- **想去掉参数的 const 和引用** 用 remove_cvref_t
-- **想要按值存储时的真实类型** 用 decay_t
+## decay 与 remove_cvref：不是同一个东西
 
 ```cpp
-template <typename T>
-void store(T&& v) {
-    using Stored = std::decay_t<T>;      // 按值存，退化正确
-    Stored copy = std::forward<T>(v);
-}
+std::remove_cvref_t<const int&>     // int（只去 const 和引用）
+std::decay_t<const int&>            // int（同上）
+
+std::remove_cvref_t<int[3]>         // int[3]（数组还是数组）
+std::decay_t<int[3]>                // int*（数组退化成指针）
+
+std::remove_cvref_t<int(int)>       // int(int)（函数类型）
+std::decay_t<int(int)>              // int(*)(int)（函数变指针）
 ```
+
+区别在于 `decay` 多做了一步「按值传参会发生的退化」：先去掉引用，再把数组变成指针、函数变成函数指针，最后去掉 cv 限定。`remove_cvref` 只做「去引用 + 去 cv」，数组还是数组、函数还是函数。
+
+| 问题 | 用 `remove_cvref_t` | 用 `decay_t` |
+| --- | --- | --- |
+| 想比较两个类型是否相同 | ✅ 保留数组与函数类型 | ❌ 会被退化 |
+| 想按值存一份参数 | ❌ 数组存不进去 | ✅ 得到可存储的类型 |
+| 想把模板参数归一化 | ✅ 这是它的本意 | 视情况 |
+| 处理数组实参 | 得到 `int[3]` | 得到 `int*` |
+
+:::danger[存成员变量时用 decay]
+```cpp
+template <typename T>
+struct wrapper {
+    T value;            /* ❌ 如果 T 是 int&，这里存的是引用 */
+};
+
+template <typename T>
+struct wrapper2 {
+    std::decay_t<T> value;   /* ✅ 存的是值，数组也变成指针 */
+};
+```
+:::
+
+:::warning[别把 decay 当作「去掉一切修饰」]
+`decay_t<const int*>` 是 `const int*`，指针本身没被去掉；`decay_t<int* const>` 才是 `int*`。它去的是**顶层** cv，不是指向对象的 cv。这条规则和按值传参完全一致，想清楚「按值传参后类型是什么」，`decay` 的结果就是什么。
 :::
 
 ## declval：不需要构造就能假装有个对象
 
+想知道 `T` 有没有 `.size()`，但 `T` 可能没有默认构造函数，不能真的写 `T{}.size()`。`declval` 解决的就是这个问题：
+
 ```cpp
-// 想知道 T 有没有 .size()，但不能真的构造 T
-decltype(std::declval<T>().size())
+decltype(std::declval<T>().size())     /* 只求类型，不求值 */
 ```
 
-:::info[declval 做了什么]
+它的实现只有一行声明、没有定义：
+
 ```cpp
 template <typename T>
-T&& declval();        // 只有声明，没有定义
+std::add_rvalue_reference_t<T> declval() noexcept;
 ```
 
-**它只在 decltype / sizeof 这类不求值上下文里用** —— 因为不需要真正调用，所以不需要定义。
+因为它在**不求值上下文**（`decltype`、`sizeof`）里使用，编译器只需要类型，不需要函数体，所以不需要定义。真去调用它，链接期就会报未定义符号。
 
-**如果真去调用它，链接会失败。**
+:::danger[declval 的返回值是右值引用]
+`std::declval<T>()` 返回 `T&&`，不是 `T`。所以 `decltype(std::declval<T>().size())` 里做的是对右值调用成员函数；如果 `size()` 有 `&` 限定的重载（只允许左值调用），这个表达式会失败。需要左值时写 `std::declval<T&>()`。
 :::
 
 ## 检测成员是否存在：三代写法
+
+同一个需求——「`T` 有没有 `.size()`」——有三代写法，从难读到好读。
 
 ### 第一代：void_t（C++17）
 
@@ -84,15 +151,11 @@ static_assert(has_size<std::vector<int>>::value);
 static_assert(!has_size<int>::value);
 ```
 
-:::warning[void_t 的原理很巧妙但难读]
-**如果 decltype 合法**，第二个模板参数就是 void，匹配特化版本（true_type）。
+原理：`void_t<...>` 无论收到什么类型都等于 `void`；但如果参数里的表达式不合法，替换失败，这个偏特化被丢弃（SFINAE），回退到主模板的 `false_type`。
 
-**如果不合法**，SFINAE 让特化版本被丢弃，回退到主模板（false_type）。
+### 第二代：detection idiom
 
-**这套写法在库里很常见，但确实不好读。**
-:::
-
-### 第二代：detection idiom（更通用）
+给每个要检测的成员写一遍上面的模板太啰嗦，于是有了通用版本：
 
 ```cpp
 template <typename T, template <typename> class Op, typename = void>
@@ -107,11 +170,15 @@ using has_size_t = decltype(std::declval<T>().size());
 static_assert(is_detected<std::vector<int>, has_size_t>::value);
 ```
 
-**好处**：一套机制检测任意成员，不用为每个成员写一遍。
+:::warning[is_detected 不在标准库里]
+`std::is_detected` 只在 Library Fundamentals TS 的 `std::experimental` 里出现过，标准 `<type_traits>` 中没有它。所以工程里通常是上面这几行自己写一份，放在 `detail` 命名空间里。
+:::
 
-### 第三代：concepts（C++20，推荐）
+### 第三代：concepts（C++20）
 
 ```cpp
+#include <concepts>
+
 template <typename T>
 concept HasSize = requires(T t) { t.size(); };
 
@@ -119,17 +186,31 @@ static_assert(HasSize<std::vector<int>>);
 static_assert(!HasSize<int>);
 ```
 
-:::tip[新代码直接用 concepts]
-**同样的功能，从 6 行模板变成 2 行声明。**
+`requires` 表达式有四种要求形式，写 concept 时按需要组合：
 
-**而且报错可读性天差地别**：void_t 版是一长串推导失败，concepts 版直接说 T does not satisfy HasSize。
-:::
+| 形式 | 写法 | 检查什么 |
+| --- | --- | --- |
+| 简单要求 | `t.size()` | 表达式能编译 |
+| 类型要求 | `typename T::value_type` | 嵌套类型存在 |
+| 复合要求 | `{ t.size() } -> std::convertible_to<std::size_t>` | 表达式合法且结果可转换 |
+| 嵌套要求 | `requires std::integral<T>` | 另一个 concept 成立 |
 
-## if constexpr 替代标签分派
+三代写法摆在一起对比：
 
-:::danger[老写法：用重载加类型标签]
+| 维度 | void_t | detection idiom | concepts |
+| --- | --- | --- | --- |
+| 起始标准 | C++17 | C++17（自己实现） | C++20 |
+| 每个成员要写几行 | 5 到 6 行 | 1 行别名 + 1 行断言 | 2 行 |
+| 报错可读性 | 差，一长串推导失败 | 差 | 好，直接说不满足哪个 concept |
+| 能否约束重载 | 能，但写法绕 | 能 | 能，且写在签名上 |
+| 能否给出诊断信息 | 不能 | 不能 | 不能（要靠 `static_assert` 补） |
+
+## if constexpr 与标签分派
+
+C++17 之前，要在编译期选分支得用「重载 + 类型标签」：
+
 ```cpp
-template <typename T> void f_impl(T v, std::true_type);   // 整数版
+template <typename T> void f_impl(T v, std::true_type);   /* 整数版 */
 template <typename T> void f_impl(T v, std::false_type);
 
 template <typename T>
@@ -138,63 +219,209 @@ void f(T v) {
 }
 ```
 
-**C++17 之后直接写**：
+C++17 之后可以直接写在一个函数里：
 
 ```cpp
 template <typename T>
 void f(T v) {
     if constexpr (std::is_integral_v<T>) {
-        /* 整数分支 */
+        /* 整数分支：可以安全地做位运算 */
     } else {
         /* 其他分支 */
     }
 }
 ```
-:::
 
 :::warning[if constexpr 丢弃的是实例化，不是语法检查]
+被丢弃的分支不实例化，但仍然要被解析、被检查。cppreference 在 `if` 页里写得很直接：**在模板之外，被丢弃的语句会被完整检查**；所以下面这种写法照样报错：
+
 ```cpp
-if constexpr (false) {
-    undefined_function();     /* 可以：不会实例化 */
-}
-if constexpr (false) {
-    int x = ;                 /* 报错：语法错误照样检查 */
+void f() {
+    if constexpr (false) {
+        int i = 0;
+        int* p = i;        /* 即使在被丢弃的语句里，这个类型错误也报 */
+    }
 }
 ```
+
+合法的用法是让分支**依赖模板参数**，这样被丢弃时才真的不实例化：
+
+```cpp
+template <typename T>
+void g(T v) {
+    if constexpr (std::is_integral_v<T>) {
+        v = static_cast<T>(v + 1);   /* 只对整数实例化 */
+    } else {
+        (void)v.size();              /* 只对容器实例化；T 是 int 时这一支不实例化 */
+    }
+}
+```
+
+还有一条容易忽略的规则：**被丢弃的分支不能对「所有可能的特化」都非法**。`static_assert(false)` 放在 `if constexpr` 的 catch-all 分支里，在 CWG 2518 之前就是典型坑——它会被立刻判定失败；要么把条件写成依赖类型的形式，要么用 `requires` 约束。
 :::
+
+| 需求 | 推荐写法 | 理由 |
+| --- | --- | --- |
+| 两个分支类型不同、逻辑简单 | `if constexpr` | 一个函数看完 |
+| 分支会用到只有某类型才有的成员 | `if constexpr` + 依赖名 | 丢弃后不实例化 |
+| 要参与重载决议 | `enable_if_t` 或 concepts | `if constexpr` 不改变签名 |
+| 要给出清晰报错 | concept + `static_assert` | 报错指向约束名 |
+
+## 在嵌入式里的取舍
+
+| 维度 | 影响 | 应对 |
+| --- | --- | --- |
+| 运行期体积 | trait 本身不产生代码 | 放心用，`static_assert` 更是一分钱不花 |
+| 编译时间 | 每个翻译单元都要重新解析与实例化 | 显式实例化、减少头文件包含、用前置声明 |
+| 报错可读性 | SFINAE 失败会打印一长串候选 | GCC 可用 `-ftemplate-backtrace-limit=n` 限制回溯条数 |
+| 可调试性 | 模板展开后符号名很长 | 关键函数显式实例化，或加 `__attribute__((noinline))` 便于打断点 |
+| 工具链开关 | RTTI 与异常通常关掉 | 只依赖编译期 trait 的代码不受影响 |
+
+:::tip[编译时间的度量方法]
+不要凭感觉说「模板编译慢」。用 `-ftime-report` 看各阶段耗时，用 `-ftemplate-backtrace-limit=2` 减少报错噪音，用 `size` 与 `nm` 对比加模板前后的段大小。GCC 手册的 `-ftemplate-backtrace-limit` 默认值是 10 条，报错长不一定是你的模板写错了，可能只是默认值给得多。
+:::
+
+`<type_traits>` 在 freestanding 实现里是**全量提供**的（cppreference，Freestanding and hosted，自 C++11 起），所以 MCU 上用它没有兼容性风险；反过来，`<typeinfo>`、`<exception>` 之类要慎用，很多嵌入式工程直接 `-fno-rtti -fno-exceptions`。
+
+还有一个很实用的用法：用 trait 在编译期检查「这个类型能不能直接丢给 DMA / `memcpy`」。判断依据是它必须可平凡复制、布局必须可预测（没有意料之外的填充）：
+
+```cpp
+#include <cstdint>
+#include <type_traits>
+
+struct dma_frame {
+    std::uint8_t header;
+    std::uint8_t len;
+    std::uint8_t payload[32];
+};
+
+static_assert(std::is_trivially_copyable_v<dma_frame>);
+static_assert(std::is_standard_layout_v<dma_frame>);
+static_assert(sizeof(dma_frame) == 34);        /* 全字节成员，没有填充；出现填充就说明布局变了 */
+```
+
+如果换成 `std::uint16_t len`，多数 ABI 会在它后面补 1 字节填充，`sizeof` 变成 36——这时断言会失败，正好提醒你检查收发两端对帧长的理解是否一致。这类断言的价值就在于此：改结构体的人一旦加了虚函数、加了自定义拷贝构造，编译立刻失败，而不是在板子上跑出随机数据。
+
+## trait 的组合：conjunction 与短路
+
+需要「多个条件同时成立」时不要堆 `&&` 到 `enable_if` 里，C++17 提供了 `conjunction`、`disjunction`、`negation`：
+
+```cpp
+#include <concepts>
+#include <cstdint>
+#include <type_traits>
+
+template <typename T>
+using is_small_pod = std::conjunction<
+    std::is_trivially_copyable<T>,
+    std::is_standard_layout<T>,
+    std::bool_constant<(sizeof(T) <= 16)>>;
+
+struct virtual_frame {
+    virtual ~virtual_frame() = default;
+    std::uint8_t data[8];
+};
+
+static_assert(is_small_pod<std::uint32_t>::value);
+static_assert(!is_small_pod<virtual_frame>::value);   /* 有虚函数，不是平凡可复制的 */
+```
+
+| 工具 | 作用 | 与运算符的差别 |
+| --- | --- | --- |
+| `conjunction` | 逻辑与，**从左到右短路** | `A::value && B::value` 会实例化两边 |
+| `disjunction` | 逻辑或，短路 | 同上 |
+| `negation` | 逻辑非 | 只接一个类型，结果是 `bool_constant` |
+
+短路很重要：当前面的条件已经把类型排除时，后面的 trait 不会被实例化。如果后面的 trait 对某些类型是硬错误（比如去取 `T::value_type`），短路就是它能编过的唯一原因。
+
+## 验证：把语义钉在 static_assert 里
+
+类型代码的测试就是编译期断言。下面这段可以单独编成一个 `.cpp`，改坏了直接编不过：
+
+```cpp
+#include <cstdint>
+#include <type_traits>
+#include <vector>
+
+/* 1. decay 与 remove_cvref 的差别 */
+static_assert(std::is_same_v<std::remove_cvref_t<const int&>, int>);
+static_assert(std::is_same_v<std::decay_t<int[3]>, int*>);
+static_assert(std::is_same_v<std::remove_cvref_t<int[3]>, int[3]>);
+static_assert(std::is_same_v<std::decay_t<int(int)>, int(*)(int)>);
+
+/* 2. 顶层 cv 与底层 cv */
+static_assert(std::is_same_v<std::decay_t<const int*>, const int*>);
+static_assert(std::is_same_v<std::decay_t<int* const>, int*>);
+
+/* 3. conditional 选类型 */
+static_assert(std::is_same_v<std::conditional_t<true, int, double>, int>);
+using word_t = std::conditional_t<sizeof(void*) == 4, std::uint32_t, std::uint64_t>;
+static_assert(std::is_same_v<word_t, std::uint32_t> || std::is_same_v<word_t, std::uint64_t>);
+
+/* 4. enable_if 只在条件为真时给类型 */
+template <typename T, typename = std::enable_if_t<std::is_integral_v<T>>>
+constexpr bool only_int(T) { return true; }
+
+static_assert(only_int(42));
+```
+
+再补一条真实类型的检查：把 `has_size` 用在 `std::vector<int>` 和 `int` 上，确认前者为真、后者为假，然后把这段放进 CI 的编译步骤。这类断言的维护成本几乎为零，收益是把「我以为」变成「编译器保证」。
 
 ## 常见坑
 
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
-| decay 把数组变指针 | 它的语义如此 | 要保留数组用 remove_cvref |
-| declval 链接错误 | 在求值上下文里用了 | 只在 decltype/sizeof 里用 |
-| void_t 检测永远为 false | 表达式写法不对 | 用 declval 而非直接构造 |
-| SFINAE 报错几百行 | 模板展开 | 换 concepts |
-| if constexpr 里语法错还报错 | 语法检查不做丢弃 | 保证语法正确 |
-| is_same 比较失败 | 一边有引用/const | 先 remove_cvref |
+| `decay` 把数组变指针 | 它的语义就是模拟按值传参 | 要保留数组用 `remove_cvref` |
+| `declval` 链接错误 | 在求值上下文里用了 | 只在 `decltype` / `sizeof` 里用 |
+| `void_t` 检测永远为 false | 表达式写法不对，或少了 `declval` | 用 `declval` 而不是直接构造 |
+| SFINAE 报错几百行 | 每个候选都试一遍 | 换 concepts，或限制回溯条数 |
+| `if constexpr` 里语法错还报错 | 语法检查不做丢弃 | 保证语法正确 |
+| `is_same` 比较失败 | 一边有引用或 const | 先 `remove_cvref` |
+| `enable_if` 写在返回类型上 | 两个重载只差返回类型不合法 | 放到模板参数或参数类型里 |
+| 特化没生效 | 主模板与特化的参数没完全匹配 | 用 `static_assert` 验证一次 |
+| 编译突然变慢 | 某个头文件把重模板拖进了整个工程 | 前置声明 + 显式实例化 |
 
 :::danger[比较类型前先去掉引用和 const]
 ```cpp
-static_assert(std::is_same_v<decltype(x), int>);                        // 可能是错的
-static_assert(std::is_same_v<std::remove_cvref_t<decltype(x)>, int>);   // 对
+static_assert(std::is_same_v<decltype(x), int>);                        /* 可能是错的 */
+static_assert(std::is_same_v<std::remove_cvref_t<decltype(x)>, int>);   /* 对 */
 ```
 
-**decltype(x) 对左值会带引用** —— 这是最容易踩的坑。
+`decltype(x)` 对具名变量给出的是「带引用和 cv 的类型」。这是模板代码里最常见的假阴性：明明类型对，断言就是不过。
+:::
+
+:::warning[SFINAE 只保护「立即上下文」]
+替换失败发生在函数签名、模板参数、返回类型这些「立即上下文」里才是 SFINAE；一旦进入函数体、类定义内部，错误就是硬错误，不会回退到别的候选。所以检测成员时要保证失败点在 `decltype` 里，而不是在函数体里。
 :::
 
 ## 本课自检
 
-- [ ] 会用 remove_cvref_t / decay_t / enable_if_t / conditional_t / is_same_v / void_t
-- [ ] **知道 decay 额外做了数组退化与函数退化**
-- [ ] **知道 remove_cvref 不退化数组**
-- [ ] **知道 declval 在求值上下文里用会链接失败**
-- [ ] 理解 void_t 检测成员存在的原理
-- [ ] 知道 detection idiom 是通用化的 void_t
-- [ ] **知道 C++20 应直接用 concepts**
-- [ ] **知道 if constexpr 丢弃实例化但不丢弃语法检查**
-- [ ] **知道比较类型前要先 remove_cvref**
+- [ ] 能解释 trait 的「主模板 + 偏特化」模型
+- [ ] 会用 `remove_cvref_t`、`decay_t`、`enable_if_t`、`conditional_t`、`is_same_v`、`void_t`
+- [ ] **知道 `decay` 额外做了数组退化与函数退化**
+- [ ] **知道 `remove_cvref` 不退化数组**
+- [ ] 知道 `decay` 只去顶层 cv
+- [ ] **知道 `declval` 返回右值引用，在求值上下文里用会链接失败**
+- [ ] 能写 `void_t` 检测成员，并解释它为什么能工作
+- [ ] 知道 `is_detected` 不在标准库里
+- [ ] 能写出 `requires` 表达式的四种要求
+- [ ] **知道 `if constexpr` 丢弃实例化但不丢弃语法检查**
+- [ ] **知道比较类型前要先 `remove_cvref`**
+- [ ] 知道 `<type_traits>` 在 freestanding 实现里是全量提供的
+
+## 参考资料
+
+- cppreference：`<type_traits>` 头文件总览，每类 trait 的起始标准，https://en.cppreference.com/w/cpp/header/type_traits
+- cppreference：`std::decay`，按值传参的退化规则，https://en.cppreference.com/w/cpp/types/decay
+- cppreference：`std::remove_cvref`（C++20），与 `decay` 的差别，https://en.cppreference.com/w/cpp/types/remove_cvref
+- cppreference：`std::void_t`，检测成员惯用法的原文，https://en.cppreference.com/w/cpp/types/void_t
+- cppreference：SFINAE，替换失败只在立即上下文里被容忍，https://en.cppreference.com/w/cpp/language/sfinae
+- cppreference：Constraints and concepts，`requires` 表达式的四种要求形式，https://en.cppreference.com/w/cpp/language/constraints
+- cppreference：`if` 语句，`if constexpr` 的丢弃语句规则，https://en.cppreference.com/w/cpp/language/if
+- cppreference：Freestanding and hosted，`<type_traits>` 自 C++11 起全量提供，https://en.cppreference.com/w/cpp/freestanding
+- C++ Core Guidelines：T.10（为所有模板参数写 concept）、T.11（尽量用标准 concept）、T.120（只在真需要时用模板元编程）、T.150（用 `static_assert` 检查类是否满足 concept），https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
+- GCC 手册：C++ 方言选项，`-ftemplate-backtrace-limit` 默认为 10，https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html
 
 ## 下一步
 
-[C++20 概念](./concepts) 或 [模板元编程](./metaprogramming)。
+[C++20 概念](./concepts) 讲怎么把这里的 `requires` 写成可复用的约束；[模板元编程](./metaprogramming) 讲编译期递归与类型列表。两者都是这一页的自然延伸。
