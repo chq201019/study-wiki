@@ -258,5 +258,223 @@
     "Q 只有一条：software/index.mdx 加智能家居专线 tip 与下一步入口；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（嵌入式软件架构之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常。",
     "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-024.json。"
-  ]
+  ],
+  "verify": {
+    "lane": "V",
+    "step": "校验线 V",
+    "pages": 4,
+    "assertions": 192,
+    "correct": 162,
+    "fixed": 25,
+    "downgraded": 5,
+    "annotated": 4,
+    "per_page": [
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "lines": 298,
+        "lines_before": 294,
+        "assertions": 62,
+        "correct": 50,
+        "fixed": 9,
+        "downgraded": 3
+      },
+      {
+        "path": "docs/software/cpp/type-traits-in-practice.mdx",
+        "lines": 321,
+        "lines_before": 317,
+        "assertions": 33,
+        "correct": 27,
+        "fixed": 6,
+        "downgraded": 0
+      },
+      {
+        "path": "docs/software/cpp/templates-04.mdx",
+        "lines": 337,
+        "lines_before": 336,
+        "assertions": 25,
+        "correct": 19,
+        "fixed": 4,
+        "downgraded": 2
+      },
+      {
+        "path": "docs/hardware/emc-testing/01-precompliance.mdx",
+        "lines": 315,
+        "lines_before": 315,
+        "assertions": 72,
+        "correct": 66,
+        "fixed": 6,
+        "downgraded": 0
+      }
+    ],
+    "fixes": [
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "what": "类型别名的 Rep 由统一「至少 64 位」改为逐行位宽：nano 64 / micro 55 / milli 45 / seconds 35 / minutes 29 / hours 23 / days 25",
+        "evidence": "cppreference std::chrono::duration Helper types：/* int64 */…/* int25 */，原文「at least XX bits」；并补 ±292 年 / ±40000 年 Note"
+      },
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "what": "「seconds 与 milliseconds 混用会在编译期被拦住」改为「收窄方向的隐式换算被拦住，相加/比较会按公共单位自动换算」",
+        "evidence": "cppreference duration_cast Notes；本机 clang++ 实测 seconds(1)+milliseconds(500) 合法"
+      },
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "what": "「Rep 是浮点时不受限制」改为看目标 rep：目标浮点才自由；源浮点、目标整数必须 duration_cast",
+        "evidence": "cppreference duration 构造函数参与条件；本机实测 seconds s = duration<double>(1.5) 编译失败"
+      },
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "what": "「有些平台用 32 位存毫秒」改为「标准别名 milliseconds rep ≥45 位，32 位只出现在自定义 rep / int32 毫秒接口」",
+        "evidence": "cppreference duration 表 /* int45 */；libc++ 的 minutes/hours/days rep 为 4 字节"
+      },
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "what": "Clock 与 TrivialClock 要求拆成两层写全（Clock 六项 + TrivialClock 的 NumericType/EqualityComparable/LessThanComparable/Swappable + now() 不抛）",
+        "evidence": "cppreference named_req/Clock 与 named_req/TrivialClock"
+      },
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "what": "删去 localtime_r「要额外链接 libpthread 之外的运行时支持」，改为 POSIX [CX] 扩展 / C11 localtime_s / Windows 参数顺序不同，并补 tzset 注意点",
+        "evidence": "POSIX.1-2024 localtime 页 [CX]；man7 localtime(3) VERSIONS（localtime 要求像调过 tzset，localtime_r 不要求）"
+      },
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "what": "负值截断块改正取整方向：ceil(-1500ms)=-1、floor(-1500ms)=-2；「按绝对值进位」正数用 ceil、负数用 floor",
+        "evidence": "cppreference duration/ceil「smallest … greater or equal」、duration/floor；本机实测 floor(-1500ms)=-2"
+      },
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "what": "「chrono 格式化比 std::format 本身晚」改为两件事独立、用前查状态表",
+        "evidence": "GCC libstdc++ status：P0645R10 与 P1361R2 同为 13.1"
+      },
+      {
+        "path": "docs/software/cpp/chrono.mdx",
+        "what": "中位数/最小值取舍标注为工程取舍而非标准规定，要求写清统计量",
+        "evidence": "Google Benchmark user_guide 只提供 mean/median/stddev/CV，未规定选择"
+      },
+      {
+        "path": "docs/software/cpp/type-traits-in-practice.mdx",
+        "what": "decay 算法由「最后去 cv」改为 cppreference 三分支（数组 U[N]→U* 保留元素 cv、函数→指针、其余 remove_cv+remove_reference）",
+        "evidence": "cppreference std::decay；本机实测 decay_t<const int[3]> == const int*"
+      },
+      {
+        "path": "docs/software/cpp/type-traits-in-practice.mdx",
+        "what": "「declval 求值就链接错误」改为「odr-use 未定义函数即 ill-formed，常见链接错误，libc++ 为编译期静态断言」",
+        "evidence": "cppreference declval 注；libc++ declval 实现中的静态断言"
+      },
+      {
+        "path": "docs/software/cpp/type-traits-in-practice.mdx",
+        "what": "「MCU 上用 <type_traits> 没有兼容性风险」改为「标准标 All，但 libc++/MSVC STL 不支持 freestanding、libstdc++ 13 前有构建问题，需实测」",
+        "evidence": "cppreference Freestanding and hosted 页 Notes"
+      },
+      {
+        "path": "docs/software/cpp/type-traits-in-practice.mdx",
+        "what": "填充位置由「len 之后」改为「header 与 len 之间」，offsetof(len)==2、sizeof==36",
+        "evidence": "本机 clang++ 实测两条 static_assert 通过"
+      },
+      {
+        "path": "docs/software/cpp/type-traits-in-practice.mdx",
+        "what": "坑表「enable_if 写返回类型」改为「条件不依赖模板参数 → 硬错误而不是 SFINAE」",
+        "evidence": "cppreference enable_if / SFINAE：立即上下文且依赖模板参数才回退"
+      },
+      {
+        "path": "docs/software/cpp/type-traits-in-practice.mdx",
+        "what": "decltype(x) 解释改为「名字给声明类型，decltype((x)) 才给左值引用」",
+        "evidence": "cppreference decltype [dcl.type.decltype]；本机实测 decltype(g)=int、decltype(ref)=int&、decltype((g))=int&"
+      },
+      {
+        "path": "docs/software/cpp/templates-04.mdx",
+        "what": "「虚函数调用无法内联」改为「通常无法内联，去虚化时仍可」",
+        "evidence": "编译器 devirtualization 后内联（本机 -O2 将已知动态类型虚调用折叠为常数）"
+      },
+      {
+        "path": "docs/software/cpp/templates-04.mdx",
+        "what": "「在 Derived 定义内部实例化基类成员就编不过」改为区分类作用域（incomplete）与 complete-class context（构造函数体/默认实参/noexcept 可编过）",
+        "evidence": "[class.mem] complete-class context；本机实测构造函数体内调用可编译"
+      },
+      {
+        "path": "docs/software/cpp/templates-04.mdx",
+        "what": "构造/析构期调用 CRTP 接口由「逻辑错误」改为「未定义行为」，与坑表统一",
+        "evidence": "对象生存期未开始即读成员属 UB"
+      },
+      {
+        "path": "docs/software/cpp/templates-04.mdx",
+        "what": "验证段重命名 Circle→Widget 并注明接在第一段示例之后，修掉笔误与重定义",
+        "evidence": "同页两段 class Circle 重定义；改后可在同一 TU 编译"
+      },
+      {
+        "path": "docs/hardware/emc-testing/01-precompliance.mdx",
+        "what": "坑表「3 m 读数加 10.5 dB 再比」改为「减 10.5 dB（或把 10 m 限值加 10.5 dB）」，方向反了差 21 dB",
+        "evidence": "TI SLYY208 p.24 Note：3 m 限值由 10 m 限值加 10.5 dB 得到；45.8−10.46=35.34，余量 −5.34"
+      },
+      {
+        "path": "docs/hardware/emc-testing/01-precompliance.mdx",
+        "what": "30 MHz～1 GHz 限值表出处由「第 1 章 Table 2」改为「第 4 章 Table 2」，并点明第 4 章 Table 1 是 FCC 表、数值不同",
+        "evidence": "SLYY208 p.24 §4 Table 2（30-230: 50.5/40.5/40/30；230-1000: 57.5/47.5/47/37）"
+      },
+      {
+        "path": "docs/hardware/emc-testing/01-precompliance.mdx",
+        "what": "参数表「3 m 场地的限值」出处同步改为第 4 章 Table 2",
+        "evidence": "同上；原写第 1 章与同页 L84 的第 4 章自相矛盾"
+      },
+      {
+        "path": "docs/hardware/emc-testing/01-precompliance.mdx",
+        "what": "CM/DM 分离器出处由「第 1 章图 5」改为「第 2 章图 5」",
+        "evidence": "SLYY208 p.15 §2 Figure 5（无源/有源分离器）；第 1 章 p.9 的图 5 是 CISPR 25 传导布置"
+      },
+      {
+        "path": "docs/hardware/emc-testing/01-precompliance.mdx",
+        "what": "长电缆出处由「SDAA168 第 3 章」改为「第 5 章」",
+        "evidence": "TI SDAA168 p.7 §5 Radiated Emissions Testing Guidelines：Long cables … can act like antennae"
+      },
+      {
+        "path": "docs/hardware/emc-testing/01-precompliance.mdx",
+        "what": "IEC 61000-6-3 适用环境由「轻工业环境」改为「居住、商业与轻工业环境」；UNECE R10 出处由第 1 章改为第 4 章",
+        "evidence": "6-3 标题范围 residential/commercial/light-industrial（SLYY208 参考文献 [8]）；SLYY208 p.27 §4「UNECE regulation 10 and CISPR 25」"
+      }
+    ],
+    "downgrades": [
+      {
+        "what": "chrono L221「32 位读在 Cortex-M 上是单条指令，不会撕裂」改为「前提：目标架构保证对齐 32 位读是单次访问」",
+        "reason": "硬件级断言，cppreference/GCC/Benchmark 均无对应，改写成前提而非结论"
+      },
+      {
+        "what": "chrono L233 六种时间源精度表标注为「工程经验值，不是规范数字」",
+        "reason": "ppm、tick 粒度、PPS 精度无统一权威来源"
+      },
+      {
+        "what": "templates-04 L24 vptr 4/8 字节加「常见 ABI（Itanium C++ ABI、MSVC）上」",
+        "reason": "标准不规定对象布局"
+      },
+      {
+        "what": "templates-04 L26 vtable 结构加「常见 ABI 上」",
+        "reason": "同上"
+      },
+      {
+        "what": "chrono L270 原句「支持得比 std::format 本身晚」删去绝对化表述",
+        "reason": "至少对 libstdc++ 不成立（两者同为 13.1）"
+      }
+    ],
+    "sources": [
+      "https://en.cppreference.com/w/cpp/chrono/duration",
+      "https://en.cppreference.com/w/cpp/chrono/duration/duration_cast",
+      "https://en.cppreference.com/w/cpp/chrono/duration/floor",
+      "https://en.cppreference.com/w/cpp/chrono/duration/ceil",
+      "https://gcc.gnu.org/onlinedocs/libstdc++/manual/status.html",
+      "https://pubs.opengroup.org/onlinepubs/9799919799/functions/localtime.html",
+      "https://man7.org/linux/man-pages/man3/localtime.3.html",
+      "https://en.cppreference.com/w/cpp/types/decay",
+      "https://en.cppreference.com/w/cpp/language/decltype",
+      "https://en.cppreference.com/w/cpp/named_req/Clock",
+      "https://en.cppreference.com/w/cpp/named_req/TrivialClock",
+      "https://en.cppreference.com/w/cpp/freestanding",
+      "https://www.ti.com/lit/eb/slyy208/slyy208.pdf",
+      "https://www.ti.com/lit/an/sdaa168/sdaa168.pdf",
+      "https://www.ti.com/lit/an/slaaet8/slaaet8.pdf",
+      "https://www.ti.com/lit/wp/slyy152/slyy152.pdf",
+      "https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-and-stm32-microcontrollers-stmicroelectronics.pdf",
+      "https://www.st.com/resource/en/application_note/an3353-iec-61000-4-2-standard-testing-stmicroelectronics.pdf"
+    ],
+    "notes": "四页均为第 23 轮新建/扩写、首次过 V。逐条证据在 round-024-verify.md 与三个明细文件（-chrono / -tt-crtp / -emc）。EMC 页「0.8 cm」括号注经 PDF 原文逐字复核为真（TI SLYY208 p.25），保留。未改 sidebars.ts、未新增或删除页面、未动 E1/E2/Q 任务页。"
+  }
 }

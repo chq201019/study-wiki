@@ -85,7 +85,13 @@ std::remove_cvref_t<int(int)>       // int(int)（函数类型）
 std::decay_t<int(int)>              // int(*)(int)（函数变指针）
 ```
 
-区别在于 `decay` 多做了一步「按值传参会发生的退化」：先去掉引用，再把数组变成指针、函数变成函数指针，最后去掉 cv 限定。`remove_cvref` 只做「去引用 + 去 cv」，数组还是数组、函数还是函数。
+区别在于 `decay` 多做了一步「按值传参会发生的退化」。按 cppreference 的口径它其实是三条并列的分支（`std::decay`，Possible implementation）：
+
+- `T` 是数组 `U[N]` → `U*`（**元素类型的 cv 保留**，所以 `decay_t<const int[3]>` 是 `const int*`，不是 `int*`）；
+- `T` 是函数 `R(Args...)` → `R(*)(Args...)`；
+- 其余情况 → `remove_cv_t<remove_reference_t<T>>`。
+
+`remove_cvref` 只有最后一步：去引用 + 去 cv，数组还是数组、函数还是函数。
 
 | 问题 | 用 `remove_cvref_t` | 用 `decay_t` |
 | --- | --- | --- |
@@ -127,7 +133,7 @@ template <typename T>
 std::add_rvalue_reference_t<T> declval() noexcept;
 ```
 
-因为它在**不求值上下文**（`decltype`、`sizeof`）里使用，编译器只需要类型，不需要函数体，所以不需要定义。真去调用它，链接期就会报未定义符号。
+因为它在**不求值上下文**（`decltype`、`sizeof`）里使用，编译器只需要类型，不需要函数体，所以不需要定义。真在求值上下文里调用它，标准的口径是「odr-use 一个没有定义的函数，程序 ill-formed」——常见表现是链接期未定义符号，但也可能更早：libc++ 就把它写成一条静态断言，在编译期直接报错。所以别指望它一定有「链接期才炸」这种好定位的行为。
 
 :::danger[declval 的返回值是右值引用]
 `std::declval<T>()` 返回 `T&&`，不是 `T`。所以 `decltype(std::declval<T>().size())` 里做的是对右值调用成员函数；如果 `size()` 有 `&` 限定的重载（只允许左值调用），这个表达式会失败。需要左值时写 `std::declval<T&>()`。
@@ -281,7 +287,7 @@ void g(T v) {
 不要凭感觉说「模板编译慢」。用 `-ftime-report` 看各阶段耗时，用 `-ftemplate-backtrace-limit=2` 减少报错噪音，用 `size` 与 `nm` 对比加模板前后的段大小。GCC 手册的 `-ftemplate-backtrace-limit` 默认值是 10 条，报错长不一定是你的模板写错了，可能只是默认值给得多。
 :::
 
-`<type_traits>` 在 freestanding 实现里是**全量提供**的（cppreference，Freestanding and hosted，自 C++11 起），所以 MCU 上用它没有兼容性风险；反过来，`<typeinfo>`、`<exception>` 之类要慎用，很多嵌入式工程直接 `-fno-rtti -fno-exceptions`。
+`<type_traits>` 在 freestanding 实现里是**全量提供**的（cppreference，Freestanding and hosted，表里 `type_traits` 一行标 `since C++11`、Freestanding 列写 `All`）。但「标准要求提供」不等于「你的工具链真的支持 freestanding」：同一页的 Notes 写得很直白——libc++ 与 MSVC STL 不支持 freestanding，libstdc++ 13 之前有实现与构建问题。所以 MCU 上第一件事是拿目标工具链编一遍，而不是相信标准表；反过来，`<typeinfo>`、`<exception>` 之类要慎用，很多嵌入式工程直接 `-fno-rtti -fno-exceptions`。
 
 还有一个很实用的用法：用 trait 在编译期检查「这个类型能不能直接丢给 DMA / `memcpy`」。判断依据是它必须可平凡复制、布局必须可预测（没有意料之外的填充）：
 
@@ -300,7 +306,7 @@ static_assert(std::is_standard_layout_v<dma_frame>);
 static_assert(sizeof(dma_frame) == 34);        /* 全字节成员，没有填充；出现填充就说明布局变了 */
 ```
 
-如果换成 `std::uint16_t len`，多数 ABI 会在它后面补 1 字节填充，`sizeof` 变成 36——这时断言会失败，正好提醒你检查收发两端对帧长的理解是否一致。这类断言的价值就在于此：改结构体的人一旦加了虚函数、加了自定义拷贝构造，编译立刻失败，而不是在板子上跑出随机数据。
+如果换成 `std::uint16_t len`，为了让它 2 字节对齐，多数 ABI 会在 `header` 与 `len` **之间**补 1 字节（`offsetof(dma_frame, len)` 变成 2），`sizeof` 变成 36——填充跑到前面去了，收发两端的字段偏移就对不上。这时断言会失败，正好提醒你检查帧格式是「手工摆好的字节」还是「靠编译器排的结构体」。这类断言的价值就在于此：改结构体的人一旦加了虚函数、加了自定义拷贝构造，编译立刻失败，而不是在板子上跑出随机数据。
 
 ## trait 的组合：conjunction 与短路
 
@@ -372,12 +378,12 @@ static_assert(only_int(42));
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
 | `decay` 把数组变指针 | 它的语义就是模拟按值传参 | 要保留数组用 `remove_cvref` |
-| `declval` 链接错误 | 在求值上下文里用了 | 只在 `decltype` / `sizeof` 里用 |
+| `declval` 报未定义/静态断言 | 在求值上下文里用了 | 只在 `decltype` / `sizeof` 里用 |
 | `void_t` 检测永远为 false | 表达式写法不对，或少了 `declval` | 用 `declval` 而不是直接构造 |
 | SFINAE 报错几百行 | 每个候选都试一遍 | 换 concepts，或限制回溯条数 |
 | `if constexpr` 里语法错还报错 | 语法检查不做丢弃 | 保证语法正确 |
 | `is_same` 比较失败 | 一边有引用或 const | 先 `remove_cvref` |
-| `enable_if` 写在返回类型上 | 两个重载只差返回类型不合法 | 放到模板参数或参数类型里 |
+| `enable_if` 条件不依赖模板参数 | 条件为假时是硬错误，不是 SFINAE，直接编不过 | 让条件依赖 `T`，或把它放进模板参数/参数类型 |
 | 特化没生效 | 主模板与特化的参数没完全匹配 | 用 `static_assert` 验证一次 |
 | 编译突然变慢 | 某个头文件把重模板拖进了整个工程 | 前置声明 + 显式实例化 |
 
@@ -387,7 +393,7 @@ static_assert(std::is_same_v<decltype(x), int>);                        /* 可�
 static_assert(std::is_same_v<std::remove_cvref_t<decltype(x)>, int>);   /* 对 */
 ```
 
-`decltype(x)` 对具名变量给出的是「带引用和 cv 的类型」。这是模板代码里最常见的假阴性：明明类型对，断言就是不过。
+`decltype(表达式)` 的结果分两种：只看**名字**（id-expression，如 `decltype(x)`）时给的是变量**声明时的类型**，变量声明成 `int` 就是 `int`，声明成 `const int&` 就带 `const` 与引用；加一层括号变成 `decltype((x))`，对左值表达式一律给 `T&`。所以「明明类型对、断言却不过」通常不是 `decltype` 加了引用，而是变量本身声明成了引用或带 cv（常见于 `auto&&` 或 `auto` 推导出来的形参）。想比较「裸类型」，先过一遍 `remove_cvref_t` 最省事。
 :::
 
 :::warning[SFINAE 只保护「立即上下文」]

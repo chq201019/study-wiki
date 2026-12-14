@@ -20,7 +20,7 @@ description: duration 与 time_point 的类型陷阱、整数截断、steady_clo
 | 手工做日期加减 | 平时正确 | 跨月、跨年、闰年差一天 |
 | 秒和毫秒混用 | 单机正常 | 对接 JS 或数据库时差 1000 倍 |
 
-chrono 的设计目标就是让**单位进类型系统**：`seconds` 和 `milliseconds` 是不同的类型，混用会在编译期被拦住，而不是在线上被用户发现。
+chrono 的设计目标就是让**单位进类型系统**：`seconds` 和 `milliseconds` 是不同的类型。注意它拦的不是「一切混用」——两个不同单位的 duration 相加、比较是合法的，结果按公共单位（更细的那个）算；被拦住的是**收窄方向**的隐式换算（把细的塞进粗的），那必须写 `duration_cast`，让「丢精度」变成一个看得见的动作。
 
 ## 理论：三个类型和它们的关系
 
@@ -38,15 +38,17 @@ flowchart LR
 
 `duration` 的签名是 `template<class Rep, class Period = ratio<1>> class duration`：`Rep` 是计数用什么类型存，`Period` 是一个刻度等于多少秒。
 
-| 类型别名 | Rep | Period | 说明 |
+| 类型别名 | Rep（标准要求的**下限**） | Period | 说明 |
 | --- | --- | --- | --- |
 | `nanoseconds` | 至少 64 位有符号整数 | `ratio<1, 1000000000>` | 纳秒 |
-| `microseconds` | 同上 | `ratio<1, 1000000>` | 微秒 |
-| `milliseconds` | 同上 | `ratio<1, 1000>` | 毫秒 |
-| `seconds` | 同上 | `ratio<1>` | 秒 |
-| `minutes` | 同上 | `ratio<60>` | 分 |
-| `hours` | 同上 | `ratio<3600>` | 时 |
-| `days` | 同上 | `ratio<86400>` | 天（C++20 起） |
+| `microseconds` | 至少 55 位 | `ratio<1, 1000000>` | 微秒 |
+| `milliseconds` | 至少 45 位 | `ratio<1, 1000>` | 毫秒 |
+| `seconds` | 至少 35 位 | `ratio<1>` | 秒 |
+| `minutes` | 至少 29 位 | `ratio<60>` | 分 |
+| `hours` | 至少 23 位 | `ratio<3600>` | 时 |
+| `days` | 至少 25 位 | `ratio<86400>` | 天（C++20 起） |
+
+这张表的第三列与第二列都要看清：**「至少 64 位」只对 `nanoseconds` 成立**，其余别名的下限是逐级变窄的（cppreference `std::chrono::duration`，Helper types 里用 `/* intNN */` 表示「至少 NN 位的有符号整数」）。标准只给下限，实现可以选更宽的整数（为了省 RAM 也可能选更窄的），所以同一段代码换平台时 `sizeof(seconds)` 未必一样，别把它写进协议或文件格式。这些位宽保证 `hours` 及以下的预定义类型至少覆盖 ±292 年，`days`/`weeks`/`months`/`years` 至少覆盖 ±40000 年（同页 Note）。
 
 `count()` 返回 `Rep`，不返回 `double`。所以 `seconds(3).count()` 是 `3`，不是 `3.0`。
 
@@ -81,21 +83,21 @@ C++17 起还有三个显式的取整函数，比 `duration_cast` 更好读：
 | `ceil` | 向正无穷 | 2 | -1 |
 
 :::tip[隐式转换只在无精度损失时发生]
-`seconds` 能隐式转成 `milliseconds`（变细，不丢精度），反过来必须写 `duration_cast`（变粗，会丢精度）。`Rep` 是浮点时不受这条限制，可以自由换算。
+`seconds` 能隐式转成 `milliseconds`（变细，不丢精度），反过来必须写 `duration_cast`（变粗，会丢精度）。浮点那条例外看的是**目标**：目标 duration 的 `Rep` 是浮点时不受这条限制（`duration<double, std::milli> ms = seconds(1);` 合法）；源是浮点、目标是整数时反而更严——`seconds s = duration<double>(1.5)` 编译不过，还得走 `duration_cast`。
 
 cppreference 的示例把这三类写在注释里：整数换算无精度损失时不需 cast、有精度损失时需 cast、浮点换算不需 cast。读库代码时看到别人直接赋值，先确认方向对不对。
 :::
 
 ### rep 选窄了会溢出
 
-`Rep` 不一定是 `int64_t`。有些平台的 `duration` 用 32 位有符号整数存毫秒，那么这个 `duration` 的最大值只有约 24.8 天（`2^31` 毫秒），一旦用来表示「开机以来的时间」就会溢出。
+标准别名不会在这里翻车：`milliseconds` 的 `Rep` 至少 45 位，`seconds` 至少 35 位，装几十年的毫秒都够。真正会溢出的是**你自己定义的窄 rep**，或者从一个用 `int32_t` 存毫秒的旧接口、RTOS tick 计数器转过来的值：
 
 ```cpp
 using ms32 = std::chrono::duration<std::int32_t, std::milli>;
 /* ms32::max() 约等于 2147483647 ms，也就是 24.8 天 */
 ```
 
-判断方法很简单：用 `duration::max()` 和你的最长运行时间比一比。日志时间戳、开机计时这类「会一直涨」的量，一律用 64 位 rep；只有「一次操作的耗时」才适合用窄类型省内存。
+判断方法很简单：用 `duration::max()` 和你的最长运行时间比一比。日志时间戳、开机计时这类「会一直涨」的量，一律用 64 位 rep；只有「一次操作的耗时」才适合用窄类型省内存。顺带一提，别假设标准别名的 `Rep` 宽度一定一样：标准的写法是 `/* intNN */`（至少 NN 位），libc++ 的 `minutes`、`hours`、`days` 就只用 4 字节存。
 
 ### time_point：时钟加时长
 
@@ -164,7 +166,7 @@ inline void keep(T const& value) {
 :::
 
 :::tip[取最小值还是中位数]
-中位数抗偶发调度；最小值最接近「纯计算时间」，适合比较两版优化。两者都别用平均值——一次 10 ms 的调度会把均值彻底带偏。把采样数、优化等级、CPU 频率一起写进结论，否则数字没有可比性。
+中位数抗偶发调度；最小值最接近「纯计算时间」，适合比较两版优化。两者都别用平均值——一次 10 ms 的调度会把均值彻底带偏。这是工程取舍而不是标准规定（Google Benchmark 只提供 mean/median/stddev/CV 几种统计量，选哪个由你定），所以把采样数、优化等级、CPU 频率、用的是哪个统计量一起写进结论，否则数字没有可比性。
 :::
 
 ## 用法二：超时与定时器
@@ -202,7 +204,7 @@ bool wait_frame(int timeout_ms) {
 
 ## 用法三：嵌入式上的时间源
 
-标准库的 `steady_clock::now()` 最终要落到系统调用（如 `clock_gettime`）上，裸机没有这层，所以常见做法是**自己实现一个 clock**。标准对 clock 的要求（TrivialClock）是：提供 `rep`、`period`、`duration`、`time_point`、`is_steady`，并且 `now()` 不抛异常。
+标准库的 `steady_clock::now()` 最终要落到系统调用（如 `clock_gettime`）上，裸机没有这层，所以常见做法是**自己实现一个 clock**。要满足的命名要求分两层：`Clock` 要求提供 `rep`、`period`、`duration`、`time_point`（`duration` 就是 `duration<rep, period>`）和 `is_steady`、`now()`；`TrivialClock` 在此之上再加三条——`rep`、`duration`、`time_point` 满足 `NumericType`、`EqualityComparable`、`LessThanComparable`、`Swappable`，且 `now()` 不抛异常（cppreference，`TrivialClock` / `Clock` 命名要求）。下面这个 `tick_clock` 是逐条对着这两页写的。
 
 ```cpp
 #include <chrono>
@@ -218,7 +220,7 @@ struct tick_clock {
     static constexpr bool is_steady = true;
 
     static time_point now() noexcept {
-        const std::uint32_t v = g_tick_ms;   /* 32 位读在 Cortex-M 上是单条指令，不会撕裂 */
+        const std::uint32_t v = g_tick_ms;   /* 前提：目标架构保证对齐的 32 位读是单次访问（Cortex-M 的单拷贝原子性） */
         return time_point{duration{static_cast<rep>(v)}};
     }
 };
@@ -228,7 +230,7 @@ struct tick_clock {
 `2^32` 毫秒约等于 49.7 天。回绕之后 `now()` 变小，单调性被破坏，所有 deadline 比较都会出错。两条出路：中断里直接维护 64 位计数（读的时候要么关中断，要么用「读高、读低、再读高」的序列校验），或者在 `now()` 里把 32 位展开成 64 位。
 :::
 
-计时源不止一种，选哪个取决于你要的精度和掉电行为：
+计时源不止一种，选哪个取决于你要的精度和掉电行为。下表是**工程经验值**，不是规范数字——具体精度要看你选的器件手册（晶振的 ppm、RTC 的年漂移）和网络条件：
 
 | 时间源 | 精度量级 | 掉电后 | 典型用途 |
 | --- | --- | --- | --- |
@@ -265,7 +267,7 @@ std::int64_t epoch_seconds_from_rtc(int y, unsigned m, unsigned d) {
 
 ## 用法四：日历、格式化与解析
 
-`std::format` 支持 chrono 类型，但支持得比 `std::format` 本身晚：
+`std::format` 支持 chrono 类型，但「支持 `std::format` 本体」和「支持 chrono 的格式化」是两件独立的事，各家到位的版本不一定相同（libstdc++ 两者都从 13.1 开始），用之前查一眼状态表：
 
 ```cpp
 #include <chrono>
@@ -295,7 +297,9 @@ char buf[64];
 std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", &tm_buf);
 ```
 
-`std::localtime` 返回指向静态缓冲区的指针，多线程同时调用会互相覆盖。要线程安全就用 `localtime_r`；在某些实现上它还要额外链接 `libpthread` 之外的运行时支持，嵌入式工具链要先确认 `time.h` 的可用性。
+`std::localtime` 返回指向静态缓冲区的指针，多线程同时调用会互相覆盖。要线程安全就用 `localtime_r`——注意它是 POSIX 接口（`<time.h>` 里带 `[CX]` 标记的扩展），ISO C 只在 C11 Annex K 里给了签名不同的 `localtime_s`，Windows 的 `localtime_s` 又是另一种参数顺序。嵌入式工具链要先确认 `time.h` 到底声明了哪一个。
+
+还有一条容易漏的：POSIX 要求 `localtime()` 表现得像调用过 `tzset()`，但**不对 `localtime_r()` 作这个要求**，所以可移植代码在第一次用 `localtime_r` 之前应自己调一次 `tzset()`（man7，`localtime(3)`，VERSIONS 节）。
 :::
 
 ### 时间戳：10 位与 13 位
@@ -360,7 +364,7 @@ assert(b - a >= tick_clock::duration{9});          /* 至少走了 9 ms，留 1 
 | 周期性任务越跑越慢 | 用 `now() + period` 累加 | 用 `deadline += period` |
 
 :::danger[负值截断在计费场景会出事]
-`duration_cast` 对负值是向零截断：-1500 ms 转秒得 -1，而「向上取整到秒」的语义通常想要 -2。凡是「不足一秒按一秒算」的地方（计费、配额、超时计数），一律显式写 `ceil`，不要靠 `duration_cast` 的默认行为。
+`duration_cast` 对负值是向零截断：-1500 ms 转秒得 -1。这里最容易记反的是 `ceil` 与 `floor` 在负数上的方向：`ceil` 取「不小于原值的最小刻度」（-1500 ms → -1 s），`floor` 取「不大于原值的最大刻度」（-1500 ms → -2 s）。所以「不足一秒按一秒算」这句话必须先定方向：按绝对值进位（正数 1500 ms → 2 s、负数 -1500 ms → -2 s）是正数用 `ceil`、负数用 `floor`；统一向零就是 `duration_cast`。计费、配额、超时计数这类地方，把方向写进函数名或注释，别依赖默认截断。
 :::
 
 ## 本课自检
@@ -389,6 +393,8 @@ assert(b - a >= tick_clock::duration{9});          /* 至少走了 9 ms，留 1 
 - cppreference：Freestanding and hosted，freestanding 实现必须提供的头文件清单，https://en.cppreference.com/w/cpp/freestanding
 - GCC 手册：libstdc++ 的 C++20 状态表，日历 11.1、时区 13.1、chrono 格式化 13.1、`chrono::parse` 14.1，https://gcc.gnu.org/onlinedocs/libstdc++/manual/status.html
 - Google Benchmark 用户指南：`DoNotOptimize` 的用途与用法，https://github.com/google/benchmark/blob/main/docs/user_guide.md
+- POSIX.1-2024（IEEE Std 1003.1-2024）：`localtime` / `localtime_r`，`localtime_r` 声明为 `[CX]` 扩展而不是 ISO C 函数，https://pubs.opengroup.org/onlinepubs/9799919799/functions/localtime.html
+- man7：`localtime(3)`，`localtime()` 被要求表现得像调过 `tzset()` 而 `localtime_r()` 没有这个要求，https://man7.org/linux/man-pages/man3/localtime.3.html
 
 ## 下一步
 
