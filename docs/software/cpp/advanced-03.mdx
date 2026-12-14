@@ -2,181 +2,419 @@
 id: advanced-03
 title: "03 vtable：多态的实现原理"
 sidebar_position: 4
-description: "借对象内存布局图与 GCC 实测，讲清 vptr 与 vtable 的结构、多重继承下虚表的排布，说明虚调用为何是一次间接跳转且无法内联。"
+description: "从对象大小、对齐与空基类优化讲到 vptr/vtable 布局、多重继承的 this 调整与 thunk、虚继承偏移，并用编译器 dump 验证。"
 ---
 
 # 03 vtable：多态的实现原理
-标准**不规定**多态怎么实现（只规定行为），但**所有主流编译器都用虚函数表（vtable / virtual method table）**。下面用实测展示 GCC 的实现。
+
+标准**不规定**多态怎么实现（只规定行为），但主流编译器都用虚函数表（vtable / virtual method table）。本页用 GCC/Clang 的 Itanium ABI 实现和本机实测，把「对象里到底存了什么」讲清楚；所有布局结论都标注了来源，换编译器（例如 MSVC）时不要直接套用。
 
 ![多态对象布局：对象首部是 vptr，指向只读数据段的 vtable，表项是函数指针](/img/diagrams/cpp-vtable.svg)
 
-看懂这张图就理解了一句话：**虚函数调用不是"查名字"，而是"按下标取函数指针再间接跳转"**——这也是它比普通函数调用慢、且无法内联的原因。
+**本课目标**：
 
-## 对象内存布局
+- 能算出加了虚函数、空基类、不同成员顺序之后的对象大小
+- 能说出 vptr 指向哪里、vtable 前后两项是什么
+- 能解释多重继承下 `B*` 与 `C*` 为什么地址不同、thunk 做了什么
+- 能解释虚继承的 vbase offset 与 vcall offset
+- 知道 RTTI 的代价和 `-fno-rtti` 的边界
+- 会用 `-fdump-record-layouts` / `-fdump-vtable-layouts` 验证，而不是靠猜
+
+## 先分清：对象表示、对齐与布局
+
+cppreference 对「对象表示」的定义是：一个完整对象类型 `T` 占用的 `sizeof(T)` 个 `unsigned char`；不参与表示值的位叫填充位（padding bits）。标准只规定**大小、对齐、生命周期和可观察行为**，没有规定成员之间怎么排、有没有 vptr。
+
+- **Itanium C++ ABI**：GCC、Clang 在 Linux/macOS/Android/MinGW 上使用，本页讲的就是它。
+- **MSVC ABI**：vtable 布局、RTTI 结构、虚基类偏移都不同，本文的偏移数字不适用。
+
+所以「打印 vptr 地址」可以用来教学和调试，**不能写进产品逻辑**。
+
+## 对象大小：vptr、对齐与填充
 
 ```cpp
 // vtable_layout.cpp
+#include <cstddef>
 #include <cstdio>
-#include <cstdint>
+#include <typeinfo>
 
-struct NoVirtual {
-    int a;
-    int b;
-    void f() {}
-};
-
+struct NoVirtual { int a; int b; void f() {} };
 struct OneVirtual {
-    int a;
-    int b;
+    int a; int b;
     virtual void f() {}
     virtual ~OneVirtual() {}
 };
+struct Derived : OneVirtual { int c; void f() override {} };
 
-struct Derived : OneVirtual {
-    int c;
-    void f() override {}
-};
-
-// 读取对象前 8 字节（vptr）
-template<typename T>
-uintptr_t read_vptr(const T& obj) {
-    return *reinterpret_cast<const uintptr_t*>(&obj);
-}
-
-// 读取 vtable 的第 i 项
-uintptr_t vtable_slot(uintptr_t vptr, int i) {
-    return reinterpret_cast<uintptr_t*>(vptr)[i];
+template <class T>
+const void* vptr_of(const T& obj) {
+    return *reinterpret_cast<const void* const*>(&obj);
 }
 
 int main() {
-    std::printf("sizeof(NoVirtual)  = %zu   (只有两个 int)\n", sizeof(NoVirtual));
-    std::printf("sizeof(OneVirtual) = %zu   (多了一个 vptr)\n", sizeof(OneVirtual));
+    std::printf("sizeof(NoVirtual)  = %zu\n", sizeof(NoVirtual));
+    std::printf("sizeof(OneVirtual) = %zu\n", sizeof(OneVirtual));
     std::printf("sizeof(Derived)    = %zu\n", sizeof(Derived));
-    std::printf("sizeof(void*)      = %zu\n", sizeof(void*));
 
     OneVirtual o1, o2;
     Derived d;
+    const void* p1 = vptr_of(o1);
+    const void* p2 = vptr_of(o2);
+    const void* pd = vptr_of(d);
+    std::printf("o1/o2 share vtable = %d\n", p1 == p2);
+    std::printf("o1/d  share vtable = %d\n", p1 == pd);
 
-    std::printf("\n--- 对象地址与 vptr\n");
-    std::printf("&o1 = %p  vptr(o1) = %#lx\n", (void*)&o1, (unsigned long)read_vptr(o1));
-    std::printf("&o2 = %p  vptr(o2) = %#lx   (同一类的对象共享 vtable)\n",
-                (void*)&o2, (unsigned long)read_vptr(o2));
-    std::printf("&d  = %p  vptr(d)  = %#lx   (不同类，不同 vtable)\n",
-                (void*)&d, (unsigned long)read_vptr(d));
-
-    std::printf("\n--- OneVirtual 的 vtable 前几项\n");
-    uintptr_t vp1 = read_vptr(o1);
-    for (int i = 0; i < 3; ++i)
-        std::printf("  slot[%d] = %#lx\n", i, (unsigned long)vtable_slot(vp1, i));
-
-    std::printf("\n--- Derived 的 vtable 前几项\n");
-    uintptr_t vpd = read_vptr(d);
-    for (int i = 0; i < 3; ++i)
-        std::printf("  slot[%d] = %#lx\n", i, (unsigned long)vtable_slot(vpd, i));
+    const std::ptrdiff_t* vt = static_cast<const std::ptrdiff_t*>(p1);
+    std::printf("vtable[-2] offset-to-top = %td\n", vt[-2]);
+    const std::type_info* ti = reinterpret_cast<const std::type_info*>(vt[-1]);
+    std::printf("vtable[-1] typeinfo name = %s\n", ti->name());
+    std::printf("typeid(o1).name()        = %s\n", typeid(o1).name());
 }
 ```
 
-**实测输出：**
+```bash
+g++ -std=c++23 -O1 -o vtable_layout.exe vtable_layout.cpp && ./vtable_layout.exe
+```
+
+本机输出（64 位 Windows，llvm-mingw clang 23.1.1）：
 
 ```text
-sizeof(NoVirtual)  = 8   (只有两个 int)
-sizeof(OneVirtual) = 16   (多了一个 vptr)
+sizeof(NoVirtual)  = 8
+sizeof(OneVirtual) = 16
 sizeof(Derived)    = 24
-sizeof(void*)      = 8
-
---- 对象地址与 vptr
-&o1 = 00000037c31ff840  vptr(o1) = 0xa711aae0
-&o2 = 00000037c31ff850  vptr(o2) = 0xa711aae0   (同一类的对象共享 vtable)
-&d  = 00000037c31ff860  vptr(d)  = 0xa711ab10   (不同类，不同 vtable)
-
---- OneVirtual 的 vtable 前几项
-  slot[0] = 0xa7118080
-  slot[1] = 0xa71180a0
-  slot[2] = 0xa7118090
-
---- Derived 的 vtable 前几项
-  slot[0] = 0xa71180b0
-  slot[1] = 0xa71180d0
-  slot[2] = 0xa71180c0
+o1/o2 share vtable = 1
+o1/d  share vtable = 0
+vtable[-2] offset-to-top = 0
+vtable[-1] typeinfo name = 10OneVirtual
+typeid(o1).name()        = 10OneVirtual
 ```
 
-```mermaid
-flowchart TD
-  subgraph "OneVirtual 对象（16 字节）"
-    OV["偏移 0: vptr → OneVirtual 的 vtable"]
-    OA["偏移 8: int a"]
-    OB["偏移 12: int b"]
-  end
-  subgraph "OneVirtual 的 vtable"
-    V0["[0]: OneVirtual::f()"]
-    V1["[1]: OneVirtual::~OneVirtual()"]
-  end
-  subgraph "Derived 对象（24 字节）"
-    DV["偏移 0: vptr → Derived 的 vtable"]
-    DA["偏移 8: int a （基类部分）"]
-    DB["偏移 12: int b"]
-    DC["偏移 16: int c （派生新增）"]
-  end
-  subgraph "Derived 的 vtable"
-    W0["[0]: Derived::f()    ← 覆盖了"]
-    W1["[1]: Derived::~Derived()"]
-  end
-  OV --> V0
-  DV --> W0
+四件事一次看清：
+
+1. 加虚函数后对象多 8 字节（64 位），这就是 vptr。
+2. 同一类的对象共享一张 vtable（`o1` 和 `o2` 的 vptr 相同）。
+3. 示例里 `Derived` 覆盖了 `f`，所以有不同 vtable；如果派生类不覆盖任何虚函数、也不新增，编译器可能直接复用基类的 vtable。
+4. vptr 指向的地址**前面**还有两项：`-2` 是 offset-to-top，`-1` 是 typeinfo 指针。
+
+`10OneVirtual` 是 Itanium ABI 的名字改编（`10` 是长度前缀）。`typeid(o1).name()` 返回同一个字符串，说明 vtable 里的 typeinfo 就是 RTTI 用的那份。
+
+### 用编译器 dump 验证，不靠猜
+
+```bash
+clang++ -std=c++23 -Xclang -fdump-record-layouts -c vtable_layout.cpp -o vl.o
 ```
 
-**实测确认的三件事：**
+本机输出（只摘本页的类）：
 
-1. **加了虚函数后对象多了一个指针的大小**（8 字节，64 位平台）——这就是 vptr
-2. **同一类的所有对象共享同一张 vtable**（`o1` 和 `o2` 的 vptr 相同）
-3. **vptr 位于对象的最前面**（偏移 0）
+```text
+0 | struct OneVirtual
+0 |   (OneVirtual vtable pointer)
+8 |   int a
+12 |   int b
+  | [sizeof=16, dsize=16, align=8]
 
-:::info[vtable 里还有什么]
-除了虚函数指针，vtable 通常还包含：
-- 指向 RTTI 信息（`type_info`）的指针
-- 虚基类偏移
-- （Itanium ABI，GCC/Clang 用）vtable 前两项是 "offset to top" 和 "typeinfo pointer"，真正的虚函数从第 0 或第 2 项开始
+0 | struct Derived
+0 |   struct OneVirtual (primary base)
+0 |     (OneVirtual vtable pointer)
+8 |     int a
+12 |     int b
+16 |   int c
+  | [sizeof=24, dsize=20, align=8]
+```
 
-**这些是实现细节（Itanium C++ ABI），不是标准。** 别写依赖它们的代码——但理解它们能帮你调试。
+`dsize` 是数据大小、`sizeof` 含尾部填充；两者不同不代表布局有问题，只说明尾部有填充字节。GCC 没有同名的 `-fdump-record-layouts`，可以用 `pahole` 或 `offsetof` + `static_assert` 做同类验证。
+
+## 对齐与填充：顺序真的会影响大小
+
+```cpp
+struct P1 { char a; int b; char c; };
+struct P2 { int b; char a; char c; };
+```
+
+本机输出：
+
+```text
+sizeof(P1) = 12  offsets: a=0 b=4 c=8
+sizeof(P2) = 8   offsets: b=0 a=4 c=5
+alignof(P1) = 4
+```
+
+`P1` 在 `a` 后补 3 字节、在 `c` 后补 3 字节；`P2` 只在末尾补 2 字节。**把对齐要求大的成员放前面**是最简单的省内存手段，不需要 `#pragma pack`。
+
+:::warning[`#pragma pack` 的代价]
+压缩结构体会产生「成员不在自然对齐地址」的对象。访问未对齐数据在 C++ 里是未定义行为，在部分架构上直接触发异常（具体以内核手册为准），在 x86 上则可能变慢或引发原子操作失效。协议解析可以 `pack`，但解析完要拷进自然对齐的结构再用。
 :::
 
-## 多重继承下的布局
+`offsetof` 也不是随便用的：cppreference 明确规定，`type` 不是 standard-layout 时，C++17 前结果未定义，C++17 起是 conditionally-supported。带虚函数、有虚基类、数据成员访问级别不一致、有多个基类的类通常都不是 standard-layout。
+
+## 空基类优化：空类不等于零字节
+
+```cpp
+struct Empty {};
+struct HolderMember { Empty e; int x; };
+struct HolderBase : Empty { int x; };
+struct HolderNoUnique { [[no_unique_address]] Empty e; int x; };
+```
+
+本机输出：
+
+```text
+sizeof(Empty)        = 1
+sizeof(HolderMember) = 8
+sizeof(HolderBase)   = 4
+sizeof(NoUnique)     = 4
+```
+
+- 空类大小至少是 1（主流实现就是 1），否则两个同类型对象会有相同地址，无法区分。
+- 作为**基类**时，空基类可以占 0 字节（empty base optimization，EBO），所以 `HolderBase` 只有 4 字节。
+- 作为**成员**时，空类仍占 1 字节并引入填充（`HolderMember` 8 字节）；C++20 的 `[[no_unique_address]]` 允许成员与相邻成员共享地址，`HolderNoUnique` 回到 4 字节。
+
+`offsetof` 的 Notes 还指出：standard-layout 类型的首成员偏移保证为 0，所以空基类不能占据首成员的地址。
+
+## vtable 的结构
+
+```mermaid
+flowchart LR
+  O["对象<br/>偏移 0: vptr"] -->|"指向 address point"| V0["slot 0: f()"]
+  V0 --> V1["slot 1: ~OneVirtual()"]
+  V0 -.->|"slot -1"| TI["typeinfo 指针"]
+  V0 -.->|"slot -2"| OT["offset-to-top"]
+```
+
+Itanium ABI 第 2.5.2 节规定 vtable 各组件的相对顺序：vcall offsets、vbase offsets、offset-to-top、typeinfo 指针、虚函数指针。对单继承、无虚基类的类，实际就是：
+
+| 位置 | 内容 | 本机实测 |
+| --- | --- | --- |
+| `-2` | offset-to-top（到完整对象顶部的偏移） | `0` |
+| `-1` | typeinfo 指针 | `10OneVirtual` |
+| `0`、`1`… | 虚函数指针，按声明顺序 | `f`、`~OneVirtual` |
+
+对象里的 vptr 指向**虚函数指针区的第一项**（ABI 称为 address point），所以 `-1`、`-2` 是负下标。ABI 同时说明：typeinfo 指针「总是存在」，对非多态类为零；offset-to-top「总是存在」，用于从任意基类子对象找回完整对象（`dynamic_cast<void*>` 需要它）。
+
+一次虚调用要做：读 vptr → 读 slot → 间接调用。它无法内联、无法常量传播，分支预测也可能失败。具体慢多少、`final` 能救回多少，见 [虚调用的代价](./advanced-04)。
+
+## 多重继承：this 调整与 thunk
 
 ```cpp
 // multi_inherit.cpp
-#include <cstdio>
-
 struct A { virtual void fa() {} int a = 1; virtual ~A() = default; };
 struct B { virtual void fb() {} int b = 2; virtual ~B() = default; };
 struct C : A, B { int c = 3; void fa() override {} void fb() override {} };
+```
+
+本机输出：
+
+```text
+sizeof(A)=16 sizeof(B)=16 sizeof(C)=32
+offset A subobject = 0
+offset B subobject = 16
+offset B via C cast = 16
+offset B via reinterpret = 0
+```
+
+- `C` 里有两个 vptr：主基类 `A` 的子对象在偏移 0，`B` 的子对象在偏移 16。
+- `static_cast<B*>(&c)` 会加上 16；**C 风格强转 `(B*)&c` 在这里也走 `static_cast` 语义，同样加 16**。
+- 真正错的是 `reinterpret_cast<B*>(&c)`：它保持地址不变，得到一个「指向 A 子对象却当成 B」的指针，调用 `fb()` 就是未定义行为。Clang 对此有专门警告：
+
+```text
+multi_inherit.cpp:14:60: warning: 'reinterpret_cast' from class 'C *' to its base at non-zero offset 'B *' behaves differently from 'static_cast' [-Wreinterpret-base-class]
+```
+
+:::danger[「C 风格强转在多重继承下会错」是不准确的]
+C 风格强转会在 `const_cast`、`static_cast`、`reinterpret_cast` 的各种组合里按规则挑选；向上转型会选中 `static_cast`，因此会正确调整偏移。**会错的是 `reinterpret_cast`、通过 `void*` 中转、以及把基类指针当成派生类指针；不要把锅算到 C 风格强转头上。**
+:::
+
+### 编译器看到的 vtable
+
+```bash
+clang++ -std=c++23 -Xclang -fdump-vtable-layouts -c multi_inherit.cpp -o mi.o
+```
+
+本机输出（只摘 `C`）：
+
+```text
+Vtable for 'C' (11 entries).
+   0 | offset_to_top (0)
+   1 | C RTTI
+       -- (A, 0) vtable address --
+   2 | void C::fa()
+   3 | C::~C() [complete]
+   4 | C::~C() [deleting]
+   5 | void C::fb()
+   6 | offset_to_top (-16)
+   7 | C RTTI
+       -- (B, 16) vtable address --
+   8 | void C::fb()
+       [this adjustment: -16 non-virtual] method: void B::fb()
+   9 | C::~C() [complete]
+       [this adjustment: -16 non-virtual] method: B::~B()
+  10 | C::~C() [deleting]
+       [this adjustment: -16 non-virtual] method: B::~B()
+```
+
+第二张表（B 子对象对应的 secondary vtable）的 `offset_to_top` 是 `-16`，`fb` 槽里不是 `C::fb` 本身，而是一段先做 `this -= 16` 再跳转的代码——这就是 **thunk**。Itanium ABI 对 thunk 的定义是：代替目标函数被调用、用于修改参数（例如 `this`）或环境的一小段代码。
+
+| 转换方式 | 结果偏移 | 安全性 |
+| --- | --- | --- |
+| `static_cast<B*>(&c)` | 16 | 正确 |
+| `(B*)&c` | 16 | 正确（走 `static_cast`） |
+| `reinterpret_cast<B*>(&c)` | 0 | 未定义行为 |
+| `static_cast<B*>(static_cast<void*>(&c))` | 0 | 未定义行为 |
+
+## 虚继承：共享同一个基类
+
+```cpp
+struct VBase { int v = 0; virtual void f() {} virtual ~VBase() = default; };
+struct L : virtual VBase { int l = 1; };
+struct R : virtual VBase { int r = 2; };
+struct D : L, R { int d = 3; };
+```
+
+本机输出：
+
+```text
+sizeof(VBase)=16 sizeof(L)=32 sizeof(R)=32 sizeof(D)=48
+offset VBase from D = 32
+same VBase from L and R: 1
+```
+
+`D` 里只有一份 `VBase`（从 `L*` 和 `R*` 转换得到同一个地址），代价是 `L`、`R` 各多一个 vptr，`D` 48 字节。虚基类的位置不能在编译期固定（取决于完整对象），所以访问它要**再查一次表**：
+
+```text
+Vtable for 'D' (17 entries).
+   0 | vbase_offset (32)
+   1 | offset_to_top (0)
+   2 | D RTTI
+   3 | D::~D() [complete]
+   ...
+  10 | vcall_offset (-32)
+  11 | vcall_offset (0)
+  12 | offset_to_top (-32)
+  13 | D RTTI
+       -- (VBase, 32) vtable address --
+  14 | void VBase::f()
+```
+
+- **vbase offset**：从当前 vptr 加到虚基类子对象的偏移（这里是 32）。
+- **vcall offset**：通过虚基类调用被覆盖的虚函数时，用来把 `this` 调整回派生类。
+- **offset-to-top**：从该子对象回到完整对象。
+
+| 术语 | 作用 | 代价 |
+| --- | --- | --- |
+| vbase offset | 找到虚基类子对象 | 每次访问多一次表查找 |
+| vcall offset | 虚基类调用时调整 `this` | 多一次间接寻址 |
+| offset-to-top | 从任意子对象找回完整对象 | 多一项表数据 |
+
+**建议**：接口用虚继承（或纯虚接口 + 单继承）没问题；数据成员用虚继承要谨慎，对象会变大、构造顺序也更绕（虚基类最先构造）。
+
+## RTTI：`typeid` 与 `dynamic_cast`
+
+```cpp
+// rtti.cpp
+#include <cstdio>
+#include <typeinfo>
+
+struct B { virtual ~B() = default; };
+struct D : B { void hello() { std::puts("D::hello"); } };
+struct X : B {};
 
 int main() {
-    std::printf("sizeof(A) = %zu\n", sizeof(A));
-    std::printf("sizeof(B) = %zu\n", sizeof(B));
-    std::printf("sizeof(C) = %zu   (两个 vptr + 三个 int)\n", sizeof(C));
-
-    C c;
-    std::printf("&c  = %p\n", (void*)&c);
-    std::printf("(A*)&c = %p   (A 子对象在同一地址)\n", (void*)static_cast<A*>(&c));
-    std::printf("(B*)&c = %p   (B 子对象有偏移！)\n", (void*)static_cast<B*>(&c));
-    std::printf("offset of B subobject = %td\n",
-                (char*)static_cast<B*>(&c) - (char*)&c);
+    D d;
+    B* p = &d;
+    std::printf("typeid(*p).name() = %s\n", typeid(*p).name());
+    std::printf("dynamic_cast<D*> ok   = %d\n", dynamic_cast<D*>(p) != nullptr);
+    std::printf("dynamic_cast<X*> null = %d\n", dynamic_cast<X*>(p) == nullptr);
 }
 ```
 
-**实测输出：**
+本机输出：
 
 ```text
-sizeof(A) = 16
-sizeof(B) = 16
-sizeof(C) = 32   (两个 vptr + 三个 int)
-&c  = 00000093f1fffa20
-(A*)&c = 00000093f1fffa20   (A 子对象在同一地址)
-(B*)&c = 00000093f1fffa30   (B 子对象有偏移！)
-offset of B subobject = 16
+typeid(*p).name() = 1D
+dynamic_cast<D*> ok   = 1
+dynamic_cast<X*> null = 1
 ```
 
-**多重继承时对象里有多个 vptr**，`B*` 和 `C*` 的地址**不一样**——编译器在转换时插入了偏移调整。这也解释了为什么「C 风格强转 `(B*)&c`」在多重继承下会出错，必须用 `static_cast`。
+- `typeid(*p)` 对多态类型读 vtable 的 typeinfo 指针，不比较字符串，比较的是 `type_info` 对象地址。
+- `dynamic_cast` 需要沿继承图检查，比 `static_cast` 慢；失败时对指针返回 `nullptr`，对引用抛 `std::bad_cast`。
+- `-fno-rtti` 会同时关掉 `typeid` 和 `dynamic_cast`：
+
+```text
+dyncast.cpp:3:37: error: use of dynamic_cast requires -frtti
+norrti.cpp:5:49: error: use of typeid requires -frtti
+```
+
+GCC 手册补充：异常处理也会用到同样的类型信息，但 G++ 会按需生成；所以 `-fno-rtti` 不等于「异常也不能用」。
+
+## 用工具验证布局
+
+```cpp
+#include <cstddef>
+#include <type_traits>
+
+// 放在前面的类型定义之后
+static_assert(sizeof(OneVirtual) == 16);
+static_assert(sizeof(Derived) == 24);
+static_assert(offsetof(P1, b) == 4);
+static_assert(std::is_standard_layout_v<P1>);
+static_assert(!std::is_standard_layout_v<OneVirtual>);
+```
+
+| 手段 | 能回答什么 | 注意 |
+| --- | --- | --- |
+| `sizeof` / `alignof` / `offsetof` | 大小、对齐、成员偏移 | `offsetof` 只对 standard-layout 可靠 |
+| `-fdump-record-layouts`（Clang） | 每个成员的偏移、vptr、dsize | GCC 无同名选项 |
+| `-fdump-vtable-layouts`（Clang） | vtable 槽位、thunk、vbase/vcall offset | 实现细节，别写进产品 |
+| `nm -C` / `objdump -d` | vtable 符号、thunk 代码 | 需要会看符号表 |
+| `static_assert` | 把布局假设变成编译错误 | 首选，能进 CI |
+
+## 嵌入式取舍
+
+- 每个多态对象多一个 vptr：64 位 8 字节、32 位 4 字节；对象越多，RAM 越紧张。
+- 每个多态类一张 vtable，放在只读数据段（Flash）；类越多，Flash 越大。
+- 虚调用不能内联，热路径上可能比 `switch` 或模板静态分派慢；先用 [虚调用的代价](./advanced-04) 的方法量，再决定。
+- 不需要 RTTI 时用 `-fno-rtti` 省 typeinfo 与相关代码；但先确认没有 `dynamic_cast`/`typeid`。
+- 不需要异常时用 `-fno-exceptions`；两者常一起开，但要逐项验证第三方库。
+- 想「零开销多态」用 CRTP 或 concepts，见 [CRTP：编译期多态](./templates-04)。
+
+| 手段 | 收益 | 风险 |
+| --- | --- | --- |
+| `final` + 去虚拟化 | 恢复内联与常量传播 | 依赖编译器，不保证 |
+| `-fno-rtti` | 去掉 RTTI 数据与代码 | `dynamic_cast` 编译失败 |
+| `-fno-exceptions` | 去掉 unwind 表 | 不能再用 `throw` |
+| CRTP / concepts | 静态分派、可内联 | 代码体积、编译时间上升 |
+| 接口窄化（少虚函数） | vtable 小、缓存友好 | 设计要提前想清楚 |
+
+## 常见坑
+
+| 坑 | 现象 | 解法 |
+| --- | --- | --- |
+| 用 `reinterpret_cast` 向上转型 | 偏移没调整，调用错函数 | 用 `static_cast` |
+| 以为 C 风格强转一定错 | 与 `static_cast` 混淆 | 向上转型会选中 `static_cast` |
+| 对非 standard-layout 用 `offsetof` | 结果未定义/条件支持 | 改用 `static_assert` + 编译器 dump |
+| `memset(this, 0, sizeof(*this))` | 清掉 vptr，后续虚调用崩溃 | 用成员初始化 |
+| 基类析构不虚 | `delete base_ptr` 未定义行为 | 基类析构 public virtual 或 protected 非虚 |
+| 以为所有基类子对象都在偏移 0 | 多重继承下第二个基类有偏移 | 用 `static_cast`，别假设地址相等 |
+| `memcpy` 多态对象 | 不是 trivially copyable | 禁止按字节拷贝 |
+| `#pragma pack` 套在多态类上 | vptr 可能未对齐 | 只对纯数据协议结构使用 |
+| `-fno-rtti` 后仍用 `dynamic_cast` | 编译失败 | 改设计或保留 RTTI |
+| 跨 DLL/共享库比较 `type_info` | 可能不相等 | 避免跨边界比较 RTTI，边界只传枚举或字符串 |
+
+## 下一步
+
+- 虚调用到底慢多少、怎么量 → [虚调用的代价](./advanced-04)
+- 编译期多态与 CRTP → [CRTP：编译期多态](./templates-04)
+- 对象生命周期与构造顺序 → [类与对象](./classes-01)
+- 智能指针与多态对象的销毁 → [shared_ptr：控制块与引用计数](./raii-smartptr-02)
+- 编译期计算 → [constexpr](./advanced-02)
+- 回到 [C++ 主线导读](./)
+
+## 参考资料
+
+1. Itanium C++ ABI，§2.5.2 Virtual Table Components and Order：offset-to-top、typeinfo、虚函数指针、vcall/vbase offset 的顺序与含义，以及 thunk 的定义。[Itanium C++ ABI](https://itanium-cxx-abi.github.io/cxx-abi/abi.html)
+2. cppreference，Objects：对象表示、值表示、填充位与对齐要求。[Objects](https://en.cppreference.com/w/cpp/language/object)
+3. cppreference，`offsetof`：standard-layout 要求，以及 C++17 起「conditionally-supported」的规定。[offsetof](https://en.cppreference.com/w/cpp/types/offsetof)
+4. GCC 手册，C++ Dialect Options：`-fno-rtti` 关闭 `dynamic_cast`/`typeid`，异常处理按需生成类型信息的说明。[GCC C++ Dialect Options](https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html)
+5. C++ Core Guidelines：C.35（基类析构 public virtual 或 protected 非虚）、C.121（接口用纯抽象类）、C.132（不要重载虚函数）。[C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 
 ---
 
