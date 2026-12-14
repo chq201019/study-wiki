@@ -2,206 +2,387 @@
 id: tcp-ip
 title: TCP/IP 协议深入
 sidebar_position: 15
-description: 三次握手与四次挥手的状态迁移、TIME_WAIT 为什么必须存在、Nagle 与延迟确认的冲突、常见内核参数怎么调。
+description: 从 11 种状态和两个连接队列出发，讲清 TIME_WAIT、Nagle 与延迟确认、窗口与拥塞控制，以及怎么用 ss、nstat 和 sysctl 定位连接慢、断、堆积。
 ---
 
 # TCP/IP 协议深入
 
-**本课目标**：看懂 `ss` 的状态列，知道每个调优参数在解决什么。
+**本课目标**：看懂 `ss` 的每一列，知道每个状态在等谁、每个调优参数在解决什么问题，遇到“连不上、连得慢、偶发断”时能按证据排查，而不是背参数。
 
-## TCP 状态机（11 种状态）
+这一课不重复 socket API 的写法。API 细节看 [网络编程：Socket](./network)；本课只关心协议状态机、内核队列和可观测指标。
 
-![TCP 关闭流程状态机：左侧主动关闭方 FIN_WAIT_1/2 到 TIME_WAIT，右侧被动关闭方 CLOSE_WAIT 到 LAST_ACK](/img/diagrams/net-tcp-states.svg)
+## 先建立一张状态地图
 
+TCP 的 11 种状态不是“连接的生命周期装饰”，每一种都对应一个明确的等待对象：等对方的报文、等本地应用调用、或者等定时器。看不清等待对象，就会把 `CLOSE_WAIT` 当成内核问题，把 `TIME_WAIT` 当成洪水猛兽。
 
-| 状态 | 含义 | 正常吗 |
+```mermaid
+stateDiagram-v2
+    [*] --> CLOSED
+    CLOSED --> LISTEN: 被动打开
+    CLOSED --> SYN_SENT: 主动打开 / 发 SYN
+    LISTEN --> SYN_RECV: 收到 SYN / 回 SYN+ACK
+    SYN_SENT --> ESTABLISHED: 收到 SYN+ACK / 回 ACK
+    SYN_RECV --> ESTABLISHED: 收到 ACK
+    ESTABLISHED --> FIN_WAIT1: 主动 close / 发 FIN
+    FIN_WAIT1 --> FIN_WAIT2: 收到 ACK
+    FIN_WAIT2 --> TIME_WAIT: 收到 FIN / 回 ACK
+    ESTABLISHED --> CLOSE_WAIT: 收到 FIN / 回 ACK
+    CLOSE_WAIT --> LAST_ACK: 应用 close / 发 FIN
+    LAST_ACK --> CLOSED: 收到 ACK
+    FIN_WAIT1 --> CLOSING: 收到 FIN / 回 ACK
+    CLOSING --> TIME_WAIT: 收到 ACK
+    TIME_WAIT --> CLOSED: 2MSL 超时
+```
+
+| 状态 | 在等什么 | 通常出现在哪一侧 | 谁会卡在这里 |
+| --- | --- | --- | --- |
+| `LISTEN` | 等新连接的 SYN | 服务端 | 正常常驻 |
+| `SYN_SENT` | 等对方的 SYN+ACK | 主动连接方 | 对端不可达、SYN 被丢 |
+| `SYN_RECV` | 等第三次握手的 ACK | 服务端 | 半连接队列满、SYN 洪水 |
+| `ESTABLISHED` | 等数据或 ACK | 双方 | 正常 |
+| `FIN_WAIT1` | 等自己 FIN 的 ACK | 主动关闭方 | 对端不回 ACK |
+| `FIN_WAIT2` | 等对方的 FIN | 主动关闭方 | 对端应用不关；orphan 受 `tcp_fin_timeout` 限制 |
+| `CLOSE_WAIT` | 等本地应用调用 `close()` | 被动关闭方 | **应用漏关，内核不会替它关** |
+| `LAST_ACK` | 等自己 FIN 的最后一个 ACK | 被动关闭方 | 对端不回 ACK |
+| `CLOSING` | 等同时关闭时的 ACK | 双方同时关 | 罕见 |
+| `TIME_WAIT` | 等 2MSL | 主动关闭方 | 高频短连接 |
+| `CLOSED` | 无连接控制块 | 双方 | 正常终点 |
+
+状态机本身来自 RFC 9293 第 3.3.2 节。Linux 的实现细节（定时器、队列、计数器）则以内核文档和 `tcp(7)` 为准；两者不要混着背。
+
+## 连接建立：两个队列，不是一个
+
+`listen(fd, backlog)` 的 `backlog` 在 Linux 2.2 之后指的是**已完成三次握手、等待 `accept()` 的队列长度**，不是半连接队列。半连接（收到 SYN、还没收到最后 ACK）由另一个队列管理，上限是 `net.ipv4.tcp_max_syn_backlog`。
+
+两件事经常被混为一谈：
+
+| 队列 | 装什么 | 上限由谁决定 | 满了会怎样 |
+| --- | --- | --- | --- |
+| SYN 队列（半连接） | `SYN_RECV` 的请求 | `tcp_max_syn_backlog`；SYN cookies 生效时不再受它限制 | 新 SYN 被丢，客户端重传 |
+| accept 队列（全连接） | 已完成握手、等应用 `accept()` 的连接 | `listen()` 的 `backlog`，并被 `net.core.somaxconn` 静默截断 | 新连接可能被忽略或回 RST；`ListenOverflows` 增长 |
+
+这几个默认值要按内核版本来记：
+
+| 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `LISTEN` | 服务端在等连接 | ✅ |
-| `SYN_SENT` | 客户端已发 SYN，等回应 | ✅ 短暂 |
-| `SYN_RECV` | 服务端收到 SYN，等第三次握手 | ✅ 短暂 |
-| `ESTABLISHED` | 连接已建立 | ✅ |
-| `FIN_WAIT1` | 主动关闭方已发 FIN | ✅ 短暂 |
-| `FIN_WAIT2` | 已收到对方 ACK，等对方 FIN | ✅ |
-| `CLOSE_WAIT` | **被动关闭方收到 FIN，但自己还没关** | ⚠️ **堆积就是 bug** |
-| `LAST_ACK` | 被动关闭方发了 FIN，等最后 ACK | ✅ 短暂 |
-| `TIME_WAIT` | **主动关闭方等 2MSL** | ✅ **但也可能堆积** |
-| `CLOSING` | 双方同时关闭（罕见） | ✅ |
-| `CLOSED` | 已关闭 | — |
-
-:::danger[`CLOSE_WAIT` 堆积 = 你的程序忘了 `close()`]
-```bash
-ss -tan | awk '{print $1}' | sort | uniq -c | sort -rn
-#   1200 ESTABLISHED
-#    800 CLOSE_WAIT      ← 这就是问题
-```
-
-**`CLOSE_WAIT` 的含义**：对端已经关了（发了 FIN，我回了 ACK），**但我的应用还没调 `close()`**。
-
-**TCP 不会自己关**，要等应用层关。**所以堆积的唯一原因就是代码里漏了 `close()`**（或连接池没回收）。
-
-**这是纯应用层的 bug，调内核参数没用。**
-:::
-
-:::warning[`TIME_WAIT` 堆积通常不是问题]
-**`TIME_WAIT` 是主动关闭方的正常状态，持续 2MSL（Linux 默认 60 秒）。**
-
-**它存在有两个必须的理由**：
-
-1. **保证最后一个 ACK 能到达**（如果丢了，对端会重发 FIN，我还能再回 ACK）
-2. **让旧连接的残留报文在网络中消亡**，不会串到复用了同一四元组的新连接上
-
-**所以"缩短这段等待或开 `tcp_tw_reuse`"要谨慎** —— 牺牲的是正确性。
-
-**顺带纠正一个流传很广的说法**：`tcp_fin_timeout` 管的是 `FIN_WAIT_2` 的超时，**不是 `TIME_WAIT`**；`TIME_WAIT` 的 2MSL 是内核里写死的，改不了。
-
-**正确的解法是减少短连接**（改用连接池或长连接）。
-:::
+| `net.core.somaxconn` | 4096（Linux 5.4 起；之前是 128） | `listen()` 的 backlog 超过它会被静默截断 |
+| `net.ipv4.tcp_max_syn_backlog` | ≥128 MB 内存时 1024，≤32 MB 时 128 | 每个 `SYN_RECV` 请求约占 304 字节 |
+| `net.ipv4.tcp_syncookies` | 1 | 0 关闭；1 仅在 SYN 队列溢出时发；2 无条件发 |
 
 ```bash
-cat /proc/sys/net/ipv4/tcp_fin_timeout        # 默认 60
-ss -s                                          # 汇总统计
+# 看监听套接字的两个数字：Recv-Q 是当前 accept 队列，Send-Q 是上限
+ss -lnt
+
+# 看队列溢出和丢弃计数（ListenOverflows / ListenDrops）
+nstat -az | grep -i listen
+
+# 看半连接队列是否在丢包
+nstat -az | grep -i -E 'Syncookies|SYN'
 ```
 
-## 三次握手为什么不能是两次
+```c
+/* backlog 不是越大越好：它只决定“排队的已完成连接”能有多长 */
+int backlog = 512;
+if (listen(fd, backlog) < 0) {
+    perror("listen");
+    return -1;
+}
+/* 实际值还要被 /proc/sys/net/core/somaxconn 截断，可用 ss -lnt 的 Send-Q 复核 */
+```
 
-:::info[两次握手的致命问题]
+:::warning[SYN cookies 是最后手段，不是常规调优]
+`tcp_syncookies=1` 在 SYN 队列溢出时用 cookie 代替半连接状态，能扛住 SYN 洪水，但它绕过了部分 TCP 扩展，`tcp(7)` 明确说这是对协议的偏离，只应作为最后手段。常规做法是先看 `tcp_max_syn_backlog`、`somaxconn` 和应用 `accept()` 的速度。
+
+另外，SYN cookies 生效时半连接队列没有逻辑上限，`tcp_max_syn_backlog` 会被忽略；所以“加了 syncookies 还丢连接”要去看 accept 队列和应用，而不是继续加半连接上限。
+:::
+
+## 三次握手为什么不能省成两次
+
+两次握手无法让服务端确认“客户端收到了我的 SYN+ACK”。经典反例是网络里滞留的旧 SYN：
+
 ```text
 客户端发 SYN（序号 x）
   → 这个 SYN 在网络里卡了 10 秒
 客户端超时重发 SYN
-  → 连接建立、传输、关闭
-  → 然后那个卡住的旧 SYN 到达服务端
+  → 新连接建立、传输、关闭
+  → 那个卡住的旧 SYN 这时到达服务端
 
 服务端以为是新连接 → 回 SYN+ACK → 建立连接
-客户端：我没要连啊 → 这个连接永远空着，占资源
+客户端：我没要连啊 → 这个连接一直空着，占着服务端资源
 ```
 
-**第三次握手让服务端能确认"对方确实收到了我的应答"。**
-:::
+第三次握手的 ACK 让服务端确认两件事：客户端的接收通道是通的，且客户端确实要建立这个连接。序列号的选择（RFC 9293 第 3.4 节）还要求初始序列号难以预测，避免旧报文混进新连接。
 
-## 四次挥手为什么是四次
+## 关闭：四次挥手与 TIME_WAIT
 
-:::warning[因为 TCP 是全双工]
+TCP 是全双工的，两个方向要分别关闭，所以 `FIN` 和 `ACK` 通常分开发：
+
 ```text
 A: FIN          "我不发了"
-B: ACK          "知道了"      ← B 可能还有数据要发
+B: ACK          "知道了"        ← B 可能还有数据要发
 B: (继续发数据...)
 B: FIN          "我也不发了"
 A: ACK          "知道了"
 ```
 
-**收到 FIN 只代表"对方没有数据要发了"，我这边还可以继续发** —— 所以 `ACK` 和 `FIN` 必须分开发（除非此刻我也正好要关，那就是三次）。
+收到 `FIN` 只代表对方没有数据要发了，本方向仍可继续发送。只有双方都发了 `FIN` 并收到 `ACK`，连接才真正结束。主动关闭方最后进入 `TIME_WAIT`，Linux 里固定等待 60 秒（内核 `include/net/tcp.h` 的 `TCP_TIMEWAIT_LEN`，即 2MSL 的实现值）。
+
+`TIME_WAIT` 有两个不能省的作用：
+
+1. 最后一个 ACK 丢了时，对端会重发 FIN，本端还能再回一次 ACK；
+2. 让旧连接的残留报文在网络中消亡，不会串到复用了同一四元组的新连接上。
+
+围绕它有几个流传很广的错误说法：
+
+| 说法 | 事实 |
+| --- | --- |
+| “`tcp_fin_timeout` 控制 TIME_WAIT 时长” | 不对。它控制 orphan 的 `FIN_WAIT2` 超时，默认 60 秒；TIME_WAIT 的 60 秒是内核常量 |
+| “TIME_WAIT 多了就要开 `tcp_tw_reuse`” | `tcp_tw_reuse` 只影响**主动发起连接**的一方，且默认关闭；`tcp(7)` 说不要在没有专家建议时改它 |
+| “`tcp_tw_recycle` 能加速回收” | 它在 Linux 4.12 已被移除，NAT 环境下会破坏连接；老系统里还设着就删掉 |
+| “TIME_WAIT 是服务端的问题” | TIME_WAIT 出现在主动关闭方。HTTP/1.0 短连接里服务端主动关，它就在服务端 |
+
+:::danger[`CLOSE_WAIT` 堆积 = 应用忘了 `close()`]
+```bash
+ss -tan | awk 'NR>1 {print $1}' | sort | uniq -c | sort -rn
+#   1200 ESTABLISHED
+#    800 CLOSE_WAIT      ← 这就是问题
+```
+
+`CLOSE_WAIT` 表示对端已经发了 FIN、本端回了 ACK，但本地应用还没调用 `close()`。内核不会替应用关连接，所以堆积的唯一原因是代码路径漏了关闭（或连接池没回收）。这是应用层 bug，调内核参数没有用。
 :::
 
-## Nagle 算法与延迟确认的冲突
+### TIME_WAIT 复用到底要满足什么
 
-:::danger[这两个机制同时开启会造成 40ms 延迟]
-| 机制 | 行为 |
-| --- | --- |
-| **Nagle（发送端）** | 小包先攒着，等前一个包被 ACK 再发 |
-| **延迟确认（接收端）** | 收到数据后不立刻回 ACK，等 40～200ms 看有没有数据要捎带 |
+`tcp_tw_reuse=1` 不是“允许随便复用端口”，`tcp(7)` 的措辞是“在协议上安全时”才复用。实际约束至少有三层：
 
-**两者相遇：**
+1. 只作用于**主动发起连接**的一方，被动接受连接的服务端用不上；
+2. 新连接的序列号必须大于旧连接最后一个序列号，避免旧报文被新连接误收；
+3. Linux 实现还依赖时间戳选项来判断旧报文是否已经过期，所以它不是纯粹的“端口开关”。
+
+如果目标是“客户端短连接太多”，优先做连接复用、长连接或连接池；只有在确实无法改应用、且理解上述前提时，才考虑 `tcp_tw_reuse`。服务端出现大量 TIME_WAIT，正确做法是让客户端主动关、或改成短连接以外的模型，而不是在服务端调这个参数。
+
+### RST 是从哪来的
+
+`RST` 不是“连接正常结束”，而是异常终止。排查时先分清来源：
+
+| 来源 | 触发条件 | 典型现象 |
+| --- | --- | --- |
+| 目标端口没有监听 | SYN 到达时无 socket | 客户端立刻 `Connection refused` |
+| accept 队列溢出且开了 `tcp_abort_on_overflow` | 队列满，内核选择回 RST | 高峰期偶发拒绝，`ListenOverflows` 增长 |
+| 应用主动 abort | `SO_LINGER` 设为 0 后 `close()`，或直接 abort | 对端读到 `ECONNRESET` |
+| 防火墙或中间设备 | 策略拒绝、会话表超时 | 单侧看到 RST，抓包方向不对称 |
+| 半开连接上收到数据 | 一端已重启，另一端仍发数据 | 旧连接被 RST，应用需重连 |
+
+看到 RST 不要只查“网络是否通”。先确认端口、队列、应用关闭方式和中间设备，四者都可能发出 RST。
+
+### 为什么会卡在 FIN_WAIT2 或 LAST_ACK
+
+关闭阶段的两个“慢状态”经常被误判：
+
+- `FIN_WAIT2`：本端已经收到对方对自己 FIN 的 ACK，但对方还没发 FIN。如果应用已经关闭（orphan），内核最多等 `tcp_fin_timeout`（默认 60 秒）就强制回收；如果应用还持有 socket，它可以一直等。
+- `LAST_ACK`：被动关闭方发了 FIN，等最后一个 ACK。对端如果已经消失，内核会重传 FIN，直到重试耗尽。
+- `CLOSING`：双方几乎同时发 FIN，各自等对方的 ACK，通常很快过去。
+
+看到大量 `FIN_WAIT2`，先分清楚是应用还持有连接，还是 orphan 在等超时；看到 `LAST_ACK` 堆积，先确认对端是否还活着，而不是调本端参数。
+
+## Nagle 与延迟确认：40 ms 从哪来
+
+Nagle 算法在发送端攒小包：有未确认数据时，先把小数据缓存起来，等 ACK 回来再发。延迟确认在接收端攒 ACK：收到数据后不立刻回，等一会儿看有没有数据可以捎带。
+
+Linux 的延迟确认定时器有明确上下界：`TCP_DELACK_MIN` 是 40 ms，`TCP_DELACK_MAX` 是 200 ms（`include/net/tcp.h`）。两者相遇时，经典现象就是小包交互多出约 40 ms：
 
 ```text
 发送端：发了小包 A，等 ACK 才发 B
-接收端：收到 A，等 40ms 再回 ACK
-结果：B 被推迟 40ms
+接收端：收到 A，等 40 ms 再回 ACK
+结果：B 被推迟约 40 ms
 ```
 
-**这就是"小包通信时延迟莫名 40ms"的经典原因**（游戏、SSH、RPC 常见）。
-:::
+| 机制 | 在哪一侧 | 目的 | 副作用 |
+| --- | --- | --- | --- |
+| Nagle | 发送端 | 减少小包数量 | 小包被攒住，等 ACK |
+| 延迟确认 | 接收端 | 让 ACK 捎带数据、减少纯 ACK | 最多等 40～200 ms |
+| `TCP_NODELAY` | 发送端 | 关闭 Nagle | 小包变多 |
+| `TCP_CORK` | 发送端 | 主动攒包，适合拼大块 | 最多 200 ms 强制发出 |
 
 ```c
-/* 关闭 Nagle（适合小包交互） */
+/* 交互式小包（SSH、游戏、RPC、请求-响应）通常关闭 Nagle */
 int on = 1;
-setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &on, sizeof(on));
+if (setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &on, sizeof(on)) < 0) {
+    perror("TCP_NODELAY");
+}
 ```
 
 :::tip[什么时候该关 Nagle]
 | 场景 | 建议 |
 | --- | --- |
-| 交互式（SSH、游戏、RPC） | **关（`TCP_NODELAY`）** |
-| 大批量传输 | 保持开启（能减少包数） |
-| 请求-响应模式 | **关** |
+| 交互式（SSH、游戏、RPC） | 关（`TCP_NODELAY`） |
+| 请求-响应模式 | 关，否则每个请求都可能等一个延迟 ACK |
+| 大批量传输 | 保持开启，减少包数 |
+| 需要自己控制攒包边界 | 用 `TCP_CORK`，但注意 200 ms 上限 |
 
-**关掉后网络包会变多**，所以要按场景选，不是一律关。
+关掉后网络包会变多，不是所有场景都该关。先确认延迟确实来自 Nagle 加延迟确认，再改。
 :::
 
-## 常用调优参数
+## 窗口、拥塞控制与重传
 
-| 参数 | 默认 | 解决什么 |
-| --- | --- | --- |
-| `net.core.somaxconn` | 4096 | `listen()` backlog 上限 |
-| `net.ipv4.tcp_max_syn_backlog` | 1024 | 半连接队列长度 |
-| `net.ipv4.tcp_tw_reuse` | 0 | 允许复用 TIME_WAIT 连接（**出向连接**才有用） |
-| `net.ipv4.tcp_fin_timeout` | 60 | `FIN_WAIT_2` 的超时（**不是** `TIME_WAIT` 时长） |
-| `net.ipv4.tcp_keepalive_time` | 7200 | 空闲多久开始探活 |
-| `net.ipv4.tcp_syncookies` | 1 | SYN 洪水防护 |
-| `net.core.rmem_max` / `wmem_max` | 212992 | 收发缓冲区上限 |
+TCP 的发送能力受两个窗口共同限制：
 
-:::warning[`tcp_tw_reuse` 只影响"主动发起连接"的一方]
+- **接收窗口 `rwnd`**：接收方还能收多少，由接收缓冲区和对端通告决定；
+- **拥塞窗口 `cwnd`**：发送方根据网络丢包估计还能发多少，由拥塞控制算法维护。
+
+实际可发送量是 `min(cwnd, rwnd)`。链路能容纳的“在途数据”叫带宽时延积（BDP）：
+
 ```text
-客户端场景：大量短连接 → tcp_tw_reuse=1 有用
-服务端场景：TIME_WAIT 是被动关闭方产生的？
+BDP（字节） = 带宽（bit/s） ÷ 8 × RTT（秒）
 ```
 
-**注意：TIME_WAIT 出现在"主动关闭方"**。如果服务端主动关（HTTP/1.0 短连接），TIME_WAIT 就在服务端。
+| 链路 | BDP 计算 | 结果 | 含义 |
+| --- | --- | --- | --- |
+| 1 Gbit/s，RTT 20 ms | 1 000 000 000 ÷ 8 × 0.02 | 2.5 MB | 窗口小于 2.5 MB 就跑不满 |
+| 100 Mbit/s，RTT 100 ms | 100 000 000 ÷ 8 × 0.1 | 1.25 MB | 跨洲链路的常见瓶颈 |
+| 10 Mbit/s，RTT 5 ms | 10 000 000 ÷ 8 × 0.005 | 6.25 kB | 默认窗口通常够用 |
 
-**`tcp_tw_reuse` 对"接受连接"没有帮助** —— 那种情况只能减少短连接或扩大端口范围。
+TCP 头里的窗口字段只有 16 位，不启用窗口缩放时最大 64 kB；超过这个值必须协商 window scaling（`tcp(7)`）。所以高 BDP 链路上“带宽上不去”，先看窗口，而不是先怪应用。
+
+丢包后的两条恢复路径：
+
+1. **快速重传**：收到 3 个重复 ACK 就重发丢失段（内核 `TCP_FASTRETRANS_THRESH` 为 3），不必等超时；
+2. **超时重传**：RTO 到期。Linux 初始 RTO 为 1 秒（`TCP_TIMEOUT_INIT`，对应 RFC 6298），最小 RTO 为 200 ms（`TCP_RTO_MIN`），并带指数退避。
+
+初始拥塞窗口是 10 个 MSS（`TCP_INIT_CWND`，对应 RFC 6928）。慢启动阶段每收到一个 ACK 就增大 `cwnd`，到 `ssthresh` 后转入拥塞避免。丢包时 `ssthresh` 和 `cwnd` 会被下调，这就是“一丢包吞吐就掉一半”的来源。
+
+`ss -ti` 能直接看到这些量：
+
+| 字段 | 含义 | 怎么看 |
+| --- | --- | --- |
+| `cwnd` | 拥塞窗口（段数） | 长期很小说明有丢包或受限于接收窗口 |
+| `rtt` / `rttvar` | 平滑 RTT 与偏差（ms） | 和 BDP 一起算需要的窗口 |
+| `rto` | 当前重传超时（ms） | 明显大于 RTT 说明在退避 |
+| `ato` | 延迟 ACK 定时器（ms） | 40～200 ms 的来历 |
+| `wscale` | 窗口缩放因子 | 高 BDP 链路上应为非零 |
+| `ssthresh` | 慢启动阈值 | 频繁下降说明持续丢包 |
+| `retrans` | 重传计数 | 偶发可接受，持续增长要查链路 |
+
+## 调优参数：先看默认值，再决定动不动
+
+下表只列常用项。默认值来自 `tcp(7)` 和内核 `ip-sysctl` 文档；不同发行版和内核版本可能改过，改之前先 `cat` 当前值。
+
+| 参数 | 默认 | 作用 | 什么时候才动 |
+| --- | --- | --- | --- |
+| `net.core.somaxconn` | 4096 | `listen()` backlog 上限 | accept 队列溢出且应用已及时 `accept()` |
+| `net.ipv4.tcp_max_syn_backlog` | 1024（内存充足时） | 半连接队列 | SYN 队列溢出且不是攻击 |
+| `net.ipv4.tcp_syncookies` | 1 | SYN 洪水防护 | 一般保持 1，不拿来当常规扩容 |
+| `net.ipv4.tcp_tw_reuse` | 0 | 复用 TIME_WAIT 做出向连接 | 仅客户端短连接多，且理解时间戳前提 |
+| `net.ipv4.tcp_fin_timeout` | 60 | orphan `FIN_WAIT2` 超时 | 确实有大量 orphan 的 FIN_WAIT2 |
+| `net.ipv4.tcp_keepalive_time` | 7200 | 空闲多久开始探活 | 长连接需要更快发现死对端 |
+| `net.ipv4.tcp_keepalive_intvl` | 75 | 探活间隔 | 配合上一个参数 |
+| `net.ipv4.tcp_keepalive_probes` | 9 | 探活次数 | 默认约 11 分钟后放弃 |
+| `net.ipv4.ip_local_port_range` | 32768～60999 | 临时端口范围 | 出向短连接多到端口耗尽 |
+| `net.ipv4.tcp_rmem` / `tcp_wmem` | 由内核按内存计算 | 收发缓冲区 | 高 BDP 链路上窗口受限 |
+
+:::warning[不要照抄“万能调优”]
+`tcp_tw_reuse`、`tcp_syncookies=2`、把 `somaxconn` 加到几万，这些都不是通用解。`tcp(7)` 对 `tcp_tw_reuse` 的原话是“不要在没有技术专家建议时修改”；`tcp_syncookies` 是最后手段；`somaxconn` 再大，应用不 `accept()` 也只会让队列里堆更多已死连接。
+
+先定位是半连接、全连接、应用 accept、端口耗尽还是丢包，再动对应的一个参数。一次改五个参数，出了问题无法归因。
 :::
 
-:::danger[不要动 `tcp_tw_recycle`]
-**它已经在 Linux 4.12 被移除**（在 NAT 环境下会破坏连接，因为依赖时间戳且 NAT 后面多个客户端的时钟不一致）。
+### keepalive 不能替代应用层心跳
 
-**如果你的老系统里还设着它，删掉。**
-:::
+TCP keepalive 只在应用对 socket 设置了 `SO_KEEPALIVE` 后才生效。默认空闲 7200 秒才开始探活，之后每 75 秒一次、共 9 次，合计约 11 分钟才判定对端死亡（`tcp(7)` 的 `tcp_keepalive_*`）。这意味着：
 
-## 排查流程
+- 对端主机断电、网线拔掉，默认配置下要十几分钟才发现；
+- 对端进程卡死但内核仍能回 ACK 时，keepalive 完全发现不了；
+- 中间 NAT 或防火墙的连接表超时，往往比 keepalive 更早清掉会话。
 
-:::tip[按这个顺序查]
+所以长连接要有应用层心跳（带业务语义的请求-响应），keepalive 只作为内核层的兜底。两者不是二选一，而是分工不同：keepalive 看链路和主机，心跳看进程和业务。
+
+## 排查流程：从状态分布到内核计数器
+
+按下面的顺序查，每一步都留下证据：
+
 ```bash
-# ① 连接状态分布
-ss -tan | awk 'NR>1{print $1}' | sort | uniq -c | sort -rn
+# ① 状态分布：先看有没有 CLOSE_WAIT / SYN_RECV / TIME_WAIT 异常堆积
+ss -tan | awk 'NR>1 {print $1}' | sort | uniq -c | sort -rn
 
-# ② 汇总（含各种计数器）
+# ② 汇总统计
 ss -s
 
-# ③ 是不是端口耗尽
-ss -tan | grep TIME_WAIT | wc -l
-cat /proc/sys/net/ipv4/ip_local_port_range      # 可用端口范围
+# ③ 监听队列：Recv-Q 接近 Send-Q 就是 accept 跟不上
+ss -lnt
 
-# ④ 是不是 backlog 溢出（看 ListenOverflows / ListenDrops）
-nstat -az | grep -i listen
+# ④ 内核计数器：队列溢出、SYN 丢弃、重传
+nstat -az | grep -i -E 'listen|syn|retrans'
 
-# ⑤ 重传率
-nstat -az | grep -i retrans
+# ⑤ 单条连接的窗口、RTT、RTO、重传
+ss -ti dst 203.0.113.10
+
+# ⑥ 端口范围与 TIME_WAIT 数量
+cat /proc/sys/net/ipv4/ip_local_port_range
+ss -tan state time-wait | wc -l
 ```
+
+| 现象 | 先看什么 | 常见结论 |
+| --- | --- | --- |
+| 连接慢 | `SYN_SENT` / `SYN_RECV` 堆积、`nstat` 的 SYN 丢包 | 半连接队列、防火墙、对端不回 |
+| 连接被拒 | `ss -lnt` 的 Recv-Q 与 Send-Q | accept 队列满，应用 accept 太慢 |
+| 偶发超时 | `ss -ti` 的 `retrans`、`rto`，`nstat` 重传计数 | 链路丢包、缓冲区太小、RTO 退避 |
+| 吞吐上不去 | `cwnd`、`rtt`、`wscale`，算 BDP | 窗口受限或持续丢包 |
+| 固定约 40 ms 延迟 | `ss -ti` 的 `ato`，抓包看小包 | Nagle 加延迟确认 |
+| 大量 `CLOSE_WAIT` | 应用代码的关闭路径 | 漏 `close()`，调内核无用 |
+| 大量 `TIME_WAIT` | 谁主动关、是否短连接 | 改连接池/长连接，而不是缩短 2MSL |
+| 端口耗尽 | `ip_local_port_range`、`TIME_WAIT` 数 | 出向连接太多，扩端口范围或复用连接 |
+
+:::tip[抓包只抓“证据帧”]
+不要一上来就全量抓包。先根据 `ss` 定位是握手、数据传输还是关闭阶段，再用 `tcpdump` 过滤单个四元组和单个方向。比如怀疑握手慢，就只看 `tcp[tcpflags] & (tcp-syn|tcp-ack) != 0`；怀疑重传，就只看同一 seq 的重复段。全量抓包会把问题淹没在噪声里。
 :::
 
-| 现象 | 检查项 |
-| --- | --- |
-| 连接慢 | `SYN_RECV` 堆积 → backlog / syn backlog / 防火墙 |
-| 连接失败 | 端口耗尽、`somaxconn` 太小 |
-| 偶发超时 | 重传率高 → 网络质量或缓冲区太小 |
-| 吞吐上不去 | 窗口太小（`rmem`/`wmem`）、RTT 高 |
-| 40ms 延迟 | Nagle + 延迟确认 |
-| 大量 `CLOSE_WAIT` | **应用没 `close()`** |
+## 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `CLOSE_WAIT` 越积越多 | 应用没 `close()` | 修代码或连接池，调内核无效 |
+| 以为 `tcp_fin_timeout` 能缩短 TIME_WAIT | 参数管的是 FIN_WAIT2 | 减少短连接或改用长连接 |
+| 开了 `tcp_tw_reuse` 仍端口耗尽 | 它只影响出向连接且有前提 | 扩端口范围、复用连接、检查时间戳 |
+| `somaxconn` 调大仍丢连接 | accept 队列由应用消费速度决定 | 加 acceptor、减少每连接处理时间 |
+| 小包延迟 40 ms | Nagle 加延迟确认 | 交互式连接设 `TCP_NODELAY` |
+| 高 BDP 链路吞吐低 | 窗口没缩放或缓冲区太小 | 看 `wscale`，调 `tcp_rmem` / `tcp_wmem` |
+| 把 `SYN_RECV` 当攻击 | 可能只是应用 accept 慢导致回滚 | 同时看 accept 队列和 `ListenOverflows` |
+| 改了一堆 sysctl 没效果 | 没有单一变量对照 | 一次只改一个，记录前后 `ss -ti` 与 `nstat` |
 
 ## 本课自检
 
-- [ ] 能说出 11 种 TCP 状态的大致含义
-- [ ] **知道 `CLOSE_WAIT` 堆积 = 应用忘了 `close()`，调内核没用**
-- [ ] **知道 `TIME_WAIT` 有两个必须存在的理由**
-- [ ] 知道减少短连接比调参更正确
-- [ ] **能解释为什么握手是三次不是两次**
-- [ ] **能解释为什么挥手是四次（全双工）**
-- [ ] **理解 Nagle + 延迟确认造成 40ms 延迟**
-- [ ] 知道 `TCP_NODELAY` 该用在什么场景
-- [ ] 知道 `tcp_tw_reuse` 只对主动发起连接有用
-- [ ] **知道 `tcp_tw_recycle` 已被移除，别再设**
-- [ ] 会用 `ss -s` / `nstat` / `ss -tan` 做排查
+- [ ] 能说出 11 种状态各自在等什么
+- [ ] 知道 `listen()` 的 backlog 是 accept 队列，不是半连接队列
+- [ ] 知道 `somaxconn` 会静默截断 backlog，且 5.4 起默认 4096
+- [ ] 能解释三次握手为什么不能省成两次
+- [ ] 能解释 TIME_WAIT 的两个作用，知道 Linux 固定 60 秒
+- [ ] 知道 `tcp_fin_timeout` 管的是 FIN_WAIT2，不是 TIME_WAIT
+- [ ] 知道 `CLOSE_WAIT` 堆积是应用漏 `close()`，调内核没用
+- [ ] 能算出给定带宽和 RTT 的 BDP，并判断窗口是否够
+- [ ] 知道 40 ms 来自 `TCP_DELACK_MIN`，200 ms 是延迟 ACK 上限
+- [ ] 会用 `ss -tan`、`ss -lnt`、`ss -ti`、`nstat` 按顺序排查
+
+## 一页速查
+
+- 连接慢：先看 `SYN_SENT` / `SYN_RECV`，再看防火墙和半连接队列。
+- 连接被拒：先看 `ss -lnt` 的 Recv-Q/Send-Q，再看应用 `accept()` 速度。
+- 偶发超时：先看 `ss -ti` 的 `retrans` 和 `rto`，再看链路丢包。
+- 吞吐低：先算 BDP，再看 `cwnd`、`rtt`、`wscale`。
+- 固定 40 ms：先怀疑 Nagle 加延迟确认。
+- `CLOSE_WAIT`：只查应用关闭路径。
+- `TIME_WAIT`：先确认谁主动关，再决定改连接模型。
+- 端口耗尽：先看临时端口范围和出向连接数。
+- 改任何参数之前，先用 `ss -ti` 和 `nstat` 留下基线。
+
+## 参考资料
+
+- Linux man-pages：`tcp(7)`，状态、`/proc` 参数、socket 选项与默认值，https://man7.org/linux/man-pages/man7/tcp.7.html
+- Linux man-pages：`listen(2)`，backlog 语义与 `somaxconn` 截断，https://man7.org/linux/man-pages/man2/listen.2.html
+- 内核文档：IP Sysctl，`somaxconn`、`tcp_max_syn_backlog`、`tcp_fin_timeout` 等默认值与说明，https://docs.kernel.org/networking/ip-sysctl.html
+- 内核源码：`include/net/tcp.h`，`TCP_TIMEWAIT_LEN`、`TCP_DELACK_MIN/MAX`、`TCP_RTO_MIN`、`TCP_INIT_CWND` 等常量，https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/include/net/tcp.h
+- RFC 9293：TCP 状态机与序列号规则，https://www.rfc-editor.org/rfc/rfc9293.html
+- Linux man-pages：`ss(8)`，`-i` 输出字段与状态过滤，https://man7.org/linux/man-pages/man8/ss.8.html
 
 ## 下一步
 
-[网络编程：Socket](./network) 讲了具体的 API 用法。
+[网络编程：Socket](./network) 讲具体的 API 用法；[内核参数与 sysctl](./sysctl) 讲怎么安全地读写这些参数；[网络诊断工具](./tools-net) 讲抓包与连通性检查。
