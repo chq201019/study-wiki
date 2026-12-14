@@ -412,6 +412,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'EMC 测试与整改（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/emc-testing/index'},
+      items: [
+        'hardware/emc-testing/index',
+        'hardware/emc-testing/01-precompliance',
+        'hardware/emc-testing/02-fix-cases',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
