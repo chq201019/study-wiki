@@ -2,7 +2,7 @@
 id: partition-ota
 title: 分区表与 OTA
 sidebar_position: 4
-description: Flash 分区布局逐列讲解、分区表编写与尺寸计算、OTA 完整流程与回滚保护。
+description: Flash 分区表逐列与对齐约束、otadata 启动选择、esp_https_ota 与证书、回滚保护与失败恢复，附校验命令。
 ---
 
 # 分区表与 OTA
@@ -16,6 +16,16 @@ ESP32 的 Flash 是一整块连续空间，**必须切分**才能用。切错的
 
 分区表怎么切、OTA 怎么安全地升级，就是本章全部内容。
 
+## 0. 这一课的目标
+
+1. 读懂分区表的每一列，知道 offset 和 size 各自受什么约束；
+2. 说清 factory、ota_0、ota_1 与 otadata 的启动选择逻辑；
+3. 用官方工具校验分区表，而不是靠"能烧进去"；
+4. 用 `esp_https_ota` 写出带证书校验和安全回滚的升级流程；
+5. 知道升级失败、断电、新固件自检不过时，设备分别会走哪条恢复路径。
+
+前置：[组件模型与构建](./component-cmake)（OTA 通常做成独立组件）、[日志与崩溃定位](./logging-backtrace)（回滚失败要靠日志定位）。
+
 ## 1. 两种分区类型
 
 | 类型 | 用途 | 运行时可写 |
@@ -25,53 +35,78 @@ ESP32 的 Flash 是一整块连续空间，**必须切分**才能用。切错的
 
 **data 分区还按 SubType 细分**，每种 subtype 对应一种"数据格式"：
 
-| SubType | 装什么 | 谁在用 |
+| SubType | 数值 | 装什么 | 谁在用 |
+| --- | --- | --- | --- |
+| `ota` | 0x00 | OTA 切换状态（otadata） | bootloader |
+| `phy` | 0x01 | PHY 初始化数据 | PHY 组件（默认不用，数据编进固件） |
+| `nvs` | 0x02 | 键值对配置 | nvs_flash 组件 |
+| `coredump` | 0x03 | 崩溃现场转储 | espcoredump 工具 |
+| `nvs_keys` | 0x04 | NVS 加密密钥 | NVS 加密功能 |
+| `fat` | 0x81 | FAT 文件系统 | SD 卡/大容量存储 |
+| `spiffs` | 0x82 | SPIFFS 文件系统 | spiffs 组件 |
+| `littlefs` | 0x83 | LittleFS 文件系统 | littlefs 组件 |
+
+subtype 写错 = 挂载失败——文件系统组件按 subtype 找自己的分区。app 分区的 subtype 则是 `factory`（0x00）、`ota_0`～`ota_15`（0x10～0x1F）和 `test`（0x20）。
+
+## 2. 分区表：格式与硬约束
+
+### 表本身住在哪、多大
+
+分区表不是随便放的，它的位置和大小由 ROM/bootloader 约定死（Partition Tables 文档 · 开头与 Offset and Size 两节）：
+
+| 项目 | 值 | 说明 |
 | --- | --- | --- |
-| `nvs` | 键值对配置 | nvs_flash 组件 |
-| `ota` | OTA 切换状态（otadata） | bootloader |
-| `spiffs` / `littlefs` | 文件系统 | 对应文件系统组件 |
-| `fat` | FAT 文件系统 | SD 卡/大容量存储 |
-| `coredump` | 崩溃现场转储 | espcoredump 工具 |
+| 分区表偏移 | `0x8000` | 由 `CONFIG_PARTITION_TABLE_OFFSET` 控制，默认 0x8000 |
+| 表数据长度 | `0xC00` 字节 | 最多 95 个条目 |
+| 校验 | 表尾追加 MD5 | 运行时检查完整性，可用 `CONFIG_PARTITION_TABLE_MD5` 关闭 |
+| 占用空间 | 一整个扇区 `0x1000`（4 KB） | 所以第一个分区至少从 `0x9000` 开始 |
 
- subtype 写错 = 挂载失败——文件系统组件按 subtype 找自己的分区。
+`0x0`～`0x8000` 留给 bootloader（含二级 bootloader 与安全启动摘要）。**改 `CONFIG_PARTITION_TABLE_OFFSET` 时，CSV 里所有写死的 offset 都要跟着改**，否则会和分区表自己重叠。
 
-## 2. 典型分区表：逐列读懂
-
-### 单 factory（无 OTA，最简单）
-
-```csv
-# Name,   Type, SubType, Offset,  Size,   Flags
-nvs,      data, nvs,     0x9000,  0x4000,
-otadata,  data, ota,     0xd000,  0x2000,
-app0,     app,  factory, 0x10000, 0x140000,
-spiffs,   data, spiffs,  0x150000,0x60000,
-coredump, data, coredump,0x1B0000,0x10000,
-```
-
-**每一列是什么**：
+### 逐列读懂
 
 | 列 | 含义 | 举例解读 |
 | --- | --- | --- |
-| **Name** | 分区名（自己起，代码里按名引用） | `nvs` |
-| **Type** | app 或 data | app = 固件 |
-| **SubType** | 细分格式 | factory = "出厂固件" |
-| **Offset** | 距 Flash 开头多少字节（住址） | `0x10000` = 64KB 处 |
-| **Size** | 分区多大 | `0x140000` = 1.25MB |
+| **Name** | 分区名（自己起，代码里按名引用） | `nvs`、`app0` |
+| **Type** | `app` 或 `data` | app = 固件 |
+| **SubType** | 细分格式 | `factory` = 出厂固件，`ota_0` = 第一个升级槽 |
+| **Offset** | 距 Flash 开头多少字节（住址），可留空让工具算 | `0x10000` = 64 KB 处 |
+| **Size** | 分区多大，可用 `K`/`M` 后缀 | `0x140000` = 1.25 MB，`1M` = 1 MB |
+| **Flags** | 可选：`encrypted`（加密）、`readonly`（只读） | 存设备证书的分区常用 `readonly` |
 
-**Offset 的规矩**（写错 = 启动不了）：
+**Offset 与 Size 的硬约束**（写错不是警告，是构建期报错或启动失败）：
 
-- `0x0`～`0x8000` 留给 bootloader
-- `0x8000` 固定是分区表自己
-- `0x9000` 起才能放你的分区（`0x8000~0x9000` 这 4KB 也留给系统）
-- app 分区的 offset 要对齐到 `0x10000`（64KB）——所以 factory 从 `0x10000` 开始
+| 规则 | 具体要求 | 违反的后果 |
+| --- | --- | --- |
+| 分区 offset（所有类型） | 必须是 4 KB（`0x1000`）的整数倍 | `gen_esp32part.py` 报错 |
+| app 分区 offset | 必须对齐到 64 KB（`0x10000`） | 工具报错；留空时自动对齐 |
+| app 分区 size | 必须对齐到 4 KB | 工具报错 |
+| 分区不重叠 | 下一块的 offset ≥ 上一块结束 | 构建报错，或运行时随机死 |
+| `otadata` 大小 | 应为 `0x2000`（两个扇区） | 掉电时可能丢掉启动状态 |
+| NVS 大小 | 官方建议至少 `0x3000`，默认模板 `0x6000`（单 app）/`0x4000`（双 OTA） | 存不下 WiFi 校准数据与业务键值 |
 
-**Size 的读法**：`0x4000` = 16384 = 16KB（NVS，IDF 双 OTA 模板的默认大小）；`0x140000` = 1310720 = 1.25MB。**算术都是十六进制乘法，写分区表时先拿计算器换算，别心算**。
+**Size 的读法**：`0x4000` = 16384 = 16 KB；`0x140000` = 1310720 = 1.25 MB；`1M` = 1024 × 1024 字节。**算术都是十六进制乘法，写分区表时先拿计算器换算，别心算**。
+
+### 单 factory（无 OTA，最简单）
+
+官方 `partitions_singleapp.csv` 模板（offset 留空，由工具自动排）：
+
+```csv
+# Name,   Type, SubType, Offset,  Size, Flags
+nvs,      data, nvs,     ,        0x6000,
+phy_init, data, phy,     ,        0x1000,
+factory,  app,  factory, ,        1M,
+```
+
+这个模板没有 OTA，所以**不需要 otadata**。`factory` 是 bootloader 默认启动的分区，OTA 永远不会更新它。
 
 ### 双 OTA（推荐，联网项目标配）
 
-![ESP32-S3 16MB Flash 双 OTA 分区布局：bootloader、分区表、nvs、otadata、app0/app1 各占一段](/img/diagrams/esp32-flash-partition.svg)
+![ESP32-S3 4 MB Flash 双 OTA 分区布局：bootloader、分区表、nvs、otadata、app0/app1 各占一段](/img/diagrams/esp32-flash-partition.svg)
 
-上图的**宽度就是真实占比**——`app0` 和 `app1` 各吃掉约 1.81MB，几乎占了整个 Flash。这解释了为什么带 WiFi + TLS 的固件很容易写不下：你只有一个 app 分区的空间可用。
+上图的**宽度就是真实占比**——两个 app 槽各吃掉约 1.81 MB，几乎占了整个 Flash。这解释了为什么带 WiFi + TLS 的固件很容易写不下：你只有一个 app 分区的空间可用。
+
+一个 4 MB Flash 的自定义布局示例（16 MB 的板子只要把两个 app 槽的 Size 加大，对齐规则不变）：
 
 ```csv
 # Name,   Type, SubType, Offset,  Size,     Flags
@@ -83,7 +118,7 @@ spiffs,   data, spiffs,  0x3B0000, 0x40000,
 coredump, data, coredump,0x3F0000, 0x10000,
 ```
 
-**为什么要有两个 app 分区？** OTA 升级的本质矛盾：升级过程中断电，设备不能变砖。双分区的解法极其优雅：
+**为什么要有两个 app 分区？** OTA 升级的本质矛盾：升级过程中断电，设备不能变砖。双分区的解法极其优雅（OTA 文档 · OTA Process Overview 称之为 Safe update mode）：
 
 1. 现在运行的是 `ota_0`
 2. 升级时新固件**写进 `ota_1`**（ota_0 里正在跑的旧固件完好无损）
@@ -92,10 +127,26 @@ coredump, data, coredump,0x3F0000, 0x10000,
 
 **任一时刻 Flash 里都有一个能启动的固件**——这是 OTA 可靠性的全部根基。单 factory 分区做不到（升级就是往自己脚下拆砖）。
 
-### 核对尺寸
+没有 `factory` 分区时，otadata 为空的情况下 bootloader 会启动**第一个可用的 OTA 槽**（通常是 `ota_0`）。所以"纯 OTA 布局"是合法的，还能省下 1 MB 给 app 槽。
+
+## 3. 分区表校验：别等烧进去才发现
+
+```bash
+# 把 CSV 解析成可读表格并打印（构建时也会自动跑）
+python $IDF_PATH/components/partition_table/gen_esp32part.py partitions.csv
+
+# CSV ↔ 二进制互转
+python $IDF_PATH/components/partition_table/gen_esp32part.py partitions.csv build/partitions.bin
+python $IDF_PATH/components/partition_table/gen_esp32part.py build/partitions.bin
+
+# 让构建系统打印当前工程的分区表摘要
+idf.py partition-table
+```
+
+分区表重叠或越界是最阴险的错误——编译全通过，运行时随机死。**改完分区表必跑一次 `idf.py partition-table`**，确认每块的 offset、size 和实际 Flash 容量对得上。
 
 :::danger[算清楚尺寸，别心算]
-`0x1D0000` = 1900544 字节 ≈ 1.81MB。带 WiFi + TLS + BLE 的固件很容易超过这个数。
+`0x1D0000` = 1900544 字节 ≈ 1.81 MB。带 WiFi + TLS + BLE 的固件很容易超过这个数。
 
 核对方法：
 
@@ -107,16 +158,7 @@ idf.py size        # 看 app 实际占用
 **宁可少留文件系统，也别让 app 装不下**——文件系统可以小，固件装不下直接 OTA 失败。留 10% 余量给后续加功能。
 :::
 
-### 用工具验证分区表
-
-```bash
-python $IDF_PATH/components/partition_table/gen_esp32part.py partitions.csv
-# 直接把 CSV 解析成可读表格输出，能立刻发现重叠/越界
-```
-
-分区表重叠或越界是最阴险的错误——编译全通过，运行时随机死。**改完分区表必跑一次这个命令**。
-
-## 3. 在 menuconfig 里切换
+## 4. 在 menuconfig 里切换
 
 ```bash
 idf.py menuconfig
@@ -132,7 +174,7 @@ idf.py -D PARTITION_TABLE_FILENAME=partitions.csv build
 
 换过分区表后**必须 `idf.py fullclean`**，再 `idf.py erase_flash`（旧固件占着老地址，不清会撞）然后重新烧录——分区表一变，Flash 的"户口本"就全变了。
 
-## 4. OTA 的完整流程
+## 5. OTA 的完整流程
 
 ### 手工流程（理解原理用）
 
@@ -151,14 +193,50 @@ flowchart TD
   J -->|否| L[自动回滚到旧固件]
 ```
 
-每一步失败都**不碰正在运行的旧固件**——这就是双分区买来的从容。
+每一步失败都**不碰正在运行的旧固件**——这就是双分区买来的从容。四个关键函数的分工：
 
-### 实际项目用 esp_https_ota（一行流）
+| 函数 | 做什么 | 失败时 |
+| --- | --- | --- |
+| `esp_ota_begin` | 找到下一个更新分区，擦除并开始写 | 分区不够大/没有 OTA 槽 |
+| `esp_ota_write` | 追加一块数据（可多次调用） | Flash 写失败、句柄失效 |
+| `esp_ota_end` | 校验整份镜像（magic、校验和、芯片型号） | 镜像不完整/不是本芯片的固件 |
+| `esp_ota_set_boot_partition` | 把目标分区写进 otadata，下次启动它 | otadata 写失败 |
 
-官方把"下载+写入+校验+切换"封装成一个函数：
+### otadata：一张会掉电保护的"便条"
+
+otadata 里没有固件，只有一个 `ota_seq` 计数器，指向下次该从哪个 OTA 槽启动（OTA 文档 · OTA Data Partition）。它有两个重要设计：
+
+- **占两个扇区 `0x2000`**：两个扇区独立擦写、内容互为备份；不一致时用计数器判断哪个更新，所以写到一半掉电也不会丢状态。
+- **空（全 0xFF）= 出厂状态**：bootloader 启动 `factory` 分区；没有 factory 就启动第一个可用 OTA 槽。
+
+### 回滚状态机
+
+打开 `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` 后，一次 OTA 会经历这些状态：
+
+| 状态 | 谁写的 | 含义 |
+| --- | --- | --- |
+| `ESP_OTA_IMG_NEW` | `esp_ota_set_boot_partition` | 新固件，还没启动过 |
+| `ESP_OTA_IMG_PENDING_VERIFY` | bootloader | 已启动一次，等应用自检确认 |
+| `ESP_OTA_IMG_VALID` | `esp_ota_mark_app_valid_cancel_rollback` | 确认可用，不再回滚 |
+| `ESP_OTA_IMG_INVALID` | `esp_ota_mark_app_invalid_rollback_and_reboot` | 明确不可用 |
+| `ESP_OTA_IMG_ABORTED` | bootloader | 没确认就再次重启，视为失败 |
+
+关键规则：**新固件只有一次启动机会**。bootloader 第一次启动它时把状态改成 `PENDING_VERIFY`；应用如果没在本次运行里确认，下次重启就变成 `ABORTED`，自动回滚到旧固件。所以自检要**尽快**做完，避免"自检还没完就掉电"被误判。
+
+## 6. esp_https_ota：把下载、校验、切换封成一条流水线
 
 ```bash
 idf.py add-dependency "espressif/esp_https_ota"
+```
+
+升级地址建议放进 Kconfig（`string` 类型），换服务器只改配置、不改代码：
+
+```kconfig
+config OTA_FIRMWARE_URL
+    string "Firmware URL"
+    default ""
+    help
+      完整固件地址，例如 ota.example.com/app.bin（前面补上 https 协议头）
 ```
 
 ```c
@@ -166,7 +244,7 @@ idf.py add-dependency "espressif/esp_https_ota"
 
 esp_https_ota_config_t ota_cfg = {
     .http_config = &(esp_http_client_config_t){
-        .url = "https://my-server.com/firmware.bin",
+        .url = CONFIG_OTA_FIRMWARE_URL,               // 由 menuconfig 提供
         .crt_bundle_attach = esp_crt_bundle_attach,   // 校验服务器证书
         .timeout_ms = 10000,
     },
@@ -180,52 +258,40 @@ if (ret == ESP_OK) {
 }
 ```
 
+`esp_https_ota_config_t` 里几个值得知道的开关（ESP HTTPS OTA 文档）：
+
+| 字段 | 作用 | 什么时候用 |
+| --- | --- | --- |
+| `http_config` | 底层 HTTP 配置：URL、证书、超时、鉴权头 | 必填 |
+| `partial_http_download` | 把镜像拆成多次 HTTP 请求下载 | 内存紧、mbedTLS 接收缓冲想调小 |
+| `max_http_request_size` | 每次请求的最大字节数 | 配合上一项，如 4 KB |
+| `ota_resumption` | 断点续传：从上一次已写入的字节继续 | 网络差、镜像大、流量贵 |
+| `ota_image_bytes_written` | 续传起点（上次写了多少字节） | 配合 `ota_resumption` |
+| `decrypt_cb` | 预加密固件的解密回调 | 用 esp_encrypted_img 方案时 |
+
+**分片下载能省多少内存**：mbedTLS 接收缓冲默认 16 KB；把 `partial_http_download` 打开、`max_http_request_size` 设为 4 KB，接收缓冲可以降到 4 KB，官方给的预期是省下约 **12 KB** RAM。代价是 HTTP 请求次数变多，且服务器若用 chunked 编码就无法分片（总长度未知）。
+
+**断点续传**解决的是"下到 90% 断网"：把已写字节数存进 NVS，下次从该偏移发 Range 请求，而不是从头再来。
+
 **实际产品的 OTA 任务 = 版本检查 + esp_https_ota + 回滚自检**三段式：
 
-1. 启动后连服务器问"最新版本号是多少"，比自己的新才升级（不必每次都下 2MB）
-2. 调 esp_https_ota
+1. 启动后连服务器问"最新版本号是多少"，比自己的新才升级（不必每次都下 2 MB）
+2. 调 `esp_https_ota`
 3. 重启后跑自检，通过就标记有效（见下）
 
-### 关键：回滚保护（必须做）
-
-新固件可能"能启动但功能坏了"——比如 WiFi 库改了个参数连不上网。这时设备会**无限重启或变哑巴**，用户手里没有任何办法。回滚机制的解法：
-
-1. 新固件启动后**先不标记有效**，bootloader 给它一次机会
-2. 固件跑自检：能连上服务器、关键外设正常
-3. 自检通过 → `esp_ota_mark_app_valid_cancel_rollback()`，从此平安
-4. **如果直到下次重启都没标记有效** → bootloader 判定新固件废了，自动切回旧固件
-
-启用回滚需要在 menuconfig 打开：
-
-```bash
-idf.py menuconfig
-# Partition Table → App update rollback → Enable → ON
-```
-
-```c
-void app_main(void) {
-    // ... 基础初始化 ...
-    if (self_test_ok()) {                                   // 自检：连网 + 外设
-        esp_ota_mark_app_valid_cancel_rollback();           // 自检过了，取消回滚计时
-    }
-    // 没过就什么都不做——下次重启 bootloader 自动回滚
-}
-```
-
-:::caution[开了回滚就要想清楚"自检够不够严"]
-自检太松（只判"跑到了 app_main"）等于没回滚保护；太严（服务器忙就判失败）会把好固件回滚掉。**标准：只要"能联网 + 核心功能自证"就算过**。
-:::
-
-## 5. HTTPS OTA（生产必做）
+## 7. HTTPS 与证书：生产必做
 
 HTTP 升级 = 任何同一网络里的人都能给你刷固件（甚至伪装成你的服务器）。正式产品必须：
 
 - **HTTPS**：确保连到的是真服务器、数据没被篡改
 - **固件签名**：防止"服务器被攻破后推恶意固件"（见 [安全章节](../l6-system/security)）
 
-esp_https_ota 配置里加证书验证即可（上面代码里的 `crt_bundle_attach`——用乐鑫内置的根证书库自动校验常见 CA）。
+证书校验有两个易错点：
 
-自建服务器测试时可以先生成自签证书，把证书 pem 塞进固件：
+1. **要放根证书，不是中间证书**。官方明确说服务器端的 root 证书有效期最长、最稳定，中间证书会轮换。
+2. **可以用证书 bundle 代替单张 PEM**。`crt_bundle_attach = esp_crt_bundle_attach` 会带上乐鑫维护的常见 CA 根证书库，省去手工更新。
+
+自建服务器测试时可以先生成自签证书，把证书 PEM 塞进固件。下面用局域网地址 `192.168.1.100:8443` 举例，完整 URL 同样从 `CONFIG_OTA_FIRMWARE_URL` 读：
 
 ```cmake
 target_add_binary_data(${COMPONENT_LIB} "certs/server.pem" PEM)
@@ -233,23 +299,120 @@ target_add_binary_data(${COMPONENT_LIB} "certs/server.pem" PEM)
 
 ```c
 esp_http_client_config_t http_cfg = {
-    .url = "https://192.168.1.100:8443/firmware.bin",
+    .url = CONFIG_OTA_FIRMWARE_URL,
     .cert_pem = (const char *)server_cert_pem_start,   // 信任这一张证书
 };
 ```
 
-## 6. 排查
+## 8. 回滚保护：必须做
 
-| 症状 | 检查 |
-| --- | --- |
-| 启动日志报 `Invalid partition table` | 分区表偏移与实际不符；重叠/越界（用 gen_esp32part 验证） |
-| `app partition is not bootable` | otadata 指向的分区无效——erase_flash 重烧 |
-| 固件装不下 | `idf.py size` 看占用；改大 app 分区或裁剪功能 |
-| OTA 写到一半断电 | 正常，旧分区仍可启动；重启后可重试 |
-| 升级后反复重启 | 回滚自检没通过——看新固件的自检日志，调整自检标准 |
-| OTA 一直失败 `ESP_ERR_OTA_VALIDATE_FAILED` | 下载的文件不完整/不是合法固件——检查 URL 和服务器 |
-| 升级时死机 | 升级任务里同时访问了 Flash（NVS/文件系统）——OTA 期间禁止 |
+新固件可能"能启动但功能坏了"——比如 WiFi 库改了个参数连不上网。这时设备会**无限重启或变哑巴**，用户手里没有任何办法。回滚机制就是为这个场景设计的。
+
+先打开回滚：
+
+```bash
+idf.py menuconfig
+# Partition Table → App update rollback → Enable → ON
+```
+
+然后在应用启动时判断"这是不是一次待验证的启动"：
+
+```c
+void app_main(void) {
+    const esp_partition_t *running = esp_ota_get_running_partition();
+    esp_ota_img_states_t state;
+    if (esp_ota_get_state_partition(running, &state) == ESP_OK
+        && state == ESP_OTA_IMG_PENDING_VERIFY) {
+        if (self_test_ok()) {                       // 自检：连网 + 外设
+            esp_ota_mark_app_valid_cancel_rollback();
+        } else {
+            esp_ota_mark_app_invalid_rollback_and_reboot();
+        }
+    }
+    // 正常业务...
+}
+```
+
+两种失败路径都通向旧固件：
+
+- **应用能跑但自检不过** → 主动调 `esp_ota_mark_app_invalid_rollback_and_reboot()`，立刻标记 INVALID 并重启回旧固件；
+- **应用根本跑不到这段代码**（启动即崩、看门狗复位、掉电）→ bootloader 下次启动把 `PENDING_VERIFY` 改成 `ABORTED`，自动回滚。
+
+:::caution[开了回滚就要想清楚"自检够不够严"]
+自检太松（只判"跑到了 app_main"）等于没回滚保护；太严（服务器忙就判失败）会把好固件回滚掉。**标准：只要"能联网 + 核心功能自证"就算过**。自检要放在启动早期、尽量快，别把"用户配置完"这种几小时后才发生的事当自检条件。
+:::
+
+### 防降级：anti-rollback
+
+回滚保护防的是"新固件坏"，防不了"攻击者把设备刷回有漏洞的旧版本"。`CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK` 用 eFuse 里的 `secure_version` 做单调计数器：固件镜像里的安全版本必须 ≥ 芯片里的值，低于就拒绝启动并擦除该镜像。
+
+| 机制 | 防什么 | 靠什么 | 代价 |
+| --- | --- | --- | --- |
+| App rollback | 新固件启动失败/自检不过 | otadata 状态 | 新固件只有一次启动机会 |
+| Anti-rollback | 刷回旧的有漏洞版本 | eFuse `secure_version` | eFuse 位宽有限，只能升不能降；factory/test 分区不参与 |
+
+## 9. 升级失败与恢复路径
+
+| 症状 | 真正发生了什么 | 恢复动作 |
+| --- | --- | --- |
+| 启动日志报 `Invalid partition table` | 分区表偏移与实际不符；重叠/越界 | 用 `gen_esp32part.py` 验证，`erase_flash` 重烧 |
+| `app partition is not bootable` | otadata 指向的分区无效 | `erase_flash` 重烧，或 `otatool.py erase_otadata` 清状态 |
+| 固件装不下 | app 分区小于镜像 | `idf.py size` 看占用；改大 app 分区或裁剪功能 |
+| OTA 写到一半断电 | 旧分区仍完好 | 正常现象，重启后可重试；开了续传可从断点继续 |
+| 升级后反复重启 | 新固件自检没通过或启动即崩 | 回滚保护应自动回旧固件；查新固件的 panic 日志 |
+| `ESP_ERR_OTA_VALIDATE_FAILED` | 下载的文件不完整/不是合法固件 | 检查 URL、镜像是否被截断、是否下成了 HTML 错误页 |
+| 升级时死机 | 升级任务同时访问了 Flash（NVS/文件系统） | OTA 期间禁止写 NVS/文件系统；必要时加互斥 |
+| 回滚后仍是新固件 | 回滚没启用，或自检从未调用确认 | 确认 `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` 已开 |
+
+## 10. 差分与压缩升级：什么时候值得
+
+每次 OTA 都下整包，流量和下载时间都浪费在"没变的 95%"上。差分升级只下新旧固件的差异补丁，理论上能把包体压到很小。
+
+ESP-IDF 的差分方案是 `esp_delta_ota` 组件（idf-extra-components），它用 `detools`（≥0.49.0）在服务器端生成补丁，设备端在下载过程中边解压边写入 OTA 分区。官方列的优点是：补丁比整包小、**不需要额外的 patch 分区**、不需要改 bootloader、已经出货的设备也能用。
+
+| 方案 | 下载体积 | 设备端开销 | 服务器复杂度 | 适用 |
+| --- | --- | --- | --- | --- |
+| 整包 OTA | 最大 | 最低 | 最低 | 默认，最稳 |
+| 差分 OTA | 小（取决于版本差异） | 解压 + 打补丁，CPU 和 RAM 更高 | 要为每个旧版本生成补丁 | 流量敏感、版本迭代频繁 |
+| 压缩整包 | 较小 | 解压 | 低 | 网络慢但 CPU 有余量 |
+
+取舍的关键不是"能省多少"，而是**你能不能为每个在网版本都生成正确的补丁**。现场版本一多，补丁矩阵会迅速失控；小团队通常先用整包，等 OTA 成本真的成为问题时再上差分。
+
+## 11. 验证清单
+
+OTA 不能"跑通一次"就上线。至少按下表验一遍：
+
+| 验证项 | 怎么做 | 通过标准 |
+| --- | --- | --- |
+| 分区表合法 | `idf.py partition-table` | 无重叠、无越界、app 对齐 64 KB |
+| 双槽可切换 | 连续 OTA 两次 | 两次都成功，otadata 指向正确槽 |
+| 断电可恢复 | 下载到一半拔电再上电 | 旧固件正常启动，可重试 |
+| 坏固件可回滚 | 故意推一个启动即崩的固件 | 自动回到旧固件，且能再次 OTA |
+| 证书校验生效 | 用错误证书/域名访问 | 连接失败，不会写入分区 |
+| 版本检查生效 | 服务器版本不高于设备 | 不下载、不重启 |
+| 空间足够 | `idf.py size` 对比 app 分区 | 镜像 ≤ 分区大小，留 ≥10% 余量 |
+
+## 12. 常见坑
+
+| 坑 | 现象 | 正确做法 |
+| --- | --- | --- |
+| app 分区没对齐 64 KB | `gen_esp32part.py` 报错 | offset 留空让工具算，或手动写 0x10000 的倍数 |
+| 改完分区表没 `erase_flash` | 启动随机失败或读到旧数据 | `fullclean` + `erase_flash` + 重烧 |
+| 忘了 `otadata` 分区 | OTA 函数报找不到分区 | 双槽布局必须加 `data, ota, 0x2000` |
+| otadata 写成 4 KB | 掉电时启动状态可能丢 | 固定 `0x2000`（两个扇区） |
+| 回滚开着但从不确认 | 每次 OTA 后都回滚 | 自检通过后调 `esp_ota_mark_app_valid_cancel_rollback` |
+| 自检里做耗时操作 | 自检没完就掉电，被误判失败 | 自检只做"联网 + 核心外设"，尽早完成 |
+| OTA 时写 NVS | 升级任务死机/看门狗 | 升级期间暂停其它 Flash 写入 |
+| 用中间证书做校验 | 证书轮换后全部设备连不上 | 用根证书或证书 bundle |
+
+## 参考资料
+
+- [ESP-IDF 分区表（表结构、subtype、offset/size 约束、gen_esp32part.py）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html)
+- [ESP-IDF OTA（otadata、安全/非安全更新、回滚状态机、anti-rollback）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html)
+- [ESP-IDF ESP HTTPS OTA（证书、分片下载、断点续传、事件）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/esp_https_ota.html)
+- [ESP-IDF Core Dump（coredump 分区与大小估算）](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/core_dump.html)
+- [esp_delta_ota 组件（差分升级与 detools）](https://github.com/espressif/idf-extra-components/tree/master/esp_delta_ota)
 
 ## 下一步
 
-[日志与崩溃定位](./logging-backtrace)
+分区与升级都通了，回到工程化主线补最后一块：[日志与崩溃定位](./logging-backtrace)；或者从 [组件模型与构建](./component-cmake) 重新梳理一遍模块边界。
