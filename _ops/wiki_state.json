@@ -1505,8 +1505,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 193 行补到 339 行：ESP-IDF 组件模型（idf_component_register、REQUIRES/PRIV_REQUIRES、include 目录）、CMake 目标与作用域、依赖方向与循环依赖、接口头文件、Kconfig、可复用组件与单测；≥3 段代码、依赖 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 6
+      "notes": "从 193 行补到 339 行：ESP-IDF 组件模型（idf_component_register、REQUIRES/PRIV_REQUIRES、include 目录）、CMake 目标与作用域、依赖方向与循环依赖、接口头文件、Kconfig、可复用组件与单测；≥3 段代码、依赖 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l2-programming-model/freertos.mdx": {
       "title": "FreeRTOS 多任务",
@@ -1547,11 +1546,11 @@
     "docs/course/l2-programming-model/logging-backtrace.mdx": {
       "title": "日志与崩溃定位",
       "section": "course/l2-programming-model",
-      "lines": 294,
+      "lines": 300,
       "status": "verified",
       "lane": "V",
       "round": 26,
-      "claim_score": 22,
+      "claim_score": 24,
       "desc_len": 76,
       "issues": [],
       "claims_checked": 0,
@@ -1580,17 +1579,16 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 197 行补到 294 行：日志分级与模块标签、环形缓冲与脱机日志、panic handler 与 backtrace 解析、addr2line/xtensa 工具链、栈溢出与看门狗、core dump、日志开销与生产取舍；≥3 段命令、日志链路 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 197 行补到 294 行：日志分级与模块标签、环形缓冲与脱机日志、panic handler 与 backtrace 解析、addr2line/xtensa 工具链、栈溢出与看门狗、core dump、日志开销与生产取舍；≥3 段命令、日志链路 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l2-programming-model/partition-ota.mdx": {
       "title": "分区表与 OTA",
       "section": "course/l2-programming-model",
-      "lines": 301,
+      "lines": 302,
       "status": "verified",
       "lane": "V",
       "round": 26,
-      "claim_score": 32,
+      "claim_score": 33,
       "desc_len": 64,
       "issues": [],
       "claims_checked": 0,
@@ -1619,8 +1617,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 181 行补到 301 行：分区表布局、factory/ota_0/ota_1/otadata、大小估算与对齐、NVS/phy 分区、OTA 流程与回滚、差分/压缩、版本号与防降级、失败恢复；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 181 行补到 301 行：分区表布局、factory/ota_0/ota_1/otadata、大小估算与对齐、NVS/phy 分区、OTA 流程与回滚、差分/压缩、版本号与防降级、失败恢复；≥3 段代码、状态机 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/course/l2-programming-model/ring-buffer.mdx": {
       "title": "环形缓冲：中断与任务之间怎么传数据",
@@ -1830,12 +1827,12 @@
     "docs/course/l4-peripherals/gpio.mdx": {
       "title": "GPIO 与中断",
       "section": "course/l4-peripherals",
-      "lines": 177,
+      "lines": 341,
       "status": "expanded",
       "lane": "E1",
       "round": 26,
-      "claim_score": 24,
-      "desc_len": 47,
+      "claim_score": 38,
+      "desc_len": 102,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1923,12 +1920,12 @@
     "docs/course/l4-peripherals/touch-camera.mdx": {
       "title": "触摸与摄像头",
       "section": "course/l4-peripherals",
-      "lines": 122,
+      "lines": 294,
       "status": "expanded",
       "lane": "E1",
       "round": 26,
-      "claim_score": 18,
-      "desc_len": 52,
+      "claim_score": 24,
+      "desc_len": 69,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -5040,11 +5037,11 @@
     "docs/hardware/index.mdx": {
       "title": "硬件开发",
       "section": "hardware",
-      "lines": 92,
+      "lines": 93,
       "status": "polished",
       "lane": "Q",
       "round": 26,
-      "claim_score": 6,
+      "claim_score": 8,
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
@@ -10090,8 +10087,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 cppreference Exceptions 与本机 clang 实测核对 31 条：正确 27、已改正 4。四个异常安全等级、copy-and-swap、标准库约定大体正确；nothrow/nofail 拆分、-fno-exceptions 归因、noexcept 行号、`<cstddef>` 已改。",
-      "source_count": 5
+      "notes": "对 cppreference Exceptions 与本机 clang 实测核对 31 条：正确 27、已改正 4。四个异常安全等级、copy-and-swap、标准库约定大体正确；nothrow/nofail 拆分、-fno-exceptions 归因、noexcept 行号、`<cstddef>` 已改。"
     },
     "docs/software/cpp/advanced-02.mdx": {
       "title": "02 constexpr：编译期计算",
@@ -10146,8 +10142,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 Itanium ABI、cppreference 与本机 clang 实测核对 33 条：正确 27、已改正 6、降级 1。对象布局、vtable、多继承大体正确；派生类 vtable、EBO/offsetof、-fno-rtti、去虚化、EBO 输出标签、多重继承警告前缀已改。",
-      "source_count": 5
+      "notes": "对 Itanium ABI、cppreference 与本机 clang 实测核对 33 条：正确 27、已改正 6、降级 1。对象布局、vtable、多继承大体正确；派生类 vtable、EBO/offsetof、-fno-rtti、去虚化、EBO 输出标签、多重继承警告前缀已改。"
     },
     "docs/software/cpp/advanced-04.mdx": {
       "title": "04 虚调用的代价",
@@ -10269,8 +10264,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 GCC Warning Options、Clang sanitizer 文档、cppreference UB 与本机 clang 23.1.1 实跑核对 32 条：正确 26、已改正 6。警告等级、sanitizer 平台/开销、UB 例子、clang-tidy 配置大体正确；-Wconversion/-Wsign-conversion、LSan、MSan 的 libc 范围、两处行号已改。",
-      "source_count": 9
+      "notes": "对 GCC Warning Options、Clang sanitizer 文档、cppreference UB 与本机 clang 23.1.1 实跑核对 32 条：正确 26、已改正 6。警告等级、sanitizer 平台/开销、UB 例子、clang-tidy 配置大体正确；-Wconversion/-Wsign-conversion、LSan、MSan 的 libc 范围、两处行号已改。"
     },
     "docs/software/cpp/build.mdx": {
       "title": "构建与工具链（分页版）",
@@ -11783,8 +11777,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "软件板块首页加「BLE Mesh 专线」提示块与「下一步」入口，指向 ./ble-mesh/，三条主线叙述与 mermaid 未动。",
-      "source_count": 0
+      "notes": "软件板块首页加「BLE Mesh 专线」提示块与「下一步」入口，指向 ./ble-mesh/，三条主线叙述与 mermaid 未动。"
     },
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
@@ -16597,8 +16590,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ESP32-C6 DS、RFC 4944/6282/6775、OpenThread 文档与源码、ESP-IDF 文档核对 50 条：正确 41、已改正 9、降级 2。信道/速率、地址体系、角色上限、OTBR、配网与 CLI 大体正确；DSSS 依据、物理层数字、共存章节、SED 多播、ML-EID 措辞、child table R/D/N、standby ECD、Matter-Zigbee Bridge、自愈验收已改。",
-      "source_count": 13
+      "notes": "对 ESP32-C6 DS、RFC 4944/6282/6775、OpenThread 文档与源码、ESP-IDF 文档核对 50 条：正确 41、已改正 9、降级 2。信道/速率、地址体系、角色上限、OTBR、配网与 CLI 大体正确；DSSS 依据、物理层数字、共存章节、SED 多播、ML-EID 措辞、child table R/D/N、standby ECD、Matter-Zigbee Bridge、自愈验收已改。"
     },
     "docs/software/matter-thread/02-matter.mdx": {
       "title": "Matter：数据模型、配网与控制器",
@@ -16691,7 +16683,7 @@
     "docs/software/ble-mesh/01-provisioning.mdx": {
       "title": "配网与角色：把节点拉进网络",
       "section": "software/ble-mesh",
-      "lines": 402,
+      "lines": 408,
       "status": "verified",
       "lane": "V",
       "round": 26,
@@ -16736,8 +16728,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 402 行（id 01-provisioning）：PB-ADV/PB-GATT 配网、Provisioner 与节点角色（Relay/Proxy/Friend/LPN）、地址与元素、网络/应用密钥分发、配网流程与抓包。",
-      "source_count": 8
+      "notes": "新页 402 行（id 01-provisioning）：PB-ADV/PB-GATT 配网、Provisioner 与节点角色（Relay/Proxy/Friend/LPN）、地址与元素、网络/应用密钥分发、配网流程与抓包。"
     },
     "docs/software/ble-mesh/02-models.mdx": {
       "title": "模型与网关：让灯真的亮起来",
@@ -16783,8 +16774,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新页 370 行（id 02-models）：模型与元素、Generic OnOff/Level、发布/订阅、场景与时间模型、网关（ESP-BLE-MESH/Matter Bridge）、模型组合与调试。",
-      "source_count": 7
+      "notes": "新页 370 行（id 02-models）：模型与元素、Generic OnOff/Level、发布/订阅、场景与时间模型、网关（ESP-BLE-MESH/Matter Bridge）、模型组合与调试。"
     },
     "docs/software/ble-mesh/index.mdx": {
       "title": "BLE Mesh：配网、节点角色与模型",
@@ -16818,8 +16808,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新栏目首页 72 行（不写 id、sidebar_position 0）：BLE Mesh 解决什么问题、配网/角色与模型/网关两页分工、两页顺序、与 BLE、Matter/Thread、MQTT 的关系、节点数量与安全边界。",
-      "source_count": 4
+      "notes": "新栏目首页 72 行（不写 id、sidebar_position 0）：BLE Mesh 解决什么问题、配网/角色与模型/网关两页分工、两页顺序、与 BLE、Matter/Thread、MQTT 的关系、节点数量与安全边界。"
+    },
+    "docs/hardware/nfc/01-reader-antenna.mdx": {
+      "title": "读卡器与天线：寻卡、防冲突与调谐",
+      "section": "hardware/nfc",
+      "lines": 300,
+      "status": "created",
+      "lane": "E2",
+      "round": 26,
+      "claim_score": 71,
+      "desc_len": 119,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/nfc/02-cards-ndef.mdx": {
+      "title": "卡片与标签：内存结构、NDEF 与克隆风险",
+      "section": "hardware/nfc",
+      "lines": 305,
+      "status": "created",
+      "lane": "E2",
+      "round": 26,
+      "claim_score": 38,
+      "desc_len": 97,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/hardware/nfc/index.mdx": {
+      "title": "NFC 与 RFID：13.56 MHz、读卡器与卡片/标签",
+      "section": "hardware/nfc",
+      "lines": 54,
+      "status": "created",
+      "lane": "E2",
+      "round": 26,
+      "claim_score": 15,
+      "desc_len": 94,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -17532,5 +17572,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T06:13:15.285Z"
+  "updated_at": "2026-12-14T06:13:46.921Z"
 }
