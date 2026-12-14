@@ -1,0 +1,263 @@
+{
+  "round": 22,
+  "started_at": "2026-12-14T08:30:00+08:00",
+  "goal": "第 22 轮：backlog 仍为空，先提 3 个候选主题再选一个（本轮选隔离电源与反激：变压器、RCD 钳位、隔离与安规）；复核上一轮的 4 页（架构两层、链接脚本、内存池）；把 Linux 的 TCP/IP、eBPF、密钥管理三课补到 280 行以上；硬件板块首页加隔离电源入口",
+  "state_before": {
+    "pages": 733,
+    "status": {"baseline": 399, "expanded": 33, "verified": 71, "polished": 185, "created": 45},
+    "backlog_before": 0,
+    "last_commit": "245ffab",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 21 轮已上线并回写台账（733 页，TODO/占位 0，backlog 0）。本轮按 handover 要求先提候选主题、再选 E2；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 12",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "backlog_note": "backlog 为 0，按 handover 要求先提候选主题。本轮提 3 个：隔离电源与反激（选中）、可靠性工程（资料以付费标准为主）、精密时间同步 PTP（受众窄）。",
+    "candidate_topics": [
+      {
+        "slug": "hardware/isolated-power",
+        "title": "隔离电源与反激：变压器、RCD 钳位与安规",
+        "picked": true,
+        "why_gap": "全站「反激」0 处、「flyback」0 处、「变压器设计」0 处；「隔离电源」7 处只顺带提到。电源栏目已有 LDO/buck/boost 拓扑、保护、完整性、低功耗、电池，但没有一页讲隔离的必要性（安规/共地/噪声）、反激的工作过程（DCM/CCM、反射电压、占空比）、变压器怎么设计（初级电感、匝比、峰值电流、气隙、磁芯）、RCD 钳位与输出整流、光耦+TL431/PSR 反馈、爬电距离与 Y 电容、以及安规认证。做 220 V 供电或隔离CAN/RS-485 的人只能抄参考设计。",
+        "sources": [
+          "https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf",
+          "https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf",
+          "https://www.st.com/resource/en/datasheet/viper31.pdf",
+          "https://www.ti.com/lit/ds/symlink/ucc28700.pdf",
+          "https://www.ti.com/lit/ds/symlink/lm25180.pdf"
+        ]
+      },
+      {
+        "slug": "hardware/reliability",
+        "title": "可靠性工程：降额、FMEA、MTBF 与加速寿命",
+        "picked": false,
+        "why_gap": "「可靠性预计」0 处、「FMEA」1 处、「加速寿命」1 处；降额/HALT 只在 manufacturing/04 与零散器件页出现，没有一页讲降额表、FMEA 流程、MTBF 预计与加速寿命模型。",
+        "existing_coverage": "但权威源以付费标准（MIL-HDBK-217、IEC 61709、IPC-9592）为主，MIL-HDBK-217F 的公开镜像对本机 403，ADI/TI 的可靠性手册页也 404；本轮无法把每个系数指到原文，按红线不做。"
+      },
+      {
+        "slug": "hardware/ptp-time",
+        "title": "精密时间同步：PTP/IEEE 1588 与硬件时间戳",
+        "picked": false,
+        "why_gap": "IEEE 1588 全站 0 处、PTP 1 处，只有 NTP 一页。",
+        "existing_coverage": "linuxptp 与 kernel timestamping 可访问（200），但受众窄，且与 GNSS 的 PPS 授时页部分重叠，继续排后。"
+      }
+    ],
+    "handover_directions_check": {
+      "emc": "部分覆盖：pcb/05-emc-basics + rf/04-certification。",
+      "manufacturing": "已覆盖：manufacturing 4 页（262/291/297/256 行）。",
+      "linux_driver_dt": "已覆盖：linux/kernel-01～04（216/72/209/228 行）。",
+      "motor_foc": "已覆盖：motor/01-foc-basics 304 行 + 02-foc-tuning 321 行。"
+    },
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "板级数据源不在红线"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "缺厂商数据手册"},
+      {"path": "docs/hardware/boards/mcu/nrf52.mdx", "assertion_density": 136, "picked": false, "reason": "Nordic 站点 403"},
+      {"path": "docs/hardware/boards/esp/esp32-cam-board.mdx", "assertion_density": 134, "picked": false, "reason": "安信可裸板无官方手册"},
+      {"path": "docs/hardware/boards/linux/allwinner.mdx", "assertion_density": 133, "picked": false, "reason": "社区资料为主"},
+      {"path": "docs/software/architecture/01-layers.mdx", "lines": 367, "picked": true, "note": "第 21 轮新建、从未过 V"},
+      {"path": "docs/software/architecture/02-events-state.mdx", "lines": 300, "picked": true, "note": "第 21 轮新建、从未过 V"},
+      {"path": "docs/chips/stm32/link-script.mdx", "lines": 340, "picked": true, "note": "第 21 轮扩写、从未过 V"},
+      {"path": "docs/chips/stm32/pool-allocator.mdx", "lines": 340, "picked": true, "note": "第 21 轮扩写、从未过 V"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/hardware/linux/tcp-ip.mdx", "lines": 151, "picked": true},
+      {"path": "docs/hardware/linux/ebpf.mdx", "lines": 152, "picked": true},
+      {"path": "docs/hardware/linux/secrets.mdx", "lines": 158, "picked": true},
+      {"path": "docs/hardware/linux/testing-strategy.mdx", "lines": 142, "picked": false, "reason": "与 software/testing 的分层重叠"},
+      {"path": "docs/course/l3-arduino/framework-nature.mdx", "lines": 129, "picked": false, "reason": "与 esp-basics 框架课重叠"},
+      {"path": "docs/course/l4-peripherals/touch-camera.mdx", "lines": 122, "picked": false, "reason": "与 display 栏目部分重叠"}
+    ],
+    "e1_rationale": "Linux 线里三页都是「从会用到会查」：TCP/IP（151，状态机与调优）、eBPF（152，可观测性）、密钥管理（158，部署安全）。三页都在 280 以下，补完后 Linux 主线从「能跑」推到「能查、能守」。",
+    "e2_rationale": "选隔离电源：缺口最实（反激/flyback/变压器设计全站 0 处）、权威源最稳（ST TN0023、ST AN1897、ST VIPer31、TI UCC28700、TI LM25180 全部 200）、与现有页互补（power 讲非隔离拓扑、protection 讲器件保护、pcb 讲布局，本栏讲隔离变换器与安规）。"
+  },
+  "tasks": [
+    {
+      "id": "V-arch-layers",
+      "lane": "V",
+      "path": "docs/software/architecture/01-layers.mdx",
+      "title": "分层与接口：让驱动可替换、HAL 可 mock",
+      "strict": true,
+      "lines_before": 367,
+      "focus": "第 21 轮新建、首次 V，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 五层模型（app/service/driver/HAL/board）与依赖方向；② 接口定义（函数指针表、句柄、返回码、不透明指针）与两种 sensor 驱动写法；③ BSP 与引脚/时钟集中管理；④ 组件化边界（ESP-IDF components、Zephyr modules、CMake target）与头文件可见性；⑤ 错误处理与日志落点；⑥ 配置分层（Kconfig/宏/运行时）；⑦ HAL 打桩、host 侧编译与 CI mock；⑧ 代码 ≥3 段可编译性；⑨ 参考资料（ESP-IDF build system、Zephyr kernel、QP/C）逐条验证。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+        "https://docs.zephyrproject.org/latest/kernel/index.html",
+        "https://www.state-machine.com/qpc/"
+      ]
+    },
+    {
+      "id": "V-arch-events",
+      "lane": "V",
+      "path": "docs/software/architecture/02-events-state.mdx",
+      "title": "事件驱动与状态机：把并发和时序写清楚",
+      "strict": true,
+      "lines_before": 300,
+      "focus": "第 21 轮新建、首次 V，逐条核对（每条给结论）：① 三种事件模型（轮询、中断+标志、RTOS 任务+队列）的延迟/抖动/复杂度；② 有界队列、背压、丢事件策略；③ 发布/订阅与回调表实现；④ 状态机三写法（switch、表驱动、QP 主动对象/HSM）；⑤ 超时、重入、临界区；⑥ 看门狗配合；⑦ 事件日志与状态快照；⑧ 代码 ≥3 段；⑨ 参考资料（QP/C、FreeRTOS 任务/队列、Zephyr kernel）逐条验证。",
+      "sources": [
+        "https://www.state-machine.com/qpc/",
+        "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+        "https://docs.zephyrproject.org/latest/kernel/index.html"
+      ]
+    },
+    {
+      "id": "V-link-script",
+      "lane": "V",
+      "path": "docs/chips/stm32/link-script.mdx",
+      "title": "链接脚本：把代码和数据放到对的位置",
+      "strict": true,
+      "lines_before": 340,
+      "focus": "第 21 轮扩写、首次 V，逐条核对（每条给结论）：① 编译到镜像全过程；② 段层次与 .text/.rodata/.data/.bss/.heap/.stack；③ MEMORY 的 ORIGIN/LENGTH；④ SECTIONS 的 VMA/LMA、AT>、对齐；⑤ KEEP 与 --gc-sections；⑥ __attribute__((section)) 与指定地址；⑦ DMA 缓冲对齐与非缓存区；⑧ map/nm/size 检查；⑨ 代码 ≥3 段与命令可执行性；⑩ 参考资料（GNU ld、RM0008 存储器映射、DS5319）逐条验证。",
+      "sources": [
+        "https://sourceware.org/binutils/docs/ld/",
+        "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
+      ]
+    },
+    {
+      "id": "V-pool-allocator",
+      "lane": "V",
+      "path": "docs/chips/stm32/pool-allocator.mdx",
+      "title": "内存分配器与对象池",
+      "strict": true,
+      "lines_before": 340,
+      "focus": "第 21 轮扩写、首次 V，逐条核对（每条给结论）：① 堆碎片（首次/最佳适配、外部/内部碎片）；② 固定块池 free list 与 O(1) 分配/释放；③ slab 分级与对齐；④ arena 一次性分配/重置；⑤ FreeRTOS heap_1..heap_5 的差异与适用场景；⑥ 内存水位监控与 OOM 处理；⑦ 禁止动态分配的场景与 MISRA 约束；⑧ 代码 ≥3 段；⑨ 参考资料（FreeRTOS 内存管理、GNU libc malloc、CMSIS）逐条验证。",
+      "sources": [
+        "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+        "https://sourceware.org/binutils/docs/ld/",
+        "https://arm-software.github.io/CMSIS_5/Core/html/index.html"
+      ]
+    },
+    {
+      "id": "E1-tcp-ip",
+      "lane": "E1",
+      "path": "docs/hardware/linux/tcp-ip.mdx",
+      "title": "TCP/IP 协议深入：状态机与调优",
+      "strict": true,
+      "lines_before": 151,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留 11 种状态、三次握手、四次挥手、Nagle/延迟确认、调优参数、排查）：① 状态迁移图与每个状态的等待对象；② 半连接/全连接队列（SYN queue/accept queue）与 backlog；③ 三次/四次握手的必要性（序列号、TIME_WAIT 的作用与复用）；④ Nagle 与延迟确认叠加的 40 ms 问题、TCP_NODELAY 的使用边界；⑤ 拥塞控制与窗口（cwnd/rwnd、BDP）、丢包与重传（RTO、快速重传）；⑥ 常用 sysctl 与 ss/netstat 解读；⑦ 排查流程（连接不上/慢/断）；⑧ 代码/命令 ≥3 段；⑨ mermaid：状态机；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（kernel networking 文档、man7 tcp(7)、man7 socket(7)）。",
+      "sources": [
+        "https://docs.kernel.org/networking/index.html",
+        "https://man7.org/linux/man-pages/man7/tcp.7.html",
+        "https://man7.org/linux/man-pages/man7/socket.7.html"
+      ]
+    },
+    {
+      "id": "E1-ebpf",
+      "lane": "E1",
+      "path": "docs/hardware/linux/ebpf.mdx",
+      "title": "eBPF 与可观测性",
+      "strict": true,
+      "lines_before": 152,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留解决什么问题、为什么安全、三个工具、bpftrace 示例、五个场景、边界、坑）：① eBPF 的加载/验证/JIT 流程与为什么不会崩内核；② 探针类型（kprobe/uprobe/tracepoint/perf event/XDP）；③ 工具谱系（bpftrace、bcc、perf、bpftool）与选择；④ bpftrace 语法（probe、过滤、聚合、map）；⑤ 五个排查场景的完整脚本（磁盘、延迟、TCP 重传、OOM、调用链）；⑥ 开销评估与采样降频；⑦ 权限与内核版本限制、容器里的边界；⑧ 代码 ≥3 段；⑨ mermaid：数据路径；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（kernel BPF 文档、bpftrace 文档、man7）。",
+      "sources": [
+        "https://docs.kernel.org/bpf/index.html",
+        "https://bpftrace.org/docs",
+        "https://man7.org/linux/man-pages/man7/tcp.7.html"
+      ]
+    },
+    {
+      "id": "E1-secrets",
+      "lane": "E1",
+      "path": "docs/hardware/linux/secrets.mdx",
+      "title": "配置与密钥管理",
+      "strict": true,
+      "lines_before": 158,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留三种错误做法、.env、边界、更可靠方案、最小权限、轮换、应急、坑）：① 密钥的威胁模型（镜像/日志/进程环境/内存转储/供应链）；② 三种错误做法为什么错（硬编码、提交 .env、命令行传参）；③ .env + systemd EnvironmentFile 的最小可用方案与权限；④ 更可靠的方案（systemd credentials、kernel keyring、TPM/安全芯片、外部 KMS）；⑤ 最小权限（专用用户、capabilities、只读根文件系统）；⑥ 轮换与版本化；⑦ 泄露后的应急流程（吊销、换钥、审计）；⑧ 代码/配置 ≥3 段；⑨ mermaid：密钥流向；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（kernel keys 文档、systemd.exec、man7）。",
+      "sources": [
+        "https://docs.kernel.org/security/keys/index.html",
+        "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html",
+        "https://man7.org/linux/man-pages/man7/socket.7.html"
+      ]
+    },
+    {
+      "id": "E2-isopower-index",
+      "lane": "E2",
+      "path": "docs/hardware/isolated-power/index.mdx",
+      "title": "隔离电源与反激：变压器、RCD 钳位与安规",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（220 V 供电、隔离 CAN/RS-485、强弱电共地、雷击/浪涌、安规认证）；② 什么时候必须隔离、什么时候不必；③ 反激为什么是小功率隔离的主力；④ 两页目录与阅读顺序（01 反激与变压器 → 02 隔离、反馈与安规）；⑤ 与站内分工（power 讲非隔离拓扑、protection 讲器件保护、pcb 讲布局、emc 讲辐射）；⑥ 安全边界（高压、储能电容、上电调试、认证只认实测）。",
+      "sources": [
+        "https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/datasheet/viper31.pdf",
+        "https://www.ti.com/lit/ds/symlink/ucc28700.pdf"
+      ],
+      "links_required": ["docs/hardware/isolated-power/01-flyback.mdx", "docs/hardware/isolated-power/02-isolation-safety.mdx"]
+    },
+    {
+      "id": "E2-flyback",
+      "lane": "E2",
+      "path": "docs/hardware/isolated-power/01-flyback.mdx",
+      "title": "反激变换器：从拓扑到变压器",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-flyback）：① 反激的工作过程（开关导通储能、关断传能）与 DCM/CCM 的判据；② 反射电压、匝比、占空比与开关管耐压的关系（Vds = Vin + n·Vout + 尖峰）；③ 变压器设计（初级电感、峰值电流、匝比、气隙、磁芯与饱和、趋肤效应）；④ RCD 钳位与输出整流/RC snubber 的取舍；⑤ 反馈两种路线（光耦+TL431、PSR 原边反馈）；⑥ 工作模式与 EMI 的关系（抖频、频率折返）；⑦ 设计算例：5 V/1 A 从 85～265 Vac，逐步算 Lp、Np、Ns、Ipk；⑧ 代码/算例 ≥2 段（python 计算脚本）；⑨ mermaid：能量传递；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ST TN0023、ST AN1897、TI UCC28700）。",
+      "sources": [
+        "https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf",
+        "https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf",
+        "https://www.ti.com/lit/ds/symlink/ucc28700.pdf"
+      ],
+      "links_required": ["docs/hardware/isolated-power/index.mdx", "docs/hardware/isolated-power/02-isolation-safety.mdx", "docs/hardware/power/01-topology.mdx"]
+    },
+    {
+      "id": "E2-isolation",
+      "lane": "E2",
+      "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+      "title": "隔离、反馈与安规：爬电距离、Y 电容与认证",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-isolation-safety）：① 隔离的三种类型（功能/基本/加强）与为什么要分；② 爬电距离/电气间隙的影响因素（工作电压、污染等级、材料组、海拔）与查表方法；③ 变压器构造（三重绝缘线、margin tape、挡墙、骨架）与初次级引脚间距；④ Y 电容的作用、容值限制与漏电流；⑤ 光耦的 CTR 衰减与老化、TL431 反馈网络；⑥ 安规标准与认证（IEC 62368-1 的绝缘要求、耐压/hipot 测试、认证流程）；⑦ EMI：共模路径、Y 电容、变压器屏蔽绕组；⑧ 布局：高压区/低压区、开槽、放电电阻；⑨ 高压调试的安全操作；⑩ 算例 ≥1（爬电距离查表、Y 电容漏电流）；⑪ mermaid：隔离边界；⑫ 表格 ≥3；⑬ `## 参考资料` ≥3 条（ST VIPer31、ST AN1897、TI LM25180）。",
+      "sources": [
+        "https://www.st.com/resource/en/datasheet/viper31.pdf",
+        "https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf",
+        "https://www.ti.com/lit/ds/symlink/lm25180.pdf"
+      ],
+      "links_required": ["docs/hardware/isolated-power/index.mdx", "docs/hardware/isolated-power/01-flyback.mdx", "docs/hardware/power/06-protection.mdx"]
+    },
+    {
+      "id": "Q-hardware-index",
+      "lane": "Q",
+      "path": "docs/hardware/index.mdx",
+      "title": "硬件开发（板块首页）",
+      "strict": false,
+      "lines_before": 87,
+      "focus": "① 第 50 行标题「十五个横向专题」→「十六个横向专题」；② 第 52 行「下面十五个专题」与第 65 行「这十五个专题」同步改成十六；③ 专题表尾（音频编解码器行之后）加一行：| [**隔离电源**](./isolated-power/) | 反激拓扑与变压器设计、RCD 钳位、光耦/PSR 反馈、爬电距离与 Y 电容、安规认证 | 做 220 V 供电、隔离 CAN/RS-485 或过安规时 |。其余段落不动。"
+    }
+  ],
+  "sidebar_notes": [
+    "hardwareSidebar 在「音频编解码器（3 篇）」分类之后、「传感器与执行器（4 篇）」之前插入隔离电源分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: '隔离电源（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'hardware/isolated-power/index'},\n  items: [\n    'hardware/isolated-power/index',\n    'hardware/isolated-power/01-flyback',\n    'hardware/isolated-power/02-isolation-safety',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-022.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-022.json 无 4xx/5xx；ST 要带浏览器 UA",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 733 → 736 页，build/**/index.html ≥ 738",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-022.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 仍为 0，未新增条目）。",
+    "backlog 为 0，按 handover 要求先提 3 个候选：隔离电源（选中）、可靠性工程（权威源以付费标准为主，MIL-HDBK-217F 镜像 403，不做）、PTP 时间同步（受众窄、与 GNSS PPS 页重叠，继续排后）。handover 四个方向前几轮已核：量产/Linux/FOC 已覆盖、EMC 部分覆盖。",
+    "V 四页全部是上一轮新建/扩写、从未过 V：architecture/01（367）、architecture/02（300）、link-script（340）、pool-allocator（340）。l4 已核过，stm32-minimum-board/nrf52/esp32-cam/allwinner/servo 因数据源不在红线或不可访问跳过。",
+    "E1 选 Linux 三课：tcp-ip（151）、ebpf（152）、secrets（158）。三页从「能跑」推到「能查、能守」；testing-strategy、framework-nature、touch-camera 因重叠跳过。",
+    "E2 选隔离电源（3 页）：全站反激/flyback/变压器设计 0 处，隔离电源仅 7 处；ST TN0023、ST AN1897、ST VIPer31、TI UCC28700、TI LM25180 全部 200（ST 需带 UA）。",
+    "Q 只有一条：hardware/index.mdx 十五→十六 + 隔离电源专题行；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（音频编解码器之后）。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）。",
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-022.json。"
+  ]
+}
