@@ -456,6 +456,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '无刷电机（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/bldc-esc/index'},
+      items: [
+        'hardware/bldc-esc/index',
+        'hardware/bldc-esc/01-six-step',
+        'hardware/bldc-esc/02-esc-hardware',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
