@@ -4982,8 +4982,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "硬件板块首页把横向专题数从「十六个」改为「十七个」，并在专题表尾补「EMC 测试与整改」入口，指向 ./emc-testing/；其余段落未动。",
-      "source_count": 0
+      "notes": "硬件板块首页把横向专题数从「十六个」改为「十七个」，并在专题表尾补「EMC 测试与整改」入口，指向 ./emc-testing/；其余段落未动。"
     },
     "docs/hardware/linux/boot-01.mdx": {
       "title": "01 本页学什么 · 启动流程全链",
@@ -5348,8 +5347,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对内核 BPF/verifier 文档、man-pages、bpftrace 文档核对 32 条：正确 29、已改正 3。程序类型、map、helper、CO-RE、bpftrace 用法大体正确；bpftool log_level、`delete(@map, key)` 两处语法已改。",
-      "source_count": 6
+      "notes": "对内核 BPF/verifier 文档、man-pages、bpftrace 文档核对 32 条：正确 29、已改正 3。程序类型、map、helper、CO-RE、bpftrace 用法大体正确；bpftool log_level、`delete(@map, key)` 两处语法已改。"
     },
     "docs/hardware/linux/filesystem-01.mdx": {
       "title": "01 本页学什么 · 文件系统与存储",
@@ -6197,8 +6195,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 RFC 9293、man-pages、内核 ip-sysctl 与 `include/net/tcp.h` 核对 45 条：正确 43、已改正 1、补注 1。状态机、握手/挥手、拥塞控制、RTO、Nagle/延迟 ACK 全部对上；`tcp_tw_reuse` 默认值改为 tcp(7) 与内核源码两说并列。",
-      "source_count": 6
+      "notes": "对 RFC 9293、man-pages、内核 ip-sysctl 与 `include/net/tcp.h` 核对 45 条：正确 43、已改正 1、补注 1。状态机、握手/挥手、拥塞控制、RTO、Nagle/延迟 ACK 全部对上；`tcp_tw_reuse` 默认值改为 tcp(7) 与内核源码两说并列。"
     },
     "docs/hardware/linux/testing-strategy.mdx": {
       "title": "测试策略与分层",
@@ -9990,12 +9987,12 @@
     "docs/software/cpp/advanced-01.mdx": {
       "title": "01 进阶特性",
       "section": "software/cpp",
-      "lines": 143,
+      "lines": 317,
       "status": "expanded",
       "lane": "E1",
       "round": 24,
       "claim_score": 0,
-      "desc_len": 67,
+      "desc_len": 79,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -10024,12 +10021,12 @@
     "docs/software/cpp/advanced-03.mdx": {
       "title": "03 vtable：多态的实现原理",
       "section": "software/cpp",
-      "lines": 142,
+      "lines": 322,
       "status": "expanded",
       "lane": "E1",
       "round": 24,
-      "claim_score": 5,
-      "desc_len": 69,
+      "claim_score": 17,
+      "desc_len": 73,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -10109,12 +10106,12 @@
     "docs/software/cpp/build-03.mdx": {
       "title": "03 让工具帮你找 bug",
       "section": "software/cpp",
-      "lines": 135,
+      "lines": 326,
       "status": "expanded",
       "lane": "E1",
       "round": 24,
-      "claim_score": 1,
-      "desc_len": 104,
+      "claim_score": 0,
+      "desc_len": 92,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -10143,11 +10140,11 @@
     "docs/software/cpp/chrono.mdx": {
       "title": "时间库 chrono",
       "section": "software/cpp",
-      "lines": 294,
+      "lines": 298,
       "status": "verified",
       "lane": "V",
       "round": 24,
-      "claim_score": 27,
+      "claim_score": 41,
       "desc_len": 86,
       "issues": [],
       "claims_checked": 0,
@@ -10196,8 +10193,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 141 行补到 294 行：duration/time_point/clock、ratio 与编译期换算、steady_clock vs system_clock、C++20 日历与时区、格式化/解析、溢出与精度、嵌入式 tick；≥3 段代码、类型关系 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 10
+      "notes": "从 141 行补到 294 行：duration/time_point/clock、ratio 与编译期换算、steady_clock vs system_clock、C++20 日历与时区、格式化/解析、溢出与精度、嵌入式 tick；≥3 段代码、类型关系 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/software/cpp/classes-01.mdx": {
       "title": "01 类与对象",
@@ -10848,7 +10844,7 @@
     "docs/software/cpp/templates-04.mdx": {
       "title": "04 CRTP：编译期多态",
       "section": "software/cpp",
-      "lines": 336,
+      "lines": 337,
       "status": "verified",
       "lane": "V",
       "round": 24,
@@ -10889,8 +10885,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 138 行补到 336 行：CRTP 静态多态、混入与接口注入、编译期计数/单例、对象切片与构造顺序、CRTP vs 虚函数 vs concepts、代码体积与调试；≥3 段代码、关系 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 7
+      "notes": "从 138 行补到 336 行：CRTP 静态多态、混入与接口注入、编译期计数/单例、对象切片与构造顺序、CRTP vs 虚函数 vs concepts、代码体积与调试；≥3 段代码、关系 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/software/cpp/templates.mdx": {
       "title": "模板（分页版）",
@@ -11014,11 +11009,11 @@
     "docs/software/cpp/type-traits-in-practice.mdx": {
       "title": "类型萃取实战",
       "section": "software/cpp",
-      "lines": 317,
+      "lines": 321,
       "status": "verified",
       "lane": "V",
       "round": 24,
-      "claim_score": 1,
+      "claim_score": 2,
       "desc_len": 78,
       "issues": [],
       "claims_checked": 0,
@@ -11067,8 +11062,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 145 行补到 317 行：type_traits 分类、SFINAE 与 if constexpr、void_t/detection idiom、concepts 替代、重载决议与错误信息、常见误用；≥3 段代码、分类 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 10
+      "notes": "从 145 行补到 317 行：type_traits 分类、SFINAE 与 if constexpr、void_t/detection idiom、concepts 替代、重载决议与错误信息、常见误用；≥3 段代码、分类 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/software/cpp-basics/01-what-is-cpp.mdx": {
       "title": "01 C++ 是什么",
@@ -11617,7 +11611,7 @@
     "docs/software/index.mdx": {
       "title": "软件编程",
       "section": "software",
-      "lines": 87,
+      "lines": 91,
       "status": "polished",
       "lane": "Q",
       "round": 24,
@@ -16178,8 +16172,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 ST TN0023/AN1897/VIPer31 DS、TI UCC28700/LM25180/TL431 与 TDK 磁芯/骨架数据核对 64 条：正确 48、已改正 16。反激拓扑、CCM/DCM、RCD、Ap 法、同步整流大体正确；尖峰预算表、七步流程、4π×10⁻⁸ 换算、Bmax 880 G、EF25 的 Ae 与骨架宽度、VIPer31 tON_MIN、AN1897 公差与章节号已改。",
-      "source_count": 7
+      "notes": "对 ST TN0023/AN1897/VIPer31 DS、TI UCC28700/LM25180/TL431 与 TDK 磁芯/骨架数据核对 64 条：正确 48、已改正 16。反激拓扑、CCM/DCM、RCD、Ap 法、同步整流大体正确；尖峰预算表、七步流程、4π×10⁻⁸ 换算、Bmax 880 G、EF25 的 Ae 与骨架宽度、VIPer31 tON_MIN、AN1897 公差与章节号已改。"
     },
     "docs/hardware/isolated-power/02-isolation-safety.mdx": {
       "title": "隔离、反馈与安规：爬电距离、Y 电容与认证",
@@ -16221,8 +16214,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 VIPer31 DS、AN1897、TI SLUP419、TL431、LM25180、UCC28700 核对 62 条：正确 56、已改正 6。爬电/电气间隙、IEC 60664-1/62368-1、Y 电容、光耦反馈与补偿大体正确；AN1897 公差、Rled 258 Ω、单点汇合归属与章节号已改。",
-      "source_count": 6
+      "notes": "对 VIPer31 DS、AN1897、TI SLUP419、TL431、LM25180、UCC28700 核对 62 条：正确 56、已改正 6。爬电/电气间隙、IEC 60664-1/62368-1、Y 电容、光耦反馈与补偿大体正确；AN1897 公差、Rled 258 Ω、单点汇合归属与章节号已改。"
     },
     "docs/hardware/isolated-power/index.mdx": {
       "title": "隔离电源与反激：变压器、RCD 钳位与安规",
@@ -16261,7 +16253,7 @@
       "status": "verified",
       "lane": "V",
       "round": 24,
-      "claim_score": 74,
+      "claim_score": 75,
       "desc_len": 89,
       "issues": [],
       "claims_checked": 0,
@@ -16298,8 +16290,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 315 行（id 01-precompliance）：辐射/传导发射与抗扰度、暗室与 LISN、近场探头、IEC 61000-4-2/4/5/6/11 的口径、预兼容测试布置、限值与判据、测试计划。",
-      "source_count": 7
+      "notes": "新页 315 行（id 01-precompliance）：辐射/传导发射与抗扰度、暗室与 LISN、近场探头、IEC 61000-4-2/4/5/6/11 的口径、预兼容测试布置、限值与判据、测试计划。"
     },
     "docs/hardware/emc-testing/02-fix-cases.mdx": {
       "title": "整改案例：从超标的频点找到那个环路",
@@ -16345,8 +16336,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新页 314 行（id 02-fix-cases）：从超标频点反推环路（差模/共模、开关节点、二极管反向恢复）、Y 电容/共模电感/RC 吸收/屏蔽与布局整改、改前改后对比、常见无效整改。",
-      "source_count": 7
+      "notes": "新页 314 行（id 02-fix-cases）：从超标频点反推环路（差模/共模、开关节点、二极管反向恢复）、Y 电容/共模电感/RC 吸收/屏蔽与布局整改、改前改后对比、常见无效整改。"
     },
     "docs/hardware/emc-testing/index.mdx": {
       "title": "EMC 测试与整改：预兼容、IEC 61000-4 与整改案例",
@@ -16376,8 +16366,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新栏目首页 64 行（不写 id、sidebar_position 0）：EMC 是「先测再改」、预兼容与整改两页分工、两页顺序、与 PCB/EMC、隔离电源、电源页的关系、暗室/市电与安全边界。",
-      "source_count": 3
+      "notes": "新栏目首页 64 行（不写 id、sidebar_position 0）：EMC 是「先测再改」、预兼容与整改两页分工、两页顺序、与 PCB/EMC、隔离电源、电源页的关系、暗室/市电与安全边界。"
+    },
+    "docs/software/matter-thread/01-thread.mdx": {
+      "title": "Thread 与 802.15.4：角色、路由与边界路由器",
+      "section": "software/matter-thread",
+      "lines": 356,
+      "status": "created",
+      "lane": "E2",
+      "round": 24,
+      "claim_score": 50,
+      "desc_len": 110,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/software/matter-thread/02-matter.mdx": {
+      "title": "Matter：数据模型、配网与控制器",
+      "section": "software/matter-thread",
+      "lines": 327,
+      "status": "created",
+      "lane": "E2",
+      "round": 24,
+      "claim_score": 5,
+      "desc_len": 105,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/software/matter-thread/index.mdx": {
+      "title": "Matter 与 Thread：802.15.4 网状网、边界路由器与数据模型",
+      "section": "software/matter-thread",
+      "lines": 67,
+      "status": "created",
+      "lane": "E2",
+      "round": 24,
+      "claim_score": 1,
+      "desc_len": 70,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -17049,5 +17089,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T03:42:21.231Z"
+  "updated_at": "2026-12-14T03:42:51.828Z"
 }
