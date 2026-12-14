@@ -123,6 +123,17 @@ const sidebars: SidebarsConfig = {
         'software/mcu-dsp/02-fft',
       ],
     },
+    {
+      type: 'category',
+      label: '嵌入式软件架构（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'software/architecture/index'},
+      items: [
+        'software/architecture/index',
+        'software/architecture/01-layers',
+        'software/architecture/02-events-state',
+      ],
+    },
   ],
   hardwareSidebar: [
     'hardware/index',
