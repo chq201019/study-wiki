@@ -445,6 +445,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'NFC 与 RFID（3 篇）',
+      collapsed: true,
+      link: {type: 'doc', id: 'hardware/nfc/index'},
+      items: [
+        'hardware/nfc/index',
+        'hardware/nfc/01-reader-antenna',
+        'hardware/nfc/02-cards-ndef',
+      ],
+    },
+    {
+      type: 'category',
       label: '传感器与执行器（4 篇）',
       collapsed: true,
       link: {type: 'doc', id: 'hardware/sensors/index'},
