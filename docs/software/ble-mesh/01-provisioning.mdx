@@ -1,0 +1,536 @@
+---
+id: 01-provisioning
+title: "配网与角色：把节点拉进网络"
+sidebar_position: 1
+description: "BLE Mesh 的五步配网流程、PB-ADV 与 PB-GATT 的取舍、四种 OOB 与三层密钥、地址类型与序列号重放保护，以及 Relay/Proxy/Friend/LPN 四种角色和配网失败排查。"
+---
+
+# 配网与角色：把节点拉进网络
+
+一个刚出厂的 BLE Mesh 灯泡不会「自动连上」任何东西。它只会周期性地发一种很小的广播包，包里带着自己的 128 位 Device UUID 和一点 OOB 信息。谁把它变成网络里的节点、给它分配地址、把网络密钥交给它，这一整套动作叫**配网（provisioning）**。
+
+这一页按「配网到底发了什么 → 五个步骤 → 两种承载 → OOB 与安全 → 三层密钥 → 地址 → 序列号 → 四种角色 → 代码 → 排错」的顺序讲。读懂之后，再看 [02 模型与网关](./02-models)，才能把「节点进来了」推进到「灯真的亮了」。
+
+## 一、配网不是「连 Wi-Fi」
+
+ESP-IDF 的 FAQ 把加入网络拆成两个阶段，这个划分非常有用（ESP-BLE-MESH FAQ §1.1）：
+
+| 阶段 | 谁发起 | 交给他什么 | 完成后 |
+| --- | --- | --- | --- |
+| **Provisioning（配网）** | Provisioner | 单播地址、NetKey、Key Index、IV Index；Device Key 由双方从 ECDH 秘密派生 | 未配网设备变成 **node**，能收发网络层消息 |
+| **Configuration（配置）** | Provisioner 的 Configuration Client | AppKey、模型与 AppKey 的绑定、订阅地址、发布参数 | 节点的模型能被真正控制 |
+
+只完成第一步，节点已经有了网络身份，但应用层的消息还没有钥匙。很多人把「配网成功但按开关没反应」归咎于配网，其实问题在第二步：AppKey 没加、没绑到模型、或者模型没订阅那个组地址。
+
+:::tip[先记住一句话]
+配网解决「你是谁、你在哪个网」；配置解决「你能被谁、用什么钥匙、按什么地址控制」。两件事都做完，灯才会亮。
+:::
+
+## 二、五个步骤：从 Beacon 到 Data
+
+蓝牙 SIG 的 Mesh Protocol 规范把配网写成五步：beaconing、invitation、public key exchange、authentication、distribution of provisioning data（Mesh Protocol v1.1.1 §5.4.2）。Zephyr 的文档用了同样的五步划分。
+
+```mermaid
+sequenceDiagram
+  participant P as Provisioner
+  participant D as 未配网设备
+  participant U as 用户
+  D->>D: 广播 Unprovisioned Beacon（UUID + OOB Info）
+  P->>D: Link Open（PB-ADV/PB-GATT）
+  P->>D: Provisioning Invite（Attention Duration）
+  D->>P: Provisioning Capabilities（元素数、算法、OOB 能力）
+  P->>D: Provisioning Start（算法、公钥方式、认证方式）
+  P->>D: Provisioning Public Key
+  D->>P: Provisioning Public Key
+  P->>U: 选择 OOB 方式（输出/输入/静态/无）
+  U->>D: 输入或确认 AuthValue
+  P->>D: Confirmation
+  D->>P: Confirmation
+  P->>D: Random
+  D->>P: Random
+  P->>D: Provisioning Data（NetKey、地址、IV Index、Flags）
+  D->>P: Provisioning Complete
+```
+
+### 2.1 Beacon：让配网器看见你
+
+未配网设备会广播 **Unprovisioned Beacon**（不可连接）；如果它还支持 PB-GATT，另外会发一条可连接的 Mesh Provisioning Service 广播。前者的数据里至少有两样东西：
+
+| 字段 | 长度 | 作用 |
+| --- | --- | --- |
+| Device UUID | 16 字节 | 设备的唯一身份，配网器靠它区分「这是哪一台」 |
+| OOB Information | 2 字节 | 告诉配网器「我支持哪些带外能力」，比如有没有二维码、有没有按键 |
+| URI Hash | 可选 | 指向设备说明书或公钥的 URI，和另一个 URI 广播配对 |
+
+PB-ADV 用蓝牙广播承载，AD 类型是 `0x29`（Mesh Provisioning Service Data），服务 UUID 是 `0x1827`（Zephyr `assigned_numbers.h`；Mesh Protocol §8.5 的样例广播也是 `16 27 18 ...`）。PB-GATT 则先建立一条 BLE 连接，再在 Mesh Provisioning Service 里传同样的配网 PDU。
+
+### 2.2 Invitation：先问能力，再选方法
+
+Provisioner 发 **Provisioning Invite**，里面只有一个字节的 Attention Duration：让设备用闪灯、蜂鸣之类的方式「亮个相」，方便用户确认正在配的是哪一台。设备回 **Provisioning Capabilities**，内容包括：
+
+- 元素（Element）数量；
+- 支持的配网算法（P-256 ECDH 配 HMAC-SHA256 或 AES-CMAC）；
+- 是否支持 OOB 公钥；
+- 是否支持 Static OOB；
+- Output OOB 的动作集合与最大位数；
+- Input OOB 的动作集合与最大位数。
+
+这些能力决定了后面能选哪种认证方式。设备不支持 Static OOB，配网器就不能强求；设备没有屏幕也没有灯，Output OOB 里的「显示数字」就用不了。
+
+### 2.3 Public Key：可以带内，也可以带外
+
+双方交换 P-256 公钥（未压缩公钥 64 字节：X 32 字节 + Y 32 字节）。默认走**带内**，也就是把公钥当成普通配网 PDU 传；也可以走 **OOB 公钥**，比如二维码里印着公钥，配网器扫码直接拿到。带外公钥的价值是防中间人：攻击者没法在二维码上做手脚，除非他把贴纸换掉。
+
+### 2.4 Authentication：四种 OOB
+
+认证的目的只有一个：让用户确认「配网器连上的这台设备，确实是我面前这一台」，而不是隔壁房间同型号的另一台。
+
+| 方式 | 谁提供 AuthValue | 典型动作 | 安全性 |
+| --- | --- | --- | --- |
+| **Output OOB** | 设备输出，用户抄给配网器 | 闪 N 下、响 N 声、屏幕显示数字或字符串 | 低熵，可被实时暴力猜 |
+| **Input OOB** | 配网器给出，用户输入设备 | 按 N 下、拧 N 格、输入数字/字符串 | 低熵，同样可被猜 |
+| **Static OOB** | 出厂时写死在设备里 | 标签上的随机码、二维码里的固定值 | 取决于熵；建议 128 位以上 |
+| **No OOB** | 没有 | 直接过 | 不认证，只适合开发阶段 |
+
+Zephyr 的配网文档写得很直接：2021 年 ANSSI 披露了 Mesh 配网的一批漏洞，低熵的 Blink、Vibrate、Push、Twist、数字输入/输出都能被利用来做冒充与中间人攻击；蓝牙 SIG 随后在 Mesh Profile 1.0.1 的 **Erratum 16350** 里把这些 OOB 方式重新归类为不安全。**量产产品应该用 Static OOB + OOB 公钥**，而不是让用户数灯泡闪几下。
+
+:::warning[No OOB 不是「简化版安全」]
+No OOB 的 Static OOB 字段填 0，等于不认证。开发板上用它可以少按几次键，但把它带进量产，等于把「谁都能把隔壁的灯拉进自己的网」写进产品说明。
+:::
+
+Zephyr 还写了一个容易踩的时限：Input OOB 如果 60 秒内没有收到用户输入，配网过程会中止。做带按键输入的产品，UI 上要给出倒计时，否则用户慢一点就失败。
+
+### 2.5 Data：25 字节的「入网包」
+
+认证通过后，Provisioner 把配网数据加密后发给设备。字段是固定的（Mesh Protocol v1.1.1 §5.4.2.5、Table 5.47）：
+
+| 字段 | 字节 | 说明 |
+| --- | --- | --- |
+| NetKey | 16 | 网络密钥，同一子网的节点共享 |
+| Key Index | 2 | 12 位 NetKey 索引，主键通常是 `0x000` |
+| Flags | 1 | bit0 = Key Refresh，bit1 = IV Update |
+| IV Index | 4 | 32 位，整个网络共享 |
+| Unicast Address | 2 | 主元素的单播地址，其余元素依次加一 |
+| **合计** | **25** | 加密与认证后放进 Provisioning Data PDU |
+
+Device Key 不在这 25 字节里。它由双方从 ECDH 共享秘密和配网过程派生出来，每个节点一把，只有节点自己和 Configuration Client 知道。之后所有配置消息（加 AppKey、绑模型、设订阅）都用 Device Key 在 Upper Transport 层加密。
+
+配网 PDU 的类型值是固定的，排错时看日志里的第一个字节就能对上（Mesh Protocol v1.1.1 Table 5.14）：
+
+| 值 | PDU | 方向 | 作用 |
+| --- | --- | --- | --- |
+| `0x00` | Provisioning Invite | P → D | 开始配网，带 Attention Duration |
+| `0x01` | Provisioning Capabilities | D → P | 报告元素数与 OOB 能力 |
+| `0x02` | Provisioning Start | P → D | 选定算法、公钥方式、认证方式 |
+| `0x03` | Provisioning Public Key | 双向 | 交换 P-256 公钥 |
+| `0x04` | Provisioning Input Complete | D → P | 用户输入完成 |
+| `0x05` | Provisioning Confirmation | 双向 | 16 字节确认值 |
+| `0x06` | Provisioning Random | 双向 | 16 字节随机数 |
+| `0x07` | Provisioning Data | P → D | 25 字节入网数据 |
+| `0x08` | Provisioning Complete | D → P | 配网完成 |
+| `0x09` | Provisioning Failed | 双向 | 带错误码，排查时先看它 |
+
+## 三、PB-ADV 与 PB-GATT：两条承载怎么选
+
+配网 PDU 本身不关心下面跑的是广播还是连接，这一层叫**承载（bearer）**。两种承载的差别很实际：
+
+| | PB-ADV | PB-GATT |
+| --- | --- | --- |
+| 底层 | BLE 广播信道 | BLE GATT 连接 |
+| 服务 | Mesh Provisioning Service `0x1827`，AD 类型 `0x29` | 同一个 Mesh Provisioning Service `0x1827` |
+| 手机支持 | 差，绝大多数手机 App 不走广播承载 | **好，手机配网基本都走它** |
+| 会话管理 | Link Open / Link Close + 事务 ACK | GATT 连接本身就是会话 |
+| 典型使用者 | 网关、另一个节点、开发板 | 手机、平板、PC |
+
+PB-ADV 不是「发一包就完事」：它先发 Link Open 建立会话，再把一个配网 PDU 切成若干事务（transaction），每个事务用 Transaction Start / Acknowledgment / Continue 传，最后 Link Close。Mesh Protocol §8.7 的样例把这条链路逐字节列了出来，排错时值得对照。
+
+PB-GATT 用自己的连接传配网 PDU，手机连上后先发现 `0x1827` 服务，再按 GATT 特征读写。**配网完成后，手机并不会一直连着**：它要控制节点时，得通过一个打开了 Proxy 功能的节点，用 Mesh Proxy Service `0x1828` 进网。这就是为什么「手机配网成功，过一会儿又控制不了」——中间那个 Proxy 节点可能掉线了，或者手机连到了没有 Proxy 的节点。
+
+:::tip[PB-GATT 与 Proxy 是两件事]
+`0x1827` 是配网服务，只在未配网设备上出现；`0x1828` 是代理服务，只在已配网、且打开了 Proxy 功能的节点上出现。看到 `0x1828` 就说明这个设备已经入网了，不要再拿它当「未配网设备」扫。
+:::
+
+## 四、三层密钥：NetKey、AppKey、DeviceKey
+
+BLE Mesh 的安全不是一把钥匙管到底，而是三层各管一段：
+
+| 密钥 | 长度 | 谁知道 | 保护什么 | 换钥影响 |
+| --- | --- | --- | --- | --- |
+| **NetKey** | 16 字节 | 同一子网的所有节点 | 网络层：加密、认证、网络 ID、隐私 | 换 NetKey 等于换子网，所有节点都要更新 |
+| **AppKey** | 16 字节 | 绑定到该 AppKey 的模型与客户端 | Upper Transport 层：应用数据 | 换 AppKey 只影响用它的应用，不影响网络层 |
+| **DeviceKey** | 16 字节 | 节点自己 + Configuration Client | 配置消息（加 AppKey、绑模型、设订阅） | 每个节点独立，换一个不影响别人 |
+
+几个容易混的点：
+
+1. **NetKey 可以有多个**。一个节点可以属于多个子网，每个子网一个 NetKey 索引。中继节点只转发自己子网的消息（ESP-BLE-MESH Terminology）。
+2. **AppKey 必须绑定到一个 NetKey**。AppKey 不能脱离 NetKey 单独存在；客户端和服务端要绑同一个 AppKey，否则 Upper Transport 层解不开。
+3. **DeviceKey 不参与应用数据**。它只保护「配置」这条通道。用 DeviceKey 加密的消息，只有节点自己和 Configuration Client 能解。
+
+### 4.1 Key Refresh：换钥匙要三步走
+
+密钥泄露、节点被移除、或者定期轮换时，不能「发一把新钥匙就完事」——总有节点还没收到。Mesh 的 Key Refresh 分三个阶段（Phase 0/1/2）：
+
+1. **Phase 0**：正常状态，大家用旧钥匙。
+2. **Phase 1**：Provisioner 把新钥匙分发给所有节点；发送仍用旧钥匙，接收新旧都行，保证还没收到新钥匙的节点不掉线。
+3. **Phase 2**：发送切到新钥匙，接收仍兼容旧钥匙；Phase 2 完成后旧钥匙进黑名单（blacklist），之后再用旧钥匙发的消息一律丢弃。
+
+ESP-IDF 的 FAQ 把「移除节点」也写成这个流程：先把节点加黑名单，再跑 Key Refresh，最后让节点复位成未配网设备（ESP-BLE-MESH FAQ §1.20）。直接删 App 里的记录而不换钥，被移除的节点仍然能用旧 NetKey 收消息。
+
+### 4.2 IV Index：32 位的共享计数器
+
+IV Index 是 32 位、全网共享的值，参与每个网络 PDU 的 nonce。它从 `0x00000000` 开始，通过 **IV Update** 过程递增。规范要求两次 IV Update 之间至少间隔 **96 小时**（ESP-BLE-MESH Terminology 的 IV Update 条目），目的是防止 nonce 重用。
+
+什么时候触发 IV Update？当节点发现自己的 24 位序列号快用完时。序列号和 IV Index 一起保证「同一个 nonce 不会用两次」，所以这两个值必须持久化，不能每次上电清零。
+
+## 五、地址：单播、组、虚拟
+
+BLE Mesh 的地址是 16 位，但不同区间的含义完全不同（Mesh Protocol v1.1.1 §3.4.2；Zephyr `access.h` 的宏是同一套边界）：
+
+| 区间 | 类型 | 谁能当源 | 谁能当目的 | 说明 |
+| --- | --- | --- | --- | --- |
+| `0x0000` | Unassigned | 否 | 否 | 元素还没分配地址 |
+| `0x0001`～`0x7FFF` | Unicast | 是 | 是 | 每个元素一个，全网唯一 |
+| `0x8000`～`0xBFFF` | Virtual | 否 | 是 | 128 位 Label UUID 的 14 位哈希 |
+| `0xC000`～`0xFEFF` | Group | 否 | 是 | 分组控制，通常由 Provisioner 分配 |
+| `0xFF00`～`0xFFFE` | Fixed Group | 否 | 是 | 固定组：all-proxies `0xFFFC`、all-friends `0xFFFD`、all-relays `0xFFFE` |
+| `0xFFFF` | All-nodes | 否 | 是 | 广播给所有节点 |
+
+### 5.1 单播地址是按元素连续分配的
+
+Provisioner 给主元素分配一个地址，其余元素依次加一。ESP-IDF 的 FAQ 给了一个三元素的例子：主元素 `0x0002`，第二元素 `0x0003`，第三元素 `0x0004`。这个规则很重要：**同一个节点的元素地址必须连续**，客户端就是靠「主地址 + 元素索引」找到第 N 个元素的。
+
+下面这段 Python 把地址分类和元素地址分配放在一起跑，输出可以直接对照日志：
+
+```python
+def addr_kind(a):
+    if a == 0x0000:
+        return "unassigned"
+    if 0x0001 <= a <= 0x7fff:
+        return "unicast"
+    if 0x8000 <= a <= 0xbfff:
+        return "virtual"
+    if 0xc000 <= a <= 0xfeff:
+        return "group"
+    if 0xff00 <= a <= 0xfffe:
+        return "fixed group"
+    return "all-nodes"
+
+for a in (0x0000, 0x0001, 0x7fff, 0x8000, 0xbfff,
+          0xc000, 0xfeff, 0xfffc, 0xffff):
+    print(f"0x{a:04x} -> {addr_kind(a)}")
+
+base = 0x0005
+for i in range(3):
+    print(f"element {i}: 0x{base + i:04x}")
+```
+
+本机实跑输出：
+
+```text
+0x0000 -> unassigned
+0x0001 -> unicast
+0x7fff -> unicast
+0x8000 -> virtual
+0xbfff -> virtual
+0xc000 -> group
+0xfeff -> group
+0xfffc -> fixed group
+0xffff -> all-nodes
+element 0: 0x0005
+element 1: 0x0006
+element 2: 0x0007
+```
+
+### 5.2 组地址与虚拟地址
+
+组地址是「一组元素」的别名，节点通过**订阅**把它加到自己模型的订阅列表里。一个组地址可以订阅到多个节点，一条消息就能控制一片灯。组地址不占元素地址空间，也不需要连续。
+
+虚拟地址是 128 位 Label UUID 的压缩形式：bit15 固定为 1、bit14 固定为 0，低 14 位是哈希，所以只有 **16384** 个不同的虚拟地址值（ESP-BLE-MESH Terminology 的 Virtual Address 条目）。哈希会碰撞，所以虚拟地址适合「标签」场景，不适合把地址当唯一 ID 用。做分组控制时，组地址比虚拟地址简单得多。
+
+## 六、序列号与重放保护
+
+每个网络 PDU 都带一个 24 位序列号（SEQ）。规范要求它**严格递增**，并且和 IV Index 一起构成 nonce 的一部分；接收端维护一张**重放保护列表（RPL）**，记录「源地址 + 序列号 + IV Index」，收到重复或过期的组合就丢弃（Mesh Protocol v1.1.1 §3.4.4.5 与序列号一节）。
+
+24 位能表示 **16,777,216** 条消息。这个数字听起来很大，但按发送频率算就没那么宽裕：
+
+| 发送频率 | 用完 24 位序列号的时间 |
+| --- | --- |
+| 1 条/秒 | 约 194 天 |
+| 10 条/秒 | 约 19.4 天 |
+| 100 条/秒 | 约 1.94 天 |
+| 1 条/5 秒 | 约 2.66 年（规范举的例子） |
+
+所以「序列号回绕」不是理论问题：一个每秒发 100 条状态的节点，两天就会撞到上限，必须靠 IV Update 换 IV Index 才能继续。**序列号要存 NVS**，重启清零会直接触发重放保护，表现为「节点重启后所有消息都被丢弃」。
+
+TTL 是另一个 7 位字段，规范的定义很具体（Mesh Protocol v1.1.1 §3.4.4.4）：
+
+| TTL | 含义 |
+| --- | --- |
+| `0` | 没有被中继过，也不会被中继 |
+| `1` | 可能被中继过，但不再中继（只给本地元素） |
+| `2`～`126` | 还可以继续中继 |
+| `127` | 最大值 |
+
+ESP-IDF 的术语表写「消息最多 126 跳」，和这个字段是一致的：每中继一次减一，减到 1 就停。
+
+## 七、四种角色：谁转发、谁睡觉
+
+节点不是只有「开/关」两种状态。Mesh 定义了四个可选特性，它们决定节点在网络里干什么活：
+
+| 角色 | 干什么 | 代价 | 什么时候开 |
+| --- | --- | --- | --- |
+| **Relay** | 接收并转发其他节点的网络 PDU | 射频常开、耗电、占空比高 | 网络稀疏、需要扩大覆盖时 |
+| **Proxy** | 在 GATT 承载与广播承载之间转发 | 需要一条 BLE 连接、额外内存 | 要让手机/网关进网时 |
+| **Friend** | 替 LPN 存消息，等它来取 | 内存与电量，能服务的 LPN 数有限 | 网络里有电池供电的 LPN 时 |
+| **LPN** | 大部分时间关接收器，周期性 poll Friend | 实时性差、依赖 Friend | 纽扣电池、传感器 |
+
+### 7.1 Relay 的转发条件
+
+不是收到什么就转什么。一个 Relay 节点只在下面三条同时成立时转发（ESP-BLE-MESH FAQ §2.12）：
+
+1. 消息属于自己所在的子网；
+2. 目的地址不是自己的单播地址；
+3. TTL 大于 1。
+
+分段消息也不等收齐：收到一段就转一段，这样时延低，但一段丢了整条消息还是得重传。Relay 打开后，同一个消息会被多个节点各转一次，密集网络里这叫「中继风暴」；所以 ESP-IDF 的 FAQ 建议：网络密就只开部分节点的 Relay，网络稀才全开。
+
+### 7.2 Friend 与 LPN 的友谊
+
+LPN 想省电，就不能一直开着接收器。它和一个 Friend 建立**友谊（friendship）**：Friend 答应替它缓存发给它的消息和安全更新，LPN 每隔一段时间 Poll 一次，有货就取走。
+
+```mermaid
+sequenceDiagram
+  participant L as LPN（电池供电）
+  participant F as Friend（常供电）
+  L->>F: Friend Request
+  F->>L: Friend Offer（接收窗口、队列大小、订阅表大小）
+  L->>F: Friend Poll
+  F->>L: Friend Update（建立友谊）
+  Note over L: 关闭接收器，进入睡眠
+  F->>F: 缓存发给 L 的消息
+  L->>F: Friend Poll（周期性）
+  F->>L: 缓存的消息
+  L->>F: Friend Subscription List Add/Remove
+```
+
+友谊不是永久的：LPN 长时间不 Poll，Friend 会认为它走了，清掉队列。Poll 的间隔和 Friend 的缓存能力要在产品定义阶段算清楚——**LPN 越省电，消息延迟越大**，这是硬取舍。
+
+### 7.3 ESP-IDF 里的默认配置
+
+ESP-IDF 的 `onoff_server` 例子把 Configuration Server 的默认值写在结构体里，这是一份很好的「起步配置」参考（不是规范默认值）：
+
+```c
+static esp_ble_mesh_cfg_srv_t config_server = {
+    .net_transmit = ESP_BLE_MESH_TRANSMIT(2, 20),      /* 3 次，间隔 20 ms */
+    .relay = ESP_BLE_MESH_RELAY_DISABLED,
+    .relay_retransmit = ESP_BLE_MESH_TRANSMIT(2, 20),
+    .beacon = ESP_BLE_MESH_BEACON_ENABLED,
+    .gatt_proxy = ESP_BLE_MESH_GATT_PROXY_ENABLED,
+    .friend_state = ESP_BLE_MESH_FRIEND_ENABLED,
+    .default_ttl = 7,
+};
+```
+
+灯这种常供电设备，Relay 关掉、Proxy 打开、Friend 打开是常见组合；电池传感器则反过来，自己当 LPN，Relay 和 Friend 都关。
+
+## 八、代码：节点与配网器各做什么
+
+### 8.1 先开对 Kconfig
+
+ESP-IDF 的 BLE Mesh 是编译期裁剪的，节点和配网器不能只靠运行时切换。官方例子的 `sdkconfig.defaults` 是最小集：
+
+```ini
+CONFIG_BT_ENABLED=y
+CONFIG_BLE_MESH=y
+CONFIG_BLE_MESH_NODE=y            # 做节点
+# CONFIG_BLE_MESH_PROVISIONER=y   # 做配网器时换成这个
+CONFIG_BLE_MESH_PB_GATT=y
+CONFIG_BLE_MESH_TX_SEG_MSG_COUNT=10
+CONFIG_BLE_MESH_RX_SEG_MSG_COUNT=10
+CONFIG_BLE_MESH_GENERIC_SERVER=y
+```
+
+节点的 `CONFIG_BLE_MESH_NODE` 和配网器的 `CONFIG_BLE_MESH_PROVISIONER` 是两条不同的编译路径；同一个固件里也可以同时打开，但内存会明显增加，产品上通常只选一个。
+
+### 8.2 节点：广播自己，等人来配
+
+```c
+static uint8_t dev_uuid[16] = {0xdd, 0xdd};   /* 正式产品用芯片唯一 ID */
+
+static esp_ble_mesh_prov_t provision = {
+    .uuid = dev_uuid,
+    .output_size = 0,
+    .output_actions = 0,      /* 开发阶段 No OOB；量产换成 Static OOB */
+};
+
+static esp_err_t ble_mesh_node_init(void)
+{
+    esp_ble_mesh_register_prov_callback(example_ble_mesh_provisioning_cb);
+    ESP_ERROR_CHECK(esp_ble_mesh_init(&provision, &composition));
+    ESP_ERROR_CHECK(esp_ble_mesh_node_prov_enable(
+        (esp_ble_mesh_prov_bearer_t)(ESP_BLE_MESH_PROV_ADV |
+                                     ESP_BLE_MESH_PROV_GATT)));
+    return ESP_OK;
+}
+```
+
+`esp_ble_mesh_init()` 之后，节点开始发 Unprovisioned Beacon；`esp_ble_mesh_node_prov_enable()` 决定开哪条承载。两个都开最省事，手机走 PB-GATT、网关走 PB-ADV 都能配。
+
+### 8.3 配网器：先定地址池，再收设备
+
+```c
+static uint8_t prov_uuid[16];
+
+static esp_ble_mesh_prov_t provision = {
+    .prov_uuid          = prov_uuid,
+    .prov_unicast_addr  = 0x0001,   /* 配网器自己的地址，初始化后不能改 */
+    .prov_start_address = 0x0005,   /* 第一个被配网节点的地址 */
+    .prov_attention     = 0x00,
+    .prov_algorithm     = 0x00,
+    .prov_pub_key_oob   = 0x00,
+    .prov_static_oob_val = NULL,
+    .prov_static_oob_len = 0,
+    .flags              = 0x00,
+    .iv_index           = 0x00,
+};
+
+static esp_err_t ble_mesh_provisioner_init(void)
+{
+    uint8_t match[2] = {0xdd, 0xdd};
+    esp_ble_mesh_register_prov_callback(example_ble_mesh_provisioning_cb);
+    ESP_ERROR_CHECK(esp_ble_mesh_init(&provision, &composition));
+    ESP_ERROR_CHECK(esp_ble_mesh_provisioner_set_dev_uuid_match(
+        match, sizeof(match), 0x0, false));
+    ESP_ERROR_CHECK(esp_ble_mesh_provisioner_prov_enable(
+        (esp_ble_mesh_prov_bearer_t)(ESP_BLE_MESH_PROV_ADV |
+                                     ESP_BLE_MESH_PROV_GATT)));
+    return ESP_OK;
+}
+```
+
+收到 `ESP_BLE_MESH_PROVISIONER_RECV_UNPROV_ADV_PKT_EVT` 后，把设备加入队列并立即开始配网：
+
+```c
+esp_ble_mesh_unprov_dev_add_t dev = {0};
+memcpy(dev.uuid, uuid, 16);
+memcpy(dev.addr, addr, 6);
+dev.addr_type = addr_type;
+dev.oob_info  = oob_info;
+dev.bearer    = bearer;
+esp_ble_mesh_provisioner_add_unprov_dev(&dev,
+    ADD_DEV_RM_AFTER_PROV_FLAG | ADD_DEV_START_PROV_NOW_FLAG);
+```
+
+`prov_start_address` 是地址池的起点，配网器会从这个地址开始分配；地址池用完就配不进去了。产品上要按「最多多少节点 × 每节点多少元素」预留，不要拿 `0x0005` 当万能起点。
+
+### 8.4 配置：加 AppKey、绑模型、设订阅
+
+配网完成事件里，先读 Composition Data，再按模型逐个配置。下面这段是「加 AppKey → 绑到 Generic OnOff Server → 加订阅地址」的骨架，API 名字和字段都来自 ESP-IDF 的官方 provisioner 例子：
+
+```c
+esp_ble_mesh_client_common_param_t common = {0};
+esp_ble_mesh_cfg_client_set_state_t set = {0};
+
+common.model = config_client.model;
+common.ctx.net_idx = 0x0000;
+common.ctx.app_idx = 0x0000;
+common.ctx.addr = node_addr;
+
+/* 1. 把 AppKey 加到节点 */
+common.opcode = ESP_BLE_MESH_MODEL_OP_APP_KEY_ADD;
+set.app_key_add.net_idx = 0x0000;
+set.app_key_add.app_idx = 0x0000;
+memcpy(set.app_key_add.app_key, app_key, 16);
+esp_ble_mesh_config_client_set_state(&common, &set);
+
+/* 2. 把 AppKey 绑到节点上的 Generic OnOff Server */
+common.opcode = ESP_BLE_MESH_MODEL_OP_MODEL_APP_BIND;
+set.model_app_bind.element_addr = node_addr;
+set.model_app_bind.model_app_idx = 0x0000;
+set.model_app_bind.model_id = ESP_BLE_MESH_MODEL_ID_GEN_ONOFF_SRV;
+set.model_app_bind.company_id = ESP_BLE_MESH_CID_NVAL;
+esp_ble_mesh_config_client_set_state(&common, &set);
+
+/* 3. 让这个模型订阅组地址 0xC001 */
+common.opcode = ESP_BLE_MESH_MODEL_OP_MODEL_SUB_ADD;
+set.model_sub_add.element_addr = node_addr;
+set.model_sub_add.sub_addr = 0xC001;
+set.model_sub_add.model_id = ESP_BLE_MESH_MODEL_ID_GEN_ONOFF_SRV;
+set.model_sub_add.company_id = ESP_BLE_MESH_CID_NVAL;
+esp_ble_mesh_config_client_set_state(&common, &set);
+```
+
+注意 `company_id`：SIG 模型填 `ESP_BLE_MESH_CID_NVAL`，厂商模型才填自己的 Company ID。填错会得到「模型不存在」之类的状态码，而不是配置成功。
+
+### 8.5 编译、烧写、看日志
+
+```bash
+idf.py menuconfig
+# Component config → Bluetooth → ESP BLE Mesh support
+#   节点：CONFIG_BLE_MESH_NODE
+#   配网器：CONFIG_BLE_MESH_PROVISIONER
+idf.py build
+idf.py -p /dev/ttyUSB0 flash monitor
+```
+
+配网过程的日志里重点看四行：`PROV_LINK_OPEN_EVT`（走的哪条承载）、`PROV_COMPLETE_EVT`（net_idx / addr / iv_index）、`PROV_LINK_CLOSE_EVT`（reason）、以及后续 `CFG_CLIENT` 的 opcode 与 error_code。reason 不是 0 的时候，先查承载，再查 OOB。
+
+如果你用 Linux 上的 BlueZ，`meshctl` 也能当配网器：它支持交互模式和 `--config` 目录下的 JSON 配置，`--monitor` 打开 HCI 监视。不同发行版打包的命令集不一样，进去先敲 `help` 看当前版本支持什么，不要照抄网上的旧命令表。
+
+## 九、配网失败排查
+
+| 现象 | 最可能的原因 | 先查什么 |
+| --- | --- | --- |
+| 扫描不到未配网设备 | 没开配网承载、UUID 过滤条件不匹配、距离太远 | 日志里有没有 `RECV_UNPROV_ADV_PKT_EVT`；`set_dev_uuid_match` 的前缀对不对 |
+| PB-GATT 连上就断 | 手机缓存了旧绑定、服务发现失败、MTU 太小 | 换一台手机；删除系统蓝牙里的旧记录；抓 GATT 看 `0x1827` 是否存在 |
+| 卡在 Confirmation Failed | OOB 值不一致、公钥被换、双方算法不同 | 静态 OOB 是否同一串；二维码/标签是否被改；Capabilities 里的算法 |
+| 卡在 Authentication 超时 | Input OOB 没在 60 秒内输入 | 按键/输入 UI 是否有倒计时；串口有没有 `input` 回调 |
+| Provisioning Failed `0x05` | 设备资源不足（元素/模型/密钥槽满） | 减少模型或元素；看 heap |
+| Provisioning Failed `0x08` | 地址池用完 | `prov_start_address` 与已用地址；元素数是否超预期 |
+| 配网成功但控制没反应 | AppKey 没加/没绑、模型没订阅、TTL=1 | Configuration Client 的 `APP_KEY_STATUS`、`MODEL_APP_BIND`、`MODEL_SUB_ADD` |
+| 重启后要重新配网 | 没开 NVS 持久化，或配网信息没存 | `CONFIG_BLE_MESH_SETTINGS`；复位流程是否清了 NVS |
+| 重复配网失败 | 节点还保留旧 NetKey/地址，没复位 | 先 `node reset` 回到未配网，再重新配 |
+
+## 十、自检清单
+
+- [ ] 能说出 provisioning 和 configuration 各交了什么，为什么少一步灯就不亮。
+- [ ] 能画出五步配网时序，并指出哪一步用了 ECDH、哪一步用了 OOB。
+- [ ] 知道 PB-ADV 和 PB-GATT 的服务 UUID 分别是多少，手机为什么基本只走后者。
+- [ ] 能解释为什么 No OOB 只能用于开发，量产要用 Static OOB + OOB 公钥。
+- [ ] 能说清 NetKey、AppKey、DeviceKey 各保护哪一层，换钥影响谁。
+- [ ] 能背出单播、组、虚拟、固定组的地址区间，以及元素地址为什么必须连续。
+- [ ] 能算出一个每秒发 N 条的节点多久用完 24 位序列号，以及为什么要存 NVS。
+- [ ] 能说出 Relay 转发的三个条件，以及 LPN 为什么需要 Friend。
+
+## 十一、常见坑
+
+| 坑 | 后果 | 正确做法 |
+| --- | --- | --- |
+| 把 `0x1827` 和 `0x1828` 当成同一个服务 | 已配网设备被当成未配网，或反之 | `0x1827` 配网、`0x1828` 代理，分开看 |
+| 开发用 No OOB，量产忘了换 | 任何人靠近都能把设备拉进自己的网 | 出厂写 Static OOB，配合 OOB 公钥 |
+| 只加 AppKey 不绑模型 | 配网成功，控制无响应 | 每个要用的模型都要 `MODEL_APP_BIND` |
+| 只绑 AppKey 不订阅组地址 | 单播能控，组控无效 | 组控要给服务端模型 `MODEL_SUB_ADD` |
+| 序列号每次上电清零 | 重启后消息被 RPL 丢弃 | 序列号与 IV Index 存 NVS |
+| 地址池从 `0x0001` 开始且不留余量 | 配网器自己占掉地址，后面分配冲突 | 配网器地址与节点池分开规划 |
+| 密集网络全开 Relay | 中继风暴，信道拥塞 | 只开部分节点，或调低 TTL |
+| 移除节点只删 App 记录 | 被移除节点仍能用旧 NetKey | 黑名单 + Key Refresh + node reset |
+
+## 下一步
+
+- 配网完成、开始控制模型 → [02 模型与网关](./02-models)
+- 补 BLE 广播、连接与 GATT 的基础 → [BLE 深度](../../course/l5-wireless/ble)
+- 想走 IP 原生、跨品牌的智能家居 → [Matter 与 Thread](../matter-thread/)
+- 回到本栏首页 → [BLE Mesh：配网、节点角色与模型](../ble-mesh/)
+
+---
+
+## 参考资料
+
+1. Bluetooth SIG，Mesh Protocol Specification v1.1.1：五步配网（§5.4.2）、Provisioning PDU 类型（Table 5.14）、错误码（Table 5.38）、地址与序列号（§3.4.2、§3.4.4）、PB-ADV 样例（§8.5、§8.7）。[https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html](https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html)
+2. Bluetooth SIG，Assigned Numbers：Mesh Provisioning PDU 类型、Mesh Model ID、Mesh Opcode 与 GATT 服务 UUID。[https://www.bluetooth.com/specifications/assigned-numbers/](https://www.bluetooth.com/specifications/assigned-numbers/)
+3. Espressif，ESP-IDF v6.1《ESP-BLE-MESH》：PB-ADV/PB-GATT/PB-Remote、Proxy/Relay/Friend/Low Power 特性，以及基于 Mesh Profile v1.0.1 的认证说明。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html)
+4. Espressif，ESP-IDF v6.1《ESP-BLE-MESH Terminology》：NetKey/AppKey/DeviceKey、地址类型、Key Refresh、IV Update（32 位、至少 96 小时）、Relay/Proxy/Friend/LPN 的定义。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-terminology.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-terminology.html)
+5. Espressif，ESP-IDF v6.1《ESP-BLE-MESH FAQ》：配网与配置两阶段、元素地址连续分配、Relay 转发条件、Proxy 与手机的关系、节点移除流程。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-faq.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-faq.html)
+6. Zephyr Project，《Bluetooth Mesh Provisioning》：五步流程、OOB 公钥、四种认证方式、Input OOB 60 秒超时、ANSSI 漏洞与 SIG Erratum 16350。[https://docs.zephyrproject.org/latest/services/connectivity/bluetooth/api/mesh/provisioning.html](https://docs.zephyrproject.org/latest/services/connectivity/bluetooth/api/mesh/provisioning.html)
+7. Zephyr Project，`include/zephyr/bluetooth/mesh/access.h`：地址区间、TTL 上限、未分段/分段载荷上限、传输计数编码。[https://github.com/zephyrproject-rtos/zephyr/blob/main/include/zephyr/bluetooth/mesh/access.h](https://github.com/zephyrproject-rtos/zephyr/blob/main/include/zephyr/bluetooth/mesh/access.h)
+8. BlueZ，`meshctl(1)`：交互式配网/控制工具的启动参数与 `--config`、`--monitor` 用法。[https://manpages.debian.org/trixie/bluez-meshd/meshctl.1.en.html](https://manpages.debian.org/trixie/bluez-meshd/meshctl.1.en.html)

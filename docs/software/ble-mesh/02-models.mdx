@@ -1,0 +1,498 @@
+---
+id: 02-models
+title: "模型与网关：让灯真的亮起来"
+sidebar_position: 2
+description: "BLE Mesh 的 Element/Model/State 层次、Composition Data 解析、SIG 模型与 opcode、发布订阅与场景调度、厂商模型，以及手机/网关/云端三种形态和 MQTT 桥接。"
+---
+
+# 模型与网关：让灯真的亮起来
+
+配网只把节点拉进网络，真正决定「这个设备能干什么」的是**模型（Model）**。一个灯有开关状态、亮度状态、色温状态；一个传感器有温度、湿度、电量。这些状态怎么组织、用什么消息读写、消息发给谁，都是模型层的事。
+
+这一页按「层次 → Composition Data → 模型分类 → SIG 模型 → 发布订阅 → 场景与调度 → 传感器 → 厂商模型 → 网关 → 排错」讲。配网与密钥的部分在 [01 配网与角色](./01-provisioning)，不在这里重复。
+
+## 一、Node、Element、Model、State
+
+BLE Mesh 把设备拆成四层，每一层都有明确的边界：
+
+| 层次 | 是什么 | 有没有地址 | 例子 |
+| --- | --- | --- | --- |
+| **Node** | 一个配网后的设备 | 有，主元素地址 | 一盏三路调光灯 |
+| **Element** | 节点内可寻址的实体 | **每个元素一个单播地址** | 灯的第 1 路、第 2 路、第 3 路 |
+| **Model** | 一组状态与消息的集合 | 没有独立地址，挂在元素上 | Generic OnOff Server、Light Lightness Server |
+| **State** | 模型暴露的一个值 | 没有地址 | OnOff、Lightness、Temperature |
+
+```mermaid
+flowchart TB
+  N["Node 0x0005<br/>三路调光灯"]
+  E0["Element 0（主元素）0x0005"]
+  E1["Element 1 0x0006"]
+  E2["Element 2 0x0007"]
+  M0["Configuration Server 0x0000"]
+  M1["Generic OnOff Server 0x1000"]
+  M2["Light Lightness Server 0x1300"]
+  M3["Generic OnOff Server 0x1000"]
+  N --> E0
+  N --> E1
+  N --> E2
+  E0 --> M0
+  E0 --> M1
+  E0 --> M2
+  E1 --> M3
+```
+
+两个硬规则：
+
+1. **元素地址必须连续**。Provisioner 分配主元素地址后，其余元素依次加一，所以 `0x0005` 的三元素节点占 `0x0005`、`0x0006`、`0x0007`。
+2. **同一个元素里不能放两个完全相同的模型实例**。同一个 Model ID 可以出现在不同元素上（比如三路灯每路一个 Generic OnOff Server），这是正常的。
+
+### 1.1 模型 ID 怎么编
+
+SIG 模型用 16 位 ID；厂商模型用 32 位 ID，高 16 位是 Company ID，低 16 位是厂商自定义的模型 ID：
+
+```text
+SIG 模型：      0x1000
+厂商模型：      (Company ID << 16) | Model ID
+例：CID 0x02E5，Model 0x0001  ->  0x02E50001
+```
+
+Composition Data 里，SIG 模型列表每项 2 字节，厂商模型列表每项 4 字节（Company ID 2 字节 + Model ID 2 字节）。这也是为什么解析 Composition Data 时要先读 `NumS`、`NumV`，再按不同宽度切。
+
+### 1.2 opcode 的长度
+
+模型消息用 opcode 区分，opcode 有三种长度：
+
+| 长度 | 形式 | 用途 |
+| --- | --- | --- |
+| 1 字节 | `0x00`～`0x7F` | 部分基础模型消息 |
+| 2 字节 | `0x80 0x00`～`0xFF 0xFF` | 绝大多数 SIG 模型消息 |
+| 3 字节 | 高两位 `11` + 6 位 opcode + 16 位 Company ID | 厂商自定义消息 |
+
+Generic OnOff 的 opcode 就是 2 字节：Get `0x8201`、Set `0x8202`、Set Unacknowledged `0x8203`、Status `0x8204`（Bluetooth SIG Assigned Numbers 的 Mesh Opcodes 一节；BlueZ 的 `onoff-model.h` 用同一组值）。
+
+## 二、Composition Data：节点的「身份证」
+
+配网完成后，Provisioner 第一件事是读 Composition Data。它告诉配网器：这个节点有几个元素、每个元素有哪些模型、支持哪些特性。
+
+| 字段 | 宽度 | 含义 |
+| --- | --- | --- |
+| CID | 2 字节 | Company ID，SIG 成员才有 |
+| PID | 2 字节 | Product ID |
+| VID | 2 字节 | Version ID |
+| CRPL | 2 字节 | 重放保护列表容量（能记多少条） |
+| Features | 2 字节 | bit0 Relay、bit1 Proxy、bit2 Friend、bit3 Low Power |
+| Elements | 变长 | 每个元素：Location 2 字节 + NumS 1 字节 + NumV 1 字节 + 模型列表 |
+
+ESP-IDF 的 FAQ 给了一段真实的 Composition Data 样例，逐字节拆开如下（`0C00 1A00 0100 0800 0300 0001 05 01 0000 0080 0100 0010 0310 3F00 2A00`）：
+
+| 字节 | 字段 | 值 |
+| --- | --- | --- |
+| `0C 00` | CID | `0x000C` |
+| `1A 00` | PID | `0x001A` |
+| `01 00` | VID | `0x0001` |
+| `08 00` | CRPL | `0x0008` |
+| `03 00` | Features | `0x0003` |
+| `00 01` | Location | `0x0100`（front） |
+| `05` | NumS | 5 个 SIG 模型 |
+| `01` | NumV | 1 个厂商模型 |
+| `00 00 00 80 01 00 00 10 03 10` | SIG 模型列表 | `0x0000`、`0x8000`、`0x0001`、`0x1000`、`0x1003` |
+| `3F 00 2A 00` | 厂商模型 | Company `0x003F`，Model `0x002A` |
+| 合计 | 28 字节 | 与输入长度一致 |
+
+下面这段 Python 按同样的布局解析，输出可以直接拿去对日志：
+
+```python
+import struct
+
+raw = bytes.fromhex(
+    "0C001A0001000800030000010501000000800100001003103F002A00")
+
+cid, pid, vid, crpl, feat = struct.unpack_from("<5H", raw, 0)
+off = 10
+loc, ns, nv = struct.unpack_from("<HBB", raw, off)
+off += 4
+sig = struct.unpack_from(f"<{ns}H", raw, off)
+off += 2 * ns
+vnd = []
+for _ in range(nv):
+    comp, mid = struct.unpack_from("<HH", raw, off)
+    off += 4
+    vnd.append((comp, mid))
+
+print(f"CID=0x{cid:04x} PID=0x{pid:04x} VID=0x{vid:04x}")
+print(f"CRPL=0x{crpl:04x} Features=0x{feat:04x}")
+print(f"Loc=0x{loc:04x} NumS={ns} NumV={nv} used={off}/{len(raw)}")
+print("SIG:", " ".join(f"0x{m:04x}" for m in sig))
+print("VND:", ", ".join(f"CID 0x{c:04x} model 0x{m:04x}"
+                        for c, m in vnd))
+```
+
+本机实跑输出：
+
+```text
+CID=0x000c PID=0x001a VID=0x0001
+CRPL=0x0008 Features=0x0003
+Loc=0x0100 NumS=5 NumV=1 used=28/28
+SIG: 0x0000 0x8000 0x0001 0x1000 0x1003
+VND: CID 0x003f model 0x002a
+```
+
+这段输出里，`0x0000` 是 Configuration Server、`0x0001` 是 Configuration Client、`0x1000` 是 Generic OnOff Server、`0x1003` 是 Generic Level Client；`0x8000` 只说明节点报告了这个 ID，具体行为要看实现，不要凭 ID 猜功能。
+
+:::warning[Features 的位定义别抄错]
+ESP-IDF FAQ 的样例注释把 `0x0003` 写成「Relay and Friend」，但按规范 Chapter 4.2.1 的位定义，bit0 是 Relay、bit1 是 Proxy、bit2 是 Friend、bit3 是 Low Power，所以 `0x0003` 实际是 **Relay + Proxy**。读 Composition Data 时以位定义为准，不要以某段样例注释为准。
+:::
+
+## 三、模型的四种分法
+
+| 分法 | 两类 | 区别 |
+| --- | --- | --- |
+| 谁维护状态 | **Server / Client** | Server 持有 State 并响应；Client 发消息读写别人 |
+| 谁定义行为 | **SIG / Vendor** | SIG 模型行为写死在规范里；厂商模型自己定 |
+| 是不是基础 | **Foundation / Model Spec** | Configuration、Health 属于基础模型；灯、传感器属于模型规范 |
+| 是否扩展 | **Base / Extending** | 扩展模型复用基础模型的状态与消息，例如 Light Lightness 扩展 Generic Level 与 Generic Power OnOff |
+
+一个模型通常同时属于多个分类。比如 Generic OnOff Server：它是 Server、是 SIG 模型、属于 Model Specification，不扩展别的模型。Light Lightness Server 则是 Server、SIG、Model Spec，并且扩展了 Generic Level Server 与 Generic Power OnOff Server。
+
+### 3.1 状态绑定不是「自动的」
+
+模型扩展（model extension）决定了状态绑定关系。以灯为例：
+
+| 模型 | 绑定的状态 | 说明 |
+| --- | --- | --- |
+| Generic OnOff Server | Generic OnOff | 开/关 |
+| Generic Level Server | Generic Level | 0～65535 的相对 level |
+| Light Lightness Server | Light Lightness Linear / Actual | 亮度，扩展 Generic Level 与 Generic Power OnOff |
+| Light CTL Server | Light CTL Lightness / Temperature / Delta UV | 亮度 + 色温 |
+| Light HSL Server | HSL Hue / Saturation / Lightness | 色相 + 饱和度 + 亮度 |
+
+客户端控制亮度时，发的是 Light Lightness Set 还是 Generic Level Set，取决于服务端实现了哪个模型。**只实现 Generic Level Server 的灯，不会响应 Light Lightness Set**；反过来，Light Lightness Server 因为扩展了 Generic Level Server，会同时响应 Generic Level Set。选型时先看服务端的 Composition Data，再决定客户端发什么。
+
+## 四、常用 SIG 模型与 ID
+
+下表的值来自 Bluetooth SIG Assigned Numbers（Mesh Model Identifiers），和 Zephyr `assigned_numbers.h` 的宏逐项一致：
+
+| 模型 | Server | Setup Server | Client |
+| --- | --- | --- | --- |
+| Configuration | `0x0000` | — | `0x0001` |
+| Health | `0x0002` | — | `0x0003` |
+| Generic OnOff | `0x1000` | — | `0x1001` |
+| Generic Level | `0x1002` | — | `0x1003` |
+| Generic Default Transition Time | `0x1004` | — | `0x1005` |
+| Sensor | `0x1100` | `0x1101` | `0x1102` |
+| Scene | `0x1203` | `0x1204` | `0x1205` |
+| Scheduler | `0x1206` | `0x1207` | `0x1208` |
+| Light Lightness | `0x1300` | `0x1301` | `0x1302` |
+| Light CTL | `0x1303` | `0x1304` | `0x1305` |
+| Light HSL | `0x1307` | `0x1308` | `0x1309` |
+
+:::tip[Setup Server 不是「另一个 Server」]
+Scene Setup Server、Sensor Setup Server 这类模型，和对应的 Server 在同一个元素上，共用状态；Setup 只是多了一组「配置这个状态」的消息。客户端要改场景内容时找 Setup Server，要 Recall 场景时找 Server。
+:::
+
+### 4.1 Generic OnOff 的消息与 TID
+
+Generic OnOff 是最小可用的模型，四个 opcode 的载荷如下：
+
+| opcode | 消息 | 载荷（字节） |
+| --- | --- | --- |
+| `0x8201` | OnOff Get | 无 |
+| `0x8202` | OnOff Set | OnOff 1 + TID 1 + 可选 Transition Time 1 + 可选 Delay 1 |
+| `0x8203` | OnOff Set Unacknowledged | 同 Set，但没有响应 |
+| `0x8204` | OnOff Status | Present OnOff 1 + 可选 Target OnOff 1 + 可选 Remaining Time 1 |
+
+**TID（Transaction Identifier）是去重的关键**。同一个客户端连续发两次 Set，如果 TID 相同、源地址相同，服务端会把第二次当成重传丢弃；TID 每发一次新事务加一，`0xFF` 之后回到 `0x00`。很多「按一下灯闪两下」的 bug，不是网络重复，而是应用层把同一个 TID 发了两遍。
+
+Transition Time 和 Delay 是可选的：有这两个字段时，服务端不是立刻跳到目标状态，而是按 100 ms 为单位做渐变。做调光曲线时，这两个字段比在应用层自己发一串 Set 更省带宽。
+
+## 五、发布与订阅：消息到底发给谁
+
+模型发消息有两种方式：**发送（send）** 是点对点，**发布（publish）** 是按 Model Publication State 周期性或事件触发地发。接收端则靠**订阅（subscription）** 决定「哪些地址的消息我要处理」。
+
+### 5.1 发布状态有哪些字段
+
+| 字段 | 作用 |
+| --- | --- |
+| Publish Address | 发给谁：单播、组地址或虚拟地址 |
+| AppKey Index | 用哪把 AppKey 加密 |
+| Publish TTL | 这条消息的 TTL；`0xFF` 表示用默认 TTL |
+| Publish Period | 周期发布的间隔；0 表示不周期发布 |
+| Publish Retransmit | 重传次数与间隔 |
+| Credentials Flag | 用普通密钥还是 Friendship 密钥 |
+
+Publish Period 用一个字节编码：低 6 位是步数，高 2 位是步长（Mesh Protocol §4.2.3；Silicon Labs 的 API 手册也逐位列出同一编码）：
+
+| 高 2 位 | 步长 | 公式 |
+| --- | --- | --- |
+| `00` | 100 ms | `(步数 + 1) × 100 ms` |
+| `01` | 1 s | `(步数 + 1) × 1 s` |
+| `10` | 10 s | `(步数 + 1) × 10 s` |
+| `11` | 10 min | `(步数 + 1) × 10 min` |
+
+```python
+def period(steps, resolution):
+    unit = (0.1, 1, 10, 600)[resolution]
+    return (steps + 1) * unit
+
+for steps, res in ((9, 0), (4, 1), (5, 2), (2, 3)):
+    print(f"steps={steps} res={res} -> {period(steps, res)} s")
+```
+
+本机实跑输出：
+
+```text
+steps=9 res=0 -> 1.0 s
+steps=4 res=1 -> 5 s
+steps=5 res=2 -> 60 s
+steps=2 res=3 -> 1800 s
+```
+
+Publish Retransmit 也是 1 字节：低 3 位是重传次数（0～7），高 5 位是间隔步数，单位是 **50 ms**，值 0 对应 50 ms。实际发送次数是「1 次首发 + N 次重传」，所以 `count=2` 一共发 3 次。
+
+### 5.2 订阅列表与组控
+
+订阅列表里放的是组地址或虚拟地址（不能是单播）。一个模型可以订阅多个地址，通常由 Configuration Client 用 `MODEL_SUB_ADD` 写入。
+
+假设一个房间有 10 盏灯，其中 5 盏白光、5 盏彩光：
+
+| 目标 | 地址 | 谁订阅 | 发一条消息的效果 |
+| --- | --- | --- | --- |
+| 全部 10 盏 | 组 `0xC001` | 10 盏的 OnOff Server | 全开/全关 |
+| 5 盏白光 | 组 `0xC002` | 5 盏白光 | 只动白光 |
+| 单盏灯 | 单播 `0x0005` | 该元素 | 只动这一盏 |
+| 标签控制 | 虚拟 `0x8000` | 订阅了该 Label UUID 的模型 | 按标签跨房间控制 |
+
+组地址是「广播 + 订阅过滤」：消息仍然经过网络层广播，只有订阅了这个组地址的模型才会处理。所以**组控不省射频，只省消息条数**；100 盏灯一条组消息，比 100 条单播省得多。
+
+### 5.3 发布的随机延时
+
+规范要求模型在发布状态变化时加一个 **20～500 ms** 的随机延时，周期发布时加 **20～50 ms** 的随机延时（Mesh Protocol v1.1.1 §4.2.3），目的是避免大量节点在同一时刻一起发、把信道撞死。这个延时是协议栈自动加的，应用层不要再叠加一个「随机 sleep」，否则调光响应会明显变慢。
+
+## 六、场景与调度：把「一组状态」存起来
+
+### 6.1 Scene：保存的是状态组合
+
+Scene 模型不保存「灯的开/关」这一个值，而是保存一组模型的当前状态，并给这组状态一个 16 位场景号：
+
+| 模型 | ID | 作用 |
+| --- | --- | --- |
+| Scene Server | `0x1203` | 响应 Recall/Store/Delete，维护 Scene Register |
+| Scene Setup Server | `0x1204` | 配置场景内容 |
+| Scene Client | `0x1205` | 发 Scene Recall/Store/Get |
+
+场景号 `0x0001`～`0xFFFF` 有效，`0x0000` 表示「当前不在任何场景」。典型用法：
+
+1. 把灯调到「阅读模式」的亮度和色温；
+2. 发 Scene Store，场景号 `0x0001`；
+3. 之后发 Scene Recall `0x0001`，所有绑定的模型一起回到那组状态。
+
+Scene Register 里记录「当前场景号」和「这个元素支持哪些场景号」。Scene Delete 删除指定的场景号，不影响其它场景；用 Scene Register Get 可以读当前场景号和支持的场景列表。
+
+### 6.2 Scheduler：16 个本地定时器
+
+Scheduler Server（`0x1206`）在节点本地保存 **16 个**调度项（索引 `0x00`～`0x0F`），每项包含：
+
+| 字段 | 说明 |
+| --- | --- |
+| Year / Month / Day | 哪一天 |
+| Hour / Minute / Second | 几点几分几秒 |
+| Day of Week | 星期几，`0x00` 表示不限制 |
+| Action | 开、关、或 Recall 某个场景 |
+| Scene Number | Action 为 Scene 时用 |
+| Transition Time | 渐变时间 |
+| TTL | 这条消息的 TTL |
+
+Scheduler 依赖**本地时间**，所以节点通常还要实现 Time Server（`0x1200`）或从 Time Client 同步时间。没有时间源的灯，Scheduler 就是一张写着「每天 18:00」但永远不知道现在几点的表。
+
+## 七、Sensor：传感器不是「发一个数」
+
+Sensor Server（`0x1100`）把测量值组织成「描述符 + 数据 + 节奏」三部分：
+
+| 部分 | 内容 |
+| --- | --- |
+| Sensor Descriptor | Property ID、正/负容差、采样函数、测量周期、更新间隔 |
+| Sensor Data | Property ID + 原始值（格式由描述符决定） |
+| Sensor Cadence | 快速上报节奏、触发阈值、最小间隔 |
+
+Property ID 由 Bluetooth SIG 分配（比如温度、湿度、电量各有自己的 ID），厂商不要自己编一个塞进标准 Property ID 空间。Sensor Server 通过发布 Sensor Status 上报，Sensor Client 可以主动 Get。**传感器页最容易被忽略的是 Cadence**：没有它，要么上报太慢看不到变化，要么每秒一条把电池耗光。
+
+## 八、厂商模型：自定义消息的正确姿势
+
+标准模型不够用时才做厂商模型。要点只有三个：
+
+1. **32 位模型 ID**：`(Company ID << 16) | Model ID`，Company ID 必须是你自己注册的，不能借别人的。
+2. **3 字节 opcode**：高两位固定 `11`，中间 6 位是自定义 opcode，低 16 位是 Company ID。所以一个厂商最多 64 个 opcode，规划时要留扩展余地。
+3. **状态自己管**：厂商模型没有 SIG 定义的状态语义，持久化、范围检查、错误码都要自己写。
+
+ESP-IDF 里定义一个厂商 Server 模型的骨架如下（宏来自 `esp_ble_mesh_defs.h` / 官方 vendor_server 例子）：
+
+```c
+#define CID_ESP 0x02E5
+
+ESP_BLE_MESH_MODEL_PUB_DEFINE(vnd_pub, 3 + 8, ROLE_NODE);
+
+static esp_ble_mesh_model_op_t vnd_op[] = {
+    ESP_BLE_MESH_MODEL_OP(ESP_BLE_MESH_MODEL_OP_3(0x01, CID_ESP), 2),
+    ESP_BLE_MESH_MODEL_OP_END,
+};
+
+static esp_ble_mesh_model_t vnd_models[] = {
+    ESP_BLE_MESH_VENDOR_MODEL(CID_ESP, 0x0001, vnd_op, &vnd_pub, NULL),
+};
+
+static esp_ble_mesh_elem_t elements[] = {
+    ESP_BLE_MESH_ELEMENT(0, root_models, vnd_models),
+};
+```
+
+`ESP_BLE_MESH_MODEL_OP_3(0x01, CID_ESP)` 生成的就是 3 字节 opcode；`2` 是最小载荷长度。发布缓冲区 `3 + 8` 里的 3 是 opcode，8 是自定义载荷；实际长度在发送时再传，不要写死。
+
+## 九、网关：把 Mesh 接到 IP
+
+Mesh 节点之间可以自己通信，但要「在外面控制」就需要网关。网关的形态有三种，取舍不同：
+
+| 形态 | 硬件 | 优点 | 缺点 |
+| --- | --- | --- | --- |
+| **手机直连** | 手机 + Proxy 节点 | 不用额外硬件，配网方便 | 手机离开就失控；iOS/Android 后台限制 |
+| **Wi-Fi 网关** | ESP32 + BLE Mesh + Wi-Fi | 本地自治、可离线、成本低 | 要处理 Wi-Fi/BLE 共存与 MQTT 重连 |
+| **云端网关** | 网关 + 云平台 | 远程控制、多用户、数据留存 | 依赖公网，隐私与延迟问题 |
+
+```mermaid
+flowchart LR
+  subgraph MESH["BLE Mesh 网络"]
+    L1["灯 0x0005"]
+    L2["灯 0x0006"]
+    S1["传感器 0x0010"]
+    P["Proxy 节点"]
+  end
+  G["Wi-Fi 网关<br/>BLE Mesh + MQTT"]
+  B["MQTT Broker"]
+  A["手机 App / 云端"]
+  L1 --- P
+  L2 --- P
+  S1 --- P
+  P <-->|"GATT 0x1828"| G
+  G <-->|"MQTT/TLS"| B
+  B <-->|"WebSocket/HTTPS"| A
+```
+
+网关最少要做四件事：
+
+1. **持有 NetKey/AppKey**，能解 Mesh 消息、能发控制命令；
+2. **维护地址表**，知道 `0x0005` 是哪盏灯、在哪个房间；
+3. **做协议转换**，把 MQTT 的 JSON 变成 Generic OnOff Set，把 Status 变回 JSON；
+4. **持久化序列号与 IV Index**，重启不能清零，否则消息会被 RPL 丢弃。
+
+### 9.1 MQTT 主题怎么定
+
+主题没有标准，关键是「设备 → 主题」的映射要稳定、可读、可批量订阅：
+
+| 方向 | 主题 | 载荷 |
+| --- | --- | --- |
+| 控制单灯 | `mesh/node/0x0005/set` | `{"onoff": 1, "tid": 7}` |
+| 控制分组 | `mesh/group/0xC001/set` | `{"onoff": 0, "tid": 8}` |
+| 上报状态 | `mesh/node/0x0005/state` | `{"onoff": 1, "src": "0x0005"}` |
+| 网关状态 | `mesh/gateway/status` | `{"online": true, "seq": 12345}` |
+
+`tid` 由网关生成并递增，重发同一条命令时**复用同一个 TID**，这样 Mesh 服务端会去重；如果每次都换新 TID，用户点一次按钮可能看到灯闪两下。
+
+### 9.2 网关转发骨架
+
+下面是一段 Python 伪代码，重点在「先校验、再限流、最后发 Mesh」的顺序，不是可直接运行的完整网关：
+
+```python
+import json
+import time
+
+class MeshGateway:
+    def __init__(self, mesh_api):
+        self.mesh = mesh_api
+        self.tid = 0
+        self.last_cmd = {}
+
+    def next_tid(self):
+        self.tid = (self.tid + 1) & 0xFF
+        return self.tid
+
+    def on_mqtt_message(self, topic, payload):
+        cmd = json.loads(payload)
+        addr = int(topic.split("/")[2], 16)
+
+        # 1. 同一个地址 100 ms 内只发一条，避免 UI 连点
+        now = time.monotonic()
+        if now - self.last_cmd.get(addr, 0) < 0.1:
+            return
+        self.last_cmd[addr] = now
+
+        # 2. 复用 TID 做去重；新事务才递增
+        tid = cmd.get("tid") or self.next_tid()
+        onoff = 1 if cmd["onoff"] else 0
+
+        # 3. 组地址走组控，单播走点对点
+        self.mesh.send_onoff(addr, onoff, tid)
+```
+
+真实网关还要处理：MQTT 断线重连、Mesh 消息超时重试、状态缓存、OTA、以及「云端删除设备」时同步做 Key Refresh。**不要把网关写成第二个 Provisioner**：一个网络里同时跑两个配网器，地址分配和密钥状态很容易打架。
+
+## 十、调试与常见问题
+
+| 工具 | 用途 | 看什么 |
+| --- | --- | --- |
+| nRF Mesh（手机） | 配网、绑 AppKey、设订阅、发 OnOff | Composition Data、模型绑定状态 |
+| ESP-IDF 串口日志 | 节点/配网器行为 | `opcode`、`src`、`dst`、`tid`、`trans_time` |
+| `meshctl`（BlueZ） | Linux 上的配网与控制 | `--monitor` 的 HCI 日志、`help` 里的当前命令集 |
+| nRF Sniffer + Wireshark | 抓 BLE 广播/连接 | 配网 PDU、Network PDU、重传 |
+| 网关日志 | MQTT 与 Mesh 的桥接 | 主题、TID、超时、重连 |
+
+| 现象 | 可能原因 | 排查 |
+| --- | --- | --- |
+| 单播能控，组控无效 | 服务端没订阅组地址，或 AppKey 没绑到该模型 | 读 `MODEL_SUB_ADD` 状态；确认订阅列表 |
+| 所有命令都没反应 | AppKey 没加/没绑、目的地址错、TTL=1 | 看 Configuration Client 的状态码；换单播试 |
+| 灯偶尔闪两下 | 同一条命令用了两个 TID，或网关重发没复用 TID | 抓包看 TID；网关去重 |
+| 状态上报太慢 | Publish Period 太大，或 Sensor Cadence 没配 | 读 Model Publication State；改周期 |
+| 重启后全部命令失效 | 序列号/IV Index 没持久化，RPL 把新消息当重放 | 查 NVS；确认 `CONFIG_BLE_MESH_SETTINGS` |
+| 网络越用越堵 | Relay 全开 + 周期发布太密 | 关掉部分 Relay；加大 Period；降 TTL |
+| 场景 Recall 没反应 | 场景号没 Store 过，或模型没绑 Scene | 读 Scene Register；确认 Scene Server 存在 |
+| 厂商模型无响应 | opcode 的 Company ID 写错，或模型 ID 没注册 | 对 Composition Data；检查 3 字节 opcode |
+
+## 十一、自检清单
+
+- [ ] 能画出 Node → Element → Model → State 的层次，并说清元素地址为什么连续。
+- [ ] 能解析一段 Composition Data，指出 CID、Features、元素数和模型列表。
+- [ ] 能区分 Server/Client、SIG/Vendor、Foundation/Model Spec、Base/Extending 四种分法。
+- [ ] 能背出 Generic OnOff、Generic Level、Light Lightness、Sensor、Scene、Scheduler 的 Server/Client ID。
+- [ ] 能解释 TID 的作用，以及为什么重发要复用 TID。
+- [ ] 能算 Publish Period 的编码，知道 50 ms 重传步长与 20～500 ms 随机延时。
+- [ ] 能说清组地址与虚拟地址的区别，以及组控为什么不省射频。
+- [ ] 能设计一个 MQTT 主题表，并说明网关为什么必须持久化序列号。
+
+## 十二、常见坑
+
+| 坑 | 后果 | 正确做法 |
+| --- | --- | --- |
+| 把 Generic OnOff Server 记成 `0x0000` | 模型 ID 全错，配网后绑不上 | `0x0000` 是 Configuration Server，OnOff Server 是 `0x1000` |
+| 只加 AppKey 不绑模型 | 消息发得出，设备不处理 | 每个模型单独 `MODEL_APP_BIND` |
+| 订阅了单播地址 | 订阅列表不接受单播 | 只订阅组地址或虚拟地址 |
+| Publish Period 填 0 却等周期上报 | 0 表示不周期发布 | 用 100 ms/1 s/10 s/10 min 编码 |
+| 厂商 opcode 只写 2 字节 | 被当成 SIG 消息解析 | 厂商消息必须 3 字节，带 Company ID |
+| Scene 号用 0 | 0 表示不在场景 | 用 `0x0001`～`0xFFFF` |
+| 网关每次重启序列号归零 | 消息被 RPL 丢弃 | 序列号与 IV Index 存 NVS |
+| 两个 Provisioner 同时配网 | 地址冲突、密钥状态不一致 | 只保留一个权威配网器 |
+
+## 下一步
+
+- 还没配网、先看节点怎么进来 → [01 配网与角色](./01-provisioning)
+- 想做跨品牌、IP 原生的智能家居 → [Matter 与 Thread](../matter-thread/)
+- 回到本栏首页 → [BLE Mesh：配网、节点角色与模型](../ble-mesh/)
+
+---
+
+## 参考资料
+
+1. Bluetooth SIG，Mesh Model Specification v1.1：Generic OnOff/Level、Light Lightness、Sensor、Scene、Scheduler 的状态、消息与模型扩展关系。[https://www.bluetooth.com/specifications/specs/mesh-model-1-1/](https://www.bluetooth.com/specifications/specs/mesh-model-1-1/)
+2. Bluetooth SIG，Mesh Protocol Specification v1.1.1：Composition Data（Chapter 4.2.1）、Model Publication State（§4.2.3）、地址与 TTL（§3.4.2、§3.4.4）。[https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html](https://www.bluetooth.com/specifications/specs/html/?src=mshprt_v1-1-1_1761227399/MshPRT_v1.1.1/out/en/index-en.html)
+3. Bluetooth SIG，Assigned Numbers：Mesh Model Identifiers（`0x1000` Generic OnOff Server、`0x1300` Light Lightness Server 等）与 Mesh Opcodes（`0x8201`～`0x8204`）。[https://www.bluetooth.com/specifications/assigned-numbers/](https://www.bluetooth.com/specifications/assigned-numbers/)
+4. Espressif，ESP-IDF v6.1《ESP-BLE-MESH FAQ》：Composition Data 样例与逐字段解释、AppKey/订阅/发布的配置流程、Relay 与 Proxy 的行为。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-faq.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-faq.html)
+5. Espressif，ESP-IDF v6.1《ESP-BLE-MESH Terminology》：Model/Element/State 的定义、Configuration/Health 基础模型、Key Refresh 与 IV Update。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-terminology.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-terminology.html)
+6. Zephyr Project，`include/zephyr/bluetooth/assigned_numbers.h`：Mesh Model ID 与 opcode 的宏定义，和 SIG Assigned Numbers 逐项对应。[https://github.com/zephyrproject-rtos/zephyr/blob/main/include/zephyr/bluetooth/assigned_numbers.h](https://github.com/zephyrproject-rtos/zephyr/blob/main/include/zephyr/bluetooth/assigned_numbers.h)
+7. Silicon Labs，Bluetooth LE and Mesh Software API Reference Manual：Model Publication 的 period 位编码（bit0～5 步数、bit6～7 步长）与 retransmit 的 3+5 位编码。[https://www.silabs.com/documents/public/reference-manuals/bluetooth-le-and-mesh-software-api-reference-manual.pdf](https://www.silabs.com/documents/public/reference-manuals/bluetooth-le-and-mesh-software-api-reference-manual.pdf)
