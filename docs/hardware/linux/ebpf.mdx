@@ -2,213 +2,400 @@
 id: ebpf
 title: eBPF 与可观测性
 sidebar_position: 32
-description: eBPF 是什么、为什么安全、bpftrace 与 bcc 工具怎么用、常见排查场景、以及它的边界。
+description: 从加载、验证、JIT 到探针类型与 bpftrace 语法，讲清 eBPF 为什么能上生产，并用五个场景脚本演示怎么查磁盘、延迟、重传、OOM 和调用链。
 ---
 
 # eBPF 与可观测性
 
-**本课目标**：用 eBPF 工具在不改代码、不重启的情况下看内核行为。
+**本课目标**：用 eBPF 工具在不改代码、不重启的情况下看清内核行为；知道它为什么安全、开销花在哪、哪些事它做不了。
+
+这一课以 `bpftrace` 为主，因为排查现场最需要的是“一分钟写出脚本”。需要长期部署的工具时，再看 `bcc` 和 `libbpf`；它们共享同一套内核机制。
 
 ## 它解决了什么问题
 
-![eBPF 挂载点分布：从系统调用入口到 VFS、文件系统、块设备各层，对应 tracepoint/kprobe/kretprobe](/img/diagrams/linux-ebpf-hooks.svg)
+传统手段各有硬伤：
 
-
-:::info[传统手段的三个短板]
-| 手段 | 问题 |
-| --- | --- |
-| `strace` | **慢几十倍**，生产不能用 |
-| `perf` | 采样，看不到精确的每次调用 |
-| 加日志 | 要改代码、要重启 |
-
-**eBPF**：把小程序挂到内核的探针上，**在内核里执行**，只把汇总结果传回用户态。
-
-**开销接近零**（纳秒级），**可以上生产**。
-:::
-
-## 为什么安全
-
-:::danger[它有三重保护，不会像内核模块那样搞崩系统]
-1. **验证器（verifier）** 在加载前做静态检查 —— 保证无死循环、无越界访问
-2. **不能调用任意内核函数** —— 只能调白名单里的 helper
-3. **执行时间受限**（早期版本有指令数上限，现在有运行时限制）
-
-**所以 eBPF 程序加载失败是"编译期"问题，不会让系统崩溃。**
-:::
-
-## 三个常用工具
-
-| 工具 | 特点 | 适合 |
+| 手段 | 能看到什么 | 问题 |
 | --- | --- | --- |
-| **`bpftrace`** | 单行脚本，类 awk 语法 | **快速排查** |
-| `bcc` | Python + C 写工具 | 复杂逻辑 |
-| `bpftool` | 底层管理 | 调试 eBPF 本身 |
+| `strace` | 每次系统调用的参数和返回值 | 通过 ptrace 逐次停下进程，开销可能到几十倍，不适合生产 |
+| `perf` | 采样到的调用栈和硬件事件 | 采样有间隔，看不到每一次调用 |
+| 加日志 | 业务语义 | 要改代码、要重启、可能改变时序 |
+| 内核模块 | 几乎一切 | 写错会崩内核，和内核版本强绑定 |
 
-```bash
-# 安装
-apt install bpftrace bpfcc-tools linux-headers-$(uname -r)
+eBPF 把一段受限的字节码挂到内核的探针上，在**内核里**执行，只把汇总结果或采样数据传回用户态。它不改目标代码、不重启进程，开销与事件频率成正比，通常远低于 `strace`，但绝不是零。
+
+## 从字节码到执行：四道关
+
+```mermaid
+flowchart TD
+    A[脚本/C 源码] --> B[clang 或 bpftrace 编译]
+    B --> C[BPF 字节码]
+    C --> D[验证器 verifier]
+    D -->|拒绝| E[返回错误与验证日志]
+    D -->|通过| F[JIT 编译为机器码]
+    F --> G[挂到探针]
+    G --> H[事件触发时执行]
+    H --> I[写入 BPF map]
+    I --> J[bpftrace / bpftool 读取]
 ```
 
-:::warning[需要内核支持]
-**内核 4.9+ 有基本 eBPF，4.14+ 才比较完整。**
+四道关分别是：
+
+1. **加载**：用户态通过 `bpf(2)` 的 `BPF_PROG_LOAD` 把指令、程序类型、license 和日志缓冲区交给内核（`bpf(2)`）。
+2. **验证**：验证器先做控制流检查，再沿所有可达路径模拟执行，跟踪每个寄存器和栈槽的类型、范围与对齐；越界访问、未初始化读取、把标量当指针、helper 参数类型不匹配都会被拒绝（内核 `verifier` 文档）。
+3. **JIT**：通过验证的字节码被翻译成宿主机器码。Linux 4.15 之前 JIT 默认关闭，之后可由 `CONFIG_BPF_JIT_ALWAYS_ON` 强制开启；`bpf_jit_enable` 可取 0（关闭）、1（正常）、2（调试，把机器码打到内核日志）（`bpf(2)`）。
+4. **挂载与执行**：程序按类型挂到 kprobe、tracepoint、XDP 等钩子上；事件触发时执行，结果通常写进 map，由用户态读取。
+
+:::tip[验证失败不是“系统坏了”]
+验证器拒绝程序时，`bpf(2)` 返回 `EACCES`，并在 `log_buf` 里给出逐条指令的原因。bpftrace 会把验证日志打出来；`bpftool prog load` 也能指定日志级别。先读日志，不要靠猜。
+
+“不会崩内核”指的是验证器保证程序不会越界写、不会调用不允许的 helper。内核自身的 JIT 或 verifier bug 仍可能出问题，所以生产内核要及时更新。
+:::
+
+## 探针类型：稳定性和覆盖面的取舍
+
+| 探针 | 挂在哪 | 稳定性 | 典型用途 |
+| --- | --- | --- | --- |
+| `tracepoint` | 内核预置的静态跟踪点 | 相对稳定，有明确字段 | 系统调用、调度、块设备、网络 |
+| `kprobe` / `kretprobe` | 任意内核函数入口/返回 | 依赖函数名，内核改版可能消失 | 追内部函数、延迟、调用链 |
+| `uprobe` / `uretprobe` | 用户态函数 | 依赖符号和二进制 | 追应用函数、库调用 |
+| `USDT` | 应用预置的静态探针 | 稳定，需要应用支持 | 数据库、运行时、Web 服务器 |
+| `perf_event` | 硬件/软件性能事件 | 稳定 | CPU 周期、cache miss、采样 |
+| `XDP` / `tc` | 网络收发包路径 | 稳定但属于数据面 | 丢包、限速、包过滤 |
+| `fentry` / `fexit` | 内核函数入口/返回（BTF） | 比 kprobe 更贴近内核 ABI | 低开销函数跟踪 |
+
+选择顺序通常是：**有 tracepoint 就用 tracepoint，没有再用 kprobe，用户态优先 uprobe/USDT**。tracepoint 的字段是内核承诺的接口，kprobe 的函数名不是。
+
+## 工具谱系：谁负责什么
+
+| 工具 | 形态 | 适合 | 不适合 |
+| --- | --- | --- | --- |
+| `bpftrace` | 单行/短脚本，类 awk 语法 | 现场排查、一次性分析 | 复杂状态机、长期产品化 |
+| `bcc` | Python 前端 + C 程序 | 现成工具（`execsnoop`、`biolatency`）、中等复杂逻辑 | 需要自己维护编译环境 |
+| `bpftool` | 底层管理命令 | 看程序/map、调试加载失败、导出 | 写业务逻辑 |
+| `perf` | 采样与事件 | CPU 热点、火焰图 | 精确到每次调用的因果 |
 
 ```bash
+# 安装（Debian/Ubuntu 系）
+sudo apt install bpftrace bpfcc-tools linux-headers-"$(uname -r)"
+
+# 确认内核支持与 JIT 状态
 uname -r
-grep CONFIG_BPF /boot/config-$(uname -r)
+grep -E 'CONFIG_BPF|CONFIG_BPF_JIT|CONFIG_BPF_SYSCALL' /boot/config-"$(uname -r)"
+cat /proc/sys/net/core/bpf_jit_enable 2>/dev/null || echo "JIT always-on 或未暴露"
 ```
 
-**还要有 `linux-headers`**（编译 eBPF 程序需要）。
+:::warning[内核版本和头文件]
+eBPF 从 Linux 3.18 进入内核，kprobe 程序类型从 4.1 起（`bpf(2)` 的 HISTORY）。bpftrace 还依赖 BTF、内核符号和可用的 tracepoint，越新的内核支持越完整。
+
+`linux-headers` 不是所有场景都必需：纯 tracepoint 脚本通常不需要编译内核模块，但 bpftrace 的某些特性、`bcc` 的 C 程序、以及需要结构体定义时会用到头文件。
 :::
 
-## bpftrace 单行示例
+## BPF map 的几种常用类型
 
-```bash
-# ① 统计各进程的系统调用次数（3 秒）
-bpftrace -e 'tracepoint:raw_syscalls:sys_enter { @[comm] = count(); }'
+bpftrace 用 `@` 声明的 map 默认是 hash；写 C 程序时可以按访问模式选：
 
-# ② 哪些文件被打开最多
-bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[str(args->filename)] = count(); }'
+| 类型 | 查找 | 预分配 | 适合 |
+| --- | --- | --- | --- |
+| hash | 平均 O(1) | 否 | 一般计数、按 key 聚合 |
+| array | O(1) 下标 | 是 | 固定维度计数器、全局变量 |
+| per-CPU hash | O(1) | 否 | 高频计数，减少原子竞争 |
+| per-CPU array | O(1) | 是 | 每 CPU 统计，读取时求和 |
+| LRU hash | O(1) | 否 | 只保留最近使用的键，防止无限增长 |
+| ringbuf | 无查找 | 是 | 事件流回传用户态 |
 
-# ③ 谁的 read 耗时最长（直方图）
-bpftrace -e 'kprobe:vfs_read { @start[tid] = nsecs; }
-  kretprobe:vfs_read /@start[tid]/ {
-    @us = hist((nsecs - @start[tid]) / 1000); delete(@start[tid]); }'
+map 有 `max_entries` 上限，满了以后 `map_update_elem` 会失败并返回 `E2BIG`（`bpf(2)`）。bpftrace 用 `max_map_keys` 控制默认上限（4096）；C 程序要自己定 `max_entries`，并在用户态处理写入失败。
 
-# ④ 看某个进程的 TCP 连接
-bpftrace -e 'kprobe:tcp_connect /pid == 1234/ { printf("%s\n", comm); }'
-```
+## bpftrace 语法：三件事
 
-:::tip[`hist()` 生成的直方图极有用]
+一个 bpftrace 程序由三部分组成：
+
 ```text
-@us:
-[1]       1200 |@@@@@@@@@@@@@@@@@@@@                |
-[2, 4)     800 |@@@@@@@@@@@                         |
-[4, 8)     200 |@@                                  |
-[8, 16)     50 |                                    |
-[16, 32)    10 |                                    |
+探针 / 谓词 / { 动作 }
 ```
 
-**一眼看出"大多数调用很快，但有个长尾"** —— 这比平均值有用得多。
-:::
+- **探针**：`kprobe:vfs_read`、`tracepoint:syscalls:sys_enter_openat`、`profile:hz:99`、`interval:s:5`；
+- **谓词**：可选，写成 `/pid == 1234/`，不满足就不执行动作；
+- **动作**：打印、计数、聚合、写 map、调用 `exit()`。
 
-## 五个实用排查场景
+常用内建量：
 
-### ① 找"哪个进程在疯狂读磁盘"
+| 名称 | 含义 |
+| --- | --- |
+| `pid` / `tid` | 进程号 / 线程号 |
+| `comm` | 进程名（内核 task 的 comm） |
+| `nsecs` | 当前单调纳秒时间 |
+| `args` | tracepoint/fentry 的结构化参数，如 `args.filename` |
+| `arg0` ～ `argN` | kprobe/uprobe 的寄存器参数 |
+| `retval` | kretprobe/uretprobe 的返回值 |
+| `kstack` / `ustack` | 内核栈 / 用户栈 |
+| `@map[key]` | 全局 map，退出时默认打印 |
+
+聚合函数：
+
+| 函数 | 作用 |
+| --- | --- |
+| `count()` | 计数 |
+| `sum(x)` / `avg(x)` | 求和 / 平均 |
+| `min(x)` / `max(x)` | 最小 / 最大 |
+| `hist(x)` | 2 的幂次直方图 |
+| `lhist(x, min, max, step)` | 线性分桶直方图 |
+
+## 五个排查场景
+
+### ① 哪个进程在频繁读磁盘
 
 ```bash
-bpftrace -e 'kprobe:vfs_read { @[comm] = count(); }'
+sudo bpftrace -e 'tracepoint:block:block_rq_issue { @[comm] = count(); }'
 ```
 
-### ② 找"慢在哪一层"
+先看总量，再按 `comm` 过滤。不要一上来就打印每个请求的扇区和大小，事件多时会拖慢系统。
+
+### ② 一次 read 慢在哪
 
 ```bash
-# 跟踪一次系统调用从进入到返回的耗时
-bpftrace -e '
-  tracepoint:syscalls:sys_enter_read { @s[tid] = nsecs; }
-  tracepoint:syscalls:sys_exit_read /@s[tid]/ {
-    @ms = hist((nsecs - @s[tid]) / 1000000); delete(@s[tid]); }
+sudo bpftrace -e '
+  tracepoint:syscalls:sys_enter_read { @start[tid] = nsecs; }
+  tracepoint:syscalls:sys_exit_read /@start[tid]/ {
+    @us = hist((nsecs - @start[tid]) / 1000);
+    delete(@start[tid]);
+  }
 '
 ```
 
-### ③ 看 TCP 重传
+`hist()` 给出的是分布，不是平均值。长尾比均值更能说明问题：如果 99% 的调用在 10 微秒内、1% 在 100 毫秒以上，优化方向是长尾，而不是把平均值再压低一点。
+
+### ③ TCP 重传是谁造成的
 
 ```bash
-bpftrace -e 'kprobe:tcp_retransmit_skb { @[comm] = count(); }'
+sudo bpftrace -e 'kprobe:tcp_retransmit_skb { @[comm] = count(); }'
 ```
 
-### ④ 看 OOM 前的内存申请
+重传多不一定怪应用：先看是不是某台机器、某个网段、某个时间段集中。需要按对端地址聚合时，从 `args->sk` 里取地址，或直接用 `tracepoint:tcp:tcp_retransmit_skb`（字段以本机 `bpftrace -lv` 为准）。
+
+### ④ OOM 前是谁在申请内存
 
 ```bash
-bpftrace -e 'kprobe:__alloc_pages_nodemask /args->gfp_mask & 0x100/ {
-  @[comm, ustack] = count(); }'
+sudo bpftrace -e 'kprobe:out_of_memory {
+  printf("OOM killer fired, comm=%s pid=%d\n", comm, pid);
+  print(kstack);
+}'
 ```
 
-### ⑤ 看某个函数被谁调用
+OOM 的根因通常不是“内存不够”，而是“某个进程在短时间申请了大量内存”或“缓存不可回收”。把 `kstack` 打出来，才能区分是 slab 增长、页缓存还是驱动泄漏。更细的分配路径可以挂 `tracepoint:kmem:mm_page_alloc`，但事件量很大，务必加过滤和采样。
+
+### ⑤ 某个函数被谁调用
 
 ```bash
-bpftrace -e 'kprobe:vfs_write { printf("%s <- %s\n", comm, kstack); }'
+sudo bpftrace -e 'kprobe:vfs_write { @[kstack] = count(); }'
 ```
 
-:::tip[`kstack` / `ustack` 打印调用栈]
-**`kstack` 是内核栈，`ustack` 是用户态栈** —— 一眼看出"谁调用的"。
+`kstack` 是内核栈，`ustack` 是用户栈。调用栈聚合是 tracing 最有价值的能力之一：它把“哪个函数慢”变成“哪条路径把它调慢了”。
 
-**这是 tracing 类工具最有价值的能力。**
+## 一个完整例子：不是 IO 慢，是锁竞争
+
+```bash
+# 现象：服务响应慢，CPU 不高，磁盘也不忙
+
+# ① 先看系统调用分布，找出等待型调用
+sudo bpftrace -e 'tracepoint:raw_syscalls:sys_enter /comm == "mysvc"/ {
+  @[args.id] = count();
+}'
+# 如果 futex 占大头，方向转到锁
+
+# ② 看 futex 等待时长分布
+sudo bpftrace -e '
+  tracepoint:syscalls:sys_enter_futex /comm == "mysvc"/ { @s[tid] = nsecs; }
+  tracepoint:syscalls:sys_exit_futex /@s[tid]/ {
+    @ms = hist((nsecs - @s[tid]) / 1000000);
+    delete(@s[tid]);
+  }
+'
+
+# ③ 看是谁在等锁（用户态栈）
+sudo bpftrace -e 'tracepoint:syscalls:sys_enter_futex /comm == "mysvc"/ {
+  @[ustack] = count();
+}'
+```
+
+结论要落到“哪把锁、哪条调用路径、哪个线程”，而不是“futex 很多”。前者能改代码，后者只是现象。
+
+## 开销：花在哪，怎么降
+
+eBPF 的开销主要来自三部分：
+
+1. **探针本身的陷入**：kprobe 要改指令并处理断点，通常比 tracepoint 贵；函数越热，总开销越大。
+2. **程序执行**：每条指令都要跑，循环和复杂计算会放大。
+3. **数据回传**：`printf` 每个事件都走 ring buffer；`count()` 只更新 map，便宜得多。
+
+降低开销的常用手法：
+
+| 手法 | 做法 | 代价 |
+| --- | --- | --- |
+| 先聚合后打印 | 用 `count()`、`sum()`、`hist()` | 看不到单条细节 |
+| 加谓词 | `/pid == 1234/`、`/comm == "mysvc"/` | 过滤条件写错会漏事件 |
+| 采样 | `profile:hz:99`、按 `pid % 10` 过滤 | 统计误差 |
+| 限时 | `interval:s:10 { exit(); }` | 只能观察窗口内行为 |
+| 控制 map 大小 | `max_map_keys` 默认 4096，按需调整 | 太小会丢键，太大吃内存 |
+| 限制栈 | `kstack(5)`、`ustack(5)` | 看不到完整调用链 |
+
+:::danger[不要把 bpftrace 当生产监控长期挂着]
+bpftrace 的强项是“人在场时快速定位”。长期、低开销、可告警的采集应该用 `bcc`/`libbpf` 写的常驻程序，配合 ring buffer 和采样，并且对 map 大小、栈深度、事件速率做上限。
+
+尤其不要在高频函数上 `printf` 每个事件：日志量会把磁盘和 ring buffer 一起打满，反而制造故障。
 :::
 
-## 边界与限制
+## 读懂 bpftrace 的输出
 
-:::danger[四个做不了的事]
-1. **不能改内核数据结构**（只能读和统计）
-2. **不能长时间持有大量状态**（栈空间和 map 都有限）
-3. **不能替代业务日志**（它看的是系统行为，不是业务语义）
-4. **在容器里受权限限制**（需要 `CAP_BPF` 或特权）
-:::
+bpftrace 退出时会打印所有非空 map。最常见的三种形态：
 
-:::warning[性能不是绝对零成本]
-**挂在极热的函数上（每秒数百万次）时开销会显现。**
+```text
+# count()：键是聚合维度，值是次数
+@[nginx] = 12034
+@[redis-server] = 8821
 
-**建议**：
+# hist()：每个桶是 2 的幂次区间，| 的长度是数量
+@us:
+[1]        1200 |@@@@@@@@@@@@@@@@@@@@                |
+[2, 4)      800 |@@@@@@@@@@@                         |
+[4, 8)      200 |@@                                  |
+[8, 16)      50 |                                    |
 
-- 先用 `count()` 粗看，别一开始就 `printf`
-- 加过滤条件（`/pid == 1234/`）
-- 控制在几秒到几十秒
-:::
-
-## 一个完整的排查例子
-
-```bash
-# 现象：某服务响应慢，但 CPU 不高
-
-# ① 先看系统调用分布
-bpftrace -e 'tracepoint:raw_syscalls:sys_enter /comm == "mysvc"/ {
-  @[args->id] = count(); }'
-# 发现大量 futex
-
-# ② 看 futex 等待时长
-bpftrace -e 'kprobe:do_futex /comm == "mysvc"/ { @s[tid] = nsecs; }
-  kretprobe:do_futex /@s[tid]/ {
-    @ms = hist((nsecs - @s[tid])/1000000); delete(@s[tid]); }'
-# 发现锁竞争严重
-
-# ③ 看是谁在抢锁（用户态栈）
-bpftrace -e 'kprobe:do_futex /comm == "mysvc"/ { printf("%s\n", ustack); }'
+# 多键：逗号分隔，顺序与脚本里的 @[a, b] 一致
+@[nginx, 200] = 9000
 ```
 
-**结论：不是 IO 慢，是锁竞争。**
+读直方图时看三件事：**峰值在哪**、**长尾有多长**、**有没有第二个峰**。第二个峰往往意味着两种不同的执行路径被混在同一个 map 里，应该再加一个维度（比如 `comm` 或 `pid`）拆开。
+
+如果 map 只在程序退出时打印，而程序被 `kill -9`，就什么都看不到。用 `interval:s:10 { exit(); }` 或 `BEGIN`/`END` 控制生命周期，别依赖强杀。
+
+## 从脚本到常驻：bcc 与 bpftool
+
+`bpftrace` 适合人在现场。要把同一件事做成可重复的工具，通常走两条路：
+
+- **bcc**：Python 前端负责参数、输出和告警，C 程序负责内核侧逻辑。它自带一批成熟工具，先看现成的能不能用：
+
+| 工具 | 观察对象 |
+| --- | --- |
+| `execsnoop` | 新进程执行 |
+| `opensnoop` | 文件打开 |
+| `biolatency` | 块设备 I/O 延迟分布 |
+| `biosnoop` | 单次 I/O 的进程、设备、延迟 |
+| `tcpretrans` | TCP 重传 |
+| `runqlat` | 运行队列等待 |
+| `offcputime` | 线程被换出后的阻塞时间 |
+
+- **bpftool**：不写业务逻辑，只做加载、查看和调试：
+
+```bash
+# 看当前加载了哪些程序
+sudo bpftool prog list
+
+# 看某个程序的类型、指令数、map
+sudo bpftool prog show id 42
+
+# 导出某个 map 的内容
+sudo bpftool map dump id 7
+
+# 读 trace 日志（需要程序或内核支持）
+sudo bpftool prog tracelog
+```
+
+长期方案还要考虑：程序如何随内核版本升级、map 如何限流、事件如何采样、告警如何去抖。这些都不是一行 bpftrace 能解决的，但先用 bpftrace 把“值得长期看”的指标找出来，再 productize，顺序不能反。
+
+## 数据面：XDP 与 tc 不是同一层
+
+追踪探针看的是“已经进入内核之后发生了什么”；XDP 和 tc 则工作在数据包路径上，能更早地丢弃、重定向或限速。
+
+| 挂载点 | 位置 | 特点 | 典型用途 |
+| --- | --- | --- | --- |
+| XDP | 网卡驱动收包后、进入协议栈前 | 最早，性能好；需要驱动支持 native 模式 | DDoS 清洗、负载均衡、丢包统计 |
+| tc ingress/egress | 网络栈的 qdisc 层 | 更通用，不依赖驱动 | 限速、流量分类、镜像 |
+| socket filter | socket 层 | 只看到本 socket 的流量 | 抓包过滤、应用侧观测 |
+
+XDP 程序返回 `XDP_DROP`、`XDP_PASS`、`XDP_TX`、`XDP_REDIRECT` 等动作；tc 程序返回 `TC_ACT_OK`、`TC_ACT_SHOT` 等。它们和 tracing 程序共用 eBPF 指令集与验证器，但程序类型不同，能用的 helper 也不同。排查网络丢包时，先确认包是在 XDP、tc、协议栈还是 socket 层被丢的，再决定挂哪一层。
+
+## 边界：四个做不了的事
+
+1. **不能改内核数据结构**：eBPF 程序只能读和统计，不能像内核模块那样改字段、挂钩子。
+2. **不能替代业务日志**：它看的是系统行为，不知道“这个请求属于哪个用户、哪笔订单”。
+3. **不能保证跨版本稳定**：kprobe 依赖函数名，内核改版可能消失；tracepoint 稳定得多，但字段也会演进。
+4. **在容器里受权限限制**：需要 `CAP_BPF` 和 `CAP_PERFMON`（Linux 5.8 起），或者 `CAP_SYS_ADMIN`；很多容器默认全部丢弃。`kernel.unprivileged_bpf_disabled` 还会限制非特权用户加载 BPF。
+
+:::warning[权限与内核版本]
+`bpf(2)` 在 4.4 之后允许非特权用户加载受限的 `SOCKET_FILTER` 程序，但只能用极少数 helper；把 `/proc/sys/kernel/unprivileged_bpf_disabled` 设为 1 可以关闭这条路。
+
+`CAP_BPF` 和 `CAP_PERFMON` 从 Linux 5.8 起把 BPF 和性能监控从 `CAP_SYS_ADMIN` 里拆出来（`capabilities(7)`）。容器里要给这两个 capability，并确保 BPF 文件系统可用；`--privileged` 能用，但权限过大，不是好方案。
+:::
+
+## 把排查做成可复现的步骤
+
+现场排查最怕“跑了一次，现象没了，脚本也忘了”。按下面的顺序留下证据：
+
+1. **写清问题**：是延迟、错误还是吞吐？影响哪个进程、哪个时间段？
+2. **先宽后窄**：先用 `count()` 看分布，找到异常维度，再加谓词。
+3. **确认探针存在**：`bpftrace -l 'kprobe:*关键字*'` 列出可用符号；`-lv` 看 tracepoint 字段。
+4. **先干跑**：`--dry-run` 只解析、加载、挂载，不真正执行，适合验证脚本语法和权限。
+5. **控制时间窗**：用 `interval:s:10 { exit(); }` 或 `-c` 跟一个短命令，避免忘记停。
+6. **保存脚本**：把最终脚本存成 `.bt` 文件，注释写清内核版本、过滤条件和预期。
+7. **对照基线**：同样脚本在正常时段再跑一次，比较分布，而不是只看绝对值。
+
+```bash
+# 确认符号和字段
+sudo bpftrace -l 'kprobe:vfs_*'
+sudo bpftrace -lv 'tracepoint:syscalls:sys_enter_openat'
+
+# 干跑：只验证能否加载和挂载
+sudo bpftrace --dry-run -e 'kprobe:vfs_read { @[comm] = count(); }'
+
+# 跟一个短命令，命令结束就退出
+sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[str(args.filename)] = count(); }' \
+  -c 'ls /etc >/dev/null'
+```
+
+## 选择工具的三条原则
+
+- 能回答问题的**最小**脚本优先，不要一上来就写全量追踪。
+- 先确认**探针存在且稳定**，再优化脚本语法。
+- 先把**分布和调用栈**拿到，再谈平均值和单点结论。
 
 ## 常见坑
 
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
-| 加载失败 | 内核太老 / 缺 headers | 升级内核、装 headers |
-| `Permission denied` | 需要 root 或 CAP_BPF | `sudo` |
-| 输出太多刷屏 | 没加过滤 | 加 `/pid == N/` |
-| 系统变慢 | 挂在极热函数上 | 用 `count()` 而非 `printf` |
-| 容器里不能用 | 缺权限 | `--privileged` 或 `--cap-add` |
-| `@map` 不打印 | 没触发退出 | 加 `interval:s:5 { exit(); }` |
-
-:::tip[常用退出方式]
-```bash
-# 跑 5 秒自动退出
-bpftrace -e '... interval:s:5 { exit(); }'
-
-# 或者 Ctrl+C（会打印已收集的 map）
-```
-:::
+| 加载失败，提示 `Unknown symbol` | 函数名在当前内核不存在 | 用 `bpftrace -l 'kprobe:*关键字*'` 找可用符号 |
+| 验证失败，提示 `invalid mem access` | 没检查 map 返回值或越界 | 读验证日志，补 NULL 检查和边界检查 |
+| `Permission denied` | 缺 root 或 CAP_BPF/CAP_PERFMON | 用 sudo，或给容器加 capability |
+| 输出刷屏、系统变慢 | 在高频函数上 `printf` | 改用 `count()`/`hist()`，加谓词和限时 |
+| map 只显示一部分键 | 超过 `max_map_keys`（默认 4096） | 调大上限或先聚合 |
+| 容器里看不到宿主机事件 | 命名空间和权限隔离 | 在宿主机运行，或显式共享 pid/net 命名空间并授权 |
+| `@map` 不打印 | 程序被强杀或没正常退出 | 用 `interval:s:5 { exit(); }` 或 Ctrl+C |
+| 脚本在旧内核跑不了 | 缺 BTF、tracepoint 或 helper | 查 `bpftrace --info`，换 tracepoint 或升级内核 |
 
 ## 本课自检
 
-- [ ] **知道 eBPF 解决了 strace 太慢、perf 只能采样的问题**
-- [ ] **知道三重安全保护（验证器/helper 白名单/时间限制）**
-- [ ] 知道 `bpftrace` / `bcc` / `bpftool` 的分工
-- [ ] 会用 `tracepoint` 与 `kprobe` 写单行脚本
-- [ ] **会用 `hist()` 看分布而不是平均值**
-- [ ] 会用 `kstack` / `ustack` 看调用栈
-- [ ] 知道加 `/pid == N/` 之类的过滤条件
-- [ ] **知道 eBPF 不能改内核数据、不能替代业务日志**
-- [ ] 知道容器里需要 `CAP_BPF` 或特权
-- [ ] **知道挂在极热函数上性能开销会显现**
+- [ ] 能说出 eBPF 从加载到执行的四个阶段
+- [ ] 知道验证器检查什么，验证失败先读日志
+- [ ] 知道 JIT 的作用和 `bpf_jit_enable` 的三个取值
+- [ ] 能区分 tracepoint、kprobe、uprobe、USDT 的稳定性与用途
+- [ ] 知道 `bpftrace`、`bcc`、`bpftool`、`perf` 各适合什么
+- [ ] 会写“探针 / 谓词 / 动作”三段式脚本
+- [ ] 会用 `count()`、`hist()`、`kstack`、`ustack`
+- [ ] 知道先聚合、加过滤、限时来降开销
+- [ ] 知道容器里需要 `CAP_BPF` + `CAP_PERFMON` 或特权
+- [ ] 知道 bpftrace 的 map 默认上限 4096、BPF 栈只有 512 字节
+- [ ] 知道 `-lv` 用来看 tracepoint 字段，`--dry-run` 用来验证加载
+- [ ] 知道 eBPF 不能改内核数据、不能替代业务日志
+
+## 参考资料
+
+- 内核文档：BPF Documentation，程序类型、map、helper 与验证器入口，https://docs.kernel.org/bpf/index.html
+- 内核文档：eBPF verifier，寄存器/栈跟踪、路径模拟与验证日志，https://docs.kernel.org/bpf/verifier.html
+- Linux man-pages：`bpf(2)`，`BPF_PROG_LOAD`、程序类型、JIT 与非特权限制，https://man7.org/linux/man-pages/man2/bpf.2.html
+- Linux man-pages：`capabilities(7)`，`CAP_BPF` 与 `CAP_PERFMON`，https://man7.org/linux/man-pages/man7/capabilities.7.html
+- bpftrace 文档：语言、探针、谓词、map 与聚合，https://bpftrace.org/docs/release_027/language
+- bpftrace 文档：命令行选项、`-l`/`-lv`、`-c`、`--dry-run`，https://bpftrace.org/docs/release_027/cli
 
 ## 下一步
 
-[性能分析：perf 与火焰图](./performance) 或 [系统故障排查](./troubleshoot)。
+[性能分析：perf 与火焰图](./performance) 讲采样与火焰图；[系统故障排查](./troubleshoot) 讲把 eBPF 证据落到具体故障；[容器与隔离](./containers) 讲容器里的权限边界。
