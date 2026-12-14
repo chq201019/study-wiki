@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 28,
+  "round": 29,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -244,9 +244,9 @@
       "title": "13 CAN 总线",
       "section": "chips/stm32",
       "lines": 220,
-      "status": "polished",
-      "lane": "Q",
-      "round": 8,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 29,
       "claim_score": 23,
       "desc_len": 59,
       "issues": [],
@@ -254,7 +254,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/chips/stm32/clock-deep.mdx": {
@@ -420,9 +420,9 @@
       "title": "11 Flash 读写与 EEPROM 模拟",
       "section": "chips/stm32",
       "lines": 234,
-      "status": "polished",
-      "lane": "Q",
-      "round": 8,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 29,
       "claim_score": 21,
       "desc_len": 65,
       "issues": [],
@@ -430,7 +430,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/chips/stm32/freertos-deep.mdx": {
@@ -908,9 +908,9 @@
       "title": "14 USB 设备：CDC 虚拟串口",
       "section": "chips/stm32",
       "lines": 193,
-      "status": "polished",
-      "lane": "Q",
-      "round": 8,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 29,
       "claim_score": 31,
       "desc_len": 60,
       "issues": [],
@@ -918,7 +918,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/chips/stm32/watchdog.mdx": {
@@ -1044,9 +1044,9 @@
       "title": "06 字符串与指针",
       "section": "course/l0-basics",
       "lines": 413,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 28,
+      "status": "verified",
+      "lane": "V",
+      "round": 29,
       "claim_score": 16,
       "desc_len": 65,
       "issues": [],
@@ -1082,7 +1082,7 @@
           "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 192 行补到 413 行：指针与数组、字符串字面量与字符数组、const 的两种位置、指针运算与越界、参数衰减、返回局部指针、strcpy/snprintf 边界、NULL 与野指针、段错误定位；≥3 段代码、内存布局 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 7
@@ -1091,9 +1091,9 @@
       "title": "07 结构体与四个关键字",
       "section": "course/l0-basics",
       "lines": 361,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 28,
+      "status": "verified",
+      "lane": "V",
+      "round": 29,
       "claim_score": 35,
       "desc_len": 75,
       "issues": [],
@@ -1137,7 +1137,7 @@
           "url": "https://gcc.gnu.org/onlinedocs/gcc/Common-Variable-Attributes.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 127 行补到 361 行：结构体定义与初始化、typedef/struct/union/enum、位域、对齐与 padding、传值与传指针、柔性数组、offsetof/container_of、跨平台 ABI、常见坑；≥3 段代码、布局 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 9
@@ -1146,9 +1146,9 @@
       "title": "08 位运算与函数指针",
       "section": "course/l0-basics",
       "lines": 290,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 28,
+      "status": "verified",
+      "lane": "V",
+      "round": 29,
       "claim_score": 31,
       "desc_len": 65,
       "issues": [],
@@ -1184,7 +1184,7 @@
           "url": "https://www.rfc-editor.org/rfc/rfc1952.txt"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 100 行补到 290 行：位运算与掩码、置位/清零/翻转、位域与寄存器、大小端、函数指针声明与调用、回调与跳转表、typedef 简化、与 void* 转换、常见坑；≥3 段代码、位操作/跳转表 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 7
@@ -5262,7 +5262,7 @@
       "lines": 95,
       "status": "polished",
       "lane": "Q",
-      "round": 28,
+      "round": 29,
       "claim_score": 8,
       "desc_len": 49,
       "issues": [],
@@ -17278,9 +17278,9 @@
       "title": "驱动与细分：H 桥斩波、衰减模式与 Vref 电流设定",
       "section": "hardware/stepper",
       "lines": 328,
-      "status": "created",
-      "lane": "E2",
-      "round": 28,
+      "status": "verified",
+      "lane": "V",
+      "round": 29,
       "claim_score": 125,
       "desc_len": 99,
       "issues": [],
@@ -17308,7 +17308,7 @@
           "url": "https://www.analog.com/en/resources/app-notes/an-001.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 328 行（id 01-driver-microstep）：A4988/DRV8825/TMC2209 对比、电流斩波与衰减模式（fast/slow/mixed）、Vref 与 Rsense 计算、细分与微步表、使能与休眠、散热与噪声。",
       "source_count": 5
@@ -18134,7 +18134,28 @@
         "/docs/hardware/stepper/02-motion-stall",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 29,
+      "started_at": "2026-12-14T16:45:00+08:00",
+      "closed_at": "2026-12-14T09:41:27.869Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "fc42279",
+      "live": [
+        "/docs/course/l0-basics/c-lang-06-pointer",
+        "/docs/course/l0-basics/c-lang-07-struct",
+        "/docs/course/l0-basics/c-lang-08-bit",
+        "/docs/hardware/stepper/01-driver-microstep",
+        "/docs/chips/stm32/usb-cdc",
+        "/docs/chips/stm32/flash-eeprom",
+        "/docs/chips/stm32/can",
+        "/docs/hardware/analog-frontend",
+        "/docs/hardware/analog-frontend/01-bridge-rtd-tc",
+        "/docs/hardware/analog-frontend/02-4-20ma-isolation",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-14T08:41:14.033Z"
+  "updated_at": "2026-12-14T09:41:27.924Z"
 }
