@@ -1468,12 +1468,12 @@
     "docs/course/l2-programming-model/component-cmake.mdx": {
       "title": "组件模型与构建",
       "section": "course/l2-programming-model",
-      "lines": 193,
+      "lines": 339,
       "status": "expanded",
       "lane": "E1",
       "round": 25,
-      "claim_score": 2,
-      "desc_len": 61,
+      "claim_score": 0,
+      "desc_len": 74,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1521,12 +1521,12 @@
     "docs/course/l2-programming-model/logging-backtrace.mdx": {
       "title": "日志与崩溃定位",
       "section": "course/l2-programming-model",
-      "lines": 197,
+      "lines": 294,
       "status": "expanded",
       "lane": "E1",
       "round": 25,
-      "claim_score": 2,
-      "desc_len": 56,
+      "claim_score": 22,
+      "desc_len": 76,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -1538,12 +1538,12 @@
     "docs/course/l2-programming-model/partition-ota.mdx": {
       "title": "分区表与 OTA",
       "section": "course/l2-programming-model",
-      "lines": 181,
+      "lines": 301,
       "status": "expanded",
       "lane": "E1",
       "round": 25,
-      "claim_score": 14,
-      "desc_len": 40,
+      "claim_score": 32,
+      "desc_len": 64,
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
@@ -9987,7 +9987,7 @@
     "docs/software/cpp/advanced-01.mdx": {
       "title": "01 进阶特性",
       "section": "software/cpp",
-      "lines": 317,
+      "lines": 319,
       "status": "verified",
       "lane": "V",
       "round": 25,
@@ -10020,8 +10020,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 143 行补到 317 行：异常安全四等级、RAII 与拷贝/移动、noexcept 语义与误用、强保证实现、构造/析构异常、copy-and-swap、标准库约定、-fno-exceptions 取舍；≥3 段代码、传播 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 143 行补到 317 行：异常安全四等级、RAII 与拷贝/移动、noexcept 语义与误用、强保证实现、构造/析构异常、copy-and-swap、标准库约定、-fno-exceptions 取舍；≥3 段代码、传播 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/software/cpp/advanced-02.mdx": {
       "title": "02 constexpr：编译期计算",
@@ -10076,8 +10075,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 142 行补到 322 行：对象布局与对齐、空基类优化、vtable/vptr 位置与开销、多继承/虚继承布局、RTTI、ABI 边界、offsetof/sizeof 验证；≥3 段代码、布局 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 5
+      "notes": "从 142 行补到 322 行：对象布局与对齐、空基类优化、vtable/vptr 位置与开销、多继承/虚继承布局、RTTI、ABI 边界、offsetof/sizeof 验证；≥3 段代码、布局 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/software/cpp/advanced-04.mdx": {
       "title": "04 虚调用的代价",
@@ -10199,8 +10197,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 135 行补到 326 行：警告等级与 -Werror、UBSan/ASan/TSan 的适用与开销、clang-tidy/cppcheck、CI 分级、误报与抑制、sanitizer 运行时配置、与优化等级的关系；≥3 段命令、流程 mermaid、≥3 张表、≥3 条来源。",
-      "source_count": 9
+      "notes": "从 135 行补到 326 行：警告等级与 -Werror、UBSan/ASan/TSan 的适用与开销、clang-tidy/cppcheck、CI 分级、误报与抑制、sanitizer 运行时配置、与优化等级的关系；≥3 段命令、流程 mermaid、≥3 张表、≥3 条来源。"
     },
     "docs/software/cpp/build.mdx": {
       "title": "构建与工具链（分页版）",
@@ -10283,8 +10280,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 cppreference、GCC 状态表、POSIX.1-2024 与 man7 核对 62 条：正确 50、已改正 9、降级 3。duration/time_point/clock、C++20 日历与时区、格式化大体正确；类型别名位宽、混用拦截方向、浮点 rep、32 位毫秒、Clock/TrivialClock、localtime_r、ceil/floor 负数与 GCC 版本已改。",
-      "source_count": 12
+      "notes": "对 cppreference、GCC 状态表、POSIX.1-2024 与 man7 核对 62 条：正确 50、已改正 9、降级 3。duration/time_point/clock、C++20 日历与时区、格式化大体正确；类型别名位宽、混用拦截方向、浮点 rep、32 位毫秒、Clock/TrivialClock、localtime_r、ceil/floor 负数与 GCC 版本已改。"
     },
     "docs/software/cpp/classes-01.mdx": {
       "title": "01 类与对象",
@@ -10976,8 +10972,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 cppreference 与 clang++ 实测核对 25 条：正确 19、已改正 4、降级 2。CRTP、静态多态、混入大体正确；去虚化、complete-class context、未定义行为定性、验证段可编译性已改。",
-      "source_count": 7
+      "notes": "对 cppreference 与 clang++ 实测核对 25 条：正确 19、已改正 4、降级 2。CRTP、静态多态、混入大体正确；去虚化、complete-class context、未定义行为定性、验证段可编译性已改。"
     },
     "docs/software/cpp/templates.mdx": {
       "title": "模板（分页版）",
@@ -11154,8 +11149,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 cppreference 与 clang++ 实测核对 33 条：正确 27、已改正 6。traits 分类、SFINAE、concepts 大体正确；decay 三分支、odr-use 报错时机、freestanding 兼容性、填充位置、enable_if 返回类型、decltype 解释已改。",
-      "source_count": 10
+      "notes": "对 cppreference 与 clang++ 实测核对 33 条：正确 27、已改正 6。traits 分类、SFINAE、concepts 大体正确；decay 三分支、odr-use 报错时机、freestanding 兼容性、填充位置、enable_if 返回类型、decltype 解释已改。"
     },
     "docs/software/cpp-basics/01-what-is-cpp.mdx": {
       "title": "01 C++ 是什么",
@@ -11704,7 +11698,7 @@
     "docs/software/index.mdx": {
       "title": "软件编程",
       "section": "software",
-      "lines": 91,
+      "lines": 92,
       "status": "polished",
       "lane": "Q",
       "round": 25,
@@ -11716,8 +11710,7 @@
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "软件板块首页加「Matter 与 Thread 专线」提示块与「下一步」入口，指向 ./matter-thread/，三条主线叙述与 mermaid 未动。",
-      "source_count": 0
+      "notes": "软件板块首页加「Matter 与 Thread 专线」提示块与「下一步」入口，指向 ./matter-thread/，三条主线叙述与 mermaid 未动。"
     },
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
@@ -16384,8 +16377,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "对 TI SLYY208/SDAA168/SLAAET8A/SNVA489C、ST AN1709/AN3353 等六份原文核对 72 条：正确 66、已改正 6。发射/抗扰度、暗室与 LISN、IEC 61000-4 系列口径大体正确；10.5 dB 换算方向、限值表章号、CM/DM 图号、长电缆章号、61000-6-3 环境与 UNECE R10 出处已改。",
-      "source_count": 7
+      "notes": "对 TI SLYY208/SDAA168/SLAAET8A/SNVA489C、ST AN1709/AN3353 等六份原文核对 72 条：正确 66、已改正 6。发射/抗扰度、暗室与 LISN、IEC 61000-4 系列口径大体正确；10.5 dB 换算方向、限值表章号、CM/DM 图号、长电缆章号、61000-6-3 环境与 UNECE R10 出处已改。"
     },
     "docs/hardware/emc-testing/02-fix-cases.mdx": {
       "title": "整改案例：从超标的频点找到那个环路",
@@ -16466,7 +16458,7 @@
     "docs/software/matter-thread/01-thread.mdx": {
       "title": "Thread 与 802.15.4：角色、路由与边界路由器",
       "section": "software/matter-thread",
-      "lines": 356,
+      "lines": 357,
       "status": "verified",
       "lane": "V",
       "round": 25,
@@ -16527,8 +16519,7 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 356 行（id 01-thread）：802.15.4 与 Thread 的角色（Leader/Router/REED/SED）、Mesh-Link-Establishment、路由与多跳、边界路由器与 Commissioner、地址与安全、抓包与调试。",
-      "source_count": 12
+      "notes": "新页 356 行（id 01-thread）：802.15.4 与 Thread 的角色（Leader/Router/REED/SED）、Mesh-Link-Establishment、路由与多跳、边界路由器与 Commissioner、地址与安全、抓包与调试。"
     },
     "docs/software/matter-thread/02-matter.mdx": {
       "title": "Matter：数据模型、配网与控制器",
@@ -16582,8 +16573,7 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新页 327 行（id 02-matter）：Matter 数据模型（Node/Endpoint/Cluster/Attribute/Command）、配网（BLE/Thread）、控制器与 fabric、证书与 DAC/PAI、OTA、与 Zigbee 的取舍。",
-      "source_count": 9
+      "notes": "新页 327 行（id 02-matter）：Matter 数据模型（Node/Endpoint/Cluster/Attribute/Command）、配网（BLE/Thread）、控制器与 fabric、证书与 DAC/PAI、OTA、与 Zigbee 的取舍。"
     },
     "docs/software/matter-thread/index.mdx": {
       "title": "Matter 与 Thread：802.15.4 网状网、边界路由器与数据模型",
@@ -16617,8 +16607,58 @@
       ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "新栏目首页 67 行（不写 id、sidebar_position 0）：Matter/Thread 解决什么问题、802.15.4 网状网与边界路由器、两页顺序、与 WiFi/BLE、MQTT、Linux 网关页的关系、配网与安全边界。",
-      "source_count": 4
+      "notes": "新栏目首页 67 行（不写 id、sidebar_position 0）：Matter/Thread 解决什么问题、802.15.4 网状网与边界路由器、两页顺序、与 WiFi/BLE、MQTT、Linux 网关页的关系、配网与安全边界。"
+    },
+    "docs/software/ble-mesh/01-provisioning.mdx": {
+      "title": "配网与角色：把节点拉进网络",
+      "section": "software/ble-mesh",
+      "lines": 402,
+      "status": "created",
+      "lane": "E2",
+      "round": 25,
+      "claim_score": 33,
+      "desc_len": 102,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/software/ble-mesh/02-models.mdx": {
+      "title": "模型与网关：让灯真的亮起来",
+      "section": "software/ble-mesh",
+      "lines": 370,
+      "status": "created",
+      "lane": "E2",
+      "round": 25,
+      "claim_score": 59,
+      "desc_len": 108,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
+    },
+    "docs/software/ble-mesh/index.mdx": {
+      "title": "BLE Mesh：配网、节点角色与模型",
+      "section": "software/ble-mesh",
+      "lines": 72,
+      "status": "created",
+      "lane": "E2",
+      "round": 25,
+      "claim_score": 1,
+      "desc_len": 81,
+      "issues": [],
+      "claims_checked": 0,
+      "fixes": 0,
+      "sources": [],
+      "last_verified": null,
+      "last_edited": "2026-12-14",
+      "notes": ""
     }
   },
   "backlog": [],
@@ -17311,5 +17351,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T04:38:11.264Z"
+  "updated_at": "2026-12-14T04:38:49.442Z"
 }
