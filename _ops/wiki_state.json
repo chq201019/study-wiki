@@ -9995,11 +9995,33 @@
       "desc_len": 79,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "cppreference，Exceptions",
+          "url": "https://en.cppreference.com/w/cpp/language/exceptions"
+        },
+        {
+          "title": "cppreference，`noexcept` specifier",
+          "url": "https://en.cppreference.com/w/cpp/language/noexcept_spec"
+        },
+        {
+          "title": "cppreference，`std",
+          "url": "https://en.cppreference.com/w/cpp/utility/move_if_noexcept"
+        },
+        {
+          "title": "GCC 手册，Code Gen Options",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html"
+        },
+        {
+          "title": "C++ Core Guidelines",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "从 143 行补到 317 行：异常安全四等级、RAII 与拷贝/移动、noexcept 语义与误用、强保证实现、构造/析构异常、copy-and-swap、标准库约定、-fno-exceptions 取舍；≥3 段代码、传播 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 5
     },
     "docs/software/cpp/advanced-02.mdx": {
       "title": "02 constexpr：编译期计算",
@@ -10029,11 +10051,33 @@
       "desc_len": 73,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "Itanium C++ ABI，§2.5.2 Virtual Table Components and Order",
+          "url": "https://itanium-cxx-abi.github.io/cxx-abi/abi.html"
+        },
+        {
+          "title": "cppreference，Objects",
+          "url": "https://en.cppreference.com/w/cpp/language/object"
+        },
+        {
+          "title": "cppreference，`offsetof",
+          "url": "https://en.cppreference.com/w/cpp/types/offsetof"
+        },
+        {
+          "title": "GCC 手册，C++ Dialect Options",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html"
+        },
+        {
+          "title": "C++ Core Guidelines",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "从 142 行补到 322 行：对象布局与对齐、空基类优化、vtable/vptr 位置与开销、多继承/虚继承布局、RTTI、ABI 边界、offsetof/sizeof 验证；≥3 段代码、布局 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 5
     },
     "docs/software/cpp/advanced-04.mdx": {
       "title": "04 虚调用的代价",
@@ -10114,11 +10158,49 @@
       "desc_len": 92,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 0,
-      "sources": [],
+      "fixes": 3,
+      "sources": [
+        {
+          "title": "GCC 手册，Warning Options",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+        },
+        {
+          "title": "GCC 手册，Instrumentation Options",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+        },
+        {
+          "title": "Clang 文档，AddressSanitizer",
+          "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+        },
+        {
+          "title": "Clang 文档，UndefinedBehaviorSanitizer",
+          "url": "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html"
+        },
+        {
+          "title": "Clang 文档，ThreadSanitizer",
+          "url": "https://clang.llvm.org/docs/ThreadSanitizer.html"
+        },
+        {
+          "title": "Clang 文档，MemorySanitizer",
+          "url": "https://clang.llvm.org/docs/MemorySanitizer.html"
+        },
+        {
+          "title": "cppreference，Undefined behavior",
+          "url": "https://en.cppreference.com/w/cpp/language/ub"
+        },
+        {
+          "title": "clang-tidy 官方文档",
+          "url": "https://clang.llvm.org/extra/clang-tidy/"
+        },
+        {
+          "title": "C++ Core Guidelines",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "从 135 行补到 326 行：警告等级与 -Werror、UBSan/ASan/TSan 的适用与开销、clang-tidy/cppcheck、CI 分级、误报与抑制、sanitizer 运行时配置、与优化等级的关系；≥3 段命令、流程 mermaid、≥3 张表、≥3 条来源。",
+      "source_count": 9
     },
     "docs/software/cpp/build.mdx": {
       "title": "构建与工具链（分页版）",
@@ -10147,8 +10229,8 @@
       "claim_score": 41,
       "desc_len": 86,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 62,
+      "fixes": 12,
       "sources": [
         {
           "title": "cppreference",
@@ -10189,11 +10271,20 @@
         {
           "title": "Google Benchmark 用户指南",
           "url": "https://github.com/google/benchmark/blob/main/docs/user_guide.md"
+        },
+        {
+          "title": "POSIX.1-2024（IEEE Std 1003.1-2024）",
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/localtime.html"
+        },
+        {
+          "title": "man7：`localtime(3)`，`localtime()` 被要求表现得像调过 `tzset()` 而 `localtime_r()` 没有这个要求",
+          "url": "https://man7.org/linux/man-pages/man3/localtime.3.html"
         }
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 141 行补到 294 行：duration/time_point/clock、ratio 与编译期换算、steady_clock vs system_clock、C++20 日历与时区、格式化/解析、溢出与精度、嵌入式 tick；≥3 段代码、类型关系 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 cppreference、GCC 状态表、POSIX.1-2024 与 man7 核对 62 条：正确 50、已改正 9、降级 3。duration/time_point/clock、C++20 日历与时区、格式化大体正确；类型别名位宽、混用拦截方向、浮点 rep、32 位毫秒、Clock/TrivialClock、localtime_r、ceil/floor 负数与 GCC 版本已改。",
+      "source_count": 12
     },
     "docs/software/cpp/classes-01.mdx": {
       "title": "01 类与对象",
@@ -10851,8 +10942,8 @@
       "claim_score": 7,
       "desc_len": 59,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 25,
+      "fixes": 7,
       "sources": [
         {
           "title": "cppreference",
@@ -10885,7 +10976,8 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 138 行补到 336 行：CRTP 静态多态、混入与接口注入、编译期计数/单例、对象切片与构造顺序、CRTP vs 虚函数 vs concepts、代码体积与调试；≥3 段代码、关系 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 cppreference 与 clang++ 实测核对 25 条：正确 19、已改正 4、降级 2。CRTP、静态多态、混入大体正确；去虚化、complete-class context、未定义行为定性、验证段可编译性已改。",
+      "source_count": 7
     },
     "docs/software/cpp/templates.mdx": {
       "title": "模板（分页版）",
@@ -11016,8 +11108,8 @@
       "claim_score": 2,
       "desc_len": 78,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 3,
+      "claims_checked": 33,
+      "fixes": 9,
       "sources": [
         {
           "title": "cppreference",
@@ -11062,7 +11154,8 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "从 145 行补到 317 行：type_traits 分类、SFINAE 与 if constexpr、void_t/detection idiom、concepts 替代、重载决议与错误信息、常见误用；≥3 段代码、分类 mermaid、≥3 张表、≥3 条来源。"
+      "notes": "对 cppreference 与 clang++ 实测核对 33 条：正确 27、已改正 6。traits 分类、SFINAE、concepts 大体正确；decay 三分支、odr-use 报错时机、freestanding 兼容性、填充位置、enable_if 返回类型、decltype 解释已改。",
+      "source_count": 10
     },
     "docs/software/cpp-basics/01-what-is-cpp.mdx": {
       "title": "01 C++ 是什么",
@@ -11619,11 +11712,12 @@
       "desc_len": 49,
       "issues": [],
       "claims_checked": 0,
-      "fixes": 3,
+      "fixes": 4,
       "sources": [],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": "软件板块首页加「嵌入式软件架构专线」提示块与「下一步」入口，指向 ./architecture/，三条主线叙述与 mermaid 未动。"
+      "notes": "软件板块首页加「Matter 与 Thread 专线」提示块与「下一步」入口，指向 ./matter-thread/，三条主线叙述与 mermaid 未动。",
+      "source_count": 0
     },
     "docs/software/iot-protocols.mdx": {
       "title": "物联网通信协议",
@@ -16256,8 +16350,8 @@
       "claim_score": 75,
       "desc_len": 89,
       "issues": [],
-      "claims_checked": 0,
-      "fixes": 0,
+      "claims_checked": 72,
+      "fixes": 6,
       "sources": [
         {
           "title": "Texas Instruments，SDAA168《Passing CISPR 32 Class-B Radiated Emissions With Ease Using ISOW6441》，2026",
@@ -16290,7 +16384,8 @@
       ],
       "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
-      "notes": "新页 315 行（id 01-precompliance）：辐射/传导发射与抗扰度、暗室与 LISN、近场探头、IEC 61000-4-2/4/5/6/11 的口径、预兼容测试布置、限值与判据、测试计划。"
+      "notes": "对 TI SLYY208/SDAA168/SLAAET8A/SNVA489C、ST AN1709/AN3353 等六份原文核对 72 条：正确 66、已改正 6。发射/抗扰度、暗室与 LISN、IEC 61000-4 系列口径大体正确；10.5 dB 换算方向、限值表章号、CM/DM 图号、长电缆章号、61000-6-3 环境与 UNECE R10 出处已改。",
+      "source_count": 7
     },
     "docs/hardware/emc-testing/02-fix-cases.mdx": {
       "title": "整改案例：从超标的频点找到那个环路",
@@ -16380,10 +16475,60 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "OpenThread，Thread Primer《Node Roles and Types》",
+          "url": "https://openthread.io/guides/thread-primer/node-roles-and-types"
+        },
+        {
+          "title": "OpenThread，Thread Primer《IPv6 Addressing》",
+          "url": "https://openthread.io/guides/thread-primer/ipv6-addressing"
+        },
+        {
+          "title": "OpenThread，Thread Primer《Network Discovery and Formation》",
+          "url": "https://openthread.io/guides/thread-primer/network-discovery"
+        },
+        {
+          "title": "OpenThread，Thread Primer《Mesh Extender Selection》",
+          "url": "https://openthread.io/guides/thread-primer/mesh-extender-selection"
+        },
+        {
+          "title": "OpenThread，OpenThread Border Router",
+          "url": "https://openthread.io/guides/border-router"
+        },
+        {
+          "title": "OpenThread，Build a Thread Network with the ESP32H2 and ESP Thread Border Router Board",
+          "url": "https://openthread.io/codelabs/esp-openthread-hardware"
+        },
+        {
+          "title": "OpenThread，CLI Command Reference",
+          "url": "https://openthread.io/reference/cli/commands"
+        },
+        {
+          "title": "Espressif，ESP32-C6 Series Datasheet v1.6",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf"
+        },
+        {
+          "title": "IETF，RFC 4944《Transmission of IPv6 Packets over IEEE 802.15.4 Networks》§4",
+          "url": "https://www.rfc-editor.org/rfc/rfc4944"
+        },
+        {
+          "title": "IETF，RFC 6282《Compression Format for IPv6 Datagrams over IEEE 802.15.4-Based Networks》",
+          "url": "https://www.rfc-editor.org/rfc/rfc6282"
+        },
+        {
+          "title": "Espressif，ESP-IDF v6.1《OpenThread》",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/openthread.html"
+        },
+        {
+          "title": "OpenThread，OpenThread Commissioner",
+          "url": "https://openthread.io/guides/commissioner"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "新页 356 行（id 01-thread）：802.15.4 与 Thread 的角色（Leader/Router/REED/SED）、Mesh-Link-Establishment、路由与多跳、边界路由器与 Commissioner、地址与安全、抓包与调试。",
+      "source_count": 12
     },
     "docs/software/matter-thread/02-matter.mdx": {
       "title": "Matter：数据模型、配网与控制器",
@@ -16397,10 +16542,48 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Matter SDK 文档，Home《What is Matter?》与《Architecture Overview》",
+          "url": "https://project-chip.github.io/connectedhomeip-doc/"
+        },
+        {
+          "title": "Matter SDK 文档，《List of currently defined spec clusters》",
+          "url": "https://project-chip.github.io/connectedhomeip-doc/ids_and_codes/spec_clusters.html"
+        },
+        {
+          "title": "Matter SDK 文档，《List of currently defined spec device types》",
+          "url": "https://project-chip.github.io/connectedhomeip-doc/ids_and_codes/spec_device_types.html"
+        },
+        {
+          "title": "Matter SDK 文档，《Working with the CHIP Tool》",
+          "url": "https://project-chip.github.io/connectedhomeip-doc/development_controllers/chip-tool/chip_tool_guide.html"
+        },
+        {
+          "title": "Espressif，ESP-Matter《Developing with the SDK》",
+          "url": "https://docs.espressif.com/projects/esp-matter/en/latest/esp32/developing.html"
+        },
+        {
+          "title": "Espressif，ESP-Matter《Matter Certification》",
+          "url": "https://docs.espressif.com/projects/esp-matter/en/latest/esp32/certification.html"
+        },
+        {
+          "title": "Espressif，ESP-Matter《FAQs》",
+          "url": "https://docs.espressif.com/projects/esp-matter/en/latest/esp32/faq.html"
+        },
+        {
+          "title": "OpenThread，OpenThread Border Router",
+          "url": "https://openthread.io/guides/border-router"
+        },
+        {
+          "title": "Connectivity Standards Alliance，Matter 官方页面",
+          "url": "https://csa-iot.org/all-solutions/matter/"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "新页 327 行（id 02-matter）：Matter 数据模型（Node/Endpoint/Cluster/Attribute/Command）、配网（BLE/Thread）、控制器与 fabric、证书与 DAC/PAI、OTA、与 Zigbee 的取舍。",
+      "source_count": 9
     },
     "docs/software/matter-thread/index.mdx": {
       "title": "Matter 与 Thread：802.15.4 网状网、边界路由器与数据模型",
@@ -16414,10 +16597,28 @@
       "issues": [],
       "claims_checked": 0,
       "fixes": 0,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Connectivity Standards Alliance，Matter 官方页面",
+          "url": "https://csa-iot.org/all-solutions/matter/"
+        },
+        {
+          "title": "Espressif，ESP-Matter Programming Guide",
+          "url": "https://docs.espressif.com/projects/esp-matter/en/latest/"
+        },
+        {
+          "title": "OpenThread，Guides / Thread Primer",
+          "url": "https://openthread.io/guides"
+        },
+        {
+          "title": "Thread Group，Thread Benefits",
+          "url": "https://www.threadgroup.org/What-is-Thread/Thread-Benefits"
+        }
+      ],
       "last_verified": null,
       "last_edited": "2026-12-14",
-      "notes": ""
+      "notes": "新栏目首页 67 行（不写 id、sidebar_position 0）：Matter/Thread 解决什么问题、802.15.4 网状网与边界路由器、两页顺序、与 WiFi/BLE、MQTT、Linux 网关页的关系、配网与安全边界。",
+      "source_count": 4
     }
   },
   "backlog": [],
@@ -17089,5 +17290,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T03:42:51.828Z"
+  "updated_at": "2026-12-14T03:44:50.599Z"
 }
