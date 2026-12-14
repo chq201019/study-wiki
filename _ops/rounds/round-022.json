@@ -423,6 +423,86 @@
       "本轮只改 4 个归档页，未改 sidebars.ts、未新增/删除页面、未改 E1/E2/Q 页面。",
       "新增 1 条外链（esp-mqtt mqtt_client.h），其余 29 条为原有来源，整轮复验 200。",
       "本步不构建、不发布；构建与线上抽检在复核/发布步骤。"
+      ]
+  },
+  "e2_result": {
+    "completed_at": "2026-12-14T08:55:00+08:00",
+    "branch": "kettu/session-c92b70-expand-new-14",
+    "pages": [
+      {
+        "path": "docs/hardware/isolated-power/index.mdx",
+        "lines": 61,
+        "target": "50~80",
+        "mermaid": 1,
+        "tables": 1,
+        "code_fences_with_lang": 1,
+        "sources": 3,
+        "id": null,
+        "sidebar_position": 0,
+        "note": "栏目首页，按站内口径不写 id；与 01/02 互链，并链接 power/fieldbus/ethernet/pcb。"
+      },
+      {
+        "path": "docs/hardware/isolated-power/01-flyback.mdx",
+        "lines": 362,
+        "target": "300~420",
+        "mermaid": 2,
+        "tables": 12,
+        "code_fences_with_lang": 18,
+        "sources": 6,
+        "id": "01-flyback",
+        "sidebar_position": 1,
+        "note": "DCM/CCM、反射电压与 Vds、TN0023 八式、5 V/1 A 完整算例（Lp 1.51 mH、107:6:17、Bmax 884 G）、RCD、光耦+TL431 与 PSR。"
+      },
+      {
+        "path": "docs/hardware/isolated-power/02-isolation-safety.mdx",
+        "lines": 391,
+        "target": "300~420",
+        "mermaid": 3,
+        "tables": 17,
+        "code_fences_with_lang": 12,
+        "sources": 6,
+        "id": "02-isolation-safety",
+        "sidebar_position": 2,
+        "note": "隔离等级、爬电/间隙查表、变压器挡墙、Y 电容漏电流、TL431/光耦、IEC 62368-1 与 hipot、共模路径与高压布局。"
+      }
+    ],
+    "q_result": {
+      "path": "docs/hardware/index.mdx",
+      "lines": 91,
+      "changes": [
+        "第 50 行「十五个横向专题」→「十六个横向专题」",
+        "第 52 行「下面十五个专题」→「下面十六个专题」",
+        "专题表尾（音频编解码器行之后）新增隔离电源行，链接 ./isolated-power/",
+        "第 74 行「这十五个专题」→「这十六个专题」"
+      ],
+      "link": "[**隔离电源**](./isolated-power/)"
+    },
+    "sources": [
+      "https://www.st.com/resource/en/technical_note/tn0023-discontinuous-flyback-transformer-description-and-design-parameters-stmicroelectronics.pdf",
+      "https://www.st.com/resource/ja/application_note/cd00005177-vipower-low-cost-universal-input-dvd-supply-with-the-viper22a-e-stmicroelectronics.pdf",
+      "https://www.st.com/resource/en/datasheet/viper31.pdf",
+      "https://www.ti.com/lit/ds/symlink/ucc28700.pdf",
+      "https://www.ti.com/lit/ds/symlink/lm25180.pdf",
+      "https://www.ti.com/lit/ml/slup419/slup419.pdf",
+      "https://www.ti.com/lit/ds/symlink/tl431.pdf"
+    ],
+    "verification": {
+      "gate": "临时 round（仅 4 个 E2/Q 任务）gate --strict：4 页，错误 0，告警 0，exit 0。整轮 gate 仍会因 V/E1 分支未合入报错，与本线无关。",
+      "sources_check": "7 个去重 URL 全部 200，失败 0/7。",
+      "six_checks": "check_sidebar.js「sidebars.ts OK」；check_docid.py 736 文件 id 一致；check_jsx_safe.py 4 文件 0 处；check_links.py 全部有效；check_mdx_all.py 736 文件 0 问题；check_frontmatter.py 736 文件 0 问题。",
+      "mdx_compile": "@mdx-js/mdx 3.1.1 + remark-frontmatter/gfm/math/directive + rehype-katex 编译 4/4 OK。",
+      "build": "npm run build [SUCCESS]，postbuild 正常；docs 733→736，build/**/index.html = 738（基线 735，+3）。",
+      "routes": [
+        "/docs/hardware/isolated-power/",
+        "/docs/hardware/isolated-power/01-flyback",
+        "/docs/hardware/isolated-power/02-isolation-safety"
+      ]
+    },
+    "notes": [
+      "sidebars.ts 未改；分类插入位置、label 与 items 沿用 selection 的 sidebar_notes[0]，由复核步骤统一改。",
+      "新页显式 id 与文件名一致（index 不写 id）；description 66/88/95 字；正文无半角 ~、无 TODO/占位、admonition 全部为 :::tip/warning/danger[标题]。",
+      "数字来源：TN0023 §1.2/§1.4、AN1897 §1.1.4/§1.2/§2/§4、VIPer31 DS13285 Table 1/3/6/7 与 §4.3~§4.10、UCC28700 SLUSB41A §9.2、LM25180 SNVSB79B §9.2.1、SLUP419 2024、TL431 SLVS543S §6.5；Ae=0.40 cm²、η=0.80、光耦 Vf/CTR 等作为显式假设写在正文，未冒充实测或手册值。",
+      "本步只改 4 个 docs 文件与 round-022.json；docs 仍 736 页，未删页、未改 sidebars.ts、未改 V/E1 页面。"
     ]
   }
 }
