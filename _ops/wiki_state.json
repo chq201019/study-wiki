@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 26,
+  "round": 27,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -1655,9 +1655,9 @@
       "title": "状态机：把 loop 里的 if 拆干净",
       "section": "course/l2-programming-model",
       "lines": 196,
-      "status": "polished",
-      "lane": "Q",
-      "round": 8,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 27,
       "claim_score": 5,
       "desc_len": 61,
       "issues": [],
@@ -1665,16 +1665,16 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l3-arduino/02-library.mdx": {
       "title": "Arduino 库是怎么工作的",
       "section": "course/l3-arduino",
       "lines": 181,
-      "status": "polished",
-      "lane": "Q",
-      "round": 3,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 27,
       "claim_score": 0,
       "desc_len": 76,
       "issues": [],
@@ -1682,7 +1682,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-12",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l3-arduino/03-migrate.mdx": {
@@ -1843,9 +1843,9 @@
       "title": "GPIO 与中断",
       "section": "course/l4-peripherals",
       "lines": 341,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 26,
+      "status": "verified",
+      "lane": "V",
+      "round": 27,
       "claim_score": 38,
       "desc_len": 102,
       "issues": [],
@@ -1873,7 +1873,7 @@
           "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 177 行补到 341 行：GPIO 矩阵与 IO_MUX、复用与 AF 编号、上下拉/驱动强度/开漏、中断类型与 ISR 纪律、ESP32/STM32 差异、strapping、电平转换、按键去抖与电气坑；≥3 段代码、矩阵 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 5
@@ -1958,9 +1958,9 @@
       "title": "触摸与摄像头",
       "section": "course/l4-peripherals",
       "lines": 294,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 26,
+      "status": "verified",
+      "lane": "V",
+      "round": 27,
       "claim_score": 24,
       "desc_len": 69,
       "issues": [],
@@ -1984,7 +1984,7 @@
           "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "从 122 行补到 294 行：电容触摸原理与基线跟踪、触摸中断/低功耗、DVP/MIPI 接口与像素时钟、一帧图像的通路、DMA/双缓冲、曝光/白平衡、花屏与丢帧排查；≥3 段代码、数据通路 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 4
@@ -2390,9 +2390,9 @@
       "title": "存储",
       "section": "course/l6-system",
       "lines": 164,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 27,
       "claim_score": 19,
       "desc_len": 53,
       "issues": [],
@@ -2400,7 +2400,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/course/l6-system/usb.mdx": {
@@ -5095,7 +5095,7 @@
       "lines": 93,
       "status": "polished",
       "lane": "Q",
-      "round": 26,
+      "round": 27,
       "claim_score": 8,
       "desc_len": 49,
       "issues": [],
@@ -16871,9 +16871,9 @@
       "title": "读卡器与天线：寻卡、防冲突与调谐",
       "section": "hardware/nfc",
       "lines": 300,
-      "status": "created",
-      "lane": "E2",
-      "round": 26,
+      "status": "verified",
+      "lane": "V",
+      "round": 27,
       "claim_score": 71,
       "desc_len": 119,
       "issues": [],
@@ -16905,7 +16905,7 @@
           "url": "https://www.nxp.com/docs/en/application-note/AN10833.pdf"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 300 行（id 01-reader-antenna）：13.56 MHz 读卡器芯片（RC522/PN532/ST25R）、天线调谐与 Q 值、寻卡与防冲突、ISO 14443A/B 与 ISO 15693、场强与距离、PCB 天线布局与 EMC。",
       "source_count": 6
@@ -16914,9 +16914,9 @@
       "title": "卡片与标签：内存结构、NDEF 与克隆风险",
       "section": "hardware/nfc",
       "lines": 305,
-      "status": "created",
-      "lane": "E2",
-      "round": 26,
+      "status": "verified",
+      "lane": "V",
+      "round": 27,
       "claim_score": 38,
       "desc_len": 97,
       "issues": [],
@@ -16964,7 +16964,7 @@
           "url": "https://developer.android.com/develop/connectivity/nfc/hce"
         }
       ],
-      "last_verified": null,
+      "last_verified": "2026-12-14",
       "last_edited": "2026-12-14",
       "notes": "新页 305 行（id 02-cards-ndef）：MIFARE Classic/Ultralight/NTAG 的内存结构、扇区与密钥、NDEF 记录与 TLV、读写命令流、UID/防克隆与安全边界、卡片选型。",
       "source_count": 10
@@ -17709,7 +17709,28 @@
         "/docs/hardware/nfc/02-cards-ndef",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 27,
+      "started_at": "2026-12-14T14:20:00+08:00",
+      "closed_at": "2026-12-14T07:19:22.957Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "0087e15",
+      "live": [
+        "/docs/course/l4-peripherals/gpio",
+        "/docs/course/l4-peripherals/touch-camera",
+        "/docs/hardware/nfc/01-reader-antenna",
+        "/docs/hardware/nfc/02-cards-ndef",
+        "/docs/course/l2-programming-model/state-machine",
+        "/docs/course/l3-arduino/02-library",
+        "/docs/course/l6-system/storage",
+        "/docs/hardware/bldc-esc",
+        "/docs/hardware/bldc-esc/01-six-step",
+        "/docs/hardware/bldc-esc/02-esc-hardware",
+        "/docs/hardware"
+      ]
     }
   ],
-  "updated_at": "2026-12-14T06:16:40.867Z"
+  "updated_at": "2026-12-14T07:19:23.016Z"
 }
