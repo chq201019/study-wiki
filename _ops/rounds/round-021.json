@@ -259,5 +259,83 @@
     "Q 只有一条：software/index.mdx 加架构专线 tip 与下一步入口；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（嵌入式 DSP 之后）。",
     "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）。",
     "本轮教训（handover 记）：发布前清掉工作区临时验证脚本/导出文件，避免被 publish 的 git add 带进提交；本步临时脚本已删，只提交 _ops/rounds/round-021.json。"
-  ]
+  ],
+  "e2_result": {
+    "commit": "309e909",
+    "pages": [
+      {
+        "path": "docs/software/architecture/index.mdx",
+        "role": "栏目首页（无 id，sidebar_position 0）",
+        "lines": 61,
+        "mermaid": 1,
+        "tables": 2,
+        "code_blocks": 2,
+        "description_len": 72,
+        "sources": [
+          "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+          "https://www.state-machine.com/qpc/",
+          "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+          "https://docs.zephyrproject.org/latest/kernel/services/index.html"
+        ]
+      },
+      {
+        "path": "docs/software/architecture/01-layers.mdx",
+        "role": "分层与接口",
+        "lines": 367,
+        "mermaid": 1,
+        "tables": 8,
+        "code_blocks": 15,
+        "description_len": 103,
+        "sources": [
+          "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+          "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/hardware-abstraction.html",
+          "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/host-apps.html",
+          "https://docs.zephyrproject.org/latest/develop/modules.html",
+          "https://www.state-machine.com/qpc/exa.html",
+          "https://www.throwtheswitch.org/unity"
+        ]
+      },
+      {
+        "path": "docs/software/architecture/02-events-state.mdx",
+        "role": "事件驱动与状态机",
+        "lines": 300,
+        "mermaid": 2,
+        "tables": 7,
+        "code_blocks": 9,
+        "description_len": 68,
+        "sources": [
+          "https://www.state-machine.com/qpc/conc-qp.html",
+          "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines",
+          "https://www.freertos.org/Documentation/02-Kernel/04-API-references/06-Queues/03-xQueueSend",
+          "https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/main/queue.c",
+          "https://docs.zephyrproject.org/latest/kernel/services/data_passing/message_queues.html",
+          "https://docs.zephyrproject.org/latest/kernel/services/interrupts.html",
+          "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html"
+        ]
+      }
+    ],
+    "q": {
+      "path": "docs/software/index.mdx",
+      "lines_after": 87,
+      "changes": [
+        "在「嵌入式 DSP 专线」tip 之后新增 :::tip[嵌入式软件架构专线]（含 ./architecture/ 入口，先修课链接 ./c/pointers 与 ../chips/stm32/freertos-sync）",
+        "在「## 下一步」中、DSP 条目之后新增「代码越写越长、驱动和业务缠在一起 → [嵌入式软件架构](./architecture/)」"
+      ]
+    },
+    "sidebar_notes": "sidebars.ts 由复核步骤统一改：softwareSidebar 在「嵌入式 DSP（3 篇）」之后、「嵌入式 Rust（3 篇）」之前插入「嵌入式软件架构（3 篇）」，link 与 items 见本文件 sidebar_notes[0]。",
+    "verification": {
+      "gate": "临时 round（仅 4 个任务）gate --strict：4 页，错误 0，告警 0，exit 0",
+      "sources": "15 个去重 URL 全部 200，失败 0/15",
+      "checks": "check_sidebar「sidebars.ts OK」；check_docid 733 文件 id 一致；check_jsx_safe 4 文件 0 处；check_links 全部有效；check_mdx_all 733 文件 0 问题；check_frontmatter 733 文件 0 问题",
+      "mdx": "@mdx-js/mdx + remark-gfm/math/directive/frontmatter + rehype-katex 编译 4/4 OK",
+      "build": "npm run build [SUCCESS]；docs 730 → 733；build/**/index.html 735（基线 732，+3）",
+      "links": "产物中 index ↔ 01 ↔ 02 互链、01 → ../testing/01-unit-test、02 → ../../chips/stm32/freertos-sync、software/index → ./architecture/ 均存在"
+    },
+    "notes": [
+      "本步只改 4 个文件：3 个新页 + docs/software/index.mdx（Q）；未碰 sidebars.ts、未改其他分支页面、未新增/删除既有页。",
+      "新页未在 sidebars.ts 注册，构建仍成功并产出三个路由；侧边栏条目由复核步骤统一加。",
+      "临时验证脚本 .tmp-mdxcheck.mjs 与 node_modules junction 已在提交前删除；git status 干净。",
+      "build/ 与 .docusaurus/ 为忽略产物，未入库。"
+    ]
+  }
 }

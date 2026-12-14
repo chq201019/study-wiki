@@ -1,0 +1,467 @@
+---
+id: 01-layers
+title: "分层与接口：让驱动可替换、HAL 可 mock"
+sidebar_position: 1
+description: "把固件拆成 app/service/driver/HAL/board 五层：依赖只向下、接口用不透明句柄与函数表收窄、引脚与时钟集中到 board、组件边界交给构建系统守，并让 HAL 在主机上可打桩测试。"
+---
+
+# 分层与接口：让驱动可替换、HAL 可 mock
+
+**这页解决什么问题**：一个项目写到三千行，`main.c` 里既有业务判断、又有寄存器操作，还夹着引脚号。换一颗同功能的传感器要改八个文件；想给业务逻辑写个单元测试，链接时先把整个 HAL 拖进来；同事问「这个模块依赖谁」，只能靠翻 include。
+
+这不是「代码不优雅」，是**依赖方向错了**。这一页把固件拆成五层，讲清三件事：层与层之间谁可以依赖谁、接口怎么定义才既省 RAM 又能替换、怎么让硬件相关代码在 PC 上被替身顶掉。
+
+## 一、先看坏结构长什么样
+
+坏结构通常不是一次写成，而是这样长出来的：
+
+```c
+/* main.c：业务逻辑直接摸总线 */
+while (1) {
+    uint8_t raw[2];
+    i2c_master_write_read_device(I2C_NUM_0, 0x44, cmd, 2, raw, 2, 100);
+    int16_t t = (int16_t)((raw[0] << 8) | raw[1]);
+    if (t > 3000) {
+        gpio_set_level(GPIO_NUM_4, 1);
+        mqtt_publish("home/temp", &t, sizeof(t));
+    }
+    vTaskDelay(pdMS_TO_TICKS(1000));
+}
+```
+
+这段代码能跑，但它把四件事焊死在一起：**采样周期**（业务）、**I2C 时序与地址**（驱动）、**GPIO 编号**（板级）、**上报协议**（应用）。改任何一件，都要重新读整段。
+
+| 变化 | 现在要改哪里 | 理想情况 |
+| --- | --- | --- |
+| 传感器从 SHT3x 换成 AHT20 | main.c 的地址、命令、换算全改 | 只换一个驱动实现 |
+| 板子从 DevKitC 换成自绘板 | 全局搜 `GPIO_NUM_4` | 只改 board.c |
+| 采样周期从 1 s 变 100 ms | main.c 里的延时 | 只改配置 |
+| 给「高温报警」写测试 | 必须接真传感器 | 用假数据跑业务函数 |
+| 换 MCU 平台 | 每个文件都可能要改 | 只换 HAL 与 board |
+
+```mermaid
+flowchart LR
+  subgraph BAD["坏结构：所有东西互相认识"]
+    M["main.c<br/>业务 + 总线 + 引脚 + 网络"] --> I2C["i2c_master_*"]
+    M --> GPIO["gpio_set_level"]
+    M --> MQTT["mqtt_publish"]
+  end
+  subgraph GOOD["分层后：依赖单向"]
+    APP["app<br/>策略与生命周期"] --> SVC["service<br/>采样流程/滤波/告警"]
+    SVC --> DRV["driver<br/>SHT3x 语义"]
+    DRV --> HAL["HAL<br/>I2C 读写"]
+    HAL --> BRD["board<br/>引脚/时钟/电源"]
+  end
+```
+
+## 二、五层模型与依赖方向
+
+先把五个名字定死。名字不重要，**每层知道什么、不知道什么**才重要。
+
+| 层 | 知道什么 | 不该知道什么 | 典型文件 | 怎么测 |
+| --- | --- | --- | --- | --- |
+| app | 产品策略、联网、界面、升级 | 寄存器、引脚号、传感器命令 | `app_main.c`、`ui.c` | 端到端/人工 |
+| service | 业务流程：采样、滤波、告警、重试 | 具体 I2C 实现、GPIO 编号 | `sensor_service.c` | 主机测试 + mock |
+| driver | 某颗器件的寄存器、时序、换算 | 板子长什么样、谁来消费数据 | `sensor_sht3x.c` | 主机测试 + fake bus |
+| HAL | 外设操作步骤：读、写、启动、等待 | 器件的寄存器含义、业务策略 | `hal_i2c.c` | 目标板/回环 |
+| board | 引脚、时钟、电源、板级版本 | 传感器换算、网络协议 | `board.c` | 上电自检 |
+
+依赖方向只有一条：**编译时，上层可以包含下层的头文件；下层不能包含上层的头文件**。ESP-IDF 的硬件抽象文档把这条写得最直白：驱动依赖 HAL，HAL 依赖 LL，LL 依赖寄存器头文件，逐层向下；LL 不保证线程安全，HAL 里不出现队列和信号量，同步与并发留给驱动层。
+
+但「调用」可以向上：传感器中断发生后，驱动要通知 service。做法不是让驱动 `#include "sensor_service.h"`，而是 service 把一个回调注册给驱动，驱动只认识**函数指针类型**。这样编译依赖仍然向下，运行时控制流向上，这就是依赖倒置在 C 里的落地方式。
+
+:::warning[分层不是目的]
+两种常见的「假分层」：一是每个函数都包一层，最后十层调用只做一次赋值，RAM 和脑力都浪费；二是头文件写得很整齐，但 app 里仍然直接 `#include "driver/i2c.h"` 写寄存器。**判断分层有没有效，只看一条：把最底层换掉，要改几个文件。**
+:::
+
+## 三、接口怎么定义：四件套
+
+一个能替换、能测试的驱动接口，通常由四样东西组成。
+
+1. **不透明句柄**：公开头文件只写 `typedef struct sensor sensor_t;`，结构体定义藏在实现里。调用方拿不到字段，也就不会绕过接口直接改状态。
+2. **函数表**：把 `init/read/deinit` 放进一个 `const` 结构体，实例里只存一个指向它的指针。表在 Flash，实例只多一个指针。
+3. **统一返回码**：`0` 表示成功，负值表示可分类的错误。不要用 `bool` 表达失败，否则调用方无法区分「参数错」和「总线没响应」。
+4. **生命周期**：`open/init` 与 `close/deinit` 成对，失败要能回滚。不要在 `read()` 里偷偷做初始化。
+
+```c
+/* include/sensor.h：调用方只看见这些 */
+#ifndef SENSOR_H
+#define SENSOR_H
+
+#include <stdint.h>
+
+typedef struct sensor sensor_t;
+
+typedef enum {
+    SENSOR_OK = 0,
+    SENSOR_ERR_PARAM = -1,
+    SENSOR_ERR_IO = -2,
+    SENSOR_ERR_RANGE = -3,
+} sensor_status_t;
+
+sensor_t *sensor_open(uint8_t index);
+sensor_status_t sensor_read(sensor_t *self, int16_t *value);
+void sensor_close(sensor_t *self);
+
+#endif
+```
+
+```c
+/* src/sensor_priv.h：只有驱动实现和测试替身可以包含 */
+#ifndef SENSOR_PRIV_H
+#define SENSOR_PRIV_H
+
+#include "sensor.h"
+
+typedef struct {
+    const char *name;
+    sensor_status_t (*init)(sensor_t *self);
+    sensor_status_t (*read)(sensor_t *self, int16_t *value);
+    void (*deinit)(sensor_t *self);
+} sensor_ops_t;
+
+struct sensor {
+    const sensor_ops_t *ops;  /* 指向只读函数表 */
+    void *bus;                /* 具体总线句柄，调用方看不到 */
+    uint8_t address;
+};
+
+#endif
+```
+
+```c
+/* src/sensor.c：公共入口只做参数检查与转发 */
+#include "sensor_priv.h"
+
+sensor_status_t sensor_read(sensor_t *self, int16_t *value)
+{
+    if (self == NULL || value == NULL) {
+        return SENSOR_ERR_PARAM;
+    }
+    if (self->ops == NULL || self->ops->read == NULL) {
+        return SENSOR_ERR_PARAM;
+    }
+    return self->ops->read(self, value);
+}
+```
+
+驱动实现只填表，不暴露细节：
+
+```c
+/* src/sensor_sht3x.c */
+static sensor_status_t sht3x_read(sensor_t *self, int16_t *value)
+{
+    uint8_t raw[2];
+    int rc = bus_read(self->bus, self->address, 0x00, raw, sizeof(raw));
+    if (rc != 0) {
+        return SENSOR_ERR_IO;
+    }
+    *value = (int16_t)((raw[0] << 8) | raw[1]);
+    return SENSOR_OK;
+}
+
+static const sensor_ops_t k_sht3x_ops = {
+    .name = "sht3x",
+    .init = sht3x_init,
+    .read = sht3x_read,
+    .deinit = sht3x_deinit,
+};
+
+static struct sensor s_pool[2];  /* 静态实例，零堆分配 */
+
+sensor_t *sensor_open(uint8_t index)
+{
+    if (index >= 2) {
+        return NULL;
+    }
+    s_pool[index].ops = &k_sht3x_ops;
+    /* bus 与 address 由 board 层注入，这里省略 */
+    return &s_pool[index];
+}
+```
+
+### 两种传感器驱动写法
+
+| 写法 | 代码量 | 每次读的开销 | 换总线/换 MCU | 主机测试 | 适合 |
+| --- | --- | --- | --- | --- | --- |
+| 驱动里直接调 `i2c_master_*` | 最少 | 直接调用 | 每个驱动都要改 | 要链真 HAL | 单板、单传感器、一次性项目 |
+| 驱动依赖 `bus_ops_t` 函数表 | 多一层 | 多一次间接调用 | 只换 bus 实现 | 注入 fake bus | 多传感器、要长期维护 |
+
+多出来的开销到底是多少：一次间接调用通常远小于一次 I2C 传输的时间；真正要算的是**代码尺寸**与**实例 RAM**。函数表是 `const`，进 Flash；每个实例多一个指针（32 位机上 4 字节）。如果 RAM 紧到按字节抠，就把表做成编译期选择，而不是运行时指针。
+
+## 四、board.c：引脚、时钟、电源只出现一次
+
+板级代码的职责不是「初始化所有东西」，而是**把板子的物理事实翻译成逻辑名字**。别的层只写 `BOARD_PIN_STATUS_LED`，不写 `GPIO_NUM_4`。
+
+```c
+/* board.h */
+typedef enum {
+    BOARD_PIN_STATUS_LED,
+    BOARD_PIN_I2C_SDA,
+    BOARD_PIN_I2C_SCL,
+    BOARD_PIN_SENSOR_INT,
+    BOARD_PIN_COUNT
+} board_pin_t;
+
+int board_pin(board_pin_t id);   /* 返回 MCU 引脚号，非法 id 返回 -1 */
+int board_init(void);            /* 时钟 -> 电源 -> 引脚 -> 总线 */
+
+/* board.c */
+static const int k_pins[BOARD_PIN_COUNT] = {
+    [BOARD_PIN_STATUS_LED] = 4,
+    [BOARD_PIN_I2C_SDA] = 8,
+    [BOARD_PIN_I2C_SCL] = 9,
+    [BOARD_PIN_SENSOR_INT] = 10,
+};
+
+int board_pin(board_pin_t id)
+{
+    return (id < BOARD_PIN_COUNT) ? k_pins[id] : -1;
+}
+
+int board_init(void)
+{
+    int rc = board_clock_init();
+    if (rc != 0) {
+        return rc;
+    }
+    rc = board_power_init();
+    if (rc != 0) {
+        board_clock_deinit();
+        return rc;
+    }
+    rc = board_pins_init();
+    if (rc != 0) {
+        board_power_deinit();
+        board_clock_deinit();
+        return rc;
+    }
+    return 0;
+}
+```
+
+这段 `board_init()` 的重点不是顺序，而是**失败回滚**：电源没起来就把时钟关掉，引脚配错就把电源和时钟都退回去。嵌入式没有进程可以退出，初始化失败要么停机、要么安全态，不能带着半初始化状态继续跑。
+
+| 放在 board.c | 不放在 board.c |
+| --- | --- |
+| 引脚编号、复用功能、上下拉 | 传感器寄存器地址 |
+| 晶振频率、PLL、总线时钟 | 采样周期、滤波系数 |
+| 电源使能脚、LDO 时序 | MQTT 主题、JSON 字段 |
+| 板级版本识别（strapping 脚） | 告警阈值 |
+
+板级版本识别值得单说：同一块 PCB 的 A 版和 B 版可能把传感器换到另一条 I2C。识别结果应该变成一个 `board_revision()`，由 board.c 决定引脚映射，driver 完全不用知道。
+
+## 五、组件边界：让构建系统守规矩
+
+口头约定「不要跨层」没用，**头文件可见性**才是硬约束。三种常见构建系统都能表达「公开依赖」与「私有依赖」。
+
+ESP-IDF 的组件用 `idf_component_register` 注册。`REQUIRES` 是**公开头文件**里 include 的组件，会被传递给依赖者；`PRIV_REQUIRES` 只在**源文件**里用，不会传给上层。`main` 组件自动依赖所有组件，所以业务代码很容易「什么都能 include」——这恰恰是要警惕的地方。
+
+```cmake
+# components/sensor_sht3x/CMakeLists.txt
+idf_component_register(
+    SRCS "sensor_sht3x.c"
+    INCLUDE_DIRS "include"
+    REQUIRES driver          # sensor.h 里用到了 i2c_types.h
+    PRIV_REQUIRES esp_timer  # 只在 .c 里用，不暴露给上层
+)
+```
+
+Zephyr 的模块用 `zephyr/module.yml` 描述构建入口，`CMakeLists.txt` 与 `Kconfig` 由构建系统 `add_subdirectory()` 纳入；模块通过 `ZEPHYR_MODULES` 被发现。公开头文件的惯例是带上模块名前缀，例如 `sensor/sensor.h`，避免不同模块同名头文件互相覆盖。
+
+```yaml
+# zephyr/module.yml
+name: sensor_sht3x
+build:
+  cmake: .
+  kconfig: Kconfig
+```
+
+裸 CMake 项目用 target 的 `PUBLIC` / `PRIVATE` 表达同一件事：
+
+```cmake
+add_library(sensor_sht3x STATIC src/sensor_sht3x.c)
+target_include_directories(sensor_sht3x
+    PUBLIC  include      # 依赖者能看见
+    PRIVATE src          # 只有自己编译时能看见
+)
+target_link_libraries(sensor_sht3x PRIVATE hal)
+```
+
+| 构建系统 | 公开接口 | 私有依赖 | 边界被破坏时的表现 |
+| --- | --- | --- | --- |
+| ESP-IDF | `INCLUDE_DIRS` + `REQUIRES` | `PRIV_INCLUDE_DIRS` + `PRIV_REQUIRES` | 上层能 include 到私有头，编译不报错 |
+| Zephyr | 模块公开 include 路径 | 模块内部源文件 | 头文件重名、符号冲突 |
+| 裸 CMake | `PUBLIC` include | `PRIVATE` include | 链接错误或隐式依赖 |
+
+ESP-IDF 文档还提醒：组件之间出现循环依赖时，CMake 可能把库名在链接命令行重复两次来绕过，但这不总有效，最终会报 `undefined reference`；正确做法是重构依赖，而不是加链接参数。这条对分层同样成立：**循环依赖不是构建问题，是设计问题**。
+
+## 六、错误与日志的落点
+
+错误处理最容易犯的错，是每一层都「记一条日志然后返回成功」。正确分工是：**发现错误的人返回错误，有上下文的人决定重试，能面向用户的人负责上报。**
+
+| 层 | 遇到错误时 | 日志级别 | 重试 |
+| --- | --- | --- | --- |
+| HAL | 返回状态码，不打印、不重试 | 无 | 否 |
+| driver | 翻译成语义错误（IO/范围/参数） | debug，带总线与地址 | 否 |
+| service | 决定重试次数、退避、降级 | warn，限频 | 有界重试 |
+| app | 变成用户可见状态或遥测 | info/error | 不重试，交给 service |
+
+```c
+/* service 层：只有这里知道「重试三次、间隔 10 ms 是否合理」 */
+sensor_status_t sensor_service_read(sensor_t *s, int16_t *value)
+{
+    for (int attempt = 0; attempt < 3; ++attempt) {
+        sensor_status_t rc = sensor_read(s, value);
+        if (rc == SENSOR_OK) {
+            return SENSOR_OK;
+        }
+        if (rc == SENSOR_ERR_PARAM) {
+            return rc;  /* 参数错重试没有意义 */
+        }
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
+    return SENSOR_ERR_IO;
+}
+```
+
+两个细节：重试次数和间隔是**策略**，应放在配置里而不是写死；日志限频（例如同一错误每 10 秒最多一条）比「每次都打印」更有用，否则总线一断，日志本身会把串口和 Flash 写满。
+
+## 七、配置分层：Kconfig、宏、运行时
+
+配置不要散落在三处。按「改了要不要重新编译」分三层：
+
+| 配置类型 | 放在哪 | 改完要重编吗 | 例子 |
+| --- | --- | --- | --- |
+| 功能裁剪 | Kconfig / CMake option | 要 | 是否启用 BLE、日志级别 |
+| 板级常量 | board.h 宏或常量表 | 要 | 引脚、晶振频率 |
+| 运行时参数 | 结构体 / NVS / 配置文件 | 不要 | 校准系数、告警阈值、Wi-Fi 账号 |
+
+```kconfig
+config APP_SENSOR_PERIOD_MS
+    int "采样周期（毫秒）"
+    range 10 3600000
+    default 1000
+```
+
+```c
+#ifndef CONFIG_APP_SENSOR_PERIOD_MS
+#define CONFIG_APP_SENSOR_PERIOD_MS 1000
+#endif
+```
+
+ESP-IDF 的 `sdkconfig` 是整个工程唯一的一份配置，`idf.py menuconfig` 修改后会生成 `CONFIG_*` 宏；Zephyr 用 Kconfig 生成 `autoconf.h`。两者共同的坑是：**同一个参数既在 Kconfig 里、又在代码里写死默认值**，改 menuconfig 不生效，查半天以为是构建缓存。
+
+## 八、可测试性：HAL 打桩与主机编译
+
+分层最实际的回报，是业务逻辑能在 PC 上跑。做法有两条：
+
+1. **链接期替换**：公开头文件不变，目标板链接 `hal_i2c.c`，主机测试链接 `hal_i2c_mock.c`。驱动源码一行不改。
+2. **运行期注入**：把 `bus_ops_t` 指针传给驱动，测试传 fake 表。灵活，但每个实例多一个指针。
+
+```c
+/* tests/sensor_mock.c：和真实驱动实现同一个公开头文件 */
+#include "sensor_priv.h"
+
+static int16_t g_value;
+static sensor_status_t g_status;
+
+static sensor_status_t mock_read(sensor_t *self, int16_t *value)
+{
+    (void)self;
+    if (g_status != SENSOR_OK) {
+        return g_status;
+    }
+    *value = g_value;
+    return SENSOR_OK;
+}
+
+static const sensor_ops_t k_mock_ops = {.name = "mock", .read = mock_read};
+static struct sensor s_mock = {.ops = &k_mock_ops};
+
+sensor_t *sensor_open(uint8_t index)
+{
+    (void)index;
+    return &s_mock;
+}
+
+void sensor_mock_set(int16_t value, sensor_status_t status)
+{
+    g_value = value;
+    g_status = status;
+}
+```
+
+```c
+/* tests/test_sensor_service.c */
+#include "unity.h"
+#include "sensor.h"
+
+void sensor_mock_set(int16_t value, sensor_status_t status);
+
+void test_read_returns_mock_value(void)
+{
+    sensor_t *s = sensor_open(0);
+    sensor_mock_set(1234, SENSOR_OK);
+    int16_t v = 0;
+    TEST_ASSERT_EQUAL_INT(SENSOR_OK, sensor_read(s, &v));
+    TEST_ASSERT_EQUAL_INT(1234, v);
+}
+
+void test_io_error_is_reported(void)
+{
+    sensor_t *s = sensor_open(0);
+    sensor_mock_set(0, SENSOR_ERR_IO);
+    int16_t v = 0;
+    TEST_ASSERT_EQUAL_INT(SENSOR_ERR_IO, sensor_read(s, &v));
+}
+```
+
+```cmake
+add_executable(test_sensor
+    tests/test_sensor_service.c
+    tests/sensor_mock.c
+    src/sensor.c
+    src/sensor_service.c
+)
+target_include_directories(test_sensor PRIVATE include src tests)
+target_link_libraries(test_sensor PRIVATE unity)
+```
+
+ESP-IDF 官方支持把应用编到 Linux 主机上跑：`idf.py --preview set-target linux`，并把 `COMPONENTS` 设为 `main`，避免把所有组件都拖进来；硬件依赖用 CMock 或 FreeRTOS 的 POSIX 模拟器替代。文档同时明确了两条边界：这是实验特性，API 不保证稳定；模拟与打桩**不能替代目标板测试**，主机测试偏逻辑，目标板测试偏集成与时序。
+
+## 九、迁移顺序：不要一次重写
+
+分层是重构，不是重写。按下面顺序，每一步都能独立验证：
+
+1. **先加观测**：把关键路径的日志和计数器补上，确认现有行为，别在重构中丢功能。
+2. **搬 board**：引脚、时钟、电源初始化收进 board.c，其他文件只留逻辑名。
+3. **包最痛的驱动**：给最常改的那颗传感器加 `sensor.h`，原代码先原样搬进实现。
+4. **拆 service**：把「采样—判断—上报」从 main 挪到 service，main 只留启动与生命周期。
+5. **立组件边界**：把私有头文件移出公开 include 路径，让编译器替你做 code review。
+6. **最后才加 mock**：接口稳定后再写替身，否则替身会跟着接口一起返工。
+
+| 症状 | 先动哪一层 |
+| --- | --- |
+| 换板子要改很多文件 | board |
+| 换传感器要改业务代码 | driver 接口 |
+| 业务函数无法在主机上跑 | service 与 HAL 的接缝 |
+| 两个模块互相 include | 组件边界 |
+| 初始化失败后行为诡异 | board_init 的回滚 |
+
+**自检清单**：把最底层实现删掉，项目还能编译通过吗（用替身）？业务文件里还能搜到 `GPIO_NUM_` 或 `i2c_` 吗？每个公开头文件是否只暴露必要类型？初始化失败路径是否都释放了已占资源？如果四问都过，这一页就可以翻过去了。
+
+## 下一步
+
+- 回到 [嵌入式软件架构](../architecture/) 看这一栏的阅读顺序与三原则。
+- 接口定好之后，接着读 [事件驱动与状态机](./02-events-state)：事件从哪来、队列满了怎么办、状态怎么迁移。
+- 想让业务逻辑真正跑在 PC 上，先看 [单元测试：用 Unity 与 CMock 把硬件摘出去](../testing/01-unit-test)。
+
+## 参考资料
+
+1. Espressif，ESP-IDF Programming Guide v6.1.1，《Build System》：组件、`REQUIRES` 与 `PRIV_REQUIRES`、公开与私有 include、循环依赖。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html)
+2. Espressif，ESP-IDF Programming Guide v6.1.1，《Hardware Abstraction》：driver → HAL → LL → 寄存器头的逐层依赖，以及 HAL 不含 OS 原语、同步留给驱动层。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/hardware-abstraction.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/hardware-abstraction.html)
+3. Espressif，ESP-IDF Programming Guide v6.1.1，《Running ESP-IDF Applications on Host》：Linux 目标、CMock、`set(COMPONENTS main)` 与模拟的边界。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/host-apps.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/host-apps.html)
+4. Zephyr Project，《Modules (External projects)》：`zephyr/module.yml`、模块的 CMakeLists 与 Kconfig 如何纳入构建。[https://docs.zephyrproject.org/latest/develop/modules.html](https://docs.zephyrproject.org/latest/develop/modules.html)
+5. Quantum Leaps，《QP/C Reference Manual 8.1.7》：BSP 只放硬件相关代码，应用代码保持可移植、可测试。[https://www.state-machine.com/qpc/exa.html](https://www.state-machine.com/qpc/exa.html)
+6. ThrowTheSwitch，Unity：轻量 C 单元测试框架的断言与测试运行器。[https://www.throwtheswitch.org/unity](https://www.throwtheswitch.org/unity)

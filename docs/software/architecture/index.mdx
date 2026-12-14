@@ -1,0 +1,91 @@
+---
+title: "嵌入式软件架构：分层、事件驱动与状态机"
+sidebar_position: 0
+description: "从 main.c 越写越长到驱动与业务缠在一起：这一栏讲分层与依赖方向、接口与组件边界、三种事件模型与状态机写法，让固件可替换、可测试、可追踪。"
+---
+
+# 嵌入式软件架构：分层、事件驱动与状态机
+
+**这一栏解决什么问题**：代码越写越长，`main.c` 里业务、驱动、引脚、网络全缠在一起；换一颗传感器要改十个地方；想给业务逻辑写测试，链接时先把整个 HAL 拖进来；状态一多，`if-else` 嵌套到第五层，改一个分支就碰坏另一个。
+
+这不是「代码风格」问题，是**结构**问题。这一栏不讲某种框架怎么调 API，而是讲三件在写第一行代码之前就该定下来的事：依赖往哪个方向走、接口收到多窄、状态怎么显式表达。
+
+先看两段代码的差别：
+
+```c
+/* 一开始：业务直接摸总线、认引脚 */
+i2c_master_write_read_device(I2C_NUM_0, 0x44, cmd, 2, raw, 2, 100);
+int16_t t = (int16_t)((raw[0] << 8) | raw[1]);
+```
+
+```c
+/* 拆开之后：业务只认识接口，不知道总线与地址 */
+int16_t t;
+sensor_read(sensor_open(0), &t);
+```
+
+```mermaid
+flowchart TD
+  S["症状：改一处坏三处 / 没法测试 / 状态卡死"] --> L["分层与接口<br/>依赖单向、HAL 可替换"]
+  S --> E["事件与状态机<br/>事件从哪来、谁来处理"]
+  L --> T["能在主机上跑业务逻辑"]
+  E --> R["偶发问题能靠日志复现"]
+```
+
+## 三条原则
+
+| 原则 | 一句话 | 不做会怎样 |
+| --- | --- | --- |
+| 依赖单向 | 上层可以包含下层，下层不能反向包含 | 循环依赖、改底层牵动全局 |
+| 接口收窄 | 公开头文件只暴露必要类型与函数 | 调用方绕过接口直接改内部状态 |
+| 状态显式 | 状态、事件、迁移规则写成可数的表 | 漏事件、卡死、无法审查 |
+
+## 两页怎么读
+
+1. [分层与接口：让驱动可替换、HAL 可 mock](./01-layers)：五层模型与依赖方向、不透明句柄与函数表、board.c 的职责、ESP-IDF/Zephyr/CMake 的组件边界、错误与日志落点、HAL 打桩与主机测试。这一页回答「代码怎么摆」。
+2. [事件驱动与状态机：把并发和时序写清楚](./02-events-state)：轮询/中断+标志/RTOS 队列三种模型、有界队列与背压、发布订阅、状态机三种写法、超时与重入、看门狗与事件日志。这一页回答「事情怎么流动」。
+
+顺序建议先 01 后 02：没有稳定的接口边界，事件队列只会把耦合从函数调用搬到消息里。
+
+两页读完，你应该能画出自己项目的分层图，指出每一条事件从产生到被处理的路径，并把一个卡死问题定位到「没投递」「没处理」「处理了但状态没迁移」三者之一。
+
+## 和站内其他页的分工
+
+- [测试与 CI](../testing/)：讲怎么用 Unity/CMock 写测试；这一栏讲**为了让测试能写，代码要先怎么拆**。
+- [C++ 设计模式](../cpp/design-patterns)：讲观察者、状态模式的语言级实现；这一栏讲 C 里用函数表和状态表达到同样目的。
+- [FreeRTOS 同步机制](../../chips/stm32/freertos-sync)：讲队列、信号量、互斥锁的语义；这一栏讲什么时候该用队列、队列满了怎么办。
+- [嵌入式 DSP](../mcu-dsp/)：讲滤波与 FFT 的算法落地；这一栏讲这些算法放在哪一层、由谁触发。
+
+## 什么时候不该上架构
+
+架构是有成本的。下面三种情况，保持简单更好：
+
+- 一次性脚本、课堂演示、验证某个传感器能不能用：一个 `main.c` 到顶，拆层只会增加阅读跳转。
+- 资源紧到连一层间接调用和一张函数表都付不起：先把功能做出来，等 RAM/Flash 有余量再重构。
+- 团队只有一个人、代码活不过三个月：把注释和测试补上，比引入五层模型更划算。
+- 只是给现有项目加一个小功能、不动结构：先在原结构里加，别为了「以后可能扩展」提前拆层。
+
+## 代价要提前说清
+
+| 代价 | 具体表现 | 怎么控制 |
+| --- | --- | --- |
+| 抽象层数 | 一次调用多几次跳转，调试时栈更深 | 只在水位真正变化的地方加层 |
+| RAM/Flash | 函数表、队列、每层上下文 | 表放 `const`，队列按日志统计的峰值定 |
+| 调试难度 | 问题跨层，断点要打好几个 | 每层有明确日志与错误码 |
+| 初期速度 | 先搭骨架再写功能 | 用迁移顺序，不一次性重写 |
+
+## 下一步
+
+- 想先拆代码结构 → [分层与接口](./01-layers)
+- 想先理清事件与状态 → [事件驱动与状态机](./02-events-state)
+- 想先补测试工具 → [测试与 CI](../testing/)
+- 回到 [软件编程](../)
+
+---
+
+## 参考资料
+
+1. Espressif，ESP-IDF Programming Guide v6.1.1，《Build System》与《Hardware Abstraction》：组件边界、公开/私有依赖、driver → HAL → LL 的分层。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html)
+2. Quantum Leaps，《QP/C Reference Manual 8.1.7》：主动对象、事件队列、层次状态机与 run-to-completion。[https://www.state-machine.com/qpc/](https://www.state-machine.com/qpc/)
+3. FreeRTOS，《Tasks and Co-routines》与队列 API：任务、优先级、固定长度队列与 ISR 投递。[https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines](https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines)
+4. Zephyr Project，《Kernel Services》：线程、消息队列与中断处理的基本语义。[https://docs.zephyrproject.org/latest/kernel/services/index.html](https://docs.zephyrproject.org/latest/kernel/services/index.html)
