@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 20,
+  "round": 21,
   "pages": {
     "docs/ai-coding/index.mdx": {
       "title": "AI 辅助开发",
@@ -613,9 +613,9 @@
       "title": "链接脚本与内存布局",
       "section": "chips/stm32",
       "lines": 183,
-      "status": "polished",
-      "lane": "Q",
-      "round": 8,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 21,
       "claim_score": 0,
       "desc_len": 62,
       "issues": [],
@@ -623,7 +623,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/chips/stm32/lowpower-deep.mdx": {
@@ -698,9 +698,9 @@
       "title": "内存分配器与对象池",
       "section": "chips/stm32",
       "lines": 152,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 21,
       "claim_score": 16,
       "desc_len": 55,
       "issues": [],
@@ -708,7 +708,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/chips/stm32/profiler.mdx": {
@@ -732,9 +732,9 @@
       "title": "嵌入式功耗与性能测量",
       "section": "chips/stm32",
       "lines": 109,
-      "status": "baseline",
-      "lane": null,
-      "round": 0,
+      "status": "expanded",
+      "lane": "E1",
+      "round": 21,
       "claim_score": 11,
       "desc_len": 42,
       "issues": [],
@@ -742,7 +742,7 @@
       "fixes": 0,
       "sources": [],
       "last_verified": null,
-      "last_edited": null,
+      "last_edited": "2026-12-14",
       "notes": ""
     },
     "docs/chips/stm32/rtos-dma-power.mdx": {
@@ -1573,9 +1573,9 @@
       "title": "ADC 与模拟信号",
       "section": "course/l4-peripherals",
       "lines": 306,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 20,
+      "status": "verified",
+      "lane": "V",
+      "round": 21,
       "claim_score": 68,
       "desc_len": 67,
       "issues": [],
@@ -1607,8 +1607,8 @@
           "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf"
         }
       ],
-      "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_verified": "2026-12-14",
+      "last_edited": "2026-12-14",
       "notes": "从 210 行补到 306 行：ADC 采样保持/输入阻抗/参考源、ENOB 与噪声、过采样与平均、DAC 建立时间与滤波、raw→物理量换算与校准、误差预算、布局与验证；≥3 段代码、信号链 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 6
     },
@@ -1689,9 +1689,9 @@
       "title": "I2C / SPI / UART",
       "section": "course/l4-peripherals",
       "lines": 351,
-      "status": "expanded",
-      "lane": "E1",
-      "round": 20,
+      "status": "verified",
+      "lane": "V",
+      "round": 21,
       "claim_score": 68,
       "desc_len": 75,
       "issues": [],
@@ -1723,8 +1723,8 @@
           "url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
         }
       ],
-      "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_verified": "2026-12-14",
+      "last_edited": "2026-12-14",
       "notes": "从 214 行补到 351 行：三条总线的电气/速率/拓扑对比与选型决策、I2C 上拉与地址、SPI 四模式与多从机、UART 流控与 9 位、共享与仲裁、电平转换、故障对照与抓波方法；≥3 段代码、决策 mermaid、≥3 张表、≥3 条来源。",
       "source_count": 6
     },
@@ -11344,7 +11344,7 @@
       "lines": 83,
       "status": "polished",
       "lane": "Q",
-      "round": 15,
+      "round": 21,
       "claim_score": 0,
       "desc_len": 49,
       "issues": [],
@@ -11352,7 +11352,7 @@
       "fixes": 2,
       "sources": [],
       "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_edited": "2026-12-14",
       "notes": "软件板块首页加「嵌入式 DSP 专线」提示块与「下一步」入口，指向 ./mcu-dsp/，三条主线叙述与 mermaid 未动。"
     },
     "docs/software/iot-protocols.mdx": {
@@ -15619,9 +15619,9 @@
       "title": "Codec 芯片：内部结构、时钟与寄存器",
       "section": "hardware/audio-codec",
       "lines": 326,
-      "status": "created",
-      "lane": "E2",
-      "round": 20,
+      "status": "verified",
+      "lane": "V",
+      "round": 21,
       "claim_score": 101,
       "desc_len": 113,
       "issues": [],
@@ -15645,8 +15645,8 @@
           "url": "https://docs.kernel.org/sound/soc/overview.html"
         }
       ],
-      "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_verified": "2026-12-14",
+      "last_edited": "2026-12-14",
       "notes": "新页 326 行（id 01-codec-chip）：codec 内部结构（ADC/DAC/PGA/混音/耳机驱动）、I2S/PCM 接口与主从时钟、MCLK/BCLK/LRCK 关系、寄存器页与位域、上电/静音时序、典型芯片（ES8388/WM8960/TLV320）对比。",
       "source_count": 4
     },
@@ -15654,9 +15654,9 @@
       "title": "Codec 驱动：ASoC 三层、DAPM 与 ESP-ADF",
       "section": "hardware/audio-codec",
       "lines": 312,
-      "status": "created",
-      "lane": "E2",
-      "round": 20,
+      "status": "verified",
+      "lane": "V",
+      "round": 21,
       "claim_score": 21,
       "desc_len": 118,
       "issues": [],
@@ -15696,8 +15696,8 @@
           "url": "https://docs.espressif.com/projects/esp-adf/en/release-v2.x/api-reference/index.html"
         }
       ],
-      "last_verified": null,
-      "last_edited": "2026-12-13",
+      "last_verified": "2026-12-14",
+      "last_edited": "2026-12-14",
       "notes": "新页 312 行（id 02-codec-driver）：Linux ASoC 三层（platform/codec/machine）、DAI 与 DAPM、设备树与时钟、ESP-ADF 的 codec 抽象与 I2S 流、调试（寄存器读写、时钟测量、爆音排查）；≥2 段代码、≥3 张表、≥3 条来源。",
       "source_count": 8
     },
@@ -16316,7 +16316,28 @@
         "/docs/hardware/audio-codec/02-codec-driver",
         "/docs/hardware"
       ]
+    },
+    {
+      "round": 21,
+      "started_at": "2026-12-14T07:40:00+08:00",
+      "closed_at": "2026-12-14T00:20:56.026Z",
+      "tasks": 11,
+      "deployed": true,
+      "commit": "2577047",
+      "live": [
+        "/docs/course/l4-peripherals/i2c-spi-uart",
+        "/docs/course/l4-peripherals/adc-dac",
+        "/docs/hardware/audio-codec/01-codec-chip",
+        "/docs/hardware/audio-codec/02-codec-driver",
+        "/docs/chips/stm32/link-script",
+        "/docs/chips/stm32/pool-allocator",
+        "/docs/chips/stm32/profiling-embedded",
+        "/docs/software/architecture",
+        "/docs/software/architecture/01-layers",
+        "/docs/software/architecture/02-events-state",
+        "/docs/software"
+      ]
     }
   ],
-  "updated_at": "2026-12-13T23:34:07.504Z"
+  "updated_at": "2026-12-14T00:20:56.080Z"
 }
