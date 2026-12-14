@@ -1,0 +1,262 @@
+{
+  "round": 24,
+  "started_at": "2026-12-14T10:10:00+08:00",
+  "goal": "第 24 轮：backlog 仍为空，先提 3 个候选主题再选一个（本轮选 Matter 与 Thread：802.15.4 网状网、边界路由器与 Matter 数据模型）；复核上一轮的 4 页（C++ 三课、EMC 预兼容）；把 C++ 正确性三课（sanitizer、异常安全、对象布局）补到 280 行以上；软件板块首页加 Matter/Thread 入口",
+  "state_before": {
+    "pages": 739,
+    "status": {"baseline": 394, "expanded": 35, "verified": 79, "polished": 184, "created": 47},
+    "backlog_before": 0,
+    "last_commit": "522fb30",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 23 轮已上线并回写台账（739 页，TODO/占位 0，backlog 0）。本轮按 handover 要求先提候选主题、再选 E2；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 12",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "backlog_note": "backlog 为 0，按 handover 要求先提候选主题。本轮提 3 个：Matter 与 Thread（选中）、功能安全（标准付费、厂商文档只到器件级）、NFC/RFID（未核到可访问的权威源）。",
+    "candidate_topics": [
+      {
+        "slug": "software/matter-thread",
+        "title": "Matter 与 Thread：802.15.4 网状网、边界路由器与数据模型",
+        "picked": true,
+        "why_gap": "全站没有 Matter/Thread 内容：Matter 只在零散句子出现过，Thread 的命中全是 RTOS 线程。无线栏目有 WiFi/BLE/LoRa/ESP-MESH，但没有一页讲 802.15.4、Thread 的角色（Leader/Router/REED/Child）与网状路由、边界路由器（OTBR）与 IPv6/6LoWPAN、Matter 的数据模型（Node/Endpoint/Cluster/Attribute/Command）、配网（BLE/Thread）与 fabric、以及认证。做智能家居的人绕不开这一套。",
+        "sources": [
+          "https://csa-iot.org/all-solutions/matter/",
+          "https://docs.espressif.com/projects/esp-matter/en/latest/",
+          "https://openthread.io/guides",
+          "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/openthread.html"
+        ]
+      },
+      {
+        "slug": "hardware/functional-safety",
+        "title": "功能安全：ISO 26262 / IEC 61508 与安全机制",
+        "picked": false,
+        "why_gap": "「功能安全」全站 1 处、「ASIL」0 处、「锁步」0 处、「FMEDA」0 处，是真缺口。",
+        "existing_coverage": "但 ASIL/SIL 等级、诊断覆盖率、FMEDA 的判据都写在付费标准里；TI/ST 的功能安全页只到器件/软件包级别，无法把每个数字指到标准条款，按红线不做。"
+      },
+      {
+        "slug": "hardware/nfc",
+        "title": "NFC 与 RFID：13.56 MHz、ISO 14443 与读卡器设计",
+        "picked": false,
+        "why_gap": "「NFC」全站 0 处，门禁/支付/标签场景完全空白。",
+        "existing_coverage": "本轮没有核到可访问的权威源（NXP/ST 的 NFC 读卡器数据手册未验证，ISO 14443 付费），下轮先核源再定。"
+      }
+    ],
+    "handover_directions_check": {
+      "manufacturing": "已覆盖：manufacturing 4 页（262/291/297/256 行）。",
+      "linux_driver_dt": "已覆盖：linux/kernel-01～04（216/72/209/228 行）。",
+      "motor_foc": "已覆盖：motor/01-foc-basics 304 行 + 02-foc-tuning 321 行。",
+      "functional_safety": "缺口真实但标准付费，本轮列为候选未选。"
+    },
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "板级数据源不在红线"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "缺厂商数据手册"},
+      {"path": "docs/hardware/boards/mcu/nrf52.mdx", "assertion_density": 136, "picked": false, "reason": "Nordic 站点 403"},
+      {"path": "docs/hardware/boards/esp/esp32-cam-board.mdx", "assertion_density": 134, "picked": false, "reason": "安信可裸板无官方手册"},
+      {"path": "docs/hardware/boards/linux/allwinner.mdx", "assertion_density": 133, "picked": false, "reason": "社区资料为主"},
+      {"path": "docs/software/cpp/chrono.mdx", "lines": 294, "picked": true, "note": "第 23 轮扩写、从未过 V"},
+      {"path": "docs/software/cpp/type-traits-in-practice.mdx", "lines": 317, "picked": true, "note": "第 23 轮扩写、从未过 V"},
+      {"path": "docs/software/cpp/templates-04.mdx", "lines": 336, "picked": true, "note": "第 23 轮扩写、从未过 V"},
+      {"path": "docs/hardware/emc-testing/01-precompliance.mdx", "lines": 315, "picked": true, "note": "第 23 轮新建、从未过 V"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/software/cpp/build-03.mdx", "lines": 135, "picked": true},
+      {"path": "docs/software/cpp/advanced-01.mdx", "lines": 143, "picked": true},
+      {"path": "docs/software/cpp/advanced-03.mdx", "lines": 142, "picked": true},
+      {"path": "docs/hardware/linux/testing-strategy.mdx", "lines": 142, "picked": false, "reason": "与 software/testing 的分层重叠"},
+      {"path": "docs/course/l3-arduino/framework-nature.mdx", "lines": 129, "picked": false, "reason": "与 esp-basics 框架课重叠"},
+      {"path": "docs/course/l4-peripherals/touch-camera.mdx", "lines": 122, "picked": false, "reason": "与 display 栏目部分重叠"}
+    ],
+    "e1_rationale": "C++ 正确性三课与上一轮的语言特性三课互补：build-03（135，警告/sanitizer/静态分析）、advanced-01（143，异常安全与 noexcept）、advanced-03（142，对象布局与 vtable）。三页都在 280 以下，cppreference 与 Core Guidelines 都能引。",
+    "e2_rationale": "选 Matter/Thread：缺口最实（无任何 Matter/Thread 内容，Thread 命中全是 RTOS 线程）、权威源最稳（CSA Matter、ESP-Matter、OpenThread、ESP-IDF OpenThread 全部 200）、与现有页互补（WiFi/BLE/LoRa 讲链路，本栏讲网状网与设备模型）。"
+  },
+  "tasks": [
+    {
+      "id": "V-chrono",
+      "lane": "V",
+      "path": "docs/software/cpp/chrono.mdx",
+      "title": "时间库 chrono",
+      "strict": true,
+      "lines_before": 294,
+      "focus": "第 23 轮扩写、首次 V，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① duration 的 ratio 与隐式转换规则；② system_clock/steady_clock/high_resolution_clock 的语义与选择；③ 嵌入式时间源（RTC、tick、PPS）与 chrono 对接；④ 耗时测量模板（steady_clock、防止优化、多次取中位数）；⑤ 超时/定时器实现；⑥ C++20 日历/时区在 MCU 上的可用性与代价；⑦ 代码 ≥3 段可编译性；⑧ 参考资料（cppreference chrono、Core Guidelines、GCC）逐条验证。",
+      "sources": [
+        "https://en.cppreference.com/w/cpp/chrono",
+        "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "https://gcc.gnu.org/onlinedocs/"
+      ]
+    },
+    {
+      "id": "V-type-traits",
+      "lane": "V",
+      "path": "docs/software/cpp/type-traits-in-practice.mdx",
+      "title": "类型萃取实战",
+      "strict": true,
+      "lines_before": 317,
+      "focus": "第 23 轮扩写、首次 V，逐条核对（每条给结论）：① 编译期计算模型；② 六个常用萃取的用途与签名；③ decay 与 remove_cvref 的区别；④ declval 的用法与限制；⑤ detection idiom 三代写法与 concepts 的对比；⑥ if constexpr 与标签分派；⑦ 常见坑（SFINAE 硬错误、实例化顺序）；⑧ 代码 ≥3 段可编译性；⑨ 参考资料（cppreference type_traits 头、Core Guidelines、GCC）逐条验证。",
+      "sources": [
+        "https://en.cppreference.com/w/cpp/header/type_traits",
+        "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "https://gcc.gnu.org/onlinedocs/"
+      ]
+    },
+    {
+      "id": "V-crtp",
+      "lane": "V",
+      "path": "docs/software/cpp/templates-04.mdx",
+      "title": "CRTP：编译期多态",
+      "strict": true,
+      "lines_before": 336,
+      "focus": "第 23 轮扩写、首次 V，逐条核对（每条给结论）：① 静态多态与虚函数的取舍（vtable、调用开销、代码体积）；② CRTP 的三种用途（静态接口、混入、计数器/单例）；③ 与 concepts/策略模板的对比；④ 模板定义在头文件、显式实例化控膨胀；⑤ typename/template 消歧；⑥ 编译期递归与深度限制；⑦ 代码 ≥3 段可编译性；⑧ 参考资料（cppreference CRTP、Core Guidelines、GCC）逐条验证。",
+      "sources": [
+        "https://en.cppreference.com/w/cpp/language/crtp",
+        "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+        "https://gcc.gnu.org/onlinedocs/"
+      ]
+    },
+    {
+      "id": "V-emc-precompliance",
+      "lane": "V",
+      "path": "docs/hardware/emc-testing/01-precompliance.mdx",
+      "title": "预兼容测试：暗室、LISN 与 IEC 61000-4",
+      "strict": true,
+      "lines_before": 315,
+      "focus": "第 23 轮新建、首次 V，逐条核对（每条给结论）：① 辐射发射布置（开阔场/半电波暗室、天线距离、转台、EUT 摆放、线缆走向）；② 传导发射与 LISN（50 Ω/50 µH、CM/DM 分离、准峰值/平均值）；③ ESD（接触/空气、耦合板、IEC 61000-4-2 的 4/8 kV）、EFT（4-4）、浪涌（4-5）、辐射抗扰（4-3）、传导抗扰（4-6）的等级与布置；④ CISPR 32/25 与 IEC 61000-6-x 的对应；⑤ 预兼容设备与替代方案；⑥ 报告怎么读（余量、峰值/准峰值）；⑦ 测试计划模板；⑧ 表格中的每个数值能否指到 ST AN1709/TI SLAAET8 的章节；⑨ 参考资料逐条验证。",
+      "sources": [
+        "https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-and-stm32-microcontrollers-stmicroelectronics.pdf",
+        "https://www.ti.com/lit/an/slaaet8/slaaet8.pdf",
+        "https://www.espressif.com/en/support/documents/certificates"
+      ]
+    },
+    {
+      "id": "E1-build-03",
+      "lane": "E1",
+      "path": "docs/software/cpp/build-03.mdx",
+      "title": "让工具帮你找 bug：警告、sanitizer 与静态分析",
+      "strict": true,
+      "lines_before": 135,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留警告、sanitizer、静态分析、ccache、构建问题速查、坑）：① 警告等级（-Wall -Wextra -Wpedantic）与 -Werror 的取舍；② sanitizer 家族（ASan/UBSan/TSan/MSan）在嵌入式/host 测试里的用法与限制；③ 静态分析（clang-tidy、cppcheck、MISRA 检查器）与 CI 集成；④ 未定义行为的典型类别（越界、有符号溢出、未初始化、严格别名）；⑤ 编译缓存与可复现构建；⑥ 嵌入式上的现实取舍（代码体积、运行时开销）；⑦ 代码/命令 ≥3 段；⑧ mermaid：CI 流水线；⑨ 表格 ≥3；⑩ `## 参考资料` ≥3 条（GCC 文档、cppreference、Core Guidelines）。",
+      "sources": [
+        "https://gcc.gnu.org/onlinedocs/",
+        "https://en.cppreference.com/w/cpp/language/ub",
+        "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+      ]
+    },
+    {
+      "id": "E1-exception-safety",
+      "lane": "E1",
+      "path": "docs/software/cpp/advanced-01.mdx",
+      "title": "异常安全与 noexcept",
+      "strict": true,
+      "lines_before": 143,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留三大保证、push_back 强保证、noexcept、析构与异常）：① 基本/强/不抛三种保证的定义与判据；② copy-and-swap 与 RAII 实现强保证；③ noexcept 的语义、何时该标、对移动/容器的影响；④ 析构函数与异常（terminate 的条件）；⑤ 嵌入式里的取舍（-fno-exceptions、错误码 vs 异常）；⑥ 与 C 代码互操作时的边界；⑦ 代码 ≥3 段；⑧ mermaid：异常路径；⑨ 表格 ≥3；⑩ `## 参考资料` ≥3 条（cppreference exceptions/noexcept、Core Guidelines、GCC 文档）。",
+      "sources": [
+        "https://en.cppreference.com/w/cpp/language/exceptions",
+        "https://en.cppreference.com/w/cpp/language/noexcept_spec",
+        "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+      ]
+    },
+    {
+      "id": "E1-object-layout",
+      "lane": "E1",
+      "path": "docs/software/cpp/advanced-03.mdx",
+      "title": "对象布局与 vtable",
+      "strict": true,
+      "lines_before": 142,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留对象内存布局、多重继承布局）：① 空基类优化、对齐与填充、标准布局；② 单继承的 vptr/vtable 布局与虚调用开销；③ 多重继承的 this 调整与 thunk；④ 虚继承的菱形与虚基表；⑤ RTTI/dynamic_cast 的代价；⑥ 嵌入式里的取舍（-fno-rtti、代码体积、可测性）；⑦ 用 offsetof/指针打印验证布局的实验；⑧ 代码 ≥3 段；⑨ mermaid：内存布局；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（cppreference 对象/虚函数、Core Guidelines、Itanium C++ ABI）。",
+      "sources": [
+        "https://en.cppreference.com/w/cpp/language/object",
+        "https://en.cppreference.com/w/cpp/language/virtual",
+        "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+      ]
+    },
+    {
+      "id": "E2-matter-index",
+      "lane": "E2",
+      "path": "docs/software/matter-thread/index.mdx",
+      "title": "Matter 与 Thread：802.15.4 网状网、边界路由器与数据模型",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（智能家居设备怎么互联、WiFi 设备太多路由扛不住、跨品牌配网、Matter 到底是什么）；② Matter 与 Thread/Zigbee/WiFi/BLE 的关系图；③ 两页目录与阅读顺序（01 Thread 与 802.15.4 → 02 Matter 数据模型与配网）；④ 最小系统：SoC + 802.15.4 射频 + 边界路由器 + 控制器；⑤ 与站内分工（WiFi/BLE/LoRa 讲链路、iot-protocols 讲 MQTT/CoAP、esp-basics 讲开发）；⑥ 认证与生态边界（CSA 认证、Thread 认证）。",
+      "sources": [
+        "https://csa-iot.org/all-solutions/matter/",
+        "https://docs.espressif.com/projects/esp-matter/en/latest/",
+        "https://openthread.io/guides"
+      ],
+      "links_required": ["docs/software/matter-thread/01-thread.mdx", "docs/software/matter-thread/02-matter.mdx"]
+    },
+    {
+      "id": "E2-thread",
+      "lane": "E2",
+      "path": "docs/software/matter-thread/01-thread.mdx",
+      "title": "Thread 与 802.15.4：角色、路由与边界路由器",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-thread）：① 802.15.4 的物理层/信道（2.4 GHz、16 信道）与 CSMA/CA；② 6LoWPAN/IPv6 压缩与邻居发现；③ Thread 的角色（Leader、Router、REED、Child、Sleepy End Device）与升级/降级；④ 网状路由（MLE、Router Table）与自愈；⑤ 边界路由器（OTBR）与 Thread 网络接入 IP；⑥ 安全（网络密钥、 commissioner、设备凭据）；⑦ 网络诊断（ot-ctl、sniffer、拓扑查看）；⑧ 与 Zigbee 的对比；⑨ 代码/命令 ≥3 段（ot-ctl、ESP-IDF OpenThread 配置）；⑩ mermaid：拓扑与角色；⑪ 表格 ≥3；⑫ `## 参考资料` ≥3 条（OpenThread 指南、ESP-IDF OpenThread、CSA Matter）。",
+      "sources": [
+        "https://openthread.io/guides",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/openthread.html",
+        "https://csa-iot.org/all-solutions/matter/"
+      ],
+      "links_required": ["docs/software/matter-thread/index.mdx", "docs/software/matter-thread/02-matter.mdx", "docs/course/l5-wireless/ble.mdx"]
+    },
+    {
+      "id": "E2-matter",
+      "lane": "E2",
+      "path": "docs/software/matter-thread/02-matter.mdx",
+      "title": "Matter：数据模型、配网与控制器",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-matter）：① Matter 的分层（应用/数据模型/交互模型/安全/传输）与基于 IP 的设计；② 数据模型：Node/Endpoint/Cluster/Attribute/Command/Event 与设备类型；③ 交互模型：read/write/subscribe/invoke 与路径（endpoint/cluster/attribute）；④ 配网：BLE 引导、Thread/WiFi 入网、commissioner 与 fabric、多管理员；⑤ 控制器与生态（Apple/Google/Amazon）如何发现与控制；⑥ ESP-Matter 的工程结构与示例（light/switch）；⑦ 常见问题（配网失败、订阅掉线、OTA）；⑧ 认证与测试（CSA 认证、测试工具）；⑨ 代码 ≥3 段（cluster 定义、attribute 读写、配网命令）；⑩ mermaid：配网流程；⑪ 表格 ≥3；⑫ `## 参考资料` ≥3 条（CSA Matter、ESP-Matter、OpenThread）。",
+      "sources": [
+        "https://csa-iot.org/all-solutions/matter/",
+        "https://docs.espressif.com/projects/esp-matter/en/latest/",
+        "https://openthread.io/guides"
+      ],
+      "links_required": ["docs/software/matter-thread/index.mdx", "docs/software/matter-thread/01-thread.mdx", "docs/software/iot-protocols.mdx"]
+    },
+    {
+      "id": "Q-software-index",
+      "lane": "Q",
+      "path": "docs/software/index.mdx",
+      "title": "软件编程（板块首页）",
+      "strict": false,
+      "lines_before": 92,
+      "focus": "① 在「嵌入式软件架构专线」tip 之后加一个 :::tip[智能家居专线] 块（2～3 句：Matter/Thread 的网状网与设备模型，入口 ./matter-thread/，先修课是 WiFi/BLE 与 IP 基础）；② 在「## 下一步」加一条「要做跨品牌智能家居、WiFi 设备太多 → [Matter 与 Thread](./matter-thread/)」；③ 不动 mermaid、学习路径表与其它段落。"
+    }
+  ],
+  "sidebar_notes": [
+    "softwareSidebar 在「嵌入式软件架构（3 篇）」分类之后、「嵌入式 Rust（3 篇）」之前插入 Matter 与 Thread 分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: 'Matter 与 Thread（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'software/matter-thread/index'},\n  items: [\n    'software/matter-thread/index',\n    'software/matter-thread/01-thread',\n    'software/matter-thread/02-matter',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-024.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-024.json 无 4xx/5xx；ST 要带浏览器 UA",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 739 → 742 页，build/**/index.html ≥ 744",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-024.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 仍为 0，未新增条目）。",
+    "backlog 为 0，按 handover 要求先提 3 个候选：Matter/Thread（选中）、功能安全（ASIL/SIL 与 FMEDA 判据在付费标准里，厂商页只到器件级，不做）、NFC/RFID（全站 0 处，但本轮没核到可访问的权威源，下轮先核源）。handover 其余三个方向（量产/Linux 驱动/FOC）已覆盖。",
+    "V 四页全部是上一轮新建/扩写、从未过 V：chrono（294）、type-traits（317）、templates-04（336）、emc-testing/01（315）。l4 已核过，stm32-minimum-board/nrf52/esp32-cam/allwinner/servo 因数据源不在红线或不可访问跳过。",
+    "E1 选 C++ 正确性三课：build-03（135）、advanced-01（143）、advanced-03（142）。与上一轮的语言特性三课互补，补到 280 后 C++ 线闭环。",
+    "E2 选 Matter/Thread（3 页）：全站无 Matter/Thread 内容（Thread 命中全是 RTOS 线程），CSA Matter、ESP-Matter、OpenThread、ESP-IDF OpenThread 全部 200。",
+    "Q 只有一条：software/index.mdx 加智能家居专线 tip 与下一步入口；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（嵌入式软件架构之后）。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常。",
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-024.json。"
+  ]
+}
