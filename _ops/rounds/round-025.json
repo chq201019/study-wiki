@@ -1,0 +1,261 @@
+{
+  "round": 25,
+  "started_at": "2026-12-14T11:50:00+08:00",
+  "goal": "第 25 轮：backlog 仍为空，先提 3 个候选主题再选一个（本轮选 BLE Mesh：配网、节点角色与模型）；复核上一轮的 4 页（C++ 正确性三课、Matter Thread 页）；把 ESP-IDF 工程化三课（组件 CMake、日志与 backtrace、分区与 OTA）补到 280 行以上；软件板块首页补 BLE Mesh 入口",
+  "state_before": {
+    "pages": 742,
+    "status": {"baseline": 394, "expanded": 35, "verified": 83, "polished": 181, "created": 49},
+    "backlog_before": 0,
+    "last_commit": "ca6b837",
+    "head_branch": "kettu/session-c92b70",
+    "note": "第 24 轮已上线并回写台账（742 页，TODO/占位 0，backlog 0）。本轮按 handover 要求先提候选主题、再选 E2；不新增 backlog 条目。"
+  },
+  "selection": {
+    "commands": [
+      "node _ops/pipeline.mjs status",
+      "node _ops/pipeline.mjs select --lane V --count 12",
+      "node _ops/pipeline.mjs select --lane E1 --count 12",
+      "node _ops/pipeline.mjs select --lane E2 --count 2"
+    ],
+    "backlog_note": "backlog 为 0，按 handover 要求先提候选主题。本轮提 3 个：BLE Mesh（选中）、UWB 测距（0 处但资料未核）、机器视觉（有 L4 一课但无栏目）。",
+    "candidate_topics": [
+      {
+        "slug": "software/ble-mesh",
+        "title": "BLE Mesh：配网、节点角色与模型",
+        "picked": true,
+        "why_gap": "全站「BLE Mesh」「蓝牙 Mesh」0 处；BLE 只讲到点对点 GATT（ble.mdx 285 行）与 ESP32 入门课，没有一页讲 Mesh 的配网（PB-ADV/PB-GATT）、节点角色（Relay/Proxy/Friend/LPN）、地址类型（unicast/group/virtual）、NetKey/AppKey/DeviceKey 三层密钥、序列号与重放保护、Element/Model/State 与 SIG 模型（Generic OnOff、Light Lightness）、发布/订阅与网关。做灯控、传感器网络的人只能直接啃规范。",
+        "sources": [
+          "https://www.bluetooth.com/specifications/specs/mesh-protocol/",
+          "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html",
+          "https://docs.zephyrproject.org/latest/connectivity/bluetooth/api/mesh.html"
+        ]
+      },
+      {
+        "slug": "hardware/uwb",
+        "title": "UWB 测距与定位：802.15.4z 与 TWR",
+        "picked": false,
+        "why_gap": "「UWB」「超宽带」全站 0 处，室内定位/无钥匙进入是真实场景。",
+        "existing_coverage": "但本轮没核到可访问的权威源（DW1000/DW3000 数据手册与 802.15.4z 标准未验证），且受众窄，下轮先核源。"
+      },
+      {
+        "slug": "hardware/vision",
+        "title": "机器视觉入门：摄像头接口、传感器与图像处理",
+        "picked": false,
+        "why_gap": "「摄像头」64 处但都在板卡页与项目页，「机器视觉」「图像处理」各 1 处，没有一页讲 DVP/MIPI、传感器（OV2640/OV5640）、ISP、曝光/白平衡与基础图像算法。",
+        "existing_coverage": "已有 L4 touch-camera（122 行）与 esp32-cam 板卡页，先扩写 L4 那一课更划算；栏目留到后面。"
+      }
+    ],
+    "handover_directions_check": {
+      "manufacturing": "已覆盖：manufacturing 4 页（262/291/297/256 行）。",
+      "linux_driver_dt": "已覆盖：linux/kernel-01～04（216/72/209/228 行）。",
+      "motor_foc": "已覆盖：motor/01-foc-basics 304 行 + 02-foc-tuning 321 行。",
+      "functional_safety": "缺口真实但判据在付费标准里，继续排后。"
+    },
+    "v_candidates": [
+      {"path": "docs/hardware/boards/stm/l4.mdx", "assertion_density": 263, "picked": false, "reason": "第 9 轮已做过 V"},
+      {"path": "docs/hardware/boards/stm/stm32-minimum-board.mdx", "assertion_density": 229, "picked": false, "reason": "板级数据源不在红线"},
+      {"path": "docs/hardware/servo.mdx", "assertion_density": 148, "picked": false, "reason": "缺厂商数据手册"},
+      {"path": "docs/hardware/boards/mcu/nrf52.mdx", "assertion_density": 136, "picked": false, "reason": "Nordic 站点 403"},
+      {"path": "docs/hardware/boards/esp/esp32-cam-board.mdx", "assertion_density": 134, "picked": false, "reason": "安信可裸板无官方手册"},
+      {"path": "docs/hardware/boards/linux/allwinner.mdx", "assertion_density": 133, "picked": false, "reason": "社区资料为主"},
+      {"path": "docs/software/cpp/build-03.mdx", "lines": 326, "picked": true, "note": "第 24 轮扩写、从未过 V"},
+      {"path": "docs/software/cpp/advanced-01.mdx", "lines": 317, "picked": true, "note": "第 24 轮扩写、从未过 V"},
+      {"path": "docs/software/cpp/advanced-03.mdx", "lines": 322, "picked": true, "note": "第 24 轮扩写、从未过 V"},
+      {"path": "docs/software/matter-thread/01-thread.mdx", "lines": 356, "picked": true, "note": "第 24 轮新建、从未过 V"}
+    ],
+    "e1_candidates": [
+      {"path": "docs/course/l2-programming-model/component-cmake.mdx", "lines": 193, "picked": true},
+      {"path": "docs/course/l2-programming-model/logging-backtrace.mdx", "lines": 197, "picked": true},
+      {"path": "docs/course/l2-programming-model/partition-ota.mdx", "lines": 181, "picked": true},
+      {"path": "docs/course/l4-peripherals/audio.mdx", "lines": 130, "picked": false, "reason": "与 audio-i2s 和 codec 栏目重叠"},
+      {"path": "docs/course/l3-arduino/framework-nature.mdx", "lines": 129, "picked": false, "reason": "与 esp-basics 框架课重叠"},
+      {"path": "docs/hardware/linux/testing-strategy.mdx", "lines": 142, "picked": false, "reason": "与 software/testing 的分层重叠"}
+    ],
+    "e1_rationale": "L2 编程模型三课是「从点灯到能交付」的三块：组件与 CMake（193）、日志与 backtrace（197）、分区与 OTA（181）。三页都在 280 以下且互为上下游（组件化→可观测→可升级），补完后 L2 与 L7 工程化线接得上。",
+    "e2_rationale": "选 BLE Mesh：缺口最实（全站 0 处）、权威源最稳（Bluetooth SIG Mesh 规范页、ESP-IDF BLE Mesh 指南、Zephyr Mesh 文档全部 200）、与现有页互补（ble.mdx 讲点对点、Matter/Thread 讲 802.15.4 网状网，本栏讲 BLE 自己的网状协议）。"
+  },
+  "tasks": [
+    {
+      "id": "V-build-03",
+      "lane": "V",
+      "path": "docs/software/cpp/build-03.mdx",
+      "title": "让工具帮你找 bug：警告、sanitizer 与静态分析",
+      "strict": true,
+      "lines_before": 326,
+      "focus": "第 24 轮扩写、首次 V，逐条核对（每条给结论：正确 / 已改正 / 无法核实并降级表述）：① 警告等级（-Wall/-Wextra/-Wpedantic）与 -Werror；② sanitizer 家族（ASan/UBSan/TSan/MSan）的用法与限制；③ 静态分析（clang-tidy/cppcheck/MISRA）与 CI；④ UB 的典型类别；⑤ 编译缓存与可复现构建；⑥ 嵌入式取舍（体积/开销）；⑦ 命令/代码可执行性；⑧ 参考资料（GCC、cppreference UB、Core Guidelines）逐条验证。",
+      "sources": [
+        "https://gcc.gnu.org/onlinedocs/",
+        "https://en.cppreference.com/w/cpp/language/ub",
+        "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+      ]
+    },
+    {
+      "id": "V-exception-safety",
+      "lane": "V",
+      "path": "docs/software/cpp/advanced-01.mdx",
+      "title": "异常安全与 noexcept",
+      "strict": true,
+      "lines_before": 317,
+      "focus": "第 24 轮扩写、首次 V，逐条核对（每条给结论）：① 基本/强/不抛三种保证；② copy-and-swap 与 RAII；③ noexcept 的语义与对移动/容器的影响；④ 析构与异常（terminate 条件）；⑤ -fno-exceptions 与错误码的取舍；⑥ C 互操作边界；⑦ 代码 ≥3 段可编译性；⑧ 参考资料（cppreference exceptions/noexcept、Core Guidelines）逐条验证。",
+      "sources": [
+        "https://en.cppreference.com/w/cpp/language/exceptions",
+        "https://en.cppreference.com/w/cpp/language/noexcept_spec",
+        "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+      ]
+    },
+    {
+      "id": "V-object-layout",
+      "lane": "V",
+      "path": "docs/software/cpp/advanced-03.mdx",
+      "title": "对象布局与 vtable",
+      "strict": true,
+      "lines_before": 322,
+      "focus": "第 24 轮扩写、首次 V，逐条核对（每条给结论）：① 空基类优化、对齐、标准布局；② vptr/vtable 布局与虚调用开销；③ 多重继承的 this 调整与 thunk；④ 虚继承与虚基表；⑤ RTTI/dynamic_cast 代价；⑥ -fno-rtti 与嵌入式取舍；⑦ offsetof/指针打印实验的正确性；⑧ 参考资料（cppreference object/virtual、Core Guidelines）逐条验证。",
+      "sources": [
+        "https://en.cppreference.com/w/cpp/language/object",
+        "https://en.cppreference.com/w/cpp/language/virtual",
+        "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+      ]
+    },
+    {
+      "id": "V-thread",
+      "lane": "V",
+      "path": "docs/software/matter-thread/01-thread.mdx",
+      "title": "Thread 与 802.15.4：角色、路由与边界路由器",
+      "strict": true,
+      "lines_before": 356,
+      "focus": "第 24 轮新建、首次 V，逐条核对（每条给结论）：① 802.15.4 物理层/信道与 CSMA/CA；② 6LoWPAN/IPv6 压缩与邻居发现；③ Thread 角色（Leader/Router/REED/Child/SED）与升降级；④ MLE 与 Router Table、自愈；⑤ OTBR 与 Thread 网络接入 IP；⑥ 安全（网络密钥、commissioner、设备凭据）；⑦ ot-ctl/sniffer 诊断命令；⑧ 与 Zigbee 的对比；⑨ 代码/命令可执行性；⑩ 参考资料（OpenThread、ESP-IDF OpenThread、CSA Matter）逐条验证。",
+      "sources": [
+        "https://openthread.io/guides",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/openthread.html",
+        "https://csa-iot.org/all-solutions/matter/"
+      ]
+    },
+    {
+      "id": "E1-component-cmake",
+      "lane": "E1",
+      "path": "docs/course/l2-programming-model/component-cmake.mdx",
+      "title": "组件与 CMake：把代码拆成能复用的块",
+      "strict": true,
+      "lines_before": 193,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留组件是什么、写组件四步、REQUIRES、条件编译、Kconfig、组件管理器、官方组件地图）：① 组件的目录约定与 CMakeLists 的最小集（idf_component_register 的参数）；② REQUIRES/PRIV_REQUIRES 的区别与循环依赖；③ 头文件可见性与私有实现（include/ 与 private_include）；④ 条件编译与 target 能力（SOC_*）；⑤ Kconfig 与 menuconfig 的落点；⑥ 组件管理器（idf_component.yml）与版本约束；⑦ 常见报错对照表（找不到头文件、重复符号、依赖环）；⑧ 代码 ≥3 段；⑨ mermaid：组件依赖图；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ESP-IDF build system、组件管理器文档、CMake 文档）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/idf-component-manager.html",
+        "https://cmake.org/documentation/"
+      ]
+    },
+    {
+      "id": "E1-logging-backtrace",
+      "lane": "E1",
+      "path": "docs/course/l2-programming-model/logging-backtrace.mdx",
+      "title": "日志与 backtrace：出问题时能看见",
+      "strict": true,
+      "lines_before": 197,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留日志级别、ESP_LOGx、tag、backtrace 解读）：① 日志级别与编译期裁剪（CONFIG_LOG_MAXIMUM_LEVEL）；② tag 规范与模块化日志；③ 格式化与缓冲（vsnprintf、行缓冲、阻塞风险）；④ panic handler 与 backtrace 的寄存器/栈帧解读；⑤ addr2line/xtensa-esp32-elf-addr2line 还原行号；⑥ core dump（Flash/UART）与事后分析；⑦ 日志对实时性的影响与降级策略；⑧ 代码/命令 ≥3 段；⑨ mermaid：崩溃到定位；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ESP-IDF logging、panic handler、core dump 文档）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/log.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/core_dump.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/fatal-errors.html"
+      ]
+    },
+    {
+      "id": "E1-partition-ota",
+      "lane": "E1",
+      "path": "docs/course/l2-programming-model/partition-ota.mdx",
+      "title": "分区与 OTA：把升级做成可回滚的",
+      "strict": true,
+      "lines_before": 181,
+      "target_lines": "280~340",
+      "focus": "补成完整一课（保留两种分区、分区表逐列、menuconfig、OTA 流程、HTTPS OTA、排查）：① 分区表的每一列与对齐/偏移约束；② factory/ota_0/ota_1 与 otadata 的切换逻辑；③ 分区表校验（gen_esp32part.py、idf.py partition-table）；④ esp_https_ota 的完整流程与证书校验；⑤ 回滚保护（esp_ota_mark_app_valid_cancel_rollback）与看门狗配合；⑥ 升级失败的恢复路径；⑦ 差分/压缩升级的取舍；⑧ 代码 ≥3 段；⑨ mermaid：启动选择与回滚；⑩ 表格 ≥3；⑪ `## 参考资料` ≥3 条（ESP-IDF 分区表、OTA、app_update 文档）。",
+      "sources": [
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/esp_https_ota.html"
+      ]
+    },
+    {
+      "id": "E2-mesh-index",
+      "lane": "E2",
+      "path": "docs/software/ble-mesh/index.mdx",
+      "title": "BLE Mesh：配网、节点角色与模型",
+      "strict": false,
+      "new": true,
+      "target_lines": "50~80（栏目首页，沿用站内 index.mdx 口径：不写 id、sidebar_position: 0）",
+      "focus": "新栏目首页：① 这一栏解决什么问题（几十上百个灯/传感器、WiFi 扛不住、Zigbee 要专用网关、BLE 点对点连不了那么多）；② BLE Mesh 与 BLE GATT、Zigbee、Thread/Matter 的定位对比；③ 两页目录与阅读顺序（01 配网与角色 → 02 模型与网关）；④ 最小系统：节点 + 配网器 + 网关；⑤ 与站内分工（ble.mdx 讲 GATT 点对点、matter-thread 讲 802.15.4、iot-protocols 讲上层）；⑥ 认证与生态边界（Bluetooth SIG 认证）。",
+      "sources": [
+        "https://www.bluetooth.com/specifications/specs/mesh-protocol/",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html",
+        "https://docs.zephyrproject.org/latest/connectivity/bluetooth/api/mesh.html"
+      ],
+      "links_required": ["docs/software/ble-mesh/01-provisioning.mdx", "docs/software/ble-mesh/02-models.mdx"]
+    },
+    {
+      "id": "E2-provisioning",
+      "lane": "E2",
+      "path": "docs/software/ble-mesh/01-provisioning.mdx",
+      "title": "配网与角色：把节点拉进网络",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 01-provisioning）：① 配网流程（beacon→invite→capabilities→public key→OOB→confirmation→data distribution）；② PB-ADV 与 PB-GATT 的取舍；③ OOB 方式（输出/输入/静态/无）与安全性；④ 三层密钥（NetKey/AppKey/DeviceKey）与刷新（key refresh）；⑤ 地址类型（unicast/group/virtual）与分配；⑥ 序列号与重放保护、IV index；⑦ 节点角色（Relay/Proxy/Friend/LPN）与低功耗；⑧ 配网失败排查（超时、OOB 不匹配、密钥冲突）；⑨ 代码/命令 ≥3 段（ESP-IDF 配网器、meshctl）；⑩ mermaid：配网时序；⑪ 表格 ≥3；⑫ `## 参考资料` ≥3 条（Bluetooth SIG Mesh 规范、ESP-IDF BLE Mesh、Zephyr Mesh）。",
+      "sources": [
+        "https://www.bluetooth.com/specifications/specs/mesh-protocol/",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html",
+        "https://docs.zephyrproject.org/latest/connectivity/bluetooth/api/mesh.html"
+      ],
+      "links_required": ["docs/software/ble-mesh/index.mdx", "docs/software/ble-mesh/02-models.mdx", "docs/course/l5-wireless/ble.mdx"]
+    },
+    {
+      "id": "E2-models",
+      "lane": "E2",
+      "path": "docs/software/ble-mesh/02-models.mdx",
+      "title": "模型与网关：让灯真的亮起来",
+      "strict": true,
+      "new": true,
+      "target_lines": "300~420",
+      "focus": "新页（id: 02-models）：① Element/Model/State 的层次与模型 ID；② SIG 模型（Generic OnOff、Generic Level、Light Lightness、Sensor）与状态绑定；③ 发布/订阅（publish address、period、retransmit）与分组控制；④ 场景（Scene）与调度（Scheduler）；⑤ 厂商模型（vendor model）与自定义 opcode；⑥ 网关的三种形态（手机、WiFi 网关、云端）与 MQTT 桥接；⑦ 调试（meshctl、代理抓包、日志）；⑧ 常见问题（订阅没生效、序列号回绕、中继风暴）；⑨ 代码 ≥3 段（模型定义、发布订阅、网关转发）；⑩ mermaid：控制链路；⑪ 表格 ≥3；⑫ `## 参考资料` ≥3 条（Bluetooth SIG Mesh 模型规范、ESP-IDF BLE Mesh、Zephyr Mesh）。",
+      "sources": [
+        "https://www.bluetooth.com/specifications/specs/mesh-protocol/",
+        "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-ble-mesh/ble-mesh-index.html",
+        "https://docs.zephyrproject.org/latest/connectivity/bluetooth/api/mesh.html"
+      ],
+      "links_required": ["docs/software/ble-mesh/index.mdx", "docs/software/ble-mesh/01-provisioning.mdx", "docs/software/matter-thread/index.mdx"]
+    },
+    {
+      "id": "Q-software-index",
+      "lane": "Q",
+      "path": "docs/software/index.mdx",
+      "title": "软件编程（板块首页）",
+      "strict": false,
+      "lines_before": 91,
+      "focus": "① 把「智能家居专线」tip 扩成「智能家居与无线组网专线」：一句 Matter/Thread、一句 BLE Mesh，入口分别 ./matter-thread/ 与 ./ble-mesh/；② 在「## 下一步」加一条「几十上百个灯/传感器要组网 → [BLE Mesh](./ble-mesh/)」；③ 不动 mermaid、学习路径表与其它段落。"
+    }
+  ],
+  "sidebar_notes": [
+    "softwareSidebar 在「Matter 与 Thread（3 篇）」分类之后、「嵌入式 Rust（3 篇）」之前插入 BLE Mesh 分类（由复核步骤统一改 sidebars.ts）：\n{\n  type: 'category',\n  label: 'BLE Mesh（3 篇）',\n  collapsed: true,\n  link: {type: 'doc', id: 'software/ble-mesh/index'},\n  items: [\n    'software/ble-mesh/index',\n    'software/ble-mesh/01-provisioning',\n    'software/ble-mesh/02-models',\n  ],\n},"
+  ],
+  "acceptance": {
+    "gate": "node _ops/pipeline.mjs gate --round _ops/rounds/round-025.json --strict 退出码 0",
+    "sources": "node _ops/pipeline.mjs sources --round _ops/rounds/round-025.json 无 4xx/5xx；ST 要带浏览器 UA",
+    "checks": "check_sidebar.js、check_docid.py、check_jsx_safe.py、check_links.py、check_mdx_all.py、check_frontmatter.py 全过",
+    "build": "npm run build 成功；docs 742 → 745 页，build/**/index.html ≥ 747",
+    "new_pages": "显式 id（index.mdx 不写）；description 40～120 字；非空行 ≥250（目标 300～420，硬上限 450）；≥1 mermaid；≥1 表格；≥2 段带语言标注代码块；≥2 条参考资料 URL；无半角 ~；无 TODO/占位；站内链接真实存在；index → 两篇正文、两篇正文 → index 与相邻页互链齐全",
+    "e1_pages": "≥280 行（目标 280～340，硬上限 450）；≥1 mermaid；≥2 表格；≥2 段带语言标注代码块；≥2 条参考资料；保留原 id、标题与既有链接",
+    "v_pages": "每条 claim 有结论（正确 / 已改正 / 无法核实并降级表述）；`## 参考资料` ≥1 条可访问 URL；只改有证据的错误；改动的数字要能指到「型号 + 文档 + 章节/表号」",
+    "content_redlines": "数字必须能指到「型号 + 文档 + 章节/表号」；不认 CSDN/博客园/知乎/百度百科/内容农场；不写「实测」除非真跑过；不复制既有页面大段内容；正文不写半角 ~；admonition 用 :::tip[标题]",
+    "deploy": "本步不发布。发布门禁与线上抽检在第 7～8 步执行：新页 200 且正文命中关键词、随机路径 404、nginx 与后台服务 active、git status 干净"
+  },
+  "notes": [
+    "本轮只选页、不改正文：除新建 _ops/rounds/round-025.json 外未改动任何 docs/ 文件，也未改 wiki_state.json（backlog 仍为 0，未新增条目）。",
+    "backlog 为 0，按 handover 要求先提 3 个候选：BLE Mesh（选中）、UWB（0 处但本轮未核到权威源）、机器视觉（先扩 L4 touch-camera 更划算）。handover 四个方向已核：量产/Linux 驱动/FOC 已覆盖、功能安全付费不做。",
+    "V 四页全部是上一轮新建/扩写、从未过 V：cpp/build-03（326）、cpp/advanced-01（317）、cpp/advanced-03（322）、matter-thread/01-thread（356）。l4 已核过，stm32-minimum-board/nrf52/esp32-cam/allwinner/servo 因数据源不在红线或不可访问跳过。",
+    "E1 选 L2 工程化三课：component-cmake（193）、logging-backtrace（197）、partition-ota（181）。三页互为上下游（组件化→可观测→可升级），补到 280 后 L2 与 L7 接得上。",
+    "E2 选 BLE Mesh（3 页）：全站 BLE Mesh 0 处，Bluetooth SIG、ESP-IDF BLE Mesh、Zephyr Mesh 全部 200；与 ble.mdx（点对点）、matter-thread（802.15.4）互补。",
+    "Q 只有一条：software/index.mdx 把智能家居专线扩成「智能家居与无线组网专线」并加 BLE Mesh 入口；sidebars.ts 仍由复核步骤统一改，插入位置与完整代码块写在 sidebar_notes（Matter 与 Thread 之后）。",
+    "环境：跑 git 前清 GIT_CONFIG_COUNT / GIT_CONFIG_VALUE_0 / GIT_CONFIG_KEY_0；ST 站点 curl 567、带 UA 的 fetch 200；raspberrypi 文档站 403（用 datasheets PDF）；NXP 数据手册直链可访问；developer.arm.com 与 launchpad.net 403（用 CMSIS-Core 与 gcc.gnu.org）；来源抖动时复跑 2～3 次属正常。",
+    "发布提醒：主工作区 docs/ 下仍有未跟踪导出文件；发布前先清临时脚本/导出文件，只 git add 本轮具体文件，不要 git add docs 整目录；本步提交只含 _ops/rounds/round-025.json。"
+  ]
+}
