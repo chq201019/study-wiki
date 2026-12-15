@@ -1,6 +1,6 @@
 # 项目说明 · study-wiki 工作区
 
-> **一句话：本工作区改的是线上站点 `https://study.chennet.dpdns.org`，不是另起一个独立新站。**
+> **一句话：本工作区改的是线上站点 `https://study.chennet.dpdns.org`，不是另起独立新站。本层九科内容已深度合并进原站 Docusaurus 文档体系，不再有单独的 `/wiki/` 子路径。**
 
 ## 一、线上站点结构（本工作区的修改对象）
 
@@ -14,59 +14,68 @@
 | 发布脚本 | `/opt/study-wiki/publish.sh <build 目录>`（原子替换 + 预压缩 + 重载 nginx + 自检） |
 | 预压缩脚本 | `/opt/study-wiki/precompress.sh` |
 
-原站 `docs/` 已有分类：`hardware`、`software`、`subjects`、`chips`、`course`、`quickstart`、`reference`、`ai-coding`。原站保持不改动，本工作区产出以子路径方式并入。
+原站原有内容全部保留：`docs/hardware`、`docs/software`、`docs/chips`、`docs/course`、`docs/quickstart`、`docs/reference`、`docs/ai-coding`，以及原本就有的 `docs/subjects/{math,physics,chemistry}`。
 
-## 二、本工作区产出了什么
+## 二、本工作区内容与原站的深度合并方式
 
-- 内容：9 科（语文、数学、英语、物理、化学、生物、历史、地理、思想政治）R01–R20 共 5562 章 / 27810 知识点 / 2266 张速查表 / 7840 页静态站点。
-- 构建：`bash scripts/build.sh` → 生成自包含静态产物 `build/`。
-- 校验：`bash tools/deploy_check.sh`、`python3 tools/link_check.py`、`python3 tools/regression_check.py` 等。
+本层 R01–R20 内容已**直接转换为原站 Docusaurus 文档**，合并进原站现有目录与导航（没有单独的静态子站或 `/wiki/` 路径）：
 
-## 三、如何合并与部署（重要：不要覆盖原站）
+| 工作区来源 | 合并到原站的位置 | 线上访问路径 |
+| --- | --- | --- |
+| `subjects/yuwen` | `docs/subjects/chinese/` | `/docs/subjects/chinese/` |
+| `subjects/shuxue` | `docs/subjects/math/`（并入原有数学目录） | `/docs/subjects/math/`，全轮次索引 `/docs/subjects/math/wiki-index/` |
+| `subjects/yingyu` | `docs/subjects/english/` | `/docs/subjects/english/` |
+| `subjects/wuli` | `docs/subjects/physics/`（并入原有物理目录） | `/docs/subjects/physics/`，全轮次索引 `/docs/subjects/physics/wiki-index/` |
+| `subjects/huaxue` | `docs/subjects/chemistry/`（并入原有化学目录） | `/docs/subjects/chemistry/`，全轮次索引 `/docs/subjects/chemistry/wiki-index/` |
+| `subjects/shengwu` | `docs/subjects/biology/` | `/docs/subjects/biology/` |
+| `subjects/lishi` | `docs/subjects/history/` | `/docs/subjects/history/` |
+| `subjects/dili` | `docs/subjects/geography/` | `/docs/subjects/geography/` |
+| `subjects/zhengzhi` | `docs/subjects/politics/` | `/docs/subjects/politics/` |
+| `cheatsheets/<科>`、`cheatsheets/topics` | `docs/cheatsheets/<映射后的科>`、`docs/cheatsheets/topics/` | `/docs/cheatsheets/`（含总目录） |
 
-本工作区的 `build/` 已并入原站 Docusaurus 的 `static/wiki/`，由原站重建后发布到线上子路径：
+同时修改的原站文件（均为增量/入口改动）：
 
-- 线上原站：<https://study.chennet.dpdns.org/>（未改动）
-- 本工作区 wiki：**<https://study.chennet.dpdns.org/wiki/>**
-- 本机静态服务（可选）：`http://localhost:8080/`
+- `docusaurus.config.ts`：学科导航扩展为九科；`markdown.format: 'detect'`（`.md` 用 CommonMark，原 `.mdx` 保持 MDX）；`future.faster` 构建内存配置。
+- `sidebars.ts`：学科侧栏加入六科索引与三门全轮次索引；速查表侧栏加入「九科速查表目录」。
+- `docs/subjects/index.mdx`、`docs/subjects/{math,physics,chemistry}/index.mdx`：加入九科入口与全轮次索引链接。
 
-发布步骤：
+合并脚本已留在 `tools/deep_merge_to_site.py`（从工作区 `subjects/`、`cheatsheets/` 重新生成并写入指定的原站目录，含链接映射与校验，可重复执行）。
+
+## 三、构建与部署（重要）
+
+原站 `npm run build` 现在要处理 **约 7800 篇新增文档**，非常吃内存/时间：
+
+- 本机已创建并启用 `/swapfile`（8G swap）。完整构建峰值约 7.1G Node 内存 + 5.4G swap，耗时约 **2 小时**；构建前不要停用 swap。
+- 不要随意重跑全量构建；如只改了 `docs/` 少量内容并需上线，预留足够时间。
+- 构建命令与发布：
 
 ```bash
-# 1. 在工作区重建
-cd /root/project/study-wiki
-bash scripts/build.sh
-
-# 2. 把构建产物放进原站 Docusaurus 的 static/wiki/
-rm -rf /opt/study-wiki/app/static/wiki
-mkdir -p /opt/study-wiki/app/static/wiki
-cp -a build/. /opt/study-wiki/app/static/wiki/
-
-# 3. 重建原站并发布（会同时包含原站与 /wiki/）
 cd /opt/study-wiki/app
 npm run build
 sh /opt/study-wiki/publish.sh /opt/study-wiki/app/build
 ```
 
-注意事项：
+- 如果工作区 `subjects/`/`cheatsheets/` 有更新，先重新合并进原站：
 
-- **不要**执行 `sh /opt/study-wiki/publish.sh /root/project/study-wiki/build`，那会把原站整站替换成本工作区 wiki（会丢失原站硬件/软件教程与后台入口）。
-- `publish.sh` 会整目录替换 `/opt/study-wiki/www`，线上发布前先备份原 `www`（示例：`tar czf /tmp/opencode/study-wiki-deploy/www-backup-$(date +%Y%m%d-%H%M%S).tar.gz -C /opt/study-wiki www`）。
-- nginx 的 `/admin/` 反代与其他 vhost 不要改动；改完 nginx 配置先 `nginx -t` 再 `systemctl reload nginx`。
-- 原站「学科」导航与 `/docs/subjects/` 页已加入「九科 Wiki」入口（指向 `/wiki/index.html`）。
+```bash
+python3 /root/project/study-wiki/tools/deep_merge_to_site.py /opt/study-wiki/app
+# 然后按上面命令构建发布
+```
 
-## 四、代码仓库（原站仓库的合并方式）
+- 备份：发布前先备份原 `www`（示例：`tar czf /tmp/opencode/study-wiki-deploy/www-backup-$(date +%Y%m%d-%H%M%S).tar.gz -C /opt/study-wiki www`）。注意当前线上 `www` 约 773M。
+- 不要修改 nginx 的 `/admin/` 反代与其他 vhost；改 nginx 配置先 `nginx -t` 再 `systemctl reload nginx`。
+- 本工作区自己那套 `scripts/build.sh` 仍可生成独立 `build/` 用于本地校验，但**不要**用它直接覆盖线上站点目录。
+
+## 四、代码仓库（已深度合并进原 `main`）
 
 - GitHub：`chq201019/study-wiki`，`main` 分支
 - 本机 Gitea：`chq/study-wiki`，`main` 分支
-- 两个远端的 `main` 是原站 Docusaurus 源码；本工作区内容以**增量叠加**方式合并进 `main`：
-  - `static/wiki/`：本工作区构建产物（线上 `/wiki/` 的来源）
-  - `study-wiki/`：本工作区源码副本（`subjects/`、`cheatsheets/`、`docs/`、`scripts/`、`tools/`、`data/` 等，不含 `.git` 与 `build/`）
-  - `docusaurus.config.ts`、`docs/subjects/index.mdx`：新增「九科 Wiki」导航与入口
-- 不要 force-push 或用本工作区的独立历史覆盖 `main` 原有历史；后续更新请基于 `main` 追加提交。
+- 当前合并提交：`66cd21c58f5051ae6bb71a83610ce088c4826644`（在原有 `main` 历史上增量提交）
+- `main` 中现在包含：原站全部源码 + `docs/subjects/`（九科，含新增 7839 个 `.md` 文档）+ `docs/cheatsheets/`（2266 张速查表 + 目录）+ `docusaurus.config.ts` / `sidebars.ts` / `docs/subjects/index.mdx` 的入口与构建配置改动；**没有**单独的 `static/wiki/` 或 `study-wiki/` 目录，原站既有文件保持完整。
 
 ## 五、远端与本机约定
 
 - 全部操作在本机执行，不跨主机分派。
 - 凭据：本机 Gitea 访问令牌在 `/root/gitea-admin.txt`（不要写入文档或提交），GitHub 使用本机已登录的 `gh` CLI。
 - 本工作区目录：`/root/project/study-wiki`。
+- 本机保留的旧站点备份：`/tmp/opencode/study-wiki-deploy/www-backup-20261215-220039.tar.gz`（合并前原站）。
