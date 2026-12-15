@@ -1358,6 +1358,7 @@ const sidebars: SidebarsConfig = {
         'reference/libraries',
       ],
     },
+    {type: 'doc', id: 'cheatsheets/index', label: '九科速查表目录'},
   ],
 
   // ============================================================
@@ -1375,6 +1376,7 @@ const sidebars: SidebarsConfig = {
         'subjects/math/02-sequences',
         'subjects/math/03-vectors-solid',
         'subjects/math/04-probability',
+        'subjects/math/wiki-index',
       ],
     },
     {
@@ -1386,6 +1388,7 @@ const sidebars: SidebarsConfig = {
         'subjects/physics/01-mechanics',
         'subjects/physics/02-electromagnetism',
         'subjects/physics/03-circuits',
+        'subjects/physics/wiki-index',
       ],
     },
     {
@@ -1397,8 +1400,15 @@ const sidebars: SidebarsConfig = {
         'subjects/chemistry/01-structure',
         'subjects/chemistry/02-reactions',
         'subjects/chemistry/03-organic',
+        'subjects/chemistry/wiki-index',
       ],
     },
+    'subjects/chinese/index',
+    'subjects/english/index',
+    'subjects/biology/index',
+    'subjects/history/index',
+    'subjects/geography/index',
+    'subjects/politics/index',
   ],
 };
 

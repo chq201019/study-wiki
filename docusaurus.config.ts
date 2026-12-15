@@ -11,6 +11,17 @@ const config: Config = {
 
   future: {
     v4: true,
+    faster: {
+      swcJsLoader: true,
+      swcJsMinimizer: true,
+      swcHtmlMinimizer: true,
+      lightningCssMinimizer: true,
+      mdxCrossCompilerCache: false,
+      rspackBundler: true,
+      rspackPersistentCache: false,
+      ssgWorkerThreads: false,
+      gitEagerVcs: false,
+    },
   },
 
   url: 'https://study.chennet.dpdns.org',
@@ -29,6 +40,7 @@ const config: Config = {
 
   markdown: {
     mermaid: true,
+    format: 'detect',
   },
 
   // KaTeX 样式（含字体）随产物打包，见 src/client/katex-css.ts
@@ -137,7 +149,12 @@ const config: Config = {
             {type: 'doc', docId: 'subjects/math/index', label: '数学'},
             {type: 'doc', docId: 'subjects/physics/index', label: '物理'},
             {type: 'doc', docId: 'subjects/chemistry/index', label: '化学'},
-            {href: 'https://study.chennet.dpdns.org/wiki/index.html', label: '九科 Wiki'},
+            {type: 'doc', docId: 'subjects/chinese/index', label: '语文'},
+            {type: 'doc', docId: 'subjects/english/index', label: '英语'},
+            {type: 'doc', docId: 'subjects/biology/index', label: '生物'},
+            {type: 'doc', docId: 'subjects/history/index', label: '历史'},
+            {type: 'doc', docId: 'subjects/geography/index', label: '地理'},
+            {type: 'doc', docId: 'subjects/politics/index', label: '思想政治'},
           ],
         },
         {to: '/docs/reference/examples', label: '参考示例', position: 'right'},
