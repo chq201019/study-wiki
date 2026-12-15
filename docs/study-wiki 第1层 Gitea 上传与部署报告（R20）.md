@@ -101,3 +101,21 @@ Kettu 内置浏览器在当前工作流回合不可用（该回合并非来自�
 - 产物：提交 `188ca94b`、分支 `kettu/session-d8636d8e`、标签 `layer1-r20-publish`，已推送至本机 Gitea。
 - 部署：`http://localhost:8080/` 已上线并通过可访问性验证。
 - 下一步：进入 step 8「用户验收」，请用户打开部署地址验收本层成果；验收通过后本层干净结束，不跳回第一步。
+
+
+---
+
+## 七、域名上线核验（用户退回补查）
+
+> 用户退回意见：**检验一下是不是上线域名了**。核验时间 2026-12-15（UTC 约 13:48），详细证据见《study-wiki 域名上线核验报告（第1层·R20）》（artifact art_01M9WZHGZSY5RW8FBVS8C0YNZQ）。
+
+| 核验项 | 结果 |
+| --- | --- |
+| \`study.chennet.dpdns.org\` DNS | 解析至 Cloudflare（104.21.90.169、172.67.158.54 等） |
+| \`http://study.chennet.dpdns.org/\` | 301 跳转 HTTPS |
+| \`https://study.chennet.dpdns.org/\` | 200（Cloudflare + 源站均 200），标题「chennet 的学习站」，Docusaurus v3.10.2 |
+| 域名是否本层 R20 构建 | **否**：\`/manifest.json\`、\`/data/index.json\`、\`/cheatsheets/index.html\`、\`/subjects/yuwen/index.html\` 均为 404；nginx root 为 \`/opt/study-wiki/www\`（既有 ESP32 学习站，3468 文件） |
+| \`git.chennet.dpdns.org\` | 200（Gitea 在线）；仓库页 404（私有）、Git 智能 HTTP 401（需鉴权），仅代码仓库 |
+| 本层 R20 build 部署位置 | 仅本机 \`http://localhost:8080/\`（标题「首页 · study-wiki」，manifest 7840 页，搜索 7828 条）；无 nginx vhost 指向本层 build |
+
+**核验结论**：本层 R20 站点**尚未上线域名**，仅本机 8080 可访问；\`study.chennet.dpdns.org\` 虽在线，但服务的是另一个既有 Docusaurus 站点（ESP32 学习站），不是本层 7840 页构建产物。为避免覆盖既有站点及其后台发布链路，未执行覆盖发布；后续可按用户确认选择覆盖发布、独立子域名/路径或仅本机验收。
