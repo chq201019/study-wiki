@@ -1,82 +1,79 @@
-# study-wiki 第1层 Gitea 上传与部署报告（R20 · 第2轮域名上线补发）
+# study-wiki 第1层 原站合并部署报告（R20）
 
-**工作流步骤**：step 7 / 8「上传 Gitea 并部署」第 2 轮
-**执行范围**：全部在本机完成，未跨主机分派（GitHub 推送使用本机已配置的 gh CLI）
-**执行结果**：域名已上线、Gitea 与 GitHub 均已推送，可进入 step 8 用户验收
+**工作流步骤**：step 7 / 8「上传 Gitea 并部署」（第 2 轮更正后最终结果）
+**执行范围**：全部在本机完成，未跨主机分派
+**执行结果**：本层 wiki 已并入线上原站子路径 `/wiki/`、原站保留；源码合并已推送 GitHub 与 Gitea 的原 `main`；工作区已留项目说明
 
 ---
 
-## 一、为什么有第 2 轮
-
-第 1 轮把本层 20 轮成果推到本机 Gitea 并以 `http://localhost:8080/` 部署后，step 6 收到退回意见「检验一下是不是上线域名了」。核验结果（见《study-wiki 域名上线核验报告（第1层·R20）》，artifact `art_01M9WZHGZSY5RW8FBVS8C0YNZQ`）为：`study.chennet.dpdns.org` 虽在线，但服务的是另一个既有 Docusaurus 站点（ESP32 学习站），本层 7840 页构建当时**只在 localhost:8080 可达**。
-
-第 2 轮开始时，用户明确答复：「现在的 stud-wiki 只有你在改，直接合并即可，githubCLI 已经配置好了，部署完一起传一下 github」。据此执行域名根站点合并发布，并把成果一并推送 GitHub。
-
-## 二、Git 提交与双仓库推送
-
-### 2.1 提交序列
-
-| 提交号 | 内容 |
-| --- | --- |
-| `188ca94bc5665252147d20526723e15859118be6` | 本层 20 轮成果发布：15,782 个文件（5562 章 / 27810 知识点 / 2266 表 / 7840 页） |
-| `e8fd8c997cb4cfc84baad7b60198aa486d4ad5b2` | 第 1 轮 Gitea 上传与部署报告 |
-| `39675d2811f2a2d4722b3317134715054e5867e7` | 域名上线核验报告、台账域名状态、部署报告补域名核验节 |
-
-### 2.2 本机 Gitea（私有仓库）
+## 一、最终结果概览
 
 | 项目 | 结果 |
 | --- | --- |
-| 仓库地址 | `https://git.chennet.dpdns.org/chq/study-wiki.git`（本机 `http://localhost:3001/chq/study-wiki.git`） |
-| 分支 | `kettu/session-d8636d8e`（远端 HEAD = `39675d2`） |
-| 标签 | `layer1-r20-publish` → `188ca94b` |
-| 说明 | 仓库 `main` 分支为其他会话留下的 Docusaurus 历史，未覆盖，使用独立分支 |
+| 线上原站（保留未变） | `https://study.chennet.dpdns.org/`（chennet 的学习站，Docusaurus） |
+| 本层 wiki 部署地址 | **`https://study.chennet.dpdns.org/wiki/`**（R20，7840 页） |
+| 本机部署地址 | `http://localhost:8080/`（PID 16842，保留） |
+| 原站源码 | `/opt/study-wiki/app`（Docusaurus，线上由它构建） |
+| 线上静态产物 | `/opt/study-wiki/www`（nginx root） |
+| 合并后仓库 main 提交 | `b4c20af37ae9812b6c912402cc6e5ab2b7ae4cda`（GitHub 与 Gitea 一致，快进于原 `96cf0de7`） |
+| 工作区项目说明 | `/root/project/study-wiki/PROJECT.md` |
 
-### 2.3 GitHub（公开仓库）
+## 二、更正说明（按用户「在原基础上加东西」要求重做）
+
+- 第 1 轮曾创建独立分支/标签并以 `localhost:8080` 部署。
+- 第 2 轮最初误把「直接合并」做成整站替换：域名根站点被换成本层 wiki。用户指出「这是新做了一个，要在原来的基础上加东西」。
+- 随后按用户确认处理：先从备份恢复原站，再把本层 wiki 作为子路径 `/wiki/` 追加进原站；仓库改为在原有 `main` 上增量叠加，删除此前新建的独立分支 `kettu/session-d8636d8e` 与标签 `layer1-r20-publish`（GitHub、Gitea 均已清理）。
+- 内容方向用户最终确认「算了，补充上去然后部署即可」，本层 5562 章九科内容按原样并入原站既有分类体系（原 `subjects` 数学/物理/化学、`hardware`、`software` 等分类均保留）。
+
+## 三、原站合并与部署细节
+
+1. 从备份恢复原域名站点：`/tmp/opencode/study-wiki-deploy/www-backup-20261215-220039.tar.gz`（恢复后原站首页即「chennet 的学习站」）。
+2. 把本层构建产物复制到原站 Docusaurus 的持久静态目录：`/opt/study-wiki/app/static/wiki/`（86M，7840 页），这样后续原站重建也不会丢失 `/wiki/`。
+3. 在原站加入口（不改原内容）：
+   - `docusaurus.config.ts` 的「学科」下拉新增 `九科 Wiki` 菜单项，指向 `/wiki/index.html`；
+   - `docs/subjects/index.mdx` 新增「九科 Wiki 总站」小节与入口链接。
+4. 重建原站：`cd /opt/study-wiki/app && npm run build` 成功（含原站搜索索引）。
+5. 发布：`sh /opt/study-wiki/publish.sh /opt/study-wiki/app/build`，预压缩 9544 个文件，nginx -t 与 reload 成功，首页自检 200，线上 303M。
+6. 未改动 nginx `/admin/` 反代与其他 vhost；原站源码原有文档与分类保持完整。
+
+## 四、仓库合并（原 `main` 增量叠加）
 
 | 项目 | 结果 |
 | --- | --- |
-| 仓库地址 | `https://github.com/chq201019/study-wiki` |
-| 分支 | `kettu/session-d8636d8e` → `39675d2`（远端已核对） |
-| 标签 | `layer1-r20-publish` → `188ca94b` |
-| 认证方式 | 本机 `gh auth setup-git` 配置的凭据助手（账号 `chq201019`） |
-| 说明 | GitHub `main` 分支为既有 Docusaurus 站点，未覆盖，使用独立分支；可通过 PR 链接 `https://github.com/chq201019/study-wiki/pull/new/kettu/session-d8636d8e` 合并 |
+| GitHub | `https://github.com/chq201019/study-wiki`，`main` = `b4c20af` |
+| 本机 Gitea | `https://git.chennet.dpdns.org/chq/study-wiki.git`，`main` = `b4c20af` |
+| 合并前 main | `96cf0de7`（两个远端一致） |
+| 合并提交 | `b4c20af37ae9812b6c912402cc6e5ab2b7ae4cda`（父提交为原 `96cf0de7`，快进推送，未改写原历史） |
+| 新增文件 | 15,787 个变更：`static/wiki/`（本层构建产物，线上 `/wiki/` 来源）、`study-wiki/`（本工作区源码副本 67M，不含 `.git`/`build`）、`docusaurus.config.ts` 与 `docs/subjects/index.mdx` 的入口增量 |
+| 原有内容 | 原站 `docs/`（hardware/software/subjects/chips/course/quickstart/reference/ai-coding 等）全部保留，未被覆盖 |
+| 旧独立引用 | `kettu/session-d8636d8e` 分支、`layer1-r20-publish` 标签已从两个远端删除 |
 
-## 三、域名上线部署（第 2 轮新增）
+## 五、工作区项目说明（`PROJECT.md`）
 
-| 项目 | 结果 |
+已在 `/root/project/study-wiki/PROJECT.md` 写明：
+
+- **本工作区改的是线上站点 `https://study.chennet.dpdns.org`**，不是独立新站；
+- 线上站点结构：原站源码 `/opt/study-wiki/app`、线上产物 `/opt/study-wiki/www`、nginx vhost、后台 `/admin/` 反代、`publish.sh` / `precompress.sh`；
+- 本工作区 wiki 通过 `app/static/wiki/` 由原站重建发布到 `/wiki/`；
+- 正确部署步骤：`bash scripts/build.sh` → 复制 `build/. ` 到 `/opt/study-wiki/app/static/wiki/` → `npm run build` → `sh /opt/study-wiki/publish.sh /opt/study-wiki/app/build`；
+- 明确警告：**不要**直接 `publish.sh /root/project/study-wiki/build` 覆盖整站；发布前备份原 `www`；不要改动 `/admin/` 反代；
+- 仓库合并方式与后续在 `main` 上追加提交的约定。
+
+## 六、可访问性验证
+
+源站（`--resolve study.chennet.dpdns.org:443:127.0.0.1`）与 Cloudflare 公网均为 200：
+
+| URL | 结果 |
 | --- | --- |
-| 用户决策 | 用户确认「直接合并即可」，授权合并/替换现有 study-wiki 站点 |
-| 备份 | `/tmp/opencode/study-wiki-deploy/www-backup-20261215-220039.tar.gz`（旧站 185M，压缩 68M） |
-| 发布命令 | `sh /opt/study-wiki/publish.sh /root/project/study-wiki/build`（原子替换 + 预压缩 + nginx 重载 + 自检） |
-| 发布目标 | `/opt/study-wiki/www`（域名 `study.chennet.dpdns.org` 的 nginx root） |
-| 部署结果 | 预压缩 7844 个文件、磁盘 118M；nginx -t 通过、systemctl reload nginx 成功；首页自检 200 |
-| 保留项 | nginx 的 `/admin/` 反代（127.0.0.1:8097）与其他 vhost 未改动；旧站源码 /opt/study-wiki/app 未删除 |
-| 域名部署地址 | **`https://study.chennet.dpdns.org/`** |
-| 本机部署地址 | `http://localhost:8080/`（PID 16842，仍保留） |
+| `/` 原站首页 | 200，标题「chennet 的学习站」，导航含「九科 Wiki」入口 |
+| `/docs/subjects/` 学科总览 | 200，保留原内容并含九科 Wiki 入口 |
+| `/wiki/`、`/wiki/index.html` | 200，标题「首页 · study-wiki」 |
+| `/wiki/manifest.json` | 200，`round=R20`、`page_count=expected_pages=7840` |
+| `/wiki/data/index.json` | 200，`round=R20`、stats=5562 章/27810 点/2266 表/27192 要点 |
+| `/wiki/search/index.html` | 200，内嵌搜索 7828 条 |
+| `/wiki/cheatsheets/index.html`、`/wiki/subjects/yuwen/index.html` | 200 |
 
-## 四、可访问性验证
-
-### 4.1 域名双路径抽检（源站 + Cloudflare 公网）
-
-以下 URL 在源站（`curl --resolve study.chennet.dpdns.org:443:127.0.0.1`）与公网（Cloudflare）均返回 **200**：
-
-`/`、`/index.html`、`/manifest.json`、`/data/index.json`、`/data/nav.json`、`/search/index.html`、`/cheatsheets/index.html`、`/subjects/yuwen/index.html`、`/subjects/shuxue/index.html`、`/assets/style.css`
-
-内容断言：
-
-- 首页含「首页 · study-wiki」与 R20 标记；
-- 公网 `/manifest.json`：`round=R20`、`page_count=expected_pages=7840`；
-- 公网 `/data/index.json`：`round=R20`、`stats={subjects:9, chapters:5562, knowledge_points:27810, cheatsheets:2266, cheatsheet_points:27192}`；
-- 公网搜索页内嵌条目 7828 条；
-- 从 manifest 随机取 40 个页面（含中文路径与 R20 章节/速查表）经 Cloudflare 访问：**40/40 返回 200**。
-
-### 4.2 本机静态与 HTTP 校验
-
-- `bash tools/deploy_check.sh` 通过：7840 页 / 5562 章 / 2266 表 / 站内链接 251400 条、断链 0、基线 6 项、manifest 一致；
-- 本机 8080 抽检 12 类 URL 全 200，随机 60/60 页可访问；
-- 浏览器：Kettu 内置浏览器在工作流回合不可用，已由用户自行打开域名与本机地址验收。
-
-## 五、本层成果快照
+## 七、本层成果快照
 
 | 指标 | 数量 |
 | --- | --- |
@@ -88,11 +85,10 @@
 | 速查表要点 | 27192（R20 当轮 1980） |
 | 工具链项 | 621 |
 | 静态页面 | 7840 |
-| 站内链接 | 251400，断链 0 |
 
-## 六、交接
+## 八、交接
 
-- 发布结果：**发布完成**（域名上线 + Gitea 推送 + GitHub 推送）。
-- 域名部署：`https://study.chennet.dpdns.org/`；本机：`http://localhost:8080/`。
-- 代码：Gitea `chq/study-wiki` 与 GitHub `chq201019/study-wiki` 均有分支 `kettu/session-d8636d8e` 与标签 `layer1-r20-publish`，未覆盖既有 `main`。
+- 发布结果：**发布完成**（原站保留 + 本层 wiki 合并至 `/wiki/` 上线 + 两个仓库原 `main` 增量合并）。
+- 线上验收地址：`https://study.chennet.dpdns.org/`（原站）与 `https://study.chennet.dpdns.org/wiki/`（本层 wiki）。
+- 工作区说明：`/root/project/study-wiki/PROJECT.md`。
 - 下一步：进入 step 8「用户验收」；验收通过后本层干净结束，不跳回第一步。
