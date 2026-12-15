@@ -137,6 +137,7 @@ const config: Config = {
             {type: 'doc', docId: 'subjects/math/index', label: '数学'},
             {type: 'doc', docId: 'subjects/physics/index', label: '物理'},
             {type: 'doc', docId: 'subjects/chemistry/index', label: '化学'},
+            {href: 'https://study.chennet.dpdns.org/wiki/index.html', label: '九科 Wiki'},
           ],
         },
         {to: '/docs/reference/examples', label: '参考示例', position: 'right'},
