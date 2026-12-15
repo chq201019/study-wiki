@@ -1,0 +1,26 @@
+:root{--fg:#1f2933;--muted:#64748b;--accent:#2563eb;--bg:#f8fafc;--card:#fff;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+color:var(--fg);background:var(--bg);line-height:1.7}a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}.wrap{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+header.top{background:#0f172a;color:#fff;padding:18px 0}header.top .wrap{padding:0 20px}
+header.top a{color:#93c5fd}header.top h1{margin:0;font-size:20px}
+h1,h2,h3{border-bottom:1px solid var(--line);padding-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.grid .card{margin:0}.meta{color:var(--muted);font-size:14px}
+code{background:#eef2ff;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto}
+blockquote{border-left:4px solid var(--accent);margin:12px 0;padding:6px 16px;background:#eff6ff;color:#334155}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f1f5f9}ul,ol{padding-left:24px}li{margin:4px 0}
+footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+.nav2{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:14px}
+.nav2 a{color:#bfdbfe}.nav2 .rounds{color:#94a3b8}.nav2 .rtab{color:#7dd3fc;border:1px solid #334155;border-radius:12px;padding:1px 8px}
+.nav2 .rtab.current{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.crumb{font-size:12px;color:#94a3b8;margin-top:8px}.crumb a{color:#93c5fd}
+.searchbar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.searchbar input,.searchbar select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+.searchbar input{flex:1;min-width:220px}
+.result{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+.result h3{margin:0 0 4px;font-size:16px;border:0;padding:0}.result .meta{margin-top:0}
+#result-count{color:var(--muted);font-size:14px}

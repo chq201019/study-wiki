@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数列求和 · study-wiki</title>
+<link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><header class="top"><div class="wrap"><h1><a href="../../../index.html">study-wiki</a> · 数列求和</h1>
+<nav class="nav2"><a href="../../../index.html">首页</a><a href="../../../search/index.html">搜索</a><a href="../../../cheatsheets/index.html">速查表</a><span class="rounds">轮次：<a class="rtab" href="../../../search/index.html?round=R01" data-round="R01">R01</a><a class="rtab" href="../../../search/index.html?round=R02" data-round="R02">R02</a><a class="rtab" href="../../../search/index.html?round=R03" data-round="R03">R03</a><a class="rtab" href="../../../search/index.html?round=R04" data-round="R04">R04</a><a class="rtab" href="../../../search/index.html?round=R05" data-round="R05">R05</a><a class="rtab" href="../../../search/index.html?round=R06" data-round="R06">R06</a><a class="rtab" href="../../../search/index.html?round=R07" data-round="R07">R07</a><a class="rtab" href="../../../search/index.html?round=R08" data-round="R08">R08</a><a class="rtab" href="../../../search/index.html?round=R09" data-round="R09">R09</a><a class="rtab" href="../../../search/index.html?round=R10" data-round="R10">R10</a><a class="rtab" href="../../../search/index.html?round=R11" data-round="R11">R11</a><a class="rtab" href="../../../search/index.html?round=R12" data-round="R12">R12</a><a class="rtab" href="../../../search/index.html?round=R13" data-round="R13">R13</a><a class="rtab" href="../../../search/index.html?round=R14" data-round="R14">R14</a><a class="rtab" href="../../../search/index.html?round=R15" data-round="R15">R15</a><a class="rtab" href="../../../search/index.html?round=R16" data-round="R16">R16</a><a class="rtab" href="../../../search/index.html?round=R17" data-round="R17">R17</a><a class="rtab" href="../../../search/index.html?round=R18" data-round="R18">R18</a><a class="rtab" href="../../../search/index.html?round=R19" data-round="R19">R19</a><a class="rtab current" href="../../../search/index.html?round=R20" data-round="R20">R20</a></span><a href="../../../data/nav.json">导航</a><a href="../../../data/index.json">索引</a></nav><div class="crumb"><a href="../../../index.html">首页</a> › <a href="../../../subjects/shuxue/index.html">数学</a> › 选择性必修二 › 数列求和</div></div></header>
+<div class="wrap"><h1>数列求和</h1>
+<blockquote><p>学科：数学 ｜ 学段：选择性必修二 ｜ 轮次：R07 ｜ 知识点：5</p></blockquote>
+<p>数列求和方法多样，要根据通项结构选择合适的方法并注意分类讨论。</p>
+<h2>知识点 1：公式法</h2>
+<h3>定义/原理</h3>
+<p>直接用等差、等比的求和公式或自然数幂和公式求和。</p>
+<h3>关键公式/结论</h3>
+<p>S_n=n a_1+n(n−1)d/2；S_n=a_1(1−q^n)/(1−q)（q≠1）。</p>
+<h3>典型例题</h3>
+<p>例题：1+2+3+…+100=100×101/2=5050。</p>
+<h3>易错点提示</h3>
+<p>1.先判断数列类型再选公式；2.等比 q=1 要单独处理；3.幂和公式要记准。</p>
+<h2>知识点 2：裂项相消</h2>
+<h3>定义/原理</h3>
+<p>把通项拆成两项之差，求和时中间项相互抵消，只留首尾若干项。</p>
+<h3>关键公式/结论</h3>
+<p>1/[n(n+1)]=1/n−1/(n+1)；一般地 1/[n(n+k)]=(1/k)(1/n−1/(n+k))。</p>
+<h3>典型例题</h3>
+<p>例题：1/(1×2)+1/(2×3)+…+1/(9×10)=1−1/10=9/10。</p>
+<h3>易错点提示</h3>
+<p>1.裂项系数要配平；2.抵消后保留首尾若干项；3.注意剩余项的项数。</p>
+<h2>知识点 3：错位相减</h2>
+<h3>定义/原理</h3>
+<p>适用于等差数列乘等比数列型数列求和，两边同乘公比后错位相减。</p>
+<h3>关键公式/结论</h3>
+<p>设 S_n=Σ a_n b_n，同乘公比 q 得 qS_n，两式相减化简。</p>
+<h3>典型例题</h3>
+<p>例题：求 S=1×2+2×4+3×8，按公式 (n−1)2^(n+1)+2 取 n=3 得 S=34。</p>
+<h3>易错点提示</h3>
+<p>1.只适用于等差乘等比型；2.乘公比后各项要对齐；3.相减时别漏掉末项。</p>
+<h2>知识点 4：分组求和</h2>
+<h3>定义/原理</h3>
+<p>把数列拆成几个可直接求和的部分，分别求和后再合并。</p>
+<h3>关键公式/结论</h3>
+<p>若 a_n=b_n+c_n，则 Σa_n=Σb_n+Σc_n。</p>
+<h3>典型例题</h3>
+<p>例题：a_n=n+2^n，前 3 项和=(1+2)+(2+4)+(3+8)=20。</p>
+<h3>易错点提示</h3>
+<p>1.分组后各部分都要可求；2.别重复或漏项；3.合并时注意符号。</p>
+<h2>知识点 5：含参讨论</h2>
+<h3>定义/原理</h3>
+<p>求和式中含参数时，需根据参数的取值范围对结果分类讨论。</p>
+<h3>关键公式/结论</h3>
+<p>如对公比 q 分 q=1 与 q≠1 两种情况讨论。</p>
+<h3>典型例题</h3>
+<p>例题：求 1+q+q²+…+q^n，q=1 时为 n+1，q≠1 时为 (1−q^(n+1))/(1−q)。</p>
+<h3>易错点提示</h3>
+<p>1.参数取值要全面分类；2.边界值要单独讨论；3.结果用分段形式写清楚。</p>
+<h2>关联链接</h2>
+<ul><li>上一篇：<a href="./%E7%AD%89%E6%AF%94%E6%95%B0%E5%88%97.html">等比数列</a>（本轮上一章）</li><li>下一篇：<a href="./%E5%AF%BC%E6%95%B0%E7%9A%84%E6%A6%82%E5%BF%B5%E4%B8%8E%E5%87%A0%E4%BD%95%E6%84%8F%E4%B9%89.html">导数的概念与几何意义</a>（本轮下一章）</li><li>跨学科关联：<a href="../../wuli/%E5%BF%85%E4%BF%AE%E4%B8%80/%E5%8C%80%E5%8F%98%E9%80%9F%E7%9B%B4%E7%BA%BF%E8%BF%90%E5%8A%A8%E7%9A%84%E7%A0%94%E7%A9%B6.html">匀变速直线运动的研究</a>（跨科联系）</li></ul><footer>由 scripts/build.py 生成 · 本机静态站点</footer></div>
+</body></html>
