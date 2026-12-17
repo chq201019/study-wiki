@@ -1,0 +1,128 @@
+---
+title: "X-03 API 深挖（R06 专题索引）"
+description: "X-03 API 深挖 R06 专题索引：共 80 节新建内容，与 R01–R05 累计 330 节。"
+tags:
+  - "round/r06"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "topic/x-api"
+category: "Rust 教程"
+round: "R06"
+updated: "2026-12-17"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
+verified_at: "2026-12-17"
+---
+# X-03 API 深挖（R06 专题索引）
+
+> 本专题 R06 新建 **80** 节，与 R01 的 **30** 节、R02 的 **40** 节、R03 的 **50** 节、R04 的 **60** 节、R05 的 **70** 节累计 **330** 节（本索引页不计入正文计数）。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-17）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ [R01 同专题索引](../r01-api/index.mdx) ｜ [R02 同专题索引](../r02-api/index.mdx) ｜ [R03 同专题索引](../r03-api/index.mdx) ｜ [R04 同专题索引](../r04-api/index.mdx) ｜ [R05 同专题索引](../r05-api/index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 专题目录（R06，80 节）
+
+1. [X-03 API 深挖 r06-api-01：std::thread::spawn 接口](./r06-api-01.md) — `r06-api-01`
+2. [X-03 API 深挖 r06-api-02：thread::Builder name stack_size 接口](./r06-api-02.md) — `r06-api-02`
+3. [X-03 API 深挖 r06-api-03：thread::scope 作用域线程接口](./r06-api-03.md) — `r06-api-03`
+4. [X-03 API 深挖 r06-api-04：JoinHandle join is_finished 接口](./r06-api-04.md) — `r06-api-04`
+5. [X-03 API 深挖 r06-api-05：available_parallelism 接口](./r06-api-05.md) — `r06-api-05`
+6. [X-03 API 深挖 r06-api-06：std::sync::mpsc channel 接口](./r06-api-06.md) — `r06-api-06`
+7. [X-03 API 深挖 r06-api-07：mpsc sync_channel 容量接口](./r06-api-07.md) — `r06-api-07`
+8. [X-03 API 深挖 r06-api-08：Sender send try_send 接口](./r06-api-08.md) — `r06-api-08`
+9. [X-03 API 深挖 r06-api-09：Receiver recv recv_timeout 接口](./r06-api-09.md) — `r06-api-09`
+10. [X-03 API 深挖 r06-api-10：TrySendError 与 TryRecvError 接口](./r06-api-10.md) — `r06-api-10`
+11. [X-03 API 深挖 r06-api-11：Mutex lock 与 PoisonError 接口](./r06-api-11.md) — `r06-api-11`
+12. [X-03 API 深挖 r06-api-12：MutexGuard Deref 与 drop 接口](./r06-api-12.md) — `r06-api-12`
+13. [X-03 API 深挖 r06-api-13：RwLock read write try 接口](./r06-api-13.md) — `r06-api-13`
+14. [X-03 API 深挖 r06-api-14：RwLockReadGuard 与 WriteGuard 接口](./r06-api-14.md) — `r06-api-14`
+15. [X-03 API 深挖 r06-api-15：Condvar wait wait_timeout 接口](./r06-api-15.md) — `r06-api-15`
+16. [X-03 API 深挖 r06-api-16：Barrier wait 接口](./r06-api-16.md) — `r06-api-16`
+17. [X-03 API 深挖 r06-api-17：Once OnceLock OnceCell 接口](./r06-api-17.md) — `r06-api-17`
+18. [X-03 API 深挖 r06-api-18：LazyLock 静态初始化接口](./r06-api-18.md) — `r06-api-18`
+19. [X-03 API 深挖 r06-api-19：AtomicBool 接口](./r06-api-19.md) — `r06-api-19`
+20. [X-03 API 深挖 r06-api-20：AtomicUsize fetch_add fetch_update 接口](./r06-api-20.md) — `r06-api-20`
+21. [X-03 API 深挖 r06-api-21：compare_exchange 与 Ordering 接口](./r06-api-21.md) — `r06-api-21`
+22. [X-03 API 深挖 r06-api-22：AtomicPtr 接口](./r06-api-22.md) — `r06-api-22`
+23. [X-03 API 深挖 r06-api-23：std::sync::atomic::fence 接口](./r06-api-23.md) — `r06-api-23`
+24. [X-03 API 深挖 r06-api-24：std::hint::spin_loop 接口](./r06-api-24.md) — `r06-api-24`
+25. [X-03 API 深挖 r06-api-25：std::mem::drop 与 Drop 顺序接口](./r06-api-25.md) — `r06-api-25`
+26. [X-03 API 深挖 r06-api-26：cfg 宏接口](./r06-api-26.md) — `r06-api-26`
+27. [X-03 API 深挖 r06-api-27：#[cfg] 条件编译属性接口](./r06-api-27.md) — `r06-api-27`
+28. [X-03 API 深挖 r06-api-28：cfg_attr 条件属性接口](./r06-api-28.md) — `r06-api-28`
+29. [X-03 API 深挖 r06-api-29：cfg target_os 与 target_arch 接口](./r06-api-29.md) — `r06-api-29`
+30. [X-03 API 深挖 r06-api-30：cfg test 测试配置接口](./r06-api-30.md) — `r06-api-30`
+31. [X-03 API 深挖 r06-api-31：Cargo feature 表接口](./r06-api-31.md) — `r06-api-31`
+32. [X-03 API 深挖 r06-api-32：optional 依赖与 dep 接口](./r06-api-32.md) — `r06-api-32`
+33. [X-03 API 深挖 r06-api-33：resolver 2 配置接口](./r06-api-33.md) — `r06-api-33`
+34. [X-03 API 深挖 r06-api-34：workspace members 与 default-members 接口](./r06-api-34.md) — `r06-api-34`
+35. [X-03 API 深挖 r06-api-35：workspace.package 继承接口](./r06-api-35.md) — `r06-api-35`
+36. [X-03 API 深挖 r06-api-36：workspace.dependencies 接口](./r06-api-36.md) — `r06-api-36`
+37. [X-03 API 深挖 r06-api-37：patch.crates-io 覆盖接口](./r06-api-37.md) — `r06-api-37`
+38. [X-03 API 深挖 r06-api-38：build.rs rerun-if-changed 接口](./r06-api-38.md) — `r06-api-38`
+39. [X-03 API 深挖 r06-api-39：build.rs rustc-link-search 接口](./r06-api-39.md) — `r06-api-39`
+40. [X-03 API 深挖 r06-api-40：build.rs rustc-cfg 接口](./r06-api-40.md) — `r06-api-40`
+41. [X-03 API 深挖 r06-api-41：OUT_DIR include 接口](./r06-api-41.md) — `r06-api-41`
+42. [X-03 API 深挖 r06-api-42：cargo:rustc-env 注入接口](./r06-api-42.md) — `r06-api-42`
+43. [X-03 API 深挖 r06-api-43：profile.release LTO strip 接口](./r06-api-43.md) — `r06-api-43`
+44. [X-03 API 深挖 r06-api-44：bin required-features 接口](./r06-api-44.md) — `r06-api-44`
+45. [X-03 API 深挖 r06-api-45：package include exclude 接口](./r06-api-45.md) — `r06-api-45`
+46. [X-03 API 深挖 r06-api-46：#[test] 属性接口](./r06-api-46.md) — `r06-api-46`
+47. [X-03 API 深挖 r06-api-47：should_panic expected 接口](./r06-api-47.md) — `r06-api-47`
+48. [X-03 API 深挖 r06-api-48：#[ignore] 与 ignored 接口](./r06-api-48.md) — `r06-api-48`
+49. [X-03 API 深挖 r06-api-49：assert assert_eq assert_ne 接口](./r06-api-49.md) — `r06-api-49`
+50. [X-03 API 深挖 r06-api-50：debug_assert 接口](./r06-api-50.md) — `r06-api-50`
+51. [X-03 API 深挖 r06-api-51：文档测试属性接口](./r06-api-51.md) — `r06-api-51`
+52. [X-03 API 深挖 r06-api-52：cargo test 过滤 exact nocapture 接口](./r06-api-52.md) — `r06-api-52`
+53. [X-03 API 深挖 r06-api-53：black_box 接口](./r06-api-53.md) — `r06-api-53`
+54. [X-03 API 深挖 r06-api-54：std::panic catch_unwind 接口](./r06-api-54.md) — `r06-api-54`
+55. [X-03 API 深挖 r06-api-55：std::panic set_hook 接口](./r06-api-55.md) — `r06-api-55`
+56. [X-03 API 深挖 r06-api-56：proptest 策略与收缩接口](./r06-api-56.md) — `r06-api-56`
+57. [X-03 API 深挖 r06-api-57：proptest-regressions 持久化接口](./r06-api-57.md) — `r06-api-57`
+58. [X-03 API 深挖 r06-api-58：criterion Criterion bench_with_input 接口](./r06-api-58.md) — `r06-api-58`
+59. [X-03 API 深挖 r06-api-59：cargo llvm-cov 命令接口](./r06-api-59.md) — `r06-api-59`
+60. [X-03 API 深挖 r06-api-60：cargo nextest 命令接口](./r06-api-60.md) — `r06-api-60`
+61. [X-03 API 深挖 r06-api-61：embedded-hal OutputPin InputPin 接口](./r06-api-61.md) — `r06-api-61`
+62. [X-03 API 深挖 r06-api-62：embedded-hal i2c 事务 trait 接口深挖](./r06-api-62.md) — `r06-api-62`
+63. [X-03 API 深挖 r06-api-63：embedded-hal spi 事务 trait 接口深挖](./r06-api-63.md) — `r06-api-63`
+64. [X-03 API 深挖 r06-api-64：embedded-hal delay DelayNs 接口深挖](./r06-api-64.md) — `r06-api-64`
+65. [X-03 API 深挖 r06-api-65：embedded-hal-async OneShot 与 SetDutyCycle 接口](./r06-api-65.md) — `r06-api-65`
+66. [X-03 API 深挖 r06-api-66：embedded-hal-bus RefCellDevice MutexDevice 接口](./r06-api-66.md) — `r06-api-66`
+67. [X-03 API 深挖 r06-api-67：Embassy task spawn 与 Spawner 接口](./r06-api-67.md) — `r06-api-67`
+68. [X-03 API 深挖 r06-api-68：Embassy Timer Ticker 与 Signal Channel 接口](./r06-api-68.md) — `r06-api-68`
+69. [X-03 API 深挖 r06-api-69：RTIC app task resource 与 monotonics 接口](./r06-api-69.md) — `r06-api-69`
+70. [X-03 API 深挖 r06-api-70：critical_section with 与 cortex-m NVIC 接口](./r06-api-70.md) — `r06-api-70`
+71. [X-03 API 深挖 r06-api-71：cargo build target features 命令接口](./r06-api-71.md) — `r06-api-71`
+72. [X-03 API 深挖 r06-api-72：cargo check all-targets 命令接口](./r06-api-72.md) — `r06-api-72`
+73. [X-03 API 深挖 r06-api-73：cargo tree features inverse 命令接口](./r06-api-73.md) — `r06-api-73`
+74. [X-03 API 深挖 r06-api-74：cargo metadata format-version 接口](./r06-api-74.md) — `r06-api-74`
+75. [X-03 API 深挖 r06-api-75：cargo doc document-private-items 接口](./r06-api-75.md) — `r06-api-75`
+76. [X-03 API 深挖 r06-api-76：cargo package list 与 publish dry-run 接口](./r06-api-76.md) — `r06-api-76`
+77. [X-03 API 深挖 r06-api-77：cargo deny check 命令接口](./r06-api-77.md) — `r06-api-77`
+78. [X-03 API 深挖 r06-api-78：rustup show target component 命令接口](./r06-api-78.md) — `r06-api-78`
+79. [X-03 API 深挖 r06-api-79：rustc explain print 命令接口](./r06-api-79.md) — `r06-api-79`
+80. [X-03 API 深挖 r06-api-80：probe-rs info 与 attach 命令接口深挖](./r06-api-80.md) — `r06-api-80`
+
+## 累计节数统计
+
+| 批次 | 节数 | 目录 |
+| --- | ---: | --- |
+| R01 | 30 | `r01-api` |
+| R02 | 40 | `r02-api` |
+| R03 | 50 | `r03-api` |
+| R04 | 60 | `r04-api` |
+| R05 | 70 | `r05-api` |
+| R06 | 80 | `r06-api` |
+| 合计 | 330 | 不含索引页 |
+
+[//]: # (R07_TOPIC_LINK_START)
+## R07 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节、R05 的 70 节与 R06 的 80 节基础上，R07 新建 [X-03 API 深挖（R07）](../r07-api/index.mdx) 共 90 节（累计 420 节，不含索引页）。
+[//]: # (R07_TOPIC_LINK_END)
+
+[//]: # (R08_TOPIC_LINK_START)
+## R08 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节、R05 的 70 节、R06 的 80 节、R07 的 90 节 基础上，R08 新建 [X-03 API 深挖（R08）](../r08-api/index.mdx) 共 100 节（累计 520 节，不含索引页）。
+[//]: # (R08_TOPIC_LINK_END)

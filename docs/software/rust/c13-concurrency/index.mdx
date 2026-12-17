@@ -1,0 +1,376 @@
+---
+title: "C13 并发编程 · 章节索引"
+description: "C13 并发编程 章节索引：掌握线程、mpsc 通道、Mutex、RwLock、Arc、Send/Sync 与原子类型，写出无数据竞争的并发程序"
+tags:
+  - "round/r01"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "c13-concurrency"
+category: "Rust 教程"
+round: "R01"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+---
+
+# C13 并发编程
+
+> 本章共 **25 节**。掌握线程、mpsc 通道、Mutex、RwLock、Arc、Send/Sync 与原子类型，写出无数据竞争的并发程序。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 本章节目
+
+1. [C13 并发编程 实验 01：thread spawn 创建线程](./r01-lab-01.md) — `r01-lab-01`
+2. [C13 并发编程 实验 02：join 获取返回值](./r01-lab-02.md) — `r01-lab-02`
+3. [C13 并发编程 实验 03：move 闭包移动数据](./r01-lab-03.md) — `r01-lab-03`
+4. [C13 并发编程 实验 04：mpsc channel 发送](./r01-lab-04.md) — `r01-lab-04`
+5. [C13 并发编程 实验 05：多生产者 clone Sender](./r01-lab-05.md) — `r01-lab-05`
+6. [C13 并发编程 实验 06：Arc Mutex 共享计数](./r01-lab-06.md) — `r01-lab-06`
+7. [C13 并发编程 实验 07：RwLock 读写锁](./r01-lab-07.md) — `r01-lab-07`
+8. [C13 并发编程 实验 08：原子 AtomicUsize](./r01-lab-08.md) — `r01-lab-08`
+9. [C13 并发编程 实验 09：thread scope 借用](./r01-lab-09.md) — `r01-lab-09`
+10. [C13 并发编程 实验 10：线程 panic 捕获](./r01-lab-10.md) — `r01-lab-10`
+11. [C13 并发编程 实验 11：Barrier 线程屏障](./r01-lab-11.md) — `r01-lab-11`
+12. [C13 并发编程 实验 12：死锁复现与避免](./r01-lab-12.md) — `r01-lab-12`
+13. [C13 并发编程 错误案例 01：E0373 closure may outlive](./r01-err-01.md) — `r01-err-01`
+14. [C13 并发编程 错误案例 02：E0277 Send 与 Sync 约束](./r01-err-02.md) — `r01-err-02`
+15. [C13 并发编程 错误案例 03：E0499 锁守卫未释放](./r01-err-03.md) — `r01-err-03`
+16. [C13 并发编程 错误案例 04：E0502 多线程借用冲突](./r01-err-04.md) — `r01-err-04`
+17. [C13 并发编程 错误案例 05：E0597 线程借用局部变量](./r01-err-05.md) — `r01-err-05`
+18. [C13 并发编程 错误案例 06：E0716 临时 MutexGuard](./r01-err-06.md) — `r01-err-06`
+19. [C13 并发编程 API 与工具链 01：std::sync::mpsc 模式](./r01-api-01.md) — `r01-api-01`
+20. [C13 并发编程 API 与工具链 02：Mutex::lock 与 PoisonError](./r01-api-02.md) — `r01-api-02`
+21. [C13 并发编程 API 与工具链 03：Atomic 内存序选择](./r01-api-03.md) — `r01-api-03`
+22. [C13 并发编程 API 与工具链 04：thread::available_parallelism](./r01-api-04.md) — `r01-api-04`
+23. [C13 并发编程 习题讲解 01：概念：Mutex 与 RwLock 选择](./r01-ex-01.md) — `r01-ex-01`
+24. [C13 并发编程 习题讲解 02：找错：克隆 Arc 遗漏](./r01-ex-02.md) — `r01-ex-02`
+25. [C13 并发编程 习题讲解 03：编程题：多线程统计文件行数](./r01-ex-03.md) — `r01-ex-03`
+
+## 本章要点
+
+- std::thread::spawn 创建操作系统线程，闭包默认需要 static 与 Send 约束，因此通常配合 move 转移所有权。
+- mpsc 通道支持多个生产者与单个消费者，Sender 可以 clone，所有 Sender 释放后接收端的迭代自然结束。
+- `Mutex<T>` 把数据与锁绑定在一起，锁守卫 Drop 时自动释放，避免忘记解锁，锁中毒通过 PoisonError 表示。
+- RwLock 允许多个读者或一个写者，读多写少场景优于 Mutex，但写者可能饥饿且运行时开销更高。
+- `Arc<Mutex<T>>` 是多线程共享可变状态的基本组合，克隆 Arc 增加计数，锁内临界区应当尽量短。
+- 原子类型提供无锁计数与标志位，内存序 Relaxed、Acquire、Release 与 SeqCst 需要按同步需求选择。
+- thread::scope 允许线程借用栈上作用域内的数据，无需 Arc 或 static，适合 fork-join 形式的并行计算。
+- Send 表示类型可以跨线程转移所有权，Sync 表示共享引用可以跨线程使用，Rc 与 RefCell 不满足这些约束。
+
+## 常见错误与排查提示
+
+- 忘记 clone Arc 就把它移动进第一个线程，后续循环无法继续使用原变量。
+- 持锁期间执行阻塞输入输出或长时间计算，其他线程只能排队等待，吞吐显著下降。
+- 在锁内再次获取同一把锁造成死锁，或在两个锁之间形成循环等待。
+- 用 Mutex 保护只读数据造成不必要竞争，实际上 Arc 本身即可共享只读访问。
+
+[//]: # (R02_CHAPTER_START)
+## R02 新增节目（第 2 层 R02）
+
+> 保留 R01 原有内容与链接；本目录 R02 新建 **25** 节（GPIO / 中断 / 定时器与所有权、借用主线），R01 25 节 + R02 25 节 = 累计 **50** 节正文（本索引页不计入）。
+
+### R02 新增列表（25 节）
+
+1. [C13 并发编程 r02-lab-01：thread::spawn 与 join 返回值](./r02-lab-01.md) — `r02-lab-01`
+2. [C13 并发编程 r02-lab-02：mpsc 通道多生产者聚合](./r02-lab-02.md) — `r02-lab-02`
+3. [C13 并发编程 r02-lab-03：Arc Mutex 共享计数器](./r02-lab-03.md) — `r02-lab-03`
+4. [C13 并发编程 r02-lab-04：RwLock 读多写少场景](./r02-lab-04.md) — `r02-lab-04`
+5. [C13 并发编程 r02-lab-05：AtomicUsize 无锁计数](./r02-lab-05.md) — `r02-lab-05`
+6. [C13 并发编程 r02-lab-06：AtomicBool 停止标志与内存序](./r02-lab-06.md) — `r02-lab-06`
+7. [C13 并发编程 r02-lab-07：Send 与 Sync 边界观察](./r02-lab-07.md) — `r02-lab-07`
+8. [C13 并发编程 r02-lab-08：scoped 线程借用局部切片](./r02-lab-08.md) — `r02-lab-08`
+9. [C13 并发编程 r02-lab-09：通道关闭与接收循环结束](./r02-lab-09.md) — `r02-lab-09`
+10. [C13 并发编程 r02-lab-10：线程 panic 传播与恢复](./r02-lab-10.md) — `r02-lab-10`
+11. [C13 并发编程 r02-lab-11：生产者消费者有界队列模拟](./r02-lab-11.md) — `r02-lab-11`
+12. [C13 并发编程 r02-lab-12：嵌入式中断共享标志的原子模型](./r02-lab-12.md) — `r02-lab-12`
+13. [C13 并发编程 r02-err-01：E0277 Rc 无法跨线程 Send](./r02-err-01.md) — `r02-err-01`
+14. [C13 并发编程 r02-err-02：E0382 线程闭包 move 后原变量不可用](./r02-err-02.md) — `r02-err-02`
+15. [C13 并发编程 r02-err-03：E0502 Mutex 守卫与借用冲突](./r02-err-03.md) — `r02-err-03`
+16. [C13 并发编程 r02-err-04：E0716 临时守卫提前释放](./r02-err-04.md) — `r02-err-04`
+17. [C13 并发编程 r02-err-05：E0277 非 Send Future 不能 spawn](./r02-err-05.md) — `r02-err-05`
+18. [C13 并发编程 r02-err-06：E0599 原子类型缺少方法导入](./r02-err-06.md) — `r02-err-06`
+19. [C13 并发编程 r02-api-01：std::sync::mpsc 发送接收与 try_recv](./r02-api-01.md) — `r02-api-01`
+20. [C13 并发编程 r02-api-02：std::sync::atomic 内存序选择](./r02-api-02.md) — `r02-api-02`
+21. [C13 并发编程 r02-api-03：std::sync::Mutex 与 RwLock 守卫](./r02-api-03.md) — `r02-api-03`
+22. [C13 并发编程 r02-api-04：std::thread::scope 作用域线程](./r02-api-04.md) — `r02-api-04`
+23. [C13 并发编程 r02-ex-01：概念题：消息传递与共享内存](./r02-ex-01.md) — `r02-ex-01`
+24. [C13 并发编程 r02-ex-02：找错题：忘记释放发送端导致阻塞](./r02-ex-02.md) — `r02-ex-02`
+25. [C13 并发编程 r02-ex-03：编程题：多线程定时采样聚合](./r02-ex-03.md) — `r02-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 本轮新建 `r02-*` 页面 |
+| 合计 | 50 | 不含本索引页与目录页 |
+
+[//]: # (R02_CHAPTER_END)
+
+[//]: # (R03_CHAPTER_START)
+## R03 新增节目（第 2 层 R03）
+
+> 保留 R01/R02 原有内容与链接；本目录 R03 新建 **25** 节（总线驱动与工程化新角度），R01 25 节 + R02 25 节 + R03 25 节 = 累计 **75** 节正文（本索引页不计入）。
+
+### R03 新增列表（25 节）
+
+1. [C13 并发编程 r03-lab-01：多线程共享 I2C 总线 Mutex 模型](./r03-lab-01.md) — `r03-lab-01`
+2. [C13 并发编程 r03-lab-02：通道聚合多传感器采集线程](./r03-lab-02.md) — `r03-lab-02`
+3. [C13 并发编程 r03-lab-03：AtomicBool 停止标志与 Acquire 顺序](./r03-lab-03.md) — `r03-lab-03`
+4. [C13 并发编程 r03-lab-04：AtomicU32 无锁错误计数统计](./r03-lab-04.md) — `r03-lab-04`
+5. [C13 并发编程 r03-lab-05：RwLock 读多写少配置缓存](./r03-lab-05.md) — `r03-lab-05`
+6. [C13 并发编程 r03-lab-06：scoped 线程借用栈上缓冲区](./r03-lab-06.md) — `r03-lab-06`
+7. [C13 并发编程 r03-lab-07：Send 与 Sync 约束驱动类型](./r03-lab-07.md) — `r03-lab-07`
+8. [C13 并发编程 r03-lab-08：线程 panic 捕获与结果汇总](./r03-lab-08.md) — `r03-lab-08`
+9. [C13 并发编程 r03-lab-09：有界队列阻塞背压模型](./r03-lab-09.md) — `r03-lab-09`
+10. [C13 并发编程 r03-lab-10：线程池任务分发固定队列](./r03-lab-10.md) — `r03-lab-10`
+11. [C13 并发编程 r03-lab-11：一次性初始化 OnceLock 共享表](./r03-lab-11.md) — `r03-lab-11`
+12. [C13 并发编程 r03-lab-12：并发采集结果顺序重排模型](./r03-lab-12.md) — `r03-lab-12`
+13. [C13 并发编程 r03-err-01：E0277 Rc 句柄跨线程发送失败](./r03-err-01.md) — `r03-err-01`
+14. [C13 并发编程 r03-err-02：E0277 RefCell 共享状态不满足 Sync](./r03-err-02.md) — `r03-err-02`
+15. [C13 并发编程 r03-err-03：E0502 Mutex 守卫借用冲突](./r03-err-03.md) — `r03-err-03`
+16. [C13 并发编程 r03-err-04：E0716 临时锁守卫跨语句释放](./r03-err-04.md) — `r03-err-04`
+17. [C13 并发编程 r03-err-05：E0382 线程闭包移动后原值复用](./r03-err-05.md) — `r03-err-05`
+18. [C13 并发编程 r03-err-06：E0277 非 Send 守卫跨 await 持有](./r03-err-06.md) — `r03-err-06`
+19. [C13 并发编程 r03-api-01：std::thread scope 借用线程接口](./r03-api-01.md) — `r03-api-01`
+20. [C13 并发编程 r03-api-02：mpsc sync_channel 有界通道接口](./r03-api-02.md) — `r03-api-02`
+21. [C13 并发编程 r03-api-03：atomic compare_exchange 内存序](./r03-api-03.md) — `r03-api-03`
+22. [C13 并发编程 r03-api-04：Mutex poison 与 into_inner 处理](./r03-api-04.md) — `r03-api-04`
+23. [C13 并发编程 r03-ex-01：概念题：共享内存与消息传递](./r03-ex-01.md) — `r03-ex-01`
+24. [C13 并发编程 r03-ex-02：找错题：持锁期间阻塞网络调用](./r03-ex-02.md) — `r03-ex-02`
+25. [C13 并发编程 r03-ex-03：编程题：多线程 CAN 帧聚合器](./r03-ex-03.md) — `r03-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 本轮新建 `r03-*` 页面 |
+| 合计 | 75 | 不含本索引页与目录页 |
+
+[//]: # (R03_CHAPTER_END)
+
+[//]: # (R04_CHAPTER_START)
+## R04 新增节目（第 2 层 R04）
+
+> 保留 R01/R02/R03 原有内容与链接；本目录 R04 新建 **25** 节（模拟/电源/电机/电池与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 = 累计 **100** 节正文（本索引页不计入）。
+
+### R04 新增列表（25 节）
+
+1. [C13 并发编程 r04-lab-01：thread spawn join 与 move 闭包](./r04-lab-01.md) — `r04-lab-01`
+2. [C13 并发编程 r04-lab-02：mpsc channel 电机命令队列](./r04-lab-02.md) — `r04-lab-02`
+3. [C13 并发编程 r04-lab-03：Arc Mutex 共享采样统计](./r04-lab-03.md) — `r04-lab-03`
+4. [C13 并发编程 r04-lab-04：RwLock 读多写少配置缓存](./r04-lab-04.md) — `r04-lab-04`
+5. [C13 并发编程 r04-lab-05：AtomicU32 计数器与内存序](./r04-lab-05.md) — `r04-lab-05`
+6. [C13 并发编程 r04-lab-06：AtomicBool 停止标志与 Acquire Release](./r04-lab-06.md) — `r04-lab-06`
+7. [C13 并发编程 r04-lab-07：Condvar 等待采样就绪](./r04-lab-07.md) — `r04-lab-07`
+8. [C13 并发编程 r04-lab-08：线程池任务分发与结果收集](./r04-lab-08.md) — `r04-lab-08`
+9. [C13 并发编程 r04-lab-09：作用域线程跨线程借用切片](./r04-lab-09.md) — `r04-lab-09`
+10. [C13 并发编程 r04-lab-10：Send Sync 约束验证跨线程类型](./r04-lab-10.md) — `r04-lab-10`
+11. [C13 并发编程 r04-lab-11：死锁复现与锁顺序修复](./r04-lab-11.md) — `r04-lab-11`
+12. [C13 并发编程 r04-lab-12：并发竞态测试与确定性复现](./r04-lab-12.md) — `r04-lab-12`
+13. [C13 并发编程 r04-err-01：E0277 Rc 跨线程 Send 约束不满足](./r04-err-01.md) — `r04-err-01`
+14. [C13 并发编程 r04-err-02：E0277 RefCell 共享类型缺少 Sync](./r04-err-02.md) — `r04-err-02`
+15. [C13 并发编程 r04-err-03：E0502 线程闭包借用与主线程写冲突](./r04-err-03.md) — `r04-err-03`
+16. [C13 并发编程 r04-err-04：E0382 通道发送端移动后继续使用](./r04-err-04.md) — `r04-err-04`
+17. [C13 并发编程 r04-err-05：E0373 线程闭包借用局部变量](./r04-err-05.md) — `r04-err-05`
+18. [C13 并发编程 r04-err-06：E0505 借用存活期间移动共享值](./r04-err-06.md) — `r04-err-06`
+19. [C13 并发编程 r04-api-01：std::sync::mpsc Sender Receiver 接口](./r04-api-01.md) — `r04-api-01`
+20. [C13 并发编程 r04-api-02：Atomic 类型 load store fetch_add 内存序](./r04-api-02.md) — `r04-api-02`
+21. [C13 并发编程 r04-api-03：Arc Mutex 与 RwLock 锁守卫接口](./r04-api-03.md) — `r04-api-03`
+22. [C13 并发编程 r04-api-04：std::thread scope 与 Builder 配置](./r04-api-04.md) — `r04-api-04`
+23. [C13 并发编程 r04-ex-01：概念题：Send 与 Sync 自动 trait 含义](./r04-ex-01.md) — `r04-ex-01`
+24. [C13 并发编程 r04-ex-02：找错题：跨线程持有锁守卫导致等待冲突](./r04-ex-02.md) — `r04-ex-02`
+25. [C13 并发编程 r04-ex-03：编程题：电机命令通道与状态快照服务](./r04-ex-03.md) — `r04-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 本轮新建 `r04-*` 页面 |
+| 合计 | 100 | 不含本索引页与目录页 |
+
+[//]: # (R04_CHAPTER_END)
+
+[//]: # (R05_CHAPTER_START)
+## R05 新增节目（第 2 层 R05）
+
+> 保留 R01/R02/R03/R04 原有内容与链接；本目录 R05 新建 **25** 节（智能指针/错误处理与无线网络协议工程新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 = 累计 **125** 节正文（本索引页不计入）。
+
+### R05 新增列表（25 节）
+
+1. [C13 并发编程 r05-lab-01：线程作用域借用配置切片实验](./r05-lab-01.md) — `r05-lab-01`
+2. [C13 并发编程 r05-lab-02：mpsc 多生产者采集通道实验](./r05-lab-02.md) — `r05-lab-02`
+3. [C13 并发编程 r05-lab-03：同步通道有界队列背压实验](./r05-lab-03.md) — `r05-lab-03`
+4. [C13 并发编程 r05-lab-04：Arc Mutex 共享连接计数实验](./r05-lab-04.md) — `r05-lab-04`
+5. [C13 并发编程 r05-lab-05：Arc RwLock 路由表读写实验](./r05-lab-05.md) — `r05-lab-05`
+6. [C13 并发编程 r05-lab-06：原子计数器统计收包数量实验](./r05-lab-06.md) — `r05-lab-06`
+7. [C13 并发编程 r05-lab-07：原子布尔停止标志退出实验](./r05-lab-07.md) — `r05-lab-07`
+8. [C13 并发编程 r05-lab-08：thread::scope 并行处理帧实验](./r05-lab-08.md) — `r05-lab-08`
+9. [C13 并发编程 r05-lab-09：Condvar 生产者消费者队列实验](./r05-lab-09.md) — `r05-lab-09`
+10. [C13 并发编程 r05-lab-10：线程池任务分发最小实验](./r05-lab-10.md) — `r05-lab-10`
+11. [C13 并发编程 r05-lab-11：竞态复现与锁顺序修复实验](./r05-lab-11.md) — `r05-lab-11`
+12. [C13 并发编程 r05-lab-12：并发错误聚合与主线程汇报实验](./r05-lab-12.md) — `r05-lab-12`
+13. [C13 并发编程 r05-err-01：E0277 Rc 状态跨线程发送失败](./r05-err-01.md) — `r05-err-01`
+14. [C13 并发编程 r05-err-02：E0277 RefCell 状态跨线程共享失败](./r05-err-02.md) — `r05-err-02`
+15. [C13 并发编程 r05-err-03：E0499 双锁守卫可变借用冲突](./r05-err-03.md) — `r05-err-03`
+16. [C13 并发编程 r05-err-04：E0502 线程闭包借用主线程向量冲突](./r05-err-04.md) — `r05-err-04`
+17. [C13 并发编程 r05-err-05：E0373 线程闭包借用局部变量逃逸](./r05-err-05.md) — `r05-err-05`
+18. [C13 并发编程 r05-err-06：E0382 发送端移动后重复发送修复](./r05-err-06.md) — `r05-err-06`
+19. [C13 并发编程 r05-api-01：std::thread JoinHandle 与 scope 接口](./r05-api-01.md) — `r05-api-01`
+20. [C13 并发编程 r05-api-02：mpsc sync_channel 与 recv_timeout 接口](./r05-api-02.md) — `r05-api-02`
+21. [C13 并发编程 r05-api-03：AtomicUsize Ordering 接口](./r05-api-03.md) — `r05-api-03`
+22. [C13 并发编程 r05-api-04：Mutex poison 恢复与 RwLock 接口](./r05-api-04.md) — `r05-api-04`
+23. [C13 并发编程 r05-ex-01：概念题：Send 与 Sync 语义边界](./r05-ex-01.md) — `r05-ex-01`
+24. [C13 并发编程 r05-ex-02：找错题：锁守卫跨作用域导致死锁](./r05-ex-02.md) — `r05-ex-02`
+25. [C13 并发编程 r05-ex-03：编程题：多线程传感器数据聚合器](./r05-ex-03.md) — `r05-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 本轮新建 `r05-*` 页面 |
+| 合计 | 125 | 不含本索引页与目录页 |
+
+[//]: # (R05_CHAPTER_END)
+
+[//]: # (R06_CHAPTER_START)
+## R06 新增节目（第 2 层 R06）
+
+> 保留 R01–R05 原有内容与链接；本目录 R06 新建 **25** 节（RTOS/并发/调度与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 = 累计 **150** 节正文（本索引页不计入）。
+
+### R06 新增列表（25 节）
+
+1. [C13 并发编程 r06-lab-01：线程栈大小与 Builder 名称观测实验](./r06-lab-01.md) — `r06-lab-01`
+2. [C13 并发编程 r06-lab-02：available_parallelism 并行度探测实验](./r06-lab-02.md) — `r06-lab-02`
+3. [C13 并发编程 r06-lab-03：JoinHandle is_finished 轮询与 join 实验](./r06-lab-03.md) — `r06-lab-03`
+4. [C13 并发编程 r06-lab-04：rendezvous 零容量通道握手实验](./r06-lab-04.md) — `r06-lab-04`
+5. [C13 并发编程 r06-lab-05：try_send 满队列与断开分支实验](./r06-lab-05.md) — `r06-lab-05`
+6. [C13 并发编程 r06-lab-06：recv_timeout 超时与断开区分实验](./r06-lab-06.md) — `r06-lab-06`
+7. [C13 并发编程 r06-lab-07：Mutex 中毒恢复与 clear_poison 实验](./r06-lab-07.md) — `r06-lab-07`
+8. [C13 并发编程 r06-lab-08：RwLock try_write 非阻塞刷新实验](./r06-lab-08.md) — `r06-lab-08`
+9. [C13 并发编程 r06-lab-09：OnceLock 多线程单次初始化实验](./r06-lab-09.md) — `r06-lab-09`
+10. [C13 并发编程 r06-lab-10：LazyLock 静态调度表白名单实验](./r06-lab-10.md) — `r06-lab-10`
+11. [C13 并发编程 r06-lab-11：AtomicBool compare_exchange 停止标志实验](./r06-lab-11.md) — `r06-lab-11`
+12. [C13 并发编程 r06-lab-12：Barrier 与 spin_loop 同步实验](./r06-lab-12.md) — `r06-lab-12`
+13. [C13 并发编程 r06-err-01：E0277 线程 spawn 捕获非 Send 类型修复](./r06-err-01.md) — `r06-err-01`
+14. [C13 并发编程 r06-err-02：E0499 双可变借用与锁守卫作用域修复](./r06-err-02.md) — `r06-err-02`
+15. [C13 并发编程 r06-err-03：E0502 共享切片与后台线程写冲突修复](./r06-err-03.md) — `r06-err-03`
+16. [C13 并发编程 r06-err-04：E0373 闭包借用局部配置逃逸修复](./r06-err-04.md) — `r06-err-04`
+17. [C13 并发编程 r06-err-05：E0382 通道发送端 clone 前误移动修复](./r06-err-05.md) — `r06-err-05`
+18. [C13 并发编程 r06-err-06：E0716 临时锁守卫提前释放修复](./r06-err-06.md) — `r06-err-06`
+19. [C13 并发编程 r06-api-01：thread Builder spawn 与 available_parallelism 接口](./r06-api-01.md) — `r06-api-01`
+20. [C13 并发编程 r06-api-02：sync_channel try_send recv_timeout 接口](./r06-api-02.md) — `r06-api-02`
+21. [C13 并发编程 r06-api-03：OnceLock LazyLock 与 Once 初始化接口](./r06-api-03.md) — `r06-api-03`
+22. [C13 并发编程 r06-api-04：Mutex poison clear_poison 与 RwLock try 接口](./r06-api-04.md) — `r06-api-04`
+23. [C13 并发编程 r06-ex-01：概念题：Relaxed 与 Acquire Release 配对](./r06-ex-01.md) — `r06-ex-01`
+24. [C13 并发编程 r06-ex-02：找错题：Barrier 计数与线程数量不匹配](./r06-ex-02.md) — `r06-ex-02`
+25. [C13 并发编程 r06-ex-03：编程题：有界通道采集聚合器并发模型](./r06-ex-03.md) — `r06-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 本轮新建 `r06-*` 页面 |
+| 合计 | 150 | 不含本索引页与目录页 |
+
+[//]: # (R06_CHAPTER_END)
+
+[//]: # (R07_CHAPTER_START)
+## R07 新增节目（第 2 层 R07）
+
+> 保留 R01–R06 原有内容与链接；本目录 R07 新建 **40** 节（并发编程整章 40 节（R07 完成整章）），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 + R07 40 节 = 累计 **190** 节正文（本索引页不计入）。
+
+### R07 新增列表（40 节）
+
+1. [C13 并发编程 r07-s01：线程创建、join 与线程标识基础实验](./r07-s01-thread-spawn-join-ids.md) — `r07-s01`
+2. [C13 并发编程 r07-s02：move 闭包捕获与所有权转移规则](./r07-s02-move-closure-capture.md) — `r07-s02`
+3. [C13 并发编程 r07-s03：Arc 共享所有权与强引用计数实验](./r07-s03-arc-shared-ownership.md) — `r07-s03`
+4. [C13 并发编程 r07-s04：Mutex 加锁、守卫作用域与临界区](./r07-s04-mutex-lock-guard-scope.md) — `r07-s04`
+5. [C13 并发编程 r07-s05：RwLock 读写锁与并发读实验](./r07-s05-rwlock-read-write-locks.md) — `r07-s05`
+6. [C13 并发编程 r07-s06：Mutex 中毒成因与恢复策略](./r07-s06-mutex-poison-recovery.md) — `r07-s06`
+7. [C13 并发编程 r07-s07：死锁与固定锁顺序设计](./r07-s07-deadlock-lock-ordering.md) — `r07-s07`
+8. [C13 并发编程 r07-s08：mpsc 多生产者单消费者通道基础](./r07-s08-mpsc-channel-basics.md) — `r07-s08`
+9. [C13 并发编程 r07-s09：sync_channel 有界通道与背压](./r07-s09-sync-channel-backpressure.md) — `r07-s09`
+10. [C13 并发编程 r07-s10：通道断开与发送接收错误处理](./r07-s10-channel-disconnect-errors.md) — `r07-s10`
+11. [C13 并发编程 r07-s11：Send 含义与 unsafe 实现边界](./r07-s11-send-trait-boundary.md) — `r07-s11`
+12. [C13 并发编程 r07-s12：Sync 含义与共享引用跨线程规则](./r07-s12-sync-trait-shared-ref.md) — `r07-s12`
+13. [C13 并发编程 r07-s13：AtomicUsize 与 AtomicBool 基础操作](./r07-s13-atomic-usize-bool.md) — `r07-s13`
+14. [C13 并发编程 r07-s14：Ordering 五种内存序语义对照](./r07-s14-memory-ordering-model.md) — `r07-s14`
+15. [C13 并发编程 r07-s15：Acquire/Release 标志发布与读取实验](./r07-s15-happens-before-flag.md) — `r07-s15`
+16. [C13 并发编程 r07-s16：compare_exchange 实现自旋锁](./r07-s16-spinlock-cas.md) — `r07-s16`
+17. [C13 并发编程 r07-s17：fetch_update 无锁计数更新](./r07-s17-lockfree-counter-update.md) — `r07-s17`
+18. [C13 并发编程 r07-s18：Condvar 条件变量与谓词循环](./r07-s18-condvar-wait-loop.md) — `r07-s18`
+19. [C13 并发编程 r07-s19：Barrier 多阶段线程同步](./r07-s19-barrier-phase-sync.md) — `r07-s19`
+20. [C13 并发编程 r07-s20：伪共享与缓存行填充观察](./r07-s20-false-sharing-padding.md) — `r07-s20`
+21. [C13 并发编程 r07-s21：thread::scope 作用域线程借用局部变量](./r07-s21-scoped-threads-borrow.md) — `r07-s21`
+22. [C13 并发编程 r07-s22：数据并行分块与归并统计](./r07-s22-data-parallel-chunks.md) — `r07-s22`
+23. [C13 并发编程 r07-s23：多生产者多消费者任务扇入](./r07-s23-mpmc-worker-fanin.md) — `r07-s23`
+24. [C13 并发编程 r07-s24：线程池与共享任务队列](./r07-s24-thread-pool-queue.md) — `r07-s24`
+25. [C13 并发编程 r07-s25：异步任务与阻塞线程边界模型](./r07-s25-async-thread-boundary.md) — `r07-s25`
+26. [C13 并发编程 r07-s26：调试案例：Relaxed 可见性导致数据竞争](./r07-s26-debug-relaxed-race.md) — `r07-s26`
+27. [C13 并发编程 r07-s27：调试案例：双锁顺序反转死锁](./r07-s27-debug-double-lock-deadlock.md) — `r07-s27`
+28. [C13 并发编程 r07-s28：调试案例：写者优先与读者饥饿](./r07-s28-debug-writer-starvation.md) — `r07-s28`
+29. [C13 并发编程 r07-s29：调试案例：通道发送端未释放导致阻塞](./r07-s29-debug-channel-sender-drop.md) — `r07-s29`
+30. [C13 并发编程 r07-s30：线程安全有界队列数据结构](./r07-s30-threadsafe-bounded-queue.md) — `r07-s30`
+31. [C13 并发编程 r07-s31：线程安全缓存与失效策略](./r07-s31-threadsafe-cache-invalidation.md) — `r07-s31`
+32. [C13 并发编程 r07-s32：多线程下载器离线模拟](./r07-s32-multithread-downloader.md) — `r07-s32`
+33. [C13 并发编程 r07-s33：多线程采集器聚合模型](./r07-s33-multithread-collector.md) — `r07-s33`
+34. [C13 并发编程 r07-s34：并发测试策略与 loom 模型概念](./r07-s34-concurrency-testing-loom.md) — `r07-s34`
+35. [C13 并发编程 r07-s35：章末项目「多线程采集/下载器」需求与任务分发](./r07-s35-project-collector-requirements.md) — `r07-s35`
+36. [C13 并发编程 r07-s36：章末项目「多线程采集/下载器」共享状态与限流](./r07-s36-project-collector-shared-state.md) — `r07-s36`
+37. [C13 并发编程 r07-s37：章末项目「多线程采集/下载器」超时与取消](./r07-s37-project-collector-timeout-cancel.md) — `r07-s37`
+38. [C13 并发编程 r07-s38：章末项目「多线程采集/下载器」错误聚合与重试](./r07-s38-project-collector-retry-errors.md) — `r07-s38`
+39. [C13 并发编程 r07-s39：章末项目「多线程采集/下载器」测试与基准](./r07-s39-project-collector-tests-bench.md) — `r07-s39`
+40. [C13 并发编程 r07-s40：章末项目「多线程采集/下载器」复盘与验收](./r07-s40-project-collector-review.md) — `r07-s40`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 保留 `r06-*` 页面与计数 |
+| R07 | 40 | 本轮新建 `r07-*` 页面 |
+| 合计 | 190 | 不含本索引页与目录页 |
+
+[//]: # (R07_CHAPTER_END)
+
+[//]: # (R08_CHAPTER_START)
+## R08 章节入口（第 2 层 R08）
+
+> 本章「C13 并发编程」在 R08 没有新增正文节；保留 R01–R07 的 190 节正文，累计 **190** 节（本索引页不计入）。R08 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C15 宏与元编程](../c15-macros-metaprogramming/index.mdx) 与 [C16 Unsafe 与 FFI](../c16-unsafe-ffi/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 保留 `r06-*` 页面与计数 |
+| R07 | 40 | 保留 `r07-*` 页面与计数 |
+| R08 | 0 | 本轮未在 C13 新增正文节 |
+| 合计 | 190 | 不含本索引页与目录页 |
+
+[//]: # (R08_CHAPTER_END)

@@ -1,0 +1,404 @@
+---
+title: "C16 Unsafe 与 FFI · 章节索引"
+description: "C16 Unsafe 与 FFI 章节索引：理解 unsafe 契约、裸指针与切片构造、extern C 与 repr C、cbindgen 以及 Miri 检查，安全地跨越边界"
+tags:
+  - "round/r01"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "c16-unsafe-ffi"
+category: "Rust 教程"
+round: "R01"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+---
+
+# C16 Unsafe 与 FFI
+
+> 本章共 **25 节**。理解 unsafe 契约、裸指针与切片构造、extern C 与 repr C、cbindgen 以及 Miri 检查，安全地跨越边界。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 本章节目
+
+1. [C16 Unsafe 与 FFI 实验 01：裸指针创建与解引用](./r01-lab-01.md) — `r01-lab-01`
+2. [C16 Unsafe 与 FFI 实验 02：unsafe 块边界](./r01-lab-02.md) — `r01-lab-02`
+3. [C16 Unsafe 与 FFI 实验 03：slice from_raw_parts](./r01-lab-03.md) — `r01-lab-03`
+4. [C16 Unsafe 与 FFI 实验 04：可变静态与地址获取](./r01-lab-04.md) — `r01-lab-04`
+5. [C16 Unsafe 与 FFI 实验 05：union 初探](./r01-lab-05.md) — `r01-lab-05`
+6. [C16 Unsafe 与 FFI 实验 06：extern C 调用 libc](./r01-lab-06.md) — `r01-lab-06`
+7. [C16 Unsafe 与 FFI 实验 07：no_mangle 导出符号](./r01-lab-07.md) — `r01-lab-07`
+8. [C16 Unsafe 与 FFI 实验 08：repr C 结构体布局](./r01-lab-08.md) — `r01-lab-08`
+9. [C16 Unsafe 与 FFI 实验 09：cbindgen 生成头文件](./r01-lab-09.md) — `r01-lab-09`
+10. [C16 Unsafe 与 FFI 实验 10：C 调用 Rust 静态库](./r01-lab-10.md) — `r01-lab-10`
+11. [C16 Unsafe 与 FFI 实验 11：Miri 检测未定义行为](./r01-lab-11.md) — `r01-lab-11`
+12. [C16 Unsafe 与 FFI 实验 12：内联汇编初探](./r01-lab-12.md) — `r01-lab-12`
+13. [C16 Unsafe 与 FFI 错误案例 01：E0133 unsafe function call](./r01-err-01.md) — `r01-err-01`
+14. [C16 Unsafe 与 FFI 错误案例 02：E0658 unstable feature](./r01-err-02.md) — `r01-err-02`
+15. [C16 Unsafe 与 FFI 错误案例 03：E0308 FFI 类型不匹配](./r01-err-03.md) — `r01-err-03`
+16. [C16 Unsafe 与 FFI 错误案例 04：E0580 main 错误签名](./r01-err-04.md) — `r01-err-04`
+17. [C16 Unsafe 与 FFI 错误案例 05：链接时 undefined reference](./r01-err-05.md) — `r01-err-05`
+18. [C16 Unsafe 与 FFI 错误案例 06：对齐违规导致的未定义行为](./r01-err-06.md) — `r01-err-06`
+19. [C16 Unsafe 与 FFI API 与工具链 01：std::ptr 读写方法](./r01-api-01.md) — `r01-api-01`
+20. [C16 Unsafe 与 FFI API 与工具链 02：MaybeUninit 延迟初始化](./r01-api-02.md) — `r01-api-02`
+21. [C16 Unsafe 与 FFI API 与工具链 03：CStr 与 CString 转换](./r01-api-03.md) — `r01-api-03`
+22. [C16 Unsafe 与 FFI API 与工具链 04：size_of 与 align_of](./r01-api-04.md) — `r01-api-04`
+23. [C16 Unsafe 与 FFI 习题讲解 01：概念：unsafe 不关闭哪些检查](./r01-ex-01.md) — `r01-ex-01`
+24. [C16 Unsafe 与 FFI 习题讲解 02：找错：悬垂裸指针](./r01-ex-02.md) — `r01-ex-02`
+25. [C16 Unsafe 与 FFI 习题讲解 03：编程题：封装 C 字符串长度 FFI](./r01-ex-03.md) — `r01-ex-03`
+
+## 本章要点
+
+- unsafe 块表示开发者承担编译器无法验证的契约，并不会关闭借用检查或类型检查。
+- 裸指针允许绕过借用规则，但解引用、偏移与转换为引用都必须满足对齐、非空与初始化要求。
+- slice::from_raw_parts 要求指针有效且指向连续初始化元素，长度不能超过分配范围，否则属于未定义行为。
+- extern "C" 声明 C ABI 函数，调用外部函数需要 unsafe，Rust 2024 要求使用 unsafe extern 块语法。
+- no_mangle 与 extern "C" 可以导出供 C 调用的符号，repr(C) 保证结构体字段布局与 C 兼容。
+- std::ffi 的 CStr 与 CString 负责在 Rust 字符串与以 NUL 结尾的 C 字符串之间安全转换。
+- MaybeUninit 用于延迟初始化，读取前必须确保已经写入值，避免读取未初始化内存的未定义行为。
+- Miri 可以解释执行测试并检测悬垂指针、越界访问与未初始化读取等未定义行为，是 unsafe 代码的重要检查工具。
+
+## 常见错误与排查提示
+
+- 解引用未对齐、悬垂或空裸指针，Miri 会直接报告未定义行为。
+- 忘记为跨 FFI 的结构体添加 repr(C)，导致字段布局与 C 侧不一致。
+- Rust 2024 中 extern 块缺少 unsafe 关键字，或导出符号命名与 C 头文件不匹配。
+- 在 unsafe 中创建内部可变引用别名，破坏借用规则并引入难以复现的优化错误。
+
+[//]: # (R02_CHAPTER_START)
+## R02 新增节目（第 2 层 R02）
+
+> 保留 R01 原有内容与链接；本目录 R02 新建 **25** 节（GPIO / 中断 / 定时器与所有权、借用主线），R01 25 节 + R02 25 节 = 累计 **50** 节正文（本索引页不计入）。
+
+### R02 新增列表（25 节）
+
+1. [C16 Unsafe 与 FFI r02-lab-01：裸指针读写与别名约束观察](./r02-lab-01.md) — `r02-lab-01`
+2. [C16 Unsafe 与 FFI r02-lab-02：MaybeUninit 延迟初始化](./r02-lab-02.md) — `r02-lab-02`
+3. [C16 Unsafe 与 FFI r02-lab-03：extern C 函数导出与调用](./r02-lab-03.md) — `r02-lab-03`
+4. [C16 Unsafe 与 FFI r02-lab-04：repr C 结构体布局核对](./r02-lab-04.md) — `r02-lab-04`
+5. [C16 Unsafe 与 FFI r02-lab-05：FFI 字符串指针长度校验](./r02-lab-05.md) — `r02-lab-05`
+6. [C16 Unsafe 与 FFI r02-lab-06：volatile 寄存器读写模拟](./r02-lab-06.md) — `r02-lab-06`
+7. [C16 Unsafe 与 FFI r02-lab-07：内存屏障与原子操作配合](./r02-lab-07.md) — `r02-lab-07`
+8. [C16 Unsafe 与 FFI r02-lab-08：Miri 检查未初始化与越界](./r02-lab-08.md) — `r02-lab-08`
+9. [C16 Unsafe 与 FFI r02-lab-09：Box::into_raw 与 from_raw 配对](./r02-lab-09.md) — `r02-lab-09`
+10. [C16 Unsafe 与 FFI r02-lab-10：安全封装 unsafe 的 Safety 注释](./r02-lab-10.md) — `r02-lab-10`
+11. [C16 Unsafe 与 FFI r02-lab-11：C 回调函数指针与上下文指针](./r02-lab-11.md) — `r02-lab-11`
+12. [C16 Unsafe 与 FFI r02-lab-12：禁止跨 FFI 边界的 panic 处理](./r02-lab-12.md) — `r02-lab-12`
+13. [C16 Unsafe 与 FFI r02-err-01：E0133 未在 unsafe 块中调用不安全操作](./r02-err-01.md) — `r02-err-01`
+14. [C16 Unsafe 与 FFI r02-err-02：E0308 extern C 参数类型不匹配](./r02-err-02.md) — `r02-err-02`
+15. [C16 Unsafe 与 FFI r02-err-03：E0658 edition 2024 extern 块需要 unsafe](./r02-err-03.md) — `r02-err-03`
+16. [C16 Unsafe 与 FFI r02-err-04：E0382 裸指针转换后原 Box 所有权混乱](./r02-err-04.md) — `r02-err-04`
+17. [C16 Unsafe 与 FFI r02-err-05：E0597 从 FFI 构造的切片生命周期错误](./r02-err-05.md) — `r02-err-05`
+18. [C16 Unsafe 与 FFI r02-err-06：E0512 跨 FFI 传递非 FFI 安全类型](./r02-err-06.md) — `r02-err-06`
+19. [C16 Unsafe 与 FFI r02-api-01：std::ptr 读写与 null_mut 检查](./r02-api-01.md) — `r02-api-01`
+20. [C16 Unsafe 与 FFI r02-api-02：std::mem::MaybeUninit 初始化流程](./r02-api-02.md) — `r02-api-02`
+21. [C16 Unsafe 与 FFI r02-api-03：std::ffi::CStr 与 CString 转换](./r02-api-03.md) — `r02-api-03`
+22. [C16 Unsafe 与 FFI r02-api-04：unsafe 块与 SAFETY 注释规范](./r02-api-04.md) — `r02-api-04`
+23. [C16 Unsafe 与 FFI r02-ex-01：概念题：unsafe 不关闭哪些检查](./r02-ex-01.md) — `r02-ex-01`
+24. [C16 Unsafe 与 FFI r02-ex-02：找错题：FFI 长度未校验越界](./r02-ex-02.md) — `r02-ex-02`
+25. [C16 Unsafe 与 FFI r02-ex-03：编程题：安全封装寄存器读写](./r02-ex-03.md) — `r02-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 本轮新建 `r02-*` 页面 |
+| 合计 | 50 | 不含本索引页与目录页 |
+
+[//]: # (R02_CHAPTER_END)
+
+[//]: # (R03_CHAPTER_START)
+## R03 新增节目（第 2 层 R03）
+
+> 保留 R01/R02 原有内容与链接；本目录 R03 新建 **25** 节（总线驱动与工程化新角度），R01 25 节 + R02 25 节 + R03 25 节 = 累计 **75** 节正文（本索引页不计入）。
+
+### R03 新增列表（25 节）
+
+1. [C16 Unsafe 与 FFI r03-lab-01：裸指针模拟 MMIO 寄存器读写](./r03-lab-01.md) — `r03-lab-01`
+2. [C16 Unsafe 与 FFI r03-lab-02：MaybeUninit 延迟初始化接收缓冲](./r03-lab-02.md) — `r03-lab-02`
+3. [C16 Unsafe 与 FFI r03-lab-03：extern C 导出 I2C 驱动接口](./r03-lab-03.md) — `r03-lab-03`
+4. [C16 Unsafe 与 FFI r03-lab-04：repr C 帧结构布局与对齐核对](./r03-lab-04.md) — `r03-lab-04`
+5. [C16 Unsafe 与 FFI r03-lab-05：C 字符串指针与长度边界检查](./r03-lab-05.md) — `r03-lab-05`
+6. [C16 Unsafe 与 FFI r03-lab-06：volatile 读写与编译器重排防护](./r03-lab-06.md) — `r03-lab-06`
+7. [C16 Unsafe 与 FFI r03-lab-07：内存屏障与原子标志配合](./r03-lab-07.md) — `r03-lab-07`
+8. [C16 Unsafe 与 FFI r03-lab-08：Miri 检测越界与未初始化读取](./r03-lab-08.md) — `r03-lab-08`
+9. [C16 Unsafe 与 FFI r03-lab-09：Box into_raw 与 from_raw 成对回收](./r03-lab-09.md) — `r03-lab-09`
+10. [C16 Unsafe 与 FFI r03-lab-10：SAFETY 注释规范与 unsafe 封装](./r03-lab-10.md) — `r03-lab-10`
+11. [C16 Unsafe 与 FFI r03-lab-11：C 回调注册与上下文指针传递](./r03-lab-11.md) — `r03-lab-11`
+12. [C16 Unsafe 与 FFI r03-lab-12：FFI 边界 panic 捕获与错误码](./r03-lab-12.md) — `r03-lab-12`
+13. [C16 Unsafe 与 FFI r03-err-01：E0133 裸指针解引用未放入 unsafe](./r03-err-01.md) — `r03-err-01`
+14. [C16 Unsafe 与 FFI r03-err-02：E0658 edition 2024 extern 块未标 unsafe 调用](./r03-err-02.md) — `r03-err-02`
+15. [C16 Unsafe 与 FFI r03-err-03：E0512 FFI 参数类型尺寸不匹配](./r03-err-03.md) — `r03-err-03`
+16. [C16 Unsafe 与 FFI r03-err-04：E0382 Box 转裸指针后重复释放](./r03-err-04.md) — `r03-err-04`
+17. [C16 Unsafe 与 FFI r03-err-05：E0597 FFI 返回切片生命周期错误](./r03-err-05.md) — `r03-err-05`
+18. [C16 Unsafe 与 FFI r03-err-06：E0308 extern C 函数签名不匹配](./r03-err-06.md) — `r03-err-06`
+19. [C16 Unsafe 与 FFI r03-api-01：std::ptr read write 与 copy_nonoverlapping](./r03-api-01.md) — `r03-api-01`
+20. [C16 Unsafe 与 FFI r03-api-02：MaybeUninit assume_init 安全前提](./r03-api-02.md) — `r03-api-02`
+21. [C16 Unsafe 与 FFI r03-api-03：CString CStr 与 C 字符串转换](./r03-api-03.md) — `r03-api-03`
+22. [C16 Unsafe 与 FFI r03-api-04：std::hint black_box 与 volatile 区别](./r03-api-04.md) — `r03-api-04`
+23. [C16 Unsafe 与 FFI r03-ex-01：概念题：unsafe 不关闭哪些检查](./r03-ex-01.md) — `r03-ex-01`
+24. [C16 Unsafe 与 FFI r03-ex-02：找错题：寄存器地址对齐与 val 读](./r03-ex-02.md) — `r03-ex-02`
+25. [C16 Unsafe 与 FFI r03-ex-03：编程题：安全封装 MMIO 寄存器句柄](./r03-ex-03.md) — `r03-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 本轮新建 `r03-*` 页面 |
+| 合计 | 75 | 不含本索引页与目录页 |
+
+[//]: # (R03_CHAPTER_END)
+
+[//]: # (R04_CHAPTER_START)
+## R04 新增节目（第 2 层 R04）
+
+> 保留 R01/R02/R03 原有内容与链接；本目录 R04 新建 **25** 节（模拟/电源/电机/电池与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 = 累计 **100** 节正文（本索引页不计入）。
+
+### R04 新增列表（25 节）
+
+1. [C16 Unsafe 与 FFI r04-lab-01：裸指针访问只读寄存器快照](./r04-lab-01.md) — `r04-lab-01`
+2. [C16 Unsafe 与 FFI r04-lab-02：unsafe 函数契约与 safety 注释](./r04-lab-02.md) — `r04-lab-02`
+3. [C16 Unsafe 与 FFI r04-lab-03：内存映射寄存器 volatile 读写](./r04-lab-03.md) — `r04-lab-03`
+4. [C16 Unsafe 与 FFI r04-lab-04：repr(C) 结构体布局对齐验证](./r04-lab-04.md) — `r04-lab-04`
+5. [C16 Unsafe 与 FFI r04-lab-05：extern C 导出 ADC 读取接口](./r04-lab-05.md) — `r04-lab-05`
+6. [C16 Unsafe 与 FFI r04-lab-06：C 回调函数指针注册与调用](./r04-lab-06.md) — `r04-lab-06`
+7. [C16 Unsafe 与 FFI r04-lab-07：union 与 MaybeUninit 初始化](./r04-lab-07.md) — `r04-lab-07`
+8. [C16 Unsafe 与 FFI r04-lab-08：transmute 风险与安全替代](./r04-lab-08.md) — `r04-lab-08`
+9. [C16 Unsafe 与 FFI r04-lab-09：slice from_raw_parts 边界构造](./r04-lab-09.md) — `r04-lab-09`
+10. [C16 Unsafe 与 FFI r04-lab-10：Miri 检测未定义行为](./r04-lab-10.md) — `r04-lab-10`
+11. [C16 Unsafe 与 FFI r04-lab-11：FFI 字符串 CStr CString 转换](./r04-lab-11.md) — `r04-lab-11`
+12. [C16 Unsafe 与 FFI r04-lab-12：内联汇编读取状态寄存器](./r04-lab-12.md) — `r04-lab-12`
+13. [C16 Unsafe 与 FFI r04-err-01：E0133 裸指针解引用缺少 unsafe](./r04-err-01.md) — `r04-err-01`
+14. [C16 Unsafe 与 FFI r04-err-02：E0512 FFI 结构体尺寸不一致](./r04-err-02.md) — `r04-err-02`
+15. [C16 Unsafe 与 FFI r04-err-03：E0658 edition 2024 extern 需 unsafe](./r04-err-03.md) — `r04-err-03`
+16. [C16 Unsafe 与 FFI r04-err-04：E0308 extern C 函数签名不匹配](./r04-err-04.md) — `r04-err-04`
+17. [C16 Unsafe 与 FFI r04-err-05：E0382 FFI 回调所有权移动错误](./r04-err-05.md) — `r04-err-05`
+18. [C16 Unsafe 与 FFI r04-err-06：E0509 实现 Drop 类型跨 FFI 移动](./r04-err-06.md) — `r04-err-06`
+19. [C16 Unsafe 与 FFI r04-api-01：std::ptr read write add offset 接口](./r04-api-01.md) — `r04-api-01`
+20. [C16 Unsafe 与 FFI r04-api-02：MaybeUninit assume_init 安全边界](./r04-api-02.md) — `r04-api-02`
+21. [C16 Unsafe 与 FFI r04-api-03：extern C 与 CStr CString 接口](./r04-api-03.md) — `r04-api-03`
+22. [C16 Unsafe 与 FFI r04-api-04：core::arch asm 与 volatile 读写](./r04-api-04.md) — `r04-api-04`
+23. [C16 Unsafe 与 FFI r04-ex-01：概念题：unsafe 契约应记录哪些前提](./r04-ex-01.md) — `r04-ex-01`
+24. [C16 Unsafe 与 FFI r04-ex-02：找错题：from_raw_parts 长度超出分配](./r04-ex-02.md) — `r04-ex-02`
+25. [C16 Unsafe 与 FFI r04-ex-03：编程题：寄存器映射与 C 回调桥接](./r04-ex-03.md) — `r04-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 本轮新建 `r04-*` 页面 |
+| 合计 | 100 | 不含本索引页与目录页 |
+
+[//]: # (R04_CHAPTER_END)
+
+[//]: # (R05_CHAPTER_START)
+## R05 新增节目（第 2 层 R05）
+
+> 保留 R01/R02/R03/R04 原有内容与链接；本目录 R05 新建 **25** 节（智能指针/错误处理与无线网络协议工程新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 = 累计 **125** 节正文（本索引页不计入）。
+
+### R05 新增列表（25 节）
+
+1. [C16 Unsafe 与 FFI r05-lab-01：裸指针读取内存映射寄存器模型实验](./r05-lab-01.md) — `r05-lab-01`
+2. [C16 Unsafe 与 FFI r05-lab-02：volatile 读写防止优化消除实验](./r05-lab-02.md) — `r05-lab-02`
+3. [C16 Unsafe 与 FFI r05-lab-03：slice::from_raw_parts 安全封装实验](./r05-lab-03.md) — `r05-lab-03`
+4. [C16 Unsafe 与 FFI r05-lab-04：MaybeUninit 延迟初始化实验](./r05-lab-04.md) — `r05-lab-04`
+5. [C16 Unsafe 与 FFI r05-lab-05：repr C 结构体布局核对实验](./r05-lab-05.md) — `r05-lab-05`
+6. [C16 Unsafe 与 FFI r05-lab-06：extern C 调用主机函数实验](./r05-lab-06.md) — `r05-lab-06`
+7. [C16 Unsafe 与 FFI r05-lab-07：C 字符串与 CStr 转换实验](./r05-lab-07.md) — `r05-lab-07`
+8. [C16 Unsafe 与 FFI r05-lab-08：Rust 导出 C 回调函数实验](./r05-lab-08.md) — `r05-lab-08`
+9. [C16 Unsafe 与 FFI r05-lab-09：C 错误码转换为 Result 实验](./r05-lab-09.md) — `r05-lab-09`
+10. [C16 Unsafe 与 FFI r05-lab-10：union 活跃字段安全读取实验](./r05-lab-10.md) — `r05-lab-10`
+11. [C16 Unsafe 与 FFI r05-lab-11：内联汇编环境约束实验](./r05-lab-11.md) — `r05-lab-11`
+12. [C16 Unsafe 与 FFI r05-lab-12：Miri 未定义行为扫描实验](./r05-lab-12.md) — `r05-lab-12`
+13. [C16 Unsafe 与 FFI r05-err-01：E0133 裸指针解引用未标注 unsafe 修复](./r05-err-01.md) — `r05-err-01`
+14. [C16 Unsafe 与 FFI r05-err-02：E0658 edition 2024 extern 块需 unsafe 修复](./r05-err-02.md) — `r05-err-02`
+15. [C16 Unsafe 与 FFI r05-err-03：E0512 FFI 类型尺寸不一致修复](./r05-err-03.md) — `r05-err-03`
+16. [C16 Unsafe 与 FFI r05-err-04：E0373 extern C 回调借用逃逸修复](./r05-err-04.md) — `r05-err-04`
+17. [C16 Unsafe 与 FFI r05-err-05：E0507 字节切片读取未对齐修复](./r05-err-05.md) — `r05-err-05`
+18. [C16 Unsafe 与 FFI r05-err-06：FFI 跨语言 unwind 导致未定义行为修复](./r05-err-06.md) — `r05-err-06`
+19. [C16 Unsafe 与 FFI r05-api-01：std::ptr read write volatile 接口](./r05-api-01.md) — `r05-api-01`
+20. [C16 Unsafe 与 FFI r05-api-02：std::ffi CStr CString c_void 接口](./r05-api-02.md) — `r05-api-02`
+21. [C16 Unsafe 与 FFI r05-api-03：extern C 与 unsafe no_mangle 约定](./r05-api-03.md) — `r05-api-03`
+22. [C16 Unsafe 与 FFI r05-api-04：Miri 与 cargo miri 命令接口](./r05-api-04.md) — `r05-api-04`
+23. [C16 Unsafe 与 FFI r05-ex-01：概念题：unsafe 契约与安全封装边界](./r05-ex-01.md) — `r05-ex-01`
+24. [C16 Unsafe 与 FFI r05-ex-02：找错题：slice::from_raw_parts 生命周期错误](./r05-ex-02.md) — `r05-ex-02`
+25. [C16 Unsafe 与 FFI r05-ex-03：编程题：C 协议校验模块安全绑定](./r05-ex-03.md) — `r05-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 本轮新建 `r05-*` 页面 |
+| 合计 | 125 | 不含本索引页与目录页 |
+
+[//]: # (R05_CHAPTER_END)
+
+[//]: # (R06_CHAPTER_START)
+## R06 新增节目（第 2 层 R06）
+
+> 保留 R01–R05 原有内容与链接；本目录 R06 新建 **25** 节（RTOS/并发/调度与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 = 累计 **150** 节正文（本索引页不计入）。
+
+### R06 新增列表（25 节）
+
+1. [C16 Unsafe 与 FFI r06-lab-01：raw pointer 读取模拟寄存器页实验](./r06-lab-01.md) — `r06-lab-01`
+2. [C16 Unsafe 与 FFI r06-lab-02：read_volatile 轮询状态位模型实验](./r06-lab-02.md) — `r06-lab-02`
+3. [C16 Unsafe 与 FFI r06-lab-03：MaybeUninit 缓冲区初始化实验](./r06-lab-03.md) — `r06-lab-03`
+4. [C16 Unsafe 与 FFI r06-lab-04：repr C 结构体 offset_of 核对实验](./r06-lab-04.md) — `r06-lab-04`
+5. [C16 Unsafe 与 FFI r06-lab-05：extern C 回调注册与释放实验](./r06-lab-05.md) — `r06-lab-05`
+6. [C16 Unsafe 与 FFI r06-lab-06：CString 生命周期与空字节校验实验](./r06-lab-06.md) — `r06-lab-06`
+7. [C16 Unsafe 与 FFI r06-lab-07：unsafe 边界 catch_unwind 实验](./r06-lab-07.md) — `r06-lab-07`
+8. [C16 Unsafe 与 FFI r06-lab-08：union 判别值安全访问器实验](./r06-lab-08.md) — `r06-lab-08`
+9. [C16 Unsafe 与 FFI r06-lab-09：Drop 与 ManuallyDrop 精确释放实验](./r06-lab-09.md) — `r06-lab-09`
+10. [C16 Unsafe 与 FFI r06-lab-10：raw pointer 封装 Send 包装器实验](./r06-lab-10.md) — `r06-lab-10`
+11. [C16 Unsafe 与 FFI r06-lab-11：unsafe trait 契约文档评审实验](./r06-lab-11.md) — `r06-lab-11`
+12. [C16 Unsafe 与 FFI r06-lab-12：Miri 别名与初始化检查实验](./r06-lab-12.md) — `r06-lab-12`
+13. [C16 Unsafe 与 FFI r06-err-01：E0133 裸指针解引用缺少 unsafe 修复](./r06-err-01.md) — `r06-err-01`
+14. [C16 Unsafe 与 FFI r06-err-02：E0658 edition 2024 unsafe extern 语法修复](./r06-err-02.md) — `r06-err-02`
+15. [C16 Unsafe 与 FFI r06-err-03：E0512 FFI 类型尺寸不匹配修复](./r06-err-03.md) — `r06-err-03`
+16. [C16 Unsafe 与 FFI r06-err-04：E0507 未对齐字节读取移动错误修复](./r06-err-04.md) — `r06-err-04`
+17. [C16 Unsafe 与 FFI r06-err-05：E0373 extern 回调借用逃逸修复](./r06-err-05.md) — `r06-err-05`
+18. [C16 Unsafe 与 FFI r06-err-06：调试案例：panic 跨越 extern C 边界](./r06-err-06.md) — `r06-err-06`
+19. [C16 Unsafe 与 FFI r06-api-01：std::ptr read_volatile write_volatile 接口](./r06-api-01.md) — `r06-api-01`
+20. [C16 Unsafe 与 FFI r06-api-02：std::mem MaybeUninit offset_of 接口](./r06-api-02.md) — `r06-api-02`
+21. [C16 Unsafe 与 FFI r06-api-03：std::ffi CStr CString 与 NUL 校验接口](./r06-api-03.md) — `r06-api-03`
+22. [C16 Unsafe 与 FFI r06-api-04：std::alloc Layout 与 NonNull 接口](./r06-api-04.md) — `r06-api-04`
+23. [C16 Unsafe 与 FFI r06-ex-01：概念题：unsafe 契约与可验证前提](./r06-ex-01.md) — `r06-ex-01`
+24. [C16 Unsafe 与 FFI r06-ex-02：找错题：ManuallyDrop 重复释放](./r06-ex-02.md) — `r06-ex-02`
+25. [C16 Unsafe 与 FFI r06-ex-03：编程题：寄存器页安全包装与主机 mock](./r06-ex-03.md) — `r06-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 本轮新建 `r06-*` 页面 |
+| 合计 | 150 | 不含本索引页与目录页 |
+
+[//]: # (R06_CHAPTER_END)
+
+[//]: # (R07_CHAPTER_START)
+## R07 新增节目（第 2 层 R07）
+
+> 保留 R01–R06 原有内容与链接；本目录 R07 新建 **25** 节（并发/异步/存储与 OTA 新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 + R07 25 节 = 累计 **175** 节正文（本索引页不计入）。
+
+### R07 新增列表（25 节）
+
+1. [C16 Unsafe 与 FFI r07-lab-01：raw pointer 读取模拟 Flash 寄存器页实验](./r07-lab-01.md) — `r07-lab-01`
+2. [C16 Unsafe 与 FFI r07-lab-02：read_volatile 轮询 Flash 忙状态实验](./r07-lab-02.md) — `r07-lab-02`
+3. [C16 Unsafe 与 FFI r07-lab-03：MaybeUninit 读取未初始化扇区缓冲实验](./r07-lab-03.md) — `r07-lab-03`
+4. [C16 Unsafe 与 FFI r07-lab-04：repr C 结构体 offset_of 对照分区头实验](./r07-lab-04.md) — `r07-lab-04`
+5. [C16 Unsafe 与 FFI r07-lab-05：extern C 回调模拟存储完成中断实验](./r07-lab-05.md) — `r07-lab-05`
+6. [C16 Unsafe 与 FFI r07-lab-06：CString 生成设备路径并校验 NUL 实验](./r07-lab-06.md) — `r07-lab-06`
+7. [C16 Unsafe 与 FFI r07-lab-07：unsafe 封装 Flash 写函数与 Safety 文档实验](./r07-lab-07.md) — `r07-lab-07`
+8. [C16 Unsafe 与 FFI r07-lab-08：union 查看寄存器字与字节视图实验](./r07-lab-08.md) — `r07-lab-08`
+9. [C16 Unsafe 与 FFI r07-lab-09：ManuallyDrop 控制 DMA 缓冲释放实验](./r07-lab-09.md) — `r07-lab-09`
+10. [C16 Unsafe 与 FFI r07-lab-10：NonNull 句柄包装与 Send 边界实验](./r07-lab-10.md) — `r07-lab-10`
+11. [C16 Unsafe 与 FFI r07-lab-11：Miri 检查别名与未初始化读取实验](./r07-lab-11.md) — `r07-lab-11`
+12. [C16 Unsafe 与 FFI r07-lab-12：catch_unwind 跨 FFI 边界保护实验](./r07-lab-12.md) — `r07-lab-12`
+13. [C16 Unsafe 与 FFI r07-err-01：错误案例：E0133 存储寄存器解引用缺少 unsafe](./r07-err-01.md) — `r07-err-01`
+14. [C16 Unsafe 与 FFI r07-err-02：错误案例：E0658 存储 FFI extern 块未标 unsafe](./r07-err-02.md) — `r07-err-02`
+15. [C16 Unsafe 与 FFI r07-err-03：错误案例：E0512 存储回调结构体尺寸不匹配](./r07-err-03.md) — `r07-err-03`
+16. [C16 Unsafe 与 FFI r07-err-04：错误案例：E0507 未对齐缓冲移动错误](./r07-err-04.md) — `r07-err-04`
+17. [C16 Unsafe 与 FFI r07-err-05：错误案例：E0373 extern 回调借用逃逸](./r07-err-05.md) — `r07-err-05`
+18. [C16 Unsafe 与 FFI r07-err-06：调试案例：panic 跨越 extern C 边界中止](./r07-err-06.md) — `r07-err-06`
+19. [C16 Unsafe 与 FFI r07-api-01：std::ptr read_volatile write_volatile 接口](./r07-api-01.md) — `r07-api-01`
+20. [C16 Unsafe 与 FFI r07-api-02：std::mem MaybeUninit offset_of 接口](./r07-api-02.md) — `r07-api-02`
+21. [C16 Unsafe 与 FFI r07-api-03：std::ffi CStr CString 与 NUL 校验接口](./r07-api-03.md) — `r07-api-03`
+22. [C16 Unsafe 与 FFI r07-api-04：std::alloc Layout 与 NonNull 接口](./r07-api-04.md) — `r07-api-04`
+23. [C16 Unsafe 与 FFI r07-ex-01：概念题：unsafe 契约与最小安全封装边界](./r07-ex-01.md) — `r07-ex-01`
+24. [C16 Unsafe 与 FFI r07-ex-02：找错题：FFI 结构体布局与生命周期误用](./r07-ex-02.md) — `r07-ex-02`
+25. [C16 Unsafe 与 FFI r07-ex-03：编程题：不安全的 Flash 页写封装与 Miri 检查](./r07-ex-03.md) — `r07-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 保留 `r06-*` 页面与计数 |
+| R07 | 25 | 本轮新建 `r07-*` 页面 |
+| 合计 | 175 | 不含本索引页与目录页 |
+
+[//]: # (R07_CHAPTER_END)
+
+[//]: # (R08_CHAPTER_START)
+## R08 新增节目（第 2 层 R08）
+
+> 保留 R01–R07 原有内容与链接；本目录 R08 新建 **40** 节（Unsafe 与 FFI 整章 40 节（R08 完成整章）），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 + R07 25 节 + R08 40 节 = 累计 **215** 节正文（本索引页不计入）。
+
+### R08 新增列表（40 节）
+
+1. [C16 Unsafe 与 FFI r08-s01：Unsafe 必要性与安全契约边界](./r08-s01-unsafe.md) — `r08-s01`
+2. [C16 Unsafe 与 FFI r08-s02：裸指针 *const 与 *mut 基础操作](./r08-s02-const-mut.md) — `r08-s02`
+3. [C16 Unsafe 与 FFI r08-s03：unsafe 块 unsafe fn unsafe trait 与 unsafe impl](./r08-s03-unsafe-unsafe-fn-unsafe-trait-unsafe-imp.md) — `r08-s03`
+4. [C16 Unsafe 与 FFI r08-s04：addr_of 与 addr_of_mut 避免临时引用](./r08-s04-addr-of-addr-of-mut.md) — `r08-s04`
+5. [C16 Unsafe 与 FFI r08-s05：指针算术 offset add sub 边界](./r08-s05-offset-add-sub.md) — `r08-s05`
+6. [C16 Unsafe 与 FFI r08-s06：内存对齐 align_of 与 offset_of](./r08-s06-align-of-offset-of.md) — `r08-s06`
+7. [C16 Unsafe 与 FFI r08-s07：栈堆布局与 repr C repr transparent](./r08-s07-repr-c-repr-transparent.md) — `r08-s07`
+8. [C16 Unsafe 与 FFI r08-s08：别名规则与引用有效性约束](./r08-s08-section.md) — `r08-s08`
+9. [C16 Unsafe 与 FFI r08-s09：未定义行为清单与可观察症状](./r08-s09-section.md) — `r08-s09`
+10. [C16 Unsafe 与 FFI r08-s10：悬垂指针与释放后使用案例](./r08-s10-section.md) — `r08-s10`
+11. [C16 Unsafe 与 FFI r08-s11：越界指针与切片长度不变量](./r08-s11-section.md) — `r08-s11`
+12. [C16 Unsafe 与 FFI r08-s12：未初始化内存与 MaybeUninit](./r08-s12-maybeuninit.md) — `r08-s12`
+13. [C16 Unsafe 与 FFI r08-s13：MaybeUninit 初始化与 assume_init 审查](./r08-s13-maybeuninit-assume-init.md) — `r08-s13`
+14. [C16 Unsafe 与 FFI r08-s14：ManuallyDrop 与手动析构顺序](./r08-s14-manuallydrop.md) — `r08-s14`
+15. [C16 Unsafe 与 FFI r08-s15：Drop 与 unsafe 析构安全](./r08-s15-drop-unsafe.md) — `r08-s15`
+16. [C16 Unsafe 与 FFI r08-s16：内部可变性 UnsafeCell 封装](./r08-s16-unsafecell.md) — `r08-s16`
+17. [C16 Unsafe 与 FFI r08-s17：UnsafeCell 与 Cell RefCell 边界](./r08-s17-unsafecell-cell-refcell.md) — `r08-s17`
+18. [C16 Unsafe 与 FFI r08-s18：NonNull 与 Option 空指针优化](./r08-s18-nonnull-option.md) — `r08-s18`
+19. [C16 Unsafe 与 FFI r08-s19：Send Sync 手动实现的安全论证](./r08-s19-send-sync.md) — `r08-s19`
+20. [C16 Unsafe 与 FFI r08-s20：Miri 与 sanitizer 检测数据竞争](./r08-s20-miri-sanitizer.md) — `r08-s20`
+21. [C16 Unsafe 与 FFI r08-s21：extern C 与 unsafe extern 块](./r08-s21-extern-c-unsafe-extern.md) — `r08-s21`
+22. [C16 Unsafe 与 FFI r08-s22：unsafe no_mangle 导出符号](./r08-s22-unsafe-no-mangle.md) — `r08-s22`
+23. [C16 Unsafe 与 FFI r08-s23：ABI 与 repr C 结构体布局](./r08-s23-abi-repr-c.md) — `r08-s23`
+24. [C16 Unsafe 与 FFI r08-s24：CStr 与 CString 字符串所有权](./r08-s24-cstr-cstring.md) — `r08-s24`
+25. [C16 Unsafe 与 FFI r08-s25：c_char 数组与字节串转换](./r08-s25-c-char.md) — `r08-s25`
+26. [C16 Unsafe 与 FFI r08-s26：回调函数指针与 context 指针](./r08-s26-context.md) — `r08-s26`
+27. [C16 Unsafe 与 FFI r08-s27：错误码映射与 errno 约定](./r08-s27-errno.md) — `r08-s27`
+28. [C16 Unsafe 与 FFI r08-s28：bindgen 生成 C 绑定流程](./r08-s28-bindgen-c.md) — `r08-s28`
+29. [C16 Unsafe 与 FFI r08-s29：cbindgen 生成 C 头文件流程](./r08-s29-cbindgen-c.md) — `r08-s29`
+30. [C16 Unsafe 与 FFI r08-s30：C 库安全封装设计检查表](./r08-s30-c.md) — `r08-s30`
+31. [C16 Unsafe 与 FFI r08-s31：C 调用 Rust 回调与 panic 隔离](./r08-s31-c-rust-panic.md) — `r08-s31`
+32. [C16 Unsafe 与 FFI r08-s32：指针与 FFI 练习题组精讲](./r08-s32-ffi.md) — `r08-s32`
+33. [C16 Unsafe 与 FFI r08-s33：章末项目：C 库安全封装与回调](./r08-s33-c.md) — `r08-s33`
+34. [C16 Unsafe 与 FFI r08-s34：章末项目：安全 API 边界与文档](./r08-s34-api.md) — `r08-s34`
+35. [C16 Unsafe 与 FFI r08-s35：章末项目：Miri 测试与回归验证](./r08-s35-miri.md) — `r08-s35`
+36. [C16 Unsafe 与 FFI r08-s36：调试案例：结构体布局与对齐不一致](./r08-s36-section.md) — `r08-s36`
+37. [C16 Unsafe 与 FFI r08-s37：调试案例：CString 临时值悬垂](./r08-s37-cstring.md) — `r08-s37`
+38. [C16 Unsafe 与 FFI r08-s38：调试案例：FFI 回调跨边界 panic](./r08-s38-ffi-panic.md) — `r08-s38`
+39. [C16 Unsafe 与 FFI r08-s39：调试案例：MaybeUninit 部分初始化](./r08-s39-maybeuninit.md) — `r08-s39`
+40. [C16 Unsafe 与 FFI r08-s40：综合复盘：unsafe 审查清单与迁移](./r08-s40-unsafe.md) — `r08-s40`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 保留 `r06-*` 页面与计数 |
+| R07 | 25 | 保留 `r07-*` 页面与计数 |
+| R08 | 40 | 本轮新建 `r08-*` 页面 |
+| 合计 | 215 | 不含本索引页与目录页 |
+
+[//]: # (R08_CHAPTER_END)

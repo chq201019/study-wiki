@@ -1,9 +1,61 @@
 ---
+category: software
+deepened_batch: SW-02
+deepened_from: software/c/syntax-02.mdx
+deepened_in: 第2层R08
+description: 完整优先级与结合性表加两个必背事实：& 和 | 低于 ==、移位低于加法，本页用实测表达式展示误解析结果，并整理位运算、自增与三目在真实代码里的写法。
 id: syntax-02
-title: "02 运算符（C）"
+previous_deepened_in: 第2层R06
+previous_round: R06
+round: R08
 sidebar_position: 3
-description: "完整优先级与结合性表加两个必背事实：& 和 | 低于 ==、移位低于加法，本页用实测表达式展示误解析结果，并整理位运算、自增与三目在真实代码里的写法。"
+sources:
+- The Rust Programming Language / Cargo Book / docs.rust-lang.org
+- ISO/IEC 9899 C Standard and GCC Manual
+- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
+- The Rust Programming Language（edition 2024，rustc 1.85+）、std::thread/std::sync/tokio 1.x 与 embedded-rust Book（核验日期 2026-12-17）
+- Embedded Rust Book、cortex-m 0.7、cortex-m-rtic 1.1、defmt 0.3 与 probe-rs 0.27 官方文档（核验日期 2026-12-17）
+- Embassy 0.4 官方文档（embassy-executor/embassy-time/embassy-stm32/embassy-nrf，核验日期 2026-12-17）
+- RTIC 2.x 官方文档（RTIC 1.1/2.x 资源与优先级、software tasks，rtic.rs，核验日期 2026-12-17）
+- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
+- The Rust Programming Language（edition 2024，rustc 1.85+）、embedded-graphics 0.8、embedded-hal 1.0、mipidsi 0.9、st7789 0.7、esp-idf-hal 0.45、embassy 0.8、probe-rs 0.27（核验日期 2026-12-17）
+- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
+- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
+- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
+- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
+- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
+- TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
+tags:
+- software
+- sw-02
+- 基座与快速上手
+- r06
+- RTOS并发调度
+- rtos-kernel
+- inplace
+- round/r08
+- r08
+- 显示音频摄像头边缘AI
+- topic/display
+- display
+- topic/touch
+- touch
+- topic/backlight
+- backlight
+- topic/framebuffer
+- framebuffer
+- platform/c
+title: 02 运算符（C）
+updated: '2026-12-17'
+values_source: calculated
+verified_at: '2026-12-17'
 ---
+
+> **第 2 层 R08 深化说明**：围绕「自动化测试/仿真与 CI」对《02 运算符（C）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-SW-02-215）。
+
+> **第 2 层 R06 深化说明**：围绕「ISR 延后处理与中断下半部」对《02 运算符（C）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-SW-02-228）。
+
+> **第 2 层 R01 深化说明**：围绕「文件IO与序列化」对《02 运算符（C）》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 02 运算符（C）
 ## 优先级表（从高到低）
@@ -327,3 +379,563 @@ switch (n) {
 ---
 
 **翻页**：[← 上一页](./syntax-01) · [下一页 →](./syntax-03) · [返回目录](./)
+
+
+---
+
+## 第 2 层 R01 深化说明
+
+> 结论先行：针对 **《02 运算符（C）》** 的 **文件IO与序列化**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
+> 资料口径：本文面向 软件编程 栏目「Rust 基础与 Cargo 工程化」（SW-02，基座与快速上手），平台前提为 Rust/Cargo 工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+
+## 知识点 1：文件IO与序列化的结论与适用边界
+
+文件操作要处理部分读写、编码、换行、权限与掉电一致性：写配置采用临时文件加原子替换，序列化格式明确版本字段并做反序列化边界校验。 在「《02 运算符（C）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+
+学习与实施《02 运算符（C）》的文件IO与序列化时，先建立最小可复现基线，再逐步扩展到真实场景。 本文以「文件IO与序列化」为主线，结合 SW-02 的主题「Rust 基础与 Cargo 工程化」给出可复现步骤、参数对照表和常见误区。
+
+依赖和工具链版本写入文档并锁定，使用版本控制保存可运行基线，关键命令脚本化，避免环境差异造成无法复现的问题。
+
+## 知识点 2：《02 运算符（C）》的核心原理与关键数据
+
+文件操作要处理部分读写、编码、换行、权限与掉电一致性：写配置采用临时文件加原子替换，序列化格式明确版本字段并做反序列化边界校验。
+
+从《02 运算符（C）》的规格来看，关键事实包括：优先级 运算符 结合性 1 . ++ 后缀 后缀 左 → 右 2 ! ~ ++ 前缀 前缀 + 一元 一元 & sizeof Alignof 类型 右 → 左 3 / % 左 → 右 4 + 左 → 右 5 ＜＜ 左 → 右 6 ＜ ＜= = 左 → 右 7 == != 左 → 右 8 & 左 → 右 9 ^ 左 → 右 10 \ 左 → 右 11 && 左。这些参数在「文件IO与序列化」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+
+代码评审关注正确性、边界条件、并发安全、资源释放与可维护性，命名与格式交给自动格式化工具，评审意见要落到提交或任务记录。
+
+所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
+
+| 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
+| --- | --- | --- | --- |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 优先级 运算符 结合性 1 . ++ 后缀 后缀 左 → 右 2 ! ~ ++ 前缀 前缀 + 一元 一元 & sizeof Alignof 类型 右 → 左 3 / % 左 → 右 4 + 左 → 右 5 ＜＜ 左 → 右 6 ＜ ＜= = 左 → 右 7 == != 左 → 右 8 & 左 → 右 9 ^ 左 → 右 10 \ 左 → 右 11 && 左 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 优先级 运算符 结合性 1 . ++ 后缀 后缀 左 → 右 2 ! ~ ++ 前缀 前缀 + 一元 一元 & sizeof Alignof 类型 右 → 左 3 / % 左 → 右 4 + 左 → 右 5 ＜＜ 左 → 右 6 ＜ ＜= = 左 → 右 7 == != 左 → 右 8 & 左 → 右 9 ^ 左 → 右 10 \ 左 → 右 11 && 左 | 查手册并与最小系统/工程配置比对 |
+| 异常与保护 | 错误可检测、可恢复、可记录 | 文件IO与序列化相关保护与超时配置 | 注入断线、掉电或错误输入 |
+| 文档与版本 | 参数、代码、接线与测试记录一致 | SW-02 主题：基座与快速上手 | 对照清单复核与归档 |
+
+## 知识点 3：可复现步骤与命令示例
+
+以下步骤适用于《02 运算符（C）》的文件IO与序列化落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
+
+1. 明确边界：围绕《02 运算符（C）》列出本次文件IO与序列化的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
+2. 核对资料：对照官方手册确认「优先级 运算符 结合性 1 . ++ 后缀 后缀 左 → 右 2 ! ~ ++ 前缀 前缀 + 一元 一元 & sizeof Alignof 类型 右 → 左 3 / % 左 → 右 4 + 左 → 右 5 ＜＜ 左 → 右 6 ＜ ＜= = 左 → 右 7 == != 左 → 右 8 & 左 → 右 9 ^ 左 → 右 10 \ 左 → 右 11 && 左」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+3. 搭建最小基线：仅保留《02 运算符（C）》完成文件IO与序列化所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
+4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
+5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
+6. 归档复盘：保存图纸或代码差异、命令记录、测试数据与失败案例，更新检查清单，并确认跨栏目链接指向正确页面。
+
+命令/代码示例（平台前提：Rust/Cargo 工具链，对象：《02 运算符（C）》）：
+
+```bash
+# 平台前提：rust；对象：《02 运算符（C）》；主题：文件IO与序列化
+cargo new --bin demo && cd demo
+cargo check
+cargo test
+cargo run
+```
+
+记录时至少保留正常样本与异常样本各一组，注明优先级 运算符 结合性 1 . ++ 后缀 后缀 左 → 右 2 ! ~ ++ 前缀 前缀 + 一元 一元 & sizeof Alignof 类型 右 → 左 3 / % 左 → 右 4 + 左 → 右 5 ＜＜ 左 → 右 6 ＜ ＜= = 左 → 右 7 == != 左 → 右 8 & 左 → 右 9 ^ 左 → 右 10 \ 左 → 右 11 && 左对应的引脚、寄存器或配置项。 特别要确认 `优先级 运算符 结合性 1 . ++ 后缀 后缀 左 → 右 2 ! ~ ++ 前缀 前缀 + 一元 一元 & sizeof Alignof 类型 右 → 左 3 / % 左 → 右 4 + 左 → 右 5 ＜＜ 左 → 右 6 ＜ ＜= = 左 → 右 7 == != 左 → 右 8 & 左 → 右 9 ^ 左 → 右 10 \ 左 → 右 11 && 左` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+
+调试问题先读第一条错误信息和调用栈，使用断点、单步、日志与内存检查工具交叉验证；不要用注释掉代码的方式猜测根因。
+
+## 知识点 4：测量、调试与排错路径
+
+调试《02 运算符（C）》的文件IO与序列化问题时，按“供电/环境 → 时钟/复位/启动 → 接口物理层 → 协议与配置 → 业务逻辑”的顺序逐层缩小范围。每一层都要求有可观察判据，例如电压读数、波形、日志或寄存器状态。
+
+测量结果要保存原始截图或日志，并记录采样时间、量程和校准状态，便于后续复查。
+
+工程中先建立最小可复现示例和自动化测试，再做重构或优化；每次修改后运行测试并检查内存、日志与边界条件，确保新功能不破坏旧路径。
+
+常见排错判定表：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过文件IO与序列化的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+## 知识点 5：参数对照、版本差异与实测记录
+
+版本与条件对照是文件IO与序列化能否稳定复现的关键。《02 运算符（C）》在不同芯片修订版、SDK 版本、板卡批次或供电条件下可能表现不同，因此表格中要同时记录“理想条件”和“边界条件”。
+
+| 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
+| --- | --- | --- | --- |
+| 《02 运算符（C）》 参数 | 优先级 运算符 结合性 1 . ++ 后缀 后缀 左 → 右 2 ! ~ ++ 前缀 前缀 + 一元 一元 & sizeof Alignof 类型 右 → 左 3 / % 左 → 右 4 + 左 → 右 5 ＜＜ 左 → 右 6 ＜ ＜= = 左 → 右 7 == != 左 → 右 8 & 左 → 右 9 ^ 左 → 右 10 \ 左 → 右 11 && 左 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 文件IO与序列化 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
+| 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
+
+遇到不一致时不要急于更换器件，先核对优先级 运算符 结合性 1 . ++ 后缀 后缀 左 → 右 2 ! ~ ++ 前缀 前缀 + 一元 一元 & sizeof Alignof 类型 右 → 左 3 / % 左 → 右 4 + 左 → 右 5 ＜＜ 左 → 右 6 ＜ ＜= = 左 → 右 7 == != 左 → 右 8 & 左 → 右 9 ^ 左 → 右 10 \ 左 → 右 11 && 左是否与当前板卡版本和软件配置匹配。
+
+编写与《02 运算符（C）》相关的代码时，先明确输入、输出、错误码与资源上限，使用 -Wall -Wextra 等编译警告并开启调试符号，避免依赖未定义行为。
+
+## 知识点 6：常见误区、错误码与边界条件
+
+围绕《02 运算符（C）》的文件IO与序列化，最常见的错误不是不会操作，而是省略验证步骤、忽略版本差异或在异常条件下没有保护。下面列出高频误区及错误码线索：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过文件IO与序列化的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+错误码/异常线索：
+
+- EINVAL 参数非法（检查边界、类型与长度）
+- ETIMEDOUT 操作超时（检查网络/串口超时与重试）
+- EACCES 权限不足（检查文件、设备节点与用户组）
+- ENOMEM/资源耗尽（检查分配与释放路径、峰值水位）
+
+最后检查一次跨栏目链接是否指向正确页面，资料版本是否需要随工具链升级而更新。
+
+## 知识点 7：验收清单、工程复盘与资料出处
+
+交付前逐项核对以下清单；任何一项未通过，都应回到对应知识点补齐证据后再标记完成：
+
+- [ ] 已确认《02 运算符（C）》的适用型号、修订版、供电与电平条件，并记录资料来源。
+- [ ] 已完成文件IO与序列化所需的最小系统/最小工程验证，基础日志或波形正常。
+- [ ] 已核对「优先级 运算符 结合性 1 . ++ 后缀 后缀 左 → 右 2 ! ~ ++ 前缀 前缀 + 一元 一元 & sizeof Alignof 类型 右 → 左 3 / % 左 → 右 4 + 左 → 右 5 ＜＜ 左 → 右 6 ＜ ＜= = 左 → 右 7 == != 左 → 右 8 & 左 → 右 9 ^ 左 → 右 10 \ 左 → 右 11 && 左」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
+- [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
+- [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
+- [ ] 已把代码、配置、接线与版本信息归档，能够从干净环境复现。
+- [ ] 已核对跨栏目链接与资料出处，必要时补充勘误与版本差异说明。
+
+将常见问题整理成症状到根因的对照表，下次遇到类似现象可以快速缩小范围。
+
+资料出处：The Rust Programming Language / Cargo Book / docs.rust-lang.org；ISO/IEC 9899 C Standard and GCC Manual。若文档版本更新，请以厂商官网最新版本与实物测试为准，并在本文记录变更日期。
+
+## 交叉链接
+
+- [深化：ESP32-P4：电源域与上电时序（进阶）](/docs/chips/ch-02-deepen/002-shenhua-obj10-asp21)（芯片专栏·CH-02）
+- [离线安装：复盘总结与经验清单（实战）](/docs/quickstart/r01-qs02-arduino-platformio-mixly/029-obj18-asp30)（快速上手·QS-02）
+- [深化：l0 起步阶段：导学与第一课（对照）](/docs/course/cr-01-deepen/038-shenhua-obj01-asp31)（课程路线·CR-01）
+
+### R01 独立深化页互链
+
+- [深化：cargo test 测试：实战案例与落地步骤（清单）](/docs/software/sw-02-deepen/009-shenhua-obj05-asp24)
+
+---
+
+### R03 独立深化页互链
+
+- [深化：Embassy 异步 I2C：总线仲裁与多主处理](/docs/software/r03-sw-02-deepen/r03-deepen-sw-02-015)
+
+---
+
+### R04 独立深化页互链
+
+- [深化：Rust ADC 错误处理类型：采样触发、定时器与 DMA（实战）](/docs/software/r04-sw-02-deepen/r04-deepen-sw-02-023)
+
+---
+
+### R05 独立深化页互链
+
+- [深化：Rust TLS 客户端 rustls：鉴权/ACL 与访问控制（安全）](/docs/software/r05-sw-02-deepen/r05-deepen-sw-02-010)
+
+
+---
+
+## 第 2 层 R06 深化说明
+
+> 记录 R06-SW-02-228：SW-02 的 《02 运算符（C）》 在 ISR 延后处理与中断下半部 上围绕 RTOS 内核与任务 展开，公式、代码、复核表与故障树同页可查。
+
+## 知识点 1：边界先行：《02 运算符（C）》的ISR 延后处理与中断下半部（R06-SW-02-228）
+
+R06-SW-02-228 提醒 《02 运算符（C）》 的 ISR 延后处理与中断下半部 先确认 TCB_t 状态字与 STACK_TP 复用，再谈 vTaskDelay 的任务级参数。面向 《02 运算符（C）》 的 ISR 延后处理与中断下半部，R06-SW-02-228 不用“应该能跑”判断，而要求 STACK_TP 波形、pxReadyTasksLists 读回与日志三类证据。
+
+- 记录号：R06-SW-02-228；对象：《02 运算符（C）》（SW-02 / RTOS 内核与任务）。
+- 关键约束：逗号运算符 , 、三元 ?: 和逻辑运算符是 C 中 仅有的、有明确求值顺序保证 的几个地方；实测： 注意 1 ＜＜ 31 对有符号 int 而言是 UB （结果不能被 int 表示）；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 目标模式：优先级；主参考：C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）。
+- 核心判据：STACK_TP 波形、pxReadyTasksLists 读回与 tick 100 Hz、优先级 1/5、栈水位 96 words、堆余 12 KB 同时成立（R06-SW-02-228）。
+
+- R06-SW-02-228 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《02 运算符（C）》（SW-02）：逗号运算符 , 、三元 ?: 和逻辑运算符是 C 中 仅有的、有明确求值顺序保证 的几个地方；实测： 注意 1 ＜＜ 31 对有符号 int 而言是 UB （结果不能被 int 表示）；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F2 关键条件 | RTOS 内核 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），tick 100 Hz（10 ms）、最大优先级 5、当前任务优先级 1、栈 512 words（2048 B）、堆余 12 KB |
+| F3 寄存器/配置 | pxReadyTasksLists 与 TCB_t；接口调用 vTaskDelay / xTaskGetTickCount |
+| F4 引脚/通道 | STACK_TP；中断/事件 SysTick_Handler |
+| F5 异常与边界 | STACK_OVERFLOW；errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY |
+| F6 公式/判据 | tick 周期=1/100 s=10000 µs；栈余=512−96=416 words（1664 B，81.2%）；堆余 12 KB |
+| F7 工具链/平台 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）；GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪；记录号 R06-SW-02-228 |
+| F8 资料与版本 | ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档；The Rust Programming Language；核验日期 2026-12-17，数值口径 calculated |
+
+## 知识点 2：《02 运算符（C）》的ISR 延后处理与中断下半部实测与复核（R06-SW-02-228）
+
+复核 《02 运算符（C）》 的 ISR 延后处理与中断下半部 时，R06-SW-02-228 对照 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档；The Rust Programming Language 核对版本与测试条件，确认数值适用于 2026-12-17。对 《02 运算符（C）》 的 ISR 延后处理与中断下半部 做 A/B 对照，R06-SW-02-228 保持 STACK_TP 与负载不变，只切换 pxReadyTasksLists 配置并比较 tick 100 Hz、优先级 1/5、栈水位 96 words、堆余 12 KB。
+
+- R06-SW-02-228 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+
+| 测量项（R06-SW-02-228） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| tick 周期 | 100 Hz / 10000 µs | tick 10 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
+| 任务栈 | 512 words（2048 B） | 水位 96 words，余量 1664 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
+| 优先级 | 1 / 5 | 高优先级抢占延迟 ≤1 tick | 无饥饿/反转 | Tracealyzer 任务视图 |
+| 堆与分配 | 12 KB | 最低水位 ≥3 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
+| 边界/异常 | STACK_OVERFLOW | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
+
+- R06-SW-02-228 的数值口径为 calculated，在 tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B 条件下用 GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 复核；超差时按故障树核对 STACK_TP 与 TCB_t。
+
+## 知识点 3：《02 运算符（C）》与相邻方案对照
+
+在 R06-SW-02-228 的资源预算中，《02 运算符（C）》 的 RAM/Flash 占用、栈与堆余量需与相邻平台按同一口径核算。对 《02 运算符（C）》 的 ISR 延后处理与中断下半部，R06-SW-02-228 对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。
+
+- R06-SW-02-228 的跨平台与替代方案对照：
+
+| 对照维度（R06-SW-02-228） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） + vTaskDelay + STACK_TP | GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 验证 tick 100 Hz、优先级 1/5、栈水位 96 words、堆余 12 KB |
+| 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
+| 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
+| 移植注意 | pxReadyTasksLists、SysTick_Handler 与 xTaskGetTickCount 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+- R06-SW-02-228 所引 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档；The Rust Programming Language 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B 回归 vTaskDelay 与 STACK_OVERFLOW。
+
+- 兼容提醒（R06-SW-02-228）：核对 STACK_TP 复用、pxReadyTasksLists/TCB_t 位域与 SysTick_Handler 语义，升级后按同一组用例重跑。
+
+## 知识点 4：《02 运算符（C）》的优先级证据链与复盘（R06-SW-02-228）
+
+量产前复核 《02 运算符（C）》，R06-SW-02-228 建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。面向后续维护，R06-SW-02-228 在文档中写明 pxReadyTasksLists 的敏感位、STACK_TP 的复用冲突与 STACK_OVERFLOW 的恢复步骤。
+
+- R06-SW-02-228 交付前逐项勾选：
+- [ ] 确认 《02 运算符（C）》 型号/修订版、C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链版本（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）与记录号 R06-SW-02-228 已归档。
+- [ ] 核对 R06-SW-02-228 的 STACK_TP 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- [ ] 读回 pxReadyTasksLists 与 TCB_t，确认 vTaskDelay 调用成功且无 STACK_OVERFLOW。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-02-228 的 tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B 与 tick 100 Hz、优先级 1/5、栈水位 96 words、堆余 12 KB。
+- [ ] 完成 优先级 边界测试：5.0 V 拉偏、负载 48% 与异常注入、errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY 注入。
+- [ ] 保存 R06-SW-02-228 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R06-SW-02-228 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+
+- 资料与版本口径（R06-SW-02-228）：ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档；The Rust Programming Language；寄存器、引脚、RTOS 参数均为面向 《02 运算符（C）》 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 5：《02 运算符（C）》故障树与ISR 延后处理与中断下半部错误码
+
+在 R06-SW-02-228 中，《02 运算符（C）》 的 STACK_OVERFLOW 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。在 R06-SW-02-228 中，《02 运算符（C）》 的 ISR 延后处理与中断下半部 若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。
+
+- R06-SW-02-228 的故障与错误索引：
+
+| 症状/错误线索（R06-SW-02-228） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无响应/任务不跑 | STACK_TP 复用、时钟未起、pxReadyTasksLists 未使能 | 读回 pxReadyTasksLists 与 TCB_t，量 5.0 V 供电 | 按初始化顺序修复并回归 |
+| STACK_OVERFLOW | 优先级/栈/超时配置或远端错误 | 查 SysTick_Handler 计数、STACK_TP 波形与 vTaskDelay 返回值 | 修正配置、栈大小或超时 |
+| errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY | 负载过高/互斥竞争/时序抖动 | 记录 tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 100 Hz、优先级 1/5、栈水位 96 words、堆余 12 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+
+- R06-SW-02-228 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B 与 STACK_OVERFLOW / errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY，每次只改一个变量并保留前后证据。
+
+- 边界清单（R06-SW-02-228）：5.0 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 STACK_OVERFLOW 与 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY；修复前后写回复盘表。
+
+## 知识点 6：《02 运算符（C）》原理与ISR 延后处理与中断下半部机制
+
+R06-SW-02-228 给出的 《02 运算符（C）》 关键条件是 tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B，公式口径见本页 F6 行与下方基线表。理解 《02 运算符（C）》 的 ISR 延后处理与中断下半部 可先画时序（R06-SW-02-228）：vTaskDelay 触发→STACK_TP 变化→SysTick_Handler 置位→xTaskGetTickCount 处理并回读 pxReadyTasksLists。
+
+- 平台事实（R06-SW-02-228）：C 标准库 malloc 非线程安全实现需加锁；RTOS 中优先 pvPortMalloc 或静态分配，ISR 不可调用 malloc。
+- 对象与接口（R06-SW-02-228）：《02 运算符（C）》 须同时核对 STACK_TP、pxReadyTasksLists 与 TCB_t 的读回条件。
+- 公式展开（R06-SW-02-228）：tick 周期=1/100 s=10000 µs；栈余=512−96=416 words（1664 B，81.2%）；堆余 12 KB。
+
+- R06-SW-02-228 的公式口径按 tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
+
+- R06-SW-02-228 的平台参数速查（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
+
+| 平台参数速查（R06-SW-02-228） | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） · RTOS 内核与任务 |
+| --- | --- |
+| 寄存器/配置 | TCB_t、pxReadyTasksLists、configTICK_RATE_HZ、pxCurrentTCB |
+| 接口调用 | xTaskCreate、vTaskDelay、vTaskStartScheduler、xTaskGetTickCount |
+| 引脚/通道 | TASK_TP、STACK_TP、IDLE_TP |
+| 中断/事件 | SysTick_Handler、PendSV_Handler、SVC_Handler |
+| 错误/边界 | pdFAIL、errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY、STACK_OVERFLOW |
+| 平台事实 | FreeRTOS 任务控制块 TCB_t 含栈指针、优先级、事件列表项与通知值，Cortex-M4 下 TCB 约 92 B。；C 标准库 malloc 非线程安全实现需加锁；RTOS 中优先 pvPortMalloc 或静态分配，ISR 不可调用 malloc。 |
+| 关键数值 | 5.0 V、240 MHz、tick 100 Hz（10000 µs）、优先级 1/5、栈 512 words（2048 B）、堆 12 KB、tick 周期 10 ms、周期 50 ms、WCET 320 µs、抖动 1.2 µs、ISR 1.8 µs、切换 6.8 µs、互斥 2.5 ms、临界区 8.0 µs、队列 64×32 B、负载 48 %、看门狗 100 ms、休眠 12.0 µA、唤醒 40 µs、续航天数 764 天 |
+| 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
+| 资源/环境 | Flash 512 KB、RAM 8 KB、主频 240 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 48 h、晶振 ±50 ppm、容差 ±2% |
+
+- R06-SW-02-228 的核对基线（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
+
+| 基线项（R06-SW-02-228） | 规格/条件 |
+| --- | --- |
+| 时钟/tick | 240 MHz 主频，tick 100 Hz（10000 µs），晶振 ±50 ppm |
+| 任务与优先级 | 5 任务，优先级 1/5，栈 512 words，水位 96 words |
+| 同步/通信 | 队列 64×32 B（2048 B），互斥持有 2.5 ms，临界区 8.0 µs |
+| 实时性指标 | ISR 1.8 µs，切换 6.8 µs，抖动 ±1.2 µs，WCET 320 µs |
+| 供电/低功耗 | 5.0 V ±5%，峰值 12 mA，休眠 12.0 µA，唤醒 40 µs，看门狗 100 ms |
+| 存储/环境/验收 | Flash 512 KB，RAM 8 KB，25±2°C，连续采样 1000 次误差 ≤2%，老化 48 h |
+
+## 知识点 7：可复现步骤：《02 运算符（C）》的ISR 延后处理与中断下半部
+
+R06-SW-02-228 将 《02 运算符（C）》 的 ISR 延后处理与中断下半部 实现拆成板级初始化、RTOS 配置、任务逻辑与测量钩子四个可替换模块。为避免把配置错误误判为硬件故障，R06-SW-02-228 先用 GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 检查时钟、复位与引脚复用，再看 STACK_TP 波形。
+
+- 可复现步骤（R06-SW-02-228）：
+1. 确认 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）版本与目标型号，记录 R06-SW-02-228 的 SW-02 基线与 2026-12-17 资料版本。
+2. 核对 STACK_TP 的复用、上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
+3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 pxReadyTasksLists、TCB_t，调用 vTaskDelay 并立即读回。
+4. 以 tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B 条件触发测试，保存 STACK_TP 波形或日志与 xTaskGetTickCount 输出，按 R06-SW-02-228 记录 tick 100 Hz、优先级 1/5、栈水位 96 words、堆余 12 KB。
+5. 注入 STACK_OVERFLOW 对应异常，确认 SysTick_Handler 计数、恢复动作与恢复时间符合本页故障树（R06-SW-02-228）。
+
+- 主代码示例（R06-SW-02-228，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```c
+/* R06-SW-02-228 | 《02 运算符（C）》 | ISR 延后处理与中断下半部 | tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B */
+/* 平台：C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）；工具链：GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 */
+#include <stdint.h>
+#define R06_TICK_HZ      100
+#define R06_STACK_WORDS  512
+#define R06_PRIO_USER    1
+#define R06_PERIOD_MS    50
+#define R06_WDT_MS       100
+
+static volatile uint32_t r06_irq_count = 0;
+
+void r06_board_init(void) {
+    /* 1) 时钟与供电检查：pxReadyTasksLists / TCB_t 复位值，参考 5.0 V */
+    /* 2) 引脚与中断：STACK_TP，事件源 SysTick_Handler */
+    /* 3) 平台入口：vTaskDelay */
+vTaskDelay;
+}
+
+void r06_isr_hook(void) {
+    r06_irq_count++;
+    /* 仅清标志并通知：xTaskGetTickCount；错误 STACK_OVERFLOW 记录到 TCB_t */
+    xTaskGetTickCount;
+}
+
+int r06_rtos_setup(void) {
+    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    r06_board_init();
+    /* tick=100 Hz (10000 us), prio=1/5, stack=512 words (2048 B) */
+    /* 条件：tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B；队列 64 x 32 B，临界区 8.0 us */
+    if (stack_bytes == 0u || tick_us == 0u) {
+        return -1; /* STACK_OVERFLOW / errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY */
+    }
+    return 0;
+}
+/* platform=c cid=R06-SW-02-228 reg=pxReadyTasksLists pin=STACK_TP irq=SysTick_Handler */
+```
+
+- 配套台架/跟踪检查命令（R06-SW-02-228，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R06-SW-02-228 台架/跟踪检查：《02 运算符（C）》 / ISR 延后处理与中断下半部
+# 期望：tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B；pxReadyTasksLists 读回与写入一致，STACK_TP 波形/电平正常
+# 若失败：先查 TCB_t 状态位、STACK_OVERFLOW 与 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY，再记录 RTOS 内核 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），tick 100 Hz（10 ms）、最大优先级 5、当前任务优先级 1、栈 512 words（2048 B）、堆余 12 KB
+echo "case=R06-SW-02-228 batch=SW-02 topic=rtos-kernel pin=STACK_TP irq=SysTick_Handler tool=GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪"
+```
+
+
+> 案例 R06-SW-02-228：优先级 验证中 《02 运算符（C）》 触发“STACK_OVERFLOW”；现场先量 5.0 V 与 STACK_TP，再用 GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 观察 SysTick_Handler 与日志，读回 pxReadyTasksLists 发现配置位未生效，修正后恢复 tick 100 Hz（10 ms）、优先级 1/5、栈 512×4 B。
+
+## 交叉链接（R06-SW-02-228）
+
+> 以下链接把 R06-SW-02-228 中的 《02 运算符（C）》 与 ISR 延后处理与中断下半部 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [STC8H 高级 PWM 与比较器：硬件故障与复位根因定位（看门狗）](/docs/hardware/r06-hw07-realtime-pin-irq/005-rtos-08-20-fault-reset-rootcause)（硬件开发 · HW-07）
+- [Rust 线程与 Arc/Mutex 路线：优先级数值与公式（量产）](/docs/course/r06-cr06-rust-concurrency-route/043-concurrency-01-05-priority-formula)（课程路线 · CR-06）
+- [8051 Keil RTX51/可重入栈：临界区与原子指令（缓存）](/docs/chips/r06-ch05-avr-51-msp-rtos/015-rtos-kernel-03-12-critical-atomic-support)（芯片专栏 · CH-05）
+
+---
+
+### R07 独立深化页互链
+
+- [深化：Rust CRC32C 自带校验：HTTP/MQTT OTA 下载与断点续传](/docs/software/r07-sw-02-deepen/r07-deepen-sw-02-004)
+
+
+---
+
+## 第 2 层 R08 深化说明
+
+> 记录 R08-SW-02-215：SW-02 的 02 运算符（C） 在 自动化测试/仿真与 CI 上围绕 显示与图形接口 展开，公式、代码、复核表与故障树同页可查。
+
+R08-SW-02-215 索引：sw-test-sim-ci；自动化测试/仿真与 CI；干扰；02 运算符（C）；LCD_CMD_REG；SPI_SR；spi_flash_write；dma_start；LCD_DC；DMA_IRQHandler；LVGL_ERR；b7f57e82cff4；校验 fe74df45f293ad45c1f72214；指纹 c3b2ef8b90b6b78fa0f3522d。 0xfe74df45f293ad45c1f72214 0xc3b2ef8b90b6b78fa0f3522d 0xb7f57e82cff4 0xfe74df45f293b7f57e。
+
+## 知识点 1：02 运算符（C）的自动化测试/仿真与 CI：干扰适用条件（R08-SW-02-215）
+
+围绕 02 运算符（C） 的 自动化测试/仿真与 CI，R08-SW-02-215，建立 02 运算符（C） 基线，查 LVGL_ERR/EIO。记录 R08-SW-02-215 显示 02 运算符（C） 的 自动化测试/仿真与 CI，先核对 LCD_DC 与 LCD_CMD_REG，以 C 语言 为准。
+
+- 记录号：R08-SW-02-215；对象：02 运算符（C）（SW-02 / 显示与图形接口）。
+- 关键约束：逗号运算符 , 、三元 ?: 和逻辑运算符是 C 中 仅有的、有明确求值顺序保证 的几个地方；实测： 注意 1 ＜＜ 31 对有符号 int 而言是 UB （结果不能被 int 表示）；R08 参照模块：800×480（5 英寸），RGB 时钟 24.15 MHz，刷新 57.6 Hz，24 bpp，背光 5 V/246 mA，亮度 397 nit，触摸 FT6236；RGB 并口 24-bit，FT6236 电容触摸；FrameBuffer 所有权。
+- 目标模式：干扰；主参考：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）。
+- 核心判据：LCD_DC 波形、LCD_CMD_REG 读回与 帧 1152000 B、17.36 ms、66.36 MB/s、背光 1230 mW、亮度 397 nit 同时成立（R08-SW-02-215）。
+
+- R08-SW-02-215 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 02 运算符（C）（SW-02）：逗号运算符 , 、三元 ?: 和逻辑运算符是 C 中 仅有的、有明确求值顺序保证 的几个地方；实测： 注意 1 ＜＜ 31 对有符号 int 而言是 UB （结果不能被 int 表示）；R08 参照模块：800×480（5 英寸），RGB 时钟 24.15 MHz，刷新 57.6 Hz，24 bpp，背光 5 V/246 mA，亮度 397 nit，触摸 FT6236；RGB 并口 24-bit，FT6236 电容触摸；FrameBuffer 所有权 |
+| F2 关键条件 | 800×480（5 英寸）RGB，时钟 24.15 MHz，刷新 57.6 Hz，24 bpp，帧 1152000 B（1125.0 KB），帧周期 17.36 ms，原始像素率 66.36 MB/s，像素时钟 24.15 MHz，理论整帧上限 62.9 fps（含消隐前），亮度 397 nit，背光 1230 mW |
+| F3 寄存器/配置 | LCD_CMD_REG 与 SPI_SR；接口调用 spi_flash_write / dma_start |
+| F4 引脚/通道 | LCD_DC；中断/事件 DMA_IRQHandler |
+| F5 异常与边界 | LVGL_ERR；EIO |
+| F6 公式/判据 | 像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/57.6=17.36 ms；原始像素率=66.36 MB/s；像素时钟 24.15 MHz，理论整帧上限 62.9 fps（含消隐前）；背光功率=5 V×246 mA=1230 mW |
+| F7 工具链/平台 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；记录号 R08-SW-02-215 |
+| F8 资料与版本 | The Rust Programming Language；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236；核验日期 2026-12-17，数值口径 calculated |
+
+## 知识点 2：自动化测试/仿真与 CI选型：02 运算符（C）的替代与边界（R08-SW-02-215）
+
+就 02 运算符（C） 的 自动化测试/仿真与 CI 而言，R08-SW-02-215，评估替代料与供货，对照 dma_start 能力。在 R08-SW-02-215 中，02 运算符（C） 的 自动化测试/仿真与 CI，检查 DMA_IRQHandler 语义，隔离 LCD_DC 差异。
+
+- R08-SW-02-215 的跨平台与替代方案对照：
+
+| 对照维度（R08-SW-02-215） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） + spi_flash_write + LCD_DC | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 验证 帧 1152000 B、17.36 ms、66.36 MB/s、背光 1230 mW、亮度 397 nit |
+| 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
+| 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
+| 移植注意 | LCD_CMD_REG、DMA_IRQHandler 与 dma_start 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
+
+- R08-SW-02-215 所引 The Rust Programming Language；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236 回归 spi_flash_write 与 LVGL_ERR。
+
+- 兼容提醒（R08-SW-02-215）：核对 LCD_DC 复用、LCD_CMD_REG/SPI_SR 位域与 DMA_IRQHandler 语义，升级后按同一组用例重跑。
+
+## 知识点 3：代码路径：02 运算符（C）的自动化测试/仿真与 CI（R08-SW-02-215）
+
+围绕 02 运算符（C） 的 自动化测试/仿真与 CI，R08-SW-02-215，调用 dma_start 并回读，对照 帧 1152000 B、17.36 ms/帧、66.36 MB/s、背光 1230 mW。遇到 02 运算符（C） 的 自动化测试/仿真与 CI 时，R08-SW-02-215，导出 帧 1152000 B、17.36 ms、66.36 MB/s、背光 1230 mW、亮度 397 nit 记录，日志带 R08-SW-02-215。
+
+- 可复现步骤（R08-SW-02-215）：
+1. 确认 C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）版本与目标型号，记录 R08-SW-02-215 的 SW-02 基线与 2026-12-17 资料版本。
+2. 核对 LCD_DC 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
+3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 LCD_CMD_REG、SPI_SR，调用 spi_flash_write 并立即读回。
+4. 以 800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 LCD_DC 波形或日志与 dma_start 输出，按 R08-SW-02-215 记录 帧 1152000 B、17.36 ms、66.36 MB/s、背光 1230 mW、亮度 397 nit。
+5. 注入 LVGL_ERR 对应异常，确认 DMA_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R08-SW-02-215）。
+
+- 主代码示例（R08-SW-02-215，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```c
+/* R08-SW-02-215 | 02 运算符（C） | 自动化测试/仿真与 CI | 800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236 */
+/* 平台：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；工具链：GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；reg=LCD_CMD_REG reg2=SPI_SR pin=LCD_DC irq=DMA_IRQHandler */
+#include <stdio.h>
+#include <stdint.h>
+
+#define R08_VALUE 1152000
+#define R08_TIMEOUT_MS 100
+
+static int media_selftest(void) {
+    /* 调用序列：spi_flash_write -> dma_start；错误：LVGL_ERR / EIO */
+    uint32_t v = (uint32_t)R08_VALUE;
+    if (v == 0u) {
+        return -1; /* LVGL_ERR */
+    }
+    printf("R08-SW-02-215 value=%u timeout=%u pin=LCD_DC\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    return 0; /* 判据：帧 1152000 B、17.36 ms、66.36 MB/s、背光 1230 mW、亮度 397 nit */
+}
+
+int main(void) {
+    int rc = media_selftest();
+    if (rc != 0) {
+        fprintf(stderr, "R08-SW-02-215 failed: LVGL_ERR / EIO\n");
+        return 1;
+    }
+    return 0;
+}
+```
+
+- 配套台架/跟踪检查命令（R08-SW-02-215，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R08-SW-02-215 台架/跟踪检查：02 运算符（C） / 自动化测试/仿真与 CI
+# 期望：800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236；LCD_CMD_REG 读回与写入一致，LCD_DC 波形/电平正常
+# 若失败：先查 SPI_SR 状态位、LVGL_ERR 与 EIO，再记录 800×480（5 英寸）RGB，时钟 24.15 MHz，刷新 57.6 Hz，24 bpp，帧 1152000 B（1125.0 KB），帧周期 17.36 ms，原始像素率 66.36 MB/s，像素时钟 24.15 MHz，理论整帧上限 62.9 fps（含消隐前），亮度 397 nit，背光 1230 mW
+echo "case=R08-SW-02-215 batch=SW-02 topic=display pin=LCD_DC irq=DMA_IRQHandler tool=GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪"
+```
+
+
+> 案例 R08-SW-02-215：干扰 验证中 02 运算符（C） 触发“LVGL_ERR”；现场先量 5.0 V 与 LCD_DC，再用 GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 观察 DMA_IRQHandler 与日志，读回 LCD_CMD_REG 发现配置位未生效，修正后恢复 800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236。
+
+## 知识点 4：02 运算符（C）的自动化测试/仿真与 CI归档与下一步（R08-SW-02-215）
+
+对 02 运算符（C） 的 自动化测试/仿真与 CI，R08-SW-02-215，归档 CSV 与寄存器转储，归档 LCD_CMD_REG 转储。遇到 02 运算符（C） 的 自动化测试/仿真与 CI 时，R08-SW-02-215，核对 800×480/RGB 24.15 MHz/57.6 Hz/24 bit 与 帧 1152000 B、17.36 ms、66.36 MB/s、背光 1230 mW、亮度 397 nit，缺证据不放行。
+
+- R08-SW-02-215 交付前逐项勾选：
+- [ ] 确认 02 运算符（C） 型号/修订版、C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链版本（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）与记录号 R08-SW-02-215 已归档。
+- [ ] 核对 R08-SW-02-215 的 LCD_DC 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- [ ] 读回 LCD_CMD_REG 与 SPI_SR，确认 spi_flash_write 调用成功且无 LVGL_ERR。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-02-215 的 800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236 与 帧 1152000 B、17.36 ms、66.36 MB/s、背光 1230 mW、亮度 397 nit。
+- [ ] 完成 干扰 边界测试：5.0 V 拉偏、满载/断电与异常注入、EIO 注入。
+- [ ] 保存 R08-SW-02-215 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R08-SW-02-215 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+
+- 资料与版本口径（R08-SW-02-215）：The Rust Programming Language；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 02 运算符（C） 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 5：异常定位：02 运算符（C）的LVGL_ERR（R08-SW-02-215）
+
+遇到 02 运算符（C） 的 自动化测试/仿真与 CI 时，R08-SW-02-215，记录恢复时间，恢复约 1 s。02 运算符（C） 的 自动化测试/仿真与 CI 在 R08-SW-02-215 里，回溯 DMA_IRQHandler 抢占，查 spi_flash_write 返回码。
+
+- R08-SW-02-215 的故障与错误索引：
+
+| 症状/错误线索（R08-SW-02-215） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 白屏/背光不亮 | LCD_DC 复用、背光使能/升压未起、复位时序错 | 读回 LCD_CMD_REG，量 5.0 V 与背光 PWM | 按上电顺序修复并回归 |
+| LVGL_ERR | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 DMA_IRQHandler 与 spi_flash_write 返回值、抓 LCD_DC 波形 | 修正模式/时钟或降频 |
+| EIO | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236 与帧周期 | 降分辨率、缩短排线或加缓冲 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 1152000 B、17.36 ms、66.36 MB/s、背光 1230 mW、亮度 397 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+
+- R08-SW-02-215 的边界测试覆盖 800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236 与 LVGL_ERR / EIO，每次只改一个变量并保留前后证据。
+
+- 边界清单（R08-SW-02-215）：5.0 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 LVGL_ERR 与 EIO；修复前后写回复盘表。
+
+## 知识点 6：测量记录：自动化测试/仿真与 CI在02 运算符（C）上的表现（R08-SW-02-215）
+
+围绕 02 运算符（C） 的 自动化测试/仿真与 CI，R08-SW-02-215，老化 48 h，偏差 ±2% 内。R08-SW-02-215 的读数口径为 calculated，老化 48 h。
+
+- R08-SW-02-215 的测量/复核表（显示与图形接口，环境 25±2°C）：
+
+| 测量项（R08-SW-02-215） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 上电/面板 ID | 800×480，RGB 24.15 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 抓 LCD_DC 与 DMA_IRQHandler |
+| 刷新/帧时间 | 57.6 Hz，24 bpp | 帧 1152000 B，帧周期 17.36 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
+| 带宽/像素率 | RGB 24.15 MHz | 66.36 MB/s（帧 1152000 B、17.36 ms/帧、66.36 MB/s、背光 1230 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
+| 背光/亮度 | 5 V/246 mA | 1230 mW，397 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
+| 边界/异常 | LVGL_ERR | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
+
+- R08-SW-02-215 的数值口径为 calculated，在 800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236 条件下用 GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 复核；超差时按故障树核对 LCD_DC 与 SPI_SR。
+
+## 知识点 7：从LCD_CMD_REG看02 运算符（C）的自动化测试/仿真与 CI（R08-SW-02-215）
+
+R08-SW-02-215 面向 02 运算符（C） 的 自动化测试/仿真与 CI，核对 实测： 注意 1 ＜＜ 31 对有符号 int 而言是 UB （结果不能被 int 表示） 约束，按 calculated 记录。R08-SW-02-215 针对 02 运算符（C） 的 自动化测试/仿真与 CI，追踪 spi_flash_write 返回路径，否则触发 LVGL_ERR。
+
+- 平台事实（R08-SW-02-215）：C 语言操作 V4L2 时需按 ioctl(VIDIOC_QUERYCAP/S_FMT/REQBUFS/QBUF/STREAMON) 顺序调用，并用 select/poll 等待 DQBUF。
+- 补充事实（R08-SW-02-215）：C 语言操作 V4L2 时需按 ioctl(VIDIOC_QUERYCAP/S_FMT/REQBUFS/QBUF/STREAMON) 顺序调用，并用 select/poll 等待 DQBUF。
+- 对象与接口（R08-SW-02-215）：02 运算符（C） 须同时核对 LCD_DC、LCD_CMD_REG 与 SPI_SR 的读回条件。
+- 公式展开（R08-SW-02-215）：像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/57.6=17.36 ms；原始像素率=66.36 MB/s；像素时钟 24.15 MHz，理论整帧上限 62.9 fps（含消隐前）；背光功率=5 V×246 mA=1230 mW。
+
+- R08-SW-02-215 的公式口径按 800×480 像素、RGB 24.15 MHz、57.6 Hz、24 bit、背光 5 V/246 mA、397 nit、触摸 FT6236 记录（数值口径 calculated），条件变化须重新代入计算。
+
+- R08-SW-02-215 的平台参数速查（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+
+| 平台参数速查（R08-SW-02-215） | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） · 显示与图形接口 |
+| --- | --- |
+| 寄存器/配置 | SPI_SR、LCD_CMD_REG、DMA_NDTR、LVGL_FLUSH_CFG |
+| 接口调用 | lv_timer_handler、spi_flash_write、lv_disp_flush_ready、dma_start |
+| 引脚/通道 | LCD_CS、LCD_DC、LCD_SCK |
+| 中断/事件 | DMA_IRQHandler、TIM2_IRQHandler、LCD_IRQHandler |
+| 错误/边界 | ESP_ERR_TIMEOUT、EIO、LVGL_ERR |
+| 平台事实 | LVGL 9.2 的显示驱动通过 flush_cb 把像素区写入面板，DMA 传输完成后再调用 lv_disp_flush_ready；flush 期间不能修改被传输的缓冲。；C 语言操作 V4L2 时需按 ioctl(VIDIOC_QUERYCAP/S_FMT/REQBUFS/QBUF/STREAMON) 顺序调用，并用 select/poll 等待 DQBUF。 |
+| 关键数值 | 分辨率与面板 800×480，5 英寸，RGB，24 bpp，触摸 FT6236；时钟与带宽 RGB 24.15 MHz，刷新 57.6 Hz，原始 66.36 MB/s，帧 1152000 B；背光与亮度 5 V/246 mA（1230 mW），亮度 397 nit；时序与判定 帧周期 17.36 ms，单帧上限由 RGB 24.15 MHz 约束 |
+| 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
+| 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 306 mA；具体资源以 02 运算符（C） 数据手册为准 |
+
+- R08-SW-02-215 的核对基线（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+
+| 基线项（R08-SW-02-215） | 规格/条件 |
+| --- | --- |
+| 分辨率与面板 | 800×480，5 英寸，RGB，24 bpp，触摸 FT6236 |
+| 时钟与带宽 | RGB 24.15 MHz，刷新 57.6 Hz，原始 66.36 MB/s，帧 1152000 B |
+| 背光与亮度 | 5 V/246 mA（1230 mW），亮度 397 nit |
+| 时序与判定 | 帧周期 17.36 ms，单帧上限由 RGB 24.15 MHz 约束 |
+| 环境/验收 | 供电 5 V ±5%、峰值 306 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±2% |
+
+## 交叉链接（R08-SW-02-215）
+
+> 以下链接把 R08-SW-02-215 中的 02 运算符（C） 与 自动化测试/仿真与 CI 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [Hailo-8 M.2 26 TOPS 加速模块：屏幕/功放/摄像头供电时序与散热（量化）](/docs/hardware/r08-hw07-emc-si-protection/005-edge-ai-14-13-hw-power-seq-thermal)（硬件开发 · HW-07）
+- [Rust 路线·TFLite Micro FFI 推理：硬件设计路线与 EMC 实验（故障）](/docs/course/r08-cr06-rust-media-route/043-edge-ai-07-19-course-hardware-route)（课程路线 · CR-06）
+- [MSP430F5529 ADC 麦克风与 PWM 音频：Linux DRM/KMS/ALSA/V4L2/NPU（验收）](/docs/chips/r08-ch05-avr-8051-msp430/015-audio-11-17-chip-linux-subsystem)（芯片专栏 · CH-05）

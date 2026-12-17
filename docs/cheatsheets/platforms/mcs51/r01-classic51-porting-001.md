@@ -1,0 +1,111 @@
+---
+title: "经典 8051 移植/验证速查表：从 经典 8051 迁到 STC89：GPIO 与引脚映射（AT89C51 · R01-001）"
+description: "经典 8051 移植/验证速查表：从 经典 8051 迁到 STC89：GPIO 与引脚映射；适用 AT89C51 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/mcs51"
+  - "sheet-type/移植/验证"
+  - "round/r01"
+category: "硬件速查表"
+platform: "mcs51"
+sheet_type: "移植/验证"
+round: "R01"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "经典 8051 / AT89C51 / Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92"
+sources:
+  - "Atmel AT89S52 Datasheet（1919D）, I/O Ports / Timers / UART / Interrupts"
+  - "STC89C52RC/RD+ Series Datasheet（STC 官方，2021 修订）"
+  - "Keil C51 User's Guide & 8051 Instruction Set Manual"
+  - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
+---
+
+# 经典 8051 移植/验证速查表：从 经典 8051 迁到 STC89：GPIO 与引脚映射（AT89C51 · R01-001）
+
+> **适用型号/版本**：经典 8051（代表型号：AT89C51）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+
+## 适用范围与版本
+
+- 适用型号：AT89C51（经典 8051）
+- 芯片/内核：8051 8-bit，12T 架构，11.0592/12 MHz
+- 存储/SDK 版本：4–64 KB Flash，128–1024 B RAM，2 KB EEPROM（按型号）；Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92
+- 文档版本：Atmel AT89S52 Datasheet（1919D）, I/O Ports / Timers / UART / Interrupts
+- 表型/平台组：移植/验证（mcs51）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **存储与配置迁移**：源（经典 8051）经典 8051：4–64 KB Flash，128–1024 B RAM，2 KB EEPROM（按型号）；目标（STC89）STC89：8–64 KB Flash，512 B–1280 B RAM，内置 EEPROM（RD+ 型号 8–32 KB）；迁移动作/验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
+2. **回归验证与验收** — 经典 8051 侧：源平台基线：经典 8051；STC89 侧：目标平台：STC89；从 经典 8051 迁到 STC89 时执行并验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
+3. **GPIO 上电默认态与输出驱动**：源（经典 8051）经典 8051 上电默认：5V（STC89C52 4.0–5.5V）；TTL 5V 逻辑，3.3V 外设需电平匹配；输出能力见数据手册；目标（STC89）STC89 上电默认：5V（LE 后缀 3.3V）；P0 开漏需外接上拉；输出能力见数据手册；迁移动作/验收：列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换。
+4. **中断与定时器** — 经典 8051 侧：经典 8051：8051 8-bit，12T 架构，11.0592/12 MHz 的中断/定时器体系；STC89 侧：STC89：8051 8-bit，12T/6T 双模式，最高 40 MHz（STC89 系列） 的中断/定时器体系；从 经典 8051 迁到 STC89 时执行并验收：重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语。
+5. **烧录与调试**：源（经典 8051）经典 8051：`sdcc -mmcs51 --model-large main.c`；目标（STC89）STC89：`sdcc -mmcs51 --model-large main.c`；迁移动作/验收：替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段。
+6. **工具链构建** — 经典 8051 侧：经典 8051：`UV4 -b project.uvproj -o build_log.txt`；STC89 侧：STC89：`UV4 -b project.uvproj -o build_log.txt`；从 经典 8051 迁到 STC89 时执行并验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
+7. **时钟与主频**：源（经典 8051）经典 8051：8051 8-bit，12T 架构，11.0592/12 MHz；目标（STC89）STC89：8051 8-bit，12T/6T 双模式，最高 40 MHz（STC89 系列）；迁移动作/验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
+8. **启动配置与下载** — 经典 8051 侧：经典 8051 启动/调试：冷启动 ISP / RST 高有效、UART ISP (P3.0/P3.1)；STC89 侧：STC89 启动/调试：冷启动 ISP（P3.0/P3.1）、UART ISP；从 经典 8051 迁到 STC89 时执行并验收：迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式。
+9. **安全/量产配置与回归归档**：源（经典 8051）经典 8051：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92；目标（STC89）STC89：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0；迁移动作/验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
+10. **串口与总线引脚** — 经典 8051 侧：经典 8051：I2C P2.1（软件 I2C）/P2.0（软件 I2C），SPI P1.5/P1.7，UART P3.1 (TXD)/P3.0 (RXD)；STC89 侧：STC89：I2C P2.1（软件 I2C）/P2.0（软件 I2C），SPI P1.5/P1.7，UART P3.1 (TXD)/P3.0 (RXD)；从 经典 8051 迁到 STC89 时执行并验收：逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突。
+11. **RTC/低功耗时钟**：源（经典 8051）经典 8051：8051 8-bit，12T 架构，11.0592/12 MHz；目标（STC89）STC89：8051 8-bit，12T/6T 双模式，最高 40 MHz（STC89 系列）；迁移动作/验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
+12. **外设寄存器模型** — 经典 8051 侧：源外设示例：GPIO 端口 P0–P3（P0/P1/P2/P3 锁存器（SFR 0x80/0x90/0xA0/0xB0）；PnM0/PnM1（STC15/8 模式寄存器））；定时器 0/1（TMOD / TCON / TH0 / TL0 / TH1 / TL1；AUXR（STC15/8 分频与 1T 控制））；STC89 侧：目标外设示例：GPIO 端口 P0–P3（P0/P1/P2/P3 锁存器（SFR 0x80/0x90/0xA0/0xB0）；PnM0/PnM1（STC15/8 模式寄存器））；定时器 0/1（TMOD / TCON / TH0 / TL0 / TH1 / TL1；AUXR（STC15/8 分频与 1T 控制））；从 经典 8051 迁到 STC89 时执行并验收：用目标 HAL/LL 或 SDK 重建外设初始化；核对寄存器名/位域/时钟使能/复位值差异，不直接复制寄存器操作。
+
+## 对照表
+
+| 迁移项 | 源平台：经典 8051 | 目标平台：STC89 | 迁移动作/验收 |
+| --- | --- | --- | --- |
+| 存储与配置迁移 | 经典 8051：4–64 KB Flash，128–1024 B RAM，2 KB EEPROM（按型号） | STC89：8–64 KB Flash，512 B–1280 B RAM，内置 EEPROM（RD+ 型号 8–32 KB） | 迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份 |
+| 回归验证与验收 | 源平台基线：经典 8051 | 目标平台：STC89 | 按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号 |
+| GPIO 上电默认态与输出驱动 | 经典 8051 上电默认：5V（STC89C52 4.0–5.5V）；TTL 5V 逻辑，3.3V 外设需电平匹配；输出能力见数据手册 | STC89 上电默认：5V（LE 后缀 3.3V）；P0 开漏需外接上拉；输出能力见数据手册 | 列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换 |
+| 中断与定时器 | 经典 8051：8051 8-bit，12T 架构，11.0592/12 MHz 的中断/定时器体系 | STC89：8051 8-bit，12T/6T 双模式，最高 40 MHz（STC89 系列） 的中断/定时器体系 | 重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语 |
+| 烧录与调试 | 经典 8051：'sdcc -mmcs51 --model-large main.c' | STC89：'sdcc -mmcs51 --model-large main.c' | 替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段 |
+| 工具链构建 | 经典 8051：'UV4 -b project.uvproj -o build_log.txt' | STC89：'UV4 -b project.uvproj -o build_log.txt' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
+
+## 命令 / 代码片段
+
+```bash
+# 目标平台 bring-up / 迁移验证命令：STC89
+# 主题：从 经典 8051 迁到 STC89：GPIO 与引脚映射
+# Keil C51 编译（Keil C51 v9.61 / uVision 5）
+UV4 -b project.uvproj -o build_log.txt
+# SDCC 编译（SDCC 4.4.0）
+sdcc -mmcs51 --model-large main.c
+# 生成 HEX（SDCC 4.4.0）
+packihx main.ihx > main.hex
+# STC-ISP 下载（STC-ISP v6.92）
+STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标板断电再上电
+```
+
+## 使用与核验建议
+
+用于 经典 8051 项目评审时，可按「从 经典 8051 迁到 STC89：GPIO 与引脚映射」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 AT89C51 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+
+## 易错点与边界条件
+
+- 易错点：**存储与配置迁移**：源（经典 8051）经典 8051：4–64 KB Flash，128–1024 B RAM，2 KB EEPROM（按型号）；目标（STC89）STC89：8–64 KB Flash，512 B–1280 B RAM，内置 EEPROM（RD+ 型号 8–32 KB）；迁移动作/验收：迁移分区。
+- 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 经典 8051 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+
+## 迁移步骤（从 经典 8051 迁到 STC89）
+
+- 从 经典 8051 迁到 STC89 的步骤 1：冻结源工程与测试基线，备份源固件、配置、所有引脚/时钟/外设表与当前可复现构建命令。
+- 从 经典 8051 迁到 STC89 的步骤 2：做目标平台最小系统 bring-up（供电、复位、时钟、调试/串口），先跑通点灯与串口日志。
+- 从 经典 8051 迁到 STC89 的步骤 3：按迁移对照表逐项替换引脚复用、时钟树、GPIO/总线/中断/定时器/DMA 与存储驱动，每改一项立即上板验证。
+- 从 经典 8051 迁到 STC89 的步骤 4：重跑外设与边界测试（满负载/低功耗/掉电/错误注入），对比源平台指标并记录差异。
+- 从 经典 8051 迁到 STC89 的步骤 5：锁定工具链/固件版本与下载恢复路径，评审迁移清单后归档回归报告。
+
+## 来源与口径
+
+- Atmel AT89S52 Datasheet（1919D）, I/O Ports / Timers / UART / Interrupts
+- STC89C52RC/RD+ Series Datasheet（STC 官方，2021 修订）
+- Keil C51 User's Guide & 8051 Instruction Set Manual
+- 源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）
+
+- 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：移植/验证 / r01-classic51-porting-002](./r01-classic51-porting-002.md)

@@ -1,0 +1,108 @@
+---
+title: "X-05 版本与工具链（R06 专题索引）"
+description: "X-05 版本与工具链 R06 专题索引：共 60 节新建内容，与 R01–R05 累计 250 节。"
+tags:
+  - "round/r06"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "topic/x-toolchain"
+category: "Rust 教程"
+round: "R06"
+updated: "2026-12-17"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
+verified_at: "2026-12-17"
+---
+# X-05 版本与工具链（R06 专题索引）
+
+> 本专题 R06 新建 **60** 节，与 R01 的 **20** 节、R02 的 **30** 节、R03 的 **40** 节、R04 的 **50** 节、R05 的 **50** 节累计 **250** 节（本索引页不计入正文计数）。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-17）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ [R01 同专题索引](../r01-toolchain/index.mdx) ｜ [R02 同专题索引](../r02-toolchain/index.mdx) ｜ [R03 同专题索引](../r03-toolchain/index.mdx) ｜ [R04 同专题索引](../r04-toolchain/index.mdx) ｜ [R05 同专题索引](../r05-toolchain/index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 专题目录（R06，60 节）
+
+1. [X-05 版本与工具链 r06-tc-01：R06 版本记录：Rust 1.85 与 edition 2024 发布项核验](./r06-tc-01.md) — `r06-tc-01`
+2. [X-05 版本与工具链 r06-tc-02：R06 版本记录：rust-toolchain.toml channel 固定核验](./r06-tc-02.md) — `r06-tc-02`
+3. [X-05 版本与工具链 r06-tc-03：R06 版本记录：rustup show active-toolchain 核验](./r06-tc-03.md) — `r06-tc-03`
+4. [X-05 版本与工具链 r06-tc-04：R06 版本记录：rustup component list 组件核验](./r06-tc-04.md) — `r06-tc-04`
+5. [X-05 版本与工具链 r06-tc-05：R06 版本记录：rustup target list 目标核验](./r06-tc-05.md) — `r06-tc-05`
+6. [X-05 版本与工具链 r06-tc-06：R06 版本记录：rustc version verbose 核验](./r06-tc-06.md) — `r06-tc-06`
+7. [X-05 版本与工具链 r06-tc-07：R06 版本记录：rustc print cfg 平台条件核验](./r06-tc-07.md) — `r06-tc-07`
+8. [X-05 版本与工具链 r06-tc-08：R06 版本记录：rustc print target-list 目标枚举核验](./r06-tc-08.md) — `r06-tc-08`
+9. [X-05 版本与工具链 r06-tc-09：R06 版本记录：rustc explain 错误码核验](./r06-tc-09.md) — `r06-tc-09`
+10. [X-05 版本与工具链 r06-tc-10：R06 版本记录：cargo 与 rustc 版本匹配核验](./r06-tc-10.md) — `r06-tc-10`
+11. [X-05 版本与工具链 r06-tc-11：R06 版本记录：MSRV 声明与最低版本验证](./r06-tc-11.md) — `r06-tc-11`
+12. [X-05 版本与工具链 r06-tc-12：R06 版本记录：edition 迁移检查与 cargo fix 核验](./r06-tc-12.md) — `r06-tc-12`
+13. [X-05 版本与工具链 r06-tc-13：R06 版本记录：unsafe extern 2024 语法核验](./r06-tc-13.md) — `r06-tc-13`
+14. [X-05 版本与工具链 r06-tc-14：R06 版本记录：rustfmt 版本与配置核验](./r06-tc-14.md) — `r06-tc-14`
+15. [X-05 版本与工具链 r06-tc-15：R06 版本记录：clippy 工具链与 lint 集合核验](./r06-tc-15.md) — `r06-tc-15`
+16. [X-05 版本与工具链 r06-tc-16：R06 版本记录：Cargo workspace resolver 2 配置核验](./r06-tc-16.md) — `r06-tc-16`
+17. [X-05 版本与工具链 r06-tc-17：R06 版本记录：workspace.package 字段继承核验](./r06-tc-17.md) — `r06-tc-17`
+18. [X-05 版本与工具链 r06-tc-18：R06 版本记录：workspace.dependencies 版本核验](./r06-tc-18.md) — `r06-tc-18`
+19. [X-05 版本与工具链 r06-tc-19：R06 版本记录：optional 依赖 dep 特性核验](./r06-tc-19.md) — `r06-tc-19`
+20. [X-05 版本与工具链 r06-tc-20：R06 版本记录：feature 组合矩阵核验](./r06-tc-20.md) — `r06-tc-20`
+21. [X-05 版本与工具链 r06-tc-21：R06 版本记录：Cargo.lock 提交与解析核验](./r06-tc-21.md) — `r06-tc-21`
+22. [X-05 版本与工具链 r06-tc-22：R06 版本记录：cargo tree 重复版本核验](./r06-tc-22.md) — `r06-tc-22`
+23. [X-05 版本与工具链 r06-tc-23：R06 版本记录：cargo metadata 依赖审计核验](./r06-tc-23.md) — `r06-tc-23`
+24. [X-05 版本与工具链 r06-tc-24：R06 版本记录：cargo package 文件清单核验](./r06-tc-24.md) — `r06-tc-24`
+25. [X-05 版本与工具链 r06-tc-25：R06 版本记录：cargo publish dry-run 核验](./r06-tc-25.md) — `r06-tc-25`
+26. [X-05 版本与工具链 r06-tc-26：R06 版本记录：build.rs rerun 条件核验](./r06-tc-26.md) — `r06-tc-26`
+27. [X-05 版本与工具链 r06-tc-27：R06 版本记录：profile.release LTO strip 核验](./r06-tc-27.md) — `r06-tc-27`
+28. [X-05 版本与工具链 r06-tc-28：R06 版本记录：cargo vendor 离线构建核验](./r06-tc-28.md) — `r06-tc-28`
+29. [X-05 版本与工具链 r06-tc-29：R06 版本记录：CI 缓存键分层核验](./r06-tc-29.md) — `r06-tc-29`
+30. [X-05 版本与工具链 r06-tc-30：R06 版本记录：CI 多目标矩阵核验](./r06-tc-30.md) — `r06-tc-30`
+31. [X-05 版本与工具链 r06-tc-31：R06 版本记录：交叉编译链接器配置核验](./r06-tc-31.md) — `r06-tc-31`
+32. [X-05 版本与工具链 r06-tc-32：R06 版本记录：Docker 多阶段构建缓存核验](./r06-tc-32.md) — `r06-tc-32`
+33. [X-05 版本与工具链 r06-tc-33：R06 版本记录：制品校验和与发布核验](./r06-tc-33.md) — `r06-tc-33`
+34. [X-05 版本与工具链 r06-tc-34：R06 版本记录：cargo audit 公告扫描核验](./r06-tc-34.md) — `r06-tc-34`
+35. [X-05 版本与工具链 r06-tc-35：R06 版本记录：cargo deny 许可证策略核验](./r06-tc-35.md) — `r06-tc-35`
+36. [X-05 版本与工具链 r06-tc-36：R06 版本记录：embedded-hal 1.0 API 版本核验](./r06-tc-36.md) — `r06-tc-36`
+37. [X-05 版本与工具链 r06-tc-37：R06 版本记录：embedded-hal-async 版本核验](./r06-tc-37.md) — `r06-tc-37`
+38. [X-05 版本与工具链 r06-tc-38：R06 版本记录：embedded-hal-bus 版本核验](./r06-tc-38.md) — `r06-tc-38`
+39. [X-05 版本与工具链 r06-tc-39：R06 版本记录：embedded-io 版本核验](./r06-tc-39.md) — `r06-tc-39`
+40. [X-05 版本与工具链 r06-tc-40：R06 版本记录：embedded-can 版本核验](./r06-tc-40.md) — `r06-tc-40`
+41. [X-05 版本与工具链 r06-tc-41：R06 版本记录：embassy-executor 版本核验](./r06-tc-41.md) — `r06-tc-41`
+42. [X-05 版本与工具链 r06-tc-42：R06 版本记录：embassy-time 版本核验](./r06-tc-42.md) — `r06-tc-42`
+43. [X-05 版本与工具链 r06-tc-43：R06 版本记录：embassy-sync 版本核验](./r06-tc-43.md) — `r06-tc-43`
+44. [X-05 版本与工具链 r06-tc-44：R06 版本记录：embassy-stm32 feature 核验](./r06-tc-44.md) — `r06-tc-44`
+45. [X-05 版本与工具链 r06-tc-45：R06 版本记录：embassy-nrf 版本核验](./r06-tc-45.md) — `r06-tc-45`
+46. [X-05 版本与工具链 r06-tc-46：R06 版本记录：embassy-rp 版本核验](./r06-tc-46.md) — `r06-tc-46`
+47. [X-05 版本与工具链 r06-tc-47：R06 版本记录：cortex-m 版本核验](./r06-tc-47.md) — `r06-tc-47`
+48. [X-05 版本与工具链 r06-tc-48：R06 版本记录：cortex-m-rt 版本核验](./r06-tc-48.md) — `r06-tc-48`
+49. [X-05 版本与工具链 r06-tc-49：R06 版本记录：critical-section 版本核验](./r06-tc-49.md) — `r06-tc-49`
+50. [X-05 版本与工具链 r06-tc-50：R06 版本记录：heapless 版本核验](./r06-tc-50.md) — `r06-tc-50`
+51. [X-05 版本与工具链 r06-tc-51：R06 版本记录：defmt 与 defmt-rtt 版本核验](./r06-tc-51.md) — `r06-tc-51`
+52. [X-05 版本与工具链 r06-tc-52：R06 版本记录：panic-halt 与 panic-probe 版本核验](./r06-tc-52.md) — `r06-tc-52`
+53. [X-05 版本与工具链 r06-tc-53：R06 版本记录：probe-rs 烧录命令核验](./r06-tc-53.md) — `r06-tc-53`
+54. [X-05 版本与工具链 r06-tc-54：R06 版本记录：probe-rs 目标配置核验](./r06-tc-54.md) — `r06-tc-54`
+55. [X-05 版本与工具链 r06-tc-55：R06 版本记录：RTIC 与 PAC 兼容核验](./r06-tc-55.md) — `r06-tc-55`
+56. [X-05 版本与工具链 r06-tc-56：R06 版本记录：rtic-monotonics 版本核验](./r06-tc-56.md) — `r06-tc-56`
+57. [X-05 版本与工具链 r06-tc-57：R06 版本记录：tokio 版本与 feature 核验](./r06-tc-57.md) — `r06-tc-57`
+58. [X-05 版本与工具链 r06-tc-58：R06 版本记录：serde 与 serde_json 版本核验](./r06-tc-58.md) — `r06-tc-58`
+59. [X-05 版本与工具链 r06-tc-59：R06 版本记录：thiserror 与 anyhow 版本核验](./r06-tc-59.md) — `r06-tc-59`
+60. [X-05 版本与工具链 r06-tc-60：R06 版本记录：tracing 与 subscriber 版本核验](./r06-tc-60.md) — `r06-tc-60`
+
+## 累计节数统计
+
+| 批次 | 节数 | 目录 |
+| --- | ---: | --- |
+| R01 | 20 | `r01-toolchain` |
+| R02 | 30 | `r02-toolchain` |
+| R03 | 40 | `r03-toolchain` |
+| R04 | 50 | `r04-toolchain` |
+| R05 | 50 | `r05-toolchain` |
+| R06 | 60 | `r06-toolchain` |
+| 合计 | 250 | 不含索引页 |
+
+[//]: # (R07_TOPIC_LINK_START)
+## R07 新增入口
+
+本专题在 R01 的 20 节、R02 的 30 节、R03 的 40 节、R04 的 50 节、R05 的 50 节与 R06 的 60 节基础上，R07 新建 [X-05 版本与工具链（R07）](../r07-toolchain/index.mdx) 共 70 节（累计 320 节，不含索引页）。
+[//]: # (R07_TOPIC_LINK_END)
+
+[//]: # (R08_TOPIC_LINK_START)
+## R08 新增入口
+
+本专题在 R01 的 20 节、R02 的 30 节、R03 的 40 节、R04 的 50 节、R05 的 50 节、R06 的 60 节、R07 的 70 节 基础上，R08 新建 [X-05 版本与工具链（R08）](../r08-toolchain/index.mdx) 共 80 节（累计 400 节，不含索引页）。
+[//]: # (R08_TOPIC_LINK_END)

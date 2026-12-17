@@ -1,0 +1,320 @@
+---
+title: "C10 错误处理 · 章节索引"
+description: "C10 错误处理 章节索引：用 Result、问号运算符、自定义错误与上下文包装构建清晰的错误链，区分可恢复错误与 panic 边界"
+tags:
+  - "round/r01"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "c10-error-handling"
+category: "Rust 教程"
+round: "R01"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+---
+
+# C10 错误处理
+
+> 本章共 **25 节**。用 Result、问号运算符、自定义错误与上下文包装构建清晰的错误链，区分可恢复错误与 panic 边界。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 本章节目
+
+1. [C10 错误处理 实验 01：Result 匹配与解包](./r01-lab-01.md) — `r01-lab-01`
+2. [C10 错误处理 实验 02：问号运算符传播](./r01-lab-02.md) — `r01-lab-02`
+3. [C10 错误处理 实验 03：自定义错误枚举](./r01-lab-03.md) — `r01-lab-03`
+4. [C10 错误处理 实验 04：From 转换错误](./r01-lab-04.md) — `r01-lab-04`
+5. [C10 错误处理 实验 05：Box dyn Error](./r01-lab-05.md) — `r01-lab-05`
+6. [C10 错误处理 实验 06：main 返回 Result](./r01-lab-06.md) — `r01-lab-06`
+7. [C10 错误处理 实验 07：错误上下文包装](./r01-lab-07.md) — `r01-lab-07`
+8. [C10 错误处理 实验 08：panic 与 catch_unwind](./r01-lab-08.md) — `r01-lab-08`
+9. [C10 错误处理 实验 09：Option 转 Result](./r01-lab-09.md) — `r01-lab-09`
+10. [C10 错误处理 实验 10：多个错误合并](./r01-lab-10.md) — `r01-lab-10`
+11. [C10 错误处理 实验 11：错误日志与 Display](./r01-lab-11.md) — `r01-lab-11`
+12. [C10 错误处理 实验 12：错误处理 CLI 实验](./r01-lab-12.md) — `r01-lab-12`
+13. [C10 错误处理 错误案例 01：E0277 问号无法转换错误类型](./r01-err-01.md) — `r01-err-01`
+14. [C10 错误处理 错误案例 02：E0308 Result 分支类型不一致](./r01-err-02.md) — `r01-err-02`
+15. [C10 错误处理 错误案例 03：E0599 unwrap_or_else 用法错误](./r01-err-03.md) — `r01-err-03`
+16. [C10 错误处理 错误案例 04：E0382 错误值被移动](./r01-err-04.md) — `r01-err-04`
+17. [C10 错误处理 错误案例 05：E0505 借用与返回错误](./r01-err-05.md) — `r01-err-05`
+18. [C10 错误处理 错误案例 06：E0716 临时错误上下文借用](./r01-err-06.md) — `r01-err-06`
+19. [C10 错误处理 API 与工具链 01：std::error::Error trait](./r01-api-01.md) — `r01-api-01`
+20. [C10 错误处理 API 与工具链 02：Result 组合子大全](./r01-api-02.md) — `r01-api-02`
+21. [C10 错误处理 API 与工具链 03：anyhow Context 与 bail](./r01-api-03.md) — `r01-api-03`
+22. [C10 错误处理 API 与工具链 04：thiserror 派生错误](./r01-api-04.md) — `r01-api-04`
+23. [C10 错误处理 习题讲解 01：概念：panic 与 Result 边界](./r01-ex-01.md) — `r01-ex-01`
+24. [C10 错误处理 习题讲解 02：找错：问号用于返回单元函数](./r01-ex-02.md) — `r01-ex-02`
+25. [C10 错误处理 习题讲解 03：编程题：配置文件解析错误链](./r01-ex-03.md) — `r01-ex-03`
+
+## 本章要点
+
+- `Result<T, E>` 把可恢复错误编码进返回值类型，调用方必须显式处理 Ok 与 Err，避免静默忽略失败。
+- 问号运算符在 Err 时提前返回并通过 From trait 转换错误类型，在 Option 上下文中也可以传播 None。
+- 自定义错误类型通常实现 Display 与 std::error::Error，字段中保留上下文信息便于定位根因。
+- `Box<dyn std::error::Error>` 适合应用层快速收集不同错误，但库的公共 API 更推荐具体错误枚举或 thiserror。
+- panic 用于不可恢复的程序错误，可以通过 catch_unwind 在边界捕获，但不应把 panic 当作常规控制流。
+- Option::ok_or 与 ok_or_else 把缺失值转换为错误，Result::map_err 则在不破坏成功路径的前提下转换错误类型。
+- main 函数可以返回 `Result<(), E>`，返回 Err 时进程以非零状态退出并打印 Debug 形式的错误。
+- anyhow 提供 Context 与 bail 等便利工具，适合二进制应用聚合上下文，而 thiserror 适合定义稳定的库错误类型。
+
+## 常见错误与排查提示
+
+- 在返回单元类型的 main 或普通函数中直接使用问号运算符，触发器要求返回 Result 或 Option 的错误。
+- 用 unwrap 处理用户输入、文件或网络结果，导致可恢复错误变成进程 panic。
+- 自定义错误未实现 Display 与 Error，导致无法转换为 `Box<dyn Error>` 或在问号传播时失败。
+- 忽略 must_use 的 Result 警告，重要失败路径被静默丢弃。
+
+[//]: # (R02_CHAPTER_START)
+## R02 新增节目（第 2 层 R02）
+
+> 保留 R01 原有内容与链接；本目录 R02 新建 **25** 节（GPIO / 中断 / 定时器与所有权、借用主线），R01 25 节 + R02 25 节 = 累计 **50** 节正文（本索引页不计入）。
+
+### R02 新增列表（25 节）
+
+1. [C10 错误处理 r02-lab-01：Result 与问号运算符传播链](./r02-lab-01.md) — `r02-lab-01`
+2. [C10 错误处理 r02-lab-02：自定义错误类型实现 Display 与 Error](./r02-lab-02.md) — `r02-lab-02`
+3. [C10 错误处理 r02-lab-03：Option 转 Result 并附上下文](./r02-lab-03.md) — `r02-lab-03`
+4. [C10 错误处理 r02-lab-04：错误包装与 source 链打印](./r02-lab-04.md) — `r02-lab-04`
+5. [C10 错误处理 r02-lab-05：panic 与 catch_unwind 边界实验](./r02-lab-05.md) — `r02-lab-05`
+6. [C10 错误处理 r02-lab-06：解析器的分阶段错误定位](./r02-lab-06.md) — `r02-lab-06`
+7. [C10 错误处理 r02-lab-07：嵌入式驱动错误枚举设计](./r02-lab-07.md) — `r02-lab-07`
+8. [C10 错误处理 r02-lab-08：重试与超时错误分类](./r02-lab-08.md) — `r02-lab-08`
+9. [C10 错误处理 r02-lab-09：用户可读错误消息格式化](./r02-lab-09.md) — `r02-lab-09`
+10. [C10 错误处理 r02-lab-10：日志与错误链组合输出](./r02-lab-10.md) — `r02-lab-10`
+11. [C10 错误处理 r02-lab-11：io::ErrorKind 分支处理](./r02-lab-11.md) — `r02-lab-11`
+12. [C10 错误处理 r02-lab-12：单元测试覆盖错误路径](./r02-lab-12.md) — `r02-lab-12`
+13. [C10 错误处理 r02-err-01：E0277 问号运算符缺少 From 转换](./r02-err-01.md) — `r02-err-01`
+14. [C10 错误处理 r02-err-02：E0308 函数返回错误类型不匹配](./r02-err-02.md) — `r02-err-02`
+15. [C10 错误处理 r02-err-03：E0507 在 Drop 类型中移动字段](./r02-err-03.md) — `r02-err-03`
+16. [C10 错误处理 r02-err-04：E0382 错误分支提前返回后的移动](./r02-err-04.md) — `r02-err-04`
+17. [C10 错误处理 r02-err-05：E0599 缺少 source 或 context 方法](./r02-err-05.md) — `r02-err-05`
+18. [C10 错误处理 r02-err-06：E0282 错误类型需要显式标注](./r02-err-06.md) — `r02-err-06`
+19. [C10 错误处理 r02-api-01：std::error::Error trait 与 source](./r02-api-01.md) — `r02-api-01`
+20. [C10 错误处理 r02-api-02：std::result::Result 组合子](./r02-api-02.md) — `r02-api-02`
+21. [C10 错误处理 r02-api-03：std::io::ErrorKind 常见分支](./r02-api-03.md) — `r02-api-03`
+22. [C10 错误处理 r02-api-04：core::fmt::Display 与 Debug 实现](./r02-api-04.md) — `r02-api-04`
+23. [C10 错误处理 r02-ex-01：概念题：panic 与 Result 边界](./r02-ex-01.md) — `r02-ex-01`
+24. [C10 错误处理 r02-ex-02：找错题：unwrap 掩盖硬件失败](./r02-ex-02.md) — `r02-ex-02`
+25. [C10 错误处理 r02-ex-03：编程题：带上下文的配置解析错误](./r02-ex-03.md) — `r02-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 本轮新建 `r02-*` 页面 |
+| 合计 | 50 | 不含本索引页与目录页 |
+
+[//]: # (R02_CHAPTER_END)
+
+[//]: # (R03_CHAPTER_START)
+## R03 新增节目（第 2 层 R03）
+
+> 保留 R01/R02 原有内容与链接；本目录 R03 新建 **25** 节（总线驱动与工程化新角度），R01 25 节 + R02 25 节 + R03 25 节 = 累计 **75** 节正文（本索引页不计入）。
+
+### R03 新增列表（25 节）
+
+1. [C10 错误处理 r03-lab-01：问号运算符与 From 错误转换链](./r03-lab-01.md) — `r03-lab-01`
+2. [C10 错误处理 r03-lab-02：I2C NACK 错误类型建模](./r03-lab-02.md) — `r03-lab-02`
+3. [C10 错误处理 r03-lab-03：SPI 超时错误与重试分类](./r03-lab-03.md) — `r03-lab-03`
+4. [C10 错误处理 r03-lab-04：UART 帧错误与校验错误区分](./r03-lab-04.md) — `r03-lab-04`
+5. [C10 错误处理 r03-lab-05：CAN 错误状态机错误映射](./r03-lab-05.md) — `r03-lab-05`
+6. [C10 错误处理 r03-lab-06：thiserror 风格错误枚举手写实现](./r03-lab-06.md) — `r03-lab-06`
+7. [C10 错误处理 r03-lab-07：anyhow 风格上下文链主机模型](./r03-lab-07.md) — `r03-lab-07`
+8. [C10 错误处理 r03-lab-08：panic 边界与 catch_unwind 记录](./r03-lab-08.md) — `r03-lab-08`
+9. [C10 错误处理 r03-lab-09：驱动错误分层：传输层与协议层](./r03-lab-09.md) — `r03-lab-09`
+10. [C10 错误处理 r03-lab-10：错误日志结构化字段输出](./r03-lab-10.md) — `r03-lab-10`
+11. [C10 错误处理 r03-lab-11：可恢复错误与致命错误升级策略](./r03-lab-11.md) — `r03-lab-11`
+12. [C10 错误处理 r03-lab-12：测试覆盖错误分支与 Display 文案](./r03-lab-12.md) — `r03-lab-12`
+13. [C10 错误处理 r03-err-01：E0277 问号缺少 From 错误转换](./r03-err-01.md) — `r03-err-01`
+14. [C10 错误处理 r03-err-02：E0308 错误返回类型分支不一致](./r03-err-02.md) — `r03-err-02`
+15. [C10 错误处理 r03-err-03：E0599 自定义错误缺少 source 方法](./r03-err-03.md) — `r03-err-03`
+16. [C10 错误处理 r03-err-04：E0282 错误类型推断需要标注](./r03-err-04.md) — `r03-err-04`
+17. [C10 错误处理 r03-err-05：E0507 错误结构中移动非 Copy 字段](./r03-err-05.md) — `r03-err-05`
+18. [C10 错误处理 r03-err-06：E0382 提前返回后重复使用变量](./r03-err-06.md) — `r03-err-06`
+19. [C10 错误处理 r03-api-01：std::error::Error source 与 cause 链](./r03-api-01.md) — `r03-api-01`
+20. [C10 错误处理 r03-api-02：Result 组合子 and_then or_else 对照](./r03-api-02.md) — `r03-api-02`
+21. [C10 错误处理 r03-api-03：From 与 Into 错误转换惯例](./r03-api-03.md) — `r03-api-03`
+22. [C10 错误处理 r03-api-04：Display 与 Debug 输出格式规范](./r03-api-04.md) — `r03-api-04`
+23. [C10 错误处理 r03-ex-01：概念题：库错误与二进制错误设计](./r03-ex-01.md) — `r03-ex-01`
+24. [C10 错误处理 r03-ex-02：找错题：unwrap 吞掉总线 NACK](./r03-ex-02.md) — `r03-ex-02`
+25. [C10 错误处理 r03-ex-03：编程题：四总线统一错误类型](./r03-ex-03.md) — `r03-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 本轮新建 `r03-*` 页面 |
+| 合计 | 75 | 不含本索引页与目录页 |
+
+[//]: # (R03_CHAPTER_END)
+
+[//]: # (R04_CHAPTER_START)
+## R04 新增节目（第 2 层 R04）
+
+> 保留 R01/R02/R03 原有内容与链接；本目录 R04 新建 **25** 节（模拟/电源/电机/电池与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 = 累计 **100** 节正文（本索引页不计入）。
+
+### R04 新增列表（25 节）
+
+1. [C10 错误处理 r04-lab-01：Result 问号运算符与 From 自动转换](./r04-lab-01.md) — `r04-lab-01`
+2. [C10 错误处理 r04-lab-02：ADC 采样超时错误枚举建模](./r04-lab-02.md) — `r04-lab-02`
+3. [C10 错误处理 r04-lab-03：PWM 占空比越界错误与校验](./r04-lab-03.md) — `r04-lab-03`
+4. [C10 错误处理 r04-lab-04：电源欠压错误分级与恢复策略](./r04-lab-04.md) — `r04-lab-04`
+5. [C10 错误处理 r04-lab-05：电机堵转错误状态机](./r04-lab-05.md) — `r04-lab-05`
+6. [C10 错误处理 r04-lab-06：thiserror 风格错误枚举手写实现](./r04-lab-06.md) — `r04-lab-06`
+7. [C10 错误处理 r04-lab-07：anyhow 风格上下文链主机模拟](./r04-lab-07.md) — `r04-lab-07`
+8. [C10 错误处理 r04-lab-08：错误链 source 逐层打印](./r04-lab-08.md) — `r04-lab-08`
+9. [C10 错误处理 r04-lab-09：catch_unwind 边界日志记录](./r04-lab-09.md) — `r04-lab-09`
+10. [C10 错误处理 r04-lab-10：驱动层错误与协议层错误映射](./r04-lab-10.md) — `r04-lab-10`
+11. [C10 错误处理 r04-lab-11：结构化错误日志字段输出](./r04-lab-11.md) — `r04-lab-11`
+12. [C10 错误处理 r04-lab-12：错误分支表驱动测试](./r04-lab-12.md) — `r04-lab-12`
+13. [C10 错误处理 r04-err-01：E0277 问号缺少 From 错误转换](./r04-err-01.md) — `r04-err-01`
+14. [C10 错误处理 r04-err-02：E0308 错误返回类型分支不一致](./r04-err-02.md) — `r04-err-02`
+15. [C10 错误处理 r04-err-03：E0599 自定义错误缺少 source 方法](./r04-err-03.md) — `r04-err-03`
+16. [C10 错误处理 r04-err-04：E0282 错误类型推断需要标注](./r04-err-04.md) — `r04-err-04`
+17. [C10 错误处理 r04-err-05：E0507 错误枚举移动非 Copy 字段](./r04-err-05.md) — `r04-err-05`
+18. [C10 错误处理 r04-err-06：E0382 match 后重复使用错误值](./r04-err-06.md) — `r04-err-06`
+19. [C10 错误处理 r04-api-01：std::error::Error source 与 downcast 接口](./r04-api-01.md) — `r04-api-01`
+20. [C10 错误处理 r04-api-02：Result map_err and_then or_else 组合](./r04-api-02.md) — `r04-api-02`
+21. [C10 错误处理 r04-api-03：From 与 TryFrom 错误转换约定](./r04-api-03.md) — `r04-api-03`
+22. [C10 错误处理 r04-api-04：std::io::ErrorKind 与自定义错误映射](./r04-api-04.md) — `r04-api-04`
+23. [C10 错误处理 r04-ex-01：概念题：库错误枚举与应用错误上下文取舍](./r04-ex-01.md) — `r04-ex-01`
+24. [C10 错误处理 r04-ex-02：找错题：unwrap 在驱动热路径导致 panic](./r04-ex-02.md) — `r04-ex-02`
+25. [C10 错误处理 r04-ex-03：编程题：ADC PWM 统一错误类型与日志](./r04-ex-03.md) — `r04-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 本轮新建 `r04-*` 页面 |
+| 合计 | 100 | 不含本索引页与目录页 |
+
+[//]: # (R04_CHAPTER_END)
+
+[//]: # (R05_CHAPTER_START)
+## R05 新增节目（第 2 层 R05）
+
+> 保留 R01/R02/R03/R04 原有内容与链接；本目录 R05 新建 **40** 节（错误处理整章 40 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 40 节 = 累计 **140** 节正文（本索引页不计入）。
+
+### R05 新增列表（40 节）
+
+1. [C10 错误处理 r05-s01：Result 与 Option 的边界选择](./r05-s01-result-option-boundary.md) — `r05-s01`
+2. [C10 错误处理 r05-s02：问号运算符与错误传播链](./r05-s02-question-mark-error-chain.md) — `r05-s02`
+3. [C10 错误处理 r05-s03：From 错误自动转换与实现约定](./r05-s03-from-error-auto-conversion.md) — `r05-s03`
+4. [C10 错误处理 r05-s04：Box dyn Error 边界与应用错误](./r05-s04-box-dyn-error-app-boundary.md) — `r05-s04`
+5. [C10 错误处理 r05-s05：std::error::Error trait 实现](./r05-s05-std-error-trait-impl.md) — `r05-s05`
+6. [C10 错误处理 r05-s06：自定义错误枚举与 Display](./r05-s06-custom-error-enum-display.md) — `r05-s06`
+7. [C10 错误处理 r05-s07：panic 与 Result 的职责边界](./r05-s07-panic-result-responsibility.md) — `r05-s07`
+8. [C10 错误处理 r05-s08：错误上下文与 map_err 包装](./r05-s08-map-err-context-wrap.md) — `r05-s08`
+9. [C10 错误处理 r05-s09：anyhow 风格上下文链手写模拟](./r05-s09-anyhow-style-context-manual.md) — `r05-s09`
+10. [C10 错误处理 r05-s10：thiserror 风格派生宏手写模拟](./r05-s10-thiserror-style-derive-manual.md) — `r05-s10`
+11. [C10 错误处理 r05-s11：source 方法逐层打印根因链](./r05-s11-source-root-cause-print.md) — `r05-s11`
+12. [C10 错误处理 r05-s12：错误链与 cause 遍历记录](./r05-s12-error-chain-cause-loop.md) — `r05-s12`
+13. [C10 错误处理 r05-s13：IO 读写错误建模与 ErrorKind](./r05-s13-io-error-kind-model.md) — `r05-s13`
+14. [C10 错误处理 r05-s14：解析错误与位置范围标注](./r05-s14-parse-error-position-span.md) — `r05-s14`
+15. [C10 错误处理 r05-s15：网络错误与超时重试分类](./r05-s15-network-timeout-retry-classify.md) — `r05-s15`
+16. [C10 错误处理 r05-s16：串口帧错误与校验失败建模](./r05-s16-serial-frame-checksum-error.md) — `r05-s16`
+17. [C10 错误处理 r05-s17：ADC 采样超时错误枚举](./r05-s17-adc-timeout-error-enum.md) — `r05-s17`
+18. [C10 错误处理 r05-s18：PWM 配置越界错误校验](./r05-s18-pwm-range-error-validate.md) — `r05-s18`
+19. [C10 错误处理 r05-s19：幂等重试与指数退避错误处理](./r05-s19-idempotent-retry-backoff.md) — `r05-s19`
+20. [C10 错误处理 r05-s20：回退降级策略与错误状态机](./r05-s20-fallback-degrade-state-machine.md) — `r05-s20`
+21. [C10 错误处理 r05-s21：main 返回 Result 与退出码](./r05-s21-main-result-exit-code.md) — `r05-s21`
+22. [C10 错误处理 r05-s22：结构化错误日志字段设计](./r05-s22-structured-error-log-field.md) — `r05-s22`
+23. [C10 错误处理 r05-s23：用户可读诊断与开发者详情分层](./r05-s23-user-diag-dev-detail-split.md) — `r05-s23`
+24. [C10 错误处理 r05-s24：unwrap expect 使用边界审查](./r05-s24-unwrap-expect-boundary-review.md) — `r05-s24`
+25. [C10 错误处理 r05-s25：catch_unwind 与线程边界 panic](./r05-s25-catch-unwind-thread-boundary.md) — `r05-s25`
+26. [C10 错误处理 r05-s26：panic abort 与嵌入式错误策略](./r05-s26-panic-abort-embedded-policy.md) — `r05-s26`
+27. [C10 错误处理 r05-s27：错误测试断言与错误快照](./r05-s27-error-test-assert-snapshot.md) — `r05-s27`
+28. [C10 错误处理 r05-s28：错误案例：E0277 错误类型转换诊断](./r05-s28-error-e0277-from-missing.md) — `r05-s28`
+29. [C10 错误处理 r05-s29：错误案例：E0308 错误分支返回类型修复](./r05-s29-error-e0308-return-branch.md) — `r05-s29`
+30. [C10 错误处理 r05-s30：错误案例：E0599 自定义错误缺少 source](./r05-s30-error-e0599-source-missing.md) — `r05-s30`
+31. [C10 错误处理 r05-s31：错误案例：E0507 错误值与移动案例](./r05-s31-error-e0507-error-move.md) — `r05-s31`
+32. [C10 错误处理 r05-s32：调试案例：E0382 match 后重复使用错误值](./r05-s32-error-e0382-match-reuse-error.md) — `r05-s32`
+33. [C10 错误处理 r05-s33：配置加载器错误体系设计（上）](./r05-s33-config-loader-error-design-a.md) — `r05-s33`
+34. [C10 错误处理 r05-s34：配置加载器错误体系设计（下）](./r05-s34-config-loader-error-design-b.md) — `r05-s34`
+35. [C10 错误处理 r05-s35：错误处理 20 题精讲：概念与分类](./r05-s35-error-handling-20q-a.md) — `r05-s35`
+36. [C10 错误处理 r05-s36：错误处理 20 题精讲：找错与修复](./r05-s36-error-handling-20q-b.md) — `r05-s36`
+37. [C10 错误处理 r05-s37：章末项目「配置加载器错误体系」输入格式与错误枚举](./r05-s37-project-config-error-enum.md) — `r05-s37`
+38. [C10 错误处理 r05-s38：章末项目「配置加载器错误体系」上下文与用户诊断](./r05-s38-project-config-context-diag.md) — `r05-s38`
+39. [C10 错误处理 r05-s39：章末项目「配置加载器错误体系」重试回退与测试](./r05-s39-project-config-retry-tests.md) — `r05-s39`
+40. [C10 错误处理 r05-s40：章末项目「配置加载器错误体系」错误文档与验收复盘](./r05-s40-project-config-review-accept.md) — `r05-s40`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 40 | 本轮新建 `r05-*` 页面 |
+| 合计 | 140 | 不含本索引页与目录页 |
+
+[//]: # (R05_CHAPTER_END)
+
+[//]: # (R06_CHAPTER_START)
+## R06 章节入口（第 2 层 R06）
+
+> 本章「C10 错误处理」在 R06 没有新增正文节；保留 R01 的 25 节、R02 的 25 节、R03 的 25 节、R04 的 25 节与 R05 的 40 节，累计 **140** 节正文（本索引页不计入）。R06 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C11 模块与 Crate](../c11-modules-crates/index.mdx) 与 [C12 测试与质量](../c12-testing-quality/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 40 | 保留 `r05-*` 页面与计数 |
+| R06 | 0 | 本轮未在 C10 新增正文节 |
+| 合计 | 140 | 不含本索引页与目录页 |
+
+[//]: # (R06_CHAPTER_END)
+
+[//]: # (R07_CHAPTER_START)
+## R07 章节入口（第 2 层 R07）
+
+> 本章「C10 错误处理」在 R07 没有新增正文节；保留 R01 的 25 节、R02 的 25 节、R03 的 25 节、R04 的 25 节、R05 的 40 节与 R06 的 0 节，累计 **140** 节正文（本索引页不计入）。R07 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C13 并发编程](../c13-concurrency/index.mdx) 与 [C14 异步编程](../c14-async/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 40 | 保留 `r05-*` 页面与计数 |
+| R06 | 0 | 保留 `r06-*` 页面与计数 |
+| R07 | 0 | 本轮未在 C10 新增正文节 |
+| 合计 | 140 | 不含本索引页与目录页 |
+
+[//]: # (R07_CHAPTER_END)
+
+[//]: # (R08_CHAPTER_START)
+## R08 章节入口（第 2 层 R08）
+
+> 本章「C10 错误处理」在 R08 没有新增正文节；保留 R01–R07 的 140 节正文，累计 **140** 节（本索引页不计入）。R08 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C15 宏与元编程](../c15-macros-metaprogramming/index.mdx) 与 [C16 Unsafe 与 FFI](../c16-unsafe-ffi/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 40 | 保留 `r05-*` 页面与计数 |
+| R06 | 0 | 保留 `r06-*` 页面与计数 |
+| R07 | 0 | 保留 `r07-*` 页面与计数 |
+| R08 | 0 | 本轮未在 C10 新增正文节 |
+| 合计 | 140 | 不含本索引页与目录页 |
+
+[//]: # (R08_CHAPTER_END)

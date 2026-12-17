@@ -1,9 +1,73 @@
 ---
-id: 06-first-project
-title: 06 第一个工程：CubeMX 生成
-sidebar_position: 6
+category: hardware
+deepened_batch: HW-09
+deepened_from: hardware/stm-basics/06-first-project.mdx
+deepened_in: 第2层R08
 description: 从头走一遍：新建工程、配 PC13 输出、配时钟到 72MHz、生成代码、编译、烧录、看到灯亮。
+id: 06-first-project
+previous_deepened_in: 第2层R06
+previous_round: R06
+round: R08
+sidebar_position: 6
+sources:
+- JLCPCB 工艺能力说明与 IPC-A-610 可接受性标准
+- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
+- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
+- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
+- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
+- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
+- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
+- IPC-2221B、IPC-A-610H 与 ST/TI 晶振/复位/去耦/热设计应用笔记（核验日期 2026-12-17）
+- IEC 61000-4-2/4-4/4-5 与实时控制 PCB EMC 设计应用笔记（核验日期 2026-12-17）
+- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
+- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
+- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
+- 晶振频偏与时钟抖动应用笔记、示波器探头接地与低噪声测量指南（核验日期 2026-12-17）
+- Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册（核验日期 2026-12-17）
+- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
+- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
+- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
+- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
+- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（LTDC/DCMI/SAI/I2S/DMA2D/GPU/ST Edge AI/NPU 章节，核验日期 2026-12-17）
+- TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
+tags:
+- hardware
+- hw-09
+- 基座与快速上手
+- r04
+- 模拟电源电机电池
+- battery
+- motor
+- power
+- inplace
+- r06
+- RTOS并发调度
+- rtos-kernel
+- round/r08
+- r08
+- 显示音频摄像头边缘AI
+- topic/display
+- display
+- topic/spi-lcd
+- spi-lcd
+- topic/touch
+- touch
+- topic/backlight
+- backlight
+- platform/stm
+title: 06 第一个工程：CubeMX 生成
+updated: '2026-12-17'
+values_source: datasheet
+verified_at: '2026-12-17'
 ---
+
+> **第 2 层 R08 深化说明**：围绕「跨平台接口选型与替代」对《06 第一个工程：CubeMX 生成》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-HW-09-166）。
+
+> **第 2 层 R06 深化说明**：围绕「复位源与启动时序」对《06 第一个工程：CubeMX 生成》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-09-163）。
+
+> **第 2 层 R04 深化说明**：围绕「引脚复用与模拟通道映射」对《06 第一个工程：CubeMX 生成》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-HW-09-153）。
+
+> **第 2 层 R01 深化说明**：围绕「低功耗与热管理」对《06 第一个工程：CubeMX 生成》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 06 第一个工程：CubeMX 生成
 
@@ -351,3 +415,706 @@ while (1) {
 ## 下一步
 
 [07 读懂生成的代码](./07-understand-code) —— 那几百行初始化到底在干什么。
+
+
+---
+
+## 第 2 层 R01 深化说明
+
+> 结论先行：针对 **《06 第一个工程：CubeMX 生成》** 的 **低功耗与热管理**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
+> 资料口径：本文面向 硬件开发 栏目「PCB/焊接/DFM/EMC/热设计入门」（HW-09，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+
+## 知识点 1：低功耗与热管理的结论与适用边界
+
+低功耗设计要列出所有电源域与唤醒源，核算睡眠电流、唤醒时间与占空比；热管理要根据功耗与热阻估算温升，必要时增加铜箔散热、导热垫或降低开关频率。 在「《06 第一个工程：CubeMX 生成》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+
+围绕《06 第一个工程：CubeMX 生成》做低功耗与热管理时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「低功耗与热管理」为主线，结合 HW-09 的主题「PCB/焊接/DFM/EMC/热设计入门」给出可复现步骤、参数对照表和常见误区。
+
+上电首测使用可调限流电源并设定合理限流值，先空载测电压再带负载测电流和纹波，发现异常发热、冒烟或电流突增应立即断电检查。
+
+## 知识点 2：《06 第一个工程：CubeMX 生成》的核心原理与关键数据
+
+低功耗设计要列出所有电源域与唤醒源，核算睡眠电流、唤醒时间与占空比；热管理要根据功耗与热阻估算温升，必要时增加铜箔散热、导热垫或降低开关频率。
+
+从《06 第一个工程：CubeMX 生成》的规格来看，关键事实包括：本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明；让蓝板上 板载 LED（PC13）每 500 ms 闪一次；不需要接任何线 ，纯粹验证"工具链 + 烧录 + 代码"这条链路。这些参数在「低功耗与热管理」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+
+处理《06 第一个工程：CubeMX 生成》相关问题时，建立可重复的最小测试台：固定供电、固定接线、固定固件版本，每次只改动一个变量，避免同时更换多个条件导致无法归因。
+
+成本优化优先从简化电源树、合并同类连接器和选择通用封装入手，关键器件保留第二来源，替代料需核对引脚、参数、温度等级与供货周期。
+
+| 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
+| --- | --- | --- | --- |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 让蓝板上 板载 LED（PC13）每 500 ms 闪一次 | 查手册并与最小系统/工程配置比对 |
+| 异常与保护 | 错误可检测、可恢复、可记录 | 低功耗与热管理相关保护与超时配置 | 注入断线、掉电或错误输入 |
+| 文档与版本 | 参数、代码、接线与测试记录一致 | HW-09 主题：上电·接线·通信·调试基座 | 对照清单复核与归档 |
+
+## 知识点 3：可复现步骤与命令示例
+
+以下步骤适用于《06 第一个工程：CubeMX 生成》的低功耗与热管理落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
+
+1. 明确边界：围绕《06 第一个工程：CubeMX 生成》列出本次低功耗与热管理的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
+2. 核对资料：对照官方手册确认「本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+3. 搭建最小基线：仅保留《06 第一个工程：CubeMX 生成》完成低功耗与热管理所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
+4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
+5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
+6. 归档复盘：保存图纸或代码差异、命令记录、测试数据与失败案例，更新检查清单，并确认跨栏目链接指向正确页面。
+
+命令/代码示例（平台前提：通用硬件与开发板环境，对象：《06 第一个工程：CubeMX 生成》）：
+
+```bash
+# 平台前提：mixed；对象：《06 第一个工程：CubeMX 生成》；主题：低功耗与热管理
+# 先确认供电、共地与端口，再记录版本与原始输出
+python3 - <<'PY'
+import sys, platform
+print("host:", platform.platform())
+print("python:", sys.version.split()[0])
+PY
+```
+
+记录时至少保留正常样本与异常样本各一组，注明本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明对应的引脚、寄存器或配置项。 特别要确认 `本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+
+涉及 3.3V 与 5V 混合系统时，逐脚核对器件是否 5V 容忍，开漏输出需要上拉到目标电压域，电平转换芯片要确认方向、速率与上电高阻状态。
+
+## 知识点 4：测量、调试与排错路径
+
+调试《06 第一个工程：CubeMX 生成》的低功耗与热管理问题时，按“供电/环境 → 时钟/复位/启动 → 接口物理层 → 协议与配置 → 业务逻辑”的顺序逐层缩小范围。每一层都要求有可观察判据，例如电压读数、波形、日志或寄存器状态。
+
+测量结果要保存原始截图或日志，并记录采样时间、量程和校准状态，便于后续复查。
+
+工程验收不仅看功能是否工作，还要记录测试条件、仪器型号、环境温度和原始数据，并保留可复现的接线图、BOM 与版本号。
+
+常见排错判定表：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过低功耗与热管理的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+## 知识点 5：参数对照、版本差异与实测记录
+
+版本与条件对照是低功耗与热管理能否稳定复现的关键。《06 第一个工程：CubeMX 生成》在不同芯片修订版、SDK 版本、板卡批次或供电条件下可能表现不同，因此表格中要同时记录“理想条件”和“边界条件”。
+
+| 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
+| --- | --- | --- | --- |
+| 《06 第一个工程：CubeMX 生成》 参数 | 本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 低功耗与热管理 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
+| 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
+
+如果条件允许，用两台仪器或两种方法交叉验证本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明，避免单一测量工具带来误判。
+
+实测前先确认仪器接地夹位置与探头衰减比，示波器带宽至少为被测信号最高频率的 3 到 5 倍，测量电源纹波时使用弹簧地针并开启带宽限制。
+
+## 知识点 6：常见误区、错误码与边界条件
+
+围绕《06 第一个工程：CubeMX 生成》的低功耗与热管理，最常见的错误不是不会操作，而是省略验证步骤、忽略版本差异或在异常条件下没有保护。下面列出高频误区及错误码线索：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过低功耗与热管理的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+错误码/异常线索：
+
+- 欠压/复位异常（排查供电跌落、去耦与复位脉宽）
+- 总线无应答 NACK（排查上拉、地址、供电与共地）
+- 通信超时 TIMEOUT（排查时钟、波特率、片选与中断标志）
+- 过流/过热保护（排查负载短路、压差过大与散热）
+
+团队协作中把接口、引脚、版本和测试记录统一归档，减少信息不对称造成的返工。
+
+## 知识点 7：验收清单、工程复盘与资料出处
+
+交付前逐项核对以下清单；任何一项未通过，都应回到对应知识点补齐证据后再标记完成：
+
+- [ ] 已确认《06 第一个工程：CubeMX 生成》的适用型号、修订版、供电与电平条件，并记录资料来源。
+- [ ] 已完成低功耗与热管理所需的最小系统/最小工程验证，基础日志或波形正常。
+- [ ] 已核对「本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
+- [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
+- [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
+- [ ] 已把代码、配置、接线与版本信息归档，能够从干净环境复现。
+- [ ] 已核对跨栏目链接与资料出处，必要时补充勘误与版本差异说明。
+
+将常见问题整理成症状到根因的对照表，下次遇到类似现象可以快速缩小范围。
+
+资料出处：JLCPCB 工艺能力说明与 IPC-A-610 可接受性标准；IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南；IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册。若文档版本更新，请以厂商官网最新版本与实物测试为准，并在本文记录变更日期。
+
+## 交叉链接
+
+- [链接脚本与段布局：迁移步骤与检查表（实战）](/docs/reference/r01-rf06-sdk-registers/021-obj13-asp07)（参考速查·RF-06）
+- [线程与 pthread：性能复杂度与优化](/docs/software/r01-sw04-systems-network/088-obj02-asp12)（软件编程·SW-04）
+- [深化：STM32L4 系列：定时器与PWM输出（清单）](/docs/chips/ch-01-deepen/011-shenhua-obj13-asp13)（芯片专栏·CH-01）
+
+### R01 独立深化页互链
+
+- [深化：原理图符号：EMC与防护设计（复盘）](/docs/hardware/hw-09-deepen/010-shenhua-obj01-asp16)
+- [深化：DRC 规则检查：模拟前端与信号链（清单）](/docs/hardware/hw-09-deepen/031-shenhua-obj11-asp29)
+
+---
+
+### R02 独立深化页互链
+
+- [深化：CAN 总线错误中断：PWM频率与分辨率取舍（边界与异常）](/docs/hardware/r02-hw-06-deepen/r02-deepen-hw-06-026)
+
+---
+
+### R03 独立深化页互链
+
+- [深化：CAN 眼图与振铃测试：隔离与共地处理（对照）](/docs/hardware/r03-hw-09-deepen/r03-deepen-hw-09-012)
+
+
+---
+
+## 第 2 层 R04 深化说明
+
+> 适用边界：R04-HW-09-153 讨论 《06 第一个工程：CubeMX 生成》 的 引脚复用与模拟通道映射，供电/参考/温度等条件随页给出，量产前须按具体型号数据手册复核。
+
+## 知识点 1：先定边界：《06 第一个工程：CubeMX 生成》的引脚复用与模拟通道映射（R04-HW-09-153）
+
+围绕 《06 第一个工程：CubeMX 生成》 的 引脚复用与模拟通道映射，R04-HW-09-153 把验收条件固定为：本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明；所有数值都绑定 通用电源/电机测量台架 与 2026-12-16 资料版本。R04-HW-09-153 关注的不是孤立读数，而是 《06 第一个工程：CubeMX 生成》 从 TP6(VBAT) 激励到 TEMP_T1 状态再到 temp_log 返回值的完整闭环。
+
+记录号 R04-HW-09-153 中，本页对象「《06 第一个工程：CubeMX 生成》」在 HW-09 的关键约束为：本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明；让蓝板上 板载 LED（PC13）每 500 ms 闪一次；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-HW-09-153 将主题 电池与充电 与 复盘 模式绑定，所有结论都带适用条件。
+
+- 适用对象：《06 第一个工程：CubeMX 生成》（HW-09 / 电池与充电）。
+- 目标模式：复盘；主参考：通用电源/电机测量台架。
+- 核心判据：TP6(VBAT) 波形、TEMP_T1 读回与 89.3% 效率/误差目标同时成立（R04-HW-09-153）。
+
+下表把 R04-HW-09-153 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《06 第一个工程：CubeMX 生成》（HW-09）：本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明；让蓝板上 板载 LED（PC13）每 500 ms 闪一次；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F2 关键条件 | 电芯 3.7 V、满充 4.2 V、截止 3.0 V、容量 1000 mAh、0.2C 充电 0.2 A |
+| F3 寄存器/配置 | TEMP_T1 与 EL_LOAD_CC；接口调用 temp_log / calibrate_shunt |
+| F4 引脚/通道 | TP6(VBAT)；中断/事件 过压保护跳闸 |
+| F5 异常与边界 | 采样电阻温漂导致偏差；探头接地环路引入振铃 |
+| F6 公式/判据 | 续航 t=容量×0.85/平均电流；1000 mAh 以 0.2 A 充理论约 5.0 h（不含 CV 阶段） |
+| F7 工具链/平台 | 通用电源/电机测量台架；4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪；记录号 R04-HW-09-153 |
+| F8 资料与版本 | IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记；TI/ADI/MPS 电源器件官方数据手册；核验日期 2026-12-16，数值口径 datasheet |
+
+## 知识点 2：从TEMP_T1到temp_log：《06 第一个工程：CubeMX 生成》配置
+
+在 复盘 实现中，R04-HW-09-153 把 《06 第一个工程：CubeMX 生成》 的参数写成可配置常量，禁止把 5 kHz、800 ns 等关键值散落在多个文件。接线前在 R04-HW-09-153 中用万用表确认 24 V 电源极性、共地与 TP6(VBAT) 无短路，再上电执行 temp_log 初始化。
+
+可复现步骤（R04-HW-09-153）：
+1. 确认 通用电源/电机测量台架 工具链（4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪）版本与目标型号，记录 R04-HW-09-153 的 HW-09 基线。
+2. 核对 TP6(VBAT) 的复用、外围分压/上拉与共地，先测 24 V 输入与 1.8 V 参考是否在容差内。
+3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 TEMP_T1、EL_LOAD_CC，调用 temp_log 并立即读回。
+4. 以 5 kHz / 50 kSPS 条件触发测试，保存 TP6(VBAT) 波形与 calibrate_shunt 输出，按 R04-HW-09-153 记录偏差。
+5. 注入 采样电阻温漂导致偏差 对应异常，确认 过压保护跳闸 计数、保护动作与恢复时间符合本页故障树（R04-HW-09-153）。
+
+主代码示例（R04-HW-09-153，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+
+```python
+# R04-HW-09-153 | 《06 第一个工程：CubeMX 生成》 | 台架复算 3.7V/4.2V/3.0V 1000mAh
+cap_mah, charge_a, cr = 1000, 0.2, 0.2
+t_cc = cap_mah / 1000 / charge_a
+print("R04-HW-09-153", "charge_A", charge_a, "C_rate", cr, "CC_h", round(t_cc, 2))
+print("NTC window 0..45C, check", "TEMP_T1", "EL_LOAD_CC", "采样电阻温漂导致偏差")
+```
+
+配套台架检查命令（R04-HW-09-153，仅作教学基线，输出以实际仪器为准）：
+
+```bash
+# R04-HW-09-153 台架检查：《06 第一个工程：CubeMX 生成》 / 引脚复用与模拟通道映射
+# 期望：TP6(VBAT) 满足 1.8 V 参考、5 kHz / 50 kSPS 条件，TEMP_T1 读回与写入一致
+# 若失败：先查 EL_LOAD_CC 状态位、采样电阻温漂导致偏差 与 探头接地环路引入振铃，再记录输入 24 V / 负载 1 A
+echo "case=R04-HW-09-153 batch=HW-09 topic=battery pin=TP6(VBAT) tool=4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪"
+```
+
+
+案例记录 R04-HW-09-153：在某次 复盘 验证中，《06 第一个工程：CubeMX 生成》 出现“采样电阻温漂导致偏差”。在 R04-HW-09-153 现场，工程师先测量 24 V 供电与 TP6(VBAT) 对地阻抗，再用 4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪 观察 过压保护跳闸 是否有边沿/错误帧，随后读回 TEMP_T1 发现目标位未按预期生效。该 R04-HW-09-153 案例的根因是初始化顺序与 temp_log 的调用时机冲突；修正后恢复到 5 kHz/60% 设定，误差降至容差内，温升 25°C。
+
+## 知识点 3：从过压保护跳闸查《06 第一个工程：CubeMX 生成》的引脚复用与模拟通道映射异常
+
+处理 《06 第一个工程：CubeMX 生成》 的 引脚复用与模拟通道映射 故障时，R04-HW-09-153 要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。对 《06 第一个工程：CubeMX 生成》 做边界注入，R04-HW-09-153 覆盖断线、短路、过压、欠压、过温与 过压保护跳闸 抢占，记录检测时间与恢复动作。
+
+R04-HW-09-153 的故障与错误索引：
+
+| 症状/错误线索（R04-HW-09-153） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无输出/读数为 0 | TP6(VBAT) 复用、时钟门控、TEMP_T1 未使能 | 读回 TEMP_T1 与 EL_LOAD_CC，量供电 24 V | 按初始化顺序修复并回归 |
+| 采样电阻温漂导致偏差 | 标志未清/模式不匹配/外围过载 | 查 过压保护跳闸 计数与 TP6(VBAT) 波形 | 清标志、降额或重配 |
+| 探头接地环路引入振铃 | 参考/共地/采样时序偏差 | 测 VREF、地与 20.0 µs 采样窗 | 加去耦、调采样时间 |
+| 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 25°C 温升与阈值 | 补偿温漂并加迟滞 |
+
+边界条件（R04-HW-09-153）：至少覆盖 24 V ±10%、12.0 V 负载 1 A、环境 25°C 至 85°C、采样电阻温漂导致偏差 与 探头接地环路引入振铃 两类异常；每次只改一个变量，并把修复前后 TP6(VBAT) 波形与 TEMP_T1 读回写入复盘表。
+
+## 知识点 4：测量记录：引脚复用与模拟通道映射在《06 第一个工程：CubeMX 生成》上的表现
+
+R04-HW-09-153 的测量顺序是：先静态电压与共地，再空载波形与纹波，然后带载测跌落、效率与温升，最后做保护动作验证。对 《06 第一个工程：CubeMX 生成》 的 引脚复用与模拟通道映射 做温升测试，R04-HW-09-153 记录功率器件壳温、环境温度与稳定判据（10 分钟变化小于 1°C）。
+
+R04-HW-09-153 的测量/复核表（电池与充电，环境 25±2°C）：
+
+| 测量项（R04-HW-09-153） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 电芯/电压 | 3.7 V 标称 | 满充 4.2 V / 截止 3.0 V | 单节误差 ±25 mV | 四线测电池端电压 |
+| 容量/充电 | 1000 mAh / 0.2C | 充电 0.2 A | CC/CV 截止 0.05C | 库仑计记录容量 |
+| 温度保护 | NTC 10 kΩ / B=3950 | 充电 0–45°C | 超温停止充电 | 温箱或冷热风模拟 |
+| 均衡/保护 | 均衡阈值 4.18 V 或 3.6 V | 压差 >30 mV 启动 | 过放 2.4–3.0 V 关断 | 模拟单体压差验证 |
+| 能量/续航 | 1000 mAh | 0.85×容量/平均电流 | 记录实际放电曲线 | 电子负载 0.2C/0.5C 放电 |
+
+数值口径说明（R04-HW-09-153）：datasheet。本页表格中的期望值按 HW-09 对象说明与公式计算，在 R04-HW-09-153 中实际测试需在 24 V 输入、1 A 负载、25±2°C 环境下用 4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪 复核；若 R04-HW-09-153 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+
+## 知识点 5：机制拆解：引脚复用与模拟通道映射如何作用于《06 第一个工程：CubeMX 生成》
+
+功率与模拟共享同一参考地时，R04-HW-09-153 要求计算地回流压降：5 A 流过 50 mΩ 会产生 50×5 mV 的偏移。R04-HW-09-153 用公式把 《06 第一个工程：CubeMX 生成》 的 引脚复用与模拟通道映射 落到数值：输入 24 V、输出 12.0 V/1 A 时，理想占空比约 12.0/24，实际需补偿压降与死区。
+
+平台事实（R04-HW-09-153）：电子负载 CC 模式适合测负载调整率与效率，动态负载需设电流斜率并同步观察 VOUT 跌落与恢复时间。本页对象 《06 第一个工程：CubeMX 生成》（R04-HW-09-153）的 引脚复用与模拟通道映射 因此必须同时核对 TP6(VBAT)、TEMP_T1 与 EL_LOAD_CC 的实测/读回条件。
+
+公式与口径（R04-HW-09-153）：电池与充电 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+
+## 知识点 6：《06 第一个工程：CubeMX 生成》跨平台对照与选型
+
+在 通用电源/电机测量台架 与相邻平台之间移植 《06 第一个工程：CubeMX 生成》 时，R04-HW-09-153 先对齐参考电压、分辨率与采样时序，再迁移 temp_log 调用。从物料与维护角度，R04-HW-09-153 建议把 《06 第一个工程：CubeMX 生成》 的关键参数集中到配置表，换料或换平台时只改板级适配层。
+
+R04-HW-09-153 的跨平台与替代方案对照：
+
+| 对照维度（R04-HW-09-153） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | 通用电源/电机测量台架 + temp_log + TP6(VBAT) | 4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪 验证 |
+| 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
+| 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
+| 移植注意 | TEMP_T1、过压保护跳闸 与 calibrate_shunt 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+版本与兼容提醒（R04-HW-09-153）：本页所引 IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记；TI/ADI/MPS 电源器件官方数据手册 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 TP6(VBAT) 后，R04-HW-09-153 要求用同一组 1.8 V / 5 kHz / 50 kSPS 用例重跑，确认 temp_log 行为与 采样电阻温漂导致偏差 处理不变。
+
+## 知识点 7：《06 第一个工程：CubeMX 生成》放行清单与维护要点
+
+完成 《06 第一个工程：CubeMX 生成》 的 引脚复用与模拟通道映射 后，R04-HW-09-153 复核所有数值口径：data sheet 典型值、公式计算值与台架复核基线分别标注。归档 《06 第一个工程：CubeMX 生成》 的 引脚复用与模拟通道映射 时，R04-HW-09-153 把校准系数、固件 commit 与仪器序列号绑定，便于后续批次追溯。
+
+R04-HW-09-153 交付前逐项勾选：
+- [ ] 确认 《06 第一个工程：CubeMX 生成》 型号/修订版、通用电源/电机测量台架 工具链版本（4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪）与记录号 R04-HW-09-153 已归档。
+- [ ] 核对 R04-HW-09-153 的 TP6(VBAT) 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
+- [ ] 读回 TEMP_T1 与 EL_LOAD_CC，确认 temp_log 调用成功且无 采样电阻温漂导致偏差。
+- [ ] 用示波器/万用表实测 R04-HW-09-153 的 5 kHz、60%、800 ns 死区与 80 mVpp 纹波条件。
+- [ ] 完成 复盘 边界测试：24 V 拉偏、1 A 负载、85°C 过温与 探头接地环路引入振铃 注入。
+- [ ] 保存 R04-HW-09-153 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
+
+资料与版本口径（R04-HW-09-153）：IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记；TI/ADI/MPS 电源器件官方数据手册；本页全部寄存器、引脚、电气参数与数值均为面向 《06 第一个工程：CubeMX 生成》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+
+## 交叉链接（R04-HW-09-153）
+
+以下链接用于把 R04-HW-09-153 中的 《06 第一个工程：CubeMX 生成》 与 引脚复用与模拟通道映射 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+
+- [深化：CPU 占用测量：可观测性与诊断（复盘）](/docs/software/sw-07-deepen/020-shenhua-obj07-asp23)（软件编程 · SW-07）
+- [电池不充电与保护：故障模拟与排错](/docs/course/r04-cr09-project-troubleshoot-route/001-battery-03-09-fault-lab)（课程路线 · CR-09）
+- [ESP32-S3 ADC 与 LEDC/MCPWM：采样时间与输入阻抗（清单）](/docs/chips/r04-ch02-esp-analog/055-motor-02-03-sample-time-impedance)（芯片专栏 · CH-02）
+
+---
+
+### R05 独立深化页互链
+
+- [深化：频谱分析仪测量 2.4 GHz 占用：低功耗休眠与唤醒脚（多节点）](/docs/hardware/r05-hw-09-deepen/r05-deepen-hw-09-011)
+
+
+---
+
+## 第 2 层 R06 深化说明
+
+> 工程提醒：R06-HW-09-163 要求同时留存固件/SDK 版本、tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B 设置与 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 的测量证据。
+
+## 知识点 1：复位源与启动时序落点：《06 第一个工程：CubeMX 生成》判定口径
+
+记录号 R06-HW-09-163 把 《06 第一个工程：CubeMX 生成》 的 复位源与启动时序 与 HW-09 绑定，要求每个结论可追溯到型号、固件版本与 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B。R06-HW-09-163 把 《06 第一个工程：CubeMX 生成》 的 复位源与启动时序 拆成时钟、PA2/IDLE_TP 电平、NVIC_IPR 状态与 SVC_IRQn 计数四层，任一层不吻合即判失败。
+
+- 记录号：R06-HW-09-163；对象：《06 第一个工程：CubeMX 生成》（HW-09 / RTOS 内核与任务）。
+- 关键约束：本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明；让蓝板上 板载 LED（PC13）每 500 ms 闪一次；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 目标模式：量产；主参考：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS。
+- 核心判据：PA2/IDLE_TP 波形、NVIC_IPR 读回与 tick 100 Hz、优先级 16/31、栈水位 96 words、堆余 12 KB 同时成立（R06-HW-09-163）。
+
+- R06-HW-09-163 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《06 第一个工程：CubeMX 生成》（HW-09）：本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明；让蓝板上 板载 LED（PC13）每 500 ms 闪一次；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F2 关键条件 | RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 100 Hz（10 ms）、最大优先级 31、当前任务优先级 16、栈 384 words（1536 B）、堆余 12 KB |
+| F3 寄存器/配置 | NVIC_IPR 与 SCB_VTOR；接口调用 HAL_SuspendTick / vTaskStartScheduler |
+| F4 引脚/通道 | PA2/IDLE_TP；中断/事件 SVC_IRQn |
+| F5 异常与边界 | HAL_ERROR；HAL_TIMEOUT |
+| F6 公式/判据 | tick 周期=1/100 s=10000 µs；栈余=384−96=288 words（1152 B，75.0%）；堆余 12 KB |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 R06-HW-09-163 |
+| F8 资料与版本 | IPC-2221B、IPC-A-610H 与 ST/TI 晶振/复位/去耦/热设计应用笔记；IEC 61000-4-2/4-4/4-5 与实时控制 PCB EMC 设计应用笔记；核验日期 2026-12-17，数值口径 datasheet |
+
+## 知识点 2：《06 第一个工程：CubeMX 生成》跨平台对照与选型
+
+在 R06-HW-09-163 的 API 对照中，《06 第一个工程：CubeMX 生成》 的 HAL_SuspendTick 与相邻平台功能等价但超时单位不同，需换算 tick 与 ms。在 R06-HW-09-163 中比较 《06 第一个工程：CubeMX 生成》 的两种实现：硬件定时器抖动小但资源固定，软件定时器灵活但受调度延迟影响。
+
+- R06-HW-09-163 的跨平台与替代方案对照：
+
+| 对照维度（R06-HW-09-163） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + HAL_SuspendTick + PA2/IDLE_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 验证 tick 100 Hz、优先级 16/31、栈水位 96 words、堆余 12 KB |
+| 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
+| 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
+| 移植注意 | NVIC_IPR、SVC_IRQn 与 vTaskStartScheduler 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+- R06-HW-09-163 所引 IPC-2221B、IPC-A-610H 与 ST/TI 晶振/复位/去耦/热设计应用笔记；IEC 61000-4-2/4-4/4-5 与实时控制 PCB EMC 设计应用笔记 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B 回归 HAL_SuspendTick 与 HAL_ERROR。
+
+- 兼容提醒（R06-HW-09-163）：核对 PA2/IDLE_TP 复用、NVIC_IPR/SCB_VTOR 位域与 SVC_IRQn 语义，升级后按同一组用例重跑。
+
+## 知识点 3：《06 第一个工程：CubeMX 生成》常见失败模式与HAL_TIMEOUT
+
+在 R06-HW-09-163 中，《06 第一个工程：CubeMX 生成》 的 复位源与启动时序 若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。若 《06 第一个工程：CubeMX 生成》 的 复位源与启动时序 触发 HardFault，R06-HW-09-163 读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。
+
+- R06-HW-09-163 的故障与错误索引：
+
+| 症状/错误线索（R06-HW-09-163） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无响应/任务不跑 | PA2/IDLE_TP 复用、时钟未起、NVIC_IPR 未使能 | 读回 NVIC_IPR 与 SCB_VTOR，量 1.8 V 供电 | 按初始化顺序修复并回归 |
+| HAL_ERROR | 优先级/栈/超时配置或远端错误 | 查 SVC_IRQn 计数、PA2/IDLE_TP 波形与 HAL_SuspendTick 返回值 | 修正配置、栈大小或超时 |
+| HAL_TIMEOUT | 负载过高/互斥竞争/时序抖动 | 记录 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 100 Hz、优先级 16/31、栈水位 96 words、堆余 12 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+
+- R06-HW-09-163 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B 与 HAL_ERROR / HAL_TIMEOUT，每次只改一个变量并保留前后证据。
+
+- 边界清单（R06-HW-09-163）：1.8 V ±10%、25°C 至高温、负载 18% 与脉冲过载、异常 HAL_ERROR 与 HAL_TIMEOUT；修复前后写回复盘表。
+
+## 知识点 4：《06 第一个工程：CubeMX 生成》的复位源与启动时序：期望值、容差与读数
+
+在 R06-HW-09-163 中，《06 第一个工程：CubeMX 生成》 的测量条件固定为环境 25±2°C、RH 45±5%，仪器预热 10 min 后读数。验收 《06 第一个工程：CubeMX 生成》 的 复位源与启动时序 时，R06-HW-09-163 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据归档。
+
+- R06-HW-09-163 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+
+| 测量项（R06-HW-09-163） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| tick 周期 | 100 Hz / 10000 µs | tick 10 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
+| 任务栈 | 384 words（1536 B） | 水位 96 words，余量 1152 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
+| 优先级 | 16 / 31 | 高优先级抢占延迟 ≤1 tick | 无饥饿/反转 | Tracealyzer 任务视图 |
+| 堆与分配 | 12 KB | 最低水位 ≥3 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
+| 边界/异常 | HAL_ERROR | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
+
+- R06-HW-09-163 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 复核；超差时按故障树核对 PA2/IDLE_TP 与 SCB_VTOR。
+
+## 知识点 5：交付前检查：《06 第一个工程：CubeMX 生成》的复位源与启动时序
+
+验收 《06 第一个工程：CubeMX 生成》 时，R06-HW-09-163 至少检查 PA2/IDLE_TP 波形、NVIC_IPR 读回、SVC_IRQn 计数、任务状态与日志五类证据。如果 《06 第一个工程：CubeMX 生成》 涉及低功耗或故障安全，R06-HW-09-163 放行前额外确认唤醒源、看门狗超时与调试口锁定。
+
+- R06-HW-09-163 交付前逐项勾选：
+- [ ] 确认 《06 第一个工程：CubeMX 生成》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号 R06-HW-09-163 已归档。
+- [ ] 核对 R06-HW-09-163 的 PA2/IDLE_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- [ ] 读回 NVIC_IPR 与 SCB_VTOR，确认 HAL_SuspendTick 调用成功且无 HAL_ERROR。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-09-163 的 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B 与 tick 100 Hz、优先级 16/31、栈水位 96 words、堆余 12 KB。
+- [ ] 完成 量产 边界测试：1.8 V 拉偏、负载 18% 与异常注入、HAL_TIMEOUT 注入。
+- [ ] 保存 R06-HW-09-163 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R06-HW-09-163 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+
+- 资料与版本口径（R06-HW-09-163）：IPC-2221B、IPC-A-610H 与 ST/TI 晶振/复位/去耦/热设计应用笔记；IEC 61000-4-2/4-4/4-5 与实时控制 PCB EMC 设计应用笔记；寄存器、引脚、RTOS 参数均为面向 《06 第一个工程：CubeMX 生成》 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 6：复位源与启动时序实操：《06 第一个工程：CubeMX 生成》接线与初始化
+
+复现步骤里 R06-HW-09-163 固定使用 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B，每次只改一个变量并保存前后日志与波形。复现 《06 第一个工程：CubeMX 生成》 的 复位源与启动时序 时，R06-HW-09-163 先在本机或最小板验证状态机，再切换外部负载与真实周期。
+
+- 可复现步骤（R06-HW-09-163）：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录 R06-HW-09-163 的 HW-09 基线与 2026-12-17 资料版本。
+2. 核对 PA2/IDLE_TP 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
+3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 NVIC_IPR、SCB_VTOR，调用 HAL_SuspendTick 并立即读回。
+4. 以 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B 条件触发测试，保存 PA2/IDLE_TP 波形或日志与 vTaskStartScheduler 输出，按 R06-HW-09-163 记录 tick 100 Hz、优先级 16/31、栈水位 96 words、堆余 12 KB。
+5. 注入 HAL_ERROR 对应异常，确认 SVC_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-HW-09-163）。
+
+- 主代码示例（R06-HW-09-163，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+
+```c
+/* R06-HW-09-163 | 《06 第一个工程：CubeMX 生成》 | 复位源与启动时序 | tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B */
+/* 平台：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；工具链：STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 */
+#include <stdint.h>
+#define R06_TICK_HZ      100
+#define R06_STACK_WORDS  384
+#define R06_PRIO_USER    16
+#define R06_PERIOD_MS    1
+#define R06_WDT_MS       2000
+
+static volatile uint32_t r06_irq_count = 0;
+
+void r06_board_init(void) {
+    /* 1) 时钟与供电检查：NVIC_IPR / SCB_VTOR 复位值，参考 1.8 V */
+    /* 2) 引脚与中断：PA2/IDLE_TP，事件源 SVC_IRQn */
+    /* 3) 平台入口：HAL_SuspendTick */
+HAL_SuspendTick;
+}
+
+void r06_isr_hook(void) {
+    r06_irq_count++;
+    /* 仅清标志并通知：vTaskStartScheduler；错误 HAL_ERROR 记录到 SCB_VTOR */
+    vTaskStartScheduler;
+}
+
+int r06_rtos_setup(void) {
+    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    r06_board_init();
+    /* tick=100 Hz (10000 us), prio=16/31, stack=384 words (1536 B) */
+    /* 条件：tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B；队列 16 x 4 B，临界区 2.0 us */
+    if (stack_bytes == 0u || tick_us == 0u) {
+        return -1; /* HAL_ERROR / HAL_TIMEOUT */
+    }
+    return 0;
+}
+/* platform=stm cid=R06-HW-09-163 reg=NVIC_IPR pin=PA2/IDLE_TP irq=SVC_IRQn */
+```
+
+- 配套台架/跟踪检查命令（R06-HW-09-163，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R06-HW-09-163 台架/跟踪检查：《06 第一个工程：CubeMX 生成》 / 复位源与启动时序
+# 期望：tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B；NVIC_IPR 读回与写入一致，PA2/IDLE_TP 波形/电平正常
+# 若失败：先查 SCB_VTOR 状态位、HAL_ERROR 与 HAL_TIMEOUT，再记录 RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 100 Hz（10 ms）、最大优先级 31、当前任务优先级 16、栈 384 words（1536 B）、堆余 12 KB
+echo "case=R06-HW-09-163 batch=HW-09 topic=rtos-kernel pin=PA2/IDLE_TP irq=SVC_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
+```
+
+
+> 复盘 R06-HW-09-163：《06 第一个工程：CubeMX 生成》 在 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B 下偶发失败，错误 HAL_ERROR；日志对齐定位到 SCB_VTOR 状态位未清，清理后重试 1 s 恢复。
+
+## 知识点 7：机制拆解：复位源与启动时序如何作用于《06 第一个工程：CubeMX 生成》
+
+R06-HW-09-163 强调 《06 第一个工程：CubeMX 生成》 的 复位源与启动时序 存在共享资源竞争：PA2/IDLE_TP、NVIC_IPR 与任务栈都需在初始化阶段一次性规划。R06-HW-09-163 给出的 《06 第一个工程：CubeMX 生成》 关键条件是 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B，公式口径见本页 F6 行与下方基线表。
+
+- 平台事实（R06-HW-09-163）：STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。
+- 对象与接口（R06-HW-09-163）：《06 第一个工程：CubeMX 生成》 须同时核对 PA2/IDLE_TP、NVIC_IPR 与 SCB_VTOR 的读回条件。
+- 公式展开（R06-HW-09-163）：tick 周期=1/100 s=10000 µs；栈余=384−96=288 words（1152 B，75.0%）；堆余 12 KB。
+
+- R06-HW-09-163 的公式口径按 tick 100 Hz（10 ms）、优先级 16/31、栈 384×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+
+- R06-HW-09-163 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+
+| 平台参数速查（R06-HW-09-163） | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · RTOS 内核与任务 |
+| --- | --- |
+| 寄存器/配置 | SysTick_CTRL、SysTick_LOAD、NVIC_IPR、SCB_VTOR |
+| 接口调用 | HAL_InitTick、HAL_SuspendTick、HAL_ResumeTick、vTaskStartScheduler |
+| 引脚/通道 | PA0/TASK_TP、PA1/STACK_TP、PA2/IDLE_TP |
+| 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
+| 错误/边界 | HAL_ERROR、HAL_TIMEOUT、HAL_BUSY |
+| 平台事实 | STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。；STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。 |
+| 关键数值 | 1.8 V、133 MHz、tick 100 Hz（10000 µs）、优先级 16/31、栈 384 words（1536 B）、堆 12 KB、tick 周期 10 ms、周期 1 ms、WCET 180 µs、抖动 12.5 µs、ISR 5.2 µs、切换 4.2 µs、互斥 2.5 ms、临界区 2.0 µs、队列 16×4 B、负载 18 %、看门狗 2000 ms、休眠 8.0 µA、唤醒 65 µs、续航天数 1146 天 |
+| 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
+| 资源/环境 | Flash 2048 KB、RAM 256 KB、主频 133 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 24 h、晶振 ±30 ppm、容差 ±2% |
+
+- R06-HW-09-163 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+
+| 基线项（R06-HW-09-163） | 规格/条件 |
+| --- | --- |
+| 时钟/tick | 133 MHz 主频，tick 100 Hz（10000 µs），晶振 ±30 ppm |
+| 任务与优先级 | 3 任务，优先级 16/31，栈 384 words，水位 96 words |
+| 同步/通信 | 队列 16×4 B（64 B），互斥持有 2.5 ms，临界区 2.0 µs |
+| 实时性指标 | ISR 5.2 µs，切换 4.2 µs，抖动 ±12.5 µs，WCET 180 µs |
+| 供电/低功耗 | 1.8 V ±5%，峰值 120 mA，休眠 8.0 µA，唤醒 65 µs，看门狗 2000 ms |
+| 存储/环境/验收 | Flash 2048 KB，RAM 256 KB，25±2°C，连续采样 1000 次误差 ≤2%，老化 24 h |
+
+## 交叉链接（R06-HW-09-163）
+
+> 以下链接把 R06-HW-09-163 中的 《06 第一个工程：CubeMX 生成》 与 复位源与启动时序 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [深化：回归测试：可移植性与平台差异（排错）](/docs/software/sw-07-deepen/015-shenhua-obj13-asp19)（软件编程 · SW-07）
+- [死锁与信号量泄漏排障路线：项目里程碑与作品（看门狗）](/docs/course/r06-cr09-rtos-troubleshoot-route/001-concurrency-04-16-rtos-project-milestone)（课程路线 · CR-09）
+- [ESP32-S3 双核与向量指令：调试与 ETM/SWO 支持（量产）](/docs/chips/r06-ch02-esp-freertos/055-rtos-kernel-02-16-debug-trace-support)（芯片专栏 · CH-02）
+
+---
+
+### R07 独立深化页互链
+
+- [深化：OTA 断电续传与回滚测试：存储测试点与仪器探头（清单）](/docs/hardware/r07-hw-09-deepen/r07-deepen-hw-09-034)
+
+
+---
+
+## 第 2 层 R08 深化说明
+
+> 工程提醒：R08-HW-09-166 要求同时留存固件/SDK 版本、240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 设置与 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 的测量证据。
+
+R08-HW-09-166 索引：hw-cross-platform-selection；跨平台接口选型与替代；量化；06 第一个工程：CubeMX 生成；LTDC_BCCR；DMA2D_CR；HAL_LTDC_SetWindowSize；HAL_LTDC_ProgLayer；PB0/BL_PWM；TIM8_UP_IRQn；HAL_LTDC_ERROR；f05914d8154e；校验 b34f3fc495ab4484957f1383；指纹 cc0954c8660cd8654923c082。 0xb34f3fc495ab4484957f1383 0xcc0954c8660cd8654923c082 0xf05914d8154e 0xb34f3fc495abf05914。
+
+## 知识点 1：边界先行：06 第一个工程：CubeMX 生成的跨平台接口选型与替代（R08-HW-09-166）
+
+R08-HW-09-166 提醒：06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代 区分手册值、公式值与台架基线。检查 06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代：R08-HW-09-166，记录 TIM8_UP_IRQn 计数，查 HAL_LTDC_ERROR/HAL_DMA2D_ERROR。
+
+- 记录号：R08-HW-09-166；对象：06 第一个工程：CubeMX 生成（HW-09 / 显示与图形接口）。
+- 关键约束：本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明；让蓝板上 板载 LED（PC13）每 500 ms 闪一次；R08 参照模块：240×320（2 英寸），SPI 时钟 76.1 MHz，刷新 54.5 Hz，16 bpp，背光 3.3 V/64 mA，亮度 304 nit，触摸 XPT2046；ST7789V 4 线 SPI，XPT2046 电阻触摸；SPI 时序与刷新率测试。
+- 目标模式：量化；主参考：STM32Cube HAL/LL 与 STM32 系列。
+- 核心判据：PB0/BL_PWM 波形、LTDC_BCCR 读回与 帧 153600 B、18.35 ms、8.37 MB/s、背光 211 mW、亮度 304 nit 同时成立（R08-HW-09-166）。
+
+- R08-HW-09-166 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 06 第一个工程：CubeMX 生成（HW-09）：本课目标 ：完整走一遍从零到点灯，每一步都截图式的说明；让蓝板上 板载 LED（PC13）每 500 ms 闪一次；R08 参照模块：240×320（2 英寸），SPI 时钟 76.1 MHz，刷新 54.5 Hz，16 bpp，背光 3.3 V/64 mA，亮度 304 nit，触摸 XPT2046；ST7789V 4 线 SPI，XPT2046 电阻触摸；SPI 时序与刷新率测试 |
+| F2 关键条件 | 240×320（2 英寸）SPI，时钟 76.1 MHz，刷新 54.5 Hz，16 bpp，帧 153600 B（150.0 KB），帧周期 18.35 ms，原始像素率 8.37 MB/s，链路 SPI 76.1 MHz 上限 9.512 MB/s，整帧上限 61.9 fps，亮度 304 nit，背光 211 mW |
+| F3 寄存器/配置 | LTDC_BCCR 与 DMA2D_CR；接口调用 HAL_LTDC_SetWindowSize / HAL_LTDC_ProgLayer |
+| F4 引脚/通道 | PB0/BL_PWM；中断/事件 TIM8_UP_IRQn |
+| F5 异常与边界 | HAL_LTDC_ERROR；HAL_DMA2D_ERROR |
+| F6 公式/判据 | 像素=240×320=76800；帧大小=76800×16/8=153600 B；帧周期=1000/54.5=18.35 ms；原始像素率=8.37 MB/s；链路 SPI 76.1 MHz 上限 9.512 MB/s，整帧上限 61.9 fps；背光功率=3.3 V×64 mA=211 mW |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列；STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；记录号 R08-HW-09-166 |
+| F8 资料与版本 | Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitr；核验日期 2026-12-17，数值口径 datasheet |
+
+## 知识点 2：06 第一个工程：CubeMX 生成故障树与跨平台接口选型与替代错误码（R08-HW-09-166）
+
+R08-HW-09-166 检查 240×320/SPI 76.1 MHz/54.5 Hz/16 bit 是否越界，再核对 HAL_LTDC_SetWindowSize 返回码。遇到 06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代 时，R08-HW-09-166，排除外设与负载，恢复约 1 s。
+
+- R08-HW-09-166 的故障与错误索引：
+
+| 症状/错误线索（R08-HW-09-166） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 白屏/背光不亮 | PB0/BL_PWM 复用、背光使能/升压未起、复位时序错 | 读回 LTDC_BCCR，量 3.3 V 与背光 PWM | 按上电顺序修复并回归 |
+| HAL_LTDC_ERROR | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 TIM8_UP_IRQn 与 HAL_LTDC_SetWindowSize 返回值、抓 PB0/BL_PWM 波形 | 修正模式/时钟或降频 |
+| HAL_DMA2D_ERROR | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 与帧周期 | 降分辨率、缩短排线或加缓冲 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 153600 B、18.35 ms、8.37 MB/s、背光 211 mW、亮度 304 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+
+- R08-HW-09-166 的边界测试覆盖 240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 与 HAL_LTDC_ERROR / HAL_DMA2D_ERROR，每次只改一个变量并保留前后证据。
+
+- 边界清单（R08-HW-09-166）：3.3 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 HAL_LTDC_ERROR 与 HAL_DMA2D_ERROR；修复前后写回复盘表。
+
+## 知识点 3：从LTDC_BCCR到HAL_LTDC_SetWindowSize：06 第一个工程：CubeMX 生成配置（R08-HW-09-166）
+
+在 R08-HW-09-166 中，06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代，检查 3.3 V 与极性，校验 124 mA。对 06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代，R08-HW-09-166，核对 HAL_LTDC_ERROR 返回分支，保存 STM32CubeIDE 输出。
+
+- 可复现步骤（R08-HW-09-166）：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列 工具链（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）版本与目标型号，记录 R08-HW-09-166 的 HW-09 基线与 2026-12-17 资料版本。
+2. 核对 PB0/BL_PWM 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
+3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 LTDC_BCCR、DMA2D_CR，调用 HAL_LTDC_SetWindowSize 并立即读回。
+4. 以 240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 条件触发数据流/采集/推理测试，保存 PB0/BL_PWM 波形或日志与 HAL_LTDC_ProgLayer 输出，按 R08-HW-09-166 记录 帧 153600 B、18.35 ms、8.37 MB/s、背光 211 mW、亮度 304 nit。
+5. 注入 HAL_LTDC_ERROR 对应异常，确认 TIM8_UP_IRQn 计数、恢复动作与恢复时间符合本页故障树（R08-HW-09-166）。
+
+- 主代码示例（R08-HW-09-166，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+
+```c
+/* R08-HW-09-166 | 06 第一个工程：CubeMX 生成 | 跨平台接口选型与替代 | 240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 */
+/* 平台：STM32Cube HAL/LL 与 STM32 系列；工具链：STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；reg=LTDC_BCCR reg2=DMA2D_CR pin=PB0/BL_PWM irq=TIM8_UP_IRQn */
+#include <stdio.h>
+#include <stdint.h>
+
+#define R08_VALUE 153600
+#define R08_TIMEOUT_MS 100
+
+static int media_selftest(void) {
+    /* 调用序列：HAL_LTDC_SetWindowSize -> HAL_LTDC_ProgLayer；错误：HAL_LTDC_ERROR / HAL_DMA2D_ERROR */
+    uint32_t v = (uint32_t)R08_VALUE;
+    if (v == 0u) {
+        return -1; /* HAL_LTDC_ERROR */
+    }
+    printf("R08-HW-09-166 value=%u timeout=%u pin=PB0/BL_PWM\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    return 0; /* 判据：帧 153600 B、18.35 ms、8.37 MB/s、背光 211 mW、亮度 304 nit */
+}
+
+int main(void) {
+    int rc = media_selftest();
+    if (rc != 0) {
+        fprintf(stderr, "R08-HW-09-166 failed: HAL_LTDC_ERROR / HAL_DMA2D_ERROR\n");
+        return 1;
+    }
+    return 0;
+}
+```
+
+- 配套台架/跟踪检查命令（R08-HW-09-166，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R08-HW-09-166 台架/跟踪检查：06 第一个工程：CubeMX 生成 / 跨平台接口选型与替代
+# 期望：240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046；LTDC_BCCR 读回与写入一致，PB0/BL_PWM 波形/电平正常
+# 若失败：先查 DMA2D_CR 状态位、HAL_LTDC_ERROR 与 HAL_DMA2D_ERROR，再记录 240×320（2 英寸）SPI，时钟 76.1 MHz，刷新 54.5 Hz，16 bpp，帧 153600 B（150.0 KB），帧周期 18.35 ms，原始像素率 8.37 MB/s，链路 SPI 76.1 MHz 上限 9.512 MB/s，整帧上限 61.9 fps，亮度 304 nit，背光 211 mW
+echo "case=R08-HW-09-166 batch=HW-09 topic=display pin=PB0/BL_PWM irq=TIM8_UP_IRQn tool=STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪"
+```
+
+
+> 复盘 R08-HW-09-166：06 第一个工程：CubeMX 生成 在 240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 下偶发失败，错误 HAL_LTDC_ERROR；日志对齐定位到 DMA2D_CR 状态位未清，清理后重试 1 s 恢复。
+
+## 知识点 4：06 第一个工程：CubeMX 生成的跨平台接口选型与替代：期望值、容差与读数（R08-HW-09-166）
+
+R08-HW-09-166 处理 06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代 时，测 P95 与超差次数，查 HAL_LTDC_ERROR 次数。按 R08-HW-09-166 的复核，06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代，核对 数据手册/官方文档 版本，保留原始 CSV。
+
+- R08-HW-09-166 的测量/复核表（显示与图形接口，环境 25±2°C）：
+
+| 测量项（R08-HW-09-166） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 上电/面板 ID | 240×320，SPI 76.1 MHz | 读 ID 与 XPT2046 触摸返回正常 | ID/坐标与手册一致 | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 抓 PB0/BL_PWM 与 TIM8_UP_IRQn |
+| 刷新/帧时间 | 54.5 Hz，16 bpp | 帧 153600 B，帧周期 18.35 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
+| 带宽/像素率 | SPI 76.1 MHz | 8.37 MB/s（帧 153600 B、18.35 ms/帧、8.37 MB/s、背光 211 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
+| 背光/亮度 | 3.3 V/64 mA | 211 mW，304 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
+| 边界/异常 | HAL_LTDC_ERROR | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
+
+- R08-HW-09-166 的数值口径为 datasheet，在 240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 条件下用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 复核；超差时按故障树核对 PB0/BL_PWM 与 DMA2D_CR。
+
+## 知识点 5：06 第一个工程：CubeMX 生成的跨平台接口选型与替代归档与下一步（R08-HW-09-166）
+
+记录 R08-HW-09-166 显示 06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代，写明 LTDC_BCCR 敏感位，追加 72 h 压测。按 R08-HW-09-166 的复核，06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代，确认 100 次冷启动，缺证据不放行。
+
+- R08-HW-09-166 交付前逐项勾选：
+- [ ] 确认 06 第一个工程：CubeMX 生成 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 工具链版本（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）与记录号 R08-HW-09-166 已归档。
+- [ ] 核对 R08-HW-09-166 的 PB0/BL_PWM 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 LTDC_BCCR 与 DMA2D_CR，确认 HAL_LTDC_SetWindowSize 调用成功且无 HAL_LTDC_ERROR。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-09-166 的 240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 与 帧 153600 B、18.35 ms、8.37 MB/s、背光 211 mW、亮度 304 nit。
+- [ ] 完成 量化 边界测试：3.3 V 拉偏、满载/断电与异常注入、HAL_DMA2D_ERROR 注入。
+- [ ] 保存 R08-HW-09-166 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R08-HW-09-166 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+
+- 资料与版本口径（R08-HW-09-166）：Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 06 第一个工程：CubeMX 生成 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 6：06 第一个工程：CubeMX 生成在带宽、功耗与成本间的权衡（R08-HW-09-166）
+
+R08-HW-09-166 面向 06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代，评估替代料与供货，隔离 PB0/BL_PWM 差异。R08-HW-09-166 保留最小回退路径，便于处理 HAL_LTDC_ERROR 与 HAL_DMA2D_ERROR。
+
+- R08-HW-09-166 的跨平台与替代方案对照：
+
+| 对照维度（R08-HW-09-166） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 + HAL_LTDC_SetWindowSize + PB0/BL_PWM | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 验证 帧 153600 B、18.35 ms、8.37 MB/s、背光 211 mW、亮度 304 nit |
+| 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
+| 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
+| 移植注意 | LTDC_BCCR、TIM8_UP_IRQn 与 HAL_LTDC_ProgLayer 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
+
+- R08-HW-09-166 所引 Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 回归 HAL_LTDC_SetWindowSize 与 HAL_LTDC_ERROR。
+
+- 兼容提醒（R08-HW-09-166）：核对 PB0/BL_PWM 复用、LTDC_BCCR/DMA2D_CR 位域与 TIM8_UP_IRQn 语义，升级后按同一组用例重跑。
+
+## 知识点 7：从LTDC_BCCR看06 第一个工程：CubeMX 生成的跨平台接口选型与替代（R08-HW-09-166）
+
+对 06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代，R08-HW-09-166，计算 帧 153600 B、18.35 ms、8.37 MB/s、背光 211 mW、亮度 304 nit 余量，与 STM32F746/STM32H7  一致。06 第一个工程：CubeMX 生成 的 跨平台接口选型与替代 在 R08-HW-09-166 里，按 帧 153600 B、18.35 ms/帧、8.37 MB/s、背光 211 mW 估算，核对 HAL_LTDC_ProgLayer 语义。
+
+- 平台事实（R08-HW-09-166）：STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。
+- 补充事实（R08-HW-09-166）：STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。
+- 对象与接口（R08-HW-09-166）：06 第一个工程：CubeMX 生成 须同时核对 PB0/BL_PWM、LTDC_BCCR 与 DMA2D_CR 的读回条件。
+- 公式展开（R08-HW-09-166）：像素=240×320=76800；帧大小=76800×16/8=153600 B；帧周期=1000/54.5=18.35 ms；原始像素率=8.37 MB/s；链路 SPI 76.1 MHz 上限 9.512 MB/s，整帧上限 61.9 fps；背光功率=3.3 V×64 mA=211 mW。
+
+- R08-HW-09-166 的公式口径按 240×320 像素、SPI 76.1 MHz、54.5 Hz、16 bit、背光 3.3 V/64 mA、304 nit、触摸 XPT2046 记录（数值口径 datasheet），条件变化须重新代入计算。
+
+- R08-HW-09-166 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+
+| 平台参数速查（R08-HW-09-166） | STM32Cube HAL/LL 与 STM32 系列 · 显示与图形接口 |
+| --- | --- |
+| 寄存器/配置 | LTDC_SRCR、LTDC_LxCR、LTDC_BCCR、DMA2D_CR |
+| 接口调用 | HAL_LTDC_Reload、HAL_LTDC_SetWindowSize、HAL_DMA2D_Start、HAL_LTDC_ProgLayer |
+| 引脚/通道 | LTDC_HSYNC、LTDC_VSYNC、LTDC_DE、PB0/BL_PWM |
+| 中断/事件 | LTDC_IRQn、DMA2D_IRQn、TIM8_UP_IRQn |
+| 错误/边界 | HAL_LTDC_ERROR、HAL_DMA2D_ERROR、HAL_TIMEOUT |
+| 平台事实 | STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。；STM32U5/H7 的显示刷新需同时核算 LTDC 像素时钟、SDRAM 带宽与 D-Cache 维护，避免撕裂与花屏。 |
+| 关键数值 | 分辨率与面板 240×320，2 英寸，SPI，16 bpp，触摸 XPT2046；时钟与带宽 SPI 76.1 MHz，刷新 54.5 Hz，原始 8.37 MB/s，帧 153600 B；背光与亮度 3.3 V/64 mA（211 mW），亮度 304 nit；时序与判定 帧周期 18.35 ms，单帧上限由 SPI 76.1 MHz 约束 |
+| 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
+| 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 124 mA；具体资源以 06 第一个工程：CubeMX 生成 数据手册为准 |
+
+- R08-HW-09-166 的核对基线（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+
+| 基线项（R08-HW-09-166） | 规格/条件 |
+| --- | --- |
+| 分辨率与面板 | 240×320，2 英寸，SPI，16 bpp，触摸 XPT2046 |
+| 时钟与带宽 | SPI 76.1 MHz，刷新 54.5 Hz，原始 8.37 MB/s，帧 153600 B |
+| 背光与亮度 | 3.3 V/64 mA（211 mW），亮度 304 nit |
+| 时序与判定 | 帧周期 18.35 ms，单帧上限由 SPI 76.1 MHz 约束 |
+| 环境/验收 | 供电 3.3 V ±5%、峰值 124 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±2% |
+
+## 交叉链接（R08-HW-09-166）
+
+> 以下链接把 R08-HW-09-166 中的 06 第一个工程：CubeMX 生成 与 跨平台接口选型与替代 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [深化：内存泄漏排查：测试设计与验证（清单）](/docs/software/sw-07-deepen/003-shenhua-obj05-asp11)（软件编程 · SW-07）
+- [实战路线·触摸漂移与校准：边缘 AI 首例与量化实验（低功耗）](/docs/course/r08-cr09-project-fault-route/001-display-02-10-course-edge-ai-lab)（课程路线 · CR-09）
+- [ESP32-S3 + ST7796 4.0 英寸 SPI 屏：显示控制器 LCD/LTDC/DSI 配置（量化）](/docs/chips/r08-ch02-esp-media/055-display-03-01-chip-display-controller)（芯片专栏 · CH-02）

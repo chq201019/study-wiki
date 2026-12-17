@@ -1,0 +1,105 @@
+---
+title: "RK3568/RK3566/RK3588 模块接线速查表：GPS NEO-6M（Orange Pi 3B (RK3566) · R01-002）"
+description: "RK3568/RK3566/RK3588 模块接线速查表：GPS NEO-6M；适用 Orange Pi 3B (RK3566) 与 Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/linux-sbc"
+  - "sheet-type/模块接线"
+  - "round/r01"
+category: "硬件速查表"
+platform: "linux-sbc"
+sheet_type: "模块接线"
+round: "R01"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "RK3568/RK3566/RK3588 / Orange Pi 3B (RK3566) / Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool"
+sources:
+  - "Rockchip RK3568 Technical Reference Manual Part1/Part2（GPIO / IOMUX / PMU / 外设）"
+  - "Rockchip RK3588 Technical Reference Manual（2026-12 核验版）"
+  - "Rockchip Linux SDK Documentation: pinctrl, dts, rkdeveloptool"
+  - "RK3568/RK3566/RK3588 硬件设计指南与模块数据手册（2026-12 核验）"
+---
+
+# RK3568/RK3566/RK3588 模块接线速查表：GPS NEO-6M（Orange Pi 3B (RK3566) · R01-002）
+
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表型号：Orange Pi 3B (RK3566)）｜ **SDK/工具链**：Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+
+## 适用范围与版本
+
+- 适用型号：Orange Pi 3B (RK3566)（RK3568/RK3566/RK3588）
+- 芯片/内核：RK3568 4×Cortex-A55 2.0GHz；RK3588 4×A76 + 4×A55
+- 存储/SDK 版本：2–16 GB LPDDR4/4X；eMMC / SPI NOR / microSD 启动；Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool
+- 文档版本：Rockchip RK3568 Technical Reference Manual Part1/Part2（GPIO / IOMUX / PMU / 外设）
+- 表型/平台组：模块接线（linux-sbc）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **GPS NEO-6M**：推荐接线 VCC→3.3/5V，GND→GND，TX→RX，RX→TX，PPS→GPIO；电气要求：3.3V TTL UART；有源天线供电；施工提示：释放 UART console（移除 console=serial0）；用 /dev/serial0 或专用 UART overlay；gpsd/串口读取。
+2. **HDMI/DSI 显示屏** 接线：HDMI 线；DSI 排线（断电插拔）；电平/上拉/供电约束：HDMI 5V/热插拔检测；DSI 供电与排线方向；注意：`dmesg`/`vcgencmd display_power`（Pi）；分辨率/刷新率配置；DSI overlay；上电前用万用表核对 VCC-GND 不短路。
+3. **DHT22/DHT11** — VCC→3V3（或 5V 分压），GND→GND，DATA→GPIO + 4.7kΩ 上拉；边界条件：树莓派 GPIO 3.3V 非 5V 容忍；5V 输出必须分压/电平转换；易错点：Adafruit Python 库；读间隔；实时性要求 Linux 非硬实时；首次接线先只接电源与地，确认无发热再接入信号线。
+4. **MAX485 RS485**：推荐接线 VCC→5V/3.3V，GND→GND，DI/RO→UART TX/RX，DE/RE→GPIO；电气要求：树莓派 UART 3.3V TTL，建议 MAX3485 或用电平转换；差分 A/B 双绞线；施工提示：启用 UART overlay 并释放 console；DE 切换时序；120Ω 终端。
+5. **HC-SR04** 接线：VCC→5V，GND→GND，TRIG→GPIO，ECHO→分压到 3.3V GPIO；电平/上拉/供电约束：ECHO 5V 必须分压到 3.3V（树莓派 GPIO 非 5V 容忍）；注意：libgpiod 控制触发/读回波；时间测量用 `gpiozero`/Python time；超时处理；上电前用万用表核对 VCC-GND 不短路。
+6. **继电器模块** — VCC→5V，GND→GND，IN→GPIO（触发确认；部分 3.3V 可触发）；边界条件：继电器模块 5V；3.3V GPIO 可能不足以触发 5V 高电平输入模块，用 MOSFET/逻辑电平转换；易错点：绝对不要用 3.3V GPIO 直接驱动继电器线圈；强电隔离；上电默认态；首次接线先只接电源与地，确认无发热再接入信号线。
+7. **DS18B20 温度**：推荐接线 VCC→3V3，GND→GND，DQ→GPIO + 4.7kΩ 上拉；电气要求：3.3V；1-Wire 上拉 4.7kΩ；施工提示：启用 `dtoverlay=w1-gpio,gpiopin=4`；`/sys/bus/w1/devices/` 读取；长线屏蔽。
+8. **SG90/MG996R 舵机** 接线：5V 独立电源→红线，GND→棕线（共地），信号→GPIO PWM；电平/上拉/供电约束：堵转电流大独立 5V 供电；3.3V PWM 信号；注意：启用 PWM overlay（如 dtoverlay=pwm-2chan）；sysfs PWM 配置 50Hz；注意 Pi 5 差异；上电前用万用表核对 VCC-GND 不短路。
+9. **USB 摄像头/CSI 摄像头** — USB 摄像头→USB-A；CSI 摄像头→MIPI 排线（断电插拔）；边界条件：CSI 排线 3.3V/1.8V 按板卡；USB 摄像头 5V 电流；易错点：libcamera/V4L2；`v4l2-ctl --list-devices`；权限 video 组；CSI 排线方向/接触；首次接线先只接电源与地，确认无发热再接入信号线。
+10. **ST7789/ILI9341 SPI TFT**：推荐接线 VCC→3V3，GND→GND，SCL→GPIO1_C3（SPI0_CLK），SDA→GPIO1_C2（SPI0_MOSI），CS→GPIO1_C4（SPI0_CS0），DC/RST→GPIO，BL→3V3/PWM；电气要求：3.3V 逻辑；背光电流大；SPI 电平 3.3V；施工提示：启用 SPI overlay/spidev；fbtft/DRM 驱动或用户态 Python 库；核对芯片与分辨率。
+11. **MPU6050** 接线：VCC→3V3，GND→GND，SDA→GPIO0_B4（I2C1_SDA，按板卡 pinmux），SCL→GPIO0_B3（I2C1_SCL，按板卡 pinmux）；INT→GPIO（可选）；电平/上拉/供电约束：3.3V；地址 0x68/0x69；注意：Linux IIO 驱动或用户态 I2C 读写；中断配置 libgpiod；上电前用万用表核对 VCC-GND 不短路。
+12. **HX711 称重** — VCC→3.3V，GND→GND，DT→GPIO，SCK→GPIO；边界条件：模块逻辑 3.3V；AVDD 噪声敏感；易错点：Python 库 bit-bang GPIO；去抖/校准；实时性；首次接线先只接电源与地，确认无发热再接入信号线。
+
+## 对照表
+
+| 模块/外设 | 接线/引脚 | 电平/上拉/供电 | 注意事项 |
+| --- | --- | --- | --- |
+| GPS NEO-6M | VCC→3.3/5V，GND→GND，TX→RX，RX→TX，PPS→GPIO | 3.3V TTL UART；有源天线供电 | 释放 UART console（移除 console=serial0）；用 /dev/serial0 或专用 UART overlay；gpsd/串口读取 |
+| HDMI/DSI 显示屏 | HDMI 线；DSI 排线（断电插拔） | HDMI 5V/热插拔检测；DSI 供电与排线方向 | 'dmesg'/'vcgencmd display_power'（Pi）；分辨率/刷新率配置；DSI overlay |
+| DHT22/DHT11 | VCC→3V3（或 5V 分压），GND→GND，DATA→GPIO + 4.7kΩ 上拉 | 树莓派 GPIO 3.3V 非 5V 容忍；5V 输出必须分压/电平转换 | Adafruit Python 库；读间隔；实时性要求 Linux 非硬实时 |
+| MAX485 RS485 | VCC→5V/3.3V，GND→GND，DI/RO→UART TX/RX，DE/RE→GPIO | 树莓派 UART 3.3V TTL，建议 MAX3485 或用电平转换；差分 A/B 双绞线 | 启用 UART overlay 并释放 console；DE 切换时序；120Ω 终端 |
+| HC-SR04 | VCC→5V，GND→GND，TRIG→GPIO，ECHO→分压到 3.3V GPIO | ECHO 5V 必须分压到 3.3V（树莓派 GPIO 非 5V 容忍） | libgpiod 控制触发/读回波；时间测量用 'gpiozero'/Python time；超时处理 |
+| 继电器模块 | VCC→5V，GND→GND，IN→GPIO（触发确认；部分 3.3V 可触发） | 继电器模块 5V；3.3V GPIO 可能不足以触发 5V 高电平输入模块，用 MOSFET/逻辑电平转换 | 绝对不要用 3.3V GPIO 直接驱动继电器线圈；强电隔离；上电默认态 |
+
+## 命令 / 代码片段
+
+```bash
+# RK3568/RK3566/RK3588 引脚与总线排查片段（R01）
+gpiodetect
+gpioinfo | head -40
+i2cdetect -y 1 2>/dev/null || true
+ls /dev/spidev* /dev/i2c-* 2>/dev/null || true
+cat /proc/device-tree/model 2>/dev/null || true
+# 备注：GPS NEO-6M；修改 /boot/firmware/config.txt 或设备树 overlay 后需重启
+```
+
+## 使用与核验建议
+
+排查 RK3568/RK3566/RK3588 的「GPS NEO-6M」问题时，先对照本表确认 Orange Pi 3B (RK3566) 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+
+## 易错点与边界条件
+
+- 易错点：释放 UART console（移除 console=serial0）；用 /dev/serial0 或专用 UART overlay；gpsd/串口读取。
+- 边界条件：HDMI 5V/热插拔检测；DSI 供电与排线方向。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RK3568/RK3566/RK3588 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+
+## 迁移提示
+
+- 从 RK3568/RK3566/RK3588 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「GPS NEO-6M」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 迁移边界：最小系统点灯/串口日志通过后，逐项验证「GPS NEO-6M」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
+
+## 来源与口径
+
+- Rockchip RK3568 Technical Reference Manual Part1/Part2（GPIO / IOMUX / PMU / 外设）
+- Rockchip RK3588 Technical Reference Manual（2026-12 核验版）
+- Rockchip Linux SDK Documentation: pinctrl, dts, rkdeveloptool
+- RK3568/RK3566/RK3588 硬件设计指南与模块数据手册（2026-12 核验）
+
+- 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：模块接线 / r01-rockchip-wiring-001](./r01-rockchip-wiring-001.md)

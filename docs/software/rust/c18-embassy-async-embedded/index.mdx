@@ -1,0 +1,389 @@
+---
+title: "C18 Embassy 与异步嵌入式 · 章节索引"
+description: "C18 Embassy 与异步嵌入式 章节索引：用 embassy executor、GPIO、UART、I2C、SPI、定时器与 Channel 构建协作式多任务固件，并与低功耗结合"
+tags:
+  - "round/r01"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "c18-embassy-async-embedded"
+category: "Rust 教程"
+round: "R01"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+---
+
+# C18 Embassy 与异步嵌入式
+
+> 本章共 **25 节**。用 embassy executor、GPIO、UART、I2C、SPI、定时器与 Channel 构建协作式多任务固件，并与低功耗结合。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 本章节目
+
+1. [C18 Embassy 与异步嵌入式 实验 01：embassy executor 入门](./r01-lab-01.md) — `r01-lab-01`
+2. [C18 Embassy 与异步嵌入式 实验 02：spawn 多任务](./r01-lab-02.md) — `r01-lab-02`
+3. [C18 Embassy 与异步嵌入式 实验 03：Timer 定时实验](./r01-lab-03.md) — `r01-lab-03`
+4. [C18 Embassy 与异步嵌入式 实验 04：GPIO 输出闪烁](./r01-lab-04.md) — `r01-lab-04`
+5. [C18 Embassy 与异步嵌入式 实验 05：GPIO 输入中断等待](./r01-lab-05.md) — `r01-lab-05`
+6. [C18 Embassy 与异步嵌入式 实验 06：UART 收发实验](./r01-lab-06.md) — `r01-lab-06`
+7. [C18 Embassy 与异步嵌入式 实验 07：I2C 读取传感器](./r01-lab-07.md) — `r01-lab-07`
+8. [C18 Embassy 与异步嵌入式 实验 08：SPI 传输实验](./r01-lab-08.md) — `r01-lab-08`
+9. [C18 Embassy 与异步嵌入式 实验 09：PWM 调光](./r01-lab-09.md) — `r01-lab-09`
+10. [C18 Embassy 与异步嵌入式 实验 10：Channel 任务通信](./r01-lab-10.md) — `r01-lab-10`
+11. [C18 Embassy 与异步嵌入式 实验 11：select 超时竞争](./r01-lab-11.md) — `r01-lab-11`
+12. [C18 Embassy 与异步嵌入式 实验 12：低功耗等待](./r01-lab-12.md) — `r01-lab-12`
+13. [C18 Embassy 与异步嵌入式 错误案例 01：缺少 time-driver feature 链接失败](./r01-err-01.md) — `r01-err-01`
+14. [C18 Embassy 与异步嵌入式 错误案例 02：任务 Future 过大导致链接溢出](./r01-err-02.md) — `r01-err-02`
+15. [C18 Embassy 与异步嵌入式 错误案例 03：中断优先级与 executor 配置错误](./r01-err-03.md) — `r01-err-03`
+16. [C18 Embassy 与异步嵌入式 错误案例 04：UART 引脚配置冲突](./r01-err-04.md) — `r01-err-04`
+17. [C18 Embassy 与异步嵌入式 错误案例 05：I2C 地址错误导致 NAK](./r01-err-05.md) — `r01-err-05`
+18. [C18 Embassy 与异步嵌入式 错误案例 06：await 在非 async 中使用](./r01-err-06.md) — `r01-err-06`
+19. [C18 Embassy 与异步嵌入式 API 与工具链 01：embassy_executor Spawner](./r01-api-01.md) — `r01-api-01`
+20. [C18 Embassy 与异步嵌入式 API 与工具链 02：embassy_time Timer 与 Duration](./r01-api-02.md) — `r01-api-02`
+21. [C18 Embassy 与异步嵌入式 API 与工具链 03：embassy_sync Channel 与 Signal](./r01-api-03.md) — `r01-api-03`
+22. [C18 Embassy 与异步嵌入式 API 与工具链 04：embassy_nrf 与 embassy_stm32 特性配置](./r01-api-04.md) — `r01-api-04`
+23. [C18 Embassy 与异步嵌入式 习题讲解 01：概念：协作式调度优势](./r01-ex-01.md) — `r01-ex-01`
+24. [C18 Embassy 与异步嵌入式 习题讲解 02：找错：任务间共享静态状态](./r01-ex-02.md) — `r01-ex-02`
+25. [C18 Embassy 与异步嵌入式 习题讲解 03：编程题：按键控制 LED 与串口回显](./r01-ex-03.md) — `r01-ex-03`
+
+## 本章要点
+
+- embassy-executor 以协作式调度运行静态分配的 Future，任务在 await 点让出，空闲时通过 WFE 睡眠降低功耗。
+- embassy 的 HAL 按芯片家族分 crate，embassy-nrf、embassy-stm32 与 embassy-rp 分别提供异步外设接口与底层 PAC。
+- embassy-time 依赖 HAL 提供的时基驱动，例如 nRF 的 RTC 时间驱动，缺少对应 feature 会在链接阶段报符号缺失。
+- spawn 的任务必须满足 static 且通常通过值捕获外设单例，任务返回值被忽略，panic 会按配置终止或重启。
+- embassy-sync 的 Channel 与 Signal 用于任务间通信，发送与接收都是 async 操作，不依赖堆分配。
+- 中断驱动的外设操作通过 Future 封装，等待引脚变化与定时器到期不会阻塞其他任务。
+- select 与 join 等组合器来自 embassy-futures，可以在单任务内同时等待多个事件并处理超时。
+- 读取数据手册确认引脚编号、外设实例与复用功能，是 embassy 工程配置中最容易出错也最不可省略的一步。
+
+## 常见错误与排查提示
+
+- 缺少时间驱动 feature 导致链接阶段符号缺失，或时基 tick 配置与定时器需求不匹配。
+- spawn 的任务 Future 过大耗尽 RAM，链接器报内存区域溢出，需要拆分任务或减小局部状态。
+- 在任务中阻塞轮询破坏协作调度，其他任务长期得不到执行机会。
+- 同一外设被两个任务同时取得所有权导致编译错误，需要通过资源拆分或 Channel 传递消息。
+
+[//]: # (R02_CHAPTER_START)
+## R02 新增节目（第 2 层 R02）
+
+> 保留 R01 原有内容与链接；本目录 R02 新建 **25** 节（GPIO / 中断 / 定时器与所有权、借用主线），R01 25 节 + R02 25 节 = 累计 **50** 节正文（本索引页不计入）。
+
+### R02 新增列表（25 节）
+
+1. [C18 Embassy 与异步嵌入式 r02-lab-01：Embassy 执行器最小多任务](./r02-lab-01.md) — `r02-lab-01`
+2. [C18 Embassy 与异步嵌入式 r02-lab-02：GPIO 异步按键等待任务](./r02-lab-02.md) — `r02-lab-02`
+3. [C18 Embassy 与异步嵌入式 r02-lab-03：定时 Ticker 周期采样任务](./r02-lab-03.md) — `r02-lab-03`
+4. [C18 Embassy 与异步嵌入式 r02-lab-04：UART 异步收发与日志](./r02-lab-04.md) — `r02-lab-04`
+5. [C18 Embassy 与异步嵌入式 r02-lab-05：I2C 异步传感器读取](./r02-lab-05.md) — `r02-lab-05`
+6. [C18 Embassy 与异步嵌入式 r02-lab-06：SPI 异步显示刷新](./r02-lab-06.md) — `r02-lab-06`
+7. [C18 Embassy 与异步嵌入式 r02-lab-07：Channel 任务间事件转发](./r02-lab-07.md) — `r02-lab-07`
+8. [C18 Embassy 与异步嵌入式 r02-lab-08：Signal 与中断唤醒任务](./r02-lab-08.md) — `r02-lab-08`
+9. [C18 Embassy 与异步嵌入式 r02-lab-09：超时与 select 组合](./r02-lab-09.md) — `r02-lab-09`
+10. [C18 Embassy 与异步嵌入式 r02-lab-10：低功耗等待与唤醒任务](./r02-lab-10.md) — `r02-lab-10`
+11. [C18 Embassy 与异步嵌入式 r02-lab-11：静态任务池容量规划](./r02-lab-11.md) — `r02-lab-11`
+12. [C18 Embassy 与异步嵌入式 r02-lab-12：多任务共享外设所有权拆分](./r02-lab-12.md) — `r02-lab-12`
+13. [C18 Embassy 与异步嵌入式 r02-err-01：任务未 spawn 或静态池不足](./r02-err-01.md) — `r02-err-01`
+14. [C18 Embassy 与异步嵌入式 r02-err-02：E0277 任务 Future 不满足 Send](./r02-err-02.md) — `r02-err-02`
+15. [C18 Embassy 与异步嵌入式 r02-err-03：跨 await 持有阻塞锁导致卡死](./r02-err-03.md) — `r02-err-03`
+16. [C18 Embassy 与异步嵌入式 r02-err-04：Channel 容量不足丢事件](./r02-err-04.md) — `r02-err-04`
+17. [C18 Embassy 与异步嵌入式 r02-err-05：定时器精度受时钟源影响偏差](./r02-err-05.md) — `r02-err-05`
+18. [C18 Embassy 与异步嵌入式 r02-err-06：低功耗模式后外设时钟未恢复](./r02-err-06.md) — `r02-err-06`
+19. [C18 Embassy 与异步嵌入式 r02-api-01：embassy_executor spawn 与任务宏](./r02-api-01.md) — `r02-api-01`
+20. [C18 Embassy 与异步嵌入式 r02-api-02：embassy_time Timer 与 Ticker API](./r02-api-02.md) — `r02-api-02`
+21. [C18 Embassy 与异步嵌入式 r02-api-03：embassy_sync Channel 与 Signal](./r02-api-03.md) — `r02-api-03`
+22. [C18 Embassy 与异步嵌入式 r02-api-04：embassy_stm32 引脚与时钟初始化](./r02-api-04.md) — `r02-api-04`
+23. [C18 Embassy 与异步嵌入式 r02-ex-01：概念题：协作式调度与抢占区别](./r02-ex-01.md) — `r02-ex-01`
+24. [C18 Embassy 与异步嵌入式 r02-ex-02：找错题：中断中执行耗时格式化](./r02-ex-02.md) — `r02-ex-02`
+25. [C18 Embassy 与异步嵌入式 r02-ex-03：编程题：周期采样与按键响应并发任务](./r02-ex-03.md) — `r02-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 本轮新建 `r02-*` 页面 |
+| 合计 | 50 | 不含本索引页与目录页 |
+
+[//]: # (R02_CHAPTER_END)
+
+[//]: # (R03_CHAPTER_START)
+## R03 新增节目（第 2 层 R03）
+
+> 保留 R01/R02 原有内容与链接；本目录 R03 新建 **25** 节（总线驱动与工程化新角度），R01 25 节 + R02 25 节 + R03 25 节 = 累计 **75** 节正文（本索引页不计入）。
+
+### R03 新增列表（25 节）
+
+1. [C18 Embassy 与异步嵌入式 r03-lab-01：embassy executor 最小多任务骨架](./r03-lab-01.md) — `r03-lab-01`
+2. [C18 Embassy 与异步嵌入式 r03-lab-02：异步 GPIO 按键等待任务](./r03-lab-02.md) — `r03-lab-02`
+3. [C18 Embassy 与异步嵌入式 r03-lab-03：embassy_time Ticker 周期采样](./r03-lab-03.md) — `r03-lab-03`
+4. [C18 Embassy 与异步嵌入式 r03-lab-04：异步 I2C 传感器读取任务](./r03-lab-04.md) — `r03-lab-04`
+5. [C18 Embassy 与异步嵌入式 r03-lab-05：异步 SPI 屏幕刷新事务](./r03-lab-05.md) — `r03-lab-05`
+6. [C18 Embassy 与异步嵌入式 r03-lab-06：异步 UART 帧接收与解析](./r03-lab-06.md) — `r03-lab-06`
+7. [C18 Embassy 与异步嵌入式 r03-lab-07：Channel 传递总线事件到日志任务](./r03-lab-07.md) — `r03-lab-07`
+8. [C18 Embassy 与异步嵌入式 r03-lab-08：Signal 由中断唤醒睡眠任务](./r03-lab-08.md) — `r03-lab-08`
+9. [C18 Embassy 与异步嵌入式 r03-lab-09：select 超时与响应竞速](./r03-lab-09.md) — `r03-lab-09`
+10. [C18 Embassy 与异步嵌入式 r03-lab-10：低功耗等待模式与唤醒源](./r03-lab-10.md) — `r03-lab-10`
+11. [C18 Embassy 与异步嵌入式 r03-lab-11：静态任务池容量与 spawn 失败](./r03-lab-11.md) — `r03-lab-11`
+12. [C18 Embassy 与异步嵌入式 r03-lab-12：外设所有权拆分给多个任务](./r03-lab-12.md) — `r03-lab-12`
+13. [C18 Embassy 与异步嵌入式 r03-err-01：静态任务池耗尽 spawn 失败](./r03-err-01.md) — `r03-err-01`
+14. [C18 Embassy 与异步嵌入式 r03-err-02：任务 Future 包含非 Send 类型](./r03-err-02.md) — `r03-err-02`
+15. [C18 Embassy 与异步嵌入式 r03-err-03：跨 await 持有阻塞互斥锁](./r03-err-03.md) — `r03-err-03`
+16. [C18 Embassy 与异步嵌入式 r03-err-04：中断服务中执行耗时格式化](./r03-err-04.md) — `r03-err-04`
+17. [C18 Embassy 与异步嵌入式 r03-err-05：定时器精度受低频时钟影响](./r03-err-05.md) — `r03-err-05`
+18. [C18 Embassy 与异步嵌入式 r03-err-06：唤醒后外设时钟未重新使能](./r03-err-06.md) — `r03-err-06`
+19. [C18 Embassy 与异步嵌入式 r03-api-01：embassy_executor spawn 与 task 宏](./r03-api-01.md) — `r03-api-01`
+20. [C18 Embassy 与异步嵌入式 r03-api-02：embassy_time Timer Ticker Instant](./r03-api-02.md) — `r03-api-02`
+21. [C18 Embassy 与异步嵌入式 r03-api-03：embassy_sync Channel Signal 接口](./r03-api-03.md) — `r03-api-03`
+22. [C18 Embassy 与异步嵌入式 r03-api-04：embassy_stm32 时钟与引脚配置](./r03-api-04.md) — `r03-api-04`
+23. [C18 Embassy 与异步嵌入式 r03-ex-01：概念题：协作式调度与实时响应](./r03-ex-01.md) — `r03-ex-01`
+24. [C18 Embassy 与异步嵌入式 r03-ex-02：找错题：Channel 容量不足丢帧](./r03-ex-02.md) — `r03-ex-02`
+25. [C18 Embassy 与异步嵌入式 r03-ex-03：编程题：异步 I2C 采集与按键响应](./r03-ex-03.md) — `r03-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 本轮新建 `r03-*` 页面 |
+| 合计 | 75 | 不含本索引页与目录页 |
+
+[//]: # (R03_CHAPTER_END)
+
+[//]: # (R04_CHAPTER_START)
+## R04 新增节目（第 2 层 R04）
+
+> 保留 R01/R02/R03 原有内容与链接；本目录 R04 新建 **25** 节（模拟/电源/电机/电池与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 = 累计 **100** 节正文（本索引页不计入）。
+
+### R04 新增列表（25 节）
+
+1. [C18 Embassy 与异步嵌入式 r04-lab-01：embassy_executor main 与 Spawner](./r04-lab-01.md) — `r04-lab-01`
+2. [C18 Embassy 与异步嵌入式 r04-lab-02：embassy_time Timer 延时与 Instant](./r04-lab-02.md) — `r04-lab-02`
+3. [C18 Embassy 与异步嵌入式 r04-lab-03：异步 GPIO 按键去抖任务](./r04-lab-03.md) — `r04-lab-03`
+4. [C18 Embassy 与异步嵌入式 r04-lab-04：异步 I2C 传感器读取循环](./r04-lab-04.md) — `r04-lab-04`
+5. [C18 Embassy 与异步嵌入式 r04-lab-05：异步 SPI 显示屏刷新任务](./r04-lab-05.md) — `r04-lab-05`
+6. [C18 Embassy 与异步嵌入式 r04-lab-06：异步 UART 命令解析任务](./r04-lab-06.md) — `r04-lab-06`
+7. [C18 Embassy 与异步嵌入式 r04-lab-07：PWM 渐变调光异步任务](./r04-lab-07.md) — `r04-lab-07`
+8. [C18 Embassy 与异步嵌入式 r04-lab-08：ADC 周期采样与滤波任务](./r04-lab-08.md) — `r04-lab-08`
+9. [C18 Embassy 与异步嵌入式 r04-lab-09：多任务 select 超时与取消](./r04-lab-09.md) — `r04-lab-09`
+10. [C18 Embassy 与异步嵌入式 r04-lab-10：任务池容量与 SpawnError 处理](./r04-lab-10.md) — `r04-lab-10`
+11. [C18 Embassy 与异步嵌入式 r04-lab-11：低功耗唤醒与时钟配置](./r04-lab-11.md) — `r04-lab-11`
+12. [C18 Embassy 与异步嵌入式 r04-lab-12：Embassy 与中断优先级协作](./r04-lab-12.md) — `r04-lab-12`
+13. [C18 Embassy 与异步嵌入式 r04-err-01：任务池满 spawn 返回 SpawnError Full](./r04-err-01.md) — `r04-err-01`
+14. [C18 Embassy 与异步嵌入式 r04-err-02：定时器 tick 精度偏差导致周期漂移](./r04-err-02.md) — `r04-err-02`
+15. [C18 Embassy 与异步嵌入式 r04-err-03：E0277 Embassy task Future 非 Send](./r04-err-03.md) — `r04-err-03`
+16. [C18 Embassy 与异步嵌入式 r04-err-04：E0463 embassy-stm32 目标 feature 缺失](./r04-err-04.md) — `r04-err-04`
+17. [C18 Embassy 与异步嵌入式 r04-err-05：链接错误 memory.x 与 embassy 不匹配](./r04-err-05.md) — `r04-err-05`
+18. [C18 Embassy 与异步嵌入式 r04-err-06：运行卡死 异步任务未让出等待循环](./r04-err-06.md) — `r04-err-06`
+19. [C18 Embassy 与异步嵌入式 r04-api-01：embassy_executor task 宏与 Spawner](./r04-api-01.md) — `r04-api-01`
+20. [C18 Embassy 与异步嵌入式 r04-api-02：embassy_time Duration Timer Instant 接口](./r04-api-02.md) — `r04-api-02`
+21. [C18 Embassy 与异步嵌入式 r04-api-03：embassy_stm32 外设初始化与 feature](./r04-api-03.md) — `r04-api-03`
+22. [C18 Embassy 与异步嵌入式 r04-api-04：embedded_hal_async ADC PWM 接口](./r04-api-04.md) — `r04-api-04`
+23. [C18 Embassy 与异步嵌入式 r04-ex-01：概念题：Embassy 与 RTIC 任务模型对照](./r04-ex-01.md) — `r04-ex-01`
+24. [C18 Embassy 与异步嵌入式 r04-ex-02：找错题：async 任务内阻塞延时阻塞执行器](./r04-ex-02.md) — `r04-ex-02`
+25. [C18 Embassy 与异步嵌入式 r04-ex-03：编程题：异步 ADC 采样与 PWM 调光双任务](./r04-ex-03.md) — `r04-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 本轮新建 `r04-*` 页面 |
+| 合计 | 100 | 不含本索引页与目录页 |
+
+[//]: # (R04_CHAPTER_END)
+
+[//]: # (R05_CHAPTER_START)
+## R05 新增节目（第 2 层 R05）
+
+> 保留 R01/R02/R03/R04 原有内容与链接；本目录 R05 新建 **25** 节（智能指针/错误处理与无线网络协议工程新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 = 累计 **125** 节正文（本索引页不计入）。
+
+### R05 新增列表（25 节）
+
+1. [C18 Embassy 与异步嵌入式 r05-lab-01：embassy_executor 双任务协作实验](./r05-lab-01.md) — `r05-lab-01`
+2. [C18 Embassy 与异步嵌入式 r05-lab-02：embassy_time Timer 周期采样实验](./r05-lab-02.md) — `r05-lab-02`
+3. [C18 Embassy 与异步嵌入式 r05-lab-03：embassy_time Ticker 定时节拍实验](./r05-lab-03.md) — `r05-lab-03`
+4. [C18 Embassy 与异步嵌入式 r05-lab-04：Spawner 任务池满错误处理实验](./r05-lab-04.md) — `r05-lab-04`
+5. [C18 Embassy 与异步嵌入式 r05-lab-05：embassy_stm32 GPIO 异步闪烁实验](./r05-lab-05.md) — `r05-lab-05`
+6. [C18 Embassy 与异步嵌入式 r05-lab-06：异步 I2C 传感器读取任务实验](./r05-lab-06.md) — `r05-lab-06`
+7. [C18 Embassy 与异步嵌入式 r05-lab-07：异步 SPI 帧收发事务实验](./r05-lab-07.md) — `r05-lab-07`
+8. [C18 Embassy 与异步嵌入式 r05-lab-08：异步 UART 命令行响应实验](./r05-lab-08.md) — `r05-lab-08`
+9. [C18 Embassy 与异步嵌入式 r05-lab-09：embassy_sync Channel 任务传递实验](./r05-lab-09.md) — `r05-lab-09`
+10. [C18 Embassy 与异步嵌入式 r05-lab-10：embassy_sync Signal 中断通知实验](./r05-lab-10.md) — `r05-lab-10`
+11. [C18 Embassy 与异步嵌入式 r05-lab-11：定时器与中断协作低功耗唤醒实验](./r05-lab-11.md) — `r05-lab-11`
+12. [C18 Embassy 与异步嵌入式 r05-lab-12：async 任务与阻塞任务隔离实验](./r05-lab-12.md) — `r05-lab-12`
+13. [C18 Embassy 与异步嵌入式 r05-err-01：任务池满 SpawnError Full 诊断修复](./r05-err-01.md) — `r05-err-01`
+14. [C18 Embassy 与异步嵌入式 r05-err-02：未启用芯片 feature 缺少 HAL 实现修复](./r05-err-02.md) — `r05-err-02`
+15. [C18 Embassy 与异步嵌入式 r05-err-03：阻塞延时占住执行器诊断修复](./r05-err-03.md) — `r05-err-03`
+16. [C18 Embassy 与异步嵌入式 r05-err-04：跨任务共享状态借用冲突修复](./r05-err-04.md) — `r05-err-04`
+17. [C18 Embassy 与异步嵌入式 r05-err-05：定时器精度偏差定位与补偿修复](./r05-err-05.md) — `r05-err-05`
+18. [C18 Embassy 与异步嵌入式 r05-err-06：低功耗唤醒后任务未恢复诊断修复](./r05-err-06.md) — `r05-err-06`
+19. [C18 Embassy 与异步嵌入式 r05-api-01：embassy_executor main spawn task 接口](./r05-api-01.md) — `r05-api-01`
+20. [C18 Embassy 与异步嵌入式 r05-api-02：embassy_time Timer Ticker Instant 接口](./r05-api-02.md) — `r05-api-02`
+21. [C18 Embassy 与异步嵌入式 r05-api-03：embassy_sync Channel Signal Mutex 接口](./r05-api-03.md) — `r05-api-03`
+22. [C18 Embassy 与异步嵌入式 r05-api-04：embassy_stm32 初始化与 feature 选择接口](./r05-api-04.md) — `r05-api-04`
+23. [C18 Embassy 与异步嵌入式 r05-ex-01：概念题：Embassy 协作式调度与中断关系](./r05-ex-01.md) — `r05-ex-01`
+24. [C18 Embassy 与异步嵌入式 r05-ex-02：找错题：async 任务中忙等阻塞执行器](./r05-ex-02.md) — `r05-ex-02`
+25. [C18 Embassy 与异步嵌入式 r05-ex-03：编程题：双任务采集与上报固件骨架](./r05-ex-03.md) — `r05-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 本轮新建 `r05-*` 页面 |
+| 合计 | 125 | 不含本索引页与目录页 |
+
+[//]: # (R05_CHAPTER_END)
+
+[//]: # (R06_CHAPTER_START)
+## R06 新增节目（第 2 层 R06）
+
+> 保留 R01–R05 原有内容与链接；本目录 R06 新建 **25** 节（RTOS/并发/调度与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 = 累计 **150** 节正文（本索引页不计入）。
+
+### R06 新增列表（25 节）
+
+1. [C18 Embassy 与异步嵌入式 r06-lab-01：embassy_executor 多任务协作让出实验](./r06-lab-01.md) — `r06-lab-01`
+2. [C18 Embassy 与异步嵌入式 r06-lab-02：embassy_time Ticker 相位对齐实验](./r06-lab-02.md) — `r06-lab-02`
+3. [C18 Embassy 与异步嵌入式 r06-lab-03：embassy_sync Channel try_send 背压实验](./r06-lab-03.md) — `r06-lab-03`
+4. [C18 Embassy 与异步嵌入式 r06-lab-04：embassy_sync Signal 最新值通知实验](./r06-lab-04.md) — `r06-lab-04`
+5. [C18 Embassy 与异步嵌入式 r06-lab-05：embassy_sync Mutex CriticalSectionRawMutex 实验](./r06-lab-05.md) — `r06-lab-05`
+6. [C18 Embassy 与异步嵌入式 r06-lab-06：embassy_stm32 时钟配置模型实验](./r06-lab-06.md) — `r06-lab-06`
+7. [C18 Embassy 与异步嵌入式 r06-lab-07：异步 GPIO 按键消抖任务实验](./r06-lab-07.md) — `r06-lab-07`
+8. [C18 Embassy 与异步嵌入式 r06-lab-08：异步 UART 行缓冲读取实验](./r06-lab-08.md) — `r06-lab-08`
+9. [C18 Embassy 与异步嵌入式 r06-lab-09：异步 I2C 事务错误恢复实验](./r06-lab-09.md) — `r06-lab-09`
+10. [C18 Embassy 与异步嵌入式 r06-lab-10：异步 SPI 帧收发抢占让出实验](./r06-lab-10.md) — `r06-lab-10`
+11. [C18 Embassy 与异步嵌入式 r06-lab-11：任务取消与超时包裹实验](./r06-lab-11.md) — `r06-lab-11`
+12. [C18 Embassy 与异步嵌入式 r06-lab-12：低功耗唤醒延迟记录实验](./r06-lab-12.md) — `r06-lab-12`
+13. [C18 Embassy 与异步嵌入式 r06-err-01：调试案例：SpawnError Full 任务池耗尽](./r06-err-01.md) — `r06-err-01`
+14. [C18 Embassy 与异步嵌入式 r06-err-02：调试案例：阻塞延时导致任务饥饿](./r06-err-02.md) — `r06-err-02`
+15. [C18 Embassy 与异步嵌入式 r06-err-03：错误案例：feature 未启用缺少 time-driver](./r06-err-03.md) — `r06-err-03`
+16. [C18 Embassy 与异步嵌入式 r06-err-04：错误案例：跨任务共享状态借用冲突](./r06-err-04.md) — `r06-err-04`
+17. [C18 Embassy 与异步嵌入式 r06-err-05：调试案例：中断回调阻塞过长](./r06-err-05.md) — `r06-err-05`
+18. [C18 Embassy 与异步嵌入式 r06-err-06：调试案例：Ticker 周期与相位漂移](./r06-err-06.md) — `r06-err-06`
+19. [C18 Embassy 与异步嵌入式 r06-api-01：embassy_executor task spawn 与 Spawner 接口](./r06-api-01.md) — `r06-api-01`
+20. [C18 Embassy 与异步嵌入式 r06-api-02：embassy_time Timer Ticker Duration 接口](./r06-api-02.md) — `r06-api-02`
+21. [C18 Embassy 与异步嵌入式 r06-api-03：embassy_sync Signal Channel Mutex 接口](./r06-api-03.md) — `r06-api-03`
+22. [C18 Embassy 与异步嵌入式 r06-api-04：embassy_stm32 init 与 Peripherals 接口](./r06-api-04.md) — `r06-api-04`
+23. [C18 Embassy 与异步嵌入式 r06-ex-01：概念题：Embassy 协作调度与中断抢占](./r06-ex-01.md) — `r06-ex-01`
+24. [C18 Embassy 与异步嵌入式 r06-ex-02：找错题：task 函数未标注 task 宏](./r06-ex-02.md) — `r06-ex-02`
+25. [C18 Embassy 与异步嵌入式 r06-ex-03：编程题：周期采样与事件上报双任务](./r06-ex-03.md) — `r06-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 本轮新建 `r06-*` 页面 |
+| 合计 | 150 | 不含本索引页与目录页 |
+
+[//]: # (R06_CHAPTER_END)
+
+[//]: # (R07_CHAPTER_START)
+## R07 新增节目（第 2 层 R07）
+
+> 保留 R01–R06 原有内容与链接；本目录 R07 新建 **25** 节（并发/异步/存储与 OTA 新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 + R07 25 节 = 累计 **175** 节正文（本索引页不计入）。
+
+### R07 新增列表（25 节）
+
+1. [C18 Embassy 与异步嵌入式 r07-lab-01：embassy executor 多任务协作让出实验](./r07-lab-01.md) — `r07-lab-01`
+2. [C18 Embassy 与异步嵌入式 r07-lab-02：embassy Timer 周期与相位观察实验](./r07-lab-02.md) — `r07-lab-02`
+3. [C18 Embassy 与异步嵌入式 r07-lab-03：embassy Channel 有界背压实验](./r07-lab-03.md) — `r07-lab-03`
+4. [C18 Embassy 与异步嵌入式 r07-lab-04：embassy Signal 事件通知实验](./r07-lab-04.md) — `r07-lab-04`
+5. [C18 Embassy 与异步嵌入式 r07-lab-05：GPIO 输出与输入异步等待实验](./r07-lab-05.md) — `r07-lab-05`
+6. [C18 Embassy 与异步嵌入式 r07-lab-06：I2C 异步读写与错误恢复实验](./r07-lab-06.md) — `r07-lab-06`
+7. [C18 Embassy 与异步嵌入式 r07-lab-07：SPI 异步事务与片选边界实验](./r07-lab-07.md) — `r07-lab-07`
+8. [C18 Embassy 与异步嵌入式 r07-lab-08：UART 异步收发与帧解析实验](./r07-lab-08.md) — `r07-lab-08`
+9. [C18 Embassy 与异步嵌入式 r07-lab-09：异步存储任务队列与 OTA 状态机实验](./r07-lab-09.md) — `r07-lab-09`
+10. [C18 Embassy 与异步嵌入式 r07-lab-10：Ticker 低功耗唤醒延迟记录实验](./r07-lab-10.md) — `r07-lab-10`
+11. [C18 Embassy 与异步嵌入式 r07-lab-11：StaticCell 静态资源初始化实验](./r07-lab-11.md) — `r07-lab-11`
+12. [C18 Embassy 与异步嵌入式 r07-lab-12：bind_interrupts 中断绑定与任务唤醒实验](./r07-lab-12.md) — `r07-lab-12`
+13. [C18 Embassy 与异步嵌入式 r07-err-01：调试案例：任务池容量耗尽 spawn 失败](./r07-err-01.md) — `r07-err-01`
+14. [C18 Embassy 与异步嵌入式 r07-err-02：调试案例：Ticker 周期漂移与唤醒延迟](./r07-err-02.md) — `r07-err-02`
+15. [C18 Embassy 与异步嵌入式 r07-err-03：调试案例：异步 I2C 总线错误卡死](./r07-err-03.md) — `r07-err-03`
+16. [C18 Embassy 与异步嵌入式 r07-err-04：错误案例：E0277 任务 Future 非 Send 约束](./r07-err-04.md) — `r07-err-04`
+17. [C18 Embassy 与异步嵌入式 r07-err-05：调试案例：中断未绑定导致任务不唤醒](./r07-err-05.md) — `r07-err-05`
+18. [C18 Embassy 与异步嵌入式 r07-err-06：调试案例：静态资源重复初始化冲突](./r07-err-06.md) — `r07-err-06`
+19. [C18 Embassy 与异步嵌入式 r07-api-01：embassy-executor task 与 Spawner 接口](./r07-api-01.md) — `r07-api-01`
+20. [C18 Embassy 与异步嵌入式 r07-api-02：embassy-time Timer Ticker Instant 接口](./r07-api-02.md) — `r07-api-02`
+21. [C18 Embassy 与异步嵌入式 r07-api-03：embassy-sync Channel Signal 接口](./r07-api-03.md) — `r07-api-03`
+22. [C18 Embassy 与异步嵌入式 r07-api-04：embassy-stm32 embassy-rp init 接口](./r07-api-04.md) — `r07-api-04`
+23. [C18 Embassy 与异步嵌入式 r07-ex-01：概念题：协作式调度让出点与中断唤醒](./r07-ex-01.md) — `r07-ex-01`
+24. [C18 Embassy 与异步嵌入式 r07-ex-02：找错题：任务池容量与静态任务数量不匹配](./r07-ex-02.md) — `r07-ex-02`
+25. [C18 Embassy 与异步嵌入式 r07-ex-03：编程题：异步存储任务与 OTA 进度上报](./r07-ex-03.md) — `r07-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 保留 `r06-*` 页面与计数 |
+| R07 | 25 | 本轮新建 `r07-*` 页面 |
+| 合计 | 175 | 不含本索引页与目录页 |
+
+[//]: # (R07_CHAPTER_END)
+
+[//]: # (R08_CHAPTER_START)
+## R08 新增节目（第 2 层 R08）
+
+> 保留 R01–R07 原有内容与链接；本目录 R08 新建 **25** 节（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 + R07 25 节 + R08 25 节 = 累计 **200** 节正文（本索引页不计入）。
+
+### R08 新增列表（25 节）
+
+1. [C18 Embassy 与异步嵌入式 r08-lab-01：embassy_executor 启动与显示任务实验](./r08-lab-01.md) — `r08-lab-01`
+2. [C18 Embassy 与异步嵌入式 r08-lab-02：GPIO 背光 PWM 异步任务实验](./r08-lab-02.md) — `r08-lab-02`
+3. [C18 Embassy 与异步嵌入式 r08-lab-03：I2C SPI 显示总线异步初始化实验](./r08-lab-03.md) — `r08-lab-03`
+4. [C18 Embassy 与异步嵌入式 r08-lab-04：UART 调试日志任务实验](./r08-lab-04.md) — `r08-lab-04`
+5. [C18 Embassy 与异步嵌入式 r08-lab-05：embassy_time Timer 周期采样实验](./r08-lab-05.md) — `r08-lab-05`
+6. [C18 Embassy 与异步嵌入式 r08-lab-06：embassy_sync Channel 音频块传递实验](./r08-lab-06.md) — `r08-lab-06`
+7. [C18 Embassy 与异步嵌入式 r08-lab-07：Signal 配置更新共享实验](./r08-lab-07.md) — `r08-lab-07`
+8. [C18 Embassy 与异步嵌入式 r08-lab-08：摄像头帧就绪中断通知实验](./r08-lab-08.md) — `r08-lab-08`
+9. [C18 Embassy 与异步嵌入式 r08-lab-09：多任务优先级与让出点观察实验](./r08-lab-09.md) — `r08-lab-09`
+10. [C18 Embassy 与异步嵌入式 r08-lab-10：低功耗等待与唤醒源实验](./r08-lab-10.md) — `r08-lab-10`
+11. [C18 Embassy 与异步嵌入式 r08-lab-11：音频双缓冲 ping-pong 任务实验](./r08-lab-11.md) — `r08-lab-11`
+12. [C18 Embassy 与异步嵌入式 r08-lab-12：显示刷新与音频消费协作实验](./r08-lab-12.md) — `r08-lab-12`
+13. [C18 Embassy 与异步嵌入式 r08-err-01：调试案例：embassy 任务池不足 spawn 失败](./r08-err-01.md) — `r08-err-01`
+14. [C18 Embassy 与异步嵌入式 r08-err-02：调试案例：阻塞 Flash 写拖住执行器](./r08-err-02.md) — `r08-err-02`
+15. [C18 Embassy 与异步嵌入式 r08-err-03：调试案例：定时器相位漂移导致音频欠载](./r08-err-03.md) — `r08-err-03`
+16. [C18 Embassy 与异步嵌入式 r08-err-04：调试案例：Channel 满时音频丢块](./r08-err-04.md) — `r08-err-04`
+17. [C18 Embassy 与异步嵌入式 r08-err-05：调试案例：中断优先级与临界区死锁](./r08-err-05.md) — `r08-err-05`
+18. [C18 Embassy 与异步嵌入式 r08-err-06：调试案例：低功耗模式唤醒源未配置](./r08-err-06.md) — `r08-err-06`
+19. [C18 Embassy 与异步嵌入式 r08-api-01：embassy_executor Spawner task 宏接口](./r08-api-01.md) — `r08-api-01`
+20. [C18 Embassy 与异步嵌入式 r08-api-02：embassy_time Timer Ticker Instant 接口](./r08-api-02.md) — `r08-api-02`
+21. [C18 Embassy 与异步嵌入式 r08-api-03：embassy_sync Channel Signal Mutex 接口](./r08-api-03.md) — `r08-api-03`
+22. [C18 Embassy 与异步嵌入式 r08-api-04：embedded-hal-async I2c Spi 接口](./r08-api-04.md) — `r08-api-04`
+23. [C18 Embassy 与异步嵌入式 r08-ex-01：概念题：协作式执行器与中断优先级](./r08-ex-01.md) — `r08-ex-01`
+24. [C18 Embassy 与异步嵌入式 r08-ex-02：找错题：异步任务中阻塞延时](./r08-ex-02.md) — `r08-ex-02`
+25. [C18 Embassy 与异步嵌入式 r08-ex-03：编程题：显示刷新与音频播放双任务](./r08-ex-03.md) — `r08-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 保留 `r06-*` 页面与计数 |
+| R07 | 25 | 保留 `r07-*` 页面与计数 |
+| R08 | 25 | 本轮新建 `r08-*` 页面 |
+| 合计 | 200 | 不含本索引页与目录页 |
+
+[//]: # (R08_CHAPTER_END)

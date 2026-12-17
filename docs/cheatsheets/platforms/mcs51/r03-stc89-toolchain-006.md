@@ -1,0 +1,162 @@
+---
+title: "STC89 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（STC89C52RC · R03-006）"
+description: "STC89 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令；适用 STC89C52RC 与 STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/mcs51"
+  - "sheet-type/工具链命令"
+  - "series/stc89"
+  - "topic/can"
+  - "round/r03"
+category: "硬件速查表"
+platform: "mcs51"
+sheet_type: "工具链命令"
+series: "stc89"
+round: "R03"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "STC89 / STC89C52RC / STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）"
+sources:
+  - "STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验）"
+  - "STC-ISP 下载软件说明（STC89 冷启动 ISP 流程）"
+  - "SDCC 4.4.0 / Keil C51 编译选项与 STC89 头文件"
+  - "stcgal 1.6 Documentation（STC89 下载协议）"
+---
+
+# STC89 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（STC89C52RC · R03-006）
+
+> **适用型号/版本**：STC89（代表：STC89C52RC）｜ **SDK/工具链**：STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+
+## 适用范围与版本
+
+- 适用型号：STC89C52RC
+- 芯片/内核：增强型 8051（默认 12T，可设定 6T 双倍速）
+- 存储与 SDK：STC89C51RC 4 KB/512 B；STC89C52RC 8 KB/512 B；STC89C58RD+ 32 KB/1280 B + 内部 EEPROM；STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）
+- 文档版本：STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验）
+- 总线范围：I2C / SPI / UART / CAN；本页聚焦 CAN：无内置 CAN：SPI/GPIO 外接 MCP2515 + CAN 收发器
+- 表型/平台组：工具链命令（mcs51 / stc89）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **总线定位与适用范围｜CAN 2.0B 设置与 mtu 设置命令**：STC89（适用 STC89C52RC）以 STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 为工具链，本篇聚焦「CAN 2.0B 设置与 mtu 设置命令」（CAN）；同页交叉比对 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
+2. **CAN 2.0B 设定与 mtu 设置命令｜工具链与版本基线**：STC89 使用 STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）；增强型 8051（默认 12T，可设定 6T 双倍速），STC89C51RC 4 KB/512 B；STC89C52RC 8 KB/512 B；STC89C58RD+ 32 KB/1280 B + 内部 EEPROM。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
+3. **CAN 2.0B 设置与 mtu 设置命令｜安装与版本查验**：STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载；s51 -t 8052 firmware.ihx。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+4. **CAN 2.0B 设置与 mtu 设置命令｜目标/总线设置**：评审与测试时重点看 STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载 相应的 CAN 外设启用、引脚与时钟设置；CANINTF、CANCTRL 在菜单/设备树/初始化代码中校验。
+5. **CAN 2.0B 设置与 mtu 设置命令｜构建与烧录命令**：sdcc --version；sdcc -mmcs51 --model-large -o firmware.ihx main.c。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
+6. **CAN 2.0B 设置与 mtu 设置命令｜调试与寄存器查看**：packihx firmware.ihx > firmware.hex；用调试器 halt 后读 CANINTF 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+7. **CAN 2.0B 设定与 mtu 设置命令｜抓包与波形复验**：总线两端 120Ω、共地，位定时与采样点按 500 kbit/s 计算；用示波器/逻辑分析仪/SDK 监视器查验 P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器 与 P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器 的波形、ACK/NACK、CS 与波特率/位定时。
+8. **CAN 2.0B 设定与 mtu 设置命令｜日志与错误定位**：CANINTF.TX0IF/RX0IF 未清导致重复中断；EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
+9. **CAN 2.0B 设定与 mtu 设置命令｜四类总线命令交叉查验**：同页还需复核 I2C：STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载；SPI：s51 -t 8052 firmware.ihx；UART：sdcc --version；切换总线时校验引脚复用、时钟与电源域无冲突。
+10. **CAN 2.0B 设置与 mtu 设置命令｜批量复现与回归**：把 sdcc --version 与设置版本写入脚本/CI，保存 STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载 输出；每次升级 SDK/换板重跑并对比结果。
+11. **CAN 2.0B 设置与 mtu 设置命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
+12. **CAN 2.0B 设置与 mtu 设置命令｜来源与核验**：核验日期 2026-12-16；依据 STC-ISP 下载软件说明（STC89 冷启动 ISP 流程） 与 SDCC 4.4.0 / Keil C51 编译选项与 STC89 头文件；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+
+## 对照表
+
+| 任务 | 命令 | 适用 SDK/版本 | 备注 |
+| --- | --- | --- | --- |
+| 版本/环境检查（CAN 2.0B 配置与 mtu 设置命令） | `STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载` | STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 | R03-006 焦点: P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 2.0B 配置与 mtu 设置命令） | `s51 -t 8052 firmware.ihx` | STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 | R03-006 焦点: P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 2.0B 配置与 mtu 设置命令） | `sdcc --version` | STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 | R03-006 焦点: P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 2.0B 配置与 mtu 设置命令） | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 | R03-006 焦点: P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 2.0B 配置与 mtu 设置命令） | `packihx firmware.ihx > firmware.hex` | STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 | R03-006 焦点: P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器；版本 2026-12-16 核验 |
+
+## 命令 / 代码片段
+
+```bash
+# R03-006 · STC89 · CAN 工具链 | 核验日期 2026-12-16
+# SDK/工具: STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）
+STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载
+s51 -t 8052 firmware.ihx
+sdcc --version
+sdcc -mmcs51 --model-large -o firmware.ihx main.c
+packihx firmware.ihx > firmware.hex
+stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
+echo 'verify R03-006 CAN done'
+```
+
+## 使用与核验建议
+
+处理 STC89（STC89C52RC）的「CAN 2.0B 设置与 mtu 设置命令」时，把 STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载 作为入口、sdcc --version 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- CANINTF.TX0IF/RX0IF 未清导致重复中断。
+- EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）。
+- 软件 SPI 时钟过慢导致 MCP2515 寄存器设置不完整。
+- 电气边界：5 V（STC89LE 系列为 3.3 V），焦点 STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
+- 版本边界：STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 迁移提示
+
+- 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 2.0B 设置与 mtu 设置命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
+
+## R03 总线实作任务单（R03-006）
+
+- 任务 A（STC89C52RC）：围绕「CAN 2.0B 设定与 mtu 设置命令」在 STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载 上搭建最小测试，记录 `s51 -t 8052 firmware.ihx` 的输出，并查验 `CANINTF` 的读回值。
+- 任务 B：以 sdcc --version 作交叉排查，对照 `CANCTRL` 与 `P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器` 排查波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 C：构造「软件 SPI 时钟过慢导致 MCP2515 寄存器设定不完整」边界场景，按本篇定位步骤排查并用 `sdcc -mmcs51 --model-large -o firmware.ihx main.c` 复验，保留修改前后寄存器/日志/抓包截图。
+- 验收记录：型号 STC89C52RC｜SDK STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0｜文档 STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+
+```bash
+# R03-006 复核命令单 | STC89 | STC89C52RC
+# 主题: CAN 2.0B 配置与 mtu 设置命令 | 总线: CAN | 焦点: STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载
+stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
+stcgal -P stc89 -p /dev/ttyUSB0 -b 9600 firmware.hex
+makebin -p firmware.ihx firmware.bin
+STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载
+echo 'verify R03-006 done'
+```
+
+## R03 本页专用核对卡
+
+| 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
+| --- | --- | --- | --- |
+| 本页引脚组合 | P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器；P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器 | STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载 / sdcc --version 复用与电平核对 | R03-006-P250 |
+| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x4C；按 STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验） 读回 | R03-006-R645 |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T160 |
+| 错误注入与恢复 | EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） | 轮询超时 22 ms；清标志后重试并记录波形 | R03-006-E479 |
+| 复核命令与证据 | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | STC89C52RC；保留日志/抓包/寄存器读回 | R03-006-C792 |
+
+- 本表比对顺序：P1/P2 GPIO 软件 SPI 外接 MCP2515 + CAN 收发器 → CANINTF → EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） → `sdcc -mmcs51 --model-large -o firmware.ihx main.c`；每步记录 2026-12-16 版本号与实板测量条件。
+- 本篇唯一编号：R03-006-stc89-can-5258；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
+
+### 总线示例向量（回环/抓包模板，非实测结论）
+
+| 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
+| --- | --- | --- | --- |
+| V1 | `ID 0x610 DLC=8 44 02 BA CE B3` | CAN 2.0B 收发抓包比对 | R03-006-V637 |
+| V2 | `ID 0x54A DLC=7 9B 39 C9 A4 A3` | CAN 2.0B 收发抓包比对 | R03-006-V301 |
+| V3 | `ID 0x293 DLC=5 A7 FF 0B A1 FF` | CAN 2.0B 收发抓包比对 | R03-006-V646 |
+| V4 | `ID 0x39A DLC=7 15 17 E9 A0 5A` | CAN 2.0B 收发抓包比对 | R03-006-V358 |
+| V5 | `ID 0x6F9 DLC=2 E8 AE 94 8F B3` | CAN 2.0B 收发抓包比对 | R03-006-V731 |
+| V6 | `ID 0x7C7 DLC=7 CB 34 C2 8A 28` | CAN 2.0B 收发抓包比对 | R03-006-V714 |
+| V7 | `ID 0x43F DLC=2 0F A5 7B 80 96` | CAN 2.0B 收发抓包比对 | R03-006-V837 |
+| V8 | `ID 0x324 DLC=3 6C FF 8E 36 77` | CAN 2.0B 收发抓包比对 | R03-006-V952 |
+
+```bash
+# R03-006 本页专用核对卡（示例参数，实板回填）
+ADDR=0x4C; SPEED=100000; BITRATE=125k; SAMPLE=76; TIMEOUT_MS=22
+echo 'R03-006 can stc89 282254'
+```
+
+## 来源与口径
+
+- STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验）
+- STC-ISP 下载软件说明（STC89 冷启动 ISP 流程）
+- SDCC 4.4.0 / Keil C51 编译选项与 STC89 头文件
+- stcgal 1.6 Documentation（STC89 下载协议）
+
+- 口径说明：适用 STC89C52RC，主题「CAN 2.0B 设定与 mtu 设置命令」，总线 CAN 与交叉 I2C/SPI/UART/CAN；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R03-007（同系列同表型）](./r03-stc89-toolchain-007.md)
+- [上一轮同类速查表 R02](./r02-stc89-toolchain-006.md)

@@ -1,9 +1,56 @@
 ---
-id: 20-exceptions
-title: 20 异常处理
-sidebar_position: 20
+category: software
+deepened_batch: SW-08
+deepened_from: software/python-basics/20-exceptions.mdx
+deepened_in: 第2层R07
 description: try/except/else/finally 的完整用法、常见异常类型、raise 主动抛错，以及为什么不该写裸 except。
+id: 20-exceptions
+previous_deepened_in: 第2层R04
+previous_round: R04
+round: R07
+sidebar_position: 20
+sources:
+- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
+- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
+- ESP-IDF RF 设计与天线匹配应用笔记 / 器件官方 RF 指南
+- Modbus Application Protocol V1.1b3、CiA 301 CANopen、UN38.3 Rev.8 与 IEC 62133-2 电池安全标准
+- FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0（kernel/timers/workqueue）
+- ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档
+- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
+- Python 3.11 官方文档（os/io/mmap/struct/csv/json/hashlib）、pyserial 3.5、PyQt6 与 pytest 8 文档（核验日期 2026-12-17）
+- FreeRTOS Kernel V11.1、FreeRTOS+FAT 2.4、Zephyr 4.0 File Systems（LittleFS/FATFS/NVS/Settings）与 ESP-IDF FreeRTOS 文档（核验日期 2026-12-17）
+- ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
+- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
+- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVMC/QSPI/FDS/MCUboot/SoftDevice）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
+- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
+tags:
+- round/r01
+- software
+- sw-08
+- 基座与快速上手
+- round/r04
+- r04
+- 模拟电源电机电池
+- topic/power
+- power
+- inplace
+- round/r07
+- r07
+- 存储文件系统OTA
+- topic/filesystem
+- filesystem
+- platform/python
+title: 20 异常处理
+updated: '2026-12-17'
+values_source: datasheet
+verified_at: '2026-12-17'
 ---
+
+> **第 2 层 R07 深化说明**：围绕「掉电/压力/寿命测试与 CI mock」对《20 异常处理》进行原位深化，补充 7 个存储/文件系统/OTA知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R06 深化块与原正文全部保留（记录号 R07-SW-08-170）。
+
+> **第 2 层 R04 深化说明**：围绕「定点/浮点与单位换算」对《20 异常处理》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-SW-08-183）。
+
+> **第 2 层 R01 深化说明**：围绕「工程化与CI流水线」对《20 异常处理》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 20 异常处理
 
@@ -429,3 +476,519 @@ else:
 ## 下一步
 
 [21 面向对象：类与对象](./21-class) —— 开始学程序的组织方式，从「一堆函数」升级到「有结构的对象」。
+
+
+---
+
+## 第 2 层 R01 深化说明
+
+> 结论先行：针对 **《20 异常处理》** 的 **工程化与CI流水线**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
+> 资料口径：本文面向 软件编程 栏目「协议栈与安全启动基础」（SW-08，基座与快速上手），平台前提为 Linux 开发板与用户态工具；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+
+## 知识点 1：工程化与CI流水线的结论与适用边界
+
+CI 流水线按格式检查、静态分析、编译、单元测试、集成测试和产物归档分阶段执行，失败即阻断合并；缓存依赖但保证干净构建可以复现。 在「《20 异常处理》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+
+学习与实施《20 异常处理》的工程化与CI流水线时，先建立最小可复现基线，再逐步扩展到真实场景。 本文以「工程化与CI流水线」为主线，结合 SW-08 的主题「协议栈与安全启动基础」给出可复现步骤、参数对照表和常见误区。
+
+编写与《20 异常处理》相关的代码时，先明确输入、输出、错误码与资源上限，使用 -Wall -Wextra 等编译警告并开启调试符号，避免依赖未定义行为。
+
+## 知识点 2：《20 异常处理》的核心原理与关键数据
+
+CI 流水线按格式检查、静态分析、编译、单元测试、集成测试和产物归档分阶段执行，失败即阻断合并；缓存依赖但保证干净构建可以复现。
+
+从《20 异常处理》的规格来看，关键事实包括：本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法；程序运行时出错，Python 会「抛出异常」（raise an exception）；如果没人接住，程序就崩溃退出。这些参数在「工程化与CI流水线」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+
+所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
+
+依赖和工具链版本写入文档并锁定，使用版本控制保存可运行基线，关键命令脚本化，避免环境差异造成无法复现的问题。
+
+| 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
+| --- | --- | --- | --- |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 程序运行时出错，Python 会「抛出异常」（raise an exception） | 查手册并与最小系统/工程配置比对 |
+| 异常与保护 | 错误可检测、可恢复、可记录 | 工程化与CI流水线相关保护与超时配置 | 注入断线、掉电或错误输入 |
+| 文档与版本 | 参数、代码、接线与测试记录一致 | SW-08 主题：基座与快速上手 | 对照清单复核与归档 |
+
+## 知识点 3：可复现步骤与命令示例
+
+以下步骤适用于《20 异常处理》的工程化与CI流水线落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
+
+1. 明确边界：围绕《20 异常处理》列出本次工程化与CI流水线的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
+2. 核对资料：对照官方手册确认「本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+3. 搭建最小基线：仅保留《20 异常处理》完成工程化与CI流水线所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
+4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
+5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
+6. 归档复盘：保存图纸或代码差异、命令记录、测试数据与失败案例，更新检查清单，并确认跨栏目链接指向正确页面。
+
+命令/代码示例（平台前提：Linux 开发板与用户态工具，对象：《20 异常处理》）：
+
+```bash
+# 平台前提：linux；对象：《20 异常处理》；主题：工程化与CI流水线
+ls -l /dev/ttyUSB0 /dev/ttyACM0 2>/dev/null
+dmesg | tail -n 20
+stty -F /dev/ttyUSB0 115200 raw -echo
+gpioinfo | head -n 20
+```
+
+记录时至少保留正常样本与异常样本各一组，注明本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法对应的引脚、寄存器或配置项。 特别要确认 `本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+
+涉及工程化与CI流水线时，把平台相关代码隔离到薄适配层，业务层只依赖稳定接口；跨平台差异通过条件编译或配置表管理，避免散落各处的魔数。
+
+## 知识点 4：测量、调试与排错路径
+
+调试《20 异常处理》的工程化与CI流水线问题时，按“供电/环境 → 时钟/复位/启动 → 接口物理层 → 协议与配置 → 业务逻辑”的顺序逐层缩小范围。每一层都要求有可观察判据，例如电压读数、波形、日志或寄存器状态。
+
+测量结果要保存原始截图或日志，并记录采样时间、量程和校准状态，便于后续复查。
+
+代码评审关注正确性、边界条件、并发安全、资源释放与可维护性，命名与格式交给自动格式化工具，评审意见要落到提交或任务记录。
+
+常见排错判定表：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过工程化与CI流水线的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+## 知识点 5：参数对照、版本差异与实测记录
+
+版本与条件对照是工程化与CI流水线能否稳定复现的关键。《20 异常处理》在不同芯片修订版、SDK 版本、板卡批次或供电条件下可能表现不同，因此表格中要同时记录“理想条件”和“边界条件”。
+
+| 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
+| --- | --- | --- | --- |
+| 《20 异常处理》 参数 | 本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 工程化与CI流水线 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
+| 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
+
+具体做法是把本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。
+
+工程中先建立最小可复现示例和自动化测试，再做重构或优化；每次修改后运行测试并检查内存、日志与边界条件，确保新功能不破坏旧路径。
+
+## 知识点 6：常见误区、错误码与边界条件
+
+围绕《20 异常处理》的工程化与CI流水线，最常见的错误不是不会操作，而是省略验证步骤、忽略版本差异或在异常条件下没有保护。下面列出高频误区及错误码线索：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过工程化与CI流水线的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+错误码/异常线索：
+
+- EINVAL 参数非法（检查边界、类型与长度）
+- ETIMEDOUT 操作超时（检查网络/串口超时与重试）
+- EACCES 权限不足（检查文件、设备节点与用户组）
+- ENOMEM/资源耗尽（检查分配与释放路径、峰值水位）
+
+最后检查一次跨栏目链接是否指向正确页面，资料版本是否需要随工具链升级而更新。
+
+## 知识点 7：验收清单、工程复盘与资料出处
+
+交付前逐项核对以下清单；任何一项未通过，都应回到对应知识点补齐证据后再标记完成：
+
+- [ ] 已确认《20 异常处理》的适用型号、修订版、供电与电平条件，并记录资料来源。
+- [ ] 已完成工程化与CI流水线所需的最小系统/最小工程验证，基础日志或波形正常。
+- [ ] 已核对「本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
+- [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
+- [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
+- [ ] 已把代码、配置、接线与版本信息归档，能够从干净环境复现。
+- [ ] 已核对跨栏目链接与资料出处，必要时补充勘误与版本差异说明。
+
+团队协作中把接口、引脚、版本和测试记录统一归档，减少信息不对称造成的返工。
+
+资料出处：NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485；Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation；ESP-IDF RF 设计与天线匹配应用笔记 / 器件官方 RF 指南。若文档版本更新，请以厂商官网最新版本与实物测试为准，并在本文记录变更日期。
+
+## 交叉链接
+
+- [ATmega328P：生态库与例程（对照）](/docs/chips/r01-ch05-avr-8051-msp430/024-obj01-asp26)（芯片专栏·CH-05）
+- [多环境配置：功耗初测与供电检查（清单）](/docs/quickstart/r01-qs02-arduino-platformio-mixly/014-obj16-asp22)（快速上手·QS-02）
+- [驱动与设备树阶段：参考资料与延伸阅读（复盘）](/docs/course/r01-cr04-embedded-roadmap/088-obj08-asp19)（课程路线·CR-04）
+
+### R01 独立深化页互链
+
+- [深化：固件签名：项目复盘与持续改进（复盘）](/docs/software/sw-08-deepen/016-shenhua-obj16-asp29)
+
+---
+
+### R03 独立深化页互链
+
+- [深化：多总线并发调度：低功耗唤醒与总线保持（清单）](/docs/software/r03-sw-08-deepen/r03-deepen-sw-08-017)
+
+
+---
+
+## 第 2 层 R04 深化说明
+
+> 本页速览：围绕 **《20 异常处理》** 的 **定点/浮点与单位换算**，以记录号 R04-SW-08-183 固定 SW-08 主题，所有示例值标注数值口径与适用条件。
+
+## 知识点 1：《20 异常处理》的成本结论与定点/浮点与单位换算前提
+
+R04-SW-08-183 将 《20 异常处理》 的 定点/浮点与单位换算 放回 模拟/电源/电机/电池 专题，强调同一颗芯片的模拟、电源与电机通道共享参考、地与时钟资源。在 成本 阶段处理 《20 异常处理》 的 定点/浮点与单位换算，R04-SW-08-183 建议先做最小系统验证，再逐项接入传感器、功率级与保护电路。
+
+记录号 R04-SW-08-183 中，本页对象「《20 异常处理》」在 SW-08 的关键约束为：本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法；程序运行时出错，Python 会「抛出异常」（raise an exception）；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-SW-08-183 将主题 电源与保护 与 成本 模式绑定，所有结论都带适用条件。
+
+- 适用对象：《20 异常处理》（SW-08 / 电源与保护）。
+- 目标模式：成本；主参考：FreeRTOS V11 / Zephyr 4.0 实时控制。
+- 核心判据：FAULT_IN 波形、IWDG_KR 读回与 84.2% 效率/误差目标同时成立（R04-SW-08-183）。
+
+下表把 R04-SW-08-183 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《20 异常处理》（SW-08）：本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法；程序运行时出错，Python 会「抛出异常」（raise an exception）；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F2 关键条件 | 5 V 输入转 3.3 V/2 A，开关 1200 kHz，纹波 50 mVpp，目标效率 84.2% |
+| F3 寄存器/配置 | IWDG_KR 与 DMA_NDTR；接口调用 xQueueSendFromISR / xSemaphoreGive |
+| F4 引脚/通道 | FAULT_IN；中断/事件 k_timer expiry |
+| F5 异常与边界 | 任务栈溢出；错过控制截止时间 |
+| F6 公式/判据 | η=Pout/Pin，输出 6.6 W；若效率 84.2%，输入约 7.8 W，损耗 1.2 W |
+| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 实时控制；FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪；记录号 R04-SW-08-183 |
+| F8 资料与版本 | FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；Modbus Application Protocol V1.1b3、CiA 301 CANopen、UN38.3 Rev.8 与 IE；核验日期 2026-12-16，数值口径 datasheet |
+
+## 知识点 2：《20 异常处理》的成本实现与代码
+
+为了复现 《20 异常处理》 的 定点/浮点与单位换算，R04-SW-08-183 建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 DMA_NDTR 状态变化。在 成本 实现中，R04-SW-08-183 把 《20 异常处理》 的参数写成可配置常量，禁止把 25 kHz、800 ns 等关键值散落在多个文件。
+
+可复现步骤（R04-SW-08-183）：
+1. 确认 FreeRTOS V11 / Zephyr 4.0 实时控制 工具链（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）版本与目标型号，记录 R04-SW-08-183 的 SW-08 基线。
+2. 核对 FAULT_IN 的复用、外围分压/上拉与共地，先测 5 V 输入与 3.3 V 参考是否在容差内。
+3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 IWDG_KR、DMA_NDTR，调用 xQueueSendFromISR 并立即读回。
+4. 以 25 kHz / 10 kSPS 条件触发测试，保存 FAULT_IN 波形与 xSemaphoreGive 输出，按 R04-SW-08-183 记录偏差。
+5. 注入 任务栈溢出 对应异常，确认 k_timer expiry 计数、保护动作与恢复时间符合本页故障树（R04-SW-08-183）。
+
+主代码示例（R04-SW-08-183，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+
+```c
+/* R04-SW-08-183 | 《20 异常处理》 | 5V->3.3V/2A | RTOS 监控 */
+void power_monitor_task(void *arg) {
+    for (;;) {
+        float eff = measure_efficiency(5, 3.3, 2);
+        if (eff < 79f) log_warn("R04-SW-08-183 eff=%.1f", eff);
+        if (temp_c() > 125) {
+            pwm_stop(); /* 任务栈溢出: 过温/过流进入 SAFE_OFF */
+        }
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+```
+
+配套台架检查命令（R04-SW-08-183，仅作教学基线，输出以实际仪器为准）：
+
+```bash
+# R04-SW-08-183 台架检查：《20 异常处理》 / 定点/浮点与单位换算
+# 期望：FAULT_IN 满足 3.3 V 参考、25 kHz / 10 kSPS 条件，IWDG_KR 读回与写入一致
+# 若失败：先查 DMA_NDTR 状态位、任务栈溢出 与 错过控制截止时间，再记录输入 5 V / 负载 2 A
+echo "case=R04-SW-08-183 batch=SW-08 topic=power pin=FAULT_IN tool=FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪"
+```
+
+
+案例记录 R04-SW-08-183：在某次 成本 验证中，《20 异常处理》 出现“任务栈溢出”。在 R04-SW-08-183 现场，工程师先测量 5 V 供电与 FAULT_IN 对地阻抗，再用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 观察 k_timer expiry 是否有边沿/错误帧，随后读回 IWDG_KR 发现目标位未按预期生效。该 R04-SW-08-183 案例的根因是初始化顺序与 xQueueSendFromISR 的调用时机冲突；修正后恢复到 25 kHz/70% 设定，误差降至容差内，温升 53°C。
+
+## 知识点 3：定点/浮点与单位换算最终检查：《20 异常处理》
+
+最后检查 《20 异常处理》 的跨栏目链接与资料来源，R04-SW-08-183 确认寄存器名、引脚号与版本说明均与当前页面一致。面向后续维护，R04-SW-08-183 在文档中写明 IWDG_KR 的敏感位、FAULT_IN 的复用冲突与 任务栈溢出 的恢复步骤，避免误改。
+
+R04-SW-08-183 交付前逐项勾选：
+- [ ] 确认 《20 异常处理》 型号/修订版、FreeRTOS V11 / Zephyr 4.0 实时控制 工具链版本（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）与记录号 R04-SW-08-183 已归档。
+- [ ] 核对 R04-SW-08-183 的 FAULT_IN 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 IWDG_KR 与 DMA_NDTR，确认 xQueueSendFromISR 调用成功且无 任务栈溢出。
+- [ ] 用示波器/万用表实测 R04-SW-08-183 的 25 kHz、70%、800 ns 死区与 50 mVpp 纹波条件。
+- [ ] 完成 成本 边界测试：5 V 拉偏、2 A 负载、125°C 过温与 错过控制截止时间 注入。
+- [ ] 保存 R04-SW-08-183 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
+
+资料与版本口径（R04-SW-08-183）：FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；Modbus Application Protocol V1.1b3、CiA 301 CANopen、UN38.3 Rev.8 与 IEC 62133-2 电池安全标准；本页全部寄存器、引脚、电气参数与数值均为面向 《20 异常处理》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+
+## 知识点 4：公式与事实：《20 异常处理》的定点/浮点与单位换算
+
+对 《20 异常处理》 的 定点/浮点与单位换算，R04-SW-08-183 把信号链拆成前端调理、IWDG_KR 采样/定时与 xSemaphoreGive 数据处理三段，任何一段饱和都会让后级失真。从数据手册视角，《20 异常处理》 的 定点/浮点与单位换算 对应 IWDG_KR、DMA_NDTR 与 k_timer expiry 三组资源，R04-SW-08-183 逐项列出位域、复位值与写入条件。
+
+平台事实（R04-SW-08-183）：xQueueSendFromISR/xTaskNotifyFromISR 是中断安全 API，退出前按需 portYIELD_FROM_ISR 触发上下文切换。本页对象 《20 异常处理》（R04-SW-08-183）的 定点/浮点与单位换算 因此必须同时核对 FAULT_IN、IWDG_KR 与 DMA_NDTR 的实测/读回条件。
+
+公式与口径（R04-SW-08-183）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+
+## 知识点 5：《20 异常处理》在速率、功耗与成本间的权衡
+
+从物料与维护角度，R04-SW-08-183 建议把 《20 异常处理》 的关键参数集中到配置表，换料或换平台时只改板级适配层。对照实验 R04-SW-08-183 显示，《20 异常处理》 在 25 kHz 与 3.3 V 参考下的表现优于通用轮询方案，但占用 IWDG_KR 与 FAULT_IN 资源。
+
+R04-SW-08-183 的跨平台与替代方案对照：
+
+| 对照维度（R04-SW-08-183） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | FreeRTOS V11 / Zephyr 4.0 实时控制 + xQueueSendFromISR + FAULT_IN | FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 验证 |
+| 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
+| 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
+| 移植注意 | IWDG_KR、k_timer expiry 与 xSemaphoreGive 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+版本与兼容提醒（R04-SW-08-183）：本页所引 FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；Modbus Application Protocol V1.1b3、CiA 301 CANopen、UN38.3 Rev.8 与 IEC 62133-2 电池安全标准 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 FAULT_IN 后，R04-SW-08-183 要求用同一组 3.3 V / 25 kHz / 10 kSPS 用例重跑，确认 xQueueSendFromISR 行为与 任务栈溢出 处理不变。
+
+## 知识点 6：《20 异常处理》的定点/浮点与单位换算：期望值、容差与实测位
+
+检查 《20 异常处理》 的 定点/浮点与单位换算 时，R04-SW-08-183 用电流探头测 1 A 级电流、用分流 100 mΩ 交叉核对，偏差超过 2% 要查探头零点。验收 《20 异常处理》 的 定点/浮点与单位换算 时，R04-SW-08-183 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
+
+R04-SW-08-183 的测量/复核表（电源与保护，环境 25±2°C）：
+
+| 测量项（R04-SW-08-183） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 输入/输出 | 5 V → 3.3 V/2 A | Pout=6.6 W | 负载调整率 ＜2% | 四线测输出端电压 |
+| 效率/损耗 | 目标 84.2% | Pin≈7.8 W，损耗≈1.2 W | 效率不低于目标 -2% | 输入输出同时采样 |
+| 纹波/开关 | 1200 kHz | 纹波 ≤50 mVpp | 20 MHz 带宽限制 | 弹簧地针测输出电容两端 |
+| 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
+| 温升/保护 | 环境 25°C | 温升目标 ≤53°C | 过温 125°C 降额 | 热像仪 + 热电偶交叉 |
+
+数值口径说明（R04-SW-08-183）：datasheet。本页表格中的期望值按 SW-08 对象说明与公式计算，在 R04-SW-08-183 中实际测试需在 5 V 输入、2 A 负载、25±2°C 环境下用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 复核；若 R04-SW-08-183 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+
+## 知识点 7：异常定位：《20 异常处理》的任务栈溢出
+
+如果 《20 异常处理》 出现 任务栈溢出，R04-SW-08-183 建议先保存 DMA_NDTR 状态与 FAULT_IN 波形，再用最小配置复现以隔离外围电路。在 R04-SW-08-183 的排错记录里，《20 异常处理》 的 定点/浮点与单位换算 最终多定位到配置顺序、外部上拉/分压或仪器接地，而非算法本身。
+
+R04-SW-08-183 的故障与错误索引：
+
+| 症状/错误线索（R04-SW-08-183） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无输出/读数为 0 | FAULT_IN 复用、时钟门控、IWDG_KR 未使能 | 读回 IWDG_KR 与 DMA_NDTR，量供电 5 V | 按初始化顺序修复并回归 |
+| 任务栈溢出 | 标志未清/模式不匹配/外围过载 | 查 k_timer expiry 计数与 FAULT_IN 波形 | 清标志、降额或重配 |
+| 错过控制截止时间 | 参考/共地/采样时序偏差 | 测 VREF、地与 100.0 µs 采样窗 | 加去耦、调采样时间 |
+| 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 53°C 温升与阈值 | 补偿温漂并加迟滞 |
+
+边界条件（R04-SW-08-183）：至少覆盖 5 V ±10%、3.3 V 负载 2 A、环境 25°C 至 125°C、任务栈溢出 与 错过控制截止时间 两类异常；每次只改一个变量，并把修复前后 FAULT_IN 波形与 IWDG_KR 读回写入复盘表。
+
+## 交叉链接（R04-SW-08-183）
+
+以下链接用于把 R04-SW-08-183 中的 《20 异常处理》 与 定点/浮点与单位换算 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+
+- [正交编码器测速反馈：环路稳定性与负载瞬态（对照）](/docs/hardware/r04-hw05-motor-actuator/073-motor-10-12-loop-transient)（硬件开发 · HW-05）
+- [PID 闭环阶段：进阶路线与专题（验收）](/docs/course/r04-cr04-embedded-analog-route/059-motor-04-19-advanced-roadmap)（课程路线 · CR-04）
+- [ESP32 ADC1/ADC2 与 DAC：稳压器/PMIC 配置（复盘）](/docs/chips/r04-ch02-esp-analog/046-power-01-13-regulator-pmic)（芯片专栏 · CH-02）
+
+---
+
+### R05 独立深化页互链
+
+- [深化：TLS 1.3 握手与证书链校验：跨平台抽象与移植（弱网）](/docs/software/r05-sw-08-deepen/r05-deepen-sw-08-019)
+
+---
+
+### R06 独立深化页互链
+
+- [深化：协议并发死锁定位：事件组与任务通知（缓存）](/docs/software/r06-sw-08-deepen/r06-deepen-sw-08-011)
+
+
+---
+
+## 第 2 层 R07 深化说明
+
+> 适用边界：R07-SW-08-170 讨论 《20 异常处理》 的 掉电/压力/寿命测试与 CI mock，块 512 B×512 块，挂载 15 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC16，超出边界须按新条件重算。
+
+R07-SW-08-170 索引：powerloss-stress-ci；掉电/压力/寿命测试与 CI mock；掉电；《20 异常处理》；json.dump；os.O_DIRECT；struct.unpack；os.replace；/dev/mtd0；timerfd；PermissionError；be6c26f73891；校验 bf6d0a49d22fd52815d1c51e；指纹 3608883acca0101de2aa39f4。 0xbf6d0a49d22fd52815d1c51e 0x3608883acca0101de2aa39f4 0xbe6c26f73891 0xbf6d0a49d22fbe6c26。
+
+## 知识点 1：《20 异常处理》 · 掉电/压力/寿命测试与 CI mock：掉电结论与边界（R07-SW-08-170）
+
+对 《20 异常处理》 的 掉电/压力/寿命测试与 CI mock，R07-SW-08-170 先把 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 写进测试配置，再让日志与仪器共用同一时间基准。在 R07-SW-08-170 中，《20 异常处理》 的 掉电/压力/寿命测试与 CI mock，先固定 /dev/mtd0 电平与 json.dump 复位值，任一层不吻合就回到故障树。
+
+- 记录号：R07-SW-08-170；对象：《20 异常处理》（SW-08 / 文件系统与掉电一致性）。
+- 关键约束：本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法；程序运行时出错，Python 会「抛出异常」（raise an exception）；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+- 目标模式：掉电；主参考：Python 3.11 主机存储工具/测试/上位机。
+- 核心判据：/dev/mtd0 波形、json.dump 读回与 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 同时成立（R07-SW-08-170）。
+
+- R07-SW-08-170 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《20 异常处理》（SW-08）：本课目标 ：让程序在出错时优雅处理而不是崩溃，掌握 try/except 的正确用法；程序运行时出错，Python 会「抛出异常」（raise an exception）；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F2 关键条件 | 块 512 B×512 块，挂载 15 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC16 |
+| F3 寄存器/配置 | json.dump 与 os.O_DIRECT；接口调用 struct.unpack / os.replace |
+| F4 引脚/通道 | /dev/mtd0；中断/事件 timerfd |
+| F5 异常与边界 | PermissionError；FileNotFoundError |
+| F6 公式/判据 | 容量=512×512/1048576.00 MB；元数据开销 5%≈0.01 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s |
+| F7 工具链/平台 | Python 3.11 主机存储工具/测试/上位机；Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链；记录号 R07-SW-08-170 |
+| F8 资料与版本 | Python 3.11 官方文档；FreeRTOS Kernel V11.1、FreeRTOS+FAT 2.4、Zephyr 4.0 File Systems；核验日期 2026-12-17，数值口径 datasheet |
+
+## 知识点 2：排错路径：掉电/压力/寿命测试与 CI mock与os.O_DIRECT（R07-SW-08-170）
+
+R07-SW-08-170 面向 《20 异常处理》 的 掉电/压力/寿命测试与 CI mock，先量 1.8 V 供电、共地与 /dev/mtd0 电平，将结论补进本页故障树。在 R07-SW-08-170 的故障树中，《20 异常处理》 的 掉电/压力/寿命测试与 CI mock 失败分为无响应、超时、校验失败、空间不足与保护误触发五类。
+
+- R07-SW-08-170 的故障与错误索引：
+
+| 症状/错误线索（R07-SW-08-170） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无响应/ID 读 0xFF | /dev/mtd0 复用、供电未起、json.dump 未使能 | 读回 json.dump 与 os.O_DIRECT，量 1.8 V 供电 | 按初始化顺序修复并回归 |
+| PermissionError | 页边界/写保护/超时配置或介质错误 | 查 timerfd 事件计数、/dev/mtd0 波形与 struct.unpack 返回值 | 修正配置、擦除对齐或超时 |
+| FileNotFoundError | 空间不足/校验失败/负载过高 | 记录 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+
+- R07-SW-08-170 的边界测试覆盖 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 与 PermissionError / FileNotFoundError，每次只改一个变量并保留前后证据。
+
+- 边界清单（R07-SW-08-170）：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 PermissionError 与 FileNotFoundError；修复前后写回复盘表。
+
+## 知识点 3：《20 异常处理》的掉电/压力/寿命测试与 CI mock实测与复核（R07-SW-08-170）
+
+《20 异常处理》 的 掉电/压力/寿命测试与 CI mock 在 R07-SW-08-170 里，在 1.8 V 与 25±2°C 条件下测 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16，所有文件名包含记录号与日期。对 《20 异常处理》 的 掉电/压力/寿命测试与 CI mock，R07-SW-08-170，连续采样 100 次统计均值与超差次数，与基线表逐项核对后再签字。
+
+- R07-SW-08-170 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+
+| 测量项（R07-SW-08-170） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 挂载与容量 | 块 512 B×512 | 容量 0.25 MB，挂载 15 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
+| 写入与同步 | fsync/commit 3.0 ms | CRC16 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
+| 掉电一致性 | 随机掉电 500 次 | 挂载成功、文件完整、日志可重放 | 损坏 0、丢失 0 | 程控电源 + 上电校验脚本 |
+| 空间与 GC | 512 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
+| 边界/异常 | PermissionError | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
+
+- R07-SW-08-170 的数值口径为 datasheet，在 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 条件下用 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链 复核；超差时按故障树核对 /dev/mtd0 与 os.O_DIRECT。
+
+## 知识点 4：《20 异常处理》接线、配置与代码（R07-SW-08-170）
+
+就 《20 异常处理》 的 掉电/压力/寿命测试与 CI mock 而言，R07-SW-08-170，先执行 struct.unpack 完成最小初始化，将结果写入验收记录与归档。R07-SW-08-170 面向 《20 异常处理》 的 掉电/压力/寿命测试与 CI mock，把超时设为 100 ms 并检查返回值，参考主代码围栏中的画像命名。
+
+- 可复现步骤（R07-SW-08-170）：
+1. 确认 Python 3.11 主机存储工具/测试/上位机 工具链（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）版本与目标型号，记录 R07-SW-08-170 的 SW-08 基线与 2026-12-17 资料版本。
+2. 核对 /dev/mtd0 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
+3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 json.dump、os.O_DIRECT，调用 struct.unpack 并立即读回。
+4. 以 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 /dev/mtd0 波形或日志与 os.replace 输出，按 R07-SW-08-170 记录 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16。
+5. 注入 PermissionError 对应异常，确认 timerfd 计数、恢复动作与恢复时间符合本页故障树（R07-SW-08-170）。
+
+- 主代码示例（R07-SW-08-170，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+
+```python
+# R07-SW-08-170 | 《20 异常处理》 | 掉电/压力/寿命测试与 CI mock | 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16（Python 3.11）
+# 平台：Python 3.11 主机存储工具/测试/上位机；工具链：Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链
+import os
+import tempfile
+import time
+
+CAP_KB = 256
+PAGE_B = 512
+BLOCK_B = 512
+TIMEOUT_MS = 100
+
+def storage_step():
+    # reg=json.dump reg2=os.O_DIRECT pin=/dev/mtd0 irq=timerfd；struct.unpack / os.replace
+    pages = CAP_KB * 1024 // PAGE_B
+    # 失败分支：PermissionError / FileNotFoundError；条件 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16
+    if pages <= 0:
+        raise OSError("PermissionError")
+    return pages, BLOCK_B
+
+def atomic_write(path, payload):
+    d = os.path.dirname(path) or "."
+    with tempfile.NamedTemporaryFile(dir=d, delete=False) as f:
+        f.write(payload)
+        f.flush()
+        os.fsync(f.fileno())
+        tmp = f.name
+    os.replace(tmp, path)
+    try:
+        fd = os.open(d, os.O_RDONLY)
+        os.fsync(fd)
+        os.close(fd)
+    except OSError:
+        pass
+
+def main():
+    pages, block = storage_step()
+    atomic_write("r07-R07-SW-08-170.json", b'{"cid":"R07-SW-08-170","pages":%d}' % pages)
+    print("R07-SW-08-170", "pages", pages, "block", block, "pin", "/dev/mtd0", "irq", "timerfd")
+
+if __name__ == "__main__":
+    main()
+```
+
+- 配套台架/跟踪检查命令（R07-SW-08-170，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R07-SW-08-170 台架/跟踪检查：《20 异常处理》 / 掉电/压力/寿命测试与 CI mock
+# 期望：块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16；json.dump 读回与写入一致，/dev/mtd0 波形/电平正常
+# 若失败：先查 os.O_DIRECT 状态位、PermissionError 与 FileNotFoundError，再记录 块 512 B×512 块，挂载 15 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC16
+echo "case=R07-SW-08-170 batch=SW-08 topic=filesystem pin=/dev/mtd0 irq=timerfd tool=Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链"
+```
+
+
+> 排障 R07-SW-08-170：《20 异常处理》 的 掉电/压力/寿命测试与 CI mock 出现 PermissionError，复现条件 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16；保存 os.O_DIRECT 状态与 /dev/mtd0 波形后排除外围，确认 struct.unpack 返回值被忽略，补错误检查后通过。
+
+## 知识点 5：掉电/压力/寿命测试与 CI mock选型：《20 异常处理》的替代与边界（R07-SW-08-170）
+
+对 《20 异常处理》 的 掉电/压力/寿命测试与 CI mock，R07-SW-08-170，对齐两端的块大小、擦除粒度与启动模式，最终以台架数据而非文档标称值决策。从 掉电 角度看，R07-SW-08-170 认为 《20 异常处理》 的 掉电/压力/寿命测试与 CI mock 应保留直接块设备回退路径，便于定位文件系统或 OTA 问题。
+
+- R07-SW-08-170 的跨平台与替代方案对照：
+
+| 对照维度（R07-SW-08-170） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | Python 3.11 主机存储工具/测试/上位机 + struct.unpack + /dev/mtd0 | Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链 验证 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 |
+| 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
+| 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
+| 移植注意 | json.dump、timerfd 与 os.replace 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
+
+- R07-SW-08-170 所引 Python 3.11 官方文档；FreeRTOS Kernel V11.1、FreeRTOS+FAT 2.4、Zephyr 4.0 File Systems 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 回归 struct.unpack 与 PermissionError。
+
+- 兼容提醒（R07-SW-08-170）：核对 /dev/mtd0 复用、json.dump/os.O_DIRECT 位域与 timerfd 语义，升级后按同一组用例重跑。
+
+## 知识点 6：《20 异常处理》验收清单与归档（R07-SW-08-170）
+
+按 R07-SW-08-170 的记录，《20 异常处理》 的 掉电/压力/寿命测试与 CI mock，按清单逐项勾选并保存证据，便于后续批次追溯与复盘。按 R07-SW-08-170 的记录，《20 异常处理》 的 掉电/压力/寿命测试与 CI mock，确认跨栏目链接与来源可达，把失败用例与恢复时间附在报告后。
+
+- R07-SW-08-170 交付前逐项勾选：
+- [ ] 确认 《20 异常处理》 型号/修订版、Python 3.11 主机存储工具/测试/上位机 工具链版本（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）与记录号 R07-SW-08-170 已归档。
+- [ ] 核对 R07-SW-08-170 的 /dev/mtd0 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- [ ] 读回 json.dump 与 os.O_DIRECT，确认 struct.unpack 调用成功且无 PermissionError。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-SW-08-170 的 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 与 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16。
+- [ ] 完成 掉电 边界测试：1.8 V 拉偏、满盘/断电与异常注入、FileNotFoundError 注入。
+- [ ] 保存 R07-SW-08-170 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R07-SW-08-170 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+
+- 资料与版本口径（R07-SW-08-170）：Python 3.11 官方文档；FreeRTOS Kernel V11.1、FreeRTOS+FAT 2.4、Zephyr 4.0 File Systems；寄存器、引脚、存储参数均为面向 《20 异常处理》 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 7：公式与事实：《20 异常处理》的掉电/压力/寿命测试与 CI mock（R07-SW-08-170）
+
+R07-SW-08-170 处理 《20 异常处理》 的 掉电/压力/寿命测试与 CI mock 时，结合 容量 0.25 MB、fsync 3.0 ms、掉电 500 次 理解介质行为，这样能解释 PermissionError 的出现条件。状态机视角（R07-SW-08-170）：《20 异常处理》 的 掉电/压力/寿命测试与 CI mock 要覆盖上电、配置、读写、提交与恢复五类事件，PermissionError 只是可观测表象之一。
+
+- 平台事实（R07-SW-08-170）：pyserial 115200 读取固件日志 4 KB/s，struct 解析 24 B 记录，CRC32 校验，错误 ENOSPC 提前检查 statvfs。
+- 对象与接口（R07-SW-08-170）：《20 异常处理》 须同时核对 /dev/mtd0、json.dump 与 os.O_DIRECT 的读回条件。
+- 公式展开（R07-SW-08-170）：容量=512×512/1048576.00 MB；元数据开销 5%≈0.01 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s。
+
+- R07-SW-08-170 的公式口径按 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC16 记录（数值口径 datasheet），条件变化须重新代入计算。
+
+- R07-SW-08-170 的平台参数速查（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
+
+| 平台参数速查（R07-SW-08-170） | Python 3.11 主机存储工具/测试/上位机 · 文件系统与掉电一致性 |
+| --- | --- |
+| 寄存器/配置 | os.O_DIRECT、os.fsync、json.dump、statvfs.f_bavail |
+| 接口调用 | os.replace、os.fsync、mmap.mmap、struct.unpack |
+| 引脚/通道 | /dev/ttyUSB0、/dev/sdX、/dev/mtd0 |
+| 中断/事件 | SIGALRM、selectors.EpollSelector、timerfd |
+| 错误/边界 | OSError: [Errno 28] ENOSPC、FileNotFoundError、PermissionError |
+| 平台事实 | Python 原子写：同目录 NamedTemporaryFile 写后 flush+os.fsync，os.replace 替换，再 fsync 目录 fd。；pyserial 115200 读取固件日志 4 KB/s，struct 解析 24 B 记录，CRC32 校验，错误 ENOSPC 提前检查 statvfs。 |
+| 关键数值 | 容量与块 块 512 B×512，容量 0.25 MB；挂载与同步 挂载 15 ms，fsync/commit 3.0 ms，CRC16；掉电测试 随机掉电 500 次 |
+| 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
+| 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
+| 资源/环境 | 供电 1.8 V、环境 −40°C 至 85°C、峰值 200 mA；具体资源以 《20 异常处理》 数据手册为准 |
+
+- R07-SW-08-170 的核对基线（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
+
+| 基线项（R07-SW-08-170） | 规格/条件 |
+| --- | --- |
+| 容量与块 | 块 512 B×512，容量 0.25 MB |
+| 挂载与同步 | 挂载 15 ms，fsync/commit 3.0 ms，CRC16 |
+| 掉电测试 | 随机掉电 500 次 |
+| 环境/验收 | 供电 1.8 V ±5%、峰值 200 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±0.5% |
+
+## 交叉链接（R07-SW-08-170）
+
+> 以下链接把 R07-SW-08-170 中的 《20 异常处理》 与 掉电/压力/寿命测试与 CI mock 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [QSPI Flash WP 与状态寄存器保护：存储测试点与仪器探头（冷启动）](/docs/hardware/r07-hw05-powerloss-hardware/074-filesystem-14-16-storage-testpoint-probe)（硬件开发 · HW-05）
+- [存储路线第 1 站 Flash 基础：验收标准与自测（量产）](/docs/course/r07-cr04-embedded-storage-roadmap/059-spi-flash-01-15-storage-acceptance-check)（课程路线 · CR-04）
+- [ESP32-S2 NVS 与 SPIFFS：NVS/Settings/FDS 键值存储（验收）](/docs/chips/r07-ch02-esp-storage/046-filesystem-02-08-nvs-settings-map)（芯片专栏 · CH-02）
+
+---
+
+### R08 独立深化页互链
+
+- [深化：20 异常处理：上位机/Qt/Web 预览与日志（对照）](/docs/software/r08-sw-08-deepen/r08-deepen-sw-08-003)

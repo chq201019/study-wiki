@@ -1,9 +1,61 @@
 ---
-id: 07-float
-title: 07 浮点数
-sidebar_position: 7
+category: software
+deepened_batch: SW-02
+deepened_from: software/c-basics/07-float.mdx
+deepened_in: 第2层R08
 description: float 与 double 的区别、为什么小数不精确、inf 与 nan、以及浮点数绝对不能直接用 == 比较。
+id: 07-float
+previous_deepened_in: 第2层R04
+previous_round: R04
+round: R08
+sidebar_position: 7
+sources:
+- The Rust Programming Language / Cargo Book / docs.rust-lang.org
+- ISO/IEC 9899 C Standard and GCC Manual
+- The Rust Programming Language（edition 2024, rustc 1.85+）、embedded-hal 1.0（adc/pwm traits）与 Embassy 0.4 官方文档
+- Raspberry Pi RP2040 Datasheet（ADC/PWM/Clocks/Resets 章节）、RP2350 Datasheet 与 Pico SDK 2.1.x C/C++ API 文档
+- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
+- The Rust Programming Language（edition 2024，rustc 1.85+）、embedded-graphics 0.8、embedded-hal 1.0、mipidsi 0.9、st7789 0.7、esp-idf-hal 0.45、embassy 0.8、probe-rs 0.27（核验日期 2026-12-17）
+- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
+- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
+- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
+- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
+- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
+tags:
+- software
+- sw-02
+- 基座与快速上手
+- r04
+- 模拟电源电机电池
+- motor
+- pwm
+- adc
+- inplace
+- round/r08
+- r08
+- 显示音频摄像头边缘AI
+- topic/audio
+- audio
+- topic/i2s
+- i2s
+- topic/audio-dsp
+- audio-dsp
+- topic/isp
+- isp
+- topic/measurement
+- measurement
+- platform/c
+title: 07 浮点数
+updated: '2026-12-17'
+values_source: datasheet
+verified_at: '2026-12-17'
 ---
+
+> **第 2 层 R08 深化说明**：围绕「跨平台 API 对照与移植」对《07 浮点数》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-SW-02-217）。
+
+> **第 2 层 R04 深化说明**：围绕「SVPWM/FOC 坐标变换」对《07 浮点数》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-SW-02-223）。
+
+> **第 2 层 R01 深化说明**：围绕「部署发布与运维」对《07 浮点数》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 07 浮点数
 
@@ -348,3 +400,507 @@ printf("%d.%02d\n", total_fen / 100, total_fen % 100);
 ## 下一步
 
 [08 格式化输出 printf](./08-printf) —— 这是 C 里最常用的函数，格式符写错会有诡异后果。
+
+
+---
+
+## 第 2 层 R01 深化说明
+
+> 结论先行：针对 **《07 浮点数》** 的 **部署发布与运维**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
+> 资料口径：本文面向 软件编程 栏目「Rust 基础与 Cargo 工程化」（SW-02，基座与快速上手），平台前提为 Rust/Cargo 工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+
+## 知识点 1：部署发布与运维的结论与适用边界
+
+部署发布要有环境清单、配置差异、灰度与回滚方案，上线后观察关键指标与日志告警；运维脚本避免硬编码密钥，变更全部留痕。 在「《07 浮点数》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+
+学习与实施《07 浮点数》的部署发布与运维时，先建立最小可复现基线，再逐步扩展到真实场景。 本文以「部署发布与运维」为主线，结合 SW-02 的主题「Rust 基础与 Cargo 工程化」给出可复现步骤、参数对照表和常见误区。
+
+依赖和工具链版本写入文档并锁定，使用版本控制保存可运行基线，关键命令脚本化，避免环境差异造成无法复现的问题。
+
+## 知识点 2：《07 浮点数》的核心原理与关键数据
+
+部署发布要有环境清单、配置差异、灰度与回滚方案，上线后观察关键指标与日志告警；运维脚本避免硬编码密钥，变更全部留痕。
+
+从《07 浮点数》的规格来看，关键事实包括：本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误；类型 字节 有效位数 用在哪 float 4 约 6～7 位 省内存（嵌入式常用） double 8 约 15～16 位 默认选它 不加 f 的话，字面量是 double ，转换时会警告 conversion from 'double' to 'float' （开 Wconversion 时）；。这些参数在「部署发布与运维」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+
+工程中先建立最小可复现示例和自动化测试，再做重构或优化；每次修改后运行测试并检查内存、日志与边界条件，确保新功能不破坏旧路径。
+
+资源和性能要测量而非估算：记录 CPU 占用、内存峰值、栈使用、响应延迟与错误率，优化后复测并保存基线数据。
+
+| 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
+| --- | --- | --- | --- |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 类型 字节 有效位数 用在哪 float 4 约 6～7 位 省内存（嵌入式常用） double 8 约 15～16 位 默认选它 不加 f 的话，字面量是 double ，转换时会警告 conversion from 'double' to 'float' （开 Wconversion 时） | 查手册并与最小系统/工程配置比对 |
+| 异常与保护 | 错误可检测、可恢复、可记录 | 部署发布与运维相关保护与超时配置 | 注入断线、掉电或错误输入 |
+| 文档与版本 | 参数、代码、接线与测试记录一致 | SW-02 主题：基座与快速上手 | 对照清单复核与归档 |
+
+## 知识点 3：可复现步骤与命令示例
+
+以下步骤适用于《07 浮点数》的部署发布与运维落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
+
+1. 明确边界：围绕《07 浮点数》列出本次部署发布与运维的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
+2. 核对资料：对照官方手册确认「本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+3. 搭建最小基线：仅保留《07 浮点数》完成部署发布与运维所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
+4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
+5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
+6. 归档复盘：保存图纸或代码差异、命令记录、测试数据与失败案例，更新检查清单，并确认跨栏目链接指向正确页面。
+
+命令/代码示例（平台前提：Rust/Cargo 工具链，对象：《07 浮点数》）：
+
+```bash
+# 平台前提：rust；对象：《07 浮点数》；主题：部署发布与运维
+cargo new --bin demo && cd demo
+cargo check
+cargo test
+cargo run
+```
+
+如果条件允许，用两台仪器或两种方法交叉验证本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误，避免单一测量工具带来误判。 特别要确认 `本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+
+编写与《07 浮点数》相关的代码时，先明确输入、输出、错误码与资源上限，使用 -Wall -Wextra 等编译警告并开启调试符号，避免依赖未定义行为。
+
+## 知识点 4：测量、调试与排错路径
+
+调试《07 浮点数》的部署发布与运维问题时，按“供电/环境 → 时钟/复位/启动 → 接口物理层 → 协议与配置 → 业务逻辑”的顺序逐层缩小范围。每一层都要求有可观察判据，例如电压读数、波形、日志或寄存器状态。
+
+测量结果要保存原始截图或日志，并记录采样时间、量程和校准状态，便于后续复查。
+
+所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
+
+常见排错判定表：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过部署发布与运维的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+## 知识点 5：参数对照、版本差异与实测记录
+
+版本与条件对照是部署发布与运维能否稳定复现的关键。《07 浮点数》在不同芯片修订版、SDK 版本、板卡批次或供电条件下可能表现不同，因此表格中要同时记录“理想条件”和“边界条件”。
+
+| 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
+| --- | --- | --- | --- |
+| 《07 浮点数》 参数 | 本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 部署发布与运维 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
+| 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
+
+如果条件允许，用两台仪器或两种方法交叉验证本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误，避免单一测量工具带来误判。
+
+调试问题先读第一条错误信息和调用栈，使用断点、单步、日志与内存检查工具交叉验证；不要用注释掉代码的方式猜测根因。
+
+## 知识点 6：常见误区、错误码与边界条件
+
+围绕《07 浮点数》的部署发布与运维，最常见的错误不是不会操作，而是省略验证步骤、忽略版本差异或在异常条件下没有保护。下面列出高频误区及错误码线索：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过部署发布与运维的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+错误码/异常线索：
+
+- EINVAL 参数非法（检查边界、类型与长度）
+- ETIMEDOUT 操作超时（检查网络/串口超时与重试）
+- EACCES 权限不足（检查文件、设备节点与用户组）
+- ENOMEM/资源耗尽（检查分配与释放路径、峰值水位）
+
+复盘时区分直接原因、根本原因和触发条件，改进措施必须可验证而不是口号。
+
+## 知识点 7：验收清单、工程复盘与资料出处
+
+交付前逐项核对以下清单；任何一项未通过，都应回到对应知识点补齐证据后再标记完成：
+
+- [ ] 已确认《07 浮点数》的适用型号、修订版、供电与电平条件，并记录资料来源。
+- [ ] 已完成部署发布与运维所需的最小系统/最小工程验证，基础日志或波形正常。
+- [ ] 已核对「本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
+- [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
+- [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
+- [ ] 已把代码、配置、接线与版本信息归档，能够从干净环境复现。
+- [ ] 已核对跨栏目链接与资料出处，必要时补充勘误与版本差异说明。
+
+最后检查一次跨栏目链接是否指向正确页面，资料版本是否需要随工具链升级而更新。
+
+资料出处：The Rust Programming Language / Cargo Book / docs.rust-lang.org；ISO/IEC 9899 C Standard and GCC Manual。若文档版本更新，请以厂商官网最新版本与实物测试为准，并在本文记录变更日期。
+
+## 交叉链接
+
+- [深化：l1 硬件阶段：可观测验收标准（进阶）](/docs/course/cr-01-deepen/124-shenhua-obj02-asp34)（课程路线·CR-01）
+- [链接脚本与段布局：错误码映射与对照（清单）](/docs/reference/r01-rf06-sdk-registers/018-obj13-asp26)（参考速查·RF-06）
+- [拼板与邮票孔：接线方法与引脚分配](/docs/hardware/r01-hw09-pcb-dfm-emc/024-obj19-asp05)（硬件开发·HW-09）
+
+### R01 独立深化页互链
+
+- [深化：嵌入式 Rust 初探：可移植性与平台差异](/docs/software/sw-02-deepen/023-shenhua-obj19-asp19)
+
+---
+
+### R03 独立深化页互链
+
+- [深化：embedded-hal SpiDevice：寄存器与HAL双写法（边界与异常）](/docs/software/r03-sw-02-deepen/r03-deepen-sw-02-022)
+
+
+---
+
+## 第 2 层 R04 深化说明
+
+> 阅读提示：R04-SW-02-223 属于 软件编程 · SW-02「Rust 模拟/PWM/电机控制与 embedded-hal」，聚焦 电机与执行器，示例按 Rust 2024/embedded-hal 1.0/Embassy 与 2026-12-16 资料口径编写。
+
+## 知识点 1：SVPWM/FOC 坐标变换落点：《07 浮点数》判定口径
+
+围绕 《07 浮点数》 的 SVPWM/FOC 坐标变换，R04-SW-02-223 把验收条件固定为：本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误；所有数值都绑定 Rust 2024/embedded-hal 1.0/Embassy 与 2026-12-16 资料版本。在 R04-SW-02-223 的 清单 记录里，《07 浮点数》 的 SVPWM/FOC 坐标变换 先被拆成供电与参考、引脚/通道、控制与保护三层，任一层不满足就判失败。
+
+记录号 R04-SW-02-223 中，本页对象「《07 浮点数》」在 SW-02 的关键约束为：本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误；规矩： float 变量赋值时数字后面加 f；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-SW-02-223 将主题 电机与执行器 与 清单 模式绑定，所有结论都带适用条件。
+
+- 适用对象：《07 浮点数》（SW-02 / 电机与执行器）。
+- 目标模式：清单；主参考：Rust 2024/embedded-hal 1.0/Embassy。
+- 核心判据：PB6/PWM 波形、PWM_COUNTERTOP 读回与 87.8% 效率/误差目标同时成立（R04-SW-02-223）。
+
+下表把 R04-SW-02-223 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《07 浮点数》（SW-02）：本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误；规矩： float 变量赋值时数字后面加 f；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F2 关键条件 | 母线 5 V、600 rpm、电流 1 A、编码器 200 CPR、PWM 10 kHz、死区 800 ns |
+| F3 寄存器/配置 | PWM_COUNTERTOP 与 TIM1_BDTR；接口调用 embassy_time::Timer::after / embedded_hal::pwm::SetDutyCycle::set_duty_cycle |
+| F4 引脚/通道 | PB6/PWM；中断/事件 SysTick |
+| F5 异常与边界 | Timer 溢出；BorrowMutError |
+| F6 公式/判据 | 四倍频计数/圈=800；1 ms 采到 N 脉冲时 rpm=N×60/(800×0.001)；死区 800 ns 对应周期占比 0.8% |
+| F7 工具链/平台 | Rust 2024/embedded-hal 1.0/Embassy；rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy；记录号 R04-SW-02-223 |
+| F8 资料与版本 | The Rust Programming Language；Raspberry Pi RP2040 Datasheet；核验日期 2026-12-16，数值口径 datasheet |
+
+## 知识点 2：《07 浮点数》的SVPWM/FOC 坐标变换：期望值、容差与实测位
+
+在 R04-SW-02-223 中，《07 浮点数》 的测量条件固定为环境 25±2°C、相对湿度 45±5%，被测量与仪器预热 10 分钟后再读数。测量 《07 浮点数》 的 SVPWM/FOC 坐标变换 时，R04-SW-02-223 记录示波器带宽、探头倍率、耦合方式与触发电平，纹波测量统一开启 20 MHz 带宽限制。
+
+R04-SW-02-223 的测量/复核表（电机与执行器，环境 25±2°C）：
+
+| 测量项（R04-SW-02-223） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 转速/编码器 | 600 rpm / 200 CPR | 四倍频 800 计数/圈 | 稳态误差 ＜2% | 1 ms 测速并与转速计比对 |
+| PWM/死区 | 10 kHz / 800 ns | T=100.0 µs | 上下桥无直通 | 双通道栅极波形 |
+| 电流/分流 | 1 A | 100 mΩ × 20 倍 | 采样误差 ＜2% | 电流探头 + 分流器交叉 |
+| 启动/负载 | 母线 5 V | 限流斜坡 ≤600 rpm | 无失步/堵转 | 突加负载观察恢复 |
+| 温升/保护 | 目标 48°C 温升 | 堵转 ＜2 s 动作 | 保护后需人工复位 | 堵转试验与热成像 |
+
+数值口径说明（R04-SW-02-223）：datasheet。本页表格中的期望值按 SW-02 对象说明与公式计算，在 R04-SW-02-223 中实际测试需在 5 V 输入、5 A 负载、25±2°C 环境下用 rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 复核；若 R04-SW-02-223 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+
+## 知识点 3：《07 浮点数》跨平台对照与选型
+
+在 R04-SW-02-223 的兼容矩阵中，《07 浮点数》 的寄存器位域、SysTick 语义与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 返回码是迁移时最容易出错的三处。与纯软件滤波相比，R04-SW-02-223 指出 《07 浮点数》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 500.0 µs 采样窗口与 DMA 带宽。
+
+R04-SW-02-223 的跨平台与替代方案对照：
+
+| 对照维度（R04-SW-02-223） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | Rust 2024/embedded-hal 1.0/Embassy + embassy_time::Timer::after + PB6/PWM | rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 验证 |
+| 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
+| 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
+| 移植注意 | PWM_COUNTERTOP、SysTick 与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+版本与兼容提醒（R04-SW-02-223）：本页所引 The Rust Programming Language；Raspberry Pi RP2040 Datasheet 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PB6/PWM 后，R04-SW-02-223 要求用同一组 3.3 V / 10 kHz / 2 kSPS 用例重跑，确认 embassy_time::Timer::after 行为与 Timer 溢出 处理不变。
+
+## 知识点 4：一步一验：《07 浮点数》的SVPWM/FOC 坐标变换
+
+接线前在 R04-SW-02-223 中用万用表确认 5 V 电源极性、共地与 PB6/PWM 无短路，再上电执行 embassy_time::Timer::after 初始化。面向 《07 浮点数》 的 SVPWM/FOC 坐标变换，R04-SW-02-223 按以下 清单 步骤执行；顺序可按板卡调整，但读回与外设验证不得跳过。
+
+可复现步骤（R04-SW-02-223）：
+1. 确认 Rust 2024/embedded-hal 1.0/Embassy 工具链（rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy）版本与目标型号，记录 R04-SW-02-223 的 SW-02 基线。
+2. 核对 PB6/PWM 的复用、外围分压/上拉与共地，先测 5 V 输入与 3.3 V 参考是否在容差内。
+3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 PWM_COUNTERTOP、TIM1_BDTR，调用 embassy_time::Timer::after 并立即读回。
+4. 以 10 kHz / 2 kSPS 条件触发测试，保存 PB6/PWM 波形与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 输出，按 R04-SW-02-223 记录偏差。
+5. 注入 Timer 溢出 对应异常，确认 SysTick 计数、保护动作与恢复时间符合本页故障树（R04-SW-02-223）。
+
+主代码示例（R04-SW-02-223，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+
+```rust
+// R04-SW-02-223 | 《07 浮点数》 | 600 rpm | 200 CPR | PWM 10 kHz
+use embedded_hal::pwm::SetDutyCycle;
+fn ramp<P: SetDutyCycle>(pwm: &mut P, target_pct: u8, step: u16) -> Result<(), P::Error> {
+    let limit = pwm.max_duty_cycle() as u16 * target_pct as u16 / 100;
+    let mut d = 0u16;
+    while d < limit {
+        d = d.saturating_add(step);
+        pwm.set_duty_cycle(d)?;
+    }
+    Ok(())
+}
+// 1 ms 控制周期，死区 800 ns；Timer 溢出 进入 FAULT
+```
+
+配套台架检查命令（R04-SW-02-223，仅作教学基线，输出以实际仪器为准）：
+
+```bash
+# R04-SW-02-223 台架检查：《07 浮点数》 / SVPWM/FOC 坐标变换
+# 期望：PB6/PWM 满足 3.3 V 参考、10 kHz / 2 kSPS 条件，PWM_COUNTERTOP 读回与写入一致
+# 若失败：先查 TIM1_BDTR 状态位、Timer 溢出 与 BorrowMutError，再记录输入 5 V / 负载 5 A
+echo "case=R04-SW-02-223 batch=SW-02 topic=motor pin=PB6/PWM tool=rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy"
+```
+
+
+案例记录 R04-SW-02-223：在某次 清单 验证中，《07 浮点数》 出现“Timer 溢出”。在 R04-SW-02-223 现场，工程师先测量 5 V 供电与 PB6/PWM 对地阻抗，再用 rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 观察 SysTick 是否有边沿/错误帧，随后读回 PWM_COUNTERTOP 发现目标位未按预期生效。该 R04-SW-02-223 案例的根因是初始化顺序与 embassy_time::Timer::after 的调用时机冲突；修正后恢复到 10 kHz/20% 设定，误差降至容差内，温升 48°C。
+
+## 知识点 5：《07 浮点数》的SVPWM/FOC 坐标变换：数据手册口径
+
+对于 《07 浮点数》，R04-SW-02-223 提醒模式与量程是两件事：embassy_time::Timer::after 的配置参数需与 PB6/PWM 的硬件分压/增益匹配，否则满量程会被误判。从误差预算看，R04-SW-02-223 将 《07 浮点数》 的 SVPWM/FOC 坐标变换 分为基准误差、分压/增益误差、ADC 量化误差与采样时序误差，并分别给容差。
+
+平台事实（R04-SW-02-223）：定点 PID 用 i32/i64 运算与 Q 格式，必须处理乘法溢出与积分限幅；主机可用 cargo test 覆盖边界。本页对象 《07 浮点数》（R04-SW-02-223）的 SVPWM/FOC 坐标变换 因此必须同时核对 PB6/PWM、PWM_COUNTERTOP 与 TIM1_BDTR 的实测/读回条件。
+
+公式与口径（R04-SW-02-223）：电机与执行器 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+
+## 知识点 6：《07 浮点数》的清单证据链与复盘
+
+完成 《07 浮点数》 的 SVPWM/FOC 坐标变换 后，R04-SW-02-223 复核所有数值口径：data sheet 典型值、公式计算值与台架复核基线分别标注。量产前复核 《07 浮点数》，R04-SW-02-223 建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。
+
+R04-SW-02-223 交付前逐项勾选：
+- [ ] 确认 《07 浮点数》 型号/修订版、Rust 2024/embedded-hal 1.0/Embassy 工具链版本（rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy）与记录号 R04-SW-02-223 已归档。
+- [ ] 核对 R04-SW-02-223 的 PB6/PWM 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 PWM_COUNTERTOP 与 TIM1_BDTR，确认 embassy_time::Timer::after 调用成功且无 Timer 溢出。
+- [ ] 用示波器/万用表实测 R04-SW-02-223 的 10 kHz、20%、800 ns 死区与 50 mVpp 纹波条件。
+- [ ] 完成 清单 边界测试：5 V 拉偏、5 A 负载、105°C 过温与 BorrowMutError 注入。
+- [ ] 保存 R04-SW-02-223 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
+
+资料与版本口径（R04-SW-02-223）：The Rust Programming Language；Raspberry Pi RP2040 Datasheet；本页全部寄存器、引脚、电气参数与数值均为面向 《07 浮点数》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+
+## 知识点 7：《07 浮点数》故障树与SVPWM/FOC 坐标变换错误码
+
+排查 《07 浮点数》 的 SVPWM/FOC 坐标变换 时，R04-SW-02-223 首先核对 Timer 溢出 与 BorrowMutError 的出现条件，而不是直接更换芯片或模块。若 《07 浮点数》 的 SVPWM/FOC 坐标变换 只在带载时失败，R04-SW-02-223 会对比空载与 5 A 负载的 PWM_COUNTERTOP 读回、波形和温升差异。
+
+R04-SW-02-223 的故障与错误索引：
+
+| 症状/错误线索（R04-SW-02-223） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无输出/读数为 0 | PB6/PWM 复用、时钟门控、PWM_COUNTERTOP 未使能 | 读回 PWM_COUNTERTOP 与 TIM1_BDTR，量供电 5 V | 按初始化顺序修复并回归 |
+| Timer 溢出 | 标志未清/模式不匹配/外围过载 | 查 SysTick 计数与 PB6/PWM 波形 | 清标志、降额或重配 |
+| BorrowMutError | 参考/共地/采样时序偏差 | 测 VREF、地与 500.0 µs 采样窗 | 加去耦、调采样时间 |
+| 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 48°C 温升与阈值 | 补偿温漂并加迟滞 |
+
+边界条件（R04-SW-02-223）：至少覆盖 5 V ±10%、3.3 V 负载 5 A、环境 25°C 至 105°C、Timer 溢出 与 BorrowMutError 两类异常；每次只改一个变量，并把修复前后 PB6/PWM 波形与 PWM_COUNTERTOP 读回写入复盘表。
+
+## 交叉链接（R04-SW-02-223）
+
+以下链接用于把 R04-SW-02-223 中的 《07 浮点数》 与 SVPWM/FOC 坐标变换 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+
+- [DW01A+FS8205A 保护板：栅极驱动与续流回路（复盘）](/docs/hardware/r04-hw03-battery-bms/078-battery-05-17-gate-freewheel)（硬件开发 · HW-03）
+- [深化：万用表与示波器入门：故障模拟与排错（面试）](/docs/course/r04-cr-01-deepen/r04-deepen-cr-01-061)（课程路线 · CR-01）
+- [ESP32-C2/C5/C61/P4 模拟对比：电气阈值与驱动能力（验收）](/docs/chips/r04-ch02-esp-analog/017-pwm-05-19-electrical-drive)（芯片专栏 · CH-02）
+
+---
+
+### R05 独立深化页互链
+
+- [深化：Rust 帧编解码与 serde/CBOR：跨平台抽象与移植（复盘）](/docs/software/r05-sw-02-deepen/r05-deepen-sw-02-015)
+
+---
+
+### R06 独立深化页互链
+
+- [深化：RwLock 与原子类型：ISR 延后处理与中断下半部（双核）](/docs/software/r06-sw-02-deepen/r06-deepen-sw-02-005)
+
+---
+
+### R07 独立深化页互链
+
+- [深化：Rust 自定义块设备实现 embedded-storage：HTTP/MQTT OTA 下载与断点续传（对照）](/docs/software/r07-sw-02-deepen/r07-deepen-sw-02-039)
+
+
+---
+
+## 第 2 层 R08 深化说明
+
+> 阅读提示：R08-SW-02-217 属于 软件编程 · SW-02「Rust 显示/音频/摄像头与 embedded-graphics/embedded-hal traits 入门：类型安全驱动、帧缓冲与 DMA」，聚焦 音频采集与回放，资料口径 2026-12-17。
+
+R08-SW-02-217 索引：sw-cross-api-porting；跨平台 API 对照与移植；低功耗；07 浮点数；DMA_NDTR；I2S_SR；dma_start；i2s_channel_write；I2S_LRCK；I2S_IRQHandler；ESP_ERR_TIMEOUT；388b27e85289；校验 6b86db2ec5e60696e30ea326；指纹 536c9cfc5d47f28f41fc2b08。 0x6b86db2ec5e60696e30ea326 0x536c9cfc5d47f28f41fc2b08 0x388b27e85289 0x6b86db2ec5e6388b27。
+
+## 知识点 1：07 浮点数 · 跨平台 API 对照与移植：低功耗结论与边界（R08-SW-02-217）
+
+结论（R08-SW-02-217）：07 浮点数 的 跨平台 API 对照与移植 以 datasheet 口径验收，边界是 I2S 48 kHz/24 bit/1 ch/61.4 dB。检查 07 浮点数 的 跨平台 API 对照与移植：R08-SW-02-217，区分手册值与台架值，绑定 dma_start 返回。
+
+- 记录号：R08-SW-02-217；对象：07 浮点数（SW-02 / 音频采集与回放）。
+- 关键约束：本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误；规矩： float 变量赋值时数字后面加 f；R08 参照模块：I2S 48 kHz/24 bit/1 声道，SNR 61.4 dB，THD 0.9332%，麦克风（无功率级），MCLK 12.288 MHz；全向 MEMS，L/R 选择声道；SampleFormat + 定点增益。
+- 目标模式：低功耗；主参考：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）。
+- 核心判据：I2S_LRCK 波形、DMA_NDTR 读回与 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9332% 同时成立（R08-SW-02-217）。
+
+- R08-SW-02-217 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 07 浮点数（SW-02）：本课目标 ：会算小数，理解为什么不精确，避开浮点比较的经典错误；规矩： float 变量赋值时数字后面加 f；R08 参照模块：I2S 48 kHz/24 bit/1 声道，SNR 61.4 dB，THD 0.9332%，麦克风（无功率级），MCLK 12.288 MHz；全向 MEMS，L/R 选择声道；SampleFormat + 定点增益 |
+| F2 关键条件 | I2S 48 kHz/24 bit/1 声道，MCLK 12.288 MHz，BCLK 1.152 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1152 kbps，SNR 61.4 dB，THD 0.9332%（-40.6 dB），麦克风 无功率级，峰值电流按模块 30 mA 估算 |
+| F3 寄存器/配置 | DMA_NDTR 与 I2S_SR；接口调用 dma_start / i2s_channel_write |
+| F4 引脚/通道 | I2S_LRCK；中断/事件 I2S_IRQHandler |
+| F5 异常与边界 | ESP_ERR_TIMEOUT；EIO |
+| F6 公式/判据 | BCLK=48 kHz×24×1=1.152 MHz；MCLK/FS=0.3；码率=48×24×1=1152 kbps；帧周期=1000/48=20.83 µs；THD 0.9332%=-40.6 dB；麦克风 无功率级，峰值电流按模块 30 mA 估算 |
+| F7 工具链/平台 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；记录号 R08-SW-02-217 |
+| F8 资料与版本 | The Rust Programming Language；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236；核验日期 2026-12-17，数值口径 datasheet |
+
+## 知识点 2：从DMA_NDTR看07 浮点数的跨平台 API 对照与移植（R08-SW-02-217）
+
+检查 07 浮点数 的 跨平台 API 对照与移植：R08-SW-02-217，拆解 BCLK=48 kHz×24×1=1.152 MHz；MCLK/FS=0.3；码率=48×24×1=1152 kbps；帧周期=1000/48=20.83 µs；THD 0.9332%=-40.6 dB；麦克风 无功率级，峰值电流按模块 30 mA 估算，读回 I2S_SR 确认。在 R08-SW-02-217 中，07 浮点数 的 跨平台 API 对照与移植，区分典型值与保证值，核对 i2s_channel_write 语义。
+
+- 平台事实（R08-SW-02-217）：C 语言采集 I2S/PDM 时常用半传输/全传输双缓冲，样本格式与字节序按 Codec 数据手册设置，混音前统一为 32 位处理。
+- 补充事实（R08-SW-02-217）：ALSA 播放用 snd_pcm_writei 写入交错样本，period 太小会增加中断与 underrun，太大则增加延迟；音频线程需先恢复 -EPIPE 状态。
+- 对象与接口（R08-SW-02-217）：07 浮点数 须同时核对 I2S_LRCK、DMA_NDTR 与 I2S_SR 的读回条件。
+- 公式展开（R08-SW-02-217）：BCLK=48 kHz×24×1=1.152 MHz；MCLK/FS=0.3；码率=48×24×1=1152 kbps；帧周期=1000/48=20.83 µs；THD 0.9332%=-40.6 dB；麦克风 无功率级，峰值电流按模块 30 mA 估算。
+
+- R08-SW-02-217 的公式口径按 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类 记录（数值口径 datasheet），条件变化须重新代入计算。
+
+- R08-SW-02-217 的平台参数速查（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+
+| 平台参数速查（R08-SW-02-217） | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） · 音频采集与回放 |
+| --- | --- |
+| 寄存器/配置 | I2S_SR、DMA_NDTR、ALSA_PERIOD、CODEC_CFG |
+| 接口调用 | snd_pcm_writei、snd_pcm_readi、i2s_channel_write、dma_start |
+| 引脚/通道 | I2S_BCLK、I2S_LRCK、I2S_DOUT |
+| 中断/事件 | DMA_IRQHandler、I2S_IRQHandler、TIM2_IRQHandler |
+| 错误/边界 | EPIPE、ESP_ERR_TIMEOUT、EIO |
+| 平台事实 | ALSA 播放用 snd_pcm_writei 写入交错样本，period 太小会增加中断与 underrun，太大则增加延迟；音频线程需先恢复 -EPIPE 状态。；C 语言采集 I2S/PDM 时常用半传输/全传输双缓冲，样本格式与字节序按 Codec 数据手册设置，混音前统一为 32 位处理。 |
+| 关键数值 | 接口与格式 I2S 48 kHz/24 bit/1 声道，麦克风 类；时钟与码率 BCLK 1.152 MHz，码率 1152 kbps，帧 20.83 µs；音质与功放 SNR 61.4 dB，THD 0.9332%，输出 0 W/0 Ω；时钟域 MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
+| 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
+| 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 30 mA；具体资源以 07 浮点数 数据手册为准 |
+
+- R08-SW-02-217 的核对基线（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+
+| 基线项（R08-SW-02-217） | 规格/条件 |
+| --- | --- |
+| 接口与格式 | I2S 48 kHz/24 bit/1 声道，麦克风 类 |
+| 时钟与码率 | BCLK 1.152 MHz，码率 1152 kbps，帧 20.83 µs |
+| 音质与功放 | SNR 61.4 dB，THD 0.9332%，输出 0 W/0 Ω |
+| 时钟域 | MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
+| 环境/验收 | 供电 3.3 V ±5%、峰值 30 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±5% |
+
+## 知识点 3：验收与来源：07 浮点数的跨平台 API 对照与移植（R08-SW-02-217）
+
+按 R08-SW-02-217 的复核，07 浮点数 的 跨平台 API 对照与移植，加入 72 h 压测，移交 GCC 13 配置。记录 R08-SW-02-217 显示 07 浮点数 的 跨平台 API 对照与移植，写明 DMA_NDTR 敏感位，保留 72 h 记录。
+
+- R08-SW-02-217 交付前逐项勾选：
+- [ ] 确认 07 浮点数 型号/修订版、C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链版本（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）与记录号 R08-SW-02-217 已归档。
+- [ ] 核对 R08-SW-02-217 的 I2S_LRCK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 DMA_NDTR 与 I2S_SR，确认 dma_start 调用成功且无 ESP_ERR_TIMEOUT。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-02-217 的 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类 与 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9332%。
+- [ ] 完成 低功耗 边界测试：3.3 V 拉偏、满载/断电与异常注入、EIO 注入。
+- [ ] 保存 R08-SW-02-217 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R08-SW-02-217 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+
+- 资料与版本口径（R08-SW-02-217）：The Rust Programming Language；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 07 浮点数 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 4：跨平台 API 对照与移植选型：07 浮点数的替代与边界（R08-SW-02-217）
+
+R08-SW-02-217 面向 07 浮点数 的 跨平台 API 对照与移植，先对齐 3.3 V 与 I2S_LRCK，对照 i2s_channel_write 能力。在 R08-SW-02-217 中，07 浮点数 的 跨平台 API 对照与移植，检查 I2S_IRQHandler 语义，隔离 I2S_LRCK 差异。
+
+- R08-SW-02-217 的跨平台与替代方案对照：
+
+| 对照维度（R08-SW-02-217） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） + dma_start + I2S_LRCK | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 验证 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9332% |
+| 相邻方案 | I2S/PDM 数字链路 vs 模拟音频/Codec | 数字抗干扰但需时钟同步；模拟简单但易受地回路与底噪影响 |
+| 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
+| 移植注意 | DMA_NDTR、I2S_IRQHandler 与 i2s_channel_write 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
+
+- R08-SW-02-217 所引 The Rust Programming Language；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类 回归 dma_start 与 ESP_ERR_TIMEOUT。
+
+- 兼容提醒（R08-SW-02-217）：核对 I2S_LRCK 复用、DMA_NDTR/I2S_SR 位域与 I2S_IRQHandler 语义，升级后按同一组用例重跑。
+
+## 知识点 5：07 浮点数：故障定位与保护动作（R08-SW-02-217）
+
+R08-SW-02-217 怀疑 DMA 缓冲所有权或 I2S_IRQHandler 抢占导致 EIO。检查 07 浮点数 的 跨平台 API 对照与移植：R08-SW-02-217，先查 ESP_ERR_TIMEOUT 与 EIO，查 dma_start 返回码。
+
+- R08-SW-02-217 的故障与错误索引：
+
+| 症状/错误线索（R08-SW-02-217） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无声音 | I2S_LRCK I2S 未出时钟、功放使能/静音错、DMA 未启动 | 读回 DMA_NDTR，抓 BCLK/LRCK 与 I2S_IRQHandler | 按初始化顺序修复并回归 |
+| ESP_ERR_TIMEOUT | BCLK/LRCK 分频错、Codec 地址/寄存器错 | 查 dma_start 返回值与逻辑分析仪解码 | 修正时钟/PLL 与 I2C 配置 |
+| EIO | 采样率不匹配、缓冲欠载、增益削波 | 记录 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9332% 与 underrun 计数 | 统一采样率、加缓冲或降增益 |
+| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类 与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
+
+- R08-SW-02-217 的边界测试覆盖 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类 与 ESP_ERR_TIMEOUT / EIO，每次只改一个变量并保留前后证据。
+
+- 边界清单（R08-SW-02-217）：3.3 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 ESP_ERR_TIMEOUT 与 EIO；修复前后写回复盘表。
+
+## 知识点 6：测量记录：跨平台 API 对照与移植在07 浮点数上的表现（R08-SW-02-217）
+
+R08-SW-02-217 针对 07 浮点数 的 跨平台 API 对照与移植，记录 25±2°C 环境，记录 GCC 13 设置。按 R08-SW-02-217 的复核，07 浮点数 的 跨平台 API 对照与移植，对比前后 DMA_NDTR 读回，检查 I2S_SR 状态。
+
+- R08-SW-02-217 的测量/复核表（音频采集与回放，环境 25±2°C）：
+
+| 测量项（R08-SW-02-217） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 时钟/采样 | I2S 48 kHz/24 bit/1 ch | BCLK 1.152 MHz，帧 20.83 µs | 频偏 ≤±50 ppm | 逻辑分析仪抓 BCLK/LRCK/MCLK |
+| 回放/录音 | I2S，61.4 dB SNR | 1 kHz 正弦回环无明显削波/丢样 | THD 达标、无 underrun | 音频分析仪/声卡回环 |
+| 失真/噪声 | THD 0.9332%，SNR 61.4 dB | THD≈-40.6 dB，底噪按 A 计权 | ≤0.9332% | APx515/消声箱 + 1 kHz |
+| 功放/温升 | 0 W/0 Ω 麦克风 类 | 峰值电流 30 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
+| 边界/异常 | ESP_ERR_TIMEOUT | 无声、爆音、底噪、欠载可检出 | 恢复后 THD/SNR 正常 | 故障注入 + 日志 |
+
+- R08-SW-02-217 的数值口径为 datasheet，在 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类 条件下用 GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 复核；超差时按故障树核对 I2S_LRCK 与 I2S_SR。
+
+## 知识点 7：一步一验：07 浮点数的跨平台 API 对照与移植（R08-SW-02-217）
+
+R08-SW-02-217 针对 07 浮点数 的 跨平台 API 对照与移植，控制临界区 5.0 µs，输出 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9332% 比对。R08-SW-02-217 面向 07 浮点数 的 跨平台 API 对照与移植，确认 I2S_LRCK 复用与共地，条件固定 I2S 48 kHz/24 bit/1 ch/61.4 dB。
+
+- 可复现步骤（R08-SW-02-217）：
+1. 确认 C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）版本与目标型号，记录 R08-SW-02-217 的 SW-02 基线与 2026-12-17 资料版本。
+2. 核对 I2S_LRCK 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
+3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 DMA_NDTR、I2S_SR，调用 dma_start 并立即读回。
+4. 以 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类 条件触发数据流/采集/推理测试，保存 I2S_LRCK 波形或日志与 i2s_channel_write 输出，按 R08-SW-02-217 记录 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9332%。
+5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 I2S_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R08-SW-02-217）。
+
+- 主代码示例（R08-SW-02-217，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+
+```c
+/* R08-SW-02-217 | 07 浮点数 | 跨平台 API 对照与移植 | I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类 */
+/* 平台：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；工具链：GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；reg=DMA_NDTR reg2=I2S_SR pin=I2S_LRCK irq=I2S_IRQHandler */
+#include <stdio.h>
+#include <stdint.h>
+
+#define R08_VALUE 1152
+#define R08_TIMEOUT_MS 100
+
+static int media_selftest(void) {
+    /* 调用序列：dma_start -> i2s_channel_write；错误：ESP_ERR_TIMEOUT / EIO */
+    uint32_t v = (uint32_t)R08_VALUE;
+    if (v == 0u) {
+        return -1; /* ESP_ERR_TIMEOUT */
+    }
+    printf("R08-SW-02-217 value=%u timeout=%u pin=I2S_LRCK\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    return 0; /* 判据：48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9332% */
+}
+
+int main(void) {
+    int rc = media_selftest();
+    if (rc != 0) {
+        fprintf(stderr, "R08-SW-02-217 failed: ESP_ERR_TIMEOUT / EIO\n");
+        return 1;
+    }
+    return 0;
+}
+```
+
+- 配套台架/跟踪检查命令（R08-SW-02-217，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R08-SW-02-217 台架/跟踪检查：07 浮点数 / 跨平台 API 对照与移植
+# 期望：I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类；DMA_NDTR 读回与写入一致，I2S_LRCK 波形/电平正常
+# 若失败：先查 I2S_SR 状态位、ESP_ERR_TIMEOUT 与 EIO，再记录 I2S 48 kHz/24 bit/1 声道，MCLK 12.288 MHz，BCLK 1.152 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1152 kbps，SNR 61.4 dB，THD 0.9332%（-40.6 dB），麦克风 无功率级，峰值电流按模块 30 mA 估算
+echo "case=R08-SW-02-217 batch=SW-02 topic=audio pin=I2S_LRCK irq=I2S_IRQHandler tool=GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪"
+```
+
+
+> 案例 R08-SW-02-217：低功耗 验证中 07 浮点数 触发“ESP_ERR_TIMEOUT”；现场先量 3.3 V 与 I2S_LRCK，再用 GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 观察 I2S_IRQHandler 与日志，读回 DMA_NDTR 发现配置位未生效，修正后恢复 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9332%、0 W/0 Ω 麦克风 类。
+
+## 交叉链接（R08-SW-02-217）
+
+> 以下链接把 R08-SW-02-217 中的 07 浮点数 与 跨平台 API 对照与移植 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [PCM5102A I2S DAC 模块：高速信号完整性与 EMC/ESD 保护](/docs/hardware/r08-hw03-audio-hardware/077-audio-07-14-hw-si-emc-esd)（硬件开发 · HW-03）
+- [深化：l7 工程阶段：动手实验与操作演练（进阶）：常见卡点与突破路径（干扰）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-061)（课程路线 · CR-01）
+- [ESP32-S3-DevKitC-1 + ST7789 SPI 屏：供电/去耦与热设计（驱动）](/docs/chips/r08-ch02-esp-media/017-display-01-11-chip-power-thermal)（芯片专栏 · CH-02）

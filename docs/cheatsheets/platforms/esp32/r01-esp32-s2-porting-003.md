@@ -1,0 +1,111 @@
+---
+title: "ESP32-S2 移植/验证速查表：从 ESP32-S3 迁到 STM32F4：UART/I2C/SPI 外设（ESP32-S2-DevKitM-1 · R01-003）"
+description: "ESP32-S2 移植/验证速查表：从 ESP32-S3 迁到 STM32F4：UART/I2C/SPI 外设；适用 ESP32-S2-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/esp32"
+  - "sheet-type/移植/验证"
+  - "round/r01"
+category: "硬件速查表"
+platform: "esp32"
+sheet_type: "移植/验证"
+round: "R01"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "ESP32-S2 / ESP32-S2-DevKitM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
+sources:
+  - "Espressif ESP32-S2 Technical Reference Manual v1.0, Ch.4 GPIO / Ch.5 LEDC"
+  - "ESP32-S2 Series Datasheet v1.4 (2024), Pin Definitions"
+  - "ESP-IDF v5.5 ESP-IDF Programming Guide, USB OTG & RTC GPIO"
+  - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
+---
+
+# ESP32-S2 移植/验证速查表：从 ESP32-S3 迁到 STM32F4：UART/I2C/SPI 外设（ESP32-S2-DevKitM-1 · R01-003）
+
+> **适用型号/版本**：ESP32-S2（代表型号：ESP32-S2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+
+## 适用范围与版本
+
+- 适用型号：ESP32-S2-DevKitM-1（ESP32-S2）
+- 芯片/内核：Xtensa LX7 单核 240 MHz
+- 存储/SDK 版本：4 MB SPI Flash 典型；支持外部 PSRAM 与 USB OTG 1.1；ESP-IDF v5.5.x / arduino-esp32 3.3.x
+- 文档版本：Espressif ESP32-S2 Technical Reference Manual v1.0, Ch.4 GPIO / Ch.5 LEDC
+- 表型/平台组：移植/验证（esp32）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **DMA 通道与缓存一致性**：源（ESP32-S3）ESP32-S3 存储/DMA：8 MB Flash / 8 MB Octal PSRAM（N16R8）；N8R2 为 8 MB Flash / 2 MB Quad PSRAM；目标（STM32F4）STM32F4 存储/DMA：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；迁移动作/验收：核对 DMA 通道/请求/触发源、缓冲区地址对齐与可访问区域；有 Cache 的目标做 clean/invalidate；用轮询/中断结果对比 DMA 数据。
+2. **串口与总线引脚** — ESP32-S3 侧：ESP32-S3：I2C GPIO8/GPIO9，SPI GPIO11/GPIO12，UART GPIO17/GPIO18；STM32F4 侧：STM32F4：I2C PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR）/PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR），SPI PA7（SPI1_MOSI）/PA5（SPI1_SCK），UART PA9（USART1_TX）/PA10（USART1_RX）；从 ESP32-S3 迁到 STM32F4 时执行并验收：逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突。
+3. **引脚/排针映射**：源（ESP32-S3）源 ESP32-S3 代表引脚：GPIO0、GPIO1、GPIO2；目标（STM32F4）目标 STM32F4 代表引脚：PA0、PA1、PA2；迁移动作/验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual Rev 19 复核。
+4. **DMA、缓存与内存** — ESP32-S3 侧：ESP32-S3 内存/存储：8 MB Flash / 8 MB Octal PSRAM（N16R8）；N8R2 为 8 MB Flash / 2 MB Quad PSRAM；STM32F4 侧：STM32F4 内存/存储：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；从 ESP32-S3 迁到 STM32F4 时执行并验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
+5. **UART/I2C/SPI 外设参数**：源（ESP32-S3）ESP32-S3 外设示例：GPIO / IO_MUX（GPIO_OUT_REG / GPIO_ENABLE_REG / IO_MUX_GPIOn_REG / GPIO_PINn_REG）；RTC_GPIO（RTC_GPIO_OUT_REG / RTC_GPIO_ENABLE_REG / RTC_GPIO_PAD_REG）；目标（STM32F4）STM32F4 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；迁移动作/验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
+6. **GPIO 与外设 API** — ESP32-S3 侧：Arduino-ESP32：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；STM32F4 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；从 ESP32-S3 迁到 STM32F4 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+7. **串口日志与可观测性**：源（ESP32-S3）ESP32-S3：ESP-IDF v5.5.x / arduino-esp32 3.3.x；目标（STM32F4）STM32F4：STM32CubeF4 v1.28.0 / HAL v1.28.x；迁移动作/验收：统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因。
+8. **时钟与主频** — ESP32-S3 侧：ESP32-S3：Xtensa LX7 双核 240 MHz，向量指令 PIE；STM32F4 侧：STM32F4：Cortex-M4F 84–180 MHz（F407 168 MHz）；从 ESP32-S3 迁到 STM32F4 时执行并验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
+9. **GPIO 上电默认态与输出驱动**：源（ESP32-S3）ESP32-S3 上电默认：3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；USB D-/D+ 为 GPIO19/GPIO20；输出能力见数据手册；目标（STM32F4）STM32F4 上电默认：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍；输出能力见数据手册；迁移动作/验收：列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换。
+10. **ADC/PWM/定时器精度** — ESP32-S3 侧：ESP32-S3：12-bit SAR ADC1(10 通道)/ADC2(10 通道)，无 DAC；USB OTG 1.1；STM32F4 侧：STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍；从 ESP32-S3 迁到 STM32F4 时执行并验收：核对 ADC 位数/通道/参考电压/采样时间与 PWM 时钟/分辨率/极性；用已知电压/占空比和示波器测量验收；更新换算公式与校准。
+11. **RTC/低功耗时钟**：源（ESP32-S3）ESP32-S3：Xtensa LX7 双核 240 MHz，向量指令 PIE；目标（STM32F4）STM32F4：Cortex-M4F 84–180 MHz（F407 168 MHz）；迁移动作/验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
+12. **错误码与诊断** — ESP32-S3 侧：ESP32-S3 示例：A fatal error occurred: Failed to connect to ESP32: No serial data received；STM32F4 侧：STM32F4 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；从 ESP32-S3 迁到 STM32F4 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+
+## 对照表
+
+| 迁移项 | 源平台：ESP32-S3 | 目标平台：STM32F4 | 迁移动作/验收 |
+| --- | --- | --- | --- |
+| DMA 通道与缓存一致性 | ESP32-S3 存储/DMA：8 MB Flash / 8 MB Octal PSRAM（N16R8）；N8R2 为 8 MB Flash / 2 MB Quad PSRAM | STM32F4 存储/DMA：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM） | 核对 DMA 通道/请求/触发源、缓冲区地址对齐与可访问区域；有 Cache 的目标做 clean/invalidate；用轮询/中断结果对比 DMA 数据 |
+| 串口与总线引脚 | ESP32-S3：I2C GPIO8/GPIO9，SPI GPIO11/GPIO12，UART GPIO17/GPIO18 | STM32F4：I2C PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR）/PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR），SPI PA7（SPI1_MOSI）/PA5（SPI1_SCK），UART PA9（USART1_TX）/PA10（USART1_RX） | 逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突 |
+| 引脚/排针映射 | 源 ESP32-S3 代表引脚：GPIO0、GPIO1、GPIO2 | 目标 STM32F4 代表引脚：PA0、PA1、PA2 | 建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual Rev 19 复核 |
+| DMA、缓存与内存 | ESP32-S3 内存/存储：8 MB Flash / 8 MB Octal PSRAM（N16R8）；N8R2 为 8 MB Flash / 2 MB Quad PSRAM | STM32F4 内存/存储：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM） | 核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量 |
+| UART/I2C/SPI 外设参数 | ESP32-S3 外设示例：GPIO / IO_MUX（GPIO_OUT_REG / GPIO_ENABLE_REG / IO_MUX_GPIOn_REG / GPIO_PINn_REG）；RTC_GPIO（RTC_GPIO_OUT_REG / RTC_GPIO_ENABLE_REG / RTC_GPIO_PAD_REG） | STM32F4 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2） | 逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块 |
+| GPIO 与外设 API | Arduino-ESP32：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH) | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
+
+## 命令 / 代码片段
+
+```bash
+# 目标平台 bring-up / 迁移验证命令：STM32F4
+# 主题：从 ESP32-S3 迁到 STM32F4：UART/I2C/SPI 外设
+# 工具链版本（GNU Arm Embedded 13.x / STM32CubeIDE 1.19.x）
+arm-none-eabi-gcc --version && arm-none-eabi-size --version
+# STM32CubeMX 生成（STM32CubeMX v6.14.x）
+STM32CubeMX -q project.ioc
+# CubeIDE 无头构建（STM32CubeIDE v1.19.x）
+stm32cubeide --launcher.suppressErrors -nosplash -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data ws -import . -build MyProject/Debug
+# CMake 配置构建（CMake 3.25+ / Ninja 1.11+）
+cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmake --build build -j
+```
+
+## 使用与核验建议
+
+排查 ESP32-S2 的「从 ESP32-S3 迁到 STM32F4：UART/I2C/SPI 外设」问题时，先对照本表确认 ESP32-S2-DevKitM-1 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+
+## 易错点与边界条件
+
+- 易错点：**DMA 通道与缓存一致性**：源（ESP32-S3）ESP32-S3 存储/DMA：8 MB Flash / 8 MB Octal PSRAM（N16R8）；N8R2 为 8 MB Flash / 2 MB Quad PSRAM；目标（STM32F4）STM32F4 存储/DMA：128 KB–2 MB Flash。
+- 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32-S2 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+
+## 迁移步骤（从 ESP32-S3 迁到 STM32F4）
+
+- 从 ESP32-S3 迁到 STM32F4 的步骤 1：冻结源工程与测试基线，备份源固件、配置、所有引脚/时钟/外设表与当前可复现构建命令。
+- 从 ESP32-S3 迁到 STM32F4 的步骤 2：做目标平台最小系统 bring-up（供电、复位、时钟、调试/串口），先跑通点灯与串口日志。
+- 从 ESP32-S3 迁到 STM32F4 的步骤 3：按迁移对照表逐项替换引脚复用、时钟树、GPIO/总线/中断/定时器/DMA 与存储驱动，每改一项立即上板验证。
+- 从 ESP32-S3 迁到 STM32F4 的步骤 4：重跑外设与边界测试（满负载/低功耗/掉电/错误注入），对比源平台指标并记录差异。
+- 从 ESP32-S3 迁到 STM32F4 的步骤 5：锁定工具链/固件版本与下载恢复路径，评审迁移清单后归档回归报告。
+
+## 来源与口径
+
+- Espressif ESP32-S2 Technical Reference Manual v1.0, Ch.4 GPIO / Ch.5 LEDC
+- ESP32-S2 Series Datasheet v1.4 (2024), Pin Definitions
+- ESP-IDF v5.5 ESP-IDF Programming Guide, USB OTG & RTC GPIO
+- 源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）
+
+- 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：移植/验证 / r01-esp32-s2-porting-002](./r01-esp32-s2-porting-002.md)

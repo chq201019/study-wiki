@@ -1,0 +1,130 @@
+---
+title: "ATmega328P 外设/寄存器速查表：TCCR/OCR PWM 通道寄存器（Arduino Uno R3 · R02-001）"
+description: "ATmega328P 外设/寄存器速查表：TCCR/OCR PWM 通道寄存器；适用 Arduino Uno R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/avr"
+  - "sheet-type/外设/寄存器"
+  - "series/atmega328p"
+  - "topic/interrupt"
+  - "round/r02"
+category: "硬件速查表"
+platform: "avr"
+sheet_type: "外设/寄存器"
+series: "atmega328p"
+round: "R02"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "ATmega328P / Arduino Uno R3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
+sources:
+  - "Microchip ATmega328P Datasheet DS40002061（I/O Ports / External Interrupts / Timer0-2 / WDT / Sleep）"
+  - "Arduino Uno Rev3 Schematic 与 Arduino Pin Mapping（2026-12 核验）"
+  - "avr-libc 2.2.0 User Manual（avr/io.h、avr/interrupt.h、util/delay.h）"
+  - "Microchip ATmega328P Silicon Errata DS80000835"
+---
+
+# ATmega328P 外设/寄存器速查表：TCCR/OCR PWM 通道寄存器（Arduino Uno R3 · R02-001）
+
+> **适用型号/版本**：ATmega328P（代表：Arduino Uno R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+
+## 适用范围与版本
+
+- 适用型号：Arduino Uno R3
+- 芯片/内核：8-bit AVR（Harvard，32 个通用寄存器）
+- 存储与 SDK：32 KB Flash（Uno Bootloader 占 0.5 KB）、2 KB SRAM、1 KB EEPROM；avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO
+- 文档版本：Microchip ATmega328P Datasheet DS40002061 / Arduino Uno Rev3 原理图
+- 表型/平台组：外设/寄存器（avr / atmega328p）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **外设与寄存器总览（TCCR/OCR PWM 通道寄存器）**：ATmega328P（Arduino Uno R3）运用 avr-gcc 14.2 + avr-libc 2.2.0；核心外设涵盖 GPIO、中断/定时器、PWM 与低功耗控制。本篇聚焦「TCCR/OCR PWM 通道寄存器」，寄存器名与位域以本篇参考手册为准。
+2. **TCCR/OCR PWM 通道寄存器｜GPIO/引脚控制寄存器**：PCICR（PCINT 使能）、PCMSK0/PCMSK1/PCMSK2、EICRA 覆盖方向/复用/上下拉/数据；AVR 用 DDRx 置 1 为输出；PORTx 在输出模式决定电平、在输入模式决定内部上拉。重点复核 EICRA 的复位值与访问宽度。
+3. **TCCR/OCR PWM 通道寄存器 / 中断控制器与标志清除**：引脚变化中断 PCINT0–2 由 PCICR/PCMSKx 设置（任意 IO 可触发）；高发向量/中断源 WDT_vect、INT0_vect；中断标志通常写 1 清或在 ISR 读状态清零，未清标志会造成重复进入或丢失边沿。
+4. **定时器/PWM 寄存器 · TCCR/OCR PWM 通道寄存器**：另有看门狗定时器 WDT；PWM 资源：6 路硬件 PWM：D3(PD3/OC2B)、D5(PD5/OC0B)、D6(PD6/OC0A)、D9(PB1/OC1A)、D10(PB2/OC1B)、D11(PB3/OC2A)；关键寄存器 OCR2A/OCR2B、TCCR1A/TCCR1B（WGM/COM）；Timer 预分频由 CSn2:0 选择 1/8/64/256/1024（Timer2 另有 32/128）；PWM 快速模式频率 = F_CPU / (N × 256)（8-bit）或 / (N × (1+ICR1))（Timer1）
+5. **低功耗控制寄存器（TCCR/OCR PWM 通道寄存器）**：Idle / ADC Noise Reduction / Power-down / Power-save / Standby / Extended Standby；相关寄存器 PRR（PRTIM0/1/2/PRUSART0/PRADC/PRSPI/PRTWI）、WDTCSR（WDP/WDIE/WDE/WDCE）；进入前后按顺序设置唤醒源、清 pending、关闭未用时钟，并核实唤醒后的时钟恢复。
+6. **TCCR/OCR PWM 通道寄存器｜时钟使能、复位与访问前提**：设置前排查 EICRA 的外设时钟/复位是否已使能；avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
+7. **TCCR/OCR PWM 通道寄存器 / 寄存器设置顺序（焦点 EICRA）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 EICRA 与 EIFR 核实写入生效。
+8. **中断优先级与并发 · TCCR/OCR PWM 通道寄存器**：INT1_vect 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+9. **典型寄存器误配与勘误（TCCR/OCR PWM 通道寄存器）**：禁止把其他系列寄存器/位域套用到 ATmega328P；avrdude: Device signature = 0x000000（ISP 接线或芯片未供电） 是「TCCR/OCR PWM 通道寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+10. **TCCR/OCR PWM 通道寄存器｜调试观测与读回**：运用 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i、avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h 或调试器读回 EICRA 与外设状态寄存器；结合 D1/TX（PD1） 的实测波形/电平判断是设置故障还是电气故障。
+11. **TCCR/OCR PWM 通道寄存器 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 PCICR（PCINT 使能） 等目标寄存器逐项测试。
+12. **来源与边界说明 · TCCR/OCR PWM 通道寄存器**：核验日期 2026-12-16；基于 Microchip ATmega328P Silicon Errata DS80000835 与 Microchip ATmega328P Datasheet DS40002061（I/O Ports / External Interrupts / Timer0-2 / WDT / Sleep）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+
+## 对照表
+
+| 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
+| --- | --- | --- | --- |
+| PCICR（PCINT 使能） | GPIO 模式/数据（TCCR/OCR PWM 通道寄存器） | EICRA | 写前校验时钟已使能；WDT_vect 标志需按手册清除 |
+| PCMSK0/PCMSK1/PCMSK2 | 中断/复用设置（TCCR/OCR PWM 通道寄存器） | EICRA | 写前校验时钟已使能；INT0_vect 标志需按手册清除 |
+| EICRA | 定时器/PWM（TCCR/OCR PWM 通道寄存器） | EICRA | 写前校验时钟已使能；INT1_vect 标志需按手册清除 |
+| OCR2A/OCR2B | 低功耗/唤醒（TCCR/OCR PWM 通道寄存器） | EICRA | 写前查明时钟已使能；PCINT0_vect 标志需按手册清除 |
+| TCCR0A/TCCR0B | 外设时钟/状态（TCCR/OCR PWM 通道寄存器） | EICRA | 写前核实时钟已使能；PCINT1_vect 标志需按手册清除 |
+| PRR（PRTIM0/1/2/PRUSART0/PRADC/PRSPI/PRTWI） | 看门狗/复位（TCCR/OCR PWM 通道寄存器） | EICRA | 写前校验时钟已使能；PCINT2_vect 标志需按手册清除 |
+
+## 命令 / 代码片段
+
+```c
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · Arduino Uno R3 · R02-001
+ * 主题: TCCR/OCR PWM 通道寄存器 | 焦点: EICRA */
+#include <avr/io.h>
+#include <avr/interrupt.h>
+void r02_pwm_init(void) {
+    DDRB |= (1 << PB5);
+    TCCR1A = (1 << COM1A1) | (1 << WGM11);
+    TCCR1B = (1 << WGM13) | (1 << WGM12) | (1 << CS11);
+    ICR1 = 20999; OCR1A = 2000;
+    TIMSK1 |= (1 << OCIE1A);
+}
+```
+
+## 使用与核验建议
+
+处理 ATmega328P（Arduino Uno R3）的「TCCR/OCR PWM 通道寄存器」时，把 EICRA 作为入口、EIFR 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- avrdude: Device signature = 0x000000（ISP 接线或芯片未供电）。
+- avrdude: expected signature for ATmega328P is 1E 95 0F。
+- 外部晶振 fuse 写错导致 ISP 时钟失效/无法再下载。
+- 电气边界：5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换，焦点 EICRA 的驱动能力/上下拉/耐压按本页数据手册查验，实板异常先断开负载量测。
+- 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 迁移提示
+
+- 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「TCCR/OCR PWM 通道寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+
+## R02 实作任务单（R02-001）
+
+- 任务 A（Arduino Uno R3）：围绕「TCCR/OCR PWM 通道寄存器」在 EICRA 上搭建最小复验，记录 `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` 的输出，并查验 `PINB/PINC/PIND（输入/翻转）` 的读回值。
+- 任务 B：以 EIFR 作交叉查验，对照 `OCR1A/OCR1B` 与 `PCINT2_vect` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 C：构造「analogWrite 无输出（OCR/TCCR COM 位或 DDR 未配）」边界场景，按本篇定位步骤排查并用 `arduino-cli compile --fqbn arduino:avr:uno` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 Arduino Uno R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+
+```bash
+# R02-001 复核命令单 | ATmega328P | Arduino Uno R3
+# 主题: TCCR/OCR PWM 通道寄存器 | 焦点: EICRA
+avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
+avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
+avr-size --format=avr --mcu=atmega328p firmware.elf
+avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
+echo 'verify R02-001 done'
+```
+
+## 来源与口径
+
+- Microchip ATmega328P Datasheet DS40002061（I/O Ports / External Interrupts / Timer0-2 / WDT / Sleep）
+- Arduino Uno Rev3 Schematic 与 Arduino Pin Mapping（2026-12 核验）
+- avr-libc 2.2.0 User Manual（avr/io.h、avr/interrupt.h、util/delay.h）
+- Microchip ATmega328P Silicon Errata DS80000835
+
+- 口径说明：口径：适用 Arduino Uno R3，主题「TCCR/OCR PWM 通道寄存器」，所有寄存器/引脚/命令须按相应版本官方手册再次比对；未注明来源或超绝对最大额定值的参数不得用于签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R02-002（同系列同表型）](./r02-atmega328p-periph-002.md)

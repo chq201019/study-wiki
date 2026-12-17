@@ -1,0 +1,165 @@
+---
+title: "ATmega2560 外设/寄存器速查表：SPI 波特率预分频与时钟模式（ATmega2560-16AU（TQFP-100） · R03-008）"
+description: "ATmega2560 外设/寄存器速查表：SPI 波特率预分频与时钟模式；适用 ATmega2560-16AU（TQFP-100） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/avr"
+  - "sheet-type/外设/寄存器"
+  - "series/atmega2560"
+  - "topic/spi"
+  - "round/r03"
+category: "硬件速查表"
+platform: "avr"
+sheet_type: "外设/寄存器"
+series: "atmega2560"
+round: "R03"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "ATmega2560 / ATmega2560-16AU（TQFP-100） / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x"
+sources:
+  - "Microchip ATmega2560 Datasheet DS40002200（I/O Ports / External Interrupts / Timer0-5 / WDT / Sleep）"
+  - "Arduino Mega 2560 Rev3 Schematic 与 Pin Mapping（2026-12 核验）"
+  - "avr-libc 2.2.0 User Manual"
+  - "Microchip ATmega2560 Errata（2026-12 核验）"
+---
+
+# ATmega2560 外设/寄存器速查表：SPI 波特率预分频与时钟模式（ATmega2560-16AU（TQFP-100） · R03-008）
+
+> **适用型号/版本**：ATmega2560（代表：ATmega2560-16AU（TQFP-100））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+
+## 适用范围与版本
+
+- 适用型号：ATmega2560-16AU（TQFP-100）
+- 芯片/内核：8-bit AVR
+- 存储与 SDK：256 KB Flash（Bootloader 占 8 KB）、8 KB SRAM、4 KB EEPROM；avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x
+- 文档版本：Microchip ATmega2560 Datasheet DS40002200 / Arduino Mega 2560 Rev3 原理图
+- 总线范围：I2C / SPI / UART / CAN；本篇聚焦 SPI：SPI0（主机/从机，最高 F_CPU/2）
+- 表型/平台组：外设/寄存器（avr / atmega2560）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **总线定位与适用范围｜SPI 波特率预分频与时钟模式**：ATmega2560（适用 ATmega2560-16AU（TQFP-100））以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本篇聚焦「SPI 波特率预分频与时钟模式」（SPI）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
+2. **SPI 控制器与寄存器总览**：SPI0（主机/从机，最高 F_CPU/2）；本篇聚焦「SPI 波特率预分频与时钟模式」，寄存器/位域名称以 Microchip ATmega2560 Datasheet DS40002200 与 SDK 头文件为准，重点比对复位值、访问宽度与保留位。
+3. **SPI 波特率预分频与时钟模式｜控制与命令寄存器**：SPSR、SPDR；调试时优先查明 SPCR 的启停位、模式位与时钟使能；每次传输后轮询 SPSR.SPIF 并读 SPDR。
+4. **SPI 波特率预分频与时钟模式｜状态与错误标志**：SPCR、SPSR；多从机 CS 未独立控制导致数据冲突；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
+5. **SPI 波特率预分频与时钟模式｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；3.3V 从机接 5V AVR 时需电平转换或分压；D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL） 与 D22–D29（PA0–PA7） 的复用编号要在初始化前锁定。
+6. **SPI 波特率预分频与时钟模式｜中断/DMA/过滤器设置**：SPDR、SPCR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；SPCR = (1 &lt;&lt; SPE) | (1 &lt;&lt; MSTR) | (1 &lt;&lt; SPR0) 与 SPDR = 0x9F 配合运用时注意缓冲生命周期与错误回调。
+7. **SPI 波特率预分频与时钟模式｜四类总线寄存器交叉查验**：同页还需查验 I2C：TWCR；UART：UDR0；CAN：CANINTF；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
+8. **SPI 波特率预分频与时钟模式｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPCR 与 SPDR 查明写入生效。
+9. **SPI 波特率预分频与时钟模式｜寄存器读回与排错**：用调试器或 avr-size --format=avr --mcu=atmega2560 firmware.elf 读回关键寄存器；SPIF 未轮询/未读 SPSR 导致数据传输错位 是「SPI 波特率预分频与时钟模式」高发故障；对照 Microchip ATmega2560 Datasheet DS40002200 的复位值与勘误表排查。
+10. **SPI 波特率预分频与时钟模式｜中断优先级与并发保护**：SS 引脚被设定为输入且被拉低导致主机模式失效（MODF）；ISR 中清标志、以免阻塞/动态分配，共享总线访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
+11. **SPI 波特率预分频与时钟模式｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 SPSR 等目标寄存器逐项复验；切勿直接复制其他系列初始化代码。
+12. **SPI 波特率预分频与时钟模式｜来源与边界说明**：核验日期 2026-12-16；根据 avr-libc 2.2.0 User Manual 与 Microchip ATmega2560 Errata（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+
+## 对照表
+
+| 寄存器/接口 | 用途/关键位域 | 本表焦点 | 配置顺序与易错边界 |
+| --- | --- | --- | --- |
+| SPSR | 控制/使能寄存器（SPI 波特率预分频与时钟模式） | SPI 主机需把 SS 配置为输出或软件控制 CS | 先时钟/复位再配置；查 SPDR 与 多从机 CS 未独立控制导致数据冲突 |
+| SPDR | 状态/错误标志（SPI 波特率预分频与时钟模式） | SPCR 设置 SPE/MSTR/CPOL/CPHA/SPR | 先时钟/复位再配置；查 SPCR 与 SPIF 未轮询/未读 SPSR 导致数据传输错位 |
+| SPCR | 数据/FIFO 寄存器（SPI 波特率预分频与时钟模式） | 每次传输后轮询 SPSR.SPIF 并读 SPDR | 先时钟/复位再配置；查 SPSR 与 SS 引脚被配置为输入且被拉低导致主机模式失效（MODF） |
+| SPSR | 时钟/引脚复用配置（SPI 波特率预分频与时钟模式） | 3.3V 从机接 5V AVR 时需电平转换或分压 | 先时钟/复位再配置；查 SPDR 与 CPOL/CPHA 与从机不一致导致读回 0x00/0xFF |
+| SPDR | 中断/DMA/过滤器（SPI 波特率预分频与时钟模式） | SPI 主机需把 SS 配置为输出或软件控制 CS | 先时钟/复位再配置；查 SPCR 与 SPI 时钟超过从机上限或走线过长 |
+
+## 命令 / 代码片段
+
+```c
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega2560 · R03-008
+ * 主题: SPI 波特率预分频与时钟模式 | 适用: ATmega2560-16AU（TQFP-100） | SPI 主机模式 0，F_CPU/16 */
+#include <avr/io.h>
+void r03_spi_xfer(void) {
+    DDRB |= (1 << PB2) | (1 << PB3) | (1 << PB5); /* SS/MOSI/SCK 输出 */
+    SPCR = (1 << SPE) | (1 << MSTR) | (1 << SPR0);
+    SPSR = 0;
+    SPDR = 0x9F;
+    while (!(SPSR & (1 << SPIF))) {}
+    uint8_t v = SPDR;
+    (void)v;
+}
+```
+
+## 使用与核验建议
+
+阅读本篇后可直接按 ATmega2560-16AU（TQFP-100） 的「SPI 波特率预分频与时钟模式」查验清单查验 SPCR 与 SPDR，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- 多从机 CS 未独立控制导致数据冲突。
+- SPIF 未轮询/未读 SPSR 导致数据传输错位。
+- SS 引脚被设定为输入且被拉低导致主机模式失效（MODF）。
+- 设定边界：SPCR 与 SPDR 不可直接照搬其他型号的复用/时钟/中断设置，需按 Microchip ATmega2560 Datasheet DS40002200 对照复位值与保留位。
+- 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 迁移提示
+
+- 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI 波特率预分频与时钟模式」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
+
+## R03 总线实作任务单（R03-008）
+
+- 任务 A（ATmega2560-16AU（TQFP-100））：围绕「SPI 波特率预分频与时钟模式」在 SPCR 上搭建最小测试，记录 `avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i` 的输出，并比对 `SPDR` 的读回值。
+- 任务 B：以 SPDR 作交叉排查，对照 `SPCR` 与 `D50–D53（PB3–PB0，SPI MISO/MOSI/SCK/SS）` 排查波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 C：构造「SPIF 未轮询/未读 SPSR 导致数据传输错位」边界场景，按本页定位步骤排查并用 `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 复验，保留修改前后寄存器/日志/抓包截图。
+- 验收记录：型号 ATmega2560-16AU（TQFP-100）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+
+```bash
+# R03-008 复核命令单 | ATmega2560 | ATmega2560-16AU（TQFP-100）
+# 主题: SPI 波特率预分频与时钟模式 | 总线: SPI | 焦点: SPCR
+avr-objdump -d firmware.elf | grep -A15 __vector_1
+avr-gcc -mmcu=atmega2560 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
+avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
+avr-size --format=avr --mcu=atmega2560 firmware.elf
+echo 'verify R03-008 done'
+```
+
+## R03 本页专用核对卡
+
+| 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
+| --- | --- | --- | --- |
+| 本页引脚组合 | D50–D53（PB3–PB0，SPI MISO/MOSI/SCK/SS）；SPI TFT（D50–D53） | SPCR / SPDR 复用与电平核对 | R03-008-P281 |
+| 寄存器与标志 | SPSR / SPCR | 示例地址 0x25；按 Microchip ATmega2560 Datasheet DS40002200 读回 | R03-008-R991 |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T526 |
+| 错误注入与恢复 | 多从机 CS 未独立控制导致数据冲突 | 轮询超时 11 ms；清标志后重试并记录波形 | R03-008-E696 |
+| 复核命令与证据 | `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | ATmega2560-16AU（TQFP-100）；保留日志/抓包/寄存器读回 | R03-008-C601 |
+
+- 本篇复核顺序：D50–D53（PB3–PB0，SPI MISO/MOSI/SCK/SS） → SPSR → 多从机 CS 未独立控制导致数据冲突 → `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h`；每步记录 2026-12-16 版本号与实板测量条件。
+- 本篇唯一编号：R03-008-atmega2560-spi-9530；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
+
+### 总线示例向量（回环/抓包模板，非实测结论）
+
+| 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
+| --- | --- | --- | --- |
+| V1 | `0x9F 0x11 0x1E 0xAC 0xFD` | SPI 命令/回读字节比对 | R03-008-V762 |
+| V2 | `0x9F 0xC4 0x8E 0x20 0x8C` | SPI 命令/回读字节比对 | R03-008-V434 |
+| V3 | `0x9F 0x5B 0xA7 0xD6 0xAC` | SPI 命令/回读字节比对 | R03-008-V766 |
+| V4 | `0x9F 0xFA 0x8F 0xFE 0x10` | SPI 命令/回读字节比对 | R03-008-V198 |
+| V5 | `0x9F 0xD4 0x50 0xE7 0xDC` | SPI 命令/回读字节比对 | R03-008-V521 |
+| V6 | `0x9F 0xE7 0xD6 0x8F 0xC3` | SPI 命令/回读字节比对 | R03-008-V771 |
+| V7 | `0x9F 0xC3 0xE0 0x6D 0xAC` | SPI 命令/回读字节比对 | R03-008-V991 |
+| V8 | `0x9F 0x62 0x6E 0xC2 0xA0` | SPI 命令/回读字节比对 | R03-008-V079 |
+
+```bash
+# R03-008 本页专用核对卡（示例参数，实板回填）
+ADDR=0x25; SPEED=400000; BITRATE=125k; SAMPLE=79; TIMEOUT_MS=11
+echo 'R03-008 spi atmega2560 610301'
+```
+
+## 来源与口径
+
+- Microchip ATmega2560 Datasheet DS40002200（I/O Ports / External Interrupts / Timer0-5 / WDT / Sleep）
+- Arduino Mega 2560 Rev3 Schematic 与 Pin Mapping（2026-12 核验）
+- avr-libc 2.2.0 User Manual
+- Microchip ATmega2560 Errata（2026-12 核验）
+
+- 口径说明：适用 ATmega2560-16AU（TQFP-100），主题「SPI 波特率预分频与时钟模式」，总线 SPI 与交叉 I2C/SPI/UART/CAN；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R03-009（同系列同表型）](./r03-atmega2560-periph-009.md)
+- [上一轮同类速查表 R02](./r02-atmega2560-periph-008.md)

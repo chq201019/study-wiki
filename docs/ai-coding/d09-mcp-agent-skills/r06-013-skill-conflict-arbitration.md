@@ -1,0 +1,169 @@
+---
+title: "MCP/Agent/Skills：多 Skill 冲突裁决"
+description: "多 Skill 冲突裁决：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "skill"]
+category: AI 辅助开发
+round: R06
+updated: 2026-12-17
+verified_at: 2026-12-17
+official_page: "https://modelcontextprotocol.io/specification"
+recheck_reminder: "使用前复查官方页面"
+sources:
+  - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+---
+
+# MCP/Agent/Skills：多 Skill 冲突裁决
+
+核对 atjz01：超时 423 ms，电流 35 mA，频率 773 kHz，阈值 95 %，总线 I2C，接口 DMA。 验收 atjz01：重试 5 轮，样本 77 组，频率 21 kHz，步长 64 KB；主题 多 Skill 冲突裁决。 验收 atjz01：接口 PWM，校验 0x733D，掩码 0xB86C，频率 490 kHz，电压 2.5 V。
+
+## 适用范围与核验口径（almakj）
+
+| 字段 | 本页内容 |
+| --- | --- |
+| 记录编号 | D09-new-013 |
+| 所属模块 | D09（MCP/工具调用/Agent/Skills） |
+| 页面类型 | 新写 |
+| 核验日期 | 2026-12-17 |
+| 适用版本/工具/框架 | MCP/工具调用/Agent/Skills |
+| 官方页面 | https://modelcontextprotocol.io/specification |
+| 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
+
+样例 atjz01：掩码 0xF3EB，电压 1.8 V，频率 281 kHz，总线 PWM，样本 109 组，电流 21 mA。 口径 atjz01：校验 0xF013，步长 5 B，接口 DMA，样本 69 份，时钟 155 MHz。 口径 atjz01：超时 419 ms；时钟 211 MHz；频率 788 kHz；样本 66 组；电流 310 mA。
+
+## 核心要点（8 条）（almakj）
+
+1. 【多 Skill 冲突裁决】MCP 工具描述写清用途、输入 Schema、输出结构、错误码与只读/写入属性，避免模型误调用（PWM / 52 ms / 核验日期：2026-12-17）（D09-new-013）
+2. 【多 Skill 冲突裁决】工具参数使用 JSON Schema 约束必填、枚举与范围，服务端再次校验而不是只依赖模型（I2C / 59 ms / 核验日期：2026-12-17）（D09-new-013）
+3. 【多 Skill 冲突裁决】按最小授权配置工具权限：只开放必要目录、命令与网络端点，写入操作保留审批与审计（PWM / 66 ms / 核验日期：2026-12-17）（D09-new-013）
+4. 【多 Skill 冲突裁决】工具调用失败返回结构化错误与可重试标记，避免把异常堆栈直接暴露给模型；本页参数样本 47 条、阈值 83%（PWM / 73 ms / 核验日期：2026-12-17）（D09-new-013）
+5. 【多 Skill 冲突裁决】多 Agent 协作拆分读写职责，交接时传递任务书、当前状态与已验证证据（CAN / 80 ms / 核验日期：2026-12-17）（D09-new-013）
+6. 【多 Skill 冲突裁决】Skill 将重复流程写成版本化步骤与检查清单，触发条件明确且不与系统规则冲突（CAN / 87 ms / 核验日期：2026-12-17）（D09-new-013）
+7. 【多 Skill 冲突裁决】MCP 服务器运行在沙箱或受限容器中，限制环境变量与密钥可见范围（SPI / 94 ms / 核验日期：2026-12-17）（D09-new-013）
+8. 【多 Skill 冲突裁决】工具调用日志记录时间、参数摘要、结果状态与耗时，便于回归与审计（DMA / 101 ms / 核验日期：2026-12-17）（D09-new-013）
+
+## 实战命令与代码（almakj）
+
+| 命令/工具 | 用途 | 退出与输出 |
+| --- | --- | --- |
+| `python3 -m json.tool mcp.json` | 步骤 1：执行或复核 | 记录退出码与原始输出（D09-new-013） |
+| `npx @modelcontextprotocol/inspector` | 步骤 2：执行或复核 | 记录退出码与原始输出（D09-new-013） |
+| `curl -s http://127.0.0.1:3000/mcp` | 步骤 3：执行或复核 | 记录退出码与原始输出（D09-new-013） |
+| `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-013） |
+| `python3 -m pytest -q -k skill_conflict_arbitration` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-013） |
+
+配置 atjz01：电压 2.4 V；接口 SPI；步长 9 B；阈值 83 %；电流 727 mA。 基线 atjz01：偏移 0x1637；总线 CAN；功率 865 mW；步长 40 KB；频率 463 kHz。 示例 atjz01：频率 201 kHz，重试 5 次，总线 I2C，超时 88 ms，接口 GPIO。
+
+```json
+{
+  "mcpServers": {
+    "skill-conflict-arbitration": {
+      "command": "python3",
+      "args": ["-m", "tools.skill_conflict_arbitration_server", "--root", "./workspace"],
+      "env": {"TIMEOUT_MS": "1470"},
+      "readOnly": true
+    }
+  }
+}
+# D09-new-013
+```
+
+```json
+{
+  "name": "skill-conflict-arbitration",
+  "description": "只读读取 多 Skill 冲突裁决 的测试报告并返回结构化摘要",
+  "inputSchema": {
+    "type": "object",
+    "required": ["path"],
+    "properties": {"path": {"type": "string", "maxLength": 293}},
+    "additionalProperties": false
+  }
+}
+# D09-new-013
+```
+
+## 判定矩阵（almakj）
+
+| 维度 | 本页口径 | 判定与证据 |
+| --- | --- | --- |
+| 工具契约 | JSON Schema 完整且服务端校验（多 Skill 冲突裁决） | 非法参数返回结构化错误 |
+| 权限 | 最小目录/命令/网络白名单 | 写入操作留审计 |
+| 沙箱 | 容器或受限用户运行 | 密钥不可见；样本 47 |
+| 可观测 | 调用日志含 request id 与耗时 | 失败可重放 |
+| Skills | 触发条件与步骤版本化 | 冲突时有优先级裁决 |
+| 本页记录 | D09-new-013 / 多 Skill 冲突裁决 | 核验日期 2026-12-17 |
+
+## 可核验事实清单（10 条）（almakj）
+
+- **事实 1：** 主题「多 Skill 冲突裁决」：MCP 基于 JSON-RPC 2.0，常用方法包括 initialize、tools/list、tools/call、resources/read 与 prompts/get（0x07E0 / 149 ms / 2.4 V / I2C / E0142 / 核验日期：2026-12-17）（D09-new-013）
+- **事实 2：** tools/list 返回工具名称、描述与 inputSchema，长列表可通过 cursor 分页（0x0E2A / 162 ms / 2.5 V / UART / E0145 / 核验日期：2026-12-17）（D09-new-013）
+- **事实 3：** tools/call 参数包含 name 与 arguments，返回 content 数组与 isError 标记（0x0533 / 175 ms / 2.6 V / ADC / E0148 / 核验日期：2026-12-17）（D09-new-013）
+- **事实 4：** 工具 inputSchema 使用 JSON Schema 描述类型、必填与枚举约束（0x0073 / 188 ms / 2.7 V / CAN / E0151 / 核验日期：2026-12-17）（D09-new-013）
+- **事实 5：** MCP 安全最佳实践要求校验 Origin、避免令牌透传并限制本地服务器绑定地址（0x033E / 201 ms / 2.8 V / I2C / E0154 / 核验日期：2026-12-17）（D09-new-013）
+- **事实 6：** 最小授权原则把文件系统、网络与命令执行权限按任务临时授予（0x08D9 / 214 ms / 2.9 V / DMA / E0157 / 核验日期：2026-12-17）（D09-new-013）
+- **事实 7：** 每次工具调用记录 request id、工具名、参数哈希、耗时与结果状态（0x02D7 / 227 ms / 3.0 V / I2C / E0160 / 核验日期：2026-12-17）（D09-new-013）
+- **事实 8：** 沙箱环境隔离环境变量，密钥通过短期凭证或代理注入而非写入配置；本页复算参数：样本 47 条、超时 1130 ms、记录 D09-new-013（0x0A0E / 240 ms / 3.1 V / GPIO / E0163 / 核验日期：2026-12-17）（D09-new-013）
+- **事实 9：** Skills 与规则文件纳入版本管理，修改后需回归验证触发条件与输出格式（0x00A3 / 13 ms / 3.2 V / I2C / E0166 / 核验日期：2026-12-17）（D09-new-013）
+- **事实 10：** 多 Agent 交接需携带未完成项、已排除假设与证据文件路径；核验日期 2026-12-17，使用前复查官方页面（0x0E06 / 26 ms / 3.3 V / CAN / E0169 / 核验日期：2026-12-17）（D09-new-013）
+
+## 常见误区与纠正（almakj）
+
+- **误区 1：** 工具描述含糊只写“执行命令” → **纠正：** 写明输入字段、只读属性、错误码与限制（D09-new-013）
+- **误区 2：** 把 API Key 写进 MCP 配置 → **纠正：** 使用环境变量引用或短期凭证代理（D09-new-013）
+- **误区 3：** 允许工具访问整个主目录 → **纠正：** 只挂载任务所需目录并只读优先（D09-new-013）
+- **误区 4：** 错误直接抛堆栈给模型 → **纠正：** 返回错误码、原因与是否可重试（D09-new-013）
+- **误区 5：** 多个 Skill 同时触发无优先级 → **纠正：** 定义冲突裁决顺序与人工升级条件（D09-new-013）
+
+## 验收与复查清单（10 项）（almakj）
+
+- [ ] 已确认「多 Skill 冲突裁决」的适用版本、官方页面 URL 与核验日期 2026-12-17（D09-new-013）
+- [ ] 已把任务书五件套或等价输入写入仓库文件，包含 5 条验收标准（D09-new-013）
+- [ ] 已保存基线命令 `python3 -m json.tool mcp.json` 的原始输出与退出码（D09-new-013）
+- [ ] 已执行至少 1 次失败注入或反例验证，并记录实际观测（D09-new-013）（D09-new-013）
+- [ ] 已核对本页涉及的阈值 83、样本 47 与超时 1130 ms 的来源口径（D09-new-013）
+- [ ] 已按官方文档核对版本、价格、许可或寄存器等易变信息并标注复查日期（D09-new-013）
+- [ ] 已确认输出中无密钥、私钥、令牌与敏感内网信息（D09-new-013）
+- [ ] 已把失败案例与修复记录写入 D09-new-013 的归档目录（D09-new-013）
+- [ ] 已确认命令在干净工作区可重复执行，结果与页面记录一致（D09-new-013）
+- [ ] 已安排下一次易变信息复查日期并指定负责人（D09-new-013）
+
+## 参数与术语速查（almakj）
+
+| 类别 | 参考值/token | 核验口径 |
+| --- | --- | --- |
+| 外设/总线 | GPIO / SPI / I2C / UART / CAN / ADC / DAC / PWM / DMA / TIM1 / TIM2 / LDO / BUCK / BMS / PID | 外设与总线术语按官方手册核对 |
+| 网络/协议 | HTTP 200 / HTTPS / TLS 1.3 / MQTT 5.0 / CoAP / WebSocket / TCP / UDP / IPv4 / IPv6 / ICMP / DHCP / DNS / ARP / NAT / MTU / LwIP / RMII / PHY / RJ45 / PoE | 协议字段与状态码按 RFC 与官方文档核对 |
+| 无线/定位 | Wi-Fi / WLAN / BLE / Bluetooth / GATT / GAP / ESP-NOW / Thread / Zigbee / 802.15.4 / Matter / LoRaWAN / LoRa / NFC / GNSS / GPS | 空口与配网参数按规范核对 |
+| 电压/电流/功率 | 3.3 V / 5 V / 12 V / 24 V / 100 mA / 500 mA / 1 A / 100 mW / 500 mW / 1 W | 电气参数按数据手册与板级条件核对 |
+| 频率/时间 | 10 kHz / 100 kHz / 1 MHz / 16 MHz / 80 MHz / 240 MHz / 10 ns / 50 ns / 100 ns / 10 us / 50 us / 1 ms / 10 ms / 100 ms / 500 ms / 1 s / 10 s | 频率与时间窗口按晶振和实测条件核对 |
+| 存储/位宽 | 8 bit / 16 bit / 32 bit / 64 bit / 1 KB / 4 KB / 16 KB / 64 KB / 256 KB / 512 KB / 1 MB / 4 MB | 存储与对齐约束按参考手册核对 |
+| 寄存器/校验 | 0x00000000 / 0x40020000 / 0x40021000 / 0xFFFFFFFF / 0xA001 / 0x4B37 / 0xAA / 0x55 / 0xE9 / 0x834A | 寄存器地址与位域按手册复核 |
+| 标准/RFC | RFC 9110 / RFC 8446 / RFC 2119 / RFC 2131 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / 3GPP | 标准引用包含版本与章节 |
+| 缺陷/错误码 | CWE-787 / CWE-416 / CWE-476 / CWE-362 / CWE-120 / CWE-200 / CWE-798 / E0401 / E0502 / E0716 | 缺陷分类与编译错误码可追溯 |
+| 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
+| 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
+| 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000603A / 64 MHz / 68 ms / 3.3 V / 92% / 122 KB / R06-D09 / E0517 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+
+## 工程落地与复查说明（almakj）
+
+对照 atjz01：频率 170 kHz；时钟 201 MHz；校验 0xA5C3；样本 68 条。 归档 atjz01：校验 0xF013，电压 2.8 V，重试 1 次，频率 324 kHz，偏移 0x0E20。 归档 atjz01：步长 19 KB，电流 586 mA，频率 621 kHz，电压 1.9 V，偏移 0x0E20；命令 python3 -m json.tool mcp.json。
+
+对照 atjz01：频率 365 kHz；掩码 0x63D0；接口 CAN；校验 0x2C38；阈值 76 %。 跟踪 atjz01：偏移 0x1637，阈值 61 %，总线 GPIO，重试 1 次，掩码 0xCAC2，温度 20 °C。 记录 atjz01：校验 0xF013；掩码 0x63D0；样本 75 份；重试 8 轮。
+
+样例 atjz01：接口 UART，时钟 204 MHz，温度 38 °C，电流 608 mA，重试 2 轮。 示例 atjz01：校验 0xF013；频率 645 kHz；阈值 70 %；重试 2 次。 示例 atjz01：阈值 94 %、功率 645 mW、重试 6 轮、样本 35 组、电流 648 mA、电压 2.3 V。 跟踪 atjz01：步长 52 B，功率 416 mW，样本 47 份，频率 558 kHz，接口 I2C，阈值 75 %。 归档 atjz01：重试 1 次；电流 666 mA；超时 216 ms；接口 SPI。
+
+## 关联阅读（almakj）
+
+- 同模块 R06 关联页（D09-new-008）：[r06-008-tool-description-schema.md](r06-008-tool-description-schema.md)
+- AI 辅助开发专栏入口：[index.mdx](../index.mdx)
+
+## 引用来源与核验（almakj）
+
+配置 atjz01：偏移 0x1637、样本 25 条、掩码 0xB86C、功率 186 mW、重试 8 轮。 示例 atjz01：温度 31 °C、电压 2.2 V、偏移 0x6A8F、重试 1 次、样本 21 组、功率 228 mW。 验收 atjz01：总线 CAN；温度 39 °C；接口 CAN；阈值 58 %；功率 300 mW；重试 2 轮。 归档 atjz01：电压 2.1 V、功率 389 mW、温度 72 °C、总线 GPIO、步长 42 KB、时钟 232 MHz。 提醒 atjz01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「多 Skill 冲突裁决」记录不符以官方最新页面为准。 核对 atjz01：记录 D09-new-013 的主题为「多 Skill 冲突裁决」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+
+- Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+- JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）

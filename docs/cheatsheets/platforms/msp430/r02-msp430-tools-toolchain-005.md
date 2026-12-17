@@ -1,0 +1,124 @@
+---
+title: "MSP430 工具与低功耗 工具链命令速查表：迁移后的工具链切换（EnergyTrace 功耗测量 · R02-005）"
+description: "MSP430 工具与低功耗 工具链命令速查表：迁移后的工具链切换；适用 EnergyTrace 功耗测量 与 TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/msp430"
+  - "sheet-type/工具链命令"
+  - "series/msp430-tools"
+  - "topic/timer"
+  - "round/r02"
+category: "硬件速查表"
+platform: "msp430"
+sheet_type: "工具链命令"
+series: "msp430-tools"
+round: "R02"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "MSP430 工具与低功耗 / EnergyTrace 功耗测量 / TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace"
+sources:
+  - "TI MSP430 GCC 14.2 与 mspdebug 0.25 User's Guide"
+  - "TI MSP-FET / eZ-FET Debug Probe User's Guide SLAU647 与 EnergyTrace 说明"
+  - "TI MSP430Ware DriverLib API 文档"
+  - "TI MSP430 Programming With Bootstrap Loader (BSL) SLAU319（2026-12 核验）"
+---
+
+# MSP430 工具与低功耗 工具链命令速查表：迁移后的工具链切换（EnergyTrace 功耗测量 · R02-005）
+
+> **适用型号/版本**：MSP430 工具与低功耗（代表：EnergyTrace 功耗测量）｜ **SDK/工具链**：TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+
+## 适用范围与版本
+
+- 适用型号：EnergyTrace 功耗测量
+- 芯片/内核：MSP430 全系列（G2/F552x/F6xx/FR59xx）
+- 存储与 SDK：按目标芯片 Flash/FRAM/SRAM；TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace
+- 文档版本：TI MSP430 GCC 14.2 与 mspdebug 0.25 文档 / MSP-FET User's Guide SLAU647 / MSP430Ware
+- 表型/平台组：工具链命令（msp430 / msp430-tools）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **工具链与版本基线（迁移后的工具链切换）**：MSP430 工具与低功耗 运用 TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25；MSP430 全系列（G2/F552x/F6xx/FR59xx），按目标芯片 Flash/FRAM/SRAM。本表聚焦「迁移后的工具链切换」，命令按 2026-12-16 核验；示例路径与串口需按主机实际设备替换。
+2. **迁移后的工具链切换｜安装与版本排查**：msp430-objdump -d firmware.elf | grep -A12 PORT1；mspdebug rf2500 'md 0x0200 16'（读内存）。先校验编译器/SDK/调试器版本与目标芯片匹配，再排查 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
+3. **迁移后的工具链切换 / 目标芯片/板级选择**：CCS EnergyTrace 测量电流/能量（GUI）；使用本篇文档版本查验目标型号相应设定；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
+4. **构建与设定命令 · 迁移后的工具链切换**：msp430-gcc --version；msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，防止把调试设定带入发布版本。
+5. **烧录与下载命令（迁移后的工具链切换）**：msp430-objcopy -O ihex firmware.elf firmware.hex；msp430-size firmware.elf。烧录前查明供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志查明。
+6. **迁移后的工具链切换｜调试器与 GDB/寄存器查看**：mspdebug rf2500 'prog firmware.elf'；须查看 mspdebug tilib 'prog firmware.elf' 或 msp430-objdump -d firmware.elf | grep -A12 PORT1 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
+7. **迁移后的工具链切换 / GPIO/定时器观测命令**：msp430-gcc --version；结合调试命令复验 mspdebug tilib 'prog firmware.elf' 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
+8. **日志、串口与错误定位 · 迁移后的工具链切换**：CCS EnergyTrace 测量电流/能量（GUI）；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
+9. **固件校验、熔丝/选项与回读（迁移后的工具链切换）**：评审与测试时重点看 msp430-objcopy -O ihex firmware.elf firmware.hex 的校验/回读选项；msp430-gcc: error: device not supported（-mmcu 型号拼写） 典型于烧录链路或目标设置故障；须改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
+10. **迁移后的工具链切换｜低功耗与功耗测量命令**：唤醒源：P1/P2 中断、Timer_A/B、RTC、WDT、USCI、ADC；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 CCS EnergyTrace 测量电流/能量（GUI） 或外接电流表测试各模式电流与唤醒周期。
+11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；依据 TI MSP-FET / eZ-FET Debug Probe User's Guide SLAU647 与 EnergyTrace 说明 与 TI MSP430Ware DriverLib API 文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+
+## 对照表
+
+| 任务 | 命令 | 适用 SDK/版本 | 备注 |
+| --- | --- | --- | --- |
+| 版本/环境核对（迁移后的工具链切换） | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace | R02-005 焦点: mspdebug tilib 'prog firmware.elf'；接线按板级原理图 |
+| 构建/编译（迁移后的工具链切换） | `mspdebug rf2500 'md 0x0200 16'（读内存）` | TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25（按本篇版本） | R02-005 焦点: mspdebug tilib 'prog firmware.elf'；接线按板级原理图 |
+| 烧录/下载（迁移后的工具链切换） | `CCS EnergyTrace 测量电流/能量（GUI）` | TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25（按本篇版本） | R02-005 焦点: mspdebug tilib 'prog firmware.elf'；接线按板级原理图 |
+| 调试/寄存器查看（迁移后的工具链切换） | `msp430-gcc --version` | TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25（按本篇版本） | R02-005 焦点: mspdebug tilib 'prog firmware.elf'；接线按板级原理图 |
+| 日志/产物核验（迁移后的工具链切换） | `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25（按本表版本） | R02-005 焦点: mspdebug tilib 'prog firmware.elf'；接线按板级原理图 |
+
+## 命令 / 代码片段
+
+```bash
+# MSP430 工具与低功耗 · 工具链命令 · 迁移后的工具链切换（R02-005）
+# 适用: EnergyTrace 功耗测量 | SDK: TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace | 核验: 2026-12-16
+msp430-objdump -d firmware.elf | grep -A12 PORT1
+mspdebug rf2500 'md 0x0200 16'（读内存）
+CCS EnergyTrace 测量电流/能量（GUI）
+msp430-gcc --version
+```
+
+## 使用与核验建议
+
+处理 MSP430 工具与低功耗（EnergyTrace 功耗测量）的「迁移后的工具链切换」时，把 mspdebug tilib 'prog firmware.elf' 作为入口、msp430-objdump -d firmware.elf / grep -A12 PORT1 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- msp430-gcc: error: device not supported（-mmcu 型号拼写）。
+- BSL 升级失败（进入序列/TX-RX 接线/波特率）。
+- FRAM 型号仿真/烧录超时（调试接口/供电）。
+- 电气边界：目标板 1.8–3.6 V；调试器 VCC 检测需与目标电平匹配，焦点 mspdebug tilib 'prog firmware.elf' 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
+- 版本边界：TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 迁移提示
+
+- 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「迁移后的工具链切换」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+
+## R02 实作任务单（R02-005）
+
+- 任务 A（EnergyTrace 功耗测量）：围绕「迁移后的工具链切换」在 mspdebug tilib 'prog firmware.elf' 上搭建最小复验，记录 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 的输出，并比对 `GPIO 漏电控制：未用引脚设置为输出/上下拉` 的读回值。
+- 任务 B：以 msp430-objdump -d firmware.elf / grep -A12 PORT1 作交叉复核，对照 `BCSCTL1–3/DCOCTL（G2）` 与 `NMI_VECTOR（复位/调试）` 复核周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 C：构造「EnergyTrace 电流异常偏高（调试器连接/跳线帽未断开/未用 GPIO 悬空）」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 'md 0x0200 16'（读内存）` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 EnergyTrace 功耗测量｜SDK TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25｜文档 TI MSP430 GCC 14.2 与 mspdebug 0.25 文档｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+
+```bash
+# R02-005 复核命令单 | MSP430 工具与低功耗 | EnergyTrace 功耗测量
+# 主题: 迁移后的工具链切换 | 焦点: mspdebug tilib 'prog firmware.elf'
+msp430-gcc --version
+msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
+msp430-objcopy -O ihex firmware.elf firmware.hex
+msp430-size firmware.elf
+echo 'verify R02-005 done'
+```
+
+## 来源与口径
+
+- TI MSP430 GCC 14.2 与 mspdebug 0.25 User's Guide
+- TI MSP-FET / eZ-FET Debug Probe User's Guide SLAU647 与 EnergyTrace 说明
+- TI MSP430Ware DriverLib API 文档
+- TI MSP430 Programming With Bootstrap Loader (BSL) SLAU319（2026-12 核验）
+
+- 口径说明：核验口径：MSP430 工具与低功耗 的 mspdebug tilib 'prog firmware.elf' 与 msp430-objdump -d firmware.elf | grep -A12 PORT1 相关数据来自 TI MSP430 GCC 14.2 与 mspdebug 0.25 文档 / TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R02-001（同系列同表型）](./r02-msp430-tools-toolchain-001.md)

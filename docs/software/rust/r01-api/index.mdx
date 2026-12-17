@@ -1,0 +1,100 @@
+---
+title: "API 深挖 · 专题索引"
+description: "API 深挖：std 常用类型、Cargo/rustup 命令、测试文档工具与 probe-rs 嵌入式工具链，共 30 节。"
+tags:
+  - "round/r01"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "r01-api"
+category: "Rust 教程"
+round: "R01"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+---
+
+# API 深挖
+
+> 本专题共 **30 节**，std 常用类型、Cargo/rustup 命令、测试文档工具与 probe-rs 嵌入式工具链。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 专题目录
+
+1. [X-03 API 深挖 01：Vec 常用方法 API](./r01-api-01.md) — `r01-api-01`
+2. [X-03 API 深挖 02：String 与 str 转换 API](./r01-api-02.md) — `r01-api-02`
+3. [X-03 API 深挖 03：HashMap entry API](./r01-api-03.md) — `r01-api-03`
+4. [X-03 API 深挖 04：Iterator 适配器 API](./r01-api-04.md) — `r01-api-04`
+5. [X-03 API 深挖 05：Option 组合子 API](./r01-api-05.md) — `r01-api-05`
+6. [X-03 API 深挖 06：Result 组合子 API](./r01-api-06.md) — `r01-api-06`
+7. [X-03 API 深挖 07：std::fs 与 PathBuf API](./r01-api-07.md) — `r01-api-07`
+8. [X-03 API 深挖 08：std::env 环境变量与参数 API](./r01-api-08.md) — `r01-api-08`
+9. [X-03 API 深挖 09：std::process::Command API](./r01-api-09.md) — `r01-api-09`
+10. [X-03 API 深挖 10：std::thread 与 JoinHandle API](./r01-api-10.md) — `r01-api-10`
+11. [X-03 API 深挖 11：std::sync Mutex 与 RwLock API](./r01-api-11.md) — `r01-api-11`
+12. [X-03 API 深挖 12：std::time Instant 与 Duration API](./r01-api-12.md) — `r01-api-12`
+13. [X-03 API 深挖 13：rustup 命令速查](./r01-api-13.md) — `r01-api-13`
+14. [X-03 API 深挖 14：cargo new 与 init 命令](./r01-api-14.md) — `r01-api-14`
+15. [X-03 API 深挖 15：cargo add 与 remove 与 update 命令](./r01-api-15.md) — `r01-api-15`
+16. [X-03 API 深挖 16：cargo tree 与 metadata 命令](./r01-api-16.md) — `r01-api-16`
+17. [X-03 API 深挖 17：cargo build 与 check 与 run 参数](./r01-api-17.md) — `r01-api-17`
+18. [X-03 API 深挖 18：cargo test 与 doc 参数](./r01-api-18.md) — `r01-api-18`
+19. [X-03 API 深挖 19：cargo publish 与 package 检查](./r01-api-19.md) — `r01-api-19`
+20. [X-03 API 深挖 20：rustup target 与 component 管理](./r01-api-20.md) — `r01-api-20`
+21. [X-03 API 深挖 21：cargo fmt 与 clippy 参数](./r01-api-21.md) — `r01-api-21`
+22. [X-03 API 深挖 22：rustdoc 文档注释与链接](./r01-api-22.md) — `r01-api-22`
+23. [X-03 API 深挖 23：cargo bench 与 criterion 入门](./r01-api-23.md) — `r01-api-23`
+24. [X-03 API 深挖 24：属性测试 proptest 入门](./r01-api-24.md) — `r01-api-24`
+25. [X-03 API 深挖 25：probe-rs 命令速查](./r01-api-25.md) — `r01-api-25`
+26. [X-03 API 深挖 26：cargo-flash 与 cargo-embed 对比](./r01-api-26.md) — `r01-api-26`
+27. [X-03 API 深挖 27：cargo size 与 llvm-size](./r01-api-27.md) — `r01-api-27`
+28. [X-03 API 深挖 28：defmt 日志宏与格式](./r01-api-28.md) — `r01-api-28`
+29. [X-03 API 深挖 29：cortex-m-rt 入口与链接脚本](./r01-api-29.md) — `r01-api-29`
+30. [X-03 API 深挖 30：embedded-hal 1.0 trait 速查](./r01-api-30.md) — `r01-api-30`
+
+## 使用建议
+
+按编号顺序完成，每节至少运行一遍示例并记录报错与修复过程；遇到与主章节重复的知识点时，以主章节的概念讲解为准，用本专题做检索、对照与强化练习。
+
+[//]: # (R02_TOPIC_LINK_START)
+## R02 新增入口
+
+本专题在 R01 的 30 节基础上，R02 新建 [X-03 API 深挖](../r02-api/index.mdx) 共 40 节（累计 70 节，不含索引页）。
+[//]: # (R02_TOPIC_LINK_END)
+
+[//]: # (R03_TOPIC_LINK_START)
+## R03 新增入口
+
+本专题在 R01 的 30 节与 R02 的 40 节基础上，R03 新建 [X-03 API 深挖（R03）](../r03-api/index.mdx) 共 50 节（R01 30 + R02 40 + R03 50 = 累计 120 节，不含索引页）。
+[//]: # (R03_TOPIC_LINK_END)
+
+[//]: # (R04_TOPIC_LINK_START)
+## R04 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节与 R03 的 50 节基础上，R04 新建 [X-03 API 深挖（R04）](../r04-api/index.mdx) 共 60 节（R01 30 + R02 40 + R03 50 + R04 60 = 累计 180 节，不含索引页）。
+[//]: # (R04_TOPIC_LINK_END)
+
+[//]: # (R05_TOPIC_LINK_START)
+## R05 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节与 R04 的 60 节基础上，R05 新建 [X-03 API 深挖（R05）](../r05-api/index.mdx) 共 70 节（累计 250 节，不含索引页）。
+[//]: # (R05_TOPIC_LINK_END)
+
+[//]: # (R06_TOPIC_LINK_START)
+## R06 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节与 R05 的 70 节基础上，R06 新建 [X-03 API 深挖（R06）](../r06-api/index.mdx) 共 80 节（累计 330 节，不含索引页）。
+[//]: # (R06_TOPIC_LINK_END)
+
+[//]: # (R07_TOPIC_LINK_START)
+## R07 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节、R05 的 70 节与 R06 的 80 节基础上，R07 新建 [X-03 API 深挖（R07）](../r07-api/index.mdx) 共 90 节（累计 420 节，不含索引页）。
+[//]: # (R07_TOPIC_LINK_END)
+
+[//]: # (R08_TOPIC_LINK_START)
+## R08 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节、R05 的 70 节、R06 的 80 节、R07 的 90 节 基础上，R08 新建 [X-03 API 深挖（R08）](../r08-api/index.mdx) 共 100 节（累计 520 节，不含索引页）。
+[//]: # (R08_TOPIC_LINK_END)

@@ -1,0 +1,110 @@
+---
+title: "ATmega328P 引脚映射速查表：D12 (PB4)（ATmega328P-PU (Arduino UNO R3) · R01-013）"
+description: "ATmega328P 引脚映射速查表：D12 (PB4)；适用 ATmega328P-PU (Arduino UNO R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/avr"
+  - "sheet-type/引脚映射"
+  - "round/r01"
+category: "硬件速查表"
+platform: "avr"
+sheet_type: "引脚映射"
+round: "R01"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "ATmega328P / ATmega328P-PU (Arduino UNO R3) / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0"
+sources:
+  - "Microchip ATmega328P Datasheet DS40002061B (2018), I/O Ports / Timers / USART / ADC"
+  - "Arduino UNO R3 Schematic Rev 3 & Arduino AVR Core 1.8.6 Reference"
+  - "Microchip AVR Instruction Set Manual DS40002198"
+  - "ATmega328P Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
+---
+
+# ATmega328P 引脚映射速查表：D12 (PB4)（ATmega328P-PU (Arduino UNO R3) · R01-013）
+
+> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-PU (Arduino UNO R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+
+## 适用范围与版本
+
+- 适用型号：ATmega328P-PU (Arduino UNO R3)（ATmega328P）
+- 芯片/内核：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V）
+- 存储/SDK 版本：32 KB Flash，2 KB SRAM，1 KB EEPROM；Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0
+- 文档版本：Microchip ATmega328P Datasheet DS40002061B (2018), I/O Ports / Timers / USART / ADC
+- 表型/平台组：引脚映射（avr）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **D12 (PB4)**：复用/功能为 MISO / PCINT4 / GPIO；电气与使用约束：SPI MISO；ISP 共用；可作数字输入/输出。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+2. **D11 (PB3)**（OC2A / PWM / MOSI / PCINT3）：SPI MOSI；烧录 ISP 时共用，外接模块可能影响 ISP；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+3. **D10 (PB2)** 支持 OC1B / PWM / SS / PCINT2；边界条件：SPI 从机片选（UNO 作主机时可作普通/PWM，注意从机模式冲突）；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+4. **PWM/定时器资源（ATmega328P）**：复用/功能为 AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） 的定时器/PWM 通道；电气与使用约束：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+5. **RESET / ICSP**（复位（低有效）/ ISP 编程接口）：RESET 10k 上拉到 5V；ISP 6-pin：MISO/VCC/SCK/MOSI/RESET/GND；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+6. **A0 (PC0)** 支持 ADC0 / PCINT8 / GPIO；边界条件：10-bit ADC，参考电压 AVCC/AREF；模拟输入 0–5V（5V 板）；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+7. **引脚分配与 strapping 检查（ATmega328P）**：复用/功能为 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 ATmega328P-PU (Arduino UNO R3)；5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；按 Microchip ATmega328P Datasheet DS40002061B (2018), I/O Ports / Timers / USART / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+8. **D6 (PD6)**（OC0A / PWM / AIN0 / PCINT22）：PWM Timer0 A；改变频率会影响 millis()；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+9. **A5 (PC5)** 支持 ADC5 / SCL / PCINT13；边界条件：I2C SCL；5V 逻辑，3.3V 模块需电平转换/确认耐压；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+10. **电源与去耦（ATmega328P）**：复用/功能为 VDD/GND/VDDA/IO 电压域与去耦；电气与使用约束：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+11. **A2 (PC2)**（ADC2 / PCINT10）：模拟输入；与数字 IO 复用；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+12. **XTAL1 / XTAL2** 支持 16MHz 晶振（或陶瓷谐振器）；边界条件：使用外部时钟/晶振时 fuse 需匹配；CKDIV8 默认可能 8 分频，需烧 fuse 关闭；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+
+## 对照表
+
+| 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
+| --- | --- | --- | --- |
+| D12 (PB4) | MISO / PCINT4 / GPIO | SPI MISO；ISP 共用；可作数字输入/输出 | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
+| D11 (PB3) | OC2A / PWM / MOSI / PCINT3 | SPI MOSI；烧录 ISP 时共用，外接模块可能影响 ISP | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
+| D10 (PB2) | OC1B / PWM / SS / PCINT2 | SPI 从机片选（UNO 作主机时可作普通/PWM，注意从机模式冲突） | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
+| PWM/定时器资源（ATmega328P） | AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
+| RESET / ICSP | 复位（低有效）/ ISP 编程接口 | RESET 10k 上拉到 5V；ISP 6-pin：MISO/VCC/SCK/MOSI/RESET/GND | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
+| A0 (PC0) | ADC0 / PCINT8 / GPIO | 10-bit ADC，参考电压 AVCC/AREF；模拟输入 0–5V（5V 板） | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
+
+## 命令 / 代码片段
+
+```c
+/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+#include <avr/io.h>
+#include <util/delay.h>
+int main(void) {
+    DDRB  |= (1 << DDB5);      // D13 / PB5 输出
+    PORTB |= (1 << PB5);       // 高电平点亮（按板卡 LED 接法）
+    TCCR0A = (1 << WGM00) | (1 << WGM01) | (1 << COM0A1);
+    TCCR0B = (1 << CS01);      // 8 分频
+    OCR0A  = 128;              // 约 50% 占空比
+    // 备注：D12 (PB4)；修改 Timer0 会影响 Arduino millis()/delay()
+    while (1) { _delay_ms(100); }
+}
+```
+
+## 使用与核验建议
+
+本表用于 ATmega328P 的「D12 (PB4)」核对：先确认供电/共地与 ATmega328P-PU (Arduino UNO R3) 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+
+## 易错点与边界条件
+
+- 易错点：SPI MISO；ISP 共用；可作数字输入/输出。
+- 边界条件：SPI MOSI；烧录 ISP 时共用，外接模块可能影响 ISP。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ATmega328P 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+
+## 迁移提示
+
+- 从 ATmega328P 迁到 RP2040 时：先核对目标平台 Pin Definitions/设备树中与「D12 (PB4)」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 迁移边界：最小系统点灯/串口日志通过后，逐项验证「D12 (PB4)」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
+
+## 来源与口径
+
+- Microchip ATmega328P Datasheet DS40002061B (2018), I/O Ports / Timers / USART / ADC
+- Arduino UNO R3 Schematic Rev 3 & Arduino AVR Core 1.8.6 Reference
+- Microchip AVR Instruction Set Manual DS40002198
+- ATmega328P Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）
+
+- 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：引脚映射 / r01-atmega328p-pinout-003](./r01-atmega328p-pinout-003.md)

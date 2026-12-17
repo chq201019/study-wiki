@@ -1,0 +1,376 @@
+---
+title: "C14 异步编程 · 章节索引"
+description: "C14 异步编程 章节索引：理解 Future、async/await、Pin、执行器与 tokio，掌握 select、超时、取消与异步任务通信"
+tags:
+  - "round/r01"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "c14-async"
+category: "Rust 教程"
+round: "R01"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+---
+
+# C14 异步编程
+
+> 本章共 **25 节**。理解 Future、async/await、Pin、执行器与 tokio，掌握 select、超时、取消与异步任务通信。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 本章节目
+
+1. [C14 异步编程 实验 01：async fn 与 await](./r01-lab-01.md) — `r01-lab-01`
+2. [C14 异步编程 实验 02：手写最小 block_on](./r01-lab-02.md) — `r01-lab-02`
+3. [C14 异步编程 实验 03：Future poll 观察](./r01-lab-03.md) — `r01-lab-03`
+4. [C14 异步编程 实验 04：tokio 多线程与当前线程运行时](./r01-lab-04.md) — `r01-lab-04`
+5. [C14 异步编程 实验 05：tokio spawn 并发任务](./r01-lab-05.md) — `r01-lab-05`
+6. [C14 异步编程 实验 06：tokio time sleep 与超时](./r01-lab-06.md) — `r01-lab-06`
+7. [C14 异步编程 实验 07：tokio select 竞争](./r01-lab-07.md) — `r01-lab-07`
+8. [C14 异步编程 实验 08：取消与清理](./r01-lab-08.md) — `r01-lab-08`
+9. [C14 异步编程 实验 09：async mpsc 通道](./r01-lab-09.md) — `r01-lab-09`
+10. [C14 异步编程 实验 10：join 与 try_join](./r01-lab-10.md) — `r01-lab-10`
+11. [C14 异步编程 实验 11：pin 与 Box::pin](./r01-lab-11.md) — `r01-lab-11`
+12. [C14 异步编程 实验 12：异步 trait 初探](./r01-lab-12.md) — `r01-lab-12`
+13. [C14 异步编程 错误案例 01：E0728 await 不在 async 中](./r01-err-01.md) — `r01-err-01`
+14. [C14 异步编程 错误案例 02：E0277 Future 未实现或非 Send](./r01-err-02.md) — `r01-err-02`
+15. [C14 异步编程 错误案例 03：E0499 async 块借用冲突](./r01-err-03.md) — `r01-err-03`
+16. [C14 异步编程 错误案例 04：E0716 临时值跨 await](./r01-err-04.md) — `r01-err-04`
+17. [C14 异步编程 错误案例 05：E0599 未找到 Runtime](./r01-err-05.md) — `r01-err-05`
+18. [C14 异步编程 错误案例 06：E0308 async 返回类型不匹配](./r01-err-06.md) — `r01-err-06`
+19. [C14 异步编程 API 与工具链 01：tokio time timeout 与 interval](./r01-api-01.md) — `r01-api-01`
+20. [C14 异步编程 API 与工具链 02：tokio sync Mutex 与 mpsc](./r01-api-02.md) — `r01-api-02`
+21. [C14 异步编程 API 与工具链 03：FutureExt 与 select 组合](./r01-api-03.md) — `r01-api-03`
+22. [C14 异步编程 API 与工具链 04：Pin 与 pin 宏固定](./r01-api-04.md) — `r01-api-04`
+23. [C14 异步编程 习题讲解 01：概念：并发与并行](./r01-ex-01.md) — `r01-ex-01`
+24. [C14 异步编程 习题讲解 02：找错：跨 await 持有非 Send 守卫](./r01-ex-02.md) — `r01-ex-02`
+25. [C14 异步编程 习题讲解 03：编程题：并发请求超时聚合](./r01-ex-03.md) — `r01-ex-03`
+
+## 本章要点
+
+- async fn 返回实现 Future 的状态机，调用时不会立即执行，只有被 poll 或 await 才推进到下一个挂起点。
+- await 只能在 async 上下文或返回 Future 的组合器中使用，每个 await 点都会把控制权交还给执行器。
+- 执行器如 tokio 负责轮询任务与调度唤醒，运行时分为多线程与 current_thread 模式，应根据阻塞操作与并发量选择。
+- tokio::spawn 要求任务 Future 满足 Send 与 static，跨 await 持有非 Send 类型如 Rc 或互斥锁守卫会导致编译失败。
+- tokio::select! 同时等待多个 Future，第一个完成的分支胜出并取消其余分支，取消安全性需要逐一检查。
+- timeout 把 Future 与时间限制组合，超时返回 Elapsed 错误，interval 适合周期性任务并需要注意错过 tick 的行为。
+- async 块中的借用必须跨 await 有效，临时值需要在 await 前释放或通过 let 绑定延长生命周期。
+- Pin 保证 Future 在内存中不被移动，因为状态机可能包含自引用，Box::pin 与 tokio::pin! 是常见固定方式。
+
+## 常见错误与排查提示
+
+- 在非 async 函数中直接使用 await，编译器提示 await 只能用于 async 函数或块。
+- 跨 await 持有 std::sync::MutexGuard，导致生成的 Future 不满足 Send 而在 spawn 时编译失败。
+- 在 select 分支中执行阻塞调用，阻塞整个执行器线程影响其他任务。
+- 忽略取消安全性与超时后的资源清理，导致连接或文件描述符泄漏。
+
+[//]: # (R02_CHAPTER_START)
+## R02 新增节目（第 2 层 R02）
+
+> 保留 R01 原有内容与链接；本目录 R02 新建 **25** 节（GPIO / 中断 / 定时器与所有权、借用主线），R01 25 节 + R02 25 节 = 累计 **50** 节正文（本索引页不计入）。
+
+### R02 新增列表（25 节）
+
+1. [C14 异步编程 r02-lab-01：async fn 惰性与 Future 手动 poll](./r02-lab-01.md) — `r02-lab-01`
+2. [C14 异步编程 r02-lab-02：手写 block_on 执行器最小实现](./r02-lab-02.md) — `r02-lab-02`
+3. [C14 异步编程 r02-lab-03：tokio spawn 与 join 任务](./r02-lab-03.md) — `r02-lab-03`
+4. [C14 异步编程 r02-lab-04：select 竞速与取消安全观察](./r02-lab-04.md) — `r02-lab-04`
+5. [C14 异步编程 r02-lab-05：timeout 超时包装与清理](./r02-lab-05.md) — `r02-lab-05`
+6. [C14 异步编程 r02-lab-06：mpsc 异步通道任务通信](./r02-lab-06.md) — `r02-lab-06`
+7. [C14 异步编程 r02-lab-07：spawn_blocking 隔离阻塞调用](./r02-lab-07.md) — `r02-lab-07`
+8. [C14 异步编程 r02-lab-08：Pin 与 Box::pin 固定 Future](./r02-lab-08.md) — `r02-lab-08`
+9. [C14 异步编程 r02-lab-09：async trait 模式与返回 impl Future](./r02-lab-09.md) — `r02-lab-09`
+10. [C14 异步编程 r02-lab-10：异步定时周期采样任务](./r02-lab-10.md) — `r02-lab-10`
+11. [C14 异步编程 r02-lab-11：多任务共享状态 actor 模型](./r02-lab-11.md) — `r02-lab-11`
+12. [C14 异步编程 r02-lab-12：Embassy 任务调度主机模型模拟](./r02-lab-12.md) — `r02-lab-12`
+13. [C14 异步编程 r02-err-01：E0277 async fn 缺少运行或 poll 依赖](./r02-err-01.md) — `r02-err-01`
+14. [C14 异步编程 r02-err-02：E0277 跨 await 持有非 Send 守卫](./r02-err-02.md) — `r02-err-02`
+15. [C14 异步编程 r02-err-03：E0308 async 块返回类型不一致](./r02-err-03.md) — `r02-err-03`
+16. [C14 异步编程 r02-err-04：E0502 异步闭包捕获借用冲突](./r02-err-04.md) — `r02-err-04`
+17. [C14 异步编程 r02-err-05：E0382 任务 move 捕获后原值不可用](./r02-err-05.md) — `r02-err-05`
+18. [C14 异步编程 r02-err-06：E0716 临时 Future 未被 await 即释放](./r02-err-06.md) — `r02-err-06`
+19. [C14 异步编程 r02-api-01：std::future::Future 与 Poll 接口](./r02-api-01.md) — `r02-api-01`
+20. [C14 异步编程 r02-api-02：tokio::select! 与超时组合](./r02-api-02.md) — `r02-api-02`
+21. [C14 异步编程 r02-api-03：tokio::sync::mpsc 通道 API](./r02-api-03.md) — `r02-api-03`
+22. [C14 异步编程 r02-api-04：futures::pin_mut 与 Box::pin 选择](./r02-api-04.md) — `r02-api-04`
+23. [C14 异步编程 r02-ex-01：概念题：Future 惰性与执行器职责](./r02-ex-01.md) — `r02-ex-01`
+24. [C14 异步编程 r02-ex-02：找错题：select 分支取消副作用](./r02-ex-02.md) — `r02-ex-02`
+25. [C14 异步编程 r02-ex-03：编程题：带超时的周期采样任务](./r02-ex-03.md) — `r02-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 本轮新建 `r02-*` 页面 |
+| 合计 | 50 | 不含本索引页与目录页 |
+
+[//]: # (R02_CHAPTER_END)
+
+[//]: # (R03_CHAPTER_START)
+## R03 新增节目（第 2 层 R03）
+
+> 保留 R01/R02 原有内容与链接；本目录 R03 新建 **25** 节（总线驱动与工程化新角度），R01 25 节 + R02 25 节 + R03 25 节 = 累计 **75** 节正文（本索引页不计入）。
+
+### R03 新增列表（25 节）
+
+1. [C14 异步编程 r03-lab-01：手写 Future 状态机轮询 I2C 完成](./r03-lab-01.md) — `r03-lab-01`
+2. [C14 异步编程 r03-lab-02：Pin 固定自引用 Future 边界](./r03-lab-02.md) — `r03-lab-02`
+3. [C14 异步编程 r03-lab-03：select 超时与取消总线事务](./r03-lab-03.md) — `r03-lab-03`
+4. [C14 异步编程 r03-lab-04：异步 UART 读取超时清理](./r03-lab-04.md) — `r03-lab-04`
+5. [C14 异步编程 r03-lab-05：异步通道采集任务通信](./r03-lab-05.md) — `r03-lab-05`
+6. [C14 异步编程 r03-lab-06：定时重试退避异步任务](./r03-lab-06.md) — `r03-lab-06`
+7. [C14 异步编程 r03-lab-07：spawn 任务错误传播汇总](./r03-lab-07.md) — `r03-lab-07`
+8. [C14 异步编程 r03-lab-08：异步互斥锁保护共享总线](./r03-lab-08.md) — `r03-lab-08`
+9. [C14 异步编程 r03-lab-09：block_on 最小执行器调度多任务](./r03-lab-09.md) — `r03-lab-09`
+10. [C14 异步编程 r03-lab-10：异步 SPI 传输取消安全性](./r03-lab-10.md) — `r03-lab-10`
+11. [C14 异步编程 r03-lab-11：异步 CAN 过滤接收模型](./r03-lab-11.md) — `r03-lab-11`
+12. [C14 异步编程 r03-lab-12：异步任务取消点与资源释放](./r03-lab-12.md) — `r03-lab-12`
+13. [C14 异步编程 r03-err-01：E0277 Future 缺少 Send 无法 spawn](./r03-err-01.md) — `r03-err-01`
+14. [C14 异步编程 r03-err-02：E0277 跨 await 持有 MutexGuard](./r03-err-02.md) — `r03-err-02`
+15. [C14 异步编程 r03-err-03：E0308 async 块分支返回类型不同](./r03-err-03.md) — `r03-err-03`
+16. [C14 异步编程 r03-err-04：E0502 异步闭包捕获借用冲突](./r03-err-04.md) — `r03-err-04`
+17. [C14 异步编程 r03-err-05：E0716 临时 Future 未 await 被丢弃](./r03-err-05.md) — `r03-err-05`
+18. [C14 异步编程 r03-err-06：E0433 未启用运行时宏特性](./r03-err-06.md) — `r03-err-06`
+19. [C14 异步编程 r03-api-01：std::future::Future poll 契约](./r03-api-01.md) — `r03-api-01`
+20. [C14 异步编程 r03-api-02：tokio select 与 timeout 组合](./r03-api-02.md) — `r03-api-02`
+21. [C14 异步编程 r03-api-03：tokio sync mpsc 异步通道接口](./r03-api-03.md) — `r03-api-03`
+22. [C14 异步编程 r03-api-04：Box::pin 与 pin 投影基础](./r03-api-04.md) — `r03-api-04`
+23. [C14 异步编程 r03-ex-01：概念题：Future 惰性与执行器](./r03-ex-01.md) — `r03-ex-01`
+24. [C14 异步编程 r03-ex-02：找错题：select 取消导致状态半更新](./r03-ex-02.md) — `r03-ex-02`
+25. [C14 异步编程 r03-ex-03：编程题：带超时的异步总线事务器](./r03-ex-03.md) — `r03-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 本轮新建 `r03-*` 页面 |
+| 合计 | 75 | 不含本索引页与目录页 |
+
+[//]: # (R03_CHAPTER_END)
+
+[//]: # (R04_CHAPTER_START)
+## R04 新增节目（第 2 层 R04）
+
+> 保留 R01/R02/R03 原有内容与链接；本目录 R04 新建 **25** 节（模拟/电源/电机/电池与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 = 累计 **100** 节正文（本索引页不计入）。
+
+### R04 新增列表（25 节）
+
+1. [C14 异步编程 r04-lab-01：async fn 与 Future 状态机展开](./r04-lab-01.md) — `r04-lab-01`
+2. [C14 异步编程 r04-lab-02：点 await 挂起与执行器轮询](./r04-lab-02.md) — `r04-lab-02`
+3. [C14 异步编程 r04-lab-03：手写 CountFuture 理解 Poll](./r04-lab-03.md) — `r04-lab-03`
+4. [C14 异步编程 r04-lab-04：async block 与 move 捕获](./r04-lab-04.md) — `r04-lab-04`
+5. [C14 异步编程 r04-lab-05：tokio select 超时取消分支](./r04-lab-05.md) — `r04-lab-05`
+6. [C14 异步编程 r04-lab-06：异步 ADC 采样循环与间隔](./r04-lab-06.md) — `r04-lab-06`
+7. [C14 异步编程 r04-lab-07：异步 PWM 调光任务](./r04-lab-07.md) — `r04-lab-07`
+8. [C14 异步编程 r04-lab-08：异步电机控制命令通道](./r04-lab-08.md) — `r04-lab-08`
+9. [C14 异步编程 r04-lab-09：Pin 与 Unpin 固定内存语义](./r04-lab-09.md) — `r04-lab-09`
+10. [C14 异步编程 r04-lab-10：异步错误传播与问号](./r04-lab-10.md) — `r04-lab-10`
+11. [C14 异步编程 r04-lab-11：JoinHandle 与任务并发汇总](./r04-lab-11.md) — `r04-lab-11`
+12. [C14 异步编程 r04-lab-12：执行器阻塞操作隔离 spawn_blocking](./r04-lab-12.md) — `r04-lab-12`
+13. [C14 异步编程 r04-err-01：E0277 异步任务 Future 非 Send](./r04-err-01.md) — `r04-err-01`
+14. [C14 异步编程 r04-err-02：E0277 跨 await 持有 MutexGuard](./r04-err-02.md) — `r04-err-02`
+15. [C14 异步编程 r04-err-03：E0716 异步块临时 Future 借用悬垂](./r04-err-03.md) — `r04-err-03`
+16. [C14 异步编程 r04-err-04：E0308 async 分支返回类型不一致](./r04-err-04.md) — `r04-err-04`
+17. [C14 异步编程 r04-err-05：E0599 tokio 宏特性未启用](./r04-err-05.md) — `r04-err-05`
+18. [C14 异步编程 r04-err-06：E0499 异步闭包捕获多重可变借用](./r04-err-06.md) — `r04-err-06`
+19. [C14 异步编程 r04-api-01：Future trait poll Context Waker 接口](./r04-api-01.md) — `r04-api-01`
+20. [C14 异步编程 r04-api-02：tokio spawn select timeout join 宏](./r04-api-02.md) — `r04-api-02`
+21. [C14 异步编程 r04-api-03：Pin as_mut 与 Unpin 约束](./r04-api-03.md) — `r04-api-03`
+22. [C14 异步编程 r04-api-04：futures 组合器与标准库 Future](./r04-api-04.md) — `r04-api-04`
+23. [C14 异步编程 r04-ex-01：概念题：async 与线程并发模型差异](./r04-ex-01.md) — `r04-ex-01`
+24. [C14 异步编程 r04-ex-02：找错题：async 块中持有非 Send 守卫](./r04-ex-02.md) — `r04-ex-02`
+25. [C14 异步编程 r04-ex-03：编程题：异步 ADC 采样与超时取消任务](./r04-ex-03.md) — `r04-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 本轮新建 `r04-*` 页面 |
+| 合计 | 100 | 不含本索引页与目录页 |
+
+[//]: # (R04_CHAPTER_END)
+
+[//]: # (R05_CHAPTER_START)
+## R05 新增节目（第 2 层 R05）
+
+> 保留 R01/R02/R03/R04 原有内容与链接；本目录 R05 新建 **25** 节（智能指针/错误处理与无线网络协议工程新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 = 累计 **125** 节正文（本索引页不计入）。
+
+### R05 新增列表（25 节）
+
+1. [C14 异步编程 r05-lab-01：手写 Future poll 状态机实验](./r05-lab-01.md) — `r05-lab-01`
+2. [C14 异步编程 r05-lab-02：tokio 定时器与超时保护实验](./r05-lab-02.md) — `r05-lab-02`
+3. [C14 异步编程 r05-lab-03：tokio select 竞态取消实验](./r05-lab-03.md) — `r05-lab-03`
+4. [C14 异步编程 r05-lab-04：tokio spawn 任务取消与加入实验](./r05-lab-04.md) — `r05-lab-04`
+5. [C14 异步编程 r05-lab-05：异步 TCP 回显服务器实验](./r05-lab-05.md) — `r05-lab-05`
+6. [C14 异步编程 r05-lab-06：异步 UDP 心跳接收实验](./r05-lab-06.md) — `r05-lab-06`
+7. [C14 异步编程 r05-lab-07：异步串口转 TCP 桥接模型实验](./r05-lab-07.md) — `r05-lab-07`
+8. [C14 异步编程 r05-lab-08：异步通道背压与批量发送实验](./r05-lab-08.md) — `r05-lab-08`
+9. [C14 异步编程 r05-lab-09：spawn_blocking 隔离阻塞任务实验](./r05-lab-09.md) — `r05-lab-09`
+10. [C14 异步编程 r05-lab-10：JoinHandle panic 捕获与重启实验](./r05-lab-10.md) — `r05-lab-10`
+11. [C14 异步编程 r05-lab-11：多个 Future 并发等待实验](./r05-lab-11.md) — `r05-lab-11`
+12. [C14 异步编程 r05-lab-12：极简执行器与 Waker 唤醒实验](./r05-lab-12.md) — `r05-lab-12`
+13. [C14 异步编程 r05-err-01：E0277 MutexGuard 跨 await 非 Send 修复](./r05-err-01.md) — `r05-err-01`
+14. [C14 异步编程 r05-err-02：E0277 Rc 状态跨 await 非 Send 修复](./r05-err-02.md) — `r05-err-02`
+15. [C14 异步编程 r05-err-03：E0716 临时 Future 未 await 即释放修复](./r05-err-03.md) — `r05-err-03`
+16. [C14 异步编程 r05-err-04：E0373 异步任务借用局部变量逃逸修复](./r05-err-04.md) — `r05-err-04`
+17. [C14 异步编程 r05-err-05：E0502 异步块双重可变借用冲突修复](./r05-err-05.md) — `r05-err-05`
+18. [C14 异步编程 r05-err-06：E0308 async 分支返回类型不统一修复](./r05-err-06.md) — `r05-err-06`
+19. [C14 异步编程 r05-api-01：Future poll 与 Context Waker 接口](./r05-api-01.md) — `r05-api-01`
+20. [C14 异步编程 r05-api-02：tokio::select 宏与 timeout 接口](./r05-api-02.md) — `r05-api-02`
+21. [C14 异步编程 r05-api-03：tokio::sync 通道与 Mutex 接口](./r05-api-03.md) — `r05-api-03`
+22. [C14 异步编程 r05-api-04：Pin Unpin 与 pin! 宏接口](./r05-api-04.md) — `r05-api-04`
+23. [C14 异步编程 r05-ex-01：概念题：Future 惰性与执行器职责](./r05-ex-01.md) — `r05-ex-01`
+24. [C14 异步编程 r05-ex-02：找错题：select 分支取消后的状态不一致](./r05-ex-02.md) — `r05-ex-02`
+25. [C14 异步编程 r05-ex-03：编程题：异步 TCP 超时重试客户端](./r05-ex-03.md) — `r05-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 本轮新建 `r05-*` 页面 |
+| 合计 | 125 | 不含本索引页与目录页 |
+
+[//]: # (R05_CHAPTER_END)
+
+[//]: # (R06_CHAPTER_START)
+## R06 新增节目（第 2 层 R06）
+
+> 保留 R01–R05 原有内容与链接；本目录 R06 新建 **25** 节（RTOS/并发/调度与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 = 累计 **150** 节正文（本索引页不计入）。
+
+### R06 新增列表（25 节）
+
+1. [C14 异步编程 r06-lab-01：LocalSet spawn_local 非 Send 任务实验](./r06-lab-01.md) — `r06-lab-01`
+2. [C14 异步编程 r06-lab-02：tokio oneshot 请求响应实验](./r06-lab-02.md) — `r06-lab-02`
+3. [C14 异步编程 r06-lab-03：tokio broadcast 慢订阅者 Lagged 实验](./r06-lab-03.md) — `r06-lab-03`
+4. [C14 异步编程 r06-lab-04：tokio watch 配置热更新实验](./r06-lab-04.md) — `r06-lab-04`
+5. [C14 异步编程 r06-lab-05：tokio Semaphore 并发许可限流实验](./r06-lab-05.md) — `r06-lab-05`
+6. [C14 异步编程 r06-lab-06：tokio Notify 事件通知唤醒实验](./r06-lab-06.md) — `r06-lab-06`
+7. [C14 异步编程 r06-lab-07：tokio join 与 try_join 聚合实验](./r06-lab-07.md) — `r06-lab-07`
+8. [C14 异步编程 r06-lab-08：JoinHandle abort 与取消观察实验](./r06-lab-08.md) — `r06-lab-08`
+9. [C14 异步编程 r06-lab-09：start_paused 虚拟时间推进实验](./r06-lab-09.md) — `r06-lab-09`
+10. [C14 异步编程 r06-lab-10：timeout 取消后半完成状态检查实验](./r06-lab-10.md) — `r06-lab-10`
+11. [C14 异步编程 r06-lab-11：spawn_blocking CPU 任务隔离实验](./r06-lab-11.md) — `r06-lab-11`
+12. [C14 异步编程 r06-lab-12：trait 异步方法静态分发实验](./r06-lab-12.md) — `r06-lab-12`
+13. [C14 异步编程 r06-err-01：E0277 spawn 捕获非 Send 配置修复](./r06-err-01.md) — `r06-err-01`
+14. [C14 异步编程 r06-err-02：E0716 临时 Future 借用逃逸修复](./r06-err-02.md) — `r06-err-02`
+15. [C14 异步编程 r06-err-03：E0502 异步块借用重叠修复](./r06-err-03.md) — `r06-err-03`
+16. [C14 异步编程 r06-err-04：E0308 try_join 错误类型不一致修复](./r06-err-04.md) — `r06-err-04`
+17. [C14 异步编程 r06-err-05：E0521 返回 Future 借用局部状态修复](./r06-err-05.md) — `r06-err-05`
+18. [C14 异步编程 r06-err-06：E0597 异步任务引用超出作用域修复](./r06-err-06.md) — `r06-err-06`
+19. [C14 异步编程 r06-api-01：tokio sync oneshot broadcast watch 接口](./r06-api-01.md) — `r06-api-01`
+20. [C14 异步编程 r06-api-02：tokio Semaphore Notify 与 yield_now 接口](./r06-api-02.md) — `r06-api-02`
+21. [C14 异步编程 r06-api-03：tokio JoinHandle abort JoinError 接口](./r06-api-03.md) — `r06-api-03`
+22. [C14 异步编程 r06-api-04：tokio test start_paused 与 time advance 接口](./r06-api-04.md) — `r06-api-04`
+23. [C14 异步编程 r06-ex-01：概念题：协作式取消与状态恢复](./r06-ex-01.md) — `r06-ex-01`
+24. [C14 异步编程 r06-ex-02：找错题：broadcast 慢订阅者未处理 Lagged](./r06-ex-02.md) — `r06-ex-02`
+25. [C14 异步编程 r06-ex-03：编程题：异步限流采集客户端](./r06-ex-03.md) — `r06-ex-03`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 本轮新建 `r06-*` 页面 |
+| 合计 | 150 | 不含本索引页与目录页 |
+
+[//]: # (R06_CHAPTER_END)
+
+[//]: # (R07_CHAPTER_START)
+## R07 新增节目（第 2 层 R07）
+
+> 保留 R01–R06 原有内容与链接；本目录 R07 新建 **40** 节（异步编程整章 40 节（R07 完成整章）），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 + R07 40 节 = 累计 **190** 节正文（本索引页不计入）。
+
+### R07 新增列表（40 节）
+
+1. [C14 异步编程 r07-s01：async/await 语法与最小执行器入口](./r07-s01-async-await-syntax.md) — `r07-s01`
+2. [C14 异步编程 r07-s02：Future trait poll 契约与状态](./r07-s02-future-trait-poll-contract.md) — `r07-s02`
+3. [C14 异步编程 r07-s03：手写 Future 轮询状态机](./r07-s03-poll-state-machine.md) — `r07-s03`
+4. [C14 异步编程 r07-s04：执行器与 Waker 唤醒基础](./r07-s04-executor-waker-basics.md) — `r07-s04`
+5. [C14 异步编程 r07-s05：async fn 到 Future 的展开语义](./r07-s05-async-fn-desugaring.md) — `r07-s05`
+6. [C14 异步编程 r07-s06：.await 状态机与暂停恢复点](./r07-s06-await-state-machine.md) — `r07-s06`
+7. [C14 异步编程 r07-s07：async 任务的 Send 约束来源](./r07-s07-async-send-constraints.md) — `r07-s07`
+8. [C14 异步编程 r07-s08：阻塞调用与异步任务边界](./r07-s08-blocking-async-boundary.md) — `r07-s08`
+9. [C14 异步编程 r07-s09：Pin 与 Unpin 基础规则](./r07-s09-pin-unpin-basics.md) — `r07-s09`
+10. [C14 异步编程 r07-s10：自引用 Future 的固定方法](./r07-s10-self-referential-pin.md) — `r07-s10`
+11. [C14 异步编程 r07-s11：tokio current_thread 运行时](./r07-s11-tokio-current-thread-runtime.md) — `r07-s11`
+12. [C14 异步编程 r07-s12：tokio multi_thread 运行时](./r07-s12-tokio-multi-thread-runtime.md) — `r07-s12`
+13. [C14 异步编程 r07-s13：tokio spawn 与 JoinHandle](./r07-s13-tokio-spawn-joinhandle.md) — `r07-s13`
+14. [C14 异步编程 r07-s14：tokio select 分支与取消](./r07-s14-tokio-select-cancel.md) — `r07-s14`
+15. [C14 异步编程 r07-s15：tokio timeout 超时与 Elapsed](./r07-s15-tokio-timeout-elapsed.md) — `r07-s15`
+16. [C14 异步编程 r07-s16：取消安全与 Future 丢弃](./r07-s16-cancellation-safety-drop.md) — `r07-s16`
+17. [C14 异步编程 r07-s17：tokio oneshot 请求响应通道](./r07-s17-tokio-oneshot-channel.md) — `r07-s17`
+18. [C14 异步编程 r07-s18：tokio mpsc 异步通道与背压](./r07-s18-tokio-mpsc-channel.md) — `r07-s18`
+19. [C14 异步编程 r07-s19：tokio broadcast 慢订阅者 Lagged](./r07-s19-tokio-broadcast-lagged.md) — `r07-s19`
+20. [C14 异步编程 r07-s20：tokio watch 配置热更新](./r07-s20-tokio-watch-hot-config.md) — `r07-s20`
+21. [C14 异步编程 r07-s21：tokio Mutex 跨 await 持锁](./r07-s21-tokio-mutex-async.md) — `r07-s21`
+22. [C14 异步编程 r07-s22：tokio RwLock 异步读写锁](./r07-s22-tokio-rwlock-async.md) — `r07-s22`
+23. [C14 异步编程 r07-s23：tokio Semaphore 并发许可限流](./r07-s23-tokio-semaphore-limit.md) — `r07-s23`
+24. [C14 异步编程 r07-s24：JoinSet 任务池与结果收集](./r07-s24-tokio-joinset-task-pool.md) — `r07-s24`
+25. [C14 异步编程 r07-s25：重试、指数退避与抖动](./r07-s25-retry-backoff-jitter.md) — `r07-s25`
+26. [C14 异步编程 r07-s26：异步文件分块读写](./r07-s26-async-file-read-write.md) — `r07-s26`
+27. [C14 异步编程 r07-s27：异步 TCP 客户端与超时](./r07-s27-async-tcp-client.md) — `r07-s27`
+28. [C14 异步编程 r07-s28：异步 TCP 服务端与连接处理](./r07-s28-async-tcp-server.md) — `r07-s28`
+29. [C14 异步编程 r07-s29：异步串口与 IO 边界模型](./r07-s29-async-io-serial-boundary.md) — `r07-s29`
+30. [C14 异步编程 r07-s30：Future 组合器 join 与 try_join](./r07-s30-future-join-try-join.md) — `r07-s30`
+31. [C14 异步编程 r07-s31：调试案例：跨 await 持有非 Send 类型](./r07-s31-debug-non-send-across-await.md) — `r07-s31`
+32. [C14 异步编程 r07-s32：调试案例：超时后半完成状态泄漏](./r07-s32-debug-timeout-half-state.md) — `r07-s32`
+33. [C14 异步编程 r07-s33：调试案例：broadcast Lagged 消息丢失](./r07-s33-debug-broadcast-lagged.md) — `r07-s33`
+34. [C14 异步编程 r07-s34：异步任务池与并发限流综合](./r07-s34-async-task-pool-ratelimit.md) — `r07-s34`
+35. [C14 异步编程 r07-s35：tokio::test 与暂停虚拟时间](./r07-s35-tokio-test-paused-time.md) — `r07-s35`
+36. [C14 异步编程 r07-s36：章末项目「异步网络客户端」架构与模块划分](./r07-s36-project-client-architecture.md) — `r07-s36`
+37. [C14 异步编程 r07-s37：章末项目「异步网络客户端」协议帧与连接管理](./r07-s37-project-client-protocol-framing.md) — `r07-s37`
+38. [C14 异步编程 r07-s38：章末项目「异步网络客户端」限流、取消与超时](./r07-s38-project-client-timeout-cancel.md) — `r07-s38`
+39. [C14 异步编程 r07-s39：章末项目「异步网络客户端」重试退避与日志](./r07-s39-project-client-retry-logging.md) — `r07-s39`
+40. [C14 异步编程 r07-s40：章末项目「异步网络客户端」测试与复盘验收](./r07-s40-project-client-tests-review.md) — `r07-s40`
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 保留 `r06-*` 页面与计数 |
+| R07 | 40 | 本轮新建 `r07-*` 页面 |
+| 合计 | 190 | 不含本索引页与目录页 |
+
+[//]: # (R07_CHAPTER_END)
+
+[//]: # (R08_CHAPTER_START)
+## R08 章节入口（第 2 层 R08）
+
+> 本章「C14 异步编程」在 R08 没有新增正文节；保留 R01–R07 的 190 节正文，累计 **190** 节（本索引页不计入）。R08 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C15 宏与元编程](../c15-macros-metaprogramming/index.mdx) 与 [C16 Unsafe 与 FFI](../c16-unsafe-ffi/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 25 | 保留 `r01-*` 页面与计数 |
+| R02 | 25 | 保留 `r02-*` 页面与计数 |
+| R03 | 25 | 保留 `r03-*` 页面与计数 |
+| R04 | 25 | 保留 `r04-*` 页面与计数 |
+| R05 | 25 | 保留 `r05-*` 页面与计数 |
+| R06 | 25 | 保留 `r06-*` 页面与计数 |
+| R07 | 40 | 保留 `r07-*` 页面与计数 |
+| R08 | 0 | 本轮未在 C14 新增正文节 |
+| 合计 | 190 | 不含本索引页与目录页 |
+
+[//]: # (R08_CHAPTER_END)

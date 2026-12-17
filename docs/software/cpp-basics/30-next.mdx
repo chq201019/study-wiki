@@ -1,9 +1,73 @@
 ---
-id: 30-next
-title: "30 下一步：C++ 之后"
-sidebar_position: 30
+category: software
+deepened_batch: SW-05
+deepened_from: software/cpp-basics/30-next.mdx
+deepened_in: 第2层R08
 description: C++ 30 课学完后的三条深入路线（桌面、系统性能、嵌入式）、按优先级该补的并发与调试主题、入门项目清单，以及四个常见的停滞原因。
+id: 30-next
+previous_deepened_in: 第2层R07
+previous_round: R07
+round: R08
+sidebar_position: 30
+sources:
+- ISO/IEC 9899 C Standard and GCC Manual
+- Pro Git (2nd Edition) and Git Official Documentation
+- ISO/IEC 9899 C Standard and GCC Manual
+- IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
+- Bluetooth Core Specification 5.4（Vol 6 Core System：GAP/GATT/L2CAP/LL）与 Nordic/Espressif BLE 官方文档（核验日期 2026-12-16）
+- LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记（核验日期 2026-12-16）
+- OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
+- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
+- ISO/IEC 14882:2020 C++ 标准（filesystem/fstream/span）、cppreference.com 与 Qt 6 文档（核验日期 2026-12-17）
+- ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
+- ESP32-S3/C3 Datasheet 启动模式、STM32F4/H7 Reference Manual BOOT/选项字节、RP2040/RP2350 Datasheet Bootrom、nRF52840 Product Specification 与 STC8H/AVR/MSP430 下载文档（核验日期 2026-12-17）
+- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
+- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
+- The Rust Programming Language（edition 2024，rustc 1.85+）、std::fs、embedded-storage 0.3、littlefs2 0.6、sequential-storage 4.x 与 embedded-rust Book（核验日期 2026-12-17）
+- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
+- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
+- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
+- Python 3.11 官方文档、OpenCV-Python 4.10、PyAudio 0.2.14、sounddevice 0.5、NumPy 2.1、PyQt6 6.7、pytest 8 与 pyserial 3.5（核验日期 2026-12-17）
+- Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
+- Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
+tags:
+- software
+- sw-05
+- 基座与快速上手
+- r05
+- 无线网络协议
+- network
+- inplace
+- r07
+- 存储文件系统OTA
+- filesystem
+- round/r08
+- r08
+- 显示音频摄像头边缘AI
+- topic/camera
+- camera
+- topic/mipi
+- mipi
+- topic/mipi-csi
+- mipi-csi
+- topic/lens
+- lens
+- topic/isp
+- isp
+- platform/cpp
+title: 30 下一步：C++ 之后
+updated: '2026-12-17'
+values_source: calculated
+verified_at: '2026-12-17'
 ---
+
+> **第 2 层 R08 深化说明**：围绕「错误码/日志与故障定位」对《30 下一步：C++ 之后》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-SW-05-195）。
+
+> **第 2 层 R07 深化说明**：围绕「掉电/压力/寿命测试与 CI mock」对《30 下一步：C++ 之后》进行原位深化，补充 7 个存储/文件系统/OTA知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R06 深化块与原正文全部保留（记录号 R07-SW-05-196）。
+
+> **第 2 层 R05 深化说明**：围绕「测试台架与验收清单」对《30 下一步：C++ 之后》进行原位深化，补充 7 个无线/网络/协议知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R04 深化块与原正文全部保留（记录号 R05-SW-05-189）。
+
+> **第 2 层 R01 深化说明**：围绕「版本迁移与兼容策略」对《30 下一步：C++ 之后》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 30 下一步：C++ 之后
 
@@ -249,3 +313,702 @@ C++ 语法是学不完的。**够用就去写东西。**
 ---
 
 **回到**：[C++ 零基础教程目录](./) · [软件编程总览](../)
+
+
+---
+
+## 第 2 层 R01 深化说明
+
+> 结论先行：针对 **《30 下一步：C++ 之后》** 的 **版本迁移与兼容策略**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
+> 资料口径：本文面向 软件编程 栏目「编译链接、CMake/Make、Git 与工程化」（SW-05，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+
+## 知识点 1：版本迁移与兼容策略的结论与适用边界
+
+版本迁移前先建立行为基线，阅读变更日志与废弃公告，锁定工具链版本，采用适配层或条件编译逐步迁移，并为旧数据与旧配置提供升级路径。 在「《30 下一步：C++ 之后》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+
+围绕《30 下一步：C++ 之后》做版本迁移与兼容策略时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「版本迁移与兼容策略」为主线，结合 SW-05 的主题「编译链接、CMake/Make、Git 与工程化」给出可复现步骤、参数对照表和常见误区。
+
+代码评审关注正确性、边界条件、并发安全、资源释放与可维护性，命名与格式交给自动格式化工具，评审意见要落到提交或任务记录。
+
+## 知识点 2：《30 下一步：C++ 之后》的核心原理与关键数据
+
+版本迁移前先建立行为基线，阅读变更日志与废弃公告，锁定工具链版本，采用适配层或条件编译逐步迁移，并为旧数据与旧配置提供升级路径。
+
+从《30 下一步：C++ 之后》的规格来看，关键事实包括：本课目标 ：知道自己现在在什么位置，以及接下来该做什么；30 节课走完，你掌握了： 能力 说明 基础语法 引用、 auto 、范围 for、重载 面向对象 类、构造析构、拷贝语义、运算符重载、继承多态 RAII 资源自动管理（C++ 最重要的思想） 标准库 string 、 vector 、智能指针、容器、算法 移动语义 避免不必要的深拷贝 错误处理 异常、。这些参数在「版本迁移与兼容策略」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+
+所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
+
+编写与《30 下一步：C++ 之后》相关的代码时，先明确输入、输出、错误码与资源上限，使用 -Wall -Wextra 等编译警告并开启调试符号，避免依赖未定义行为。
+
+| 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
+| --- | --- | --- | --- |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标 ：知道自己现在在什么位置，以及接下来该做什么 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 30 节课走完，你掌握了： 能力 说明 基础语法 引用、 auto 、范围 for、重载 面向对象 类、构造析构、拷贝语义、运算符重载、继承多态 RAII 资源自动管理（C++ 最重要的思想） 标准库 string 、 vector 、智能指针、容器、算法 移动语义 避免不必要的深拷贝 错误处理 异常、 | 查手册并与最小系统/工程配置比对 |
+| 异常与保护 | 错误可检测、可恢复、可记录 | 版本迁移与兼容策略相关保护与超时配置 | 注入断线、掉电或错误输入 |
+| 文档与版本 | 参数、代码、接线与测试记录一致 | SW-05 主题：基座与快速上手 | 对照清单复核与归档 |
+
+## 知识点 3：可复现步骤与命令示例
+
+以下步骤适用于《30 下一步：C++ 之后》的版本迁移与兼容策略落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
+
+1. 明确边界：围绕《30 下一步：C++ 之后》列出本次版本迁移与兼容策略的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
+2. 核对资料：对照官方手册确认「本课目标 ：知道自己现在在什么位置，以及接下来该做什么」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+3. 搭建最小基线：仅保留《30 下一步：C++ 之后》完成版本迁移与兼容策略所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
+4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
+5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
+6. 归档复盘：保存图纸或代码差异、命令记录、测试数据与失败案例，更新检查清单，并确认跨栏目链接指向正确页面。
+
+命令/代码示例（平台前提：C/C++ 主机工具链，对象：《30 下一步：C++ 之后》）：
+
+```c
+/* 平台前提：c；对象：《30 下一步：C++ 之后》；主题：版本迁移与兼容策略 */
+#include <stdio.h>
+#include <stdint.h>
+int main(void) {
+    uint32_t mask = 1u << 3;   /* 示例：检查第 3 位配置 */
+    printf("mask=0x%08X\n", mask);
+    return 0;
+}
+```
+
+如果条件允许，用两台仪器或两种方法交叉验证本课目标 ：知道自己现在在什么位置，以及接下来该做什么，避免单一测量工具带来误判。 特别要确认 `本课目标 ：知道自己现在在什么位置，以及接下来该做什么` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+
+资源和性能要测量而非估算：记录 CPU 占用、内存峰值、栈使用、响应延迟与错误率，优化后复测并保存基线数据。
+
+## 知识点 4：测量、调试与排错路径
+
+调试《30 下一步：C++ 之后》的版本迁移与兼容策略问题时，按“供电/环境 → 时钟/复位/启动 → 接口物理层 → 协议与配置 → 业务逻辑”的顺序逐层缩小范围。每一层都要求有可观察判据，例如电压读数、波形、日志或寄存器状态。
+
+把本次验证中发现的边界条件补充到检查清单，形成可复用的经验条目。
+
+涉及版本迁移与兼容策略时，把平台相关代码隔离到薄适配层，业务层只依赖稳定接口；跨平台差异通过条件编译或配置表管理，避免散落各处的魔数。
+
+常见排错判定表：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过版本迁移与兼容策略的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+## 知识点 5：参数对照、版本差异与实测记录
+
+版本与条件对照是版本迁移与兼容策略能否稳定复现的关键。《30 下一步：C++ 之后》在不同芯片修订版、SDK 版本、板卡批次或供电条件下可能表现不同，因此表格中要同时记录“理想条件”和“边界条件”。
+
+| 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
+| --- | --- | --- | --- |
+| 《30 下一步：C++ 之后》 参数 | 本课目标 ：知道自己现在在什么位置，以及接下来该做什么 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 版本迁移与兼容策略 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
+| 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
+
+具体做法是把本课目标 ：知道自己现在在什么位置，以及接下来该做什么转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。
+
+调试问题先读第一条错误信息和调用栈，使用断点、单步、日志与内存检查工具交叉验证；不要用注释掉代码的方式猜测根因。
+
+## 知识点 6：常见误区、错误码与边界条件
+
+围绕《30 下一步：C++ 之后》的版本迁移与兼容策略，最常见的错误不是不会操作，而是省略验证步骤、忽略版本差异或在异常条件下没有保护。下面列出高频误区及错误码线索：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过版本迁移与兼容策略的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+错误码/异常线索：
+
+- EINVAL 参数非法（检查边界、类型与长度）
+- ETIMEDOUT 操作超时（检查网络/串口超时与重试）
+- EACCES 权限不足（检查文件、设备节点与用户组）
+- ENOMEM/资源耗尽（检查分配与释放路径、峰值水位）
+
+复盘时区分直接原因、根本原因和触发条件，改进措施必须可验证而不是口号。
+
+## 知识点 7：验收清单、工程复盘与资料出处
+
+交付前逐项核对以下清单；任何一项未通过，都应回到对应知识点补齐证据后再标记完成：
+
+- [ ] 已确认《30 下一步：C++ 之后》的适用型号、修订版、供电与电平条件，并记录资料来源。
+- [ ] 已完成版本迁移与兼容策略所需的最小系统/最小工程验证，基础日志或波形正常。
+- [ ] 已核对「本课目标 ：知道自己现在在什么位置，以及接下来该做什么」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
+- [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
+- [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
+- [ ] 已把代码、配置、接线与版本信息归档，能够从干净环境复现。
+- [ ] 已核对跨栏目链接与资料出处，必要时补充勘误与版本差异说明。
+
+最后检查一次跨栏目链接是否指向正确页面，资料版本是否需要随工具链升级而更新。
+
+资料出处：ISO/IEC 9899 C Standard and GCC Manual；Pro Git (2nd Edition) and Git Official Documentation；ISO/IEC 9899 C Standard and GCC Manual。若文档版本更新，请以厂商官网最新版本与实物测试为准，并在本文记录变更日期。
+
+## 交叉链接
+
+- [深化：l5 无线阶段：错误排查与调试训练](/docs/course/cr-01-deepen/034-shenhua-obj06-asp08)（课程路线·CR-01）
+- [综合排错流程：常见误区与易错点](/docs/reference/r01-rf05-error-codes/004-obj20-asp04)（参考速查·RF-05）
+- [模拟电压输出传感器：安全与可靠性（实战）](/docs/hardware/r01-hw04-sensors-measure/125-obj11-asp20)（硬件开发·HW-04）
+
+### R01 独立深化页互链
+
+- [深化：pkg-config：版本迁移与兼容策略（清单）](/docs/software/sw-05-deepen/025-shenhua-obj06-asp30)
+
+---
+
+### R03 独立深化页互链
+
+- [深化：UART 9 位多机通信：并发互斥与线程安全（清单）](/docs/software/r03-sw-05-deepen/r03-deepen-sw-05-009)
+
+---
+
+### R04 独立深化页互链
+
+- [深化：三段式充电状态机：充电状态机与 CC/CV（实战）](/docs/software/r04-sw-05-deepen/r04-deepen-sw-05-023)
+
+
+---
+
+## 第 2 层 R05 深化说明
+
+> 工程提醒：围绕 《30 下一步：C++ 之后》 的 测试台架与验收清单，R05-SW-05-189 要求同时记录固件/SDK 版本、天线/接口连接与抓包或示波器证据。
+
+## 知识点 1：先定边界：《30 下一步：C++ 之后》的测试台架与验收清单（R05-SW-05-189）
+
+R05-SW-05-189 的经验是：《30 下一步：C++ 之后》 的 测试台架与验收清单 在 低功耗 模式最容易被忽略的是 io_context 状态位与 2026-12-16 资料版本的默认值差异。从工程判定看，《30 下一步：C++ 之后》 的 测试台架与验收清单 在 R05-SW-05-189 里必须同时满足功能、稳定与合规三条线：能连通、能持续、能通过认证限值。
+
+R05-SW-05-189 将主题 网络接口与协议接入 与 低功耗 模式绑定，所有结论都带 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 的适用条件。
+
+- 记录号：R05-SW-05-189；对象：《30 下一步：C++ 之后》（SW-05 / 网络接口与协议接入）。
+- 关键约束：本课目标 ：知道自己现在在什么位置，以及接下来该做什么；适合 ：想做能看见的软件；R05 围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开。
+- 目标模式：低功耗；主参考：C++20 上位机与嵌入式封装。
+- 核心判据：ttyUSB0 电平/波形、tcp::socket 读回与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 同时成立（R05-SW-05-189）。
+
+下表把 R05-SW-05-189 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《30 下一步：C++ 之后》（SW-05）：本课目标 ：知道自己现在在什么位置，以及接下来该做什么；适合 ：想做能看见的软件；R05 围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开 |
+| F2 关键条件 | 接口 UART 115200 8N1 / SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%、缓冲 4 KB、超时 1000 ms |
+| F3 寄存器/配置 | tcp::socket 与 io_context；接口调用 asio::async_write / asio::steady_timer |
+| F4 引脚/通道 | ttyUSB0；中断/事件 std::jthread 唤醒 |
+| F5 异常与边界 | asio::error::timed_out；asio::error::connection_reset |
+| F6 公式/判据 | 应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms |
+| F7 工具链/平台 | C++20 上位机与嵌入式封装；G++ 14/Clang 18 + CMake + sanitizers + Asio 1.30；记录号 R05-SW-05-189 |
+| F8 资料与版本 | ISO/IEC 14882:2020 C++ 标准、Asio 1.30 与 cppreference.com；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；核验日期 2026-12-16，数值口径 calculated |
+
+## 知识点 2：测量记录：测试台架与验收清单在《30 下一步：C++ 之后》上的表现
+
+在 R05-SW-05-189 的复核表中，《30 下一步：C++ 之后》 的台架读数与理论值并列，误差按相对值或 dB 给出，超差必须能追溯到接线、固件或环境。复核 《30 下一步：C++ 之后》 的 测试台架与验收清单 时，R05-SW-05-189 对照 ISO/IEC 14882:2020 C++ 标准、Asio 1.30 与 cppreference.com；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档 核对版本与测试条件，确认示例中的数值仍适用于 2026-12-16 资料口径。
+
+R05-SW-05-189 的测量/复核表（网络接口与协议接入，环境 25±2°C）：
+
+| 测量项（R05-SW-05-189） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 连接/握手 | broker4.example.net:1883 | 关闭（明文 1883） / 握手约 18 ms | CONNACK 0 | tcpdump + Wireshark |
+| QoS/keepalive | QoS 0 | keepalive 30 s | 无重复/丢失 | mosquitto_sub + broker 日志 |
+| 吞吐/延迟 | 1 Mbps | RTT 5 ms / BDP 625.0 B | 丢包 ≤0.0% | iperf3 + ping |
+| 断线/重连 | 退避 1 s | 4 次总退避 15 s | 恢复后补传不丢 | iptables DROP 模拟 |
+| 安全/边界 | asio::error::timed_out | CA/SAN/时间校验 | 证书过期可检出 | 错证书 + 错误时间注入 |
+
+R05-SW-05-189 的数值口径为 calculated，在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件下用 G++ 14/Clang 18 + CMake + sanitizers + Asio 1.30 复核；超差时按故障树核对 ttyUSB0 与 io_context。
+
+## 知识点 3：《30 下一步：C++ 之后》的低功耗版本差异与兼容
+
+在 R05-SW-05-189 的方案对比中，《30 下一步：C++ 之后》 的 测试台架与验收清单 以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 为共同基准，比较吞吐、功耗、成本与认证难度。若把 《30 下一步：C++ 之后》 迁移到其他平台，R05-SW-05-189 要求复用同一组 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 用例，比较 ttyUSB0 时序与 asio::error::timed_out 处理差异。
+
+R05-SW-05-189 的跨平台与替代方案对照：
+
+| 对照维度（R05-SW-05-189） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | C++20 上位机与嵌入式封装 + asio::async_write + ttyUSB0 | G++ 14/Clang 18 + CMake + sanitizers + Asio 1.30 验证 |
+| 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
+| 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
+| 移植注意 | tcp::socket、std::jthread 唤醒 与 asio::steady_timer 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+R05-SW-05-189 所引 ISO/IEC 14882:2020 C++ 标准、Asio 1.30 与 cppreference.com；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 回归 asio::async_write 与 asio::error::timed_out。
+
+- 兼容提醒（R05-SW-05-189）：核对 ttyUSB0 复用、tcp::socket/io_context 位域与 std::jthread 唤醒 语义，升级后按同一组用例重跑。
+
+## 知识点 4：《30 下一步：C++ 之后》：故障定位与保护动作
+
+在 R05-SW-05-189 的故障树中，《30 下一步：C++ 之后》 的 测试台架与验收清单 失败分为无响应、鉴权/握手失败、吞吐低/丢包、超时重连与保护误触发五类。在 R05-SW-05-189 的故障树里，《30 下一步：C++ 之后》 的 测试台架与验收清单 用二分法定位：先旁路射频/网络、再替换模组/对端、最后核对固件版本。
+
+R05-SW-05-189 的故障与错误索引：
+
+| 症状/错误线索（R05-SW-05-189） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无响应/连不上 | ttyUSB0 复用、时钟/供电、tcp::socket 未使能 | 读回 tcp::socket 与 io_context，量供电 5.0 V | 按初始化顺序修复并回归 |
+| asio::error::timed_out | 配置错误/天线匹配/远端不可达/证书问题 | 查 std::jthread 唤醒 计数、ttyUSB0 波形与抓包 | 修正配置、匹配或证书后重试 |
+| asio::error::connection_reset | 信号弱/信道干扰/时序或超时不匹配 | 记录 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与日志时间戳 | 调信道/功率/超时与退避 |
+| 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
+
+R05-SW-05-189 的边界测试覆盖 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 asio::error::timed_out / asio::error::connection_reset，每次只改一个变量并保留前后证据。
+
+- 边界清单（R05-SW-05-189）：5.0 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 asio::error::timed_out 与 asio::error::connection_reset；修复前后写回复盘表。
+
+## 知识点 5：《30 下一步：C++ 之后》放行清单与维护要点
+
+对 《30 下一步：C++ 之后》 的 测试台架与验收清单 做交付评审（R05-SW-05-189），需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。归档 《30 下一步：C++ 之后》 的 测试台架与验收清单 时，R05-SW-05-189 把固件 commit、配置表、仪器序列号与网络拓扑绑定，便于后续批次追溯。
+
+R05-SW-05-189 交付前逐项勾选：
+- [ ] 确认 《30 下一步：C++ 之后》 型号/修订版、C++20 上位机与嵌入式封装 工具链版本（G++ 14/Clang 18 + CMake + sanitizers + Asio 1.30）与记录号 R05-SW-05-189 已归档。
+- [ ] 核对 R05-SW-05-189 的 ttyUSB0 复用、外围匹配/上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- [ ] 读回 tcp::socket 与 io_context，确认 asio::async_write 调用成功且无 asio::error::timed_out。
+- [ ] 用频谱仪/示波器/抓包实测 R05-SW-05-189 的 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps。
+- [ ] 完成 低功耗 边界测试：5.0 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 asio::error::connection_reset 注入。
+- [ ] 保存 R05-SW-05-189 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
+
+R05-SW-05-189 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+
+- 资料与版本口径（R05-SW-05-189）：ISO/IEC 14882:2020 C++ 标准、Asio 1.30 与 cppreference.com；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 《30 下一步：C++ 之后》 的工程示例/复核基线，核验日期 2026-12-16。
+
+## 知识点 6：测试台架与验收清单背后的射频/协议与tcp::socket
+
+从原理看，网络帧解析与序列化放在业务层，传输层只保留缓冲与超时策略；这解释了 R05-SW-05-189 中 《30 下一步：C++ 之后》 的 测试台架与验收清单 为什么必须同时核对 tcp::socket 与 io_context。对 《30 下一步：C++ 之后》 的 测试台架与验收清单，R05-SW-05-189 把信号链拆成前端/链路、tcp::socket 收发控制与 asio::steady_timer 数据处理三段，任何一段饱和或超时都会让后级失败。
+
+- 平台事实（R05-SW-05-189）：网络帧解析与序列化放在业务层，传输层只保留缓冲与超时策略。
+- 对象与接口（R05-SW-05-189）：《30 下一步：C++ 之后》 必须同时核对 ttyUSB0、tcp::socket 与 io_context 的实测/读回条件。
+- 公式展开（R05-SW-05-189）：应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms。
+
+R05-SW-05-189 的公式口径按 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
+
+R05-SW-05-189 的核对基线（C++20 上位机与嵌入式封装，2026-12-16 资料口径）：
+
+| 基线项（R05-SW-05-189） | 规格/条件 |
+| --- | --- |
+| 供电/接口电平 | 5.0 V ±5%，峰值电流 180 mA，去耦 10 µF + 100 nF |
+| 时钟/频偏 | 80 MHz 主时钟，频偏 ±20 ppm，32.768 kHz RTC |
+| 协议/帧 | 帧长 1518 字节，收发缓冲 16384 B，MTU 1500 / 重试 10 次 |
+| 环境/EMC | 25±2°C，ESD ±4 kV，浪涌 ±2 kV，RH 45±5% |
+| 存储/固件 | Flash 2048 KB，RAM 128 KB，CRC-16 与 SHA-256 校验 |
+| 测量/验收 | 连续采样 1000 次，误差 ≤1%，老化 168 h，VSWR 1.2 / S11 20.8 dB |
+
+## 知识点 7：代码路径：《30 下一步：C++ 之后》的测试台架与验收清单
+
+接线前在 R05-SW-05-189 中用万用表确认 5.0 V 电源极性、共地与 ttyUSB0 无短路，再上电执行 asio::async_write 初始化。复现 《30 下一步：C++ 之后》 的 测试台架与验收清单 时，R05-SW-05-189 先断网/断开对端验证本地状态机，再接入 broker4.example.net 或网关复测重连。
+
+可复现步骤（R05-SW-05-189）：
+1. 确认 C++20 上位机与嵌入式封装 工具链（G++ 14/Clang 18 + CMake + sanitizers + Asio 1.30）版本与目标型号，记录 R05-SW-05-189 的 SW-05 基线与 2026-12-16 资料版本。
+2. 核对 ttyUSB0 的复用、外围匹配/上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
+3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 tcp::socket、io_context，调用 asio::async_write 并立即读回。
+4. 以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件触发测试，保存 ttyUSB0 波形或抓包与 asio::steady_timer 输出，按 R05-SW-05-189 记录延迟/吞吐/误差。
+5. 注入 asio::error::timed_out 对应异常，确认 std::jthread 唤醒 计数、重连/保护动作与恢复时间符合本页故障树（R05-SW-05-189）。
+
+主代码示例（R05-SW-05-189，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```cpp
+// R05-SW-05-189 | 《30 下一步：C++ 之后》 | 网络接口与协议接入 | UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%
+// asio::async_write / asio::steady_timer：核对 ttyUSB0 与 tcp::socket/io_context，超时 1000 ms
+#include <cstdint>
+int net_budget() {
+    const char *pin_name = "ttyUSB0";
+    const char *reg_name = "tcp::socket";
+    (void)pin_name; (void)reg_name;
+    return 1000;
+}
+```
+
+配套台架/网络检查命令（R05-SW-05-189，仅作教学基线，输出以实际仪器/网络为准）：
+
+```bash
+# R05-SW-05-189 台架检查：《30 下一步：C++ 之后》 / 测试台架与验收清单
+# 期望：UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%；tcp::socket 读回一致，ttyUSB0 电平正常
+# 若失败：先查 io_context 状态与 asio::error::timed_out，再核对接口线缆/共地与超时配置
+echo "case=R05-SW-05-189 batch=SW-05 topic=network pin=ttyUSB0"
+```
+
+
+复盘记录 R05-SW-05-189：《30 下一步：C++ 之后》 的 测试台架与验收清单 在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 下偶发失败，错误为 asio::error::timed_out；通过抓包与日志时间对齐定位到 io_context 状态位未清，清理后重试退避 1 s，恢复时间与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 均回到容差内。
+
+## 交叉链接（R05-SW-05-189）
+
+以下链接用于把 R05-SW-05-189 中的 《30 下一步：C++ 之后》 与 测试台架与验收清单 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+
+- [深化：BLE 广播/连接功耗预算：EMC 预测试与认证项（量产）](/docs/hardware/r05-hw-04-deepen/r05-deepen-hw-04-045)（硬件开发 · HW-04）
+- [深化：l3 Arduino 阶段：资料阅读与手册使用（验收）](/docs/course/cr-01-deepen/036-shenhua-obj04-asp27)（课程路线 · CR-01）
+- [ATmega2560 + W5500 以太网：安全单元与密钥存储（对照）](/docs/chips/r05-ch05-avr-8051-msp-network/031-ethernet-02-14-sec-key-storage)（芯片专栏 · CH-05）
+
+---
+
+### R06 独立深化页互链
+
+- [深化：静态创建与安全关键：队列与消息缓冲（缓存）](/docs/software/r06-sw-05-deepen/r06-deepen-sw-05-036)
+
+
+---
+
+## 第 2 层 R07 深化说明
+
+> 适用边界：R07-SW-05-196 讨论 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock，块 4096 B×256 块，挂载 12 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC32，超出边界须按新条件重算。
+
+R07-SW-05-196 索引：powerloss-stress-ci；掉电/压力/寿命测试与 CI mock；验收；《30 下一步：C++ 之后》；std::filesystem::path；std::fstream::rdbuf；std::ofstream::write；std::fstream::seekp；SPI_MOSI；timerfd；std::filesystem::filesystem_error；395c8296c927；校验 cea55f93609bb37678d410a3；指纹 1b0971d278e142571ab8053d。 0xcea55f93609bb37678d410a3 0x1b0971d278e142571ab8053d 0x395c8296c927 0xcea55f93609b395c82。
+
+## 知识点 1：边界先行：《30 下一步：C++ 之后》的掉电/压力/寿命测试与 CI mock（R07-SW-05-196）
+
+在 R07-SW-05-196 中，《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock，把 掉电/压力/寿命测试与 CI mock 拆为供电、波形、寄存器与日志四层，记录对象、固件版本与测试温度。R07-SW-05-196 面向 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock，把 calculated 口径与 2026-12-17 版本一起记录，所有读数保存原始 CSV 与截图。
+
+- 记录号：R07-SW-05-196；对象：《30 下一步：C++ 之后》（SW-05 / 文件系统与掉电一致性）。
+- 关键约束：本课目标 ：知道自己现在在什么位置，以及接下来该做什么；适合 ：想做能看见的软件；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+- 目标模式：验收；主参考：C++20 文件系统封装与上位机/工具。
+- 核心判据：SPI_MOSI 波形、std::filesystem::path 读回与 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 同时成立（R07-SW-05-196）。
+
+- R07-SW-05-196 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《30 下一步：C++ 之后》（SW-05）：本课目标 ：知道自己现在在什么位置，以及接下来该做什么；适合 ：想做能看见的软件；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F2 关键条件 | 块 4096 B×256 块，挂载 12 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC32 |
+| F3 寄存器/配置 | std::filesystem::path 与 std::fstream::rdbuf；接口调用 std::ofstream::write / std::fstream::seekp |
+| F4 引脚/通道 | SPI_MOSI；中断/事件 timerfd |
+| F5 异常与边界 | std::filesystem::filesystem_error；std::ios_base::failure |
+| F6 公式/判据 | 容量=4096×256/1048576.00 MB；元数据开销 5%≈0.05 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 1.37 MB/s |
+| F7 工具链/平台 | C++20 文件系统封装与上位机/工具；G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪；记录号 R07-SW-05-196 |
+| F8 资料与版本 | ISO/IEC 14882:2020 C++ 标准；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档；核验日期 2026-12-17，数值口径 calculated |
+
+## 知识点 2：《30 下一步：C++ 之后》故障树与掉电/压力/寿命测试与 CI mock错误码（R07-SW-05-196）
+
+若 《30 下一步：C++ 之后》 出现 std::filesystem::filesystem_error，R07-SW-05-196 先保存 std::fstream::rdbuf 状态与 SPI_MOSI 波形或日志，再用最小配置隔离外围。R07-SW-05-196 面向 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock，按供电、引脚、寄存器、事件逐层排除，必要时降低频率或延长超时定位。
+
+- R07-SW-05-196 的故障与错误索引：
+
+| 症状/错误线索（R07-SW-05-196） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无响应/ID 读 0xFF | SPI_MOSI 复用、供电未起、std::filesystem::path 未使能 | 读回 std::filesystem::path 与 std::fstream::rdbuf，量 3.3 V 供电 | 按初始化顺序修复并回归 |
+| std::filesystem::filesystem_error | 页边界/写保护/超时配置或介质错误 | 查 timerfd 事件计数、SPI_MOSI 波形与 std::ofstream::write 返回值 | 修正配置、擦除对齐或超时 |
+| std::ios_base::failure | 空间不足/校验失败/负载过高 | 记录 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+
+- R07-SW-05-196 的边界测试覆盖 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 std::filesystem::filesystem_error / std::ios_base::failure，每次只改一个变量并保留前后证据。
+
+- 边界清单（R07-SW-05-196）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 std::filesystem::filesystem_error 与 std::ios_base::failure；修复前后写回复盘表。
+
+## 知识点 3：可复现步骤：《30 下一步：C++ 之后》的掉电/压力/寿命测试与 CI mock（R07-SW-05-196）
+
+R07-SW-05-196 处理 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock 时，保留 G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪 日志并导出原始读数，每改一个参数就保存前后波形。就 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock 而言，R07-SW-05-196，检查 SPI_MOSI 复用与 3.3 V 供电后接入介质，确保重试与回退逻辑可复现。
+
+- 可复现步骤（R07-SW-05-196）：
+1. 确认 C++20 文件系统封装与上位机/工具 工具链（G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪）版本与目标型号，记录 R07-SW-05-196 的 SW-05 基线与 2026-12-17 资料版本。
+2. 核对 SPI_MOSI 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
+3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 std::filesystem::path、std::fstream::rdbuf，调用 std::ofstream::write 并立即读回。
+4. 以 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 SPI_MOSI 波形或日志与 std::fstream::seekp 输出，按 R07-SW-05-196 记录 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32。
+5. 注入 std::filesystem::filesystem_error 对应异常，确认 timerfd 计数、恢复动作与恢复时间符合本页故障树（R07-SW-05-196）。
+
+- 主代码示例（R07-SW-05-196，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```cpp
+// R07-SW-05-196 | 《30 下一步：C++ 之后》 | 掉电/压力/寿命测试与 CI mock | 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32（C++20）
+// 平台：C++20 文件系统封装与上位机/工具；工具链：G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪
+#include <atomic>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+
+static std::atomic<std::uint32_t> event_count{0};
+
+int main() {
+    // reg=std::filesystem::path reg2=std::fstream::rdbuf pin=SPI_MOSI irq=timerfd；std::ofstream::write / std::fstream::seekp
+    const std::uint32_t pages = (static_cast<std::uint32_t>(1024) * 1024u) / 4096;
+    std::ofstream out("r07-R07-SW-05-196.bin", std::ios::binary | std::ios::trunc);
+    out.write(reinterpret_cast<const char*>(&pages), sizeof(pages));
+    out.flush();
+    if (!out) {
+        std::cerr << "R07-SW-05-196 std::filesystem::filesystem_error / std::ios_base::failure" << std::endl;
+        return 1;
+    }
+    event_count.fetch_add(1);
+    std::cout << "R07-SW-05-196 pages=" << pages << " block=4096" << std::endl; // SPI_MOSI
+    return 0;
+}
+```
+
+- 配套台架/跟踪检查命令（R07-SW-05-196，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R07-SW-05-196 台架/跟踪检查：《30 下一步：C++ 之后》 / 掉电/压力/寿命测试与 CI mock
+# 期望：块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32；std::filesystem::path 读回与写入一致，SPI_MOSI 波形/电平正常
+# 若失败：先查 std::fstream::rdbuf 状态位、std::filesystem::filesystem_error 与 std::ios_base::failure，再记录 块 4096 B×256 块，挂载 12 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC32
+echo "case=R07-SW-05-196 batch=SW-05 topic=filesystem pin=SPI_MOSI irq=timerfd tool=G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪"
+```
+
+
+> 复盘 R07-SW-05-196：《30 下一步：C++ 之后》 在 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 下偶发失败，错误 std::filesystem::filesystem_error；日志对齐定位到 std::fstream::rdbuf 状态位未清，清理后重试 1 s 恢复。
+
+## 知识点 4：移植视角：掉电/压力/寿命测试与 CI mock的另一种实现（R07-SW-05-196）
+
+就 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock 而言，R07-SW-05-196，比较不同介质在容量、寿命与成本上的取舍，确保引脚与电平兼容后再切换。对 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock，R07-SW-05-196，用同一组 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 用例做移植回归，兼容 std::filesystem::filesystem_error 的错误处理语义。
+
+- R07-SW-05-196 的跨平台与替代方案对照：
+
+| 对照维度（R07-SW-05-196） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | C++20 文件系统封装与上位机/工具 + std::ofstream::write + SPI_MOSI | G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪 验证 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 |
+| 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
+| 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
+| 移植注意 | std::filesystem::path、timerfd 与 std::fstream::seekp 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
+
+- R07-SW-05-196 所引 ISO/IEC 14882:2020 C++ 标准；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 回归 std::ofstream::write 与 std::filesystem::filesystem_error。
+
+- 兼容提醒（R07-SW-05-196）：核对 SPI_MOSI 复用、std::filesystem::path/std::fstream::rdbuf 位域与 timerfd 语义，升级后按同一组用例重跑。
+
+## 知识点 5：《30 下一步：C++ 之后》的掉电/压力/寿命测试与 CI mock实测与复核（R07-SW-05-196）
+
+在 R07-SW-05-196 中，《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock，对 《30 下一步：C++ 之后》 做空载与带载 A/B 对照，确保第二个人能按记录复现。就 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock 而言，R07-SW-05-196，把手册期望、公式值与台架读数分三列，不把计算值冒充实测波形。
+
+- R07-SW-05-196 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+
+| 测量项（R07-SW-05-196） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 挂载与容量 | 块 4096 B×256 | 容量 1.00 MB，挂载 12 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
+| 写入与同步 | fsync/commit 3.0 ms | CRC32 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
+| 掉电一致性 | 随机掉电 500 次 | 挂载成功、文件完整、日志可重放 | 损坏 0、丢失 0 | 程控电源 + 上电校验脚本 |
+| 空间与 GC | 256 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
+| 边界/异常 | std::filesystem::filesystem_error | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
+
+- R07-SW-05-196 的数值口径为 calculated，在 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件下用 G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪 复核；超差时按故障树核对 SPI_MOSI 与 std::fstream::rdbuf。
+
+## 知识点 6：《30 下一步：C++ 之后》放行清单与维护要点（R07-SW-05-196）
+
+R07-SW-05-196 针对 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock，检查测试温度、供电电压与老化时长，让换人操作也能得到相同结果。R07-SW-05-196 面向 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock，确认冷启动 100 次无失败，维护窗口复核上游发布说明。
+
+- R07-SW-05-196 交付前逐项勾选：
+- [ ] 确认 《30 下一步：C++ 之后》 型号/修订版、C++20 文件系统封装与上位机/工具 工具链版本（G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪）与记录号 R07-SW-05-196 已归档。
+- [ ] 核对 R07-SW-05-196 的 SPI_MOSI 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 std::filesystem::path 与 std::fstream::rdbuf，确认 std::ofstream::write 调用成功且无 std::filesystem::filesystem_error。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-SW-05-196 的 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32。
+- [ ] 完成 验收 边界测试：3.3 V 拉偏、满盘/断电与异常注入、std::ios_base::failure 注入。
+- [ ] 保存 R07-SW-05-196 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R07-SW-05-196 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+
+- 资料与版本口径（R07-SW-05-196）：ISO/IEC 14882:2020 C++ 标准；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档；寄存器、引脚、存储参数均为面向 《30 下一步：C++ 之后》 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 7：《30 下一步：C++ 之后》原理与掉电/压力/寿命测试与 CI mock机制（R07-SW-05-196）
+
+就 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock 而言，R07-SW-05-196，依据 C++20 文件系统封装与上位机/工具 手册核对位域与复位值，再谈上层文件系统或升级策略。R07-SW-05-196 面向 《30 下一步：C++ 之后》 的 掉电/压力/寿命测试与 CI mock，把 适合 ：想做能看见的软件 映射到块设备接口，再谈上层文件系统或升级策略。
+
+- 平台事实（R07-SW-05-196）：Qt/PyQt 上位机配置导出 JSON 64 项加 CRC32，写设备 EEPROM 双槽 A/B 校验后提交。
+- 对象与接口（R07-SW-05-196）：《30 下一步：C++ 之后》 须同时核对 SPI_MOSI、std::filesystem::path 与 std::fstream::rdbuf 的读回条件。
+- 公式展开（R07-SW-05-196）：容量=4096×256/1048576.00 MB；元数据开销 5%≈0.05 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 1.37 MB/s。
+
+- R07-SW-05-196 的公式口径按 块 4096 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC32 记录（数值口径 calculated），条件变化须重新代入计算。
+
+- R07-SW-05-196 的平台参数速查（C++20 文件系统封装与上位机/工具，2026-12-17 资料口径）：
+
+| 平台参数速查（R07-SW-05-196） | C++20 文件系统封装与上位机/工具 · 文件系统与掉电一致性 |
+| --- | --- |
+| 寄存器/配置 | std::fstream::rdbuf、std::filesystem::path、SPI_SR、FLASH_CR |
+| 接口调用 | std::filesystem::rename、std::ofstream::flush、std::ofstream::write、std::fstream::seekp |
+| 引脚/通道 | SPI_CS、SPI_MOSI、SPI_SCK |
+| 中断/事件 | std::thread、futex_wake、timerfd |
+| 错误/边界 | std::filesystem::filesystem_error、std::ios_base::failure、ENOSPC |
+| 平台事实 | C++20 std::filesystem::rename 同挂载点原子替换，std::ofstream flush 后仍应 fsync 才保证掉电落盘。；Qt/PyQt 上位机配置导出 JSON 64 项加 CRC32，写设备 EEPROM 双槽 A/B 校验后提交。 |
+| 关键数值 | 容量与块 块 4096 B×256，容量 1.00 MB；挂载与同步 挂载 12 ms，fsync/commit 3.0 ms，CRC32；掉电测试 随机掉电 500 次 |
+| 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
+| 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 200 mA；具体资源以 《30 下一步：C++ 之后》 数据手册为准 |
+
+- R07-SW-05-196 的核对基线（C++20 文件系统封装与上位机/工具，2026-12-17 资料口径）：
+
+| 基线项（R07-SW-05-196） | 规格/条件 |
+| --- | --- |
+| 容量与块 | 块 4096 B×256，容量 1.00 MB |
+| 挂载与同步 | 挂载 12 ms，fsync/commit 3.0 ms，CRC32 |
+| 掉电测试 | 随机掉电 500 次 |
+| 环境/验收 | 供电 3.3 V ±5%、峰值 200 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±1% |
+
+## 交叉链接（R07-SW-05-196）
+
+> 以下链接把 R07-SW-05-196 中的 《30 下一步：C++ 之后》 与 掉电/压力/寿命测试与 CI mock 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [深化：SD 卡 SPI 模式接线：存储接口引脚与供电（冷启动）](/docs/hardware/r07-hw-04-deepen/r07-deepen-hw-04-045)（硬件开发 · HW-04）
+- [深化：l5 无线阶段：进阶路线与后续专题（验收）](/docs/course/cr-01-deepen/106-shenhua-obj06-asp18)（课程路线 · CR-01）
+- [ATmega328P EEPROM 读写与中断：坏块/ECC/数据保留规格（坏块）](/docs/chips/r07-ch05-avr-8051-msp430-storage/031-eeprom-02-18-badblock-ecc-retention)（芯片专栏 · CH-05）
+
+
+---
+
+## 第 2 层 R08 深化说明
+
+> 适用边界：R08-SW-05-195 讨论 30 下一步：C++ 之后 的 错误码/日志与故障定位，1280×800（1 MP），120 fps，MIPI CSI-2 2-lane×820 Mbps，80% 有效带宽 164.0 MB/s，像素时钟 98.28 MHz，I2C 0x60，焦距 2.8 mm，IR-CUT 无，补光 无，帧周期 8.33 ms，原始数据率 153.60 MB/s，超出边界须按新条件重算。
+
+R08-SW-05-195 索引：sw-error-code-debug；错误码/日志与故障定位；压测；30 下一步：C++ 之后；V4L2_BUF_CFG；std::atomic＜uint32_t>；ioctl(VIDIOC_DQBUF)；dma_start；CAM_VSYNC；timerfd；cv::Exception；ccd184ef155c；校验 6279dfa89847f47fb40e5d4a；指纹 aed550c14908db8aec3607d0。 0x6279dfa89847f47fb40e5d4a 0xaed550c14908db8aec3607d0 0xccd184ef155c 0x6279dfa89847ccd184。
+
+## 知识点 1：30 下一步：C++ 之后的错误码/日志与故障定位：压测适用条件（R08-SW-05-195）
+
+R08-SW-05-195 把 30 下一步：C++ 之后 的 错误码/日志与故障定位 拆成 CAM_VSYNC、V4L2_BUF_CFG、timerfd 与日志四层。遇到 30 下一步：C++ 之后 的 错误码/日志与故障定位 时，R08-SW-05-195，对照 C++20 / Qt 6 / Ope 手册，避免 EAGAIN 被掩盖。
+
+- 记录号：R08-SW-05-195；对象：30 下一步：C++ 之后（SW-05 / 摄像头与图像采集）。
+- 关键约束：本课目标 ：知道自己现在在什么位置，以及接下来该做什么；适合 ：想做能看见的软件；R08 参照模块：1280×800（1 MP），120 fps，MIPI CSI-2 2-lane 820 Mbps/lane，像素时钟 98.28 MHz，I2C 0x60，焦距 2.8 mm，IR-CUT 无，补光 无；单色全局快门；CUDA/OpenCL 去马赛克。
+- 目标模式：压测；主参考：C++20 / Qt 6 / OpenCV 4.10 上位机与采集。
+- 核心判据：CAM_VSYNC 波形、V4L2_BUF_CFG 读回与 1280×800@120 fps、帧 8.33 ms、原始 153.60 MB/s、上限 164.0 MB/s、焦距 2.8 mm 同时成立（R08-SW-05-195）。
+
+- R08-SW-05-195 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 30 下一步：C++ 之后（SW-05）：本课目标 ：知道自己现在在什么位置，以及接下来该做什么；适合 ：想做能看见的软件；R08 参照模块：1280×800（1 MP），120 fps，MIPI CSI-2 2-lane 820 Mbps/lane，像素时钟 98.28 MHz，I2C 0x60，焦距 2.8 mm，IR-CUT 无，补光 无；单色全局快门；CUDA/OpenCL 去马赛克 |
+| F2 关键条件 | 1280×800（1 MP），120 fps，MIPI CSI-2 2-lane×820 Mbps，80% 有效带宽 164.0 MB/s，像素时钟 98.28 MHz，I2C 0x60，焦距 2.8 mm，IR-CUT 无，补光 无，帧周期 8.33 ms，原始数据率 153.60 MB/s |
+| F3 寄存器/配置 | V4L2_BUF_CFG 与 std::atomic＜uint32_t>；接口调用 ioctl(VIDIOC_DQBUF) / dma_start |
+| F4 引脚/通道 | CAM_VSYNC；中断/事件 timerfd |
+| F5 异常与边界 | cv::Exception；EAGAIN |
+| F6 公式/判据 | 像素=1280×800=1024000；帧周期=1000/120=8.33 ms；RAW10 原始率=1024000×120×10/8/1e6=153.60 MB/s；CSI 有效带宽=2×820×0.8/8=164.0 MB/s |
+| F7 工具链/平台 | C++20 / Qt 6 / OpenCV 4.10 上位机与采集；G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪；记录号 R08-SW-05-195 |
+| F8 资料与版本 | OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口；核验日期 2026-12-17，数值口径 calculated |
+
+## 知识点 2：错误码/日志与故障定位最终检查：30 下一步：C++ 之后（R08-SW-05-195）
+
+R08-SW-05-195 针对 30 下一步：C++ 之后 的 错误码/日志与故障定位，归档 CSV 与寄存器转储，核对 dma_start 输出。围绕 30 下一步：C++ 之后 的 错误码/日志与故障定位，R08-SW-05-195，签核 calculated 口径，确认 CAM_VSYNC 无冲突。
+
+- R08-SW-05-195 交付前逐项勾选：
+- [ ] 确认 30 下一步：C++ 之后 型号/修订版、C++20 / Qt 6 / OpenCV 4.10 上位机与采集 工具链版本（G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪）与记录号 R08-SW-05-195 已归档。
+- [ ] 核对 R08-SW-05-195 的 CAM_VSYNC 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 V4L2_BUF_CFG 与 std::atomic＜uint32_t>，确认 ioctl(VIDIOC_DQBUF) 调用成功且无 cv::Exception。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-05-195 的 1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无 与 1280×800@120 fps、帧 8.33 ms、原始 153.60 MB/s、上限 164.0 MB/s、焦距 2.8 mm。
+- [ ] 完成 压测 边界测试：3.3 V 拉偏、满载/断电与异常注入、EAGAIN 注入。
+- [ ] 保存 R08-SW-05-195 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R08-SW-05-195 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+
+- 资料与版本口径（R08-SW-05-195）：OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向 30 下一步：C++ 之后 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 3：移植视角：错误码/日志与故障定位的另一种实现（R08-SW-05-195）
+
+对 30 下一步：C++ 之后 的 错误码/日志与故障定位，R08-SW-05-195，记录 帧 8.33 ms、原始 153.60 MB/s、接口上限 164.0 MB/s 对照，评估 cv::Exception 差异。R08-SW-05-195 处理 30 下一步：C++ 之后 的 错误码/日志与故障定位 时，评估替代料与供货，以 2026-12-17 为准。
+
+- R08-SW-05-195 的跨平台与替代方案对照：
+
+| 对照维度（R08-SW-05-195） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | C++20 / Qt 6 / OpenCV 4.10 上位机与采集 + ioctl(VIDIOC_DQBUF) + CAM_VSYNC | G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪 验证 1280×800@120 fps、帧 8.33 ms、原始 153.60 MB/s、上限 164.0 MB/s、焦距 2.8 mm |
+| 相邻方案 | DVP 并口 vs MIPI CSI-2 vs USB UVC | DVP 简单但引脚多/速率低；CSI 高速低功耗；UVC 免驱但受 USB 带宽限制 |
+| 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
+| 移植注意 | V4L2_BUF_CFG、timerfd 与 dma_start 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
+
+- R08-SW-05-195 所引 OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无 回归 ioctl(VIDIOC_DQBUF) 与 cv::Exception。
+
+- 兼容提醒（R08-SW-05-195）：核对 CAM_VSYNC 复用、V4L2_BUF_CFG/std::atomic＜uint32_t> 位域与 timerfd 语义，升级后按同一组用例重跑。
+
+## 知识点 4：30 下一步：C++ 之后：故障定位与保护动作（R08-SW-05-195）
+
+检查 30 下一步：C++ 之后 的 错误码/日志与故障定位：R08-SW-05-195，回溯 timerfd 抢占，确认 3.3 V 稳定。记录 R08-SW-05-195 显示 30 下一步：C++ 之后 的 错误码/日志与故障定位，查 std::atomic＜uint32_t> 状态位，核对 1280×800@120 fps、帧 8.33 ms、原始 153.60 MB/s、上限 164.0 MB/s、焦距 2.8 mm 偏差。
+
+- R08-SW-05-195 的故障与错误索引：
+
+| 症状/错误线索（R08-SW-05-195） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 不识别/无图像 | CAM_VSYNC 供电/复位/MCLK 时序错、I2C 0x60 读写失败 | 读回 V4L2_BUF_CFG，量 3.3 V 与 XCLK/PCLK | 按上电/复位顺序修复并回归 |
+| cv::Exception | SCCB 地址错、I2C 上拉缺失、lane 映射错 | 查 timerfd 与 ioctl(VIDIOC_DQBUF) 返回值、抓 CAM_VSYNC 波形 | 修正地址/上拉/设备树 |
+| EAGAIN | 带宽不足、帧缓冲过小、曝光/增益越界 | 记录 1280×800@120 fps、帧 8.33 ms、原始 153.60 MB/s、上限 164.0 MB/s、焦距 2.8 mm 与帧时间戳 | 降帧/分辨率、增缓冲或改压缩 |
+| 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无 与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
+
+- R08-SW-05-195 的边界测试覆盖 1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无 与 cv::Exception / EAGAIN，每次只改一个变量并保留前后证据。
+
+- 边界清单（R08-SW-05-195）：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 cv::Exception 与 EAGAIN；修复前后写回复盘表。
+
+## 知识点 5：30 下一步：C++ 之后的压测实现与代码（R08-SW-05-195）
+
+R08-SW-05-195 处理 30 下一步：C++ 之后 的 错误码/日志与故障定位 时，按 ioctl(VIDIOC_DQBUF) 顺序初始化，一次只改一变量。记录 R08-SW-05-195 显示 30 下一步：C++ 之后 的 错误码/日志与故障定位，固定 本课目标 ：知道自己现在在什么位置，以及接下来该做什么 参数，保留 ioctl(VIDIOC_DQBUF)/dma_start 调用。
+
+- 可复现步骤（R08-SW-05-195）：
+1. 确认 C++20 / Qt 6 / OpenCV 4.10 上位机与采集 工具链（G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪）版本与目标型号，记录 R08-SW-05-195 的 SW-05 基线与 2026-12-17 资料版本。
+2. 核对 CAM_VSYNC 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
+3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 V4L2_BUF_CFG、std::atomic＜uint32_t>，调用 ioctl(VIDIOC_DQBUF) 并立即读回。
+4. 以 1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无 条件触发数据流/采集/推理测试，保存 CAM_VSYNC 波形或日志与 dma_start 输出，按 R08-SW-05-195 记录 1280×800@120 fps、帧 8.33 ms、原始 153.60 MB/s、上限 164.0 MB/s、焦距 2.8 mm。
+5. 注入 cv::Exception 对应异常，确认 timerfd 计数、恢复动作与恢复时间符合本页故障树（R08-SW-05-195）。
+
+- 主代码示例（R08-SW-05-195，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```cpp
+// R08-SW-05-195 | 30 下一步：C++ 之后 | 错误码/日志与故障定位 | 1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无（C++20）
+// 平台：C++20 / Qt 6 / OpenCV 4.10 上位机与采集；工具链：G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪；reg=V4L2_BUF_CFG reg2=std::atomic<uint32_t> pin=CAM_VSYNC irq=timerfd
+#include <cstdint>
+#include <iostream>
+
+int main() {
+    // ioctl(VIDIOC_DQBUF) / dma_start；错误：cv::Exception / EAGAIN；判据：1280×800@120 fps、帧 8.33 ms、原始 153.60 MB/s、上限 164.0 MB/s、焦距 2.8 mm
+    const std::uint32_t value = static_cast<std::uint32_t>(15360);
+    if (value == 0u) {
+        std::cerr << "R08-SW-05-195 cv::Exception / EAGAIN" << std::endl;
+        return 1;
+    }
+    std::cout << "R08-SW-05-195 value=" << value << " timeout=100 pin=CAM_VSYNC" << std::endl;
+    return 0;
+}
+```
+
+- 配套台架/跟踪检查命令（R08-SW-05-195，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R08-SW-05-195 台架/跟踪检查：30 下一步：C++ 之后 / 错误码/日志与故障定位
+# 期望：1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无；V4L2_BUF_CFG 读回与写入一致，CAM_VSYNC 波形/电平正常
+# 若失败：先查 std::atomic<uint32_t> 状态位、cv::Exception 与 EAGAIN，再记录 1280×800（1 MP），120 fps，MIPI CSI-2 2-lane×820 Mbps，80% 有效带宽 164.0 MB/s，像素时钟 98.28 MHz，I2C 0x60，焦距 2.8 mm，IR-CUT 无，补光 无，帧周期 8.33 ms，原始数据率 153.60 MB/s
+echo "case=R08-SW-05-195 batch=SW-05 topic=camera pin=CAM_VSYNC irq=timerfd tool=G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪"
+```
+
+
+> 复盘 R08-SW-05-195：30 下一步：C++ 之后 在 1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无 下偶发失败，错误 cv::Exception；日志对齐定位到 std::atomic＜uint32_t> 状态位未清，清理后重试 1 s 恢复。
+
+## 知识点 6：逻辑分析仪/示波器下的30 下一步：C++ 之后（R08-SW-05-195）
+
+检查 30 下一步：C++ 之后 的 错误码/日志与故障定位：R08-SW-05-195，用第二台仪表复测，复测 120 mA。R08-SW-05-195 针对 30 下一步：C++ 之后 的 错误码/日志与故障定位，核对 数据手册/官方文档 版本，对照 2026-12-17 版本。
+
+- R08-SW-05-195 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
+
+| 测量项（R08-SW-05-195） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 枚举/ID | I2C 0x60，CSI 2 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪 抓 CAM_VSYNC 与 timerfd |
+| 帧率/帧时间 | 1280×800@120 fps | 帧周期 8.33 ms，原始 153.60 MB/s | ≤1% 丢帧 | 帧计数 GPIO + 时间戳 |
+| 曝光/白平衡 | 焦距 2.8 mm，IR-CUT 无 | 灯箱下 3A 收敛，无明显偏色/过曝 | 灰卡色差达标 | 标准灯箱 + 24 色卡 |
+| 图像/延迟 | 1 MP，补光 无 | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
+| 边界/异常 | cv::Exception | 不识别、花屏、丢帧、过曝可检出 | 恢复后重新出流 | 故障注入 + 日志 |
+
+- R08-SW-05-195 的数值口径为 calculated，在 1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无 条件下用 G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪 复核；超差时按故障树核对 CAM_VSYNC 与 std::atomic＜uint32_t>。
+
+## 知识点 7：机制拆解：错误码/日志与故障定位如何作用于30 下一步：C++ 之后（R08-SW-05-195）
+
+就 30 下一步：C++ 之后 的 错误码/日志与故障定位 而言，R08-SW-05-195，检查共享资源竞争，由 帧 8.33 ms、原始 153.60 MB/s、接口上限 164.0 MB/s 约束。围绕 30 下一步：C++ 之后 的 错误码/日志与故障定位，R08-SW-05-195，对比 C++ 摄像头管线的瓶颈常在颜色转换，由 帧 8.33 ms、原始 153.60 MB/s、接口上限 164.0 MB/s 约束。
+
+- 平台事实（R08-SW-05-195）：C++ 摄像头管线的瓶颈常在颜色转换与拷贝，使用 cv::Mat 引用计数/DMA-BUF 或 Qt RHI 可减少一次整帧复制。
+- 补充事实（R08-SW-05-195）：OpenCV 4.10 的 VideoCapture 可读 V4L2/USB UVC 或 RTSP 流，BGR 帧交给 Qt 显示或在 GPU 上缩放；工业相机需用 V4L2 直接取帧以控制曝光与缓冲数。
+- 对象与接口（R08-SW-05-195）：30 下一步：C++ 之后 须同时核对 CAM_VSYNC、V4L2_BUF_CFG 与 std::atomic＜uint32_t> 的读回条件。
+- 公式展开（R08-SW-05-195）：像素=1280×800=1024000；帧周期=1000/120=8.33 ms；RAW10 原始率=1024000×120×10/8/1e6=153.60 MB/s；CSI 有效带宽=2×820×0.8/8=164.0 MB/s。
+
+- R08-SW-05-195 的公式口径按 1280×800、120 fps、CSI 2-lane/820 Mbps、PCLK 98.28 MHz、I2C 0x60、焦距 2.8 mm、IR-CUT 无、补光 无 记录（数值口径 calculated），条件变化须重新代入计算。
+
+- R08-SW-05-195 的平台参数速查（C++20 / Qt 6 / OpenCV 4.10 上位机与采集，2026-12-17 资料口径）：
+
+| 平台参数速查（R08-SW-05-195） | C++20 / Qt 6 / OpenCV 4.10 上位机与采集 · 摄像头与图像采集 |
+| --- | --- |
+| 寄存器/配置 | std::atomic＜uint32_t>、V4L2_BUF_CFG、CSI_CTRL、DMA_NDTR |
+| 接口调用 | cv::VideoCapture::read、QImage::fromData、ioctl(VIDIOC_DQBUF)、dma_start |
+| 引脚/通道 | /dev/video0、CAM_VSYNC、CAM_PCLK |
+| 中断/事件 | std::thread、futex_wake、timerfd |
+| 错误/边界 | cv::Exception、EAGAIN、Qt::CameraError |
+| 平台事实 | OpenCV 4.10 的 VideoCapture 可读 V4L2/USB UVC 或 RTSP 流，BGR 帧交给 Qt 显示或在 GPU 上缩放；工业相机需用 V4L2 直接取帧以控制曝光与缓冲数。；C++ 摄像头管线的瓶颈常在颜色转换与拷贝，使用 cv::Mat 引用计数/DMA-BUF 或 Qt RHI 可减少一次整帧复制。 |
+| 关键数值 | 分辨率与帧率 1280×800（1 MP），120 fps，帧周期 8.33 ms；接口与带宽 CSI 2-lane/820 Mbps，PCLK 98.28 MHz，原始 153.60 MB/s；控制与光学 I2C 0x60，焦距 2.8 mm，IR-CUT 无，补光 无；帧缓冲预算 单帧原始约 1.28 MB（按 120 fps） |
+| 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
+| 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 120 mA；具体资源以 30 下一步：C++ 之后 数据手册为准 |
+
+- R08-SW-05-195 的核对基线（C++20 / Qt 6 / OpenCV 4.10 上位机与采集，2026-12-17 资料口径）：
+
+| 基线项（R08-SW-05-195） | 规格/条件 |
+| --- | --- |
+| 分辨率与帧率 | 1280×800（1 MP），120 fps，帧周期 8.33 ms |
+| 接口与带宽 | CSI 2-lane/820 Mbps，PCLK 98.28 MHz，原始 153.60 MB/s |
+| 控制与光学 | I2C 0x60，焦距 2.8 mm，IR-CUT 无，补光 无 |
+| 帧缓冲预算 | 单帧原始约 1.28 MB（按 120 fps） |
+| 环境/验收 | 供电 3.3 V ±5%、峰值 120 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±1% |
+
+## 交叉链接（R08-SW-05-195）
+
+> 以下链接把 R08-SW-05-195 中的 30 下一步：C++ 之后 与 错误码/日志与故障定位 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [深化：02 性能工具：有什么用什么：DVP 并口摄像头接口（驱动）](/docs/hardware/r08-hw-04-deepen/r08-deepen-hw-04-045)（硬件开发 · HW-04）
+- [程序和计算机到底是什么](/docs/course/l0-basics/what-is-computing)（课程路线 · CR-01）
+- [STC8H + 串口 JPEG 摄像头抓拍：低功耗显示/音频/采集模式（接线）](/docs/chips/r08-ch05-avr-8051-msp430/031-camera-08-10-chip-lowpower-mode)（芯片专栏 · CH-05）

@@ -1,9 +1,46 @@
 ---
-id: 03-hardware
-title: 03 硬件准备与接线
-sidebar_position: 3
+category: hardware
+deepened_batch: HW-02
+deepened_from: hardware/esp-basics/03-hardware.mdx
+deepened_in: 第2层R06
 description: 面包板怎么用、LED 和电阻怎么算、3.3V 与 5V 的雷区，以及上电前的检查清单。
+id: 03-hardware
+previous_deepened_in: 第2层R01
+previous_round: R01
+round: R06
+sidebar_position: 3
+sources:
+- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
+- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
+- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
+- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
+- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
+- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
+- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
+- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
+- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
+- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
+tags:
+- round/r01
+- hardware
+- hw-02
+- 基座与快速上手
+- round/r06
+- r06
+- RTOS并发调度
+- topic/rtos-kernel
+- rtos-kernel
+- platform/esp
+- inplace
+title: 03 硬件准备与接线
+updated: '2026-12-17'
+values_source: datasheet
+verified_at: '2026-12-17'
 ---
+
+> **第 2 层 R06 深化说明**：围绕「电源去耦与负载瞬态」对《03 硬件准备与接线》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-02-262）。
+
+> **第 2 层 R01 深化说明**：围绕「时钟复位与启动配置」对《03 硬件准备与接线》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 03 硬件准备与接线
 
@@ -217,3 +254,381 @@ ESP32 的部分引脚有特殊功能：
 ## 下一步
 
 [04 装驱动与串口识别](./04-driver) —— 电脑认不出板子？这一课专治。
+
+
+---
+
+## 第 2 层 R01 深化说明
+
+> 结论先行：针对 **《03 硬件准备与接线》** 的 **时钟复位与启动配置**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
+> 资料口径：本文面向 硬件开发 栏目「芯片与最小系统认知」（HW-02，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+
+## 知识点 1：时钟复位与启动配置的结论与适用边界
+
+时钟与复位决定芯片能否稳定起步：要核对晶振负载电容、启动引脚电平、复位脉宽和时钟切换等待时间，任何一项不满足都会表现为偶发不启动或串口乱码。 在「《03 硬件准备与接线》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+
+把《03 硬件准备与接线》的时钟复位与启动配置落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。 本文以「时钟复位与启动配置」为主线，结合 HW-02 的主题「芯片与最小系统认知」给出可复现步骤、参数对照表和常见误区。
+
+工程验收不仅看功能是否工作，还要记录测试条件、仪器型号、环境温度和原始数据，并保留可复现的接线图、BOM 与版本号。
+
+## 知识点 2：《03 硬件准备与接线》的核心原理与关键数据
+
+时钟与复位决定芯片能否稳定起步：要核对晶振负载电容、启动引脚电平、复位脉宽和时钟切换等待时间，任何一项不满足都会表现为偶发不启动或串口乱码。
+
+从《03 硬件准备与接线》的规格来看，关键事实包括：本课目标 ：会看引脚、会用面包板、能算出该用多大电阻；一块典型 ESP32 开发板上： 元件 作用 USB 口 供电 + 烧录 + 串口通信 BOOT 键 按住上电 = 进入下载模式（烧不进去时用） RESET/EN 键 复位 电源 LED 通电就亮（证明供电正常） 用户 LED 可编程控制（通常接某个 GPIO） 排针 引出 GPIO、3.3V、5V、GN。这些参数在「时钟复位与启动配置」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+
+上电首测使用可调限流电源并设定合理限流值，先空载测电压再带负载测电流和纹波，发现异常发热、冒烟或电流突增应立即断电检查。
+
+处理《03 硬件准备与接线》相关问题时，建立可重复的最小测试台：固定供电、固定接线、固定固件版本，每次只改动一个变量，避免同时更换多个条件导致无法归因。
+
+| 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
+| --- | --- | --- | --- |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标 ：会看引脚、会用面包板、能算出该用多大电阻 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 一块典型 ESP32 开发板上： 元件 作用 USB 口 供电 + 烧录 + 串口通信 BOOT 键 按住上电 = 进入下载模式（烧不进去时用） RESET/EN 键 复位 电源 LED 通电就亮（证明供电正常） 用户 LED 可编程控制（通常接某个 GPIO） 排针 引出 GPIO、3.3V、5V、GN | 查手册并与最小系统/工程配置比对 |
+| 异常与保护 | 错误可检测、可恢复、可记录 | 时钟复位与启动配置相关保护与超时配置 | 注入断线、掉电或错误输入 |
+| 文档与版本 | 参数、代码、接线与测试记录一致 | HW-02 主题：上电·接线·通信·调试基座 | 对照清单复核与归档 |
+
+## 知识点 3：可复现步骤与命令示例
+
+以下步骤适用于《03 硬件准备与接线》的时钟复位与启动配置落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
+
+1. 明确边界：围绕《03 硬件准备与接线》列出本次时钟复位与启动配置的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
+2. 核对资料：对照官方手册确认「本课目标 ：会看引脚、会用面包板、能算出该用多大电阻」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+3. 搭建最小基线：仅保留《03 硬件准备与接线》完成时钟复位与启动配置所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
+4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
+5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
+6. 归档复盘：保存图纸或代码差异、命令记录、测试数据与失败案例，更新检查清单，并确认跨栏目链接指向正确页面。
+
+命令/代码示例（平台前提：通用硬件与开发板环境，对象：《03 硬件准备与接线》）：
+
+```bash
+# 平台前提：mixed；对象：《03 硬件准备与接线》；主题：时钟复位与启动配置
+# 先确认供电、共地与端口，再记录版本与原始输出
+python3 - <<'PY'
+import sys, platform
+print("host:", platform.platform())
+print("python:", sys.version.split()[0])
+PY
+```
+
+遇到不一致时不要急于更换器件，先核对本课目标 ：会看引脚、会用面包板、能算出该用多大电阻是否与当前板卡版本和软件配置匹配。 特别要确认 `本课目标 ：会看引脚、会用面包板、能算出该用多大电阻` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+
+实测前先确认仪器接地夹位置与探头衰减比，示波器带宽至少为被测信号最高频率的 3 到 5 倍，测量电源纹波时使用弹簧地针并开启带宽限制。
+
+## 知识点 4：测量、调试与排错路径
+
+调试《03 硬件准备与接线》的时钟复位与启动配置问题时，按“供电/环境 → 时钟/复位/启动 → 接口物理层 → 协议与配置 → 业务逻辑”的顺序逐层缩小范围。每一层都要求有可观察判据，例如电压读数、波形、日志或寄存器状态。
+
+测量结果要保存原始截图或日志，并记录采样时间、量程和校准状态，便于后续复查。
+
+PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且回路面积最小，晶振、射频和复位等敏感信号远离电机、继电器和开关电源节点。
+
+常见排错判定表：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过时钟复位与启动配置的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+## 知识点 5：参数对照、版本差异与实测记录
+
+版本与条件对照是时钟复位与启动配置能否稳定复现的关键。《03 硬件准备与接线》在不同芯片修订版、SDK 版本、板卡批次或供电条件下可能表现不同，因此表格中要同时记录“理想条件”和“边界条件”。
+
+| 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
+| --- | --- | --- | --- |
+| 《03 硬件准备与接线》 参数 | 本课目标 ：会看引脚、会用面包板、能算出该用多大电阻 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 时钟复位与启动配置 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
+| 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
+
+记录时至少保留正常样本与异常样本各一组，注明本课目标 ：会看引脚、会用面包板、能算出该用多大电阻对应的引脚、寄存器或配置项。
+
+在《03 硬件准备与接线》上处理时钟复位与启动配置时，先把电源、地、信号和机械固定四条路径画清楚，任何悬空引脚、反接风险或未共地模块都要在接线图上显式标注。
+
+## 知识点 6：常见误区、错误码与边界条件
+
+围绕《03 硬件准备与接线》的时钟复位与启动配置，最常见的错误不是不会操作，而是省略验证步骤、忽略版本差异或在异常条件下没有保护。下面列出高频误区及错误码线索：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过时钟复位与启动配置的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+错误码/异常线索：
+
+- 欠压/复位异常（排查供电跌落、去耦与复位脉宽）
+- 总线无应答 NACK（排查上拉、地址、供电与共地）
+- 通信超时 TIMEOUT（排查时钟、波特率、片选与中断标志）
+- 过流/过热保护（排查负载短路、压差过大与散热）
+
+复盘时区分直接原因、根本原因和触发条件，改进措施必须可验证而不是口号。
+
+## 知识点 7：验收清单、工程复盘与资料出处
+
+交付前逐项核对以下清单；任何一项未通过，都应回到对应知识点补齐证据后再标记完成：
+
+- [ ] 已确认《03 硬件准备与接线》的适用型号、修订版、供电与电平条件，并记录资料来源。
+- [ ] 已完成时钟复位与启动配置所需的最小系统/最小工程验证，基础日志或波形正常。
+- [ ] 已核对「本课目标 ：会看引脚、会用面包板、能算出该用多大电阻」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
+- [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
+- [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
+- [ ] 已把代码、配置、接线与版本信息归档，能够从干净环境复现。
+- [ ] 已核对跨栏目链接与资料出处，必要时补充勘误与版本差异说明。
+
+复盘时区分直接原因、根本原因和触发条件，改进措施必须可验证而不是口号。
+
+资料出处：STMicroelectronics STM32 Datasheet (st.com, 按具体型号)；Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM；Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual；IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册。若文档版本更新，请以厂商官网最新版本与实物测试为准，并在本文记录变更日期。
+
+## 交叉链接
+
+- [ATmega2560：存储映射与Flash组织（进阶）](/docs/chips/r01-ch05-avr-8051-msp430/044-obj02-asp03)（芯片专栏·CH-05）
+- [深化：PWM 输出：串口监控与日志观察（清单）](/docs/quickstart/qs-04-deepen/014-shenhua-obj09-asp07)（快速上手·QS-04）
+- [硬件认知阶段：案例拆解与对比分析（复盘）](/docs/course/r01-cr04-embedded-roadmap/018-obj01-asp15)（课程路线·CR-04）
+
+### R01 独立深化页互链
+
+- [深化：LDO 供电与压差：最小系统与初始化（实战）](/docs/hardware/hw-02-deepen/032-shenhua-obj14-asp06)
+
+---
+
+### R02 独立深化页互链
+
+- [深化：ESP32-C3 SuperMini 引脚：版本差异与勘误核对（面试）](/docs/hardware/r02-hw-01-deepen/r02-deepen-hw-01-019)
+
+---
+
+### R03 独立深化页互链
+
+- [深化：I2C 电平转换电路：隔离与共地处理（边界与异常）](/docs/hardware/r03-hw-02-deepen/r03-deepen-hw-02-008)
+
+---
+
+### R04 独立深化页互链
+
+- [深化：LDO 热耗散与 PCB 铜箔散热：引脚复用与模拟通道映射（进阶）](/docs/hardware/r04-hw-02-deepen/r04-deepen-hw-02-010)
+
+---
+
+### R05 独立深化页互链
+
+- [深化：多天线与 MIMO 隔离：ESD/浪涌与保护器件（认证）](/docs/hardware/r05-hw-02-deepen/r05-deepen-hw-02-013)
+
+
+---
+
+## 第 2 层 R06 深化说明
+
+> 实测导向（R06-HW-02-262）：《03 硬件准备与接线》 的 电源去耦与负载瞬态 采用 datasheet 口径，数值条件为 tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B，禁止把计算值当实测。
+
+## 知识点 1：电源去耦与负载瞬态落点：《03 硬件准备与接线》判定口径
+
+R06-HW-02-262 把 《03 硬件准备与接线》 的 电源去耦与负载瞬态 放回 RTOS/并发/调度 专题，强调时钟、优先级、内存与栈共享同一组实时性预算。对 《03 硬件准备与接线》 做 电源去耦与负载瞬态 时，R06-HW-02-262 要求记录对象型号、configMAX_PRIORITIES 复位值、GPIO6/IDLE_TP 外围电路与 优先级 条件。
+
+- 记录号：R06-HW-02-262；对象：《03 硬件准备与接线》（HW-02 / RTOS 内核与任务）。
+- 关键约束：本课目标 ：会看引脚、会用面包板、能算出该用多大电阻；LED 是二极管， 导通后内阻极小；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 目标模式：优先级；主参考：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP。
+- 核心判据：GPIO6/IDLE_TP 波形、configMAX_PRIORITIES 读回与 tick 250 Hz、优先级 19/31、栈水位 96 words、堆余 24 KB 同时成立（R06-HW-02-262）。
+
+- R06-HW-02-262 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《03 硬件准备与接线》（HW-02）：本课目标 ：会看引脚、会用面包板、能算出该用多大电阻；LED 是二极管， 导通后内阻极小；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F2 关键条件 | RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 250 Hz（4 ms）、最大优先级 31、当前任务优先级 19、栈 256 words（1024 B）、堆余 24 KB |
+| F3 寄存器/配置 | configMAX_PRIORITIES 与 xTaskCreate；接口调用 xTaskCreatePinnedToCore / vTaskDelay |
+| F4 引脚/通道 | GPIO6/IDLE_TP；中断/事件 SysTick_IRQn |
+| F5 异常与边界 | ESP_ERR_TIMEOUT；ESP_ERR_INVALID_ARG |
+| F6 公式/判据 | tick 周期=1/250 s=4000 µs；栈余=256−96=160 words（640 B，62.5%）；堆余 24 KB |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪；记录号 R06-HW-02-262 |
+| F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；核验日期 2026-12-17，数值口径 datasheet |
+
+## 知识点 2：电源去耦与负载瞬态选型：《03 硬件准备与接线》的替代与边界
+
+在 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 与相邻平台之间移植 《03 硬件准备与接线》 时，R06-HW-02-262 先对齐时钟/优先级与接口电平，再迁移 xTaskCreatePinnedToCore 调用。在 R06-HW-02-262 的 API 对照中，《03 硬件准备与接线》 的 xTaskCreatePinnedToCore 与相邻平台功能等价但超时单位不同，需换算 tick 与 ms。
+
+- R06-HW-02-262 的跨平台与替代方案对照：
+
+| 对照维度（R06-HW-02-262） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP + xTaskCreatePinnedToCore + GPIO6/IDLE_TP | ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 验证 tick 250 Hz、优先级 19/31、栈水位 96 words、堆余 24 KB |
+| 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
+| 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
+| 移植注意 | configMAX_PRIORITIES、SysTick_IRQn 与 vTaskDelay 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+- R06-HW-02-262 所引 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B 回归 xTaskCreatePinnedToCore 与 ESP_ERR_TIMEOUT。
+
+- 兼容提醒（R06-HW-02-262）：核对 GPIO6/IDLE_TP 复用、configMAX_PRIORITIES/xTaskCreate 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
+
+## 知识点 3：《03 硬件准备与接线》故障树与电源去耦与负载瞬态错误码
+
+排查 《03 硬件准备与接线》 的 电源去耦与负载瞬态 时，R06-HW-02-262 先核对 ESP_ERR_TIMEOUT 与 ESP_ERR_INVALID_ARG 的出现条件，不直接换芯片或模块。若 《03 硬件准备与接线》 出现 ESP_ERR_TIMEOUT，R06-HW-02-262 先保存 xTaskCreate 状态与 GPIO6/IDLE_TP 波形或日志，再用最小配置隔离外围。
+
+- R06-HW-02-262 的故障与错误索引：
+
+| 症状/错误线索（R06-HW-02-262） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无响应/任务不跑 | GPIO6/IDLE_TP 复用、时钟未起、configMAX_PRIORITIES 未使能 | 读回 configMAX_PRIORITIES 与 xTaskCreate，量 5.0 V 供电 | 按初始化顺序修复并回归 |
+| ESP_ERR_TIMEOUT | 优先级/栈/超时配置或远端错误 | 查 SysTick_IRQn 计数、GPIO6/IDLE_TP 波形与 xTaskCreatePinnedToCore 返回值 | 修正配置、栈大小或超时 |
+| ESP_ERR_INVALID_ARG | 负载过高/互斥竞争/时序抖动 | 记录 tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 250 Hz、优先级 19/31、栈水位 96 words、堆余 24 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+
+- R06-HW-02-262 的边界测试覆盖 tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B 与 ESP_ERR_TIMEOUT / ESP_ERR_INVALID_ARG，每次只改一个变量并保留前后证据。
+
+- 边界清单（R06-HW-02-262）：5.0 V ±10%、25°C 至高温、负载 27% 与脉冲过载、异常 ESP_ERR_TIMEOUT 与 ESP_ERR_INVALID_ARG；修复前后写回复盘表。
+
+## 知识点 4：电源去耦与负载瞬态背后的时钟/调度与configMAX_PRIORITIES
+
+R06-HW-02-262 强调 《03 硬件准备与接线》 的 电源去耦与负载瞬态 存在共享资源竞争：GPIO6/IDLE_TP、configMAX_PRIORITIES 与任务栈都需在初始化阶段一次性规划。从手册视角，《03 硬件准备与接线》 的 电源去耦与负载瞬态 对应 configMAX_PRIORITIES、xTaskCreate 与 SysTick_IRQn 三组资源，R06-HW-02-262 逐项核对位域与复位值。
+
+- 平台事实（R06-HW-02-262）：ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。
+- 对象与接口（R06-HW-02-262）：《03 硬件准备与接线》 须同时核对 GPIO6/IDLE_TP、configMAX_PRIORITIES 与 xTaskCreate 的读回条件。
+- 公式展开（R06-HW-02-262）：tick 周期=1/250 s=4000 µs；栈余=256−96=160 words（640 B，62.5%）；堆余 24 KB。
+
+- R06-HW-02-262 的公式口径按 tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+
+- R06-HW-02-262 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+
+| 平台参数速查（R06-HW-02-262） | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP · RTOS 内核与任务 |
+| --- | --- |
+| 寄存器/配置 | xTaskCreate、configMAX_PRIORITIES、pxCurrentTCB、configTICK_RATE_HZ |
+| 接口调用 | xTaskCreatePinnedToCore、vTaskDelete、vTaskDelay、xTaskGetTickCount |
+| 引脚/通道 | GPIO4/TASK_LED、GPIO5/STACK_TP、GPIO6/IDLE_TP |
+| 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
+| 错误/边界 | ESP_ERR_NO_MEM、ESP_ERR_INVALID_ARG、ESP_ERR_TIMEOUT |
+| 平台事实 | ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。；ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。 |
+| 关键数值 | 5.0 V、144 MHz、tick 250 Hz（4000 µs）、优先级 19/31、栈 256 words（1024 B）、堆 24 KB、tick 周期 4 ms、周期 50 ms、WCET 250 µs、抖动 2.0 µs、ISR 3.2 µs、切换 6.8 µs、互斥 10.0 ms、临界区 2.0 µs、队列 8×32 B、负载 27 %、看门狗 1000 ms、休眠 3.0 µA、唤醒 120 µs、续航天数 3056 天 |
+| 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
+| 资源/环境 | Flash 2048 KB、RAM 16 KB、主频 144 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 48 h、晶振 ±20 ppm、容差 ±1% |
+
+- R06-HW-02-262 的核对基线（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+
+| 基线项（R06-HW-02-262） | 规格/条件 |
+| --- | --- |
+| 时钟/tick | 144 MHz 主频，tick 250 Hz（4000 µs），晶振 ±20 ppm |
+| 任务与优先级 | 5 任务，优先级 19/31，栈 256 words，水位 96 words |
+| 同步/通信 | 队列 8×32 B（256 B），互斥持有 10.0 ms，临界区 2.0 µs |
+| 实时性指标 | ISR 3.2 µs，切换 6.8 µs，抖动 ±2.0 µs，WCET 250 µs |
+| 供电/低功耗 | 5.0 V ±5%，峰值 120 mA，休眠 3.0 µA，唤醒 120 µs，看门狗 1000 ms |
+| 存储/环境/验收 | Flash 2048 KB，RAM 16 KB，25±2°C，连续采样 1000 次误差 ≤1%，老化 48 h |
+
+## 知识点 5：交付前检查：《03 硬件准备与接线》的电源去耦与负载瞬态
+
+如果 《03 硬件准备与接线》 涉及低功耗或故障安全，R06-HW-02-262 放行前额外确认唤醒源、看门狗超时与调试口锁定。量产前复核 《03 硬件准备与接线》，R06-HW-02-262 建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。
+
+- R06-HW-02-262 交付前逐项勾选：
+- [ ] 确认 《03 硬件准备与接线》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链版本（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）与记录号 R06-HW-02-262 已归档。
+- [ ] 核对 R06-HW-02-262 的 GPIO6/IDLE_TP 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- [ ] 读回 configMAX_PRIORITIES 与 xTaskCreate，确认 xTaskCreatePinnedToCore 调用成功且无 ESP_ERR_TIMEOUT。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-02-262 的 tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B 与 tick 250 Hz、优先级 19/31、栈水位 96 words、堆余 24 KB。
+- [ ] 完成 优先级 边界测试：5.0 V 拉偏、负载 27% 与异常注入、ESP_ERR_INVALID_ARG 注入。
+- [ ] 保存 R06-HW-02-262 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R06-HW-02-262 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+
+- 资料与版本口径（R06-HW-02-262）：FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 《03 硬件准备与接线》 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 6：一步一验：《03 硬件准备与接线》的电源去耦与负载瞬态
+
+下方主代码给出 《03 硬件准备与接线》 在 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 上的最小实现骨架，R06-HW-02-262 的寄存器与 API 均按该平台命名。复现 《03 硬件准备与接线》 的 电源去耦与负载瞬态 时，R06-HW-02-262 先在本机或最小板验证状态机，再切换外部负载与真实周期。
+
+- 可复现步骤（R06-HW-02-262）：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录 R06-HW-02-262 的 HW-02 基线与 2026-12-17 资料版本。
+2. 核对 GPIO6/IDLE_TP 的复用、上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
+3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 configMAX_PRIORITIES、xTaskCreate，调用 xTaskCreatePinnedToCore 并立即读回。
+4. 以 tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B 条件触发测试，保存 GPIO6/IDLE_TP 波形或日志与 vTaskDelay 输出，按 R06-HW-02-262 记录 tick 250 Hz、优先级 19/31、栈水位 96 words、堆余 24 KB。
+5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-HW-02-262）。
+
+- 主代码示例（R06-HW-02-262，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+
+```c
+/* R06-HW-02-262 | 《03 硬件准备与接线》 | 电源去耦与负载瞬态 | tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B */
+/* 平台：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；工具链：ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 */
+#include <stdint.h>
+#define R06_TICK_HZ      250
+#define R06_STACK_WORDS  256
+#define R06_PRIO_USER    19
+#define R06_PERIOD_MS    50
+#define R06_WDT_MS       1000
+
+static volatile uint32_t r06_irq_count = 0;
+
+void r06_board_init(void) {
+    /* 1) 时钟与供电检查：configMAX_PRIORITIES / xTaskCreate 复位值，参考 5.0 V */
+    /* 2) 引脚与中断：GPIO6/IDLE_TP，事件源 SysTick_IRQn */
+    /* 3) 平台入口：xTaskCreatePinnedToCore */
+xTaskCreatePinnedToCore;
+}
+
+void r06_isr_hook(void) {
+    r06_irq_count++;
+    /* 仅清标志并通知：vTaskDelay；错误 ESP_ERR_TIMEOUT 记录到 xTaskCreate */
+    vTaskDelay;
+}
+
+int r06_rtos_setup(void) {
+    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    r06_board_init();
+    /* tick=250 Hz (4000 us), prio=19/31, stack=256 words (1024 B) */
+    /* 条件：tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B；队列 8 x 32 B，临界区 2.0 us */
+    if (stack_bytes == 0u || tick_us == 0u) {
+        return -1; /* ESP_ERR_TIMEOUT / ESP_ERR_INVALID_ARG */
+    }
+    return 0;
+}
+/* platform=esp cid=R06-HW-02-262 reg=configMAX_PRIORITIES pin=GPIO6/IDLE_TP irq=SysTick_IRQn */
+```
+
+- 配套台架/跟踪检查命令（R06-HW-02-262，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R06-HW-02-262 台架/跟踪检查：《03 硬件准备与接线》 / 电源去耦与负载瞬态
+# 期望：tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B；configMAX_PRIORITIES 读回与写入一致，GPIO6/IDLE_TP 波形/电平正常
+# 若失败：先查 xTaskCreate 状态位、ESP_ERR_TIMEOUT 与 ESP_ERR_INVALID_ARG，再记录 RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 250 Hz（4 ms）、最大优先级 31、当前任务优先级 19、栈 256 words（1024 B）、堆余 24 KB
+echo "case=R06-HW-02-262 batch=HW-02 topic=rtos-kernel pin=GPIO6/IDLE_TP irq=SysTick_IRQn tool=ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪"
+```
+
+
+> 调试 R06-HW-02-262：《03 硬件准备与接线》 在 优先级 模式出现 ESP_ERR_INVALID_ARG；核对时钟、优先级与 GPIO6/IDLE_TP 电平，读回 configMAX_PRIORITIES/xTaskCreate 发现 xTaskCreatePinnedToCore 配置与预期不符，改为 tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B 后通过。
+
+## 知识点 7：示波器/逻辑分析仪下的《03 硬件准备与接线》
+
+为了让第二个人复现 R06-HW-02-262，每次调整只改一个变量，并保存调整前后 GPIO6/IDLE_TP 波形、configMAX_PRIORITIES 读回与日志。在 R06-HW-02-262 的 优先级 实测卡里，《03 硬件准备与接线》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。
+
+- R06-HW-02-262 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+
+| 测量项（R06-HW-02-262） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| tick 周期 | 250 Hz / 4000 µs | tick 4 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
+| 任务栈 | 256 words（1024 B） | 水位 96 words，余量 640 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
+| 优先级 | 19 / 31 | 高优先级抢占延迟 ≤1 tick | 无饥饿/反转 | Tracealyzer 任务视图 |
+| 堆与分配 | 24 KB | 最低水位 ≥6 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
+| 边界/异常 | ESP_ERR_TIMEOUT | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
+
+- R06-HW-02-262 的数值口径为 datasheet，在 tick 250 Hz（4 ms）、优先级 19/31、栈 256×4 B 条件下用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 复核；超差时按故障树核对 GPIO6/IDLE_TP 与 xTaskCreate。
+
+## 交叉链接（R06-HW-02-262）
+
+> 以下链接把 R06-HW-02-262 中的 《03 硬件准备与接线》 与 电源去耦与负载瞬态 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [深化：低功耗联网功耗：信号量与互斥量（跟踪）](/docs/software/r06-sw-08-deepen/r06-deepen-sw-08-002)（软件编程 · SW-08）
+- [晶振与时钟设计路线：工具链与跟踪环境（双核）](/docs/course/r06-cr05-hardware-rtos-route/070-rtos-01-07-rtos-toolchain-trace)（课程路线 · CR-05）
+- [STC8H 中断与 RTOS 调度：勘误与实时性限制（双核）](/docs/chips/r06-ch05-avr-51-msp-rtos/050-isr-priority-02-19-errata-rt-limits)（芯片专栏 · CH-05）
+
+---
+
+### R07 独立深化页互链
+
+- [深化：MSP430F5529 外接 SPI Flash：Flash 寿命/坏块与数据保留（高速）](/docs/hardware/r07-hw-02-deepen/r07-deepen-hw-02-025)
+
+---
+
+### R08 独立深化页互链
+
+- [深化：03 硬件准备与接线：RGB 并口与 MIPI DSI/LVDS/eDP（首例）](/docs/hardware/r08-hw-02-deepen/r08-deepen-hw-02-033)

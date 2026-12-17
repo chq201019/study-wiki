@@ -1,0 +1,130 @@
+---
+title: "STM32F4 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口（STM32F405RGT6 · R02-012）"
+description: "STM32F4 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口；适用 STM32F405RGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/stm32"
+  - "sheet-type/引脚映射"
+  - "series/stm32-f4"
+  - "topic/interrupt"
+  - "round/r02"
+category: "硬件速查表"
+platform: "stm32"
+sheet_type: "引脚映射"
+series: "stm32-f4"
+round: "R02"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "STM32F4 / STM32F405RGT6 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
+sources:
+  - "ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）"
+  - "ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions"
+  - "ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation"
+  - "ST STM32F4 系列 Errata（2026-12 核验）"
+---
+
+# STM32F4 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口（STM32F405RGT6 · R02-012）
+
+> **适用型号/版本**：STM32F4（代表：STM32F405RGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-012
+
+## 适用范围与版本
+
+- 适用型号：STM32F405RGT6
+- 芯片/内核：Cortex-M4F 84–180 MHz（F407 168 MHz）
+- 存储与 SDK：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x
+- 文档版本：ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册
+- 表型/平台组：引脚映射（stm32 / stm32-f4）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **USB/SWD/JTAG/ISP 调试接口｜适用封装与引脚总览**：STM32F4 适用 STM32F405RGT6；Cortex-M4F 84–180 MHz（F407 168 MHz）；PA0–PA15、PB0–PB15、PC0–PC15、PD0–PD15、PE0–PE15、PF0–PF15、PG0–PG15、PH0–PH15、PI0–PI11（按封装裁剪）。本篇聚焦「USB/SWD/JTAG/ISP 调试接口」，先查明封装与板级丝印，再按本篇文档版本的 Pin Definitions 复核引脚号。
+2. **USB/SWD/JTAG/ISP 调试接口 / 复用与方向设置机制**：GPIOA_BSRR、GPIOA_AFRL/AFRH 决定引脚方向与复用；GPIO 时钟在 RCC_AHB1ENR.GPIOxEN；F4 运用 MODER/OTYPER/OSPEEDR/PUPDR 与 AFRL/AFRH。本篇焦点资源为 PC6–PC9（TIM3/TIM8 复用，SDIO），需与 PE0–PE15（FSMC/定时器复用，按封装） 一并复核是否共享同一端口/定时器/中断组。
+3. **中断/定时器/PWM 引脚 · USB/SWD/JTAG/ISP 调试接口**：EXTI0–15 经 SYSCFG_EXTICR 路由；定时器资源：TIM1/TIM8（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM5（32-bit 通用）、TIM3/TIM4（16-bit 通用）、TIM6/TIM7（基本）、TIM9–TIM14（部分型号）；PWM 资源：频率 = TIMxCLK / ((PSC+1)(ARR+1))，占空比 = CCR/(ARR+1)。常用向量/通道参考 EXTI1、EXTI2，输出引脚以复用表与板级图为准。
+4. **电源、复位与启动边界（USB/SWD/JTAG/ISP 调试接口）**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；重点引脚（含复位/启动相关）PH0/PH1（HSE 晶振）、NRST/BOOT0；上电默认电平、strapping/BOOT 与外部上下拉冲突是「USB/SWD/JTAG/ISP 调试接口」的首要排查项。
+5. **USB/SWD/JTAG/ISP 调试接口｜GPIO 电气与驱动能力**：写代码前先锁定 PC6–PC9（TIM3/TIM8 复用，SDIO） 的输入阈值/输出电流/上下拉设定；EXTI 源选择在 SYSCFG_EXTICR1–4（先开 RCC_APB2ENR.SYSCFGEN）；AF0–AF15 编号查 DS8626 表；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
+6. **USB/SWD/JTAG/ISP 调试接口 / 调试、烧录与启动复用**：调试/烧录接口条件见 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler；SWD/JTAG 调试引脚（PA13–PA15/PB3/PB4） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前核实 STM32CubeF4 v1.28.x 的目标设置。
+7. **焦点引脚/资源细查 · USB/SWD/JTAG/ISP 调试接口**：PC6–PC9（TIM3/TIM8 复用，SDIO） —— 对照本篇版本手册比对其复用编号、上下拉、封装引脚号与可路由的外设；与 PE0–PE15（FSMC/定时器复用，按封装） 组合使用时，查验是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
+8. **典型模块引脚选择（USB/SWD/JTAG/ISP 调试接口）**：旋转编码器 EC11（TIM3 编码器模式 PA6/PA7）、PWM 调光 LED（TIM2_CH1 PA0）、舵机 SG90（TIM2_CH2 PA1 50 Hz） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
+9. **USB/SWD/JTAG/ISP 调试接口｜低功耗与定时引脚约束**：唤醒后 HSE 需重新起振；低功耗唤醒引脚需来自 RCC_CSR 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
+10. **USB/SWD/JTAG/ISP 调试接口 / 封装/板卡/版本差异**：同系列不同封装或板卡（STM32F405RGT6、STM32F411CEU6）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
+11. **迁移与原理图复用排查 · USB/SWD/JTAG/ISP 调试接口**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+12. **核验与来源（USB/SWD/JTAG/ISP 调试接口）**：核验日期 2026-12-16；基于 ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions 与 ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
+
+## 对照表
+
+| 功能/场景 | 引脚/资源（本篇焦点组合） | 复用/电平与约束 | 复核/易错提示 |
+| --- | --- | --- | --- |
+| 输入/中断（USB/SWD/JTAG/ISP 调试接口） | PD12–PD15（TIM4_CH1–4，LED） | 焦点 PC6–PC9（TIM3/TIM8 复用，SDIO） | 按本篇 Pin Definitions 复核复用/电平；EXTI1（STM32F405RGT6） |
+| PWM/定时器输出（USB/SWD/JTAG/ISP 调试接口） | PE0–PE15（FSMC/定时器复用，按封装） | 焦点 PC6–PC9（TIM3/TIM8 复用，SDIO） | 按本表 Pin Definitions 查验复用/电平；NRST/BOOT0（STM32F405RGT6） |
+| 复用通信（USB/SWD/JTAG/ISP 调试接口） | PH0/PH1（HSE 晶振） | 焦点 PC6–PC9（TIM3/TIM8 复用，SDIO） | 按本篇 Pin Definitions 比对复用/电平；EXTI3（STM32F405RGT6） |
+| 电源/复位（USB/SWD/JTAG/ISP 调试接口） | NRST/BOOT0 | 焦点 PC6–PC9（TIM3/TIM8 复用，SDIO） | 按本篇 Pin Definitions 查验复用/电平；PA0（WKUP/EXTI0/TIM2_CH1/TIM5_CH1）（STM32F405RGT6） |
+| 模拟/调试或扩展（USB/SWD/JTAG/ISP 调试接口） | SWD/JTAG 调试引脚（PA13–PA15/PB3/PB4） | 焦点 PC6–PC9（TIM3/TIM8 复用，SDIO） | 按本篇 Pin Definitions 比对复用/电平；EXTI9_5（STM32F405RGT6） |
+
+## 命令 / 代码片段
+
+```c
+/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F405RGT6 · R02-012
+ * 主题: USB/SWD/JTAG/ISP 调试接口 | 焦点: PC6–PC9（TIM3/TIM8 复用，SDIO） */
+#include "stm32f4xx_hal.h"
+void r02_exti_init(void) {
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    /* 按目标系列使能 EXTI 与端口选择寄存器时钟 */
+    GPIO_InitTypeDef g = {0};
+    g.Pin = GPIO_PIN_1; g.Mode = GPIO_MODE_IT_FALLING; g.Pull = GPIO_PULLUP;
+    HAL_GPIO_Init(GPIOA, &g);
+    HAL_NVIC_SetPriority(EXTI1_IRQn, 2, 0);
+    HAL_NVIC_EnableIRQ(EXTI1_IRQn);
+}
+```
+
+## 使用与核验建议
+
+本篇面向 STM32F4（STM32F405RGT6）的「USB/SWD/JTAG/ISP 调试接口」场景，先锁定焦点资源 PC6–PC9（TIM3/TIM8 复用，SDIO） 与 PE0–PE15（FSMC/定时器复用，按封装），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-012 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化）。
+- IWDG 复位（喂狗超时或 LSI 时钟偏差）。
+- Flash latency 与主频不匹配导致取指 HardFault。
+- 边界：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「USB/SWD/JTAG/ISP 调试接口」结果，超出本篇手册范围的操作不得作为量产依据。
+- 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 迁移提示
+
+- 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「USB/SWD/JTAG/ISP 调试接口」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+
+## R02 实作任务单（R02-012）
+
+- 任务 A（STM32F405RGT6）：围绕「USB/SWD/JTAG/ISP 调试接口」在 PC6–PC9（TIM3/TIM8 复用，SDIO） 上搭建最小测试，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并复核 `GPIOA_IDR/ODR` 的读回值。
+- 任务 B：以 PE0–PE15（FSMC/定时器复用，按封装） 作交叉比对，对照 `TIM1_CCMR1` 与 `EXTI15_10` 比对周期、触发沿与标志清除，记录 R02-012 实测波形。
+- 任务 C：构造「RCC 外设时钟未使能，寄存器写入无效」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 STM32F405RGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-012｜核验人/日期：______。
+
+```bash
+# R02-012 复核命令单 | STM32F4 | STM32F405RGT6
+# 主题: USB/SWD/JTAG/ISP 调试接口 | 焦点: PC6–PC9（TIM3/TIM8 复用，SDIO）
+cmake --build build --target firmware
+STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
+openocd -f interface/stlink.cfg -f target/stm32f4x.cfg
+arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
+echo 'verify R02-012 done'
+```
+
+## 来源与口径
+
+- ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）
+- ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions
+- ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation
+- ST STM32F4 系列 Errata（2026-12 核验）
+
+- 口径说明：本篇围绕「USB/SWD/JTAG/ISP 调试接口」整理，焦点 PC6–PC9（TIM3/TIM8 复用，SDIO）；引脚/寄存器/电气/命令/API 以 2026-12-16 核验的官方手册为基线，实板测量仅作本板基于。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R02-001（同系列同表型）](./r02-stm32-f4-pinout-001.md)

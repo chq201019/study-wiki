@@ -1,0 +1,118 @@
+---
+title: "X-03 API 深挖（R04 专题索引）"
+description: "X-03 API 深挖 R04 专题索引：共 60 节新建内容，与 R01–R03 累计 180 节。"
+tags:
+  - "round/r04"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "topic/x-api"
+category: "Rust 教程"
+round: "R04"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+verified_at: "2026-12-16"
+---
+# X-03 API 深挖（R04 专题索引）
+
+> 本专题 R04 新建 **60** 节，与 R01 的 **30** 节、R02 的 **40** 节、R03 的 **50** 节累计 **180** 节（本索引页不计入正文计数）。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ [R01 同专题索引](../r01-api/index.mdx) ｜ [R02 同专题索引](../r02-api/index.mdx) ｜ [R03 同专题索引](../r03-api/index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 专题目录（R04，60 节）
+
+1. [X-03 API 深挖 r04-api-01：Iterator map filter 链式适配接口](./r04-api-01.md) — `r04-api-01`
+2. [X-03 API 深挖 r04-api-02：Iterator flat_map 与 flatten 对照](./r04-api-02.md) — `r04-api-02`
+3. [X-03 API 深挖 r04-api-03：Iterator zip chain 组合接口](./r04-api-03.md) — `r04-api-03`
+4. [X-03 API 深挖 r04-api-04：Iterator take skip take_while 边界](./r04-api-04.md) — `r04-api-04`
+5. [X-03 API 深挖 r04-api-05：Iterator fold reduce 聚合接口](./r04-api-05.md) — `r04-api-05`
+6. [X-03 API 深挖 r04-api-06：Iterator collect FromIterator 约定](./r04-api-06.md) — `r04-api-06`
+7. [X-03 API 深挖 r04-api-07：Iterator try_fold 与短路错误](./r04-api-07.md) — `r04-api-07`
+8. [X-03 API 深挖 r04-api-08：Iterator scan 状态携带接口](./r04-api-08.md) — `r04-api-08`
+9. [X-03 API 深挖 r04-api-09：Iterator inspect 调试副作用接口](./r04-api-09.md) — `r04-api-09`
+10. [X-03 API 深挖 r04-api-10：Iterator by_ref 借用消费接口](./r04-api-10.md) — `r04-api-10`
+11. [X-03 API 深挖 r04-api-11：IntoIterator for 循环脱糖接口](./r04-api-11.md) — `r04-api-11`
+12. [X-03 API 深挖 r04-api-12：ExactSizeIterator len 接口](./r04-api-12.md) — `r04-api-12`
+13. [X-03 API 深挖 r04-api-13：DoubleEndedIterator rev next_back 接口](./r04-api-13.md) — `r04-api-13`
+14. [X-03 API 深挖 r04-api-14：FusedIterator  fused 语义接口](./r04-api-14.md) — `r04-api-14`
+15. [X-03 API 深挖 r04-api-15：FromIterator 自定义集合实现](./r04-api-15.md) — `r04-api-15`
+16. [X-03 API 深挖 r04-api-16：Extend 与 extend_from_slice 接口](./r04-api-16.md) — `r04-api-16`
+17. [X-03 API 深挖 r04-api-17：AsRef 与 Borrow 参数选择](./r04-api-17.md) — `r04-api-17`
+18. [X-03 API 深挖 r04-api-18：Deref 与 DerefMut 解引用转换](./r04-api-18.md) — `r04-api-18`
+19. [X-03 API 深挖 r04-api-19：Display 与 Debug 格式化 trait](./r04-api-19.md) — `r04-api-19`
+20. [X-03 API 深挖 r04-api-20：PartialEq Ord Hash 派生契约](./r04-api-20.md) — `r04-api-20`
+21. [X-03 API 深挖 r04-api-21：Vec with_capacity reserve 接口](./r04-api-21.md) — `r04-api-21`
+22. [X-03 API 深挖 r04-api-22：Vec retain drain split_off 接口](./r04-api-22.md) — `r04-api-22`
+23. [X-03 API 深挖 r04-api-23：VecDeque push_front pop_back 接口](./r04-api-23.md) — `r04-api-23`
+24. [X-03 API 深挖 r04-api-24：HashMap entry or_insert 接口](./r04-api-24.md) — `r04-api-24`
+25. [X-03 API 深挖 r04-api-25：HashMap entry and_modify 接口](./r04-api-25.md) — `r04-api-25`
+26. [X-03 API 深挖 r04-api-26：HashMap retain drain 接口](./r04-api-26.md) — `r04-api-26`
+27. [X-03 API 深挖 r04-api-27：BTreeMap range 与 first_key_value](./r04-api-27.md) — `r04-api-27`
+28. [X-03 API 深挖 r04-api-28：HashSet union intersection difference](./r04-api-28.md) — `r04-api-28`
+29. [X-03 API 深挖 r04-api-29：BTreeSet range 与 split_off](./r04-api-29.md) — `r04-api-29`
+30. [X-03 API 深挖 r04-api-30：String push_str replace truncate](./r04-api-30.md) — `r04-api-30`
+31. [X-03 API 深挖 r04-api-31：String from_utf8_lossy 与 as_bytes](./r04-api-31.md) — `r04-api-31`
+32. [X-03 API 深挖 r04-api-32：str split_whitespace lines parse](./r04-api-32.md) — `r04-api-32`
+33. [X-03 API 深挖 r04-api-33：slice chunks windows split_at_mut](./r04-api-33.md) — `r04-api-33`
+34. [X-03 API 深挖 r04-api-34：slice sort_by_key binary_search](./r04-api-34.md) — `r04-api-34`
+35. [X-03 API 深挖 r04-api-35：slice copy_from_slice fill rotate](./r04-api-35.md) — `r04-api-35`
+36. [X-03 API 深挖 r04-api-36：embedded-hal adc OneShot 读取接口](./r04-api-36.md) — `r04-api-36`
+37. [X-03 API 深挖 r04-api-37：embedded-hal adc ErrorKind 错误接口](./r04-api-37.md) — `r04-api-37`
+38. [X-03 API 深挖 r04-api-38：embedded-hal adc Channel 类型约定](./r04-api-38.md) — `r04-api-38`
+39. [X-03 API 深挖 r04-api-39：embedded-hal pwm SetDutyCycle 接口](./r04-api-39.md) — `r04-api-39`
+40. [X-03 API 深挖 r04-api-40：embedded-hal pwm Error 类型约定](./r04-api-40.md) — `r04-api-40`
+41. [X-03 API 深挖 r04-api-41：embedded-hal pwm SetPolarity 扩展](./r04-api-41.md) — `r04-api-41`
+42. [X-03 API 深挖 r04-api-42：embedded-hal digital OutputPin set_high](./r04-api-42.md) — `r04-api-42`
+43. [X-03 API 深挖 r04-api-43：embedded-hal digital InputPin is_high](./r04-api-43.md) — `r04-api-43`
+44. [X-03 API 深挖 r04-api-44：embedded-hal delay DelayNs delay_ns](./r04-api-44.md) — `r04-api-44`
+45. [X-03 API 深挖 r04-api-45：embedded-hal spi SpiDevice transfer](./r04-api-45.md) — `r04-api-45`
+46. [X-03 API 深挖 r04-api-46：embedded-hal i2c I2c transaction](./r04-api-46.md) — `r04-api-46`
+47. [X-03 API 深挖 r04-api-47：embedded-hal-async adc OneShot 接口](./r04-api-47.md) — `r04-api-47`
+48. [X-03 API 深挖 r04-api-48：embedded-hal-async pwm SetDutyCycle 接口](./r04-api-48.md) — `r04-api-48`
+49. [X-03 API 深挖 r04-api-49：cargo check build test 参数速查](./r04-api-49.md) — `r04-api-49`
+50. [X-03 API 深挖 r04-api-50：cargo tree invert duplicates 查询](./r04-api-50.md) — `r04-api-50`
+51. [X-03 API 深挖 r04-api-51：cargo metadata no-deps 字段速查](./r04-api-51.md) — `r04-api-51`
+52. [X-03 API 深挖 r04-api-52：cargo expand 宏展开命令速查](./r04-api-52.md) — `r04-api-52`
+53. [X-03 API 深挖 r04-api-53：cargo size nm llvm-size 体积命令](./r04-api-53.md) — `r04-api-53`
+54. [X-03 API 深挖 r04-api-54：rustup toolchain target component 命令](./r04-api-54.md) — `r04-api-54`
+55. [X-03 API 深挖 r04-api-55：rust-toolchain.toml 固定版本配置](./r04-api-55.md) — `r04-api-55`
+56. [X-03 API 深挖 r04-api-56：cargo deny check 许可证漏洞命令](./r04-api-56.md) — `r04-api-56`
+57. [X-03 API 深挖 r04-api-57：cargo vendor 离线依赖打包](./r04-api-57.md) — `r04-api-57`
+58. [X-03 API 深挖 r04-api-58：probe-rs list info 探针查询](./r04-api-58.md) — `r04-api-58`
+59. [X-03 API 深挖 r04-api-59：probe-rs run attach gdb 调试命令](./r04-api-59.md) — `r04-api-59`
+60. [X-03 API 深挖 r04-api-60：cargo embed 配置与烧录命令](./r04-api-60.md) — `r04-api-60`
+
+## 累计节数统计
+
+| 批次 | 节数 | 目录 |
+| --- | ---: | --- |
+| R01 | 30 | `r01-api` |
+| R02 | 40 | `r02-api` |
+| R03 | 50 | `r03-api` |
+| R04 | 60 | `r04-api` |
+| 合计 | 180 | 不含索引页 |
+
+[//]: # (R05_TOPIC_LINK_START)
+## R05 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节与 R04 的 60 节基础上，R05 新建 [X-03 API 深挖（R05）](../r05-api/index.mdx) 共 70 节（累计 250 节，不含索引页）。
+[//]: # (R05_TOPIC_LINK_END)
+
+[//]: # (R06_TOPIC_LINK_START)
+## R06 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节与 R05 的 70 节基础上，R06 新建 [X-03 API 深挖（R06）](../r06-api/index.mdx) 共 80 节（累计 330 节，不含索引页）。
+[//]: # (R06_TOPIC_LINK_END)
+
+[//]: # (R07_TOPIC_LINK_START)
+## R07 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节、R05 的 70 节与 R06 的 80 节基础上，R07 新建 [X-03 API 深挖（R07）](../r07-api/index.mdx) 共 90 节（累计 420 节，不含索引页）。
+[//]: # (R07_TOPIC_LINK_END)
+
+[//]: # (R08_TOPIC_LINK_START)
+## R08 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节、R05 的 70 节、R06 的 80 节、R07 的 90 节 基础上，R08 新建 [X-03 API 深挖（R08）](../r08-api/index.mdx) 共 100 节（累计 520 节，不含索引页）。
+[//]: # (R08_TOPIC_LINK_END)

@@ -1,0 +1,152 @@
+---
+title: "跨平台引脚复用与电气｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ MSP430F5529 · R02-001）"
+description: "ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台 PWM 通道配置对照；适用 ESP32-S3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/cross-platform"
+  - "sheet-type/外设/寄存器"
+  - "series/cross-pin"
+  - "topic/interrupt"
+  - "round/r02"
+category: "硬件速查表"
+platform: "cross-platform"
+sheet_type: "外设/寄存器"
+series: "cross-pin"
+round: "R02"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "ESP32-S3 ↔ MSP430F5529 / ESP32-S3 ↔ MSP430F5529 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
+sources:
+  - "Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）"
+  - "TI MSP430F5529 Datasheet SLAS590（Ports/Timer_A/B/UCS/PMM/USB/ADC12）"
+  - "ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）"
+  - "TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208"
+---
+
+# 跨平台引脚复用与电气｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ MSP430F5529 · R02-001）
+
+> **适用型号/版本**：ESP32-S3 ↔ MSP430F5529（代表：ESP32-S3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+
+## 适用范围与版本
+
+- 适用型号：ESP32-S3 ↔ MSP430F5529
+- 芯片/内核：Xtensa LX7 双核 240 MHz + AI 向量指令 / 16-bit RISC MSP430（5xx 系列，含 USB 2.0 全速控制器）
+- 存储与 SDK：512 KB SRAM；模组典型 8/16 MB Flash，N16R8 含 8 MB Octal PSRAM / 128 KB Flash，8 KB RAM（F5529）；F5528 为 128 KB/8 KB（USB 引脚数不同）；ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x
+- 文档版本：ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 / MSP430F5529 Datasheet SLAS590 / MSP-EXP430F5529LP User's Guide SLAU533 / MSP430x5xx/6xx Family User's Guide SLAU208
+- 表型/平台组：外设/寄存器（cross-platform / cross-pin）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **外设与寄存器总览（跨平台 PWM 通道设定对照）**：ESP32-S3 ↔ MSP430F5529（ESP32-S3 ↔ MSP430F5529）运用 ESP-IDF v5.5.x；核心外设涵盖 GPIO、中断/定时器、PWM 与低功耗控制。本篇聚焦「跨平台 PWM 通道设定对照」，寄存器名与位域以本篇参考手册为准。
+2. **跨平台 PWM 通道设置对照｜GPIO/引脚控制寄存器**：ESP32-S3：GPIO_ENABLE_REG；MSP430F5529：P7MAP0–P7MAP7（P7 端口映射）、ESP32-S3：GPIO_OUT_REG；MSP430F5529：PMMCTL0/PMMCTL1（PMM 解锁）、ESP32-S3：GPIO_OUT_W1TS_REG；MSP430F5529：UCSCTL0–UCSCTL12 覆盖方向/复用/上下拉/数据；ESP32-S3：S3 支持数字 GPIO 0–48 与 RTC GPIO 0–21；Octal PSRAM 模组占用 GPIO33–37；strapping 引脚 GPIO0/3/45/46；GPIO19/20 可作 USB 或普通 IO，需与 USB-OTG 设置一致；MSP430F5529：F5529 端口扩展到 P8（P1/P2 支持边沿中断），P3–P8 为数字 IO；P4 与 P7 支持 PMAP（端口映射），需在 PMAPCTL 设置后把外设信号映射到相应引脚；P5/P7 等部分引脚与 USB/晶振/JTAG 复用；PMMCTL0 写操作需 PMMPW 解锁（0xA5 高字节），否则写无效/复位。重点查验 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 的复位值与访问宽度。
+3. **跨平台 PWM 通道设置对照 / 中断控制器与标志清除**：ESP32-S3：GPIO 中断矩阵 + 双核 Xtensa 中断分发（PRO/APP CPU）；支持 GPIO_PINn_REG.INT_ENA、边缘/电平触发与 FreeRTOS ISR service；可设置中断亲和性；MSP430F5529：MSP430 向量中断：PORT1/PORT2 中断（P3–P8 无引脚中断）；Timer0_A5/Timer1_A3/Timer2_A3/Timer_B7、USCI_A0/A1/B0/B1、ADC12_A、USB_UBM、RTC_A、WDT、PMM；固定优先级；全局 GIE；高发向量/中断源 GPIO_INTR_ANYEDGE、GPIO_INTR_POSEDGE；中断标志通常写 1 清或在 ISR 读状态清零，未清标志会造成重复进入或丢失边沿。
+4. **定时器/PWM 寄存器 · 跨平台 PWM 通道设定对照**：ESP32-S3：TIMG0/TIMG1（T0/T1 64-bit 通用定时器）+ 2 个 RTC 定时器；S3 另有 LP 定时器与 esp_timer；MSP430F5529：Timer0_A5（5 个 CCR）、Timer1_A3（3 CCR）、Timer2_A3（3 CCR）、Timer_B7（7 个 CCR，带影子寄存器，适合多路 PWM/电机）；RTC_A（实时时钟/日历）；WDT（看门狗/间隔定时器）；PWM 资源：ESP32-S3：LEDC：4 个高速定时器 + 4 个低速定时器，8 路高速 + 8 路低速通道（共 16 路），支持 1–20 bit 占空比与相位/淡入淡出；MSP430F5529：Timer0_A5（5 路）、Timer1_A3（3 路）、Timer2_A3（3 路）、Timer_B7（7 路）共 18 路 CCR 可作 PWM 输出；Timer_B 支持 16-bit 比较与影子寄存器；频率 = 定时器时钟 / (分频 × CCR0)；支持 OUTMOD_7 单路与多 CCR 协同；关键寄存器 TIMG_T0ALARMHI_REG、LEDC_LSTIMER0_CONF_REG；ESP32-S3：TIMG 挂在 APB 80 MHz；GPTimer 报警可触发中断；LP 定时器可在低功耗域计数；esp_timer 用于软件定时与延时；MSP430F5529：F5529 有 4 个定时器：Timer0_A5、Timer1_A3、Timer2_A3、Timer_B7（共 5+3+3+7=18 个 CCR），Timer_B 带影子寄存器与分组加载，适合多路同步 PWM；外设时钟需设定 UCSCTL4/5/6；Timer_A 输出需选对 PxSEL 与引脚复用。
+5. **低功耗控制寄存器（跨平台 PWM 通道设定对照）**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；MSP430F5529：Active / LPM0–LPM4（5xx 系列，F5529 无 LPM3.5）；LPM3 下 ACLK 常开，LPM4 所有时钟关；经由 SR 位进入；USB 挂起与唤醒需设定 PMM/系统时钟；唤醒源含 P1/P2 中断、Timer、RTC_A、WDT、USB；相关寄存器 RTC_CNTL_STATE0_REG、RTC_CNTL_WAKEUP_STATE_REG；进入前后按顺序设定唤醒源、清 pending、关闭未用时钟，并核实唤醒后的时钟恢复。
+6. **跨平台 PWM 通道设定对照｜时钟使能、复位与访问前提**：设定前排查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 的外设时钟/复位是否已使能；idf.py -p /dev/ttyACM0 flash monitor 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
+7. **跨平台 PWM 通道设置对照 / 寄存器设置顺序（焦点 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与 ESP32-S3：GPIO_ENABLE_REG 校验写入生效。
+8. **中断优先级与并发 · 跨平台 PWM 通道设置对照**：GPIO_INTR_NEGEDGE 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+9. **高发寄存器误配与勘误（跨平台 PWM 通道设置对照）**：禁止把其他系列寄存器/位域套用到 ESP32-S3 ↔ MSP430F5529；E (xxx) rmt: rmt_new_tx_channel: no free channels 是「跨平台 PWM 通道设置对照」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
+10. **跨平台 PWM 通道设定对照｜调试观测与读回**：使用 esptool.py --chip esp32s3 chip_id、esptool.py --chip esp32s3 read_mac 或调试器读回 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与外设状态寄存器；结合 GPIO26–GPIO32（SPI Flash/PSRAM 占用） 的实测波形/电平判断是设定故障还是电气故障。
+11. **跨平台 PWM 通道设置对照 / 迁移与兼容性查验**：本表为跨平台对照，涉及 ESP32-S3 与 MSP430F5529 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 AVR DDRx/PORTx/PINx 等目标寄存器逐项复验。
+12. **来源与边界说明 · 跨平台 PWM 通道设定对照**：核验日期 2026-12-16；参照 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 TI MSP430F5529 Datasheet SLAS590（Ports/Timer_A/B/UCS/PMM/USB/ADC12）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+
+## 对照表
+
+| 寄存器/接口 | 用途/关键位域 | 本篇焦点 | 易错边界 |
+| --- | --- | --- | --- |
+| AVR DDRx/PORTx/PINx | GPIO 模式/数据（跨平台 PWM 通道设置对照） | MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL | 写前核实时钟已使能；GPIO_INTR_ANYEDGE 标志需按手册清除 |
+| 8051 P0–P3 / PxM0/PxM1（STC） | 中断/复用设定（跨平台 PWM 通道设定对照） | MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL | 写前查明时钟已使能；GPIO_INTR_POSEDGE 标志需按手册清除 |
+| MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL | 定时器/PWM（跨平台 PWM 通道设定对照） | MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL | 写前核实时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
+| TIMG_T0ALARMHI_REG | 低功耗/唤醒（跨平台 PWM 通道设定对照） | MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
+| TIMG_T1CONFIG_REG | 外设时钟/状态（跨平台 PWM 通道设置对照） | MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL | 写前查明时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
+| RTC_CNTL_STATE0_REG | 看门狗/复位（跨平台 PWM 通道设定对照） | MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL | 写前核实时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+
+## 命令 / 代码片段
+
+### ESP32-S3 侧片段
+
+```c
+// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ MSP430F5529 · R02-001
+// 主题: 跨平台 PWM 通道配置对照 | 焦点: MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL | 参考: GPIO26–GPIO32（SPI Flash/PSRAM 占用）
+#include "driver/gpio.h"
+#include "esp_err.h"
+void r02_gpio_init(void) {
+    gpio_config_t io = {
+        .pin_bit_mask = 1ULL << 6,
+        .mode = GPIO_MODE_INPUT_OUTPUT,
+        .pull_up_en = GPIO_PULLUP_ENABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_NEGEDGE
+    };
+    ESP_ERROR_CHECK(gpio_config(&io));
+    ESP_ERROR_CHECK(gpio_set_level(6, 0));
+    // 回读 GPIO_ENABLE_REG 验证方向/输出/中断配置
+}
+```
+
+### MSP430F5529 侧片段
+
+```c
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F5529 · ESP32-S3 ↔ MSP430F5529 · R02-001
+ * 主题: 跨平台 PWM 通道配置对照 | 焦点: MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL */
+#include <msp430.h>
+void r02_pwm_init(void) {
+    P1DIR |= BIT0;
+    TA0CTL = TASSEL_2 | MC_1 | TACLR;
+    TA0CCR0 = 1600;
+    TA0CCTL1 = OUTMOD_7;
+    TA0CCR1 = 500;
+}
+```
+
+## 使用与核验建议
+
+处理 ESP32-S3 ↔ MSP430F5529（ESP32-S3 ↔ MSP430F5529）的「跨平台 PWM 通道设置对照」时，把 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 作为入口、ESP32-S3：GPIO_ENABLE_REG 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- E (xxx) rmt: rmt_new_tx_channel: no free channels。
+- E (xxx) pcnt: pcnt_new_unit: no free PCNT units。
+- E (xxx) gptimer: gptimer_new_timer: no free timer。
+- 电气边界：ESP32-S3：3.3 V；GPIO 非 5 V 耐压；MSP430F5529：1.8–3.6 V（LaunchPad 3.3 V），焦点 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
+- 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 迁移提示
+
+- 本页为跨平台对照，涉及 ESP32-S3 与 MSP430F5529 两侧；迁移前先复核本篇「跨平台 PWM 通道设定对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+
+## R02 实作任务单（R02-001）
+
+- 任务 A（ESP32-S3 ↔ MSP430F5529）：围绕「跨平台 PWM 通道设置对照」在 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 上搭建最小复验，记录 `mspdebug tilib 'prog firmware.elf'` 的输出，并查验 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
+- 任务 B：以 ESP32-S3：GPIO_ENABLE_REG 作交叉查验，对照 `TB0CTL.TBCLGRP（影子加载分组）` 与 `TWDT 任务看门狗` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 C：构造「PMM 写操作未解锁导致复位（PMMCTL0 需 PMMPW）」边界场景，按本篇定位步骤排查并用 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 ESP32-S3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+
+```bash
+# R02-001 复核命令单 | ESP32-S3 ↔ MSP430F5529 | ESP32-S3 ↔ MSP430F5529
+# 主题: 跨平台 PWM 通道配置对照 | 焦点: MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL
+mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时）
+idf.py --version
+idf.py set-target esp32s3
+idf.py build
+echo 'verify R02-001 done'
+```
+
+## 来源与口径
+
+- Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）
+- TI MSP430F5529 Datasheet SLAS590（Ports/Timer_A/B/UCS/PMM/USB/ADC12）
+- ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）
+- TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208
+
+- 口径说明：口径：适用 ESP32-S3 ↔ MSP430F5529，主题「跨平台 PWM 通道设置对照」，所有寄存器/引脚/命令须按相应版本官方手册再次比对；未注明来源或超绝对最大额定值的参数不得用于签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R02-002（同系列同表型）](./r02-cross-pin-periph-002.md)

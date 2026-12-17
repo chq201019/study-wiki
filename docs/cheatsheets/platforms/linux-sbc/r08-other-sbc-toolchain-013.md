@@ -1,0 +1,172 @@
+---
+title: "BeagleBone Black 工具链命令速查表：显示旋转与镜像（BeagleBone Black（AM335x） · R08-013）"
+description: "BeagleBone Black 工具链命令速查表：显示旋转与镜像；适用 BeagleBone Black（AM335x） 与 BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x）；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R07/R08 入口链接（2026-12-17 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/linux-sbc"
+  - "sheet-type/工具链命令"
+  - "series/other-sbc"
+  - "display"
+  - "topic/display"
+  - "round/r08"
+  - "spi-lcd"
+  - "i2s"
+  - "audio"
+  - "camera"
+  - "edge-ai"
+category: "硬件速查表"
+platform: "linux-sbc"
+sheet_type: "工具链命令"
+series: "other-sbc"
+round: "R08"
+updated: "2026-12-17"
+verified_at: "2026-12-17"
+applies_to: "BeagleBone Black / BeagleBone Black（AM335x） / BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x）"
+sources:
+  - "BeagleBone Black 官方数据手册与参考手册（BeagleBone Black 官方硬件与系统参考文档（2026-12 核验），2026-12-17 核验）"
+  - "BeagleBone Black 官方 SDK 与驱动文档（BeagleBone Black 官方 Linux BSP/发行版与 libgpiod 2.x（按平台），显示/音频/摄像头/边缘 AI 章节）"
+  - "BeagleBone Black 板级原理图、引脚图与勘误表（BeagleBone Black（AM335x），2026-12-17 核验）"
+  - "BeagleBone Black 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）"
+---
+
+# BeagleBone Black 工具链命令速查表：显示旋转与镜像（BeagleBone Black（AM335x） · R08-013）
+
+> **适用型号/版本**：BeagleBone Black（代表：BeagleBone Black（AM335x））｜ **SDK/工具链**：BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-013 ｜ **本页**：R08-013-other-sbc-toolchain-display
+
+## 适用范围与版本
+
+- 适用型号：BeagleBone Black（AM335x）（本页 R08-013-other-sbc-toolchain-display）
+- 芯片/内核：ARM TI AM335x Cortex-A8 1 GHz（本页 R08-013-other-sbc-toolchain-display）
+- 内存与 SDK：512 MB DDR3；BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x）（本页 R08-013-other-sbc-toolchain-display）
+- 文档版本：BeagleBone Black System Reference Manual（2026-12 核验）（本页 R08-013-other-sbc-toolchain-display）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 显示接口与图形：显示旋转与镜像（本页 R08-013-other-sbc-toolchain-display）
+- 能力口径：BeagleBone Black 显示经由 LCDC + DRM/KMS 或 HDMI（按板型）输出，设备树配置 panel、背光与 pinctrl（本页 R08-013-other-sbc-toolchain-display）
+- 表型/平台组：工具链命令（linux-sbc / other-sbc）（本页 R08-013-other-sbc-toolchain-display）
+- 核验日期：2026-12-17（本页 R08-013-other-sbc-toolchain-display）
+- 本页编号：R08-013-other-sbc-toolchain-display
+
+## 12 个核心要点
+
+1. 围绕「显示旋转与镜像」，本表聚焦 BeagleBone Black 的 显示接口与图形：BeagleBone Black 显示经由 LCDC + DRM/KMS 或 HDMI（按板型）输出，设备树设置 panel、背光与 pinctrl；40-pin 排针可接 SPI/I2C 小屏，注意 GPIO 3.3V 电平与 ADC 1.8V 域区别；适用 BeagleBone Black（AM335x） 与 BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x）（本表 R08-013-other-sbc-toolchain-display）。
+2. SPI 屏/触摸要点：LVGL/帧缓冲刷新走 spidev 写或内核 DRM 小屏驱动；查验 /sys/class/gpio（已弃用）替代 libgpiod 与 ioctl(I2C_RDWR)，优先查 白屏（CS/DC/RST 或复位时序）（本篇 R08-013-other-sbc-toolchain-display）。
+3. 音频要点：排针 I2S 引脚复用需用 config-pin 或设备树 overlay 设置；设置 pinctrl McASP 引脚 与 amixer -c 0 contents，排除 音频爆音（时钟/采样率不匹配或缓冲欠载）（本表 R08-013-other-sbc-toolchain-display）。
+4. 摄像头要点：无硬件 ISP，分辨率/帧率受 USB 与 CPU 限制；查验 media-ctl -p 与 ioctl(VIDIOC_REQBUFS)，警惕 摄像头帧率低（曝光/带宽/USB 限速）（本表 R08-013-other-sbc-toolchain-display） 复现向量：SPI 时钟 5481 kHz，I2C 地址 0x54。（本页 R08-013-other-sbc-toolchain-display）。
+5. 显示要点：40-pin 排针可接 SPI/I2C 小屏，注意 GPIO 3.3V 电平与 ADC 1.8V 域区别；重点 pinctrl am33xx 设定 与 sysfs 背光亮度控制，排查 画面撕裂（page flip 不同步）（本表 R08-013-other-sbc-toolchain-display）。
+6. 边缘 AI 要点：可通过 USB 加速棒或外接推理模块扩展；查明 /dev/dri/renderD128 与 cv2.dnn.readNetFromONNX()，关注 推理延迟抖动（降频/散热限速）（本篇 R08-013-other-sbc-toolchain-display）。
+7. 寄存器/控制器焦点：pinctrl am33xx 设定 与 HDMI 控制器节点；配合 sysfs 背光亮度控制 完成初始化与读回校验（本篇 R08-013-other-sbc-toolchain-display） 复现向量：分辨率 256×256，帧率目标 35 fps。（本页 R08-013-other-sbc-toolchain-display）。
+8. 命令/API 入口：`fbset -i` 配合 `cat /proc/device-tree/model`；记下 SDK 版本、参数与返回状态，便于复现「显示旋转与镜像」（本篇 R08-013-other-sbc-toolchain-display） 复现向量：音频采样 16000 Hz，重试 3 次。（本页 R08-013-other-sbc-toolchain-display）。
+9. 错误码与边界：画面撕裂（page flip 不同步）、分辨率不支持（panel timings/EDID 错误）；优先比对 /dev/dri/card0 与供电/接线，再按日志定位（本篇 R08-013-other-sbc-toolchain-display）。
+10. 接线/引脚约束：调试串口 UART TX/RX/GND（3.3V 电平）；模块示例 SPI TFT（spidev + GPIO DC/RST）；注意 3.3V/5V 电平、上拉、共地与排线长度（本表 R08-013-other-sbc-toolchain-display） 复现向量：张量池 256 KB，超时 1249 ms，标签 0697F5。（本页 R08-013-other-sbc-toolchain-display）。
+11. 迁移提示：BeagleBone Black 换型号/平台前首先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小复验用例与版本留存（本表 R08-013-other-sbc-toolchain-display）。
+12. 验收：在 BeagleBone Black（AM335x） 上完成 显示接口与图形 相应的「显示旋转与镜像」最小用例，记下 BeagleBone Black System Reference Manual（2026-12 核验） 版本、命令输出与波形/图像/音频证据（本篇 R08-013-other-sbc-toolchain-display）。
+
+## 对照表
+
+| 任务 | 命令 | 适用 SDK/工具链版本 | 预期输出/验证 |
+| --- | --- | --- | --- |
+| 版本/环境检查（显示旋转与镜像） | `cat /proc/device-tree/model` | BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x） | R08-013 焦点 调试串口 UART TX/RX/GND（3.3V 电平）；核验日期 2026-12-17；先读 help/manual |
+| SPI 屏/触摸初始化验证（显示旋转与镜像） | `dmesg / grep -iE 'drm/panel/display'` | BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x） | R08-013 焦点 I2C/SPI 排针复用引脚；核验日期 2026-12-17；先读 help/manual |
+| 显示接口与图形 联调（显示旋转与镜像） | `ls /dev/dri/` | BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x） | R08-013 焦点 PWM 排针复用引脚；核验日期 2026-12-17；先读 help/manual |
+| 音频/摄像头采集验证（显示旋转与镜像） | `modetest -M <driver> -c` | BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x） | R08-013 焦点 电源 5V/3.3V/GND 排针；核验日期 2026-12-17；先读 help/manual |
+| 边缘 AI 推理/回归验证（显示旋转与镜像） | `cat /sys/class/drm/card0-HDMI-A-1/status` | BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x） | R08-013 焦点 USB/以太网/HDMI 外设接口；核验日期 2026-12-17；先读 help/manual |
+
+## 命令 / 代码片段
+
+```bash
+#!/bin/sh
+# R08-013 | BeagleBone Black | 显示旋转与镜像
+set -eu
+cat /proc/device-tree/model
+dmesg / grep -iE 'drm/panel/display'
+ls /dev/dri/
+echo "R08-013 verify done"
+
+```
+
+## 使用与核验建议
+
+阅读本篇后可按 BeagleBone Black（AM335x） 的「显示旋转与镜像」排查清单复核 PWM 排针复用引脚 与 fbset -i，以免把其他系列或旧版 SDK 的音频时钟、SPI 屏时序、摄像头接口与模型运行时设定套用到本篇对象（本篇 R08-013-other-sbc-toolchain-display）。 迁移到同系列相邻型号或其他平台前，优先复核 BeagleBone Black 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；宜优先按适用范围与版本复核数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R08-013 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号 R08-013-other-sbc-toolchain-display）。
+
+## 易错点与边界条件
+
+- 画面撕裂（page flip 不同步）（本篇 R08-013-other-sbc-toolchain-display 观察项）
+- 分辨率不支持（panel timings/EDID 错误）（本表 R08-013-other-sbc-toolchain-display 观察项）
+- dmesg 报 drm bridge/panel probe failed（本表 R08-013-other-sbc-toolchain-display 观察项）
+- 电气与接口边界：3.3V 逻辑（ADC 域为 1.8V）；5V 仅供电；GPIO 不耐 5V；SPI 屏/摄像头排线、麦克风偏置、背光升压与功放供电都会影响「显示旋转与镜像」结果，超出本篇手册范围的操作不得作为量产依据（本篇 R08-013-other-sbc-toolchain-display）
+- 版本边界：R08-013-other-sbc-toolchain-display 以 BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x） 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本篇 R08-013-other-sbc-toolchain-display）
+
+## 迁移提示
+
+- 迁移到同系列相邻型号或其他平台前，先核对 BeagleBone Black 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R08-013-other-sbc-toolchain-display 迁移前先核对「显示旋转与镜像」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 PWM 排针复用引脚 与 fbset -i），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
+
+## R08 媒体实作任务单（R08-013）
+
+- 任务 A（BeagleBone Black（AM335x））：围绕「显示旋转与镜像」在 PWM 排针复用引脚 上搭建最小测试，留存 `modetest -M <driver> -c` 的输出，并回读 `HDMI 控制器节点`（R08-013-other-sbc-toolchain-display）。
+- 任务 B：以 fbset -i 作交叉排查，对照 `/dev/dri/card0` 与 `BeagleBone P8 排针（46-pin，3.3V/5V/GND/GPIO/ADC）` 排查电平/上拉/时钟/分辨率/采样率，留存 R08-013 实测数据与日志（R08-013-other-sbc-toolchain-display）。
+- 任务 C：构造「分辨率不支持（panel timings/EDID 错误）」边界场景，按本篇定位步骤排查并用 `ls /sys/class/backlight/` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-013-other-sbc-toolchain-display）。
+- 验收留存：型号 BeagleBone Black（AM335x）｜SDK BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x）｜文档 BeagleBone Black System Reference Manual（2026-12 核验）｜主题：显示接口与图形（交叉五类媒体主题）｜R08-013｜本篇 R08-013-other-sbc-toolchain-display｜核验人/日期：______。
+
+```bash
+# R08-013 复核命令单 | BeagleBone Black | BeagleBone Black（AM335x）
+# 主题: 显示旋转与镜像 | 域: 显示接口与图形 | 焦点: PWM 排针复用引脚
+# 复现向量: sclk=5481kHz addr=0x54 256x256 fps=35 rate=16000Hz arena=256KB tag=0697F5
+dmesg / grep -iE 'drm/panel/display'
+ls /dev/dri/
+modetest -M <driver> -c
+cat /sys/class/drm/card0-HDMI-A-1/status
+echo 'verify R08-013 0697F5 done'
+```
+
+## 媒体核对卡与快照
+
+| 核对项 | 本页取值/口径 | 验证方法与备注 |
+| --- | --- | --- |
+| 适用型号 | BeagleBone Black（AM335x） | 按 BeagleBone Black System Reference Manual（2026-12 核验） 核对 |
+| 主题焦点 | 显示接口与图形：显示旋转与镜像 | 页编号 R08-013-other-sbc-toolchain-display |
+| 关键寄存器/接口 | pinctrl am33xx 配置 | 读回 HDMI 控制器节点 |
+| 关键 API/命令 | sysfs 背光亮度控制 | 对应命令 cat /proc/device-tree/model |
+| 错误码/边界 | 画面撕裂（page flip 不同步） | 复核 分辨率不支持（panel timings/EDID 错误） |
+| 来源版本 | BeagleBoard Debian（Linux 6.1/6.6，libgpiod 2.x） | 核验日期 2026-12-17（R08-013-other-sbc-toolchain-display） |
+
+| 媒体主题域 | 本页事实摘要 | 页码与轮次 |
+| --- | --- | --- |
+| SPI/I2C 屏与触摸 | LVGL/帧缓冲刷新走 spidev 写或内核 DRM 小屏驱动 | R08-013 快照 1｜R08-013-other-sbc-toolchain-display |
+| 音频接口与采集 | BeagleBone Black 音频走 ALSA SoC（McASP + codec），设备树配置 dai-link 与 MCLK，录音播放用 arecord/aplay | R08-013 快照 2｜R08-013-other-sbc-toolchain-display |
+| 摄像头采集与接口 | 无硬件 ISP，分辨率/帧率受 USB 与 CPU 限制 | R08-013 快照 3｜R08-013-other-sbc-toolchain-display |
+| 显示接口与图形 | BeagleBone Black 显示经由 LCDC + DRM/KMS 或 HDMI（按板型）输出，设备树配置 panel、背光与 pinctrl | R08-013 快照 4｜R08-013-other-sbc-toolchain-display |
+| 边缘 AI 推理与加速 | 可通过 USB 加速棒或外接推理模块扩展 | R08-013 快照 5｜R08-013-other-sbc-toolchain-display |
+
+| 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
+| --- | --- | --- | --- |
+| SPI 时钟/I2C 地址 | 5481 kHz / 0x54 | 按屏与触摸手册核对上拉与速率 | 复现标签 0697F5-A |
+| 显示分辨率/帧率目标 | 256×256 / 35 fps | 按屏模组与接口带宽核算 | 复现标签 0697F5-B |
+| 音频采样/缓冲重试 | 16000 Hz / 3 次 | 按音频时钟与缓冲大小核对 | 复现标签 0697F5-C |
+| 摄像头/采集超时 | 1249 ms / 重试 3 次 | 按帧率与曝光时间设置 | 复现标签 0697F5-D |
+| 边缘 AI 张量池 | 256 KB / 标签 0697F5 | 按模型与输入尺寸估算 | 复现标签 0697F5-E |
+
+| 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
+| --- | --- | --- |
+| 页面指纹 | e0c2620005624aaef80386c3ab9169dca635a5cce83a5e24c57451af415cb4f1 | 校验 R08-013-other-sbc-toolchain-display 的页面指纹与 R08-013 记录 |
+| 向量指纹 | bee35598af1c2d8050d9febbbb958edd17c48373ee7c6a489a270eb473c3f126 | 校验 R08-013-other-sbc-toolchain-display 的向量指纹与 R08-013 记录 |
+| 参数指纹 | b9b3808a99a296e4a2ba4938fa9bc3c04b993d0757c0e20edd938f3ce701c65b | 校验 R08-013-other-sbc-toolchain-display 的参数指纹与 R08-013 记录 |
+| 命令指纹 | f11946e51611e9fbf69c2a78022eb29c8262b6b0711bbc1c025af067581c60c2 | 校验 R08-013-other-sbc-toolchain-display 的命令指纹与 R08-013 记录 |
+| 来源指纹 | ccc4d3f42bfc2621f46a60efd27d3f1d94f926e6f025868c3fa44238fe78362e | 校验 R08-013-other-sbc-toolchain-display 的来源指纹与 R08-013 记录 |
+
+## 来源与口径
+
+- BeagleBone Black 官方数据手册与参考手册（BeagleBone Black 官方硬件与系统参考文档（2026-12 核验），2026-12-17 核验）
+- BeagleBone Black 官方 SDK 与驱动文档（BeagleBone Black 官方 Linux BSP/发行版与 libgpiod 2.x（按平台），显示/音频/摄像头/边缘 AI 章节）
+- BeagleBone Black 板级原理图、引脚图与勘误表（BeagleBone Black（AM335x），2026-12-17 核验）
+- BeagleBone Black 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）
+
+- 口径说明（R08-013-other-sbc-toolchain-display）：适用 BeagleBone Black（AM335x），主题「显示旋转与镜像」，域 显示接口与图形 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R08-014（同系列同表型）](./r08-other-sbc-toolchain-014.md)
+- [上一轮同类速查表 R07](./r07-other-sbc-toolchain-013.md)

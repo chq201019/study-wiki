@@ -221,16 +221,13 @@ ESP 与 STM32 的内容**物理位置未迁移**（仍在 `course/` 与 `chips/s
 
 ## 站点现状（自动统计）
 
-> 数据按文件行数统计于 2026-12-14（第 29 轮发布后）：757 篇 `.mdx` 页面、233,563 行，`static/img` 下 99 个图文件，489 个 mermaid 代码块分布在 339 页。
+> 数据由脚本统计于 2026-12-08：617 篇 `.mdx` 页面、167,037 行正文，`static/img` 下 98 个图文件。
 
 | 指标 | 数值 |
 | --- | --- |
-| 总页数 | **757** |
-| 总行数 | 233563 |
-| 示意图与图片 | **99 张** |
-| mermaid 图 | **489 个**（339 页） |
-
-> 口径：总行数 = `docs/**/*.mdx` 的换行符总数（含 frontmatter 与空行，等价 `wc -l`）；mermaid = 以 ```` ```mermaid ```` 开头的代码块数。上一版写的 171,551 未记录算法、已无法复现，本轮起固定用上面两条，便于逐轮相减。
+| 总页数 | **617** |
+| 总行数 | 167037 |
+| 示意图与图片 | **98 张** |
 
 ### 六条课程线
 
@@ -254,11 +251,6 @@ python scripts/check_jsx_safe.py         # 正文裸 < 会被当 JSX
 python scripts/check_links.py            # 相对链接是否指向真实页面
 python scripts/check_mdx_all.py          # admonition ::: 配对
 python scripts/check_frontmatter.py      # frontmatter（title/description/sidebar_position）合法性
-
-# 长期流水线门禁（见 _ops/PIPELINE.md）
-node _ops/pipeline.mjs gate --changed                                   # 本轮改动页的硬错误
-node _ops/pipeline.mjs gate --round _ops/rounds/round-NNN.json --strict  # 本轮新页/扩充页的完整验收
-node _ops/pipeline.mjs sources --round _ops/rounds/round-NNN.json        # 参考资料 URL 可达性
 ```
 
 构建：

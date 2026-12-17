@@ -1,0 +1,208 @@
+---
+title: "C01 安装与 Cargo · 章节索引"
+description: "C01 安装与 Cargo 章节索引：从 rustup 工具链、目标三元组到 Cargo 工程、workspace 与交叉编译，建立可复现的 Rust 开发基座"
+tags:
+  - "round/r01"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "c01-install-cargo"
+category: "Rust 教程"
+round: "R01"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+---
+
+# C01 安装与 Cargo
+
+> 本章共 **40 节**。从 rustup 工具链、目标三元组到 Cargo 工程、workspace 与交叉编译，建立可复现的 Rust 开发基座。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 本章节目
+
+1. [C01 安装与 Cargo s01：rustup 安装与验证](./r01-s01-rustup-install.md) — `s01`
+2. [C01 安装与 Cargo s02：工具链切换 stable/beta/nightly](./r01-s02-toolchain-switch.md) — `s02`
+3. [C01 安装与 Cargo s03：target 三元组与交叉目标](./r01-s03-target-triples.md) — `s03`
+4. [C01 安装与 Cargo s04：PATH 与 rustup 环境变量](./r01-s04-path-env.md) — `s04`
+5. [C01 安装与 Cargo s05：国内镜像与网络配置](./r01-s05-mirror-config.md) — `s05`
+6. [C01 安装与 Cargo s06：rust-analyzer 与 IDE 配置](./r01-s06-rust-analyzer.md) — `s06`
+7. [C01 安装与 Cargo s07：cargo 与 rustc 版本诊断](./r01-s07-version-diagnose.md) — `s07`
+8. [C01 安装与 Cargo s08：安装常见报错排查](./r01-s08-install-errors.md) — `s08`
+9. [C01 安装与 Cargo s09：Cargo.toml 结构与元数据](./r01-s09-cargo-toml.md) — `s09`
+10. [C01 安装与 Cargo s10：crate 类型与目录布局](./r01-s10-crate-layout.md) — `s10`
+11. [C01 安装与 Cargo s11：依赖声明与版本语义](./r01-s11-dependencies.md) — `s11`
+12. [C01 安装与 Cargo s12：Cargo.lock 与可复现构建](./r01-s12-cargo-lock.md) — `s12`
+13. [C01 安装与 Cargo s13：feature 开关与条件编译](./r01-s13-features.md) — `s13`
+14. [C01 安装与 Cargo s14：profile 配置 dev 与 release](./r01-s14-profiles.md) — `s14`
+15. [C01 安装与 Cargo s15：cargo add/remove/update/tree](./r01-s15-cargo-add-update-tree.md) — `s15`
+16. [C01 安装与 Cargo s16：离线模式与 vendor](./r01-s16-offline-vendor.md) — `s16`
+17. [C01 安装与 Cargo s17：镜像源与稀疏索引排错](./r01-s17-sparse-mirror-debug.md) — `s17`
+18. [C01 安装与 Cargo s18：cargo new/init 模板与忽略文件](./r01-s18-cargo-new-init.md) — `s18`
+19. [C01 安装与 Cargo s19：workspace 结构与根 Cargo.toml](./r01-s19-workspace-layout.md) — `s19`
+20. [C01 安装与 Cargo s20：路径依赖与相对路径](./r01-s20-path-deps.md) — `s20`
+21. [C01 安装与 Cargo s21：多成员 crate 依赖共享](./r01-s21-shared-deps.md) — `s21`
+22. [C01 安装与 Cargo s22：workspace 发布与版本统一](./r01-s22-workspace-version.md) — `s22`
+23. [C01 安装与 Cargo s23：成员组织与职责边界](./r01-s23-member-org.md) — `s23`
+24. [C01 安装与 Cargo s24：workspace 常见报错](./r01-s24-workspace-errors.md) — `s24`
+25. [C01 安装与 Cargo s25：build.rs 与代码生成](./r01-s25-build-rs.md) — `s25`
+26. [C01 安装与 Cargo s26：交叉编译配置 .cargo/config.toml](./r01-s26-cross-config.md) — `s26`
+27. [C01 安装与 Cargo s27：linker 与 objcopy/objdump](./r01-s27-linker-objcopy.md) — `s27`
+28. [C01 安装与 Cargo s28：target 配置与自定义 JSON target](./r01-s28-custom-target.md) — `s28`
+29. [C01 安装与 Cargo s29：嵌入式目标初探 thumbv7m](./r01-s29-embedded-target-first.md) — `s29`
+30. [C01 安装与 Cargo s30：probe-rs 与烧录配置](./r01-s30-probe-rs-run.md) — `s30`
+31. [C01 安装与 Cargo s31：工具链诊断一：rustup which 与 PATH](./r01-s31-diag-rustup-which.md) — `s31`
+32. [C01 安装与 Cargo s32：工具链诊断二：target 安装核对](./r01-s32-diag-target-list.md) — `s32`
+33. [C01 安装与 Cargo s33：工具链诊断三：Cargo.lock 冲突](./r01-s33-diag-lock-conflict.md) — `s33`
+34. [C01 安装与 Cargo s34：工具链诊断四：feature 冲突](./r01-s34-diag-feature-conflict.md) — `s34`
+35. [C01 安装与 Cargo s35：工具链诊断五：镜像与离线构建](./r01-s35-diag-mirror-offline.md) — `s35`
+36. [C01 安装与 Cargo s36：CI 缓存与构建加速](./r01-s36-ci-cache.md) — `s36`
+37. [C01 安装与 Cargo s37：版本固定与 rust-toolchain.toml](./r01-s37-pin-toolchain.md) — `s37`
+38. [C01 安装与 Cargo s38：workspace 迁移步骤](./r01-s38-workspace-migration.md) — `s38`
+39. [C01 安装与 Cargo s39：章末项目设计：多 crate workspace 计算器](./r01-s39-project-design.md) — `s39`
+40. [C01 安装与 Cargo s40：章末项目实现、测试与复盘](./r01-s40-project-impl.md) — `s40`
+
+## 本章要点
+
+- rustup 同时管理工具链、目标三元组与组件，rust-toolchain.toml 可以把版本固定到仓库，避免不同机器解析出不同编译器。
+- Cargo.toml 描述包元数据、依赖与 feature，Cargo.lock 记录精确解析结果，二进制项目应把二者都提交到版本库。
+- edition 决定语言兼容性边界，2024 edition 需要 rustc 1.85 及以上，并且可以在同一个 workspace 中按包分别声明。
+- 交叉编译依赖目标三元组，例如 thumbv7m-none-eabi 对应 Cortex-M3，aarch64-unknown-linux-musl 对应静态链接的 ARM64 Linux。
+- .cargo/config.toml 可以为特定 target 指定 linker、runner 与 rustflags，把平台相关参数从命令行沉淀到工程配置中。
+- workspace 用根 Cargo.toml 的 members 统一管理多个 crate，成员共享 target 目录与 Cargo.lock，依赖解析更加一致。
+- build.rs 在编译前运行，适合生成绑定代码或写入版本信息，但必须用 cargo:rerun-if-changed 精确声明重跑条件。
+- cargo tree、cargo metadata 与 rustup show 是排查依赖冲突、feature 合并和工具链错位的常用诊断入口。
+
+## 常见错误与排查提示
+
+- PATH 中残留旧版本 rustc 遮蔽了 rustup shim，表现为 rustup 显示正确而 cargo 仍调用系统旧编译器。
+- 目标三元组未安装标准库，编译时出现 can't find crate for core，需要先执行 rustup target add。
+- 误删或手工合并 Cargo.lock 导致依赖版本漂移，应在版本控制中保留并由 cargo update 精确升级。
+- 镜像配置缺少 sparse+https 前缀或证书路径错误，导致索引更新失败但仍误以为是网络问题。
+
+[//]: # (R02_CHAPTER_START)
+## R02 章节入口（第 2 层 R02）
+
+> 本章「C01 安装与 Cargo」在 R02 没有新增正文节；保留 R01 的 40 节与全部链接，R01 40 节 + R02 0 节 = 累计 **40** 节正文（本索引页不计入）。R02 新增的 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C03 所有权与移动](../c03-ownership-move/index.mdx) 与 [C04 借用与引用](../c04-borrowing-references/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 40 | 保留 `r01-*` 页面与计数 |
+| R02 | 0 | 本轮未在 C01 新增正文节 |
+| 合计 | 40 | 不含本索引页与目录页 |
+
+[//]: # (R02_CHAPTER_END)
+
+[//]: # (R03_CHAPTER_START)
+## R03 章节入口（第 2 层 R03）
+
+> 本章「C01 安装与 Cargo」在 R03 没有新增正文节；保留 R01 的 40 节与 R02 的入口说明，R01 40 节 + R02 0 节 + R03 0 节 = 累计 **40** 节正文（本索引页不计入）。R03 新增的 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C05 生命周期](../c05-lifetimes/index.mdx) 与 [C06 结构体、枚举与模式匹配](../c06-structs-enums-patterns/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 40 | 保留 `r01-*` 页面与计数 |
+| R02 | 0 | R02 未在本章新增正文节 |
+| R03 | 0 | 本轮未在 C01 新增正文节 |
+| 合计 | 40 | 不含本索引页与目录页 |
+
+[//]: # (R03_CHAPTER_END)
+
+[//]: # (R04_CHAPTER_START)
+## R04 章节入口（第 2 层 R04）
+
+> 本章「C01 安装与 Cargo」在 R04 没有新增正文节；保留 R01 的 40 节、R02 的 0 节与 R03 的 0 节，累计 **40** 节正文（本索引页不计入）。R04 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C07 Trait 与泛型](../c07-traits-generics/index.mdx) 与 [C08 集合与迭代器](../c08-collections-iterators/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 40 | 保留 `r01-*` 页面与计数 |
+| R02 | 0 | 保留 `r02-*` 页面与计数 |
+| R03 | 0 | 保留 `r03-*` 页面与计数 |
+| R04 | 0 | 本轮未在 C01 新增正文节 |
+| 合计 | 40 | 不含本索引页与目录页 |
+
+[//]: # (R04_CHAPTER_END)
+
+[//]: # (R05_CHAPTER_START)
+## R05 章节入口（第 2 层 R05）
+
+> 本章「C01 安装与 Cargo」在 R05 没有新增正文节；保留 R01 的 40 节、R02 的 0 节、R03 的 0 节与 R04 的 0 节，累计 **40** 节正文（本索引页不计入）。R05 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C09 智能指针](../c09-smart-pointers/index.mdx) 与 [C10 错误处理](../c10-error-handling/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 40 | 保留 `r01-*` 页面与计数 |
+| R02 | 0 | 保留 `r02-*` 页面与计数 |
+| R03 | 0 | 保留 `r03-*` 页面与计数 |
+| R04 | 0 | 保留 `r04-*` 页面与计数 |
+| R05 | 0 | 本轮未在 C01 新增正文节 |
+| 合计 | 40 | 不含本索引页与目录页 |
+
+[//]: # (R05_CHAPTER_END)
+
+[//]: # (R06_CHAPTER_START)
+## R06 章节入口（第 2 层 R06）
+
+> 本章「C01 安装与 Cargo」在 R06 没有新增正文节；保留 R01 的 40 节、R02 的 0 节、R03 的 0 节、R04 的 0 节与 R05 的 0 节，累计 **40** 节正文（本索引页不计入）。R06 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C11 模块与 Crate](../c11-modules-crates/index.mdx) 与 [C12 测试与质量](../c12-testing-quality/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 40 | 保留 `r01-*` 页面与计数 |
+| R02 | 0 | 保留 `r02-*` 页面与计数 |
+| R03 | 0 | 保留 `r03-*` 页面与计数 |
+| R04 | 0 | 保留 `r04-*` 页面与计数 |
+| R05 | 0 | 保留 `r05-*` 页面与计数 |
+| R06 | 0 | 本轮未在 C01 新增正文节 |
+| 合计 | 40 | 不含本索引页与目录页 |
+
+[//]: # (R06_CHAPTER_END)
+
+[//]: # (R07_CHAPTER_START)
+## R07 章节入口（第 2 层 R07）
+
+> 本章「C01 安装与 Cargo」在 R07 没有新增正文节；保留 R01 的 40 节、R02 的 0 节、R03 的 0 节、R04 的 0 节、R05 的 0 节与 R06 的 0 节，累计 **40** 节正文（本索引页不计入）。R07 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C13 并发编程](../c13-concurrency/index.mdx) 与 [C14 异步编程](../c14-async/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 40 | 保留 `r01-*` 页面与计数 |
+| R02 | 0 | 保留 `r02-*` 页面与计数 |
+| R03 | 0 | 保留 `r03-*` 页面与计数 |
+| R04 | 0 | 保留 `r04-*` 页面与计数 |
+| R05 | 0 | 保留 `r05-*` 页面与计数 |
+| R06 | 0 | 保留 `r06-*` 页面与计数 |
+| R07 | 0 | 本轮未在 C01 新增正文节 |
+| 合计 | 40 | 不含本索引页与目录页 |
+
+[//]: # (R07_CHAPTER_END)
+
+[//]: # (R08_CHAPTER_START)
+## R08 章节入口（第 2 层 R08）
+
+> 本章「C01 安装与 Cargo」在 R08 没有新增正文节；保留 R01–R07 的 40 节正文，累计 **40** 节（本索引页不计入）。R08 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C15 宏与元编程](../c15-macros-metaprogramming/index.mdx) 与 [C16 Unsafe 与 FFI](../c16-unsafe-ffi/index.mdx)。
+
+### 累计节数统计
+
+| 批次 | 正文节数 | 说明 |
+| --- | ---: | --- |
+| R01 | 40 | 保留 `r01-*` 页面与计数 |
+| R02 | 0 | 保留 `r02-*` 页面与计数 |
+| R03 | 0 | 保留 `r03-*` 页面与计数 |
+| R04 | 0 | 保留 `r04-*` 页面与计数 |
+| R05 | 0 | 保留 `r05-*` 页面与计数 |
+| R06 | 0 | 保留 `r06-*` 页面与计数 |
+| R07 | 0 | 保留 `r07-*` 页面与计数 |
+| R08 | 0 | 本轮未在 C01 新增正文节 |
+| 合计 | 40 | 不含本索引页与目录页 |
+
+[//]: # (R08_CHAPTER_END)

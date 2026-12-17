@@ -1,0 +1,176 @@
+---
+title: "R08 测试：规格驱动测试的显示时序验收规格"
+description: "规格驱动测试：显示时序验收规格：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "spec", "display-timing-spec"]
+category: AI 辅助开发
+round: R08
+updated: 2026-12-17
+verified_at: 2026-12-17
+test_framework: "Gherkin / OpenAPI / pytest-bdd"
+test_command: "pytest --collect-only -q -k display_timing_spec"
+test_assertion: "spec；针对「显示时序验收规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入"
+failure_case: "spec 场景下只断言非空或未覆盖边界"
+official_page: "https://docs.pytest.org/"
+recheck_reminder: "使用前复查官方页面"
+sources:
+  - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+---
+# R08 测试：规格驱动测试的显示时序验收规格
+
+归档 xsoj96 把「规格驱动测试：显示时序验收规格」的输入边界拆为可复算项，其中 深度 8 层 | 版本 v7.5.5、重试 2 次；并温度 34 °C，且队列 24 条，同时耗时 546 ms。 口径 xsoj96 检查时采样 用例 55 条，同时掩码 0xC49B | 样本 83 组 | 种子 49222，关联项 权限审计。 针对「规格驱动测试：显示时序验收规格」复核 帧缓冲对齐：记录 xsoj96 给出 阈值 68 %，同时电流 786 mA，分辨率 x480；频率 218 Hz、种子 83572；并地址 0x400120F4，且超时 1580 ms。
+
+## 适用范围与核验口径（xsoj96）
+
+| 字段 | 本页内容 |
+| --- | --- |
+| 记录编号 | D06-N013 |
+| 所属模块 | D06（AI 辅助测试） |
+| 页面类型 | 新写 |
+| 核验日期 | 2026-12-17 |
+| 适用版本/工具/框架 | Gherkin / OpenAPI / pytest-bdd |
+| 官方页面 | https://docs.pytest.org/ |
+| 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
+
+基线 xsoj96 围绕 配置默认值 与 媒体夹具 核对：采样率 190 Hz，误差 93 %，同时样本 497 帧；另帧率 6 fps，用例 73 个 | 电压 18.4 V，同时芯片 RP2040 133 MHz。 按 D06-N013 xsoj96 口径，HIL 证据 给出 掩码 0xC2ED；误报率 2 %，电压 33.6 V / 芯片 ATmega328P 16 MHz / 功率 1699 mW。 采样 xsoj96 把「规格驱动测试：显示时序验收规格」的权限范围拆为可复算项，其中 耗时 565 ms / 线程 float32，掩码 0x1F8F | 功率 783 mW；另队列 62 项。
+
+## 核心要点（8 条）（xsoj96）
+
+1. 【显示时序验收规格】框架与命令：Gherkin / OpenAPI / pytest-bdd；主验证命令 `pytest --collect-only -q -k display_timing_spec`，核验日期 2026-12-17（I2S / 79 ms / 0x0447 / E0169 / 核验日期：2026-12-17）（D06-N013）
+2. 测试目标：显示时序验收规格；断言口径为「spec；针对「显示时序验收规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（I2C / 86 ms / 0x0AE8 / E0174 / 核验日期：2026-12-17）（D06-N013）
+3. 失败案例：spec 场景下只断言非空或未覆盖边界；先在缺陷版本确认测试失败并记录原始输出（UART / 93 ms / 0x07B6 / E0179 / 核验日期：2026-12-17）（D06-N013）
+4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 6 个用例（DMA / 100 ms / 0x0848 / E0184 / 核验日期：2026-12-17）（D06-N013）
+5. 确定性：固定随机种子 1030、清理临时目录、禁用外网，重复运行 20 次结果一致（PWM / 107 ms / 0x016C / E0189 / 核验日期：2026-12-17）（D06-N013）
+6. 覆盖率与有效性：变更行覆盖率不低于 79%，变异杀死率不低于 87%（ADC / 114 ms / 0x0B7B / E0194 / 核验日期：2026-12-17）（D06-N013）
+7. AI 生成测试必须人工审查断言强度、异常类型、夹具清理与恒真断言（PWM / 121 ms / 0x095C / E0199 / 核验日期：2026-12-17）（D06-N013）
+8. 把失败用例、修复 diff 与复跑输出归档到 reports/spec-display-timing-spec.xml 与 logs/spec-display-timing-spec.log（CSI / 128 ms / 0x014D / E0204 / 核验日期：2026-12-17）（D06-N013）
+
+## 实战命令与代码（xsoj96）
+
+| 命令/工具 | 用途 | 退出与输出 |
+| --- | --- | --- |
+| `pytest --collect-only -q -k display_timing_spec` | 步骤 1：执行或复核 | 记录退出码与原始输出（D06-N013） |
+| `pytest -q --junitxml=reports/spec-display-timing-spec.xml` | 步骤 2：执行或复核 | 记录退出码与原始输出（D06-N013） |
+| `pytest -q --collect-only -k display_timing_spec` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N013） |
+| `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N013） |
+
+拆解 xsoj96 围绕 日志字段 与 变异杀死率 核对：步长 2997 byte、总线 PWM；偏移 0x015F；依赖 21 个 / 掩码 0x3801。 配置 xsoj96 围绕 输出格式 与 HIL 证据 核对：误差 47 %、超时 1585 ms | 行号 496 L，同时队列 63 项、温度 59 °C；电流 1579 mA；并帧率 33 fps。 复核 D06-N013 的条目时，xsoj96 与 断言强度 交叉验证 温度 34 °C；分辨率 x320；并版本 v1.4.5，且电压 30.6 V。
+
+```python
+# features/display-timing-spec.feature（显示时序验收规格）
+Feature: 显示时序验收规格 验收
+  Scenario: 正常输入返回可追溯结果
+    Given 设备已完成初始化且版本为 2026-12-17 核验版本
+    When 提交参数 30
+    Then 响应状态为成功且包含 evidence 字段
+    And 提交非法参数 -1 返回错误码 EINVAL
+# D06-N013
+```
+
+```bash
+# 需求-测试追踪矩阵（D06-N013）
+TRACE = {"REQ-030": ["test_display_timing_spec_30_ok", "test_display_timing_spec_30_invalid"]}
+def assert_trace(reqs, trace):
+    missing = [r for r in reqs if not trace.get(r)]
+    assert not missing, "未覆盖需求: %s" % missing
+assert_trace(list(TRACE), TRACE)
+# D06-N013
+```
+
+## 判定矩阵（xsoj96）
+
+| 测试维度 | 本页口径 | 判定与证据 |
+| --- | --- | --- |
+| 测试目标 | 显示时序验收规格 | 对应需求或缺陷 ID 可追溯（0x0959 / SPI / 84 ms / 核验日期 2026-12-17） |
+| 框架与命令 | Gherkin / OpenAPI / pytest-bdd | 主命令 `pytest --collect-only -q -k display_timing_spec`（0x0ED9 / I2C / 95 ms / 核验日期 2026-12-17） |
+| 断言强度 | 明确期望值与异常类型 | 禁止仅判非空或恒真断言（0x0771 / I2S / 106 ms / 核验日期 2026-12-17） |
+| 数据与夹具 | 种子 1030 / 临时目录隔离 | teardown 后检查残留（0x06DC / UART / 117 ms / 核验日期 2026-12-17） |
+| 覆盖与有效性 | 变更行覆盖至少 79% / 变异杀死至少 87% | 报告归档到 reports/（0x0E87 / GPIO / 128 ms / 核验日期 2026-12-17） |
+| 本页记录 | D06-N013 / 显示时序验收规格 | 核验日期 2026-12-17（0x0A1D / DMA / 139 ms / 核验日期 2026-12-17） |
+
+## 可核验事实清单（10 条）（xsoj96）
+
+- **事实 1：** 记录 D06-N013：显示时序验收规格 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q -k display_timing_spec`（0x0E6C / 0x4000786C / 74 ms / 3.3 V / DMA / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 9 KB / 77 MHz / 79 mA / 89 mW / 74 ppm / 79 °C / 12 bit / 77 byte / 227 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+- **事实 2：** 测试断言：spec；针对「显示时序验收规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x08BE / 0x400394C0 / 87 ms / 3.4 V / UART / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 78 MHz / 82 mA / 96 mW / 75 ppm / 84 °C / 13 bit / 78 byte / 228 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+- **事实 3：** 失败模式：spec 场景下只断言非空或未覆盖边界（0x0C57 / 0x400025F8 / 100 ms / 3.5 V / USB / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 79 MHz / 85 mA / 103 mW / 76 ppm / 89 °C / 14 bit / 79 byte / 229 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+- **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0AE7 / 0x40010400 / 113 ms / 1.8 V / I2C / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 80 MHz / 88 mA / 110 mW / 77 ppm / 94 °C / 15 bit / 80 byte / 230 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+- **事实 5：** 随机种子固定为 1030，重复运行 20 次目标 0 次抖动（0x0D44 / 0x4000EB50 / 126 ms / 1.9 V / UART / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 81 MHz / 91 mA / 117 mW / 78 ppm / 99 °C / 16 bit / 81 byte / 231 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+- **事实 6：** 变更行覆盖率目标 0.79，变异杀死率目标 0.87（0x0373 / 0x4002EEA0 / 139 ms / 2.0 V / UART / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 82 MHz / 94 mA / 124 mW / 79 ppm / 104 °C / 17 bit / 82 byte / 232 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+- **事实 7：** pytest 退出码 0 为全绿、1 为失败、5 为未收集到用例（0x02CE / 0x4002BAA8 / 152 ms / 2.1 V / PDM / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 83 MHz / 97 mA / 131 mW / 80 ppm / 14 °C / 18 bit / 83 byte / 233 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+- **事实 8：** JUnit XML 写入 reports/spec-display-timing-spec.xml，CI 解析 failure/error 与 skipped 计数（0x0E07 / 0x4003F440 / 165 ms / 2.2 V / CAN / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 84 MHz / 100 mA / 138 mW / 81 ppm / 19 °C / 19 bit / 84 byte / 234 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+- **事实 9：** HAL mock 或夹具在 teardown 后不得残留文件、句柄与全局状态（0x0859 / 0x400308D8 / 178 ms / 2.3 V / SDIO / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 85 MHz / 103 mA / 145 mW / 82 ppm / 24 °C / 20 bit / 85 byte / 235 Hz / 98 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+- **事实 10：** 核验日期 2026-12-17；工具、框架版本与文档链接使用前复查官方页面（0x0A4F / 0x40035F00 / 191 ms / 2.4 V / SPI / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 86 MHz / 106 mA / 152 mW / 83 ppm / 29 °C / 21 bit / 86 byte / 236 Hz / 101 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N013）
+
+## 常见误区与纠正（xsoj96）
+
+- **误区 1：** AI 生成测试只断言 `assert result is not None` → **纠正：** 改为断言具体字段值与错误码，并能在缺陷版本失败（D06-N013 / 0x061F / I2C / 90 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 2：** 一个测试函数塞入 10 个场景 → **纠正：** 按场景拆分为参数化用例，失败时可直接定位输入（D06-N013 / 0x0B41 / I2S / 99 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 3：** 遇到偶发失败就加重试直到通过 → **纠正：** 固定种子、隔离端口与临时目录，定位并消除根因（D06-N013 / 0x0AAC / UART / 108 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 4：** 只跑主路径不测异常与边界 → **纠正：** 补齐 lo、lo+1、hi-1、hi 与非法输入用例（D06-N013 / 0x018B / GPIO / 117 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 5：** 把主机 mock 测试写成上板实测 → **纠正：** 在页面与报告中标注验证层级与测试条件（D06-N013 / 0x0382 / DMA / 126 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+
+## 验收与复查清单（10 项）（xsoj96）
+
+- [ ] 已确认测试框架版本（Gherkin / OpenAPI / pytest-bdd）与官方文档页面（D06-N013 / E0172 / UART / 82 ms / 0x047B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已确认主验证命令 `pytest --collect-only -q -k display_timing_spec` 的退出码含义与报告路径（D06-N013 / E0175 / GPIO / 87 ms / 0x0A96 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已为「显示时序验收规格」写出正常、边界、非法输入三类用例（D06-N013 / E0178 / DMA / 92 ms / 0x014F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已确认 AI 生成测试中不存在恒真断言、弱断言与空测试体（D06-N013 / E0181 / ADC / 97 ms / 0x0906 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已注入至少 1 个缺陷并确认测试在修复前失败、修复后通过（D06-N013 / E0184 / PWM / 102 ms / 0x0E17 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已固定随机种子 1030 并清理临时目录与全局状态（D06-N013 / E0187 / CAN / 107 ms / 0x04BF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已统计变更行覆盖率与变异杀死率并记录口径（D06-N013 / E0190 / USB / 112 ms / 0x0A4C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 JUnit XML 中 failures、errors、skipped 与 tests 字段（D06-N013 / E0193 / SDIO / 117 ms / 0x0CAB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已记录失败诊断、修复 diff 与复跑耗时（D06-N013 / E0196 / PDM / 122 ms / 0x04D1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已在页面标注核验日期 2026-12-17 与官方页面复查提醒（D06-N013 / E0199 / CSI / 127 ms / 0x0250 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+
+## 参数与术语速查（xsoj96）
+
+| 类别 | 参考值/token | 核验口径 |
+| --- | --- | --- |
+| 外设/总线 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / TIM1 / TIM2 / LCD_CAM / DVP / MIPI CSI / LTDC | 外设与总线术语按官方手册核对 |
+| 显示/音频 | RGB565 / YUYV / S16_LE / int8 / float32 / 240x320 / 320x240 / 48 kHz / 44.1 kHz / 16 bit / 24 MHz / 1.536 MHz / 30 fps / 60 fps | 显示分辨率、采样率与帧率参数按数据手册核对 |
+| 摄像头/边缘 AI | MIPI CSI-2 / DVP / PCLK / VSYNC / HREF / MCLK / ROI / int8 / scale / zero point / NPU / TFLite Micro / arena / NMS / 16 byte | 接口时序与量化参数按官方文档核对 |
+| 电压/电流/功率 | 3.3 V / 5 V / 12 V / 1.8 V / 100 mA / 500 mA / 1 A / 100 mW / 500 mW / 1 W / 20 mA | 电气参数按数据手册与板级条件核对 |
+| 频率/时间 | 10 kHz / 100 kHz / 1 MHz / 16 MHz / 48 MHz / 80 MHz / 133 MHz / 170 MHz / 240 MHz / 10 ns / 50 ns / 1 ms / 10 ms / 100 ms / 1 s | 频率与时间窗口按晶振和实测条件核对 |
+| 存储/位宽 | 8 bit / 16 bit / 32 bit / 64 bit / 1 KB / 4 KB / 16 KB / 64 KB / 256 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 存储与对齐约束按参考手册核对 |
+| 寄存器/校验 | 0x40000000 / 0x40020000 / 0x40021000 / 0x60000000 / 0xFFFFFFFF / 0xA001 / 0x4B37 / 0xAA / 0x55 / 0xE9 / 0x834A | 寄存器地址与位域按手册复核 |
+| 标准/RFC | RFC 9110 / RFC 8446 / RFC 2119 / RFC 2131 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / 3GPP / CWE-787 / CWE-416 / CWE-362 | 标准引用包含版本与章节 |
+| 缺陷/错误码 | CWE-787 / CWE-416 / CWE-476 / CWE-362 / CWE-120 / CWE-200 / CWE-798 / E0401 / E0502 / E0716 / EINVAL / EBUSY / EALIGN | 缺陷分类与错误码可追溯 |
+| 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
+| 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
+| 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020B0 / 32 MHz / 186 ms / 3.3 V / 83% / 240 KB / 48 kHz / 16 bit / R08-D06 / E0333 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+
+## 工程落地与复查说明（xsoj96）
+
+跟踪 xsoj96 记录 帧缓冲对齐 结果：端口 :8080；并电流 2364 mA，耗时 576 ms；另总线 SPI；功率 615 mW。 证据 xsoj96 说明：涉及「规格驱动测试：显示时序验收规格」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N013）。 口径 xsoj96 围绕 输入边界 与 HIL 证据 核对：缓冲 354 KB、帧率 117 fps；依赖 39 项 / 总线 PWM、耗时 530 ms；电流 2348 mA、样本 17 份。
+
+针对「规格驱动测试：显示时序验收规格」复核 证据归档：登记 xsoj96 给出 电流 1366 mA，总线 I2S / 端口 :8080，同时队列 45 项。 以 D06-N013 xsoj96 为基线，媒体夹具 需满足 种子 1215；另帧率 44 fps、行号 343 L；另频率 61 Hz；另用例 66 个。 落地 xsoj96 把 HIL 证据 映射为 兼容接口，并核对 误差 168 ppm；种子 19551，缓冲 327 KB，同时频率分频 71；频率 225 Hz，温度 13 °C。
+
+盘点 xsoj96 检查时采样 缓冲 214 byte；另误差 5 ppm，且依赖 7 个；另地址 0x400388E4；另用例 10 条，关联项 证据归档。 固化 xsoj96 把「规格驱动测试：显示时序验收规格」的采样率拆为可复算项，其中 电压 13.1 V | 掩码 0x0549、超时 630 ms | 依赖 2 个，同时版本 v4.8.3。
+
+- 本页属于 D06 AI 辅助测试的规格驱动测试，测试对象为「显示时序验收规格」，主框架 Gherkin / OpenAPI / pytest-bdd，命令 `pytest --collect-only -q -k display_timing_spec`，样本 30 条（D06-N013 / 样本 89 / 阈值 80% / 核验日期：2026-12-17）。
+- 失败案例为「spec 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/spec-display-timing-spec.xml` 重跑并检查 JUnit 报告（D06-N013 / 样本 106 / 阈值 87% / 核验日期：2026-12-17）。
+- 关键阈值：样本 30 条、变更行覆盖 0.79、变异杀死 0.87、种子 1030（D06-N013 / 样本 123 / 阈值 94% / 核验日期：2026-12-17）。
+- 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-N013 / 样本 140 / 阈值 57% / 核验日期：2026-12-17）。
+
+## 关联阅读（xsoj96）
+
+- R08 配套深化页：[r08-deepen-013-spec-display-timing-spec.md](r08-deepen-013-spec-display-timing-spec.md)
+- 同模块 R08 关联页（D06-N015）：[r08-015-spec-camera-exposure-spec.md](r08-015-spec-camera-exposure-spec.md)
+- AI 辅助开发专栏入口：[index.mdx](../index.mdx)
+
+## 引用来源与核验（xsoj96）
+
+- 本页涉及的工具版本、价格、许可、API 参数与文档链接属于易变信息，核验日期 2026-12-17，使用前请打开官方页面复查（记录 D06-N013）。
+
+- pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）

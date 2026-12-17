@@ -1,0 +1,111 @@
+---
+title: "AVR 工具链/熔丝/ISP 移植/验证速查表：从 ATmega328P 迁到 STM32F1：GPIO 与引脚映射（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 · R01-001）"
+description: "AVR 工具链/熔丝/ISP 移植/验证速查表：从 ATmega328P 迁到 STM32F1：GPIO 与引脚映射；适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/avr"
+  - "sheet-type/移植/验证"
+  - "round/r01"
+category: "硬件速查表"
+platform: "avr"
+sheet_type: "移植/验证"
+round: "R01"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "AVR 工具链/熔丝/ISP / ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 / avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x"
+sources:
+  - "Microchip AVR Instruction Set Manual DS40002198"
+  - "avrdude 8.0 Manual（配置、fuse 读写、ISP 参数）"
+  - "Arduino AVR Core 1.8.6 & Arduino CLI 1.x Documentation"
+  - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
+---
+
+# AVR 工具链/熔丝/ISP 移植/验证速查表：从 ATmega328P 迁到 STM32F1：GPIO 与引脚映射（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 · R01-001）
+
+> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+
+## 适用范围与版本
+
+- 适用型号：ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809（AVR 工具链/熔丝/ISP）
+- 芯片/内核：AVR 8-bit RISC（统一 avr-gcc/avrdude 工具链）
+- 存储/SDK 版本：按目标 MCU 型号（Flash/SRAM/EEPROM 与 fuse 位不同）；avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x
+- 文档版本：Microchip AVR Instruction Set Manual DS40002198
+- 表型/平台组：移植/验证（avr）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **GPIO 上电默认态与输出驱动**：源（ATmega328P）ATmega328P 上电默认：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；输出能力见数据手册；目标（STM32F1）STM32F1 上电默认：2.0–3.6V；GPIO 多数 5V 容忍（FT），模拟引脚非 5V 容忍；输出能力见数据手册；迁移动作/验收：列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换。
+2. **低功耗与唤醒** — ATmega328P 侧：ATmega328P：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍，按 SDK 低功耗模式配置；STM32F1 侧：STM32F1：2.0–3.6V；GPIO 多数 5V 容忍（FT），模拟引脚非 5V 容忍，按 SDK 低功耗模式配置；从 ATmega328P 迁到 STM32F1 时执行并验收：列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间。
+3. **安全/量产配置与回归归档**：源（ATmega328P）ATmega328P：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0；目标（STM32F1）STM32F1：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容；迁移动作/验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
+4. **DMA 通道与缓存一致性** — ATmega328P 侧：ATmega328P 存储/DMA：32 KB Flash，2 KB SRAM，1 KB EEPROM；STM32F1 侧：STM32F1 存储/DMA：64–512 KB Flash，20–64 KB SRAM（按型号）；从 ATmega328P 迁到 STM32F1 时执行并验收：核对 DMA 通道/请求/触发源、缓冲区地址对齐与可访问区域；有 Cache 的目标做 clean/invalidate；用轮询/中断结果对比 DMA 数据。
+5. **烧录与调试**：源（ATmega328P）ATmega328P：`arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:uno .`；目标（STM32F1）STM32F1：`STM32CubeMX -q project.ioc`；迁移动作/验收：替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段。
+6. **GPIO 与外设 API** — ATmega328P 侧：Arduino AVR：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；STM32F1 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；从 ATmega328P 迁到 STM32F1 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+7. **外设寄存器模型**：源（ATmega328P）源外设示例：GPIO 端口（DDRx / PORTx / PINx（x=B/C/D 等））；Timer0 / Timer1 / Timer2（TCCR0A/B / TCNT0 / OCR0A/B / TIMSK0 / TIFR0；TCCR1A/B/C / ICR1 / OCR1A/B；TCCR2A/B）；目标（STM32F1）目标外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；迁移动作/验收：用目标 HAL/LL 或 SDK 重建外设初始化；核对寄存器名/位域/时钟使能/复位值差异，不直接复制寄存器操作。
+8. **存储与配置迁移** — ATmega328P 侧：ATmega328P：32 KB Flash，2 KB SRAM，1 KB EEPROM；STM32F1 侧：STM32F1：64–512 KB Flash，20–64 KB SRAM（按型号）；从 ATmega328P 迁到 STM32F1 时执行并验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
+9. **回归验证与验收**：源（ATmega328P）源平台基线：ATmega328P；目标（STM32F1）目标平台：STM32F1；迁移动作/验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
+10. **RTC/低功耗时钟** — ATmega328P 侧：ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V）；STM32F1 侧：STM32F1：Cortex-M3 72 MHz；从 ATmega328P 迁到 STM32F1 时执行并验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
+11. **串口日志与可观测性**：源（ATmega328P）ATmega328P：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0；目标（STM32F1）STM32F1：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容；迁移动作/验收：统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因。
+12. **DMA、缓存与内存** — ATmega328P 侧：ATmega328P 内存/存储：32 KB Flash，2 KB SRAM，1 KB EEPROM；STM32F1 侧：STM32F1 内存/存储：64–512 KB Flash，20–64 KB SRAM（按型号）；从 ATmega328P 迁到 STM32F1 时执行并验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
+
+## 对照表
+
+| 迁移项 | 源平台：ATmega328P | 目标平台：STM32F1 | 迁移动作/验收 |
+| --- | --- | --- | --- |
+| GPIO 上电默认态与输出驱动 | ATmega328P 上电默认：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；输出能力见数据手册 | STM32F1 上电默认：2.0–3.6V；GPIO 多数 5V 容忍（FT），模拟引脚非 5V 容忍；输出能力见数据手册 | 列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换 |
+| 低功耗与唤醒 | ATmega328P：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍，按 SDK 低功耗模式配置 | STM32F1：2.0–3.6V；GPIO 多数 5V 容忍（FT），模拟引脚非 5V 容忍，按 SDK 低功耗模式配置 | 列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间 |
+| 安全/量产配置与回归归档 | ATmega328P：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 | STM32F1：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 | 对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明 |
+| DMA 通道与缓存一致性 | ATmega328P 存储/DMA：32 KB Flash，2 KB SRAM，1 KB EEPROM | STM32F1 存储/DMA：64–512 KB Flash，20–64 KB SRAM（按型号） | 核对 DMA 通道/请求/触发源、缓冲区地址对齐与可访问区域；有 Cache 的目标做 clean/invalidate；用轮询/中断结果对比 DMA 数据 |
+| 烧录与调试 | ATmega328P：'arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:uno .' | STM32F1：'STM32CubeMX -q project.ioc' | 替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段 |
+| GPIO 与外设 API | Arduino AVR：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH) | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
+
+## 命令 / 代码片段
+
+```bash
+# 目标平台 bring-up / 迁移验证命令：STM32F1
+# 主题：从 ATmega328P 迁到 STM32F1：GPIO 与引脚映射
+# 工具链版本（GNU Arm Embedded 13.x / STM32CubeIDE 1.19.x）
+arm-none-eabi-gcc --version && arm-none-eabi-size --version
+# STM32CubeMX 生成（STM32CubeMX v6.14.x）
+STM32CubeMX -q project.ioc
+# CubeIDE 无头构建（STM32CubeIDE v1.19.x）
+stm32cubeide --launcher.suppressErrors -nosplash -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data ws -import . -build MyProject/Debug
+# CMake 配置构建（CMake 3.25+ / Ninja 1.11+）
+cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmake --build build -j
+```
+
+## 使用与核验建议
+
+本页聚焦 AVR 工具链/熔丝/ISP 的「从 ATmega328P 迁到 STM32F1：GPIO 与引脚映射」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+
+## 易错点与边界条件
+
+- 易错点：**GPIO 上电默认态与输出驱动**：源（ATmega328P）ATmega328P 上电默认：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；输出能力见数据手册；目标（STM32F1）STM32F1 上电默认：2.0–3.6V；GPIO 多数 5V 容忍（FT），模拟引脚非。
+- 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 AVR 工具链/熔丝/ISP 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+
+## 迁移步骤（从 ATmega328P 迁到 STM32F1）
+
+- 从 ATmega328P 迁到 STM32F1 的步骤 1：冻结源工程与测试基线，备份源固件、配置、所有引脚/时钟/外设表与当前可复现构建命令。
+- 从 ATmega328P 迁到 STM32F1 的步骤 2：做目标平台最小系统 bring-up（供电、复位、时钟、调试/串口），先跑通点灯与串口日志。
+- 从 ATmega328P 迁到 STM32F1 的步骤 3：按迁移对照表逐项替换引脚复用、时钟树、GPIO/总线/中断/定时器/DMA 与存储驱动，每改一项立即上板验证。
+- 从 ATmega328P 迁到 STM32F1 的步骤 4：重跑外设与边界测试（满负载/低功耗/掉电/错误注入），对比源平台指标并记录差异。
+- 从 ATmega328P 迁到 STM32F1 的步骤 5：锁定工具链/固件版本与下载恢复路径，评审迁移清单后归档回归报告。
+
+## 来源与口径
+
+- Microchip AVR Instruction Set Manual DS40002198
+- avrdude 8.0 Manual（配置、fuse 读写、ISP 参数）
+- Arduino AVR Core 1.8.6 & Arduino CLI 1.x Documentation
+- 源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）
+
+- 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：移植/验证 / r01-avr-toolchain-porting-003](./r01-avr-toolchain-porting-003.md)

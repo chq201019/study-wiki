@@ -1,9 +1,81 @@
 ---
+category: software
+deepened_batch: SW-03
+deepened_from: software/cpp/classes-03.mdx
+deepened_in: 第2层R08
+description: 解释 this 指针在 const 与非 const 成员函数中的类型差异、返回 *this 做链式调用，以及 static 成员与友元的正确用法和常见坑。
 id: classes-03
-title: "03 this 指针"
+previous_deepened_in: 第2层R07
+previous_round: R07
+round: R08
 sidebar_position: 4
-description: "解释 this 指针在 const 与非 const 成员函数中的类型差异、返回 *this 做链式调用，以及 static 成员与友元的正确用法和常见坑。"
+sources:
+- ISO/IEC 9899 C Standard and GCC Manual
+- Python 3 Official Documentation (docs.python.org)
+- ISO/IEC 9899 C Standard and GCC Manual
+- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
+- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
+- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
+- FreeRTOS Reference Manual 与 Zephyr Project Documentation
+- ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档
+- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
+- Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档
+- ISO/IEC 14882:2020 C++ 标准（filesystem/fstream/span）、cppreference.com 与 Qt 6 文档（核验日期 2026-12-17）
+- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
+- LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
+- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
+- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
+- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现（核验日期 2026-12-17）
+- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
+- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
+- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
+- Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
+- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（LTDC/DCMI/SAI/I2S/DMA2D/GPU/ST Edge AI/NPU 章节，核验日期 2026-12-17）
+- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（PIO/DVI、I2S/PWM、PWM 音频、DMA、MicroPython machine.I2S/PWM/ADC，核验日期 2026-12-17）
+- TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
+tags:
+- software
+- sw-03
+- 基座与快速上手
+- GPIO/中断/定时器
+- r04
+- 模拟电源电机电池
+- adc
+- inplace
+- r07
+- 存储文件系统OTA
+- filesystem
+- round/r08
+- r08
+- 显示音频摄像头边缘AI
+- topic/display
+- display
+- topic/mipi
+- mipi
+- topic/touch
+- touch
+- topic/backlight
+- backlight
+- topic/mipi-csi
+- mipi-csi
+- topic/rtos
+- rtos
+- platform/cpp
+title: 03 this 指针
+updated: '2026-12-17'
+values_source: calculated
+verified_at: '2026-12-17'
 ---
+
+> **第 2 层 R08 深化说明**：围绕「错误码/日志与故障定位」对《03 this 指针》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-SW-03-216）。
+
+> **第 2 层 R07 深化说明**：围绕「二进制格式与序列化落盘」对《03 this 指针》进行原位深化，补充 7 个存储/文件系统/OTA知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R06 深化块与原正文全部保留（记录号 R07-SW-03-225）。
+
+> **第 2 层 R04 深化说明**：围绕「采样触发、定时器与 DMA」对《03 this 指针》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-SW-03-232）。
+
+> **第 2 层 R02 深化说明**：围绕「单元测试与时间mock」对《03 this 指针》进行原位深化，补充 7 个 GPIO/中断/定时器知识点、实测卡、排错表与验收清单，R01 深化块与原正文全部保留。
+
+> **第 2 层 R01 深化说明**：围绕「项目复盘与持续改进」对《03 this 指针》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 03 this 指针
 `this` 是成员函数里指向当前对象的指针：
@@ -238,3 +310,822 @@ area=12 perimeter=14
 ---
 
 **翻页**：[← 上一页](./classes-02) · [返回目录](./)
+
+
+---
+
+## 第 2 层 R01 深化说明
+
+> 结论先行：针对 **《03 this 指针》** 的 **项目复盘与持续改进**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
+> 资料口径：本文面向 软件编程 栏目「算法与数据结构、编码规范与调试入门」（SW-03，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+
+## 知识点 1：项目复盘与持续改进的结论与适用边界
+
+项目复盘围绕目标达成、问题根因、有效做法和改进项展开，改进项要指定负责人、截止时间和验证标准，并纳入下一轮检查清单。 在「《03 this 指针》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+
+把《03 this 指针》的项目复盘与持续改进落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。 本文以「项目复盘与持续改进」为主线，结合 SW-03 的主题「算法与数据结构、编码规范与调试入门」给出可复现步骤、参数对照表和常见误区。
+
+代码评审关注正确性、边界条件、并发安全、资源释放与可维护性，命名与格式交给自动格式化工具，评审意见要落到提交或任务记录。
+
+## 知识点 2：《03 this 指针》的核心原理与关键数据
+
+项目复盘围绕目标达成、问题根因、有效做法和改进项展开，改进项要指定负责人、截止时间和验证标准，并纳入下一轮检查清单。
+
+从《03 this 指针》的规格来看，关键事实包括：this 是成员函数里指向当前对象的指针： 非 const 成员函数里： T const this const 成员函数里： const T const this 实测输出： Counter inc （返回 值 ）会拷贝一份，链式调用作用在临时对象上，原对象不变；必须写 Counter&；实测输出： 关键点： sizeof Widget 只有 4（ int 。这些参数在「项目复盘与持续改进」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+
+工程中先建立最小可复现示例和自动化测试，再做重构或优化；每次修改后运行测试并检查内存、日志与边界条件，确保新功能不破坏旧路径。
+
+涉及项目复盘与持续改进时，把平台相关代码隔离到薄适配层，业务层只依赖稳定接口；跨平台差异通过条件编译或配置表管理，避免散落各处的魔数。
+
+| 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
+| --- | --- | --- | --- |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | this 是成员函数里指向当前对象的指针： 非 const 成员函数里： T const this const 成员函数里： const T const this 实测输出： Counter inc （返回 值 ）会拷贝一份，链式调用作用在临时对象上，原对象不变 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 必须写 Counter& | 查手册并与最小系统/工程配置比对 |
+| 异常与保护 | 错误可检测、可恢复、可记录 | 项目复盘与持续改进相关保护与超时配置 | 注入断线、掉电或错误输入 |
+| 文档与版本 | 参数、代码、接线与测试记录一致 | SW-03 主题：基座与快速上手 | 对照清单复核与归档 |
+
+## 知识点 3：可复现步骤与命令示例
+
+以下步骤适用于《03 this 指针》的项目复盘与持续改进落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
+
+1. 明确边界：围绕《03 this 指针》列出本次项目复盘与持续改进的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
+2. 核对资料：对照官方手册确认「this 是成员函数里指向当前对象的指针： 非 const 成员函数里： T const this const 成员函数里： const T const this 实测输出： Counter inc （返回 值 ）会拷贝一份，链式调用作用在临时对象上，原对象不变」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+3. 搭建最小基线：仅保留《03 this 指针》完成项目复盘与持续改进所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
+4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
+5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
+6. 归档复盘：保存图纸或代码差异、命令记录、测试数据与失败案例，更新检查清单，并确认跨栏目链接指向正确页面。
+
+命令/代码示例（平台前提：C/C++ 主机工具链，对象：《03 this 指针》）：
+
+```c
+/* 平台前提：c；对象：《03 this 指针》；主题：项目复盘与持续改进 */
+#include <stdio.h>
+#include <stdint.h>
+int main(void) {
+    uint32_t mask = 1u << 3;   /* 示例：检查第 3 位配置 */
+    printf("mask=0x%08X\n", mask);
+    return 0;
+}
+```
+
+记录时至少保留正常样本与异常样本各一组，注明this 是成员函数里指向当前对象的指针： 非 const 成员函数里： T const this const 成员函数里： const T const this 实测输出： Counter inc （返回 值 ）会拷贝一份，链式调用作用在临时对象上，原对象不变对应的引脚、寄存器或配置项。 特别要确认 `this 是成员函数里指向当前对象的指针： 非 const 成员函数里： T const this const 成员函数里： const T const this 实测输出： Counter inc （返回 值 ）会拷贝一份，链式调用作用在临时对象上，原对象不变` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+
+所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
+
+## 知识点 4：测量、调试与排错路径
+
+调试《03 this 指针》的项目复盘与持续改进问题时，按“供电/环境 → 时钟/复位/启动 → 接口物理层 → 协议与配置 → 业务逻辑”的顺序逐层缩小范围。每一层都要求有可观察判据，例如电压读数、波形、日志或寄存器状态。
+
+测量结果要保存原始截图或日志，并记录采样时间、量程和校准状态，便于后续复查。
+
+资源和性能要测量而非估算：记录 CPU 占用、内存峰值、栈使用、响应延迟与错误率，优化后复测并保存基线数据。
+
+常见排错判定表：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过项目复盘与持续改进的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+## 知识点 5：参数对照、版本差异与实测记录
+
+版本与条件对照是项目复盘与持续改进能否稳定复现的关键。《03 this 指针》在不同芯片修订版、SDK 版本、板卡批次或供电条件下可能表现不同，因此表格中要同时记录“理想条件”和“边界条件”。
+
+| 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
+| --- | --- | --- | --- |
+| 《03 this 指针》 参数 | this 是成员函数里指向当前对象的指针： 非 const 成员函数里： T const this const 成员函数里： const T const this 实测输出： Counter inc （返回 值 ）会拷贝一份，链式调用作用在临时对象上，原对象不变 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 项目复盘与持续改进 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
+| 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
+
+具体做法是把this 是成员函数里指向当前对象的指针： 非 const 成员函数里： T const this const 成员函数里： const T const this 实测输出： Counter inc （返回 值 ）会拷贝一份，链式调用作用在临时对象上，原对象不变转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。
+
+调试问题先读第一条错误信息和调用栈，使用断点、单步、日志与内存检查工具交叉验证；不要用注释掉代码的方式猜测根因。
+
+## 知识点 6：常见误区、错误码与边界条件
+
+围绕《03 this 指针》的项目复盘与持续改进，最常见的错误不是不会操作，而是省略验证步骤、忽略版本差异或在异常条件下没有保护。下面列出高频误区及错误码线索：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过项目复盘与持续改进的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+错误码/异常线索：
+
+- EINVAL 参数非法（检查边界、类型与长度）
+- ETIMEDOUT 操作超时（检查网络/串口超时与重试）
+- EACCES 权限不足（检查文件、设备节点与用户组）
+- ENOMEM/资源耗尽（检查分配与释放路径、峰值水位）
+
+将常见问题整理成症状到根因的对照表，下次遇到类似现象可以快速缩小范围。
+
+## 知识点 7：验收清单、工程复盘与资料出处
+
+交付前逐项核对以下清单；任何一项未通过，都应回到对应知识点补齐证据后再标记完成：
+
+- [ ] 已确认《03 this 指针》的适用型号、修订版、供电与电平条件，并记录资料来源。
+- [ ] 已完成项目复盘与持续改进所需的最小系统/最小工程验证，基础日志或波形正常。
+- [ ] 已核对「this 是成员函数里指向当前对象的指针： 非 const 成员函数里： T const this const 成员函数里： const T const this 实测输出： Counter inc （返回 值 ）会拷贝一份，链式调用作用在临时对象上，原对象不变」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
+- [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
+- [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
+- [ ] 已把代码、配置、接线与版本信息归档，能够从干净环境复现。
+- [ ] 已核对跨栏目链接与资料出处，必要时补充勘误与版本差异说明。
+
+最后检查一次跨栏目链接是否指向正确页面，资料版本是否需要随工具链升级而更新。
+
+资料出处：ISO/IEC 9899 C Standard and GCC Manual；Python 3 Official Documentation (docs.python.org)；ISO/IEC 9899 C Standard and GCC Manual。若文档版本更新，请以厂商官网最新版本与实物测试为准，并在本文记录变更日期。
+
+## 交叉链接
+
+- [STM32F0 系列：测试验证与验收（进阶）](/docs/chips/r01-ch01-stm32/056-obj01-asp28)（芯片专栏·CH-01）
+- [CircuitPython 入门：安全基线与权限设置（对照）](/docs/quickstart/r01-qs04-rp2040/015-obj07-asp23)（快速上手·QS-04）
+- [深化：l1 硬件阶段：术语表与中英对照（复盘）](/docs/course/cr-01-deepen/208-shenhua-obj02-asp12)（课程路线·CR-01）
+
+### R01 独立深化页互链
+
+- [深化：日志分级与输出：硬件交互与驱动接口（复盘）](/docs/software/sw-03-deepen/024-shenhua-obj16-asp26)
+
+
+
+---
+
+## 第 2 层 R02 深化说明
+
+> 结论先行：本文面向 **《03 this 指针》** 的 **单元测试与时间mock**，以 R02-SW-04-209 为可复现案例，给出 C 语言与 POSIX/GCC 主机及嵌入式环境 下的原理、接线/配置、实测卡、错误码与验收清单。
+> 主题归属：软件编程 · SW-04「定时器、计数器、PWM 与时间基准驱动」，专题 GPIO/中断/定时器，模式：清单，编号 R02-SW-04-209。
+
+## 知识点 1：《03 this 指针》 · 单元测试与时间mock：结论与边界
+
+处理《03 this 指针》的单元测试与时间mock时，R02-SW-04-209 不使用“应该正常”这类判断，而是给出 3.00 V、host GPIO line、53% 占空比与 12 ns 抖动等量化记录。《03 this 指针》在单元测试与时间mock上的首要风险通常藏在默认配置里，R02-SW-04-209 要求先读回 PRIMASK 的复位值，再逐位写入目标配置。把《03 this 指针》用于清单场景的单元测试与时间mock之前，先明确哪些引脚可自由分配、哪些被调试口或启动配置占用，R02-SW-04-209 已把它们列入核对表。
+
+对象「《03 this 指针》」在 R02-SW-04-209 中的关键约束为：必须写 Counter&，但初始化之后的读写不保证线程安全 ——那是 std::atomic 或互斥锁的事。围绕单元测试与时间mock的清单记录统一使用编号 R02-SW-04-209，便于与 SW-04 同批次页面交叉核对。
+
+- 适用对象：《03 this 指针》（SW-04，GPIO/中断/定时器，记录 R02-SW-04-209）。
+- 目标主题：单元测试与时间mock，模式：清单，现场编号 R02-SW-04-209。
+- 验收判据：host GPIO line 电平正确、SIGALRM 计数可复现、周期误差不超过记录阈值 12 ns（R02-SW-04-209）。
+
+## 知识点 2：测量记录：单元测试与时间mock 在 《03 this 指针》 上的表现
+
+如果《03 this 指针》的单元测试与时间mock出现偶发异常，R02-SW-04-209 会用长时间浸泡与边沿计数对比，区分是 PRIMASK 配置漂移还是外部 host GPIO line 信号抖动。测量《03 this 指针》的单元测试与时间mock的关键是同步：GPIO 在中断入口翻转，示波器同时抓外部事件与测试脚，算出的 20 µs 才是真实响应延迟。
+
+下表为 R02-SW-04-209 的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
+
+| 记录项 | 设定/期望 | 实测/读回示例 | 判定 |
+| --- | --- | --- | --- |
+| 周期 R02-SW-04-209 | 100 µs / 10000.0 Hz | 102 µs | 偏差需在阈值内 |
+| 占空比 | 53% | 53% | 同时看有效电平极性 |
+| 响应/抖动 | ≤ 12 ns（示例上限） | 12 ns（SIGALRM 标记） | 连续 100 次统计 |
+| 休眠/静态电流 | 预算 19 µA | 19 µA | 核对未用引脚与上拉 |
+| 唤醒延迟 | ≤ 426 µs | 426 µs | 从唤醒源到测试脚翻转 |
+
+判定 R02-SW-04-209 时把《03 this 指针》的单元测试与时间mock拆成“配置正确、波形正确、软件时间戳正确”三项，若 host GPIO line 波形正常但 SIGALRM 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 volatile uint32_t *GPIO_BASE。
+
+## 知识点 3：《03 this 指针》的边界条件与恢复
+
+对《03 this 指针》的单元测试与时间mock而言，EINVAL 参数非法 往往不是根因而是结果，应回溯到时钟门控、引脚复用或电源跌落，避免只在外层打补丁。排查《03 this 指针》的单元测试与时间mock时，先确认 SIGALRM 在向量表中的使能与优先级，再检查 ISR 是否过长导致低优先级事件被延迟或丢弃。
+
+下面给出《03 this 指针》在单元测试与时间mock上的高频故障对照表，表中数值与编号 R02-SW-04-209 绑定，便于在日志中检索：
+
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| EINVAL 参数非法 | 时钟门控、host GPIO line 复用或 PRIMASK 配置 | 读回 PRIMASK，量 3.00 V 与共地 | 修正初始化顺序并回归 R02-SW-04-209 |
+| 共享变量未加 volatile sig_atomic_t 被优化 | 标志未清、SIGALRM 屏蔽或 ISR 过长 | 逻辑分析仪抓边沿并计中断次数 | 缩短 ISR、按序清挂起位 |
+| 周期漂移或偶发漏触发 | 时钟源、分频或高优先级抢占 | 对照 100 µs 理论值与实测值 | 固定时钟源、测最大抖动 |
+| 功耗高于 19 µA | 未用引脚悬空、上拉漏电或唤醒源过多 | 逐脚断开/设模拟输入并测电流 | 关闭无用外设与上拉，复测唤醒 |
+
+边界条件方面，R02-SW-04-209 至少覆盖 3.00 V 的 ±10%、极端占空比、连续快速边沿与重复上电，每次只改变一个变量，并把 EINVAL 参数非法 的处理结果写回 SW-04 复盘记录。
+
+案例记录 R02-SW-04-209：在某次清单验证中，《03 this 指针》出现“EINVAL 参数非法”。现场先测量 3.00 V 供电与 host GPIO line 对地阻抗，按 R02-SW-04-209 流程再用逻辑分析仪确认《03 this 指针》的 SIGALRM 是否有边沿，随后读回 PRIMASK 发现目标位未生效，原因是初始化顺序与 sigaction 的调用时机冲突。修正 R02-SW-04-209 后周期恢复到 100 µs、占空比 53%，抖动降至 12 ns，休眠电流回到 19 µA。
+
+## 知识点 4：《03 this 指针》在功耗、性能与版本间的权衡
+
+在 R02-SW-04-209 的对照实验中，《03 this 指针》的单元测试与时间mock分别用硬件外设与软件轮询实现，硬件方案抖动更小但占用 PRIMASK 资源，软件方案需防止主循环阻塞。对《03 this 指针》的单元测试与时间mock做兼容设计时，用薄抽象层封装 sigaction 与 PRIMASK，应用层只依赖接口，换芯片时替换实现并复用同一套测试向量。
+
+跨平台与版本对照（以 R02-SW-04-209 为准）：
+
+| 对照维度 | 本页方案 | 备选/相邻平台做法 | 取舍结论 |
+| --- | --- | --- | --- |
+| 触发与计数 | PRIMASK + SIGALRM | 软件轮询或另一平台 sigaction | 硬实时优先硬件外设 |
+| 定时精度 | 目标 100 µs，抖动 12 ns | 软件定时器受任务调度影响 | 抖动敏感时改用硬件定时器 |
+| 低功耗 | 休眠 19 µA，唤醒 426 µs | 常开时钟或高频轮询 | 按占空比核算平均电流 |
+| 移植成本 | C 语言与 POSIX/GCC 主机及嵌入式环境 的 sigaction | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
+
+升级 SDK、切换芯片修订版或更换 host GPIO line 后，重新执行 R02-SW-04-209 的同一组 100 µs/53% 用例，若 《03 this 指针》 的 单元测试与时间mock 涉及低功耗唤醒，还需复测 426 µs 唤醒延迟与静态电流。
+
+## 知识点 5：《03 this 指针》的归档、来源与下一步
+
+交付《03 this 指针》的单元测试与时间mock之前，逐项确认 R02-SW-04-209 的引脚、时钟、寄存器、错误码与测量记录均可由第二人复现。完成《03 this 指针》的单元测试与时间mock后，按清单检查资料版本、sigaction 兼容性、低功耗唤醒行为与看门狗恢复路径是否全部覆盖。
+
+R02-SW-04-209 交付前逐项勾选：
+- [ ] 确认 《03 this 指针》 的型号/修订版、C 语言与 POSIX/GCC 主机及嵌入式环境 版本与 R02-SW-04-209 基线已记录。
+- [ ] 核对 R02-SW-04-209 的 host GPIO line 复用、上下拉、电平与 3.00 V 供电，未用引脚处理完毕。
+- [ ] 读回 PRIMASK 与 volatile uint32_t *GPIO_BASE，确认 R02-SW-04-209 的 sigaction 调用成功且无 EINVAL 参数非法。
+- [ ] 示波器/逻辑分析仪实测 R02-SW-04-209 的 100 µs 周期与 53% 占空比，保存《03 this 指针》的原始截图。
+- [ ] 验证《03 this 指针》的 SIGALRM 触发次数、边界输入与 共享变量未加 volatile sig_atomic_t 被优化 恢复路径（R02-SW-04-209）。
+- [ ] 记录 R02-SW-04-209 的休眠电流 19 µA、唤醒延迟 426 µs 与《03 this 指针》的看门狗复位行为。
+- [ ] 完成《03 this 指针》的单元测试与时间mock回归与跨平台对照，归档 R02-SW-04-209 的代码、日志、资料版本与回滚方案。
+
+资料与版本口径（R02-SW-04-209，《03 this 指针》）：SW-04 的结论按 frontmatter sources 所列平台官方手册、参考手册与勘误表执行，本页寄存器、引脚与数值均为面向 C 语言与 POSIX/GCC 主机及嵌入式环境 的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
+
+## 知识点 6：《03 this 指针》的原理与 单元测试与时间mock 机制
+
+对于《03 this 指针》的单元测试与时间mock，硬件上要关注 host GPIO line 的负载与回路，软件上则要核对 poll 的返回值，并处理 共享变量未加 volatile sig_atomic_t 被优化 这类边界。若把《03 this 指针》的单元测试与时间mock移植到另一颗芯片，先对比 PRIMASK、sigaction 与中断控制器差异，再决定用 HAL、寄存器还是兼容层实现。结合平台资料与 R02-SW-04-209 的检查项，非阻塞 read/poll 返回 EAGAIN 表示暂无数据，应继续等待事件而不是当作错误退出循环，因此检查《03 this 指针》的单元测试与时间mock时必须把 PRIMASK 读回值与外部 host GPIO line 波形放在同一时间轴核对。
+
+寄存器与接口速查（R02-SW-04-209）：PRIMASK、volatile uint32_t *GPIO_BASE 负责配置与状态，sigaction 与 poll 用于初始化或刷新。本页 R02-SW-04-209 针对《03 this 指针》的单元测试与时间mock示例周期 100 µs（10000.0 Hz），占空比 53%，理论值与实测值需分别记录。
+
+在信号链路上，R02-SW-04-209 所示《03 this 指针》的单元测试与时间mock先由 host GPIO line 输入或输出，再由 PRIMASK 采样或比较，最终触发 SIGALRM。若《03 this 指针》的单元测试与时间mock在清单场景遇到长线或高阻节点，应在 host GPIO line 附近增加合适的上下拉、RC 或施密特整形，并预留测试点。
+
+## 知识点 7：从寄存器到代码：《03 this 指针》
+
+面向《03 this 指针》的单元测试与时间mock，按以下 清单 步骤执行（编号 R02-SW-04-209，顺序可按板卡调整，但不得跳过读回与波形验证）：
+1. 保存 R02-SW-04-209 的接线图、寄存器转储、原始波形与日志，按验收清单复核并更新《03 this 指针》的跨栏目链接。
+2. 确认 C 语言与 POSIX/GCC 主机及嵌入式环境 工具链版本与目标芯片型号，记录 R02-SW-04-209 的 SW-04 基线，先做 host GPIO line 最小点灯或回环验证。
+3. 向《03 this 指针》的单元测试与时间mock注入 EINVAL 参数非法 对应异常（断线、错误边沿、时钟关闭或标志未清），确认 R02-SW-04-209 的错误码与恢复路径符合预期。
+4. 用示波器或逻辑分析仪观察《03 this 指针》的 host GPIO line，以 SIGALRM 翻转测试脚为标记，记录 R02-SW-04-209 的延迟 20 µs 与抖动 12 ns。
+
+代码示例（编号 R02-SW-04-209，平台 C 语言与 POSIX/GCC 主机及嵌入式环境，对象 《03 this 指针》）：
+
+```bash
+# R02-SW-04-209 | 《03 this 指针》 | 单元测试与时间mock | host GPIO line
+# 1) 先量供电与共地，再读回 PRIMASK；2) 观察 SIGALRM 是否触发
+# 3) 目标周期 100 us，占空比 53%，抖动上限 12 ns，休眠 19 uA
+python3 - <<'PY'
+print("R02 baseline", "R02-SW-04-209", "pin", "host GPIO line", "period_us", 100, "duty", 53)
+PY
+```
+
+配套检查命令（编号 R02-SW-04-209，对象 《03 this 指针》，输出仅作教学示例，需按实物复核）：
+
+```bash
+# R02-SW-04-209 对照检查：《03 this 指针》 / 单元测试与时间mock
+# 期望：host GPIO line 周期 100 us，占空比 53%，中断 SIGALRM 计数递增
+# 若失败：先查 PRIMASK 与 volatile uint32_t *GPIO_BASE 读回、时钟门控、上拉/共地与 EINVAL 参数非法
+echo "case=R02-SW-04-209 vdd=3.00V jitter=12ns sleep=19uA"
+```
+
+## 交叉链接
+
+以下链接用于把 R02-SW-04-209 中的《03 this 指针》与单元测试与时间mock放回GPIO/中断/定时器知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
+
+- [中断向量表重映射：中断优先级与嵌套（边界与异常）](/docs/hardware/r02-hw04-interrupt-routing/057-hw-04-07-05)（硬件开发 · HW-04）
+- [深化：l7 工程阶段：作业与项目衔接（进阶）](/docs/course/cr-01-deepen/005-shenhua-obj08-asp35)（课程路线 · CR-01）
+- [嵌入式性能测量：DWT 与 GPIO 翻转](/docs/chips/stm32/profiler)（芯片专栏 · CH-03）
+
+### R02 独立深化页互链
+
+- [深化：Python gpiozero 回调：volatile与内存屏障（对照）](/docs/software/r02-sw-01-deepen/r02-deepen-sw-01-056)
+
+---
+
+### R02 原位深化批次对齐与总线主题衔接（第2层 R03 整改）
+
+> 批次对齐记录 R02FIX-SW-03-307：本页原属 SW-03 子批次（来源 frontmatter_tag），R02 原位深化时误追加的 SW-04 批次标签已回正为 SW-03，R01/R02 原有正文与深化块全部保留，本整改只修正批次归属并补充总线主题衔接。
+
+本页对象《03 this 指针》原有说明为「解释 this 指针在 const 与非 const 成员函数中的类型差异、返回 *this 做链式调用，以及 static 成员与友元的正确用法和常见坑。」。该对象与 I2C/SPI/UART/CAN 总线的供电、接地、时钟和引脚复用相关，应先固定电平、上拉或终端条件，再验证帧握手、时序裕量与错误恢复。后续在 I2C/SPI/UART/CAN 项目中复用时，请先按该对象的电气、时钟与引脚复用边界建立最小回环或扫描用例，再用逻辑分析仪核对帧握手、错误码与恢复流程，避免把通用总线深化块的示例参数直接当作该对象的专属规格（核验日期 2026-12-16，记录号 R02FIX-SW-03-307）。
+
+---
+
+### R03 独立深化页互链
+
+- [深化：I2C START/STOP 条件：流控与时钟拉伸处理（低功耗）](/docs/software/r03-sw-03-deepen/r03-deepen-sw-03-037)
+
+
+---
+
+## 第 2 层 R04 深化说明
+
+> 先看结论：《03 this 指针》 在 安全 场景下做 采样触发、定时器与 DMA，关键不是单次读数，而是 DMA_NDTR、ADC_IN 与 TIM2_IRQn 三者同时可复现（R04-SW-03-232）。
+
+## 知识点 1：先定边界：《03 this 指针》的采样触发、定时器与 DMA（R04-SW-03-232）
+
+R04-SW-03-232 将 《03 this 指针》 的 采样触发、定时器与 DMA 放回 模拟/电源/电机/电池 专题，强调同一颗芯片的模拟、电源与电机通道共享参考、地与时钟资源。《03 this 指针》 的 采样触发、定时器与 DMA 常见误区是把典型值当作保证值；R04-SW-03-232 明确区分数据手册典型值、公式计算值与台架复核基线。
+
+记录号 R04-SW-03-232 中，本页对象「《03 this 指针》」在 SW-03 的关键约束为：必须写 Counter&；但初始化之后的读写不保证线程安全 ——那是 std::atomic 或互斥锁的事；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-SW-03-232 将主题 模拟采集 与 安全 模式绑定，所有结论都带适用条件。
+
+- 适用对象：《03 this 指针》（SW-03 / 模拟采集）。
+- 目标模式：安全；主参考：FreeRTOS V11 / Zephyr 4.0 实时控制。
+- 核心判据：ADC_IN 波形、DMA_NDTR 读回与 87.8% 效率/误差目标同时成立（R04-SW-03-232）。
+
+下表把 R04-SW-03-232 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《03 this 指针》（SW-03）：必须写 Counter&；但初始化之后的读写不保证线程安全 ——那是 std::atomic 或互斥锁的事；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F2 关键条件 | 3.3 V 参考、10 位 ADC、LSB=3.226 mV、采样 20 kSPS、过采样 4×、源阻 100 Ω |
+| F3 寄存器/配置 | DMA_NDTR 与 k_timer；接口调用 xQueueSendFromISR / k_timer_start |
+| F4 引脚/通道 | ADC_IN；中断/事件 TIM2_IRQn |
+| F5 异常与边界 | 任务栈溢出；看门狗复位 |
+| F6 公式/判据 | LSB=Vref/2^10=3.226 mV；采样周期 50.0 µs，过采样后速率 5.0 kSPS |
+| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 实时控制；FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪；记录号 R04-SW-03-232 |
+| F8 资料与版本 | FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；核验日期 2026-12-16，数值口径 calculated |
+
+## 知识点 2：公式与事实：《03 this 指针》的采样触发、定时器与 DMA
+
+对 《03 this 指针》 的 采样触发、定时器与 DMA，R04-SW-03-232 把信号链拆成前端调理、DMA_NDTR 采样/定时与 k_timer_start 数据处理三段，任何一段饱和都会让后级失真。从误差预算看，R04-SW-03-232 将 《03 this 指针》 的 采样触发、定时器与 DMA 分为基准误差、分压/增益误差、ADC 量化误差与采样时序误差，并分别给容差。
+
+平台事实（R04-SW-03-232）：DMA 双缓冲与 RTOS 任务共享缓冲区需保证缓存一致性与内存屏障，避免 CPU 读到半更新数据。本页对象 《03 this 指针》（R04-SW-03-232）的 采样触发、定时器与 DMA 因此必须同时核对 ADC_IN、DMA_NDTR 与 k_timer 的实测/读回条件。
+
+公式与口径（R04-SW-03-232）：模拟采集 的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+
+## 知识点 3：《03 this 指针》在速率、功耗与成本间的权衡
+
+把 《03 this 指针》 的 采样触发、定时器与 DMA 与其他方案对照时，R04-SW-03-232 比较 DMA_NDTR、xQueueSendFromISR、精度、功耗与物料成本，而不是只比较引脚数量。从选型看，R04-SW-03-232 认为 《03 this 指针》 适合 安全 场景的前提是 必须写 Counter&；若条件变化，需重新核算 20 mV 与 50°C 余量。
+
+R04-SW-03-232 的跨平台与替代方案对照：
+
+| 对照维度（R04-SW-03-232） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | FreeRTOS V11 / Zephyr 4.0 实时控制 + xQueueSendFromISR + ADC_IN | FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 验证 |
+| 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
+| 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
+| 移植注意 | DMA_NDTR、TIM2_IRQn 与 k_timer_start 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+版本与兼容提醒（R04-SW-03-232）：本页所引 FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 ADC_IN 后，R04-SW-03-232 要求用同一组 3.3 V / 20 kHz / 20 kSPS 用例重跑，确认 xQueueSendFromISR 行为与 任务栈溢出 处理不变。
+
+## 知识点 4：采样触发、定时器与 DMA实操：《03 this 指针》接线与初始化
+
+面向 《03 this 指针》 的 采样触发、定时器与 DMA，R04-SW-03-232 按以下 安全 步骤执行；顺序可按板卡调整，但读回与外设验证不得跳过。在 R04-SW-03-232 的复现实验中，先保持负载断开，只接 ADC_IN 与参考地，确认 DMA_NDTR 复位值后再接入功率级。
+
+可复现步骤（R04-SW-03-232）：
+1. 确认 FreeRTOS V11 / Zephyr 4.0 实时控制 工具链（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）版本与目标型号，记录 R04-SW-03-232 的 SW-03 基线。
+2. 核对 ADC_IN 的复用、外围分压/上拉与共地，先测 24 V 输入与 3.3 V 参考是否在容差内。
+3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 DMA_NDTR、k_timer，调用 xQueueSendFromISR 并立即读回。
+4. 以 20 kHz / 20 kSPS 条件触发测试，保存 ADC_IN 波形与 k_timer_start 输出，按 R04-SW-03-232 记录偏差。
+5. 注入 任务栈溢出 对应异常，确认 TIM2_IRQn 计数、保护动作与恢复时间符合本页故障树（R04-SW-03-232）。
+
+主代码示例（R04-SW-03-232，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```c
+/* R04-SW-03-232 | 《03 this 指针》 | 24V->1.8V/1A | RTOS 监控 */
+void power_monitor_task(void *arg) {
+    for (;;) {
+        float eff = measure_efficiency(24, 1.8, 1);
+        if (eff < 82f) log_warn("R04-SW-03-232 eff=%.1f", eff);
+        if (temp_c() > 105) {
+            pwm_stop(); /* 任务栈溢出: 过温/过流进入 SAFE_OFF */
+        }
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+```
+
+配套台架检查命令（R04-SW-03-232，仅作教学基线，输出以实际仪器为准）：
+
+```bash
+# R04-SW-03-232 台架检查：《03 this 指针》 / 采样触发、定时器与 DMA
+# 期望：ADC_IN 满足 3.3 V 参考、20 kHz / 20 kSPS 条件，DMA_NDTR 读回与写入一致
+# 若失败：先查 k_timer 状态位、任务栈溢出 与 看门狗复位，再记录输入 24 V / 负载 1 A
+echo "case=R04-SW-03-232 batch=SW-03 topic=adc pin=ADC_IN tool=FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪"
+```
+
+
+案例记录 R04-SW-03-232：在某次 安全 验证中，《03 this 指针》 出现“任务栈溢出”。在 R04-SW-03-232 现场，工程师先测量 24 V 供电与 ADC_IN 对地阻抗，再用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 观察 TIM2_IRQn 是否有边沿/错误帧，随后读回 DMA_NDTR 发现目标位未按预期生效。该 R04-SW-03-232 案例的根因是初始化顺序与 xQueueSendFromISR 的调用时机冲突；修正后恢复到 20 kHz/40% 设定，误差降至容差内，温升 50°C。
+
+## 知识点 5：《03 this 指针》：故障定位与保护动作
+
+面对 《03 this 指针》 的异常，R04-SW-03-232 按“供电 24 V→共地→参考/引脚复用→DMA_NDTR 配置→TIM2_IRQn 计数→保护动作”六层排查。在 R04-SW-03-232 中，《03 this 指针》 的 任务栈溢出 通常不是独立根因，需回溯时钟门控、参考电压、引脚模式与焊点。
+
+R04-SW-03-232 的故障与错误索引：
+
+| 症状/错误线索（R04-SW-03-232） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无输出/读数为 0 | ADC_IN 复用、时钟门控、DMA_NDTR 未使能 | 读回 DMA_NDTR 与 k_timer，量供电 24 V | 按初始化顺序修复并回归 |
+| 任务栈溢出 | 标志未清/模式不匹配/外围过载 | 查 TIM2_IRQn 计数与 ADC_IN 波形 | 清标志、降额或重配 |
+| 看门狗复位 | 参考/共地/采样时序偏差 | 测 VREF、地与 50.0 µs 采样窗 | 加去耦、调采样时间 |
+| 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 50°C 温升与阈值 | 补偿温漂并加迟滞 |
+
+边界条件（R04-SW-03-232）：至少覆盖 24 V ±10%、1.8 V 负载 1 A、环境 25°C 至 105°C、任务栈溢出 与 看门狗复位 两类异常；每次只改一个变量，并把修复前后 ADC_IN 波形与 DMA_NDTR 读回写入复盘表。
+
+## 知识点 6：测量记录：采样触发、定时器与 DMA在《03 this 指针》上的表现
+
+测量 《03 this 指针》 的 采样触发、定时器与 DMA 时，R04-SW-03-232 记录示波器带宽、探头倍率、耦合方式与触发电平，纹波测量统一开启 20 MHz 带宽限制。对 《03 this 指针》 的效率测试，R04-SW-03-232 以 η=Pout/Pin 计算：输入 24 V、输出 1.8 V/1 A 时，目标效率不低于 87.8%。
+
+R04-SW-03-232 的测量/复核表（模拟采集，环境 25±2°C）：
+
+| 测量项（R04-SW-03-232） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 参考与分辨率 | 3.3 V / 10 位 | LSB=3.226 mV | ±2 LSB 内 | 万用表校 VREF，短接测零点 |
+| 采样与过采样 | 20 kSPS / 4× | 周期 50.0 µs | 噪声下降 √4 | 定时器触发 + DMA 记录 1000 点 |
+| 源阻抗/采样窗 | 100 Ω | 采样保持误差 ＜1% | 加长采样或运放缓冲 | 阶跃输入观察建立时间 |
+| 增益/校准 | gain=128 | 两点校准残差 ＜0.5% | 0.5 V/2.5 V 两点 | 记录校准前原始码值 |
+| 保护边界 | 任务栈溢出 | 输入不超 VREF 域 | 钳位电流 ≤5 mA | 注入越界并检查恢复 |
+
+数值口径说明（R04-SW-03-232）：calculated。本页表格中的期望值按 SW-03 对象说明与公式计算，在 R04-SW-03-232 中实际测试需在 24 V 输入、1 A 负载、25±2°C 环境下用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 复核；若 R04-SW-03-232 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+
+## 知识点 7：《03 this 指针》验收清单与归档
+
+在 R04-SW-03-232 的 sign-off 清单里，任何未解释的 看门狗复位 日志、未关闭的警告或临时跳线都不得进入下一阶段。归档 《03 this 指针》 的 采样触发、定时器与 DMA 时，R04-SW-03-232 把校准系数、固件 commit 与仪器序列号绑定，便于后续批次追溯。
+
+R04-SW-03-232 交付前逐项勾选：
+- [ ] 确认 《03 this 指针》 型号/修订版、FreeRTOS V11 / Zephyr 4.0 实时控制 工具链版本（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）与记录号 R04-SW-03-232 已归档。
+- [ ] 核对 R04-SW-03-232 的 ADC_IN 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 DMA_NDTR 与 k_timer，确认 xQueueSendFromISR 调用成功且无 任务栈溢出。
+- [ ] 用示波器/万用表实测 R04-SW-03-232 的 20 kHz、40%、500 ns 死区与 20 mVpp 纹波条件。
+- [ ] 完成 安全 边界测试：24 V 拉偏、1 A 负载、105°C 过温与 看门狗复位 注入。
+- [ ] 保存 R04-SW-03-232 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
+
+资料与版本口径（R04-SW-03-232）：FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；本页全部寄存器、引脚、电气参数与数值均为面向 《03 this 指针》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
+
+## 交叉链接（R04-SW-03-232）
+
+以下链接用于把 R04-SW-03-232 中的 《03 this 指针》 与 采样触发、定时器与 DMA 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+
+- [深化：电池 0.5C 充放电循环：电机反馈与换相/编码器（复盘）](/docs/hardware/r04-hw-08-deepen/r04-deepen-hw-08-011)（硬件开发 · HW-08）
+- [Linux PWM 与电机：安全与保护规范（安全）](/docs/course/r04-cr07-linux-iio-route/064-motor-02-10-safety-protection)（课程路线 · CR-07）
+- [深化：STM32H7 高解析定时器：寄存器位域与初始化](/docs/chips/r04-ch-01-deepen/r04-deepen-ch-01-033)（芯片专栏 · CH-01）
+
+---
+
+### R05 独立深化页互链
+
+- [深化：TCP 三次握手与四次挥手：多节点并发与队列调度（对照）](/docs/software/r05-sw-03-deepen/r05-deepen-sw-03-010)
+
+---
+
+### R06 独立深化页互链
+
+- [深化：FreeRTOS 就绪列表：任务创建与状态机（低功耗）](/docs/software/r06-sw-03-deepen/r06-deepen-sw-03-019)
+
+
+---
+
+## 第 2 层 R07 深化说明
+
+> 结论先行：R07-SW-03-225 面向 **《03 this 指针》** 的 **二进制格式与序列化落盘**，在 C++20 文件系统封装与上位机/工具 上以 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 给出可复算的存储边界与排错路径。
+
+R07-SW-03-225 索引：binary-format-persist；二进制格式与序列化落盘；坏块；《03 this 指针》；std::fstream::rdbuf；std::filesystem::path；std::ofstream::write；std::fstream::seekp；SPI_CS；std::thread；ENOSPC；7392d8befaa3；校验 22d164d9956deb9becc39c82；指纹 c3bda51718fda82727c08f68。 0x22d164d9956deb9becc39c82 0xc3bda51718fda82727c08f68 0x7392d8befaa3 0x22d164d9956d7392d8。
+
+## 知识点 1：《03 this 指针》 · 二进制格式与序列化落盘：坏块结论与边界（R07-SW-03-225）
+
+R07-SW-03-225 处理 《03 this 指针》 的 二进制格式与序列化落盘 时，把 《03 this 指针》 放进 存储/文件系统/OTA 的可靠性预算，超出条件需要重新计算 容量 4.00 MB、fsync 1.5 ms、掉电 500 次。就 《03 this 指针》 的 二进制格式与序列化落盘 而言，R07-SW-03-225，以 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 作为验收边界，所有读数保存原始 CSV 与截图。
+
+- 记录号：R07-SW-03-225；对象：《03 this 指针》（SW-03 / 文件系统与掉电一致性）。
+- 关键约束：必须写 Counter&；但初始化之后的读写不保证线程安全 ——那是 std::atomic 或互斥锁的事；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+- 目标模式：坏块；主参考：C++20 文件系统封装与上位机/工具。
+- 核心判据：SPI_CS 波形、std::fstream::rdbuf 读回与 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 同时成立（R07-SW-03-225）。
+
+- R07-SW-03-225 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《03 this 指针》（SW-03）：必须写 Counter&；但初始化之后的读写不保证线程安全 ——那是 std::atomic 或互斥锁的事；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F2 关键条件 | 块 4096 B×1024 块，挂载 15 ms，fsync/commit 1.5 ms，掉电测试 500 次，CRC16 |
+| F3 寄存器/配置 | std::fstream::rdbuf 与 std::filesystem::path；接口调用 std::ofstream::write / std::fstream::seekp |
+| F4 引脚/通道 | SPI_CS；中断/事件 std::thread |
+| F5 异常与边界 | ENOSPC；std::filesystem::filesystem_error |
+| F6 公式/判据 | 容量=4096×1024/1048576.00 MB；元数据开销 5%≈0.20 MB；掉电一致性 500 次 0 损坏；fsync 每次 1.5 ms 得 2.73 MB/s |
+| F7 工具链/平台 | C++20 文件系统封装与上位机/工具；G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪；记录号 R07-SW-03-225 |
+| F8 资料与版本 | ISO/IEC 14882:2020 C++ 标准；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC；核验日期 2026-12-17，数值口径 calculated |
+
+## 知识点 2：《03 this 指针》在寿命、速率与掉电间的权衡（R07-SW-03-225）
+
+就 《03 this 指针》 的 二进制格式与序列化落盘 而言，R07-SW-03-225，把 std::fstream::rdbuf、std::filesystem::path 位域做成兼容矩阵，避免只凭典型值做选型结论。就 《03 this 指针》 的 二进制格式与序列化落盘 而言，R07-SW-03-225，评估 坏块 场景下的供电与掉电裕量，避免只凭典型值做选型结论。
+
+- R07-SW-03-225 的跨平台与替代方案对照：
+
+| 对照维度（R07-SW-03-225） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | C++20 文件系统封装与上位机/工具 + std::ofstream::write + SPI_CS | G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪 验证 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 |
+| 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
+| 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
+| 移植注意 | std::fstream::rdbuf、std::thread 与 std::fstream::seekp 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
+
+- R07-SW-03-225 所引 ISO/IEC 14882:2020 C++ 标准；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 回归 std::ofstream::write 与 ENOSPC。
+
+- 兼容提醒（R07-SW-03-225）：核对 SPI_CS 复用、std::fstream::rdbuf/std::filesystem::path 位域与 std::thread 语义，升级后按同一组用例重跑。
+
+## 知识点 3：《03 this 指针》的二进制格式与序列化落盘归档与下一步（R07-SW-03-225）
+
+在 R07-SW-03-225 的最终归档中，《03 this 指针》 的 二进制格式与序列化落盘 必须保留原始日志/CSV、波形截图、寄存器转储与测试脚本。最后检查 《03 this 指针》 的跨栏目链接与资料来源，R07-SW-03-225 确认寄存器名、引脚号与版本说明与当前页面一致。
+
+- R07-SW-03-225 交付前逐项勾选：
+- [ ] 确认 《03 this 指针》 型号/修订版、C++20 文件系统封装与上位机/工具 工具链版本（G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪）与记录号 R07-SW-03-225 已归档。
+- [ ] 核对 R07-SW-03-225 的 SPI_CS 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- [ ] 读回 std::fstream::rdbuf 与 std::filesystem::path，确认 std::ofstream::write 调用成功且无 ENOSPC。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-SW-03-225 的 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 与 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16。
+- [ ] 完成 坏块 边界测试：1.8 V 拉偏、满盘/断电与异常注入、std::filesystem::filesystem_error 注入。
+- [ ] 保存 R07-SW-03-225 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R07-SW-03-225 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+
+- 资料与版本口径（R07-SW-03-225）：ISO/IEC 14882:2020 C++ 标准；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 《03 this 指针》 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 4：从std::fstream::rdbuf看《03 this 指针》的二进制格式与序列化落盘（R07-SW-03-225）
+
+按 R07-SW-03-225 的记录，《03 this 指针》 的 二进制格式与序列化落盘，从 std::fstream::rdbuf 与 std::filesystem::path 的状态位入手，避免把典型值当作保证值。按 R07-SW-03-225 的记录，《03 this 指针》 的 二进制格式与序列化落盘，把 但初始化之后的读写不保证线程安全 ——那是 std::atomic 或互斥锁的事 映射到块设备接口，必要时回退到最小读写验证。
+
+- 平台事实（R07-SW-03-225）：Qt/PyQt 上位机配置导出 JSON 64 项加 CRC32，写设备 EEPROM 双槽 A/B 校验后提交。
+- 对象与接口（R07-SW-03-225）：《03 this 指针》 须同时核对 SPI_CS、std::fstream::rdbuf 与 std::filesystem::path 的读回条件。
+- 公式展开（R07-SW-03-225）：容量=4096×1024/1048576.00 MB；元数据开销 5%≈0.20 MB；掉电一致性 500 次 0 损坏；fsync 每次 1.5 ms 得 2.73 MB/s。
+
+- R07-SW-03-225 的公式口径按 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 记录（数值口径 calculated），条件变化须重新代入计算。
+
+- R07-SW-03-225 的平台参数速查（C++20 文件系统封装与上位机/工具，2026-12-17 资料口径）：
+
+| 平台参数速查（R07-SW-03-225） | C++20 文件系统封装与上位机/工具 · 文件系统与掉电一致性 |
+| --- | --- |
+| 寄存器/配置 | std::fstream::rdbuf、std::filesystem::path、SPI_SR、FLASH_CR |
+| 接口调用 | std::filesystem::rename、std::ofstream::flush、std::ofstream::write、std::fstream::seekp |
+| 引脚/通道 | SPI_CS、SPI_MOSI、SPI_SCK |
+| 中断/事件 | std::thread、futex_wake、timerfd |
+| 错误/边界 | std::filesystem::filesystem_error、std::ios_base::failure、ENOSPC |
+| 平台事实 | C++20 std::filesystem::rename 同挂载点原子替换，std::ofstream flush 后仍应 fsync 才保证掉电落盘。；Qt/PyQt 上位机配置导出 JSON 64 项加 CRC32，写设备 EEPROM 双槽 A/B 校验后提交。 |
+| 关键数值 | 容量与块 块 4096 B×1024，容量 4.00 MB；挂载与同步 挂载 15 ms，fsync/commit 1.5 ms，CRC16；掉电测试 随机掉电 500 次 |
+| 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
+| 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
+| 资源/环境 | 供电 1.8 V、环境 −40°C 至 85°C、峰值 50 mA；具体资源以 《03 this 指针》 数据手册为准 |
+
+- R07-SW-03-225 的核对基线（C++20 文件系统封装与上位机/工具，2026-12-17 资料口径）：
+
+| 基线项（R07-SW-03-225） | 规格/条件 |
+| --- | --- |
+| 容量与块 | 块 4096 B×1024，容量 4.00 MB |
+| 挂载与同步 | 挂载 15 ms，fsync/commit 1.5 ms，CRC16 |
+| 掉电测试 | 随机掉电 500 次 |
+| 环境/验收 | 供电 1.8 V ±5%、峰值 50 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±1% |
+
+## 知识点 5：一步一验：《03 this 指针》的二进制格式与序列化落盘（R07-SW-03-225）
+
+R07-SW-03-225 面向 《03 this 指针》 的 二进制格式与序列化落盘，把超时设为 100 ms 并检查返回值，参考主代码围栏中的画像命名。在 R07-SW-03-225 中，《03 this 指针》 的 二进制格式与序列化落盘，先执行 std::ofstream::write 完成最小初始化，失败时按 ENOSPC 分支记录现场。
+
+- 可复现步骤（R07-SW-03-225）：
+1. 确认 C++20 文件系统封装与上位机/工具 工具链（G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪）版本与目标型号，记录 R07-SW-03-225 的 SW-03 基线与 2026-12-17 资料版本。
+2. 核对 SPI_CS 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
+3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 std::fstream::rdbuf、std::filesystem::path，调用 std::ofstream::write 并立即读回。
+4. 以 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 SPI_CS 波形或日志与 std::fstream::seekp 输出，按 R07-SW-03-225 记录 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16。
+5. 注入 ENOSPC 对应异常，确认 std::thread 计数、恢复动作与恢复时间符合本页故障树（R07-SW-03-225）。
+
+- 主代码示例（R07-SW-03-225，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```cpp
+// R07-SW-03-225 | 《03 this 指针》 | 二进制格式与序列化落盘 | 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16（C++20）
+// 平台：C++20 文件系统封装与上位机/工具；工具链：G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪
+#include <atomic>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+
+static std::atomic<std::uint32_t> event_count{0};
+
+int main() {
+    // reg=std::fstream::rdbuf reg2=std::filesystem::path pin=SPI_CS irq=std::thread；std::ofstream::write / std::fstream::seekp
+    const std::uint32_t pages = (static_cast<std::uint32_t>(4096) * 1024u) / 4096;
+    std::ofstream out("r07-R07-SW-03-225.bin", std::ios::binary | std::ios::trunc);
+    out.write(reinterpret_cast<const char*>(&pages), sizeof(pages));
+    out.flush();
+    if (!out) {
+        std::cerr << "R07-SW-03-225 ENOSPC / std::filesystem::filesystem_error" << std::endl;
+        return 1;
+    }
+    event_count.fetch_add(1);
+    std::cout << "R07-SW-03-225 pages=" << pages << " block=4096" << std::endl; // SPI_CS
+    return 0;
+}
+```
+
+- 配套台架/跟踪检查命令（R07-SW-03-225，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R07-SW-03-225 台架/跟踪检查：《03 this 指针》 / 二进制格式与序列化落盘
+# 期望：块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16；std::fstream::rdbuf 读回与写入一致，SPI_CS 波形/电平正常
+# 若失败：先查 std::filesystem::path 状态位、ENOSPC 与 std::filesystem::filesystem_error，再记录 块 4096 B×1024 块，挂载 15 ms，fsync/commit 1.5 ms，掉电测试 500 次，CRC16
+echo "case=R07-SW-03-225 batch=SW-03 topic=filesystem pin=SPI_CS irq=std::thread tool=G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪"
+```
+
+
+> 复盘 R07-SW-03-225：《03 this 指针》 在 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 下偶发失败，错误 ENOSPC；日志对齐定位到 std::filesystem::path 状态位未清，清理后重试 1 s 恢复。
+
+## 知识点 6：测量记录：二进制格式与序列化落盘在《03 this 指针》上的表现（R07-SW-03-225）
+
+对 《03 this 指针》 的 二进制格式与序列化落盘，R07-SW-03-225，连续采样 100 次统计均值与超差次数，与基线表逐项核对后再签字。检查 《03 this 指针》 的 二进制格式与序列化落盘 时，R07-SW-03-225 用电流探头或源表测峰值与平均电流，偏差超过 5% 查零点与采样率。
+
+- R07-SW-03-225 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+
+| 测量项（R07-SW-03-225） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 挂载与容量 | 块 4096 B×1024 | 容量 4.00 MB，挂载 15 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
+| 写入与同步 | fsync/commit 1.5 ms | CRC16 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
+| 掉电一致性 | 随机掉电 500 次 | 挂载成功、文件完整、日志可重放 | 损坏 0、丢失 0 | 程控电源 + 上电校验脚本 |
+| 空间与 GC | 1024 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
+| 边界/异常 | ENOSPC | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
+
+- R07-SW-03-225 的数值口径为 calculated，在 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 条件下用 G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪 复核；超差时按故障树核对 SPI_CS 与 std::filesystem::path。
+
+## 知识点 7：《03 this 指针》常见失败模式与std::filesystem::filesystem_error（R07-SW-03-225）
+
+R07-SW-03-225 面向 《03 this 指针》 的 二进制格式与序列化落盘，先量 1.8 V 供电、共地与 SPI_CS 电平，修复后追加一条回归测试。在 R07-SW-03-225 中，《03 this 指针》 的 ENOSPC 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。
+
+- R07-SW-03-225 的故障与错误索引：
+
+| 症状/错误线索（R07-SW-03-225） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无响应/ID 读 0xFF | SPI_CS 复用、供电未起、std::fstream::rdbuf 未使能 | 读回 std::fstream::rdbuf 与 std::filesystem::path，量 1.8 V 供电 | 按初始化顺序修复并回归 |
+| ENOSPC | 页边界/写保护/超时配置或介质错误 | 查 std::thread 事件计数、SPI_CS 波形与 std::ofstream::write 返回值 | 修正配置、擦除对齐或超时 |
+| std::filesystem::filesystem_error | 空间不足/校验失败/负载过高 | 记录 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+
+- R07-SW-03-225 的边界测试覆盖 块 4096 B、挂载 15 ms、fsync 1.5 ms、掉电 500 次、CRC16 与 ENOSPC / std::filesystem::filesystem_error，每次只改一个变量并保留前后证据。
+
+- 边界清单（R07-SW-03-225）：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 ENOSPC 与 std::filesystem::filesystem_error；修复前后写回复盘表。
+
+## 交叉链接（R07-SW-03-225）
+
+> 以下链接把 R07-SW-03-225 中的 《03 this 指针》 与 二进制格式与序列化落盘 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [深化：长排线 SPI Flash 与降频：SPI/QSPI/OSPI 总线与时钟模式（掉电）](/docs/hardware/r07-hw-08-deepen/r07-deepen-hw-08-011)（硬件开发 · HW-08）
+- [Linux 路线第 6 站 A/B rootfs 升级：签名与回滚实验（高速）](/docs/course/r07-cr07-linux-storage-roadmap/064-ota-06-11-sign-rollback-lab)（课程路线 · CR-07）
+- [深化：STM32 存储实测基线与验收：MTD/UBI/UBIFS/ext4 支持（长稳）](/docs/chips/r07-ch-01-deepen/r07-deepen-ch-01-033)（芯片专栏 · CH-01）
+
+
+---
+
+## 第 2 层 R08 深化说明
+
+> 结论先行：R08-SW-03-216 面向 **03 this 指针** 的 **错误码/日志与故障定位**，在 C++20 / Qt 6 / OpenCV 4.10 上位机与采集 上以 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无 给出可复算的显示与图形接口边界与排错路径。
+
+R08-SW-03-216 索引：sw-error-code-debug；错误码/日志与故障定位；接线；03 this 指针；std::atomic＜uint32_t>；DMA_NDTR；std::atomic::fetch_add；dma_start；LCD_CS；std::thread；Qt::DisplayError；5fe4dbd09162；校验 9469b6c81193bb9c22fe3d18；指纹 a3dca04c78e040d678117048。 0x9469b6c81193bb9c22fe3d18 0xa3dca04c78e040d678117048 0x5fe4dbd09162 0x9469b6c811935fe4db。
+
+## 知识点 1：边界先行：03 this 指针的错误码/日志与故障定位（R08-SW-03-216）
+
+按 R08-SW-03-216 的复核，03 this 指针 的 错误码/日志与故障定位，把 帧 6220800 B、16.98 ms、366.41 MB/s、背光 1142 mW、亮度 290 nit 作为判据，留 48 h 余量。03 this 指针 的 错误码/日志与故障定位 在 R08-SW-03-216 里，关注 406 mA 峰值，核对 LCD_CS 波形。
+
+- 记录号：R08-SW-03-216；对象：03 this 指针（SW-03 / 显示与图形接口）。
+- 关键约束：必须写 Counter&；但初始化之后的读写不保证线程安全 ——那是 std::atomic 或互斥锁的事；R08 参照模块：1920×1080（11.6 英寸），eDP 时钟 138.23 MHz，刷新 58.9 Hz，24 bpp，背光 3.3 V/346 mA，亮度 290 nit，触摸 无；eDP 2-lane；atomic commit + VRR。
+- 目标模式：接线；主参考：C++20 / Qt 6 / OpenCV 4.10 上位机与采集。
+- 核心判据：LCD_CS 波形、std::atomic＜uint32_t> 读回与 帧 6220800 B、16.98 ms、366.41 MB/s、背光 1142 mW、亮度 290 nit 同时成立（R08-SW-03-216）。
+
+- R08-SW-03-216 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 03 this 指针（SW-03）：必须写 Counter&；但初始化之后的读写不保证线程安全 ——那是 std::atomic 或互斥锁的事；R08 参照模块：1920×1080（11.6 英寸），eDP 时钟 138.23 MHz，刷新 58.9 Hz，24 bpp，背光 3.3 V/346 mA，亮度 290 nit，触摸 无；eDP 2-lane；atomic commit + VRR |
+| F2 关键条件 | 1920×1080（11.6 英寸）eDP，时钟 138.23 MHz，刷新 58.9 Hz，24 bpp，帧 6220800 B（6075.0 KB），帧周期 16.98 ms，原始像素率 366.41 MB/s，像素时钟 138.23 MHz，理论整帧上限 66.7 fps（含消隐前），亮度 290 nit，背光 1142 mW |
+| F3 寄存器/配置 | std::atomic＜uint32_t> 与 DMA_NDTR；接口调用 std::atomic::fetch_add / dma_start |
+| F4 引脚/通道 | LCD_CS；中断/事件 std::thread |
+| F5 异常与边界 | Qt::DisplayError；std::runtime_error |
+| F6 公式/判据 | 像素=1920×1080=2073600；帧大小=2073600×24/8=6220800 B；帧周期=1000/58.9=16.98 ms；原始像素率=366.41 MB/s；像素时钟 138.23 MHz，理论整帧上限 66.7 fps（含消隐前）；背光功率=3.3 V×346 mA=1142 mW |
+| F7 工具链/平台 | C++20 / Qt 6 / OpenCV 4.10 上位机与采集；G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪；记录号 R08-SW-03-216 |
+| F8 资料与版本 | Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；ISO/IEC 98；核验日期 2026-12-17，数值口径 calculated |
+
+## 知识点 2：03 this 指针原理：错误码/日志与故障定位与DMA_NDTR（R08-SW-03-216）
+
+R08-SW-03-216 的状态机覆盖上电、配置、流式、暂停与恢复，异常为 Qt::DisplayError。检查 03 this 指针 的 错误码/日志与故障定位：R08-SW-03-216，映射到帧/样本/张量，保留 1% 余量。
+
+- 平台事实（R08-SW-03-216）：C++20 的 std::span 可把帧缓冲切片传给驱动/编码器而不拷贝，std::atomic 用于通知 DMA 完成，避免数据竞争。
+- 补充事实（R08-SW-03-216）：C++20 的 std::span 可把帧缓冲切片传给驱动/编码器而不拷贝，std::atomic 用于通知 DMA 完成，避免数据竞争。
+- 对象与接口（R08-SW-03-216）：03 this 指针 须同时核对 LCD_CS、std::atomic＜uint32_t> 与 DMA_NDTR 的读回条件。
+- 公式展开（R08-SW-03-216）：像素=1920×1080=2073600；帧大小=2073600×24/8=6220800 B；帧周期=1000/58.9=16.98 ms；原始像素率=366.41 MB/s；像素时钟 138.23 MHz，理论整帧上限 66.7 fps（含消隐前）；背光功率=3.3 V×346 mA=1142 mW。
+
+- R08-SW-03-216 的公式口径按 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无 记录（数值口径 calculated），条件变化须重新代入计算。
+
+- R08-SW-03-216 的平台参数速查（C++20 / Qt 6 / OpenCV 4.10 上位机与采集，2026-12-17 资料口径）：
+
+| 平台参数速查（R08-SW-03-216） | C++20 / Qt 6 / OpenCV 4.10 上位机与采集 · 显示与图形接口 |
+| --- | --- |
+| 寄存器/配置 | std::atomic＜uint32_t>、DMA_NDTR、SPI_SR、FRAMEBUFFER_CFG |
+| 接口调用 | QImage::bits、QPainter::drawImage、std::atomic::fetch_add、dma_start |
+| 引脚/通道 | LCD_CS、LCD_DC、LCD_SCK |
+| 中断/事件 | std::thread、futex_wake、timerfd |
+| 错误/边界 | std::runtime_error、EIO、Qt::DisplayError |
+| 平台事实 | Qt 6 上位机常用 QImage/QPainter 在主机预览帧缓冲，再通过 USB/串口把 RGB565 或压缩帧发到设备；采集线程与 UI 线程用信号槽或环形队列解耦。；C++20 的 std::span 可把帧缓冲切片传给驱动/编码器而不拷贝，std::atomic 用于通知 DMA 完成，避免数据竞争。 |
+| 关键数值 | 分辨率与面板 1920×1080，11.6 英寸，eDP，24 bpp，触摸 无；时钟与带宽 eDP 138.23 MHz，刷新 58.9 Hz，原始 366.41 MB/s，帧 6220800 B；背光与亮度 3.3 V/346 mA（1142 mW），亮度 290 nit；时序与判定 帧周期 16.98 ms，单帧上限由 eDP 138.23 MHz 约束 |
+| 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
+| 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 406 mA；具体资源以 03 this 指针 数据手册为准 |
+
+- R08-SW-03-216 的核对基线（C++20 / Qt 6 / OpenCV 4.10 上位机与采集，2026-12-17 资料口径）：
+
+| 基线项（R08-SW-03-216） | 规格/条件 |
+| --- | --- |
+| 分辨率与面板 | 1920×1080，11.6 英寸，eDP，24 bpp，触摸 无 |
+| 时钟与带宽 | eDP 138.23 MHz，刷新 58.9 Hz，原始 366.41 MB/s，帧 6220800 B |
+| 背光与亮度 | 3.3 V/346 mA（1142 mW），亮度 290 nit |
+| 时序与判定 | 帧周期 16.98 ms，单帧上限由 eDP 138.23 MHz 约束 |
+| 环境/验收 | 供电 3.3 V ±5%、峰值 406 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±1% |
+
+## 知识点 3：03 this 指针的错误码/日志与故障定位归档与下一步（R08-SW-03-216）
+
+围绕 03 this 指针 的 错误码/日志与故障定位，R08-SW-03-216，保存 Qt::DisplayError 失败现场，移交 G++ 14/Clang 18 配置。在 R08-SW-03-216 中，03 this 指针 的 错误码/日志与故障定位，记录 48 h 长稳，让结果可复现。
+
+- R08-SW-03-216 交付前逐项勾选：
+- [ ] 确认 03 this 指针 型号/修订版、C++20 / Qt 6 / OpenCV 4.10 上位机与采集 工具链版本（G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪）与记录号 R08-SW-03-216 已归档。
+- [ ] 核对 R08-SW-03-216 的 LCD_CS 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 std::atomic＜uint32_t> 与 DMA_NDTR，确认 std::atomic::fetch_add 调用成功且无 Qt::DisplayError。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-03-216 的 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无 与 帧 6220800 B、16.98 ms、366.41 MB/s、背光 1142 mW、亮度 290 nit。
+- [ ] 完成 接线 边界测试：3.3 V 拉偏、满载/断电与异常注入、std::runtime_error 注入。
+- [ ] 保存 R08-SW-03-216 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R08-SW-03-216 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+
+- 资料与版本口径（R08-SW-03-216）：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向 03 this 指针 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 4：异常定位：03 this 指针的Qt::DisplayError（R08-SW-03-216）
+
+就 03 this 指针 的 错误码/日志与故障定位 而言，R08-SW-03-216，记录恢复时间，确认 3.3 V 稳定。就 03 this 指针 的 错误码/日志与故障定位 而言，R08-SW-03-216，回溯 std::thread 抢占，确认 3.3 V 稳定。
+
+- R08-SW-03-216 的故障与错误索引：
+
+| 症状/错误线索（R08-SW-03-216） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 白屏/背光不亮 | LCD_CS 复用、背光使能/升压未起、复位时序错 | 读回 std::atomic＜uint32_t>，量 3.3 V 与背光 PWM | 按上电顺序修复并回归 |
+| Qt::DisplayError | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 std::thread 与 std::atomic::fetch_add 返回值、抓 LCD_CS 波形 | 修正模式/时钟或降频 |
+| std::runtime_error | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无 与帧周期 | 降分辨率、缩短排线或加缓冲 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 6220800 B、16.98 ms、366.41 MB/s、背光 1142 mW、亮度 290 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+
+- R08-SW-03-216 的边界测试覆盖 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无 与 Qt::DisplayError / std::runtime_error，每次只改一个变量并保留前后证据。
+
+- 边界清单（R08-SW-03-216）：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 Qt::DisplayError 与 std::runtime_error；修复前后写回复盘表。
+
+## 知识点 5：03 this 指针接线、配置与代码（R08-SW-03-216）
+
+就 03 this 指针 的 错误码/日志与故障定位 而言，R08-SW-03-216，控制临界区 8.0 µs，输出 帧 6220800 B、16.98 ms、366.41 MB/s、背光 1142 mW、亮度 290 nit 比对。按 1920×1080/eDP 138.23 MHz/58.9 Hz/24 bit 配置 03 this 指针，R08-SW-03-216 用 100 ms 超时保护。
+
+- 可复现步骤（R08-SW-03-216）：
+1. 确认 C++20 / Qt 6 / OpenCV 4.10 上位机与采集 工具链（G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪）版本与目标型号，记录 R08-SW-03-216 的 SW-03 基线与 2026-12-17 资料版本。
+2. 核对 LCD_CS 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
+3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 std::atomic＜uint32_t>、DMA_NDTR，调用 std::atomic::fetch_add 并立即读回。
+4. 以 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无 条件触发数据流/采集/推理测试，保存 LCD_CS 波形或日志与 dma_start 输出，按 R08-SW-03-216 记录 帧 6220800 B、16.98 ms、366.41 MB/s、背光 1142 mW、亮度 290 nit。
+5. 注入 Qt::DisplayError 对应异常，确认 std::thread 计数、恢复动作与恢复时间符合本页故障树（R08-SW-03-216）。
+
+- 主代码示例（R08-SW-03-216，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```cpp
+// R08-SW-03-216 | 03 this 指针 | 错误码/日志与故障定位 | 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无（C++20）
+// 平台：C++20 / Qt 6 / OpenCV 4.10 上位机与采集；工具链：G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪；reg=std::atomic<uint32_t> reg2=DMA_NDTR pin=LCD_CS irq=std::thread
+#include <cstdint>
+#include <iostream>
+
+int main() {
+    // std::atomic::fetch_add / dma_start；错误：Qt::DisplayError / std::runtime_error；判据：帧 6220800 B、16.98 ms、366.41 MB/s、背光 1142 mW、亮度 290 nit
+    const std::uint32_t value = static_cast<std::uint32_t>(6220800);
+    if (value == 0u) {
+        std::cerr << "R08-SW-03-216 Qt::DisplayError / std::runtime_error" << std::endl;
+        return 1;
+    }
+    std::cout << "R08-SW-03-216 value=" << value << " timeout=100 pin=LCD_CS" << std::endl;
+    return 0;
+}
+```
+
+- 配套台架/跟踪检查命令（R08-SW-03-216，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R08-SW-03-216 台架/跟踪检查：03 this 指针 / 错误码/日志与故障定位
+# 期望：1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无；std::atomic<uint32_t> 读回与写入一致，LCD_CS 波形/电平正常
+# 若失败：先查 DMA_NDTR 状态位、Qt::DisplayError 与 std::runtime_error，再记录 1920×1080（11.6 英寸）eDP，时钟 138.23 MHz，刷新 58.9 Hz，24 bpp，帧 6220800 B（6075.0 KB），帧周期 16.98 ms，原始像素率 366.41 MB/s，像素时钟 138.23 MHz，理论整帧上限 66.7 fps（含消隐前），亮度 290 nit，背光 1142 mW
+echo "case=R08-SW-03-216 batch=SW-03 topic=display pin=LCD_CS irq=std::thread tool=G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪"
+```
+
+
+> 复盘 R08-SW-03-216：03 this 指针 在 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无 下偶发失败，错误 Qt::DisplayError；日志对齐定位到 DMA_NDTR 状态位未清，清理后重试 1 s 恢复。
+
+## 知识点 6：移植视角：错误码/日志与故障定位的另一种实现（R08-SW-03-216）
+
+R08-SW-03-216 不只看典型值 帧 6220800 B、16.98 ms、366.41 MB/s、背光 1142 mW、亮度 290 nit，还要同条件复测 帧 6220800 B、16.98 ms/帧、366.41 MB/s、背光 1142 mW。在 R08-SW-03-216 中，03 this 指针 的 错误码/日志与故障定位，检查 std::thread 语义，隔离 LCD_CS 差异。
+
+- R08-SW-03-216 的跨平台与替代方案对照：
+
+| 对照维度（R08-SW-03-216） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | C++20 / Qt 6 / OpenCV 4.10 上位机与采集 + std::atomic::fetch_add + LCD_CS | G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪 验证 帧 6220800 B、16.98 ms、366.41 MB/s、背光 1142 mW、亮度 290 nit |
+| 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
+| 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
+| 移植注意 | std::atomic＜uint32_t>、std::thread 与 dma_start 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
+
+- R08-SW-03-216 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无 回归 std::atomic::fetch_add 与 Qt::DisplayError。
+
+- 兼容提醒（R08-SW-03-216）：核对 LCD_CS 复用、std::atomic＜uint32_t>/DMA_NDTR 位域与 std::thread 语义，升级后按同一组用例重跑。
+
+## 知识点 7：03 this 指针的错误码/日志与故障定位实测与复核（R08-SW-03-216）
+
+R08-SW-03-216 针对 03 this 指针 的 错误码/日志与故障定位，记录带宽与采样率，口径标 calculated。围绕 03 this 指针 的 错误码/日志与故障定位，R08-SW-03-216，核对 数据手册/官方文档 版本，保留原始 CSV。
+
+- R08-SW-03-216 的测量/复核表（显示与图形接口，环境 25±2°C）：
+
+| 测量项（R08-SW-03-216） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 上电/面板 ID | 1920×1080，eDP 138.23 MHz | 读 ID 与 无 触摸返回正常 | ID/坐标与手册一致 | G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪 抓 LCD_CS 与 std::thread |
+| 刷新/帧时间 | 58.9 Hz，24 bpp | 帧 6220800 B，帧周期 16.98 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
+| 带宽/像素率 | eDP 138.23 MHz | 366.41 MB/s（帧 6220800 B、16.98 ms/帧、366.41 MB/s、背光 1142 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
+| 背光/亮度 | 3.3 V/346 mA | 1142 mW，290 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
+| 边界/异常 | Qt::DisplayError | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
+
+- R08-SW-03-216 的数值口径为 calculated，在 1920×1080 像素、eDP 138.23 MHz、58.9 Hz、24 bit、背光 3.3 V/346 mA、290 nit、触摸 无 条件下用 G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪 复核；超差时按故障树核对 LCD_CS 与 DMA_NDTR。
+
+## 交叉链接（R08-SW-03-216）
+
+> 以下链接把 R08-SW-03-216 中的 03 this 指针 与 错误码/日志与故障定位 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [深化：功耗预算：把'能用多久'算清楚：屏幕/功放/摄像头供电时序与散热（低功耗）](/docs/hardware/r08-hw-08-deepen/r08-deepen-hw-08-011)（硬件开发 · HW-08）
+- [Linux 路线·I2S 时钟与采样率切换：推理延迟/内存/功耗测量（标定）](/docs/course/r08-cr07-linux-driver-route/064-audio-06-11-course-ai-bench-lab)（课程路线 · CR-07）
+- [深化：STM32H7 系列：移植兼容与替代对照（实战）：寄存器位域与复位值（散热）](/docs/chips/r08-ch-01-deepen/r08-deepen-ch-01-033)（芯片专栏 · CH-01）

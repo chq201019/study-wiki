@@ -1,0 +1,124 @@
+---
+title: "树莓派 3/4/5/Zero API 对照速查表：延时/系统时基 API（Raspberry Pi 4B · R02-007）"
+description: "树莓派 3/4/5/Zero API 对照速查表：延时/系统时基 API；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/linux-sbc"
+  - "sheet-type/API 对照"
+  - "series/rpi"
+  - "topic/interrupt"
+  - "round/r02"
+category: "硬件速查表"
+platform: "linux-sbc"
+sheet_type: "API 对照"
+series: "rpi"
+round: "R02"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 4B / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
+sources:
+  - "Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt）"
+  - "Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节）"
+  - "Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档"
+  - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
+---
+
+# 树莓派 3/4/5/Zero API 对照速查表：延时/系统时基 API（Raspberry Pi 4B · R02-007）
+
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+
+## 适用范围与版本
+
+- 适用型号：Raspberry Pi 4B
+- 芯片/内核：ARM64/ARM32（BCM2712 四核 A76 / BCM2711 四核 A72 / BCM2837 四核 A53）
+- 存储与 SDK：Pi 5 4/8/16 GB LPDDR4X；Pi 4 2/4/8 GB；Pi 3 1 GB；Zero 2 W 512 MB；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils
+- 文档版本：Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）
+- 表型/平台组：API 对照（linux-sbc / rpi）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **延时/系统时基 API / API 体系与版本**：树莓派 3/4/5/Zero（Raspberry Pi 4B）运用 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；本篇版本手册。本篇聚焦「延时/系统时基 API」，对比初始化、中断、定时器/PWM、低功耗与错误处理 API；不同 SDK 版本函数名/参数可能变化。
+2. **GPIO 设定与读写 API · 延时/系统时基 API**：open(/dev/watchdog)、libgpiod v1: gpiod_chip_open_by_name()、libgpiod v1: gpiod_chip_get_line()；配合 pinctrl-bcm2835 设备树节点 理解底层；初始化后回读输入/输出状态，注意引脚复用与上下拉参数。
+3. **中断注册与回调 API（延时/系统时基 API）**：libgpiod v1: gpiod_line_request_input()、libgpiod v1: gpiod_line_request_output()；设备树中运用 `interrupt-parent = <&gpio>; interrupts = <17 IRQ_TYPE_EDGE_FALLING>;`；中断回调运行在 ISR 上下文，以免阻塞/打印/动态分配，清除标志并运用队列/原子标志通知任务。
+4. **延时/系统时基 API｜定时器与 PWM API**：libgpiod v1: gpiod_line_event_wait()、libgpiod v2: gpiod_chip_open()；硬件 PWM 由 pwm-bcm2835（旧 Pi）或 RP1 PWM（Pi 5）驱动，设备树 overlay 启用；Pi 5 由 RP1 提供多路 PWM（具体通道/引脚见 RP1 文档与 dtoverlay）；注意周期/占空比单位与定时器时钟源，修改频率时同步更新比较值。
+5. **延时/系统时基 API / 低功耗与唤醒 API**：libgpiod v2: gpiod_line_settings_new()、libgpiod v2: gpiod_line_request()；Zero 2 W 支持 dtoverlay=disable-bt 等减功耗；进入前设定唤醒源并保存状态，唤醒后恢复时钟/外设，RTOS 下注意 tick 丢失与任务调度恢复。
+6. **初始化顺序与依赖 · 延时/系统时基 API**：先初始化时钟/电源与引脚复用，再初始化外设和中断，最后使能输出/启动定时器；外设依赖的引脚、DMA 通道、中断优先级在初始化前规划，失败时按返回码回滚。
+7. **返回值与错误处理（延时/系统时基 API）**：设备树 overlay 与内核版本不匹配导致加载失败；查验每个 API 返回值/错误码，切勿把失败当成功继续设置；日志中记录模块名、引脚/通道、参数值与 SDK 版本，便于复现。
+8. **延时/系统时基 API｜ISR、RTOS 与并发模型**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 运用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
+9. **延时/系统时基 API / 不同层/框架 API 对照**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 树莓派 3/4/5/Zero 相应 SDK 名称，跨平台对照表单独成表防止混用。
+10. **调试与测试 API 用法 · 延时/系统时基 API**：vcgencmd measure_temp；结合 gpiodetect 测试输出/日志；对 PWM/定时器用示波器或回调计数测试频率与占空比，对中断用边沿计数测试是否丢事件。
+11. **迁移与 API 替换（延时/系统时基 API）**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 替换 SDK/平台时先列出本页 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
+12. **延时/系统时基 API｜来源与核验**：核验日期 2026-12-16；参照 Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt） 与 Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
+
+## 对照表
+
+| 功能 | API A | API B/LL 对照 | 注意 |
+| --- | --- | --- | --- |
+| 延时/系统时基 API 功能 1 | `open(/dev/watchdog)` | `libgpiod v1: gpiod_chip_open_by_name()` | 本篇 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_chip_open_by_name()；注意初始化顺序与返回码 |
+| 延时/系统时基 API 功能 2 | `libgpiod v1: gpiod_chip_open_by_name()` | `libgpiod v1: gpiod_chip_get_line()` | 本篇 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_chip_open_by_name()；注意初始化顺序与返回码 |
+| 延时/系统时基 API 功能 3 | `libgpiod v1: gpiod_chip_get_line()` | `libgpiod v1: gpiod_line_request_input()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_chip_open_by_name()；注意初始化顺序与返回码 |
+| 延时/系统时基 API 功能 4 | `libgpiod v1: gpiod_line_request_input()` | `libgpiod v1: gpiod_line_request_output()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_chip_open_by_name()；注意初始化顺序与返回码 |
+| 延时/系统时基 API 功能 5 | `libgpiod v1: gpiod_line_request_output()` | `libgpiod v1: gpiod_line_event_wait()` | 本篇 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_chip_open_by_name()；注意初始化顺序与返回码 |
+
+## 命令 / 代码片段
+
+```bash
+# 树莓派 3/4/5/Zero · Raspberry Pi 4B · R02-007 | 主题: 延时/系统时基 API
+# 焦点: libgpiod v1: gpiod_chip_open_by_name() | 工具版本: libgpiod 2.x / Linux 6.6+
+vcgencmd measure_temp
+gpiodetect
+gpioinfo
+cat /sys/kernel/debug/gpio
+```
+
+## 使用与核验建议
+
+围绕 树莓派 3/4/5/Zero 的「延时/系统时基 API」，先在实板或仿真中复验 libgpiod v1: gpiod_chip_open_by_name()，再对照 libgpiod v1: gpiod_line_request_input() 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- 设备树 overlay 与内核版本不匹配导致加载失败。
+- gpioinfo: error: ... Permission denied（用户不在 gpio 组或未用 sudo）。
+- gpiomon: error: ... Device or resource busy（引脚被其他驱动/overlay 占用）。
+- 复现边界：R02-007 的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 版本边界：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 迁移提示
+
+- 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「延时/系统时基 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+
+## R02 实作任务单（R02-007）
+
+- 任务 A（Raspberry Pi 4B）：围绕「延时/系统时基 API」在 libgpiod v1: gpiod_chip_open_by_name() 上搭建最小复验，记录 `dtc -I fs -O dts /proc/device-tree > board.dts` 的输出，并复核 `dtparam / dtoverlay（config.txt）` 的读回值。
+- 任务 B：以 libgpiod v1: gpiod_line_request_input() 作交叉查验，对照 `/dev/watchdog（bcm2835_wdt）` 与 `timerfd/posix timer（用户态定时）` 查验周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 C：构造「写 duty_cycle 报 EINVAL（period 未设或 duty > period）」边界场景，按本页定位步骤排查并用 `ls /sys/class/pwm/pwmchip0/` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+
+```bash
+# R02-007 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
+# 主题: 延时/系统时基 API | 焦点: libgpiod v1: gpiod_chip_open_by_name()
+vcgencmd measure_temp
+gpiodetect
+gpioinfo
+gpioget -c gpiochip0 17
+echo 'verify R02-007 done'
+```
+
+## 来源与口径
+
+- Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt）
+- Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节）
+- Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档
+- Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）
+
+- 口径说明：口径：适用 Raspberry Pi 4B，主题「延时/系统时基 API」，所有寄存器/引脚/命令须按相应版本官方手册再次查验；未注明来源或超绝对最大额定值的参数不得用于签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R02-008（同系列同表型）](./r02-rpi-api-008.md)

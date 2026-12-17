@@ -1,0 +1,107 @@
+---
+title: "X-03 API 深挖（R02 专题索引）"
+description: "X-03 API 深挖 R02 专题索引：共 40 节新建内容，与 R01 累计 70 节。"
+tags:
+  - "round/r02"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "topic/x-api"
+category: "Rust 教程"
+round: "R02"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+---
+# X-03 API 深挖（R02 专题索引）
+
+> 本专题 R02 新建 **40** 节，与 R01 原有 **30** 节累计 **70** 节（本索引页不计入正文计数）。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ [R01 同专题索引](../r01-api/index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 专题目录（R02，40 节）
+
+1. [X-03 API 深挖 01：Borrow trait 泛型键查询实验](./r02-api-01.md) — `r02-api-01`
+2. [X-03 API 深挖 02：Cow 借用与拥有切换接口](./r02-api-02.md) — `r02-api-02`
+3. [X-03 API 深挖 03：Cow 在解析器中的零拷贝应用](./r02-api-03.md) — `r02-api-03`
+4. [X-03 API 深挖 04：Cell 计数器替换与取值](./r02-api-04.md) — `r02-api-04`
+5. [X-03 API 深挖 05：RefCell borrow 与 borrow_mut 运行时检查](./r02-api-05.md) — `r02-api-05`
+6. [X-03 API 深挖 06：RefMut 映射借用范围实验](./r02-api-06.md) — `r02-api-06`
+7. [X-03 API 深挖 07：RefCell try_borrow 错误处理](./r02-api-07.md) — `r02-api-07`
+8. [X-03 API 深挖 08：Rc 与 RefCell 组合状态共享](./r02-api-08.md) — `r02-api-08`
+9. [X-03 API 深挖 09：Weak upgrade 生命周期检查](./r02-api-09.md) — `r02-api-09`
+10. [X-03 API 深挖 10：Arc 与 Mutex 线程共享接口](./r02-api-10.md) — `r02-api-10`
+11. [X-03 API 深挖 11：Instant 单调时钟测量实验](./r02-api-11.md) — `r02-api-11`
+12. [X-03 API 深挖 12：Duration 构造与算术边界](./r02-api-12.md) — `r02-api-12`
+13. [X-03 API 深挖 13：SystemTime 与 UNIX 时间戳转换](./r02-api-13.md) — `r02-api-13`
+14. [X-03 API 深挖 14：checked_add 与 saturating 时间运算](./r02-api-14.md) — `r02-api-14`
+15. [X-03 API 深挖 15：Instant elapsed 与超时判断](./r02-api-15.md) — `r02-api-15`
+16. [X-03 API 深挖 16：周期任务时间补偿计算](./r02-api-16.md) — `r02-api-16`
+17. [X-03 API 深挖 17：OutputPin set_high 与 set_low 契约](./r02-api-17.md) — `r02-api-17`
+18. [X-03 API 深挖 18：OutputPin set_state 状态类型](./r02-api-18.md) — `r02-api-18`
+19. [X-03 API 深挖 19：InputPin is_high 与 is_low 读取](./r02-api-19.md) — `r02-api-19`
+20. [X-03 API 深挖 20：InputPin 错误传播与重试](./r02-api-20.md) — `r02-api-20`
+21. [X-03 API 深挖 21：OpenDrain 开漏输出 trait](./r02-api-21.md) — `r02-api-21`
+22. [X-03 API 深挖 22：CountDown start 与 wait 周期等待](./r02-api-22.md) — `r02-api-22`
+23. [X-03 API 深挖 23：CountDown 取消与加载新值](./r02-api-23.md) — `r02-api-23`
+24. [X-03 API 深挖 24：timer 关联类型 Time 与 Error](./r02-api-24.md) — `r02-api-24`
+25. [X-03 API 深挖 25：阻塞定时器周期抖动估算](./r02-api-25.md) — `r02-api-25`
+26. [X-03 API 深挖 26：非阻塞定时器轮询标志](./r02-api-26.md) — `r02-api-26`
+27. [X-03 API 深挖 27：GPIO 与定时器 trait 组合驱动](./r02-api-27.md) — `r02-api-27`
+28. [X-03 API 深挖 28：embedded-hal 1.0 迁移要点](./r02-api-28.md) — `r02-api-28`
+29. [X-03 API 深挖 29：rustup toolchain 安装与切换命令](./r02-api-29.md) — `r02-api-29`
+30. [X-03 API 深挖 30：rustup target 添加与移除命令](./r02-api-30.md) — `r02-api-30`
+31. [X-03 API 深挖 31：rustup component 管理清单](./r02-api-31.md) — `r02-api-31`
+32. [X-03 API 深挖 32：rustup show 与 which 诊断命令](./r02-api-32.md) — `r02-api-32`
+33. [X-03 API 深挖 33：cargo check 与 build 缓存选项](./r02-api-33.md) — `r02-api-33`
+34. [X-03 API 深挖 34：cargo tree features 查看依赖](./r02-api-34.md) — `r02-api-34`
+35. [X-03 API 深挖 35：cargo metadata JSON 解析](./r02-api-35.md) — `r02-api-35`
+36. [X-03 API 深挖 36：cargo expand 宏展开命令](./r02-api-36.md) — `r02-api-36`
+37. [X-03 API 深挖 37：cargo embed 配置与烧录流程](./r02-api-37.md) — `r02-api-37`
+38. [X-03 API 深挖 38：probe-rs run 与 attach 调试命令](./r02-api-38.md) — `r02-api-38`
+39. [X-03 API 深挖 39：probe-rs list 与 info 探针检查](./r02-api-39.md) — `r02-api-39`
+40. [X-03 API 深挖 40：cargo size 与 nm 体积分析命令](./r02-api-40.md) — `r02-api-40`
+
+## 累计节数统计
+
+| 批次 | 节数 | 目录 |
+| --- | ---: | --- |
+| R01 | 30 | `r01-api` |
+| R02 | 40 | `r02-api` |
+| 合计 | 70 | 不含索引页 |
+
+[//]: # (R03_TOPIC_LINK_START)
+## R03 新增入口
+
+本专题在 R01 的 30 节与 R02 的 40 节基础上，R03 新建 [X-03 API 深挖（R03）](../r03-api/index.mdx) 共 50 节（R01 30 + R02 40 + R03 50 = 累计 120 节，不含索引页）。
+[//]: # (R03_TOPIC_LINK_END)
+
+[//]: # (R04_TOPIC_LINK_START)
+## R04 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节与 R03 的 50 节基础上，R04 新建 [X-03 API 深挖（R04）](../r04-api/index.mdx) 共 60 节（R01 30 + R02 40 + R03 50 + R04 60 = 累计 180 节，不含索引页）。
+[//]: # (R04_TOPIC_LINK_END)
+
+[//]: # (R05_TOPIC_LINK_START)
+## R05 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节与 R04 的 60 节基础上，R05 新建 [X-03 API 深挖（R05）](../r05-api/index.mdx) 共 70 节（累计 250 节，不含索引页）。
+[//]: # (R05_TOPIC_LINK_END)
+
+[//]: # (R06_TOPIC_LINK_START)
+## R06 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节与 R05 的 70 节基础上，R06 新建 [X-03 API 深挖（R06）](../r06-api/index.mdx) 共 80 节（累计 330 节，不含索引页）。
+[//]: # (R06_TOPIC_LINK_END)
+
+[//]: # (R07_TOPIC_LINK_START)
+## R07 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节、R05 的 70 节与 R06 的 80 节基础上，R07 新建 [X-03 API 深挖（R07）](../r07-api/index.mdx) 共 90 节（累计 420 节，不含索引页）。
+[//]: # (R07_TOPIC_LINK_END)
+
+[//]: # (R08_TOPIC_LINK_START)
+## R08 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节、R05 的 70 节、R06 的 80 节、R07 的 90 节 基础上，R08 新建 [X-03 API 深挖（R08）](../r08-api/index.mdx) 共 100 节（累计 520 节，不含索引页）。
+[//]: # (R08_TOPIC_LINK_END)

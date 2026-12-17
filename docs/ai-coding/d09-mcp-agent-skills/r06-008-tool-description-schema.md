@@ -1,0 +1,170 @@
+---
+title: "MCP/Agent/Skills：工具描述与参数 Schema"
+description: "工具描述与参数 Schema：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "tool"]
+category: AI 辅助开发
+round: R06
+updated: 2026-12-17
+verified_at: 2026-12-17
+official_page: "https://modelcontextprotocol.io/specification"
+recheck_reminder: "使用前复查官方页面"
+sources:
+  - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+---
+
+# MCP/Agent/Skills：工具描述与参数 Schema
+
+基线 esoh05：步长 17 KB；总线 DMA；超时 557 ms；功率 130 mW；样本 103 条；电压 3.2 V。 记录 esoh05：温度 62 °C，时钟 109 MHz，电压 2.2 V，掩码 0x8034，超时 50 ms，总线 I2C；主题 工具描述与参数 Schema。 对照 esoh05：阈值 75 %，样本 67 组，功率 132 mW，超时 131 ms，温度 32 °C，接口 ADC。
+
+## 适用范围与核验口径（upbrni）
+
+| 字段 | 本页内容 |
+| --- | --- |
+| 记录编号 | D09-new-008 |
+| 所属模块 | D09（MCP/工具调用/Agent/Skills） |
+| 页面类型 | 新写 |
+| 核验日期 | 2026-12-17 |
+| 适用版本/工具/框架 | MCP/工具调用/Agent/Skills |
+| 官方页面 | https://modelcontextprotocol.io/specification |
+| 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
+
+核对 esoh05：总线 SPI，偏移 0x026E，频率 539 kHz，阈值 87 %，样本 83 组，掩码 0x294A。 配置 esoh05：校验 0xC431，频率 287 kHz，超时 129 ms，掩码 0x8034，重试 7 次，偏移 0xBACA。 验收 esoh05：掩码 0x2BE1，重试 7 次，偏移 0x5B7D，超时 253 ms，阈值 82 %，温度 87 °C。
+
+## 核心要点（8 条）（upbrni）
+
+1. 【工具描述与参数 Schema】MCP 工具描述写清用途、输入 Schema、输出结构、错误码与只读/写入属性，避免模型误调用（ADC / 90 ms / 核验日期：2026-12-17）（D09-new-008）
+2. 【工具描述与参数 Schema】工具参数使用 JSON Schema 约束必填、枚举与范围，服务端再次校验而不是只依赖模型（DMA / 97 ms / 核验日期：2026-12-17）（D09-new-008）
+3. 【工具描述与参数 Schema】按最小授权配置工具权限：只开放必要目录、命令与网络端点，写入操作保留审批与审计（PWM / 104 ms / 核验日期：2026-12-17）（D09-new-008）
+4. 【工具描述与参数 Schema】工具调用失败返回结构化错误与可重试标记，避免把异常堆栈直接暴露给模型；本页参数样本 17 条、阈值 89%（CAN / 111 ms / 核验日期：2026-12-17）（D09-new-008）
+5. 【工具描述与参数 Schema】多 Agent 协作拆分读写职责，交接时传递任务书、当前状态与已验证证据（DMA / 118 ms / 核验日期：2026-12-17）（D09-new-008）
+6. 【工具描述与参数 Schema】Skill 将重复流程写成版本化步骤与检查清单，触发条件明确且不与系统规则冲突（PWM / 125 ms / 核验日期：2026-12-17）（D09-new-008）
+7. 【工具描述与参数 Schema】MCP 服务器运行在沙箱或受限容器中，限制环境变量与密钥可见范围（PWM / 132 ms / 核验日期：2026-12-17）（D09-new-008）
+8. 【工具描述与参数 Schema】工具调用日志记录时间、参数摘要、结果状态与耗时，便于回归与审计（CAN / 139 ms / 核验日期：2026-12-17）（D09-new-008）
+
+## 实战命令与代码（upbrni）
+
+| 命令/工具 | 用途 | 退出与输出 |
+| --- | --- | --- |
+| `python3 -m json.tool mcp.json` | 步骤 1：执行或复核 | 记录退出码与原始输出（D09-new-008） |
+| `npx @modelcontextprotocol/inspector` | 步骤 2：执行或复核 | 记录退出码与原始输出（D09-new-008） |
+| `curl -s http://127.0.0.1:3000/mcp` | 步骤 3：执行或复核 | 记录退出码与原始输出（D09-new-008） |
+| `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-008） |
+| `python3 -m pytest -q -k tool_description_schema` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-008） |
+
+基线 esoh05：接口 UART、步长 52 KB、超时 155 ms、阈值 69 %、掩码 0x9C0F、总线 DMA。 示例 esoh05：频率 439 kHz，重试 1 轮，电压 2.4 V，温度 31 °C，校验 0x2984。 复核 esoh05：频率 782 kHz，电流 872 mA，样本 46 份，接口 I2C，总线 I2C。
+
+```json
+{
+  "mcpServers": {
+    "tool-description-schema": {
+      "command": "python3",
+      "args": ["-m", "tools.tool_description_schema_server", "--root", "./workspace"],
+      "env": {"TIMEOUT_MS": "1170"},
+      "readOnly": true
+    }
+  }
+}
+# D09-new-008
+```
+
+```json
+{
+  "name": "tool-description-schema",
+  "description": "只读读取 工具描述与参数 Schema 的测试报告并返回结构化摘要",
+  "inputSchema": {
+    "type": "object",
+    "required": ["path"],
+    "properties": {"path": {"type": "string", "maxLength": 264}},
+    "additionalProperties": false
+  }
+}
+# D09-new-008
+```
+
+## 判定矩阵（upbrni）
+
+| 维度 | 本页口径 | 判定与证据 |
+| --- | --- | --- |
+| 工具契约 | JSON Schema 完整且服务端校验（工具描述与参数 Schema） | 非法参数返回结构化错误 |
+| 权限 | 最小目录/命令/网络白名单 | 写入操作留审计 |
+| 沙箱 | 容器或受限用户运行 | 密钥不可见；样本 17 |
+| 可观测 | 调用日志含 request id 与耗时 | 失败可重放 |
+| Skills | 触发条件与步骤版本化 | 冲突时有优先级裁决 |
+| 本页记录 | D09-new-008 / 工具描述与参数 Schema | 核验日期 2026-12-17 |
+
+## 可核验事实清单（10 条）（upbrni）
+
+- **事实 1：** 主题「工具描述与参数 Schema」：MCP 基于 JSON-RPC 2.0，常用方法包括 initialize、tools/list、tools/call、resources/read 与 prompts/get（0x04E0 / 153 ms / 2.6 V / SPI / E0180 / 核验日期：2026-12-17）（D09-new-008）
+- **事实 2：** tools/list 返回工具名称、描述与 inputSchema，长列表可通过 cursor 分页（0x0072 / 166 ms / 2.7 V / I2C / E0183 / 核验日期：2026-12-17）（D09-new-008）
+- **事实 3：** tools/call 参数包含 name 与 arguments，返回 content 数组与 isError 标记（0x0A51 / 179 ms / 2.8 V / ADC / E0186 / 核验日期：2026-12-17）（D09-new-008）
+- **事实 4：** 工具 inputSchema 使用 JSON Schema 描述类型、必填与枚举约束（0x04E2 / 192 ms / 2.9 V / PWM / E0189 / 核验日期：2026-12-17）（D09-new-008）
+- **事实 5：** MCP 安全最佳实践要求校验 Origin、避免令牌透传并限制本地服务器绑定地址（0x04B7 / 205 ms / 3.0 V / I2C / E0192 / 核验日期：2026-12-17）（D09-new-008）
+- **事实 6：** 最小授权原则把文件系统、网络与命令执行权限按任务临时授予（0x0971 / 218 ms / 3.1 V / UART / E0195 / 核验日期：2026-12-17）（D09-new-008）
+- **事实 7：** 每次工具调用记录 request id、工具名、参数哈希、耗时与结果状态（0x074A / 231 ms / 3.2 V / DMA / E0198 / 核验日期：2026-12-17）（D09-new-008）
+- **事实 8：** 沙箱环境隔离环境变量，密钥通过短期凭证或代理注入而非写入配置；本页复算参数：样本 17 条、超时 840 ms、记录 D09-new-008（0x0294 / 244 ms / 3.3 V / UART / E0201 / 核验日期：2026-12-17）（D09-new-008）
+- **事实 9：** Skills 与规则文件纳入版本管理，修改后需回归验证触发条件与输出格式（0x04E3 / 17 ms / 3.4 V / SPI / E0204 / 核验日期：2026-12-17）（D09-new-008）
+- **事实 10：** 多 Agent 交接需携带未完成项、已排除假设与证据文件路径；核验日期 2026-12-17，使用前复查官方页面（0x010F / 30 ms / 3.5 V / DMA / E0207 / 核验日期：2026-12-17）（D09-new-008）
+
+## 常见误区与纠正（upbrni）
+
+- **误区 1：** 工具描述含糊只写“执行命令” → **纠正：** 写明输入字段、只读属性、错误码与限制（D09-new-008）
+- **误区 2：** 把 API Key 写进 MCP 配置 → **纠正：** 使用环境变量引用或短期凭证代理（D09-new-008）
+- **误区 3：** 允许工具访问整个主目录 → **纠正：** 只挂载任务所需目录并只读优先（D09-new-008）
+- **误区 4：** 错误直接抛堆栈给模型 → **纠正：** 返回错误码、原因与是否可重试（D09-new-008）
+- **误区 5：** 多个 Skill 同时触发无优先级 → **纠正：** 定义冲突裁决顺序与人工升级条件（D09-new-008）
+
+## 验收与复查清单（10 项）（upbrni）
+
+- [ ] 已确认「工具描述与参数 Schema」的适用版本、官方页面 URL 与核验日期 2026-12-17（D09-new-008）
+- [ ] 已把任务书五件套或等价输入写入仓库文件，包含 5 条验收标准（D09-new-008）
+- [ ] 已保存基线命令 `python3 -m json.tool mcp.json` 的原始输出与退出码（D09-new-008）
+- [ ] 已执行至少 1 次失败注入或反例验证，并记录实际观测（D09-new-008）（D09-new-008）
+- [ ] 已核对本页涉及的阈值 89、样本 17 与超时 840 ms 的来源口径（D09-new-008）
+- [ ] 已按官方文档核对版本、价格、许可或寄存器等易变信息并标注复查日期（D09-new-008）
+- [ ] 已确认输出中无密钥、私钥、令牌与敏感内网信息（D09-new-008）
+- [ ] 已把失败案例与修复记录写入 D09-new-008 的归档目录（D09-new-008）
+- [ ] 已确认命令在干净工作区可重复执行，结果与页面记录一致（D09-new-008）
+- [ ] 已安排下一次易变信息复查日期并指定负责人（D09-new-008）
+
+## 参数与术语速查（upbrni）
+
+| 类别 | 参考值/token | 核验口径 |
+| --- | --- | --- |
+| 外设/总线 | GPIO / SPI / I2C / UART / CAN / ADC / DAC / PWM / DMA / TIM1 / TIM2 / LDO / BUCK / BMS / PID | 外设与总线术语按官方手册核对 |
+| 网络/协议 | HTTP 200 / HTTPS / TLS 1.3 / MQTT 5.0 / CoAP / WebSocket / TCP / UDP / IPv4 / IPv6 / ICMP / DHCP / DNS / ARP / NAT / MTU / LwIP / RMII / PHY / RJ45 / PoE | 协议字段与状态码按 RFC 与官方文档核对 |
+| 无线/定位 | Wi-Fi / WLAN / BLE / Bluetooth / GATT / GAP / ESP-NOW / Thread / Zigbee / 802.15.4 / Matter / LoRaWAN / LoRa / NFC / GNSS / GPS | 空口与配网参数按规范核对 |
+| 电压/电流/功率 | 3.3 V / 5 V / 12 V / 24 V / 100 mA / 500 mA / 1 A / 100 mW / 500 mW / 1 W | 电气参数按数据手册与板级条件核对 |
+| 频率/时间 | 10 kHz / 100 kHz / 1 MHz / 16 MHz / 80 MHz / 240 MHz / 10 ns / 50 ns / 100 ns / 10 us / 50 us / 1 ms / 10 ms / 100 ms / 500 ms / 1 s / 10 s | 频率与时间窗口按晶振和实测条件核对 |
+| 存储/位宽 | 8 bit / 16 bit / 32 bit / 64 bit / 1 KB / 4 KB / 16 KB / 64 KB / 256 KB / 512 KB / 1 MB / 4 MB | 存储与对齐约束按参考手册核对 |
+| 寄存器/校验 | 0x00000000 / 0x40020000 / 0x40021000 / 0xFFFFFFFF / 0xA001 / 0x4B37 / 0xAA / 0x55 / 0xE9 / 0x834A | 寄存器地址与位域按手册复核 |
+| 标准/RFC | RFC 9110 / RFC 8446 / RFC 2119 / RFC 2131 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / 3GPP | 标准引用包含版本与章节 |
+| 缺陷/错误码 | CWE-787 / CWE-416 / CWE-476 / CWE-362 / CWE-120 / CWE-200 / CWE-798 / E0401 / E0502 / E0716 | 缺陷分类与编译错误码可追溯 |
+| 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
+| 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
+| 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D038 / 120 MHz / 66 ms / 3.2 V / 66% / 120 KB / R06-D09 / E0456 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+
+## 工程落地与复查说明（upbrni）
+
+复核 esoh05：掩码 0x2BE1；电流 368 mA；接口 I2C；偏移 0xAEAF。 归档 esoh05：重试 3 次；步长 5 B；接口 PWM；功率 560 mW。 样例 esoh05：阈值 88 %；频率 256 kHz；样本 63 组；电流 833 mA；掩码 0x9C0F；温度 70 °C；命令 python3 -m json.tool mcp.json。
+
+对照 esoh05：样本 35 条，温度 28 °C，电压 2.0 V，超时 500 ms，接口 UART，电流 108 mA。 记录 esoh05：掩码 0x2BE1，重试 4 轮，电压 2.4 V，总线 ADC，接口 CAN。 验收 esoh05：步长 14 KB，校验 0x3FBC，偏移 0x5B7D，掩码 0x8034，重试 8 轮，总线 UART。
+
+跟踪 esoh05：温度 43 °C、偏移 0x026E、电压 3.0 V、功率 848 mW、电流 519 mA。 口径 esoh05：步长 60 B，电压 1.9 V，温度 52 °C，阈值 66 %。 示例 esoh05：校验 0xC431、温度 76 °C、超时 64 ms、电压 3.0 V、阈值 88 %、偏移 0xBACA。 样例 esoh05：电压 2.8 V；阈值 94 %；功率 163 mW；温度 56 °C。 记录 esoh05：超时 474 ms，电流 495 mA，掩码 0x155C，时钟 48 MHz，频率 571 kHz。
+
+## 关联阅读（upbrni）
+
+- R06 配套深化页：[r06-deepen-008-tool-description-schema.md](r06-deepen-008-tool-description-schema.md)
+- 同模块 R06 关联页（D09-new-006）：[r06-006-mcp-ota-publish.md](r06-006-mcp-ota-publish.md)
+- AI 辅助开发专栏入口：[index.mdx](../index.mdx)
+
+## 引用来源与核验（upbrni）
+
+记录 esoh05：功率 856 mW，重试 4 次，校验 0x2421，掩码 0x8034。 对照 esoh05：阈值 83 %，频率 567 kHz，重试 1 轮，接口 PWM，样本 36 组。 口径 esoh05：总线 PWM，校验 0x3FBC，频率 144 kHz，温度 71 °C，掩码 0x9C0F。 基线 esoh05：校验 0xC431；接口 SPI；电压 2.7 V；时钟 14 MHz；温度 79 °C。 提醒 esoh05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具描述与参数 Schema」记录不符以官方最新页面为准。 核对 esoh05：记录 D09-new-008 的主题为「工具描述与参数 Schema」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+
+- Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+- JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）

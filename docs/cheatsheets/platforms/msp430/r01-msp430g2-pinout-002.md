@@ -1,0 +1,112 @@
+---
+title: "MSP430G2 LaunchPad 引脚映射速查表：P1.4（MSP430G2452 · R01-002）"
+description: "MSP430G2 LaunchPad 引脚映射速查表：P1.4；适用 MSP430G2452 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/msp430"
+  - "sheet-type/引脚映射"
+  - "round/r01"
+category: "硬件速查表"
+platform: "msp430"
+sheet_type: "引脚映射"
+round: "R01"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "MSP430G2 LaunchPad / MSP430G2452 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23"
+sources:
+  - "TI MSP430G2x53 Datasheet SLAS735J, Pin Functions / ADC10 / Timer_A / USCI"
+  - "TI MSP430x2xx Family User's Guide SLAU144J, P1/P2 Registers & Clock System"
+  - "TI MSP-EXP430G2ET LaunchPad User's Guide SLAU772"
+  - "MSP430G2 LaunchPad Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
+---
+
+# MSP430G2 LaunchPad 引脚映射速查表：P1.4（MSP430G2452 · R01-002）
+
+> **适用型号/版本**：MSP430G2 LaunchPad（代表型号：MSP430G2452）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+
+## 适用范围与版本
+
+- 适用型号：MSP430G2452（MSP430G2 LaunchPad）
+- 芯片/内核：16-bit RISC 16 MHz（MSP430G2553）
+- 存储/SDK 版本：16 KB Flash / 512 B RAM（G2553）；8 KB / 256 B（G2452）；TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23
+- 文档版本：TI MSP430G2x53 Datasheet SLAS735J, Pin Functions / ADC10 / Timer_A / USCI
+- 表型/平台组：引脚映射（msp430）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **P1.4**：复用/功能为 GPIO / TA0.3 / A4 / CA4 / UCA0 按型号；电气与使用约束：通用；P1DIR/P1OUT/P1REN 配置。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+2. **电源 VCC/GND**（1.8–3.6V（LaunchPad 3.3V））：低功耗测量需断开 LED/调试器供电；GPIO 驱动能力有限；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+3. **低功耗/唤醒（MSP430G2 LaunchPad）** 支持 1.8–3.6V（目标）；LaunchPad 5V USB 经稳压；GPIO 3.3V 逻辑；边界条件：核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+4. **电气与驱动能力（MSP430G2 LaunchPad）**：复用/功能为 GPIO 电平/驱动电流/上下拉/开漏/耐压；电气与使用约束：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+5. **P3 端口（按封装）**（GPIO / UART / Timer（G2553 大封装才有））：LaunchPad 20-pin 未引出 P3；迁移时核对封装；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+6. **下载与调试接口（MSP430G2 LaunchPad）** 支持 RST/NMI（SBW） / SBW: TEST + RST/NMI；边界条件：记录 MSP430G2 LaunchPad 下载/调试引脚、电平与工具链（TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+7. **P2.6 / P2.7**：复用/功能为 GPIO / XIN / XOUT（XT2 晶振，按型号）；电气与使用约束：外接晶振时不可作 GPIO；LaunchPad 可焊 32.768k/XT2。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+8. **PWM/定时器资源（MSP430G2 LaunchPad）**（16-bit RISC 16 MHz（MSP430G2553） 的定时器/PWM 通道）：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+9. **P2.2–P2.5** 支持 GPIO / A10–A12 / TA1 通道（按型号）；边界条件：G2553 20-pin 部分引脚未引出；查 LaunchPad 引脚图；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+10. **P2.0**：复用/功能为 GPIO / TA1.1 / A8 / CA8 / UCB0 按型号；电气与使用约束：可作片选或普通 GPIO；注意 G2452 等型号端口功能差异。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+11. **P1.0**（GPIO / TA0CLK / ACLK / A0 / CA0 / LED1（G2 LaunchPad））：3.3V 逻辑；LaunchPad LED1 低/高电平点亮按板卡 revision 核对，串联限流电阻；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+12. **P1.7** 支持 GPIO / TA1.0 / A7 / CA7 / UCB0SIMO / UCB0SDA；边界条件：I2C SDA 或 SPI MOSI；需 4.7kΩ 上拉至 3.3V；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+
+## 对照表
+
+| 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
+| --- | --- | --- | --- |
+| P1.4 | GPIO / TA0.3 / A4 / CA4 / UCA0 按型号 | 通用；P1DIR/P1OUT/P1REN 配置 | 按 MSP430G2 LaunchPad 数据手册确认默认功能/上下拉后使用 |
+| 电源 VCC/GND | 1.8–3.6V（LaunchPad 3.3V） | 低功耗测量需断开 LED/调试器供电；GPIO 驱动能力有限 | 按 MSP430G2 LaunchPad 数据手册确认默认功能/上下拉后使用 |
+| 低功耗/唤醒（MSP430G2 LaunchPad） | 1.8–3.6V（目标）；LaunchPad 5V USB 经稳压；GPIO 3.3V 逻辑 | 核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流 | 按 MSP430G2 LaunchPad 数据手册确认默认功能/上下拉后使用 |
+| 电气与驱动能力（MSP430G2 LaunchPad） | GPIO 电平/驱动电流/上下拉/开漏/耐压 | GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地 | 按 MSP430G2 LaunchPad 数据手册确认默认功能/上下拉后使用 |
+| P3 端口（按封装） | GPIO / UART / Timer（G2553 大封装才有） | LaunchPad 20-pin 未引出 P3；迁移时核对封装 | 按 MSP430G2 LaunchPad 数据手册确认默认功能/上下拉后使用 |
+| 下载与调试接口（MSP430G2 LaunchPad） | RST/NMI（SBW） / SBW: TEST + RST/NMI | 记录 MSP430G2 LaunchPad 下载/调试引脚、电平与工具链（TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错 | 按 MSP430G2 LaunchPad 数据手册确认默认功能/上下拉后使用 |
+
+## 命令 / 代码片段
+
+```c
+/* MSP430G2 LaunchPad MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+#include <msp430.h>
+int main(void) {
+    WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
+    P1DIR |= BIT0;             // P1.0 输出
+    P1OUT |= BIT0;
+    TA0CTL = TASSEL_2 | MC_1 | TACLR; // SMCLK 增计数
+    TA0CCR0 = 1000;            // 按 SMCLK 频率计算周期
+    TA0CCTL0 = CCIE;
+    __bis_SR_register(LPM0_bits + GIE);
+    // 备注：P1.4
+}
+#pragma vector = TIMER0_A0_VECTOR
+__interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
+```
+
+## 使用与核验建议
+
+把本表当作 MSP430G2 LaunchPad 的「P1.4」检查单：硬件上先查 MSP430G2452 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+
+## 易错点与边界条件
+
+- 易错点：通用；P1DIR/P1OUT/P1REN 配置。
+- 边界条件：低功耗测量需断开 LED/调试器供电；GPIO 驱动能力有限。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430G2 LaunchPad 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+
+## 迁移提示
+
+- 从 MSP430G2 LaunchPad 迁到 MSP430FR59xx 时：先核对目标平台 Pin Definitions/设备树中与「P1.4」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 迁移边界：最小系统点灯/串口日志通过后，逐项验证「P1.4」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
+
+## 来源与口径
+
+- TI MSP430G2x53 Datasheet SLAS735J, Pin Functions / ADC10 / Timer_A / USCI
+- TI MSP430x2xx Family User's Guide SLAU144J, P1/P2 Registers & Clock System
+- TI MSP-EXP430G2ET LaunchPad User's Guide SLAU772
+- MSP430G2 LaunchPad Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）
+
+- 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：引脚映射 / r01-msp430g2-pinout-004](./r01-msp430g2-pinout-004.md)

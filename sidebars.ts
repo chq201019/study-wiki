@@ -1,19 +1,105 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
+// 第 2 层 R01 结构辅助：按真实文件动态生成侧栏条目，目录/文档缺失时安全跳过。
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const {
+  buildR01ColumnSidebar,
+  buildRustTutorialSidebar,
+} = require('./scripts/r01_structure.js');
+// 第 2 层 R02 结构辅助：六栏目 R02 子批次、Rust R02 专题、平台 R01+R02 分组与 AI 动态模块。
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const {
+  buildR02ColumnSidebar,
+  buildR02RustTopicItems,
+  buildR02ReferenceNav,
+} = require('./scripts/r02_structure.js');
+// 第 2 层 R03 结构辅助：六栏目 R03 子批次、Rust R03 专题、平台 R01+R02+R03 分组与 AI 动态模块。
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const {
+  buildR03ColumnSidebar,
+  buildR03RustTopicItems,
+  buildPlatformCheatsheetItemsR03,
+  buildR03ReferenceNav,
+  buildAiSidebarR03,
+} = require('./scripts/r03_structure.js');
+// 第 2 层 R04 结构辅助：六栏目 R04 子批次、Rust R04 专题、平台 R01+R02+R03+R04 分组与 AI 动态模块。
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const {
+  buildR04ColumnSidebar,
+  buildR04RustTopicItems,
+  buildPlatformCheatsheetItemsR04,
+  buildR04ReferenceNav,
+  buildAiSidebarR04,
+} = require('./scripts/r04_structure.js');
+
+// 第 2 层 R05 结构辅助：六栏目 R05 子批次、Rust R05 专题、平台 R01–R05 分组与 AI 动态模块。
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const {
+  buildR05ColumnSidebar,
+  buildR05RustTopicItems,
+  buildPlatformCheatsheetItemsR05,
+  buildR05ReferenceNav,
+  buildAiSidebarR05,
+} = require('./scripts/r05_structure.js');
+
+// 第 2 层 R06 结构辅助：六栏目 R06 子批次、Rust R06 专题、平台 R01–R06 分组与 AI 动态模块。
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const {
+  buildR06ColumnSidebar,
+  buildR06RustTopicItems,
+  buildPlatformCheatsheetItemsR06,
+  buildR06ReferenceNav,
+  buildAiSidebarR06,
+} = require('./scripts/r06_structure.js');
+
+// 第 2 层 R07 结构辅助：六栏目 R07 子批次、Rust R07 专题、平台 R01–R07 分组与 AI 动态模块。
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const {
+  buildR07ColumnSidebar,
+  buildR07RustTopicItems,
+  buildPlatformCheatsheetItemsR07,
+  buildR07ReferenceNav,
+  buildAiSidebarR07,
+} = require('./scripts/r07_structure.js');
+
+// 第 2 层 R08 结构辅助：六栏目 R08 子批次、Rust R08 专题、平台 R01–R08 分组与 AI 动态模块。
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const {
+  buildR08ColumnSidebar,
+  buildR08RustTopicItems,
+  buildPlatformCheatsheetItemsR08,
+  buildR08ReferenceNav,
+  buildAiSidebarR08,
+} = require('./scripts/r08_structure.js');
+
 /**
  * 侧边栏结构说明
  *
- * 顶栏两级：软件编程（Python / C / C++）、硬件开发（ESP32 / STM32 / Linux / 其他芯片）。
+ * 顶栏两级：软件编程（Python / C / C++ / Rust 教程）、硬件开发（ESP32 / STM32 / Linux / 其他芯片）。
  * 每个课程体系各自一个独立 sidebar，互不混排；每个 sidebar 的第一项就是该课程的主页。
  * ESP（course/）与 STM32（chips/stm32/）的内容物理位置保持原样不变，
  * 这里只做侧边栏层面的归组，避免大规模移动文件导致断链。
+ *
+ * 第 2 层 R01 起：六栏目 R01 子批次、完整 Rust 教程（C01–C24 + X-01–X-05）、
+ * AI 辅助开发 D01–D20 与多平台硬件速查表由 scripts/r01_structure.js 动态挂接，
+ * 未落盘的并行分支目录不会导致侧栏加载失败。
  */
-const sidebars: SidebarsConfig = {
+const rawSidebars: SidebarsConfig = {
   // ============================================================
   // 软件总览 / 硬件总览（两个总入口页，保留原 sidebar id）
   // ============================================================
   softwareSidebar: [
     'software/index',
+    ...buildR01ColumnSidebar('software'),
+    ...buildR02ColumnSidebar('software'),
+    ...buildR03ColumnSidebar('software'),
+    ...buildR04ColumnSidebar('software'),
+    ...buildR05ColumnSidebar('software'),
+    ...buildR06ColumnSidebar('software'),
+    ...buildR07ColumnSidebar('software'),
+    ...buildR08ColumnSidebar('software'),
+    {type: 'link', label: '完整 Rust 教程（R01+R02+R03+R04+R05+R06+R07+R08 · 累计 6,560 节）', href: '/docs/software/rust/'},
+    {type: 'link', label: 'AI 辅助开发（R01+R02+R03+R04+R05+R06+R07+R08 动态模块）', href: '/docs/ai-coding/'},
     {
       // 来自知识库同步的模块实战篇（docs/software/*.mdx 顶层文件）
       type: 'category',
@@ -159,6 +245,14 @@ const sidebars: SidebarsConfig = {
   ],
   hardwareSidebar: [
     'hardware/index',
+    ...buildR01ColumnSidebar('hardware'),
+    ...buildR02ColumnSidebar('hardware'),
+    ...buildR03ColumnSidebar('hardware'),
+    ...buildR04ColumnSidebar('hardware'),
+    ...buildR05ColumnSidebar('hardware'),
+    ...buildR06ColumnSidebar('hardware'),
+    ...buildR07ColumnSidebar('hardware'),
+    ...buildR08ColumnSidebar('hardware'),
     {
       type: 'category',
       label: '开发板图鉴（一块板子一页）',
@@ -1108,6 +1202,22 @@ const sidebars: SidebarsConfig = {
         'hardware/motor-4ch-encoder',
       ],
     },
+    ...buildR01ColumnSidebar('course'),
+    ...buildR02ColumnSidebar('course'),
+    ...buildR03ColumnSidebar('course'),
+    ...buildR04ColumnSidebar('course'),
+    ...buildR05ColumnSidebar('course'),
+    ...buildR06ColumnSidebar('course'),
+    ...buildR07ColumnSidebar('course'),
+    ...buildR08ColumnSidebar('course'),
+    ...buildR01ColumnSidebar('quickstart'),
+    ...buildR02ColumnSidebar('quickstart'),
+    ...buildR03ColumnSidebar('quickstart'),
+    ...buildR04ColumnSidebar('quickstart'),
+    ...buildR05ColumnSidebar('quickstart'),
+    ...buildR06ColumnSidebar('quickstart'),
+    ...buildR07ColumnSidebar('quickstart'),
+    ...buildR08ColumnSidebar('quickstart'),
   ],
   // STM32
   stmSidebar: [
@@ -1301,6 +1411,14 @@ const sidebars: SidebarsConfig = {
   // 其他芯片
   othersSidebar: [
     'chips/index',
+    ...buildR01ColumnSidebar('chips'),
+    ...buildR02ColumnSidebar('chips'),
+    ...buildR03ColumnSidebar('chips'),
+    ...buildR04ColumnSidebar('chips'),
+    ...buildR05ColumnSidebar('chips'),
+    ...buildR06ColumnSidebar('chips'),
+    ...buildR07ColumnSidebar('chips'),
+    ...buildR08ColumnSidebar('chips'),
     {
       type: 'category',
       label: '其他主流芯片',
@@ -1323,24 +1441,29 @@ const sidebars: SidebarsConfig = {
   ],
 
   // ============================================================
-  // AI 辅助开发
+  // 完整 Rust 教程（第 2 层 R01：C01–C24 + X-01–X-05）
   // ============================================================
-  aiSidebar: [
-    {
-      type: 'category',
-      label: 'AI 辅助开发',
-      collapsed: false,
-      link: {type: 'doc', id: 'ai-coding/index'},
-      items: [
-        'ai-coding/prompting',
-        'ai-coding/workflow',
-        'ai-coding/pitfalls',
-      ],
-    },
+  rustTutorialSidebar: [
+    ...buildRustTutorialSidebar(),
+    ...buildR02RustTopicItems(),
+    ...buildR03RustTopicItems(),
+    ...buildR04RustTopicItems(),
+    ...buildR05RustTopicItems(),
+    ...buildR06RustTopicItems(),
+    ...buildR07RustTopicItems(),
+    ...buildR08RustTopicItems(),
+    {type: 'link', label: '嵌入式 Rust 专线（no_std → async）', href: '/docs/software/rust-embedded/'},
   ],
 
   // ============================================================
-  // 速查表
+  // AI 辅助开发（第 2 层 R01：D01–D20 模块 + 既有四页）
+  // ============================================================
+  aiSidebar: [
+    ...buildAiSidebarR08(),
+  ],
+
+  // ============================================================
+  // 速查表（含第 2 层 R01 多平台硬件速查表）
   // ============================================================
   referenceSidebar: [
     {
@@ -1358,6 +1481,22 @@ const sidebars: SidebarsConfig = {
         'reference/libraries',
       ],
     },
+    ...buildPlatformCheatsheetItemsR08(),
+    ...buildR02ReferenceNav(),
+    ...buildR03ReferenceNav(),
+    ...buildR04ReferenceNav(),
+    ...buildR05ReferenceNav(),
+    ...buildR06ReferenceNav(),
+    ...buildR07ReferenceNav(),
+    ...buildR08ReferenceNav(),
+    ...buildR01ColumnSidebar('reference'),
+    ...buildR02ColumnSidebar('reference'),
+    ...buildR03ColumnSidebar('reference'),
+    ...buildR04ColumnSidebar('reference'),
+    ...buildR05ColumnSidebar('reference'),
+    ...buildR06ColumnSidebar('reference'),
+    ...buildR07ColumnSidebar('reference'),
+    ...buildR08ColumnSidebar('reference'),
     {type: 'doc', id: 'cheatsheets/index', label: '九科速查表目录'},
   ],
 
@@ -1411,5 +1550,24 @@ const sidebars: SidebarsConfig = {
     'subjects/politics/index',
   ],
 };
+
+// 第 2 层 R01–R08：不同轮次/栏目可能复用同一批次标签，为每个侧栏条目分配稳定的路径 key，
+// 避免 Docusaurus 因 category/link 标签相同而报 translation key 重复；显示标签保持不变。
+function assignSidebarKeys(items: any[], prefix: string): any[] {
+  return items.map((item, idx) => {
+    if (typeof item === 'string' || !item || typeof item !== 'object') return item;
+    const key = item.key ?? `${prefix}-${idx}`;
+    const next: any = {...item, key};
+    if (Array.isArray(item.items)) next.items = assignSidebarKeys(item.items, key);
+    return next;
+  });
+}
+
+const sidebars: SidebarsConfig = Object.fromEntries(
+  Object.entries(rawSidebars).map(([id, items]) => [
+    id,
+    assignSidebarKeys(items as any[], id),
+  ]),
+) as SidebarsConfig;
 
 export default sidebars;

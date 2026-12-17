@@ -50,3 +50,9 @@ _ops/*
 !/_ops/rounds/**
 _ops/rounds/*.log
 _ops/rounds/*.txt
+
+# ============================================================
+# 第 2 层：生成的搜索分片（部分 >10MB，Gitea pre-receive 限制单文件 10MB）
+# 由 tools/gen_r08_index.py 生成并保留在部署机 /opt/study-wiki/app/static/data/entries/
+# ============================================================
+static/data/entries/

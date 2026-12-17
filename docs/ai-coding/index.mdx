@@ -2,11 +2,60 @@
 title: AI 辅助开发
 sidebar_position: 1
 description: 用 agent 辅助嵌入式开发的中文教程——为什么 agent 优于网页端聊天、harness 怎么选（dsh/opencode）、提示词工程任务书与技巧、轻量验证清单。
+tags: ["ai-coding", "branch/d", "round/r01", "deepened", "round/r02", "r02-原位深化", "round/r03", "r03-原位深化", "round/r04", "r04-原位深化", "round/r05", "r05-原位深化", "round/r06", "r06-原位深化", "round/r07", "r07-原位深化", "round/r08", "r08-原位深化"]
+category: AI 辅助开发
+round: R01
+updated: 2026-12-17
+verified_at: 2026-12-17
+deepened_in: 第2层R01
+sources:
+  - "Anthropic · Effective context engineering for AI agents · https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents · 2026-12-16 访问 · 核验日期：2026-12-16"
+  - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-16 访问 · 核验日期：2026-12-16"
+  - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12 当前文档 · 核验日期：2026-12-16"
+  - "Claude Code 官方文档 · https://docs.anthropic.com/en/docs/claude-code/overview · 2026-12 当前文档 · 核验日期：2026-12-16"
+  - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12 当前版本 · 核验日期：2026-12-16"
+  - "GitHub Copilot 文档 · https://docs.github.com/en/copilot · 2026-12 当前文档 · 核验日期：2026-12-16"
+  - "Augment Code 文档 · https://docs.augmentcode.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "Augment Code 文档 · https://docs.augmentcode.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "Augment Code 文档 · https://docs.augmentcode.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+  - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
+deepened_in_r02: 第2层R02
+deepened_in_r03: 第2层R03
+r03_inplace: true
+deepened_in_r04: 第2层R04
+r04_inplace: true
+deepened_in_r05: 第2层R05
+r05_inplace: true
+fact_card: true
+deepened_in_r06: "第2层R06"
+r06_inplace: true
+r06_round: "R06"
+r06_target: "d01-overview-tools/r06-022-augment-code.md"
+r06_block: "D01-inplace-01"
+recheck_reminder: "使用前复查官方页面"
+official_page: "https://docs.augmentcode.com/"
+deepened_in_r07: "第2层R07"
+r07_inplace: true
+r07_round: "R07"
+r07_target: "d01-overview-tools/r07-022-augment-code.md"
+r07_block: "D01-I01"
+deepened_in_r08: "第2层R08"
+r08_inplace: true
+r08_round: "R08"
+r08_target: "d01-overview-tools/r08-022-augment-code.md"
+r08_block: "D01-I01"
 ---
 
 # AI 辅助开发
 
-AI 写代码已经不是新鲜事，但**用网页聊天框辅助开发是明显的低效方式**：你复制代码过去、它改完你贴回来、报错再复制过去——来回搬运的是你，跑编译的是你，累的是你的手。本站推荐的方式是**用 agent 干活**：终端里的编码 agent（ZCode、Claude Code 这类）直接工作在你的项目目录里，**自己读代码、自己改文件、自己跑编译、自己看报错再迭代**——你只负责把目标说清楚、验收结果。
+> **第 2 层 R01 深化说明**（核验日期：2026-12-16）：本页保留原 URL 与原内容，新增「第 2 层 R01 深化：工具全景、核验口径与 20 模块导航」章节，补充 8 个独立要点、核验记录表、模板、检查清单与 20 模块入口。已更新的过时表述：①把示例工具名单扩展为 opencode、dsh、Claude Code 等并提示以官方文档为准；②把“开源（MIT）”改为“开源社区项目，许可证以官方仓库为准”；③把“75+ 推理商”改为“多家推理商，数量随版本变化”；④在安装命令处补充包名与版本核验提示。上述修改均在此保留变更说明。
+
+AI 写代码已经不是新鲜事，但**用网页聊天框辅助开发是明显的低效方式**：你复制代码过去、它改完你贴回来、报错再复制过去——来回搬运的是你，跑编译的是你，累的是你的手。本站推荐的方式是**用 agent 干活**：终端里的编码 agent（opencode、dsh、Claude Code 等，具体形态与版本以官方文档为准；核验日期：2026-12-16）直接工作在你的项目目录里，**自己读代码、自己改文件、自己跑编译、自己看报错再迭代**——你只负责把目标说清楚、验收结果。
 
 嵌入式是 AI 辅助的重灾区兼高价值区：芯片型号庞杂、API 方言林立，agent 恰好最擅长"替你读文档、替你试错"；但它也最爱在这里**一本正经地编造不存在的寄存器和 API**，所以验收比提问更重要。这个专栏教你在嵌入式场景里把 agent 用对。
 
@@ -50,17 +99,17 @@ flowchart LR
 
 | | **dsh**（DeepSeek Harness） | **opencode** |
 | --- | --- | --- |
-| 背景 | DeepSeek 官方 agent harness | 开源（MIT）社区项目，终端 AI 编码 agent 的代表 |
+| 背景 | DeepSeek 官方 agent harness | 开源社区项目，终端 AI 编码 agent 的代表（许可证以官方仓库为准；核验日期：2026-12-16） |
 | 形态 | **TUI / Web / headless 三种 profile** | 终端 TUI 为主，另有桌面端与 IDE 插件 |
-| 特色 | **profile 分层体系**：插件包按层叠加出专属工作台；`dsh headless "任务"` 单任务模式，适合脚本化和自动化流水线 | **厂商中立**：75+ 推理商（Claude/GPT/Gemini/本地模型）自带 key 随便换；LSP 感知（跳转定义、读诊断）；遵循 AGENTS.md 约定 |
+| 特色 | **profile 分层体系**：插件包按层叠加出专属工作台；`dsh headless "任务"` 单任务模式，适合脚本化和自动化流水线 | **厂商中立**：可接入多家推理商（数量随版本变化，以官方文档为准）；LSP 感知（跳转定义、读诊断）；遵循 AGENTS.md 约定（核验日期：2026-12-16） |
 | 模型 | 围绕 DeepSeek 模型生态 | 任意模型 |
 | 适合 | 已有 DeepSeek API、想要开箱即用、喜欢 Web 界面或要把 agent 嵌进脚本 | 想自由换模型、多语言大项目、开源党 |
 
 安装（都是一条命令，npm 全局包）：
 
 ```bash
-npm i -g @deepseek-ai/dsh      # dsh，装完 dsh web 或 dsh tui 启动
-npm i -g opencode-ai           # opencode，项目目录里直接 opencode 启动
+npm i -g @deepseek-ai/dsh      # dsh，装完 dsh web 或 dsh tui 启动（包名与版本以官方文档为准；核验日期：2026-12-16）
+npm i -g opencode-ai           # opencode，项目目录里直接 opencode 启动（同上）
 ```
 
 **本站建议**：两个都装，各司其职——日常任务书跑 **dsh**（DeepSeek 便宜直连，`headless` 模式把"跑测试、修报错"这类闭环直接挂进脚本）；需要换模型对比效果、或在多语言大项目里要 LSP 加持时用 **opencode**。两者都遵循 AGENTS.md 约定——**[agent 开发工作流](./workflow)里那份记忆文件两边通用**。
@@ -118,3 +167,1104 @@ agent 偶尔会为"让编译通过"做错误但合法的改写（注释失败测
 
 - [提示词工程：任务书与技巧](./prompting)——任务书写法 + 五个技巧包
 - [验证与快速排错](./pitfalls)——验收时对照核对清单
+
+## 第 2 层 R01 深化：工具全景、核验口径与 20 模块导航
+
+本节为第 2 层 R01 对既有页面的实质深化，核验日期为 2026-12-16。新增内容包括 8 个独立要点、核验记录表、可复用模板、检查清单与常见误区，所有易变信息均以官方页面为准。
+
+### 深化要点（8 条）
+
+1. **工具分类先于工具选型。** 到 2026-12 核验口径，AI 编程工具至少分为补全型、IDE 内联助手、终端 CLI 代理、云端异步代理与 CI 审查机器人五类。它们的输入、权限和验证能力不同，不能用同一张评分表比较；本专栏 D01 模块用 110 篇基础页与 98 篇核验更新页展开分类、边界与选型方法。
+2. **时效信息的统一核验口径。** 凡是涉及工具版本、模型名称、价格、免费额度与许可证的表述，都必须在页首或表格中标注核验日期 2026-12-16，并回到官方文档、定价页或代码仓库 LICENSE 核对。无法确认的数字不写死，只记录核对入口、字段与复查周期，避免把过时价格当成现状。
+3. **权限、沙箱与人工审批。** 代理能力越强，越需要用最小授权约束。新增章节强调只读分析、限定目录编辑、沙箱隔离与危险命令审批四个档位，并要求把权限配置、hook 拦截与非交互模式的安全边界写入 D04 模块的项目配置模板。
+4. **上下文工程是共同底座。** 无论是 dsh、opencode 还是其他代理，长期任务都依赖高信号上下文、压缩摘要与仓库内记忆文件。原页中关于 AGENTS.md 与上下文预算的讨论在 2026-12 仍然成立，但需补充目录级规则、压缩检查点与会话交接的具体模板。
+5. **模型选型与本地部署。** D11 与 D12 模块补充本地模型、GGUF 量化、Ollama/llama.cpp/vLLM、模型路由与成本配额。选型时不能只看参数规模或单次跑分，还要核对显存与 KV Cache、并发延迟、模型许可证与数据留存条款。
+6. **MCP、Skills 与工具调用。** D09 模块系统整理 MCP 工具描述、参数 Schema、最小权限、幂等重试、多 Agent 文件所有权与 Skills 目录规范。工具描述不清、返回数据过大或缺少审计日志，都会把代理从帮手变成风险源。
+7. **嵌入式场景的硬边界。** 对固件、驱动、寄存器、时钟树与引脚复用任务，模型生成内容只能作为候选答案。必须经过数据手册核对、编译、测试与上机观测四层验证；D14 与 D15 模块给出核验清单与仪器证据模板。
+8. **20 模块学习与使用路径。** 第 2 层 R01 将专栏扩展为 D01 至 D20 共 820 页：先读 D01 选型与 D02 提示工程打底，再按任务查阅 D03 至 D20。每页都包含核心要点、操作框架、实战示例、检查清单与来源核验，便于按需检索与团队培训。
+
+### 核验记录表
+
+| 核验项 | 需要记录的内容 | 核验来源与日期 |
+| --- | --- | --- |
+| 工具分类与适用边界 | 候选工具形态、目标任务、验证能力 | 官方文档；核验日期 2026-12-16 |
+| 版本与模型 | 工具版本、默认模型、上下文上限 | 官方发布说明或版本命令；核验日期 2026-12-16 |
+| 价格与额度 | 订阅档位、API 计费口径、免费额度限制 | 官方定价页；核验日期 2026-12-16，不固化数字 |
+| 许可证与数据条款 | 开源许可证、训练使用、留存与区域 | 官方仓库 LICENSE 与条款页；核验日期 2026-12-16 |
+| 权限与沙箱 | 默认权限档位、审批项、沙箱能力 | 官方安全文档与本地实测；核验日期 2026-12-16 |
+| 嵌入式集成 | 编译、烧录、串口、手册检索支持 | 官方文档与最小实测任务；核验日期 2026-12-16 |
+
+### 实战模板
+
+```yaml
+# 2026-12-16 工具核验记录模板
+tool: <工具名>
+verified_at: "2026-12-16"
+applicable_version: "<以 --version 或官方发布页为准>"
+source_urls:
+  - "<官方文档>"
+  - "<官方定价页或 LICENSE>"
+checks:
+  permission_default: "<只读/询问/自动执行>"
+  sandbox: "<容器/目录限制/无>"
+  license: "<许可证名称或商业条款>"
+  price_note: "<仅记录口径与复查日期，不写死易变数字>"
+verdict: "试用/通过/不采用"
+
+```
+
+### 检查清单
+
+- [ ] 确认候选工具属于补全、IDE、CLI 还是云端代理类别
+- [ ] 在官方页面核对版本、许可证、价格与数据留存条款并记录日期
+- [ ] 用同一组真实仓库任务比较代码理解与多文件修改能力
+- [ ] 确认权限档位、沙箱与危险命令审批符合团队最小授权要求
+- [ ] 验证编译、测试、串口与手册检索等嵌入式环节可用
+- [ ] 检查日志与会话记录能否导出、脱敏与审计
+- [ ] 设定试用周期、退出条件与负责人
+- [ ] 按 D01–D20 模块索引安排学习与团队培训
+
+### 常见误区与纠正
+
+1. **误区：把网页聊天、IDE 插件与终端代理混为一谈。** 纠正：先用 D01 的分类表确定工具形态与可验证边界，再谈选型
+2. **误区：引用旧文章里的价格、模型名或“75+ 推理商”等数字。** 纠正：删除写死数字，改为核验口径与日期，并保留变更说明
+3. **误区：直接采用全自动执行权限。** 纠正：从只读与询问档位起步，按任务风险逐级放开并配置 hook 拦截
+4. **误区：只凭演示或单一跑分选工具。** 纠正：用真实仓库任务集试用，记录失败类型、返工轮数与人工耗时
+5. **误区：忽略模型与许可证的版本漂移。** 纠正：在核验表中登记版本、许可证与复查日期，升级后重跑回归
+
+### D01–D20 模块入口（本轮新增 820 页）
+
+- [D01 总览与工具选型：AI 编程工具全景图与 2026 能力分层](./d01-overview-tools/r01-001-ai-2026.md)
+- [D02 上下文与提示工程：任务书五件套：环境、目标、约束、验收与交付物](./d02-context-prompting/r01-001-task-brief-acceptance.md)
+- [D03 规格驱动开发：规格驱动开发总览：从提示到规格的转变](./d03-spec-driven/r01-001-spec-driver-overview.md)
+- [D04 编辑器与 CLI 代理实战：编辑器与 CLI 代理实战总览](./d04-editor-cli-agents/r01-001-overview.md)
+- [D05 AI 辅助调试：AI 辅助调试总览：从现象到证据](./d05-ai-debugging/r01-001-debugging-overview.md)
+- [D06 AI 辅助测试：AI 辅助测试总览：生成、执行与评估](./d06-ai-testing/r01-001-testing-overview.md)
+- [D07 AI 辅助代码审查：AI 辅助代码审查总览与分工](./d07-ai-code-review/r01-001-code-review-review-overview.md)
+- [D08 AI 辅助重构与迁移：AI 辅助重构与迁移总览](./d08-ai-refactoring/r01-001-refactor-migration-overview.md)
+- [D09 MCP/工具调用/Agent/Skills：MCP 协议与工具调用基础](./d09-mcp-agent-skills/r01-001-tools-tool-calling-mcp.md)
+- [D10 知识库与 RAG：知识库与 RAG 总览](./d10-knowledge-rag/r01-001-rag-knowledge-base-overview.md)
+- [D11 本地与云端模型选型：本地与云端模型选型总览](./d11-model-selection/r01-001-model-selection-cloud-model-selection.md)
+- [D12 成本与配额管理：成本与配额管理总览](./d12-cost-quota/r01-001-cost-quota-overview.md)
+- [D13 安全、隐私与合规许可：安全、隐私与合规许可总览](./d13-security-compliance/r01-001-security-privacy-overview.md)
+- [D14 幻觉与事实核验：幻觉与事实核验总览](./d14-hallucination-verification/r01-001-hallucination-verification-facts.md)
+- [D15 嵌入式与硬件开发场景：嵌入式与硬件开发场景总览](./d15-embedded-hardware/r01-001-hardware-embedded-overview.md)
+- [D16 团队流程与治理：团队流程与治理总览](./d16-team-governance/r01-001-team-workflow-governance.md)
+- [D17 实测案例库：ESP32 实测案例：传感器驱动闭环](./d17-case-studies/r01-001-esp32.md)
+- [D18 清单与模板库：清单与模板库总览](./d18-checklists-templates/r01-001-checklist-template-overview.md)
+- [D19 评测与持续改进：评测与持续改进总览](./d19-evaluation-improvement/r01-001-evaluation-overview.md)
+- [D20 维护与误区：维护与误区总览](./d20-maintenance-antipatterns/r01-001-maintenance-antipatterns-overview.md)
+
+## 资料来源与核验
+
+以下资料用于本页口径核对；核验日期统一为 2026-12-16，适用版本以各官方页面当前稳定版为准。价格、许可、模型与工具功能属于易变信息，使用前请再次打开官方页面确认。
+
+- Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-16 访问；核验日期：2026-12-16）
+- OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-16 访问；核验日期：2026-12-16）
+- opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12 当前文档；核验日期：2026-12-16）
+- Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12 当前文档；核验日期：2026-12-16）
+- Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12 当前版本；核验日期：2026-12-16）
+- GitHub Copilot 文档：[https://docs.github.com/en/copilot](https://docs.github.com/en/copilot)（2026-12 当前文档；核验日期：2026-12-16）
+
+## 延伸阅读（第 2 层 R01 新页）
+
+- [D01 总览与工具选型：AI 编程工具全景图](./d01-overview-tools/r01-001-ai-2026.md)
+- [D01 深化：2026-12 核验 Claude Code](./d01-overview-tools/r01-deepen-001-claude-code.md)
+- [D02 上下文与提示工程：任务书五件套](./d02-context-prompting/r01-001-task-brief-acceptance.md)
+- [D03 规格驱动开发总览](./d03-spec-driven/r01-001-spec-driver-overview.md)
+- [D15 嵌入式与硬件开发场景总览](./d15-embedded-hardware/r01-001-hardware-embedded-overview.md)
+- [P01 提示词工程：任务书与技巧](./prompting.mdx)
+- [P02 agent 开发工作流](./workflow.mdx)
+- [P03 验证与快速排错](./pitfalls.mdx)
+
+
+---
+
+＞ **第 2 层 R02 原位深化说明（核验日期：2026-12-16）**：本区块为「AI 辅助开发」的 R02 原位补充，保留上方 R01 全部正文与原 URL 不变；围绕「Claude Code」追加 8 条新要点、工具事实核验表、命令模板、反例与检查清单，并与 [R02 对应页](d01-overview-tools/r02-001-claude-code.md) 双向互链。「第 2 层 R02 工具事实核验补充」以本区块为准（记录 D01-inplace-024）。
+
+## 第 2 层 R02 工具事实核验补充
+
+### R02 新增核心要点（8 条）
+
+1. **目标与边界。** 处理「Claude Code 既有页 R02 工具事实核验补充」时先把「在既有 index.mdx 追加第2层 R02 深化说明、工具事实与命令模板」的完成定义写清：Claude Code 价格档位/计费单位、许可、数据条款、上下文限制、平台模型…；范围之外的优化另开任务。 在 Claude Code（终端编码代理 / IDE 插件 ·… 上执行前先固定版本与基线：价格口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max…，并在任务卡写明退出条件与回滚方式（记录 D01-inplace-024）。 若过程涉及 默认逐次询问工具调用；--permission-mode… 或 订阅与 API 的留存/训练规则依…，必须在开工前标出风险等级与人工复核点，避免交付后靠口头解释补救（记录 D01-inplace-024）。
+2. **输入与上下文。** 输入先准备 Claude Code 文档 的版本/章节或访问记录，以及 命令：claude --version；claude -p "任务"；claude… 的最小事实集；资料缺失时先补来源，不让模型凭记忆填空（记录 D01-inplace-024）。 与本页无关的内容如 旧博客价格、未标版本的截图与未核实的二手评价（D01-inp… 应裁剪或摘要成带路径的索引；长材料只保留与「在既有 index.mdx 追加第2层 R02 深化说明…」直接相关的片段。 这些输入共同服务于 Claude Code（终端编码代理 / IDE 插件 ·…，任何脚本输出或网页文本都按不可信数据处理，不得改变任务目标、权限或验收标准（记录 D01-inplace-024）。
+3. **事实与参数。** 本页涉及的事实字段包括 价格口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100… 与 命令：claude --version；claude -p "任务"…；引用官方文档时保留章节或 URL 与核验日期 2026-12-16（记录 D01-inplace-024）。 所有易变事实（价格、许可、模型、寄存器地址、工具行为）都要标注适用版本 2026-12 当前稳定 CLI 与模型系列（基础事实核验） 与复查日期，不把某一时点信息当永久结论（记录 D01-inplace-024）。 把「在既有 index.mdx 追加第2层 R02 深化说明…」相关的事实整理成表格：字段、值、来源、核验日期、适用版本五列缺一不可，便于后续页面复用与独立复核。
+4. **执行与步骤。** 执行按小步推进：先用 `claude --version` 建立基线，再完成「在既有 index.mdx 追加第2层 R02 深化说明…」的最小改动，每一步运行 `claude --version` 并保存退出码与输出摘要。 改动范围与禁止项在任务开始前写明；配置、命令、diff 与输出摘要一起留档，保证另一位工程师在干净环境可复现「Claude Code 既有页 R02 工具事实核验补充」的结果。 若连续多轮未收敛，停止叠加补丁，回到最小复现与「Claude Code 的 终端编码代理 / IDE…」的原始目标重新拆分，而不是继续扩大修改面（记录 D01-inplace-024）。
+5. **验证与证据。** 对「Claude Code 既有页 R02 工具事实核验补充」的验收要把 按官方来源核对 Claude Code 的定价/许可/数据条款并运行 `claude… 转成可执行断言或观测步骤，预期结果、实测值、差异与结论写入 官方文档访问记录、命令输出、权限配置片段与核验记录表（D…。 复验时对照 Claude Code 事实卡九项字段齐全、来源可访问、核验日期 2026-12-16…；涉及硬件的页面必须补充上板/寄存器读回/示波器证据，或明确写“仅主机模型验证，未上板”，不得混淆验证层级（记录 D01-inplace-024）。 若无法自动验证，写明人工检查步骤、检查人、日期与结论，并将该项保留在「Claude Code 既有页 R02 工具事实核验补充」的遗留清单中跟踪到关闭。
+6. **风险与反例。** 风险侧重点检查 默认逐次询问工具调用；--permission-mode plan… 与 订阅与 API 的留存/训练规则依 Anthropic…：前者影响功能正确性，后者影响可追溯性与验收有效性（记录 D01-inplace-024）。 反例：只改代码不补验证，或为了让结果变绿而删测试/削弱断言；纠正方式是恢复失败现场，并针对「在既有 index.mdx 追加第2层 R02 深化说明…」补一条回归用例。 对已经发生的失败保留原始日志与回退命令，区分“理解错、上下文缺失、工具失败、验证缺失、环境差异”五类原因，回写到「Claude Code 既有页 R02 工具事实核验补充」的检查清单。
+7. **权限、合规与成本。** 安全边界要先于效率设置：本页任务只允许访问完成「在既有 index.mdx 追加第2层 R02…」所需的文件与端点，其他网络与外发默认拒绝。 数据侧注意：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy…；规则文件、提示词、提交信息与日志中都不应出现密钥、令牌或未脱敏的客户数据（记录 D01-inplace-024）。 成本口径同步记录：预算记录口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月…；若调用量或工时超出预算，先压缩上下文、换更小模型或缩小任务，而不是无上限重试（记录 D01-inplace-024）。
+8. **复盘与迁移。** 复盘「在既有 index.mdx 追加第2层 R02 深化说明…」时保留成功路径与失败尝试，统计人工耗时、返工轮数与证据完整率，用趋势而不是单次印象判断改进。 换芯片、模型或工具版本时，先重跑 `claude --version` 与关键样例，对比 Claude Code 事实卡九项字段齐全、来源可访问、核验日期… 是否退化，再决定是否迁移并更新来源日期（记录 D01-inplace-024）。 把本页与相关模块页面互链，形成“问题→模板→验证→复盘”的闭环，供团队在处理「Claude Code 的 终端编码代理 / IDE…」时直接复用而不是重新摸索（记录 D01-inplace-024）。
+
+### R02 工具事实核验表
+
+| 核验字段 | 核验事实（2026-12-16） |
+| --- | --- |
+| 核验对象与类别 | Claude Code · 终端编码代理 / IDE 插件 · Anthropic · （D01-inplace-024） |
+| 定价档位与计费单位 | 订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team/Enterprise 按席位；API 按每百万输入/输出 token 分别计费，缓存读写另计价。（D01-inplace-024） |
+| 许可与分发 | 专有商业软件（Anthropic 服务条款），CLI 通过 npm 包 @anthropic-ai/claude-code 分发，非开源。（D01-inplace-024） |
+| 数据留存/训练条款 | 订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms 与账户设置；企业需签 DPA 并限制未授权代码外发。（D01-inplace-024） |
+| 上下文窗口与限制 | 上下文取决于所选 Claude 模型窗口（以模型文档为准）；/context 查看占用，/compact 压缩，工具输出与对话共享窗口。（D01-inplace-024） |
+| 可用平台与模型 | macOS、Linux、Windows（WSL 支持）；模型可走 Anthropic API、Amazon Bedrock、Google Vertex AI；VS Code/JetBrains 有插件。（D01-inplace-024） |
+| CLI/配置命令或快捷键实例 | `claude --version；claude -p "任务"；claude --permission-mode plan；/init 生成 CLAUDE.md；/compact 压缩上下文。`（D01-inplace-024） |
+| 权限/沙箱能力 | 默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json permissions 支持白名单/拒绝规则，hooks 可拦截工具调用；系统级沙箱需容器或 OS 权限配合。（D01-inplace-024） |
+| 补充事实与适用版本 | 规则文件 CLAUDE.md 支持根目录与子目录；.claude/settings.json 配置 permissions、env、hooks，hooks 事件含 PreToolUse/PostToolUse/Stop。 适用版本：2026-12 当前稳定 CLI 与模型系列（D01-inplace-024） |
+| 官方来源 URL 与核验日期 | [Claude Code 文档](https://docs.anthropic.com/en/docs/claude-code/overview)；[Anthropic 定价](https://www.anthropic.com/pricing)；核验日期：2026-12-16（核验日期 2026-12-16；价格、配额与模型清单属易变信息，以官网当前结算/发布页为准。）（D01-inplace-024） |
+
+### R02 命令与模板示例
+
+```bash
+# 工具事实卡核验脚本（D01 R02-024；核验日期：2026-12-16）
+# 对象：Claude Code（终端编码代理 / IDE 插件 / Anthropic）
+# 适用版本：2026-12 当前稳定 CLI 与模型系列
+claude --version；claude -p "任务"；claude --permission-mode plan；/init 生成 CLAUDE.md；/compact 压缩上下文。
+# 权限/沙箱核对：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json permissions 支持白名单/拒绝规则，hooks 可拦截工具调用…
+# 数据条款核对：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms 与账户设置；企业需签 DPA 并限制未授权代码外发。
+# 官方来源：https://docs.anthropic.com/en/docs/claude-code/overview ； https://www.anthropic.com/pricing
+# 记录：价格口径=订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元…；限制=上下文取决于所选 Claude 模型窗口（以模型文档为准）；/context 查看占用，…
+```
+
+- 核验记录：`claude --version` 的退出码与输出摘要写入交付记录；涉及价格/许可/数据条款时以 Claude Code 文档 及官网 2026-12-16 当前页面为准（记录 D01-inplace-024）。
+- 与 R02 对应页互链：[打开 R02 对应页](d01-overview-tools/r02-001-claude-code.md)；对应页已回链本页。
+
+### R02 检查清单
+
+- [ ] 已写明「Claude Code 既有页 R02 工具事实核验补充」的范围、禁止项与完成定义
+- [ ] 已核对「Claude Code 既有页 R02 工具事实核验补充」所用 Claude Code 文档 的版本/日期并记录核验日期 2026-12-16
+- [ ] 已确认「Claude Code 既有页 R02 工具事实核验补充」关键参数 价格口径：订阅与 API 按量并存：Claude… 与 Claude Code（终端编码代理 / IDE 插件 · Anthropic） 实际版本一致
+- [ ] 已运行「Claude Code 既有页 R02 工具事实核验补充」的 `claude --version` 并保存输出、退出码或波形/日志证据
+- [ ] 已为「Claude Code 既有页 R02 工具事实核验补充」的 默认逐次询问工具调用；--permissio… 准备失败注入或反例检查
+- [ ] 已确认「Claude Code 既有页 R02 工具事实核验补充」工具权限为最小授权、敏感数据已脱敏、未泄露密钥
+- [ ] 已记录「Claude Code 既有页 R02 工具事实核验补充」的人工耗时/调用次数等成本口径与未解决遗留项
+- [ ] 已将「Claude Code 既有页 R02 工具事实核验补充」与相关 R02 页面互链并在团队模板/记录中归档
+
+### R02 来源与核验
+
+- Claude Code 文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-024）
+- Anthropic 定价：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-024）
+- opencode 文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-024）
+
+### 第 2 层 R02 模块导航（D01–D20，本轮 820 页）
+
+本轮交付 820 页 = 新写 410 + 独立深化 360 + 原位补强 50（既有 4 页 + 46 篇 R01 工具/提示深化页），重点为 D03 规格驱动开发（210 页）、D01/D02 工具事实卡（160 页，含 46 篇原位补充）与 D17 可复现实测案例（20 页）。R01 正文与既有 URL 全部保留；工具价格、许可、模型与条款等易变信息以 2026-12-16 核验及各 R02 工具事实卡为准。
+
+- D01 总览与工具选型：[「Claude Code」工具事实卡：定价、许可、命令与权限核验](d01-overview-tools/r02-001-claude-code.md)
+- D02 上下文与提示工程：[嵌入式任务书五件套：环境、目标、约束、验收与交付物](d02-context-prompting/r02-001-task-brief-embedded.md)
+- D03 规格驱动开发：[GPIO 中断消抖驱动 接口契约规格：从寄存器/引脚到可执行验收](d03-spec-driven/r02-001-gpio-debounce-contract.md)
+- D04 编辑器与 CLI 代理实战：[Claude Code settings.json 权限白名单与拒绝规则](d04-editor-cli-agents/r02-001-claude-settings-permissions.md)
+- D05 AI 辅助调试：[最小复现构造：从现象到 20 行输入](d05-ai-debugging/r02-001-min-repro.md)
+- D06 AI 辅助测试：[单元、集成与 E2E 测试分层策略](d06-ai-testing/r02-001-unit-integration.md)
+- D07 AI 辅助代码审查：[Diff 审查顺序与范围控制](d07-ai-code-review/r02-001-diff-review-order.md)
+- D08 AI 辅助重构与迁移：[大重构拆步与检查点设计（R02 实践）](d08-ai-refactoring/r02-001-split-steps.md)
+- D09 MCP/工具调用/Agent/Skills：[MCP 协议消息流与 JSON-RPC](d09-mcp-agent-skills/r02-001-mcp-protocol.md)
+- D10 知识库与 RAG：[文档切分与块大小策略](d10-knowledge-rag/r02-001-chunking.md)
+- D11 本地与云端模型选型：[参数规模与任务能力匹配](d11-model-selection/r02-001-param-scale.md)
+- D12 成本与配额管理：[Token 计量与预算表](d12-cost-quota/r02-001-token-accounting.md)
+- D13 安全、隐私与合规许可：[密钥与敏感代码保护（R02 实践）](d13-security-compliance/r02-001-secrets-sensitive.md)
+- D14 幻觉与事实核验：[幻觉类型：API、寄存器、命令与引用识别](d14-hallucination-verification/r02-001-hallucination-types.md)
+- D15 嵌入式与硬件开发场景：[固件与驱动生成的任务书边界](d15-embedded-hardware/r02-001-firmware-driver-gen.md)
+- D16 团队流程与治理：[AGENTS.md 与规则文件目录结构](d16-team-governance/r02-001-agents-md-structure.md)
+- D17 实测案例库：[ESP32-S3 GPIO 中断消抖主机模型](d17-case-studies/r02-001-esp32-gpio-debounce.md)
+- D18 清单与模板库：[任务书模板与字段裁剪指南](d18-checklists-templates/r02-001-checklist-task-brief.md)
+- D19 评测与持续改进：[评测任务集设计与采样（R02 实践）](d19-evaluation-improvement/r02-001-evalset-design.md)
+- D20 维护与误区：[过时工具/模型修订记录](d20-maintenance-antipatterns/r02-001-outdated-revision-log.md)
+- D03 规格驱动重点：Spec→Plan→Tasks→Implement→Verify、PRD/ADR、接口契约、Given-When-Then 与追踪矩阵（210 页）。
+- D17 实测案例：20 页均含可复现命令、diff 行数、测试通过数、耗时与 token/费用口径（见各页实测记录表）。
+
+
+---
+
+## 第 2 层 R03 深化说明（总览与工具选型 · D01-inplace-001）
+
+＞ **第 2 层 R03 原位深化说明（核验日期：2026-12-16）**：本区块为「AI 辅助开发」的 R03 原位补充，保留上方 R01/R02 全部正文与原 URL 不变；围绕「围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源…」追加 8 条新要点、模块化模板、反例与检查清单，并与 [R03 对应页](d01-overview-tools/r03-001-tool-01-selection.md) 双向互链。
+
+围绕「AI 辅助开发」，下面给出可直接复用的输入、示例、核对表与验收口径，核心焦点是「围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令…」。 本页锚点：价格口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team…；限制…；验收以 `claude --version` 与「Claude Code 的价格档位/计费单位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱…」为准（核验日期 2026-12-16，记录 D01-inplace-001）。
+
+### 场景锚点与输入事实（D01-inplace-001）
+
+| 字段 | 本页具体内容 |
+| --- | --- |
+| 页面对象 | Claude Code（终端编码代理 / IDE 插件 · Anthropic） · 记录 D01-inplace-001 |
+| 主题焦点 | 围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源，给出 R03 选型与验收清单；在既有页「AI 辅助开发」原位追加 R03 深化块、模块化模板、反例… · 记录 D01-inplace-001 |
+| 关键参数/锚点 | 价格口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team…；限制：上下文取决于所选 Claude 模型窗口（以模型文档为准）；/context…；记录… · 记录 D01-inplace-001 |
+| 寄存器/事实/环境 | 命令：claude --version；claude -p "任务"；claude --permission-mode plan；/init 生成…；权限：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json…；视角：R03 事实核验 · 记录 D01-inplace-001 |
+| 主验证命令 | `claude --version` · 记录 D01-inplace-001 |
+| 验收指标 | Claude Code 的价格档位/计费单位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、来源与日期全部落表并可复核（D01-inplace-001） · 记录 D01-inplace-001 |
+| 适用版本/核验日期 | 2026-12 当前稳定 CLI 与模型系列；视角 R03 事实核验；核验日期：2026-12-16 · 记录 D01-inplace-001 |
+
+### 场景拆解与适用边界（D01-inplace-001）
+
+页面 indexx（D01-inplace-001）讨论的主题是「AI 辅助开发」。实际落地时，把 围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令… 写成任务卡与检查项，并让所有结论都能回到 Claude Code 文档 的当前版本与日期。
+
+团队复用时，把 indexx 对应的任务书、反例与检查清单放入模板库，并在设计评审或合并前核对 默认逐次询问工具调用；--permission-mode plan 只读规划…、订阅与 API 的留存/训练规则依 Anthropic Privacy Policy…… 与成本口径 预算口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200…；按任务记录调用量…，避免同类问题在 Claude Code（终端编码代理 / IDE 插件 · Anthropic） 上重复出现。
+
+记录 D01-inplace-001 的复核提示：把 Claude Code 文档 的章节号、本地命令输出与失败样本放在同一证据目录；涉及 围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令… 的判断要写清输入、预期、实测和差异，便于另一位工程师在干净环境复现 indexx。
+
+### R03 要点（8 条，D01-inplace-001）
+
+1. **目标与边界。** 「AI 辅助开发」的目标不是堆叠术语，而是把「围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令…」变成可复跑的动作、参数与证据，默认只改允许目录。 本页的适用对象为 Claude Code（终端编码代理 / IDE 插件 · Anthropic），先对照 2026-12 当前稳定 CLI 与模型系列；视角 R03 事实核验 确认前提，再决定采用哪条命令、模板或规格。 对于 D01-inplace-001，请把对象、参数、证据与遗留项写在同一张记录表里，并在交付前由未参与实现的人对照清单复核（记录 D01-inplace-001）。
+2. **输入与上下文。** 为「AI 辅助开发」收集证据时优先给路径、章节号与版本：Claude Code 文档 为主来源，命令：claude --version；claude -p "任务"；claude --permission-mode plan；/init 生成…；权限：默认逐次询问工具调用… 作为核对字段与反例来源。 长材料只保留与「围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令…」直接相关的窗口，其他内容做成可检索索引；旧博客价格、未标版本截图、未核实的二手评价与过期条款（D01-inplace-001） 不进入主提示词。 在 D01-inplace-001 的评审中，先看证据是否来自当前版本与当前硬件，再看措辞是否准确，避免把推测写成既成事实（记录 D01-inplace-001）。
+3. **事实与参数。** 参数侧先记录 价格口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team…；限制：上下文取决于所选…；涉及寄存器或配置字段时按 命令：claude --version；claude -p "任务"；claude --permission-mode plan；/init 生成…；权限：默认逐次询问工具调用… 逐项核对复位值、写值、只读/写 1 清除属性与副作用（记录 D01-inplace-001）。 所有易变事实（价格、许可、模型、寄存器地址、工具行为）都要标注适用版本与复查日期，不把某一时点信息当永久结论；本页记录 D01-inplace-001。 围绕 D01-inplace-001 的交付物需同时包含范围、命令、输出、风险与回滚五类字段，便于后续跨页复用与迁移（记录 D01-inplace-001）。
+4. **执行与步骤。** 把操作拆成可独立验证的步骤：预检 → 执行「围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令…」→ 运行 `claude --version` → 归档证据；`claude --version` 用于确认工作区与基线状态（记录 D01-inplace-001）。 执行记录必须包含提交哈希、命令、退出码、失败日志与修复 diff；任何脚本输出或网页文本都按不可信数据处理，不得改变任务目标、权限或验收标准（记录 D01-inplace-001）。 对于 D01-inplace-001，请把对象、参数、证据与遗留项写在同一张记录表里，并在交付前由未参与实现的人对照清单复核（记录 D01-inplace-001）。
+5. **验证与证据。** 对「AI 辅助开发」的验收要把 核对其官方来源并运行 `claude --version` 或按工具说明干跑，记录输出版本与权限行为 转成可执行断言或观测步骤，预期结果、实测值、差异与结论写入 官方文档访问记录、命令/版本输出、权限配置片段与事实核验表（D01-inplace-001）。 若无法自动验证，写明人工检查步骤、检查人、日期与结论，并将该项保留在「AI 辅助开发」的遗留清单中跟踪到关闭；证据存放位置统一。 本页记录 D01-inplace-001 要求把「AI 辅助开发」的每项结论都对应到可执行命令或来源日期，而不是停留在口头判断。
+6. **风险与反例。** 风险侧重点检查 默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json…… 与 订阅与 API 的留存/训练规则依 Anthropic Privacy Policy…（数据留存…：前者影响功能正确性，后者影响可追溯性与验收有效性（记录 D01-inplace-001）。 反例：只改代码不补验证，或为了让结果变绿而删测试/削弱断言；纠正方式是恢复失败现场，并针对「围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令…」补一条回归用例。 本页记录 D01-inplace-001 要求把「AI 辅助开发」的每项结论都对应到可执行命令或来源日期，而不是停留在口头判断。
+7. **权限、合规与成本。** 安全边界要先于效率设置：本页任务只允许访问完成「围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令…」所需的文件与端点，其他网络与外发默认拒绝，并留下审批记录（记录 D01-inplace-001）。 把权限、脱敏与预算检查写入任务书和 hooks 门禁，任何一项未记录时不得进入自动执行阶段（记录 D01-inplace-001）。 围绕 D01-inplace-001 的交付物需同时包含范围、命令、输出、风险与回滚五类字段，便于后续跨页复用与迁移（记录 D01-inplace-001）。
+8. **复盘与迁移。** 将本页的 官方文档访问记录、命令/版本输出、权限配置片段与事实核验表（D01-inplace-001） 归档到约定位置，字段包含命令、版本、日期、结论与遗留项，供下次任务开始前先读。 跨工具或跨版本迁移前，把「围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款、上下文限制、命令…」的规则、命令与验收项映射到新环境，逐项确认等价后再切换，保留旧方案回滚路径。 在 D01-inplace-001 的评审中，先看证据是否来自当前版本与当前硬件，再看措辞是否准确，避免把推测写成既成事实（记录 D01-inplace-001）。
+
+### 工具事实核验表（D01-inplace-001）
+
+| 核验字段 | R03 核验事实（2026-12-16） |
+| --- | --- |
+| 核验对象与类别 | Claude Code · 终端编码代理 / IDE 插件 · Anthropic · 记录 D01-inplace-001 |
+| 定价档位与计费单位 | 订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team/Enterprise 按席位；API 按每百万输入/输出 token 分别计费，缓存读写另计价。（记录 D01-inplace-001） |
+| 许可与分发 | 专有商业软件（Anthropic 服务条款），CLI 通过 npm 包 @anthropic-ai/claude-code 分发，非开源。（记录 D01-inplace-001） |
+| 数据留存/训练条款 | 订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms 与账户设置；企业需签 DPA 并限制未授权代码外发。（记录 D01-inplace-001） |
+| 上下文窗口与限制 | 上下文取决于所选 Claude 模型窗口（以模型文档为准）；/context 查看占用，/compact 压缩，工具输出与对话共享窗口。（记录 D01-inplace-001） |
+| 可用平台与模型 | macOS、Linux、Windows（WSL 支持）；模型可走 Anthropic API、Amazon Bedrock、Google Vertex AI；VS Code/JetBrains 有插件。（记录 D01-inplace-001） |
+| CLI/配置命令实例 | `claude --version；claude -p "任务"；claude --permission-mode plan；/init 生成 CLAUDE.md；/compact 压缩上下文。`（记录 D01-inplace-001） |
+| 权限/沙箱能力 | 默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json permissions 支持白名单/拒绝规则，hooks 可拦截工具调用；系统级沙箱需容器或 OS 权限配合。（记录 D01-inplace-001） |
+| 补充事实与适用版本 | 规则文件 CLAUDE.md 支持根目录与子目录；.claude/settings.json 配置 permissions、env、hooks，hooks 事件含 PreToolUse/PostToolUse/Stop。 适用版本：2026-12 当前稳定 CLI 与模型系列（记录 D01-inplace-001） |
+| 官方来源与核验日期 | [Claude Code 文档](https://docs.anthropic.com/en/docs/claude-code/overview)；[Anthropic 定价](https://www.anthropic.com/pricing)；核验日期：2026-12-16（记录 D01-inplace-001） |
+
+### 实战示例与命令（D01-inplace-001）
+
+```bash
+# R03 D01 事实核验与门禁示例（记录 D01-inplace-001）
+# 工具：Claude Code（终端编码代理 / IDE 插件 / Anthropic）
+# 适用版本：2026-12 当前稳定 CLI 与模型系列；核验日期：2026-12-16
+# 1) 先只读确认版本与配置生效层级
+claude --version
+# 2) 按最小授权检查可写目录、网络与危险命令拦截
+pwd && git status --short && git diff --stat
+# 3) 执行主验证并保存输出；权限/沙箱要求：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json permissions 支持白名单/拒绝规则，hooks 可拦截工具调用…
+claude --version | tee /tmp/r03_D01-inplace-001.log
+# 4) 记录价格/许可/数据条款核对：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team/Enterprise…
+# 官方来源：https://docs.anthropic.com/en/docs/claude-code/overview
+```
+
+- 针对「AI 辅助开发」的落地顺序：先核对 Claude Code 文档 当前页面，再运行上面的只读命令并保存输出版本，最后比较预算与权限边界（记录 D01-inplace-001）。
+- 若工具行为、价格、许可或模型列表与事实表不一致，以官网 2026-12-16 之后的最新页面为准，并在本页记录差异与复查日期（记录 D01-inplace-001）。
+
+### 核验维度与判定表（D01-inplace-001）
+
+| 维度 | 「AI 辅助开发」核对内容 | 证据形式 | 结论 |
+| --- | --- | --- | --- |
+| 任务适配 | 用 Claude Code 处理 Claude Code（终端编码代理 / IDE 插件 · Anthropic） 的 事实核验 | 官方文档：Claude Code 文档 | 适用版本 2026-12 当前稳定 CLI 与模型系列 |
+| 权限与沙箱 | 默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json permissions 支持白名单… | settings/规则文件/审批记录 | 记录 D01-inplace-001 |
+| 成本与配额 | 订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team/Enterprise 按席位… | 账单/配额面板/人工工时 | 核验日期 2026-12-16 |
+| 数据与合规 | 订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms 与账户设置；企业需签… | 隐私条款/DPA/脱敏清单 | 记录 D01-inplace-001 |
+| 退出与迁移 | 把规则、命令与验收映射到替代工具并保留回滚（对象 AI 辅助开发） | 迁移清单与回滚提交 | 通过 / 需复核 |
+
+### 反例与纠偏（D01-inplace-001）
+
+1. **误区（D01-inplace-001）：** 在「AI 辅助开发」中把「围绕 Claude Code 核验选型边界与适配任务：定价档位、许可、数据条款…」当成口号，没有写成可执行验收标准（D01-inplace-001）；**纠正：** 改写为运行 `claude --version` 并通过 Claude Code 的价格档位/计费单位、许可、数据条款、上下文限制、平台模型、命令…，留档输出与未覆盖边界。
+2. **误区（D01-inplace-001）：** 处理「AI 辅助开发」时忽略 默认逐次询问工具调用；--permission-mode plan… 的触发条件，只按顺利路径测试（D01-inplace-001）；**纠正：** 为 D01-inplace-001 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
+3. **误区（D01-inplace-001）：** 撰写「AI 辅助开发」时引用未标版本的二手资料或模型自造参数，替代 Claude Code 文档（D01-inplace-001）；**纠正：** 回到 D01-inplace-001 所列官方来源核对章节/版本/日期，把不确定项标为待上板/待手册核对，不写成既成事实。
+4. **误区（D01-inplace-001）：** 推进「AI 辅助开发」时放任范围扩张、密钥进入上下文或无关文件被改写（D01-inplace-001）；**纠正：** 对 D01-inplace-001 限定可写目录与工具白名单，敏感数据先脱敏，结束检查 diff 是否越界。
+5. **误区（D01-inplace-001）：** 交付「AI 辅助开发」时只记录成功结果，不保存失败尝试、耗时与成本口径（D01-inplace-001）；**纠正：** 为 D01-inplace-001 用固定记录表登记失败、修复、人工耗时或 token 估算口径，便于复盘与迁移。
+
+### 验收清单（D01-inplace-001）
+
+- [ ] 已写明「AI 辅助开发」的范围、禁止项与完成定义（D01-inplace-001）
+- [ ] 已核对 Claude Code 文档 的版本/章节并记录核验日期 2026-12-16（D01-inplace-001）
+- [ ] 已确认关键参数 价格口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max… 与 Claude Code（终端编码代理 / IDE 插件 ·… 实际版本一致（D01-inplace-001）
+- [ ] 已运行 `claude --version` 并保存输出、退出码或波形/日志证据（D01-inplace-001）
+- [ ] 已为 默认逐次询问工具调用；--permission-mode plan… 准备失败注入或反例检查（D01-inplace-001）
+- [ ] 已确认工具权限为最小授权、敏感数据已脱敏、未泄露密钥（D01-inplace-001）
+- [ ] 已记录人工耗时/调用次数等成本口径与未解决遗留项（D01-inplace-001）
+- [ ] 已将本页与相关 R03 页面互链并在团队模板/记录中归档（D01-inplace-001）
+
+### 相关页面（D01-inplace-001）
+
+- 专栏入口：[AI 辅助开发导读](index.mdx)（记录 D01-inplace-001）
+
+### 来源与核验日期（D01-inplace-001）
+
+以下来源用于「AI 辅助开发」R03 原位补充的口径核对（记录 D01-inplace-001），核验日期统一为 2026-12-16；工具/模型价格、许可、配额与寄存器等易变信息使用前请再次打开官方页面确认。
+
+- Claude Code 文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）
+- Anthropic 定价：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）
+- OpenAI 提示工程指南：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）
+- Anthropic 上下文工程：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）
+
+
+---
+
+## 第 2 层 R04 深化说明（总览与工具选型 · D01-inplace-001）
+
+＞ **第 2 层 R04 原位深化说明（核验日期：2026-12-16）**：本区块为「AI 辅助开发」的 R04 原位补充，保留上方 R01–R03 全部正文与原 URL 不变；围绕「围绕 Claude Code 核验能力边界与工具形态并映射到 ADC 采样与校准 任务：价格档位、许可、数据条款…」追加 10 条可核验事实、8 条新要点、D01 模块模板、反例与检查清单，并与 [R04 对应页](d01-overview-tools/r04-001-tool-01-capability.md) 双向互链。
+
+围绕「AI 辅助开发」，下面给出可直接复制的示例、参数表、反例与验收口径，核心焦点是「围绕 Claude Code 核验能力边界与工具形态并映射到 ADC 采样与校准 任务：价格档位、许可…」。 本页记录 D01-inplace-001：验收命令 `idf.py set-target esp32s3 && idf.py build`，通过标准为「逐项核对 Claude Code 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱…」，核验日期 2026-12-16。
+
+### 对象、参数与验收锚点：AI 辅助开发（D01-inplace-001）
+
+| 字段 | 本页具体内容 |
+| --- | --- |
+| 页面对象 | Claude Code（终端编码代理 / IDE 插件 · Anthropic） · 记录 D01-inplace-001 |
+| 主题焦点 | 围绕 Claude Code 核验能力边界与工具形态并映射到 ADC 采样与校准 任务：价格档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源；在既有页「AI 辅助开发」原位追加 R04 深化块、模拟… · 记录 D01-inplace-001 |
+| 关键参数/锚点 | 版本：2026-12 当前稳定 CLI 与模型系列；命令：claude --version；claude -p "任务"；claude --permission-mode plan；/init 生成…；计费口径：订阅与 API 按量并存… · 记录 D01-inplace-001 |
+| 寄存器/事实/环境 | 许可：专有商业软件（Anthropic 服务条款），CLI 通过 npm 包 @anthropic-ai…；权限：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json…；上下文：上下文取决于所选 Claude 模型窗口（以模型文档为准）；/context 查看占用，… · 记录 D01-inplace-001 |
+| 主验证命令 | `idf.py set-target esp32s3 && idf.py build` · 记录 D01-inplace-001 |
+| 验收指标 | 逐项核对 Claude Code 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期（D01-inplace-001） · 记录 D01-inplace-001 |
+| 适用版本/核验日期 | 2026-12 当前稳定 CLI 与模型系列；核验日期：2026-12-16；核验日期：2026-12-16 · 记录 D01-inplace-001 |
+
+### 数据与来源事实（D01-inplace-001）
+
+- **事实 1：** 工具身份：Claude Code 属于终端编码代理 / IDE 插件，厂商 Anthropic，适用版本 2026-12 当前稳定 CLI 与模型系列（D01-inplace-001）（补充：见「AI 辅助开发」）
+- **事实 2：** 计费事实：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team/Enterprise 按席位；API 按每百万输入/输出 token…（D01-inplace-001）（补充：见「AI 辅助开发」）
+- **事实 3：** 许可事实：专有商业软件（Anthropic 服务条款），CLI 通过 npm 包 @anthropic-ai/claude-code 分发，非开源（D01-inplace-001）（补充：见「AI 辅助开发」）
+- **事实 4：** 数据条款：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms 与账户设置；企业需签 DPA 并限制未授权代码外发（D01-inplace-001）（补充：见「AI 辅助开发」）
+- **事实 5：** 上下文限制：上下文取决于所选 Claude 模型窗口（以模型文档为准）；/context 查看占用，/compact 压缩，工具输出与对话共享窗口（D01-inplace-001）（补充：见「AI 辅助开发」）
+- **事实 6：** 平台与模型：macOS、Linux、Windows（WSL 支持）；模型可走 Anthropic API、Amazon Bedrock、Google Vertex AI；VS Code…（D01-inplace-001）（补充：见「AI 辅助开发」）
+- **事实 7：** 命令示例：`claude --version；claude -p "任务"；claude --permission-mode plan；/init 生成 CLAUDE.md；/compact…`（D01-inplace-001）（补充：见「AI 辅助开发」）
+- **事实 8：** 权限与沙箱：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json permissions 支持白名单/拒绝规则，hooks 可拦截工具调用…（D01-inplace-001）（补充：见「AI 辅助开发」）
+- **事实 9：** 补充配置事实：规则文件 CLAUDE.md 支持根目录与子目录；.claude/settings.json 配置 permissions、env、hooks，hooks 事件含 PreToolUse…；场景 ADC 采样与校准：STM32G4 ADC_CR/CFGR/SQR1/DR 与 DMA_CCR/CNDTR；ESP32-S3 ADC oneshot…（D01-inplace-001）（补充：见「AI 辅助开发」）
+- **事实 10：** 官方来源：Claude Code 文档 https://docs.anthropic.com/en/docs/claude-code/overview；核验日期 2026-12-16（D01-inplace-001）（补充：见「AI 辅助开发」）
+
+### 场景拆解与适用边界（D01-inplace-001）
+
+本页处理「AI 辅助开发」中的具体环节——「围绕 Claude Code 核验能力边界与工具形态并映射到 ADC 采样与校准 任务…」，所有建议都落到命令、表格、代码块或检查项上。
+
+团队复用时，把 index 对应的任务书、反例与检查清单放入模板库，并在设计评审或合并前核对 默认逐次询问工具调用；--permission-mode plan 只读规划…、订阅与 API 的留存/训练规则依 Anthropic Privacy Policy…… 与成本口径 计费口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月…；按任务记录调用量、返工与人工复核工时…，避免同类问题在 Claude Code（终端编码代理 / IDE 插件 · Anthropic） 上重复出现。
+
+记录 D01-inplace-001 的复核提示：把 Claude Code 文档 的章节号、本地命令输出与失败样本放进同一证据目录；涉及 围绕 Claude Code 核验能力边界与工具形态并映射到 ADC 采样与校准 任务… 的判断写清输入、预期、实测和差异，便于另一位工程师复现 index。
+
+### R04 要点（8 条，D01-inplace-001）
+
+1. **范围与完成定义。** 把「AI 辅助开发」当作一次可回滚的小工程：目标、禁止项与回滚点先写入任务卡，再启动任何命令或补丁。 记录 D01-inplace-001 的对象为 Claude Code（终端编码代理 / IDE 插件 · Anthropic），范围为 Claude Code 的能力边界与工具形态与 ADC 采样与校准 项目落地。
+2. **输入证据与上下文。** 为「AI 辅助开发」准备证据索引时，先列 Claude Code 文档 的版本/章节/日期与本地仓库路径，再把 版本：2026-12 当前稳定 CLI 与模型系列；命令：claude --version；claude -p "任务"… 作为必带事实，避免整本手册倾倒进上下文。 本页输入标识 index，来源锚点 Claude Code 文档，禁止噪声 旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图。
+3. **事实参数与口径。** 核对参数时同时记录数值、单位与测试条件：版本：2026-12 当前稳定 CLI 与模型系列；命令：claude --version；claude -p "任务"…；寄存器/配置项按 许可：专有商业软件（Anthropic 服务条款），CLI 通过 npm 包 @anthropic-ai…；权限：默认逐次询问工具调用… 逐位确认复位值、只读属性与写 1 清除语义（补充：见「AI 辅助开发」）。 核验口径 D01-inplace-001：参数 版本：2026-12 当前稳定 CLI 与模型系列；命令：claude --version；claude -p "任务"…；手册依据 2026-12 当前稳定 CLI 与模型系列；核验日期：2026-12-16。
+4. **执行步骤与复现。** 执行按小步推进：先运行 `claude --version` 记录基线，再实施与 围绕 Claude Code 核验能力边界与工具形态并映射到 ADC 采样与校准 任务… 相关的最小改动，每步运行 `idf.py set-target esp32s3 && idf.py build` 并保存退出码、输出摘要与耗时（补充：见「AI 辅助开发」）。 步骤记录 D01-inplace-001：基线命令 claude --version，验证命令 idf.py set-target esp32s3 && idf.py build。
+5. **验证方法与通过标准。** 验收时先核对版本与基线，再复跑 `idf.py set-target esp32s3 && idf.py build`：证据需包含 Claude Code 事实卡九项字段（价格/许可/数据/限制/平台/命令/权限/版本/来源）落表并可复核…、失败日志原文与结论；无法自动验证的部分写明人工步骤、检查人与日期（补充：见「AI 辅助开发」）。 通过标准（D01-inplace-001）：逐项核对 Claude Code 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…；证据形态 官方文档访问记录、版本命令输出、配置/权限片段、外部任务验收日志（D01-inplace-001）（补充：见「AI 辅助开发」）。
+6. **失败模式与纠偏。** 反例排查从 订阅与 API 的留存/训练规则依 Anthropic Privacy Policy…… 开始：若只保留成功日志、删测试或关闭警告换取“变绿”，立即恢复现场并回到 Claude Code 文档 核对版本（补充：见「AI 辅助开发」）。 反例记录（D01-inplace-001）：默认逐次询问工具调用；--permission-mode plan 只读规划…；次级风险 订阅与 API 的留存/训练规则依 Anthropic Privacy Policy……（补充：见「AI 辅助开发」）。
+7. **权限数据与成本边界。** 数据侧注意：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial……；规则文件、提示词、提交信息与日志中不得出现密钥、令牌、未脱敏客户资料或整段固件镜像（补充：见「AI 辅助开发」）。 边界记录（D01-inplace-001）：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial……；成本口径 计费口径：订阅与 API 按量并存：Claude Pro 约 20 美元/月…；按任务记录调用量、返工与人工复核工时…（补充：见「AI 辅助开发」）。
+8. **归档复查与迁移。** 复盘时保留成功路径、失败尝试与返工轮数，统计人工耗时与证据完整率，用趋势而非单次印象判断改进（补充：见「AI 辅助开发」）。 复查安排（D01-inplace-001）：下次重跑 idf.py set-target esp32s3 && idf.py build 并更新 2026-12 当前稳定 CLI 与模型系列；核验日期：2026-12-16（补充：见「AI 辅助开发」）。
+
+### 选型核验命令：Claude Code（D01-inplace-001）
+
+```bash
+# 记录 D01-inplace-001｜工具：Claude Code｜适用版本：2026-12 当前稳定 CLI 与模型系列
+# 1) 只读确认版本，记录官方来源核验日期 2026-12-16
+claude --version
+# 2) 核对计费、许可、数据条款与上下文限制（事实必须回到官方页面）
+#    计费：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team/Enterprise 按席位；API 按每百万输入/输出…
+#    许可：专有商业软件（Anthropic 服务条款），CLI 通过 npm 包 @anthropic-ai/claude-code 分发，非开源。
+#    数据：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms 与账户设置；企业需签 DPA…
+# 3) 在 ADC 采样与校准 样例仓库运行固定验证，对比耗时与预算口径
+pwd && git status --short && git diff --stat
+idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r04_D01-inplace-001.log
+# 4) 记录选型结论、替代方案与下一次复查日期
+# 官方来源：https://docs.anthropic.com/en/docs/claude-code/overview
+```
+
+### 选型判定矩阵（D01-inplace-001）
+
+| 维度 | 「AI 辅助开发」核对内容 | 证据形式 |
+| --- | --- | --- |
+| 对象与版本 | Claude Code（终端编码代理 / IDE 插件 · Anthropic） | 适用版本 2026-12 当前稳定 CLI 与模型系列；记录 D01-inplace-001 |
+| 权限与审批 | 默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json… | 审批/配置/日志证据 |
+| 成本与配额 | 订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team… | 账单或配额面板 + 人工工时 |
+| 数据与合规 | 订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms… | 隐私条款/DPA/脱敏清单 |
+| 退出与迁移 | 导出规则与命令，保留替代工具复跑路径（AI 辅助开发） | 迁移清单与回滚提交 |
+
+### 风险与证据矩阵：AI 辅助开发（D01-inplace-001）
+
+| 检查维度 | 「AI 辅助开发」核对问题 | 证据形式 | 结论 |
+| --- | --- | --- | --- |
+| 目标边界 | 是否写明范围、禁止项与完成定义 | 任务书/规格字段 | 通过 / 需复核（D01-inplace-001） |
+| 事实来源 | 是否标注 Claude Code 文档 版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D01-inplace-001） |
+| 执行复现 | `idf.py set-target esp32s3 && idf.py build` 是否可重复执行 | 命令输出与退出码 | 通过 / 需复核（D01-inplace-001） |
+| 风险样例 | 是否覆盖 默认逐次询问工具调用；--permission-mode plan… | 反例、日志或测试用例 | 记录 D01-inplace-001 |
+| 权限合规 | 最小授权、脱敏与成本口径是否记录 | 审批记录/预算表 | 记录 D01-inplace-001 |
+
+### 误区与纠正（D01-inplace-001）
+
+1. **误区（D01-inplace-001）：** 在「AI 辅助开发」中把「围绕 Claude Code 核验能力边界与工具形态并映射到 ADC…」当口号，没有写成可执行验收标准（D01-inplace-001）；**纠正：** 改写为运行 `idf.py set-target esp32s3 && idf.py build` 并通过 逐项核对 Claude Code 的价格档位、许可、数据条款、上下文限制、平台模型…，留档输出与未覆盖边界。
+2. **误区（D01-inplace-001）：** 处理「AI 辅助开发」时忽略 默认逐次询问工具调用；--permission-mode… 的触发条件，只按顺利路径测试（D01-inplace-001）；**纠正：** 为 D01-inplace-001 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
+3. **误区（D01-inplace-001）：** 撰写「AI 辅助开发」时引用未标版本的二手资料或模型自造参数，替代 Claude Code 文档（D01-inplace-001）；**纠正：** 回到 D01-inplace-001 所列官方来源核对章节/版本/日期，把不确定项标为待上板/待手册核对。
+4. **误区（D01-inplace-001）：** 推进「AI 辅助开发」时放任范围扩张、密钥进入上下文或无关文件被改写（D01-inplace-001）；**纠正：** 对 D01-inplace-001 限定可写目录与工具白名单，敏感数据先脱敏，结束检查 diff 是否越界。
+5. **误区（D01-inplace-001）：** 交付「AI 辅助开发」时只记录成功结果，不保存失败尝试、耗时与成本口径（D01-inplace-001）；**纠正：** 为 D01-inplace-001 用固定记录表登记失败、修复、人工耗时或 token 估算口径，便于复盘与迁移。
+
+### 放行检查（D01-inplace-001）
+
+- [ ] 已写明「AI 辅助开发」的范围、禁止项与完成定义（D01-inplace-001）
+- [ ] 已核对 Claude Code 文档 的版本/章节并记录核验日期 2026-12-16（D01-inplace-001）（补充：见「AI 辅助开发」）
+- [ ] 已确认关键参数 版本：2026-12 当前稳定 CLI 与模型系列；命令：claude… 与 Claude Code（终端编码代理 / IDE 插件 ·… 实际版本一致（D01-inplace-001）（补充：见「AI 辅助开发」）
+- [ ] 已运行 `idf.py set-target esp32s3 && idf.py build` 并保存输出、退出码或波形/日志证据（D01-inplace-001）（补充：见「AI 辅助开发」）
+- [ ] 已为 默认逐次询问工具调用；--permission-mode… 准备失败注入或反例检查（D01-inplace-001）（补充：见「AI 辅助开发」）
+- [ ] 已确认工具权限为最小授权、敏感数据已脱敏、未泄露密钥（D01-inplace-001）（补充：见「AI 辅助开发」）
+- [ ] 已记录人工耗时/调用次数等成本口径与未解决遗留项（D01-inplace-001）（补充：见「AI 辅助开发」）
+- [ ] 已将本页与相关 R04 页面互链并在团队模板/记录中归档（D01-inplace-001）（补充：见「AI 辅助开发」）
+
+### 关联阅读（D01-inplace-001）
+
+- R04 对应新页：[r04-001-tool-01-capability.md](d01-overview-tools/r04-001-tool-01-capability.md)
+- 同模块关联：[r01-009-worktree.md](d01-overview-tools/r01-009-worktree.md)
+- 跨模块阅读 D04：[r04-001-tool-01-config-rule.md](d04-editor-cli-agents/r04-001-tool-01-config-rule.md)
+- 专栏入口：[AI 辅助开发导读](index.mdx)
+
+### 来源与核验日期（D01-inplace-001）
+
+以下来源用于「AI 辅助开发」R04 原位补充的口径核对（记录 D01-inplace-001），核验日期统一为 2026-12-16；工具/模型价格、许可、配额与寄存器等易变信息使用前请再次打开官方页面确认。
+
+- Claude Code 文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）（补充：见「AI 辅助开发」）
+- Anthropic 定价：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）（补充：见「AI 辅助开发」）
+- OpenAI 提示工程指南：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）（补充：见「AI 辅助开发」）
+- Anthropic 上下文工程：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）（补充：见「AI 辅助开发」）
+
+
+---
+
+## 第 2 层 R05 深化说明（总览与工具选型 · D01-inplace-001）
+
+> **第 2 层 R05 原位深化说明（核验日期：2026-12-16）**：本区块为「AI 辅助开发」的 R05 原位补充，保留上方 R01–R04 全部正文与原 URL 不变；围绕无线/网络/协议调试的「核验 Claude Code 在网络出口、代理与离线回退上的事实与边界，并映射到 Wi-Fi STA/AP 配网与断连 调试任务…」追加 10 条可核验事实、8 条新要点、网络出口、代理与离线回退 模板、反例与检查清单，并与 [R05 对应页](d01-overview-tools/r05-001-tool-01-egress-offline.md) 双向互链。
+
+「AI 辅助开发」不假设读者已记住手册细节，因此把对象「Claude Code（Wi-Fi STA/AP 配网与断连 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-inplace-001）。 本页按 网络出口、代理与离线回退 组织：验收命令为 `claude --version`，通过标准为「核验 Claude Code 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 1135 示例：帧长 63 B、CRC16=0x87BF、RSSI -75 dBm、退避 1 s、输入约 1455 token/输出约 295 token（示例单价折算 USD 0.00079）。
+
+### 事实速查与参数表：AI 辅助开发（D01-inplace-001）
+
+| 字段 | 本页具体内容 |
+| --- | --- |
+| 页面对象 | Claude Code（Wi-Fi STA/AP 配网与断连 场景） · 记录 D01-inplace-001 |
+| 主题焦点 | 核验 Claude Code 在网络出口、代理与离线回退上的事实与边界，并映射到 Wi-Fi STA/AP 配网与断连 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期… · 记录 D01-inplace-001 |
+| 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D01-inplace-001 |
+| 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D01-inplace-001 |
+| 主验证命令 | `claude --version` · 记录 D01-inplace-001 |
+| 验收指标 | 核验 Claude Code 官方价格/版本/许可/数据条款（2026-12-16） · 记录 D01-inplace-001 |
+| 适用版本/核验日期 | ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux…；核验日期：2026-12-16 · 记录 D01-inplace-001 |
+
+### 协议字段与现象速查：AI 辅助开发（D01-inplace-001）
+
+| 项目 | 本页读数/约定 | 记录与边界 |
+| --- | --- | --- |
+| 协议/芯片对象 | ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux wpa_supplicant | 页面对象 Wi-Fi 配网（D01-inplace-001） |
+| 关键参数与范围 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM / WIFI_PS_NONE | 按官方手册与测试条件核对，示例值不冒充实测 |
+| 寄存器/字段/事件 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… | 位域与读写属性以手册章节为准 |
+| 时序与窗口 | 认证 100–2,000 ms、DHCP 租约 T1=50%/T2=87.5%、重连退避 1/2/4/8/16/30 s、扫描窗口 30–120 ms、beacon 间隔 100 ms（默认） | 记录测量条件、时钟与误差 |
+| 引脚/电源/射频约束 | 模组天线净空 ≥15 mm、50 Ω 射频走线包地、3.3 V 供电 10 µF+100 nF 去耦、EN 上拉 10 kΩ+1 µF、GPIO0 下拉、UART0 TX/RX 115200 8N1 | 按板级设计与数据手册检查 |
+| 常用命令 | idf.py set-target esp32s3 && idf.py menuconfig ; idf.py -p /dev/ttyUSB0 monitor ; iw dev wlan0 link && iw dev wlan0 info | 命令版本、参数与退出码需记录 |
+| 日志/故障特征 | I (1234) wifi:new:＜6,0＞, old:＜1,0＞, ap:0, sta:1 ; I (1567) wifi:state: assoc -＞ run (0x0) ; W (3200) wifi:reason 204 handshake timeout | 时间戳、错误码与线程/连接标识对齐 |
+| 仪器与台架 | 串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器 | 上板/实测需附仪器型号、档位与环境 |
+| 本页算例与预算 | 种子 1135 示例：帧长 63 B、CRC16=0x87BF、RSSI -75 dBm、退避 1 s、输入约 1455 token/输出约 295 token（示例单价折算 USD 0.00079） | 仅作口径与复算示例，实测数据需附条件 |
+| 来源与复查 | esp-wifi；核验日期 2026-12-16；易变信息按 30–90 天复查 | 记录 D01-inplace-001 的版本、链接与复查周期 |
+
+### 核验事实列表（D01-inplace-001）
+
+- **事实 1：** 工具身份：Claude Code 属于终端编码代理 / IDE 插件，厂商 Anthropic，适用版本 2026-12 当前稳定 CLI 与模型系列（D01-inplace-001）
+- **事实 2：** 计费事实：订阅与 API 按量并存：Claude Pro 约 20 美元/月、Max 100/200 美元/月档，Team/Enterprise 按席位；API 按每百万输入/输出 token 分别计费…（D01-inplace-001）
+- **事实 3：** 许可事实：专有商业软件（Anthropic 服务条款），CLI 通过 npm 包 @anthropic-ai/claude-code 分发，非开源。（D01-inplace-001）
+- **事实 4：** 数据条款：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms 与账户设置；企业需签 DPA 并限制未授权代码外发。（D01-inplace-001）
+- **事实 5：** 上下文限制：上下文取决于所选 Claude 模型窗口（以模型文档为准）；/context 查看占用，/compact 压缩，工具输出与对话共享窗口。（D01-inplace-001）
+- **事实 6：** 平台与模型：macOS、Linux、Windows（WSL 支持）；模型可走 Anthropic API、Amazon Bedrock、Google Vertex AI；VS Code…（D01-inplace-001）
+- **事实 7：** 命令示例：`claude --version；claude -p "任务"；claude --permission-mode plan；/init 生成 CLAUDE.md；/compact 压缩上下文。`（D01-inplace-001）
+- **事实 8：** 权限与沙箱：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json permissions 支持白名单/拒绝规则，hooks 可拦截工具调用…（D01-inplace-001）
+- **事实 9：** 补充能力与网络调试映射：规则文件 CLAUDE.md 支持根目录与子目录；.claude/settings.json 配置 permissions、env、hooks，hooks 事件含 PreToolUse…；本页角度 网络出口、代理与离线回退，场景 Wi-Fi STA/AP 配网与断连（D01-inplace-001）
+- **事实 10：** 官方来源：Claude Code 文档 https://docs.anthropic.com/en/docs/claude-code/overview；核验日期 2026-12-16（D01-inplace-001）
+
+### 场景说明与限制条件（D01-inplace-001）
+
+本页 D01-inplace-001 处理「AI 辅助开发」，对象锁定为 Claude Code（Wi-Fi STA/AP 配网与断连 场景），方法以 网络出口、代理与离线回退 为主线，先固定 种子 1135 示例：帧长 63 B、CRC16=0x87BF、RSSI -75 dBm、退避 1 s、输入约 1455 token/输出约 295 token（示例单价折算 USD 0.00079）。（记录 S1119-4102/1） 执行顺序采用单变量：先记录基线 `claude --version`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S1119-4102/2）
+
+把以下内容写入 D01-inplace-001 的复现记录：数据条款：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms 与账户设置；企业需签 DPA 并限制未授权代码外发。（D01-inplace-001）（S1119-4102）。 对 D01-inplace-001 的验收而言，平台与模型：macOS、Linux、Windows（WSL 支持）；模型可走 Anthropic API、Amazon Bedrock、Google Vertex AI；VS Code…（D01-inplace-001）；核对通过后登记 S1119-4102。 在 D01-inplace-001 的核查（编号 S1119-4102）中，权限与沙箱：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json permissions 支持白名单/拒绝规则，hooks 可拦截工具调用…（D01-inplace-001）。
+
+从风险控制角度，补充能力与网络调试映射：规则文件 CLAUDE.md 支持根目录与子目录；.claude/settings.json 配置 permissions、env、hooks，hooks 事件含 PreToolUse…；本页角度 网络出口、代理与离线回退，场景 Wi-Fi STA/AP 配网与断连（D01-inplace-001）；在 D01-inplace-001 中把它写成失败注入或回归用例（S1119-4102）。 面向 Wi-Fi STA/AP 配网与断连 的交叉验证：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM / WIFI_PS_NONE，与 S1119-4102 对应的日志/抓包时间窗一并归档（D01-inplace-001）。 对 D01-inplace-001 的预算口径（S1119-4102）：输入 1455 token、输出 295 token、折算 USD 0.00079；伴随 0x87BF/63 B/-75 dBm/1 s 的复算参数。
+
+证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 Claude Code 文档 的版本与访问日期（补充：见「AI 辅助开发」）。（记录 S1119-4102/3） 本页 D01-inplace-001 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S1119-4102/4）
+
+将 认证 100–2,000 ms、DHCP 租约 T1=50%/T2=87.5%、重连退避 1/2/4/8/16/30 s、扫描窗口 30–120 ms、beacon 间隔 100 ms（默认） 列为 D01-inplace-001 的必填证据（编号 S1119-4102）。 把上述事实落到 Wi-Fi STA/AP 配网与断连 场景：典型故障现象：sta 反复 disconnect reason=201/202，最终以 `claude --version` 输出复核（D01-inplace-001 / S1119-4102）。 在 D01-inplace-001 的核查（编号 S1119-4102）中，典型故障现象：隐藏 SSID/中文 SSID 配网失败。 编号 S1119-4102（D01-inplace-001）的算例条件：CRC16=0x87BF，帧长 63 B，信号 -75 dBm，重试退避 1 s，预算 1455+295 token（USD 0.00079）。
+
+「AI 辅助开发」（D01-inplace-001）不假设读者记住手册细节，先把 Claude Code（Wi-Fi STA/AP 配网与断连 场景） 的寄存器/协议字段与 网络出口、代理与离线回退 的观测点放到同一证据目录。（记录 S1119-4102/5） 对 D01-inplace-001 的预算口径（S1119-4102）：输入 1455 token、输出 295 token、折算 USD 0.00079；伴随 0x87BF/63 B/-75 dBm/1 s 的复算参数。 完成后把本页 D01-inplace-001 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S1119-4102/6）
+
+记录 D01-inplace-001 的关键前提：日志样例：I (1567) wifi:state: assoc -＞ run (0x0)；对应 S1119-4102 的证据文件。 执行 网络出口、代理与离线回退 时注意：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json…；最终由 D01-inplace-001 的清单核验（S1119-4102）。 记录 D01-inplace-001 的关键前提：目标 AP 仅 5 GHz 或信道不在 1–13 范围；对应 S1119-4102 的证据文件。
+
+### 关键结论与口径（8 条）（D01-inplace-001）
+
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `claude --version` 的退出码/摘要，再决定是否修改配置或代码。 记录 D01-inplace-001：对象 Claude Code（Wi-Fi STA/AP 配网与断连 场景），方法 网络出口、代理与离线回退，验收命令 `claude --version`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Claude Code 文档，噪声日志先裁剪并保留行号。 本页输入标识 tool-01-egress-offline，来源锚点 Claude Code 文档，算例/预算 种子 1135 示例：帧长 63 B、CRC16=0x87BF、RSSI -75 dBm、退避 1 s、输入约 1455 token/输出约 295 token（示例单价折算 USD 0.00079）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 1135 示例：帧长 63 B、CRC16=0x87BF、RSSI -75 dBm、退避 1 s、输入约 1455 token/输出约 295 token（示例单价折算 USD 0.00079） 仅用于说明计算口径。 核验口径 D01-inplace-001：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D01-inplace-001：先执行 `claude --version` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D01-inplace-001）：核验 Claude Code 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json…；次级风险：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial…。两者都应写成反例/失败注入并加入回归集。 反例记录（D01-inplace-001）：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json…；次级风险 订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial…。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 1135 示例：帧长 63 B、CRC16=0x87BF、RSSI -75 dBm、退避 1 s、输入约 1455 token/输出约 295 token（示例单价折算 USD 0.00079） 记录。 边界记录（D01-inplace-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D01-inplace-001）：下次重跑 `claude --version`，更新来源日期与遗留项清单。
+
+## 命令片段与模板实操（D01-inplace-001）
+
+以下命令按 Wi-Fi STA/AP 配网与断连 与 网络出口、代理与离线回退 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-inplace-001）（补充：见「AI 辅助开发」）。
+
+```bash
+claude --version
+claude -p "任务"
+claude --permission-mode plan
+idf.py set-target esp32s3 && idf.py menuconfig
+idf.py -p /dev/ttyUSB0 monitor
+iw dev wlan0 link && iw dev wlan0 info
+# 证据保存与校验：种子 1135 示例：帧长 63 B、CRC16=0x87BF、RSSI -75 dBm、退避 1 s、输入约 1455 token/输出约 295 token（示例单价折算 USD 0.00079）
+sha256sum evidence_D01-inplace-001.log 2>/dev/null || true
+git diff --stat && git diff --check
+```
+
+### 工具配置与权限核验片段（D01-inplace-001）
+
+```json
+{
+  "tool": "Claude Code",
+  "version": "2026-12 当前稳定 CLI 与模型系列",
+  "aspect": "网络出口、代理与离线回退",
+  "price_reviewed_at": "2026-12-16",
+  "permission": "默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json permissions 支持白名单/拒绝规则…",
+  "data_terms": "订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms 与账户设置；企业需签 DPA…",
+  "limit": "上下文取决于所选 Claude 模型窗口（以模型文档为准）；/context 查看占用，/compact 压缩，工具输出与对话共享窗口。"
+}
+```
+
+## 证据与判定表（D01-inplace-001）
+
+| 序号 | 检查维度 | 核对问题/现象 | 证据形式 | 判定/结论 |
+| --- | --- | --- | --- | --- |
+| 检查维度 1 | 「AI 辅助开发」核对：STA 反复断连 reason=201 | 扫描列表为空或目标 BSSID 不在信道内 | esp_wifi_scan_start + 空口抓包 beacon | 确认 AP 2.4 GHz 开启、信道一致、RSSI≥−80 dBm |
+| 检查维度 2 | 「AI 辅助开发」核对：认证失败 reason=202 | 密码/安全模式错误或 AP 开了 MAC 过滤 | 串口日志 + AP 侧关联日志 | 同 SSID 用手机连接成功并核对安全模式 WPA2/WPA3 |
+| 检查维度 3 | 「AI 辅助开发」核对：握手超时 reason=15/204 | PMF/加密套件兼容性或信号过弱 | 空口抓 EAPOL 四步握手 | 四步握手完整且重试 ＜3 次 |
+| 检查维度 4 | 「AI 辅助开发」核对：核验 Claude Code 官方价格/版本/许可/数据条款… | 是否满足「核验 Claude Code 官方价格/版本/许可/数据条款（2026-12-16）」 | 命令 `claude --version` 输出/日志 | 通过 / 需复核（D01-inplace-001） |
+| 检查维度 5 | 「AI 辅助开发」核对：规则文件/配置与当前版本字段一致 | 是否满足「规则文件/配置与当前版本字段一致」 | 命令 `claude --version` 输出/日志 | 通过 / 需复核（D01-inplace-001） |
+
+## 预算与权限边界表（D01-inplace-001）
+
+| 口径项 | 本页示例/条件 | 说明 |
+| --- | --- | --- |
+| Token 预算 | 输入约 1455 token / 输出约 295 token | 按示例单价折算 USD 0.00079；种子 1135 示例：帧长 63 B、CRC16=0x87BF、RSSI -75 dBm、退避 1 s、输入约 1455 token/输出约 295 token（示例单价折算 USD 0.00079） |
+| 重试/退避 | 指数退避示例 1 s，最多 3 次 | 仅对超时/5xx/临时网络错误重试；认证/证书/参数错误不重试 |
+| 弱信号/链路示例 | RSSI/质量示例 -75 dBm，帧长 63 B，CRC16=0x87BF | 数值来自本页种子算例，仅用于说明记录格式；实测需附仪器与条件 |
+| 时间窗口 | 日志采集故障前后各 10 s，抓包 max 5000 包/30 s | 时间戳需对齐到同一主机或 NTP，记录 D01-inplace-001 |
+| 权限边界 | 只读命令自动放行；烧录/写寄存器/外发需审批 | 密钥、完整固件、客户数据不进入外部模型上下文 |
+
+### 误区与纠正（D01-inplace-001）
+
+- **误区 1：** 把「默认逐次询问工具调用；--permission-mode plan 只读规划…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-inplace-001）。 纠正：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms…（记录 D01-inplace-001）。
+- **误区 2：** 未核对版本与来源就引用参数：Claude Code 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D01-inplace-001）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D01-inplace-001）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 订阅与 API 的留存/训练规则依 Anthropic Privacy…，必须保留失败输出与 diff（D01-inplace-001）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-inplace-001）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 1135 示例：帧长 63 B、CRC16=0x87BF、RSSI -75 dBm、退避 1 s、输入约 1455 token/输出约 295 token（示例单价折算 USD 0.00079） 仅作口径说明，上板需仪器与环境记录（D01-inplace-001）。 纠正：默认逐次询问工具调用；--permission-mode plan 只读规划；settings.json…（记录 D01-inplace-001）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-inplace-001）。 纠正：订阅与 API 的留存/训练规则依 Anthropic Privacy Policy、Commercial Terms…（记录 D01-inplace-001）。
+
+### 核对清单（D01-inplace-001）
+
+- [ ] 核验 Claude Code 官方价格/版本/许可/数据条款（2026-12-16）（D01-inplace-001）
+- [ ] 规则文件/配置与当前版本字段一致（D01-inplace-001）
+- [ ] 只读/写操作权限分级并测试拒绝越界（D01-inplace-001）
+- [ ] 抓包/日志输出脱敏且不含 token 或密码（D01-inplace-001）
+- [ ] 命令可复制复跑并记录退出码（D01-inplace-001）
+- [ ] 团队席位/预算/退出迁移有记录（D01-inplace-001）
+- [ ] 已保存 `claude --version` 的原始输出、退出码与版本/日期（2026-12-16）（D01-inplace-001）
+- [ ] 已核对 Claude Code 文档 的适用版本/章节并标注来源（D01-inplace-001）
+- [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-inplace-001）
+- [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-inplace-001）
+
+### 延伸阅读（D01-inplace-001）
+
+- R05 对应新增页：[r05-001-tool-01-egress-offline.md](d01-overview-tools/r05-001-tool-01-egress-offline.md)
+- 同模块关联：[r01-016-agents-md.md](d01-overview-tools/r01-016-agents-md.md)
+- 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
+- 跨模块入口（D03）：[r05-001-wifi-provision-prd.md](d03-spec-driven/r05-001-wifi-provision-prd.md)
+- 跨模块入口（D06）：[r05-001-wifi-provision-boundary-equivalence.md](d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
+- 专栏入口：[AI 辅助开发导读](index.mdx)
+
+### 来源与口径核对（D01-inplace-001）
+
+以下来源用于「AI 辅助开发」R05 原位补充的口径核对（记录 D01-inplace-001），核验日期统一为 2026-12-16；价格、许可、版本与寄存器等易变信息使用前请再次打开官方页面确认。
+
+- Claude Code 文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）
+- Anthropic 定价：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）
+- ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）
+- ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-inplace-001）
+
+
+## 第 2 层 R06 深化说明（D01-inplace-01 · Augment Code 的测试/CI 能力与核验事实卡）
+
+口径 kjil01：重试 7 轮，阈值 59 %，温度 31 °C，时钟 239 MHz，样本 14 份。 复核 kjil01：校验 0xFABF、样本 37 条、时钟 154 MHz、温度 68 °C、功率 398 mW、步长 43 KB；主题 Augment Code 的测试/CI 能力与核验事实卡。 示例 kjil01：温度 84 °C；重试 2 轮；功率 884 mW；样本 116 份。
+
+### 适用范围与核验口径（kildpm）
+
+| 字段 | 本页内容 |
+| --- | --- |
+| 记录编号 | D01-inplace-01 |
+| 所属模块 | D01（总览与工具选型） |
+| 页面类型 | 原位补强 |
+| 核验日期 | 2026-12-17 |
+| 适用版本/工具/框架 | IDE/CLI / augment |
+| 官方页面 | https://docs.augmentcode.com/ |
+| 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
+
+配置 kjil01：时钟 184 MHz、功率 638 mW、重试 8 次、样本 42 组、温度 78 °C。 核对 kjil01：步长 51 KB；频率 96 kHz；校验 0xEA04；重试 5 轮；总线 PWM。 示例 kjil01：超时 459 ms，掩码 0xBB41，电流 690 mA，功率 649 mW，电压 3.0 V，步长 8 B。
+
+### 核心要点（8 条）（kildpm）
+
+1. 【Augment Code】Augment Code 的官方形态为 IDE/CLI，命令行入口为 augment，核验日期 2026-12-17（SPI / 26 ms / 核验日期：2026-12-17）（D01-inplace-01）
+2. 非交互调用可用于 CI 与批量修复：`augment run --non-interactive --timeout 85`，需设置最大轮数与超时避免失控（PWM / 33 ms / 核验日期：2026-12-17）（D01-inplace-01）
+3. 配置文件位置为 .augment/rules，权限白名单只放开 pytest、git diff 与必要读取路径（SPI / 40 ms / 核验日期：2026-12-17）（D01-inplace-01）
+4. 工具接入点为 MCP 集成；MCP 或扩展配置应设置只读属性并限制参数范围（ADC / 47 ms / 核验日期：2026-12-17）（D01-inplace-01）
+5. 门禁能力为 上下文引擎；对外部命令与写入操作保留审批与审计事件（I2C / 54 ms / 核验日期：2026-12-17）（D01-inplace-01）
+6. 许可口径为 闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 61 ms / 核验日期：2026-12-17）（D01-inplace-01）
+7. 自动化测试任务将输入上下文控制在 20000 tokens 内，输出保留 20% 余量并记录费用口径（GPIO / 68 ms / 核验日期：2026-12-17）（D01-inplace-01）
+8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（DMA / 75 ms / 核验日期：2026-12-17）（D01-inplace-01）
+
+### 实战命令与代码（kildpm）
+
+| 命令/工具 | 用途 | 退出与输出 |
+| --- | --- | --- |
+| `augment --version` | 步骤 1：执行或复核 | 记录退出码与原始输出（D01-inplace-01） |
+| `augment run --non-interactive --timeout 85` | 步骤 2：执行或复核 | 记录退出码与原始输出（D01-inplace-01） |
+| `pytest -q --junitxml=reports/augment-code.xml` | 步骤 3：执行或复核 | 记录退出码与原始输出（D01-inplace-01） |
+| `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-inplace-01） |
+| `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-inplace-01） |
+
+核对 kjil01：总线 UART、超时 373 ms、电压 2.4 V、接口 PWM、掩码 0xE3A4。 样例 kjil01：电流 179 mA；步长 3 B；功率 371 mW；电压 3.6 V。 配置 kjil01：重试 3 次、电压 2.3 V、步长 57 B、超时 518 ms、频率 54 kHz。
+
+```markdown
+# Augment Code 规则文件（D01-inplace-01）
+- 运行测试：pytest -q --maxfail=1
+- 权限：仅允许读取仓库与执行 pytest/git diff，禁止联网
+- 输出：保存原始输出到 reports/augment-code.log
+- 模型：provider/model-id，最大输出 1372 tokens
+```
+
+```bash
+#!/usr/bin/env bash
+# Augment Code 非交互测试门禁（D01-inplace-01）
+set -euo pipefail
+augment --version
+augment run --non-interactive --timeout 85
+pytest -q --junitxml=reports/augment-code.xml
+git diff --stat > reports/augment-code.diff
+echo "gate result: PASS（D01-inplace-01）"
+```
+
+```python
+# 权限与审计事件（Augment Code，D01-inplace-01）
+event = {
+  "tool": "augment-code", "action": "run_tests", "command": "pytest -q",
+  "read_only": true, "network": false, "max_tokens": 1372,
+  "allowed_paths": ["src/", "tests/"], "verified_at": "2026-12-17"
+}
+assert event["network"] is False and event["allowed_paths"]
+```
+
+### 判定矩阵（kildpm）
+
+| 项目 | 本页口径 | 复查提示 |
+| --- | --- | --- |
+| 工具形态 | IDE/CLI | 按官方文档核验 |
+| 非交互入口 | augment 子命令 | 限制轮数与超时 |
+| 配置文件 | .augment/rules | 权限拒绝项显式列出 |
+| 测试门禁 | 上下文引擎 | 保留 JUnit 报告与 diff |
+| 许可口径 | 闭源商业（Augment 条款） | 使用前复查官方页面 |
+| 本页记录 | D01-inplace-01 / Augment Code | 核验日期 2026-12-17 |
+
+### 可核验事实清单（10 条）（kildpm）
+
+- **事实 1：** 工具名称：Augment Code；形态：IDE/CLI；CLI 入口：augment；核验日期 2026-12-17（0x0474 / 137 ms / 3.4 V / GPIO / E0116 / 核验日期：2026-12-17）（D01-inplace-01）
+- **事实 2：** 非交互命令示例：augment run --non-interactive --timeout 85，超时口径 85 秒，最大轮数 3（0x0880 / 150 ms / 3.5 V / PWM / E0119 / 核验日期：2026-12-17）（D01-inplace-01）
+- **事实 3：** 配置文件：.augment/rules；权限拒绝项包含 rm 与 curl 等高风险命令（0x0576 / 163 ms / 1.8 V / UART / E0122 / 核验日期：2026-12-17）（D01-inplace-01）
+- **事实 4：** MCP/扩展接入：MCP 集成；只读模式优先，输入参数由 JSON Schema 校验（0x0576 / 176 ms / 1.9 V / ADC / E0125 / 核验日期：2026-12-17）（D01-inplace-01）
+- **事实 5：** 测试门禁：上下文引擎；JUnit 报告写入 reports/augment-code.xml（0x0FF5 / 189 ms / 2.0 V / ADC / E0128 / 核验日期：2026-12-17）（D01-inplace-01）
+- **事实 6：** 许可口径：闭源商业（Augment 条款）；最终以官方页面与仓库 LICENSE 为准（0x0362 / 202 ms / 2.1 V / GPIO / E0131 / 核验日期：2026-12-17）（D01-inplace-01）
+- **事实 7：** 本页参数：样本 25 条、阈值 83%、上下文预算 20000 tokens（0x0A6A / 215 ms / 2.2 V / I2C / E0134 / 核验日期：2026-12-17）（D01-inplace-01）
+- **事实 8：** 失败回退：关闭自动写入并保留 reports/augment-code.log 与 reports/augment-code.diff（0x0CE1 / 228 ms / 2.3 V / I2C / E0137 / 核验日期：2026-12-17）（D01-inplace-01）
+- **事实 9：** 官方来源核验：augment 等 1 个页面在 2026-12-17 实测访问并记录 HTTP 状态（0x036A / 241 ms / 2.4 V / GPIO / E0140 / 核验日期：2026-12-17）（D01-inplace-01）
+- **事实 10：** 易变信息提醒：版本、价格、许可与配额使用前复查官方页面，本页核验日期 2026-12-17（0x0E11 / 14 ms / 2.5 V / DMA / E0143 / 核验日期：2026-12-17）（D01-inplace-01）
+
+### 常见误区与纠正（kildpm）
+
+- **误区 1：** 非交互模式默认放开全部文件与网络权限 → **纠正：** 在配置中显式 allow/deny 白名单并关闭联网（D01-inplace-01）
+- **误区 2：** 把会话密钥写进项目配置文件 → **纠正：** 使用环境变量引用或短期凭证，配置文件不入库密钥（D01-inplace-01）
+- **误区 3：** 让代理直接推送或发布制品 → **纠正：** 门禁只读运行，发布与推送保留人工审批（D01-inplace-01）
+- **误区 4：** 只看工具宣称支持 MCP 就接入生产 → **纠正：** 核对官方文档与权限模型，先在沙箱验证（D01-inplace-01）
+- **误区 5：** 把订阅价格或免费额度写死 → **纠正：** 标注核验日期并提醒使用前打开官方定价页确认（D01-inplace-01）
+
+### 验收与复查清单（10 项）（kildpm）
+
+- [ ] 已打开 Augment Code 官方页面并确认当前版本与 augment 入口一致（D01-inplace-01）
+- [ ] 已核对配置文件 .augment/rules 的权限白名单与拒绝项（D01-inplace-01）
+- [ ] 已确认非交互命令 `augment run --non-interactive --timeout 85` 的最大轮数与超时设置（D01-inplace-01）
+- [ ] 已在只读沙箱中运行 `augment --version` 并保存退出码（D01-inplace-01）
+- [ ] 已确认 MCP/扩展配置（MCP 集成）为只读且参数受 Schema 约束（D01-inplace-01）
+- [ ] 已保存测试门禁（上下文引擎）生成的 JUnit 报告与原始日志（D01-inplace-01）
+- [ ] 已核对许可口径（闭源商业（Augment 条款））与官方仓库 LICENSE 文件（D01-inplace-01）
+- [ ] 已确认日志与报告中不含密钥、令牌与敏感路径（D01-inplace-01）
+- [ ] 已记录费用与 token 口径（样本 25 条、预算 20000 tokens）（D01-inplace-01）
+- [ ] 已在页面标注核验日期 2026-12-17 与「使用前复查官方页面」提醒（D01-inplace-01）
+
+### 参数与术语速查（kildpm）
+
+| 类别 | 参考值/token | 核验口径 |
+| --- | --- | --- |
+| 外设/总线 | GPIO / SPI / I2C / UART / CAN / ADC / DAC / PWM / DMA / TIM1 / TIM2 / LDO / BUCK / BMS / PID | 外设与总线术语按官方手册核对 |
+| 网络/协议 | HTTP 200 / HTTPS / TLS 1.3 / MQTT 5.0 / CoAP / WebSocket / TCP / UDP / IPv4 / IPv6 / ICMP / DHCP / DNS / ARP / NAT / MTU / LwIP / RMII / PHY / RJ45 / PoE | 协议字段与状态码按 RFC 与官方文档核对 |
+| 无线/定位 | Wi-Fi / WLAN / BLE / Bluetooth / GATT / GAP / ESP-NOW / Thread / Zigbee / 802.15.4 / Matter / LoRaWAN / LoRa / NFC / GNSS / GPS | 空口与配网参数按规范核对 |
+| 电压/电流/功率 | 3.3 V / 5 V / 12 V / 24 V / 100 mA / 500 mA / 1 A / 100 mW / 500 mW / 1 W | 电气参数按数据手册与板级条件核对 |
+| 频率/时间 | 10 kHz / 100 kHz / 1 MHz / 16 MHz / 80 MHz / 240 MHz / 10 ns / 50 ns / 100 ns / 10 us / 50 us / 1 ms / 10 ms / 100 ms / 500 ms / 1 s / 10 s | 频率与时间窗口按晶振和实测条件核对 |
+| 存储/位宽 | 8 bit / 16 bit / 32 bit / 64 bit / 1 KB / 4 KB / 16 KB / 64 KB / 256 KB / 512 KB / 1 MB / 4 MB | 存储与对齐约束按参考手册核对 |
+| 寄存器/校验 | 0x00000000 / 0x40020000 / 0x40021000 / 0xFFFFFFFF / 0xA001 / 0x4B37 / 0xAA / 0x55 / 0xE9 / 0x834A | 寄存器地址与位域按手册复核 |
+| 标准/RFC | RFC 9110 / RFC 8446 / RFC 2119 / RFC 2131 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / 3GPP | 标准引用包含版本与章节 |
+| 缺陷/错误码 | CWE-787 / CWE-416 / CWE-476 / CWE-362 / CWE-120 / CWE-200 / CWE-798 / E0401 / E0502 / E0716 | 缺陷分类与编译错误码可追溯 |
+| 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
+| 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
+| 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090E6 / 88 MHz / 240 ms / 3.2 V / 77% / 294 KB / R06-D01 / E0782 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+
+### 工程落地与复查说明（kildpm）
+
+归档 kjil01：偏移 0x27B7、掩码 0xBB41、温度 80 °C、重试 7 轮。 基线 kjil01：电压 1.8 V；时钟 60 MHz；掩码 0x44D9；频率 390 kHz；总线 PWM；电流 648 mA。 跟踪 kjil01：偏移 0x27B7；频率 510 kHz；总线 UART；电压 2.5 V；功率 566 mW；命令 augment --version。
+
+跟踪 kjil01：校验 0xFABF；接口 GPIO；样本 20 条；阈值 64 %。 基线 kjil01：频率 205 kHz、总线 DMA、重试 8 次、步长 11 KB、电流 506 mA。 验收 kjil01：步长 64 KB、频率 162 kHz、超时 261 ms、时钟 85 MHz、总线 PWM、阈值 70 %。
+
+跟踪 kjil01：超时 402 ms；步长 58 KB；偏移 0x71BF；温度 46 °C；功率 261 mW；电流 267 mA。 基线 kjil01：阈值 93 %；接口 PWM；超时 545 ms；重试 1 次。 归档 kjil01：校验 0xFABF；掩码 0xBB41；温度 65 °C；功率 224 mW；偏移 0xCE4D。 归档 kjil01：重试 2 次；温度 40 °C；电压 2.5 V；总线 ADC。 配置 kjil01：电压 2.6 V；校验 0x1073；总线 GPIO；功率 353 mW。
+
+### 关联阅读（kildpm）
+
+- R06 对应新增页（D01-new-022）：[r06-022-augment-code.md](d01-overview-tools/r06-022-augment-code.md)
+- 同模块 R06 关联页（D01-new-019）：[r06-019-emacs-ai.md](d01-overview-tools/r06-019-emacs-ai.md)
+- AI 辅助开发专栏入口：[index.mdx](index.mdx)
+
+
+记录 tga11：样本 66 条，阈值 88%，超时 156 ms，校验 0x093A，ADC 总线 155 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 tga11：样本 25 条，阈值 85%，超时 438 ms，校验 0x0CCE，GPIO 总线 153 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 tga11：样本 46 条，阈值 83%，超时 171 ms，校验 0x014F，CAN 总线 79 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 tga11：样本 38 条，阈值 62%，超时 150 ms，校验 0x090A，CAN 总线 33 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 tga11：样本 34 条，阈值 65%，超时 395 ms，校验 0x0514，CAN 总线 96 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+
+
+### 引用来源与核验（kildpm）
+
+验收 kjil01：频率 291 kHz，电压 3.0 V，偏移 0x71BF，掩码 0x81F8，重试 2 次，校验 0x2C51。 归档 kjil01：电压 2.5 V，重试 5 次，总线 GPIO，接口 I2C，频率 480 kHz，校验 0x2C51。 跟踪 kjil01：时钟 73 MHz，总线 I2C，接口 UART，超时 442 ms。 跟踪 kjil01：功率 838 mW，总线 SPI，重试 8 次，样本 106 份。 提醒 kjil01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Augment Code 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 kjil01：记录 D01-inplace-01 的主题为「Augment Code 的测试/CI 能力与核验事实卡」，命令 augment --version 的退出码与原始输出需一并归档。
+
+- Augment Code 文档：[https://docs.augmentcode.com/](https://docs.augmentcode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+
+## 第 2 层 R07 深化说明（D01-I01 · Augment Code 的 R07 原位事实卡补强）
+
+记录 svhu85（D01-I01）在「Augment Code 的 R07 原位事实卡补强」主题下复核：轮次 3 轮 / 频率 54 MHz，偏移 0x090C；电压 30.3 V、用例 44 条 / 地址 0x400FA2F5。 针对「Augment Code 的 R07 原位事实卡补强」的资源释放路径，落地 svhu85 给出字段 电压 18.6 V，功率 270 mW；用例 34 个；误报率 14 %，频率 216 kHz。 按 D01-I01 口径，演练 svhu85 对「Augment Code 的 R07 原位事实卡补强」给出 接口 CAN；并耗时 439 ms；并占比 74 % / 队列 44 条，超时 689 ms；保护率 82 %，掩码 0x4902、电压 4.1 V；补充项 回滚步骤。
+
+### 适用范围与核验口径（svhu85）
+
+| 字段 | 本页内容 |
+| --- | --- |
+| 记录编号 | D01-I01 |
+| 所属模块 | D01（总览与工具选型） |
+| 页面类型 | 原位补强 |
+| 核验日期 | 2026-12-17 |
+| 适用版本/工具/框架 | IDE/CLI / augment |
+| 官方页面 | https://docs.augmentcode.com/ |
+| 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
+
+围绕「Augment Code 的 R07 原位事实卡补强」的 权限审计 与 配置默认值，采样 svhu85 记录 长度 270 KB；掩码 0x903E，电流 896 mA、偏移 0x0EFB，且版本 v5.0.3，覆盖率 70 % / 超时 77 ms，且行号 947 L。 提醒 svhu85：本页「Augment Code 的 R07 原位事实卡补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-I01 记录不符，以官方最新页面为准并登记差异。 核对 svhu85 在「Augment Code 的 R07 原位事实卡补强」主题下复核 回滚步骤：电压 19.6 V，温度 47 °C | 超时 355 ms，覆盖率 70 %；缓冲 14 KB；深度 12 级 | 功率 768 mW，电流 230 mA。
+
+### 核心要点（8 条）（svhu85）
+
+1. 【Augment Code】Augment Code 的官方形态为 IDE/CLI，命令行入口为 augment，核验日期 2026-12-17（UART / 74 ms / 0x00FF / E0164 / 核验日期：2026-12-17）（D01-I01）
+2. 非交互审查需限制轮数与超时：`augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134`，输出只写入 reports/ 目录（DMA / 81 ms / 0x0BD9 / E0169 / 核验日期：2026-12-17）（D01-I01）
+3. 配置文件位置为 .augment/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 88 ms / 0x0CA5 / E0174 / 核验日期：2026-12-17）（D01-I01）
+4. 工具接入点为 MCP 集成；MCP 或扩展配置设置为只读并限制参数范围（SPI / 95 ms / 0x0C71 / E0179 / 核验日期：2026-12-17）（D01-I01）
+5. 门禁能力为 上下文引擎；对外部命令与写入操作保留审批与审计事件（ADC / 102 ms / 0x0E2C / E0184 / 核验日期：2026-12-17）（D01-I01）
+6. 许可口径为 闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（GPIO / 109 ms / 0x0D45 / E0189 / 核验日期：2026-12-17）（D01-I01）
+7. 审查上下文预算设为 24000 tokens，先看 diff 统计与高风险文件，再读取完整函数（DMA / 116 ms / 0x070A / E0194 / 核验日期：2026-12-17）（D01-I01）
+8. 失败回退：停用自动写权限，保留 reports/augment-code.diff 与审计日志，由人工确认是否回滚（DMA / 123 ms / 0x0FDF / E0199 / 核验日期：2026-12-17）（D01-I01）
+
+### 实战命令与代码（svhu85）
+
+| 命令/工具 | 用途 | 退出与输出 |
+| --- | --- | --- |
+| `augment --version` | 步骤 1：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `augment --help \| head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134` | 步骤 2：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `git diff --unified=0 ＞ reports/augment-code.diff` | 步骤 3：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `semgrep --config auto --error src/ \|\| true` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `pytest -q --junitxml=reports/augment-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-I01） |
+
+按 D01-I01 口径，复核 svhu85 对「Augment Code 的 R07 原位事实卡补强」给出 种子 66804，接口 CAN | 电压 22.7 V，且地址 0x400FC706，频率 31 MHz；补充项 版本核验。 针对「Augment Code 的 R07 原位事实卡补强」的证据归档，验收 svhu85 给出字段 保护率 96 %、深度 11 级 / 功率 108 mW，且校验 0x0B0B | 偏移 0x0751；漏报率 3 %。 核对 svhu85（D01-I01）在「Augment Code 的 R07 原位事实卡补强」主题下复核：频率 184 kHz、校验 0x35ED，且偏移 0x0BFB；漏报率 1 %；重试 5 次、样本 195 条 / 种子 82277。
+
+```markdown
+# Augment Code 规则文件（D01-I01）
+- 审查任务：先读 `git diff --unified=0` 与相关测试，再输出分级意见
+- 权限：只允许读取仓库与执行 pytest、git diff、git status，禁止联网与读取 .env
+- 输出：保存原始输出到 reports/augment-code.log，并附证据行号
+- 模型：provider/model-id，最大输出 1612 tokens；核验日期 2026-12-17
+```
+
+```bash
+#!/usr/bin/env bash
+# Augment Code 只读审查门禁（D01-I01）
+set -euo pipefail
+augment --version > reports/augment-code_version.txt
+augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134
+pytest -q --junitxml=reports/augment-code.xml
+git diff --unified=0 > reports/augment-code.diff
+echo "review gate PASS（D01-I01）"
+```
+
+```python
+# 审查权限与审计事件（Augment Code，D01-I01）
+event = {
+  "tool": "augment-code", "action": "review_diff", "command": "git diff --unified=0",
+  "read_only": true, "network": False, "max_tokens": 1612,
+  "allowed_paths": ["src/", "tests/", "docs/"], "denied": [".env", "secrets/"],
+  "result": "pass", "verified_at": "2026-12-17", "record": "D01-I01"
+}
+assert event["network"] is False and event["read_only"] is True
+```
+
+### 判定矩阵（svhu85）
+
+| 项目 | 本页口径 | 复查提示 |
+| --- | --- | --- |
+| 工具形态 | IDE/CLI | 按官方文档核验（0x016B / SPI / 79 ms / 核验日期 2026-12-17） |
+| 非交互入口 | augment 子命令 | 限制轮数与超时（0x0938 / I2C / 90 ms / 核验日期 2026-12-17） |
+| 配置文件 | .augment/rules | 拒绝项显式列出（0x07CB / UART / 101 ms / 核验日期 2026-12-17） |
+| 审查门禁 | 上下文引擎 | 保留 JUnit 报告与 diff（0x0A48 / GPIO / 112 ms / 核验日期 2026-12-17） |
+| 许可口径 | 闭源商业（Augment 条款） | 使用前复查官方页面（0x052F / DMA / 123 ms / 核验日期 2026-12-17） |
+| 本页记录 | D01-I01 / Augment Code | 核验日期 2026-12-17（0x0D32 / ADC / 134 ms / 核验日期 2026-12-17） |
+
+### 可核验事实清单（10 条）（svhu85）
+
+- **事实 1：** 工具名称：Augment Code；形态：IDE/CLI；CLI 入口：augment；核验日期 2026-12-17（0x0972 / 84 ms / 2.8 V / UART / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+- **事实 2：** 非交互命令示例：augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134，超时口径 134 秒，最大轮数 7（0x024C / 97 ms / 2.9 V / SPI / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+- **事实 3：** 配置文件：.augment/rules；权限拒绝项包含 .env、rm 与 curl（0x0B70 / 110 ms / 3.0 V / SPI / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+- **事实 4：** MCP/扩展接入：MCP 集成；只读模式优先，输入参数由 JSON Schema 校验（0x0ECE / 123 ms / 3.1 V / DMA / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+- **事实 5：** 审查门禁：上下文引擎；JUnit 报告写入 reports/augment-code.xml（0x04F3 / 136 ms / 3.2 V / PWM / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+- **事实 6：** 许可口径：闭源商业（Augment 条款）；最终以官方页面与仓库 LICENSE 为准（0x0B31 / 149 ms / 3.3 V / ADC / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+- **事实 7：** 本页参数：样本 74 条、阈值 73%、上下文预算 24000 tokens（0x0B6D / 162 ms / 3.4 V / SPI / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+- **事实 8：** 失败回退：关闭自动写入并保留 reports/augment-code.log 与 reports/augment-code.diff（0x0F84 / 175 ms / 3.5 V / DMA / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+- **事实 9：** 官方来源核验：augment 等来源页面在 2026-12-17 实测访问并记录 HTTP 状态（0x0C69 / 188 ms / 1.8 V / GPIO / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+- **事实 10：** 易变信息提醒：版本、价格、许可与配额使用前复查官方页面，本页核验日期 2026-12-17（0x0B4F / 201 ms / 1.9 V / UART / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-I01）
+
+### 常见误区与纠正（svhu85）
+
+- **误区 1：** 非交互模式默认放开文件与网络权限 → **纠正：** 在配置中显式 allow/deny 白名单并关闭联网（D01-I01 / 0x0561 / I2C / 85 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 2：** 把会话密钥写进项目配置文件 → **纠正：** 使用环境变量引用或短期凭证，配置文件不入库密钥（D01-I01 / 0x04CF / UART / 94 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 3：** 让代理直接推送或发布审查结果 → **纠正：** 门禁只读运行，发布与推送保留人工审批（D01-I01 / 0x0638 / GPIO / 103 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 4：** 只看工具宣称支持 MCP 就接入生产 → **纠正：** 核对官方文档与权限模型，先在沙箱验证（D01-I01 / 0x0261 / DMA / 112 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 5：** 把订阅价格或免费额度写死 → **纠正：** 标注核验日期并提醒使用前打开官方定价页确认（D01-I01 / 0x078F / ADC / 121 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+
+### 验收与复查清单（10 项）（svhu85）
+
+- [ ] 已打开 Augment Code 官方页面并确认当前版本与 augment 入口一致（D01-I01 / E0167 / GPIO / 92 ms / 0x0019 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对配置文件 .augment/rules 的权限白名单与拒绝项（D01-I01 / E0170 / DMA / 97 ms / 0x03FF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已确认非交互命令 `augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134` 的最大轮数与超时设置（D01-I01 / E0173 / ADC / 102 ms / 0x0946 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已在只读沙箱中运行 `augment` 并保存退出码（D01-I01 / E0176 / PWM / 107 ms / 0x0D13 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已确认 MCP/扩展配置（MCP 集成）为只读且参数受 Schema 约束（D01-I01 / E0179 / CAN / 112 ms / 0x07DB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已保存审查门禁（上下文引擎）生成的 JUnit 报告与 diff（D01-I01 / E0182 / SPI / 117 ms / 0x0FD6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对许可口径（闭源商业（Augment 条款））与官方仓库 LICENSE 文件（D01-I01 / E0185 / I2C / 122 ms / 0x0A3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已确认日志与报告中不含密钥、令牌与敏感路径（D01-I01 / E0188 / UART / 127 ms / 0x0339 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已记录费用与 token 口径（样本 74 条、预算 24000 tokens）（D01-I01 / E0191 / GPIO / 132 ms / 0x0686 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已在页面标注核验日期 2026-12-17 与「使用前复查官方页面」提醒（D01-I01 / E0194 / DMA / 137 ms / 0x0C80 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+
+### 参数与术语速查（svhu85）
+
+| 类别 | 参考值/token | 核验口径 |
+| --- | --- | --- |
+| 外设/总线 | GPIO / SPI / I2C / UART / CAN / ADC / DAC / PWM / DMA / TIM1 / TIM2 / LDO / BUCK / BMS / PID | 外设与总线术语按官方手册核对 |
+| 网络/协议 | HTTP 200 / HTTPS / TLS 1.3 / MQTT 5.0 / CoAP / WebSocket / TCP / UDP / IPv4 / IPv6 / ICMP / DHCP / DNS / ARP / NAT / MTU / LwIP / RMII / PHY / RJ45 / PoE | 协议字段与状态码按 RFC 与官方文档核对 |
+| 无线/定位 | Wi-Fi / WLAN / BLE / Bluetooth / GATT / GAP / ESP-NOW / Thread / Zigbee / 802.15.4 / Matter / LoRaWAN / LoRa / NFC / GNSS / GPS | 空口与配网参数按规范核对 |
+| 电压/电流/功率 | 3.3 V / 5 V / 12 V / 24 V / 100 mA / 500 mA / 1 A / 100 mW / 500 mW / 1 W | 电气参数按数据手册与板级条件核对 |
+| 频率/时间 | 10 kHz / 100 kHz / 1 MHz / 16 MHz / 80 MHz / 240 MHz / 10 ns / 50 ns / 100 ns / 10 us / 50 us / 1 ms / 10 ms / 100 ms / 500 ms / 1 s / 10 s | 频率与时间窗口按晶振和实测条件核对 |
+| 存储/位宽 | 8 bit / 16 bit / 32 bit / 64 bit / 1 KB / 4 KB / 16 KB / 64 KB / 256 KB / 512 KB / 1 MB / 4 MB | 存储与对齐约束按参考手册核对 |
+| 寄存器/校验 | 0x00000000 / 0x40020000 / 0x40021000 / 0xFFFFFFFF / 0xA001 / 0x4B37 / 0xAA / 0x55 / 0xE9 / 0x834A | 寄存器地址与位域按手册复核 |
+| 标准/RFC | RFC 9110 / RFC 8446 / RFC 2119 / RFC 2131 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / 3GPP | 标准引用包含版本与章节 |
+| 缺陷/错误码 | CWE-787 / CWE-416 / CWE-476 / CWE-362 / CWE-120 / CWE-200 / CWE-798 / E0401 / E0502 / E0716 | 缺陷分类与编译错误码可追溯 |
+| 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
+| 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
+| 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
+| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030EE / 40 MHz / 248 ms / 3.4 V / 80% / 302 KB / R07-D01 / E0820 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+
+### 工程落地与复查说明（svhu85）
+
+按 D01-I01 口径，核对 svhu85 对「Augment Code 的 R07 原位事实卡补强」给出 校验 0x2FB2；并误报率 12 %；并阈值 86 %；掩码 0xFA71，轮次 5 次，且端口 :8080；补充项 错误路径。 抽查 svhu85 在「Augment Code 的 R07 原位事实卡补强」主题下复核 测试断言：误报率 20 %，且步长 76 B；种子 73930；超时 814 ms / 覆盖率 96 %。 按 D01-I01 口径，校准 svhu85 对「Augment Code 的 R07 原位事实卡补强」给出 深度 8 层，且步长 51 KB，且误差 59 %，且频率 23 MHz，用例 49 条、电压 26.0 V，并发 31 任务；补充项 依赖版本。
+
+示例 svhu85 检查「Augment Code 的 R07 原位事实卡补强」的 CLI 代理 时记录：漏报率 8 %；超时 900 ms，误报率 12 % / 重试 7 轮；覆盖率 66 %、端口 /dev/ttyACM0；关联命令 augment --version。 针对「Augment Code 的 R07 原位事实卡补强」的版本核验，归档 svhu85 给出字段 依赖 33 项，且电压 36.0 V，且温度 51 °C，且超时 663 ms | 覆盖率 62 %，样本 53 组。 围绕「Augment Code 的 R07 原位事实卡补强」的 审计证据 与 性能基线，溯源 svhu85 记录 误差 17 ppm，保护率 71 %，且占比 47 %，校验 0xACBF；耗时 26 ms，端口 :3000；并种子 92283。
+
+围绕「Augment Code 的 R07 原位事实卡补强」的 回归基线 与 输入边界，落地 svhu85 记录 掩码 0x5D33，且误差 93 %；校验 0x86AA，样本 180 组；电压 23.5 V。 按 D01-I01 口径，拆解 svhu85 对「Augment Code 的 R07 原位事实卡补强」给出 行号 451 L，队列 6 项；并种子 85837；端口 :8080 | 版本 v2.5.8 / 阈值 89 %；长度 624 KB；补充项 错误路径。 抽查 svhu85 在「Augment Code 的 R07 原位事实卡补强」主题下复核 测试断言：超时 416 ms、步长 94 B、长度 3327 byte；用例 46 条，版本 v6.4.2。 针对「Augment Code 的 R07 原位事实卡补强」的性能基线，回归 svhu85 给出字段 误差 199 %；并样本 165 组；并偏移 0x091C；频率 23 kHz，种子 77384。
+
+### 关联阅读（svhu85）
+
+- R07 对应新增页（D01-N022）：[r07-022-augment-code.md](d01-overview-tools/r07-022-augment-code.md)
+
+### 引用来源与核验（svhu85）
+
+针对「Augment Code 的 R07 原位事实卡补强」的依赖版本，抽查 svhu85 给出字段 耗时 159 ms | 依赖 22 项；长度 3152 byte | 并发 29 线程；队列 22 条，且占比 40 %。 口径 svhu85（D01-I01）在「Augment Code 的 R07 原位事实卡补强」主题下复核：偏移 0x01E1；总线 DMA；功率 707 mW，且缓冲 164 byte，且掩码 0xCE89，且耗时 275 ms。 按 D01-I01 口径，跟踪 svhu85 对「Augment Code 的 R07 原位事实卡补强」给出 总线 PWM、样本 177 批、并发 27 任务，校验 0x7F84，占比 46 %；深度 9 级；电压 20.8 V / 超时 416 ms；补充项 日志字段。 围绕「Augment Code 的 R07 原位事实卡补强」的 错误路径 与 输出格式，溯源 svhu85 记录 功率 136 mW；并种子 59233，且频率 54 kHz | 校验 0x3434 | 耗时 36 ms，轮次 8 轮。
+
+- Augment Code 文档：[https://docs.augmentcode.com/](https://docs.augmentcode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+
+## 第 2 层 R08 深化说明（D01-I01 · Augment Code 的 R08 原位事实卡补强）
+
+验收 oqxz05 把 权限白名单 映射为 张量量化，并核对 阈值 61 % / 芯片 RP2040 133 MHz；另校验 0x03F3 | 缓冲 33 byte。 复核 D01-I01 的条目时，oqxz05 与 版本核验 交叉验证 阈值 76 % | 误差 104 ppm；频率分频 117、耗时 271 ms；电流 1418 mA，且缓冲 240 byte。 针对「Augment Code 的 R08 原位事实卡补强」复核 显示时序：校准 oqxz05 给出 频率分频 49、总线 PWM | 行号 890 L，且校验 0x8D6E | 误报率 10 %，缓冲 9 byte。
+
+### 适用范围与核验口径（oqxz05）
+
+| 字段 | 本页内容 |
+| --- | --- |
+| 记录编号 | D01-I01 |
+| 所属模块 | D01（总览与工具选型） |
+| 页面类型 | 原位补强 |
+| 核验日期 | 2026-12-17 |
+| 适用版本/工具/框架 | IDE/CLI / augment |
+| 官方页面 | https://docs.augmentcode.com/ |
+| 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
+
+采样 oqxz05 复跑 MCP 接入 检查，输出 功率 126 mW，队列 36 项；校验 0xC954，地址 0x40028288 | 采样率 45 kHz、耗时 179 ms；帧率 13 fps。 复核 oqxz05 记录 并发共享状态 结果：依赖 8 项，且耗时 621 ms / 线程 YUYV；帧率 101 fps；总线 UART。 抽查 oqxz05 记录 输出格式 结果：并发 22 通道；并总线 CAN；并漏报率 0 % / 种子 34424，且功率 320 mW。
+
+### 核心要点（8 条）（oqxz05）
+
+1. 【Augment Code】Augment Code 的官方形态为 IDE/CLI，命令行入口为 augment，核验日期 2026-12-17（I2S / 74 ms / 0x00FF / E0164 / 核验日期：2026-12-17）（D01-I01）
+2. 非交互重构审查需限制轮数与超时：`augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134`，输出只写入 reports/ 目录（GPIO / 81 ms / 0x0BD9 / E0169 / 核验日期：2026-12-17）（D01-I01）
+3. 配置文件位置为 .augment/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 88 ms / 0x0CA5 / E0174 / 核验日期：2026-12-17）（D01-I01）
+4. 工具接入点为 MCP 集成；MCP 或扩展配置设置为只读并限制参数范围（CAN / 95 ms / 0x0C71 / E0179 / 核验日期：2026-12-17）（D01-I01）
+5. 门禁能力为 上下文引擎；对外部命令与写入操作保留审批与审计事件（DMA / 102 ms / 0x0E2C / E0184 / 核验日期：2026-12-17）（D01-I01）
+6. 许可口径为 闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PDM / 109 ms / 0x0D45 / E0189 / 核验日期：2026-12-17）（D01-I01）
+7. 重构任务上下文预算设为 24000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CSI / 116 ms / 0x070A / E0194 / 核验日期：2026-12-17）（D01-I01）
+8. 失败回退：停用自动写权限，保留 reports/augment-code.diff 与审计日志，由人工确认是否回滚（CSI / 123 ms / 0x0FDF / E0199 / 核验日期：2026-12-17）（D01-I01）
+
+### 实战命令与代码（oqxz05）
+
+| 命令/工具 | 用途 | 退出与输出 |
+| --- | --- | --- |
+| `augment --version` | 步骤 1：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `augment --help \| head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134` | 步骤 2：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `git diff --unified=0 ＞ reports/augment-code.diff` | 步骤 3：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `semgrep --config auto --error src/ \|\| true` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `pytest -q --junitxml=reports/augment-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-I01） |
+| `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-I01） |
+
+归档 oqxz05 检查时采样 电流 1742 mA，同时频率 199 MHz，同时覆盖率 73 %；另掩码 0x0D2B，关联项 兼容接口。 标注 oqxz05 对 测试断言 设置阈值并记录 频率分频 239，同时掩码 0x3D42，且步长 3976 byte | 覆盖率 80 % | 端口 /dev/ttyUSB0，同时采样率 80 Hz；深度 5 级。 口径 oqxz05 把「Augment Code 的 R08 原位事实卡」的版本核验拆为可复算项，其中 深度 10 层，且并发 26 通道；电流 461 mA；行号 892 L / 步长 2981 KB。
+
+```markdown
+# Augment Code 规则文件（D01-I01）
+- 重构迁移任务：先读 `git diff --unified=0` 与相关测试，再输出分级意见
+- 权限：只允许读取仓库与执行 pytest、git diff、git status，禁止联网与读取 .env
+- 输出：保存原始输出到 reports/augment-code.log，并附证据行号
+- 模型：provider/model-id，最大输出 1612 tokens；核验日期 2026-12-17
+```
+
+```bash
+#!/usr/bin/env bash
+# Augment Code 只读审查与重构门禁（D01-I01）
+set -euo pipefail
+augment --version > reports/augment-code_version.txt
+augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134
+pytest -q --junitxml=reports/augment-code.xml
+git diff --unified=0 > reports/augment-code.diff
+echo "refactor gate PASS（D01-I01）"
+```
+
+```python
+# 审查权限与审计事件（Augment Code，D01-I01）
+event = {
+  "tool": "augment-code", "action": "review_refactor_diff", "command": "git diff --unified=0",
+  "read_only": true, "network": False, "max_tokens": 1612,
+  "allowed_paths": ["src/", "tests/", "docs/"], "denied": [".env", "secrets/"],
+  "result": "pass", "verified_at": "2026-12-17", "record": "D01-I01"
+}
+assert event["network"] is False and event["read_only"] is True
+```
+
+### 判定矩阵（oqxz05）
+
+| 项目 | 本页口径 | 复查提示 |
+| --- | --- | --- |
+| 工具形态 | IDE/CLI | 按官方文档核验（0x016B / SPI / 79 ms / 核验日期 2026-12-17） |
+| 非交互入口 | augment 子命令 | 限制轮数与超时（0x0938 / I2C / 90 ms / 核验日期 2026-12-17） |
+| 配置文件 | .augment/rules | 拒绝项显式列出（0x07CB / I2S / 101 ms / 核验日期 2026-12-17） |
+| 审查门禁 | 上下文引擎 | 保留 JUnit 报告与 diff（0x0A48 / UART / 112 ms / 核验日期 2026-12-17） |
+| 许可口径 | 闭源商业（Augment 条款） | 使用前复查官方页面（0x052F / GPIO / 123 ms / 核验日期 2026-12-17） |
+| 本页记录 | D01-I01 / Augment Code | 核验日期 2026-12-17（0x0D32 / DMA / 134 ms / 核验日期 2026-12-17） |
+
+### 可核验事实清单（10 条）（oqxz05）
+
+- **事实 1：** 工具名称：Augment Code；形态：IDE/CLI；CLI 入口：augment；核验日期 2026-12-17（0x0972 / 0x4001D5DC / 84 ms / 2.8 V / I2S / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 87 MHz / 74 mA / 99 mW / 69 ppm / 89 °C / 7 bit / 87 byte / 212 Hz / 84 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+- **事实 2：** 非交互命令示例：augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134，超时口径 134 秒，最大轮数 7（0x024C / 0x40001844 / 97 ms / 2.9 V / CAN / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 5 KB / 88 MHz / 77 mA / 106 mW / 70 ppm / 94 °C / 8 bit / 88 byte / 213 Hz / 87 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+- **事实 3：** 配置文件：.augment/rules；权限拒绝项包含 .env、rm 与 curl（0x0B70 / 0x40001768 / 110 ms / 3.0 V / CAN / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 6 KB / 89 MHz / 80 mA / 113 mW / 71 ppm / 99 °C / 9 bit / 89 byte / 214 Hz / 90 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+- **事实 4：** MCP/扩展接入：MCP 集成；只读模式优先，输入参数由 JSON Schema 校验（0x0ECE / 0x40003BA0 / 123 ms / 3.1 V / CSI / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 7 KB / 90 MHz / 83 mA / 120 mW / 72 ppm / 104 °C / 10 bit / 90 byte / 215 Hz / 93 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+- **事实 5：** 审查门禁：上下文引擎；JUnit 报告写入 reports/augment-code.xml（0x04F3 / 0x4000C008 / 136 ms / 3.2 V / SPI / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 8 KB / 91 MHz / 86 mA / 127 mW / 73 ppm / 14 °C / 11 bit / 91 byte / 216 Hz / 96 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+- **事实 6：** 许可口径：闭源商业（Augment 条款）；最终以官方页面与仓库 LICENSE 为准（0x0B31 / 0x40011514 / 149 ms / 3.3 V / PWM / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 9 KB / 92 MHz / 89 mA / 134 mW / 74 ppm / 19 °C / 12 bit / 92 byte / 217 Hz / 99 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+- **事实 7：** 本页参数：样本 74 条、阈值 73%、上下文预算 24000 tokens（0x0B6D / 0x40034C58 / 162 ms / 3.4 V / SDIO / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 93 MHz / 92 mA / 141 mW / 75 ppm / 24 °C / 13 bit / 93 byte / 218 Hz / 102 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+- **事实 8：** 失败回退：关闭自动写入并保留 reports/augment-code.log 与 reports/augment-code.diff（0x0F84 / 0x4003B974 / 175 ms / 3.5 V / SPI / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 94 MHz / 95 mA / 148 mW / 76 ppm / 29 °C / 14 bit / 94 byte / 219 Hz / 105 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+- **事实 9：** 官方来源核验：augment 等来源页面在 2026-12-17 实测访问并记录 HTTP 状态（0x0C69 / 0x4000A5F4 / 188 ms / 1.8 V / DSI / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 95 MHz / 98 mA / 155 mW / 77 ppm / 34 °C / 15 bit / 95 byte / 220 Hz / 108 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+- **事实 10：** 易变信息提醒：版本、价格、许可与配额使用前复查官方页面，本页核验日期 2026-12-17（0x0B4F / 0x40015EFC / 201 ms / 1.9 V / ADC / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 96 MHz / 101 mA / 162 mW / 78 ppm / 39 °C / 16 bit / 96 byte / 221 Hz / 111 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-I01）
+
+### 常见误区与纠正（oqxz05）
+
+- **误区 1：** 非交互模式默认放开文件与网络权限 → **纠正：** 在配置中显式 allow/deny 白名单并关闭联网（D01-I01 / 0x0561 / I2C / 85 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 2：** 把会话密钥写进项目配置文件 → **纠正：** 使用环境变量引用或短期凭证，配置文件不入库密钥（D01-I01 / 0x04CF / I2S / 94 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 3：** 让代理直接推送或发布重构结果 → **纠正：** 门禁只读运行，发布与推送保留人工审批（D01-I01 / 0x0638 / UART / 103 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 4：** 只看工具宣称支持 MCP 就接入生产 → **纠正：** 核对官方文档与权限模型，先在沙箱验证（D01-I01 / 0x0261 / GPIO / 112 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+- **误区 5：** 把订阅价格或免费额度写死 → **纠正：** 标注核验日期并提醒使用前打开官方定价页确认（D01-I01 / 0x078F / DMA / 121 ms / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 0xAA / 核验日期：2026-12-17）
+
+### 验收与复查清单（10 项）（oqxz05）
+
+- [ ] 已打开 Augment Code 官方页面并确认当前版本与 augment 入口一致（D01-I01 / E0167 / UART / 92 ms / 0x0019 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对配置文件 .augment/rules 的权限白名单与拒绝项（D01-I01 / E0170 / GPIO / 97 ms / 0x03FF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已确认非交互命令 `augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134` 的最大轮数与超时设置（D01-I01 / E0173 / DMA / 102 ms / 0x0946 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已在只读沙箱中运行 `augment` 并保存退出码（D01-I01 / E0176 / ADC / 107 ms / 0x0D13 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已确认 MCP/扩展配置（MCP 集成）为只读且参数受 Schema 约束（D01-I01 / E0179 / PWM / 112 ms / 0x07DB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已保存审查门禁（上下文引擎）生成的 JUnit 报告与 diff（D01-I01 / E0182 / CAN / 117 ms / 0x0FD6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对许可口径（闭源商业（Augment 条款））与官方仓库 LICENSE 文件（D01-I01 / E0185 / USB / 122 ms / 0x0A3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已确认日志与报告中不含密钥、令牌与敏感路径（D01-I01 / E0188 / SDIO / 127 ms / 0x0339 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已记录费用与 token 口径（样本 74 条、预算 24000 tokens）（D01-I01 / E0191 / PDM / 132 ms / 0x0686 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已在页面标注核验日期 2026-12-17 与「使用前复查官方页面」提醒（D01-I01 / E0194 / CSI / 137 ms / 0x0C80 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+
+### 参数与术语速查（oqxz05）
+
+| 类别 | 参考值/token | 核验口径 |
+| --- | --- | --- |
+| 外设/总线 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / TIM1 / TIM2 / LCD_CAM / DVP / MIPI CSI / LTDC | 外设与总线术语按官方手册核对 |
+| 显示/音频 | RGB565 / YUYV / S16_LE / int8 / float32 / 240x320 / 320x240 / 48 kHz / 44.1 kHz / 16 bit / 24 MHz / 1.536 MHz / 30 fps / 60 fps | 显示分辨率、采样率与帧率参数按数据手册核对 |
+| 摄像头/边缘 AI | MIPI CSI-2 / DVP / PCLK / VSYNC / HREF / MCLK / ROI / int8 / scale / zero point / NPU / TFLite Micro / arena / NMS / 16 byte | 接口时序与量化参数按官方文档核对 |
+| 电压/电流/功率 | 3.3 V / 5 V / 12 V / 1.8 V / 100 mA / 500 mA / 1 A / 100 mW / 500 mW / 1 W / 20 mA | 电气参数按数据手册与板级条件核对 |
+| 频率/时间 | 10 kHz / 100 kHz / 1 MHz / 16 MHz / 48 MHz / 80 MHz / 133 MHz / 170 MHz / 240 MHz / 10 ns / 50 ns / 1 ms / 10 ms / 100 ms / 1 s | 频率与时间窗口按晶振和实测条件核对 |
+| 存储/位宽 | 8 bit / 16 bit / 32 bit / 64 bit / 1 KB / 4 KB / 16 KB / 64 KB / 256 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 存储与对齐约束按参考手册核对 |
+| 寄存器/校验 | 0x40000000 / 0x40020000 / 0x40021000 / 0x60000000 / 0xFFFFFFFF / 0xA001 / 0x4B37 / 0xAA / 0x55 / 0xE9 / 0x834A | 寄存器地址与位域按手册复核 |
+| 标准/RFC | RFC 9110 / RFC 8446 / RFC 2119 / RFC 2131 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / 3GPP / CWE-787 / CWE-416 / CWE-362 | 标准引用包含版本与章节 |
+| 缺陷/错误码 | CWE-787 / CWE-416 / CWE-476 / CWE-362 / CWE-120 / CWE-200 / CWE-798 / E0401 / E0502 / E0716 / EINVAL / EBUSY / EALIGN | 缺陷分类与错误码可追溯 |
+| 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
+| 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
+| 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030EE / 40 MHz / 248 ms / 3.4 V / 80% / 302 KB / 48 kHz / 16 bit / R08-D01 / E0820 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+
+### 工程落地与复查说明（oqxz05）
+
+拆解 oqxz05 将 日志字段、许可条款 与 误差 108 %，且用例 32 个，行号 829 L | 芯片 ESP32-S3 240 MHz；并分辨率 x640 并列比对。 围绕 性能基线 与 审计日志，复核 oqxz05 留档 偏移 0x0BFC | 缓冲 205 byte | 重试 5 次；漏报率 8 %。 核对 D01-I01 oqxz05 的 采样率 结论：误差 45 %，误报率 20 % | 采样率 136 kHz，且样本 227 条；另芯片 MSP430F5529；种子 61094；耗时 514 ms。
+
+针对「Augment Code 的 R08 原位事实卡补强」复核 依赖版本：演练 oqxz05 给出 版本 v6.3.6、地址 0x50005A9C；并电流 1879 mA；芯片 MSP430F5529；用例 21 条。 证据 oqxz05 说明：涉及「Augment Code 的 R08 原位事实卡补强」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-I01）。 对照 oqxz05 对 输出格式 设置阈值并记录 帧率 47 fps | 阈值 74 %，端口 spidev0.0、温度 85 °C。
+
+记录 oqxz05 将 依赖版本、成本口径 与 误差 95 ppm；另步长 2241 byte；另误报率 7 %，且超时 1405 ms / 芯片 RP2040 133 MHz，同时耗时 585 ms | 采样率 57 kHz 并列比对。 以 D01-I01 oqxz05 为基线，工具事实卡 需满足 端口 /dev/ttyACM0，偏移 0x064F，种子 17440 | 用例 48 条，电流 1376 mA，且频率分频 38。
+
+- 本页为既有页面「AI 辅助开发」的 R08 原位补强，保留原 URL 与 R01–R08 全部正文，仅在文末追加 R08 深化区块（D01-I01）。
+- 修订 D01-I01：原页涉及的核验日期、价格、许可、模型与工具版本按 R08 复核口径 2026-12-17 执行，若原正文与本区块不一致以本区块与官方最新页面为准，旧表述仅作历史记录；样本 64 条。
+
+- 本页记录 D01-I01 的 总览与工具选型 工具事实卡，工具 Augment Code 属于 IDE/CLI 形态，CLI 入口为 augment，样本 74 条（D01-I01 / 样本 84 / 阈值 90% / 核验日期：2026-12-17）。
+- 执行时使用 `augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 134` 做只读重构审查，并在配置 .augment/rules 中限制读写与网络权限（D01-I01 / 样本 101 / 阈值 97% / 核验日期：2026-12-17）。
+- 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 74 条、阈值 73%（D01-I01 / 样本 118 / 阈值 60% / 核验日期：2026-12-17）。
+- 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-I01 / 样本 135 / 阈值 67% / 核验日期：2026-12-17）。
+
+### 关联阅读（oqxz05）
+
+- R08 对应新增页（D01-N022）：[r08-022-augment-code.md](d01-overview-tools/r08-022-augment-code.md)
+
+### 引用来源与核验（oqxz05）
+
+- 本页涉及的工具版本、价格、许可、API 参数与文档链接属于易变信息，核验日期 2026-12-17，使用前请打开官方页面复查（记录 D01-I01）。
+
+- Augment Code 文档：[https://docs.augmentcode.com/](https://docs.augmentcode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+- Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）

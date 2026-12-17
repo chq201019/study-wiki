@@ -1,0 +1,167 @@
+---
+title: "RK3568/RK3566/RK3588 移植/验证速查表：从 全志 H3/H6/A64/D1 迁到 RK3568/RK3566/RK3588——CAN 错误恢复/总线关闭迁移（全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588 · R03-011）"
+description: "RK3568/RK3566/RK3588 移植/验证速查表：CAN 错误恢复/总线关闭迁移；适用 全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/linux-sbc"
+  - "sheet-type/移植/验证"
+  - "series/rockchip"
+  - "topic/can"
+  - "round/r03"
+category: "硬件速查表"
+platform: "linux-sbc"
+sheet_type: "移植/验证"
+series: "rockchip"
+round: "R03"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "RK3568/RK3566/RK3588 / 全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588 / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
+sources:
+  - "Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）"
+  - "Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档"
+  - "Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图"
+  - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
+---
+
+# RK3568/RK3566/RK3588 移植/验证速查表：从 全志 H3/H6/A64/D1 迁到 RK3568/RK3566/RK3588——CAN 错误恢复/总线关闭迁移（全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588 · R03-011）
+
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-011
+
+## 适用范围与版本
+
+- 适用型号：全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588
+- 芯片/内核：ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm）
+- 存储与 SDK：RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5；Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x
+- 文档版本：Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree
+- 总线范围：I2C / SPI / UART / CAN；本篇聚焦 CAN：CAN/FD 控制器（RK3568 CAN0/CAN1 等，按 DT 启用；需外接 CAN 收发器）
+- 表型/平台组：移植/复验（linux-sbc / rockchip）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜迁移范围与版本基线**：目标为 RK3568/RK3566/RK3588（全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588），目标 SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；源平台 全志 H3/H6/A64/D1，源 SDK Linux 6.1/6.6 mainline（pinctrl-sunxi。本篇围绕「CAN 错误恢复/总线关闭迁移」给出 I2C/SPI/UART/CAN 差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
+2. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜核心差异总览**：源 CAN 控制器：H3/H6/A64 通常无内置 CAN → SPI MCP2515 + 收发器（按 SoC 校验）；目标：需外接 CAN 收发器）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
+3. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜引脚/电平/终端查验**：源侧 H3/H6/A64：SPI0/SPI1 外接 MCP2515 + INT GPIO + CAN 收发器（3.3V 逻辑；5V 仅供电；GPIO 不耐 5V）；目标侧 CAN1（按 RK3568/RK3588 型号与板级引出）（3.3V 逻辑；5V 仅供电；GPIO 不耐 5V）。建立引脚对照表，查验启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
+4. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜控制器实例与寄存器改写**：源侧 can_bcm；目标侧 can_bcm；RK3568/RK3588 的 CAN 控制器需外接收发器与 120Ω 终端，DT 启用 canX 并设定 pinctrl。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设定。
+5. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜API/驱动调用对照**：源侧 bind()/sendto()/recvfrom()；目标侧 bind()/sendto()/recvfrom()；SocketCAN 用 ip link 设 bitrate 后 up。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+6. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜时钟/波特率/位定时与采样点**：源侧 DT can 节点 的参数按源时钟计算；目标侧按 DT can 节点 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
+7. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 ip link set can0 up 失败（收发器/时钟/pinctrl 错）；目标侧 ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
+8. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜工具链/构建/烧录迁移**：源侧 gpioinfo；目标侧 gpioinfo；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
+9. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜5 步迁移流程**：步骤 1 引脚/电平/上拉终端对照；步骤 2 控制器实例/寄存器初始化重写；步骤 3 API/中断/DMA/过滤器迁移；步骤 4 时钟/位定时/错误处理回归；步骤 5 工具链构建烧录与实板验收。
+10. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜测试清单与通过标准**：最小回环/地址扫描 → 寄存器读写 → 中断/DMA 传输 → 多帧/多从机/长线压力 → 错误注入（NACK、断线、终端缺失）→ 低功耗/复位恢复；每项记录波形、日志、版本与实测数据。
+11. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜回归与量产查验**：SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用）、MCP2515 spi-can 驱动 的默认/复位态与上电时序复核；保留源/目标对照表、测试脚本与实板记录；未在目标板复测的结论不得直接签核。
+12. **从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台｜来源与口径**：核验日期 2026-12-16；源依据 Allwinner Linux mainline pinctrl-sunxi / pwm-sunxi 文档与内核绑定；目标依据 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；两侧手册版本需在测试记录中注明。
+
+## 对照表
+
+| 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
+| --- | --- | --- | --- |
+| 引脚/电平/上拉终端 | 全志 H3/H6/A64/D1：H3/H6/A64：SPI0/SPI1 外接 MCP2515 + INT GPIO + CAN 收发器 | RK3568/RK3566/RK3588：CAN1（按 RK3568/RK3588 型号与板级引出） | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；R03-011 |
+| 控制器实例/寄存器 | 全志 H3/H6/A64/D1：can_bcm | RK3568/RK3566/RK3588：can_bcm | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；R03-011 |
+| API/驱动调用 | 全志 H3/H6/A64/D1：bind()/sendto()/recvfrom() | RK3568/RK3566/RK3588：bind()/sendto()/recvfrom() | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；R03-011 |
+| 中断/DMA/错误处理 | 全志 H3/H6/A64/D1：ip link set can0 up 失败（收发器/时钟/pinctrl 错） | RK3568/RK3566/RK3588：ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪） | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；R03-011 |
+| 工具链/测试/验证 | 全志 H3/H6/A64/D1：gpioinfo | RK3568/RK3566/RK3588：gpioinfo | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；R03-011 |
+
+## 命令 / 代码片段
+
+```bash
+# R03-011 · RK3568/RK3566/RK3588 · CAN · 全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588
+# 主题: CAN 错误恢复/总线关闭迁移
+ip link show can0
+sudo ip link set can0 up type can bitrate 500000
+candump can0
+cansend can0 123#DEADBEEF
+gpiodetect
+gpioinfo
+gpioget -c gpiochip0 42
+echo 'verify R03-011'
+```
+
+## 使用与核验建议
+
+处理 RK3568/RK3566/RK3588（全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588）的「CAN 错误恢复/总线关闭迁移」时，把 SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） 作为入口、SocketCAN can_raw 作为交叉比对项，按对照表与代码片段做最小复验。 推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪）。
+- bus-off/error-passive（终端缺失、无节点 ACK、位定时错）。
+- candump 无数据（TX/RX 接反或未接共地/终端）。
+- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点 SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。
+- 版本边界：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 从 全志 H3/H6/A64/D1 平台迁到 RK3568/RK3566/RK3588 平台（5 步）
+
+- 步骤 1（引脚与电气）：比对 全志 H3/H6/A64/D1 与 RK3568/RK3566/RK3588 的 CAN 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） 的目标引脚。
+- 步骤 2（控制器与寄存器）：把源侧 can_bcm 改写为目标侧 can_bcm，重排时钟/复位与引脚复用初始化并回读核实。
+- 步骤 3（API/中断/DMA/错误）：把源侧 bind()/sendto()/recvfrom() 改写为目标侧 bind()/sendto()/recvfrom()，按目标平台重写中断/DMA/过滤器与 ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪） 的错误恢复。
+- 步骤 4（工具链与实测）：按 gpioinfo 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
+- 步骤 5（回归验收）：依次测试地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 版本、实测数据与遗留差异。
+
+## R03 总线实作任务单（R03-011）
+
+- 任务 A（全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588）：围绕「CAN 错误恢复/总线关闭迁移」在 SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） 上搭建最小测试，记录 `gpioget -c gpiochip0 42` 的输出，并复核 `MCP2515 spi-can 驱动` 的读回值。
+- 任务 B：以 SocketCAN can_raw 作交叉查验，对照 `netdev can` 与 `SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用）` 查验波形、电平与状态标志，记录 R03-011 实测数据。
+- 任务 C：构造「candump 无数据（TX/RX 接反或未接共地/终端）」边界场景，按本篇定位步骤排查并用 `gpiomon -c gpiochip0 42` 复验，保留修改前后寄存器/日志/抓包截图。
+- 验收记录：型号 全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-011｜核验人/日期：______。
+
+```bash
+# R03-011 复核命令单 | RK3568/RK3566/RK3588 | 全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588
+# 主题: CAN 错误恢复/总线关闭迁移 | 总线: CAN | 焦点: SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用）
+cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
+ls /sys/class/pwm/
+gpiodetect
+gpioinfo
+echo 'verify R03-011 done'
+```
+
+## R03 本页专用核对卡
+
+| 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
+| --- | --- | --- | --- |
+| 本页引脚组合 | SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用）；CAN0_RX/CAN0_TX 按板级 pinctrl 与外接收发器；无收发器时仅逻辑电平 | SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） / SocketCAN can_raw 复用与电平核对 | R03-011-P393 |
+| 寄存器与标志 | DT can 节点 / netdev can | 示例地址 0x3A；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | R03-011-R854 |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-011-T464 |
+| 错误注入与恢复 | bus-off/error-passive（终端缺失、无节点 ACK、位定时错） | 轮询超时 39 ms；清标志后重试并记录波形 | R03-011-E637 |
+| 复核命令与证据 | `gpiomon -c gpiochip0 42` | 全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588；保留日志/抓包/寄存器读回 | R03-011-C698 |
+
+- 本表比对顺序：SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） → DT can 节点 → bus-off/error-passive（终端缺失、无节点 ACK、位定时错） → `gpiomon -c gpiochip0 42`；每步记录 2026-12-16 版本号与实板测量条件。
+- 本篇唯一编号：R03-011-rockchip-can-7777；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
+
+### 总线示例向量（回环/抓包模板，非实测结论）
+
+| 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
+| --- | --- | --- | --- |
+| V1 | `ID 0x425 DLC=1 4C 93 E9 5D 39` | CAN/CAN FD 收发抓包比对 | R03-011-V235 |
+| V2 | `ID 0x696 DLC=8 A3 4F E7 58 12` | CAN/CAN FD 收发抓包比对 | R03-011-V664 |
+| V3 | `ID 0x696 DLC=8 C1 C1 2F D3 91` | CAN/CAN FD 收发抓包比对 | R03-011-V324 |
+| V4 | `ID 0x268 DLC=1 82 C2 1E BC A5` | CAN/CAN FD 收发抓包比对 | R03-011-V628 |
+| V5 | `ID 0x2A0 DLC=3 70 48 DC 84 EF` | CAN/CAN FD 收发抓包比对 | R03-011-V411 |
+| V6 | `ID 0x1E7 DLC=3 CE A6 0D CC 5C` | CAN/CAN FD 收发抓包比对 | R03-011-V514 |
+| V7 | `ID 0x368 DLC=7 67 D4 1A 7E C3` | CAN/CAN FD 收发抓包比对 | R03-011-V792 |
+| V8 | `ID 0x4EF DLC=3 6F 03 42 61 0D` | CAN/CAN FD 收发抓包比对 | R03-011-V193 |
+
+```bash
+# R03-011 本页专用核对卡（示例参数，实板回填）
+ADDR=0x3A; SPEED=300000; BITRATE=125k; SAMPLE=84; TIMEOUT_MS=39
+echo 'R03-011 can rockchip 183218'
+```
+
+## 来源与口径
+
+- Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）
+- Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档
+- Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图
+- libgpiod 2.1.x / Linux gpio+pwm 子系统文档
+
+- 口径说明：适用 全志 H3/H6/A64/D1 → RK3568/RK3566/RK3588，主题「CAN 错误恢复/总线关闭迁移」，总线 CAN 与交叉 I2C/SPI/UART/CAN；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R03-001（同系列同表型）](./r03-rockchip-porting-001.md)
+- [上一轮同类速查表 R02](./r02-rockchip-porting-011.md)

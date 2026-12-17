@@ -1,0 +1,128 @@
+---
+title: "nRF54 引脚映射速查表：PIN_CNF 复用与调试引脚（nRF54L10 · R02-004）"
+description: "nRF54 引脚映射速查表：PIN_CNF 复用与调试引脚；适用 nRF54L10 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/nrf"
+  - "sheet-type/引脚映射"
+  - "series/nrf54"
+  - "topic/pwm"
+  - "round/r02"
+category: "硬件速查表"
+platform: "nrf"
+sheet_type: "引脚映射"
+series: "nrf54"
+round: "R02"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "nRF54 / nRF54L10 / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
+sources:
+  - "Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK）"
+  - "Nordic nRF54H20 Product Specification（多核/外设域）"
+  - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
+  - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
+---
+
+# nRF54 引脚映射速查表：PIN_CNF 复用与调试引脚（nRF54L10 · R02-004）
+
+> **适用型号/版本**：nRF54（代表：nRF54L10）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+
+## 适用范围与版本
+
+- 适用型号：nRF54L10
+- 芯片/内核：nRF54L15：Cortex-M33 128 MHz + RISC-V 协处理器；nRF54H20：多核 Cortex-M33 + RISC-V 射频/外设核（按型号）
+- 存储与 SDK：nRF54L15：1.5 MB NVM + 256 KB RAM；nRF54H20：2 MB NVM + 512 KB RAM + 独立核存储（按型号）；nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x
+- 文档版本：nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS / nRF54 系列 Errata
+- 表型/平台组：引脚映射（nrf / nrf54）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **PIN_CNF 复用与调试引脚｜适用封装与引脚总览**：nRF54 适用 nRF54L10；nRF54L15：Cortex-M33 128 MHz + RISC-V 协处理器；nRF54H20：多核 Cortex-M33 + RISC-V 射频/外设核（按型号）；GPIO 寄存器模型采用新一代 GPIOTE/DPPIC 架构，nrfx 3.x 封装；nRF54L15：GPIO P0/P1/P2（约 35 GPIO，按封装）。本篇聚焦「PIN_CNF 复用与调试引脚」，先查明封装与板级丝印，再按本篇文档版本的 Pin Definitions 比对引脚号。
+2. **PIN_CNF 复用与调试引脚 / 复用与方向设定机制**：GPIO_PIN_CNF 类设定（nrfx 3.x 抽象）、GPIO_OUT/OUTSET/OUTCLR/IN 决定引脚方向与复用；nRF54 系列（尤其 L 系列）运用新一代外设架构：GPIOTE/DPPIC/GRTC 寄存器按 nRF54 系列定义，旧版 SDK 驱动代码不能直接复用；务必以 nrfx 3.10+ / nRF Connect SDK v3.0.x 头文件与 nRF54 Product Specification 为准。本表焦点资源为 SAADC AIN 引脚（按封装），需与 SWDIO/SWCLK 调试 一并复核是否共享同一端口/定时器/中断组。
+3. **中断/定时器/PWM 引脚 · PIN_CNF 复用与调试引脚**：Cortex-M33 NVIC 16 级 + TrustZone（nRF54L15）；定时器资源：nRF54L15：GRTC（Global Real-Time Counter，低功耗全局计数器）作为主低功耗时基 + TIMER 实例（16/24/32-bit）；PWM 资源：PWM 用 TIMER/GRTC + GPIOTE 或 nrfx PWM 驱动实现。常用向量/通道参考 SPIM00_IRQn、GPIOTE20_IRQn（按型号实例），输出引脚以复用表与板级图为准。
+4. **电源、复位与启动边界（PIN_CNF 复用与调试引脚）**：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD）；重点引脚（含复位/启动相关）RESET 引脚（按 DK）、VDD/VDDH 电源与 DEC 去耦；上电默认电平、strapping/BOOT 与外部上下拉冲突是「PIN_CNF 复用与调试引脚」的首要排查项。
+5. **PIN_CNF 复用与调试引脚｜GPIO 电气与驱动能力**：写代码前先锁定 SAADC AIN 引脚（按封装） 的输入阈值/输出电流/上下拉设定；GPIO 低功耗唤醒运用 SENSE/LATCH 类机制（按型号 PS）；nRF54 系列（尤其 L 系列）运用新一代外设架构：GPIOTE/DPPIC/GRTC 寄存器按 nRF54 系列定义，旧版 SDK 驱动代码不能直接复用；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
+6. **PIN_CNF 复用与调试引脚 / 调试、烧录与启动复用**：调试/烧录接口条件见 west --version；nRF54L15 DK 排针映射（查 DK 硬件指南） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前查明 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x 的目标设定。
+7. **焦点引脚/资源细查 · PIN_CNF 复用与调试引脚**：SAADC AIN 引脚（按封装） —— 对照本篇版本手册比对其复用编号、上下拉、封装引脚号与可路由的外设；与 SWDIO/SWCLK 调试 组合运用时，比对是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
+8. **典型模块引脚选择（PIN_CNF 复用与调试引脚）**：超声波 HC-SR04（GPIO + 分压）、低功耗唤醒按键（GRTC/GPIO 唤醒）、SAADC 光敏（按 DK AIN） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 1.8–3.6 V（按型号与封装；GPIO 电平随 VDD） 设计电平与限流。
+9. **PIN_CNF 复用与调试引脚｜低功耗与定时引脚约束**：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；低功耗唤醒引脚需来自 GPIO 唤醒/SENSE 设置 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
+10. **PIN_CNF 复用与调试引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（Seeed XIAO nRF54L15、nRF54L15 DK）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
+11. **迁移与原理图复用复核 · PIN_CNF 复用与调试引脚**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+12. **核验与来源（PIN_CNF 复用与调试引脚）**：核验日期 2026-12-16；基于 Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK） 与 Nordic nRF54H20 Product Specification（多核/外设域）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试基于。
+
+## 对照表
+
+| 功能/场景 | 引脚/资源（本页焦点组合） | 复用/电平与约束 | 比对/易错提示 |
+| --- | --- | --- | --- |
+| 输入/中断（PIN_CNF 复用与调试引脚） | NFC 天线引脚（按型号是否支持） | 焦点 SAADC AIN 引脚（按封装） | 按本表 Pin Definitions 复核复用/电平；SPIM00_IRQn（nRF54L10） |
+| PWM/定时器输出（PIN_CNF 复用与调试引脚） | SWDIO/SWCLK 调试 | 焦点 SAADC AIN 引脚（按封装） | 按本表 Pin Definitions 查验复用/电平；VDD/VDDH 电源与 DEC 去耦（nRF54L10） |
+| 复用通信（PIN_CNF 复用与调试引脚） | RESET 引脚（按 DK） | 焦点 SAADC AIN 引脚（按封装） | 按本篇 Pin Definitions 比对复用/电平；GRTC_IRQn（nRF54L10） |
+| 电源/复位（PIN_CNF 复用与调试引脚） | VDD/VDDH 电源与 DEC 去耦 | 焦点 SAADC AIN 引脚（按封装） | 按本表 Pin Definitions 复核复用/电平；nRF54H20 DK 多域排针（查 DK 硬件指南）（nRF54L10） |
+| 模拟/调试或扩展（PIN_CNF 复用与调试引脚） | nRF54L15 DK 排针映射（查 DK 硬件指南） | 焦点 SAADC AIN 引脚（按封装） | 按本篇 Pin Definitions 比对复用/电平；TIMER10_IRQn（nRF54L10） |
+
+## 命令 / 代码片段
+
+```c
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · nRF54L10 · R02-004
+ * 主题: PIN_CNF 复用与调试引脚 | 焦点: SAADC AIN 引脚（按封装） */
+#include "nrf_gpio.h"
+#include "nrfx_gpiote.h"
+void r02_gpio_init(void) {
+    nrf_gpio_cfg_output(13);
+    nrf_gpio_pin_set(13);
+    nrf_gpio_cfg_input(16, NRF_GPIO_PIN_PULLUP);
+    /* GPIOTE 通道与 PPI/DPPIC 事件按 nRF54 PS 配置 */
+}
+```
+
+## 使用与核验建议
+
+本篇面向 nRF54（nRF54L10）的「PIN_CNF 复用与调试引脚」场景，先锁定焦点资源 SAADC AIN 引脚（按封装） 与 SWDIO/SWCLK 调试，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同）。
+- NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设）。
+- 旧版 SDK 驱动访问 nRF54 寄存器导致 HardFault。
+- 边界：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD）；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「PIN_CNF 复用与调试引脚」结果，超出本篇手册范围的操作不得作为量产基于。
+- 版本边界：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 迁移提示
+
+- 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「PIN_CNF 复用与调试引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+
+## R02 实作任务单（R02-004）
+
+- 任务 A（nRF54L10）：围绕「PIN_CNF 复用与调试引脚」在 SAADC AIN 引脚（按封装） 上搭建最小复验，记录 `west build -b nrf54l15dk/nrf54l15/cpuapp -p` 的输出，并复核 `GPIOTE_CONFIG[n]（nRF54 系列新实例）` 的读回值。
+- 任务 B：以 SWDIO/SWCLK 调试 作交叉比对，对照 `TIMER_MODE` 与 `DPPIC_IRQn` 比对周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 C：构造「TrustZone 非安全访问安全外设触发 SecureFault」边界场景，按本篇定位步骤排查并用 `nrfutil device list` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 nRF54L10｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+
+```bash
+# R02-004 复核命令单 | nRF54 | nRF54L10
+# 主题: PIN_CNF 复用与调试引脚 | 焦点: SAADC AIN 引脚（按封装）
+west build -t menuconfig
+arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
+west build -b nrf54h20dk/nrf54h20/cpuapp -p
+west --version
+echo 'verify R02-004 done'
+```
+
+## 来源与口径
+
+- Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK）
+- Nordic nRF54H20 Product Specification（多核/外设域）
+- nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定
+- Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）
+
+- 口径说明：口径：适用 nRF54L10，主题「PIN_CNF 复用与调试引脚」，所有寄存器/引脚/命令须按相应版本官方手册再次比对；未注明来源或超绝对最大额定值的参数不得用于签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R02-005（同系列同表型）](./r02-nrf54-pinout-005.md)

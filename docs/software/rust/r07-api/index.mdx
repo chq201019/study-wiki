@@ -1,0 +1,133 @@
+---
+title: "X-03 API 深挖（R07 专题索引）"
+description: "X-03 API 深挖 R07 专题索引：共 90 节新建内容，与 R01–R06 累计 420 节。"
+tags:
+  - "round/r07"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "topic/x-api"
+category: "Rust 教程"
+round: "R07"
+updated: "2026-12-17"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
+verified_at: "2026-12-17"
+---
+# X-03 API 深挖（R07 专题索引）
+
+> 本专题 R07 新建 **90** 节，与 R01 的 **30** 节、R02 的 **40** 节、R03 的 **50** 节、R04 的 **60** 节、R05 的 **70** 节、R06 的 **80** 节累计 **420** 节（本索引页不计入正文计数）。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-17）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ [R01 同专题索引](../r01-api/index.mdx) ｜ [R02 同专题索引](../r02-api/index.mdx) ｜ [R03 同专题索引](../r03-api/index.mdx) ｜ [R04 同专题索引](../r04-api/index.mdx) ｜ [R05 同专题索引](../r05-api/index.mdx) ｜ [R06 同专题索引](../r06-api/index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 专题目录（R07，90 节）
+
+1. [X-03 API 深挖 r07-api-01：std::thread::spawn 签名与 Send 约束](./r07-api-01.md) — `r07-api-01`
+2. [X-03 API 深挖 r07-api-02：std::thread::Builder name stack_size 接口](./r07-api-02.md) — `r07-api-02`
+3. [X-03 API 深挖 r07-api-03：JoinHandle join is_finished 接口](./r07-api-03.md) — `r07-api-03`
+4. [X-03 API 深挖 r07-api-04：thread::scope 作用域线程接口](./r07-api-04.md) — `r07-api-04`
+5. [X-03 API 深挖 r07-api-05：available_parallelism 并行度接口](./r07-api-05.md) — `r07-api-05`
+6. [X-03 API 深挖 r07-api-06：Arc 克隆与强弱计数接口](./r07-api-06.md) — `r07-api-06`
+7. [X-03 API 深挖 r07-api-07：Mutex lock try_lock 接口](./r07-api-07.md) — `r07-api-07`
+8. [X-03 API 深挖 r07-api-08：MutexGuard PoisonError 恢复接口](./r07-api-08.md) — `r07-api-08`
+9. [X-03 API 深挖 r07-api-09：RwLock read write try_write 接口](./r07-api-09.md) — `r07-api-09`
+10. [X-03 API 深挖 r07-api-10：RwLockReadGuard RwLockWriteGuard 接口](./r07-api-10.md) — `r07-api-10`
+11. [X-03 API 深挖 r07-api-11：mpsc channel 与 Sender Receiver 接口](./r07-api-11.md) — `r07-api-11`
+12. [X-03 API 深挖 r07-api-12：mpsc sync_channel 有界发送接口](./r07-api-12.md) — `r07-api-12`
+13. [X-03 API 深挖 r07-api-13：TrySendError 满与断开接口](./r07-api-13.md) — `r07-api-13`
+14. [X-03 API 深挖 r07-api-14：RecvTimeoutError 超时分类接口](./r07-api-14.md) — `r07-api-14`
+15. [X-03 API 深挖 r07-api-15：RecvError 断开语义接口](./r07-api-15.md) — `r07-api-15`
+16. [X-03 API 深挖 r07-api-16：AtomicBool load store swap 接口](./r07-api-16.md) — `r07-api-16`
+17. [X-03 API 深挖 r07-api-17：AtomicUsize fetch_add fetch_sub 接口](./r07-api-17.md) — `r07-api-17`
+18. [X-03 API 深挖 r07-api-18：compare_exchange 与 compare_exchange_weak 接口](./r07-api-18.md) — `r07-api-18`
+19. [X-03 API 深挖 r07-api-19：fetch_update 闭包重试接口](./r07-api-19.md) — `r07-api-19`
+20. [X-03 API 深挖 r07-api-20：Ordering Relaxed Acquire Release 枚举](./r07-api-20.md) — `r07-api-20`
+21. [X-03 API 深挖 r07-api-21：AtomicU32 fetch_or fetch_and 位操作接口](./r07-api-21.md) — `r07-api-21`
+22. [X-03 API 深挖 r07-api-22：OnceLock get_or_init 接口](./r07-api-22.md) — `r07-api-22`
+23. [X-03 API 深挖 r07-api-23：LazyLock 静态延迟初始化接口](./r07-api-23.md) — `r07-api-23`
+24. [X-03 API 深挖 r07-api-24：Once call_once 与中毒接口](./r07-api-24.md) — `r07-api-24`
+25. [X-03 API 深挖 r07-api-25：Barrier wait 接口](./r07-api-25.md) — `r07-api-25`
+26. [X-03 API 深挖 r07-api-26：Condvar wait wait_timeout 接口](./r07-api-26.md) — `r07-api-26`
+27. [X-03 API 深挖 r07-api-27：thread park unpark 接口](./r07-api-27.md) — `r07-api-27`
+28. [X-03 API 深挖 r07-api-28：spin_loop hint 接口](./r07-api-28.md) — `r07-api-28`
+29. [X-03 API 深挖 r07-api-29：tokio::runtime::Builder 配置接口](./r07-api-29.md) — `r07-api-29`
+30. [X-03 API 深挖 r07-api-30：tokio::spawn 与 JoinHandle abort 接口](./r07-api-30.md) — `r07-api-30`
+31. [X-03 API 深挖 r07-api-31：tokio::task::JoinError 分类接口](./r07-api-31.md) — `r07-api-31`
+32. [X-03 API 深挖 r07-api-32：tokio::select! 宏分支接口](./r07-api-32.md) — `r07-api-32`
+33. [X-03 API 深挖 r07-api-33：tokio::time::timeout 接口](./r07-api-33.md) — `r07-api-33`
+34. [X-03 API 深挖 r07-api-34：tokio::time::sleep 与 Instant 接口](./r07-api-34.md) — `r07-api-34`
+35. [X-03 API 深挖 r07-api-35：tokio::time::interval MissedTickBehavior 接口](./r07-api-35.md) — `r07-api-35`
+36. [X-03 API 深挖 r07-api-36：tokio::sync::oneshot 接口](./r07-api-36.md) — `r07-api-36`
+37. [X-03 API 深挖 r07-api-37：tokio::sync::mpsc 有界通道接口](./r07-api-37.md) — `r07-api-37`
+38. [X-03 API 深挖 r07-api-38：tokio::sync::broadcast Lagged 接口](./r07-api-38.md) — `r07-api-38`
+39. [X-03 API 深挖 r07-api-39：tokio::sync::watch 接口](./r07-api-39.md) — `r07-api-39`
+40. [X-03 API 深挖 r07-api-40：tokio::sync::Mutex 异步锁接口](./r07-api-40.md) — `r07-api-40`
+41. [X-03 API 深挖 r07-api-41：tokio::sync::RwLock 异步读写接口](./r07-api-41.md) — `r07-api-41`
+42. [X-03 API 深挖 r07-api-42：tokio::sync::Semaphore acquire 接口](./r07-api-42.md) — `r07-api-42`
+43. [X-03 API 深挖 r07-api-43：tokio::sync::Notify notified 接口](./r07-api-43.md) — `r07-api-43`
+44. [X-03 API 深挖 r07-api-44：tokio::task::JoinSet 接口](./r07-api-44.md) — `r07-api-44`
+45. [X-03 API 深挖 r07-api-45：tokio::task::spawn_blocking 接口](./r07-api-45.md) — `r07-api-45`
+46. [X-03 API 深挖 r07-api-46：tokio::task::LocalSet 接口](./r07-api-46.md) — `r07-api-46`
+47. [X-03 API 深挖 r07-api-47：tokio::task::yield_now 接口](./r07-api-47.md) — `r07-api-47`
+48. [X-03 API 深挖 r07-api-48：FutureExt join 与 try_join 接口](./r07-api-48.md) — `r07-api-48`
+49. [X-03 API 深挖 r07-api-49：tokio::fs File read write 接口](./r07-api-49.md) — `r07-api-49`
+50. [X-03 API 深挖 r07-api-50：tokio::net TcpStream TcpListener 接口](./r07-api-50.md) — `r07-api-50`
+51. [X-03 API 深挖 r07-api-51：tokio::io AsyncReadExt AsyncWriteExt 接口](./r07-api-51.md) — `r07-api-51`
+52. [X-03 API 深挖 r07-api-52：tokio::test start_paused 与 time advance 接口](./r07-api-52.md) — `r07-api-52`
+53. [X-03 API 深挖 r07-api-53：tokio::time::pause resume 接口](./r07-api-53.md) — `r07-api-53`
+54. [X-03 API 深挖 r07-api-54：std::fs::File open create 接口](./r07-api-54.md) — `r07-api-54`
+55. [X-03 API 深挖 r07-api-55：OpenOptions 读写追加截断接口](./r07-api-55.md) — `r07-api-55`
+56. [X-03 API 深挖 r07-api-56：std::fs::read write 便捷接口](./r07-api-56.md) — `r07-api-56`
+57. [X-03 API 深挖 r07-api-57：std::fs::read_to_string write 接口](./r07-api-57.md) — `r07-api-57`
+58. [X-03 API 深挖 r07-api-58：std::fs::rename 原子替换接口](./r07-api-58.md) — `r07-api-58`
+59. [X-03 API 深挖 r07-api-59：std::fs::remove_file remove_dir_all 接口](./r07-api-59.md) — `r07-api-59`
+60. [X-03 API 深挖 r07-api-60：std::fs::create_dir_all 接口](./r07-api-60.md) — `r07-api-60`
+61. [X-03 API 深挖 r07-api-61：std::path::Path PathBuf 拼接接口](./r07-api-61.md) — `r07-api-61`
+62. [X-03 API 深挖 r07-api-62：Path components 与规范化注意点](./r07-api-62.md) — `r07-api-62`
+63. [X-03 API 深挖 r07-api-63：std::io::Read read_to_end 接口](./r07-api-63.md) — `r07-api-63`
+64. [X-03 API 深挖 r07-api-64：std::io::Write write_all flush 接口](./r07-api-64.md) — `r07-api-64`
+65. [X-03 API 深挖 r07-api-65：BufReader BufWriter 缓冲接口](./r07-api-65.md) — `r07-api-65`
+66. [X-03 API 深挖 r07-api-66：Seek SeekFrom 随机读写接口](./r07-api-66.md) — `r07-api-66`
+67. [X-03 API 深挖 r07-api-67：std::io::ErrorKind 分类接口](./r07-api-67.md) — `r07-api-67`
+68. [X-03 API 深挖 r07-api-68：std::fs::metadata 权限大小接口](./r07-api-68.md) — `r07-api-68`
+69. [X-03 API 深挖 r07-api-69：std::fs::read_dir 目录迭代接口](./r07-api-69.md) — `r07-api-69`
+70. [X-03 API 深挖 r07-api-70：tempfile 临时文件模式说明](./r07-api-70.md) — `r07-api-70`
+71. [X-03 API 深挖 r07-api-71：embedded_storage::nor_flash::NorFlash trait](./r07-api-71.md) — `r07-api-71`
+72. [X-03 API 深挖 r07-api-72：embedded_storage::nor_flash::ReadNorFlash trait](./r07-api-72.md) — `r07-api-72`
+73. [X-03 API 深挖 r07-api-73：embedded_storage::storage::ReadStorage WriteStorage 接口](./r07-api-73.md) — `r07-api-73`
+74. [X-03 API 深挖 r07-api-74：NorFlashErrorKind 错误分类](./r07-api-74.md) — `r07-api-74`
+75. [X-03 API 深挖 r07-api-75：embedded_hal::spi::SpiBus 接口](./r07-api-75.md) — `r07-api-75`
+76. [X-03 API 深挖 r07-api-76：embedded_hal::i2c::I2c 接口](./r07-api-76.md) — `r07-api-76`
+77. [X-03 API 深挖 r07-api-77：embedded_hal::digital::OutputPin 接口](./r07-api-77.md) — `r07-api-77`
+78. [X-03 API 深挖 r07-api-78：embedded_hal::delay::DelayNs 接口](./r07-api-78.md) — `r07-api-78`
+79. [X-03 API 深挖 r07-api-79：embedded_hal_bus::spi::ExclusiveDevice 接口](./r07-api-79.md) — `r07-api-79`
+80. [X-03 API 深挖 r07-api-80：embedded_io::Read Write 接口](./r07-api-80.md) — `r07-api-80`
+81. [X-03 API 深挖 r07-api-81：cargo check build test 子命令](./r07-api-81.md) — `r07-api-81`
+82. [X-03 API 深挖 r07-api-82：cargo tree features 依赖溯源](./r07-api-82.md) — `r07-api-82`
+83. [X-03 API 深挖 r07-api-83：cargo metadata JSON 审计](./r07-api-83.md) — `r07-api-83`
+84. [X-03 API 深挖 r07-api-84：cargo deny check 许可证审计](./r07-api-84.md) — `r07-api-84`
+85. [X-03 API 深挖 r07-api-85：rustup target component toolchain 命令](./r07-api-85.md) — `r07-api-85`
+86. [X-03 API 深挖 r07-api-86：rust-toolchain.toml 版本钉扎](./r07-api-86.md) — `r07-api-86`
+87. [X-03 API 深挖 r07-api-87：cargo build --target 交叉编译参数](./r07-api-87.md) — `r07-api-87`
+88. [X-03 API 深挖 r07-api-88：probe-rs info run attach 命令](./r07-api-88.md) — `r07-api-88`
+89. [X-03 API 深挖 r07-api-89：cargo size nm objdump 体积分析](./r07-api-89.md) — `r07-api-89`
+90. [X-03 API 深挖 r07-api-90：cargo expand 宏展开命令](./r07-api-90.md) — `r07-api-90`
+
+## 累计节数统计
+
+| 批次 | 节数 | 目录 |
+| --- | ---: | --- |
+| R01 | 30 | `r01-api` |
+| R02 | 40 | `r02-api` |
+| R03 | 50 | `r03-api` |
+| R04 | 60 | `r04-api` |
+| R05 | 70 | `r05-api` |
+| R06 | 80 | `r06-api` |
+| R07 | 90 | `r07-api` |
+| 合计 | 420 | 不含索引页 |
+
+[//]: # (R08_TOPIC_LINK_START)
+## R08 新增入口
+
+本专题在 R01 的 30 节、R02 的 40 节、R03 的 50 节、R04 的 60 节、R05 的 70 节、R06 的 80 节、R07 的 90 节 基础上，R08 新建 [X-03 API 深挖（R08）](../r08-api/index.mdx) 共 100 节（累计 520 节，不含索引页）。
+[//]: # (R08_TOPIC_LINK_END)

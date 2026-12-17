@@ -1,0 +1,178 @@
+---
+title: "X-01 综合实验课（R06 专题索引）"
+description: "X-01 综合实验课 R06 专题索引：共 130 节新建内容，与 R01–R05 累计 590 节。"
+tags:
+  - "round/r06"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "topic/x-labs"
+category: "Rust 教程"
+round: "R06"
+updated: "2026-12-17"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
+verified_at: "2026-12-17"
+---
+# X-01 综合实验课（R06 专题索引）
+
+> 本专题 R06 新建 **130** 节，与 R01 的 **70** 节、R02 的 **80** 节、R03 的 **90** 节、R04 的 **100** 节、R05 的 **120** 节累计 **590** 节（本索引页不计入正文计数）。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-17）。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ [R01 同专题索引](../r01-labs/index.mdx) ｜ [R02 同专题索引](../r02-labs/index.mdx) ｜ [R03 同专题索引](../r03-labs/index.mdx) ｜ [R04 同专题索引](../r04-labs/index.mdx) ｜ [R05 同专题索引](../r05-labs/index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+
+## 专题目录（R06，130 节）
+
+1. [X-01 综合实验课 r06-lab-01：workspace 虚拟清单与成员 glob 实验](./r06-lab-01.md) — `r06-lab-01`
+2. [X-01 综合实验课 r06-lab-02：workspace.package 版本继承实验](./r06-lab-02.md) — `r06-lab-02`
+3. [X-01 综合实验课 r06-lab-03：default-members 构建范围实验](./r06-lab-03.md) — `r06-lab-03`
+4. [X-01 综合实验课 r06-lab-04：workspace 依赖继承与特性溯源实验](./r06-lab-04.md) — `r06-lab-04`
+5. [X-01 综合实验课 r06-lab-05：crate 门面 pub use 重导出实验](./r06-lab-05.md) — `r06-lab-05`
+6. [X-01 综合实验课 r06-lab-06：pub(in path) 模块子树可见性实验](./r06-lab-06.md) — `r06-lab-06`
+7. [X-01 综合实验课 r06-lab-07：non_exhaustive 枚举演进实验](./r06-lab-07.md) — `r06-lab-07`
+8. [X-01 综合实验课 r06-lab-08：可选依赖 dep 特性组合实验](./r06-lab-08.md) — `r06-lab-08`
+9. [X-01 综合实验课 r06-lab-09：resolver 2 构建依赖隔离实验](./r06-lab-09.md) — `r06-lab-09`
+10. [X-01 综合实验课 r06-lab-10：build.rs 常量生成与 rerun 实验](./r06-lab-10.md) — `r06-lab-10`
+11. [X-01 综合实验课 r06-lab-11：build.rs 链接搜索路径实验](./r06-lab-11.md) — `r06-lab-11`
+12. [X-01 综合实验课 r06-lab-12：cargo package 文件清单实验](./r06-lab-12.md) — `r06-lab-12`
+13. [X-01 综合实验课 r06-lab-13：cargo publish dry-run 验收实验](./r06-lab-13.md) — `r06-lab-13`
+14. [X-01 综合实验课 r06-lab-14：语义化版本破坏变更识别实验](./r06-lab-14.md) — `r06-lab-14`
+15. [X-01 综合实验课 r06-lab-15：Cargo.lock 锁定解析可复现实验](./r06-lab-15.md) — `r06-lab-15`
+16. [X-01 综合实验课 r06-lab-16：多 bin required-features 实验](./r06-lab-16.md) — `r06-lab-16`
+17. [X-01 综合实验课 r06-lab-17：doc include_str README 实验](./r06-lab-17.md) — `r06-lab-17`
+18. [X-01 综合实验课 r06-lab-18：rustdoc 私有项与链接检查实验](./r06-lab-18.md) — `r06-lab-18`
+19. [X-01 综合实验课 r06-lab-19：cfg_attr 条件派生实验](./r06-lab-19.md) — `r06-lab-19`
+20. [X-01 综合实验课 r06-lab-20：模块循环依赖 trait 解耦实验](./r06-lab-20.md) — `r06-lab-20`
+21. [X-01 综合实验课 r06-lab-21：lib bin 分层与接口稳定实验](./r06-lab-21.md) — `r06-lab-21`
+22. [X-01 综合实验课 r06-lab-22：库 crate 最小公共 API 实验](./r06-lab-22.md) — `r06-lab-22`
+23. [X-01 综合实验课 r06-lab-23：sealed trait 防止下游实现实验](./r06-lab-23.md) — `r06-lab-23`
+24. [X-01 综合实验课 r06-lab-24：workspace 依赖重复版本审计实验](./r06-lab-24.md) — `r06-lab-24`
+25. [X-01 综合实验课 r06-lab-25：feature 矩阵自动检查实验](./r06-lab-25.md) — `r06-lab-25`
+26. [X-01 综合实验课 r06-lab-26：no-default-features 目标构建实验](./r06-lab-26.md) — `r06-lab-26`
+27. [X-01 综合实验课 r06-lab-27：平台 cfg 模块隔离实验](./r06-lab-27.md) — `r06-lab-27`
+28. [X-01 综合实验课 r06-lab-28：跨 crate 集成测试公共 API 实验](./r06-lab-28.md) — `r06-lab-28`
+29. [X-01 综合实验课 r06-lab-29：Cargo 元数据 JSON 审计实验](./r06-lab-29.md) — `r06-lab-29`
+30. [X-01 综合实验课 r06-lab-30：构建脚本环境变量注入实验](./r06-lab-30.md) — `r06-lab-30`
+31. [X-01 综合实验课 r06-lab-31：可选特性裁剪协议栈实验](./r06-lab-31.md) — `r06-lab-31`
+32. [X-01 综合实验课 r06-lab-32：crate 许可证元数据核对实验](./r06-lab-32.md) — `r06-lab-32`
+33. [X-01 综合实验课 r06-lab-33：Cargo 配置分层与镜像安全实验](./r06-lab-33.md) — `r06-lab-33`
+34. [X-01 综合实验课 r06-lab-34：发布包内容防泄漏检查实验](./r06-lab-34.md) — `r06-lab-34`
+35. [X-01 综合实验课 r06-lab-35：本地 registry 路径依赖切换实验](./r06-lab-35.md) — `r06-lab-35`
+36. [X-01 综合实验课 r06-lab-36：单元测试私有函数可见性实验](./r06-lab-36.md) — `r06-lab-36`
+37. [X-01 综合实验课 r06-lab-37：集成测试独立 crate 实验](./r06-lab-37.md) — `r06-lab-37`
+38. [X-01 综合实验课 r06-lab-38：测试返回 Result 传播实验](./r06-lab-38.md) — `r06-lab-38`
+39. [X-01 综合实验课 r06-lab-39：should_panic expected 匹配实验](./r06-lab-39.md) — `r06-lab-39`
+40. [X-01 综合实验课 r06-lab-40：测试夹具 Drop 清理实验](./r06-lab-40.md) — `r06-lab-40`
+41. [X-01 综合实验课 r06-lab-41：临时目录隔离测试实验](./r06-lab-41.md) — `r06-lab-41`
+42. [X-01 综合实验课 r06-lab-42：随机端口隔离网络测试实验](./r06-lab-42.md) — `r06-lab-42`
+43. [X-01 综合实验课 r06-lab-43：表驱动参数化边界测试实验](./r06-lab-43.md) — `r06-lab-43`
+44. [X-01 综合实验课 r06-lab-44：fake 替代网络客户端实验](./r06-lab-44.md) — `r06-lab-44`
+45. [X-01 综合实验课 r06-lab-45：stub 返回固定响应实验](./r06-lab-45.md) — `r06-lab-45`
+46. [X-01 综合实验课 r06-lab-46：mock 记录调用序列实验](./r06-lab-46.md) — `r06-lab-46`
+47. [X-01 综合实验课 r06-lab-47：spy 断言调用次数实验](./r06-lab-47.md) — `r06-lab-47`
+48. [X-01 综合实验课 r06-lab-48：时钟注入控制超时实验](./r06-lab-48.md) — `r06-lab-48`
+49. [X-01 综合实验课 r06-lab-49：随机源注入确定性测试实验](./r06-lab-49.md) — `r06-lab-49`
+50. [X-01 综合实验课 r06-lab-50：错误分支与错误链断言实验](./r06-lab-50.md) — `r06-lab-50`
+51. [X-01 综合实验课 r06-lab-51：文档测试 no_run 示例实验](./r06-lab-51.md) — `r06-lab-51`
+52. [X-01 综合实验课 r06-lab-52：文档测试 compile_fail 示例实验](./r06-lab-52.md) — `r06-lab-52`
+53. [X-01 综合实验课 r06-lab-53：文档测试隐藏初始化实验](./r06-lab-53.md) — `r06-lab-53`
+54. [X-01 综合实验课 r06-lab-54：proptest 帧长度边界生成实验](./r06-lab-54.md) — `r06-lab-54`
+55. [X-01 综合实验课 r06-lab-55：proptest 最小反例收缩实验](./r06-lab-55.md) — `r06-lab-55`
+56. [X-01 综合实验课 r06-lab-56：proptest-regressions 失败固化实验](./r06-lab-56.md) — `r06-lab-56`
+57. [X-01 综合实验课 r06-lab-57：quickcheck 风格属性断言实验](./r06-lab-57.md) — `r06-lab-57`
+58. [X-01 综合实验课 r06-lab-58：criterion 预热采样基准实验](./r06-lab-58.md) — `r06-lab-58`
+59. [X-01 综合实验课 r06-lab-59：black_box 迭代器基准实验](./r06-lab-59.md) — `r06-lab-59`
+60. [X-01 综合实验课 r06-lab-60：基准输入规模梯度实验](./r06-lab-60.md) — `r06-lab-60`
+61. [X-01 综合实验课 r06-lab-61：基准回归阈值门禁实验](./r06-lab-61.md) — `r06-lab-61`
+62. [X-01 综合实验课 r06-lab-62：覆盖率行覆盖摘要实验](./r06-lab-62.md) — `r06-lab-62`
+63. [X-01 综合实验课 r06-lab-63：覆盖率分支覆盖检查实验](./r06-lab-63.md) — `r06-lab-63`
+64. [X-01 综合实验课 r06-lab-64：nextest 进程隔离实验](./r06-lab-64.md) — `r06-lab-64`
+65. [X-01 综合实验课 r06-lab-65：nextest 重试与 flaky 定位实验](./r06-lab-65.md) — `r06-lab-65`
+66. [X-01 综合实验课 r06-lab-66：clippy 全目标严格检查实验](./r06-lab-66.md) — `r06-lab-66`
+67. [X-01 综合实验课 r06-lab-67：rustfmt 格式检查实验](./r06-lab-67.md) — `r06-lab-67`
+68. [X-01 综合实验课 r06-lab-68：cargo deny 许可证审计实验](./r06-lab-68.md) — `r06-lab-68`
+69. [X-01 综合实验课 r06-lab-69：测试 feature 组合矩阵实验](./r06-lab-69.md) — `r06-lab-69`
+70. [X-01 综合实验课 r06-lab-70：并发测试 Barrier 同步实验](./r06-lab-70.md) — `r06-lab-70`
+71. [X-01 综合实验课 r06-lab-71：thread Builder 命名与栈大小实验](./r06-lab-71.md) — `r06-lab-71`
+72. [X-01 综合实验课 r06-lab-72：thread::scope 借用配置实验](./r06-lab-72.md) — `r06-lab-72`
+73. [X-01 综合实验课 r06-lab-73：JoinHandle panic 传播实验](./r06-lab-73.md) — `r06-lab-73`
+74. [X-01 综合实验课 r06-lab-74：mpsc 多生产者采集实验](./r06-lab-74.md) — `r06-lab-74`
+75. [X-01 综合实验课 r06-lab-75：sync_channel 背压实验](./r06-lab-75.md) — `r06-lab-75`
+76. [X-01 综合实验课 r06-lab-76：rendezvous 通道握手实验](./r06-lab-76.md) — `r06-lab-76`
+77. [X-01 综合实验课 r06-lab-77：try_send 满队列错误实验](./r06-lab-77.md) — `r06-lab-77`
+78. [X-01 综合实验课 r06-lab-78：recv_timeout 超时分类实验](./r06-lab-78.md) — `r06-lab-78`
+79. [X-01 综合实验课 r06-lab-79：Mutex 中毒恢复实验](./r06-lab-79.md) — `r06-lab-79`
+80. [X-01 综合实验课 r06-lab-80：RwLock 读多写少实验](./r06-lab-80.md) — `r06-lab-80`
+81. [X-01 综合实验课 r06-lab-81：OnceLock 单次初始化实验](./r06-lab-81.md) — `r06-lab-81`
+82. [X-01 综合实验课 r06-lab-82：LazyLock 静态表白名单实验](./r06-lab-82.md) — `r06-lab-82`
+83. [X-01 综合实验课 r06-lab-83：AtomicBool compare_exchange 实验](./r06-lab-83.md) — `r06-lab-83`
+84. [X-01 综合实验课 r06-lab-84：AtomicUsize fetch_update 实验](./r06-lab-84.md) — `r06-lab-84`
+85. [X-01 综合实验课 r06-lab-85：Barrier 多线程阶段同步实验](./r06-lab-85.md) — `r06-lab-85`
+86. [X-01 综合实验课 r06-lab-86：Condvar 条件等待循环实验](./r06-lab-86.md) — `r06-lab-86`
+87. [X-01 综合实验课 r06-lab-87：原子计数与 Acquire Release 实验](./r06-lab-87.md) — `r06-lab-87`
+88. [X-01 综合实验课 r06-lab-88：任务优先级排序调度实验](./r06-lab-88.md) — `r06-lab-88`
+89. [X-01 综合实验课 r06-lab-89：周期任务抖动测量实验](./r06-lab-89.md) — `r06-lab-89`
+90. [X-01 综合实验课 r06-lab-90：有界队列任务背压实验](./r06-lab-90.md) — `r06-lab-90`
+91. [X-01 综合实验课 r06-lab-91：任务监督 JoinError 重启实验](./r06-lab-91.md) — `r06-lab-91`
+92. [X-01 综合实验课 r06-lab-92：Future 手写 poll 状态机实验](./r06-lab-92.md) — `r06-lab-92`
+93. [X-01 综合实验课 r06-lab-93：协作式 tokio oneshot 请求响应实验](./r06-lab-93.md) — `r06-lab-93`
+94. [X-01 综合实验课 r06-lab-94：tokio broadcast 慢订阅者实验](./r06-lab-94.md) — `r06-lab-94`
+95. [X-01 综合实验课 r06-lab-95：tokio watch 配置热更新状态实验](./r06-lab-95.md) — `r06-lab-95`
+96. [X-01 综合实验课 r06-lab-96：tokio Semaphore 并发限流实验](./r06-lab-96.md) — `r06-lab-96`
+97. [X-01 综合实验课 r06-lab-97：tokio Notify 等待者唤醒实验](./r06-lab-97.md) — `r06-lab-97`
+98. [X-01 综合实验课 r06-lab-98：tokio select 取消清理实验](./r06-lab-98.md) — `r06-lab-98`
+99. [X-01 综合实验课 r06-lab-99：tokio timeout 半完成状态实验](./r06-lab-99.md) — `r06-lab-99`
+100. [X-01 综合实验课 r06-lab-100：tokio JoinHandle abort 实验](./r06-lab-100.md) — `r06-lab-100`
+101. [X-01 综合实验课 r06-lab-101：start_paused 虚拟时间实验](./r06-lab-101.md) — `r06-lab-101`
+102. [X-01 综合实验课 r06-lab-102：spawn_blocking CPU 隔离实验](./r06-lab-102.md) — `r06-lab-102`
+103. [X-01 综合实验课 r06-lab-103：LocalSet spawn_local 实验](./r06-lab-103.md) — `r06-lab-103`
+104. [X-01 综合实验课 r06-lab-104：trait 内 async fn 静态分发实验](./r06-lab-104.md) — `r06-lab-104`
+105. [X-01 综合实验课 r06-lab-105：Embassy Timer 协作让出模型实验](./r06-lab-105.md) — `r06-lab-105`
+106. [X-01 综合实验课 r06-lab-106：Embassy Channel 背压模型实验](./r06-lab-106.md) — `r06-lab-106`
+107. [X-01 综合实验课 r06-lab-107：Embassy Signal 最新事件实验](./r06-lab-107.md) — `r06-lab-107`
+108. [X-01 综合实验课 r06-lab-108：Embassy Ticker 相位实验](./r06-lab-108.md) — `r06-lab-108`
+109. [X-01 综合实验课 r06-lab-109：任务池耗尽处理模型实验](./r06-lab-109.md) — `r06-lab-109`
+110. [X-01 综合实验课 r06-lab-110：阻塞延时导致饥饿复现实验](./r06-lab-110.md) — `r06-lab-110`
+111. [X-01 综合实验课 r06-lab-111：CI 缓存键工具链隔离实验](./r06-lab-111.md) — `r06-lab-111`
+112. [X-01 综合实验课 r06-lab-112：CI 缓存键目标三元组隔离实验](./r06-lab-112.md) — `r06-lab-112`
+113. [X-01 综合实验课 r06-lab-113：CI 缓存键 feature 组合实验](./r06-lab-113.md) — `r06-lab-113`
+114. [X-01 综合实验课 r06-lab-114：交叉编译目标安装检查实验](./r06-lab-114.md) — `r06-lab-114`
+115. [X-01 综合实验课 r06-lab-115：链接器配置选择实验](./r06-lab-115.md) — `r06-lab-115`
+116. [X-01 综合实验课 r06-lab-116：release LTO 体积对比实验](./r06-lab-116.md) — `r06-lab-116`
+117. [X-01 综合实验课 r06-lab-117：release strip 符号对比实验](./r06-lab-117.md) — `r06-lab-117`
+118. [X-01 综合实验课 r06-lab-118：cargo tree 特性溯源实验](./r06-lab-118.md) — `r06-lab-118`
+119. [X-01 综合实验课 r06-lab-119：cargo metadata 依赖图导出实验](./r06-lab-119.md) — `r06-lab-119`
+120. [X-01 综合实验课 r06-lab-120：cargo audit 公告扫描实验](./r06-lab-120.md) — `r06-lab-120`
+121. [X-01 综合实验课 r06-lab-121：cargo doc 断链检查实验](./r06-lab-121.md) — `r06-lab-121`
+122. [X-01 综合实验课 r06-lab-122：rustup 组件清单核验实验](./r06-lab-122.md) — `r06-lab-122`
+123. [X-01 综合实验课 r06-lab-123：rust-toolchain 固定版本实验](./r06-lab-123.md) — `r06-lab-123`
+124. [X-01 综合实验课 r06-lab-124：制品 SHA-256 校验实验](./r06-lab-124.md) — `r06-lab-124`
+125. [X-01 综合实验课 r06-lab-125：构建产物目录分离实验](./r06-lab-125.md) — `r06-lab-125`
+126. [X-01 综合实验课 r06-lab-126：部署回滚制品校验演练实验](./r06-lab-126.md) — `r06-lab-126`
+127. [X-01 综合实验课 r06-lab-127：发布清单自动核对实验](./r06-lab-127.md) — `r06-lab-127`
+128. [X-01 综合实验课 r06-lab-128：构建时间增量观察实验](./r06-lab-128.md) — `r06-lab-128`
+129. [X-01 综合实验课 r06-lab-129：测试矩阵目标条件实验](./r06-lab-129.md) — `r06-lab-129`
+130. [X-01 综合实验课 r06-lab-130：离线 vendor 构建实验](./r06-lab-130.md) — `r06-lab-130`
+
+## 累计节数统计
+
+| 批次 | 节数 | 目录 |
+| --- | ---: | --- |
+| R01 | 70 | `r01-labs` |
+| R02 | 80 | `r02-labs` |
+| R03 | 90 | `r03-labs` |
+| R04 | 100 | `r04-labs` |
+| R05 | 120 | `r05-labs` |
+| R06 | 130 | `r06-labs` |
+| 合计 | 590 | 不含索引页 |
+
+[//]: # (R07_TOPIC_LINK_START)
+## R07 新增入口
+
+本专题在 R01 的 70 节、R02 的 80 节、R03 的 90 节、R04 的 100 节、R05 的 120 节与 R06 的 130 节基础上，R07 新建 [X-01 综合实验课（R07）](../r07-labs/index.mdx) 共 140 节（累计 730 节，不含索引页）。
+[//]: # (R07_TOPIC_LINK_END)
+
+[//]: # (R08_TOPIC_LINK_START)
+## R08 新增入口
+
+本专题在 R01 的 70 节、R02 的 80 节、R03 的 90 节、R04 的 100 节、R05 的 120 节、R06 的 130 节、R07 的 140 节 基础上，R08 新建 [X-01 综合实验课（R08）](../r08-labs/index.mdx) 共 150 节（累计 880 节，不含索引页）。
+[//]: # (R08_TOPIC_LINK_END)

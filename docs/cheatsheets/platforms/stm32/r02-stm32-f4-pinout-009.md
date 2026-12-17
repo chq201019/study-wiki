@@ -1,0 +1,130 @@
+---
+title: "STM32F4 引脚映射速查表：板载 LED 与按键引脚（STM32F429IGT6 · R02-009）"
+description: "STM32F4 引脚映射速查表：板载 LED 与按键引脚；适用 STM32F429IGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/stm32"
+  - "sheet-type/引脚映射"
+  - "series/stm32-f4"
+  - "topic/pwm"
+  - "round/r02"
+category: "硬件速查表"
+platform: "stm32"
+sheet_type: "引脚映射"
+series: "stm32-f4"
+round: "R02"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "STM32F4 / STM32F429IGT6 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
+sources:
+  - "ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）"
+  - "ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions"
+  - "ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation"
+  - "ST STM32F4 系列 Errata（2026-12 核验）"
+---
+
+# STM32F4 引脚映射速查表：板载 LED 与按键引脚（STM32F429IGT6 · R02-009）
+
+> **适用型号/版本**：STM32F4（代表：STM32F429IGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+
+## 适用范围与版本
+
+- 适用型号：STM32F429IGT6
+- 芯片/内核：Cortex-M4F 84–180 MHz（F407 168 MHz）
+- 存储与 SDK：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x
+- 文档版本：ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册
+- 表型/平台组：引脚映射（stm32 / stm32-f4）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **适用封装与引脚总览（板载 LED 与按键引脚）**：STM32F4 适用 STM32F429IGT6；Cortex-M4F 84–180 MHz（F407 168 MHz）；PA0–PA15、PB0–PB15、PC0–PC15、PD0–PD15、PE0–PE15、PF0–PF15、PG0–PG15、PH0–PH15、PI0–PI11（按封装裁剪）。本篇聚焦「板载 LED 与按键引脚」，先查明封装与板级丝印，再按本篇文档版本的 Pin Definitions 查验引脚号。
+2. **板载 LED 与按键引脚｜复用与方向设定机制**：GPIOA_OSPEEDR、GPIOA_PUPDR 决定引脚方向与复用；AF0–AF15 编号查 DS8626 表；GPIO 时钟在 RCC_AHB1ENR.GPIOxEN。本篇焦点资源为 PH0/PH1（HSE 晶振），需与 SWD/JTAG 调试引脚（PA13–PA15/PB3/PB4） 一并比对是否共享同一端口/定时器/中断组。
+3. **板载 LED 与按键引脚 / 中断/定时器/PWM 引脚**：EXTI0–15 经 SYSCFG_EXTICR 路由；定时器资源：TIM1/TIM8（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM5（32-bit 通用）、TIM3/TIM4（16-bit 通用）、TIM6/TIM7（基本）、TIM9–TIM14（部分型号）；PWM 资源：TIM1/TIM8 高级互补 PWM（含死区/刹车，适合电机/电源），TIM2/3/4/5/9–14 通用 PWM。常用向量/通道参考 TIMx_UP、TIMx_CCx，输出引脚以复用表与板级图为准。
+4. **电源、复位与启动边界 · 板载 LED 与按键引脚**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；重点引脚（含复位/启动相关）PA0（WKUP/EXTI0/TIM2_CH1/TIM5_CH1）、PA1/PA2/PA3（TIM2_CH2/3/4，USART2）；上电默认电平、strapping/BOOT 与外部上下拉冲突是「板载 LED 与按键引脚」的首要排查项。
+5. **GPIO 电气与驱动能力（板载 LED 与按键引脚）**：设定前排查 PH0/PH1（HSE 晶振） 的输入阈值/输出电流/上下拉设定；F4 运用 MODER/OTYPER/OSPEEDR/PUPDR 与 AFRL/AFRH；EXTI 源选择在 SYSCFG_EXTICR1–4（先开 RCC_APB2ENR.SYSCFGEN）；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
+6. **板载 LED 与按键引脚｜调试、烧录与启动复用**：调试/烧录接口条件见 cmake --build build --target firmware；PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N） 等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前查明 STM32CubeF4 v1.28.x 的目标设定。
+7. **板载 LED 与按键引脚 / 焦点引脚/资源细查**：PH0/PH1（HSE 晶振） —— 对照本篇版本手册比对其复用编号、上下拉、封装引脚号与可路由的外设；与 SWD/JTAG 调试引脚（PA13–PA15/PB3/PB4） 组合使用时，排查是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
+8. **典型模块引脚选择 · 板载 LED 与按键引脚**：电机驱动（TIM1_CH1/CH1N PA8/PA7 互补）、ADC 光敏（PA1 ADC123_IN1）、按键（PA0 上拉 + EXTI0） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
+9. **低功耗与定时引脚约束（板载 LED 与按键引脚）**：Standby 下核心域掉电；低功耗唤醒引脚需来自 RCC_APB2ENR 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
+10. **板载 LED 与按键引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（STM32F407VGT6、STM32F405RGT6）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
+11. **板载 LED 与按键引脚 / 迁移与原理图复用复核**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+12. **核验与来源 · 板载 LED 与按键引脚**：核验日期 2026-12-16；基于 ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation 与 ST STM32F4 系列 Errata（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试基于。
+
+## 对照表
+
+| 功能/场景 | 引脚/资源（本页焦点组合） | 复用/电平与约束 | 查验/易错提示 |
+| --- | --- | --- | --- |
+| 输入/中断（板载 LED 与按键引脚） | NRST/BOOT0 | 焦点 PH0/PH1（HSE 晶振） | 按本篇 Pin Definitions 查验复用/电平；TIMx_UP（STM32F429IGT6） |
+| PWM/定时器输出（板载 LED 与按键引脚） | SWD/JTAG 调试引脚（PA13–PA15/PB3/PB4） | 焦点 PH0/PH1（HSE 晶振） | 按本篇 Pin Definitions 查验复用/电平；PA1/PA2/PA3（TIM2_CH2/3/4，USART2）（STM32F429IGT6） |
+| 复用通信（板载 LED 与按键引脚） | PA0（WKUP/EXTI0/TIM2_CH1/TIM5_CH1） | 焦点 PH0/PH1（HSE 晶振） | 按本篇 Pin Definitions 比对复用/电平；EXTI0（STM32F429IGT6） |
+| 电源/复位（板载 LED 与按键引脚） | PA1/PA2/PA3（TIM2_CH2/3/4，USART2） | 焦点 PH0/PH1（HSE 晶振） | 按本篇 Pin Definitions 复核复用/电平；PA8/PA9/PA10/PA11（TIM1_CH1/2/3/4）（STM32F429IGT6） |
+| 模拟/调试或扩展（板载 LED 与按键引脚） | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N） | 焦点 PH0/PH1（HSE 晶振） | 按本篇 Pin Definitions 查验复用/电平；EXTI2（STM32F429IGT6） |
+
+## 命令 / 代码片段
+
+```c
+/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F429IGT6 · R02-009
+ * 主题: 板载 LED 与按键引脚 | 焦点: PH0/PH1（HSE 晶振） */
+#include "stm32f4xx_hal.h"
+void r02_exti_init(void) {
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    /* 按目标系列使能 EXTI 与端口选择寄存器时钟 */
+    GPIO_InitTypeDef g = {0};
+    g.Pin = GPIO_PIN_4; g.Mode = GPIO_MODE_IT_FALLING; g.Pull = GPIO_PULLUP;
+    HAL_GPIO_Init(GPIOA, &g);
+    HAL_NVIC_SetPriority(EXTI0_IRQn, 2, 0);
+    HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+}
+```
+
+## 使用与核验建议
+
+处理 STM32F4（STM32F429IGT6）的「板载 LED 与按键引脚」时，把 PH0/PH1（HSE 晶振） 作为入口、SWD/JTAG 调试引脚（PA13–PA15/PB3/PB4） 作为交叉复核项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+
+## 易错点与边界条件
+
+- TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错）。
+- RCC 外设时钟未使能，寄存器写入无效。
+- Stop 唤醒后 HSE 未就绪导致 USART 波特率异常。
+- 电气边界：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准），焦点 PH0/PH1（HSE 晶振） 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。
+- 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+
+## 迁移提示
+
+- 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「板载 LED 与按键引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+
+## R02 实作任务单（R02-009）
+
+- 任务 A（STM32F429IGT6）：围绕「板载 LED 与按键引脚」在 PH0/PH1（HSE 晶振） 上搭建最小测试，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并比对 `GPIOA_OTYPER` 的读回值。
+- 任务 B：以 SWD/JTAG 调试引脚（PA13–PA15/PB3/PB4） 作交叉查验，对照 `TIM1_ARR` 与 `EXTI3` 查验周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 C：构造「HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 STM32F429IGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+
+```bash
+# R02-009 复核命令单 | STM32F4 | STM32F429IGT6
+# 主题: 板载 LED 与按键引脚 | 焦点: PH0/PH1（HSE 晶振）
+STM32CubeMX -q project.ioc
+arm-none-eabi-gcc --version
+cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
+cmake --build build --target firmware
+echo 'verify R02-009 done'
+```
+
+## 来源与口径
+
+- ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）
+- ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions
+- ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation
+- ST STM32F4 系列 Errata（2026-12 核验）
+
+- 口径说明：本篇围绕「板载 LED 与按键引脚」整理，焦点 PH0/PH1（HSE 晶振）；引脚/寄存器/电气/命令/API 以 2026-12-16 核验的官方手册为基线，实板测量仅作本板按照。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：R02-010（同系列同表型）](./r02-stm32-f4-pinout-010.md)

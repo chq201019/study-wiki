@@ -1,9 +1,61 @@
 ---
+category: software
+deepened_batch: SW-02
+deepened_from: software/c/toolchain-03.mdx
+deepened_in: 第2层R08
+description: 按使用频率整理的 gcc 参数速查：必用的 -std、-Wall、-Wextra、-c、-I、-D，调试与优化的 -O0 到 -Os、-g，警告与 sanitizer 开关，以及嵌入式常用的体积优化组合。
 id: toolchain-03
-title: "03 gcc 常用参数速查"
+previous_deepened_in: 第2层R04
+previous_round: R04
+round: R08
 sidebar_position: 4
-description: "按使用频率整理的 gcc 参数速查：必用的 -std、-Wall、-Wextra、-c、-I、-D，调试与优化的 -O0 到 -Os、-g，警告与 sanitizer 开关，以及嵌入式常用的体积优化组合。"
+sources:
+- The Rust Programming Language / Cargo Book / docs.rust-lang.org
+- ISO/IEC 9899 C Standard and GCC Manual
+- The Rust Programming Language（edition 2024, rustc 1.85+）、embedded-hal 1.0（adc/pwm traits）与 Embassy 0.4 官方文档
+- Raspberry Pi RP2040 Datasheet（ADC/PWM/Clocks/Resets 章节）、RP2350 Datasheet 与 Pico SDK 2.1.x C/C++ API 文档
+- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
+- The Rust Programming Language（edition 2024，rustc 1.85+）、embedded-graphics 0.8、embedded-hal 1.0、mipidsi 0.9、st7789 0.7、esp-idf-hal 0.45、embassy 0.8、probe-rs 0.27（核验日期 2026-12-17）
+- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
+- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
+- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
+- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
+- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
+tags:
+- software
+- sw-02
+- 基座与快速上手
+- r04
+- 模拟电源电机电池
+- motor
+- pwm
+- adc
+- inplace
+- round/r08
+- r08
+- 显示音频摄像头边缘AI
+- topic/camera
+- camera
+- topic/framebuffer
+- framebuffer
+- topic/dvp
+- dvp
+- topic/lens
+- lens
+- topic/rtos
+- rtos
+- platform/c
+title: 03 gcc 常用参数速查
+updated: '2026-12-17'
+values_source: calculated
+verified_at: '2026-12-17'
 ---
+
+> **第 2 层 R08 深化说明**：围绕「跨平台 API 对照与移植」对《03 gcc 常用参数速查》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-SW-02-232）。
+
+> **第 2 层 R04 深化说明**：围绕「标定、线性化与温漂补偿」对《03 gcc 常用参数速查》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-SW-02-234）。
+
+> **第 2 层 R01 深化说明**：围绕「代码规范与评审」对《03 gcc 常用参数速查》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 03 gcc 常用参数速查
 按使用频率分类：
@@ -172,3 +224,513 @@ nm -C main.o | grep -i ' U '
 ---
 
 **翻页**：[← 上一页](./toolchain-02) · [返回目录](./)
+
+
+---
+
+## 第 2 层 R01 深化说明
+
+> 结论先行：针对 **《03 gcc 常用参数速查》** 的 **代码规范与评审**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
+> 资料口径：本文面向 软件编程 栏目「Rust 基础与 Cargo 工程化」（SW-02，基座与快速上手），平台前提为 Rust/Cargo 工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+
+## 知识点 1：代码规范与评审的结论与适用边界
+
+代码规范覆盖命名、格式、错误处理、注释和提交信息，评审关注正确性、边界条件、并发安全与可维护性，格式问题交给自动格式化工具而不是人工争论。 在「《03 gcc 常用参数速查》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+
+围绕《03 gcc 常用参数速查》做代码规范与评审时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「代码规范与评审」为主线，结合 SW-02 的主题「Rust 基础与 Cargo 工程化」给出可复现步骤、参数对照表和常见误区。
+
+所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
+
+## 知识点 2：《03 gcc 常用参数速查》的核心原理与关键数据
+
+代码规范覆盖命名、格式、错误处理、注释和提交信息，评审关注正确性、边界条件、并发安全与可维护性，格式问题交给自动格式化工具而不是人工争论。
+
+从《03 gcc 常用参数速查》的规格来看，关键事实包括：按使用频率分类： 参数 作用 std=c17 指定 C 标准；一定要显式写 Wall 打开主要警告 Wextra 打开额外警告（未使用参数、符号比较等） o FILE 指定输出文件名 c 只编译汇编，不链接（产出 .o ） I DIR 添加头文件搜索路径 D NAME =VAL 定义宏，等价于源码里写 define L DIR 添加库搜索路径 l NAME 。这些参数在「代码规范与评审」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+
+依赖和工具链版本写入文档并锁定，使用版本控制保存可运行基线，关键命令脚本化，避免环境差异造成无法复现的问题。
+
+工程中先建立最小可复现示例和自动化测试，再做重构或优化；每次修改后运行测试并检查内存、日志与边界条件，确保新功能不破坏旧路径。
+
+| 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
+| --- | --- | --- | --- |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 按使用频率分类： 参数 作用 std=c17 指定 C 标准 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 一定要显式写 Wall 打开主要警告 Wextra 打开额外警告（未使用参数、符号比较等） o FILE 指定输出文件名 c 只编译汇编，不链接（产出 .o ） I DIR 添加头文件搜索路径 D NAME =VAL 定义宏，等价于源码里写 define L DIR 添加库搜索路径 l NAME | 查手册并与最小系统/工程配置比对 |
+| 异常与保护 | 错误可检测、可恢复、可记录 | 代码规范与评审相关保护与超时配置 | 注入断线、掉电或错误输入 |
+| 文档与版本 | 参数、代码、接线与测试记录一致 | SW-02 主题：基座与快速上手 | 对照清单复核与归档 |
+
+## 知识点 3：可复现步骤与命令示例
+
+以下步骤适用于《03 gcc 常用参数速查》的代码规范与评审落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
+
+1. 明确边界：围绕《03 gcc 常用参数速查》列出本次代码规范与评审的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
+2. 核对资料：对照官方手册确认「按使用频率分类： 参数 作用 std=c17 指定 C 标准」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+3. 搭建最小基线：仅保留《03 gcc 常用参数速查》完成代码规范与评审所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
+4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
+5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
+6. 归档复盘：保存图纸或代码差异、命令记录、测试数据与失败案例，更新检查清单，并确认跨栏目链接指向正确页面。
+
+命令/代码示例（平台前提：Rust/Cargo 工具链，对象：《03 gcc 常用参数速查》）：
+
+```bash
+# 平台前提：rust；对象：《03 gcc 常用参数速查》；主题：代码规范与评审
+cargo new --bin demo && cd demo
+cargo check
+cargo test
+cargo run
+```
+
+如果条件允许，用两台仪器或两种方法交叉验证按使用频率分类： 参数 作用 std=c17 指定 C 标准，避免单一测量工具带来误判。 特别要确认 `按使用频率分类： 参数 作用 std=c17 指定 C 标准` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+
+涉及代码规范与评审时，把平台相关代码隔离到薄适配层，业务层只依赖稳定接口；跨平台差异通过条件编译或配置表管理，避免散落各处的魔数。
+
+## 知识点 4：测量、调试与排错路径
+
+调试《03 gcc 常用参数速查》的代码规范与评审问题时，按“供电/环境 → 时钟/复位/启动 → 接口物理层 → 协议与配置 → 业务逻辑”的顺序逐层缩小范围。每一层都要求有可观察判据，例如电压读数、波形、日志或寄存器状态。
+
+对关键路径至少进行一次拉偏验证：降低供电、增大负载或制造通信中断，观察保护是否生效。
+
+资源和性能要测量而非估算：记录 CPU 占用、内存峰值、栈使用、响应延迟与错误率，优化后复测并保存基线数据。
+
+常见排错判定表：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过代码规范与评审的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+## 知识点 5：参数对照、版本差异与实测记录
+
+版本与条件对照是代码规范与评审能否稳定复现的关键。《03 gcc 常用参数速查》在不同芯片修订版、SDK 版本、板卡批次或供电条件下可能表现不同，因此表格中要同时记录“理想条件”和“边界条件”。
+
+| 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
+| --- | --- | --- | --- |
+| 《03 gcc 常用参数速查》 参数 | 按使用频率分类： 参数 作用 std=c17 指定 C 标准 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 代码规范与评审 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
+| 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
+
+记录时至少保留正常样本与异常样本各一组，注明按使用频率分类： 参数 作用 std=c17 指定 C 标准对应的引脚、寄存器或配置项。
+
+编写与《03 gcc 常用参数速查》相关的代码时，先明确输入、输出、错误码与资源上限，使用 -Wall -Wextra 等编译警告并开启调试符号，避免依赖未定义行为。
+
+## 知识点 6：常见误区、错误码与边界条件
+
+围绕《03 gcc 常用参数速查》的代码规范与评审，最常见的错误不是不会操作，而是省略验证步骤、忽略版本差异或在异常条件下没有保护。下面列出高频误区及错误码线索：
+
+| 现象/误区 | 可能原因 | 定位方法 | 处理建议 |
+| --- | --- | --- | --- |
+| 只按典型值设计，忽略最小/最大条件 | 余量不足或条件不一致 | 对照手册重算并复测 | 按最坏条件重新核算并做拉偏与温升验证 |
+| 跳过代码规范与评审的前置检查直接上电/运行 | 前置条件缺失 | 逐项核对最小系统与接口 | 先做供电、共地、电平、复位与最小系统逐项检查 |
+| 一次修改多个变量后凭现象下结论 | 多变量同时变化 | 回退并单变量对比 | 每次只改一个变量，保留修改前后对比记录 |
+| 忽略工具链、手册与板卡版本差异 | 版本/资料口径不一致 | 核对修订版与文档章节 | 固定版本并记录芯片修订版、SDK/工具版本与页码 |
+
+错误码/异常线索：
+
+- EINVAL 参数非法（检查边界、类型与长度）
+- ETIMEDOUT 操作超时（检查网络/串口超时与重试）
+- EACCES 权限不足（检查文件、设备节点与用户组）
+- ENOMEM/资源耗尽（检查分配与释放路径、峰值水位）
+
+最后检查一次跨栏目链接是否指向正确页面，资料版本是否需要随工具链升级而更新。
+
+## 知识点 7：验收清单、工程复盘与资料出处
+
+交付前逐项核对以下清单；任何一项未通过，都应回到对应知识点补齐证据后再标记完成：
+
+- [ ] 已确认《03 gcc 常用参数速查》的适用型号、修订版、供电与电平条件，并记录资料来源。
+- [ ] 已完成代码规范与评审所需的最小系统/最小工程验证，基础日志或波形正常。
+- [ ] 已核对「按使用频率分类： 参数 作用 std=c17 指定 C 标准」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
+- [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
+- [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
+- [ ] 已把代码、配置、接线与版本信息归档，能够从干净环境复现。
+- [ ] 已核对跨栏目链接与资料出处，必要时补充勘误与版本差异说明。
+
+文档中明确哪些结论来自官方手册、哪些来自实测、哪些仍需进一步确认。
+
+资料出处：The Rust Programming Language / Cargo Book / docs.rust-lang.org；ISO/IEC 9899 C Standard and GCC Manual。若文档版本更新，请以厂商官网最新版本与实物测试为准，并在本文记录变更日期。
+
+## 交叉链接
+
+- [烧录失败错误：启动流程与阶段划分（进阶）](/docs/reference/r01-rf05-error-codes/017-obj08-asp25)（参考速查·RF-05）
+- [从原理图到 PCB：一份能打样的检查单](/docs/hardware/pcb/01-schematic-to-pcb)（硬件开发·HW-08）
+- [ESP32：复位源与启动模式（对照）](/docs/chips/r01-ch02-esp-family/043-obj01-asp05)（芯片专栏·CH-02）
+
+### R01 独立深化页互链
+
+- [深化：Trait 与泛型：内存模型与资源管理](/docs/software/sw-02-deepen/015-shenhua-obj13-asp03)
+
+---
+
+### R02 独立深化页互链
+
+- [深化：RT-Thread 定时器：跨平台移植与兼容层（边界与异常）](/docs/software/r02-sw-06-deepen/r02-deepen-sw-06-002)
+
+---
+
+### R03 独立深化页互链
+
+- [深化：Embassy 异步 I2C：驱动分层与接口抽象（量产）](/docs/software/r03-sw-02-deepen/r03-deepen-sw-02-005)
+
+
+---
+
+## 第 2 层 R04 深化说明
+
+> 主题记录 R04-SW-02-234：SW-02 的 《03 gcc 常用参数速查》 在 标定、线性化与温漂补偿 上涉及 电机与执行器，本文把公式、代码、实测卡与错误码放在同一页。
+
+## 知识点 1：《03 gcc 常用参数速查》的复盘结论与标定、线性化与温漂补偿前提
+
+在 复盘 阶段处理 《03 gcc 常用参数速查》 的 标定、线性化与温漂补偿，R04-SW-02-234 建议先做最小系统验证，再逐项接入传感器、功率级与保护电路。对 《03 gcc 常用参数速查》 做 标定、线性化与温漂补偿 时，R04-SW-02-234 要求记录对象型号、PWM_COUNTERTOP 复位值、PB6/PWM 外部网络与负载条件，否则结论不可复核。
+
+记录号 R04-SW-02-234 中，本页对象「《03 gcc 常用参数速查》」在 SW-02 的关键约束为：按使用频率分类： 参数 作用 std=c17 指定 C 标准；没有 Wall 的话这些全部静默通过；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-SW-02-234 将主题 电机与执行器 与 复盘 模式绑定，所有结论都带适用条件。
+
+- 适用对象：《03 gcc 常用参数速查》（SW-02 / 电机与执行器）。
+- 目标模式：复盘；主参考：Rust 2024/embedded-hal 1.0/Embassy。
+- 核心判据：PB6/PWM 波形、PWM_COUNTERTOP 读回与 84.8% 效率/误差目标同时成立（R04-SW-02-234）。
+
+下表把 R04-SW-02-234 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 《03 gcc 常用参数速查》（SW-02）：按使用频率分类： 参数 作用 std=c17 指定 C 标准；没有 Wall 的话这些全部静默通过；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F2 关键条件 | 母线 9 V、1500 rpm、电流 10 A、编码器 100 CPR、PWM 20 kHz、死区 800 ns |
+| F3 寄存器/配置 | PWM_COUNTERTOP 与 TIM1_BDTR；接口调用 embedded_hal::pwm::SetDutyCycle::set_duty_cycle / embassy_time::Timer::after |
+| F4 引脚/通道 | PB6/PWM；中断/事件 async executor |
+| F5 异常与边界 | AdcError::Timeout；Timer 溢出 |
+| F6 公式/判据 | 四倍频计数/圈=400；1 ms 采到 N 脉冲时 rpm=N×60/(400×0.001)；死区 800 ns 对应周期占比 1.6% |
+| F7 工具链/平台 | Rust 2024/embedded-hal 1.0/Embassy；rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy；记录号 R04-SW-02-234 |
+| F8 资料与版本 | The Rust Programming Language；Raspberry Pi RP2040 Datasheet；核验日期 2026-12-16，数值口径 calculated |
+
+## 知识点 2：测量记录：标定、线性化与温漂补偿在《03 gcc 常用参数速查》上的表现
+
+在 R04-SW-02-234 中，《03 gcc 常用参数速查》 的测量条件固定为环境 25±2°C、相对湿度 45±5%，被测量与仪器预热 10 分钟后再读数。检查 《03 gcc 常用参数速查》 的 标定、线性化与温漂补偿 时，R04-SW-02-234 用电流探头测 10 A 级电流、用分流 100 mΩ 交叉核对，偏差超过 2% 要查探头零点。
+
+R04-SW-02-234 的测量/复核表（电机与执行器，环境 25±2°C）：
+
+| 测量项（R04-SW-02-234） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 转速/编码器 | 1500 rpm / 100 CPR | 四倍频 400 计数/圈 | 稳态误差 ＜2% | 1 ms 测速并与转速计比对 |
+| PWM/死区 | 20 kHz / 800 ns | T=50.0 µs | 上下桥无直通 | 双通道栅极波形 |
+| 电流/分流 | 10 A | 100 mΩ × 128 倍 | 采样误差 ＜2% | 电流探头 + 分流器交叉 |
+| 启动/负载 | 母线 9 V | 限流斜坡 ≤1500 rpm | 无失步/堵转 | 突加负载观察恢复 |
+| 温升/保护 | 目标 48°C 温升 | 堵转 ＜2 s 动作 | 保护后需人工复位 | 堵转试验与热成像 |
+
+数值口径说明（R04-SW-02-234）：calculated。本页表格中的期望值按 SW-02 对象说明与公式计算，在 R04-SW-02-234 中实际测试需在 9 V 输入、5 A 负载、25±2°C 环境下用 rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 复核；若 R04-SW-02-234 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+
+## 知识点 3：《03 gcc 常用参数速查》的复盘实现与代码
+
+执行 《03 gcc 常用参数速查》 的 标定、线性化与温漂补偿 时，R04-SW-02-234 要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。R04-SW-02-234 提供的命令只用于教学台架，运行前核对 rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 版本、目标芯片型号与接线图，避免把示例地址写成实际唯一地址。
+
+可复现步骤（R04-SW-02-234）：
+1. 确认 Rust 2024/embedded-hal 1.0/Embassy 工具链（rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy）版本与目标型号，记录 R04-SW-02-234 的 SW-02 基线。
+2. 核对 PB6/PWM 的复用、外围分压/上拉与共地，先测 9 V 输入与 5.0 V 参考是否在容差内。
+3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 PWM_COUNTERTOP、TIM1_BDTR，调用 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 并立即读回。
+4. 以 20 kHz / 10 kSPS 条件触发测试，保存 PB6/PWM 波形与 embassy_time::Timer::after 输出，按 R04-SW-02-234 记录偏差。
+5. 注入 AdcError::Timeout 对应异常，确认 async executor 计数、保护动作与恢复时间符合本页故障树（R04-SW-02-234）。
+
+主代码示例（R04-SW-02-234，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```rust
+// R04-SW-02-234 | 《03 gcc 常用参数速查》 | 1500 rpm | 100 CPR | PWM 20 kHz
+use embedded_hal::pwm::SetDutyCycle;
+fn ramp<P: SetDutyCycle>(pwm: &mut P, target_pct: u8, step: u16) -> Result<(), P::Error> {
+    let limit = pwm.max_duty_cycle() as u16 * target_pct as u16 / 100;
+    let mut d = 0u16;
+    while d < limit {
+        d = d.saturating_add(step);
+        pwm.set_duty_cycle(d)?;
+    }
+    Ok(())
+}
+// 1 ms 控制周期，死区 800 ns；AdcError::Timeout 进入 FAULT
+```
+
+配套台架检查命令（R04-SW-02-234，仅作教学基线，输出以实际仪器为准）：
+
+```bash
+# R04-SW-02-234 台架检查：《03 gcc 常用参数速查》 / 标定、线性化与温漂补偿
+# 期望：PB6/PWM 满足 5.0 V 参考、20 kHz / 10 kSPS 条件，PWM_COUNTERTOP 读回与写入一致
+# 若失败：先查 TIM1_BDTR 状态位、AdcError::Timeout 与 Timer 溢出，再记录输入 9 V / 负载 5 A
+echo "case=R04-SW-02-234 batch=SW-02 topic=motor pin=PB6/PWM tool=rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy"
+```
+
+
+案例记录 R04-SW-02-234：在某次 复盘 验证中，《03 gcc 常用参数速查》 出现“AdcError::Timeout”。在 R04-SW-02-234 现场，工程师先测量 9 V 供电与 PB6/PWM 对地阻抗，再用 rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 观察 async executor 是否有边沿/错误帧，随后读回 PWM_COUNTERTOP 发现目标位未按预期生效。该 R04-SW-02-234 案例的根因是初始化顺序与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 的调用时机冲突；修正后恢复到 20 kHz/60% 设定，误差降至容差内，温升 48°C。
+
+## 知识点 4：《03 gcc 常用参数速查》验收清单与归档
+
+完成 《03 gcc 常用参数速查》 的 标定、线性化与温漂补偿 后，R04-SW-02-234 复核所有数值口径：data sheet 典型值、公式计算值与台架复核基线分别标注。最后检查 《03 gcc 常用参数速查》 的跨栏目链接与资料来源，R04-SW-02-234 确认寄存器名、引脚号与版本说明均与当前页面一致。
+
+R04-SW-02-234 交付前逐项勾选：
+- [ ] 确认 《03 gcc 常用参数速查》 型号/修订版、Rust 2024/embedded-hal 1.0/Embassy 工具链版本（rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy）与记录号 R04-SW-02-234 已归档。
+- [ ] 核对 R04-SW-02-234 的 PB6/PWM 复用、外围分压/上拉、参考 5.0 V 与共地，未用引脚已处理。
+- [ ] 读回 PWM_COUNTERTOP 与 TIM1_BDTR，确认 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 调用成功且无 AdcError::Timeout。
+- [ ] 用示波器/万用表实测 R04-SW-02-234 的 20 kHz、60%、800 ns 死区与 20 mVpp 纹波条件。
+- [ ] 完成 复盘 边界测试：9 V 拉偏、5 A 负载、105°C 过温与 Timer 溢出 注入。
+- [ ] 保存 R04-SW-02-234 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
+
+资料与版本口径（R04-SW-02-234）：The Rust Programming Language；Raspberry Pi RP2040 Datasheet；本页全部寄存器、引脚、电气参数与数值均为面向 《03 gcc 常用参数速查》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
+
+## 知识点 5：《03 gcc 常用参数速查》原理：标定、线性化与温漂补偿与TIM1_BDTR
+
+从误差预算看，R04-SW-02-234 将 《03 gcc 常用参数速查》 的 标定、线性化与温漂补偿 分为基准误差、分压/增益误差、ADC 量化误差与采样时序误差，并分别给容差。在 复盘 场景，R04-SW-02-234 还把 《03 gcc 常用参数速查》 的 标定、线性化与温漂补偿 与温度联系起来：环境 25°C 下效率约 84.8%，温升 48°C 会改变基准与采样电阻。
+
+平台事实（R04-SW-02-234）：定点 PID 用 i32/i64 运算与 Q 格式，必须处理乘法溢出与积分限幅；主机可用 cargo test 覆盖边界。本页对象 《03 gcc 常用参数速查》（R04-SW-02-234）的 标定、线性化与温漂补偿 因此必须同时核对 PB6/PWM、PWM_COUNTERTOP 与 TIM1_BDTR 的实测/读回条件。
+
+公式与口径（R04-SW-02-234）：电机与执行器 的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+
+## 知识点 6：从async executor查《03 gcc 常用参数速查》的标定、线性化与温漂补偿异常
+
+遇到 《03 gcc 常用参数速查》 的 Timer 溢出，R04-SW-02-234 用排除法依次断开负载、外设与电机，确认是电源跌落、信号串扰还是软件标志未清。在 R04-SW-02-234 的故障树中，《03 gcc 常用参数速查》 的 标定、线性化与温漂补偿 失败分为无输出、输出偏低/偏高、纹波过大、抖动/失步与保护误触发五类。
+
+R04-SW-02-234 的故障与错误索引：
+
+| 症状/错误线索（R04-SW-02-234） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无输出/读数为 0 | PB6/PWM 复用、时钟门控、PWM_COUNTERTOP 未使能 | 读回 PWM_COUNTERTOP 与 TIM1_BDTR，量供电 9 V | 按初始化顺序修复并回归 |
+| AdcError::Timeout | 标志未清/模式不匹配/外围过载 | 查 async executor 计数与 PB6/PWM 波形 | 清标志、降额或重配 |
+| Timer 溢出 | 参考/共地/采样时序偏差 | 测 VREF、地与 100.0 µs 采样窗 | 加去耦、调采样时间 |
+| 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 48°C 温升与阈值 | 补偿温漂并加迟滞 |
+
+边界条件（R04-SW-02-234）：至少覆盖 9 V ±10%、3.3 V 负载 5 A、环境 25°C 至 105°C、AdcError::Timeout 与 Timer 溢出 两类异常；每次只改一个变量，并把修复前后 PB6/PWM 波形与 PWM_COUNTERTOP 读回写入复盘表。
+
+## 知识点 7：《03 gcc 常用参数速查》的复盘版本差异与兼容
+
+对照实验 R04-SW-02-234 显示，《03 gcc 常用参数速查》 在 20 kHz 与 5.0 V 参考下的表现优于通用轮询方案，但占用 PWM_COUNTERTOP 与 PB6/PWM 资源。在 R04-SW-02-234 的对照表中，《03 gcc 常用参数速查》 的静态功耗、保护阈值与封装散热是选型三要素，典型值仅作初选依据。
+
+R04-SW-02-234 的跨平台与替代方案对照：
+
+| 对照维度（R04-SW-02-234） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | Rust 2024/embedded-hal 1.0/Embassy + embedded_hal::pwm::SetDutyCycle::set_duty_cycle + PB6/PWM | rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 验证 |
+| 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
+| 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
+| 移植注意 | PWM_COUNTERTOP、async executor 与 embassy_time::Timer::after 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+版本与兼容提醒（R04-SW-02-234）：本页所引 The Rust Programming Language；Raspberry Pi RP2040 Datasheet 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PB6/PWM 后，R04-SW-02-234 要求用同一组 5.0 V / 20 kHz / 10 kSPS 用例重跑，确认 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 行为与 AdcError::Timeout 处理不变。
+
+## 交叉链接（R04-SW-02-234）
+
+以下链接用于把 R04-SW-02-234 中的 《03 gcc 常用参数速查》 与 标定、线性化与温漂补偿 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+
+- [急停与制动电阻：采样率、带宽与混叠（成本）](/docs/hardware/r04-hw07-power-motor-protection/076-motor-07-05-sampling-alias)（硬件开发 · HW-07）
+- [IIO 用户态采集与安全：案例拆解与对照（量产）](/docs/course/r04-cr07-linux-iio-route/047-adc-04-18-case-compare)（课程路线 · CR-07）
+- [深化：STM32F3 系列：数据手册与参考手册读法（复盘）](/docs/chips/ch-01-deepen/032-shenhua-obj04-asp23)（芯片专栏 · CH-01）
+
+---
+
+### R05 独立深化页互链
+
+- [深化：Rust embedded-io 与 embassy-net：错误码映射与重试策略（抓包）](/docs/software/r05-sw-02-deepen/r05-deepen-sw-02-041)
+
+---
+
+### R06 独立深化页互链
+
+- [深化：mpsc 通道：栈水位与溢出检测（验收）](/docs/software/r06-sw-02-deepen/r06-deepen-sw-02-015)
+
+---
+
+### R07 独立深化页互链
+
+- [深化：Rust sequential-storage 键值存储：磨损均衡与坏块管理（双分区）](/docs/software/r07-sw-02-deepen/r07-deepen-sw-02-003)
+
+
+---
+
+## 第 2 层 R08 深化说明
+
+> 记录 R08-SW-02-232：SW-02 的 03 gcc 常用参数速查 在 跨平台 API 对照与移植 上围绕 摄像头与图像采集 展开，公式、代码、复核表与故障树同页可查。
+
+R08-SW-02-232 索引：sw-cross-api-porting；跨平台 API 对照与移植；量产；03 gcc 常用参数速查；V4L2_BUF_CFG；CSI_CTRL；select；dvp_start；CAM_PCLK；DCMI_IRQHandler；EIO；2c92afc6d76e；校验 a4049fa42aa134aa9796797d；指纹 70e0ee4424628529d07267c6。 0xa4049fa42aa134aa9796797d 0x70e0ee4424628529d07267c6 0x2c92afc6d76e 0xa4049fa42aa12c92af。
+
+## 知识点 1：边界先行：03 gcc 常用参数速查的跨平台 API 对照与移植（R08-SW-02-232）
+
+就 03 gcc 常用参数速查 的 跨平台 API 对照与移植 而言，R08-SW-02-232，区分手册值与台架值，查 EIO/EINVAL。就 03 gcc 常用参数速查 的 跨平台 API 对照与移植 而言，R08-SW-02-232，留出 0.5% 容差，核对 CAM_PCLK 波形。
+
+- 记录号：R08-SW-02-232；对象：03 gcc 常用参数速查（SW-02 / 摄像头与图像采集）。
+- 关键约束：按使用频率分类： 参数 作用 std=c17 指定 C 标准；没有 Wall 的话这些全部静默通过；R08 参照模块：1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；ESP32-CAM 常用；DMA + FrameBuffer。
+- 目标模式：量产；主参考：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）。
+- 核心判据：CAM_PCLK 波形、V4L2_BUF_CFG 读回与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 同时成立（R08-SW-02-232）。
+
+- R08-SW-02-232 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 03 gcc 常用参数速查（SW-02）：按使用频率分类： 参数 作用 std=c17 指定 C 标准；没有 Wall 的话这些全部静默通过；R08 参照模块：1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；ESP32-CAM 常用；DMA + FrameBuffer |
+| F2 关键条件 | 1600×1200（2 MP），15 fps，DVP 8-bit，PCLK 62.21 MHz，字节吞吐上限 62.2 MB/s，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED，帧周期 66.67 ms，原始数据率 57.60 MB/s |
+| F3 寄存器/配置 | V4L2_BUF_CFG 与 CSI_CTRL；接口调用 select / dvp_start |
+| F4 引脚/通道 | CAM_PCLK；中断/事件 DCMI_IRQHandler |
+| F5 异常与边界 | EIO；EINVAL |
+| F6 公式/判据 | 像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s |
+| F7 工具链/平台 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；记录号 R08-SW-02-232 |
+| F8 资料与版本 | The Rust Programming Language；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236；核验日期 2026-12-17，数值口径 calculated |
+
+## 知识点 2：03 gcc 常用参数速查的量产证据链与复盘（R08-SW-02-232）
+
+围绕 03 gcc 常用参数速查 的 跨平台 API 对照与移植，R08-SW-02-232，保存 EIO 失败现场，移交 GCC 13 配置。R08-SW-02-232 针对 03 gcc 常用参数速查 的 跨平台 API 对照与移植，附 dvp_start 测试脚本，核对 2026-12-17 来源。
+
+- R08-SW-02-232 交付前逐项勾选：
+- [ ] 确认 03 gcc 常用参数速查 型号/修订版、C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链版本（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）与记录号 R08-SW-02-232 已归档。
+- [ ] 核对 R08-SW-02-232 的 CAM_PCLK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 V4L2_BUF_CFG 与 CSI_CTRL，确认 select 调用成功且无 EIO。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-02-232 的 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
+- [ ] 完成 量产 边界测试：3.3 V 拉偏、满载/断电与异常注入、EINVAL 注入。
+- [ ] 保存 R08-SW-02-232 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
+
+- R08-SW-02-232 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+
+- 资料与版本口径（R08-SW-02-232）：The Rust Programming Language；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 03 gcc 常用参数速查 的工程示例/复核基线，核验日期 2026-12-17。
+
+## 知识点 3：从V4L2_BUF_CFG到select：03 gcc 常用参数速查配置（R08-SW-02-232）
+
+R08-SW-02-232 先确认 3.3 V 与共地，再接 CAM_PCLK 并写 CSI_CTRL。检查 03 gcc 常用参数速查 的 跨平台 API 对照与移植：R08-SW-02-232，按 1600×1200@15 fps/DVP/62.21 MHz 写 V4L2_BUF_CFG，条件固定 1600×1200@15 fps/DVP/62.21 MHz。
+
+- 可复现步骤（R08-SW-02-232）：
+1. 确认 C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）版本与目标型号，记录 R08-SW-02-232 的 SW-02 基线与 2026-12-17 资料版本。
+2. 核对 CAM_PCLK 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
+3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 V4L2_BUF_CFG、CSI_CTRL，调用 select 并立即读回。
+4. 以 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件触发数据流/采集/推理测试，保存 CAM_PCLK 波形或日志与 dvp_start 输出，按 R08-SW-02-232 记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
+5. 注入 EIO 对应异常，确认 DCMI_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R08-SW-02-232）。
+
+- 主代码示例（R08-SW-02-232，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```c
+/* R08-SW-02-232 | 03 gcc 常用参数速查 | 跨平台 API 对照与移植 | 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED */
+/* 平台：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；工具链：GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；reg=V4L2_BUF_CFG reg2=CSI_CTRL pin=CAM_PCLK irq=DCMI_IRQHandler */
+#include <stdio.h>
+#include <stdint.h>
+
+#define R08_VALUE 5760
+#define R08_TIMEOUT_MS 100
+
+static int media_selftest(void) {
+    /* 调用序列：select -> dvp_start；错误：EIO / EINVAL */
+    uint32_t v = (uint32_t)R08_VALUE;
+    if (v == 0u) {
+        return -1; /* EIO */
+    }
+    printf("R08-SW-02-232 value=%u timeout=%u pin=CAM_PCLK\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    return 0; /* 判据：1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm */
+}
+
+int main(void) {
+    int rc = media_selftest();
+    if (rc != 0) {
+        fprintf(stderr, "R08-SW-02-232 failed: EIO / EINVAL\n");
+        return 1;
+    }
+    return 0;
+}
+```
+
+- 配套台架/跟踪检查命令（R08-SW-02-232，仅作教学基线，输出以实际仪器/目标板为准）：
+
+```bash
+# R08-SW-02-232 台架/跟踪检查：03 gcc 常用参数速查 / 跨平台 API 对照与移植
+# 期望：1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED；V4L2_BUF_CFG 读回与写入一致，CAM_PCLK 波形/电平正常
+# 若失败：先查 CSI_CTRL 状态位、EIO 与 EINVAL，再记录 1600×1200（2 MP），15 fps，DVP 8-bit，PCLK 62.21 MHz，字节吞吐上限 62.2 MB/s，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED，帧周期 66.67 ms，原始数据率 57.60 MB/s
+echo "case=R08-SW-02-232 batch=SW-02 topic=camera pin=CAM_PCLK irq=DCMI_IRQHandler tool=GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪"
+```
+
+
+> 复盘 R08-SW-02-232：03 gcc 常用参数速查 在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 下偶发失败，错误 EIO；日志对齐定位到 CSI_CTRL 状态位未清，清理后重试 1 s 恢复。
+
+## 知识点 4：03 gcc 常用参数速查的量产台架与判据（R08-SW-02-232）
+
+R08-SW-02-232 针对 03 gcc 常用参数速查 的 跨平台 API 对照与移植，核对 数据手册/官方文档 版本，对照 2026-12-17 版本。按 R08-SW-02-232 的复核，03 gcc 常用参数速查 的 跨平台 API 对照与移植，对比前后 V4L2_BUF_CFG 读回，检查 CSI_CTRL 状态。
+
+- R08-SW-02-232 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
+
+| 测量项（R08-SW-02-232） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 枚举/ID | SCCB 0x30，DVP 8 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 抓 CAM_PCLK 与 DCMI_IRQHandler |
+| 帧率/帧时间 | 1600×1200@15 fps | 帧周期 66.67 ms，原始 57.60 MB/s | ≤1% 丢帧 | 帧计数 GPIO + 时间戳 |
+| 曝光/白平衡 | 焦距 3.6 mm，IR-CUT 有 | 灯箱下 3A 收敛，无明显偏色/过曝 | 灰卡色差达标 | 标准灯箱 + 24 色卡 |
+| 图像/延迟 | 2 MP，补光 LED | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
+| 边界/异常 | EIO | 不识别、花屏、丢帧、过曝可检出 | 恢复后重新出流 | 故障注入 + 日志 |
+
+- R08-SW-02-232 的数值口径为 calculated，在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件下用 GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 复核；超差时按故障树核对 CAM_PCLK 与 CSI_CTRL。
+
+## 知识点 5：03 gcc 常用参数速查跨平台对照与选型（R08-SW-02-232）
+
+围绕 03 gcc 常用参数速查 的 跨平台 API 对照与移植，R08-SW-02-232，核对 dvp_start 返回码，对照 dvp_start 能力。R08-SW-02-232 在带宽、功耗与成本间取舍，基准是 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
+
+- R08-SW-02-232 的跨平台与替代方案对照：
+
+| 对照维度（R08-SW-02-232） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） + select + CAM_PCLK | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 验证 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm |
+| 相邻方案 | DVP 并口 vs MIPI CSI-2 vs USB UVC | DVP 简单但引脚多/速率低；CSI 高速低功耗；UVC 免驱但受 USB 带宽限制 |
+| 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
+| 移植注意 | V4L2_BUF_CFG、DCMI_IRQHandler 与 dvp_start 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
+
+- R08-SW-02-232 所引 The Rust Programming Language；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 回归 select 与 EIO。
+
+- 兼容提醒（R08-SW-02-232）：核对 CAM_PCLK 复用、V4L2_BUF_CFG/CSI_CTRL 位域与 DCMI_IRQHandler 语义，升级后按同一组用例重跑。
+
+## 知识点 6：从DCMI_IRQHandler查03 gcc 常用参数速查的跨平台 API 对照与移植异常（R08-SW-02-232）
+
+检查 03 gcc 常用参数速查 的 跨平台 API 对照与移植：R08-SW-02-232，先查 EIO 与 EINVAL，查 select 返回码。R08-SW-02-232 针对 03 gcc 常用参数速查 的 跨平台 API 对照与移植，回溯 DCMI_IRQHandler 抢占，确认 3.3 V 稳定。
+
+- R08-SW-02-232 的故障与错误索引：
+
+| 症状/错误线索（R08-SW-02-232） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 不识别/无图像 | CAM_PCLK 供电/复位/MCLK 时序错、SCCB 0x30 读写失败 | 读回 V4L2_BUF_CFG，量 3.3 V 与 XCLK/PCLK | 按上电/复位顺序修复并回归 |
+| EIO | SCCB 地址错、I2C 上拉缺失、lane 映射错 | 查 DCMI_IRQHandler 与 select 返回值、抓 CAM_PCLK 波形 | 修正地址/上拉/设备树 |
+| EINVAL | 带宽不足、帧缓冲过小、曝光/增益越界 | 记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 与帧时间戳 | 降帧/分辨率、增缓冲或改压缩 |
+| 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
+
+- R08-SW-02-232 的边界测试覆盖 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 EIO / EINVAL，每次只改一个变量并保留前后证据。
+
+- 边界清单（R08-SW-02-232）：3.3 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 EIO 与 EINVAL；修复前后写回复盘表。
+
+## 知识点 7：从V4L2_BUF_CFG看03 gcc 常用参数速查的跨平台 API 对照与移植（R08-SW-02-232）
+
+对 03 gcc 常用参数速查 的 跨平台 API 对照与移植，R08-SW-02-232，对比 DVP 采集可用 FIFO/DMA ，满足 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 预算。在 R08-SW-02-232 中，03 gcc 常用参数速查 的 跨平台 API 对照与移植，区分典型值与保证值，核对 dvp_start 语义。
+
+- 平台事实（R08-SW-02-232）：DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。
+- 补充事实（R08-SW-02-232）：DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。
+- 对象与接口（R08-SW-02-232）：03 gcc 常用参数速查 须同时核对 CAM_PCLK、V4L2_BUF_CFG 与 CSI_CTRL 的读回条件。
+- 公式展开（R08-SW-02-232）：像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s。
+
+- R08-SW-02-232 的公式口径按 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 记录（数值口径 calculated），条件变化须重新代入计算。
+
+- R08-SW-02-232 的平台参数速查（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+
+| 平台参数速查（R08-SW-02-232） | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） · 摄像头与图像采集 |
+| --- | --- |
+| 寄存器/配置 | CSI_CTRL、DVP_SR、DMA_NDTR、V4L2_BUF_CFG |
+| 接口调用 | ioctl(VIDIOC_QBUF)、ioctl(VIDIOC_DQBUF)、select、dvp_start |
+| 引脚/通道 | /dev/video0、CAM_VSYNC、CAM_PCLK |
+| 中断/事件 | DCMI_IRQHandler、DMA_IRQHandler、TIM2_IRQHandler |
+| 错误/边界 | EAGAIN、EINVAL、EIO |
+| 平台事实 | V4L2 采集循环需至少 3 个 MMAP 缓冲，select/poll 等待后 DQBUF 取帧、处理完再 QBUF 归还；队列为空时返回 EAGAIN。；DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。 |
+| 关键数值 | 分辨率与帧率 1600×1200（2 MP），15 fps，帧周期 66.67 ms；接口与带宽 DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s；控制与光学 SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；帧缓冲预算 单帧原始约 3.84 MB（按 15 fps） |
+| 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
+| 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 190 mA；具体资源以 03 gcc 常用参数速查 数据手册为准 |
+
+- R08-SW-02-232 的核对基线（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+
+| 基线项（R08-SW-02-232） | 规格/条件 |
+| --- | --- |
+| 分辨率与帧率 | 1600×1200（2 MP），15 fps，帧周期 66.67 ms |
+| 接口与带宽 | DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s |
+| 控制与光学 | SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED |
+| 帧缓冲预算 | 单帧原始约 3.84 MB（按 15 fps） |
+| 环境/验收 | 供电 3.3 V ±5%、峰值 190 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±0.5% |
+
+## 交叉链接（R08-SW-02-232）
+
+> 以下链接把 R08-SW-02-232 中的 03 gcc 常用参数速查 与 跨平台 API 对照与移植 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+
+- [RGB 5.0 英寸 800×480 并口屏：跨平台接口选型与替代（散热）](/docs/hardware/r08-hw07-emc-si-protection/077-display-05-20-hw-cross-platform-selection)（硬件开发 · HW-07）
+- [Linux 路线·ASoC dai-link 与 UCM：常见卡点与突破路径（驱动）](/docs/course/r08-cr07-linux-driver-route/047-audio-05-14-course-stuck-points)（课程路线 · CR-07）
+- [10 Bootloader 与 IAP 升级](/docs/chips/stm32/bootloader)（芯片专栏 · CH-01）

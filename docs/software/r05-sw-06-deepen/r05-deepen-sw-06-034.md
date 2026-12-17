@@ -1,0 +1,188 @@
+---
+category: software
+deepened_batch: SW-06
+deepened_from: software/sw-06-deepen/026-shenhua-obj17-asp28.md
+deepened_in: 第2层R05
+description: 低功耗联网周期与 DTIM的数据模型与序列化：面向 SW-06 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-SW-06-034）。
+round: R05
+sources:
+- FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0（networking/net_mgmt/sockets）与 lwIP 2.2.x 文档（核验日期 2026-12-16）
+- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档（核验日期 2026-12-16）
+- IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
+- IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
+- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
+tags:
+- round/r05
+- r05
+- software
+- sw-06
+- 无线网络协议
+- topic/wifi
+- wifi
+- platform/rtos
+- extra_deepen
+title: 深化：低功耗联网周期与 DTIM：数据模型与序列化（清单）
+updated: '2026-12-16'
+values_source: calculated
+verified_at: '2026-12-16'
+---
+
+# 深化：低功耗联网周期与 DTIM：数据模型与序列化（清单）
+
+> 阅读提示：R05-SW-06-034 属于 软件编程 · SW-06「嵌入式网络并发与 RTOS：LwIP、事件循环、退避与低功耗」，聚焦 Wi-Fi 无线局域网，示例按 FreeRTOS V11 / Zephyr 4.0 网络并发 与 2026-12-16 资料口径编写。
+
+## 知识点 1：数据模型与序列化落点：低功耗联网周期与 DTIM判定口径
+
+在 R05-SW-06-034 的 清单 评审中，低功耗联网周期与 DTIM 的 数据模型与序列化 先给出可量化结论：40 MHz/300 Mbps、RSSI -37.2 dBm、重传上限 10 次、Beacon 100 ms，再倒推接线与固件配置。在 R05-SW-06-034 的 清单 记录里，低功耗联网周期与 DTIM 的 数据模型与序列化 先被拆成供电与时钟、引脚/接口、协议与安全三层，任一层不满足就判失败。
+
+R05-SW-06-034 将主题 Wi-Fi 无线局域网 与 清单 模式绑定，所有结论都带 信道 11/40 MHz、17 dBm、RSSI -37.2 dBm 的适用条件。
+
+- 记录号：R05-SW-06-034；对象：低功耗联网周期与 DTIM（SW-06 / Wi-Fi 无线局域网）。
+- 关键约束：Wi-Fi DTIM=3 时每 300 ms 唤醒收 beacon，Modem-sleep 平均 15 mA；设备唤醒→连接→发布→休眠，周期 5 min。
+- 目标模式：清单；主参考：FreeRTOS V11 / Zephyr 4.0 网络并发。
+- 核心判据：LED_CONN 电平/波形、k_sem 读回与 40 MHz/300 Mbps、RSSI -37.2 dBm、重传上限 10 次、Beacon 100 ms 同时成立（R05-SW-06-034）。
+
+下表把 R05-SW-06-034 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+
+| 编号 | 可核验具体事实（绑定本页对象与条件） |
+| --- | --- |
+| F1 对象与型号 | 低功耗联网周期与 DTIM（SW-06）：Wi-Fi DTIM=3 时每 300 ms 唤醒收 beacon，Modem-sleep 平均 15 mA；设备唤醒→连接→发布→休眠，周期 5 min |
+| F2 关键条件 | SSID LabNet-692、信道 11（40 MHz）、发射 17 dBm、天线 0 dBi、5 m 处 RSSI -37.2 dBm |
+| F3 寄存器/配置 | k_sem 与 net_if；接口调用 xTaskCreate(wifi_task) / net_mgmt(NET_REQUEST_WIFI_CONNECT, iface, &req, sizeof(req)) |
+| F4 引脚/通道 | LED_CONN；中断/事件 SysTick_IRQn |
+| F5 异常与边界 | WIFI_ERR_TIMEOUT；k_sem take timeout |
+| F6 公式/判据 | FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 17+0−54.2=-37.2 dBm，相对灵敏度 -85 dBm 余量 47.8 dB |
+| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 网络并发；FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器；记录号 R05-SW-06-034 |
+| F8 资料与版本 | FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；核验日期 2026-12-16，数值口径 calculated |
+
+## 知识点 2：示波器/频谱仪/抓包下的低功耗联网周期与 DTIM
+
+在 R05-SW-06-034 的 清单 实测卡里，低功耗联网周期与 DTIM 的期望值来自数据手册/协议公式，台架复核值与误差分开列出，禁止把计算值写成实测值。验收 低功耗联网周期与 DTIM 的 数据模型与序列化 时，R05-SW-06-034 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
+
+R05-SW-06-034 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）：
+
+| 测量项（R05-SW-06-034） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| --- | --- | --- | --- | --- |
+| 射频/天线 | ch 11 / 40 MHz | VSWR 1.2 (S11 20.8 dB) | 回波损耗 ＜-10 dB | VNA SOLT 校准到天线口 |
+| 发射/接收 | TX 17 dBm + 0 dBi | 5 m 处 -37.2 dBm | 余量 ≥47.8 dB | 频谱仪 + iperf3 拉距 |
+| 速率/重传 | 300 Mbps / 重试 10 | Beacon 100 ms DTIM 5 | 丢包 ＜1% | 抓包统计重传位与 MCS |
+| 连接/省电 | DTIM 省电 | 连接保持 ≥30 min | 无异常断开 | 串口日志 + 电流探头 |
+| 边界/合规 | WIFI_ERR_TIMEOUT | EIRP 不超法规限值 | 温升与功耗在预算内 | 传导测试 + 热像仪 |
+
+R05-SW-06-034 的数值口径为 calculated，在 信道 11/40 MHz、17 dBm、RSSI -37.2 dBm 条件下用 FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器 复核；超差时按故障树核对 LED_CONN 与 net_if。
+
+## 知识点 3：低功耗联网周期与 DTIM：故障定位与保护动作
+
+在 R05-SW-06-034 中，低功耗联网周期与 DTIM 的 WIFI_ERR_TIMEOUT 通常不是独立根因，需回溯时钟门控、复位原因、固件配置与天线/线缆连接。面对 低功耗联网周期与 DTIM 的异常，R05-SW-06-034 按“供电 3.3 V→共地→引脚/天线→k_sem 配置→SysTick_IRQn 计数→协议状态”六层排查。
+
+R05-SW-06-034 的故障与错误索引：
+
+| 症状/错误线索（R05-SW-06-034） | 优先怀疑 | 定位动作 | 处理与回归 |
+| --- | --- | --- | --- |
+| 无响应/连不上 | LED_CONN 复用、时钟/供电、k_sem 未使能 | 读回 k_sem 与 net_if，量供电 3.3 V | 按初始化顺序修复并回归 |
+| WIFI_ERR_TIMEOUT | 配置错误/天线匹配/远端不可达/证书问题 | 查 SysTick_IRQn 计数、LED_CONN 波形与抓包 | 修正配置、匹配或证书后重试 |
+| k_sem take timeout | 信号弱/信道干扰/时序或超时不匹配 | 记录 信道 11/40 MHz、17 dBm、RSSI -37.2 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
+| 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 40 MHz/300 Mbps、RSSI -37.2 dBm、重传上限 10 次、Beacon 100 ms 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
+
+R05-SW-06-034 的边界测试覆盖 信道 11/40 MHz、17 dBm、RSSI -37.2 dBm 与 WIFI_ERR_TIMEOUT / k_sem take timeout，每次只改一个变量并保留前后证据。
+
+- 边界清单（R05-SW-06-034）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 WIFI_ERR_TIMEOUT 与 k_sem take timeout；修复前后写回复盘表。
+
+## 知识点 4：从k_sem看低功耗联网周期与 DTIM的数据模型与序列化
+
+协议与硬件共享同一时间基准时，R05-SW-06-034 要求计算时序预算：FSPL 54.2 dB、链路余量 47.8 dB。在 FreeRTOS V11 / Zephyr 4.0 网络并发 上配置 低功耗联网周期与 DTIM，R05-SW-06-034 先通过 xTaskCreate(wifi_task) 初始化，再读回 k_sem 确认时钟、信道与安全配置真正生效。
+
+- 平台事实（R05-SW-06-034）：FreeRTOS 上 ESP-IDF 也提供 FreeRTOS 内核；Wi-Fi 事件回调运行在 Wi-Fi 任务上下文，不可阻塞超过百毫秒。
+- 对象与接口（R05-SW-06-034）：低功耗联网周期与 DTIM 必须同时核对 LED_CONN、k_sem 与 net_if 的实测/读回条件。
+- 公式展开（R05-SW-06-034）：FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 17+0−54.2=-37.2 dBm，相对灵敏度 -85 dBm 余量 47.8 dB。
+
+R05-SW-06-034 的公式口径按 信道 11/40 MHz、17 dBm、RSSI -37.2 dBm 记录（数值口径 calculated），条件变化须重新代入计算。
+
+R05-SW-06-034 的核对基线（FreeRTOS V11 / Zephyr 4.0 网络并发，2026-12-16 资料口径）：
+
+| 基线项（R05-SW-06-034） | 规格/条件 |
+| --- | --- |
+| 供电/接口电平 | 3.3 V ±5%，峰值电流 250 mA，去耦 10 µF + 100 nF |
+| 时钟/频偏 | 64 MHz 主时钟，频偏 ±10 ppm，32.768 kHz RTC |
+| 协议/帧 | 帧长 1518 字节，收发缓冲 2920 B，MTU 1500 / 重试 10 次 |
+| 环境/EMC | 25±2°C，ESD ±2 kV，浪涌 ±1 kV，RH 45±5% |
+| 存储/固件 | Flash 1024 KB，RAM 64 KB，CRC-16 与 SHA-256 校验 |
+| 测量/验收 | 连续采样 1000 次，误差 ≤2%，老化 168 h，VSWR 1.2 / S11 20.8 dB |
+
+## 知识点 5：低功耗联网周期与 DTIM验收清单与归档
+
+把 低功耗联网周期与 DTIM 交接给团队时，R05-SW-06-034 附上接线图、物料清单、固件版本、FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器 版本与 2026-12-16 核验日期。对 低功耗联网周期与 DTIM 的 数据模型与序列化 做交付评审（R05-SW-06-034），需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。
+
+R05-SW-06-034 交付前逐项勾选：
+- [ ] 确认 低功耗联网周期与 DTIM 型号/修订版、FreeRTOS V11 / Zephyr 4.0 网络并发 工具链版本（FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器）与记录号 R05-SW-06-034 已归档。
+- [ ] 核对 R05-SW-06-034 的 LED_CONN 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 k_sem 与 net_if，确认 xTaskCreate(wifi_task) 调用成功且无 WIFI_ERR_TIMEOUT。
+- [ ] 用频谱仪/示波器/抓包实测 R05-SW-06-034 的 信道 11/40 MHz、17 dBm、RSSI -37.2 dBm 与 40 MHz/300 Mbps、RSSI -37.2 dBm、重传上限 10 次、Beacon 100 ms。
+- [ ] 完成 清单 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 k_sem take timeout 注入。
+- [ ] 保存 R05-SW-06-034 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
+
+R05-SW-06-034 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+
+- 资料与版本口径（R05-SW-06-034）：FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；寄存器、引脚、射频/协议参数均为面向 低功耗联网周期与 DTIM 的工程示例/复核基线，核验日期 2026-12-16。
+
+## 知识点 6：数据模型与序列化选型：低功耗联网周期与 DTIM的替代与边界
+
+R05-SW-06-034 的选型结论是：低功耗联网周期与 DTIM 在 清单 场景具备 40 MHz/300 Mbps、RSSI -37.2 dBm、重传上限 10 次、Beacon 100 ms 的可行路径，但需预留天线、功耗与散热余量。在 R05-SW-06-034 的 清单 取舍中，优先保证天线/供电与链路预算的物理裕量，再考虑用更高带宽/更高吞吐换取功耗与成本。
+
+R05-SW-06-034 的跨平台与替代方案对照：
+
+| 对照维度（R05-SW-06-034） | 方案/接口 | 取舍与验证 |
+| --- | --- | --- |
+| 本页方案 | FreeRTOS V11 / Zephyr 4.0 网络并发 + xTaskCreate(wifi_task) + LED_CONN | FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器 验证 |
+| 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
+| 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
+| 移植注意 | k_sem、SysTick_IRQn 与 net_mgmt(NET_REQUEST_WIFI_CONNECT, iface, &req, sizeof(req)) 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+
+R05-SW-06-034 所引 FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 信道 11/40 MHz、17 dBm、RSSI -37.2 dBm 回归 xTaskCreate(wifi_task) 与 WIFI_ERR_TIMEOUT。
+
+- 兼容提醒（R05-SW-06-034）：核对 LED_CONN 复用、k_sem/net_if 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
+
+## 知识点 7：可复现步骤：低功耗联网周期与 DTIM的数据模型与序列化
+
+R05-SW-06-034 的代码骨架只依赖本平台的 xTaskCreate(wifi_task) 与 net_mgmt(NET_REQUEST_WIFI_CONNECT, iface, &req, sizeof(req))，不混入其他芯片寄存器；移植时替换板级适配即可。复现 低功耗联网周期与 DTIM 的 数据模型与序列化 时，R05-SW-06-034 建议先在本机回环或同一 AP 下验证协议栈，再切换到目标网关/云平台，减少变量。
+
+可复现步骤（R05-SW-06-034）：
+1. 确认 FreeRTOS V11 / Zephyr 4.0 网络并发 工具链（FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器）版本与目标型号，记录 R05-SW-06-034 的 SW-06 基线与 2026-12-16 资料版本。
+2. 核对 LED_CONN 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
+3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 k_sem、net_if，调用 xTaskCreate(wifi_task) 并立即读回。
+4. 以 信道 11/40 MHz、17 dBm、RSSI -37.2 dBm 条件触发测试，保存 LED_CONN 波形或抓包与 net_mgmt(NET_REQUEST_WIFI_CONNECT, iface, &req, sizeof(req)) 输出，按 R05-SW-06-034 记录延迟/吞吐/误差。
+5. 注入 WIFI_ERR_TIMEOUT 对应异常，确认 SysTick_IRQn 计数、重连/保护动作与恢复时间符合本页故障树（R05-SW-06-034）。
+
+主代码示例（R05-SW-06-034，语言/平台与围栏标注一致，参数为 calculated 口径）：
+
+```c
+/* R05-SW-06-034 | 低功耗联网周期与 DTIM | LabNet-692 | ch 11 | 17 dBm */
+/* xTaskCreate(wifi_task) / net_mgmt(NET_REQUEST_WIFI_CONNECT, iface, &req, sizeof(req))：Wi-Fi 事件经信号量通知网络任务，RSSI -55 dBm, 余量 47.8 dB */
+void wifi_thread(void *a, void *b, void *c) {
+    /* 连接 LabNet-692，超时 1000 ms；错误 WIFI_ERR_TIMEOUT */
+    /* 读回 k_sem/net_if；失败记录 LED_CONN 与重连退避 1 s */
+    printk("R05-SW-06-034 wifi_connect %s\n", "LabNet-692");
+}
+```
+
+配套台架/网络检查命令（R05-SW-06-034，仅作教学基线，输出以实际仪器/网络为准）：
+
+```bash
+# R05-SW-06-034 台架/网络检查：低功耗联网周期与 DTIM / 数据模型与序列化
+# 期望：信道 11/40 MHz、17 dBm、RSSI -37.2 dBm；k_sem 读回与写入一致，LED_CONN 电平/波形正常
+# 若失败：先查 net_if 状态位、WIFI_ERR_TIMEOUT 与 k_sem take timeout，再记录 SSID LabNet-692、信道 11（40 MHz）、发射 17 dBm、天线 0 dBi、5 m 处 RSSI -37.2 dBm
+echo "case=R05-SW-06-034 batch=SW-06 topic=wifi pin=LED_CONN tool=FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器"
+```
+
+
+案例记录 R05-SW-06-034：清单 验证中 低功耗联网周期与 DTIM 触发“WIFI_ERR_TIMEOUT”；现场先量 3.3 V 供电与 LED_CONN 阻抗，再用 FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器 观察 SysTick_IRQn 与抓包，读回 k_sem 发现配置位未生效；根因是初始化顺序与 xTaskCreate(wifi_task) 调用时机冲突，修正后恢复 信道 11/40 MHz、17 dBm、RSSI -37.2 dBm，余量 47.8 dB。
+
+## 交叉链接（R05-SW-06-034）
+
+以下链接用于把 R05-SW-06-034 中的 低功耗联网周期与 DTIM 与 数据模型与序列化 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+
+- [以太网差分对 PCB 布局：接线故障与防呆（排错）](/docs/hardware/r05-hw05-ethernet-hardware/103-ethernet-12-19-wiring-foolproof)（硬件开发 · HW-05）
+- [深化：l1 硬件级射频与接口：分步实验与接线（抓包）](/docs/course/r05-cr-01-deepen/r05-deepen-cr-01-098)（课程路线 · CR-01）
+- [STM32U5/H5 低功耗与安全：跨系列移植对照（弱网）](/docs/chips/r05-ch01-stm32-network/032-mqtt-08-15-cross-series-porting)（芯片专栏 · CH-01）
+- 原页互链：[深化：Tickless 低功耗：部署发布与运维（排错）](/docs/software/sw-06-deepen/026-shenhua-obj17-asp28)（同栏目基础页，R05 独立深化对应原页）

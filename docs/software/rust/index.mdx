@@ -1,0 +1,543 @@
+---
+title: "完整 Rust 教程（第 2 层 R01）"
+description: "从安装与 Cargo、基础语法到所有权、trait、并发、async、unsafe、no_std/Embassy 与实战项目的完整 Rust 教程入口，含 24 章、820 节正文与 5 类专题。"
+tags:
+  - "round/r01"
+  - "branch/b"
+  - "rust"
+  - "rust-tutorial"
+  - "rust/index"
+category: "Rust 教程"
+round: "R01"
+updated: "2026-12-16"
+edition: "2024"
+toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+---
+
+# 完整 Rust 教程（第 2 层 R01）
+
+本教程面向已经会至少一门编程语言、希望系统掌握 Rust 并把它用于桌面工具、系统服务与嵌入式固件的读者。全教程按 **24 章 + 5 类专题** 组织，共 **820 节/篇** 正文：C01 与 C02 为整章（各 40 节），C03–C24 为每章 25 节支撑页（12 实验 + 6 错误案例 + 4 API/工具链 + 3 习题讲解），另有综合实验 70、错误图鉴 50、API 深挖 30、习题讲解 20、版本与工具链 20。
+
+> 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）。每节按“学习目标 → 概念/原理 → 2 个以上可运行示例 → 常见坑 → 3 道概念题 + 1 道编程/调试题 → 小结与链接”组织，示例均给出可复现命令或代码。
+
+
+
+
+
+
+
+
+
+
+
+
+
+[//]: # (R02_ROOT_START)
+## 第 2 层 R02 新增内容（820 节）
+
+R02 以 GPIO / 中断 / 定时器与所有权、借用为主线，新建 **820 节/篇**；与 R01 的 820 节合计 **1,640 节/篇**（导航索引页不计入）。其中 C03 与 C04 整章各 40 节，C05–C24 每章 25 节支撑页共 500 节，专题 240 节（X-01 80、X-02 60、X-03 40、X-04 30、X-05 30），每节含 6 个编号要点（合计 4,920 点）、2 个以上代码或命令示例与练习验收。
+
+[R02 C03 新增 40 节](./c03-ownership-move/index.mdx) ｜ [R02 C04 新增 40 节](./c04-borrowing-references/index.mdx) ｜ [R02 实验课 80 节](./r02-labs/index.mdx)
+
+| 批次 | 内容 | R01 节数 | R02 新增 | 累计 | 入口 |
+| --- | --- | ---: | ---: | ---: | --- |
+| C01 | 安装与 Cargo | 40 | 0 | 40 | [c01-install-cargo](./c01-install-cargo/index.mdx) |
+| C02 | 基础语法与类型 | 40 | 0 | 40 | [c02-syntax](./c02-syntax/index.mdx) |
+| C03 | 所有权与移动 | 25 | 40 | 65 | [c03-ownership-move](./c03-ownership-move/index.mdx) |
+| C04 | 借用与引用 | 25 | 40 | 65 | [c04-borrowing-references](./c04-borrowing-references/index.mdx) |
+| C05 | 生命周期 | 25 | 25 | 50 | [c05-lifetimes](./c05-lifetimes/index.mdx) |
+| C06 | 结构体、枚举与模式匹配 | 25 | 25 | 50 | [c06-structs-enums-patterns](./c06-structs-enums-patterns/index.mdx) |
+| C07 | Trait 与泛型 | 25 | 25 | 50 | [c07-traits-generics](./c07-traits-generics/index.mdx) |
+| C08 | 集合与迭代器 | 25 | 25 | 50 | [c08-collections-iterators](./c08-collections-iterators/index.mdx) |
+| C09 | 智能指针 | 25 | 25 | 50 | [c09-smart-pointers](./c09-smart-pointers/index.mdx) |
+| C10 | 错误处理 | 25 | 25 | 50 | [c10-error-handling](./c10-error-handling/index.mdx) |
+| C11 | 模块与 Crate | 25 | 25 | 50 | [c11-modules-crates](./c11-modules-crates/index.mdx) |
+| C12 | 测试与质量 | 25 | 25 | 50 | [c12-testing-quality](./c12-testing-quality/index.mdx) |
+| C13 | 并发编程 | 25 | 25 | 50 | [c13-concurrency](./c13-concurrency/index.mdx) |
+| C14 | 异步编程 | 25 | 25 | 50 | [c14-async](./c14-async/index.mdx) |
+| C15 | 宏与元编程 | 25 | 25 | 50 | [c15-macros-metaprogramming](./c15-macros-metaprogramming/index.mdx) |
+| C16 | Unsafe 与 FFI | 25 | 25 | 50 | [c16-unsafe-ffi](./c16-unsafe-ffi/index.mdx) |
+| C17 | no_std 与嵌入式基础 | 25 | 25 | 50 | [c17-no-std-embedded](./c17-no-std-embedded/index.mdx) |
+| C18 | Embassy 与异步嵌入式 | 25 | 25 | 50 | [c18-embassy-async-embedded](./c18-embassy-async-embedded/index.mdx) |
+| C19 | 嵌入式驱动与 HAL | 25 | 25 | 50 | [c19-embedded-drivers-hal](./c19-embedded-drivers-hal/index.mdx) |
+| C20 | 网络与系统编程 | 25 | 25 | 50 | [c20-network-systems](./c20-network-systems/index.mdx) |
+| C21 | 测试、调试与性能 | 25 | 25 | 50 | [c21-testing-debug-perf](./c21-testing-debug-perf/index.mdx) |
+| C22 | 实战项目 | 25 | 25 | 50 | [c22-projects](./c22-projects/index.mdx) |
+| C23 | 跨平台与部署 | 25 | 25 | 50 | [c23-cross-platform-deploy](./c23-cross-platform-deploy/index.mdx) |
+| C24 | 综合复习与迁移 | 25 | 25 | 50 | [c24-review-migration](./c24-review-migration/index.mdx) |
+| X-01 | 专题 | 70 | 80 | 150 | [r02-labs](./r02-labs/index.mdx) |
+| X-02 | 专题 | 50 | 60 | 110 | [r02-errors](./r02-errors/index.mdx) |
+| X-03 | 专题 | 30 | 40 | 70 | [r02-api](./r02-api/index.mdx) |
+| X-04 | 专题 | 20 | 30 | 50 | [r02-exercises](./r02-exercises/index.mdx) |
+| X-05 | 专题 | 20 | 30 | 50 | [r02-toolchain](./r02-toolchain/index.mdx) |
+| **合计** | 24 章 + 5 专题 | **820** | **820** | **1,640** | — |
+
+### R02 新增专题索引
+
+- [X-01 综合实验课 R02（80 节）](./r02-labs/index.mdx)
+- [X-02 错误图鉴 R02（60 节）](./r02-errors/index.mdx)
+- [X-03 API 深挖 R02（40 节）](./r02-api/index.mdx)
+- [X-04 习题讲解 R02（30 节）](./r02-exercises/index.mdx)
+- [X-05 版本与工具链 R02（30 节）](./r02-toolchain/index.mdx)
+
+[//]: # (R02_ROOT_END)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[//]: # (R03_ROOT_START)
+## 第 2 层 R03 新增内容（820 节）
+
+R03 以通信总线 I2C / SPI / UART / CAN 与工程化支撑为主线：整章完成 **C05 生命周期** 与 **C06 结构体、枚举与模式匹配**（各 40 节），为 C07–C24 新增 18 章 × 25 节支撑页（450 节），并新增五类专题 290 节（X-01 90、X-02 70、X-03 50、X-04 40、X-05 40）。合计 **820 节/篇**，与 R01 820 节、R02 820 节累计 **2,460 节/篇**（导航索引页不计入）；每节含 6 个编号要点（4,920 点）、≥2 个可运行主机示例与命令、完整练习与验收。
+
+[R03 C05 生命周期 40 节](./c05-lifetimes/index.mdx) ｜ [R03 C06 结构体枚举与模式匹配 40 节](./c06-structs-enums-patterns/index.mdx) ｜ [R03 实验课 90 节](./r03-labs/index.mdx)
+
+| 批次 | 内容 | R01 节数 | R02 节数 | R03 新增 | 累计 | 入口 |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| C01 | 安装与 Cargo | 40 | 0 | 0 | 40 | [c01-install-cargo](./c01-install-cargo/index.mdx) |
+| C02 | 基础语法与类型 | 40 | 0 | 0 | 40 | [c02-syntax](./c02-syntax/index.mdx) |
+| C03 | 所有权与移动 | 25 | 40 | 0 | 65 | [c03-ownership-move](./c03-ownership-move/index.mdx) |
+| C04 | 借用与引用 | 25 | 40 | 0 | 65 | [c04-borrowing-references](./c04-borrowing-references/index.mdx) |
+| C05 | 生命周期 | 25 | 25 | 40 | 90 | [c05-lifetimes](./c05-lifetimes/index.mdx) |
+| C06 | 结构体、枚举与模式匹配 | 25 | 25 | 40 | 90 | [c06-structs-enums-patterns](./c06-structs-enums-patterns/index.mdx) |
+| C07 | Trait 与泛型 | 25 | 25 | 25 | 75 | [c07-traits-generics](./c07-traits-generics/index.mdx) |
+| C08 | 集合与迭代器 | 25 | 25 | 25 | 75 | [c08-collections-iterators](./c08-collections-iterators/index.mdx) |
+| C09 | 智能指针 | 25 | 25 | 25 | 75 | [c09-smart-pointers](./c09-smart-pointers/index.mdx) |
+| C10 | 错误处理 | 25 | 25 | 25 | 75 | [c10-error-handling](./c10-error-handling/index.mdx) |
+| C11 | 模块与 Crate | 25 | 25 | 25 | 75 | [c11-modules-crates](./c11-modules-crates/index.mdx) |
+| C12 | 测试与质量 | 25 | 25 | 25 | 75 | [c12-testing-quality](./c12-testing-quality/index.mdx) |
+| C13 | 并发编程 | 25 | 25 | 25 | 75 | [c13-concurrency](./c13-concurrency/index.mdx) |
+| C14 | 异步编程 | 25 | 25 | 25 | 75 | [c14-async](./c14-async/index.mdx) |
+| C15 | 宏与元编程 | 25 | 25 | 25 | 75 | [c15-macros-metaprogramming](./c15-macros-metaprogramming/index.mdx) |
+| C16 | Unsafe 与 FFI | 25 | 25 | 25 | 75 | [c16-unsafe-ffi](./c16-unsafe-ffi/index.mdx) |
+| C17 | no_std 与嵌入式基础 | 25 | 25 | 25 | 75 | [c17-no-std-embedded](./c17-no-std-embedded/index.mdx) |
+| C18 | Embassy 与异步嵌入式 | 25 | 25 | 25 | 75 | [c18-embassy-async-embedded](./c18-embassy-async-embedded/index.mdx) |
+| C19 | 嵌入式驱动与 HAL | 25 | 25 | 25 | 75 | [c19-embedded-drivers-hal](./c19-embedded-drivers-hal/index.mdx) |
+| C20 | 网络与系统编程 | 25 | 25 | 25 | 75 | [c20-network-systems](./c20-network-systems/index.mdx) |
+| C21 | 测试、调试与性能 | 25 | 25 | 25 | 75 | [c21-testing-debug-perf](./c21-testing-debug-perf/index.mdx) |
+| C22 | 实战项目 | 25 | 25 | 25 | 75 | [c22-projects](./c22-projects/index.mdx) |
+| C23 | 跨平台与部署 | 25 | 25 | 25 | 75 | [c23-cross-platform-deploy](./c23-cross-platform-deploy/index.mdx) |
+| C24 | 综合复习与迁移 | 25 | 25 | 25 | 75 | [c24-review-migration](./c24-review-migration/index.mdx) |
+| X-01 | 专题 | 70 | 80 | 90 | 240 | [r03-labs](./r03-labs/index.mdx) |
+| X-02 | 专题 | 50 | 60 | 70 | 180 | [r03-errors](./r03-errors/index.mdx) |
+| X-03 | 专题 | 30 | 40 | 50 | 120 | [r03-api](./r03-api/index.mdx) |
+| X-04 | 专题 | 20 | 30 | 40 | 90 | [r03-exercises](./r03-exercises/index.mdx) |
+| X-05 | 专题 | 20 | 30 | 40 | 90 | [r03-toolchain](./r03-toolchain/index.mdx) |
+| **合计** | 24 章 + 5 专题 | **820** | **820** | **820** | **2460** | — |
+
+### R03 新增专题索引
+
+- [X-01 综合实验课 R03（90 节）](./r03-labs/index.mdx)
+- [X-02 错误图鉴 R03（70 节）](./r03-errors/index.mdx)
+- [X-03 API 深挖 R03（50 节）](./r03-api/index.mdx)
+- [X-04 习题讲解 R03（40 节）](./r03-exercises/index.mdx)
+- [X-05 版本与工具链 R03（40 节）](./r03-toolchain/index.mdx)
+
+[//]: # (R03_ROOT_END)
+
+
+
+
+
+
+
+[//]: # (R04_ROOT_START)
+## 第 2 层 R04 新增内容（820 节）
+
+R04 以 trait/泛型、集合/迭代器与模拟/电源/电机/电池工程支撑为主线：整章完成 **C07 Trait 与泛型** 与 **C08 集合与迭代器**（各 40 节），为 C09–C24 新增 16 章 × 25 节支撑页（400 节），并新增五类专题 340 节（X-01 100、X-02 80、X-03 60、X-04 50、X-05 50）。合计 **820 节/篇**，与 R01 820 节、R02 820 节、R03 820 节累计 **3,280 节/篇**（导航索引页不计入）；每节含 6 个编号要点（4,920 点）、10 条事实核对、≥2 个可运行主机示例与命令、5 类练习与验收。
+
+[R04 C07 Trait 与泛型 40 节](./c07-traits-generics/index.mdx) ｜ [R04 C08 集合与迭代器 40 节](./c08-collections-iterators/index.mdx) ｜ [R04 实验课 100 节](./r04-labs/index.mdx)
+
+| 批次 | 内容 | R01 节数 | R02 节数 | R03 节数 | R04 新增 | 累计 | 入口 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| C01 | 安装与 Cargo | 40 | 0 | 0 | 0 | 40 | [c01-install-cargo](./c01-install-cargo/index.mdx) |
+| C02 | 基础语法与类型 | 40 | 0 | 0 | 0 | 40 | [c02-syntax](./c02-syntax/index.mdx) |
+| C03 | 所有权与移动 | 25 | 40 | 0 | 0 | 65 | [c03-ownership-move](./c03-ownership-move/index.mdx) |
+| C04 | 借用与引用 | 25 | 40 | 0 | 0 | 65 | [c04-borrowing-references](./c04-borrowing-references/index.mdx) |
+| C05 | 生命周期 | 25 | 25 | 40 | 0 | 90 | [c05-lifetimes](./c05-lifetimes/index.mdx) |
+| C06 | 结构体、枚举与模式匹配 | 25 | 25 | 40 | 0 | 90 | [c06-structs-enums-patterns](./c06-structs-enums-patterns/index.mdx) |
+| C07 | Trait 与泛型 | 25 | 25 | 25 | 40 | 115 | [c07-traits-generics](./c07-traits-generics/index.mdx) |
+| C08 | 集合与迭代器 | 25 | 25 | 25 | 40 | 115 | [c08-collections-iterators](./c08-collections-iterators/index.mdx) |
+| C09 | 智能指针 | 25 | 25 | 25 | 25 | 100 | [c09-smart-pointers](./c09-smart-pointers/index.mdx) |
+| C10 | 错误处理 | 25 | 25 | 25 | 25 | 100 | [c10-error-handling](./c10-error-handling/index.mdx) |
+| C11 | 模块与 Crate | 25 | 25 | 25 | 25 | 100 | [c11-modules-crates](./c11-modules-crates/index.mdx) |
+| C12 | 测试与质量 | 25 | 25 | 25 | 25 | 100 | [c12-testing-quality](./c12-testing-quality/index.mdx) |
+| C13 | 并发编程 | 25 | 25 | 25 | 25 | 100 | [c13-concurrency](./c13-concurrency/index.mdx) |
+| C14 | 异步编程 | 25 | 25 | 25 | 25 | 100 | [c14-async](./c14-async/index.mdx) |
+| C15 | 宏与元编程 | 25 | 25 | 25 | 25 | 100 | [c15-macros-metaprogramming](./c15-macros-metaprogramming/index.mdx) |
+| C16 | Unsafe 与 FFI | 25 | 25 | 25 | 25 | 100 | [c16-unsafe-ffi](./c16-unsafe-ffi/index.mdx) |
+| C17 | no_std 与嵌入式基础 | 25 | 25 | 25 | 25 | 100 | [c17-no-std-embedded](./c17-no-std-embedded/index.mdx) |
+| C18 | Embassy 与异步嵌入式 | 25 | 25 | 25 | 25 | 100 | [c18-embassy-async-embedded](./c18-embassy-async-embedded/index.mdx) |
+| C19 | 嵌入式驱动与 HAL | 25 | 25 | 25 | 25 | 100 | [c19-embedded-drivers-hal](./c19-embedded-drivers-hal/index.mdx) |
+| C20 | 网络与系统编程 | 25 | 25 | 25 | 25 | 100 | [c20-network-systems](./c20-network-systems/index.mdx) |
+| C21 | 测试、调试与性能 | 25 | 25 | 25 | 25 | 100 | [c21-testing-debug-perf](./c21-testing-debug-perf/index.mdx) |
+| C22 | 实战项目 | 25 | 25 | 25 | 25 | 100 | [c22-projects](./c22-projects/index.mdx) |
+| C23 | 跨平台与部署 | 25 | 25 | 25 | 25 | 100 | [c23-cross-platform-deploy](./c23-cross-platform-deploy/index.mdx) |
+| C24 | 综合复习与迁移 | 25 | 25 | 25 | 25 | 100 | [c24-review-migration](./c24-review-migration/index.mdx) |
+| X-01 | 专题 | 70 | 80 | 90 | 100 | 340 | [r04-labs](./r04-labs/index.mdx) |
+| X-02 | 专题 | 50 | 60 | 70 | 80 | 260 | [r04-errors](./r04-errors/index.mdx) |
+| X-03 | 专题 | 30 | 40 | 50 | 60 | 180 | [r04-api](./r04-api/index.mdx) |
+| X-04 | 专题 | 20 | 30 | 40 | 50 | 140 | [r04-exercises](./r04-exercises/index.mdx) |
+| X-05 | 专题 | 20 | 30 | 40 | 50 | 140 | [r04-toolchain](./r04-toolchain/index.mdx) |
+| **合计** | 24 章 + 5 专题 | **820** | **820** | **820** | **820** | **3280** | — |
+
+### R04 新增专题索引
+
+- [X-01 综合实验课 R04（100 节）](./r04-labs/index.mdx)
+- [X-02 错误图鉴 R04（80 节）](./r04-errors/index.mdx)
+- [X-03 API 深挖 R04（60 节）](./r04-api/index.mdx)
+- [X-04 习题讲解 R04（50 节）](./r04-exercises/index.mdx)
+- [X-05 版本与工具链 R04（50 节）](./r04-toolchain/index.mdx)
+
+[//]: # (R04_ROOT_END)
+
+
+
+
+
+
+
+
+
+
+
+[//]: # (R05_ROOT_START)
+## 第 2 层 R05 新增内容（820 节）
+
+R05 以智能指针、错误处理与无线/网络/协议工程实践为主线：整章完成 **C09 智能指针** 与 **C10 错误处理**（各 40 节），为 C11–C24 新增 14 章 × 25 节支撑页（350 节），并新增五类专题 390 节（X-01 120、X-02 90、X-03 70、X-04 60、X-05 50）。合计 **820 节/篇**，与 R01 820 节、R02 820 节、R03 820 节、R04 820 节累计 **4,100 节/篇**（导航索引页不计入）；每节含 6 个编号要点（4,920 点）、10 条事实核对、≥2 个可运行主机示例与命令、5 类练习与验收。
+
+[R05 C09 智能指针 40 节](./c09-smart-pointers/index.mdx) ｜ [R05 C10 错误处理 40 节](./c10-error-handling/index.mdx) ｜ [R05 实验课 120 节](./r05-labs/index.mdx)
+
+| 批次 | 内容 | R01 节数 | R02 节数 | R03 节数 | R04 节数 | R05 新增 | 累计 | 入口 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| C01 | 安装与 Cargo | 40 | 0 | 0 | 0 | 0 | 40 | [c01-install-cargo](./c01-install-cargo/index.mdx) |
+| C02 | 基础语法与类型 | 40 | 0 | 0 | 0 | 0 | 40 | [c02-syntax](./c02-syntax/index.mdx) |
+| C03 | 所有权与移动 | 25 | 40 | 0 | 0 | 0 | 65 | [c03-ownership-move](./c03-ownership-move/index.mdx) |
+| C04 | 借用与引用 | 25 | 40 | 0 | 0 | 0 | 65 | [c04-borrowing-references](./c04-borrowing-references/index.mdx) |
+| C05 | 生命周期 | 25 | 25 | 40 | 0 | 0 | 90 | [c05-lifetimes](./c05-lifetimes/index.mdx) |
+| C06 | 结构体、枚举与模式匹配 | 25 | 25 | 40 | 0 | 0 | 90 | [c06-structs-enums-patterns](./c06-structs-enums-patterns/index.mdx) |
+| C07 | Trait 与泛型 | 25 | 25 | 25 | 40 | 0 | 115 | [c07-traits-generics](./c07-traits-generics/index.mdx) |
+| C08 | 集合与迭代器 | 25 | 25 | 25 | 40 | 0 | 115 | [c08-collections-iterators](./c08-collections-iterators/index.mdx) |
+| C09 | 智能指针 | 25 | 25 | 25 | 25 | 40 | 140 | [c09-smart-pointers](./c09-smart-pointers/index.mdx) |
+| C10 | 错误处理 | 25 | 25 | 25 | 25 | 40 | 140 | [c10-error-handling](./c10-error-handling/index.mdx) |
+| C11 | 模块与 Crate | 25 | 25 | 25 | 25 | 25 | 125 | [c11-modules-crates](./c11-modules-crates/index.mdx) |
+| C12 | 测试与质量 | 25 | 25 | 25 | 25 | 25 | 125 | [c12-testing-quality](./c12-testing-quality/index.mdx) |
+| C13 | 并发编程 | 25 | 25 | 25 | 25 | 25 | 125 | [c13-concurrency](./c13-concurrency/index.mdx) |
+| C14 | 异步编程 | 25 | 25 | 25 | 25 | 25 | 125 | [c14-async](./c14-async/index.mdx) |
+| C15 | 宏与元编程 | 25 | 25 | 25 | 25 | 25 | 125 | [c15-macros-metaprogramming](./c15-macros-metaprogramming/index.mdx) |
+| C16 | Unsafe 与 FFI | 25 | 25 | 25 | 25 | 25 | 125 | [c16-unsafe-ffi](./c16-unsafe-ffi/index.mdx) |
+| C17 | no_std 与嵌入式基础 | 25 | 25 | 25 | 25 | 25 | 125 | [c17-no-std-embedded](./c17-no-std-embedded/index.mdx) |
+| C18 | Embassy 与异步嵌入式 | 25 | 25 | 25 | 25 | 25 | 125 | [c18-embassy-async-embedded](./c18-embassy-async-embedded/index.mdx) |
+| C19 | 嵌入式驱动与 HAL | 25 | 25 | 25 | 25 | 25 | 125 | [c19-embedded-drivers-hal](./c19-embedded-drivers-hal/index.mdx) |
+| C20 | 网络与系统编程 | 25 | 25 | 25 | 25 | 25 | 125 | [c20-network-systems](./c20-network-systems/index.mdx) |
+| C21 | 测试、调试与性能 | 25 | 25 | 25 | 25 | 25 | 125 | [c21-testing-debug-perf](./c21-testing-debug-perf/index.mdx) |
+| C22 | 实战项目 | 25 | 25 | 25 | 25 | 25 | 125 | [c22-projects](./c22-projects/index.mdx) |
+| C23 | 跨平台与部署 | 25 | 25 | 25 | 25 | 25 | 125 | [c23-cross-platform-deploy](./c23-cross-platform-deploy/index.mdx) |
+| C24 | 综合复习与迁移 | 25 | 25 | 25 | 25 | 25 | 125 | [c24-review-migration](./c24-review-migration/index.mdx) |
+| X-01 | 专题 | 70 | 80 | 90 | 100 | 120 | 460 | [r05-labs](./r05-labs/index.mdx) |
+| X-02 | 专题 | 50 | 60 | 70 | 80 | 90 | 350 | [r05-errors](./r05-errors/index.mdx) |
+| X-03 | 专题 | 30 | 40 | 50 | 60 | 70 | 250 | [r05-api](./r05-api/index.mdx) |
+| X-04 | 专题 | 20 | 30 | 40 | 50 | 60 | 200 | [r05-exercises](./r05-exercises/index.mdx) |
+| X-05 | 专题 | 20 | 30 | 40 | 50 | 50 | 190 | [r05-toolchain](./r05-toolchain/index.mdx) |
+| **合计** | 24 章 + 5 专题 | **820** | **820** | **820** | **820** | **820** | **4100** | — |
+
+### R05 新增专题索引
+
+- [X-01 综合实验课 R05（120 节）](./r05-labs/index.mdx)
+- [X-02 错误图鉴 R05（90 节）](./r05-errors/index.mdx)
+- [X-03 API 深挖 R05（70 节）](./r05-api/index.mdx)
+- [X-04 习题讲解 R05（60 节）](./r05-exercises/index.mdx)
+- [X-05 版本与工具链 R05（50 节）](./r05-toolchain/index.mdx)
+
+[//]: # (R05_ROOT_END)
+
+
+
+
+
+
+
+[//]: # (R06_ROOT_START)
+## 第 2 层 R06 新增内容（820 节）
+
+R06 以 **RTOS / 并发 / 调度与测试工程化** 为主线：整章完成 **C11 模块与 Crate** 与 **C12 测试与质量**（各 40 节），为 C13–C24 新增 12 章 × 25 节支撑页（300 节），并新增五类专题 440 节（X-01 130、X-02 100、X-03 80、X-04 70、X-05 60）。合计 **820 节/篇**，与 R01–R05 各 820 节累计 **4,920 节/篇**（导航索引页不计入）；每节含 6 个编号要点（4,920 点）、10 条事实核对、≥2 个可运行主机示例与命令、5 类练习与验收。
+
+[R06 C11 模块与 Crate 40 节](./c11-modules-crates/index.mdx) ｜ [R06 C12 测试与质量 40 节](./c12-testing-quality/index.mdx) ｜ [R06 综合实验课 130 节](./r06-labs/index.mdx) ｜ [R06 错误图鉴 100 节](./r06-errors/index.mdx)
+
+| 批次 | 内容 | R01 节数 | R02 节数 | R03 节数 | R04 节数 | R05 节数 | R06 新增 | 累计 | 入口 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| C01 | 安装与 Cargo | 40 | 0 | 0 | 0 | 0 | 0 | 40 | [c01-install-cargo](./c01-install-cargo/index.mdx) |
+| C02 | 基础语法与类型 | 40 | 0 | 0 | 0 | 0 | 0 | 40 | [c02-syntax](./c02-syntax/index.mdx) |
+| C03 | 所有权与移动 | 25 | 40 | 0 | 0 | 0 | 0 | 65 | [c03-ownership-move](./c03-ownership-move/index.mdx) |
+| C04 | 借用与引用 | 25 | 40 | 0 | 0 | 0 | 0 | 65 | [c04-borrowing-references](./c04-borrowing-references/index.mdx) |
+| C05 | 生命周期 | 25 | 25 | 40 | 0 | 0 | 0 | 90 | [c05-lifetimes](./c05-lifetimes/index.mdx) |
+| C06 | 结构体、枚举与模式匹配 | 25 | 25 | 40 | 0 | 0 | 0 | 90 | [c06-structs-enums-patterns](./c06-structs-enums-patterns/index.mdx) |
+| C07 | Trait 与泛型 | 25 | 25 | 25 | 40 | 0 | 0 | 115 | [c07-traits-generics](./c07-traits-generics/index.mdx) |
+| C08 | 集合与迭代器 | 25 | 25 | 25 | 40 | 0 | 0 | 115 | [c08-collections-iterators](./c08-collections-iterators/index.mdx) |
+| C09 | 智能指针 | 25 | 25 | 25 | 25 | 40 | 0 | 140 | [c09-smart-pointers](./c09-smart-pointers/index.mdx) |
+| C10 | 错误处理 | 25 | 25 | 25 | 25 | 40 | 0 | 140 | [c10-error-handling](./c10-error-handling/index.mdx) |
+| C11 | 模块与 Crate | 25 | 25 | 25 | 25 | 25 | 40 | 165 | [c11-modules-crates](./c11-modules-crates/index.mdx) |
+| C12 | 测试与质量 | 25 | 25 | 25 | 25 | 25 | 40 | 165 | [c12-testing-quality](./c12-testing-quality/index.mdx) |
+| C13 | 并发编程 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c13-concurrency](./c13-concurrency/index.mdx) |
+| C14 | 异步编程 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c14-async](./c14-async/index.mdx) |
+| C15 | 宏与元编程 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c15-macros-metaprogramming](./c15-macros-metaprogramming/index.mdx) |
+| C16 | Unsafe 与 FFI | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c16-unsafe-ffi](./c16-unsafe-ffi/index.mdx) |
+| C17 | no_std 与嵌入式基础 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c17-no-std-embedded](./c17-no-std-embedded/index.mdx) |
+| C18 | Embassy 与异步嵌入式 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c18-embassy-async-embedded](./c18-embassy-async-embedded/index.mdx) |
+| C19 | 嵌入式驱动与 HAL | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c19-embedded-drivers-hal](./c19-embedded-drivers-hal/index.mdx) |
+| C20 | 网络与系统编程 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c20-network-systems](./c20-network-systems/index.mdx) |
+| C21 | 测试、调试与性能 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c21-testing-debug-perf](./c21-testing-debug-perf/index.mdx) |
+| C22 | 实战项目 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c22-projects](./c22-projects/index.mdx) |
+| C23 | 跨平台与部署 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c23-cross-platform-deploy](./c23-cross-platform-deploy/index.mdx) |
+| C24 | 综合复习与迁移 | 25 | 25 | 25 | 25 | 25 | 25 | 150 | [c24-review-migration](./c24-review-migration/index.mdx) |
+| X-01 | 专题 | 70 | 80 | 90 | 100 | 120 | 130 | 590 | [r06-labs](./r06-labs/index.mdx) |
+| X-02 | 专题 | 50 | 60 | 70 | 80 | 90 | 100 | 450 | [r06-errors](./r06-errors/index.mdx) |
+| X-03 | 专题 | 30 | 40 | 50 | 60 | 70 | 80 | 330 | [r06-api](./r06-api/index.mdx) |
+| X-04 | 专题 | 20 | 30 | 40 | 50 | 60 | 70 | 270 | [r06-exercises](./r06-exercises/index.mdx) |
+| X-05 | 专题 | 20 | 30 | 40 | 50 | 50 | 60 | 250 | [r06-toolchain](./r06-toolchain/index.mdx) |
+| **合计** | 24 章 + 5 专题 | **820** | **820** | **820** | **820** | **820** | **820** | **4920** | — |
+
+### R06 新增专题索引
+
+- [X-01 综合实验课 R06（130 节）](./r06-labs/index.mdx)
+- [X-02 错误图鉴 R06（100 节）](./r06-errors/index.mdx)
+- [X-03 API 深挖 R06（80 节）](./r06-api/index.mdx)
+- [X-04 习题讲解 R06（70 节）](./r06-exercises/index.mdx)
+- [X-05 版本与工具链 R06（60 节）](./r06-toolchain/index.mdx)
+
+[//]: # (R06_ROOT_END)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[//]: # (R07_ROOT_START)
+## 第 2 层 R07 新增内容（820 节）
+
+R07 以 **并发/异步整章与存储 / 文件系统 / OTA** 为主线：整章完成 **C13 并发编程** 与 **C14 异步编程**（各 40 节），为 C15–C24 新增 12 章 × 25 节支撑页（250 节），并新增五类专题 490 节（X-01 140、X-02 110、X-03 90、X-04 80、X-05 70）。合计 **820 节/篇**，与 R01–R06 各 820 节累计 **5,740 节/篇**（导航索引页不计入）；每节含 6 个编号要点（4,920 点）、10 条事实核对、≥2 个可运行主机示例与命令、5 类练习与验收。
+
+[R07 C13 并发编程 40 节](./c13-concurrency/index.mdx) ｜ [R07 C14 异步编程 40 节](./c14-async/index.mdx) ｜ [R07 综合实验课 140 节](./r07-labs/index.mdx) ｜ [R07 错误图鉴 110 节](./r07-errors/index.mdx)
+
+| 批次 | 内容 | R01 节数 | R02 节数 | R03 节数 | R04 节数 | R05 节数 | R06 节数 | R07 新增 | 累计 | 入口 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| C01 | 安装与 Cargo | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 40 | [c01-install-cargo](./c01-install-cargo/index.mdx) |
+| C02 | 基础语法与类型 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 40 | [c02-syntax](./c02-syntax/index.mdx) |
+| C03 | 所有权与移动 | 25 | 40 | 0 | 0 | 0 | 0 | 0 | 65 | [c03-ownership-move](./c03-ownership-move/index.mdx) |
+| C04 | 借用与引用 | 25 | 40 | 0 | 0 | 0 | 0 | 0 | 65 | [c04-borrowing-references](./c04-borrowing-references/index.mdx) |
+| C05 | 生命周期 | 25 | 25 | 40 | 0 | 0 | 0 | 0 | 90 | [c05-lifetimes](./c05-lifetimes/index.mdx) |
+| C06 | 结构体、枚举与模式匹配 | 25 | 25 | 40 | 0 | 0 | 0 | 0 | 90 | [c06-structs-enums-patterns](./c06-structs-enums-patterns/index.mdx) |
+| C07 | Trait 与泛型 | 25 | 25 | 25 | 40 | 0 | 0 | 0 | 115 | [c07-traits-generics](./c07-traits-generics/index.mdx) |
+| C08 | 集合与迭代器 | 25 | 25 | 25 | 40 | 0 | 0 | 0 | 115 | [c08-collections-iterators](./c08-collections-iterators/index.mdx) |
+| C09 | 智能指针 | 25 | 25 | 25 | 25 | 40 | 0 | 0 | 140 | [c09-smart-pointers](./c09-smart-pointers/index.mdx) |
+| C10 | 错误处理 | 25 | 25 | 25 | 25 | 40 | 0 | 0 | 140 | [c10-error-handling](./c10-error-handling/index.mdx) |
+| C11 | 模块与 Crate | 25 | 25 | 25 | 25 | 25 | 40 | 0 | 165 | [c11-modules-crates](./c11-modules-crates/index.mdx) |
+| C12 | 测试与质量 | 25 | 25 | 25 | 25 | 25 | 40 | 0 | 165 | [c12-testing-quality](./c12-testing-quality/index.mdx) |
+| C13 | 并发编程 | 25 | 25 | 25 | 25 | 25 | 25 | 40 | 190 | [c13-concurrency](./c13-concurrency/index.mdx) |
+| C14 | 异步编程 | 25 | 25 | 25 | 25 | 25 | 25 | 40 | 190 | [c14-async](./c14-async/index.mdx) |
+| C15 | 宏与元编程 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c15-macros-metaprogramming](./c15-macros-metaprogramming/index.mdx) |
+| C16 | Unsafe 与 FFI | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c16-unsafe-ffi](./c16-unsafe-ffi/index.mdx) |
+| C17 | no_std 与嵌入式基础 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c17-no-std-embedded](./c17-no-std-embedded/index.mdx) |
+| C18 | Embassy 与异步嵌入式 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c18-embassy-async-embedded](./c18-embassy-async-embedded/index.mdx) |
+| C19 | 嵌入式驱动与 HAL | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c19-embedded-drivers-hal](./c19-embedded-drivers-hal/index.mdx) |
+| C20 | 网络与系统编程 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c20-network-systems](./c20-network-systems/index.mdx) |
+| C21 | 测试、调试与性能 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c21-testing-debug-perf](./c21-testing-debug-perf/index.mdx) |
+| C22 | 实战项目 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c22-projects](./c22-projects/index.mdx) |
+| C23 | 跨平台与部署 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c23-cross-platform-deploy](./c23-cross-platform-deploy/index.mdx) |
+| C24 | 综合复习与迁移 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 175 | [c24-review-migration](./c24-review-migration/index.mdx) |
+| X-01 | 专题 | 70 | 80 | 90 | 100 | 120 | 130 | 140 | 730 | [r07-labs](./r07-labs/index.mdx) |
+| X-02 | 专题 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 560 | [r07-errors](./r07-errors/index.mdx) |
+| X-03 | 专题 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 420 | [r07-api](./r07-api/index.mdx) |
+| X-04 | 专题 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 350 | [r07-exercises](./r07-exercises/index.mdx) |
+| X-05 | 专题 | 20 | 30 | 40 | 50 | 50 | 60 | 70 | 320 | [r07-toolchain](./r07-toolchain/index.mdx) |
+| **合计** | 24 章 + 5 专题 | **820** | **820** | **820** | **820** | **820** | **820** | **820** | **5740** | — |
+
+### R07 新增专题索引
+
+- [X-01 综合实验课 R07（140 节）](./r07-labs/index.mdx)
+- [X-02 错误图鉴 R07（110 节）](./r07-errors/index.mdx)
+- [X-03 API 深挖 R07（90 节）](./r07-api/index.mdx)
+- [X-04 习题讲解 R07（80 节）](./r07-exercises/index.mdx)
+- [X-05 版本与工具链 R07（70 节）](./r07-toolchain/index.mdx)
+
+[//]: # (R07_ROOT_END)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[//]: # (R08_ROOT_START)
+## 第 2 层 R08 新增内容（820 节）
+
+R08 以 **宏 / Unsafe / FFI 与显示 / 音频 / 摄像头 / 边缘 AI** 为主线：整章完成 **C15 宏与元编程** 与 **C16 Unsafe 与 FFI**（各 40 节），为 C17–C24 新增 8 章 × 25 节支撑页（200 节），并新增五类专题 540 节（X-01 150、X-02 120、X-03 100、X-04 90、X-05 80）。合计 **820 节/篇**，与 R01–R07 各 820 节累计 **6,560 节/篇**（导航索引页不计入）；每节含 6 个编号要点（4,920 点）、10 条事实核对、≥2 个可运行主机示例与命令、5 类练习与验收。
+
+[R08 C15 宏与元编程 40 节](./c15-macros-metaprogramming/index.mdx) ｜ [R08 C16 Unsafe 与 FFI 40 节](./c16-unsafe-ffi/index.mdx) ｜ [R08 综合实验课 150 节](./r08-labs/index.mdx) ｜ [R08 错误图鉴 120 节](./r08-errors/index.mdx)
+
+| 批次 | 内容 | R01 节数 | R02 节数 | R03 节数 | R04 节数 | R05 节数 | R06 节数 | R07 节数 | R08 新增 | 累计 | 入口 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| C01 | 安装与 Cargo | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40 | [c01-install-cargo](./c01-install-cargo/index.mdx) |
+| C02 | 基础语法与类型 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40 | [c02-syntax](./c02-syntax/index.mdx) |
+| C03 | 所有权与移动 | 25 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 65 | [c03-ownership-move](./c03-ownership-move/index.mdx) |
+| C04 | 借用与引用 | 25 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 65 | [c04-borrowing-references](./c04-borrowing-references/index.mdx) |
+| C05 | 生命周期 | 25 | 25 | 40 | 0 | 0 | 0 | 0 | 0 | 90 | [c05-lifetimes](./c05-lifetimes/index.mdx) |
+| C06 | 结构体、枚举与模式匹配 | 25 | 25 | 40 | 0 | 0 | 0 | 0 | 0 | 90 | [c06-structs-enums-patterns](./c06-structs-enums-patterns/index.mdx) |
+| C07 | Trait 与泛型 | 25 | 25 | 25 | 40 | 0 | 0 | 0 | 0 | 115 | [c07-traits-generics](./c07-traits-generics/index.mdx) |
+| C08 | 集合与迭代器 | 25 | 25 | 25 | 40 | 0 | 0 | 0 | 0 | 115 | [c08-collections-iterators](./c08-collections-iterators/index.mdx) |
+| C09 | 智能指针 | 25 | 25 | 25 | 25 | 40 | 0 | 0 | 0 | 140 | [c09-smart-pointers](./c09-smart-pointers/index.mdx) |
+| C10 | 错误处理 | 25 | 25 | 25 | 25 | 40 | 0 | 0 | 0 | 140 | [c10-error-handling](./c10-error-handling/index.mdx) |
+| C11 | 模块与 Crate | 25 | 25 | 25 | 25 | 25 | 40 | 0 | 0 | 165 | [c11-modules-crates](./c11-modules-crates/index.mdx) |
+| C12 | 测试与质量 | 25 | 25 | 25 | 25 | 25 | 40 | 0 | 0 | 165 | [c12-testing-quality](./c12-testing-quality/index.mdx) |
+| C13 | 并发编程 | 25 | 25 | 25 | 25 | 25 | 25 | 40 | 0 | 190 | [c13-concurrency](./c13-concurrency/index.mdx) |
+| C14 | 异步编程 | 25 | 25 | 25 | 25 | 25 | 25 | 40 | 0 | 190 | [c14-async](./c14-async/index.mdx) |
+| C15 | 宏与元编程 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 40 | 215 | [c15-macros-metaprogramming](./c15-macros-metaprogramming/index.mdx) |
+| C16 | Unsafe 与 FFI | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 40 | 215 | [c16-unsafe-ffi](./c16-unsafe-ffi/index.mdx) |
+| C17 | no_std 与嵌入式基础 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 200 | [c17-no-std-embedded](./c17-no-std-embedded/index.mdx) |
+| C18 | Embassy 与异步嵌入式 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 200 | [c18-embassy-async-embedded](./c18-embassy-async-embedded/index.mdx) |
+| C19 | 嵌入式驱动与 HAL | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 200 | [c19-embedded-drivers-hal](./c19-embedded-drivers-hal/index.mdx) |
+| C20 | 网络与系统编程 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 200 | [c20-network-systems](./c20-network-systems/index.mdx) |
+| C21 | 测试、调试与性能 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 200 | [c21-testing-debug-perf](./c21-testing-debug-perf/index.mdx) |
+| C22 | 实战项目 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 200 | [c22-projects](./c22-projects/index.mdx) |
+| C23 | 跨平台与部署 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 200 | [c23-cross-platform-deploy](./c23-cross-platform-deploy/index.mdx) |
+| C24 | 综合复习与迁移 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 200 | [c24-review-migration](./c24-review-migration/index.mdx) |
+| X-01 | 专题 | 70 | 80 | 90 | 100 | 120 | 130 | 140 | 150 | 880 | [r08-labs](./r08-labs/index.mdx) |
+| X-02 | 专题 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 | 680 | [r08-errors](./r08-errors/index.mdx) |
+| X-03 | 专题 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 520 | [r08-api](./r08-api/index.mdx) |
+| X-04 | 专题 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 440 | [r08-exercises](./r08-exercises/index.mdx) |
+| X-05 | 专题 | 20 | 30 | 40 | 50 | 50 | 60 | 70 | 80 | 400 | [r08-toolchain](./r08-toolchain/index.mdx) |
+| **合计** | 24 章 + 5 专题 | **820** | **820** | **820** | **820** | **820** | **820** | **820** | **820** | **6560** | — |
+
+### R08 新增专题索引
+
+- [X-01 综合实验课 R08（150 节）](./r08-labs/index.mdx)
+- [X-02 错误图鉴 R08（120 节）](./r08-errors/index.mdx)
+- [X-03 API 深挖 R08（100 节）](./r08-api/index.mdx)
+- [X-04 习题讲解 R08（90 节）](./r08-exercises/index.mdx)
+- [X-05 版本与工具链 R08（80 节）](./r08-toolchain/index.mdx)
+
+[//]: # (R08_ROOT_END)
+
+## 章节目录
+
+| 章 | 目录 | 内容 | 节数 |
+| --- | --- | --- | ---: |
+| C01 | [安装与 Cargo](./c01-install-cargo/index.mdx) | 从 rustup 工具链、目标三元组到 Cargo 工程、workspace 与交叉编译，建立可复现的 Rust 开发基座 | 40 |
+| C02 | [基础语法与类型](./c02-syntax/index.mdx) | 覆盖变量、标量、复合类型、函数、控制流、模式匹配、格式化与字符串，形成可独立编写 CLI 工具的语言基础 | 40 |
+| C03 | [所有权与移动](./c03-ownership-move/index.mdx) | 理解栈与堆、move/copy/clone、Drop 顺序与借用检查器第一条报错，建立 Rust 内存模型的核心直觉 | 25 |
+| C04 | [借用与引用](./c04-borrowing-references/index.mdx) | 掌握共享借用与可变借用规则、切片、NLL 与字符串切片解析，让数据共享在编译期保持安全 | 25 |
+| C05 | [生命周期](./c05-lifetimes/index.mdx) | 从函数签名、结构体字段到省略规则与 static，理解生命周期标注如何描述引用之间的关系而不改变真实存活时间 | 25 |
+| C06 | [结构体、枚举与模式匹配](./c06-structs-enums-patterns/index.mdx) | 用结构体组织数据、用枚举表达状态、用模式匹配安全拆解，并掌握 derive、方法与字段所有权细节 | 25 |
+| C07 | [Trait 与泛型](./c07-traits-generics/index.mdx) | 用 trait 抽象行为、用泛型约束复用逻辑，理解单态化、trait object、关联类型与孤儿规则 | 25 |
+| C08 | [集合与迭代器](./c08-collections-iterators/index.mdx) | 掌握 Vec、String、HashMap、BTreeMap 与迭代器适配器、闭包捕获，完成词频统计等典型数据处理任务 | 25 |
+| C09 | [智能指针](./c09-smart-pointers/index.mdx) | 理解 Box、Rc、Arc、RefCell、Cell 与 Weak 的所有权模型，处理递归类型、共享可变状态与引用循环 | 25 |
+| C10 | [错误处理](./c10-error-handling/index.mdx) | 用 Result、问号运算符、自定义错误与上下文包装构建清晰的错误链，区分可恢复错误与 panic 边界 | 25 |
+| C11 | [模块与 Crate](./c11-modules-crates/index.mdx) | 组织 mod/pub/use 路径、库与二进制目标、workspace、语义化版本与 feature，理解 crate 边界与公共 API | 25 |
+| C12 | [测试与质量](./c12-testing-quality/index.mdx) | 覆盖单元测试、集成测试、文档测试、mock、属性测试、基准测试以及 fmt/clippy 质量门禁 | 25 |
+| C13 | [并发编程](./c13-concurrency/index.mdx) | 掌握线程、mpsc 通道、Mutex、RwLock、Arc、Send/Sync 与原子类型，写出无数据竞争的并发程序 | 25 |
+| C14 | [异步编程](./c14-async/index.mdx) | 理解 Future、async/await、Pin、执行器与 tokio，掌握 select、超时、取消与异步任务通信 | 25 |
+| C15 | [宏与元编程](./c15-macros-metaprogramming/index.mdx) | 从 macro_rules! 的模式匹配与重复展开，到 derive、属性与函数式过程宏，理解编译期代码生成 | 25 |
+| C16 | [Unsafe 与 FFI](./c16-unsafe-ffi/index.mdx) | 理解 unsafe 契约、裸指针与切片构造、extern C 与 repr C、cbindgen 以及 Miri 检查，安全地跨越边界 | 25 |
+| C17 | [no_std 与嵌入式基础](./c17-no-std-embedded/index.mdx) | 从 core 与 panic_handler、链接脚本与 cortex-m-rt，到 PAC/HAL 点灯、defmt 日志与 probe-rs 烧录 | 25 |
+| C18 | [Embassy 与异步嵌入式](./c18-embassy-async-embedded/index.mdx) | 用 embassy executor、GPIO、UART、I2C、SPI、定时器与 Channel 构建协作式多任务固件，并与低功耗结合 | 25 |
+| C19 | [嵌入式驱动与 HAL](./c19-embedded-drivers-hal/index.mdx) | 围绕 embedded-hal trait、可复用驱动、RTIC 对照、PAC 与寄存器访问，建立分层清晰的固件架构 | 25 |
+| C20 | [网络与系统编程](./c20-network-systems/index.mdx) | 覆盖 std::net、TCP/UDP、HTTP 解析、serde、CLI、tracing 日志、子进程与环境配置等系统编程基础 | 25 |
+| C21 | [测试、调试与性能](./c21-testing-debug-perf/index.mdx) | 面向嵌入式与桌面 Rust 的调试方法、mock HAL 测试、panic 定位、二进制体积分析、基准与 CI 矩阵 | 25 |
+| C22 | [实战项目](./c22-projects/index.mdx) | 通过传感器节点、串口网关、电机控制、CLI 与服务端项目，把所有权、状态机、协议解析与嵌入式任务整合起来 | 25 |
+| C23 | [跨平台与部署](./c23-cross-platform-deploy/index.mdx) | 覆盖交叉编译、musl 静态链接、Docker 多阶段构建、CI 矩阵、发布打包、供应链审计与回滚演练 | 25 |
+| C24 | [综合复习与迁移](./c24-review-migration/index.mdx) | 把 C 与 C++ 代码惯性迁移到 Rust 所有权与类型系统，整理错误码、面试题与迁移检查清单 | 25 |
+| **合计** | — | 24 章正文（C01–C02 整章 + C03–C24 支撑页） | **630** |
+
+## 专题目录
+
+| 专题 | 目录 | 说明 | 节数 |
+| --- | --- | --- | ---: |
+| 综合实验课 | [综合实验课](./r01-labs/index.mdx) | 工具链、语法、所有权、集合、错误测试、网络并发与 no_std 嵌入式实验 | 70 |
+| 错误图鉴 | [错误图鉴](./r01-errors/index.mdx) | 高频 E0xxx 编译错误、借用/生命周期、trait/类型、并发异步与嵌入式链接错误 | 50 |
+| API 深挖 | [API 深挖](./r01-api/index.mdx) | std 常用类型、Cargo/rustup 命令、测试文档工具与 probe-rs 嵌入式工具链 | 30 |
+| 习题讲解 | [习题讲解](./r01-exercises/index.mdx) | 概念题、代码阅读找错与编程题，含思路、答案、评分点与常见错解 | 20 |
+| 版本与工具链 | [版本与工具链](./r01-toolchain/index.mdx) | edition 2024、MSRV、Cargo 配置/镜像/CI 与嵌入式工具链更新笔记 | 20 |
+
+## 配套阅读与互链
+
+- [嵌入式 Rust：从 no_std 到 async](../rust-embedded/index.mdx)：站内既有嵌入式 Rust 专线，与 C17–C19 配合阅读。
+- [软件栏目首页](../index.mdx)：返回 software 栏目总入口。
+- 每章正文页脚均提供“上一节 / 下一节 / 本章目录 / 教程总入口 / 嵌入式 Rust 专栏”链接，便于顺序学习与检索跳转。
+
+## 学习建议
+
+1. 先完成 C01 与 C02，确保能独立创建 crate、运行 `cargo check`、阅读编译器错误并写出带错误处理的 CLI 小工具。
+2. C03–C10 是 Rust 的核心心智模型：所有权、借用、生命周期、类型组合、trait、集合、智能指针与错误处理，建议每章配合实验与错误图鉴一起读。
+3. C11–C16 覆盖工程组织、测试质量、并发、异步、宏与 unsafe/FFI，是从“能写”走向“能交付”的关键。
+4. C17–C19 面向嵌入式固件（no_std、Embassy、embedded-hal、RTIC），与站内 `rust-embedded` 栏目双向互补。
+5. C20–C24 通过系统网络、调试性能、实战项目、部署与迁移收尾，建议以章节项目作为作品集持续迭代。

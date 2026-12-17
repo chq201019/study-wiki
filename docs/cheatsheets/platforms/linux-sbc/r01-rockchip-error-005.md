@@ -1,0 +1,105 @@
+---
+title: "RK3568/RK3566/RK3588 错误码速查表：I2C/SPI 外设驱动 probe 失败（Radxa Rock 3A (RK3568) · R01-005）"
+description: "RK3568/RK3566/RK3588 错误码速查表：I2C/SPI 外设驱动 probe 失败；适用 Radxa Rock 3A (RK3568) 与 Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/linux-sbc"
+  - "sheet-type/错误码"
+  - "round/r01"
+category: "硬件速查表"
+platform: "linux-sbc"
+sheet_type: "错误码"
+round: "R01"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "RK3568/RK3566/RK3588 / Radxa Rock 3A (RK3568) / Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool"
+sources:
+  - "Rockchip RK3568 Technical Reference Manual Part1/Part2（GPIO / IOMUX / PMU / 外设）"
+  - "Rockchip RK3588 Technical Reference Manual（2026-12 核验版）"
+  - "Rockchip Linux SDK Documentation: pinctrl, dts, rkdeveloptool"
+  - "RK3568/RK3566/RK3588 官方 Errata / Troubleshooting 与工具错误码文档（2026-12 核验）"
+---
+
+# RK3568/RK3566/RK3588 错误码速查表：I2C/SPI 外设驱动 probe 失败（Radxa Rock 3A (RK3568) · R01-005）
+
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表型号：Radxa Rock 3A (RK3568)）｜ **SDK/工具链**：Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+
+## 适用范围与版本
+
+- 适用型号：Radxa Rock 3A (RK3568)（RK3568/RK3566/RK3588）
+- 芯片/内核：RK3568 4×Cortex-A55 2.0GHz；RK3588 4×A76 + 4×A55
+- 存储/SDK 版本：2–16 GB LPDDR4/4X；eMMC / SPI NOR / microSD 启动；Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool
+- 文档版本：Rockchip RK3568 Technical Reference Manual Part1/Part2（GPIO / IOMUX / PMU / 外设）
+- 表型/平台组：错误码（linux-sbc）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **I2C/SPI 外设驱动 probe 失败**：可能原因：设备树 clock/reset/中断/供电/pinctrl 缺失或错误/驱动未编入内核；排查与修复：`dmesg | grep -i <driver>` 查 probe 错误；核对 dts 节点 compatible/reg/interrupts/clocks/pinctrl/status；确认驱动=`y`/模块；检查硬件供电与复位脚；边界/易误判：设备树节点虽写但时钟/复位未使能会 probe 失败；厂商内核与主线驱动绑定/属性名可能不同。
+2. **内核模块 insmod 报 invalid module format / vermagic** — 触发条件：模块针对的内核版本与运行内核不一致/配置/SMP/预抢占签名差异/安全启动；处理步骤：使用目标机 `/lib/modules/$(uname -r)/build` 头文件重新编译；核对 `uname -r` 与 Makefile；确保 ARCH/CROSS_COMPILE 正确；检查内核配置签名/模块签名要求；注意：升级内核后必须重编外部模块；容器/chroot 内核与宿主不同；`modinfo` 查看 vermagic；先保留原始日志/错误码再修改。
+3. **i2c-tools 操作后设备异常/总线卡死**：原因 从机不支持该操作/寄存器写错/地址冲突/上拉/热插拔/速率过高；修复 断电重启/隔离从机；用逻辑分析仪检查波形与 ACK；核对芯片手册寄存器/时序；降低速率；避免带电插拔；恢复总线后重新扫描；边界条件/易错：某些传感器写配置寄存器会改变地址/进入 bootloader；EEPROM 页写边界/写周期需等待；若修复无效，回到供电、时钟、共地与接线四项复测。
+4. **gpioset/gpioget: unknown option / invalid argument**：可能原因：libgpiod v1 与 v2 命令行语法不同（-c/--chip、line=value 等）；排查与修复：`gpioset --version`/`gpioinfo --version` 确认版本；v2 使用新语法/上下文；参考 `--help`；脚本兼容两种版本或固定依赖；边界/易误判：Debian 12 与 Ubuntu 24 的 libgpiod 版本/工具包可能不同；v2 API 也变化大。
+5. **ADC/IIO 读数为 0 或设备不存在** — 触发条件：ADC 驱动/overlay 未启用/通道 pinmux 未设/输入超量程/参考电压/fixed 分压；处理步骤：查看 `/sys/bus/iio/devices`；`iio_info`；确认 dts adc 节点 status=okay 与 pinctrl；BBB AIN 输入 ≤1.8V；外接 ADC（ADS1115）走 I2C；检查分压/接线；注意：BBB ADC 1.8V 上限，接 3.3V 传感器需分压；很多 SoC 内置 ADC 只用于按键/电压监测范围受限；先保留原始日志/错误码再修改。
+6. **Unable to open /dev/spidev0.0: No such file or directory**：原因 SPI 未启用/设备树 overlay 未加载/CS 未配置/内核模块缺失；修复 树莓派在 config.txt 加 `dtparam=spi=on` 并重启；其他板卡确认设备树 spidev/status；`dmesg | grep spi`；查看 `/dev/spidev*`；确认 spidev 驱动编译；边界条件/易错：Pi 5 SPI 由 RP1 管理，overlay 名称/参数可能不同；多 CS 需 spi0-1cs/2cs 等 overlay；若修复无效，回到供电、时钟、共地与接线四项复测。
+7. **gpioset: error: gpiochip 'gpiochip0' not found / line busy**：可能原因：chip 名随内核/板卡变化（如 Pi 5 的 RP1）/引脚被驱动占用/权限；排查与修复：`gpiodetect` 查实际 chip 名；`gpioinfo` 查 line 名称与占用；释放冲突 overlay/驱动；换 GPIO；检查设备树 pinctrl 是否把引脚给了其他外设；边界/易误判：不要跨板硬编码 gpiochip0/17；Pi 5 等新平台芯片命名/编号不同；设备树占用先释放。
+8. **Device or resource busy (GPIO/pinmux)** — 触发条件：引脚已被内核驱动/其他进程/overlay 占用，或 pinctrl 复用给外设；处理步骤：`gpioinfo` 看 line used-by；`lsof /dev/gpiochip*`；检查设备树/overlay 是否启用冲突外设；关闭占用进程；修改 dts 释放引脚；注意：同一物理引脚只能一个功能；GPIO 与 I2C/SPI/UART/PWM 复用不能同时启用；先保留原始日志/错误码再修改。
+9. **vcgencmd: command not found / get_throttled 显示欠压**：原因 非树莓派系统无 vcgencmd / 供电不足/线缆压降/过热；修复 仅 Pi 可用 vcgencmd；`get_throttled` 非 0 查 bit 含义（欠压/过热/降频）；更换 5V/3A+（Pi 5 5V/5A 或 PD）电源与短线；改善散热；读 thermal sysfs；边界条件/易错：树莓派 4/5 对电源要求高；普通手机充电线/小电流适配器会导致掉 USB/重启/降频；其他板卡用 thermal sysfs/厂商工具；若修复无效，回到供电、时钟、共地与接线四项复测。
+10. **Kernel panic - not syncing / 启动卡住**：可能原因：内核/设备树/initramfs/引导配置不匹配或镜像损坏；排查与修复：接串口 console 看完整启动日志（早期 console=ttyS0/ttyAMA0）；确认内核与 dtb 成对；检查 cmdline/rootfs UUID；恢复备份镜像/重新烧录；换 SD/eMMC；边界/易误判：刷错架构（arm64/armhf/riscv）或不匹配的 dtb 会启动失败；串口是救砖关键。
+11. **dtc: command not found / dtoverlay: Error applying overlay** — 触发条件：未安装 device-tree-compiler/overlay 名称路径错误/内核版本不匹配/参数错误；处理步骤：安装 `device-tree-compiler`；`dtoverlay -h <name>` 查参数；确认 `/boot/firmware/overlays` 存在对应 dtbo；检查 config.txt 语法；升级系统/固件；dmesg 看错误；注意：Pi 4/Pi 5/旧系统 config 路径差异（/boot vs /boot/firmware）；overlay 与内核版本绑定；先保留原始日志/错误码再修改。
+12. **rkdeveloptool / sunxi-fel 检测不到设备**：原因 未进入 Maskrom/FEL 模式/USB 驱动/权限/线缆/OTG 口；修复 按板卡说明进入 Maskrom（按键+上电）或 FEL；换 USB 数据线/OTG 口；Linux udev 权限/驱动；`lsusb` 查设备；D1/全志工具不同；核对板卡烧录文档；边界条件/易错：RK 板卡 Maskrom 按键位置/上电时序不同；Loader/镜像必须匹配板卡 DDR/存储；FEL 模式与正常启动不同；若修复无效，回到供电、时钟、共地与接线四项复测。
+
+## 对照表
+
+| 错误码/现象 | 可能原因 | 排查与修复 | 边界/易误判 |
+| --- | --- | --- | --- |
+| I2C/SPI 外设驱动 probe 失败 | 设备树 clock/reset/中断/供电/pinctrl 缺失或错误/驱动未编入内核 | 'dmesg \| grep -i <driver>' 查 probe 错误；核对 dts 节点 compatible/reg/interrupts/clocks/pinctrl/status；确认驱动='y'/模块；检查硬件供电与复位脚 | 设备树节点虽写但时钟/复位未使能会 probe 失败；厂商内核与主线驱动绑定/属性名可能不同 |
+| 内核模块 insmod 报 invalid module format / vermagic | 模块针对的内核版本与运行内核不一致/配置/SMP/预抢占签名差异/安全启动 | 使用目标机 '/lib/modules/$(uname -r)/build' 头文件重新编译；核对 'uname -r' 与 Makefile；确保 ARCH/CROSS_COMPILE 正确；检查内核配置签名/模块签名要求 | 升级内核后必须重编外部模块；容器/chroot 内核与宿主不同；'modinfo' 查看 vermagic |
+| i2c-tools 操作后设备异常/总线卡死 | 从机不支持该操作/寄存器写错/地址冲突/上拉/热插拔/速率过高 | 断电重启/隔离从机；用逻辑分析仪检查波形与 ACK；核对芯片手册寄存器/时序；降低速率；避免带电插拔；恢复总线后重新扫描 | 某些传感器写配置寄存器会改变地址/进入 bootloader；EEPROM 页写边界/写周期需等待 |
+| gpioset/gpioget: unknown option / invalid argument | libgpiod v1 与 v2 命令行语法不同（-c/--chip、line=value 等） | 'gpioset --version'/'gpioinfo --version' 确认版本；v2 使用新语法/上下文；参考 '--help'；脚本兼容两种版本或固定依赖 | Debian 12 与 Ubuntu 24 的 libgpiod 版本/工具包可能不同；v2 API 也变化大 |
+| ADC/IIO 读数为 0 或设备不存在 | ADC 驱动/overlay 未启用/通道 pinmux 未设/输入超量程/参考电压/fixed 分压 | 查看 '/sys/bus/iio/devices'；'iio_info'；确认 dts adc 节点 status=okay 与 pinctrl；BBB AIN 输入 ≤1.8V；外接 ADC（ADS1115）走 I2C；检查分压/接线 | BBB ADC 1.8V 上限，接 3.3V 传感器需分压；很多 SoC 内置 ADC 只用于按键/电压监测范围受限 |
+| Unable to open /dev/spidev0.0: No such file or directory | SPI 未启用/设备树 overlay 未加载/CS 未配置/内核模块缺失 | 树莓派在 config.txt 加 'dtparam=spi=on' 并重启；其他板卡确认设备树 spidev/status；'dmesg \| grep spi'；查看 '/dev/spidev*'；确认 spidev 驱动编译 | Pi 5 SPI 由 RP1 管理，overlay 名称/参数可能不同；多 CS 需 spi0-1cs/2cs 等 overlay |
+
+## 命令 / 代码片段
+
+```bash
+# RK3568/RK3566/RK3588 引脚与总线排查片段（R01）
+gpiodetect
+gpioinfo | head -40
+i2cdetect -y 1 2>/dev/null || true
+ls /dev/spidev* /dev/i2c-* 2>/dev/null || true
+cat /proc/device-tree/model 2>/dev/null || true
+# 备注：I2C/SPI 外设驱动 probe 失败；修改 /boot/firmware/config.txt 或设备树 overlay 后需重启
+```
+
+## 使用与核验建议
+
+在 Radxa Rock 3A (RK3568) 上落实「I2C/SPI 外设驱动 probe 失败」时，建议先跑最小例程验证时钟与串口，再接入本表列出的外设/命令；遇到异常按「供电→时钟→复位/BOOT→引脚复用→电平→协议」顺序排除。
+
+## 易错点与边界条件
+
+- 易误判：设备树节点虽写但时钟/复位未使能会 probe 失败；厂商内核与主线驱动绑定/属性名可能不同。
+- 边界条件：使用目标机 `/lib/modules/$(uname -r)/build` 头文件重新编译；核对 `uname -r` 与 Makefile；确保 ARCH/CROSS_COMPILE 正确；检查内核配置签名/模块签名要求。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RK3568/RK3566/RK3588 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+
+## 迁移提示
+
+- 从 全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「I2C/SPI 外设驱动 probe 失败」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 迁移边界：最小系统点灯/串口日志通过后，逐项验证「I2C/SPI 外设驱动 probe 失败」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
+
+## 来源与口径
+
+- Rockchip RK3568 Technical Reference Manual Part1/Part2（GPIO / IOMUX / PMU / 外设）
+- Rockchip RK3588 Technical Reference Manual（2026-12 核验版）
+- Rockchip Linux SDK Documentation: pinctrl, dts, rkdeveloptool
+- RK3568/RK3566/RK3588 官方 Errata / Troubleshooting 与工具错误码文档（2026-12 核验）
+
+- 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：错误码 / r01-rockchip-error-013](./r01-rockchip-error-013.md)

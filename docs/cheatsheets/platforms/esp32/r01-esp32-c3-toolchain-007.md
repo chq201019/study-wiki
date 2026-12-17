@@ -1,0 +1,109 @@
+---
+title: "ESP32-C3 工具链命令速查表：安装/版本检查（ESP32-C3-SuperMini · R01-007）"
+description: "ESP32-C3 工具链命令速查表：安装/版本检查；适用 ESP32-C3-SuperMini 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/esp32"
+  - "sheet-type/工具链命令"
+  - "round/r01"
+category: "硬件速查表"
+platform: "esp32"
+sheet_type: "工具链命令"
+round: "R01"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "ESP32-C3 / ESP32-C3-SuperMini / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
+sources:
+  - "Espressif ESP32-C3 Technical Reference Manual v1.3, Ch.4 GPIO / Ch.5 IO MUX"
+  - "ESP32-C3 Series Datasheet v1.4 (2024), Pin Definitions"
+  - "ESP-IDF v5.5 ESP-IDF Programming Guide, GPIO & USB Serial/JTAG"
+  - "ESP32-C3 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
+---
+
+# ESP32-C3 工具链命令速查表：安装/版本检查（ESP32-C3-SuperMini · R01-007）
+
+> **适用型号/版本**：ESP32-C3（代表型号：ESP32-C3-SuperMini）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+
+## 适用范围与版本
+
+- 适用型号：ESP32-C3-SuperMini（ESP32-C3）
+- 芯片/内核：RISC-V 单核 160 MHz（RV32IMC）
+- 存储/SDK 版本：4 MB SPI Flash 典型；400 KB SRAM；无 PSRAM 扩展接口；ESP-IDF v5.5.x / arduino-esp32 3.3.x
+- 文档版本：Espressif ESP32-C3 Technical Reference Manual v1.3, Ch.4 GPIO / Ch.5 IO MUX
+- 表型/平台组：工具链命令（esp32）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **安装/版本检查**：命令 `idf.py --version && python3 --version`；适用/版本：ESP-IDF v5.5.x；说明：确认 IDF 环境变量已 source export.sh；Python 3.10+ 虚拟环境。
+2. **擦除整片 Flash** — 执行 `idf.py -p /dev/ttyUSB0 erase-flash`（ESP-IDF v5.5.x）；操作要点：清空 NVS/OTA/分区；量产/救砖前备份重要数据；执行前确认端口/目标/权限与环境变量。
+3. **esptool 擦除**：`esptool.py --chip auto -p /dev/ttyUSB0 erase_flash`；版本边界：esptool v4.x；备注：清空整片 Flash；之后需重新烧录 bootloader/分区表/app；失败时先看首个 error/日志，不要反复盲目重试。
+4. **设置目标芯片**：命令 `idf.py set-target esp32c3`；适用/版本：ESP-IDF v5.5.x；说明：切换 target 后清理旧 build；不同型号外设/分区配置不同。
+5. **查看 Flash/内存大小** — 执行 `idf.py size && idf.py size-components`（ESP-IDF v5.5.x）；操作要点：对比分区容量；RAM/Flash 超限先裁剪日志/协议栈/缓冲区；执行前确认端口/目标/权限与环境变量。
+6. **esptool 读 Flash**：`esptool.py --chip auto -p /dev/ttyUSB0 read_flash 0x0 0x400000 backup.bin`；版本边界：esptool v4.x；备注：救砖/备份分区；大容量读取慢，检查串口稳定；失败时先看首个 error/日志，不要反复盲目重试。
+7. **串口监控**：命令 `idf.py -p /dev/ttyUSB0 monitor`；适用/版本：ESP-IDF v5.5.x；说明：波特率默认 115200；日志乱码查波特率/晶振/板卡选择。
+8. **esptool 读 MAC** — 执行 `esptool.py --chip auto -p /dev/ttyUSB0 read_mac`（esptool v4.x）；操作要点：核对 eFuse MAC；注意不要覆盖出厂校准区；执行前确认端口/目标/权限与环境变量。
+9. **Arduino CLI 编译**：`arduino-cli compile --fqbn esp32:esp32:esp32s3 .`；版本边界：arduino-esp32 3.3.x；备注：板型 FQBN 按具体板卡（esp32s3/esp32c3/esp32c6）；先核心安装；失败时先看首个 error/日志，不要反复盲目重试。
+10. **烧录分区表/引导**：命令 `idf.py -p /dev/ttyUSB0 partition-table-flash bootloader-flash`；适用/版本：ESP-IDF v5.5.x；说明：分区表/bootloader 变更后必须烧录；否则启动失败。
+11. **Arduino CLI 烧录/串口** — 执行 `arduino-cli upload -p /dev/ttyACM0 --fqbn esp32:esp32:esp32s3 . && arduino-cli monitor -p /dev/ttyACM0 -c baudrate=115200`（arduino-esp32 3.3.x）；操作要点：Arduino 与 IDF 分区/串口设置不同；端口可能是 ACM 或 USB；执行前确认端口/目标/权限与环境变量。
+12. **配置另存/对比**：`idf.py save-defconfig && idf.py menuconfig`；版本边界：ESP-IDF v5.5.x；备注：保存 sdkconfig.defaults 便于复现；注意不要提交本机路径；失败时先看首个 error/日志，不要反复盲目重试。
+
+## 对照表
+
+| 任务 | 命令 | 适用版本 | 备注/边界 |
+| --- | --- | --- | --- |
+| 安装/版本检查 | idf.py --version && python3 --version | ESP-IDF v5.5.x | 确认 IDF 环境变量已 source export.sh；Python 3.10+ 虚拟环境 |
+| 擦除整片 Flash | idf.py -p /dev/ttyUSB0 erase-flash | ESP-IDF v5.5.x | 清空 NVS/OTA/分区；量产/救砖前备份重要数据 |
+| esptool 擦除 | esptool.py --chip auto -p /dev/ttyUSB0 erase_flash | esptool v4.x | 清空整片 Flash；之后需重新烧录 bootloader/分区表/app |
+| 设置目标芯片 | idf.py set-target esp32c3 | ESP-IDF v5.5.x | 切换 target 后清理旧 build；不同型号外设/分区配置不同 |
+| 查看 Flash/内存大小 | idf.py size && idf.py size-components | ESP-IDF v5.5.x | 对比分区容量；RAM/Flash 超限先裁剪日志/协议栈/缓冲区 |
+| esptool 读 Flash | esptool.py --chip auto -p /dev/ttyUSB0 read_flash 0x0 0x400000 backup.bin | esptool v4.x | 救砖/备份分区；大容量读取慢，检查串口稳定 |
+
+## 命令 / 代码片段
+
+```bash
+# ESP32-C3 常用命令片段（按本表顺序执行）
+# 安装/版本检查 | ESP-IDF v5.5.x
+idf.py --version && python3 --version
+# 擦除整片 Flash | ESP-IDF v5.5.x
+idf.py -p /dev/ttyUSB0 erase-flash
+# esptool 擦除 | esptool v4.x
+esptool.py --chip auto -p /dev/ttyUSB0 erase_flash
+# 设置目标芯片 | ESP-IDF v5.5.x
+idf.py set-target esp32c3
+# 查看 Flash/内存大小 | ESP-IDF v5.5.x
+idf.py size && idf.py size-components
+```
+
+## 使用与核验建议
+
+本表用于 ESP32-C3 的「安装/版本检查」核对：先确认供电/共地与 ESP32-C3-SuperMini 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+
+## 易错点与边界条件
+
+- 易错点：确认 IDF 环境变量已 source export.sh；Python 3.10+ 虚拟环境。
+- 边界条件：清空 NVS/OTA/分区；量产/救砖前备份重要数据。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32-C3 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+
+## 迁移提示
+
+- 从 ESP32-S3 迁到 ESP32-C3 时：先核对目标平台 Pin Definitions/设备树中与「安装/版本检查」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 迁移边界：最小系统点灯/串口日志通过后，逐项验证「安装/版本检查」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
+
+## 来源与口径
+
+- Espressif ESP32-C3 Technical Reference Manual v1.3, Ch.4 GPIO / Ch.5 IO MUX
+- ESP32-C3 Series Datasheet v1.4 (2024), Pin Definitions
+- ESP-IDF v5.5 ESP-IDF Programming Guide, GPIO & USB Serial/JTAG
+- ESP32-C3 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+
+- 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：工具链命令 / r01-esp32-c3-toolchain-006](./r01-esp32-c3-toolchain-006.md)

@@ -1,0 +1,111 @@
+---
+title: "ESP32 家族跨型号 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-001）"
+description: "ESP32 家族跨型号 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+tags:
+  - "硬件速查表"
+  - "platform/esp32"
+  - "sheet-type/移植/验证"
+  - "round/r01"
+category: "硬件速查表"
+platform: "esp32"
+sheet_type: "移植/验证"
+round: "R01"
+updated: "2026-12-16"
+verified_at: "2026-12-16"
+applies_to: "ESP32 家族跨型号 / ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 / ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x"
+sources:
+  - "Espressif ESP-IDF v5.5 Programming Guide, Supported Targets & Migration Guides"
+  - "Espressif ESP32 / S2 / S3 / C3 / C6 Datasheet & TRM（2026-12 核验版）"
+  - "ESP-IDF Migration Guides: ESP32 to ESP32-S2/S3/C3/C6"
+  - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
+---
+
+# ESP32 家族跨型号 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-001）
+
+> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+
+## 适用范围与版本
+
+- 适用型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4（ESP32 家族跨型号）
+- 芯片/内核：Xtensa LX6/LX7 与 RISC-V 32-bit 混合
+- 存储/SDK 版本：Flash 2–16 MB、PSRAM 0–16 MB、SRAM 400–768 KB（按型号）；ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x
+- 文档版本：Espressif ESP-IDF v5.5 Programming Guide, Supported Targets & Migration Guides
+- 表型/平台组：移植/验证（esp32）
+- 核验日期：2026-12-16
+
+## 12 个核心要点
+
+1. **引脚/排针映射**：源（ESP32-S3）源 ESP32-S3 代表引脚：GPIO0、GPIO1、GPIO2；目标（ESP32-C6）目标 ESP32-C6 代表引脚：GPIO0、GPIO1、GPIO2；迁移动作/验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Espressif ESP32-C6 Technical Reference Manual v1.0, Ch.4 GPIO / Ch.5 Low Power 复核。
+2. **错误码与诊断** — ESP32-S3 侧：ESP32-S3 示例：A fatal error occurred: Failed to connect to ESP32: No serial data received；ESP32-C6 侧：ESP32-C6 示例：A fatal error occurred: Failed to connect to ESP32: No serial data received；从 ESP32-S3 迁到 ESP32-C6 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+3. **串口日志与可观测性**：源（ESP32-S3）ESP32-S3：ESP-IDF v5.5.x / arduino-esp32 3.3.x；目标（ESP32-C6）ESP32-C6：ESP-IDF v5.5.x / arduino-esp32 3.3.x；迁移动作/验收：统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因。
+4. **工具链构建** — ESP32-S3 侧：ESP32-S3：`idf.py --version && python3 --version`；ESP32-C6 侧：ESP32-C6：`idf.py --version && python3 --version`；从 ESP32-S3 迁到 ESP32-C6 时执行并验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
+5. **电气与逻辑电平**：源（ESP32-S3）ESP32-S3：3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；USB D-/D+ 为 GPIO19/GPIO20；目标（ESP32-C6）ESP32-C6：3.3V 逻辑，GPIO 非 5V 容忍；LP GPIO0–GPIO7；迁移动作/验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
+6. **DMA、缓存与内存** — ESP32-S3 侧：ESP32-S3 内存/存储：8 MB Flash / 8 MB Octal PSRAM（N16R8）；N8R2 为 8 MB Flash / 2 MB Quad PSRAM；ESP32-C6 侧：ESP32-C6 内存/存储：4/8 MB SPI Flash 可选；512 KB SRAM；支持外部 PSRAM（按模组）；从 ESP32-S3 迁到 ESP32-C6 时执行并验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
+7. **回归验证与验收**：源（ESP32-S3）源平台基线：ESP32-S3；目标（ESP32-C6）目标平台：ESP32-C6；迁移动作/验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
+8. **安全/量产配置与回归归档** — ESP32-S3 侧：ESP32-S3：ESP-IDF v5.5.x / arduino-esp32 3.3.x；ESP32-C6 侧：ESP32-C6：ESP-IDF v5.5.x / arduino-esp32 3.3.x；从 ESP32-S3 迁到 ESP32-C6 时执行并验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
+9. **RTC/低功耗时钟**：源（ESP32-S3）ESP32-S3：Xtensa LX7 双核 240 MHz，向量指令 PIE；目标（ESP32-C6）ESP32-C6：RISC-V 高性能核 160 MHz + 低功耗核 20 MHz；迁移动作/验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
+10. **中断优先级与实时性** — ESP32-S3 侧：ESP32-S3 中断/RTOS：ESP-IDF v5.5.x / arduino-esp32 3.3.x；ESP32-C6 侧：ESP32-C6 中断/RTOS：ESP-IDF v5.5.x / arduino-esp32 3.3.x；从 ESP32-S3 迁到 ESP32-C6 时执行并验收：重排中断优先级/向量表/分组；确认 ISR 时长与抖动；RTOS 下使用 FromISR/同步对象；测量最坏中断延迟与任务栈高水位。
+11. **烧录与调试**：源（ESP32-S3）ESP32-S3：`idf.py set-target esp32s3`；目标（ESP32-C6）ESP32-C6：`idf.py set-target esp32c6`；迁移动作/验收：替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段。
+12. **时钟与主频** — ESP32-S3 侧：ESP32-S3：Xtensa LX7 双核 240 MHz，向量指令 PIE；ESP32-C6 侧：ESP32-C6：RISC-V 高性能核 160 MHz + 低功耗核 20 MHz；从 ESP32-S3 迁到 ESP32-C6 时执行并验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
+
+## 对照表
+
+| 迁移项 | 源平台：ESP32-S3 | 目标平台：ESP32-C6 | 迁移动作/验收 |
+| --- | --- | --- | --- |
+| 引脚/排针映射 | 源 ESP32-S3 代表引脚：GPIO0、GPIO1、GPIO2 | 目标 ESP32-C6 代表引脚：GPIO0、GPIO1、GPIO2 | 建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Espressif ESP32-C6 Technical Reference Manual v1.0, Ch.4 GPIO / Ch.5 Low Power 复核 |
+| 错误码与诊断 | ESP32-S3 示例：A fatal error occurred: Failed to connect to ESP32: No serial data received | ESP32-C6 示例：A fatal error occurred: Failed to connect to ESP32: No serial data received | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
+| 串口日志与可观测性 | ESP32-S3：ESP-IDF v5.5.x / arduino-esp32 3.3.x | ESP32-C6：ESP-IDF v5.5.x / arduino-esp32 3.3.x | 统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因 |
+| 工具链构建 | ESP32-S3：'idf.py --version && python3 --version' | ESP32-C6：'idf.py --version && python3 --version' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
+| 电气与逻辑电平 | ESP32-S3：3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；USB D-/D+ 为 GPIO19/GPIO20 | ESP32-C6：3.3V 逻辑，GPIO 非 5V 容忍；LP GPIO0–GPIO7 | 列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地 |
+| DMA、缓存与内存 | ESP32-S3 内存/存储：8 MB Flash / 8 MB Octal PSRAM（N16R8）；N8R2 为 8 MB Flash / 2 MB Quad PSRAM | ESP32-C6 内存/存储：4/8 MB SPI Flash 可选；512 KB SRAM；支持外部 PSRAM（按模组） | 核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量 |
+
+## 命令 / 代码片段
+
+```bash
+# 目标平台 bring-up / 迁移验证命令：ESP32-C6
+# 主题：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射
+# 安装/版本检查（ESP-IDF v5.5.x）
+idf.py --version && python3 --version
+# 设置目标芯片（ESP-IDF v5.5.x）
+idf.py set-target esp32c6
+# 工程配置（ESP-IDF v5.5.x）
+idf.py menuconfig
+# 配置另存/对比（ESP-IDF v5.5.x）
+idf.py save-defconfig && idf.py menuconfig
+```
+
+## 使用与核验建议
+
+本表用于 ESP32 家族跨型号 的「从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射」核对：先确认供电/共地与 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+
+## 易错点与边界条件
+
+- 易错点：**引脚/排针映射**：源（ESP32-S3）源 ESP32-S3 代表引脚：GPIO0、GPIO1、GPIO2；目标（ESP32-C6）目标 ESP32-C6 代表引脚：GPIO0、GPIO1、GPIO2；迁移动作/验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册。
+- 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+
+## 迁移步骤（从 ESP32-S3 迁到 ESP32-C6）
+
+- 从 ESP32-S3 迁到 ESP32-C6 的步骤 1：冻结源工程与测试基线，备份源固件、配置、所有引脚/时钟/外设表与当前可复现构建命令。
+- 从 ESP32-S3 迁到 ESP32-C6 的步骤 2：做目标平台最小系统 bring-up（供电、复位、时钟、调试/串口），先跑通点灯与串口日志。
+- 从 ESP32-S3 迁到 ESP32-C6 的步骤 3：按迁移对照表逐项替换引脚复用、时钟树、GPIO/总线/中断/定时器/DMA 与存储驱动，每改一项立即上板验证。
+- 从 ESP32-S3 迁到 ESP32-C6 的步骤 4：重跑外设与边界测试（满负载/低功耗/掉电/错误注入），对比源平台指标并记录差异。
+- 从 ESP32-S3 迁到 ESP32-C6 的步骤 5：锁定工具链/固件版本与下载恢复路径，评审迁移清单后归档回归报告。
+
+## 来源与口径
+
+- Espressif ESP-IDF v5.5 Programming Guide, Supported Targets & Migration Guides
+- Espressif ESP32 / S2 / S3 / C3 / C6 Datasheet & TRM（2026-12 核验版）
+- ESP-IDF Migration Guides: ESP32 to ESP32-S2/S3/C3/C6
+- 源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）
+
+- 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
+
+## 相关速查表与入口
+
+- [本平台速查表索引](./index.md)
+- [平台总索引](../index.md)
+- [跨平台速查表入口](../cross-platform/index.md)
+- [速查表总索引](../../index.md)
+- [reference 速查表入口](../../../reference/index.mdx)
+- [相关速查表：移植/验证 / r01-esp32-cross-porting-002](./r01-esp32-cross-porting-002.md)
