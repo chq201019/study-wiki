@@ -131,8 +131,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「深化：CoAP/Thread项目固件 HTTP…」核对：节点 detached | 网络密钥/PAN ID/信道与网络不一致或距离过远 | ot-ctl dataset active -x + 对比 leader | dataset 六元组一致且 child table 可见节点 |
 | 检查维度 2 | 「深化：CoAP/Thread项目固件 HTTP…」核对：CoAP 超时 | Message ID/Token 未匹配或 UDP 端口被过滤 | 抓包 5683 + netstat | CON 报文收到同 MID 的 ACK |
 | 检查维度 3 | 「深化：CoAP/Thread项目固件 HTTP…」核对：CoAP 4.04 | Uri-Path 选项分段与资源注册不一致 | 抓取请求字节 + 服务端路由表 | 各 Uri-Path 段按顺序拼接后匹配资源 |
-| 检查维度 4 | 「深化：CoAP/Thread项目固件 HTTP…」核对：状态码/超时/重试处理完整 | 是否满足「状态码/超时/重试处理完整」 | 命令 `curl -v --max-time 10 https://httpbin.org… | 通过 / 需复核（D15-deepen-005） |
-| 检查维度 5 | 「深化：CoAP/Thread项目固件 HTTP…」核对：流式/限长防止 OOM | 是否满足「流式/限长防止 OOM」 | 命令 `curl -v --max-time 10 https://httpbin.org… | 通过 / 需复核（D15-deepen-005） |
+| 检查维度 4 | 「深化：CoAP/Thread项目固件 HTTP…」核对：状态码/超时/重试处理完整 | 是否满足「状态码/超时/重试处理完整」 | 命令 `curl -v --max-time 10 https://httpbin.org … | 通过 / 需复核（D15-deepen-005） |
+| 检查维度 5 | 「深化：CoAP/Thread项目固件 HTTP…」核对：流式/限长防止 OOM | 是否满足「流式/限长防止 OOM」 | 命令 `curl -v --max-time 10 https://httpbin.org … | 通过 / 需复核（D15-deepen-005） |
 
 ## 时间窗口与预算（D15-deepen-005）
 

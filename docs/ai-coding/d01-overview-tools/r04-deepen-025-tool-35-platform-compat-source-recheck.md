@@ -26,7 +26,7 @@ sources:
 | --- | --- |
 | 页面对象 | OpenRouter（多模型 API 聚合网关 · OpenRouter） · 记录 D01-deepen-025 |
 | 主题焦点 | 官方来源复核：围绕 OpenRouter 在 电量计与电池均衡 任务的选型补失败案例、跨工具对比、团队落地清单与可复现核验记录 · 记录 D01-deepen-025 |
-| 关键参数/锚点 | 版本：2026-12 当前在线版本；命令：export OPENROUTER_API_KEY=...；在代码中设置 base_url=https://openrouter.ai/api/v1…；计费口径：按模型 token… · 记录 D01-deepen-025 |
+| 关键参数/锚点 | 版本：2026-12 当前在线版本；命令：export OPENROUTER_API_KEY=...；在代码中设置 base_url=https://openrouter.ai/api/v1 …；计费口径：按模型 token… · 记录 D01-deepen-025 |
 | 寄存器/事实/环境 | 许可：专有平台服务（OpenRouter 条款）；所路由的开源模型权重保留各自许可证，闭源模型受供应商条款约束。；权限：API key 可设置额度上限、模型白名单与 provider 限制；平台侧不执行代码，代码执行权限由调用方工具自行沙箱控制…；上下文：上下文窗口由所选模型决定，路由页面标明各模型最大上下文与最大输出；可显式指定… · 记录 D01-deepen-025 |
 | 主验证命令 | `idf.py set-target esp32s3 && idf.py build` · 记录 D01-deepen-025 |
 | 验收指标 | 逐项核对 OpenRouter 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期（D01-deepen-025） · 记录 D01-deepen-025 |

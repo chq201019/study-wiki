@@ -17,7 +17,7 @@ sources:
 
 # MQTT/TLS项目价格/版本/许可核验指南
 
-「MQTT/TLS项目价格/版本/许可核验指南」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D14-new-005）。 本页按 价格/版本/许可核验 组织：验收命令为 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…`，通过标准为「来源/日期/适用版本齐全」，核验日期 2026-12-16；算例口径 种子 4638 示例：帧长 86 B、CRC16=0xB4BE、RSSI -58 dBm、退避 8 s、输入约 758 token/输出约 438 token（示例单价折算 USD 0.000753）。
+「MQTT/TLS项目价格/版本/许可核验指南」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D14-new-005）。 本页按 价格/版本/许可核验 组织：验收命令为 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …`，通过标准为「来源/日期/适用版本齐全」，核验日期 2026-12-16；算例口径 种子 4638 示例：帧长 86 B、CRC16=0xB4BE、RSSI -58 dBm、退避 8 s、输入约 758 token/输出约 438 token（示例单价折算 USD 0.000753）。
 
 ## 场景事实卡：MQTT/TLS项目价格/版本…（D14-new-005）
 
@@ -27,7 +27,7 @@ sources:
 | 主题焦点 | 核验工具/模型价格、版本号、许可证与数据条款是否过期；结合 MQTT 3.1.1/5 over TLS 联网与重连（ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT /… · 记录 D14-new-005 |
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D14-new-005 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D14-new-005 |
-| 主验证命令 | `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…` · 记录 D14-new-005 |
+| 主验证命令 | `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …` · 记录 D14-new-005 |
 | 验收指标 | 来源/日期/适用版本齐全 · 记录 D14-new-005 |
 | 适用版本/核验日期 | ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 +…；核验日期：2026-12-16 · 记录 D14-new-005 |
 
@@ -67,24 +67,24 @@ sources:
 
 从风险控制角度，典型故障现象：TLS 握手失败 -0x7280/cert verify failed；在 D14-new-005 中把它写成失败注入或回归用例（S4638-3942）。 针对 价格/版本/许可核验 的落地：日志样例：E (5120) mqtt_client: Error transport connect, err=0x7280；把 D14-new-005 的判定结果写入 S4638-3942。 记录 D14-new-005/S4638-3942 的示例参数：86 B 帧、0xB4BE 校验、-58 dBm、8 s 退避、758/438 token（USD 0.000753）。
 
-执行顺序采用单变量：先记录基线 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录（补充：见「MQTT/TLS项目价格/版本/许可核验指南」）。（记录 S4638-3942/3） 完成后把本页 D14-new-005 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S4638-3942/4）
+执行顺序采用单变量：先记录基线 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录（补充：见「MQTT/TLS项目价格/版本/许可核验指南」）。（记录 S4638-3942/3） 完成后把本页 D14-new-005 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S4638-3942/4）
 
 工作底稿里应保留这一条：日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0（D14-new-005 / S4638-3942）。 针对 价格/版本/许可核验 的落地：未发现已改名的产品/模型；把 D14-new-005 的判定结果写入 S4638-3942。 现场核对项（D14-new-005）：打开官方定价/文档/仓库 LICENSE 页面，同时保留 S4638-3942 的原始输出。 本页 D14-new-005 的种子算例（S4638-3942）：帧长 86 B、CRC16=0xB4BE、RSSI -58 dBm、退避 8 s、输入约 758 token/输出约 438 token（USD 0.000753）。
 
-D14-new-005 记录的对象为 MQTT 3.1.1/5 over TLS 联网与重连，主验证命令 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…`；本文用 价格/版本/许可核验 组织事实、操作与反例，种子 4638 示例：帧长 86 B、CRC16=0xB4BE、RSSI -58 dBm、退避 8 s、输入约 758 token/输出约 438 token（示例单价折算 USD 0.000753）。（记录 S4638-3942/5） 记录 D14-new-005/S4638-3942 的示例参数：86 B 帧、0xB4BE 校验、-58 dBm、8 s 退避、758/438 token（USD 0.000753）。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「MQTT/TLS项目价格/版本/许可核验指南」）。（记录 S4638-3942/6）
+D14-new-005 记录的对象为 MQTT 3.1.1/5 over TLS 联网与重连，主验证命令 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …`；本文用 价格/版本/许可核验 组织事实、操作与反例，种子 4638 示例：帧长 86 B、CRC16=0xB4BE、RSSI -58 dBm、退避 8 s、输入约 758 token/输出约 438 token（示例单价折算 USD 0.000753）。（记录 S4638-3942/5） 记录 D14-new-005/S4638-3942 的示例参数：86 B 帧、0xB4BE 校验、-58 dBm、8 s 退避、758/438 token（USD 0.000753）。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「MQTT/TLS项目价格/版本/许可核验指南」）。（记录 S4638-3942/6）
 
 复核 D14-new-005 时逐字确认：记录变更并更新页面/事实卡（S4638-3942）。 针对 价格/版本/许可核验 的落地：区分订阅/按量/混合计费与免费额度；不要拿旧套餐价格当现状。（D14-new-005）；把 D14-new-005 的判定结果写入 S4638-3942。 对 D14-new-005 而言，易变信息页每 30–90 天或条款变更时复查，过期则修订留痕。（D14-new-005），这是后续判定与回归的依据（S4638-3942）。
 
 ## 核心操作要点（8 条）（D14-new-005）
 
-1. **范围与完成定义。** 处理「MQTT/TLS项目价格/版本/许可核验指南」时先固定完成定义：以 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…` 复跑并满足「来源/日期/适用版本齐全」，改动范围限定在 MQTT 3.1.1/5 over TLS 联网与重连，不顺手修改无关模块。 记录 D14-new-005：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 价格/版本/许可核验，验收命令 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…`。
-2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范 的适用版本、章节与本地 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 verify-price-version，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 4638 示例：帧长 86 B、CRC16=0xB4BE、RSSI -58 dBm、退避 8 s、输入约 758 token/输出约 438 token（示例单价折算 USD 0.000753）。
+1. **范围与完成定义。** 处理「MQTT/TLS项目价格/版本/许可核验指南」时先固定完成定义：以 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …` 复跑并满足「来源/日期/适用版本齐全」，改动范围限定在 MQTT 3.1.1/5 over TLS 联网与重连，不顺手修改无关模块。 记录 D14-new-005：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 价格/版本/许可核验，验收命令 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …`。
+2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范 的适用版本、章节与本地 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 verify-price-version，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 4638 示例：帧长 86 B、CRC16=0xB4BE、RSSI -58 dBm、退避 8 s、输入约 758 token/输出约 438 token（示例单价折算 USD 0.000753）。
 3. **事实参数与口径。** 参数与寄存器以 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code… 为准，写清单位、位宽与条件（如 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…）；涉及写 1 清除/只读位需回读确认。 核验口径 D14-new-005：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D14-new-005：先执行 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 来源/日期/适用版本齐全 与异常路径；保留 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D14-new-005）：来源/日期/适用版本齐全；证据需含原始输出与核验日期 2026-12-16。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D14-new-005：先执行 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖 来源/日期/适用版本齐全 与异常路径；保留 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D14-new-005）：来源/日期/适用版本齐全；证据需含原始输出与核验日期 2026-12-16。
 6. **失败模式与纠偏。** 高频失败模式：引用旧套餐价格；次级风险：把开源客户端许可当模型许可。两者都应写成反例/失败注入并加入回归集。 反例记录（D14-new-005）：引用旧套餐价格；次级风险 把开源客户端许可当模型许可。
 7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D14-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D14-new-005）：下次重跑 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…`，更新来源日期与遗留项清单。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D14-new-005）：下次重跑 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D14-new-005）
 
@@ -128,8 +128,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「MQTT/TLS项目价格/版本/许可核验指南」核对：CONNACK 0x05 | 用户名/密码或 ACL 不允许 | broker 日志 + mosquitto_sub -d | 凭据正确且 ACL 放行发布/订阅主题 |
 | 检查维度 2 | 「MQTT/TLS项目价格/版本/许可核验指南」核对：TLS 校验失败 | 系统时间未同步、CA 不匹配或缺少 SNI | openssl s_client + 串口日志 | 证书链校验通过且 NotBefore/NotAfter 覆盖当前时间 |
 | 检查维度 3 | 「MQTT/TLS项目价格/版本/许可核验指南」核对：周期性断线 | Keep Alive 期间无 PINGREQ 或网络 NAT 超时 | 抓包看 PINGREQ/PINGRESP | 每个 keepalive 窗口内至少一次 PINGREQ |
-| 检查维度 4 | 「MQTT/TLS项目价格/版本/许可核验指南」核对：来源/日期/适用版本齐全 | 是否满足「来源/日期/适用版本齐全」 | 命令 `curl -sL https://docs.anthropic.com/en/docs… | 通过 / 需复核（D14-new-005） |
-| 检查维度 5 | 「MQTT/TLS项目价格/版本/许可核验指南」核对：与官方页面一致 | 是否满足「与官方页面一致」 | 命令 `curl -sL https://docs.anthropic.com/en/docs… | 通过 / 需复核（D14-new-005） |
+| 检查维度 4 | 「MQTT/TLS项目价格/版本/许可核验指南」核对：来源/日期/适用版本齐全 | 是否满足「来源/日期/适用版本齐全」 | 命令 `curl -sL https://docs.anthropic.com/en/docs … | 通过 / 需复核（D14-new-005） |
+| 检查维度 5 | 「MQTT/TLS项目价格/版本/许可核验指南」核对：与官方页面一致 | 是否满足「与官方页面一致」 | 命令 `curl -sL https://docs.anthropic.com/en/docs … | 通过 / 需复核（D14-new-005） |
 
 ## token/重试预算表（D14-new-005）
 
@@ -157,7 +157,7 @@ git diff --stat && git diff --check
 - [ ] 复查周期执行（D14-new-005）
 - [ ] 连续在线 24 h 无异常重连（D14-new-005）
 - [ ] 断网恢复后 30 s 内自动重连并收到离线消息（D14-new-005）
-- [ ] 已保存 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi…` 的原始输出、退出码与版本/日期（2026-12-16…（D14-new-005）
+- [ ] 已保存 `curl -sL https://docs.anthropic.com/en/docs/claude-code/overvi …` 的原始输出、退出码与版本/日期（2026-12-16…（D14-new-005）
 - [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D14-new-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D14-new-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D14-new-005）

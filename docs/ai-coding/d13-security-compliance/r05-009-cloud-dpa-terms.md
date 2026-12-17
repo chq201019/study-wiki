@@ -127,8 +127,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「R05 专题：云模型数据条款与 DPA（BLE…」核对：连上后 30 s 断开 | 监督超时小于 (1+latency)×interval×2 或丢包 | btmon/btsnoop + 连接参数日志 | timeout ≥ 2×(1+latency)×interval 且实测保持 10… |
 | 检查维度 2 | 「R05 专题：云模型数据条款与 DPA（BLE…」核对：写特征返回 ATT 0x0D | 写入长度与特性值长度不符 | GATT 表 + btmon ATT Write 请求 | 长度/偏移与 GATT 定义一致且返回 0x00 |
 | 检查维度 3 | 「R05 专题：云模型数据条款与 DPA（BLE…」核对：notify 不触发 | 客户端未写 CCCD 0x2902 或未使能 | btmon Handle Value Indication/Notification | CCCD=0x0001 且每次 notify 有 ATT 包 |
-| 检查维度 4 | 「R05 专题：云模型数据条款与 DPA（BLE…」核对：逐项条款有来源/日期 | 是否满足「逐项条款有来源/日期」 | 命令 `curl -sI https://www.anthropic.com/legal… | 通过 / 需复核（D13-new-009） |
-| 检查维度 5 | 「R05 专题：云模型数据条款与 DPA（BLE…」核对：企业 DPA 已签 | 是否满足「企业 DPA 已签」 | 命令 `curl -sI https://www.anthropic.com/legal… | 通过 / 需复核（D13-new-009） |
+| 检查维度 4 | 「R05 专题：云模型数据条款与 DPA（BLE…」核对：逐项条款有来源/日期 | 是否满足「逐项条款有来源/日期」 | 命令 `curl -sI https://www.anthropic.com/legal … | 通过 / 需复核（D13-new-009） |
+| 检查维度 5 | 「R05 专题：云模型数据条款与 DPA（BLE…」核对：企业 DPA 已签 | 是否满足「企业 DPA 已签」 | 命令 `curl -sI https://www.anthropic.com/legal … | 通过 / 需复核（D13-new-009） |
 
 ## 资源与成本口径（D13-new-009）
 
